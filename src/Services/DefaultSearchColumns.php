@@ -25,7 +25,8 @@ namespace GlpiPlugin\Grcmanager\Services;
  * front/*.php lists through SearchPage::show(), only when no display preference exists (issue
  * #1201: forced columns replace the user's personal view and the global view), and also seeded
  * once into `glpi_displaypreferences` at install (see Installer::seedDisplayPreferences()) so the
- * "colonnes a afficher" GLPI dialog starts from a sensible, self-explanatory default rather than an empty list, matching the
+ * "colonnes a afficher" GLPI dialog starts from a sensible, self-explanatory default rather than
+ * an empty list, matching the
  * lesson learned on the sibling plugin glpi-vulnerability-manager (see its own
  * DefaultSearchColumns.php docblock and TECH_DEBT.md).
  */
