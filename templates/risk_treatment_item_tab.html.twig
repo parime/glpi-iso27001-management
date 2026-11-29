@@ -1,0 +1,68 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1200 : onglet « Risques traités » d'un projet GLPI, d'une politique ou d'une procédure
+   d'exploitation : les risques dont le plan de traitement s'appuie sur cet élément. #}
+<div class="card" id="grc-risk-treatment-item-tab">
+   <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-shield-check me-2"></i>{{ __('Risks treated', 'grcmanager') }}</h3>
+      <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%d risk', '%d risks', rows|length, 'grcmanager')|format(rows|length) }}</span>
+      <a href="{{ register_url }}" class="btn btn-sm btn-ghost-secondary ms-auto"><i class="ti ti-list me-1"></i>{{ __('Risk register', 'grcmanager') }}</a>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info py-2 mb-3">
+         <i class="ti ti-help-circle me-1"></i><strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
+         {% if is_project %}
+            {{ __('This project is an item of the treatment plan of the risks below: its progress is reflected in each plan (a finished project closes the action). Only the risks of your entities are shown; a risk is linked from its own form, in the treatment plan.', 'grcmanager') }}
+         {% else %}
+            {{ __('This text is an item of the treatment plan of the risks below: its approval closes the action, and an overdue review is flagged in each plan. Only the risks of your entities are shown; a risk is linked from its own form, in the treatment plan.', 'grcmanager') }}
+         {% endif %}
+      </div>
+      {% if rows is empty %}
+         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No risk treatment plan relies on this item yet.', 'grcmanager') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter mb-0">
+               <thead>
+                  <tr>
+                     <th>{{ __('Risk', 'grcmanager') }}</th>
+                     <th>{{ __('Risk level', 'grcmanager') }}</th>
+                     <th>{{ __('Treatment', 'grcmanager') }}</th>
+                     <th>{{ __('Action description', 'grcmanager') }}</th>
+                     <th>{{ __('Owner', 'grcmanager') }}</th>
+                     <th>{{ __('Due date', 'grcmanager') }}</th>
+                     <th>{{ __('Status', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr {{ row.overdue ? 'class="table-danger"' }}>
+                        <td><a href="{{ row.risk_url }}">{{ row.risk_title }}</a></td>
+                        <td>{{ row.level_badge|raw }}</td>
+                        <td>{{ row.treatment }}</td>
+                        <td>{{ row.description }}</td>
+                        <td>{{ row.owner }}</td>
+                        <td>
+                           {{ row.due_date ? row.due_date|formatted_date }}
+                           {% if row.overdue %} <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
+                        </td>
+                        <td>{{ row.status_badge|raw }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>
