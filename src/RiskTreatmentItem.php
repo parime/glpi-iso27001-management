@@ -396,13 +396,13 @@ class RiskTreatmentItem extends CommonGLPI
             'url'         => '',
             'progress'    => null,
             'state'       => '',
-            'state_badge' => '',
+            'state_badge_html' => '',
             'review_due'  => false,
             'next_review' => '',
             'missing'     => $item === null,
         ];
         if ($item === null) {
-            $out['state_badge'] = Badge::html(
+            $out['state_badge_html'] = Badge::html(
                 'bg-red-lt',
                 'ti-unlink',
                 __('Linked item no longer exists', 'grcmanager')
@@ -415,7 +415,7 @@ class RiskTreatmentItem extends CommonGLPI
             $stateName = (int) ($item['projectstates_id'] ?? 0) > 0
                 ? Dropdown::getDropdownName('glpi_projectstates', (int) $item['projectstates_id']) : '';
             $out['state'] = $stateName;
-            $out['state_badge'] = Badge::html(
+            $out['state_badge_html'] = Badge::html(
                 (int) ($item['state_is_finished'] ?? 0) === 1 ? 'bg-green-lt' : 'bg-blue-lt',
                 'ti-progress',
                 sprintf('%d %%', $out['progress']) . ($stateName !== '' ? ' ' . $stateName : '')
@@ -434,7 +434,7 @@ class RiskTreatmentItem extends CommonGLPI
             'archived' => ['bg-yellow-lt', 'ti-archive'],
         ];
         [$class, $icon] = $styles[$status] ?? ['bg-secondary-lt', 'ti-help'];
-        $out['state_badge'] = Badge::html($class, $icon, $out['state']);
+        $out['state_badge_html'] = Badge::html($class, $icon, $out['state']);
         $out['next_review'] = Rules::dateOrNull(
             isset($item['next_review_date']) ? (string) $item['next_review_date'] : null
         ) ?? '';
@@ -572,12 +572,12 @@ class RiskTreatmentItem extends CommonGLPI
                 'risk_id'      => (int) $row['plugin_grcmanager_risks_id'],
                 'risk_title'   => (string) $row['risk_title'],
                 'risk_url'     => Risk::getFormURLWithID((int) $row['plugin_grcmanager_risks_id']),
-                'level_badge'  => Risk::riskLevelBadge((string) ($row['risk_level'] ?? '')),
+                'level_badge_html'  => Risk::riskLevelBadge((string) ($row['risk_level'] ?? '')),
                 'treatment'    => $treatments[$row['risk_treatment']] ?? (string) $row['risk_treatment'],
                 'description'  => (string) ($row['description'] ?? ''),
                 'owner'        => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'due_date'     => (string) ($row['due_date'] ?? ''),
-                'status_badge' => RiskTreatmentAction::statusBadge((string) $row['status']),
+                'status_badge_html' => RiskTreatmentAction::statusBadge((string) $row['status']),
                 'overdue'      => TreatmentPlanRules::isOverdue($row['due_date'] ?? null, (string) $row['status']),
             ];
         }

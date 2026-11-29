@@ -340,7 +340,7 @@ final class RiskTreatmentItemTest extends GrcmanagerIntegrationTestCase
         $this->limitTo($this->north);
         $rows = RiskTreatmentItem::risksFor('Project', $projectId);
         $this->assertSame([$northRisk], array_column($rows, 'risk_id'));
-        $this->assertStringContainsString('ti-', $rows[0]['status_badge']);
+        $this->assertStringContainsString('ti-', $rows[0]['status_badge_html']);
         $this->assertSame(Risk::getFormURLWithID($northRisk), $rows[0]['risk_url']);
 
         // Rendu de l'onglet : le risque de l'autre entité n'y est pas.

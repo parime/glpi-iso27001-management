@@ -39,10 +39,10 @@
                         {% for kind, label in link_kinds %}<option value="{{ kind }}">{{ label }}</option>{% endfor %}
                      </select>
                   </div>
-                  {% for kind, dropdown in link_dropdowns|default([]) %}
+                  {% for kind, kind_dropdown in link_dropdowns|default([]) %}
                      <div class="col-md-4 d-none" data-grc-link-item="{{ kind }}">
                         <div class="form-label"><i class="ti {{ link_icons[kind]|default('ti-link') }} me-1"></i>{{ link_kinds[kind] }}</div>
-                        {{ dropdown|raw }}
+                        {{ kind_dropdown|raw }}
                      </div>
                   {% endfor %}
                {% endif %}
@@ -99,7 +99,7 @@
                         <div class="mt-1 d-flex flex-wrap align-items-center gap-1">
                            <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti {{ linked.icon }} me-1"></i>{{ linked.kind_label }}</span>
                            {% if linked.url %}<a href="{{ linked.url }}">{{ linked.name }}</a>{% else %}<span>{{ linked.name }}</span>{% endif %}
-                           {{ linked.state_badge|raw }}
+                           {{ linked.state_badge_html|raw }}
                            {% if linked.review_due %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-calendar-exclamation me-1"></i>{{ __('Review overdue', 'grcmanager') }}{% if linked.next_review %} ({{ linked.next_review|formatted_date }}){% endif %}</span>{% endif %}
                         </div>
                      {% endif %}

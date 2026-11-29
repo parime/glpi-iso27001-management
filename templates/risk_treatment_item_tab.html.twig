@@ -49,7 +49,7 @@
                   {% for row in rows %}
                      <tr {{ row.overdue ? 'class="table-danger"' }}>
                         <td><a href="{{ row.risk_url }}">{{ row.risk_title }}</a></td>
-                        <td>{{ row.level_badge|raw }}</td>
+                        <td>{{ row.level_badge_html|raw }}</td>
                         <td>{{ row.treatment }}</td>
                         <td>{{ row.description }}</td>
                         <td>{{ row.owner }}</td>
@@ -57,7 +57,7 @@
                            {{ row.due_date ? row.due_date|formatted_date }}
                            {% if row.overdue %} <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
                         </td>
-                        <td>{{ row.status_badge|raw }}</td>
+                        <td>{{ row.status_badge_html|raw }}</td>
                      </tr>
                   {% endfor %}
                </tbody>
