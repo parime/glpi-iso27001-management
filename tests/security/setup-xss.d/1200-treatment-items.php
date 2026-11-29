@@ -17,7 +17,7 @@ $out['project_1200'] = (int) $DB->insertId();
 $linked1200 = ['Project' => $out['project_1200'], 'GlpiPlugin\\Grcmanager\\Policy' => (int) $out['policy']];
 foreach ($linked1200 as $itemtype => $itemsId) {
     $insert('risktreatmentactions', [
-        'plugin_grcmanager_risks_id' => (int) $ids['risk'],
+        'plugin_grcmanager_risks_id' => (int) $ids['treatment_risk_A'],
         'entities_id'                => (int) $ids['a'],
         'itemtype'                   => $itemtype,
         'items_id'                   => $itemsId,
