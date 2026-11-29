@@ -185,6 +185,8 @@ class RiskIndicator extends RiskIndicatorBase
                 $sources[$key] = $labels[$key];
             }
         }
+        // Issue #1184 : recherche enregistrée de GLPI (nombre de résultats), à la fin de la liste.
+        $sources[RiskIndicatorSavedSearch::SOURCE] = __('GLPI saved search (number of results)', 'grcmanager');
 
         return $sources;
     }
@@ -304,19 +306,32 @@ class RiskIndicator extends RiskIndicatorBase
     public function canViewItem(): bool
     {
         return parent::canViewItem()
-            && self::canUseSource((string) ($this->fields['source'] ?? ''), (int) ($this->fields['entities_id'] ?? 0));
+            && $this->canUseOwnSource();
     }
 
     public function canUpdateItem(): bool
     {
         return parent::canUpdateItem()
-            && self::canUseSource((string) ($this->fields['source'] ?? ''), (int) ($this->fields['entities_id'] ?? 0));
+            && $this->canUseOwnSource();
     }
 
     public function canPurgeItem(): bool
     {
         return parent::canPurgeItem()
-            && self::canUseSource((string) ($this->fields['source'] ?? ''), (int) ($this->fields['entities_id'] ?? 0));
+            && $this->canUseOwnSource();
+    }
+
+    /**
+     * Source de ce KRI utilisable par la personne connectée (issue #1184 : avec sa recherche
+     * enregistrée pour une source « recherche »).
+     */
+    private function canUseOwnSource(): bool
+    {
+        return self::canUseSource(
+            (string) ($this->fields['source'] ?? ''),
+            (int) ($this->fields['entities_id'] ?? 0),
+            RiskIndicatorSavedSearch::savedSearchOf((int) ($this->fields['id'] ?? 0))
+        );
     }
 
     /**
@@ -348,6 +363,11 @@ class RiskIndicator extends RiskIndicatorBase
                 $or[] = [$prefix . 'source' => $source, $prefix . 'entities_id' => $entities];
             }
         }
+        // Issue #1184 : KRI d'une recherche enregistrée, un par un (recherche, types lus, périmètre).
+        $savedSearchKris = RiskIndicatorSavedSearch::visibleKriIds();
+        if ($savedSearchKris !== []) {
+            $or[] = [$prefix . 'source' => RiskIndicatorSavedSearch::SOURCE, $prefix . 'id' => $savedSearchKris];
+        }
 
         return [['OR' => $or]];
     }
@@ -356,12 +376,16 @@ class RiskIndicator extends RiskIndicatorBase
      * La source automatique est-elle utilisable par la personne connectée pour cette entité ? Il
      * lui faut les droits natifs de lecture des données mesurées et l'accès à toute l'entité et ses
      * sous-entités, le périmètre que le KRI mesure. Une source globale (registre des risques) ne
-     * demande que le droit des registres sensibles, déjà requis.
+     * demande que le droit des registres sensibles, déjà requis. Une recherche enregistrée (issue
+     * #1184) se juge avec la recherche choisie : RiskIndicatorSavedSearch::canUse().
      */
-    public static function canUseSource(string $source, int $entitiesId): bool
+    public static function canUseSource(string $source, int $entitiesId, int $savedSearchId = 0): bool
     {
         if ($source === self::SOURCE_MANUAL) {
             return true;
+        }
+        if ($source === RiskIndicatorSavedSearch::SOURCE) {
+            return RiskIndicatorSavedSearch::canUse($savedSearchId, $entitiesId);
         }
         $definition = self::sourceDefinitions()[$source] ?? null;
         if ($definition === null) {
@@ -419,21 +443,40 @@ class RiskIndicator extends RiskIndicatorBase
         $entitiesId = (int) ($input['entities_id'] ?? ($this->fields['entities_id'] ?? 0));
         $sourceChanged = $isNew || $source !== ($this->fields['source'] ?? '')
             || $entitiesId !== (int) ($this->fields['entities_id'] ?? 0);
-        if ($sourceChanged && !self::canUseSource($source, $entitiesId)) {
+        // Issue #1184 : recherche enregistrée choisie (champ du formulaire, rangé hors de la table).
+        $currentSearch = $isNew ? 0 : RiskIndicatorSavedSearch::savedSearchOf($this->getID());
+        $savedSearchId = array_key_exists('savedsearches_id', $input)
+            ? (int) $input['savedsearches_id'] : $currentSearch;
+        unset($input['savedsearches_id'], $input['_savedsearches_id']);
+        if ($source === RiskIndicatorSavedSearch::SOURCE) {
+            $sourceChanged = $sourceChanged || $savedSearchId !== $currentSearch;
+            if ($sourceChanged) {
+                // La personne qui choisit la recherche devient celle qui mesure (post_addItem/post_updateItem).
+                $input['_savedsearches_id'] = $savedSearchId;
+            }
+        }
+        if ($sourceChanged && !self::canUseSource($source, $entitiesId, $savedSearchId)) {
             Session::addMessageAfterRedirect(
-                __(
-                    'You cannot use this automatic source: it measures data you cannot read in this entity and its '
-                        . 'sub-entities.',
-                    'grcmanager'
-                ),
+                $source === RiskIndicatorSavedSearch::SOURCE
+                    ? __(
+                        'You cannot use this saved search: choose one of your own searches or a public search, on a '
+                            . 'type of item you can read in full in this entity and its sub-entities.',
+                        'grcmanager'
+                    )
+                    : __(
+                        'You cannot use this automatic source: it measures data you cannot read in this entity and '
+                            . 'its sub-entities.',
+                        'grcmanager'
+                    ),
                 false,
                 ERROR
             );
 
             return false;
         }
-        if ($source !== self::SOURCE_MANUAL) {
-            $definition = self::sourceDefinitions()[$source];
+        // Une recherche enregistrée garde l'unité et le sens choisis (un nombre peut être bon ou mauvais).
+        $definition = self::sourceDefinitions()[$source] ?? null;
+        if ($definition !== null) {
             $input['unit'] = $definition['unit'];
             $input['direction'] = $definition['direction'];
         }
@@ -492,8 +535,35 @@ class RiskIndicator extends RiskIndicatorBase
         return $this->prepareInput($input, false);
     }
 
+    public function post_addItem()
+    {
+        $this->saveSavedSearchLink();
+        parent::post_addItem();
+    }
+
+    /**
+     * Issue #1184 : enregistre la recherche choisie et la personne qui mesure (celle qui l'a
+     * choisie, droits vérifiés par prepareInput()), ou retire le lien d'une autre source.
+     */
+    private function saveSavedSearchLink(): void
+    {
+        if (($this->fields['source'] ?? '') !== RiskIndicatorSavedSearch::SOURCE) {
+            RiskIndicatorSavedSearch::purge($this->getID());
+
+            return;
+        }
+        if (isset($this->input['_savedsearches_id'])) {
+            RiskIndicatorSavedSearch::save(
+                $this->getID(),
+                (int) $this->input['_savedsearches_id'],
+                (int) Session::getLoginUserID()
+            );
+        }
+    }
+
     public function post_updateItem($history = true)
     {
+        $this->saveSavedSearchLink();
         // Seuils ou sens changés : le statut suit. Un KRI réactivé repasse par l'alerte.
         if (
             array_intersect(['threshold_warning', 'threshold_critical', 'direction', 'is_active'], $this->updates)
@@ -507,6 +577,7 @@ class RiskIndicator extends RiskIndicatorBase
     public function cleanDBonPurge()
     {
         (new RiskIndicatorValue())->deleteByCriteria(['plugin_grcmanager_riskindicators_id' => $this->getID()]);
+        RiskIndicatorSavedSearch::purge($this->getID());
     }
 
     public static function toNumber(mixed $value): ?float
@@ -621,7 +692,9 @@ class RiskIndicator extends RiskIndicatorBase
             'overdue_periodic_reviews'  => (float) self::overduePeriodicReviews($perimeter),
             'phishing_click_rate'       => PhishingCampaign::lastClickRate($perimeter),
             'ad_security_score'         => AdSecurityAudit::worstScore($perimeter),
-            default                     => self::featureSourceValue($source, $perimeter),
+            // Issue #1184 : droits de la personne qui mesure, sur le périmètre (RiskIndicatorSavedSearch).
+            RiskIndicatorSavedSearch::SOURCE => RiskIndicatorSavedSearch::measure($this),
+            default                    => self::featureSourceValue($source, $perimeter),
         };
     }
 
@@ -922,7 +995,7 @@ class RiskIndicator extends RiskIndicatorBase
             'categories' => ['' => Dropdown::EMPTY_VALUE] + Risk::getCategories(),
             'risks'      => $risks,
             'status'     => $isNew ? null : self::statusBadgeData((string) $this->fields['status']),
-        ]);
+        ] + $this->savedSearchFormData($isNew));
 
         if (!$isNew) {
             $values = RiskIndicatorValue::getValues((int) $ID);
@@ -953,6 +1026,28 @@ class RiskIndicator extends RiskIndicatorBase
         }
 
         return true;
+    }
+
+    /**
+     * Issue #1184 : champ « Recherche enregistrée » de la fiche. La recherche actuelle reste dans la
+     * liste même si elle n'est plus proposée (la changer ne serait alors plus permis).
+     *
+     * @return array{saved_searches: array<int, string>, saved_search_id: int, saved_search_measurer: string}
+     */
+    private function savedSearchFormData(bool $isNew): array
+    {
+        $link = $isNew ? null : RiskIndicatorSavedSearch::linkOf($this->getID());
+        $current = (int) ($link['savedsearches_id'] ?? 0);
+        $choices = [0 => Dropdown::EMPTY_VALUE] + RiskIndicatorSavedSearch::choices();
+        if ($current > 0 && !isset($choices[$current])) {
+            $choices[$current] = RiskIndicatorSavedSearch::label($current);
+        }
+
+        return [
+            'saved_searches'        => $choices,
+            'saved_search_id'       => $current,
+            'saved_search_measurer' => ($link['users_id'] ?? 0) > 0 ? getUserName((int) $link['users_id']) : '',
+        ];
     }
 
     /** Nombre de relevés au plus dans la courbe de tendance de la fiche. */

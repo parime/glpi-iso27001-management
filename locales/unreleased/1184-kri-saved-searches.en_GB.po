@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Quarter"
+msgstr "Quarter"
+
+msgid "Download the report (PDF)"
+msgstr "Download the report (PDF)"
+
+msgid "Current quarter: the figures are those of today (%s)."
+msgstr "Current quarter: the figures are those of today (%s)."
+
+msgid "Situation recorded on %s."
+msgstr "Situation recorded on %s."
+
+msgid "No snapshot was recorded for this quarter."
+msgstr "No snapshot was recorded for this quarter."
+
+msgid "Compared with %1$s (situation recorded on %2$s)."
+msgstr "Compared with %1$s (situation recorded on %2$s)."
+
+msgid "No snapshot of the previous quarter: no comparison. The daily automatic action records the situation of each quarter."
+msgstr "No snapshot of the previous quarter: no comparison. The daily automatic action records the situation of each quarter."
+
+msgid "Information security risks"
+msgstr "Information security risks"
+
+msgid "Supplier risks"
+msgstr "Supplier risks"
+
+msgid "Since the previous quarter"
+msgstr "Since the previous quarter"
+
+msgid "Identified during the quarter"
+msgstr "Identified during the quarter"
+
+msgid "Open risks by probability and impact."
+msgstr "Open risks by probability and impact."
+
+msgid "See the indicators"
+msgstr "See the indicators"
+
+msgid "No active indicator in this perimeter."
+msgstr "No active indicator in this perimeter."
+
+msgid "Saved search"
+msgstr "Saved search"
+
+msgid "For the source \"GLPI saved search\": one of your own searches or a public search, on a type of item you can read in full. The number of results is counted on this entity and its sub-entities, with the rights of the person who chose the search."
+msgstr "For the source \"GLPI saved search\": one of your own searches or a public search, on a type of item you can read in full. The number of results is counted on this entity and its sub-entities, with the rights of the person who chose the search."
+
+msgid "Measured with the rights of"
+msgstr "Measured with the rights of"
+
+msgid "Situation on"
+msgstr "Situation on"
+
+msgid "Compared with"
+msgstr "Compared with"
+
+msgid "No snapshot of the previous quarter: no comparison."
+msgstr "No snapshot of the previous quarter: no comparison."
+
+msgid "GLPI saved search (number of results)"
+msgstr "GLPI saved search (number of results)"
+
+msgid "You cannot use this saved search: choose one of your own searches or a public search, on a type of item you can read in full in this entity and its sub-entities."
+msgstr "You cannot use this saved search: choose one of your own searches or a public search, on a type of item you can read in full in this entity and its sub-entities."
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Prepares the quarterly risk report for the management committee: open information security risks and supplier risks by level, with their heatmap, overdue treatment actions and each risk indicator (KRI), compared with the previous quarter, for the active entity and its sub-entities."
+msgstr "Prepares the quarterly risk report for the management committee: open information security risks and supplier risks by level, with their heatmap, overdue treatment actions and each risk indicator (KRI), compared with the previous quarter, for the active entity and its sub-entities."
+
+msgid "Choose the quarter, read the changes (in red when the situation gets worse), then download the PDF for the committee. The current quarter shows the figures of today; a past quarter shows the situation recorded on its last day by the daily automatic action. Nothing is changed automatically."
+msgstr "Choose the quarter, read the changes (in red when the situation gets worse), then download the PDF for the committee. The current quarter shows the figures of today; a past quarter shows the situation recorded on its last day by the daily automatic action. Nothing is changed automatically."
+
+msgid "ISO/IEC 27001, clauses 9.1 and 9.3"
+msgstr "ISO/IEC 27001, clauses 9.1 and 9.3"
+
+msgid "Risk committee report"
+msgstr "Risk committee report"
+
+msgid "Q%1$d %2$d"
+msgstr "Q%1$d %2$d"
+
+msgid "Keep the quarterly snapshot of risks and KRI up to date"
+msgstr "Keep the quarterly snapshot of risks and KRI up to date"
+
+msgid "Only the person who chose the saved search can measure it now, with their rights. The daily automatic action measures it."
+msgstr "Only the person who chose the saved search can measure it now, with their rights. The daily automatic action measures it."
