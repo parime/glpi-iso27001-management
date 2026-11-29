@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Quarter"
+msgstr "Kwartał"
+
+msgid "Download the report (PDF)"
+msgstr "Pobierz raport (PDF)"
+
+msgid "Current quarter: the figures are those of today (%s)."
+msgstr "Bieżący kwartał: dane z dnia dzisiejszego (%s)."
+
+msgid "Situation recorded on %s."
+msgstr "Stan zapisany %s."
+
+msgid "No snapshot was recorded for this quarter."
+msgstr "Dla tego kwartału nie zapisano migawki."
+
+msgid "Compared with %1$s (situation recorded on %2$s)."
+msgstr "W porównaniu z %1$s (stan zapisany %2$s)."
+
+msgid "No snapshot of the previous quarter: no comparison. The daily automatic action records the situation of each quarter."
+msgstr "Brak migawki poprzedniego kwartału: brak porównania. Codzienna akcja automatyczna zapisuje stan każdego kwartału."
+
+msgid "Information security risks"
+msgstr "Ryzyka bezpieczeństwa informacji"
+
+msgid "Supplier risks"
+msgstr "Ryzyka dostawców"
+
+msgid "Since the previous quarter"
+msgstr "Od poprzedniego kwartału"
+
+msgid "Identified during the quarter"
+msgstr "Zidentyfikowane w kwartale"
+
+msgid "Open risks by probability and impact."
+msgstr "Otwarte ryzyka według prawdopodobieństwa i wpływu."
+
+msgid "See the indicators"
+msgstr "Zobacz wskaźniki"
+
+msgid "No active indicator in this perimeter."
+msgstr "Brak aktywnego wskaźnika w tym obszarze."
+
+msgid "Saved search"
+msgstr "Zapisane wyszukiwanie"
+
+msgid "For the source \"GLPI saved search\": one of your own searches or a public search, on a type of item you can read in full. The number of results is counted on this entity and its sub-entities, with the rights of the person who chose the search."
+msgstr "Dla źródła „Zapisane wyszukiwanie GLPI”: jedno z Twoich wyszukiwań lub wyszukiwanie publiczne, dla typu elementu, który możesz odczytać w całości. Liczba wyników jest liczona w tym podmiocie i jego podmiotach podrzędnych, z uprawnieniami osoby, która wybrała wyszukiwanie."
+
+msgid "Measured with the rights of"
+msgstr "Mierzone z uprawnieniami"
+
+msgid "Situation on"
+msgstr "Stan na"
+
+msgid "Compared with"
+msgstr "W porównaniu z"
+
+msgid "No snapshot of the previous quarter: no comparison."
+msgstr "Brak migawki poprzedniego kwartału: brak porównania."
+
+msgid "GLPI saved search (number of results)"
+msgstr "Zapisane wyszukiwanie GLPI (liczba wyników)"
+
+msgid "You cannot use this saved search: choose one of your own searches or a public search, on a type of item you can read in full in this entity and its sub-entities."
+msgstr "Nie możesz użyć tego zapisanego wyszukiwania: wybierz jedno ze swoich wyszukiwań lub wyszukiwanie publiczne, dla typu elementu, który możesz odczytać w całości w tym podmiocie i jego podmiotach podrzędnych."
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Prepares the quarterly risk report for the management committee: open information security risks and supplier risks by level, with their heatmap, overdue treatment actions and each risk indicator (KRI), compared with the previous quarter, for the active entity and its sub-entities."
+msgstr "Przygotowuje kwartalny raport o ryzyku dla komitetu zarządzającego: otwarte ryzyka bezpieczeństwa informacji i ryzyka dostawców według poziomu, z ich mapą, zaległe działania postępowania z ryzykiem oraz każdy wskaźnik ryzyka (KRI), w porównaniu z poprzednim kwartałem, dla aktywnego podmiotu i jego podmiotów podrzędnych."
+
+msgid "Choose the quarter, read the changes (in red when the situation gets worse), then download the PDF for the committee. The current quarter shows the figures of today; a past quarter shows the situation recorded on its last day by the daily automatic action. Nothing is changed automatically."
+msgstr "Wybierz kwartał, przeczytaj zmiany (na czerwono, gdy sytuacja się pogarsza), a następnie pobierz PDF dla komitetu. Bieżący kwartał pokazuje dane z dnia dzisiejszego; miniony kwartał pokazuje stan zapisany w jego ostatnim dniu przez codzienną akcję automatyczną. Nic nie jest zmieniane automatycznie."
+
+msgid "ISO/IEC 27001, clauses 9.1 and 9.3"
+msgstr "ISO/IEC 27001, punkty 9.1 i 9.3"
+
+msgid "Risk committee report"
+msgstr "Raport dla komitetu ds. ryzyka"
+
+msgid "Q%1$d %2$d"
+msgstr "Q%1$d %2$d"
+
+msgid "Keep the quarterly snapshot of risks and KRI up to date"
+msgstr "Aktualizuj kwartalną migawkę ryzyk i KRI"
+
+msgid "Only the person who chose the saved search can measure it now, with their rights. The daily automatic action measures it."
+msgstr "Tylko osoba, która wybrała zapisane wyszukiwanie, może je teraz zmierzyć ze swoimi uprawnieniami. Codzienna akcja automatyczna je mierzy."

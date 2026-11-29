@@ -97,6 +97,11 @@ final class KriAlert
     public static function canReceive(int $usersId, RiskIndicator $kri): bool
     {
         $required = self::requiredRights($kri);
+        // Issue #1184 : recherche enregistrée, lecture complète de ses types sur le périmètre ; une
+        // recherche privée n'alerte que son propriétaire, une recherche disparue personne.
+        if (($kri->fields['source'] ?? '') === RiskIndicatorSavedSearch::SOURCE) {
+            return RiskIndicatorSavedSearch::canReceiveAlert($usersId, $kri, $required['rights']);
+        }
 
         return NotificationSupport::canReceive(
             $usersId,

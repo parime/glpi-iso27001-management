@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Quarter"
+msgstr "Quartal"
+
+msgid "Download the report (PDF)"
+msgstr "Bericht herunterladen (PDF)"
+
+msgid "Current quarter: the figures are those of today (%s)."
+msgstr "Laufendes Quartal: Die Zahlen sind die von heute (%s)."
+
+msgid "Situation recorded on %s."
+msgstr "Stand erfasst am %s."
+
+msgid "No snapshot was recorded for this quarter."
+msgstr "Für dieses Quartal wurde kein Schnappschuss erfasst."
+
+msgid "Compared with %1$s (situation recorded on %2$s)."
+msgstr "Verglichen mit %1$s (Stand erfasst am %2$s)."
+
+msgid "No snapshot of the previous quarter: no comparison. The daily automatic action records the situation of each quarter."
+msgstr "Kein Schnappschuss des Vorquartals: kein Vergleich. Die tägliche automatische Aktion erfasst den Stand jedes Quartals."
+
+msgid "Information security risks"
+msgstr "Informationssicherheitsrisiken"
+
+msgid "Supplier risks"
+msgstr "Lieferantenrisiken"
+
+msgid "Since the previous quarter"
+msgstr "Seit dem Vorquartal"
+
+msgid "Identified during the quarter"
+msgstr "Im Quartal identifiziert"
+
+msgid "Open risks by probability and impact."
+msgstr "Offene Risiken nach Wahrscheinlichkeit und Auswirkung."
+
+msgid "See the indicators"
+msgstr "Indikatoren anzeigen"
+
+msgid "No active indicator in this perimeter."
+msgstr "Kein aktiver Indikator in diesem Bereich."
+
+msgid "Saved search"
+msgstr "Gespeicherte Suche"
+
+msgid "For the source \"GLPI saved search\": one of your own searches or a public search, on a type of item you can read in full. The number of results is counted on this entity and its sub-entities, with the rights of the person who chose the search."
+msgstr "Für die Quelle „Gespeicherte Suche von GLPI“: eine Ihrer eigenen Suchen oder eine öffentliche Suche, für einen Elementtyp, den Sie vollständig lesen dürfen. Die Anzahl der Ergebnisse wird in dieser Einheit und ihren Untereinheiten gezählt, mit den Rechten der Person, die die Suche gewählt hat."
+
+msgid "Measured with the rights of"
+msgstr "Gemessen mit den Rechten von"
+
+msgid "Situation on"
+msgstr "Stand am"
+
+msgid "Compared with"
+msgstr "Verglichen mit"
+
+msgid "No snapshot of the previous quarter: no comparison."
+msgstr "Kein Schnappschuss des Vorquartals: kein Vergleich."
+
+msgid "GLPI saved search (number of results)"
+msgstr "Gespeicherte Suche von GLPI (Anzahl der Ergebnisse)"
+
+msgid "You cannot use this saved search: choose one of your own searches or a public search, on a type of item you can read in full in this entity and its sub-entities."
+msgstr "Sie können diese gespeicherte Suche nicht verwenden: Wählen Sie eine Ihrer eigenen Suchen oder eine öffentliche Suche, für einen Elementtyp, den Sie in dieser Einheit und ihren Untereinheiten vollständig lesen dürfen."
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Prepares the quarterly risk report for the management committee: open information security risks and supplier risks by level, with their heatmap, overdue treatment actions and each risk indicator (KRI), compared with the previous quarter, for the active entity and its sub-entities."
+msgstr "Bereitet den vierteljährlichen Risikobericht für das Führungsgremium vor: offene Informationssicherheits- und Lieferantenrisiken nach Stufe mit ihrer Risikomatrix, überfällige Behandlungsmaßnahmen und jeder Risikoindikator (KRI), verglichen mit dem Vorquartal, für die aktive Einheit und ihre Untereinheiten."
+
+msgid "Choose the quarter, read the changes (in red when the situation gets worse), then download the PDF for the committee. The current quarter shows the figures of today; a past quarter shows the situation recorded on its last day by the daily automatic action. Nothing is changed automatically."
+msgstr "Wählen Sie das Quartal, lesen Sie die Veränderungen (rot, wenn sich die Lage verschlechtert) und laden Sie dann das PDF für das Gremium herunter. Das laufende Quartal zeigt die Zahlen von heute; ein vergangenes Quartal zeigt den Stand, den die tägliche automatische Aktion an seinem letzten Tag erfasst hat. Nichts wird automatisch geändert."
+
+msgid "ISO/IEC 27001, clauses 9.1 and 9.3"
+msgstr "ISO/IEC 27001, Abschnitte 9.1 und 9.3"
+
+msgid "Risk committee report"
+msgstr "Bericht an das Risikogremium"
+
+msgid "Q%1$d %2$d"
+msgstr "Q%1$d %2$d"
+
+msgid "Keep the quarterly snapshot of risks and KRI up to date"
+msgstr "Vierteljährlichen Schnappschuss der Risiken und KRI aktuell halten"
+
+msgid "Only the person who chose the saved search can measure it now, with their rights. The daily automatic action measures it."
+msgstr "Nur die Person, die die gespeicherte Suche gewählt hat, kann sie jetzt mit ihren Rechten messen. Die tägliche automatische Aktion misst sie."
