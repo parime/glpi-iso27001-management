@@ -34,8 +34,9 @@ final class TreatmentItemRulesTest extends TestCase
     public function testKindsAndItemtypes(): void
     {
         self::assertSame('Project', TreatmentItemRules::itemtypeForKind(TreatmentItemRules::KIND_PROJECT));
-        self::assertSame('GlpiPlugin\\Grcmanager\\Policy', TreatmentItemRules::itemtypeForKind(TreatmentItemRules::KIND_POLICY));
-        self::assertSame('GlpiPlugin\\Grcmanager\\Policy', TreatmentItemRules::itemtypeForKind(TreatmentItemRules::KIND_PROCEDURE));
+        $policy = 'GlpiPlugin\\Grcmanager\\Policy';
+        self::assertSame($policy, TreatmentItemRules::itemtypeForKind(TreatmentItemRules::KIND_POLICY));
+        self::assertSame($policy, TreatmentItemRules::itemtypeForKind(TreatmentItemRules::KIND_PROCEDURE));
         self::assertTrue(TreatmentItemRules::isKind('project'));
         self::assertFalse(TreatmentItemRules::isKind('ticket'));
         self::assertFalse(TreatmentItemRules::isKind(null));

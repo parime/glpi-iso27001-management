@@ -44,7 +44,8 @@ final class RiskTreatmentItemTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
 
-        foreach (['glpiactiveentities', 'glpiactiveentities_string', 'glpiactive_entity', 'glpiparententities'] as $key) {
+        $keys = ['glpiactiveentities', 'glpiactiveentities_string', 'glpiactive_entity', 'glpiparententities'];
+        foreach ($keys as $key) {
             $this->savedSession[$key] = $_SESSION[$key] ?? null;
         }
         $this->north = $this->createTestEntity(0, 'PHPUnit Traitement Nord');
@@ -191,7 +192,9 @@ final class RiskTreatmentItemTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse($described['missing']);
 
         // Le projet se termine : l'action est faite, datée de la fin réelle, et compte dans l'efficacité.
-        $this->assertTrue($project->update(['id' => $projectId, 'percent_done' => 100, 'real_end_date' => '2026-02-02']));
+        $this->assertTrue($project->update([
+            'id' => $projectId, 'percent_done' => 100, 'real_end_date' => '2026-02-02',
+        ]));
         $row = $this->action($id);
         $this->assertSame('done', $row['status']);
         $this->assertSame('2026-02-02', substr((string) $row['completion_date'], 0, 10));

@@ -14,7 +14,8 @@ $DB->insert('glpi_projects', [
     'date_creation' => date('Y-m-d H:i:s'),
 ]);
 $out['project_1200'] = (int) $DB->insertId();
-foreach (['Project' => $out['project_1200'], 'GlpiPlugin\\Grcmanager\\Policy' => (int) $out['policy']] as $itemtype => $itemsId) {
+$linked1200 = ['Project' => $out['project_1200'], 'GlpiPlugin\\Grcmanager\\Policy' => (int) $out['policy']];
+foreach ($linked1200 as $itemtype => $itemsId) {
     $insert('risktreatmentactions', [
         'plugin_grcmanager_risks_id' => (int) $ids['risk'],
         'entities_id'                => (int) $ids['a'],

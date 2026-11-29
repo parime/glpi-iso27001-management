@@ -9,7 +9,8 @@
  * risque de B qu'aux profils qui voient B.
  */
 
-foreach (['project_1200_A' => ['A', $a, 'risk'], 'project_1200_B' => ['B', $b, 'risk_B']] as $key => [$suffix, $entity, $riskKey]) {
+$projects1200 = ['project_1200_A' => ['A', $a, 'risk'], 'project_1200_B' => ['B', $b, 'risk_B']];
+foreach ($projects1200 as $key => [$suffix, $entity, $riskKey]) {
     $ids[$key] = $add(new Project(), [
         'name'         => 'Projet traitement securite ' . $suffix,
         'entities_id'  => $entity,

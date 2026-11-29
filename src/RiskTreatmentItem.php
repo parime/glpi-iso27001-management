@@ -256,7 +256,9 @@ class RiskTreatmentItem extends CommonGLPI
                 'SELECT'    => ['glpi_projects.*', 'glpi_projectstates.is_finished AS state_is_finished'],
                 'FROM'      => 'glpi_projects',
                 'LEFT JOIN' => [
-                    'glpi_projectstates' => ['ON' => ['glpi_projects' => 'projectstates_id', 'glpi_projectstates' => 'id']],
+                    'glpi_projectstates' => [
+                        'ON' => ['glpi_projects' => 'projectstates_id', 'glpi_projectstates' => 'id'],
+                    ],
                 ],
                 'WHERE'     => ['glpi_projects.id' => $itemsId, 'glpi_projects.is_deleted' => 0],
             ])->current();
@@ -334,7 +336,10 @@ class RiskTreatmentItem extends CommonGLPI
             if ((string) ($row['status'] ?? '') !== $mirror['status']) {
                 $changes['status'] = $mirror['status'];
             }
-            if (Rules::dateOrNull(isset($row['completion_date']) ? (string) $row['completion_date'] : null) !== $mirror['completion_date']) {
+            $completion = Rules::dateOrNull(
+                isset($row['completion_date']) ? (string) $row['completion_date'] : null
+            );
+            if ($completion !== $mirror['completion_date']) {
                 $changes['completion_date'] = $mirror['completion_date'];
             }
             if ($changes !== []) {
@@ -397,7 +402,11 @@ class RiskTreatmentItem extends CommonGLPI
             'missing'     => $item === null,
         ];
         if ($item === null) {
-            $out['state_badge'] = Badge::html('bg-red-lt', 'ti-unlink', __('Linked item no longer exists', 'grcmanager'));
+            $out['state_badge'] = Badge::html(
+                'bg-red-lt',
+                'ti-unlink',
+                __('Linked item no longer exists', 'grcmanager')
+            );
 
             return $out;
         }
@@ -426,7 +435,9 @@ class RiskTreatmentItem extends CommonGLPI
         ];
         [$class, $icon] = $styles[$status] ?? ['bg-secondary-lt', 'ti-help'];
         $out['state_badge'] = Badge::html($class, $icon, $out['state']);
-        $out['next_review'] = Rules::dateOrNull(isset($item['next_review_date']) ? (string) $item['next_review_date'] : null) ?? '';
+        $out['next_review'] = Rules::dateOrNull(
+            isset($item['next_review_date']) ? (string) $item['next_review_date'] : null
+        ) ?? '';
         $out['review_due'] = Rules::isReviewDue($status, $out['next_review'], date('Y-m-d'));
         if ((bool) Policy::canView()) {
             $out['url'] = Policy::getFormURLWithID($itemsId);

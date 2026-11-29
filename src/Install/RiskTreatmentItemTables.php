@@ -53,7 +53,8 @@ final class RiskTreatmentItemTables implements FeatureTables
             `due_date` date DEFAULT NULL,
             `status` varchar(16) NOT NULL DEFAULT 'planned' COMMENT 'planned, in_progress, done',
             `completion_date` date DEFAULT NULL,
-            `itemtype` varchar(100) NOT NULL DEFAULT '' COMMENT 'Element lie : Project ou politique, vide pour une action libre',
+            `itemtype` varchar(100) NOT NULL DEFAULT ''
+                COMMENT 'Element lie : Project ou politique, vide pour une action libre',
             `items_id` int {$keySign} NOT NULL DEFAULT 0,
             `date_creation` timestamp NULL DEFAULT NULL,
             `date_mod` timestamp NULL DEFAULT NULL,
