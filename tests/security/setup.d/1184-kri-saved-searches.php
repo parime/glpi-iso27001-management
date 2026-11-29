@@ -68,3 +68,8 @@ if ($computersOf($b) === 0 || $measured !== $computersOf($a)) {
     exit(1);
 }
 $ids['kri_search_public_A_value'] = $measured;
+
+// Instantanés trimestriels pris ici, comme le ferait l'action automatique « riskcommitteesnapshot » :
+// lancée ensuite par le cron du conteneur pendant la matrice, elle ne fait que les mettre à jour
+// (même nombre de lignes, la comparaison avant / après des profils en lecture reste juste).
+\GlpiPlugin\Grcmanager\RiskCommitteeReport::snapshotAll(date('Y-m-d'));

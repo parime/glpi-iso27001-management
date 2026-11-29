@@ -310,15 +310,24 @@ class RiskCommitteeReport extends CommonGLPI
      */
     public static function cronRiskcommitteesnapshot(CronTask $task): int
     {
-        $today = date('Y-m-d');
+        $done = self::snapshotAll(date('Y-m-d'));
+        $task->addVolume($done);
+
+        return $done > 0 ? 1 : 0;
+    }
+
+    /**
+     * Met à jour l'instantané du trimestre de $today de chaque entité concernée ; rend leur nombre.
+     */
+    public static function snapshotAll(string $today): int
+    {
         $done = 0;
         foreach (self::entitiesWithData() as $entitiesId) {
             self::snapshot($entitiesId, $today);
             $done++;
         }
-        $task->addVolume($done);
 
-        return $done > 0 ? 1 : 0;
+        return $done;
     }
 
     /**
