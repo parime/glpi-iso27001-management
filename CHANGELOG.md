@@ -7,6 +7,52 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.89.0] - 2026-11-29
+
+### Added
+
+- **Efficacité du traitement des risques** (issue #1182, ISO/IEC 27001 clauses 6.1.3, 8.3 et 9.1).
+  - Onglet **Revues** sur chaque risque : une revue datée garde un instantané de la cotation (niveaux
+    et scores initial et résiduel, risque cible, traitement, avancement du plan) avec le constat de
+    la personne qui revoit, et fixe la prochaine date de revue. Une courbe montre l'évolution des
+    niveaux d'une revue à l'autre. Une revue enregistrée n'est jamais modifiée.
+  - **Risque cible** par risque (colonne de la liste) : une fois toutes les actions du plan de
+    traitement terminées, une alerte apparaît sur la fiche si le risque résiduel reste au-dessus de
+    la cible, ou s'il n'a pas été réévalué. Carte du tableau de bord « Plans de traitement terminés
+    sans atteindre la cible ».
+  - **Acceptation signée** : toute acceptation peut être signée, puis renouvelée, depuis la fiche du
+    risque, avec une date d'expiration (12 mois par défaut). Le propriétaire du risque ne peut jamais
+    la signer (séparation des tâches, contrôlée par le serveur, y compris pour l'acceptation formelle
+    au-delà de l'appétence). Carte « Acceptations de risque à renouveler » (expirées ou à moins de
+    30 jours), colonne « Acceptation valable jusqu'au ».
+  - **Profils prêts à attribuer** (configuration, onglet Risques) : gestionnaire des risques,
+    propriétaire de risque, responsable de traitement, comité des risques et audit interne (lecture
+    seule), créés d'un clic avec les seuls droits du plugin nécessaires, sans aucun accès au parc.
+
+- **KRI alimentés par une recherche enregistrée de GLPI** (issue #1184, clause 9.1). Nouvelle source
+  d'indicateur de risque « Recherche enregistrée de GLPI (nombre de résultats) » : le nombre de
+  résultats d'une de ses recherches ou d'une recherche publique, compté sur l'entité du KRI et ses
+  sous-entités, avec seuils, alertes et historique comme les autres sources. La recherche est
+  exécutée par le moteur de recherche de GLPI avec les droits de la personne qui l'a choisie
+  (relevé à la demande par elle seule, relevé quotidien par l'action automatique en ligne de
+  commande) ; une recherche privée d'un autre utilisateur, un type de plugin ou à visibilité
+  personnelle et un type que l'on ne lit pas en entier sont refusés ; le KRI n'est montré (fiche,
+  liste, tableau de bord, rapport, alertes) qu'à qui remplit les mêmes conditions.
+- **Rapport trimestriel au comité de direction** (issue #1184, clause 9.3). GRC > Analyses de
+  risques > Rapport au comité des risques : risques SI et risques fournisseurs ouverts par niveau et
+  leur carte, actions de traitement en retard et KRI de l'entité active et de ses sous-entités,
+  comparés au trimestre précédent, en page et en PDF. Instantané trimestriel tenu à jour chaque jour
+  par l'action automatique « riskcommitteesnapshot ».
+
+### Changed
+
+- Une acceptation formelle signée par la personne devenue propriétaire du risque ne vaut plus : elle
+  doit être signée de nouveau par quelqu'un d'autre (issue #1182).
+
+- **Chiffres des risques cliquables dans le tableau de bord** (issue #1184) : risques ouverts, par
+  niveau, par catégorie, à revoir, risques fournisseurs par niveau et KRI par statut ouvrent la liste
+  correspondante, avec les droits habituels de la liste.
+
 ## [2.88.0] - 2026-11-28
 
 ### Added
