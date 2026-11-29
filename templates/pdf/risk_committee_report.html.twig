@@ -1,0 +1,115 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1184 : rapport trimestriel des risques au comité de direction, en PDF. Reçoit
+   RiskCommitteeReport::report() ; une partie absente (null) n'est pas lisible par qui génère. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+{% import '@grcmanager/_risk_committee_macros.html.twig' as committee %}
+<style>
+  .grc-heat td { text-align: center; width: 14%; }
+  .grc-level-low { background: #d4f4e2; }
+  .grc-level-medium { background: #fdf3d8; }
+  .grc-level-high { background: #fde6d8; }
+  .grc-level-critical { background: #fbd9d3; }
+  .text-danger { color: #a61e1e; }
+  .text-success { color: #1e7a3a; }
+  .fw-bold { font-weight: bold; }
+  .text-muted { color: #6c757d; }
+  .grc-muted { color: #6c757d; font-size: 8px; }
+</style>
+
+<h2>{{ quarter_label }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Situation on', 'grcmanager') }}</td><td>{{ current_date ?: '-' }}</td></tr>
+  <tr>
+    <td>{{ __('Compared with', 'grcmanager') }}</td>
+    <td>{{ has_previous ? previous_label ~ ' (' ~ previous_date ~ ')' : __('No snapshot of the previous quarter: no comparison.', 'grcmanager') }}</td>
+  </tr>
+</table>
+
+{% if not has_current %}
+  <p>{{ __('No snapshot was recorded for this quarter.', 'grcmanager') }}</p>
+{% endif %}
+
+{% for part in [
+  {'title': __('Information security risks', 'grcmanager'), 'data': risks},
+  {'title': __('Supplier risks', 'grcmanager'), 'data': supplier_risks},
+] %}
+  {% if part.data is not null %}
+    <h2>{{ part.title }}</h2>
+    <table class="grcmanager-pdf-table">
+      <thead>
+        <tr><th></th><th>{{ quarter_label }}</th><th>{{ __('Since the previous quarter', 'grcmanager') }}</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>{{ __('Open risks', 'grcmanager') }}</td><td>{{ part.data.open.value }}</td><td>{{ committee.delta(part.data.open, part.data.open.trend == 'up') }}</td></tr>
+        {% for level in part.data.by_level %}
+          <tr><td>{{ __('Level', 'grcmanager') }} : {{ level.label }}</td><td>{{ level.value }}</td><td>{{ committee.delta(level, level.trend == 'up') }}</td></tr>
+        {% endfor %}
+        <tr><td>{{ __('Identified during the quarter', 'grcmanager') }}</td><td>{{ part.data.identified }}</td><td></td></tr>
+        {% if part.data.overdue_actions is defined %}
+          <tr><td>{{ __('Overdue risk treatment actions', 'grcmanager') }}</td><td>{{ part.data.overdue_actions.value }}</td><td>{{ committee.delta(part.data.overdue_actions, part.data.overdue_actions.trend == 'up') }}</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+    <table class="grcmanager-pdf-table grc-heat">
+      <thead>
+        <tr>
+          <th>{{ __('Probability', 'grcmanager') }} \ {{ __('Impact', 'grcmanager') }}</th>
+          {% for impact_label in impacts %}<th>{{ impact_label }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for probability_key, probability_label in probabilities %}
+          <tr>
+            <th>{{ probability_label }}</th>
+            {% for impact_key, impact_label in impacts %}
+              {% set cell = part.data.heatmap[probability_key][impact_key]|default(null) %}
+              <td class="grc-level-{{ cell ? cell.level : 'low' }}">{{ cell ? cell.count : '' }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="grc-muted">{{ __('Open risks by probability and impact.', 'grcmanager') }}</p>
+  {% endif %}
+{% endfor %}
+
+{% if kris is not null %}
+  <h2>{{ __('Risk indicators (KRI)', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th>{{ __('Name') }}</th>
+        <th>{{ quarter_label }}</th>
+        <th>{{ __('Status', 'grcmanager') }}</th>
+        <th>{{ previous_label }}</th>
+        <th>{{ __('Since the previous quarter', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for kri in kris %}
+        <tr>
+          <td>{{ kri.name }}</td>
+          <td>{{ kri.value is null ? '-' : kri.value ~ ' ' ~ kri.unit }}</td>
+          <td>{{ kri.status.label }}</td>
+          <td>{{ kri.previous_value is null ? '-' : kri.previous_value ~ ' ' ~ kri.unit }}{{ kri.previous_status ? ' (' ~ kri.previous_status.label ~ ')' : '' }}</td>
+          <td>{{ committee.delta(kri, kri.worse) }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">{{ __('No active indicator in this perimeter.', 'grcmanager') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

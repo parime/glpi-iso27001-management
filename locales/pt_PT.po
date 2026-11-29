@@ -41803,3 +41803,391 @@ msgstr ""
 
 msgid "%1$d computers: the %2$d most exposed are shown."
 msgstr "%1$d computadores: são exibidos os %2$d mais expostos."
+
+msgid "Risk review"
+msgid_plural "Risk reviews"
+msgstr[0] "Revisão de risco"
+msgstr[1] "Revisões de risco"
+
+msgid "Risk reviews"
+msgstr "Revisões de risco"
+
+msgid "Acceptance expired"
+msgstr "Aceitação expirada"
+
+msgid "Acceptance not signed"
+msgstr "Aceitação não assinada"
+
+msgid "Acceptance of the risk"
+msgstr "Aceitação do risco"
+
+msgid "Acceptance to renew soon"
+msgstr "Aceitação a renovar em breve"
+
+msgid "Acceptance valid until"
+msgstr "Aceitação válida até"
+
+msgid "Acceptance valid"
+msgstr "Aceitação válida"
+
+msgid "Acceptance without expiry date"
+msgstr "Aceitação sem data de expiração"
+
+msgid "Carries out treatment actions and updates their status."
+msgstr "Executa as ações de tratamento e atualiza o status delas."
+
+msgid "Choose the target risk level that the treatment must reach."
+msgstr "Escolha o nível de risco alvo que o tratamento deve atingir."
+
+msgid ""
+"Create the GLPI profiles below in one click, then assign them to people from "
+"their user record (Administration > Users, Authorizations tab). Each profile "
+"only gets what its role needs; none of them gives access to the assets. "
+"Segregation of duties does not depend on the profile: the owner of a risk "
+"can never sign its acceptance."
+msgstr ""
+"Crie os perfis do GLPI abaixo com um clique e depois atribua-os às pessoas a "
+"partir da ficha de usuário delas (Administração > Usuários, aba "
+"Autorizações). Cada perfil recebe apenas o que sua função precisa; nenhum dá "
+"acesso aos ativos. A segregação de funções não depende do perfil: o "
+"proprietário de um risco nunca pode assinar a aceitação dele."
+
+msgid "Create the profile"
+msgstr "Criar o perfil"
+
+msgid ""
+"Each review keeps a snapshot of the assessment of the risk on that day "
+"(levels and scores before and after treatment, target, treatment, progress "
+"of the plan) with the finding of the reviewer. The curve shows how the risk "
+"evolves from one review to the next: evidence that the treatment is "
+"effective (ISO/IEC 27001, clauses 6.1.3, 8.3 and 9.1). A recorded review is "
+"never modified."
+msgstr ""
+"Cada revisão guarda um instantâneo da avaliação do risco naquele dia (níveis "
+"e pontuações antes e depois do tratamento, alvo, tratamento, andamento do "
+"plano) com a constatação de quem a revisou. A curva mostra a evolução do "
+"risco de uma revisão para a outra: a prova de que o tratamento é eficaz (ISO/"
+"IEC 27001, cláusulas 6.1.3, 8.3 e 9.1). Uma revisão registrada nunca é "
+"modificada."
+
+msgid "Effectiveness of the treatment"
+msgstr "Eficácia do tratamento"
+
+msgid ""
+"Every action of the treatment plan is completed but the residual risk is "
+"still above the target: the treatment was not effective enough. Add actions, "
+"or record a decision."
+msgstr ""
+"Todas as ações do plano de tratamento estão concluídas, mas o risco residual "
+"continua acima do alvo: o tratamento não foi eficaz o bastante. Adicione "
+"ações ou registre uma decisão."
+
+msgid ""
+"Every action of the treatment plan is completed: assess the residual "
+"probability and impact to check that the target is reached."
+msgstr ""
+"Todas as ações do plano de tratamento estão concluídas: avalie a "
+"probabilidade e o impacto residuais para verificar se o alvo foi atingido."
+
+msgid "Finding of the review"
+msgstr "Constatação da revisão"
+
+msgid "GRC - Internal audit"
+msgstr "GRC - Auditoria interna"
+
+msgid "GRC - Risk committee"
+msgstr "GRC - Comitê de riscos"
+
+msgid "GRC - Risk manager"
+msgstr "GRC - Gestor de riscos"
+
+msgid "GRC - Risk owner"
+msgstr "GRC - Proprietário do risco"
+
+msgid "GRC - Treatment action owner"
+msgstr "GRC - Responsável pelo tratamento"
+
+msgid "Initial risk level"
+msgstr "Nível de risco inicial"
+
+msgid "Initial risk"
+msgstr "Risco inicial"
+
+msgid ""
+"Keeps the risk register: creates, assesses, reviews and closes risks, sets "
+"the appetite and signs acceptances of risks they do not own."
+msgstr ""
+"Mantém o registro de riscos: cria, avalia, revisa e encerra riscos, define o "
+"apetite e assina a aceitação dos riscos dos quais não é proprietário."
+
+msgid ""
+"Level that the treatment must reach. Once every action of the treatment plan "
+"is completed, an alert is raised if the residual risk is still above it."
+msgstr ""
+"Nível que o tratamento deve atingir. Quando todas as ações do plano de "
+"tratamento estiverem concluídas, um alerta é emitido se o risco residual "
+"ainda estiver acima dele."
+
+msgid "Next review date"
+msgstr "Data da próxima revisão"
+
+msgid "No review recorded yet."
+msgstr "Nenhuma revisão registrada até agora."
+
+msgid "No right on assets, assistance or administration"
+msgstr "Nenhum direito sobre ativos, assistência ou administração"
+
+msgid "No treatment plan"
+msgstr "Sem plano de tratamento"
+
+msgid "Not created yet"
+msgstr "Ainda não criado"
+
+msgid "Plan completed, residual risk to assess"
+msgstr "Plano concluído, risco residual a avaliar"
+
+msgid "Plan completed, target not reached"
+msgstr "Plano concluído, alvo não atingido"
+
+msgid "Profile created. Assign it to people from their user record."
+msgstr ""
+"Perfil criado. Atribua-o às pessoas a partir da ficha de usuário delas."
+
+msgid ""
+"Reads the risk register, its reviews and the ISMS to audit them. Read only, "
+"without any access to the assets."
+msgstr ""
+"Lê o registro de riscos, suas revisões e o SGSI para auditá-los. Somente "
+"leitura, sem nenhum acesso aos ativos."
+
+msgid "Ready-made risk management profiles"
+msgstr "Perfis de gestão de riscos prontos para atribuir"
+
+msgid "Renew the acceptance (sign again)"
+msgstr "Renovar a aceitação (assinar novamente)"
+
+msgid "Review recorded."
+msgstr "Revisão registrada."
+
+msgid ""
+"Reviews the register and signs or renews the acceptance of residual risks "
+"owned by others."
+msgstr ""
+"Revisa o registro e assina ou renova a aceitação de riscos residuais de "
+"outros proprietários."
+
+msgid "Rights given"
+msgstr "Direitos concedidos"
+
+msgid "Risk acceptances to renew"
+msgstr "Aceitações de risco a renovar"
+
+msgid "Sign the acceptance"
+msgstr "Assinar a aceitação"
+
+msgid "Signed by %1$s on %2$s"
+msgstr "Assinada por %1$s em %2$s"
+
+msgid "Target reached"
+msgstr "Alvo atingido"
+
+msgid "Target risk level"
+msgstr "Nível de risco alvo"
+
+msgid ""
+"The acceptance is signed by a person other than the owner of the risk "
+"(segregation of duties), and is valid until its expiry date."
+msgstr ""
+"A aceitação é assinada por uma pessoa diferente do proprietário do risco "
+"(segregação de funções) e vale até a data de expiração."
+
+msgid ""
+"The current assessment of the risk is saved with the review. Assess the "
+"residual risk on the form first if it has changed."
+msgstr ""
+"A avaliação atual do risco é salva com a revisão. Avalie primeiro o risco "
+"residual na ficha se ele mudou."
+
+msgid ""
+"The owner of a risk cannot sign its acceptance (segregation of duties). Ask "
+"the risk manager, the risk committee or management to sign it."
+msgstr ""
+"O proprietário de um risco não pode assinar a aceitação dele (segregação de "
+"funções). Peça ao gestor de riscos, ao comitê de riscos ou à direção que a "
+"assine."
+
+msgid "The profile was not created: you need at least the rights it gives."
+msgstr ""
+"O perfil não foi criado: é preciso ter pelo menos os direitos que ele "
+"concede."
+
+msgid ""
+"The target is checked for a risk to mitigate or to transfer once its "
+"treatment plan is completed."
+msgstr ""
+"O alvo é verificado para um risco a mitigar ou a transferir, quando o plano "
+"de tratamento dele estiver concluído."
+
+msgid "The target will be checked once every action of the plan is completed."
+msgstr ""
+"O alvo será verificado quando todas as ações do plano estiverem concluídas."
+
+msgid ""
+"The treatment plan is completed and the residual risk is at or below the "
+"target."
+msgstr ""
+"O plano de tratamento está concluído e o risco residual está no nível do "
+"alvo ou abaixo."
+
+msgid "This acceptance must be renewed: review the risk, then sign it again."
+msgstr ""
+"Esta aceitação deve ser renovada: revise o risco e depois assine-a novamente."
+
+msgid "Treatment plan in progress"
+msgstr "Plano de tratamento em andamento"
+
+msgid "Treatment plans completed without reaching the target"
+msgstr "Planos de tratamento concluídos sem atingir o alvo"
+
+msgid ""
+"Treats the risks entrusted to them: updates the assessment, the treatment "
+"plan and records reviews. Never signs the acceptance of their own risks."
+msgstr ""
+"Trata os riscos que lhe são confiados: atualiza a avaliação e o plano de "
+"tratamento e registra as revisões. Nunca assina a aceitação dos próprios "
+"riscos."
+
+msgid "You are the owner of this risk: you cannot sign its acceptance."
+msgstr "Você é o proprietário deste risco: não pode assinar a aceitação dele."
+
+msgid "You cannot review this risk."
+msgstr "Você não pode revisar este risco."
+
+msgid "Quarter"
+msgstr "Trimestre"
+
+msgid "Download the report (PDF)"
+msgstr "Baixar o relatório (PDF)"
+
+msgid "Current quarter: the figures are those of today (%s)."
+msgstr "Trimestre atual: os números são os de hoje (%s)."
+
+msgid "Situation recorded on %s."
+msgstr "Situação registrada em %s."
+
+msgid "No snapshot was recorded for this quarter."
+msgstr "Nenhum instantâneo foi registrado para este trimestre."
+
+msgid "Compared with %1$s (situation recorded on %2$s)."
+msgstr "Comparado com %1$s (situação registrada em %2$s)."
+
+msgid ""
+"No snapshot of the previous quarter: no comparison. The daily automatic "
+"action records the situation of each quarter."
+msgstr ""
+"Sem instantâneo do trimestre anterior: sem comparação. A ação automática "
+"diária registra a situação de cada trimestre."
+
+msgid "Information security risks"
+msgstr "Riscos de segurança da informação"
+
+msgid "Supplier risks"
+msgstr "Riscos de fornecedores"
+
+msgid "Since the previous quarter"
+msgstr "Desde o trimestre anterior"
+
+msgid "Identified during the quarter"
+msgstr "Identificados durante o trimestre"
+
+msgid "Open risks by probability and impact."
+msgstr "Riscos abertos por probabilidade e impacto."
+
+msgid "See the indicators"
+msgstr "Ver os indicadores"
+
+msgid "No active indicator in this perimeter."
+msgstr "Nenhum indicador ativo neste perímetro."
+
+msgid "Saved search"
+msgstr "Pesquisa salva"
+
+msgid ""
+"For the source \"GLPI saved search\": one of your own searches or a public "
+"search, on a type of item you can read in full. The number of results is "
+"counted on this entity and its sub-entities, with the rights of the person "
+"who chose the search."
+msgstr ""
+"Para a fonte \"Pesquisa salva do GLPI\": uma das suas pesquisas ou uma "
+"pesquisa pública, sobre um tipo de item que você pode ler por completo. O "
+"número de resultados é contado nesta entidade e em suas subentidades, com os "
+"direitos da pessoa que escolheu a pesquisa."
+
+msgid "Measured with the rights of"
+msgstr "Medido com os direitos de"
+
+msgid "Situation on"
+msgstr "Situação em"
+
+msgid "Compared with"
+msgstr "Comparado com"
+
+msgid "No snapshot of the previous quarter: no comparison."
+msgstr "Sem instantâneo do trimestre anterior: sem comparação."
+
+msgid "GLPI saved search (number of results)"
+msgstr "Pesquisa salva do GLPI (número de resultados)"
+
+msgid ""
+"You cannot use this saved search: choose one of your own searches or a "
+"public search, on a type of item you can read in full in this entity and its "
+"sub-entities."
+msgstr ""
+"Você não pode usar esta pesquisa salva: escolha uma das suas pesquisas ou "
+"uma pesquisa pública, sobre um tipo de item que você pode ler por completo "
+"nesta entidade e em suas subentidades."
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid ""
+"Prepares the quarterly risk report for the management committee: open "
+"information security risks and supplier risks by level, with their heatmap, "
+"overdue treatment actions and each risk indicator (KRI), compared with the "
+"previous quarter, for the active entity and its sub-entities."
+msgstr ""
+"Prepara o relatório trimestral de riscos para o comitê de direção: riscos de "
+"segurança da informação e riscos de fornecedores abertos por nível, com seu "
+"mapa, ações de tratamento atrasadas e cada indicador de risco (KRI), "
+"comparados com o trimestre anterior, para a entidade ativa e suas "
+"subentidades."
+
+msgid ""
+"Choose the quarter, read the changes (in red when the situation gets worse), "
+"then download the PDF for the committee. The current quarter shows the "
+"figures of today; a past quarter shows the situation recorded on its last "
+"day by the daily automatic action. Nothing is changed automatically."
+msgstr ""
+"Escolha o trimestre, leia as variações (em vermelho quando a situação piora) "
+"e baixe o PDF para o comitê. O trimestre atual mostra os números de hoje; um "
+"trimestre passado mostra a situação registrada em seu último dia pela ação "
+"automática diária. Nada é alterado automaticamente."
+
+msgid "ISO/IEC 27001, clauses 9.1 and 9.3"
+msgstr "ISO/IEC 27001, cláusulas 9.1 e 9.3"
+
+msgid "Risk committee report"
+msgstr "Relatório ao comitê de riscos"
+
+msgid "Q%1$d %2$d"
+msgstr "T%1$d %2$d"
+
+msgid "Keep the quarterly snapshot of risks and KRI up to date"
+msgstr "Manter atualizado o instantâneo trimestral dos riscos e dos KRI"
+
+msgid ""
+"Only the person who chose the saved search can measure it now, with their "
+"rights. The daily automatic action measures it."
+msgstr ""
+"Somente a pessoa que escolheu a pesquisa salva pode medi-la agora, com seus "
+"direitos. A ação automática diária a mede."

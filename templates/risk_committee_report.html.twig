@@ -1,0 +1,173 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1184 : rapport trimestriel des risques au comité de direction (entité active et ses
+   sous-entités). Lecture seule ; export PDF. Reçoit RiskCommitteeReport::report(). Une partie
+   absente (null) n'est pas lisible par la personne connectée. #}
+{% import '@grcmanager/_risk_committee_macros.html.twig' as committee %}
+
+<div id="grc-risk-committee">
+   <form method="get" action="{{ page_url }}" class="card mb-3" id="grc-risk-committee-quarter">
+      <div class="card-body row g-2 align-items-end">
+         <div class="col-sm-6 col-md-3">
+            <label class="form-label" for="grc-committee-quarter">{{ __('Quarter', 'grcmanager') }}</label>
+            <select class="form-select" id="grc-committee-quarter" name="quarter">
+               {% for key, label in quarters %}
+                  <option value="{{ key }}" {{ key == quarter ? 'selected' : '' }}>{{ label }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'grcmanager') }}</button>
+         </div>
+         <div class="col-auto ms-auto">
+            <a href="{{ pdf_url }}" class="btn btn-outline-secondary" id="grc-committee-pdf">
+               <i class="ti ti-file-type-pdf me-1"></i>{{ __('Download the report (PDF)', 'grcmanager') }}
+            </a>
+         </div>
+      </div>
+   </form>
+
+   <div class="alert alert-info" role="status">
+      <div>{{ __('Perimeter', 'grcmanager') }} : {{ entity }}</div>
+      <div>
+         {% if is_live %}
+            {{ __('Current quarter: the figures are those of today (%s).', 'grcmanager')|format(current_date) }}
+         {% elseif has_current %}
+            {{ __('Situation recorded on %s.', 'grcmanager')|format(current_date) }}
+         {% else %}
+            {{ __('No snapshot was recorded for this quarter.', 'grcmanager') }}
+         {% endif %}
+      </div>
+      <div>
+         {% if has_previous %}
+            {{ __('Compared with %1$s (situation recorded on %2$s).', 'grcmanager')|format(previous_label, previous_date) }}
+         {% else %}
+            {{ __('No snapshot of the previous quarter: no comparison. The daily automatic action records the situation of each quarter.', 'grcmanager') }}
+         {% endif %}
+      </div>
+   </div>
+
+   <div class="row g-3">
+      {% for part in [
+         {'id': 'risks', 'title': __('Information security risks', 'grcmanager'), 'data': risks, 'icon': 'ti ti-shield-exclamation'},
+         {'id': 'supplier-risks', 'title': __('Supplier risks', 'grcmanager'), 'data': supplier_risks, 'icon': 'ti ti-building-warehouse'},
+      ] %}
+         {% if part.data is not null %}
+            <div class="col-xl-6">
+               <div class="card h-100" id="grc-committee-{{ part.id }}">
+                  <div class="card-header"><h3 class="card-title"><i class="{{ part.icon }} me-1"></i>{{ part.title }}</h3></div>
+                  <table class="table table-sm card-table mb-0">
+                     <thead>
+                        <tr><th></th><th class="text-end">{{ quarter_label }}</th><th class="text-end">{{ __('Since the previous quarter', 'grcmanager') }}</th></tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                           <td>{{ __('Open risks', 'grcmanager') }}</td>
+                           <td class="text-end">{{ part.data.open.value }}</td>
+                           <td class="text-end">{{ committee.delta(part.data.open, part.data.open.trend == 'up') }}</td>
+                        </tr>
+                        {% for level in part.data.by_level %}
+                           <tr>
+                              <td>{{ __('Level', 'grcmanager') }} : {{ level.label }}</td>
+                              <td class="text-end">{{ level.value }}</td>
+                              <td class="text-end">{{ committee.delta(level, level.trend == 'up') }}</td>
+                           </tr>
+                        {% endfor %}
+                        <tr>
+                           <td>{{ __('Identified during the quarter', 'grcmanager') }}</td>
+                           <td class="text-end">{{ part.data.identified }}</td>
+                           <td></td>
+                        </tr>
+                        {% if part.data.overdue_actions is defined %}
+                           <tr>
+                              <td>{{ __('Overdue risk treatment actions', 'grcmanager') }}</td>
+                              <td class="text-end">{{ part.data.overdue_actions.value }}</td>
+                              <td class="text-end">{{ committee.delta(part.data.overdue_actions, part.data.overdue_actions.trend == 'up') }}</td>
+                           </tr>
+                        {% endif %}
+                     </tbody>
+                  </table>
+                  <div class="card-body">
+                     <div class="small text-muted mb-1">{{ __('Open risks by probability and impact.', 'grcmanager') }}</div>
+                     <div class="table-responsive">
+                        <table class="table table-bordered table-sm text-center mb-0">
+                           <thead>
+                              <tr>
+                                 <th>{{ __('Probability', 'grcmanager') }} \ {{ __('Impact', 'grcmanager') }}</th>
+                                 {% for impact_label in impacts %}<th>{{ impact_label }}</th>{% endfor %}
+                              </tr>
+                           </thead>
+                           <tbody>
+                              {% for probability_key, probability_label in probabilities %}
+                                 <tr>
+                                    <th>{{ probability_label }}</th>
+                                    {% for impact_key, impact_label in impacts %}
+                                       {% set cell = part.data.heatmap[probability_key][impact_key]|default(null) %}
+                                       {% set level = cell ? cell.level : 'low' %}
+                                       <td class="{{ {'low': 'bg-green-lt', 'medium': 'bg-yellow-lt', 'high': 'bg-orange-lt', 'critical': 'bg-red-lt'}[level]|default('bg-green-lt') }}">
+                                          {{ cell ? cell.count : '' }}
+                                       </td>
+                                    {% endfor %}
+                                 </tr>
+                              {% endfor %}
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         {% endif %}
+      {% endfor %}
+
+      {% if kris is not null %}
+         <div class="col-12">
+            <div class="card" id="grc-committee-kris">
+               <div class="card-header">
+                  <h3 class="card-title"><i class="ti ti-activity-heartbeat me-1"></i>{{ __('Risk indicators (KRI)', 'grcmanager') }}</h3>
+                  <div class="card-actions"><a href="{{ kri_url }}" class="btn btn-sm btn-outline-secondary">{{ __('See the indicators', 'grcmanager') }}</a></div>
+               </div>
+               <div class="table-responsive">
+                  <table class="table table-sm card-table mb-0">
+                     <thead>
+                        <tr>
+                           <th>{{ __('Name') }}</th>
+                           <th class="text-end">{{ quarter_label }}</th>
+                           <th>{{ __('Status', 'grcmanager') }}</th>
+                           <th class="text-end">{{ previous_label }}</th>
+                           <th>{{ __('Status', 'grcmanager') }}</th>
+                           <th class="text-end">{{ __('Since the previous quarter', 'grcmanager') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for kri in kris %}
+                           <tr>
+                              <td>{{ kri.name }}</td>
+                              <td class="text-end">{{ kri.value is null ? '-' : kri.value ~ ' ' ~ kri.unit }}</td>
+                              <td>{{ include('@grcmanager/_badge.html.twig', kri.status, with_context = false) }}</td>
+                              <td class="text-end">{{ kri.previous_value is null ? '-' : kri.previous_value ~ ' ' ~ kri.unit }}</td>
+                              <td>{% if kri.previous_status %}{{ include('@grcmanager/_badge.html.twig', kri.previous_status, with_context = false) }}{% else %}-{% endif %}</td>
+                              <td class="text-end">{{ committee.delta(kri, kri.worse) }}</td>
+                           </tr>
+                        {% else %}
+                           <tr><td colspan="6" class="text-muted">{{ __('No active indicator in this perimeter.', 'grcmanager') }}</td></tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            </div>
+         </div>
+      {% endif %}
+   </div>
+</div>

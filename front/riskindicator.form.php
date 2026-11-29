@@ -37,7 +37,24 @@ if (isset($_POST['add'])) {
 } elseif (isset($_POST['measure'])) {
     // Relevé à la demande d'une source automatique.
     $item->check((int) $_POST['id'], UPDATE);
-    if (!$item->measure()) {
+    // Issue #1184 : une recherche enregistrée n'est relevée à la demande que par la personne qui
+    // mesure (ses droits) ; les autres attendent le relevé quotidien.
+    $link = \GlpiPlugin\Grcmanager\RiskIndicatorSavedSearch::linkOf($item->getID());
+    if (
+        $item->fields['source'] === \GlpiPlugin\Grcmanager\RiskIndicatorSavedSearch::SOURCE
+        && $link !== null
+        && $link['users_id'] !== (int) Session::getLoginUserID()
+    ) {
+        Session::addMessageAfterRedirect(
+            htmlescape(__(
+                'Only the person who chose the saved search can measure it now, with their rights. The daily '
+                    . 'automatic action measures it.',
+                'grcmanager'
+            )),
+            false,
+            WARNING
+        );
+    } elseif (!$item->measure()) {
         Session::addMessageAfterRedirect(
             htmlescape(__('No value could be measured for this indicator.', 'grcmanager')),
             false,

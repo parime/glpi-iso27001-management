@@ -105,6 +105,18 @@ final class DashboardCardService
         return ['glpi_plugin_grcmanager_controls.entities_id' => $soaEntity];
     }
 
+    /**
+     * Issue #1184 : adresse de la liste d'un registre filtrée sur les critères d'un chiffre du
+     * tableau de bord. La liste applique ses droits et ses entités habituels.
+     *
+     * @param class-string $itemtype
+     * @param list<array<string, mixed>> $criteria
+     */
+    private static function searchUrl(string $itemtype, array $criteria): string
+    {
+        return $itemtype::getSearchURL() . '?' . http_build_query(['criteria' => $criteria, 'reset' => 'reset']);
+    }
+
     public static function openRisksCount(array $params = []): array
     {
         global $DB;
@@ -120,6 +132,11 @@ final class DashboardCardService
 
         return [
             'number' => $count,
+            // Issue #1184 : le chiffre ouvre la liste des risques correspondants (droits de la liste).
+            'url' => self::searchUrl(\GlpiPlugin\Grcmanager\Risk::class, [
+                ['field' => 8, 'searchtype' => 'equals', 'value' => 'identified'],
+                ['link' => 'OR', 'field' => 8, 'searchtype' => 'equals', 'value' => 'in_treatment'],
+            ]),
             'label' => $params['label'] ?? __('Open risks', 'grcmanager'),
             'icon' => 'ti ti-shield-exclamation',
         ];
@@ -146,7 +163,10 @@ final class DashboardCardService
 
         $data = [];
         foreach ($countsByLevel as $level => $count) {
-            $data[] = ['label' => $level, 'number' => $count];
+            $data[] = ['label' => $level, 'number' => $count, 'url' => self::searchUrl(
+                \GlpiPlugin\Grcmanager\Risk::class,
+                [['field' => 5, 'searchtype' => 'equals', 'value' => $level]]
+            )];
         }
 
         return [
@@ -180,7 +200,10 @@ final class DashboardCardService
 
         $data = [];
         foreach ($countsByCategory as $category => $count) {
-            $data[] = ['label' => $category, 'number' => $count];
+            $data[] = ['label' => $category, 'number' => $count, 'url' => self::searchUrl(
+                \GlpiPlugin\Grcmanager\Risk::class,
+                [['field' => 2, 'searchtype' => 'equals', 'value' => $category]]
+            )];
         }
 
         return [
@@ -205,6 +228,17 @@ final class DashboardCardService
 
         return [
             'number' => $count,
+            // Même définition que le compte : non clos, sans date de revue ou date atteinte.
+            'url' => self::searchUrl(\GlpiPlugin\Grcmanager\Risk::class, [
+                ['field' => 8, 'searchtype' => 'notequals', 'value' => 'closed'],
+                ['link' => 'AND', 'criteria' => [
+                    ['field' => 9, 'searchtype' => 'contains', 'value' => 'NULL'],
+                    [
+                        'link' => 'OR', 'field' => 9, 'searchtype' => 'lessthan',
+                        'value' => date('Y-m-d', strtotime('+1 day')),
+                    ],
+                ]],
+            ]),
             'label' => $params['label'] ?? __('Risks pending review', 'grcmanager'),
             'icon' => 'ti ti-calendar-due',
         ];
@@ -455,7 +489,10 @@ final class DashboardCardService
 
         $data = [];
         foreach ($countsByLevel as $level => $count) {
-            $data[] = ['label' => $level, 'number' => $count];
+            $data[] = ['label' => $level, 'number' => $count, 'url' => self::searchUrl(
+                \GlpiPlugin\Grcmanager\SupplierRisk::class,
+                [['field' => 6, 'searchtype' => 'equals', 'value' => $level]]
+            )];
         }
 
         return [
@@ -1001,7 +1038,13 @@ final class DashboardCardService
         $labels = \GlpiPlugin\Grcmanager\RiskIndicator::getStatuses();
         $data = [];
         foreach (\GlpiPlugin\Grcmanager\RiskIndicator::countByStatus() as $status => $count) {
-            $data[] = ['label' => $labels[$status] ?? $status, 'number' => $count];
+            $data[] = ['label' => $labels[$status] ?? $status, 'number' => $count, 'url' => self::searchUrl(
+                \GlpiPlugin\Grcmanager\RiskIndicator::class,
+                [
+                    ['field' => 2, 'searchtype' => 'equals', 'value' => $status],
+                    ['link' => 'AND', 'field' => 12, 'searchtype' => 'equals', 'value' => 1],
+                ]
+            )];
         }
 
         return [

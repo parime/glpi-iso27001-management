@@ -29,6 +29,13 @@
    {{ fields.dropdownArrayField('source', item.fields['source'] ?: 'manual', sources, __('Source', 'grcmanager'), {
       'add_field_html': hints.hint(__('An automatic source is measured every day on this entity and its sub-entities; choosing it requires the right to read the measured data there.', 'grcmanager')),
    }) }}
+   {# Issue #1184 : recherche enregistrée de GLPI (source « Recherche enregistrée »). #}
+   {{ fields.dropdownArrayField('savedsearches_id', saved_search_id, saved_searches, __('Saved search', 'grcmanager'), {
+      'add_field_html': hints.hint(__('For the source "GLPI saved search": one of your own searches or a public search, on a type of item you can read in full. The number of results is counted on this entity and its sub-entities, with the rights of the person who chose the search.', 'grcmanager')),
+   }) }}
+   {% if saved_search_measurer %}
+      {{ fields.htmlField('', saved_search_measurer|e, __('Measured with the rights of', 'grcmanager')) }}
+   {% endif %}
    {{ fields.textField('unit', item.fields['unit'], __('Unit', 'grcmanager'), {
       'add_field_html': hints.hint(__('Set automatically for an automatic source.', 'grcmanager')),
    }) }}

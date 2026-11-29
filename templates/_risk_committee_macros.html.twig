@@ -1,0 +1,25 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1184 : écart avec le trimestre précédent (page et PDF du rapport au comité). row : delta et
+   trend (RiskCommitteeRules::compare()) ; worse : la variation est une dégradation. #}
+{% macro delta(row, worse) %}
+  {%- if row.trend == 'none' -%}
+    <span class="text-muted">-</span>
+  {%- elseif row.trend == 'same' -%}
+    <span class="text-muted">=</span>
+  {%- else -%}
+    <span class="{{ worse ? 'text-danger' : 'text-success' }} fw-bold">{{ row.delta > 0 ? '+' : '' }}{{ row.delta }}</span>
+  {%- endif -%}
+{% endmacro %}

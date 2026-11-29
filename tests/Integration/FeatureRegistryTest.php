@@ -41,7 +41,9 @@ final class FeatureRegistryTest extends GrcmanagerIntegrationTestCase
         $this->assertNotFalse($position);
         $this->assertSame('unencrypted_laptops', $keys[$position - 1]);
         $this->assertSame('late_patch_critical_servers', $keys[$position + 1]);
-        $this->assertSame(array_keys(RiskIndicator::sourceDefinitions()), array_slice($keys, 1));
+        // Issue #1184 : la recherche enregistrée suit les sources définies (réglages propres à chaque KRI).
+        $this->assertSame(array_keys(RiskIndicator::sourceDefinitions()), array_slice($keys, 1, -1));
+        $this->assertSame('saved_search', $keys[count($keys) - 1]);
         $definition = RiskIndicator::sourceDefinitions()['admins_without_mfa'];
         $this->assertSame(['user' => READ], $definition['rights']);
 
