@@ -7,6 +7,19 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.89.1] - 2026-11-29
+
+### Fixed
+
+- **Colonnes choisies conservées dans les listes du plugin** (issue #1201). Les colonnes ajoutées
+  dans la fenêtre des colonnes à afficher (vue personnelle ou vue globale réglée par un
+  administrateur) n'apparaissaient qu'après un tri ou un changement de page, puis disparaissaient au
+  chargement suivant de la page, par exemple après une reconnexion. Le registre des risques et les
+  27 autres listes qui ont des colonnes par défaut suivent désormais la vue choisie ; ces colonnes
+  par défaut ne s'appliquent plus que lorsqu'aucune vue n'existe. Les vues étaient bien
+  enregistrées, seulement ignorées à l'affichage : elles réapparaissent telles quelles, sans rien
+  refaire, et rien n'est réécrit dans les préférences.
+
 ## [2.89.0] - 2026-11-29
 
 ### Added
