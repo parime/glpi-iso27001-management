@@ -73,7 +73,7 @@ final class SavedSearchPinTest extends GrcmanagerIntegrationTestCase
         // Cause du bug : l'itemtype tel que le script du cœur l'envoie, sans barres obliques inverses.
         $user = new User();
         $this->assertTrue($user->getFromDB(2));
-        $this->assertFalse($user->toggleSavedSearchPin(str_replace('\', '', Risk::class)));
+        $this->assertFalse($user->toggleSavedSearchPin(str_replace('\\', '', Risk::class)));
         $this->assertTrue($user->toggleSavedSearchPin(Risk::class));
 
         $this->assertTrue($user->getFromDB(2));
