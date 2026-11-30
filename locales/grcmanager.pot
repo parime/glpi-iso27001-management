@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 05:42+0000\n"
+"POT-Creation-Date: 2026-11-30 08:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -360,7 +360,7 @@ msgstr ""
 msgid "Compliance calendar"
 msgstr ""
 
-#: front/config.php:91 front/config.php:433
+#: front/config.php:91 front/config.php:439
 msgid "The level labels have been saved."
 msgstr ""
 
@@ -389,52 +389,52 @@ msgstr ""
 msgid "%1$s could not be reached (code %2$d)."
 msgstr ""
 
-#: front/config.php:214
+#: front/config.php:217
 msgid ""
 "The console address was not saved: it must start with https:// and contain "
 "no user name or password."
 msgstr ""
 
-#: front/config.php:239 src/SentinelOneAlert.php:566
+#: front/config.php:245 src/SentinelOneAlert.php:569
 msgid "Enter the console address and the API token first."
 msgstr ""
 
-#: front/config.php:248
+#: front/config.php:254
 msgid ""
 "Connection accepted, but the token sees no agent and no threat: check that "
 "its user has the Viewer role on the right accounts or sites."
 msgstr ""
 
-#: front/config.php:254
+#: front/config.php:260
 #, php-format
 msgid ""
 "Connection to SentinelOne succeeded: %1$d agent(s) and %2$s threat(s) "
 "visible."
 msgstr ""
 
-#: front/config.php:269
+#: front/config.php:275
 msgid ""
 "Reading SentinelOne now and reviewing its alerts is done in Assistance > "
 "Security incidents > EDR alerts import."
 msgstr ""
 
-#: front/config.php:319
+#: front/config.php:325
 #, php-format
 msgid "Classification saved; %d requirement record(s) created."
 msgstr ""
 
-#: front/config.php:349
+#: front/config.php:355
 #, php-format
 msgid "Classification saved; %d measure record(s) created."
 msgstr ""
 
-#: front/config.php:596 front/softwarewatch.php:76
+#: front/config.php:602 front/softwarewatch.php:76
 #: src/Navigation/Section/AssetSecuritySection.php:153
 #: templates/software_watch.html.twig
 msgid "Software to watch"
 msgstr ""
 
-#: front/config.php:660 templates/supplier_security_watch.html.twig
+#: front/config.php:666 templates/supplier_security_watch.html.twig
 msgid "Configuration"
 msgstr ""
 
@@ -1013,11 +1013,11 @@ msgstr ""
 msgid "Most exposed machines"
 msgstr ""
 
-#: front/parkvulnerability.php:39
+#: front/parkvulnerability.php:39 front/parkvulnerability.php:54
 msgid "Vulnerability not found."
 msgstr ""
 
-#: front/parkvulnerability.php:55
+#: front/parkvulnerability.php:70
 #, php-format
 msgid "%d version(s) checked against NVD."
 msgstr ""
@@ -2323,6 +2323,7 @@ msgid "User report"
 msgstr ""
 
 #: inc/securityincident.class.php:152
+#: templates/_endpoint_vulnerabilities.html.twig
 #: templates/configuration_compliance.html.twig
 #: templates/park_item_tab.html.twig templates/park_vulnerabilities.html.twig
 #: templates/pdf/access_review_report.html.twig
@@ -11753,6 +11754,15 @@ msgstr ""
 msgid "How it was linked"
 msgstr ""
 
+#: src/EndpointVulnerability.php:285
+#, php-format
+msgid "Vulnerability %1$s on %2$s"
+msgstr ""
+
+#: src/EndpointVulnerability.php:332
+msgid "Software watch"
+msgstr ""
+
 #: src/EntityPerimeter.php:138
 msgid "You cannot create this item in this entity."
 msgstr ""
@@ -12867,7 +12877,7 @@ msgstr ""
 
 #: src/Feature/WazuhVulnerabilityFeature.php:42
 #: src/Feature/WazuhVulnerabilityFeature.php:53
-#: src/Services/Control/WazuhEvidenceProvider.php:367
+#: src/Services/Control/WazuhEvidenceProvider.php:408
 msgid "Computers with untreated critical vulnerabilities (Wazuh)"
 msgstr ""
 
@@ -16027,7 +16037,9 @@ msgid "Vulnerabilities not listed"
 msgstr ""
 
 #: src/NotificationTargetVulnerabilityDigest.php:257
-#: src/SecurityIncidentCve.php:124 templates/park_vulnerabilities.html.twig
+#: src/SecurityIncidentCve.php:124
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
 msgid "CVE"
 msgid_plural "CVEs"
 msgstr[0] ""
@@ -17737,7 +17749,8 @@ msgstr ""
 msgid "%1$d %% fixed on time over %2$d days, in %3$s days on average"
 msgstr ""
 
-#: src/ParkRemediation.php:363 templates/park_vulnerabilities.html.twig
+#: src/ParkRemediation.php:363 templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
 #, php-format
 msgid "%d covered by a waiver"
 msgstr ""
@@ -21554,106 +21567,106 @@ msgid ""
 "only)"
 msgstr ""
 
-#: src/SentinelOneAlert.php:579
+#: src/SentinelOneAlert.php:582
 #, php-format
 msgid ""
 "SentinelOne read: %1$d new alert(s) to review, %2$d agent(s), %3$d "
 "application vulnerabilities."
 msgstr ""
 
-#: src/SentinelOneAlert.php:743
+#: src/SentinelOneAlert.php:746
 msgid ""
 "SentinelOne refused the API token (401): check that it is valid and has not "
 "expired."
 msgstr ""
 
-#: src/SentinelOneAlert.php:748
+#: src/SentinelOneAlert.php:751
 msgid ""
 "The API token is not allowed to read this information (403): give it the "
 "Viewer role on the accounts or sites to read, or check the licence."
 msgstr ""
 
-#: src/SentinelOneAlert.php:753
+#: src/SentinelOneAlert.php:756
 msgid ""
 "This information is not available on this console (404): it may not be "
 "included in the licence."
 msgstr ""
 
-#: src/SentinelOneAlert.php:758
+#: src/SentinelOneAlert.php:761
 msgid ""
 "SentinelOne limits the number of requests (429): the next run resumes where "
 "this one stopped."
 msgstr ""
 
-#: src/SentinelOneAlert.php:763
+#: src/SentinelOneAlert.php:766
 msgid ""
 "The SentinelOne console could not be reached: check its address, the GLPI "
 "proxy and, for an internal address, the setting that allows them."
 msgstr ""
 
-#: src/SentinelOneAlert.php:768
+#: src/SentinelOneAlert.php:771
 msgid ""
 "The console address is an internal address, refused by default: an "
 "administrator can allow internal addresses in this configuration page."
 msgstr ""
 
-#: src/SentinelOneAlert.php:773
+#: src/SentinelOneAlert.php:776
 msgid ""
 "The SentinelOne console sent an unexpected answer: check the console address."
 msgstr ""
 
-#: src/SentinelOneAlert.php:777
+#: src/SentinelOneAlert.php:780
 msgid "Not read during this run: an earlier step stopped it."
 msgstr ""
 
-#: src/SentinelOneAlert.php:779
+#: src/SentinelOneAlert.php:782
 msgid "The SentinelOne console returned an error."
 msgstr ""
 
-#: src/SentinelOneAlert.php:830 templates/edr_import.html.twig
+#: src/SentinelOneAlert.php:838 templates/edr_import.html.twig
 msgid "Agents"
 msgstr ""
 
-#: src/SentinelOneAlert.php:831
+#: src/SentinelOneAlert.php:839
 msgid "Threats"
 msgstr ""
 
-#: src/SentinelOneAlert.php:832 templates/_wazuh_alert_review.html.twig
+#: src/SentinelOneAlert.php:840 templates/_wazuh_alert_review.html.twig
 #: templates/pdf/responsibility_matrix.html.twig
 #: templates/responsibility_matrix.html.twig
 msgid "Alerts"
 msgstr ""
 
-#: src/SentinelOneAlert.php:833
+#: src/SentinelOneAlert.php:841
 msgid "Application vulnerabilities"
 msgstr ""
 
-#: src/SentinelOneAlert.php:845
+#: src/SentinelOneAlert.php:853
 msgid "All (no filter)"
 msgstr ""
 
-#: src/SentinelOneAlert.php:846
+#: src/SentinelOneAlert.php:854
 msgid "Low and above"
 msgstr ""
 
-#: src/SentinelOneAlert.php:847
+#: src/SentinelOneAlert.php:855
 msgid "Medium and above"
 msgstr ""
 
-#: src/SentinelOneAlert.php:848
+#: src/SentinelOneAlert.php:856
 msgid "High and critical"
 msgstr ""
 
-#: src/SentinelOneAlert.php:849
+#: src/SentinelOneAlert.php:857
 msgid "Critical only"
 msgstr ""
 
-#: src/SentinelOneAlert.php:861 templates/pdf/ebios_study_report.html.twig
+#: src/SentinelOneAlert.php:869 templates/pdf/ebios_study_report.html.twig
 #: templates/tabs/ebios_workshop3.html.twig
 msgid "Threat"
 msgstr ""
 
-#: src/SentinelOneAlert.php:862 templates/_code_security_macros.html.twig
+#: src/SentinelOneAlert.php:870 templates/_code_security_macros.html.twig
 #: templates/supplier_security_watch.html.twig
 msgid "Alert"
 msgstr ""
@@ -21960,7 +21973,8 @@ msgid "Servers, workstations and virtualisation"
 msgstr ""
 
 #: src/Services/Cartography/Layers.php:94
-#: templates/park_vulnerabilities.html.twig
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/endpoint_vulnerability_ticket.html.twig
 #: templates/secure_development_page.html.twig
 msgid "Applications"
 msgstr ""
@@ -24146,7 +24160,9 @@ msgstr ""
 msgid "Change since the previous report"
 msgstr ""
 
-#: templates/_ad_attack_paths.html.twig templates/_wazuh_alert_review.html.twig
+#: templates/_ad_attack_paths.html.twig
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/_wazuh_alert_review.html.twig
 #: templates/configuration_compliance.html.twig templates/edr_import.html.twig
 #: templates/scanner_import.html.twig
 msgid "Computer"
@@ -25246,6 +25262,144 @@ msgstr ""
 #: templates/config/blocks/_endoflife.html.twig
 #: templates/config/blocks/_fleet_vulnerabilities.html.twig
 msgid "none yet"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+#, php-format
+msgid "%1$d vulnerabilities: the %2$d highest-priority ones are shown."
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#, php-format
+msgid "%d fixed in the last 90 days"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#, php-format
+msgid "%d open"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#, php-format
+msgid "%d past the deadline"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+msgid ""
+"Application vulnerabilities seen by SentinelOne on your computers, one line "
+"per computer and CVE. A CVE also reported by Wazuh or found by the software "
+"watch on the same computer stays on one line, with all its sources. A "
+"vulnerability that SentinelOne no longer reports is marked as fixed."
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/endpoint_vulnerability_ticket.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid "CISA catalog of known exploited vulnerabilities"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid "CVSS"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+msgid "Create a remediation ticket linked to the computer"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/risk_indicator_values.html.twig
+#: templates/zabbix_monitoring.html.twig
+msgid "Create a ticket"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+#, php-format
+msgid "Deadline %1$s (%2$s: %3$d days)"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+#, php-format
+msgid "Detected on %s"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+msgid "Detected on the computers (SentinelOne)"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid "EPSS"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_cve_ticket.html.twig templates/park_item_tab.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid "Exploited"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/endpoint_vulnerability_ticket.html.twig
+msgid "First detection"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid ""
+"If the vulnerability cannot be fixed in time, document the exception and its "
+"compensating controls."
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid ""
+"Installed on an asset with a high C/I/A classification: shorter deadline."
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+#: templates/edr_import.html.twig
+#, php-format
+msgid "Last read: %s"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+msgid "No open vulnerability reported by SentinelOne on your computers."
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+msgid "Open the ticket"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgctxt "singular"
+msgid "Priority"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/endpoint_vulnerability_ticket.html.twig
+#: templates/park_cve_ticket.html.twig templates/park_vulnerabilities.html.twig
+msgid "Remediation deadline"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid "Request a waiver"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/endpoint_vulnerability_ticket.html.twig
+msgid "Sources"
+msgstr ""
+
+#: templates/_endpoint_vulnerabilities.html.twig
+#: templates/endpoint_vulnerability_ticket.html.twig
+#: templates/park_vulnerabilities.html.twig
+msgid "n/a"
 msgstr ""
 
 #: templates/_evidence_rhythm_status.html.twig
@@ -31733,9 +31887,11 @@ msgid "Fetch automatically from SentinelOne"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
-#: templates/edr_import.html.twig templates/park_vulnerabilities.html.twig
 #, php-format
-msgid "Last read: %s"
+msgid ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
@@ -31755,6 +31911,10 @@ msgid ""
 "Raising the threshold deletes nothing: the vulnerabilities already imported "
 "below it stay listed until SentinelOne stops reporting them. Lowering it "
 "imports the others at the next reading."
+msgstr ""
+
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Request timeout (seconds)"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
@@ -36090,6 +36250,13 @@ msgstr ""
 msgid "Hosts:"
 msgstr ""
 
+#: templates/endpoint_vulnerability_ticket.html.twig
+#, php-format
+msgid ""
+"Vulnerability detected on the computer %s, linked to this ticket. Fix it "
+"before the deadline, or request a waiver if it cannot be fixed in time."
+msgstr ""
+
 #: templates/evidence_pack.html.twig
 #, php-format
 msgid "%1$d of %2$d with evidence"
@@ -38701,17 +38868,8 @@ msgstr ""
 msgid "CISA due date"
 msgstr ""
 
-#: templates/park_cve_ticket.html.twig templates/park_item_tab.html.twig
-#: templates/park_vulnerabilities.html.twig
-msgid "Exploited"
-msgstr ""
-
 #: templates/park_cve_ticket.html.twig
 msgid "Patches and advisories"
-msgstr ""
-
-#: templates/park_cve_ticket.html.twig templates/park_vulnerabilities.html.twig
-msgid "Remediation deadline"
 msgstr ""
 
 #: templates/park_cve_ticket.html.twig
@@ -38931,11 +39089,6 @@ msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
 #, php-format
-msgid "%1$d vulnerabilities: the %2$d highest-priority ones are shown."
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-#, php-format
 msgid "%d due soon"
 msgstr ""
 
@@ -38967,21 +39120,7 @@ msgid "Also detected by the Wazuh agents"
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
-msgid ""
-"Application vulnerabilities seen by SentinelOne on your computers and not "
-"found by the software watch. Source: SentinelOne API, read only."
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
 msgid "CISA KEV catalog updated"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "CISA catalog of known exploited vulnerabilities"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "CVSS"
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
@@ -39014,25 +39153,7 @@ msgid ""
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
-#, php-format
-msgid "Deadline %1$s (%2$s: %3$d days)"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "Detected by SentinelOne only"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
 msgid "Detected by Wazuh only"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-#, php-format
-msgid "Detected on %s"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "EPSS"
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig templates/software_watch.html.twig
@@ -39051,17 +39172,6 @@ msgstr ""
 #: templates/park_vulnerabilities.html.twig
 #, php-format
 msgid "Fixed on time (last %d days)"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid ""
-"If the vulnerability cannot be fixed in time, document the exception and its "
-"compensating controls."
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid ""
-"Installed on an asset with a high C/I/A classification: shorter deadline."
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
@@ -39125,11 +39235,6 @@ msgid "Packages"
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
-msgctxt "singular"
-msgid "Priority"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
 msgid ""
 "Priority: actively exploited (CISA KEV), CVSS of at least 9 or exploitation "
 "probability (EPSS) of at least 50%."
@@ -39138,10 +39243,6 @@ msgstr ""
 #: templates/park_vulnerabilities.html.twig
 #, php-format
 msgid "Report by email: %1$s, next one on %2$s."
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "Request a waiver"
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
@@ -39154,10 +39255,6 @@ msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
 msgid "Sends the report now to its recipients, whatever the frequency."
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "SentinelOne reports no vulnerability beyond those listed above."
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
@@ -39239,10 +39336,6 @@ msgstr ""
 #: templates/software_license_compliance.html.twig
 #, php-format
 msgid "and %d more"
-msgstr ""
-
-#: templates/park_vulnerabilities.html.twig
-msgid "n/a"
 msgstr ""
 
 #: templates/park_vulnerabilities.html.twig
@@ -43665,11 +43758,6 @@ msgstr ""
 
 #: templates/risk_indicator_values.html.twig
 msgid "Automatic"
-msgstr ""
-
-#: templates/risk_indicator_values.html.twig
-#: templates/zabbix_monitoring.html.twig
-msgid "Create a ticket"
 msgstr ""
 
 #: templates/risk_indicator_values.html.twig

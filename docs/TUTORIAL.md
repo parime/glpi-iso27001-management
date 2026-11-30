@@ -2807,6 +2807,33 @@ libre, reliez-les au plan : le statut de l'action suit alors l'élément lié.
 Pour changer l'élément lié, supprimez la ligne et ajoutez-en une nouvelle. Un projet ou un texte
 supprimé définitivement laisse une action libre, avec sa description et son dernier statut.
 
+### Étape 99 : Suivre les vulnérabilités SentinelOne dans les vulnérabilités du parc (mesure A.8.8)
+
+Quand le connecteur SentinelOne est configuré (Configuration > Plugins > GRC Manager, onglet
+**Connecteurs**), ses vulnérabilités applicatives suivent le même cycle que celles de la veille des
+logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
+
+1. Dans la carte du connecteur, réglez si besoin la **criticité minimale des vulnérabilités
+   importées** et le **délai d'attente des requêtes** (20 secondes par défaut, jusqu'à 300 pour une
+   console qui répond lentement).
+2. Après chaque lecture de SentinelOne (tâche automatique ou lecture à la demande), ouvrez Parc >
+   Sécurité du parc > **Vulnérabilités du parc**. Le cadre **Détectées sur les ordinateurs
+   (SentinelOne)** donne une ligne par ordinateur et par CVE, avec les applications touchées, le
+   score CVSS, l'EPSS, le badge KEV et la date de première détection.
+3. Une même CVE vue sur le même ordinateur par SentinelOne et par Wazuh, ou aussi trouvée par la
+   veille des logiciels, reste une seule ligne : la colonne **Sources** les liste toutes.
+4. Avec la politique de délais de correction activée, chaque ligne porte son échéance (à temps,
+   bientôt due, en retard). Les filtres **Prioritaires** et **En retard** de la page s'appliquent
+   aussi à ce cadre.
+5. Si la correction ne peut pas être faite à temps, **Demander une dérogation** ouvre une dérogation
+   préremplie avec la CVE ; une fois validée, l'échéance devient sa date de fin.
+6. **Créer un ticket** ouvre un ticket de remédiation lié à l'ordinateur, avec la CVE, les
+   applications, les sources et l'échéance. Un seul ticket par vulnérabilité : le bouton devient
+   ensuite **Ouvrir le ticket**.
+7. Quand SentinelOne ne signale plus la vulnérabilité, la ligne passe corrigée et quitte la liste ;
+   le résumé compte les corrections des 90 derniers jours. Si elle revient, la ligne est rouverte
+   avec sa date de première détection d'origine.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5463,3 +5490,29 @@ the status of the action then follows the linked item.
 
 To change the linked item, delete the row and add a new one. A project or a text that is purged
 leaves a free action, with its description and its last status.
+
+### Step 99: Track the SentinelOne vulnerabilities in the fleet vulnerabilities (control A.8.8)
+
+When the SentinelOne connector is configured (Setup > Plugins > GRC Manager, **Connectors** tab),
+its application vulnerabilities follow the same cycle as those of the software watch. Without the
+connector, nothing below appears.
+
+1. In the connector card, set if needed the **minimum severity of the imported vulnerabilities**
+   and the **request timeout** (20 seconds by default, up to 300 for a console that answers
+   slowly).
+2. After each SentinelOne reading (automatic action or reading on demand), open Assets > Fleet
+   security > **Fleet vulnerabilities**. The **Detected on the computers (SentinelOne)** card gives
+   one line per computer and CVE, with the affected applications, the CVSS score, the EPSS, the KEV
+   badge and the first detection date.
+3. The same CVE seen on the same computer by SentinelOne and by Wazuh, or also found by the software
+   watch, stays on one line: the **Sources** column lists them all.
+4. With the remediation deadline policy turned on, each line shows its deadline (on time, due soon,
+   overdue). The **Priority** and **Overdue** filters of the page also apply to this card.
+5. If the fix cannot be made in time, **Request a waiver** opens a waiver prefilled with the CVE;
+   once approved, the deadline becomes its end date.
+6. **Create a ticket** opens a remediation ticket linked to the computer, with the CVE, the
+   applications, the sources and the deadline. One ticket per vulnerability: the button then
+   becomes **Open the ticket**.
+7. When SentinelOne no longer reports the vulnerability, the line is marked as fixed and leaves the
+   list; the summary counts the fixes of the last 90 days. If it comes back, the line is reopened
+   with its original first detection date.
