@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Request timeout (seconds)"
+msgstr "Timeout delle richieste (secondi)"
+
+msgid "How long to wait for each answer of the console before giving up (%1$d seconds by default, from %2$d to %3$d). Increase it if the readings fail because the console answers slowly."
+msgstr "Quanto attendere ogni risposta della console prima di rinunciare (%1$d secondi per impostazione predefinita, da %2$d a %3$d). Aumentarlo se le letture falliscono perché la console risponde lentamente."

@@ -201,6 +201,7 @@ if (
         $hadToken = SentinelOneConfig::hasToken();
         $previousUrl = SentinelOneConfig::rawUrl();
         $previousMinSeverity = SentinelOneConfig::minSeverity();
+        $previousTimeout = SentinelOneConfig::timeout();
         $accepted = SentinelOneConfig::save(
             !empty($_POST['sentinelone_enabled']),
             (string) ($_POST['sentinelone_url'] ?? ''),
@@ -209,6 +210,8 @@ if (
             (int) ($_POST['sentinelone_entities_id'] ?? 0)
         );
         SentinelOneConfig::setMinSeverity((string) ($_POST['sentinelone_vuln_min_severity'] ?? ''));
+        // Issue #1206 : délai d'attente des requêtes, ramené entre 5 et 300 secondes.
+        SentinelOneConfig::setTimeout((string) ($_POST['sentinelone_timeout'] ?? ''));
         if (!$accepted) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'The console address was not saved: it must start with https:// and contain no user name or password.',
@@ -224,6 +227,9 @@ if (
             'sentinelone_url'     => $previousUrl !== SentinelOneConfig::rawUrl() ? SentinelOneConfig::rawUrl() : null,
             'sentinelone_vuln_min_severity' => $previousMinSeverity !== SentinelOneConfig::minSeverity()
                 ? SentinelOneConfig::minSeverity()
+                : null,
+            'sentinelone_timeout' => $previousTimeout !== SentinelOneConfig::timeout()
+                ? SentinelOneConfig::timeout()
                 : null,
             // Jeton : seulement le fait qu'il ait changé, jamais sa valeur.
             'sentinelone_token'   => trim((string) ($_POST['sentinelone_api_token'] ?? '')) !== ''
