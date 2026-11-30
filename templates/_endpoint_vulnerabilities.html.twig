@@ -56,7 +56,7 @@
                <tr>
                   <td class="text-nowrap">
                      {% if row.priority %}<i class="ti ti-alert-triangle text-red me-1" title="{{ _x('singular', 'Priority', 'grcmanager') }}"></i>{% endif %}
-                     <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id|url_encode }}" target="_blank" rel="noopener">{{ row.cve_id }}</a>
+                     <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id|url_encode }}" class="text-reset text-decoration-underline" target="_blank" rel="noopener">{{ row.cve_id }}</a>
                   </td>
                   <td><a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer }}</a></td>
                   <td>{% for p in row.applications %}<span class="badge bg-azure-subtle text-azure-emphasis me-1 mb-1">{{ p }}</span>{% endfor %}</td>
