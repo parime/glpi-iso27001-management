@@ -45853,6 +45853,18 @@ msgid_plural "%d risks"
 msgstr[0] "%d risk"
 msgstr[1] "%d risks"
 
+msgid "Request timeout (seconds)"
+msgstr "Request timeout (seconds)"
+
+msgid ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
+msgstr ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 

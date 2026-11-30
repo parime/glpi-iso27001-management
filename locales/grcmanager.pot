@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 05:42+0000\n"
+"POT-Creation-Date: 2026-11-30 08:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -360,7 +360,7 @@ msgstr ""
 msgid "Compliance calendar"
 msgstr ""
 
-#: front/config.php:91 front/config.php:433
+#: front/config.php:91 front/config.php:439
 msgid "The level labels have been saved."
 msgstr ""
 
@@ -389,52 +389,52 @@ msgstr ""
 msgid "%1$s could not be reached (code %2$d)."
 msgstr ""
 
-#: front/config.php:214
+#: front/config.php:217
 msgid ""
 "The console address was not saved: it must start with https:// and contain "
 "no user name or password."
 msgstr ""
 
-#: front/config.php:239 src/SentinelOneAlert.php:566
+#: front/config.php:245 src/SentinelOneAlert.php:566
 msgid "Enter the console address and the API token first."
 msgstr ""
 
-#: front/config.php:248
+#: front/config.php:254
 msgid ""
 "Connection accepted, but the token sees no agent and no threat: check that "
 "its user has the Viewer role on the right accounts or sites."
 msgstr ""
 
-#: front/config.php:254
+#: front/config.php:260
 #, php-format
 msgid ""
 "Connection to SentinelOne succeeded: %1$d agent(s) and %2$s threat(s) "
 "visible."
 msgstr ""
 
-#: front/config.php:269
+#: front/config.php:275
 msgid ""
 "Reading SentinelOne now and reviewing its alerts is done in Assistance > "
 "Security incidents > EDR alerts import."
 msgstr ""
 
-#: front/config.php:319
+#: front/config.php:325
 #, php-format
 msgid "Classification saved; %d requirement record(s) created."
 msgstr ""
 
-#: front/config.php:349
+#: front/config.php:355
 #, php-format
 msgid "Classification saved; %d measure record(s) created."
 msgstr ""
 
-#: front/config.php:596 front/softwarewatch.php:76
+#: front/config.php:602 front/softwarewatch.php:76
 #: src/Navigation/Section/AssetSecuritySection.php:153
 #: templates/software_watch.html.twig
 msgid "Software to watch"
 msgstr ""
 
-#: front/config.php:660 templates/supplier_security_watch.html.twig
+#: front/config.php:666 templates/supplier_security_watch.html.twig
 msgid "Configuration"
 msgstr ""
 
@@ -21610,50 +21610,50 @@ msgstr ""
 msgid "The SentinelOne console returned an error."
 msgstr ""
 
-#: src/SentinelOneAlert.php:830 templates/edr_import.html.twig
+#: src/SentinelOneAlert.php:835 templates/edr_import.html.twig
 msgid "Agents"
 msgstr ""
 
-#: src/SentinelOneAlert.php:831
+#: src/SentinelOneAlert.php:836
 msgid "Threats"
 msgstr ""
 
-#: src/SentinelOneAlert.php:832 templates/_wazuh_alert_review.html.twig
+#: src/SentinelOneAlert.php:837 templates/_wazuh_alert_review.html.twig
 #: templates/pdf/responsibility_matrix.html.twig
 #: templates/responsibility_matrix.html.twig
 msgid "Alerts"
 msgstr ""
 
-#: src/SentinelOneAlert.php:833
+#: src/SentinelOneAlert.php:838
 msgid "Application vulnerabilities"
 msgstr ""
 
-#: src/SentinelOneAlert.php:845
+#: src/SentinelOneAlert.php:850
 msgid "All (no filter)"
 msgstr ""
 
-#: src/SentinelOneAlert.php:846
+#: src/SentinelOneAlert.php:851
 msgid "Low and above"
 msgstr ""
 
-#: src/SentinelOneAlert.php:847
+#: src/SentinelOneAlert.php:852
 msgid "Medium and above"
 msgstr ""
 
-#: src/SentinelOneAlert.php:848
+#: src/SentinelOneAlert.php:853
 msgid "High and critical"
 msgstr ""
 
-#: src/SentinelOneAlert.php:849
+#: src/SentinelOneAlert.php:854
 msgid "Critical only"
 msgstr ""
 
-#: src/SentinelOneAlert.php:861 templates/pdf/ebios_study_report.html.twig
+#: src/SentinelOneAlert.php:866 templates/pdf/ebios_study_report.html.twig
 #: templates/tabs/ebios_workshop3.html.twig
 msgid "Threat"
 msgstr ""
 
-#: src/SentinelOneAlert.php:862 templates/_code_security_macros.html.twig
+#: src/SentinelOneAlert.php:867 templates/_code_security_macros.html.twig
 #: templates/supplier_security_watch.html.twig
 msgid "Alert"
 msgstr ""
@@ -31733,6 +31733,14 @@ msgid "Fetch automatically from SentinelOne"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
+#, php-format
+msgid ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
+msgstr ""
+
+#: templates/config/blocks/_sentinelone.html.twig
 #: templates/edr_import.html.twig templates/park_vulnerabilities.html.twig
 #, php-format
 msgid "Last read: %s"
@@ -31755,6 +31763,10 @@ msgid ""
 "Raising the threshold deletes nothing: the vulnerabilities already imported "
 "below it stay listed until SentinelOne stops reporting them. Lowering it "
 "imports the others at the next reading."
+msgstr ""
+
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Request timeout (seconds)"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
