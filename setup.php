@@ -467,7 +467,7 @@ function plugin_init_grcmanager(): void
     ];
     // Issue #1200 : un projet supprimé définitivement quitte les plans de traitement des risques
     // (les textes de la bibliothèque passent par Policy::cleanDBonPurge()).
-    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Project'] ??= 'plugin_grcmanager_forget_treatment_item';
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Project'] = 'plugin_grcmanager_forget_treatment_item';
     foreach (\GlpiPlugin\Grcmanager\Services\Incident\AuditedItems::ITEMTYPES as $auditedItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$auditedItemtype] ??= 'plugin_grcmanager_audit_purge';
     }

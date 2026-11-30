@@ -485,7 +485,7 @@ class RiskTreatmentItem extends CommonGLPI
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!self::concerns($item) || $item->isNewItem() || !self::canView()) {
+        if (!$item instanceof CommonDBTM || !self::concerns($item) || $item->isNewItem() || !self::canView()) {
             return '';
         }
 
@@ -503,7 +503,7 @@ class RiskTreatmentItem extends CommonGLPI
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         if (
-            !self::concerns($item) || $item->isNewItem() || !self::canView()
+            !$item instanceof CommonDBTM || !self::concerns($item) || $item->isNewItem() || !self::canView()
             || !$item->can($item->getID(), READ)
         ) {
             return false;
