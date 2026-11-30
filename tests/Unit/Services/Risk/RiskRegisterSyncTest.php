@@ -66,7 +66,7 @@ final class RiskRegisterSyncTest extends TestCase
             $this->row(2, 'r-01', [
                 'title' => 'Vol de portable', 'impact' => 'critical', 'annex_a' => ['A.5.1', 'A.8.5'],
             ]),
-            $this->row(3, 'R-NEW', ['title' => 'Nouveau risque', 'impact' => 'low', 'assets' => ['Computer:5']]),
+            $this->row(3, 'R-NEW', ['title' => 'RISK-NEW-TITLE', 'impact' => 'low', 'assets' => ['Computer:5']]),
             $this->row(4, 'GLPI-RISK-20', ['title' => 'Saisi dans GLPI', 'probability' => 'rare']),
             $this->row(5, 'dup', ['title' => 'Ambigu']),
         ]);
@@ -84,7 +84,7 @@ final class RiskRegisterSyncTest extends TestCase
         $this->assertSame(RiskRegisterSync::CREATE, $create['action']);
         $this->assertSame([
             'external_ref' => 'R-NEW',
-            'title'        => 'Nouveau risque',
+            'title'        => 'RISK-NEW-TITLE',
             'category'     => 'process',
             'probability'  => 'possible',
             'impact'       => 'low',

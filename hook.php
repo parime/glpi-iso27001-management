@@ -1023,6 +1023,15 @@ function plugin_grcmanager_addWhere($link, $nott, $itemtype, $ID, $val, $searcht
     ) ?? '';
 }
 
+/**
+ * Issue #1200 : un projet supprimé définitivement n'est plus un élément d'un plan de traitement de
+ * risque (Hooks::ITEM_PURGE sur Project, setup.php) ; l'action redevient une action libre.
+ */
+function plugin_grcmanager_forget_treatment_item(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\RiskTreatmentItem::forgetItem($item);
+}
+
 function plugin_grcmanager_install(): bool
 {
     $migration = new Migration(PLUGIN_GRCMANAGER_VERSION);

@@ -42191,3 +42191,74 @@ msgid ""
 msgstr ""
 "Somente a pessoa que escolheu a pesquisa salva pode medi-la agora, com seus "
 "direitos. A ação automática diária a mede."
+
+#, php-format
+msgid "%1$d of %2$d actions done"
+msgstr "%1$d de %2$d ações concluídas"
+
+msgid ""
+"An item of the plan can also be a GLPI project, a policy or an operating "
+"procedure: its status then follows the linked item (progress of the project, "
+"approval of the text)."
+msgstr ""
+"Um item do plano também pode ser um projeto GLPI, uma política ou um "
+"procedimento operacional: seu status passa a seguir o item vinculado "
+"(andamento do projeto, aprovação do texto)."
+
+msgid "Choose the project or the text to link."
+msgstr "Escolha o projeto ou o texto a vincular."
+
+msgid "Follows the linked item"
+msgstr "Segue o item vinculado"
+
+msgid "Free action"
+msgstr "Ação livre"
+
+msgid "GLPI project"
+msgstr "Projeto GLPI"
+
+msgid "Linked item no longer exists"
+msgstr "O item vinculado não existe mais"
+
+msgid "Linked item not found."
+msgstr "Item vinculado não encontrado."
+
+msgid "No risk treatment plan relies on this item yet."
+msgstr "Nenhum plano de tratamento de riscos se apoia ainda neste item."
+
+msgid "Optional for a linked item: its name is used when left empty."
+msgstr "Opcional para um item vinculado: se ficar vazia, seu nome é usado."
+
+msgid "Risks treated"
+msgstr "Riscos tratados"
+
+msgid ""
+"This project is an item of the treatment plan of the risks below: its "
+"progress is reflected in each plan (a finished project closes the action). "
+"Only the risks of your entities are shown; a risk is linked from its own "
+"form, in the treatment plan."
+msgstr ""
+"Este projeto é um item do plano de tratamento dos riscos abaixo: seu "
+"andamento é refletido em cada plano (um projeto concluído encerra a ação). "
+"Somente os riscos das suas entidades são mostrados; um risco é vinculado a "
+"partir do seu próprio formulário, no plano de tratamento."
+
+msgid ""
+"This text is an item of the treatment plan of the risks below: its approval "
+"closes the action, and an overdue review is flagged in each plan. Only the "
+"risks of your entities are shown; a risk is linked from its own form, in the "
+"treatment plan."
+msgstr ""
+"Este texto é um item do plano de tratamento dos riscos abaixo: sua aprovação "
+"encerra a ação, e uma revisão atrasada é sinalizada em cada plano. Somente "
+"os riscos das suas entidades são mostrados; um risco é vinculado a partir do "
+"seu próprio formulário, no plano de tratamento."
+
+msgid "Type of item"
+msgstr "Tipo de item"
+
+#, php-format
+msgid "%d risk"
+msgid_plural "%d risks"
+msgstr[0] "%d risco"
+msgstr[1] "%d riscos"
