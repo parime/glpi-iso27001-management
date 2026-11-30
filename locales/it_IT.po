@@ -42508,3 +42508,69 @@ msgid "%d risk"
 msgid_plural "%d risks"
 msgstr[0] "%d rischio"
 msgstr[1] "%d rischi"
+
+msgid "Request timeout (seconds)"
+msgstr "Timeout delle richieste (secondi)"
+
+msgid ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
+msgstr ""
+"Quanto attendere ogni risposta della console prima di rinunciare (%1$d "
+"secondi per impostazione predefinita, da %2$d a %3$d). Aumentarlo se le "
+"letture falliscono perché la console risponde lentamente."
+
+msgid "%d fixed in the last 90 days"
+msgstr "%d corrette negli ultimi 90 giorni"
+
+msgid "%d open"
+msgstr "%d aperte"
+
+msgid "%d past the deadline"
+msgstr "%d oltre la scadenza"
+
+msgid ""
+"Application vulnerabilities seen by SentinelOne on your computers, one line "
+"per computer and CVE. A CVE also reported by Wazuh or found by the software "
+"watch on the same computer stays on one line, with all its sources. A "
+"vulnerability that SentinelOne no longer reports is marked as fixed."
+msgstr ""
+"Vulnerabilità applicative rilevate da SentinelOne sui vostri computer, una "
+"riga per computer e CVE. Una CVE segnalata anche da Wazuh o trovata dal "
+"monitoraggio del software sullo stesso computer resta una sola riga, con "
+"tutte le sue fonti. Una vulnerabilità che SentinelOne non segnala più viene "
+"contrassegnata come corretta."
+
+msgid "Create a remediation ticket linked to the computer"
+msgstr "Creare un ticket di rimedio collegato al computer"
+
+msgid "Detected on the computers (SentinelOne)"
+msgstr "Rilevate sui computer (SentinelOne)"
+
+msgid "First detection"
+msgstr "Primo rilevamento"
+
+msgid "No open vulnerability reported by SentinelOne on your computers."
+msgstr ""
+"Nessuna vulnerabilità aperta segnalata da SentinelOne sui vostri computer."
+
+msgid "Open the ticket"
+msgstr "Aprire il ticket"
+
+msgid "Software watch"
+msgstr "Monitoraggio del software"
+
+msgid "Sources"
+msgstr "Fonti"
+
+msgid "Vulnerability %1$s on %2$s"
+msgstr "Vulnerabilità %1$s su %2$s"
+
+msgid ""
+"Vulnerability detected on the computer %s, linked to this ticket. Fix it "
+"before the deadline, or request a waiver if it cannot be fixed in time."
+msgstr ""
+"Vulnerabilità rilevata sul computer %s, collegato a questo ticket. "
+"Correggerla prima della scadenza o richiedere una deroga se non può essere "
+"corretta in tempo."

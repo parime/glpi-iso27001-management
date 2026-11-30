@@ -45853,6 +45853,69 @@ msgid_plural "%d risks"
 msgstr[0] "%d risk"
 msgstr[1] "%d risks"
 
+msgid "Request timeout (seconds)"
+msgstr "Request timeout (seconds)"
+
+msgid ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
+msgstr ""
+"How long to wait for each answer of the console before giving up (%1$d "
+"seconds by default, from %2$d to %3$d). Increase it if the readings fail "
+"because the console answers slowly."
+
+msgid "%d fixed in the last 90 days"
+msgstr "%d fixed in the last 90 days"
+
+msgid "%d open"
+msgstr "%d open"
+
+msgid "%d past the deadline"
+msgstr "%d past the deadline"
+
+msgid ""
+"Application vulnerabilities seen by SentinelOne on your computers, one line "
+"per computer and CVE. A CVE also reported by Wazuh or found by the software "
+"watch on the same computer stays on one line, with all its sources. A "
+"vulnerability that SentinelOne no longer reports is marked as fixed."
+msgstr ""
+"Application vulnerabilities seen by SentinelOne on your computers, one line "
+"per computer and CVE. A CVE also reported by Wazuh or found by the software "
+"watch on the same computer stays on one line, with all its sources. A "
+"vulnerability that SentinelOne no longer reports is marked as fixed."
+
+msgid "Create a remediation ticket linked to the computer"
+msgstr "Create a remediation ticket linked to the computer"
+
+msgid "Detected on the computers (SentinelOne)"
+msgstr "Detected on the computers (SentinelOne)"
+
+msgid "First detection"
+msgstr "First detection"
+
+msgid "No open vulnerability reported by SentinelOne on your computers."
+msgstr "No open vulnerability reported by SentinelOne on your computers."
+
+msgid "Open the ticket"
+msgstr "Open the ticket"
+
+msgid "Software watch"
+msgstr "Software watch"
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "Vulnerability %1$s on %2$s"
+msgstr "Vulnerability %1$s on %2$s"
+
+msgid ""
+"Vulnerability detected on the computer %s, linked to this ticket. Fix it "
+"before the deadline, or request a waiver if it cannot be fixed in time."
+msgstr ""
+"Vulnerability detected on the computer %s, linked to this ticket. Fix it "
+"before the deadline, or request a waiver if it cannot be fixed in time."
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 

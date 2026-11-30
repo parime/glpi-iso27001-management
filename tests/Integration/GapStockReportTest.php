@@ -36,7 +36,7 @@ final class GapStockReportTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($DB->fieldExists(Nonconformity::getTable(), 'date_closed'));
         $nc = new Nonconformity();
         $openId = (int) $nc->add([
-            'title'        => 'PHPUnit gap backlog open',
+            'title'        => 'PHPUNIT-GAP-OPEN-1',
             'finding_type' => 'nonconformity',
             'severity'     => 'critical',
             'status'       => 'open',
@@ -44,7 +44,7 @@ final class GapStockReportTest extends GrcmanagerIntegrationTestCase
             'entities_id'  => 0,
         ]);
         $closedId = (int) $nc->add([
-            'title'             => 'PHPUnit gap backlog closed',
+            'title'             => 'PHPUNIT-GAP-CLOSED-1',
             'finding_type'      => 'nonconformity',
             'severity'          => 'minor',
             'status'            => 'open',
@@ -70,9 +70,9 @@ final class GapStockReportTest extends GrcmanagerIntegrationTestCase
             $this->assertSame('critical', $filters['severity']);
             $report = GapStockReport::report($filters);
             $titles = array_column($report['open_rows'], 'title');
-            $this->assertContains('PHPUnit gap backlog open', $titles);
-            $this->assertNotContains('PHPUnit gap backlog closed', $titles);
-            $row = $report['open_rows'][array_search('PHPUnit gap backlog open', $titles, true)];
+            $this->assertContains('PHPUNIT-GAP-OPEN-1', $titles);
+            $this->assertNotContains('PHPUNIT-GAP-CLOSED-1', $titles);
+            $row = $report['open_rows'][array_search('PHPUNIT-GAP-OPEN-1', $titles, true)];
             $this->assertSame(10, $row['overdue_days']);
             $this->assertGreaterThanOrEqual(1, $report['summary']['open']['overdue']);
 
@@ -81,10 +81,10 @@ final class GapStockReportTest extends GrcmanagerIntegrationTestCase
             $this->assertNotNull($all['summary']['mean_closure']);
 
             $csv = GapStockReport::csvRows(GapStockReport::filters([]));
-            $this->assertContains('PHPUnit gap backlog closed', array_merge(...$csv));
+            $this->assertContains('PHPUNIT-GAP-CLOSED-1', array_merge(...$csv));
 
             $html = GapStockReport::renderPdf(GapStockReport::filters([]));
-            $this->assertStringContainsString('PHPUnit gap backlog open', $html);
+            $this->assertStringContainsString('PHPUNIT-GAP-OPEN-1', $html);
 
             $this->assertNull(GapStockReport::evidence('A.8.5'));
             $evidence = GapStockReport::evidence('10.2');
@@ -97,7 +97,7 @@ final class GapStockReportTest extends GrcmanagerIntegrationTestCase
             GapStockReport::showPage(GapStockReport::filters([]));
             $page = (string) ob_get_clean();
             $this->assertStringContainsString('grc-gap-open-list', $page);
-            $this->assertStringContainsString('PHPUnit gap backlog open', $page);
+            $this->assertStringContainsString('PHPUNIT-GAP-OPEN-1', $page);
 
             $card = GapStockReport::dashboardCard();
             $this->assertIsInt($card['number']);
