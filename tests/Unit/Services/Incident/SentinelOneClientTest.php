@@ -192,8 +192,9 @@ final class SentinelOneClientTest extends TestCase
         self::assertSame(20, SentinelOneClient::TIMEOUT);
         self::assertSame(SentinelOneClient::TIMEOUT, (new SentinelOneClient(self::BASE, 't'))->timeout());
         self::assertSame(60, (new SentinelOneClient(self::BASE, 't', null, 60))->timeout());
-        self::assertSame(SentinelOneClient::MIN_TIMEOUT, (new SentinelOneClient(self::BASE, 't', null, 1))->timeout());
-        self::assertSame(SentinelOneClient::MAX_TIMEOUT, (new SentinelOneClient(self::BASE, 't', null, 9999))->timeout());
+        $bounded = static fn (int $seconds): int => (new SentinelOneClient(self::BASE, 't', null, $seconds))->timeout();
+        self::assertSame(SentinelOneClient::MIN_TIMEOUT, $bounded(1));
+        self::assertSame(SentinelOneClient::MAX_TIMEOUT, $bounded(9999));
 
         self::assertSame(60, SentinelOneClient::normalizeTimeout('60'));
         self::assertSame(90, SentinelOneClient::normalizeTimeout(' 90 '));
