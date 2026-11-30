@@ -182,4 +182,25 @@ final class SentinelOneClientTest extends TestCase
         );
         self::assertSame(SentinelOneClient::ERROR_INTERNAL, $internal->page('agents', [])['error']);
     }
+
+    /**
+     * Issue #1206 : délai d'attente réglable, 20 s par défaut, borné entre 5 et 300 s ; une saisie
+     * vide ou non numérique revient au défaut.
+     */
+    public function testTimeoutIsConfigurableAndBounded(): void
+    {
+        self::assertSame(20, SentinelOneClient::TIMEOUT);
+        self::assertSame(SentinelOneClient::TIMEOUT, (new SentinelOneClient(self::BASE, 't'))->timeout());
+        self::assertSame(60, (new SentinelOneClient(self::BASE, 't', null, 60))->timeout());
+        self::assertSame(SentinelOneClient::MIN_TIMEOUT, (new SentinelOneClient(self::BASE, 't', null, 1))->timeout());
+        self::assertSame(SentinelOneClient::MAX_TIMEOUT, (new SentinelOneClient(self::BASE, 't', null, 9999))->timeout());
+
+        self::assertSame(60, SentinelOneClient::normalizeTimeout('60'));
+        self::assertSame(90, SentinelOneClient::normalizeTimeout(' 90 '));
+        self::assertSame(5, SentinelOneClient::normalizeTimeout('0'));
+        self::assertSame(300, SentinelOneClient::normalizeTimeout(301));
+        foreach (['', 'abc', '-10', '12.5', null, []] as $invalid) {
+            self::assertSame(SentinelOneClient::TIMEOUT, SentinelOneClient::normalizeTimeout($invalid));
+        }
+    }
 }

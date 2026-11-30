@@ -48,6 +48,11 @@ final class SentinelOneConfig
      * sinon une valeur de SentinelOneParser::SEVERITY_LEVELS). Appliquée avant l'écriture en base.
      */
     public const MIN_SEVERITY_KEY = 'sentinelone_vuln_min_severity';
+    /**
+     * Issue #1206 : délai d'attente des requêtes vers la console, en secondes (vide : 20 s, voir
+     * SentinelOneClient::TIMEOUT ; borné entre MIN_TIMEOUT et MAX_TIMEOUT).
+     */
+    public const TIMEOUT_KEY = 'sentinelone_timeout';
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY];
@@ -116,9 +121,23 @@ final class SentinelOneConfig
         ]);
     }
 
+    /** Délai d'attente des requêtes, en secondes (20 par défaut). */
+    public static function timeout(): int
+    {
+        return SentinelOneClient::normalizeTimeout(self::values()[self::TIMEOUT_KEY] ?? '');
+    }
+
+    /** Enregistre le délai d'attente, ramené dans ses bornes. */
+    public static function setTimeout(mixed $seconds): void
+    {
+        Config::setConfigurationValues(self::CONTEXT, [
+            self::TIMEOUT_KEY => (string) SentinelOneClient::normalizeTimeout($seconds),
+        ]);
+    }
+
     public static function client(): SentinelOneClient
     {
-        return new SentinelOneClient(self::url(), self::token());
+        return new SentinelOneClient(self::url(), self::token(), null, self::timeout());
     }
 
     public static function since(string $list): string
@@ -204,6 +223,7 @@ final class SentinelOneConfig
         return Config::getConfigurationValues(self::CONTEXT, [
             self::ENABLED_KEY, self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY,
             self::THREATS_SINCE_KEY, self::ALERTS_SINCE_KEY, self::LAST_RUN_KEY, self::MIN_SEVERITY_KEY,
+            self::TIMEOUT_KEY,
         ]);
     }
 }

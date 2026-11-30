@@ -79,6 +79,14 @@
           {{ __('Raising the threshold deletes nothing: the vulnerabilities already imported below it stay listed until SentinelOne stops reporting them. Lowering it imports the others at the next reading.', 'grcmanager') }}
         </div>
       </div>
+      {# Issue #1206 : délai d'attente des requêtes vers la console, borné. #}
+      <div class="mt-2" style="max-width: 32rem">
+        <label class="form-label" for="grc-s1-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-s1-timeout" name="sentinelone_timeout" value="{{ s1.timeout }}" min="{{ s1.timeout_min }}" max="{{ s1.timeout_max }}" step="1" required {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="form-hint">
+          {{ __('How long to wait for each answer of the console before giving up (%1$d seconds by default, from %2$d to %3$d). Increase it if the readings fail because the console answers slowly.', 'grcmanager')|format(s1.timeout_default, s1.timeout_min, s1.timeout_max) }}
+        </div>
+      </div>
       {% if can_edit_config %}
         <div class="d-flex flex-wrap gap-2 mt-2">
           <button type="submit" name="update_sentinelone_config" class="btn btn-primary">{{ __('Save') }}</button>
