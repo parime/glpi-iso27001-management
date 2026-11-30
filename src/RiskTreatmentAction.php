@@ -143,6 +143,21 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
         $input['entities_id']  = (int) $risk->fields['entities_id'];
         $input['is_recursive'] = (int) $risk->fields['is_recursive'];
 
+        // Issue #1200 : élément lié (projet GLPI, politique, procédure). À la création, la saisie
+        // est résolue et vérifiée ; ensuite le lien ne change plus (supprimer la ligne et la
+        // recréer) et le statut suit l'élément, jamais la liste déroulante.
+        if (!isset($this->fields['id']) || (int) $this->fields['id'] <= 0) {
+            $input = RiskTreatmentItem::resolveInput($input);
+            if ($input === false) {
+                return false;
+            }
+        } else {
+            unset($input['itemtype'], $input['items_id']);
+            if ((string) ($this->fields['itemtype'] ?? '') !== '') {
+                $input['status'] = $this->fields['status'] ?? null;
+            }
+        }
+
         $input['status'] = TreatmentPlanRules::normalizeStatus(
             $input['status'] ?? ($this->fields['status'] ?? null)
         );
@@ -197,7 +212,8 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
             $rows[] = $row;
         }
 
-        return $rows;
+        // Issue #1200 : l'état des projets et des textes liés est recopié à chaque lecture du plan.
+        return RiskTreatmentItem::refresh($rows);
     }
 
     /**

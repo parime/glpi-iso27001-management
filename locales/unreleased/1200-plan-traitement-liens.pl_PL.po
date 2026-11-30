@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#, php-format
+msgid "%1$d of %2$d actions done"
+msgstr "Wykonano %1$d z %2$d działań"
+
+msgid "An item of the plan can also be a GLPI project, a policy or an operating procedure: its status then follows the linked item (progress of the project, approval of the text)."
+msgstr "Elementem planu może być także projekt GLPI, polityka lub procedura operacyjna: jego status podąża wtedy za powiązanym elementem (postęp projektu, zatwierdzenie dokumentu)."
+
+msgid "Choose the project or the text to link."
+msgstr "Wybierz projekt lub dokument do powiązania."
+
+msgid "Follows the linked item"
+msgstr "Podąża za powiązanym elementem"
+
+msgid "Free action"
+msgstr "Działanie swobodne"
+
+msgid "GLPI project"
+msgstr "Projekt GLPI"
+
+msgid "Linked item no longer exists"
+msgstr "Powiązany element już nie istnieje"
+
+msgid "Linked item not found."
+msgstr "Nie znaleziono powiązanego elementu."
+
+msgid "No risk treatment plan relies on this item yet."
+msgstr "Żaden plan postępowania z ryzykiem nie opiera się jeszcze na tym elemencie."
+
+msgid "Optional for a linked item: its name is used when left empty."
+msgstr "Opcjonalny dla powiązanego elementu: gdy pusty, używana jest jego nazwa."
+
+msgid "Risks treated"
+msgstr "Obsługiwane ryzyka"
+
+msgid "This project is an item of the treatment plan of the risks below: its progress is reflected in each plan (a finished project closes the action). Only the risks of your entities are shown; a risk is linked from its own form, in the treatment plan."
+msgstr "Ten projekt jest elementem planu postępowania z poniższymi ryzykami: jego postęp jest odzwierciedlany w każdym planie (zakończony projekt zamyka działanie). Pokazane są tylko ryzyka Twoich jednostek; ryzyko wiąże się z jego własnego formularza, w planie postępowania."
+
+msgid "This text is an item of the treatment plan of the risks below: its approval closes the action, and an overdue review is flagged in each plan. Only the risks of your entities are shown; a risk is linked from its own form, in the treatment plan."
+msgstr "Ten dokument jest elementem planu postępowania z poniższymi ryzykami: jego zatwierdzenie zamyka działanie, a zaległy przegląd jest oznaczany w każdym planie. Pokazane są tylko ryzyka Twoich jednostek; ryzyko wiąże się z jego własnego formularza, w planie postępowania."
+
+msgid "Type of item"
+msgstr "Rodzaj elementu"
+
+#, php-format
+msgid "%d risk"
+msgid_plural "%d risks"
+msgstr[0] "%d ryzyko"
+msgstr[1] "%d ryzyka"
+msgstr[2] "%d ryzyk"

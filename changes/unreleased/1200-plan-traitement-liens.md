@@ -1,0 +1,3 @@
+### Added
+
+- **Projets, politiques et procédures dans le plan de traitement d'un risque** (issue #1200, clauses 6.1.3 et 8.3). Un élément du plan de traitement peut désormais être un projet GLPI, une politique ou une procédure d'exploitation, en plus des actions libres : son statut suit l'élément lié (avancement et état du projet, approbation du texte ; une revue en retard est signalée), il compte comme les autres actions dans l'efficacité du traitement, la trajectoire et les rappels d'échéance, et le registre PDF résume le plan de chaque risque. Onglet « Risques traités » sur la fiche du projet, de la politique et de la procédure, limité aux risques des entités de la session. Les actions existantes restent des actions libres.

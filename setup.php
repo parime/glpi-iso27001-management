@@ -332,6 +332,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ImpactAnalysis::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\Risk::getLinkableItemtypes(),
     ]);
+    // Issue #1200 : onglet « Risques traités » sur le projet GLPI, la politique et la procédure
+    // d'exploitation qui sont des éléments d'un plan de traitement.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTreatmentItem::class, [
+        'addtabon' => ['Project', \GlpiPlugin\Grcmanager\Policy::class],
+    ]);
 
     // Issue #1082 : onglet « Cartographie du SI » sur les ordinateurs, matériels réseau et processus.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Cartography::class, [
@@ -460,6 +465,9 @@ function plugin_init_grcmanager(): void
         // Issue #777 : un changement supprimé définitivement emporte sa validation de mise en production.
         'Change'                                => 'plugin_grcmanager_forget_release_validation',
     ];
+    // Issue #1200 : un projet supprimé définitivement quitte les plans de traitement des risques
+    // (les textes de la bibliothèque passent par Policy::cleanDBonPurge()).
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Project'] = 'plugin_grcmanager_forget_treatment_item';
     foreach (\GlpiPlugin\Grcmanager\Services\Incident\AuditedItems::ITEMTYPES as $auditedItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$auditedItemtype] ??= 'plugin_grcmanager_audit_purge';
     }

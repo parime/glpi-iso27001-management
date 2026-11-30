@@ -849,6 +849,8 @@ class Risk extends RiskBase
                             $action['due_date'] ?? null,
                             (string) $action['status']
                         ),
+                        // Issue #1200 : projet, politique ou procédure liés (null pour une action libre).
+                        'item'            => RiskTreatmentItem::describe($action),
                     ];
                 }
             }
@@ -863,6 +865,10 @@ class Risk extends RiskBase
                 'user_dropdown'   => $canEdit && !$isNew
                     ? User::dropdown(['name' => 'users_id', 'value' => 0, 'right' => 'all', 'display' => false])
                     : '',
+                // Issue #1200 : sortes d'éléments à relier et leurs listes.
+                'link_kinds'      => RiskTreatmentItem::availableKinds(),
+                'link_icons'      => RiskTreatmentItem::kindIcons(),
+                'link_dropdowns'  => $canEdit && !$isNew ? RiskTreatmentItem::formDropdowns() : [],
             ]);
         }
 
