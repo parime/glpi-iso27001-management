@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:56+0000\n"
+"POT-Creation-Date: 2026-11-30 05:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,7 +150,7 @@ msgstr ""
 
 #: front/audit.report.php:77 front/databreach.export.php:65
 #: front/networkflow.report.php:31 front/processingactivity.export.php:64
-#: front/risk.report.php:73 src/AccessReview.php:854 src/AcnRequirement.php:805
+#: front/risk.report.php:75 src/AccessReview.php:854 src/AcnRequirement.php:805
 #: src/Audit.php:650 src/CertificationFinding.php:423
 #: src/CertificationReadiness.php:1559 src/CertificationResponse.php:433
 #: src/CompetenceMatrix.php:899 src/ConsistencyCheck.php:1535
@@ -1425,11 +1425,12 @@ msgstr ""
 msgid "Responsibility matrix"
 msgstr ""
 
-#: front/risk.report.php:26 front/risk.report.php:71
+#: front/risk.report.php:26 front/risk.report.php:73
 #: src/Navigation/Section/RiskSection.php:75
 #: templates/dashboard_perimeters.html.twig
 #: templates/pdf/ebios_study_report.html.twig templates/risk_catalog.html.twig
-#: templates/tabs/dpia.html.twig templates/tabs/ebios_workshop5.html.twig
+#: templates/risk_treatment_item_tab.html.twig templates/tabs/dpia.html.twig
+#: templates/tabs/ebios_workshop5.html.twig
 msgid "Risk register"
 msgstr ""
 
@@ -2650,7 +2651,7 @@ msgstr ""
 #: src/Control.php:153 src/Control.php:1365 src/DataSubjectRequest.php:97
 #: src/EbiosStudy.php:90 src/IsmsRequirement.php:154
 #: src/ManagementReviewAction.php:62 src/PhysicalSecurityAssessment.php:417
-#: src/RiskTreatmentAction.php:88 src/RiskTreatmentAction.php:172
+#: src/RiskTreatmentAction.php:88 src/RiskTreatmentAction.php:187
 #: src/SecurityIncidentPlaybookTask.php:64 src/SupplierEvaluation.php:69
 #: src/Waiver.php:101 templates/_crisis_review.html.twig
 #: templates/control_list_header.html.twig
@@ -2765,6 +2766,7 @@ msgstr ""
 #: templates/risk_committee_report.html.twig templates/risk_form.html.twig
 #: templates/risk_indicator_form.html.twig
 #: templates/risk_indicator_values.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/risk_treatment_plan.html.twig templates/scanner_import.html.twig
 #: templates/supplier_risk_form.html.twig
 #: templates/tabs/breach_exposures.html.twig
@@ -2825,6 +2827,7 @@ msgstr ""
 #: templates/pdf/recyf_report.html.twig templates/recyf_register.html.twig
 #: templates/recyf_requirement_form.html.twig
 #: templates/risk_trajectory_tab.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/risk_treatment_plan.html.twig
 msgid "Due date"
 msgstr ""
@@ -3255,6 +3258,7 @@ msgstr ""
 #: templates/pdf/recyf_report.html.twig templates/pdf/soa_report.html.twig
 #: templates/periodic_reviews.html.twig templates/recyf_register.html.twig
 #: templates/recyf_requirement_form.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/risk_treatment_plan.html.twig
 #: templates/secure_development_page.html.twig templates/share_access.html.twig
 #: templates/tabs/_access_review_rows.html.twig
@@ -3695,6 +3699,7 @@ msgstr ""
 
 #: src/ApprovedApplication.php:217 src/ContinuityPlan.php:212
 #: src/PolicyCoverage.php:157 templates/pdf/management_review_dossier.html.twig
+#: templates/risk_treatment_plan.html.twig
 msgid "Review overdue"
 msgstr ""
 
@@ -3796,7 +3801,7 @@ msgstr ""
 msgid "Exposure to the Internet"
 msgstr ""
 
-#: src/AssetClassification.php:218 src/Risk.php:1119
+#: src/AssetClassification.php:218 src/Risk.php:1125
 #: src/ZabbixMonitoring.php:137 templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
@@ -5311,6 +5316,7 @@ msgstr ""
 #: templates/pdf/recyf_report.html.twig templates/periodic_reviews.html.twig
 #: templates/postmortem_tab.html.twig templates/recyf_register.html.twig
 #: templates/risk_trajectory_tab.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/risk_treatment_plan.html.twig
 #: templates/tabs/supplier_security.html.twig
 msgid "Overdue"
@@ -5326,7 +5332,7 @@ msgstr ""
 
 #: src/BusinessProcessRecovery.php:711 src/ManagementReview.php:81
 #: src/ManagementReview.php:447 src/ManagementReviewAction.php:61
-#: src/RiskTreatmentAction.php:87 src/RiskTreatmentAction.php:171
+#: src/RiskTreatmentAction.php:87 src/RiskTreatmentAction.php:186
 #: templates/audit_programme.html.twig templates/control_list_header.html.twig
 #: templates/pdf/soa_report.html.twig
 msgid "Planned"
@@ -5565,7 +5571,7 @@ msgstr ""
 
 #: src/CertificationReadiness.php:163 src/ManagementReviewAction.php:63
 #: src/PersonnelCompliance.php:311 src/PersonnelCompliance.php:344
-#: src/RiskTreatmentAction.php:89 src/RiskTreatmentAction.php:173
+#: src/RiskTreatmentAction.php:89 src/RiskTreatmentAction.php:188
 #: src/SecurityIncidentPlaybookTask.php:67 templates/_crisis_review.html.twig
 #: templates/config/blocks/_start_checklist.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
@@ -8999,7 +9005,8 @@ msgstr[1] ""
 msgid "Technical check"
 msgstr ""
 
-#: src/ControlBlocker.php:101 src/IsmsRequirement.php:109 src/Waiver.php:518
+#: src/ControlBlocker.php:101 src/IsmsRequirement.php:109
+#: src/RiskTreatmentItem.php:69 src/Waiver.php:518
 #: templates/my_policies_tab.html.twig
 #: templates/pdf/policy_approval_record.html.twig
 #: templates/pdf/policy_version.html.twig
@@ -15766,6 +15773,7 @@ msgstr ""
 #: templates/pdf/risk_register_report.html.twig
 #: templates/risk_appetite.html.twig templates/risk_asset_tab.html.twig
 #: templates/risk_form.html.twig templates/risk_scale_change.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/supplier_risk_form.html.twig
 #: templates/tabs/business_process_risks.html.twig
 #: templates/tabs/ebios_workshop4.html.twig
@@ -15829,6 +15837,7 @@ msgstr ""
 #: src/NotificationTargetRiskTreatmentAction.php:101
 #: templates/management_review_dossier_tab.html.twig
 #: templates/pdf/management_review_dossier.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/risk_treatment_plan.html.twig
 msgid "Action description"
 msgstr ""
@@ -16227,7 +16236,7 @@ msgstr ""
 msgid "Say whether the contact was informed or not required."
 msgstr ""
 
-#: src/OperatingProcedure.php:56
+#: src/OperatingProcedure.php:56 src/RiskTreatmentItem.php:70
 msgid "Operating procedure"
 msgid_plural "Operating procedures"
 msgstr[0] ""
@@ -18681,7 +18690,7 @@ msgid ""
 "person(s)."
 msgstr ""
 
-#: src/Policy.php:653
+#: src/Policy.php:655
 #, php-format
 msgid "%d policy(ies) awaiting review, %d notification(s) raised."
 msgstr ""
@@ -19812,6 +19821,7 @@ msgstr ""
 #: src/Risk.php:116 templates/_causal_graph.html.twig
 #: templates/_risk_trajectory_register.html.twig
 #: templates/pdf/dpia_report.html.twig templates/risk_appetite.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/tabs/business_process_risks.html.twig
 #: templates/tabs/dpia.html.twig templates/tabs/supplier_security.html.twig
 msgid "Risk"
@@ -19876,7 +19886,9 @@ msgstr ""
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/pdf/risk_register_report.html.twig
 #: templates/risk_appetite.html.twig templates/risk_form.html.twig
-#: templates/risk_review_tab.html.twig templates/supplier_risk_form.html.twig
+#: templates/risk_review_tab.html.twig
+#: templates/risk_treatment_item_tab.html.twig
+#: templates/supplier_risk_form.html.twig
 #: templates/tabs/business_process_risks.html.twig
 msgid "Treatment"
 msgstr ""
@@ -19925,23 +19937,23 @@ msgstr ""
 msgid "External reference"
 msgstr ""
 
-#: src/Risk.php:684 src/Risk.php:887
+#: src/Risk.php:684 src/Risk.php:893
 #: templates/asset_classification_tab.html.twig
 #: templates/dora/function_tab.html.twig
 msgid "Not defined"
 msgstr ""
 
-#: src/Risk.php:947
+#: src/Risk.php:953
 #, php-format
 msgid "(C: %1$s, I: %2$s, A: %3$s)"
 msgstr ""
 
-#: src/Risk.php:1064
+#: src/Risk.php:1070
 #, php-format
 msgid "%1$s #%2$d (deleted)"
 msgstr ""
 
-#: src/Risk.php:1405
+#: src/Risk.php:1411
 #, php-format
 msgid "%d risk(s) awaiting review, %d notification(s) raised."
 msgstr ""
@@ -20992,9 +21004,34 @@ msgstr[1] ""
 msgid "You cannot change the treatment plan of this risk."
 msgstr ""
 
-#: src/RiskTreatmentAction.php:248
+#: src/RiskTreatmentAction.php:264
 #, php-format
 msgid "%d overdue risk treatment action(s), %d notification(s) raised."
+msgstr ""
+
+#: src/RiskTreatmentItem.php:49 templates/risk_treatment_item_tab.html.twig
+msgid "Risks treated"
+msgstr ""
+
+#: src/RiskTreatmentItem.php:68
+msgid "GLPI project"
+msgstr ""
+
+#: src/RiskTreatmentItem.php:189
+msgid "Choose the project or the text to link."
+msgstr ""
+
+#: src/RiskTreatmentItem.php:195 src/RiskTreatmentItem.php:203
+msgid "Linked item not found."
+msgstr ""
+
+#: src/RiskTreatmentItem.php:408 src/RiskTreatmentItem.php:470
+msgid "Linked item no longer exists"
+msgstr ""
+
+#: src/RiskTreatmentItem.php:463
+#, php-format
+msgid "%1$d of %2$d actions done"
 msgstr ""
 
 #: src/ScannerImport.php:130
@@ -27525,6 +27562,7 @@ msgstr ""
 #: templates/policy_coverage_control_tab.html.twig
 #: templates/policy_coverage_policy_tab.html.twig
 #: templates/risk_review_tab.html.twig templates/risk_trajectory_tab.html.twig
+#: templates/risk_treatment_item_tab.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
 #: templates/tabs/crisis_scenario_readiness.html.twig
 #: templates/tabs/supplier_evaluation_file.html.twig
@@ -40683,6 +40721,11 @@ msgid "Risk details"
 msgstr ""
 
 #: templates/pdf/risk_register_report.html.twig
+#: templates/risk_treatment_plan.html.twig
+msgid "Risk treatment plan"
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
 msgid "Risks in the register"
 msgstr ""
 
@@ -43874,6 +43917,40 @@ msgstr ""
 msgid "Trajectory of the whole register"
 msgstr ""
 
+#: templates/risk_treatment_item_tab.html.twig
+#, php-format
+msgid "%d risk"
+msgid_plural "%d risks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/risk_treatment_item_tab.html.twig
+msgid "No risk treatment plan relies on this item yet."
+msgstr ""
+
+#: templates/risk_treatment_item_tab.html.twig
+msgid ""
+"This project is an item of the treatment plan of the risks below: its "
+"progress is reflected in each plan (a finished project closes the action). "
+"Only the risks of your entities are shown; a risk is linked from its own "
+"form, in the treatment plan."
+msgstr ""
+
+#: templates/risk_treatment_item_tab.html.twig
+msgid ""
+"This text is an item of the treatment plan of the risks below: its approval "
+"closes the action, and an overdue review is flagged in each plan. Only the "
+"risks of your entities are shown; a risk is linked from its own form, in the "
+"treatment plan."
+msgstr ""
+
+#: templates/risk_treatment_plan.html.twig
+msgid ""
+"An item of the plan can also be a GLPI project, a policy or an operating "
+"procedure: its status then follows the linked item (progress of the project, "
+"approval of the text)."
+msgstr ""
+
 #: templates/risk_treatment_plan.html.twig
 msgid ""
 "Concrete actions implementing the treatment decision (ISO 27001 clause "
@@ -43881,15 +43958,27 @@ msgid ""
 msgstr ""
 
 #: templates/risk_treatment_plan.html.twig
+msgid "Follows the linked item"
+msgstr ""
+
+#: templates/risk_treatment_plan.html.twig
+msgid "Free action"
+msgstr ""
+
+#: templates/risk_treatment_plan.html.twig
 msgid "No treatment action recorded yet."
 msgstr ""
 
 #: templates/risk_treatment_plan.html.twig
-msgid "Risk treatment plan"
+msgid "Optional for a linked item: its name is used when left empty."
 msgstr ""
 
 #: templates/risk_treatment_plan.html.twig
 msgid "Save this risk first to be able to fill in its treatment plan."
+msgstr ""
+
+#: templates/risk_treatment_plan.html.twig
+msgid "Type of item"
 msgstr ""
 
 #: templates/scanner_import.html.twig
