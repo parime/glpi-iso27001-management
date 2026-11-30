@@ -99,7 +99,7 @@
                         <div class="mt-1 d-flex flex-wrap align-items-center gap-1">
                            <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti {{ linked.icon }} me-1"></i>{{ linked.kind_label }}</span>
                            {% if linked.url %}<a href="{{ linked.url }}">{{ linked.name }}</a>{% else %}<span>{{ linked.name }}</span>{% endif %}
-                           {{ linked.state_badge_html|raw }}
+                           {% set state_badge_html = linked.state_badge_html %}{{ state_badge_html|raw }}
                            {% if linked.review_due %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-calendar-exclamation me-1"></i>{{ __('Review overdue', 'grcmanager') }}{% if linked.next_review %} ({{ linked.next_review|formatted_date }}){% endif %}</span>{% endif %}
                         </div>
                      {% endif %}
