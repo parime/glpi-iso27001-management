@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d fixed in the last 90 days"
+msgstr "%d corrigées ces 90 derniers jours"
+
+msgid "%d open"
+msgstr "%d ouvertes"
+
+msgid "%d past the deadline"
+msgstr "%d en retard"
+
+msgid "Application vulnerabilities seen by SentinelOne on your computers, one line per computer and CVE. A CVE also reported by Wazuh or found by the software watch on the same computer stays on one line, with all its sources. A vulnerability that SentinelOne no longer reports is marked as fixed."
+msgstr "Vulnérabilités applicatives vues par SentinelOne sur vos ordinateurs, une ligne par ordinateur et par CVE. Une CVE aussi signalée par Wazuh ou trouvée par la veille des logiciels sur le même ordinateur reste une seule ligne, avec toutes ses sources. Une vulnérabilité que SentinelOne ne signale plus passe corrigée."
+
+msgid "Create a remediation ticket linked to the computer"
+msgstr "Créer un ticket de remédiation lié à l'ordinateur"
+
+msgid "Detected on the computers (SentinelOne)"
+msgstr "Détectées sur les ordinateurs (SentinelOne)"
+
+msgid "First detection"
+msgstr "Première détection"
+
+msgid "No open vulnerability reported by SentinelOne on your computers."
+msgstr "Aucune vulnérabilité ouverte signalée par SentinelOne sur vos ordinateurs."
+
+msgid "Open the ticket"
+msgstr "Ouvrir le ticket"
+
+msgid "Software watch"
+msgstr "Veille des logiciels"
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "Vulnerability %1$s on %2$s"
+msgstr "Vulnérabilité %1$s sur %2$s"
+
+msgid "Vulnerability detected on the computer %s, linked to this ticket. Fix it before the deadline, or request a waiver if it cannot be fixed in time."
+msgstr "Vulnérabilité détectée sur l'ordinateur %s, lié à ce ticket. Corrigez-la avant l'échéance, ou demandez une dérogation si elle ne peut pas être corrigée à temps."
