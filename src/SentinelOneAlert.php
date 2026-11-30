@@ -149,6 +149,9 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $stop = in_array($steps[$list]['error'], self::BLOCKING_ERRORS, true);
         }
         SentinelOneConfig::setLastRun($steps);
+        // Issue #1206 : suivi des vulnérabilités dans « Vulnérabilités du parc » (première détection,
+        // échéance, correction) à partir de la liste qui vient d'être lue.
+        EndpointVulnerability::sync();
 
         return $steps;
     }

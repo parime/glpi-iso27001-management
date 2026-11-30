@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d fixed in the last 90 days"
+msgstr "%d in den letzten 90 Tagen behoben"
+
+msgid "%d open"
+msgstr "%d offen"
+
+msgid "%d past the deadline"
+msgstr "%d nach Ablauf der Frist"
+
+msgid "Application vulnerabilities seen by SentinelOne on your computers, one line per computer and CVE. A CVE also reported by Wazuh or found by the software watch on the same computer stays on one line, with all its sources. A vulnerability that SentinelOne no longer reports is marked as fixed."
+msgstr "Von SentinelOne auf Ihren Computern gesehene Anwendungsschwachstellen, eine Zeile pro Computer und CVE. Eine CVE, die auf demselben Computer auch von Wazuh gemeldet oder von der Softwareüberwachung gefunden wird, bleibt eine Zeile mit allen ihren Quellen. Eine Schwachstelle, die SentinelOne nicht mehr meldet, wird als behoben markiert."
+
+msgid "Create a remediation ticket linked to the computer"
+msgstr "Behebungsticket zum Computer erstellen"
+
+msgid "Detected on the computers (SentinelOne)"
+msgstr "Auf den Computern erkannt (SentinelOne)"
+
+msgid "First detection"
+msgstr "Erste Erkennung"
+
+msgid "No open vulnerability reported by SentinelOne on your computers."
+msgstr "Keine offene Schwachstelle von SentinelOne auf Ihren Computern gemeldet."
+
+msgid "Open the ticket"
+msgstr "Ticket öffnen"
+
+msgid "Software watch"
+msgstr "Softwareüberwachung"
+
+msgid "Sources"
+msgstr "Quellen"
+
+msgid "Vulnerability %1$s on %2$s"
+msgstr "Schwachstelle %1$s auf %2$s"
+
+msgid "Vulnerability detected on the computer %s, linked to this ticket. Fix it before the deadline, or request a waiver if it cannot be fixed in time."
+msgstr "Auf dem Computer %s erkannte Schwachstelle, mit diesem Ticket verknüpft. Beheben Sie sie vor Ablauf der Frist oder beantragen Sie eine Ausnahme, wenn sie nicht rechtzeitig behoben werden kann."
