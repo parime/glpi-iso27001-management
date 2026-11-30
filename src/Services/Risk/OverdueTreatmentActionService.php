@@ -41,6 +41,9 @@ final class OverdueTreatmentActionService
 
     public function notify(): OverdueTreatmentActionResult
     {
+        // Issue #1200 : un projet terminé ou un texte approuvé ferme son action avant les rappels.
+        \GlpiPlugin\Grcmanager\RiskTreatmentItem::refreshAll();
+
         $action = new \GlpiPlugin\Grcmanager\RiskTreatmentAction();
 
         $overdue = $action->find([

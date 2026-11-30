@@ -56,6 +56,8 @@ foreach (
         'status'      => $statuses[$row['status']] ?? $row['status'],
         'owner'       => $row['users_id'] ? getUserName((int) $row['users_id']) : '',
         'review_date' => $row['review_date'] ? Html::convDate($row['review_date']) : '',
+        // Issue #1200 : avancement du plan et éléments liés (projets, politiques, procédures).
+        'plan'        => \GlpiPlugin\Grcmanager\RiskTreatmentItem::planSummary((int) $row['id']),
     ];
 }
 

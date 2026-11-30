@@ -554,6 +554,8 @@ class Policy extends PolicyBase
         // Issues #879 et #545 : liens aux mesures de la SoA et trace de l'import d'un modèle.
         PolicyCoverage::forgetPolicy((int) $this->getID());
         PolicyTemplate::forgetPolicy((int) $this->getID());
+        // Issue #1200 : plus un élément d'un plan de traitement de risque (l'action devient libre).
+        RiskTreatmentItem::forgetItem($this);
     }
 
     public function showForm($ID, array $options = []): bool

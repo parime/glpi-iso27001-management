@@ -13,7 +13,13 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1093 : même enveloppe que SearchEngine::show() autour de Search::showList(), voir Services/Ui/SearchPage.php #}
-<div class="search_page row" data-testid="search-page">
+{# Issue #1201 : l'itemtype est posé en attribut de données pour le bouton « Épingler ce panneau » (script en bas). #}
+<div class="search_page row" data-testid="search-page" data-grc-saved-searches data-itemtype="{{ itemtype }}">
+  {# Issue #1201 : le gestionnaire du bouton « Épingler ce panneau » du gabarit du cœur écrit
+     l'itemtype dans une chaîne JavaScript sans l'échapper : les barres obliques inverses d'une classe
+     de plugin (GlpiPlugin\Grcmanager\Risk) y disparaissent, ajax/pin_savedsearches.php reçoit un
+     itemtype inconnu et refuse d'épingler. Le bouton est repris ci-dessous avec l'itemtype lu dans
+     un attribut de données (échappement HTML, barres obliques conservées). #}
   {{ include('layout/parts/saved_searches.html.twig', {itemtype: itemtype}) }}
   <div class="col search-container" data-glpi-search-container data-testid="search-container" tabindex="-1">
     {% do call('Glpi\\Search\\Output\\HTMLSearchOutput::showPreSearchDisplay', [itemtype]) %}
@@ -23,3 +29,29 @@
     {% do call('Search::showList', [itemtype, params, forcedisplay]) %}
   </div>
 </div>
+<script type="text/javascript">
+$(function() {
+   // Issue #1201 : épinglage du panneau des recherches enregistrées pour un itemtype de plugin.
+   // Le gestionnaire est posé sur le bouton lui-même : il arrête la propagation avant celui du cœur,
+   // délégué sur le document, qui enverrait un itemtype sans ses barres obliques inverses.
+   $('[data-grc-saved-searches] .pin-saved-searches-panel').on('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var pin_button = $(this);
+      var itemtype = pin_button.closest('[data-grc-saved-searches]').attr('data-itemtype');
+
+      $.ajax({
+         url: CFG_GLPI.root_doc + '/ajax/pin_savedsearches.php',
+         type: 'POST',
+         data: {
+            itemtype: itemtype
+         },
+         success: function(data) {
+            if (data.success === true) {
+               pin_button.closest('.saved-searches-panel').toggleClass('pinned');
+            }
+         }
+      });
+   });
+});
+</script>
