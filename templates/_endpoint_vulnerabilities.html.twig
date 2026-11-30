@@ -1,0 +1,109 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1206 : vulnérabilités détectées sur les ordinateurs (SentinelOne), une ligne par ordinateur et
+   CVE, avec le cycle de correction de la page (première détection, échéance, dérogation, ticket).
+   Variables : endpoint (EndpointVulnerability::pageData()), action, waiver_new_url, csrf_token. #}
+<div class="card mt-3" id="grc-endpoint-vulnerabilities">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-shield-search me-2"></i>{{ __('Detected on the computers (SentinelOne)', 'grcmanager') }}</h3>
+      {% if endpoint.updated %}<div class="card-actions text-muted small">{{ __('Last read: %s', 'grcmanager')|format(endpoint.updated) }}</div>{% endif %}
+   </div>
+   <div class="card-body pb-0">
+      <p class="text-muted small mb-2">{{ __('Application vulnerabilities seen by SentinelOne on your computers, one line per computer and CVE. A CVE also reported by Wazuh or found by the software watch on the same computer stays on one line, with all its sources. A vulnerability that SentinelOne no longer reports is marked as fixed.', 'grcmanager') }}</p>
+      <div class="d-flex flex-wrap gap-2 mb-2">
+         <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-bug me-1"></i>{{ __('%d open', 'grcmanager')|format(endpoint.summary.open) }}</span>
+         {% if endpoint.policy %}
+            <span class="badge {{ endpoint.summary.overdue > 0 ? 'bg-red-subtle text-red-emphasis' : 'bg-green-subtle text-green-emphasis' }}"><i class="ti ti-alarm me-1"></i>{{ __('%d past the deadline', 'grcmanager')|format(endpoint.summary.overdue) }}</span>
+            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-file-alert me-1"></i>{{ __('%d covered by a waiver', 'grcmanager')|format(endpoint.summary.waived) }}</span>
+         {% endif %}
+         <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('%d fixed in the last 90 days', 'grcmanager')|format(endpoint.summary.fixed) }}</span>
+      </div>
+      {% if endpoint.total > endpoint.rows|length %}<p class="small">{{ __('%1$d vulnerabilities: the %2$d highest-priority ones are shown.', 'grcmanager')|format(endpoint.total, endpoint.rows|length) }}</p>{% endif %}
+   </div>
+   {% if endpoint.rows is empty %}
+      <div class="card-body text-muted"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('No open vulnerability reported by SentinelOne on your computers.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('CVE', 'grcmanager') }}</th>
+                  <th>{{ __('Computer', 'grcmanager') }}</th>
+                  <th>{{ __('Applications', 'grcmanager') }}</th>
+                  <th>{{ __('Sources', 'grcmanager') }}</th>
+                  <th>{{ __('CVSS', 'grcmanager') }}</th>
+                  <th>{{ __('EPSS', 'grcmanager') }}</th>
+                  <th>{{ __('Exploited', 'grcmanager') }}</th>
+                  <th>{{ endpoint.policy ? __('Remediation deadline', 'grcmanager') : __('First detection', 'grcmanager') }}</th>
+                  <th>{{ __('Ticket', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for row in endpoint.rows %}
+               {% set cvss_class = row.score is null ? 'bg-secondary-subtle text-secondary-emphasis' : (row.score >= 9 ? 'bg-red-subtle text-red-emphasis' : (row.score >= 7 ? 'bg-orange-subtle text-orange-emphasis' : (row.score >= 4 ? 'bg-yellow-subtle text-yellow-emphasis' : 'bg-green-subtle text-green-emphasis'))) %}
+               <tr>
+                  <td class="text-nowrap">
+                     {% if row.priority %}<i class="ti ti-alert-triangle text-red me-1" title="{{ _x('singular', 'Priority', 'grcmanager') }}"></i>{% endif %}
+                     <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id|url_encode }}" class="text-reset text-decoration-underline" target="_blank" rel="noopener">{{ row.cve_id }}</a>
+                  </td>
+                  <td><a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer }}</a></td>
+                  <td>{% for p in row.applications %}<span class="badge bg-azure-subtle text-azure-emphasis me-1 mb-1">{{ p }}</span>{% endfor %}</td>
+                  <td>
+                     {% for source in row.sources %}
+                        <span class="badge bg-purple-subtle text-purple-emphasis me-1 mb-1"><i class="ti {{ source == 'wazuh' ? 'ti-heartbeat' : (source == 'watch' ? 'ti-apps' : 'ti-shield-search') }} me-1"></i>{{ endpoint.source_labels[source] ?? source }}</span>
+                     {% endfor %}
+                  </td>
+                  <td><span class="badge {{ cvss_class }}">{{ row.score is null ? (row.severity ?: __('n/a', 'grcmanager')) : row.score|number_format(1, ',') }}</span></td>
+                  <td class="text-nowrap">{{ row.epss is null ? '-' : (row.epss * 100)|number_format(1, ',') ~ ' %' }}</td>
+                  <td class="text-nowrap">
+                     {% if row.is_kev %}
+                        <span class="badge bg-red-subtle text-red-emphasis" title="{{ __('CISA catalog of known exploited vulnerabilities', 'grcmanager') }}"><i class="ti ti-flame me-1"></i>KEV</span>
+                     {% else %}
+                        <span class="text-muted">-</span>
+                     {% endif %}
+                  </td>
+                  <td style="min-width: 12rem">
+                     {% set r = row.remediation %}
+                     {% if r %}
+                        <span class="badge {{ r.badge.class }}" title="{{ __('Deadline %1$s (%2$s: %3$d days)', 'grcmanager')|format(r.sla_due|formatted_date, r.level_label, r.deadline) }}"><i class="{{ r.badge.icon }} me-1"></i>{{ r.badge.label }}</span>
+                        {% if row.critical %}<span class="badge bg-purple-subtle text-purple-emphasis ms-1" title="{{ __('Installed on an asset with a high C/I/A classification: shorter deadline.', 'grcmanager') }}"><i class="ti ti-shield-lock"></i></span>{% endif %}
+                     {% endif %}
+                     <div class="small text-muted">{{ __('Detected on %s', 'grcmanager')|format(row.first_seen) }}</div>
+                     {% if row.waiver and row.waiver.url %}
+                        <div class="small"><a href="{{ row.waiver.url }}"><i class="ti ti-file-alert me-1"></i>{{ row.waiver.name }}</a></div>
+                     {% elseif waiver_new_url %}
+                        <div class="small"><a class="text-muted" href="{{ waiver_new_url }}?cve_ids={{ row.cve_id|url_encode }}" title="{{ __('If the vulnerability cannot be fixed in time, document the exception and its compensating controls.', 'grcmanager') }}"><i class="ti ti-file-plus me-1"></i>{{ __('Request a waiver', 'grcmanager') }}</a></div>
+                     {% endif %}
+                  </td>
+                  <td class="text-nowrap">
+                     {% if row.ticket_url %}
+                        <a href="{{ row.ticket_url }}" class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket', 'grcmanager') }}</a>
+                     {% elseif row.can_ticket %}
+                        <form method="post" action="{{ action }}" class="d-inline">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="endpoint_vulnerability_id" value="{{ row.id }}">
+                           <button type="submit" name="create_endpoint_ticket" value="1" class="btn btn-sm btn-outline-primary" title="{{ __('Create a remediation ticket linked to the computer', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'grcmanager') }}</button>
+                        </form>
+                     {% else %}
+                        <span class="text-muted">-</span>
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

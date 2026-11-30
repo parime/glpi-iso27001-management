@@ -68,26 +68,61 @@ final class SentinelOneClient
     /** Pages lues au plus par liste et par passage : la suite est lue au passage suivant. */
     public const MAX_PAGES = 50;
 
+    /**
+     * Issue #1206 : délai d'attente d'une requête par défaut, en secondes. Réglable dans la
+     * configuration du connecteur (SentinelOneConfig::timeout()), entre MIN_TIMEOUT et MAX_TIMEOUT :
+     * une console chargée peut répondre plus lentement.
+     */
     public const TIMEOUT = 20;
+    public const MIN_TIMEOUT = 5;
+    public const MAX_TIMEOUT = 300;
 
     /** @var Transport */
     private Closure $transport;
 
+    private readonly int $timeout;
+
     /**
      * @param string $baseUrl adresse de la console, déjà normalisée (SentinelOneParser::normalizeConsoleUrl())
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
+     * @param int $timeout délai d'attente de chaque requête, en secondes (borné, voir normalizeTimeout())
      */
     public function __construct(
         private readonly string $baseUrl,
         #[\SensitiveParameter] private readonly string $apiToken,
-        ?Closure $transport = null
+        ?Closure $transport = null,
+        int $timeout = self::TIMEOUT
     ) {
-        $this->transport = $transport ?? static function (string $url, array $headers): array {
+        $this->timeout = self::normalizeTimeout($timeout);
+        $seconds = $this->timeout;
+        $this->transport = $transport ?? static function (string $url, array $headers) use ($seconds): array {
             $error = null;
-            $response = Http::send('GET', $url, $headers, $error, self::TIMEOUT);
+            $response = Http::send('GET', $url, $headers, $error, $seconds);
 
             return $response + ['error' => (string) $error];
         };
+    }
+
+    /** Délai d'attente appliqué à chaque requête, en secondes. */
+    public function timeout(): int
+    {
+        return $this->timeout;
+    }
+
+    /**
+     * Issue #1206 : délai d'attente saisi, ramené entre MIN_TIMEOUT et MAX_TIMEOUT ; une valeur vide
+     * ou non numérique revient au délai par défaut.
+     */
+    public static function normalizeTimeout(mixed $value): int
+    {
+        if (is_string($value)) {
+            $value = trim($value);
+        }
+        if (!is_int($value) && !(is_string($value) && preg_match('/^\d+$/', $value) === 1)) {
+            return self::TIMEOUT;
+        }
+
+        return max(self::MIN_TIMEOUT, min(self::MAX_TIMEOUT, (int) $value));
     }
 
     /**

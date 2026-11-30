@@ -149,6 +149,9 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $stop = in_array($steps[$list]['error'], self::BLOCKING_ERRORS, true);
         }
         SentinelOneConfig::setLastRun($steps);
+        // Issue #1206 : suivi des vulnérabilités dans « Vulnérabilités du parc » (première détection,
+        // échéance, correction) à partir de la liste qui vient d'être lue.
+        EndpointVulnerability::sync();
 
         return $steps;
     }
@@ -813,6 +816,11 @@ class SentinelOneAlert extends SentinelOneAlertBase
             'entities_id'  => SentinelOneConfig::entityId(),
             'min_severity' => SentinelOneConfig::minSeverity(),
             'min_severity_labels' => self::minSeverityLabels(),
+            // Issue #1206 : délai d'attente des requêtes et ses bornes.
+            'timeout'      => SentinelOneConfig::timeout(),
+            'timeout_min'  => SentinelOneClient::MIN_TIMEOUT,
+            'timeout_max'  => SentinelOneClient::MAX_TIMEOUT,
+            'timeout_default' => SentinelOneClient::TIMEOUT,
             'last_run'     => SentinelOneConfig::lastRun(),
             'cron_url'     => $hasTask ? CronTask::getFormURLWithID($task->getID()) : '',
             'cron_active'  => $hasTask && (int) $task->fields['state'] !== CronTask::STATE_DISABLE,

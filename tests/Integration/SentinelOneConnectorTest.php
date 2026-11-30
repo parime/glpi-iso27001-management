@@ -356,4 +356,24 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
             SentinelOneConfig::setMinSeverity('');
         }
     }
+
+    /**
+     * Issue #1206 : le délai d'attente enregistré est borné et transmis au client du connecteur.
+     */
+    public function testTimeoutSettingIsSavedBoundedAndUsedByTheClient(): void
+    {
+        try {
+            SentinelOneConfig::setTimeout('');
+            self::assertSame(20, SentinelOneConfig::timeout());
+            SentinelOneConfig::setTimeout('60');
+            self::assertSame(60, SentinelOneConfig::timeout());
+            self::assertSame(60, SentinelOneConfig::client()->timeout());
+            SentinelOneConfig::setTimeout('100000');
+            self::assertSame(300, SentinelOneConfig::timeout());
+            SentinelOneConfig::setTimeout('2');
+            self::assertSame(5, SentinelOneConfig::timeout());
+        } finally {
+            \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::TIMEOUT_KEY => '']);
+        }
+    }
 }

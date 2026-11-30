@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Control;
 use Computer;
 use GlpiPlugin\Grcmanager\ParkRemediation;
 use GlpiPlugin\Grcmanager\ParkVulnerability;
+use GlpiPlugin\Grcmanager\Services\Cve\EndpointVulnerabilityRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilityRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 
@@ -158,13 +159,19 @@ final class WazuhEvidenceProvider
      * lien, les premiers seulement) et `critical` les ordinateurs avec une vulnérabilité critique non
      * traitée (voir untreatedCritical()).
      *
+     * Issue #1206 : `$trackedKeys` (ordinateur et CVE, EndpointVulnerabilityRules::key()) sont déjà
+     * une ligne du suivi des vulnérabilités détectées sur les ordinateurs, qui cite Wazuh dans ses
+     * sources : ils ne sont pas répétés dans `only` (les décomptes `also` et `critical` restent ceux
+     * de tous les constats).
+     *
      * @param array<string, true> $knownCves CVE déjà listées par la veille
+     * @param array<string, true> $trackedKeys couples ordinateur et CVE déjà suivis
      * @return array{also: array<string, int>, only: list<array{cve_id: string, packages: list<string>,
      *     machines: int, score: float|null, severity: string, is_kev: bool, epss: float|null,
      *     priority: bool}>, computers: array<string, list<array{name: string, url: string}>>,
      *     critical: list<array{name: string, url: string, cves: list<string>}>, critical_total: int}|null
      */
-    public static function fetchVulnerabilities(array $knownCves): ?array
+    public static function fetchVulnerabilities(array $knownCves, array $trackedKeys = []): ?array
     {
         try {
             $findings = self::readFindings(array_keys(self::visibleComputerIds()));
@@ -172,6 +179,17 @@ final class WazuhEvidenceProvider
                 return null;
             }
             $result = WazuhEvidence::aggregateVulnerabilities($findings, $knownCves);
+            if ($trackedKeys !== []) {
+                $untracked = array_values(array_filter(
+                    $findings,
+                    static fn (array $finding): bool => !isset($trackedKeys[EndpointVulnerabilityRules::key(
+                        $finding['computers_id'],
+                        $finding['cve']
+                    )])
+                ));
+                $result = ['also' => $result['also']]
+                    + WazuhEvidence::aggregateVulnerabilities($untracked, $knownCves);
+            }
             $critical = WazuhEvidence::untreatedCritical($findings, self::waivedCves($findings));
             // Noms des ordinateurs seulement avec la lecture native des ordinateurs : sinon, les
             // nombres restent, sans nom ni lien.
@@ -204,6 +222,29 @@ final class WazuhEvidenceProvider
             ];
         } catch (\Throwable $e) {
             return null;
+        }
+    }
+
+    /**
+     * Issue #1206 : couples ordinateur et CVE que Wazuh signale sur les ordinateurs donnés
+     * (EndpointVulnerabilityRules::key()), vide sans le plugin Wazuh.
+     *
+     * @param list<int> $computerIds
+     * @return array<string, true>
+     */
+    public static function findingKeys(array $computerIds): array
+    {
+        try {
+            $keys = [];
+            foreach (self::readFindings($computerIds) ?? [] as $finding) {
+                if (EndpointVulnerabilityRules::isCve($finding['cve'])) {
+                    $keys[EndpointVulnerabilityRules::key($finding['computers_id'], $finding['cve'])] = true;
+                }
+            }
+
+            return $keys;
+        } catch (\Throwable $e) {
+            return [];
         }
     }
 
