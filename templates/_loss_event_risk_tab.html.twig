@@ -1,0 +1,83 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : onglet « Événements de perte » de la fiche d'un risque : historique, cotation
+   suggérée par les trois dernières années et alerte « risque sous-estimé ». Rien n'est modifié
+   automatiquement sur le risque. #}
+<div class="card mb-3" id="grc-loss-event-risk-tab">
+   <div class="card-body">
+      <p class="text-muted small">
+         <i class="ti ti-info-circle me-1"></i>{{ __('Losses, near misses and gains linked to this risk. The last %d years suggest its likelihood (how often it happened) and its impact (the largest loss compared with the economic impact criteria).', 'grcmanager')|format(years) }}
+         <a href="{{ list_url }}">{{ __('Open the loss event register', 'grcmanager') }}</a>
+      </p>
+
+      {% if assessment.underestimated is not empty %}
+         <div class="alert alert-danger d-flex align-items-start" role="alert">
+            <i class="ti ti-alert-triangle fs-2 me-2"></i>
+            <div>
+               <strong>{{ __('Risk underestimated according to loss history', 'grcmanager') }}</strong>
+               <div>{{ __('The facts suggest a higher level than the current assessment for: %s. Review the assessment of the risk (nothing is changed automatically).', 'grcmanager')|format(assessment.underestimated|join(', ')) }}</div>
+            </div>
+         </div>
+      {% endif %}
+
+      <div class="row g-3 mb-3">
+         <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+               <h5 class="mb-2"><i class="ti ti-chart-dots me-1"></i>{{ __('Likelihood', 'grcmanager') }}</h5>
+               <div class="mb-1">
+                  <span class="badge bg-red-subtle text-red-emphasis me-1">{{ __('Losses: %d', 'grcmanager')|format(assessment.losses) }}</span>
+                  <span class="badge bg-orange-subtle text-orange-emphasis me-1">{{ __('Near misses: %d', 'grcmanager')|format(assessment.near_misses) }}</span>
+               </div>
+               <div class="small text-muted mb-2">{{ __('Annual frequency over %d years: %s', 'grcmanager')|format(years, assessment.frequency_text) }}</div>
+               <div><span class="text-muted me-1">{{ __('Current assessment', 'grcmanager') }}</span><strong>{{ assessment.current_probability }}</strong></div>
+               <div><span class="text-muted me-1">{{ __('Suggested by the history', 'grcmanager') }}</span>
+                  {% if assessment.suggested_probability %}
+                     <span class="badge bg-blue-subtle text-blue-emphasis">{{ assessment.suggested_probability }}</span>
+                  {% else %}
+                     <span class="text-muted">{{ __('No suggestion: no loss or near miss over the period.', 'grcmanager') }}</span>
+                  {% endif %}
+               </div>
+            </div>
+         </div>
+         <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+               <h5 class="mb-2"><i class="ti ti-coin me-1"></i>{{ __('Impact', 'grcmanager') }}</h5>
+               <div class="mb-1">
+                  <span class="badge bg-red-subtle text-red-emphasis me-1">{{ __('Largest loss: %s', 'grcmanager')|format(assessment.max_loss_text) }}</span>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ __('Total losses: %s', 'grcmanager')|format(assessment.total_loss_text) }}</span>
+                  {% if assessment.gains > 0 %}
+                     <span class="badge bg-green-subtle text-green-emphasis">{{ __('Gains: %s', 'grcmanager')|format(assessment.total_gain_text) }}</span>
+                  {% endif %}
+               </div>
+               <div><span class="text-muted me-1">{{ __('Current assessment', 'grcmanager') }}</span><strong>{{ assessment.current_impact }}</strong></div>
+               <div><span class="text-muted me-1">{{ __('Suggested by the history', 'grcmanager') }}</span>
+                  {% if assessment.suggested_impact %}
+                     <span class="badge bg-blue-subtle text-blue-emphasis">{{ assessment.suggested_impact }}</span>
+                  {% elseif not assessment.amount_criteria_set %}
+                     <span class="text-muted">{{ __('No suggestion: the economic impact criteria are not set.', 'grcmanager') }}</span>
+                     {% if config_url %}<a href="{{ config_url }}">{{ __('Set the criteria', 'grcmanager') }}</a>{% endif %}
+                  {% else %}
+                     <span class="text-muted">{{ __('No suggestion: no actual loss over the period.', 'grcmanager') }}</span>
+                  {% endif %}
+               </div>
+            </div>
+         </div>
+      </div>
+
+      {% if can_create %}
+         <a class="btn btn-sm btn-primary mb-3" href="{{ add_url }}"><i class="ti ti-plus me-1"></i>{{ __('Record a loss event', 'grcmanager') }}</a>
+      {% endif %}
+      {{ include('@grcmanager/_loss_event_rows.html.twig') }}
+   </div>
+</div>

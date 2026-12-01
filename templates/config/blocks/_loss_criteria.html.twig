@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : critères qui traduisent l'historique des pertes en niveaux de la matrice. #}
+<div class="card mb-3" id="grc-loss-criteria-config">
+  <div class="card-body">
+    <h4><i class="ti ti-receipt-2 me-1"></i>{{ __('Loss history criteria', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('The loss events of the last %d years suggest the likelihood and the impact of each risk. Give the upper limit of each level; the highest level covers everything above. Without economic impact criteria, no impact is suggested.', 'grcmanager')|format(loss_window_years) }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <h5>{{ __('Economic impact criteria (largest loss)', 'grcmanager') }}</h5>
+          <table class="table table-sm table-vcenter">
+            <thead><tr><th>{{ __('Impact', 'grcmanager') }}</th><th>{{ __('Up to (amount)', 'grcmanager') }}</th></tr></thead>
+            <tbody>
+            {% for row in loss_amount_rows %}
+              <tr>
+                <td><label for="grc-loss-amount-{{ row.key }}">{{ row.label }}</label></td>
+                <td>
+                  {% if row.last %}
+                    <span class="text-muted">{{ __('Above', 'grcmanager') }}</span>
+                  {% else %}
+                    <input type="number" min="0" step="0.01" class="form-control form-control-sm" id="grc-loss-amount-{{ row.key }}" name="loss_amount[{{ row.key }}]" value="{{ row.value }}" {{ can_edit_config ? '' : 'disabled' }}>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="col-lg-6">
+          <h5>{{ __('Likelihood criteria (events per year)', 'grcmanager') }}</h5>
+          <table class="table table-sm table-vcenter">
+            <thead><tr><th>{{ __('Likelihood', 'grcmanager') }}</th><th>{{ __('Up to (per year)', 'grcmanager') }}</th></tr></thead>
+            <tbody>
+            {% for row in loss_frequency_rows %}
+              <tr>
+                <td><label for="grc-loss-frequency-{{ row.key }}">{{ row.label }}</label></td>
+                <td>
+                  {% if row.last %}
+                    <span class="text-muted">{{ __('Above', 'grcmanager') }}</span>
+                  {% else %}
+                    <input type="number" min="0" step="0.01" class="form-control form-control-sm" id="grc-loss-frequency-{{ row.key }}" name="loss_frequency[{{ row.key }}]" value="{{ row.value }}" {{ can_edit_config ? '' : 'disabled' }}>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          <div class="form-hint">{{ __('0.34 per year means about once in three years.', 'grcmanager') }}</div>
+        </div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-2">
+          <button type="submit" name="update_loss_criteria" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
