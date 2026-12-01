@@ -265,10 +265,8 @@ class RiskAppetite extends CommonGLPI
         $changed = 0;
         foreach (
             $DB->request([
-                'SELECT' => [
-                    'id', 'category', 'plugin_grcmanager_riskcategories_id', 'risk_level', 'residual_level',
-                    'appetite_position',
-                ],
+                // Toutes les colonnes : à l'installation, les colonnes ajoutées par d'autres
+                // fonctionnalités (risque résiduel...) peuvent ne pas encore exister.
                 'FROM'   => Risk::getTable(),
             ]) as $row
         ) {
