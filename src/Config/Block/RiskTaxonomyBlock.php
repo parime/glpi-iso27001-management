@@ -20,11 +20,11 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskAppetite;
 use GlpiPlugin\Grcmanager\RiskCategory;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskTaxonomyRules;
-use Html;
 use Session;
 
 /**
@@ -141,10 +141,10 @@ final class RiskTaxonomyBlock extends ConfigBlock
                 $input['plugin_grcmanager_riskcategories_id'] = (int) substr($parent, 5);
             } elseif (str_starts_with($parent, 'family:')) {
                 $input['category'] = substr($parent, 7);
-            } elseif ($parent !== 'new_family') {
-                Html::back();
             }
-            $category->add($input);
+            if (str_starts_with($parent, 'node:') || str_starts_with($parent, 'family:') || $parent === 'new_family') {
+                $category->add($input);
+            }
         } elseif ($action === 'update_risk_category') {
             $id = (int) ($_POST['id'] ?? 0);
             if ($category->getFromDB($id)) {
@@ -161,7 +161,7 @@ final class RiskTaxonomyBlock extends ConfigBlock
             }
             RiskAppetite::refreshPositions();
         }
-        Html::back();
+        MovedSettings::redirect(self::ANCHOR);
 
         return true;
     }
