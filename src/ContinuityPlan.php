@@ -1179,7 +1179,11 @@ class ContinuityPlan extends ContinuityPlanBase
             'tests'              => ContinuityPlanTesting::forPlan($this),
             'show_contacts'      => OfficialContact::canView(),
             'contacts'           => OfficialContact::forContinuityPlan($this),
-            'perimeter'          => EntityPerimeter::isMultiEntity(),
+            // Recette des parcours de certification : nom de l'entité (en-tête « Périmètre : »), pas un
+            // booléen qui s'affichait « Périmètre : 1 ».
+            'perimeter'          => EntityPerimeter::isMultiEntity()
+                ? (string) Dropdown::getDropdownName('glpi_entities', (int) $this->fields['entities_id'])
+                : '',
             'controls'           => array_map(
                 static fn (string $code): string => $code . ' ' . Control::getControlTitle($code),
                 self::CONTROL_CODES
