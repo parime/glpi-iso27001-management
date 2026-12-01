@@ -248,6 +248,8 @@ function plugin_init_grcmanager(): void
     // Issue #183 : onglet « Expositions à des fuites de données » sur la fiche de l'utilisateur (registre
     // sensible), et clé d'API Have I Been Pwned chiffrée par GLPI (configuration sécurisée).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\BreachExposure::class, ['addtabon' => [User::class]]);
+    // Issue #1225 : onglet « Sensibilisation (Mantra) » sur la fiche de l'utilisateur.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\MantraAwareness::class, ['addtabon' => [User::class]]);
     // Issue #707 : jeton d'API SentinelOne, chiffré de la même façon ; #852 : secret de
     // l'application Microsoft Graph (couverture MFA) ; #836 : jeton d'API Zabbix.
     $PLUGIN_HOOKS[Hooks::SECURED_CONFIGS]['grcmanager'] = array_merge(
@@ -262,7 +264,9 @@ function plugin_init_grcmanager(): void
         // Issue #858 : jetons de lecture des alertes de sécurité du code (GitHub, GitLab).
         \GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig::SECURED,
         // Issue #859 : secret de la clé d'API d'organisation de Bitwarden (lecture des membres).
-        \GlpiPlugin\Grcmanager\Services\Access\PrivilegedVaultConfig::SECURED
+        \GlpiPlugin\Grcmanager\Services\Access\PrivilegedVaultConfig::SECURED,
+        // Issue #1225 : secret du client de l'API publique de Mantra (sensibilisation).
+        \GlpiPlugin\Grcmanager\Services\Training\MantraConfig::SECURED
     );
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).
