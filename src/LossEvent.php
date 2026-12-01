@@ -278,8 +278,7 @@ class LossEvent extends LossEventBase
             'amount'                                 => self::incidentCost($incidentId),
             'plugin_grcmanager_risks_id'             => (int) ($incident->fields['plugin_grcmanager_risks_id'] ?? 0),
             'plugin_grcmanager_securityincidents_id' => $incidentId,
-            'tickets_id'                             => $ticketId > 0 && self::canSeeLinkedItem(Ticket::class, $ticketId)
-                ? $ticketId : 0,
+            'tickets_id'                             => self::canSeeLinkedItem(Ticket::class, $ticketId) ? $ticketId : 0,
         ];
     }
 
@@ -287,7 +286,9 @@ class LossEvent extends LossEventBase
     public static function incidentCost(int $incidentId): float
     {
         return PostMortem::costTotal(
-            (new PluginGrcmanagerSecurityIncidentCost())->find(['plugin_grcmanager_securityincidents_id' => $incidentId])
+            (new PluginGrcmanagerSecurityIncidentCost())->find([
+                'plugin_grcmanager_securityincidents_id' => $incidentId,
+            ])
         );
     }
 
@@ -336,7 +337,8 @@ class LossEvent extends LossEventBase
         ];
         $tab[] = ['id' => 2, 'table' => self::getTable(), 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number'];
         $tab[] = [
-            'id' => 3, 'table' => self::getTable(), 'field' => 'event_type', 'name' => __('Kind of event', 'grcmanager'),
+            'id' => 3, 'table' => self::getTable(), 'field' => 'event_type',
+            'name' => __('Kind of event', 'grcmanager'),
             'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [

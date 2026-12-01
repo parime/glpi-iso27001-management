@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Feature;
@@ -56,7 +55,8 @@ final class LossEventFeature implements MenuPagesProvider, PageHelpProvider, Das
                 'purpose'   => __(
                     'Records the losses, near misses and gains linked to the risks of the register, with the '
                         . 'tickets, problems, changes and security incidents that document them. The last three '
-                        . 'years suggest the likelihood and the impact of each risk, so that the assessment rests on facts.',
+                        . 'years suggest the likelihood and the impact of each risk, so that the assessment rests '
+                        . 'on facts.',
                     'grcmanager'
                 ),
                 'expected'  => __(

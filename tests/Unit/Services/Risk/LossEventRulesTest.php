@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Unit\Services\Risk;
@@ -157,8 +156,14 @@ final class LossEventRulesTest extends TestCase
             Rules::underestimatedAxes('rare', 'critical', 'possible', 'high', self::PROBABILITIES, self::IMPACTS)
         );
         // Égal ou surestimé : rien ; axe non évalué ou sans suggestion : pas comparé.
-        self::assertSame([], Rules::underestimatedAxes('possible', null, 'possible', 'low', self::PROBABILITIES, self::IMPACTS));
-        self::assertSame([], Rules::underestimatedAxes('certain', 'critical', '', '', self::PROBABILITIES, self::IMPACTS));
+        self::assertSame(
+            [],
+            Rules::underestimatedAxes('possible', null, 'possible', 'low', self::PROBABILITIES, self::IMPACTS)
+        );
+        self::assertSame(
+            [],
+            Rules::underestimatedAxes('certain', 'critical', '', '', self::PROBABILITIES, self::IMPACTS)
+        );
         self::assertSame('medium', Rules::currentValue('medium', 'high'));
         self::assertSame('high', Rules::currentValue('', 'high'));
     }

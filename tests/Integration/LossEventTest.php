@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
@@ -106,7 +105,9 @@ final class LossEventTest extends GrcmanagerIntegrationTestCase
         $risk = new Risk();
         $this->assertTrue($risk->getFromDB($riskId));
         $facts = array_map(static fn(array $row): array => [
-            'type' => (string) $row['event_type'], 'date' => (string) $row['event_date'], 'amount' => (string) $row['amount'],
+            'type'   => (string) $row['event_type'],
+            'date'   => (string) $row['event_date'],
+            'amount' => (string) $row['amount'],
         ], LossEvent::eventsForRisk($riskId));
         $assessment = LossEvent::assessment($risk->fields, array_values($facts));
         $this->assertSame(3, $assessment['occurrences']);
