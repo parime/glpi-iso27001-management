@@ -1,0 +1,243 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "API address"
+msgstr "Endereço da API"
+
+msgid "Ask Mantra for API credentials (client ID and client secret) of the public API."
+msgstr "Peça ao Mantra as credenciais da API pública (ID do cliente e segredo do cliente)."
+
+msgid "Assigned lessons completed: %1$d / %2$d"
+msgstr "Lições atribuídas concluídas: %1$d / %2$d"
+
+msgid "Assigned lessons completed: %s %%"
+msgstr "Lições atribuídas concluídas: %s %%"
+
+msgid "Awareness (Mantra)"
+msgstr "Conscientização (Mantra)"
+
+msgid "Awareness lessons completed (Mantra) (%)"
+msgstr "Lições de conscientização concluídas (Mantra) (%)"
+
+msgid "Awareness progress"
+msgstr "Progresso da conscientização"
+
+msgid "Brings the security awareness followed in Mantra (LibraCyber) into GLPI, in read only: the lessons followed by each person with their progress and score, and the results of the phishing simulations (emails opened, links clicked, data entered, reports). The lessons become online trainings and the simulations become one phishing campaign per month, so that the existing rates, dashboards and evidence count them."
+msgstr "Traz para o GLPI, somente leitura, a conscientização em segurança acompanhada no Mantra (LibraCyber): as lições seguidas por cada pessoa com progresso e nota, e os resultados das simulações de phishing (e-mails abertos, links clicados, dados informados, denúncias). As lições tornam-se treinamentos online e as simulações uma campanha de phishing por mês, para que as taxas, painéis e evidências existentes as contem."
+
+msgid "Companies available: %s"
+msgstr "Empresas disponíveis: %s"
+
+msgid "Company ID"
+msgstr "ID da empresa"
+
+msgid "Completed (%)"
+msgstr "Concluído (%)"
+
+msgid "Connection to Mantra (LibraCyber)"
+msgstr "Conexão com o Mantra (LibraCyber)"
+
+msgid "Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s phishing simulation(s) visible."
+msgstr "Conexão com o Mantra bem-sucedida (empresa %1$d): %2$s pessoa(s) e %3$s simulação(ões) de phishing visíveis."
+
+msgid "Copy them here. The company ID is only needed when the credentials give access to several companies: the connection test lists them."
+msgstr "Copie-as aqui. O ID da empresa só é necessário quando as credenciais dão acesso a várias empresas: o teste de conexão as lista."
+
+msgid "Created by the Mantra synchronization"
+msgstr "Criado pela sincronização com o Mantra"
+
+msgid "Data entered (%)"
+msgstr "Dados informados (%)"
+
+msgid "Dropped off"
+msgstr "Abandono"
+
+msgid "Enter the company ID: these credentials give access to several companies, or not to the one entered."
+msgstr "Informe o ID da empresa: estas credenciais dão acesso a várias empresas, ou não à informada."
+
+msgid "Entity of the trainings and campaigns created"
+msgstr "Entidade dos treinamentos e campanhas criados"
+
+msgid "Every 12 hours"
+msgstr "A cada 12 horas"
+
+msgid "Every 6 hours"
+msgstr "A cada 6 horas"
+
+msgid "Every hour"
+msgstr "A cada hora"
+
+msgid "GLPI reads from Mantra the awareness lessons followed by each person (progress, score) and the results of the phishing simulations (opened, clicked, data entered, reported). The people are matched with the GLPI users by email address. Nothing is ever sent to Mantra."
+msgstr "O GLPI lê no Mantra as lições de conscientização seguidas por cada pessoa (progresso, nota) e os resultados das simulações de phishing (aberto, clicado, dados informados, denunciado). As pessoas são associadas aos usuários do GLPI pelo endereço de e-mail. Nada é enviado ao Mantra."
+
+msgid "How long to wait for each answer of Mantra (%1$d seconds by default, from %2$d to %3$d)."
+msgstr "Tempo de espera de cada resposta do Mantra (%1$d segundos por padrão, de %2$d a %3$d)."
+
+msgid "How to prepare Mantra:"
+msgstr "Como preparar o Mantra:"
+
+msgid "Last activity"
+msgstr "Última atividade"
+
+msgid "Last lesson completed"
+msgstr "Última lição concluída"
+
+msgid "Last synchronization: %s"
+msgstr "Última sincronização: %s"
+
+msgid "Leave empty to use the official address of the Mantra API."
+msgstr "Deixe vazio para usar o endereço oficial da API do Mantra."
+
+msgid "Lessons"
+msgstr "Lições"
+
+msgid "Lessons completed in all: %d"
+msgstr "Lições concluídas no total: %d"
+
+msgid "Lessons followed (trainings)"
+msgstr "Lições seguidas (treinamentos)"
+
+msgid "Link clicked (%)"
+msgstr "Link clicado (%)"
+
+msgid "Mantra addresses without GLPI user"
+msgstr "Endereços do Mantra sem usuário do GLPI"
+
+msgid "Mantra asks to slow down; the next synchronization will try again."
+msgstr "O Mantra pede para desacelerar; a próxima sincronização tentará novamente."
+
+msgid "Mantra could not be reached (network, proxy or timeout)."
+msgstr "Não foi possível contatar o Mantra (rede, proxy ou tempo esgotado)."
+
+msgid "Mantra has no data of this kind for this company."
+msgstr "O Mantra não tem dados deste tipo para esta empresa."
+
+msgid "Mantra is temporarily unavailable; the next synchronization will try again."
+msgstr "O Mantra está temporariamente indisponível; a próxima sincronização tentará novamente."
+
+msgid "Mantra refused access to this company with these credentials."
+msgstr "O Mantra recusou o acesso a esta empresa com estas credenciais."
+
+msgid "Mantra refused the client ID or the client secret."
+msgstr "O Mantra recusou o ID do cliente ou o segredo do cliente."
+
+msgid "Mantra returned an error."
+msgstr "O Mantra retornou um erro."
+
+msgid "Mantra sent an unexpected answer."
+msgstr "O Mantra enviou uma resposta inesperada."
+
+msgid "Mantra settings saved."
+msgstr "Configurações do Mantra salvas."
+
+msgid "Mantra synchronized with errors: see the details below."
+msgstr "Mantra sincronizado com erros: veja os detalhes abaixo."
+
+msgid "Mantra synchronized."
+msgstr "Mantra sincronizado."
+
+msgid "Mantra: reads the awareness training and the phishing simulations (read only)"
+msgstr "Mantra: lê os treinamentos de conscientização e as simulações de phishing (somente leitura)"
+
+msgid "Manual only"
+msgstr "Somente manual"
+
+msgid "Matched with a GLPI user: %d"
+msgstr "Associadas a um usuário do GLPI: %d"
+
+msgid "Never synchronized yet."
+msgstr "Nunca sincronizado."
+
+msgid "No awareness data read from Mantra for this user."
+msgstr "Nenhum dado de conscientização lido do Mantra para este usuário."
+
+msgid "No lesson assigned."
+msgstr "Nenhuma lição atribuída."
+
+msgid "No lesson read from Mantra yet."
+msgstr "Nenhuma lição lida do Mantra ainda."
+
+msgid "No phishing simulation read from Mantra yet."
+msgstr "Nenhuma simulação de phishing lida do Mantra ainda."
+
+msgid "No phishing simulation received."
+msgstr "Nenhuma simulação de phishing recebida."
+
+msgid "Nobody has dropped off or failed to start."
+msgstr "Ninguém abandonou nem deixou de começar."
+
+msgid "Not saved: the address of the API must start with https:// (or http:// when internal addresses are allowed), without user name, password or parameters."
+msgstr "Não salvo: o endereço da API deve começar com https:// (ou http:// quando endereços internos são permitidos), sem nome de usuário, senha ou parâmetros."
+
+msgid "Not set up in Mantra"
+msgstr "Não ativado no Mantra"
+
+msgid "One person counts once per month, with all the steps reached in the month. Mantra does not track the openings reliably with Microsoft 365: an opening is then deduced from a click."
+msgstr "Uma pessoa conta uma vez por mês, com todas as etapas atingidas no mês. O Mantra não rastreia as aberturas de forma confiável com o Microsoft 365: uma abertura é então deduzida de um clique."
+
+msgid "Only the users of this entity (and its sub-entities) are matched."
+msgstr "Somente os usuários desta entidade (e de suas subentidades) são associados."
+
+msgid "Opened (%)"
+msgstr "Aberto (%)"
+
+msgid "People dropping off their awareness training (Mantra)"
+msgstr "Pessoas que abandonam a conscientização (Mantra)"
+
+msgid "People followed"
+msgstr "Pessoas acompanhadas"
+
+msgid "People to support"
+msgstr "Pessoas a apoiar"
+
+msgid "Phishing simulations by month"
+msgstr "Simulações de phishing por mês"
+
+msgid "Progress by lesson"
+msgstr "Progresso por lição"
+
+msgid "Read from Mantra on %s."
+msgstr "Lido do Mantra em %s."
+
+msgid "Reported (%)"
+msgstr "Denunciado (%)"
+
+msgid "Results and manual synchronization in the menu: %s"
+msgstr "Resultados e sincronização manual no menu: %s"
+
+msgid "Score (%)"
+msgstr "Nota (%)"
+
+msgid "Set up the connection in the plugin configuration (Connectors tab), synchronize, then follow up the people who dropped off or have not started, and the addresses that match no GLPI user. Each person's results are also on their user form. Nothing is ever changed in Mantra."
+msgstr "Configure a conexão na configuração do plugin (aba Conectores), sincronize e depois acompanhe as pessoas que abandonaram ou não começaram, e os endereços que não correspondem a nenhum usuário do GLPI. Os resultados de cada pessoa também estão na sua ficha de usuário. Nada é alterado no Mantra."
+
+msgid "Synchronization"
+msgstr "Sincronização"
+
+msgid "Synchronize automatically with Mantra"
+msgstr "Sincronizar automaticamente com o Mantra"
+
+msgid "Synchronize now"
+msgstr "Sincronizar agora"
+
+msgid "The address of Mantra is internal and internal addresses are not allowed."
+msgstr "O endereço do Mantra é interno e endereços internos não são permitidos."
+
+msgid "The connection to Mantra is not configured."
+msgstr "A conexão com o Mantra não está configurada."
+
+msgid "The connection to Mantra is set up by an administrator in %s."
+msgstr "A conexão com o Mantra é configurada por um administrador em %s."
+
+msgid "Unknown address, address shared by several users, or user outside the entity of the connector: fix the email address of the GLPI user, then synchronize again."
+msgstr "Endereço desconhecido, compartilhado por vários usuários ou usuário fora da entidade do conector: corrija o endereço de e-mail do usuário do GLPI e sincronize novamente."
+
+msgid "Without GLPI user: %d"
+msgstr "Sem usuário do GLPI: %d"
+
+msgid "%d item read"
+msgid_plural "%d items read"
+msgstr[0] "%d item lido"
+msgstr[1] "%d itens lidos"
