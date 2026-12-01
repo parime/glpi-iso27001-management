@@ -111,7 +111,8 @@ class RiskCategory extends RiskCategoryBase
     /**
      * Lignes au format de RiskTaxonomyRules.
      *
-     * @return array<int, array{parent: int, name: string, is_family: bool, appetite_level: string, tolerance_level: string, statement: string}>
+     * @return array<int, array{parent: int, name: string, is_family: bool, appetite_level: string,
+     *     tolerance_level: string, statement: string}>
      */
     public static function ruleNodes(): array
     {
@@ -320,7 +321,12 @@ class RiskCategory extends RiskCategoryBase
     public function prepareInputForUpdate($input)
     {
         $appetite = !empty($input['_appetite']);
-        unset($input['_appetite'], $input['plugin_grcmanager_riskcategories_id'], $input['category'], $input['is_family']);
+        unset(
+            $input['_appetite'],
+            $input['plugin_grcmanager_riskcategories_id'],
+            $input['category'],
+            $input['is_family']
+        );
         if (!$appetite) {
             unset(
                 $input['appetite_level'],

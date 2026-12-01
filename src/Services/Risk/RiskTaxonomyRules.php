@@ -116,7 +116,8 @@ final class RiskTaxonomyRules
      * proche qui en a une, sinon celle de la famille. Renvoie aussi d'où elle vient (identifiant du
      * nœud, 0 pour la famille) pour l'afficher (« héritée de... »).
      *
-     * @param array<int, array{parent: int, appetite_level?: string, tolerance_level?: string, statement?: string}> $nodes
+     * @param array<int, array{parent: int, appetite_level?: string, tolerance_level?: string,
+     *     statement?: string}> $nodes
      * @param array{appetite_level?: string, tolerance_level?: string, statement?: string}|null $family
      * @return array{appetite: string, tolerance: string, statement: string, source: int, defined: bool}
      */
@@ -173,7 +174,10 @@ final class RiskTaxonomyRules
     public static function treeOrder(array $nodes, int $root = 0, int $depth = 0): array
     {
         $children = array_filter($nodes, static fn (array $n): bool => (int) $n['parent'] === $root);
-        uasort($children, static fn (array $a, array $b): int => strnatcasecmp((string) $a['name'], (string) $b['name']));
+        uasort(
+            $children,
+            static fn (array $a, array $b): int => strnatcasecmp((string) $a['name'], (string) $b['name'])
+        );
         $order = [];
         foreach (array_keys($children) as $id) {
             if ($id === $root || $depth > self::MAX_DEPTH + 1) {

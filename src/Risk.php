@@ -418,7 +418,8 @@ class Risk extends RiskBase
         // Issue #1181 : appétence de la sous-catégorie, héritée de ses parents puis de la famille.
         $position  = RiskAppetite::positionForCategory(
             $category,
-            (int) ($input['plugin_grcmanager_riskcategories_id'] ?? ($this->fields['plugin_grcmanager_riskcategories_id'] ?? 0)),
+            (int) ($input['plugin_grcmanager_riskcategories_id']
+                ?? ($this->fields['plugin_grcmanager_riskcategories_id'] ?? 0)),
             $level
         );
         // Position enregistrée pour filtrer et trier le registre (RiskAppetite::refreshPositions()).
@@ -909,7 +910,9 @@ class Risk extends RiskBase
             'asset_groups'        => $assetGroups,
             'supplier_groups'     => $supplierGroups,
             // Issue #378 : position par rapport à l'appétence, acceptation formelle, KRI liés.
-            'appetite_position'   => $isNew ? RiskAppetiteRules::UNDEFINED : RiskAppetite::positionForRisk($this->fields),
+            'appetite_position'   => $isNew
+                ? RiskAppetiteRules::UNDEFINED
+                : RiskAppetite::positionForRisk($this->fields),
             'residual_probabilities' => ['' => __('To be assessed', 'grcmanager')] + self::getProbabilities(),
             'residual_impacts'    => ['' => __('To be assessed', 'grcmanager')] + self::getImpacts(),
             'residual_badge'      => (string) ($this->fields['residual_level'] ?? '') !== ''
@@ -1044,7 +1047,8 @@ class Risk extends RiskBase
     private static function taxonomyChoices(string $field): ?array
     {
         return match ($field) {
-            'plugin_grcmanager_riskcategories_id' => [0 => __('None', 'grcmanager')] + RiskCategory::subcategoryOptions(),
+            'plugin_grcmanager_riskcategories_id' => [0 => __('None', 'grcmanager')]
+                + RiskCategory::subcategoryOptions(),
             'appetite_position' => RiskAppetite::getPositions(),
             'velocity'          => ['' => __('Not assessed', 'grcmanager')] + self::getVelocities(),
             'trend'             => ['' => __('Not assessed', 'grcmanager')] + self::getTrends(),

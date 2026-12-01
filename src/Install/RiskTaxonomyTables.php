@@ -85,7 +85,10 @@ final class RiskTaxonomyTables implements FeatureTables
                 "int " . DBConnection::getDefaultPrimaryKeySignOption() . " NOT NULL DEFAULT 0",
                 'Sous-categorie de la taxonomie, 0 = la famille seule',
             ],
-            'velocity' => ["varchar(16) NOT NULL DEFAULT ''", 'Delai de materialisation : immediate, weeks, months, years'],
+            'velocity' => [
+                "varchar(16) NOT NULL DEFAULT ''",
+                'Delai de materialisation : immediate, weeks, months, years',
+            ],
             'trend' => ["varchar(16) NOT NULL DEFAULT ''", 'Tendance : increasing, stable, decreasing'],
             'appetite_position' => [
                 "varchar(16) NOT NULL DEFAULT 'undefined'",

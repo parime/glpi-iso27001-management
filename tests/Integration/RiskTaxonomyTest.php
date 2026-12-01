@@ -107,7 +107,9 @@ final class RiskTaxonomyTest extends GrcmanagerIntegrationTestCase
 
     public function testUnknownParentsAndFamiliesAreRefused(): void
     {
-        $this->assertFalse((new RiskCategory())->add(['name' => 'PHPUNIT-TAXO-X', 'plugin_grcmanager_riskcategories_id' => 999999999]));
+        $this->assertFalse((new RiskCategory())->add([
+            'name' => 'PHPUNIT-TAXO-X', 'plugin_grcmanager_riskcategories_id' => 999999999,
+        ]));
         $this->assertFalse((new RiskCategory())->add(['name' => 'PHPUNIT-TAXO-X', 'category' => 'nope']));
         $this->assertFalse((new RiskCategory())->add(['name' => '  ', 'category' => 'technical']));
     }
@@ -116,9 +118,13 @@ final class RiskTaxonomyTest extends GrcmanagerIntegrationTestCase
     {
         $parent = $this->category(['name' => 'PHPUNIT-TAXO-L1', 'category' => 'technical']);
         for ($level = 2; $level <= RiskTaxonomyRules::MAX_DEPTH; $level++) {
-            $parent = $this->category(['name' => 'PHPUNIT-TAXO-L' . $level, 'plugin_grcmanager_riskcategories_id' => $parent]);
+            $parent = $this->category([
+                'name' => 'PHPUNIT-TAXO-L' . $level, 'plugin_grcmanager_riskcategories_id' => $parent,
+            ]);
         }
-        $this->assertFalse((new RiskCategory())->add(['name' => 'PHPUNIT-TAXO-TOO-DEEP', 'plugin_grcmanager_riskcategories_id' => $parent]));
+        $this->assertFalse((new RiskCategory())->add([
+            'name' => 'PHPUNIT-TAXO-TOO-DEEP', 'plugin_grcmanager_riskcategories_id' => $parent,
+        ]));
     }
 
     public function testAppetiteIsInheritedAndPositionStored(): void
@@ -128,7 +134,9 @@ final class RiskTaxonomyTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('technical', RiskCategory::familyOf($child));
 
         // Famille tolérante : le risque critique de la sous-catégorie est dans l'appétence.
-        RiskAppetite::save(['technical' => ['appetite_level' => 'critical', 'tolerance_level' => '', 'statement' => 'S']]);
+        RiskAppetite::save([
+            'technical' => ['appetite_level' => 'critical', 'tolerance_level' => '', 'statement' => 'S'],
+        ]);
         $risk = $this->risk(['plugin_grcmanager_riskcategories_id' => $child]);
         $this->assertSame(RiskAppetiteRules::WITHIN, $this->row($risk)['appetite_position']);
 
@@ -137,10 +145,14 @@ final class RiskTaxonomyTest extends GrcmanagerIntegrationTestCase
             $parent => ['appetite_level' => 'low', 'tolerance_level' => 'high', 'statement' => 'PHPUNIT-TAXO-S'],
         ]));
         $effective = RiskCategory::effective('technical', $child);
-        $this->assertSame(['low', 'high', $parent], [$effective['appetite'], $effective['tolerance'], $effective['source']]);
+        $this->assertSame(
+            ['low', 'high', $parent],
+            [$effective['appetite'], $effective['tolerance'], $effective['source']]
+        );
         $this->assertGreaterThan(0, RiskAppetite::refreshPositions());
         $this->assertSame(RiskAppetiteRules::ABOVE_TOLERANCE, $this->row($risk)['appetite_position']);
-        $this->assertContains($risk, array_map(static fn (array $r): int => (int) $r['id'], RiskAppetite::risksAboveAppetite()));
+        $above = array_map(static fn (array $r): int => (int) $r['id'], RiskAppetite::risksAboveAppetite());
+        $this->assertContains($risk, $above);
 
         // Réglage propre de la sous-catégorie, qui l'emporte ; incohérent : refusé.
         $this->assertSame([$child], RiskAppetite::saveSubcategories([
@@ -219,7 +231,8 @@ final class RiskTaxonomyTest extends GrcmanagerIntegrationTestCase
         RiskCategory::clearCache();
         $row = RiskCategory::nodes()[$sub];
         $this->assertSame(['PHPUNIT-TAXO-5B', 'P5', 'process', 0, ''], [
-            $row['name'], $row['code'], $row['category'], (int) $row['plugin_grcmanager_riskcategories_id'], $row['appetite_level'],
+            $row['name'], $row['code'], $row['category'], (int) $row['plugin_grcmanager_riskcategories_id'],
+            $row['appetite_level'],
         ]);
     }
 }

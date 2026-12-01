@@ -333,7 +333,9 @@ class RiskAppetite extends CommonGLPI
         }
         RiskCategory::clearCache();
         if ($changes !== []) {
-            AuditLog::record('config_change', self::class, 0, 0, 'success', ['risk_appetite_subcategories' => $changes]);
+            AuditLog::record('config_change', self::class, 0, 0, 'success', [
+                'risk_appetite_subcategories' => $changes,
+            ]);
         }
 
         return $rejected;
@@ -485,7 +487,9 @@ class RiskAppetite extends CommonGLPI
         ) {
             $category = (string) $risk['category'];
             $nodeId = (int) $risk['plugin_grcmanager_riskcategories_id'];
-            $nodeId = RiskCategory::isSubcategory($nodeId) && RiskCategory::familyOf($nodeId) === $category ? $nodeId : 0;
+            if (!RiskCategory::isSubcategory($nodeId) || RiskCategory::familyOf($nodeId) !== $category) {
+                $nodeId = 0;
+            }
             $key = $category . '|' . $nodeId;
             $position = self::positionForRisk($risk);
             $counts[$key][$position] = ($counts[$key][$position] ?? 0) + 1;
@@ -518,8 +522,14 @@ class RiskAppetite extends CommonGLPI
      * @param array<string, int> $counts
      * @return array<string, mixed>
      */
-    private static function treeRow(string $family, int $nodeId, string $label, int $depth, ?array $own, array $counts): array
-    {
+    private static function treeRow(
+        string $family,
+        int $nodeId,
+        string $label,
+        int $depth,
+        ?array $own,
+        array $counts
+    ): array {
         $effective = RiskCategory::effective($family, $nodeId);
         $ownAppetite = (string) ($own['appetite_level'] ?? '');
         $approver = (int) ($own['users_id_approval'] ?? 0);

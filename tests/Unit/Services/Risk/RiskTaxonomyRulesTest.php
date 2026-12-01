@@ -30,13 +30,21 @@ final class RiskTaxonomyRulesTest extends TestCase
     /**
      * Famille ajoutée 1 > 2 > 3, et 4 directement sous une famille d'origine.
      *
-     * @return array<int, array{parent: int, name: string, is_family: bool, appetite_level: string, tolerance_level: string, statement: string}>
+     * @return array<int, array{parent: int, name: string, is_family: bool, appetite_level: string,
+     *     tolerance_level: string, statement: string}>
      */
     private function nodes(): array
     {
-        $node = static fn (int $parent, string $name, bool $family = false, string $appetite = '', string $tolerance = ''): array => [
+        $node = static fn (
+            int $parent,
+            string $name,
+            bool $family = false,
+            string $appetite = '',
+            string $tolerance = ''
+        ): array => [
             'parent' => $parent, 'name' => $name, 'is_family' => $family,
-            'appetite_level' => $appetite, 'tolerance_level' => $tolerance, 'statement' => $appetite === '' ? '' : 'S-' . $name,
+            'appetite_level' => $appetite, 'tolerance_level' => $tolerance,
+            'statement' => $appetite === '' ? '' : 'S-' . $name,
         ];
 
         return [
@@ -83,7 +91,10 @@ final class RiskTaxonomyRulesTest extends TestCase
     {
         $family = ['appetite_level' => 'high', 'tolerance_level' => 'critical', 'statement' => 'F'];
         $own = Rules::effective($this->nodes(), 2, $family);
-        self::assertSame(['low', 'medium', 2, true], [$own['appetite'], $own['tolerance'], $own['source'], $own['defined']]);
+        self::assertSame(
+            ['low', 'medium', 2, true],
+            [$own['appetite'], $own['tolerance'], $own['source'], $own['defined']]
+        );
         self::assertSame('S-PHPUNIT-TAXO-B', $own['statement']);
 
         $inherited = Rules::effective($this->nodes(), 3, $family);
@@ -101,7 +112,10 @@ final class RiskTaxonomyRulesTest extends TestCase
 
     public function testPathAndTreeOrder(): void
     {
-        self::assertSame('PHPUNIT-TAXO-FAM > PHPUNIT-TAXO-B > PHPUNIT-TAXO-C', Rules::path($this->nodes(), 3, 'PHPUNIT-TAXO-FAM'));
+        self::assertSame(
+            'PHPUNIT-TAXO-FAM > PHPUNIT-TAXO-B > PHPUNIT-TAXO-C',
+            Rules::path($this->nodes(), 3, 'PHPUNIT-TAXO-FAM')
+        );
         self::assertSame('Family/PHPUNIT-TAXO-D', Rules::path($this->nodes(), 4, 'Family', '/'));
         self::assertSame([2 => 0, 3 => 1], Rules::treeOrder($this->nodes(), 1));
         self::assertSame([4 => 0, 1 => 0, 2 => 1, 3 => 2], Rules::treeOrder($this->nodes()));
