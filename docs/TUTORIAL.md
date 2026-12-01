@@ -2834,6 +2834,56 @@ logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
    le résumé compte les corrections des 90 derniers jours. Si elle revient, la ligne est rouverte
    avec sa date de première détection d'origine.
 
+### Étape 100 : Suivre la sensibilisation et l'hameçonnage de Mantra (exigence 7.3, mesure A.6.3)
+
+Si vos collaborateurs suivent leurs modules de sensibilisation et reçoivent leurs simulations
+d'hameçonnage dans Mantra (LibraCyber), GLPI peut en reprendre les résultats, en lecture seule.
+
+1. Demandez à Mantra un identifiant et un secret de client de son API publique.
+2. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, carte **Connexion à Mantra**,
+   saisissez-les, choisissez l'entité des formations et campagnes créées (seuls ses utilisateurs
+   sont rapprochés), puis **Enregistrer** et **Tester la connexion**. Si l'identifiant donne accès à
+   plusieurs sociétés, le message les liste : saisissez la bonne dans **Identifiant de la société**.
+3. Pour une synchronisation automatique, cochez l'interrupteur et choisissez la **fréquence** (une
+   fois par jour par défaut).
+4. Ouvrez Personnes et sensibilisation > **Sensibilisation (Mantra)** et cliquez sur
+   **Synchroniser maintenant**. Chaque leçon devient une formation en ligne (note sur 100, seuil de
+   réussite de Mantra), avec la progression de chaque personne ; les simulations d'hameçonnage
+   deviennent une campagne par mois, avec les taux d'ouverture, de clic, d'informations
+   communiquées et de signalement.
+5. Le cadre **Personnes à accompagner** liste celles qui ont décroché ou pas commencé ; le cadre des
+   **adresses Mantra sans utilisateur GLPI** signale les adresses à corriger dans GLPI.
+6. Sur la fiche d'un utilisateur, l'onglet **Sensibilisation (Mantra)** montre son avancement, ses
+   leçons et, avec le droit des registres sensibles, ses résultats aux simulations.
+7. Les cartes du tableau de bord (taux de réalisation et de réussite des formations, tendance de
+   l'hameçonnage, décrochages Mantra) et la preuve de la mesure A.6.3 comptent ces données.
+
+### Étape 101 : Classer les risques dans une taxonomie et décliner l'appétence par catégorie (clause 6.1.2)
+
+Les critères d'acceptation des risques ne sont pas les mêmes partout : la direction tolère plus de
+risque sur un projet d'innovation que sur la conformité réglementaire. La taxonomie des risques
+range le registre en arbre et permet de fixer l'appétence au bon niveau.
+
+1. **Construire l'arbre** : Configuration > Plugins > GRC Manager, onglet **Risques**, bloc
+   **Taxonomie des risques**. Les cinq familles d'origine (personnes, processus, physique, tiers,
+   technique) sont toujours là. Choisissez **Nouvelle famille (premier niveau)** pour en ajouter une
+   (par exemple « Financier », code « FIN »), ou **Sous ...** pour placer une sous-catégorie sous une
+   famille ou une autre sous-catégorie (cinq niveaux au plus). Une catégorie se renomme sur sa
+   ligne ; elle ne se supprime que si aucun risque, indicateur ni sous-catégorie ne l'utilise.
+2. **Fixer l'appétence** : GRC > Risques > **Appétence et tolérance au risque** (lien
+   **Gérer la taxonomie des risques** pour revenir à l'arbre). Chaque ligne de l'arbre a son
+   appétence, sa tolérance et sa déclaration, approuvées par la personne qui enregistre. Laissez une
+   sous-catégorie vide pour qu'elle hérite : la page indique **Héritée de ...** et le niveau repris.
+   La dernière colonne compte les risques ouverts de la ligne, par position.
+3. **Ranger un risque** : sur sa fiche, choisissez la **Sous-catégorie** (la famille suit
+   automatiquement), puis la **Vélocité** (en combien de temps le risque produirait ses effets) et la
+   **Tendance** (en hausse, stable, en baisse). Une fois enregistré, le champ **Appétence applicable**
+   montre la catégorie dont vient le réglage et ses niveaux.
+4. **Suivre** : dans le registre, ajoutez les colonnes **Sous-catégorie** et **Position par rapport à
+   l'appétence** (bouton des colonnes affichées) pour filtrer les risques au-delà de la tolérance ;
+   les cartes du tableau de bord « au-dessus de l'appétence » et « au-delà de la tolérance » suivent
+   les mêmes règles.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5516,3 +5566,51 @@ connector, nothing below appears.
 7. When SentinelOne no longer reports the vulnerability, the line is marked as fixed and leaves the
    list; the summary counts the fixes of the last 90 days. If it comes back, the line is reopened
    with its original first detection date.
+
+### Step 100: Follow the awareness training and phishing of Mantra (clause 7.3, control A.6.3)
+
+If your staff follow their awareness lessons and receive their phishing simulations in Mantra
+(LibraCyber), GLPI can bring their results in, in read only.
+
+1. Ask Mantra for a client ID and a client secret of its public API.
+2. In Setup > Plugins > GRC Manager, **Connectors** tab, **Connection to Mantra** card, enter them,
+   choose the entity of the trainings and campaigns created (only its users are matched), then
+   **Save** and **Test the connection**. If the client ID gives access to several companies, the
+   message lists them: enter the right one in **Company ID**.
+3. For an automatic synchronization, turn the switch on and choose the **frequency** (once a day by
+   default).
+4. Open People and awareness > **Awareness (Mantra)** and click **Synchronize now**. Each lesson
+   becomes an online training (scored out of 100, pass mark of Mantra), with the progress of each
+   person; the phishing simulations become one campaign per month, with the rates of opening,
+   clicking, data entered and reporting.
+5. The **People to support** frame lists those who dropped off or have not started; the frame of the
+   **Mantra addresses without GLPI user** shows the addresses to fix in GLPI.
+6. On a user form, the **Awareness (Mantra)** tab shows their progress, their lessons and, with the
+   right on the sensitive registers, their phishing simulation results.
+7. The dashboard cards (training completion and pass rates, phishing trend, Mantra drop-offs) and
+   the evidence of control A.6.3 count these data.
+
+### Step 101: Filing risks in a taxonomy and setting the appetite by category (clause 6.1.2)
+
+Risk acceptance criteria are not the same everywhere: management accepts more risk on an
+innovation project than on regulatory compliance. The risk taxonomy organises the register as a
+tree, so the appetite can be set at the right level.
+
+1. **Build the tree**: Setup > Plugins > GRC Manager, **Risks** tab, **Risk taxonomy** block. The
+   five built-in families (people, process, physical, third party, technical) are always there.
+   Choose **New family (top level)** to add one (for example "Financial", code "FIN"), or
+   **Under ...** to place a sub-category under a family or another sub-category (five levels at
+   most). A category is renamed on its row; it can only be deleted when no risk, indicator or
+   sub-category uses it.
+2. **Set the appetite**: GRC > Risks > **Risk appetite and tolerance** (the **Manage the risk
+   taxonomy** link goes back to the tree). Each row of the tree has its own appetite, tolerance and
+   statement, approved by the person who saves them. Leave a sub-category empty to inherit: the page
+   shows **Inherited from ...** and the level used. The last column counts the open risks of the
+   row, by position.
+3. **File a risk**: on its form, choose the **Sub-category** (the family follows automatically),
+   then the **Velocity** (how quickly the risk would produce its effects) and the **Trend**
+   (increasing, stable, decreasing). Once saved, the **Applicable appetite** field shows the category
+   the setting comes from, with its levels.
+4. **Monitor**: in the register, add the **Sub-category** and **Position against appetite** columns
+   to filter the risks beyond tolerance; the dashboard cards "above appetite" and "above tolerance"
+   follow the same rules.
