@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{# Issue #1181 : sous-catégorie de la taxonomie (la famille la suit), vélocité et tendance. #}
+{% if subcategories|length > 1 %}
+   {{ fields.dropdownArrayField('plugin_grcmanager_riskcategories_id', subcategory_id, subcategories, __('Sub-category', 'grcmanager'), {
+      'helper': __('Optional. The category above follows the family of the chosen sub-category; the appetite of the sub-category applies, or the one it inherits.', 'grcmanager'),
+   }) }}
+{% endif %}
+{{ fields.dropdownArrayField('velocity', item.fields['velocity']|default(''), velocities, __('Velocity', 'grcmanager'), {
+   'helper': __('How quickly the risk would produce its effects once it occurs.', 'grcmanager'),
+}) }}
+{{ fields.dropdownArrayField('trend', item.fields['trend']|default(''), trends, __('Trend', 'grcmanager'), {
+   'helper': __('Expected change of the exposure in the coming months.', 'grcmanager'),
+}) }}

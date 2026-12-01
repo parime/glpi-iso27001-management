@@ -55,7 +55,7 @@
                   {% elseif row.unit %}
                     <div class="input-group input-group-sm" style="max-width: 280px;">
                       <span class="input-group-text">{{ row.unit_label }}</span>
-                      <input type="number" class="form-control" name="consistency[{{ row.key }}][threshold]" value="{{ row.threshold }}" min="{{ row.min }}" max="{{ row.max }}" {{ can_edit_config ? '' : 'disabled' }}>
+                      <input type="number" class="form-control" name="consistency[{{ row.key }}][threshold]" aria-label="{{ row.label }} - {{ row.unit_label }}" value="{{ row.threshold }}" min="{{ row.min }}" max="{{ row.max }}" {{ can_edit_config ? '' : 'disabled' }}>
                     </div>
                   {% else %}
                     <span class="text-muted small">-</span>
