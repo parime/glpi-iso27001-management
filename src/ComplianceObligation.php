@@ -72,6 +72,15 @@ class ComplianceObligation extends ComplianceObligationBase
         return 'glpi_plugin_grcmanager_complianceobligations';
     }
 
+    /**
+     * Recette des parcours de certification : le titre tient lieu de nom ; sans cela, l'en-tête
+     * de la fiche et les listes déroulantes affichaient « N/A » (même correctif que Risk).
+     */
+    public static function getNameField()
+    {
+        return 'title';
+    }
+
     public static function getTypeName($nb = 0)
     {
         return _n(
