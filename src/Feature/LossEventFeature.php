@@ -24,10 +24,11 @@ use GlpiPlugin\Grcmanager\LossEvent;
 use GlpiPlugin\Grcmanager\RiskCommitteeReport;
 
 /**
- * Issue #1183 : base des événements de perte. Sous-page de la rubrique « Analyses de risques », après
- * le rapport au comité (la rubrique « Risques » a déjà ses 7 onglets) ; aide de la page ; carte
- * « Risques sous-estimés d'après l'historique des pertes », après celle des plans terminés sans atteindre la cible. Son fournisseur refuse
- * lui-même sans la lecture du registre des risques (LossEvent::underestimatedRisks()).
+ * Issue #1183 : base des événements de perte. Sous-page de la rubrique « Analyses de risques »,
+ * après le rapport au comité (la rubrique « Risques » a déjà ses 7 onglets) ; aide de la page ;
+ * carte « Risques sous-estimés d'après l'historique des pertes », après celle des plans terminés
+ * sans atteindre la cible. Son fournisseur refuse lui-même sans la lecture du registre des risques
+ * (LossEvent::underestimatedRisks()).
  */
 final class LossEventFeature implements MenuPagesProvider, PageHelpProvider, DashboardCardsProvider
 {
