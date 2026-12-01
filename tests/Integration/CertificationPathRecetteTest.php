@@ -44,7 +44,9 @@ final class CertificationPathRecetteTest extends GrcmanagerIntegrationTestCase
             ]));
         }
         $next = new ManagementReview();
-        $nextId = (int) $next->add(['title' => 'Revue fictive suivante', 'review_date' => date('Y-m-d', strtotime('+10 days'))]);
+        $nextId = (int) $next->add([
+            'title' => 'Revue fictive suivante', 'review_date' => date('Y-m-d', strtotime('+10 days')),
+        ]);
         $next->getFromDB($nextId);
 
         $previous = (string) $next->previousReviewDate();
