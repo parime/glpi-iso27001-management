@@ -37,7 +37,10 @@ use Dompdf\Options;
  */
 final class PdfRenderer
 {
-    public static function renderHtmlToPdf(string $html): string
+    /**
+     * @param 'portrait'|'landscape' $orientation issue #1234 : paysage pour les tableaux larges.
+     */
+    public static function renderHtmlToPdf(string $html, string $orientation = 'portrait'): string
     {
         $options = new Options();
         $options->set('isRemoteEnabled', false);
@@ -46,7 +49,7 @@ final class PdfRenderer
 
         $dompdf = new Dompdf($options);
         $dompdf->loadHtml($html, 'UTF-8');
-        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->setPaper('A4', $orientation === 'landscape' ? 'landscape' : 'portrait');
         $dompdf->render();
 
         return $dompdf->output();

@@ -1,0 +1,3 @@
+### Added
+
+- **Registre des risques en PDF : risque résiduel, cible et acceptations** (issue #1234). Le PDF passe en paysage et montre, pour chaque risque, le risque résiduel (probabilité, impact, niveau), le niveau cible, l'appétence et la tolérance applicables (taxonomie) et la position par rapport à l'appétence, avec une légende des niveaux et des positions. Une nouvelle section liste les acceptations formelles : signataire (et signature de la direction), date, justification, date d'expiration et état. Une valeur absente laisse la case vide. La justification devient aussi une colonne du registre, donc de son export CSV.

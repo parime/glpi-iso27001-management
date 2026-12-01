@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "GRC Manager - ISMS overview"
+msgstr "GRC Manager - Vue d'ensemble du SMSI"
+
+msgid "ISMS objective"
+msgid_plural "ISMS objectives"
+msgstr[0] "Objectif du SMSI"
+msgstr[1] "Objectifs du SMSI"
+
+msgid "ISMS objective measurement"
+msgid_plural "ISMS objective measurements"
+msgstr[0] "Mesure d'objectif du SMSI"
+msgstr[1] "Mesures d'objectif du SMSI"
+
+msgid "ISMS objectives discussed"
+msgstr "Objectifs du SMSI abordés"
+
+msgid "ISMS objectives by status"
+msgstr "Objectifs du SMSI par statut"
+
+msgid "ISMS overview"
+msgstr "Vue d'ensemble du SMSI"
+
+msgid "Access review of the last quarter"
+msgstr "Revue des accès du dernier trimestre"

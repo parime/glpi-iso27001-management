@@ -692,6 +692,15 @@ class Risk extends RiskBase
             'datatype'      => 'date',
             'massiveaction' => false,
         ];
+        // Issue #1234 : justification du traitement (acceptation), pour l'export CSV du registre.
+        $tab[] = [
+            'id'            => 25,
+            'table'         => $this->getTable(),
+            'field'         => 'justification',
+            'name'          => __('Justification', 'grcmanager'),
+            'datatype'      => 'text',
+            'massiveaction' => false,
+        ];
 
         // Issue #1181 : sous-catégorie de la taxonomie, position par rapport à l'appétence
         // (enregistrée, pour filtrer et trier le registre), vélocité et tendance.
@@ -965,6 +974,7 @@ class Risk extends RiskBase
                 }
             }
             $canEdit = Session::haveRight(self::$rightname, UPDATE);
+            $ownerRand = mt_rand();
             TemplateRenderer::getInstance()->display('@grcmanager/risk_treatment_plan.html.twig', [
                 'saved'           => !$isNew,
                 'risk_id'         => (int) $ID,
@@ -972,9 +982,14 @@ class Risk extends RiskBase
                 'action'          => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/risktreatmentaction.form.php',
                 'actions'         => $actions,
                 'action_statuses' => RiskTreatmentAction::getStatuses(),
+                // Recette des parcours de certification : liste nommée par son libellé (accessibilité).
                 'user_dropdown'   => $canEdit && !$isNew
-                    ? User::dropdown(['name' => 'users_id', 'value' => 0, 'right' => 'all', 'display' => false])
+                    ? User::dropdown([
+                        'name' => 'users_id', 'value' => 0, 'right' => 'all', 'display' => false,
+                        'rand' => $ownerRand,
+                    ])
                     : '',
+                'user_dropdown_id' => 'dropdown_users_id' . $ownerRand,
                 // Issue #1200 : sortes d'éléments à relier et leurs listes.
                 'link_kinds'      => RiskTreatmentItem::availableKinds(),
                 'link_icons'      => RiskTreatmentItem::kindIcons(),
