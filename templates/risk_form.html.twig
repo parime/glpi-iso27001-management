@@ -24,6 +24,8 @@
       'helper': __('Reference of the risk in your spreadsheet register: a CSV import updates the risk that carries it.', 'grcmanager')
    }) }}
    {{ fields.dropdownArrayField('category', item.fields['category'] ?: 'process', categories, __('Category', 'grcmanager')) }}
+   {# Issue #1181 : sous-catégorie, vélocité et tendance. #}
+   {{ include('@grcmanager/_risk_taxonomy_fields.html.twig') }}
    {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], _x('owner', 'Owner', 'grcmanager'), {'right': 'all'}) }}
    {{ fields.dropdownArrayField('probability', item.fields['probability'] ?: 'possible', probabilities, __('Probability', 'grcmanager')) }}
    {# Issue #26 : simple signal quand un actif lié porte une classification C/I/D élevée ; ne change jamais la valeur. #}
@@ -98,6 +100,15 @@
       {% elseif appetite_position == 'within' %}
          {% set appetite_html %}<span class="badge bg-green-lt"><i class="ti ti-circle-check me-1"></i>{{ __('Within appetite', 'grcmanager') }}</span>{% if appetite_on_residual %}<div class="form-hint">{{ __('Compared on the residual risk level.', 'grcmanager') }}</div>{% endif %}{% endset %}
          {{ fields.htmlField('', appetite_html, __('Risk appetite', 'grcmanager')) }}
+      {% endif %}
+      {# Issue #1181 : catégorie dont vient l'appétence appliquée (propre ou héritée). #}
+      {% if appetite_source and appetite_levels %}
+         {% set appetite_source_html %}
+            <span data-grc-appetite-source>{{ appetite_source }}</span>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('Appetite: %s', 'grcmanager')|format(appetite_levels.appetite) }}</span>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('Tolerance: %s', 'grcmanager')|format(appetite_levels.tolerance) }}</span>
+         {% endset %}
+         {{ fields.htmlField('', appetite_source_html, __('Applicable appetite', 'grcmanager')) }}
       {% endif %}
       {% if indicators is not empty %}
          {% set kri_html %}
