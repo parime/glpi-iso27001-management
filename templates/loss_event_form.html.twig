@@ -35,7 +35,11 @@
       'add_field_html': hints.hint(__('The history of the risk suggests its likelihood and impact on the risk form, tab Loss events.', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Documented by', 'grcmanager'), 'ti ti-link') }}
+   {# Titre de section écrit ici : celui de fields.smallTitle (ruban bleu) n'a pas un contraste
+      suffisant (axe color-contrast). #}
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Documented by', 'grcmanager') }}</h4>
+   </div>
    {% if show_incidents %}
       {{ fields.dropdownField(incident_class, 'plugin_grcmanager_securityincidents_id', item.fields['plugin_grcmanager_securityincidents_id'], __('Security incident', 'grcmanager')) }}
    {% endif %}
