@@ -18,7 +18,7 @@
 use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\LossEvent;
 
-// Issue #1183 : base des événements de perte (rubrique Risques), avec le droit de lire le registre
+// Issue #1183 : base des événements de perte (rubrique Analyses de risques), avec le droit de lire le registre
 // des risques, dans les entités de la session.
 Session::checkRight(LossEvent::RIGHTNAME, READ);
 

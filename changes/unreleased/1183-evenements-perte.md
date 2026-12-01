@@ -3,7 +3,7 @@
 - **Base des événements de perte et cotation suggérée par l'historique** (issue #1183, exigence
   6.1.2). Pertes, quasi-accidents et gains reliés à un risque du registre et, au choix, à un ticket,
   un problème, un changement ou un incident de sécurité de GLPI ; page **Événements de perte** dans
-  la rubrique Risques (même droit que le registre des risques, entités de la session). Les trois
+  la rubrique Analyses de risques (même droit que le registre des risques, entités de la session). Les trois
   dernières années suggèrent la probabilité (fréquence annuelle des pertes et quasi-accidents) et
   l'impact (plus grande perte comparée aux critères d'impact économique) de chaque risque : onglet
   **Événements de perte** sur la fiche du risque, avec une alerte quand la cotation actuelle est plus

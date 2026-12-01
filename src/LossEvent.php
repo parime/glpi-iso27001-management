@@ -44,6 +44,8 @@ use Ticket;
 
 /**
  * Issue #1183 : base des événements de perte (pertes, quasi-accidents, gains), reliés à un risque
+ * (rubrique « Analyses de risques », onglet « Événements de perte » des fiches du risque et de
+ * l'incident),
  * du registre et aux tickets, problèmes, changements et incidents de sécurité de GLPI.
  *
  * Même droit que le registre des risques (registre sensible), dans les entités de la session.

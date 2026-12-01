@@ -8,7 +8,8 @@ suggest the likelihood and the impact of each risk.
    limit of each impact level (for example Low up to 1,000, Medium up to 10,000, High up to
    100,000; Critical above). The annual frequency limits of the likelihood are proposed by default
    and can be changed in the same place.
-2. Open Risks > **Loss events** and click **Add**: what happened, the kind (loss, near miss or
+2. Open Risk analyses > **Loss events** (or the tab of the same name on a risk
+   form) and click **Add**: what happened, the kind (loss, near miss or
    gain), the date, the amount, the risk concerned and, optionally, the ticket, problem, change or
    security incident that documents it.
 3. A solved or closed security incident appears in the **Closed security incidents to record**

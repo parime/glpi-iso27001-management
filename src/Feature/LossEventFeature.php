@@ -19,13 +19,13 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Feature;
 
+use GlpiPlugin\Grcmanager\ImpactAnalysis;
 use GlpiPlugin\Grcmanager\LossEvent;
-use GlpiPlugin\Grcmanager\ReportedRisk;
-use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\RiskCommitteeReport;
 
 /**
- * Issue #1183 : base des événements de perte. Sous-page de la rubrique « Risques », juste après les
- * risques signalés ; aide de la page ; carte « Risques sous-estimés d'après l'historique des
+ * Issue #1183 : base des événements de perte. Sous-page de la rubrique « Analyses de risques », après
+ * le rapport au comité (la rubrique « Risques » a déjà ses 7 onglets) ; aide de la page ; carte « Risques sous-estimés d'après l'historique des
  * pertes », après celle des plans terminés sans atteindre la cible. Son fournisseur refuse
  * lui-même sans la lecture du registre des risques (LossEvent::underestimatedRisks()).
  */
@@ -34,10 +34,9 @@ final class LossEventFeature implements MenuPagesProvider, PageHelpProvider, Das
     public static function menuPages(): array
     {
         return [
-            Risk::class => [
+            ImpactAnalysis::class => [
                 LossEvent::class => [
-                    'group'            => __('Register', 'grcmanager'),
-                    'after'            => ReportedRisk::class,
+                    'after'            => RiskCommitteeReport::class,
                     'card_title'       => __('Loss events', 'grcmanager'),
                     'card_description' => __(
                         'Losses, near misses and gains, linked to the risks: the facts behind each assessment.',
