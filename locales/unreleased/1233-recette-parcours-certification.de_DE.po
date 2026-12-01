@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "GRC Manager - ISMS overview"
+msgstr "GRC Manager - ISMS-Übersicht"
+
+msgid "ISMS objective"
+msgid_plural "ISMS objectives"
+msgstr[0] "ISMS-Ziel"
+msgstr[1] "ISMS-Ziele"
+
+msgid "ISMS objective measurement"
+msgid_plural "ISMS objective measurements"
+msgstr[0] "Messung eines ISMS-Ziels"
+msgstr[1] "Messungen eines ISMS-Ziels"
+
+msgid "ISMS objectives discussed"
+msgstr "Besprochene ISMS-Ziele"
+
+msgid "ISMS objectives by status"
+msgstr "ISMS-Ziele nach Status"
+
+msgid "ISMS overview"
+msgstr "ISMS-Übersicht"
+
+msgid "Access review of the last quarter"
+msgstr "Zugriffsüberprüfung des letzten Quartals"

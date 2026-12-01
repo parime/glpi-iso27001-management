@@ -50,7 +50,7 @@
             <ul class="list-unstyled mb-0">
                {% for section in sections %}
                   <li class="d-flex align-items-start gap-2 mb-2">
-                     <span class="badge bg-primary-subtle text-primary-emphasis text-nowrap"><i class="ti {{ section.icon }} me-1"></i>{{ section.clause }}</span>
+                     <span class="badge bg-primary-subtle text-primary-emphasis text-nowrap flex-shrink-0"><i class="ti {{ section.icon }} me-1"></i>{{ section.clause }}</span>
                      <span><strong>{{ section.title }}</strong><br><small class="text-secondary">{{ section.summary }}</small></span>
                   </li>
                {% endfor %}
