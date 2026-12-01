@@ -45916,6 +45916,461 @@ msgstr ""
 "Vulnerability detected on the computer %s, linked to this ticket. Fix it "
 "before the deadline, or request a waiver if it cannot be fixed in time."
 
+msgid "A risk category needs a name."
+msgstr "A risk category needs a name."
+
+msgid ""
+"A sub-category without its own setting inherits the one of its parent, up to "
+"the family."
+msgstr ""
+"A sub-category without its own setting inherits the one of its parent, up to "
+"the family."
+
+msgid "A year or more"
+msgstr "A year or more"
+
+msgid "Added family"
+msgstr "Added family"
+
+#, php-format
+msgid "Appetite: %s"
+msgstr "Appetite: %s"
+
+msgid "Applicable appetite"
+msgstr "Applicable appetite"
+
+msgid "Built-in"
+msgstr "Built-in"
+
+msgid "Decreasing"
+msgstr "Decreasing"
+
+msgid "Expected change of the exposure in the coming months."
+msgstr "Expected change of the exposure in the coming months."
+
+msgid "How quickly the risk would produce its effects once it occurs."
+msgstr "How quickly the risk would produce its effects once it occurs."
+
+msgid "Immediate (days)"
+msgstr "Immediate (days)"
+
+msgid "Increasing"
+msgstr "Increasing"
+
+#, php-format
+msgid "Inherited from %s"
+msgstr "Inherited from %s"
+
+#, php-format
+msgid "Inherited: %s"
+msgstr "Inherited: %s"
+
+msgid "Manage the risk taxonomy"
+msgstr "Manage the risk taxonomy"
+
+msgid "New family (top level)"
+msgstr "New family (top level)"
+
+msgid ""
+"Optional. The category above follows the family of the chosen sub-category; "
+"the appetite of the sub-category applies, or the one it inherits."
+msgstr ""
+"Optional. The category above follows the family of the chosen sub-category; "
+"the appetite of the sub-category applies, or the one it inherits."
+
+#, php-format
+msgid ""
+"Organise the risk register as a tree: the built-in families, the families "
+"you add (strategic, financial, compliance, fraud, reputation...) and their "
+"sub-categories, on up to %d levels. Appetite and tolerance are then set for "
+"each category, and inherited by its sub-categories."
+msgstr ""
+"Organise the risk register as a tree: the built-in families, the families "
+"you add (strategic, financial, compliance, fraud, reputation...) and their "
+"sub-categories, on up to %d levels. Appetite and tolerance are then set for "
+"each category, and inherited by its sub-categories."
+
+msgid "Place in the tree"
+msgstr "Place in the tree"
+
+msgid "Position against appetite"
+msgstr "Position against appetite"
+
+msgid "Risk indicators use this family: change their category first."
+msgstr "Risk indicators use this family: change their category first."
+
+msgid "Risk taxonomy"
+msgstr "Risk taxonomy"
+
+msgid "Risks are filed in this category: move them to another category first."
+msgstr "Risks are filed in this category: move them to another category first."
+
+msgid "Sub-category"
+msgstr "Sub-category"
+
+msgid "The parent category does not exist."
+msgstr "The parent category does not exist."
+
+#, php-format
+msgid "The taxonomy is limited to %d levels under a family."
+msgstr "The taxonomy is limited to %d levels under a family."
+
+msgid "This category has sub-categories: delete them first."
+msgstr "This category has sub-categories: delete them first."
+
+#, php-format
+msgid "Tolerance: %s"
+msgstr "Tolerance: %s"
+
+msgid "Trend"
+msgstr "Trend"
+
+#, php-format
+msgid "Under %s"
+msgstr "Under %s"
+
+msgid "Unknown risk family."
+msgstr "Unknown risk family."
+
+msgid "Velocity"
+msgstr "Velocity"
+
+msgid "Within months"
+msgstr "Within months"
+
+msgid "Within weeks"
+msgstr "Within weeks"
+
+msgid ""
+"The appetite of each category is set in the Risks menu, page \"Risk appetite "
+"and tolerance\"."
+msgstr ""
+"The appetite of each category is set in the Risks menu, page \"Risk appetite "
+"and tolerance\"."
+
+msgid "Treatment action owners"
+msgstr "Treatment action owners"
+
+#, php-format
+msgid "Profile \"%s\" in the entity of the risk"
+msgstr "Profile \"%s\" in the entity of the risk"
+
+msgid ""
+"Warns by email when a risk treatment plan is completed without reaching the "
+"target risk"
+msgstr ""
+"Warns by email when a risk treatment plan is completed without reaching the "
+"target risk"
+
+msgid "API address"
+msgstr "API address"
+
+msgid ""
+"Ask Mantra for API credentials (client ID and client secret) of the public "
+"API."
+msgstr ""
+"Ask Mantra for API credentials (client ID and client secret) of the public "
+"API."
+
+msgid "Assigned lessons completed: %1$d / %2$d"
+msgstr "Assigned lessons completed: %1$d / %2$d"
+
+msgid "Assigned lessons completed: %s %%"
+msgstr "Assigned lessons completed: %s %%"
+
+msgid "Awareness (Mantra)"
+msgstr "Awareness (Mantra)"
+
+msgid "Awareness lessons completed (Mantra) (%)"
+msgstr "Awareness lessons completed (Mantra) (%)"
+
+msgid "Awareness progress"
+msgstr "Awareness progress"
+
+msgid ""
+"Brings the security awareness followed in Mantra (LibraCyber) into GLPI, in "
+"read only: the lessons followed by each person with their progress and "
+"score, and the results of the phishing simulations (emails opened, links "
+"clicked, data entered, reports). The lessons become online trainings and the "
+"simulations become one phishing campaign per month, so that the existing "
+"rates, dashboards and evidence count them."
+msgstr ""
+"Brings the security awareness followed in Mantra (LibraCyber) into GLPI, in "
+"read only: the lessons followed by each person with their progress and "
+"score, and the results of the phishing simulations (emails opened, links "
+"clicked, data entered, reports). The lessons become online trainings and the "
+"simulations become one phishing campaign per month, so that the existing "
+"rates, dashboards and evidence count them."
+
+msgid "Companies available: %s"
+msgstr "Companies available: %s"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "Completed (%)"
+msgstr "Completed (%)"
+
+msgid "Connection to Mantra (LibraCyber)"
+msgstr "Connection to Mantra (LibraCyber)"
+
+msgid ""
+"Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s "
+"phishing simulation(s) visible."
+msgstr ""
+"Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s "
+"phishing simulation(s) visible."
+
+msgid ""
+"Copy them here. The company ID is only needed when the credentials give "
+"access to several companies: the connection test lists them."
+msgstr ""
+"Copy them here. The company ID is only needed when the credentials give "
+"access to several companies: the connection test lists them."
+
+msgid "Created by the Mantra synchronization"
+msgstr "Created by the Mantra synchronization"
+
+msgid "Data entered (%)"
+msgstr "Data entered (%)"
+
+msgid "Dropped off"
+msgstr "Dropped off"
+
+msgid ""
+"Enter the company ID: these credentials give access to several companies, or "
+"not to the one entered."
+msgstr ""
+"Enter the company ID: these credentials give access to several companies, or "
+"not to the one entered."
+
+msgid "Entity of the trainings and campaigns created"
+msgstr "Entity of the trainings and campaigns created"
+
+msgid "Every 12 hours"
+msgstr "Every 12 hours"
+
+msgid "Every 6 hours"
+msgstr "Every 6 hours"
+
+msgid "Every hour"
+msgstr "Every hour"
+
+msgid ""
+"GLPI reads from Mantra the awareness lessons followed by each person "
+"(progress, score) and the results of the phishing simulations (opened, "
+"clicked, data entered, reported). The people are matched with the GLPI users "
+"by email address. Nothing is ever sent to Mantra."
+msgstr ""
+"GLPI reads from Mantra the awareness lessons followed by each person "
+"(progress, score) and the results of the phishing simulations (opened, "
+"clicked, data entered, reported). The people are matched with the GLPI users "
+"by email address. Nothing is ever sent to Mantra."
+
+msgid ""
+"How long to wait for each answer of Mantra (%1$d seconds by default, from "
+"%2$d to %3$d)."
+msgstr ""
+"How long to wait for each answer of Mantra (%1$d seconds by default, from "
+"%2$d to %3$d)."
+
+msgid "How to prepare Mantra:"
+msgstr "How to prepare Mantra:"
+
+msgid "Last activity"
+msgstr "Last activity"
+
+msgid "Last lesson completed"
+msgstr "Last lesson completed"
+
+msgid "Last synchronization: %s"
+msgstr "Last synchronization: %s"
+
+msgid "Leave empty to use the official address of the Mantra API."
+msgstr "Leave empty to use the official address of the Mantra API."
+
+msgid "Lessons"
+msgstr "Lessons"
+
+msgid "Lessons completed in all: %d"
+msgstr "Lessons completed in all: %d"
+
+msgid "Lessons followed (trainings)"
+msgstr "Lessons followed (trainings)"
+
+msgid "Link clicked (%)"
+msgstr "Link clicked (%)"
+
+msgid "Mantra addresses without GLPI user"
+msgstr "Mantra addresses without GLPI user"
+
+msgid "Mantra asks to slow down; the next synchronization will try again."
+msgstr "Mantra asks to slow down; the next synchronization will try again."
+
+msgid "Mantra could not be reached (network, proxy or timeout)."
+msgstr "Mantra could not be reached (network, proxy or timeout)."
+
+msgid "Mantra has no data of this kind for this company."
+msgstr "Mantra has no data of this kind for this company."
+
+msgid ""
+"Mantra is temporarily unavailable; the next synchronization will try again."
+msgstr ""
+"Mantra is temporarily unavailable; the next synchronization will try again."
+
+msgid "Mantra refused access to this company with these credentials."
+msgstr "Mantra refused access to this company with these credentials."
+
+msgid "Mantra refused the client ID or the client secret."
+msgstr "Mantra refused the client ID or the client secret."
+
+msgid "Mantra returned an error."
+msgstr "Mantra returned an error."
+
+msgid "Mantra sent an unexpected answer."
+msgstr "Mantra sent an unexpected answer."
+
+msgid "Mantra settings saved."
+msgstr "Mantra settings saved."
+
+msgid "Mantra synchronized with errors: see the details below."
+msgstr "Mantra synchronized with errors: see the details below."
+
+msgid "Mantra synchronized."
+msgstr "Mantra synchronized."
+
+msgid ""
+"Mantra: reads the awareness training and the phishing simulations (read only)"
+msgstr ""
+"Mantra: reads the awareness training and the phishing simulations (read only)"
+
+msgid "Manual only"
+msgstr "Manual only"
+
+msgid "Matched with a GLPI user: %d"
+msgstr "Matched with a GLPI user: %d"
+
+msgid "Never synchronized yet."
+msgstr "Never synchronized yet."
+
+msgid "No awareness data read from Mantra for this user."
+msgstr "No awareness data read from Mantra for this user."
+
+msgid "No lesson assigned."
+msgstr "No lesson assigned."
+
+msgid "No lesson read from Mantra yet."
+msgstr "No lesson read from Mantra yet."
+
+msgid "No phishing simulation read from Mantra yet."
+msgstr "No phishing simulation read from Mantra yet."
+
+msgid "No phishing simulation received."
+msgstr "No phishing simulation received."
+
+msgid "Nobody has dropped off or failed to start."
+msgstr "Nobody has dropped off or failed to start."
+
+msgid ""
+"Not saved: the address of the API must start with https:// (or http:// when "
+"internal addresses are allowed), without user name, password or parameters."
+msgstr ""
+"Not saved: the address of the API must start with https:// (or http:// when "
+"internal addresses are allowed), without user name, password or parameters."
+
+msgid "Not set up in Mantra"
+msgstr "Not set up in Mantra"
+
+msgid ""
+"One person counts once per month, with all the steps reached in the month. "
+"Mantra does not track the openings reliably with Microsoft 365: an opening "
+"is then deduced from a click."
+msgstr ""
+"One person counts once per month, with all the steps reached in the month. "
+"Mantra does not track the openings reliably with Microsoft 365: an opening "
+"is then deduced from a click."
+
+msgid "Only the users of this entity (and its sub-entities) are matched."
+msgstr "Only the users of this entity (and its sub-entities) are matched."
+
+msgid "Opened (%)"
+msgstr "Opened (%)"
+
+msgid "People dropping off their awareness training (Mantra)"
+msgstr "People dropping off their awareness training (Mantra)"
+
+msgid "People followed"
+msgstr "People followed"
+
+msgid "People to support"
+msgstr "People to support"
+
+msgid "Phishing simulations by month"
+msgstr "Phishing simulations by month"
+
+msgid "Progress by lesson"
+msgstr "Progress by lesson"
+
+msgid "Read from Mantra on %s."
+msgstr "Read from Mantra on %s."
+
+msgid "Reported (%)"
+msgstr "Reported (%)"
+
+msgid "Results and manual synchronization in the menu: %s"
+msgstr "Results and manual synchronization in the menu: %s"
+
+msgid "Score (%)"
+msgstr "Score (%)"
+
+msgid ""
+"Set up the connection in the plugin configuration (Connectors tab), "
+"synchronize, then follow up the people who dropped off or have not started, "
+"and the addresses that match no GLPI user. Each person's results are also on "
+"their user form. Nothing is ever changed in Mantra."
+msgstr ""
+"Set up the connection in the plugin configuration (Connectors tab), "
+"synchronize, then follow up the people who dropped off or have not started, "
+"and the addresses that match no GLPI user. Each person's results are also on "
+"their user form. Nothing is ever changed in Mantra."
+
+msgid "Synchronization"
+msgstr "Synchronization"
+
+msgid "Synchronize automatically with Mantra"
+msgstr "Synchronize automatically with Mantra"
+
+msgid "Synchronize now"
+msgstr "Synchronize now"
+
+msgid ""
+"The address of Mantra is internal and internal addresses are not allowed."
+msgstr ""
+"The address of Mantra is internal and internal addresses are not allowed."
+
+msgid "The connection to Mantra is not configured."
+msgstr "The connection to Mantra is not configured."
+
+msgid "The connection to Mantra is set up by an administrator in %s."
+msgstr "The connection to Mantra is set up by an administrator in %s."
+
+msgid ""
+"Unknown address, address shared by several users, or user outside the entity "
+"of the connector: fix the email address of the GLPI user, then synchronize "
+"again."
+msgstr ""
+"Unknown address, address shared by several users, or user outside the entity "
+"of the connector: fix the email address of the GLPI user, then synchronize "
+"again."
+
+msgid "Without GLPI user: %d"
+msgstr "Without GLPI user: %d"
+
+msgid "%d item read"
+msgid_plural "%d items read"
+msgstr[0] "%d item read"
+msgstr[1] "%d items read"
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 

@@ -2884,31 +2884,6 @@ range le registre en arbre et permet de fixer l'appétence au bon niveau.
    les cartes du tableau de bord « au-dessus de l'appétence » et « au-delà de la tolérance » suivent
    les mêmes règles.
 
-### Étape 102 : Fonder la cotation des risques sur l'historique des pertes (exigence 6.1.2)
-
-La base des événements de perte garde les faits : pertes, quasi-accidents et gains, reliés aux
-risques du registre et aux tickets, problèmes, changements et incidents de sécurité de GLPI. Les
-trois dernières années suggèrent la probabilité et l'impact de chaque risque.
-
-1. Dans Configuration > Plugins > GRC Manager, onglet **Risques**, carte **Critères de l'historique
-   des pertes**, indiquez la borne haute de chaque niveau d'impact (par exemple Faible jusqu'à
-   1 000, Moyen jusqu'à 10 000, Élevé jusqu'à 100 000 ; Critique au-delà). Les bornes de fréquence
-   annuelle de la probabilité sont proposées par défaut et se modifient au même endroit.
-2. Ouvrez Analyses de risques > **Événements de perte** (ou l'onglet du même nom sur la fiche d'un
-   risque) et cliquez sur **Ajouter** : ce qui s'est passé, la
-   nature (perte, quasi-accident ou gain), la date, le montant, le risque concerné et, au choix, le
-   ticket, le problème, le changement ou l'incident de sécurité qui le documente.
-3. Un incident de sécurité résolu ou clos apparaît dans le cadre **Incidents de sécurité clos à
-   reporter** : **Reporter** ouvre le formulaire déjà rempli (titre, date, risque, ticket et total
-   des coûts saisis sur l'incident), à vérifier puis enregistrer. Le même bouton est dans l'onglet
-   **Événements de perte** de l'incident.
-4. Sur la fiche d'un risque, l'onglet **Événements de perte** compare la cotation actuelle
-   (résiduelle si elle est évaluée) à celle que suggèrent les faits : fréquence annuelle des pertes
-   et quasi-accidents, plus grande perte comparée aux critères d'impact économique. Un encadré rouge
-   signale un risque sous-estimé ; rien n'est modifié automatiquement.
-5. Le cadre **Risques sous-estimés d'après l'historique des pertes** de la page, et la carte du même
-   nom du tableau de bord, listent les risques à revoir.
-
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5639,28 +5614,3 @@ tree, so the appetite can be set at the right level.
 4. **Monitor**: in the register, add the **Sub-category** and **Position against appetite** columns
    to filter the risks beyond tolerance; the dashboard cards "above appetite" and "above tolerance"
    follow the same rules.
-
-### Step 102: Base risk assessment on loss history (requirement 6.1.2)
-
-The loss event register keeps the facts: losses, near misses and gains, linked to the risks of the
-register and to the GLPI tickets, problems, changes and security incidents. The last three years
-suggest the likelihood and the impact of each risk.
-
-1. In Setup > Plugins > GRC Manager, **Risks** tab, **Loss history criteria** card, give the upper
-   limit of each impact level (for example Low up to 1,000, Medium up to 10,000, High up to
-   100,000; Critical above). The annual frequency limits of the likelihood are proposed by default
-   and can be changed in the same place.
-2. Open Risk analyses > **Loss events** (or the tab of the same name on a risk
-   form) and click **Add**: what happened, the kind (loss, near miss or
-   gain), the date, the amount, the risk concerned and, optionally, the ticket, problem, change or
-   security incident that documents it.
-3. A solved or closed security incident appears in the **Closed security incidents to record**
-   box: **Record** opens the form already filled in (title, date, risk, ticket and total of the
-   costs entered on the incident), to check and save. The same button is in the incident's
-   **Loss events** tab.
-4. On a risk form, the **Loss events** tab compares the current assessment (residual when assessed)
-   with the one the facts suggest: annual frequency of losses and near misses, largest loss compared
-   with the economic impact criteria. A red box flags an underestimated risk; nothing is changed
-   automatically.
-5. The **Risks underestimated according to loss history** box of the page, and the dashboard card
-   of the same name, list the risks to review.
