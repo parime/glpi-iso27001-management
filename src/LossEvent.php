@@ -763,7 +763,8 @@ class LossEvent extends LossEventBase
             'max_loss_text'         => Html::formatNumber((float) $assessment['max_loss']),
             'total_loss_text'       => Html::formatNumber((float) $assessment['total_loss']),
             'total_gain_text'       => Html::formatNumber((float) $assessment['total_gain']),
-            'ale_text'              => $assessment['ale'] === null ? '' : Html::formatNumber((float) $assessment['ale']),
+            'ale_text'              => $assessment['ale'] === null
+                ? '' : Html::formatNumber((float) $assessment['ale']),
             'loss_frequency_text'   => Html::formatNumber((float) $assessment['loss_frequency']),
             'average_loss_text'     => Html::formatNumber((float) $assessment['average_loss']),
             'suggested_probability' => is_string($probability) ? ($probabilities[$probability] ?? $probability) : '',
