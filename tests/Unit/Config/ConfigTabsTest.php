@@ -99,7 +99,8 @@ final class ConfigTabsTest extends TestCase
             [
                 // Issue #1183 : critères de l'historique des pertes, juste après la matrice.
                 // Issue #1181 : taxonomie des risques, après l'appétence.
-                'RiskMatrix', 'LossCriteria', 'RiskAppetite', 'RiskTaxonomy', 'KriAlert', 'ConsistencyRules', 'SecurityIncidents',
+                'RiskMatrix', 'LossCriteria', 'RiskAppetite', 'RiskTaxonomy', 'KriAlert', 'ConsistencyRules',
+                'SecurityIncidents',
                 'ContinuityPlan',
                 // Issue #1182 : profils prêts à attribuer.
                 'RiskProfiles',
