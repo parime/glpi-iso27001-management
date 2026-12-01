@@ -62,6 +62,15 @@ class ManagementReview extends ManagementReviewBase
         return 'glpi_plugin_grcmanager_managementreviews';
     }
 
+    /**
+     * Recette des parcours de certification : le titre tient lieu de nom ; sans cela, l'en-tête
+     * de la fiche et les listes déroulantes affichaient « N/A » (même correctif que Risk).
+     */
+    public static function getNameField()
+    {
+        return 'title';
+    }
+
     public static function getTypeName($nb = 0)
     {
         return _n('Management review', 'Management reviews', $nb, 'grcmanager');
@@ -490,6 +499,9 @@ class ManagementReview extends ManagementReviewBase
         if ($before === '' || str_starts_with($before, '0000')) {
             $before = date('Y-m-d');
         }
+        // Recette des parcours de certification : une revue datée dans le futur n'a pas encore eu
+        // lieu ; elle ne peut pas ouvrir la période du dossier (sinon une période d'un seul jour).
+        $before = min($before, date('Y-m-d', strtotime('+1 day')));
         // Issue #536, lot 3 : revue précédente du même périmètre (entité de la revue).
         $where = [
             'review_date' => ['<', $before],

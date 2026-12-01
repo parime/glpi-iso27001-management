@@ -180,7 +180,7 @@
          <div class="card-body">
             <p class="text-muted small">{{ __('One line per requested evidence, with a header line. Recognised columns: Reference, Control (code such as A.5.15), Description, Due date (YYYY-MM-DD or DD/MM/YYYY), Assignee (login). Separator ";" or ",". At most %d lines; invalid lines are listed and not imported.', 'grcmanager')|format(csv_max_rows) }}</p>
             <pre class="small bg-light p-2 mb-3">Reference;Control;Description;Due date;Assignee
-REQ-01;A.5.15;Access review of the last quarter;30/11/2026;jdupont</pre>
+REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/2026;jdupont</pre>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2" id="grc-evreq-import">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
@@ -209,7 +209,9 @@ REQ-01;A.5.15;Access review of the last quarter;30/11/2026;jdupont</pre>
             <p class="text-muted small">
                <i class="ti ti-lock me-1"></i>{{ __('An internal or external auditor can consult this audit only: its controls, the progress, the requests already submitted with their submitted documents, and the findings. Documents still being prepared, the working documents and the notes of the audit stay hidden. The access ends on its end date and can be revoked at any time; every download is recorded in the "Document access" tab.', 'grcmanager') }}
                {{ __('The auditor\'s account does not need any right on this plugin: a simplified interface profile is enough. Give them the address of the auditor space:', 'grcmanager') }}
-               <a href="{{ space_url }}" id="grc-evreq-space-url">{{ space_url }}</a>
+               {# Recette des parcours de certification : adresse à transmettre, pas un lien (elle répond
+                  « accès refusé » à qui n'a pas d'accès auditeur en vigueur, administrateur compris). #}
+               <code class="user-select-all" id="grc-evreq-space-url">{{ space_url }}</code>
             </p>
             <table class="table table-sm table-vcenter" id="grc-auditor-accesses">
                <thead>

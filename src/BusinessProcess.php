@@ -546,7 +546,12 @@ class BusinessProcess extends BusinessProcessBase
             // Issue #771, lot 3 : qui appeler pendant la crise (contacts officiels lisibles).
             'show_contacts'      => OfficialContact::canView(),
             'contacts'           => OfficialContact::forContinuityPlan($only),
-            'perimeter'          => EntityPerimeter::isMultiEntity(),
+            // Recette des parcours de certification : nom de l'entité (en-tête « Périmètre : »), pas un
+            // booléen qui s'affichait « Périmètre : 1 ».
+            'perimeter'          => EntityPerimeter::isMultiEntity()
+                ? (string) Dropdown::getDropdownName('glpi_entities', $only !== null
+                    ? (int) $only->fields['entities_id'] : Session::getActiveEntity())
+                : '',
             'show_summary'       => $only === null,
             'show_risks'         => $showRisks,
             'categories'         => BusinessImpact::getCategoryLabels(),
