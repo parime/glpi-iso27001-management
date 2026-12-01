@@ -105,7 +105,6 @@ final class RiskTaxonomyBlock extends ConfigBlock
             'taxonomy_parents' => ['new_family' => __('New family (top level)', 'grcmanager')] + $parents,
             'taxonomy_max_depth' => RiskTaxonomyRules::MAX_DEPTH,
             'taxonomy_can_edit'  => RiskCategory::canUpdate(),
-            'appetite_url'       => RiskAppetite::getSearchURL(),
         ];
     }
 

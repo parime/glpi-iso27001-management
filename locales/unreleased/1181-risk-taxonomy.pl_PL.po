@@ -75,9 +75,6 @@ msgstr "Taksonomia ryzyk"
 msgid "Risks are filed in this category: move them to another category first."
 msgstr "W tej kategorii są ryzyka: najpierw przenieś je do innej kategorii."
 
-msgid "Set the appetite by category"
-msgstr "Ustal apetyt według kategorii"
-
 msgid "Sub-category"
 msgstr "Podkategoria"
 
@@ -113,3 +110,6 @@ msgstr "W ciągu miesięcy"
 
 msgid "Within weeks"
 msgstr "W ciągu tygodni"
+
+msgid "The appetite of each category is set in the Risks menu, page \"Risk appetite and tolerance\"."
+msgstr "Apetyt każdej kategorii ustala się w menu Ryzyka, na stronie „Apetyt i tolerancja ryzyka”."

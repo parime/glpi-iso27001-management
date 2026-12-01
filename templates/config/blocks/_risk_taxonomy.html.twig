@@ -20,7 +20,7 @@
     <h4><i class="ti ti-sitemap me-1"></i>{{ __('Risk taxonomy', 'grcmanager') }}</h4>
     <p class="text-muted">
       {{ __('Organise the risk register as a tree: the built-in families, the families you add (strategic, financial, compliance, fraud, reputation...) and their sub-categories, on up to %d levels. Appetite and tolerance are then set for each category, and inherited by its sub-categories.', 'grcmanager')|format(taxonomy_max_depth) }}
-      <a href="{{ appetite_url }}"><i class="ti ti-gauge me-1"></i>{{ __('Set the appetite by category', 'grcmanager') }}</a>
+      <i class="ti ti-gauge ms-1 me-1" aria-hidden="true"></i>{{ __('The appetite of each category is set in the Risks menu, page "Risk appetite and tolerance".', 'grcmanager') }}
     </p>
     <div class="table-responsive">
       <table class="table table-sm align-middle" data-grc-taxonomy>
