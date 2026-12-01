@@ -34,8 +34,10 @@ use GlpiPlugin\Grcmanager\Services\Risk\RiskAppetiteRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskItemLinkNormalizer;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskScale;
+use GlpiPlugin\Grcmanager\Services\Risk\RiskTaxonomyRules;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentEffectivenessRules;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
+use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Traits\RiskAssessmentTrait;
 use Log;
 use Session;
@@ -59,7 +61,9 @@ use User;
  */
 class Risk extends RiskBase
 {
-    use RiskAssessmentTrait;
+    use RiskAssessmentTrait {
+        getCategories as private traitCategories;
+    }
 
     // Registre sensible : droit dédié, voir Installer::SENSITIVE_RIGHT.
     public const RIGHTNAME = 'plugin_grcmanager_sensitive';
@@ -100,6 +104,61 @@ class Risk extends RiskBase
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_grcmanager_risks';
+    }
+
+    /**
+     * Issue #1181 : familles du registre, les cinq d'origine puis celles ajoutées par l'organisation
+     * dans la taxonomie (RiskCategory, clé « tx<id> »). Tous les écrans qui proposent ou affichent une
+     * catégorie de risque (registre, indicateurs, audits, notifications) les reçoivent ainsi.
+     *
+     * @return array<string, string>
+     */
+    public static function getCategories(): array
+    {
+        return self::traitCategories() + RiskCategory::families();
+    }
+
+    /**
+     * Issue #1181 : les cinq familles d'origine seules.
+     *
+     * @return array<string, string>
+     */
+    public static function builtinCategories(): array
+    {
+        return self::traitCategories();
+    }
+
+    /**
+     * Issue #1181 : sous-catégorie, vélocité et tendance. La famille suit la sous-catégorie choisie
+     * (côté serveur) ; une sous-catégorie qui n'appartient plus à la famille choisie est retirée.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
+    private function applyTaxonomy(array $input): array
+    {
+        if (array_key_exists('plugin_grcmanager_riskcategories_id', $input)) {
+            $nodeId = (int) $input['plugin_grcmanager_riskcategories_id'];
+            if ($nodeId > 0 && RiskCategory::isSubcategory($nodeId)) {
+                $input['category'] = RiskCategory::familyOf($nodeId);
+            } else {
+                $input['plugin_grcmanager_riskcategories_id'] = 0;
+            }
+        } elseif (isset($input['category'])) {
+            $current = (int) ($this->fields['plugin_grcmanager_riskcategories_id'] ?? 0);
+            if ($current > 0 && RiskCategory::familyOf($current) !== (string) $input['category']) {
+                $input['plugin_grcmanager_riskcategories_id'] = 0;
+            }
+        }
+        if (array_key_exists('velocity', $input)) {
+            $input['velocity'] = RiskTaxonomyRules::normalizeVelocity($input['velocity']);
+        }
+        if (array_key_exists('trend', $input)) {
+            $input['trend'] = RiskTaxonomyRules::normalizeTrend($input['trend']);
+        }
+        unset($input['appetite_position']);
+
+        return $input;
     }
 
     /**
@@ -225,6 +284,7 @@ class Risk extends RiskBase
         if (array_key_exists('external_ref', $input)) {
             $input['external_ref'] = mb_substr(trim((string) $input['external_ref']), 0, 100);
         }
+        $input = $this->applyTaxonomy($input);
         $input = $this->computeRiskLevel($input);
         $input = $this->computeResidualLevel($input);
 
@@ -355,7 +415,14 @@ class Risk extends RiskBase
         $category  = (string) ($input['category'] ?? ($this->fields['category'] ?? ''));
         $level     = self::appetiteLevel($input + $this->fields);
         $treatment = (string) ($input['treatment'] ?? ($this->fields['treatment'] ?? ''));
-        $position  = RiskAppetite::positionFor($category, $level);
+        // Issue #1181 : appétence de la sous-catégorie, héritée de ses parents puis de la famille.
+        $position  = RiskAppetite::positionForCategory(
+            $category,
+            (int) ($input['plugin_grcmanager_riskcategories_id'] ?? ($this->fields['plugin_grcmanager_riskcategories_id'] ?? 0)),
+            $level
+        );
+        // Position enregistrée pour filtrer et trier le registre (RiskAppetite::refreshPositions()).
+        $input['appetite_position'] = $position;
         $owner     = (int) ($input['users_id'] ?? ($this->fields['users_id'] ?? 0));
         $signedBy  = (int) ($this->fields['users_id_acceptance'] ?? 0);
         // Issue #1182 : une signature du propriétaire du risque (devenu propriétaire après coup, ou
@@ -625,6 +692,39 @@ class Risk extends RiskBase
             'massiveaction' => false,
         ];
 
+        // Issue #1181 : sous-catégorie de la taxonomie, position par rapport à l'appétence
+        // (enregistrée, pour filtrer et trier le registre), vélocité et tendance.
+        $tab[] = [
+            'id'            => 21,
+            'table'         => $this->getTable(),
+            'field'         => 'plugin_grcmanager_riskcategories_id',
+            'name'          => __('Sub-category', 'grcmanager'),
+            'datatype'      => 'specific',
+            'massiveaction' => false,
+        ];
+        $tab[] = [
+            'id'            => 22,
+            'table'         => $this->getTable(),
+            'field'         => 'appetite_position',
+            'name'          => __('Position against appetite', 'grcmanager'),
+            'datatype'      => 'specific',
+            'massiveaction' => false,
+        ];
+        $tab[] = [
+            'id'       => 23,
+            'table'    => $this->getTable(),
+            'field'    => 'velocity',
+            'name'     => __('Velocity', 'grcmanager'),
+            'datatype' => 'specific',
+        ];
+        $tab[] = [
+            'id'       => 24,
+            'table'    => $this->getTable(),
+            'field'    => 'trend',
+            'name'     => __('Trend', 'grcmanager'),
+            'datatype' => 'specific',
+        ];
+
         // Issue #602 : référence du risque dans le registre tenu en tableur (clé de l'import CSV).
         $tab[] = [
             'id'       => 16,
@@ -677,6 +777,11 @@ class Risk extends RiskBase
                 ? htmlescape(__('To be assessed', 'grcmanager'))
                 : htmlescape(self::formatScore($value));
         }
+        // Issue #1181 : sous-catégorie, position, vélocité et tendance.
+        $taxonomy = self::taxonomyValueToDisplay($field, (string) ($values[$field] ?? ''));
+        if ($taxonomy !== null) {
+            return $taxonomy;
+        }
         // Issue #1182 : risque cible, vide tant qu'il n'est pas défini.
         if ($field === 'target_level') {
             $value = (string) ($values[$field] ?? '');
@@ -723,6 +828,11 @@ class Risk extends RiskBase
         $options['name']    = $name;
         $options['value']   = $values[$field] ?? '';
 
+        // Issue #1181 : listes de la taxonomie, de la position, de la vélocité et de la tendance.
+        $choices = self::taxonomyChoices($field);
+        if ($choices !== null) {
+            return Dropdown::showFromArray($name, $choices, $options);
+        }
         $residual = self::RESIDUAL_FIELDS + ['target_level' => 'risk_level'];
         $common = self::commonValueToSelect($residual[$field] ?? $field, $name, $options);
         if ($common !== null) {
@@ -799,10 +909,7 @@ class Risk extends RiskBase
             'asset_groups'        => $assetGroups,
             'supplier_groups'     => $supplierGroups,
             // Issue #378 : position par rapport à l'appétence, acceptation formelle, KRI liés.
-            'appetite_position'   => $isNew ? RiskAppetiteRules::UNDEFINED : RiskAppetite::positionFor(
-                (string) $this->fields['category'],
-                self::appetiteLevel($this->fields)
-            ),
+            'appetite_position'   => $isNew ? RiskAppetiteRules::UNDEFINED : RiskAppetite::positionForRisk($this->fields),
             'residual_probabilities' => ['' => __('To be assessed', 'grcmanager')] + self::getProbabilities(),
             'residual_impacts'    => ['' => __('To be assessed', 'grcmanager')] + self::getImpacts(),
             'residual_badge'      => (string) ($this->fields['residual_level'] ?? '') !== ''
@@ -821,13 +928,13 @@ class Risk extends RiskBase
             'direction_group'     => RiskAppetite::getDirectionGroupId() > 0
                 ? Dropdown::getDropdownName('glpi_groups', RiskAppetite::getDirectionGroupId()) : '',
             'needs_direction'     => !$isNew && RiskAppetiteRules::needsDirectionSignature(
-                RiskAppetite::positionFor((string) $this->fields['category'], self::appetiteLevel($this->fields)),
+                RiskAppetite::positionForRisk($this->fields),
                 (string) $this->fields['treatment'],
                 RiskAppetite::getDirectionGroupId() > 0,
                 (int) ($this->fields['is_direction_acceptance'] ?? 0) === 1
             ),
             'indicators'          => $isNew ? [] : RiskIndicator::forRisk((int) $ID),
-        ] + $this->effectivenessFormData($isNew));
+        ] + $this->effectivenessFormData($isNew) + $this->taxonomyFormData($isNew));
 
         // Issue #31 : le plan de traitement est un vrai enfant (ajout, statut, suppression par
         // ligne) qui poste vers front/risktreatmentaction.form.php, donc hors du formulaire du risque.
@@ -873,6 +980,98 @@ class Risk extends RiskBase
         }
 
         return true;
+    }
+
+    /**
+     * Issue #1181 : variables du gabarit pour la sous-catégorie, la vélocité, la tendance et
+     * l'origine de l'appétence appliquée (catégorie qui la fixe).
+     *
+     * @return array<string, mixed>
+     */
+    private function taxonomyFormData(bool $isNew): array
+    {
+        $category = (string) ($this->fields['category'] ?? '');
+        $nodeId = (int) ($this->fields['plugin_grcmanager_riskcategories_id'] ?? 0);
+        $effective = RiskCategory::effective($category, $nodeId);
+
+        return [
+            'subcategories'   => [0 => Dropdown::EMPTY_VALUE] + RiskCategory::subcategoryOptions(),
+            'subcategory_id'  => $nodeId,
+            'velocities'      => ['' => __('Not assessed', 'grcmanager')] + self::getVelocities(),
+            'trends'          => ['' => __('Not assessed', 'grcmanager')] + self::getTrends(),
+            'appetite_source' => $isNew ? '' : RiskCategory::sourceLabel($effective, $category),
+            'appetite_levels' => $isNew || !$effective['defined'] ? null : [
+                'appetite'  => self::getRiskLevels()[$effective['appetite']] ?? '',
+                'tolerance' => self::getRiskLevels()[$effective['tolerance'] ?: $effective['appetite']] ?? '',
+            ],
+        ];
+    }
+
+    /**
+     * Issue #1181 : vélocité (délai avant que le risque produise ses effets).
+     *
+     * @return array<string, string>
+     */
+    public static function getVelocities(): array
+    {
+        return [
+            'immediate' => __('Immediate (days)', 'grcmanager'),
+            'weeks'     => __('Within weeks', 'grcmanager'),
+            'months'    => __('Within months', 'grcmanager'),
+            'years'     => __('A year or more', 'grcmanager'),
+        ];
+    }
+
+    /**
+     * Issue #1181 : tendance de l'exposition.
+     *
+     * @return array<string, string>
+     */
+    public static function getTrends(): array
+    {
+        return [
+            'increasing' => __('Increasing', 'grcmanager'),
+            'stable'     => __('Stable', 'grcmanager'),
+            'decreasing' => __('Decreasing', 'grcmanager'),
+        ];
+    }
+
+    /**
+     * Issue #1181 : choix proposés par le filtre du registre pour les colonnes de la taxonomie.
+     *
+     * @return array<int|string, string>|null
+     */
+    private static function taxonomyChoices(string $field): ?array
+    {
+        return match ($field) {
+            'plugin_grcmanager_riskcategories_id' => [0 => __('None', 'grcmanager')] + RiskCategory::subcategoryOptions(),
+            'appetite_position' => RiskAppetite::getPositions(),
+            'velocity'          => ['' => __('Not assessed', 'grcmanager')] + self::getVelocities(),
+            'trend'             => ['' => __('Not assessed', 'grcmanager')] + self::getTrends(),
+            default             => null,
+        };
+    }
+
+    /**
+     * Issue #1181 : affichage des colonnes de la taxonomie dans le registre (texte échappé ici).
+     */
+    private static function taxonomyValueToDisplay(string $field, string $value): ?string
+    {
+        switch ($field) {
+            case 'plugin_grcmanager_riskcategories_id':
+                return (int) $value > 0 ? htmlescape(RiskCategory::pathLabel((int) $value)) : '';
+            case 'appetite_position':
+                $badge = RiskAppetite::positionBadgeData($value === '' ? RiskAppetiteRules::UNDEFINED : $value);
+
+                return Badge::html($badge['class'], $badge['icon'], $badge['label']);
+            case 'velocity':
+            case 'trend':
+                $labels = $field === 'velocity' ? self::getVelocities() : self::getTrends();
+
+                return htmlescape($labels[$value] ?? __('Not assessed', 'grcmanager'));
+        }
+
+        return null;
     }
 
     /**
