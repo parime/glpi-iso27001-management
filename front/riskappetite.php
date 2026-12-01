@@ -30,6 +30,13 @@ if (isset($_POST['save_appetite'])) {
     Session::checkRight(\GlpiPlugin\Grcmanager\RiskAppetite::RIGHTNAME, UPDATE);
     $posted = $_POST['appetite'] ?? [];
     $rejected = \GlpiPlugin\Grcmanager\RiskAppetite::save(is_array($posted) ? $posted : []);
+    // Issue #1181 : appétence des sous-catégories, puis position de chaque risque recalculée.
+    $nodes = $_POST['node_appetite'] ?? [];
+    $rejected = array_merge(
+        $rejected,
+        \GlpiPlugin\Grcmanager\RiskAppetite::saveSubcategories(is_array($nodes) ? $nodes : [])
+    );
+    \GlpiPlugin\Grcmanager\RiskAppetite::refreshPositions();
     if ($rejected !== []) {
         Session::addMessageAfterRedirect(
             htmlescape(__(
@@ -52,20 +59,11 @@ if (isset($_POST['save_appetite'])) {
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('riskappetite');
 
-$settings = \GlpiPlugin\Grcmanager\RiskAppetite::all();
+// Issue #1181 : familles et sous-catégories en arbre, appétence propre ou héritée.
 $categories = [];
-foreach (\GlpiPlugin\Grcmanager\Risk::getCategories() as $key => $label) {
-    $row = $settings[$key] ?? null;
-    $categories[] = [
-        'key'       => $key,
-        'label'     => $label,
-        'appetite'  => (string) ($row['appetite_level'] ?? ''),
-        'tolerance' => (string) ($row['tolerance_level'] ?? ''),
-        'statement' => (string) ($row['statement'] ?? ''),
-        'approver'  => $row === null ? '' : getUserName((int) $row['users_id_approval']),
-        'by_direction' => (int) ($row['is_direction_approval'] ?? 0) === 1,
-        'approved'  => (string) ($row['date_approval'] ?? ''),
-    ];
+foreach (\GlpiPlugin\Grcmanager\RiskAppetite::treeRows() as $row) {
+    $row['field'] = $row['id'] > 0 ? 'node_appetite[' . $row['id'] . ']' : 'appetite[' . $row['family'] . ']';
+    $categories[] = $row;
 }
 $risks = [];
 foreach (\GlpiPlugin\Grcmanager\RiskAppetite::risksAboveAppetite() as $risk) {
@@ -73,7 +71,9 @@ foreach (\GlpiPlugin\Grcmanager\RiskAppetite::risksAboveAppetite() as $risk) {
     $risks[] = [
         'title'           => (string) $risk['title'],
         'url'             => \GlpiPlugin\Grcmanager\Risk::getFormURLWithID((int) $risk['id']),
-        'category'        => \GlpiPlugin\Grcmanager\Risk::getCategories()[$risk['category']] ?? '',
+        'category'        => (int) ($risk['plugin_grcmanager_riskcategories_id'] ?? 0) > 0
+            ? \GlpiPlugin\Grcmanager\RiskCategory::pathLabel((int) $risk['plugin_grcmanager_riskcategories_id'])
+            : (\GlpiPlugin\Grcmanager\Risk::getCategories()[$risk['category']] ?? ''),
         'level_badge'     => \GlpiPlugin\Grcmanager\RiskAppetite::levelBadgeData((string) $risk['risk_level']),
         'treatment'       => \GlpiPlugin\Grcmanager\Risk::getTreatments()[$risk['treatment']] ?? '',
         'above_tolerance' => $risk['position'] === RiskAppetiteRules::ABOVE_TOLERANCE,
@@ -95,6 +95,10 @@ TemplateRenderer::getInstance()->display('@grcmanager/risk_appetite.html.twig', 
     'can_update' => \GlpiPlugin\Grcmanager\RiskAppetite::canUpdate(),
     'action'     => \GlpiPlugin\Grcmanager\RiskAppetite::getSearchURL(),
     'risks'      => $risks,
+    // Issue #1181 : lien vers la gestion de la taxonomie (configuration, onglet Risques).
+    'can_edit_taxonomy' => \GlpiPlugin\Grcmanager\RiskAppetite::canUpdate()
+        && Session::haveRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, READ),
+    'register_url' => \GlpiPlugin\Grcmanager\Risk::getSearchURL(),
     'kri_url'    => \GlpiPlugin\Grcmanager\RiskIndicator::getSearchURL(),
     'direction_groups_id' => \GlpiPlugin\Grcmanager\RiskAppetite::getDirectionGroupId(),
     // Issue #656 : lien vers le réglage, pour qui peut le modifier.
