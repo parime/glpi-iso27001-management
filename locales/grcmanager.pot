@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:45+0000\n"
+"POT-Creation-Date: 2026-12-01 19:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -901,6 +901,14 @@ msgstr[1] ""
 msgid "Every decision already has its action."
 msgstr ""
 
+#: front/mantra.php:40
+msgid "Mantra synchronized."
+msgstr ""
+
+#: front/mantra.php:41
+msgid "Mantra synchronized with errors: see the details below."
+msgstr ""
+
 #: front/maturitycampaign.form.php:52
 #, php-format
 msgid "%d control updated."
@@ -1086,30 +1094,30 @@ msgid "Email received"
 msgstr ""
 
 #: front/phishingimport.php:131 templates/_phishing_rates.html.twig
-#: templates/gap_stock.html.twig templates/my_phishing_tab.html.twig
-#: templates/pdf/gap_stock_report.html.twig
+#: templates/gap_stock.html.twig templates/mantra_user_tab.html.twig
+#: templates/my_phishing_tab.html.twig templates/pdf/gap_stock_report.html.twig
 #: templates/phishing_results_tab.html.twig
 msgid "Opened"
 msgstr ""
 
 #: front/phishingimport.php:132 src/PhishingCampaign.php:478
 #: templates/_phishing_groups.html.twig templates/_phishing_rates.html.twig
-#: templates/my_phishing_tab.html.twig templates/phishing_results_tab.html.twig
-#: templates/phishing_trend.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
+#: templates/phishing_results_tab.html.twig templates/phishing_trend.html.twig
 msgid "Link clicked"
 msgstr ""
 
 #: front/phishingimport.php:133 src/PhishingCampaign.php:479
 #: templates/_phishing_groups.html.twig templates/_phishing_rates.html.twig
-#: templates/my_phishing_tab.html.twig templates/phishing_results_tab.html.twig
-#: templates/phishing_trend.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
+#: templates/phishing_results_tab.html.twig templates/phishing_trend.html.twig
 msgid "Data entered"
 msgstr ""
 
 #: front/phishingimport.php:134 src/PhishingCampaign.php:480
 #: templates/_phishing_groups.html.twig templates/_phishing_rates.html.twig
-#: templates/my_phishing_tab.html.twig templates/phishing_results_tab.html.twig
-#: templates/phishing_trend.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
+#: templates/phishing_results_tab.html.twig templates/phishing_trend.html.twig
 msgid "Reported"
 msgstr ""
 
@@ -1434,7 +1442,7 @@ msgstr ""
 msgid "Risk register"
 msgstr ""
 
-#: front/riskappetite.php:36
+#: front/riskappetite.php:43
 msgid ""
 "The tolerance cannot be below the appetite: these categories were not saved."
 msgstr ""
@@ -1876,7 +1884,7 @@ msgstr ""
 #: templates/dashboard_perimeters.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/pdf/risk_committee_report.html.twig
-#: templates/risk_committee_report.html.twig
+#: templates/risk_appetite.html.twig templates/risk_committee_report.html.twig
 msgid "Open risks"
 msgstr ""
 
@@ -2728,7 +2736,7 @@ msgstr ""
 #: src/NotificationTargetRiskIndicator.php:150 src/Objective.php:168
 #: src/PersonnelCompliance.php:757 src/PhysicalSecurityAssessment.php:436
 #: src/Policy.php:195 src/ProcessingActivity.php:551
-#: src/ProcessingActivity.php:984 src/Risk.php:533 src/RiskIndicator.php:890
+#: src/ProcessingActivity.php:984 src/Risk.php:601 src/RiskIndicator.php:890
 #: src/RiskRegisterImport.php:614 src/SupplierRisk.php:252
 #: templates/_personnel_compliance.html.twig
 #: templates/access_review_form.html.twig
@@ -2781,6 +2789,7 @@ msgstr ""
 
 #: src/AccessReview.php:318 templates/access_review_form.html.twig
 #: templates/business_process_programme.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/control_test_tab.html.twig
 #: templates/pdf/access_review_report.html.twig
 #: templates/periodic_reviews.html.twig
@@ -3802,7 +3811,7 @@ msgstr ""
 msgid "Exposure to the Internet"
 msgstr ""
 
-#: src/AssetClassification.php:218 src/Risk.php:1125
+#: src/AssetClassification.php:218 src/Risk.php:1328
 #: src/ZabbixMonitoring.php:137 templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
@@ -3920,10 +3929,11 @@ msgstr ""
 #: src/NotificationTargetPersonalDigest.php:190
 #: src/NotificationTargetPolicy.php:132
 #: src/NotificationTargetPolicyVersion.php:139
-#: src/NotificationTargetReportedRisk.php:113 src/NotificationTargetRisk.php:95
+#: src/NotificationTargetReportedRisk.php:113
+#: src/NotificationTargetRisk.php:176
 #: src/NotificationTargetSupplierRisk.php:117
 #: src/NotificationTargetTraining.php:127 src/Objective.php:159
-#: src/Policy.php:178 src/PolicyCoverage.php:683 src/Risk.php:475
+#: src/Policy.php:178 src/PolicyCoverage.php:683 src/Risk.php:543
 #: src/RiskRegisterImport.php:602 src/SupplierRisk.php:179 src/Training.php:546
 #: templates/audit_checklist_tab.html.twig
 #: templates/audit_findings_tab.html.twig templates/audit_form.html.twig
@@ -4473,7 +4483,8 @@ msgstr ""
 #: templates/configuration_compliance_report.html.twig
 #: templates/control_test_sample.html.twig templates/control_test_tab.html.twig
 #: templates/crisis_room.html.twig templates/edr_import.html.twig
-#: templates/pdf/action_log.html.twig templates/pdf/continuity_plan.html.twig
+#: templates/mantra_user_tab.html.twig templates/pdf/action_log.html.twig
+#: templates/pdf/continuity_plan.html.twig
 #: templates/pdf/control_test_record.html.twig
 #: templates/pdf/internal_audit_report.html.twig
 #: templates/tabs/action_log.html.twig
@@ -6000,8 +6011,8 @@ msgid ""
 "deadlines."
 msgstr ""
 
-#: src/CertificationReadiness.php:1297 src/Objective.php:82
-#: src/Objective.php:272
+#: src/CertificationReadiness.php:1297 src/MantraAwareness.php:604
+#: src/Objective.php:82 src/Objective.php:272
 msgid "On track"
 msgstr ""
 
@@ -6739,7 +6750,8 @@ msgstr ""
 
 #: src/ComplianceObligation.php:111 src/ComplianceObligation.php:347
 #: src/CustomRequirement.php:58 src/PhysicalSecurity.php:94
-#: src/ProcessingActivity.php:212
+#: src/ProcessingActivity.php:212 src/Risk.php:1003 src/Risk.php:1004
+#: src/Risk.php:1053 src/Risk.php:1054 src/Risk.php:1075
 #: templates/maturity_campaign_compare_tab.html.twig
 #: templates/maturity_campaign_grid_tab.html.twig
 #: templates/risk_scale_change.html.twig
@@ -6760,7 +6772,7 @@ msgstr ""
 #: src/ComplianceObligation.php:232 src/ContextItem.php:866
 #: src/ContextItem.php:942 src/NetworkFlow.php:286 src/Objective.php:200
 #: src/Policy.php:219 src/ProcessingActivity.php:572
-#: src/ProcessingActivity.php:987 src/Risk.php:524 src/RiskIndicator.php:917
+#: src/ProcessingActivity.php:987 src/Risk.php:592 src/RiskIndicator.php:917
 #: src/RiskRegisterImport.php:611 src/RiskRegisterImport.php:612
 #: src/SupplierRisk.php:243 templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -6780,8 +6792,8 @@ msgstr ""
 #: src/ComplianceObligation.php:241 src/ContextItem.php:867
 #: src/ContextItem.php:946 src/ManagementReview.php:369
 #: src/NotificationTargetComplianceObligation.php:96
-#: src/NotificationTargetContextItem.php:143 src/NotificationTargetRisk.php:98
-#: src/NotificationTargetSupplierRisk.php:121 src/Risk.php:541
+#: src/NotificationTargetContextItem.php:143 src/NotificationTargetRisk.php:179
+#: src/NotificationTargetSupplierRisk.php:121 src/Risk.php:609
 #: src/RiskRegisterImport.php:613 src/SupplierRisk.php:260
 #: templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -7053,6 +7065,50 @@ msgid ""
 "\"Unknown\". Enter another DNS server."
 msgstr ""
 
+#: src/Config/Block/MantraConnectorBlock.php:74
+msgid "Every hour"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:75
+msgid "Every 6 hours"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:76
+msgid "Every 12 hours"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:77 src/PersonalDigest.php:75
+#: src/VulnerabilityDigest.php:96
+msgid "Every day"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:78 src/PersonalDigest.php:76
+#: src/VulnerabilityDigest.php:97
+msgid "Every week"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:146
+msgid ""
+"Not saved: the address of the API must start with https:// (or http:// when "
+"internal addresses are allowed), without user name, password or parameters."
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:158
+msgid "Mantra settings saved."
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:169
+#, php-format
+msgid "Companies available: %s"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:179
+#, php-format
+msgid ""
+"Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s "
+"phishing simulation(s) visible."
+msgstr ""
+
 #: src/Config/Block/MfaRemoteAccessBlock.php:102
 msgid "Remote access groups saved."
 msgstr ""
@@ -7067,6 +7123,10 @@ msgstr ""
 
 #: src/Config/Block/RiskProfilesBlock.php:91
 msgid "The profile was not created: you need at least the rights it gives."
+msgstr ""
+
+#: src/Config/Block/RiskTaxonomyBlock.php:105
+msgid "New family (top level)"
 msgstr ""
 
 #: src/Config/Block/UptimeKumaConnectorBlock.php:154
@@ -7164,7 +7224,7 @@ msgstr ""
 msgid "Fleet"
 msgstr ""
 
-#: src/Config/Tab/ConnectorsTab.php:34
+#: src/Config/Tab/ConnectorsTab.php:34 src/MantraAwareness.php:865
 msgid "Connectors"
 msgstr ""
 
@@ -7908,8 +7968,8 @@ msgstr ""
 msgid "Hosting provider"
 msgstr ""
 
-#: src/ContextItem.php:203 src/Risk.php:677 src/Risk.php:692 src/Risk.php:806
-#: src/Risk.php:807 templates/_risk_trajectory_register.html.twig
+#: src/ContextItem.php:203 src/Risk.php:778 src/Risk.php:798 src/Risk.php:916
+#: src/Risk.php:917 templates/_risk_trajectory_register.html.twig
 #: templates/risk_form.html.twig templates/risk_review_tab.html.twig
 #: templates/risk_trajectory_tab.html.twig
 #: templates/tabs/supplier_security.html.twig
@@ -7950,13 +8010,14 @@ msgid "Internal or external"
 msgstr ""
 
 #: src/ContextItem.php:856 src/ContextItem.php:930
-#: src/NotificationTargetRisk.php:96
+#: src/NotificationTargetRisk.php:177
 #: src/NotificationTargetRiskIndicator.php:158
 #: src/NotificationTargetSupplierRisk.php:119 src/Playbook.php:214
-#: src/Policy.php:248 src/Risk.php:484 src/RiskIndicator.php:914
+#: src/Policy.php:248 src/Risk.php:552 src/RiskIndicator.php:914
 #: src/RiskRegisterImport.php:604 src/SupplierRisk.php:203
-#: templates/ad_security_audit.html.twig templates/context_item_form.html.twig
-#: templates/pdf/context_report.html.twig
+#: templates/ad_security_audit.html.twig
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#: templates/context_item_form.html.twig templates/pdf/context_report.html.twig
 #: templates/pdf/risk_register_report.html.twig templates/policy_form.html.twig
 #: templates/reported_risk_queue.html.twig templates/risk_appetite.html.twig
 #: templates/risk_form.html.twig templates/supplier_risk_form.html.twig
@@ -8391,8 +8452,8 @@ msgstr ""
 msgid "Partially applicable"
 msgstr ""
 
-#: src/Control.php:152 src/Control.php:1364 src/Objective.php:81
-#: src/Objective.php:271
+#: src/Control.php:152 src/Control.php:1364 src/MantraAwareness.php:607
+#: src/Objective.php:81 src/Objective.php:271
 msgid "Not started"
 msgstr ""
 
@@ -12227,6 +12288,37 @@ msgstr ""
 msgid "Mail domains without an enforced DMARC policy (%)"
 msgstr ""
 
+#: src/Feature/MantraAwarenessFeature.php:47
+msgid ""
+"Brings the security awareness followed in Mantra (LibraCyber) into GLPI, in "
+"read only: the lessons followed by each person with their progress and "
+"score, and the results of the phishing simulations (emails opened, links "
+"clicked, data entered, reports). The lessons become online trainings and the "
+"simulations become one phishing campaign per month, so that the existing "
+"rates, dashboards and evidence count them."
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:55
+msgid ""
+"Set up the connection in the plugin configuration (Connectors tab), "
+"synchronize, then follow up the people who dropped off or have not started, "
+"and the addresses that match no GLPI user. Each person's results are also on "
+"their user form. Nothing is ever changed in Mantra."
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:61 src/PageHelp.php:793
+#: src/PageHelp.php:806
+msgid "ISO/IEC 27001, clause 7.3 and control A.6.3"
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:71 src/MantraAwareness.php:1050
+msgid "Awareness lessons completed (Mantra) (%)"
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:76 src/MantraAwareness.php:1032
+msgid "People dropping off their awareness training (Mantra)"
+msgstr ""
+
 #: src/Feature/MfaCoverageFeature.php:42
 msgid ""
 "Shows which active accounts are protected by multi-factor authentication: "
@@ -12434,12 +12526,12 @@ msgid "ISO/IEC 27001, clauses 9.1 and 9.3"
 msgstr ""
 
 #: src/Feature/RiskTreatmentEffectivenessFeature.php:36
-#: src/RiskEffectiveness.php:246
+#: src/RiskEffectiveness.php:261
 msgid "Treatment plans completed without reaching the target"
 msgstr ""
 
 #: src/Feature/RiskTreatmentEffectivenessFeature.php:42
-#: src/RiskEffectiveness.php:262
+#: src/RiskEffectiveness.php:277
 msgid "Risk acceptances to renew"
 msgstr ""
 
@@ -13295,7 +13387,8 @@ msgid "Expert"
 msgstr ""
 
 #: src/IsmsFunction.php:138 src/Training.php:69
-#: templates/competence_page.html.twig templates/my_trainings_tab.html.twig
+#: templates/competence_page.html.twig templates/mantra_page.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_trainings_tab.html.twig
 msgid "Training"
 msgid_plural "Trainings"
 msgstr[0] ""
@@ -14083,6 +14176,92 @@ msgstr ""
 #: src/ManagementReviewDossier.php:661
 #, php-format
 msgid "Management review preparatory file - %1$s (%2$s to %3$s)"
+msgstr ""
+
+#: src/MantraAwareness.php:81 templates/mantra_user_tab.html.twig
+msgid "Awareness (Mantra)"
+msgstr ""
+
+#: src/MantraAwareness.php:279
+msgid "Created by the Mantra synchronization"
+msgstr ""
+
+#: src/MantraAwareness.php:531
+msgid ""
+"Mantra: reads the awareness training and the phishing simulations (read only)"
+msgstr ""
+
+#: src/MantraAwareness.php:610
+msgid "Dropped off"
+msgstr ""
+
+#: src/MantraAwareness.php:613
+msgid "Not set up in Mantra"
+msgstr ""
+
+#: src/MantraAwareness.php:622 templates/mantra_user_tab.html.twig
+msgid "Lessons"
+msgstr ""
+
+#: src/MantraAwareness.php:623 templates/mantra_page.html.twig
+msgid "People followed"
+msgstr ""
+
+#: src/MantraAwareness.php:624
+msgid "Progress by lesson"
+msgstr ""
+
+#: src/MantraAwareness.php:625 templates/_phishing_summary.html.twig
+#: templates/control_form.html.twig templates/mantra_user_tab.html.twig
+msgid "Phishing simulations"
+msgstr ""
+
+#: src/MantraAwareness.php:632
+msgid "The connection to Mantra is not configured."
+msgstr ""
+
+#: src/MantraAwareness.php:633
+msgid "Mantra refused the client ID or the client secret."
+msgstr ""
+
+#: src/MantraAwareness.php:635
+msgid "Mantra refused access to this company with these credentials."
+msgstr ""
+
+#: src/MantraAwareness.php:638
+msgid "Mantra has no data of this kind for this company."
+msgstr ""
+
+#: src/MantraAwareness.php:640
+msgid ""
+"Enter the company ID: these credentials give access to several companies, or "
+"not to the one entered."
+msgstr ""
+
+#: src/MantraAwareness.php:645
+msgid ""
+"Mantra is temporarily unavailable; the next synchronization will try again."
+msgstr ""
+
+#: src/MantraAwareness.php:649
+msgid "Mantra asks to slow down; the next synchronization will try again."
+msgstr ""
+
+#: src/MantraAwareness.php:653
+msgid ""
+"The address of Mantra is internal and internal addresses are not allowed."
+msgstr ""
+
+#: src/MantraAwareness.php:656
+msgid "Mantra sent an unexpected answer."
+msgstr ""
+
+#: src/MantraAwareness.php:658
+msgid "Mantra could not be reached (network, proxy or timeout)."
+msgstr ""
+
+#: src/MantraAwareness.php:661
+msgid "Mantra returned an error."
 msgstr ""
 
 #: src/Maturity.php:82
@@ -15300,8 +15479,8 @@ msgstr ""
 msgid "Reviewers with accounts to review"
 msgstr ""
 
-#: src/NotificationTargetAccessReview.php:106
-#: templates/my_phishing_tab.html.twig
+#: src/NotificationTargetAccessReview.php:106 templates/mantra_page.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
 #: templates/phishing_campaign_form.html.twig
 #: templates/phishing_trend.html.twig
 #: templates/tabs/control_access_reviews.html.twig
@@ -15762,23 +15941,37 @@ msgstr ""
 msgid "My risk reports page URL"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:42
+#: src/NotificationTargetRisk.php:47
 msgid "Risk review due"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:53
+#: src/NotificationTargetRisk.php:48 src/RiskEffectiveness.php:97
+#: src/RiskTargetAlert.php:52
+msgid "Plan completed, target not reached"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:60
 msgid "Risk owner"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:78
+#: src/NotificationTargetRisk.php:62
+msgid "Treatment action owners"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:66
+#, php-format
+msgid "Profile \"%s\" in the entity of the risk"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:159
 #: src/NotificationTargetRiskTreatmentAction.php:83
 #, php-format
 msgid "Risk no. %d"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:97 src/NotificationTargetSupplierRisk.php:120
-#: src/Risk.php:508 src/SupplierRisk.php:227
-#: templates/pdf/business_continuity_report.html.twig
+#: src/NotificationTargetRisk.php:178
+#: src/NotificationTargetSupplierRisk.php:120 src/Risk.php:576
+#: src/SupplierRisk.php:227 templates/pdf/business_continuity_report.html.twig
 #: templates/pdf/ebios_study_report.html.twig
 #: templates/pdf/risk_register_report.html.twig
 #: templates/risk_appetite.html.twig templates/risk_asset_tab.html.twig
@@ -15790,6 +15983,27 @@ msgstr ""
 #: templates/tabs/ebios_workshop5.html.twig
 #: templates/tabs/supplier_security.html.twig
 msgid "Risk level"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:180 templates/_risk_target_fields.html.twig
+#: templates/risk_review_tab.html.twig
+msgid "Effectiveness of the treatment"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:182 src/Risk.php:683 src/RiskReview.php:285
+#: templates/_risk_target_fields.html.twig templates/risk_review_tab.html.twig
+msgid "Target risk level"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:183 src/Risk.php:647 src/RiskReview.php:284
+#: templates/risk_form.html.twig templates/risk_scale_change.html.twig
+msgid "Residual risk level"
+msgstr ""
+
+#: src/NotificationTargetRisk.php:184
+#: templates/_risk_trajectory_register.html.twig
+#: templates/risk_review_tab.html.twig templates/risk_trajectory_tab.html.twig
+msgid "Actions completed"
 msgstr ""
 
 #: src/NotificationTargetRiskIndicator.php:50
@@ -17181,10 +17395,6 @@ msgid ""
 "rates by group and by entity stay anonymous."
 msgstr ""
 
-#: src/PageHelp.php:793 src/PageHelp.php:806
-msgid "ISO/IEC 27001, clause 7.3 and control A.6.3"
-msgstr ""
-
 #: src/PageHelp.php:797
 msgid ""
 "Import of the results of a phishing simulation: each line of the file is "
@@ -18161,14 +18371,6 @@ msgid_plural "GRC summaries by email"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/PersonalDigest.php:75 src/VulnerabilityDigest.php:96
-msgid "Every day"
-msgstr ""
-
-#: src/PersonalDigest.php:76 src/VulnerabilityDigest.php:97
-msgid "Every week"
-msgstr ""
-
 #: src/PersonalDigest.php:77
 msgid "No summary (only the usual notifications, as they happen)"
 msgstr ""
@@ -18438,7 +18640,8 @@ msgid "Targeted population"
 msgstr ""
 
 #: src/PhishingCampaign.php:510 templates/_phishing_groups.html.twig
-#: templates/_phishing_rates.html.twig templates/phishing_trend.html.twig
+#: templates/_phishing_rates.html.twig templates/mantra_page.html.twig
+#: templates/phishing_trend.html.twig
 msgid "Emails received"
 msgstr ""
 
@@ -19042,6 +19245,7 @@ msgid "Legitimate interests (art. 6.1.f)"
 msgstr ""
 
 #: src/ProcessingActivity.php:132
+#: templates/config/blocks/_risk_taxonomy.html.twig
 msgid "In use"
 msgstr ""
 
@@ -19831,7 +20035,7 @@ msgstr[1] ""
 msgid "ISMS responsibility matrix - %s"
 msgstr ""
 
-#: src/Risk.php:116 templates/_causal_graph.html.twig
+#: src/Risk.php:175 templates/_causal_graph.html.twig
 #: templates/_risk_trajectory_register.html.twig
 #: templates/pdf/dpia_report.html.twig templates/risk_appetite.html.twig
 #: templates/risk_treatment_item_tab.html.twig
@@ -19842,23 +20046,23 @@ msgid_plural "Risks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Risk.php:154
+#: src/Risk.php:213
 msgid "You cannot create a risk in this entity."
 msgstr ""
 
-#: src/Risk.php:214
+#: src/Risk.php:273
 msgid ""
 "A treatment plan (at least one action) is required to close a risk being "
 "mitigated or transferred."
 msgstr ""
 
-#: src/Risk.php:375
+#: src/Risk.php:443
 msgid ""
 "This risk exceeds the appetite of its category: accepting it requires a "
 "justification."
 msgstr ""
 
-#: src/Risk.php:400
+#: src/Risk.php:468
 #, php-format
 msgid ""
 "This risk exceeds the tolerance of its category: only a member of the "
@@ -19866,13 +20070,13 @@ msgid ""
 "to sign the acceptance."
 msgstr ""
 
-#: src/Risk.php:426
+#: src/Risk.php:494
 msgid ""
 "The owner of a risk cannot sign its acceptance (segregation of duties). Ask "
 "the risk manager, the risk committee or management to sign it."
 msgstr ""
 
-#: src/Risk.php:492 src/RiskRegisterImport.php:605 src/RiskScaleChange.php:128
+#: src/Risk.php:560 src/RiskRegisterImport.php:605 src/RiskScaleChange.php:128
 #: src/SupplierRisk.php:211 templates/config/blocks/_risk_matrix.html.twig
 #: templates/pdf/risk_committee_report.html.twig
 #: templates/pdf/risk_register_report.html.twig
@@ -19882,7 +20086,7 @@ msgstr ""
 msgid "Probability"
 msgstr ""
 
-#: src/Risk.php:500 src/RiskRegisterImport.php:606 src/RiskScaleChange.php:128
+#: src/Risk.php:568 src/RiskRegisterImport.php:606 src/RiskScaleChange.php:128
 #: src/SecurityIncidentTechnique.php:67 src/SupplierRisk.php:219
 #: templates/config/blocks/_risk_matrix.html.twig
 #: templates/itil_analysis_section.html.twig
@@ -19895,7 +20099,7 @@ msgstr ""
 msgid "Impact"
 msgstr ""
 
-#: src/Risk.php:516 src/RiskRegisterImport.php:609 src/SupplierRisk.php:235
+#: src/Risk.php:584 src/RiskRegisterImport.php:609 src/SupplierRisk.php:235
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/pdf/risk_register_report.html.twig
 #: templates/risk_appetite.html.twig templates/risk_form.html.twig
@@ -19906,67 +20110,111 @@ msgstr ""
 msgid "Treatment"
 msgstr ""
 
-#: src/Risk.php:563
+#: src/Risk.php:631
 msgid "Formally accepted by"
 msgstr ""
 
-#: src/Risk.php:571
+#: src/Risk.php:639
 msgid "Formal acceptance date"
 msgstr ""
 
-#: src/Risk.php:577 src/RiskRegisterImport.php:607
+#: src/Risk.php:645 src/RiskRegisterImport.php:607
 #: templates/risk_form.html.twig
 msgid "Residual probability"
 msgstr ""
 
-#: src/Risk.php:578 src/RiskRegisterImport.php:608
+#: src/Risk.php:646 src/RiskRegisterImport.php:608
 #: templates/risk_form.html.twig
 msgid "Residual impact"
 msgstr ""
 
-#: src/Risk.php:579 src/RiskReview.php:284 templates/risk_form.html.twig
-#: templates/risk_scale_change.html.twig
-msgid "Residual risk level"
-msgstr ""
-
-#: src/Risk.php:597 templates/risk_form.html.twig
+#: src/Risk.php:665 templates/risk_form.html.twig
 msgid "Initial score"
 msgstr ""
 
-#: src/Risk.php:605 templates/risk_form.html.twig
+#: src/Risk.php:673 templates/risk_form.html.twig
 msgid "Residual score"
 msgstr ""
 
-#: src/Risk.php:615 src/RiskReview.php:285
-#: templates/_risk_target_fields.html.twig templates/risk_review_tab.html.twig
-msgid "Target risk level"
-msgstr ""
-
-#: src/Risk.php:623 templates/_risk_acceptance_fields.html.twig
+#: src/Risk.php:691 templates/_risk_acceptance_fields.html.twig
 msgid "Acceptance valid until"
 msgstr ""
 
-#: src/Risk.php:633 templates/risk_form.html.twig
+#: src/Risk.php:702 templates/_risk_taxonomy_fields.html.twig
+msgid "Sub-category"
+msgstr ""
+
+#: src/Risk.php:710
+msgid "Position against appetite"
+msgstr ""
+
+#: src/Risk.php:718 templates/_risk_taxonomy_fields.html.twig
+msgid "Velocity"
+msgstr ""
+
+#: src/Risk.php:725 templates/_risk_taxonomy_fields.html.twig
+msgid "Trend"
+msgstr ""
+
+#: src/Risk.php:734 templates/risk_form.html.twig
 msgid "External reference"
 msgstr ""
 
-#: src/Risk.php:684 src/Risk.php:893
+#: src/Risk.php:790 src/Risk.php:1096
 #: templates/asset_classification_tab.html.twig
 #: templates/dora/function_tab.html.twig
 msgid "Not defined"
 msgstr ""
 
-#: src/Risk.php:953
+#: src/Risk.php:1021
+msgid "Immediate (days)"
+msgstr ""
+
+#: src/Risk.php:1022
+msgid "Within weeks"
+msgstr ""
+
+#: src/Risk.php:1023
+msgid "Within months"
+msgstr ""
+
+#: src/Risk.php:1024
+msgid "A year or more"
+msgstr ""
+
+#: src/Risk.php:1036
+msgid "Increasing"
+msgstr ""
+
+#: src/Risk.php:1037 templates/risk_indicator_values.html.twig
+msgid "Stable"
+msgstr ""
+
+#: src/Risk.php:1038
+msgid "Decreasing"
+msgstr ""
+
+#: src/Risk.php:1050 templates/application_security_tab.html.twig
+#: templates/competence_page.html.twig templates/dashboard_perimeters.html.twig
+#: templates/dora/register.html.twig
+#: templates/secure_development_page.html.twig templates/share_access.html.twig
+#: templates/share_access_detail.html.twig
+#: templates/tabs/incident_data_breach.html.twig
+#: templates/training_quiz_tab.html.twig
+msgid "None"
+msgstr ""
+
+#: src/Risk.php:1156
 #, php-format
 msgid "(C: %1$s, I: %2$s, A: %3$s)"
 msgstr ""
 
-#: src/Risk.php:1070
+#: src/Risk.php:1273
 #, php-format
 msgid "%1$s #%2$d (deleted)"
 msgstr ""
 
-#: src/Risk.php:1411
+#: src/Risk.php:1614
 #, php-format
 msgid "%d risk(s) awaiting review, %d notification(s) raised."
 msgstr ""
@@ -19975,7 +20223,8 @@ msgstr ""
 msgid "Risk appetite and tolerance"
 msgstr ""
 
-#: src/RiskAppetite.php:133 templates/risk_form.html.twig
+#: src/RiskAppetite.php:133 templates/risk_appetite.html.twig
+#: templates/risk_form.html.twig
 msgid "Within appetite"
 msgstr ""
 
@@ -20473,6 +20722,41 @@ msgstr ""
 msgid "ISO/IEC 27090 sections: %s"
 msgstr ""
 
+#: src/RiskCategory.php:57 templates/risk_indicator_form.html.twig
+msgid "Risk category"
+msgid_plural "Risk categories"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/RiskCategory.php:283
+msgid "The parent category does not exist."
+msgstr ""
+
+#: src/RiskCategory.php:287
+#, php-format
+msgid "The taxonomy is limited to %d levels under a family."
+msgstr ""
+
+#: src/RiskCategory.php:306
+msgid "Unknown risk family."
+msgstr ""
+
+#: src/RiskCategory.php:360
+msgid "A risk category needs a name."
+msgstr ""
+
+#: src/RiskCategory.php:395
+msgid "This category has sub-categories: delete them first."
+msgstr ""
+
+#: src/RiskCategory.php:402
+msgid "Risks are filed in this category: move them to another category first."
+msgstr ""
+
+#: src/RiskCategory.php:408
+msgid "Risk indicators use this family: change their category first."
+msgstr ""
+
 #: src/RiskCommitteeReport.php:63
 msgid "Risk committee report"
 msgstr ""
@@ -20494,10 +20778,6 @@ msgstr ""
 msgid ""
 "The treatment plan is completed and the residual risk is at or below the "
 "target."
-msgstr ""
-
-#: src/RiskEffectiveness.php:97
-msgid "Plan completed, target not reached"
 msgstr ""
 
 #: src/RiskEffectiveness.php:99
@@ -20914,6 +21194,12 @@ msgstr ""
 msgid ""
 "Risk matrix changed from %1$s to %2$s: values converted with the "
 "correspondence validated by the administrator"
+msgstr ""
+
+#: src/RiskTargetAlert.php:63
+msgid ""
+"Warns by email when a risk treatment plan is completed without reaching the "
+"target risk"
 msgstr ""
 
 #: src/RiskTrajectory.php:50 templates/risk_trajectory_tab.html.twig
@@ -23335,6 +23621,7 @@ msgid "Supplier file"
 msgstr ""
 
 #: src/SupplierEvaluationFile.php:112
+#: templates/config/blocks/_risk_taxonomy.html.twig
 #: templates/tabs/supplier_questionnaire_questions.html.twig
 msgid "Code"
 msgstr ""
@@ -24242,6 +24529,7 @@ msgstr ""
 #: templates/_ad_attack_paths.html.twig templates/ad_security_audit.html.twig
 #: templates/backup_coverage.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/mfa_coverage.html.twig templates/privileged_vault.html.twig
@@ -24975,6 +25263,7 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_dora_register.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_mfa_remote_access.html.twig
 #: templates/config/blocks/_privileged_vault_policy.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
@@ -25692,10 +25981,6 @@ msgstr ""
 msgid "Open the phishing simulations"
 msgstr ""
 
-#: templates/_phishing_summary.html.twig templates/control_form.html.twig
-msgid "Phishing simulations"
-msgstr ""
-
 #: templates/_privileged_vault_evidence.html.twig
 #: templates/tabs/access_review_privileged_vault.html.twig
 #, php-format
@@ -25857,19 +26142,24 @@ msgstr ""
 msgid "valid until %s"
 msgstr ""
 
-#: templates/_risk_target_fields.html.twig templates/risk_review_tab.html.twig
-msgid "Effectiveness of the treatment"
-msgstr ""
-
 #: templates/_risk_target_fields.html.twig
 msgid ""
 "Level that the treatment must reach. Once every action of the treatment plan "
 "is completed, an alert is raised if the residual risk is still above it."
 msgstr ""
 
-#: templates/_risk_trajectory_register.html.twig
-#: templates/risk_review_tab.html.twig templates/risk_trajectory_tab.html.twig
-msgid "Actions completed"
+#: templates/_risk_taxonomy_fields.html.twig
+msgid "Expected change of the exposure in the coming months."
+msgstr ""
+
+#: templates/_risk_taxonomy_fields.html.twig
+msgid "How quickly the risk would produce its effects once it occurs."
+msgstr ""
+
+#: templates/_risk_taxonomy_fields.html.twig
+msgid ""
+"Optional. The category above follows the family of the chosen sub-category; "
+"the appetite of the sub-category applies, or the one it inherits."
 msgstr ""
 
 #: templates/_risk_trajectory_register.html.twig
@@ -26920,16 +27210,6 @@ msgstr ""
 
 #: templates/application_security_tab.html.twig
 msgid "No security requirements"
-msgstr ""
-
-#: templates/application_security_tab.html.twig
-#: templates/competence_page.html.twig templates/dashboard_perimeters.html.twig
-#: templates/dora/register.html.twig
-#: templates/secure_development_page.html.twig templates/share_access.html.twig
-#: templates/share_access_detail.html.twig
-#: templates/tabs/incident_data_breach.html.twig
-#: templates/training_quiz_tab.html.twig
-msgid "None"
 msgstr ""
 
 #: templates/application_security_tab.html.twig
@@ -28553,6 +28833,7 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -28654,11 +28935,13 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
-#: templates/mfa_coverage.html.twig templates/privileged_vault.html.twig
-#: templates/uptime_kuma.html.twig templates/zabbix_monitoring.html.twig
+#: templates/mantra_page.html.twig templates/mfa_coverage.html.twig
+#: templates/privileged_vault.html.twig templates/uptime_kuma.html.twig
+#: templates/zabbix_monitoring.html.twig
 msgid "Not configured"
 msgstr ""
 
@@ -30228,11 +30511,13 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Client ID"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Client secret"
 msgstr ""
 
@@ -30242,6 +30527,7 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Delete the saved secret"
 msgstr ""
 
@@ -30272,11 +30558,13 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Secret saved"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Secret saved (leave empty to keep it)"
 msgstr ""
 
@@ -30291,6 +30579,7 @@ msgstr ""
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
@@ -31007,6 +31296,7 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid ""
 "The secret is encrypted with the GLPI key, never displayed again nor logged."
 msgstr ""
@@ -31354,6 +31644,95 @@ msgstr ""
 
 #: templates/config/blocks/_mail_dns_connector.html.twig
 msgid "IP address of the DNS server"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "API address"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid ""
+"Ask Mantra for API credentials (client ID and client secret) of the public "
+"API."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Automatic action"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Company ID"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Connection to Mantra (LibraCyber)"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid ""
+"Copy them here. The company ID is only needed when the credentials give "
+"access to several companies: the connection test lists them."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Entity of the trainings and campaigns created"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid ""
+"GLPI reads from Mantra the awareness lessons followed by each person "
+"(progress, score) and the results of the phishing simulations (opened, "
+"clicked, data entered, reported). The people are matched with the GLPI users "
+"by email address. Nothing is ever sent to Mantra."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#, php-format
+msgid ""
+"How long to wait for each answer of Mantra (%1$d seconds by default, from "
+"%2$d to %3$d)."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "How to prepare Mantra:"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Leave empty to use the official address of the Mantra API."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Only the users of this entity (and its sub-entities) are matched."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Open the automatic action"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Request timeout (seconds)"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#, php-format
+msgid "Results and manual synchronization in the menu: %s"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Synchronize automatically with Mantra"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "active"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "disabled"
 msgstr ""
 
 #: templates/config/blocks/_maturity_scale.html.twig
@@ -31786,6 +32165,58 @@ msgstr ""
 msgid "Rights given"
 msgstr ""
 
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#: templates/software_watch.html.twig
+#: templates/tabs/business_process_items.html.twig
+#: templates/tabs/business_process_links.html.twig
+#: templates/tabs/business_process_recovery.html.twig
+#: templates/tabs/business_process_risks.html.twig
+msgid "Actions"
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#: templates/risk_appetite.html.twig
+msgid "Added family"
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+msgid "Built-in"
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#: templates/share_access_detail.html.twig
+#, php-format
+msgid "Level %d"
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#, php-format
+msgid ""
+"Organise the risk register as a tree: the built-in families, the families "
+"you add (strategic, financial, compliance, fraud, reputation...) and their "
+"sub-categories, on up to %d levels. Appetite and tolerance are then set for "
+"each category, and inherited by its sub-categories."
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+msgid "Place in the tree"
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+msgid "Risk taxonomy"
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+msgid ""
+"The appetite of each category is set in the Risks menu, page \"Risk appetite "
+"and tolerance\"."
+msgstr ""
+
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#, php-format
+msgid "Under %s"
+msgstr ""
+
 #: templates/config/blocks/_security_incidents.html.twig
 msgid ""
 "Adds to security incidents the reporting deadlines of the Cyber Resilience "
@@ -31861,10 +32292,6 @@ msgid "API token"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
-msgid "Automatic action"
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
 msgid "Console address"
 msgstr ""
 
@@ -31903,18 +32330,10 @@ msgid "No error"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
-msgid "Open the automatic action"
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
 msgid ""
 "Raising the threshold deletes nothing: the vulnerabilities already imported "
 "below it stay listed until SentinelOne stops reporting them. Lowering it "
 "imports the others at the next reading."
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
-msgid "Request timeout (seconds)"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
@@ -31948,14 +32367,6 @@ msgid ""
 "Vulnerabilities below this severity are skipped before being saved, which "
 "keeps the database light on a large fleet. The severity given by SentinelOne "
 "is used, otherwise the CVSS score; a vulnerability without either is kept."
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
-msgid "active"
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
-msgid "disabled"
 msgstr ""
 
 #: templates/config/blocks/_start_checklist.html.twig
@@ -34611,6 +35022,7 @@ msgid "Outcome"
 msgstr ""
 
 #: templates/crisis_room.html.twig templates/management_review_form.html.twig
+#: templates/mantra_page.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/pdf/training_session_report.html.twig
@@ -37575,6 +37987,163 @@ msgid ""
 "Topics actually covered (status of previous actions, changes in context, "
 "feedback from interested parties, audit results, nonconformities, "
 "opportunities for improvement...)."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "%d item read"
+msgid_plural "%d items read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Assigned lessons completed: %s %%"
+msgstr ""
+
+#: templates/mantra_page.html.twig templates/risk_indicator_values.html.twig
+msgid "Automatic"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Completed (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Data entered (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig templates/mantra_user_tab.html.twig
+msgid "Last activity"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Last synchronization: %s"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Lessons followed (trainings)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Link clicked (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Mantra addresses without GLPI user"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Manual only"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Matched with a GLPI user: %d"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Never synchronized yet."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "No lesson read from Mantra yet."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "No phishing simulation read from Mantra yet."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Nobody has dropped off or failed to start."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid ""
+"One person counts once per month, with all the steps reached in the month. "
+"Mantra does not track the openings reliably with Microsoft 365: an opening "
+"is then deduced from a click."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Opened (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "People to support"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Phishing simulations by month"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Reported (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Synchronization"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Synchronize now"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "The connection to Mantra is set up by an administrator in %s."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid ""
+"Unknown address, address shared by several users, or user outside the entity "
+"of the connector: fix the email address of the GLPI user, then synchronize "
+"again."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Without GLPI user: %d"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+#, php-format
+msgid "Assigned lessons completed: %1$d / %2$d"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "Awareness progress"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "Last lesson completed"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+#, php-format
+msgid "Lessons completed in all: %d"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "No awareness data read from Mantra for this user."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "No lesson assigned."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "No phishing simulation received."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+#, php-format
+msgid "Read from Mantra on %s."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "Score (%)"
 msgstr ""
 
 #: templates/maturity.html.twig
@@ -43325,6 +43894,12 @@ msgid "The group has no active member."
 msgstr ""
 
 #: templates/risk_appetite.html.twig
+msgid ""
+"A sub-category without its own setting inherits the one of its parent, up to "
+"the family."
+msgstr ""
+
+#: templates/risk_appetite.html.twig
 msgid "Appetite"
 msgstr ""
 
@@ -43355,6 +43930,20 @@ msgstr ""
 #: templates/risk_appetite.html.twig
 #, php-format
 msgid "Formally accepted by %s"
+msgstr ""
+
+#: templates/risk_appetite.html.twig
+#, php-format
+msgid "Inherited from %s"
+msgstr ""
+
+#: templates/risk_appetite.html.twig
+#, php-format
+msgid "Inherited: %s"
+msgstr ""
+
+#: templates/risk_appetite.html.twig
+msgid "Manage the risk taxonomy"
 msgstr ""
 
 #: templates/risk_appetite.html.twig
@@ -43473,6 +44062,15 @@ msgid ""
 msgstr ""
 
 #: templates/risk_form.html.twig
+#, php-format
+msgid "Appetite: %s"
+msgstr ""
+
+#: templates/risk_form.html.twig
+msgid "Applicable appetite"
+msgstr ""
+
+#: templates/risk_form.html.twig
 msgid ""
 "Compared on the initial risk level: assess the residual risk once the "
 "treatment is defined."
@@ -43538,6 +44136,11 @@ msgstr ""
 msgid ""
 "The risk also appears in the Security tab of each linked supplier. For a "
 "risk assessed with a questionnaire, use the supplier risk register instead."
+msgstr ""
+
+#: templates/risk_form.html.twig
+#, php-format
+msgid "Tolerance: %s"
 msgstr ""
 
 #: templates/risk_heatmap.html.twig
@@ -43737,10 +44340,6 @@ msgid "Measured with the rights of"
 msgstr ""
 
 #: templates/risk_indicator_form.html.twig
-msgid "Risk category"
-msgstr ""
-
-#: templates/risk_indicator_form.html.twig
 msgid "Saved search"
 msgstr ""
 
@@ -43757,10 +44356,6 @@ msgid "Also measured every day by the scheduled task."
 msgstr ""
 
 #: templates/risk_indicator_values.html.twig
-msgid "Automatic"
-msgstr ""
-
-#: templates/risk_indicator_values.html.twig
 msgid "Improving"
 msgstr ""
 
@@ -43771,10 +44366,6 @@ msgstr ""
 #: templates/risk_indicator_values.html.twig
 #, php-format
 msgid "Open ticket #%d"
-msgstr ""
-
-#: templates/risk_indicator_values.html.twig
-msgid "Stable"
 msgstr ""
 
 #: templates/risk_indicator_values.html.twig
@@ -44871,11 +45462,6 @@ msgid "Last review: %s"
 msgstr ""
 
 #: templates/share_access_detail.html.twig
-#, php-format
-msgid "Level %d"
-msgstr ""
-
-#: templates/share_access_detail.html.twig
 msgid "Local path"
 msgstr ""
 
@@ -45132,14 +45718,6 @@ msgstr ""
 
 #: templates/software_watch.html.twig
 msgid "Accept the proposal"
-msgstr ""
-
-#: templates/software_watch.html.twig
-#: templates/tabs/business_process_items.html.twig
-#: templates/tabs/business_process_links.html.twig
-#: templates/tabs/business_process_recovery.html.twig
-#: templates/tabs/business_process_risks.html.twig
-msgid "Actions"
 msgstr ""
 
 #: templates/software_watch.html.twig

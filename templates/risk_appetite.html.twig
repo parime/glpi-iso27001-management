@@ -16,7 +16,11 @@
 {# Issue #378 : appétence et tolérance au risque par catégorie, puis risques qui les dépassent. #}
 <div class="card mb-3"><div class="card-body">
    <h3>{{ __('Appetite and tolerance by risk category', 'grcmanager') }}</h3>
-   <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Appetite: the highest risk level accepted without action. Tolerance: the level beyond which the risk can no longer be borne. A risk above the appetite needs a treatment or a formal, justified acceptance. Saving records you as the approver, with today\'s date.', 'grcmanager') }}</p>
+   {# Issue #1181 : la taxonomie (familles ajoutées, sous-catégories) se gère dans la configuration. #}
+   {% if can_edit_taxonomy %}
+      <a href="{{ config('root_doc') }}/plugins/grcmanager/front/config.php?tab=risks#grc-risk-taxonomy-config" class="btn btn-outline-secondary btn-sm float-end"><i class="ti ti-sitemap me-1"></i>{{ __('Manage the risk taxonomy', 'grcmanager') }}</a>
+   {% endif %}
+   <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Appetite: the highest risk level accepted without action. Tolerance: the level beyond which the risk can no longer be borne. A risk above the appetite needs a treatment or a formal, justified acceptance. Saving records you as the approver, with today\'s date.', 'grcmanager') }} {{ __('A sub-category without its own setting inherits the one of its parent, up to the family.', 'grcmanager') }}</p>
    {# Issue #378, troisième étape : groupe Direction. #}
    <div class="alert {{ direction_groups_id ? 'alert-info' : 'alert-warning' }}">
       <div class="mb-2">
@@ -37,31 +41,59 @@
    </div>
    {% if can_update %}<form method="post" action="{{ action }}">{% endif %}
    <div class="table-responsive">
-      <table class="table align-middle">
-         <thead><tr><th>{{ __('Category', 'grcmanager') }}</th><th>{{ __('Appetite', 'grcmanager') }}</th><th>{{ __('Tolerance', 'grcmanager') }}</th><th>{{ __('Statement approved by management', 'grcmanager') }}</th><th>{{ __('Approved by', 'grcmanager') }}</th></tr></thead>
+      {# Issue #1181 : taxonomie en arbre. Chaque famille, puis ses sous-catégories ; une ligne sans
+         réglage propre hérite de son parent (affiché en gris), le nombre de risques ouverts par
+         position est donné pour chaque ligne. #}
+      <table class="table align-middle" id="grc-risk-taxonomy-appetite">
+         <thead><tr><th>{{ __('Category', 'grcmanager') }}</th><th>{{ __('Appetite', 'grcmanager') }}</th><th>{{ __('Tolerance', 'grcmanager') }}</th><th>{{ __('Statement approved by management', 'grcmanager') }}</th><th>{{ __('Approved by', 'grcmanager') }}</th><th>{{ __('Open risks', 'grcmanager') }}</th></tr></thead>
          <tbody>
             {% for c in categories %}
-               <tr>
-                  <td><strong>{{ c.label }}</strong></td>
+               <tr data-grc-taxonomy-row="{{ c.id > 0 ? 'node' : 'family' }}"{% if c.depth == 0 %} class="table-light"{% endif %}>
+                  <td>
+                     <span style="padding-left: {{ c.depth * 1.25 }}rem">
+                        {% if c.depth == 0 %}
+                           <i class="ti ti-folder me-1" aria-hidden="true"></i><strong>{{ c.label }}</strong>
+                           {% if c.custom_family %}<span class="badge bg-azure-subtle text-azure-emphasis ms-1">{{ __('Added family', 'grcmanager') }}</span>{% endif %}
+                        {% else %}
+                           <i class="ti ti-corner-down-right text-muted me-1" aria-hidden="true"></i>{{ c.label }}
+                           {% if c.code %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ c.code }}</span>{% endif %}
+                        {% endif %}
+                     </span>
+                     {% if c.inherited_from %}
+                        <div class="small text-muted" style="padding-left: {{ c.depth * 1.25 }}rem"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Inherited from %s', 'grcmanager')|format(c.inherited_from) }}</div>
+                     {% endif %}
+                  </td>
                   {% for field in ['appetite', 'tolerance'] %}
                      <td>
                         {% if can_update %}
-                           <select name="appetite[{{ c.key }}][{{ field }}_level]" class="form-select form-select-sm" aria-label="{{ c.label }}">
-                              {% for key, label in levels %}<option value="{{ key }}" {{ key == attribute(c, field) ? 'selected' }}>{{ label }}</option>{% endfor %}
+                           <select name="{{ c.field }}[{{ field }}_level]" class="form-select form-select-sm" aria-label="{{ c.label }}">
+                              {% for key, label in levels %}<option value="{{ key }}" {{ key == attribute(c, field) ? 'selected' }}>{{ key == '' and c.inherited_from ? __('Inherited: %s', 'grcmanager')|format(levels[attribute(c, 'effective_' ~ field)] ?? '') : label }}</option>{% endfor %}
                            </select>
-                        {% else %}
+                        {% elseif attribute(c, field) %}
                            {{ levels[attribute(c, field)] ?? '' }}
+                        {% elseif c.inherited_from %}
+                           <span class="text-muted">{{ levels[attribute(c, 'effective_' ~ field)] ?? '' }}</span>
                         {% endif %}
                      </td>
                   {% endfor %}
                   <td>
                      {% if can_update %}
-                        <input type="text" name="appetite[{{ c.key }}][statement]" value="{{ c.statement }}" class="form-control form-control-sm" aria-label="{{ __('Statement approved by management', 'grcmanager') }}">
+                        <input type="text" name="{{ c.field }}[statement]" value="{{ c.statement }}" class="form-control form-control-sm" aria-label="{{ __('Statement approved by management', 'grcmanager') }}">
                      {% else %}
                         {{ c.statement }}
                      {% endif %}
                   </td>
                   <td class="small text-muted">{% if c.approver %}{{ c.approver }}{% if c.by_direction %} <span class="badge bg-blue-lt"><i class="ti ti-building me-1"></i>{{ __('Management', 'grcmanager') }}</span>{% endif %}<br>{{ c.approved|formatted_datetime }}{% endif %}</td>
+                  <td class="text-nowrap">
+                     {% if c.count_total > 0 %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Open risks', 'grcmanager') }}">{{ c.count_total }}</span>
+                        {% if c.count_within %}<span class="badge bg-green-subtle text-green-emphasis" title="{{ __('Within appetite', 'grcmanager') }}"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ c.count_within }}</span>{% endif %}
+                        {% if c.count_above %}<span class="badge bg-orange-subtle text-orange-emphasis" title="{{ __('Above appetite', 'grcmanager') }}"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ c.count_above }}</span>{% endif %}
+                        {% if c.count_tolerance %}<span class="badge bg-red-subtle text-red-emphasis" title="{{ __('Above tolerance', 'grcmanager') }}"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ c.count_tolerance }}</span>{% endif %}
+                     {% else %}
+                        <span class="text-muted">0</span>
+                     {% endif %}
+                  </td>
                </tr>
             {% endfor %}
          </tbody>

@@ -1,0 +1,116 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1225 : onglet « Sensibilisation (Mantra) » de la fiche utilisateur : avancement, leçons et,
+   avec le droit des registres sensibles, résultats des simulations d'hameçonnage. #}
+<div class="container-fluid px-0" id="grc-mantra-user">
+  {% if data is null %}
+    <p class="text-muted">{{ __('No awareness data read from Mantra for this user.', 'grcmanager') }}</p>
+  {% else %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+          <i class="ti ti-school"></i>{{ __('Awareness progress', 'grcmanager') }}
+          {% if data.status %}
+            <span class="badge bg-{{ data.status.color }}-subtle text-{{ data.status.color }}-emphasis"><i class="{{ data.status.icon }} me-1"></i>{{ data.status.label }}</span>
+          {% endif %}
+        </h3>
+        {% if data.subscribed is not null %}
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-list-check me-1"></i>{{ __('Assigned lessons completed: %1$d / %2$d', 'grcmanager')|format(data.completed_subscribed, data.subscribed) }}</span>
+            {% if data.rate is not null %}
+              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-percentage me-1"></i>{{ data.rate }} %</span>
+            {% endif %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-certificate me-1"></i>{{ __('Lessons completed in all: %d', 'grcmanager')|format(data.completed) }}</span>
+          </div>
+          <p class="small text-muted mb-0">
+            {% if data.last_activity %}{{ __('Last activity', 'grcmanager') }} : {{ data.last_activity }}. {% endif %}
+            {% if data.last_completion %}{{ __('Last lesson completed', 'grcmanager') }} : {{ data.last_completion }}. {% endif %}
+            {% if data.date_sync %}{{ __('Read from Mantra on %s.', 'grcmanager')|format(data.date_sync) }}{% endif %}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h3 class="card-title"><i class="ti ti-books me-1"></i>{{ __('Lessons', 'grcmanager') }}</h3>
+        {% if data.lessons is empty %}
+          <p class="text-muted mb-0">{{ __('No lesson assigned.', 'grcmanager') }}</p>
+        {% else %}
+          <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+              <thead><tr><th>{{ __('Training', 'grcmanager') }}</th><th>{{ __('Status') }}</th><th>{{ __('Result', 'grcmanager') }}</th><th>{{ __('Score (%)', 'grcmanager') }}</th><th>{{ __('Date') }}</th></tr></thead>
+              <tbody>
+                {% for lesson in data.lessons %}
+                  {% set color = lesson.status == 'completed' ? 'success' : 'warning' %}
+                  {% set result_color = lesson.result == 'passed' ? 'success' : (lesson.result == 'failed' ? 'danger' : 'secondary') %}
+                  <tr>
+                    <td><a href="{{ lesson.url }}">{{ lesson.title }}</a></td>
+                    <td><span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis">{{ lesson.status_label }}</span></td>
+                    <td><span class="badge bg-{{ result_color }}-subtle text-{{ result_color }}-emphasis">{{ lesson.result_label }}</span></td>
+                    <td>{{ lesson.score is not null ? lesson.score : '-' }}</td>
+                    <td>{{ lesson.date }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if data.can_detail %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3 class="card-title"><i class="ti ti-fish-hook me-1"></i>{{ __('Phishing simulations', 'grcmanager') }}</h3>
+          {% if data.simulations is empty %}
+            <p class="text-muted mb-0">{{ __('No phishing simulation received.', 'grcmanager') }}</p>
+          {% else %}
+            {% set labels = {
+              'opened': __('Opened', 'grcmanager'),
+              'clicked': __('Link clicked', 'grcmanager'),
+              'submitted': __('Data entered', 'grcmanager'),
+              'reported': __('Reported', 'grcmanager')
+            } %}
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-0">
+                <thead><tr><th>{{ __('Campaign', 'grcmanager') }}</th><th>{{ __('Date') }}</th>{% for label in labels %}<th>{{ label }}</th>{% endfor %}</tr></thead>
+                <tbody>
+                  {% for sim in data.simulations %}
+                    <tr>
+                      <td><a href="{{ sim.url }}">{{ sim.name }}</a></td>
+                      <td>{{ sim.date }}</td>
+                      {% for step, label in labels %}
+                        {% set bad = step in ['clicked', 'submitted'] %}
+                        <td>
+                          {% if sim[step] %}
+                            <span class="badge bg-{{ bad ? 'danger' : 'success' }}-subtle text-{{ bad ? 'danger' : 'success' }}-emphasis"><i class="ti {{ bad ? 'ti-alert-triangle' : 'ti-check' }} me-1"></i>{{ __('Yes') }}</span>
+                          {% else %}
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('No') }}</span>
+                          {% endif %}
+                        </td>
+                      {% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    <p class="small text-muted"><i class="ti ti-arrow-right me-1"></i><a href="{{ data.page_url }}">{{ __('Awareness (Mantra)', 'grcmanager') }}</a></p>
+  {% endif %}
+</div>

@@ -1,0 +1,169 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1225 : sensibilisation lue dans Mantra (LibraCyber) : synchronisation, synthèse, formations
+   et campagnes tenues par le connecteur ; personnes à accompagner avec le droit des registres sensibles. #}
+<div class="container-fluid px-0" id="grc-mantra">
+  <div class="card mb-3" id="grc-mantra-sync">
+    <div class="card-body">
+      <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+        <i class="ti ti-refresh"></i>{{ __('Synchronization', 'grcmanager') }}
+        {% if configured %}
+          {% if enabled %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Automatic', 'grcmanager') }}</span>
+          {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-hand-click me-1"></i>{{ __('Manual only', 'grcmanager') }}</span>
+          {% endif %}
+        {% else %}
+          <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-plug-x me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
+        {% endif %}
+      </h3>
+      {% if not configured %}
+        <p class="mb-2">{{ __('The connection to Mantra is set up by an administrator in %s.', 'grcmanager')|format(config_path) }}</p>
+      {% endif %}
+      {% if last_run %}
+        <p class="mb-1"><i class="ti ti-history me-1"></i>{{ __('Last synchronization: %s', 'grcmanager')|format(last_run) }}</p>
+        <ul class="list-unstyled mb-2">
+          {% for step in steps %}
+            <li class="mb-1">
+              <strong>{{ step.label }}</strong> :
+              {% if step.error %}
+                <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ step.error }}</span>
+              {% else %}
+                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ _n('%d item read', '%d items read', step.items, 'grcmanager')|format(step.items) }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% elseif configured %}
+        <p class="text-muted mb-2">{{ __('Never synchronized yet.', 'grcmanager') }}</p>
+      {% endif %}
+      {% if can_manage and configured %}
+        <form method="post" action="{{ action_url }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" name="sync_mantra" value="1" class="btn btn-primary"><i class="ti ti-refresh me-1"></i>{{ __('Synchronize now', 'grcmanager') }}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card mb-3" id="grc-mantra-summary">
+    <div class="card-body">
+      <h3 class="card-title"><i class="ti ti-users me-1"></i>{{ __('People followed', 'grcmanager') }}</h3>
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="badge bg-blue-subtle text-blue-emphasis fs-5"><i class="ti ti-user-check me-1"></i>{{ __('Matched with a GLPI user: %d', 'grcmanager')|format(summary.matched) }}</span>
+        {% if summary.unmatched > 0 %}
+          <span class="badge bg-warning-subtle text-warning-emphasis fs-5"><i class="ti ti-user-question me-1"></i>{{ __('Without GLPI user: %d', 'grcmanager')|format(summary.unmatched) }}</span>
+        {% endif %}
+        {% if summary.rate is not null %}
+          <span class="badge bg-green-subtle text-green-emphasis fs-5"><i class="ti ti-school me-1"></i>{{ __('Assigned lessons completed: %s %%', 'grcmanager')|format(summary.rate) }}</span>
+        {% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        {% for status in summary.statuses %}
+          <span class="badge bg-{{ status.color }}-subtle text-{{ status.color }}-emphasis"><i class="{{ status.icon }} me-1"></i>{{ status.label }} : {{ status.count }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if can_detail %}
+    <div class="card mb-3" id="grc-mantra-follow">
+      <div class="card-body">
+        <h3 class="card-title"><i class="ti ti-user-exclamation me-1"></i>{{ __('People to support', 'grcmanager') }}</h3>
+        {% if detail.follow is empty %}
+          <p class="text-muted mb-0">{{ __('Nobody has dropped off or failed to start.', 'grcmanager') }}</p>
+        {% else %}
+          <div class="table-responsive">
+            <table class="table table-sm table-hover">
+              <thead><tr><th>{{ __('User') }}</th><th>{{ __('Status') }}</th><th>{{ __('Completed (%)', 'grcmanager') }}</th><th>{{ __('Last activity', 'grcmanager') }}</th></tr></thead>
+              <tbody>
+                {% for row in detail.follow %}
+                  <tr>
+                    <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                    <td><span class="badge bg-{{ row.status.color }}-subtle text-{{ row.status.color }}-emphasis"><i class="{{ row.status.icon }} me-1"></i>{{ row.status.label }}</span></td>
+                    <td>{{ row.rate is not null ? row.rate : '-' }}</td>
+                    <td>{{ row.last }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+        {% if detail.unmatched is not empty %}
+          <h4 class="mt-3"><i class="ti ti-user-question me-1"></i>{{ __('Mantra addresses without GLPI user', 'grcmanager') }}</h4>
+          <p class="small text-muted">{{ __('Unknown address, address shared by several users, or user outside the entity of the connector: fix the email address of the GLPI user, then synchronize again.', 'grcmanager') }}</p>
+          <ul class="small mb-0">
+            {% for identifier in detail.unmatched %}<li>{{ identifier }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card mb-3" id="grc-mantra-trainings">
+    <div class="card-body">
+      <h3 class="card-title"><i class="ti ti-school me-1"></i>{{ __('Lessons followed (trainings)', 'grcmanager') }}</h3>
+      {% if trainings is empty %}
+        <p class="text-muted mb-0">{{ __('No lesson read from Mantra yet.', 'grcmanager') }}</p>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover">
+            <thead><tr><th>{{ __('Training', 'grcmanager') }}</th><th>{{ __('Participants', 'grcmanager') }}</th><th>{{ __('Completed (%)', 'grcmanager') }}</th></tr></thead>
+            <tbody>
+              {% for row in trainings %}
+                <tr>
+                  <td><a href="{{ row.url }}">{{ row.title }}</a></td>
+                  <td>{{ row.total }}</td>
+                  <td>{{ row.rate is not null ? row.rate : '-' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card mb-3" id="grc-mantra-campaigns">
+    <div class="card-body">
+      <h3 class="card-title"><i class="ti ti-fish-hook me-1"></i>{{ __('Phishing simulations by month', 'grcmanager') }}</h3>
+      {% if campaigns is empty %}
+        <p class="text-muted mb-0">{{ __('No phishing simulation read from Mantra yet.', 'grcmanager') }}</p>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover">
+            <thead><tr>
+              <th>{{ __('Campaign', 'grcmanager') }}</th><th>{{ __('Emails received', 'grcmanager') }}</th>
+              <th>{{ __('Opened (%)', 'grcmanager') }}</th><th>{{ __('Link clicked (%)', 'grcmanager') }}</th>
+              <th>{{ __('Data entered (%)', 'grcmanager') }}</th><th>{{ __('Reported (%)', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+              {% for row in campaigns %}
+                <tr>
+                  <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                  <td>{{ row.counts.sent }}</td>
+                  {% for step in ['opened', 'clicked', 'submitted', 'reported'] %}
+                    <td>{{ row.rates[step] is not null ? row.rates[step] : '-' }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted mb-0">{{ __('One person counts once per month, with all the steps reached in the month. Mantra does not track the openings reliably with Microsoft 365: an opening is then deduced from a click.', 'grcmanager') }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>

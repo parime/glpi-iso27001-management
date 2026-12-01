@@ -165,11 +165,26 @@ final class RiskEffectiveness
      */
     public static function alertingRiskIds(): array
     {
-        global $DB;
-
         if (!Session::haveRight(Risk::$rightname, READ)) {
             return [];
         }
+
+        return self::alertingRiskIdsWhere(EntityPerimeter::criteria(Risk::getTable()));
+    }
+
+    /**
+     * Même règle que alertingRiskIds(), sans contrôle de droit : risques qui répondent aux critères
+     * donnés et dont le plan de traitement est terminé sans atteindre la cible. Sert aussi à la
+     * tâche automatique de l'issue #1196 (RiskTargetAlert), qui couvre toutes les entités.
+     *
+     * @param array<int|string, mixed> $criteria critères supplémentaires sur la table des risques
+     *
+     * @return list<int>
+     */
+    public static function alertingRiskIdsWhere(array $criteria): array
+    {
+        global $DB;
+
         $risks = [];
         foreach (
             $DB->request([
@@ -178,7 +193,7 @@ final class RiskEffectiveness
                 'WHERE'  => array_merge([
                     ['NOT' => ['target_level' => '']],
                     'treatment' => TreatmentPlanRules::TREATMENTS_REQUIRING_A_PLAN,
-                ], EntityPerimeter::criteria(Risk::getTable())),
+                ], $criteria),
             ]) as $row
         ) {
             $risks[(int) $row['id']] = $row;
