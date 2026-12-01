@@ -73,6 +73,9 @@ class MantraAwareness extends CommonGLPI
     /** @var array<string, int> adresse => utilisateur, le temps d'une synchronisation */
     private static array $matches = [];
 
+    /** @var array<int, int> leçon => formation, le temps d'une synchronisation */
+    private static array $trainings = [];
+
     public static function getTypeName($nb = 0)
     {
         return __('Awareness (Mantra)', 'grcmanager');
@@ -136,6 +139,7 @@ class MantraAwareness extends CommonGLPI
 
         $client ??= MantraConfig::client();
         self::$matches = [];
+        self::$trainings = [];
         $entity = MantraConfig::entityId();
         $language = Rules::language((string) ($CFG_GLPI['language'] ?? 'en_GB'));
         $steps = [];
@@ -229,6 +233,9 @@ class MantraAwareness extends CommonGLPI
     {
         global $DB;
 
+        if (isset(self::$trainings[$lesson['lesson_id']])) {
+            return ['id' => self::$trainings[$lesson['lesson_id']], 'created' => false];
+        }
         $key = (string) $lesson['lesson_id'];
         $now = date('Y-m-d H:i:s');
         $link = self::link(self::KIND_LESSON, $key);
@@ -244,6 +251,8 @@ class MantraAwareness extends CommonGLPI
             if ($changes !== []) {
                 $DB->update(Training::getTable(), $changes + ['date_mod' => $now], ['id' => (int) $link['items_id']]);
             }
+
+            self::$trainings[$lesson['lesson_id']] = (int) $link['items_id'];
 
             return ['id' => (int) $link['items_id'], 'created' => false];
         }
@@ -263,6 +272,7 @@ class MantraAwareness extends CommonGLPI
         ]);
         $id = (int) $DB->insertId();
         self::saveLink(self::KIND_LESSON, $key, $id);
+        self::$trainings[$lesson['lesson_id']] = $id;
         Log::history(
             $id,
             Training::class,
