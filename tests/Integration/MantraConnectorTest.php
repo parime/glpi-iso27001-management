@@ -88,7 +88,11 @@ final class MantraConnectorTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $rows = [];
-        foreach ($DB->request(['FROM' => Training::PARTICIPANTS_TABLE, 'WHERE' => ['plugin_grcmanager_trainings_id' => $trainingId]]) as $row) {
+        $request = [
+            'FROM'  => Training::PARTICIPANTS_TABLE,
+            'WHERE' => ['plugin_grcmanager_trainings_id' => $trainingId],
+        ];
+        foreach ($DB->request($request) as $row) {
             $rows[(int) $row['users_id']] = $row;
         }
 
@@ -119,14 +123,18 @@ final class MantraConnectorTest extends GrcmanagerIntegrationTestCase
         [$one, $two, $three] = array_values($this->users);
         $byUser = $this->participations((int) $training->fields['id']);
         self::assertCount(3, $byUser);
-        self::assertSame(['completed', 'passed'], [$byUser[$one]['completion_status'], $byUser[$one]['assessment_result']]);
+        self::assertSame('completed', $byUser[$one]['completion_status']);
+        self::assertSame('passed', $byUser[$one]['assessment_result']);
         self::assertSame(95.0, (float) $byUser[$one]['score']);
-        self::assertSame(['completed', 'failed'], [$byUser[$two]['completion_status'], $byUser[$two]['assessment_result']]);
+        self::assertSame('completed', $byUser[$two]['completion_status']);
+        self::assertSame('failed', $byUser[$two]['assessment_result']);
         self::assertSame('pending', $byUser[$three]['completion_status']);
 
         // Avancement : personne non rapprochée gardée avec son adresse seulement.
         self::assertSame(3, countElementsInTable(MantraTables::USERS, ['users_id' => ['>', 0], 'identifier' => '']));
-        self::assertSame(1, countElementsInTable(MantraTables::USERS, ['users_id' => 0, 'identifier' => MockMantra::UNKNOWN_EMAIL]));
+        self::assertSame(1, countElementsInTable(MantraTables::USERS, [
+            'users_id' => 0, 'identifier' => MockMantra::UNKNOWN_EMAIL,
+        ]));
         self::assertSame(1, MantraAwareness::dropOffCard()['number']);
         self::assertSame(50, MantraAwareness::completionCard()['number']);
 
@@ -152,7 +160,10 @@ final class MantraConnectorTest extends GrcmanagerIntegrationTestCase
             $current
         );
         // Formation de rattrapage proposée à qui a cliqué ou communiqué des informations.
-        $remedial = array_merge(PhishingResult::remedialUserIds($campaigns[0]), PhishingResult::remedialUserIds($campaigns[1]));
+        $remedial = array_merge(
+            PhishingResult::remedialUserIds($campaigns[0]),
+            PhishingResult::remedialUserIds($campaigns[1])
+        );
         sort($remedial);
         $expected = [$one, $two];
         sort($expected);
@@ -202,20 +213,24 @@ final class MantraConnectorTest extends GrcmanagerIntegrationTestCase
 
         MantraAwareness::synchronize($this->client());
 
-        self::assertSame(0, countElementsInTable(PhishingTables::RESULTS, [PhishingCampaign::FK => $campaign->getID()]));
+        self::assertSame(0, countElementsInTable(PhishingTables::RESULTS, [
+            PhishingCampaign::FK => $campaign->getID(),
+        ]));
     }
 
     public function testFailedAuthenticationChangesNothing(): void
     {
         $before = countElementsInTable(Training::getTable());
-        $client = new MantraClient('https://api.example.test/v1', 'autre', 'autre', 0, function (string $method, string $url, array $headers, ?string $body): array {
-            return $this->mock->handle($method, (string) parse_url($url, PHP_URL_PATH), [], $headers, $body);
-        });
+        $mock = $this->mock;
+        $transport = static fn (string $method, string $url, array $headers, ?string $body): array
+            => $mock->handle($method, (string) parse_url($url, PHP_URL_PATH), [], $headers, $body);
+        $client = new MantraClient('https://api.example.test/v1', 'autre', 'autre', 0, $transport);
 
         $steps = MantraAwareness::synchronize($client);
 
         self::assertSame(MantraClient::ERROR_UNAUTHORIZED, $steps['users']['error']);
         self::assertSame($before, countElementsInTable(Training::getTable()));
-        self::assertSame(MantraClient::ERROR_UNAUTHORIZED, MantraConfig::lastRun()['steps']['simulations']['error'] ?? '');
+        $lastRun = MantraConfig::lastRun();
+        self::assertSame(MantraClient::ERROR_UNAUTHORIZED, $lastRun['steps']['simulations']['error'] ?? '');
     }
 }

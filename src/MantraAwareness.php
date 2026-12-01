@@ -263,7 +263,13 @@ class MantraAwareness extends CommonGLPI
         ]);
         $id = (int) $DB->insertId();
         self::saveLink(self::KIND_LESSON, $key, $id);
-        Log::history($id, Training::class, [0, '', __('Created by the Mantra synchronization', 'grcmanager')], '', Log::HISTORY_LOG_SIMPLE_MESSAGE);
+        Log::history(
+            $id,
+            Training::class,
+            [0, '', __('Created by the Mantra synchronization', 'grcmanager')],
+            '',
+            Log::HISTORY_LOG_SIMPLE_MESSAGE
+        );
 
         return ['id' => $id, 'created' => true];
     }
@@ -272,7 +278,8 @@ class MantraAwareness extends CommonGLPI
      * Avancement global des personnes (/awareness/users) : une ligne par personne, rapprochée ou non.
      * Après une lecture complète, les personnes que Mantra ne renvoie plus sont retirées.
      *
-     * @param array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int, complete: bool, error: string} $fetch
+     * @param array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int,
+     *     complete: bool, error: string} $fetch
      * @return array<string, mixed>
      */
     private static function syncUsers(array $fetch, int $entity): array
@@ -339,7 +346,8 @@ class MantraAwareness extends CommonGLPI
      * aux formations. Après une lecture complète, les participations d'une formation Mantra que
      * Mantra ne renvoie plus sont retirées (la formation est tenue par la synchronisation).
      *
-     * @param array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int, complete: bool, error: string} $fetch
+     * @param array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int,
+     *     complete: bool, error: string} $fetch
      * @return array<string, mixed>
      */
     private static function syncProgress(array $fetch, int $threshold, int $entity): array
@@ -362,7 +370,9 @@ class MantraAwareness extends CommonGLPI
                 continue;
             }
             $lesson = Rules::lesson([
-                'lesson_id' => $lessonId, 'name' => (string) ($item['lesson_name'] ?? ''), 'subscription_scope' => 'user',
+                'lesson_id'          => $lessonId,
+                'name'               => (string) ($item['lesson_name'] ?? ''),
+                'subscription_scope' => 'user',
             ]);
             if ($lesson === null) {
                 continue;
@@ -418,7 +428,8 @@ class MantraAwareness extends CommonGLPI
      * campagne dont les résultats individuels ont été supprimés (conservation) ne l'est plus, et un
      * mois déjà au-delà de la durée de conservation n'est pas créé.
      *
-     * @param array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int, complete: bool, error: string} $fetch
+     * @param array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int,
+     *     complete: bool, error: string} $fetch
      * @return array<string, mixed>
      */
     private static function syncSimulations(array $fetch, int $entity): array
@@ -490,7 +501,8 @@ class MantraAwareness extends CommonGLPI
             return [];
         }
         $ids = [];
-        foreach ($DB->request(['SELECT' => ['items_id'], 'FROM' => MantraTables::LINKS, 'WHERE' => ['kind' => $kind]]) as $row) {
+        $request = ['SELECT' => ['items_id'], 'FROM' => MantraTables::LINKS, 'WHERE' => ['kind' => $kind]];
+        foreach ($DB->request($request) as $row) {
             $ids[] = (int) $row['items_id'];
         }
 
@@ -505,7 +517,10 @@ class MantraAwareness extends CommonGLPI
     public static function cronInfo(string $name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Mantra: reads the awareness training and the phishing simulations (read only)', 'grcmanager')]
+            ? ['description' => __(
+                'Mantra: reads the awareness training and the phishing simulations (read only)',
+                'grcmanager'
+            )]
             : [];
     }
 
@@ -575,10 +590,18 @@ class MantraAwareness extends CommonGLPI
     public static function statusInfos(): array
     {
         return [
-            'on_track'    => ['label' => __('On track', 'grcmanager'), 'color' => 'success', 'icon' => 'ti ti-circle-check'],
-            'not_started' => ['label' => __('Not started', 'grcmanager'), 'color' => 'warning', 'icon' => 'ti ti-hourglass'],
-            'drop_off'    => ['label' => __('Dropped off', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-trending-down'],
-            'not_set_up'  => ['label' => __('Not set up', 'grcmanager'), 'color' => 'secondary', 'icon' => 'ti ti-user-off'],
+            'on_track'    => [
+                'label' => __('On track', 'grcmanager'), 'color' => 'success', 'icon' => 'ti ti-circle-check',
+            ],
+            'not_started' => [
+                'label' => __('Not started', 'grcmanager'), 'color' => 'warning', 'icon' => 'ti ti-hourglass',
+            ],
+            'drop_off'    => [
+                'label' => __('Dropped off', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-trending-down',
+            ],
+            'not_set_up'  => [
+                'label' => __('Not set up in Mantra', 'grcmanager'), 'color' => 'secondary', 'icon' => 'ti ti-user-off',
+            ],
         ];
     }
 
@@ -587,7 +610,7 @@ class MantraAwareness extends CommonGLPI
     {
         return [
             'lessons'     => __('Lessons', 'grcmanager'),
-            'users'       => __('People', 'grcmanager'),
+            'users'       => __('People followed', 'grcmanager'),
             'progress'    => __('Progress by lesson', 'grcmanager'),
             'simulations' => __('Phishing simulations', 'grcmanager'),
         ];
@@ -598,14 +621,33 @@ class MantraAwareness extends CommonGLPI
         return match ($error) {
             MantraClient::ERROR_CONFIG       => __('The connection to Mantra is not configured.', 'grcmanager'),
             MantraClient::ERROR_UNAUTHORIZED => __('Mantra refused the client ID or the client secret.', 'grcmanager'),
-            MantraClient::ERROR_FORBIDDEN    => __('Mantra refused access to this company with these credentials.', 'grcmanager'),
+            MantraClient::ERROR_FORBIDDEN    => __(
+                'Mantra refused access to this company with these credentials.',
+                'grcmanager'
+            ),
             MantraClient::ERROR_NOT_FOUND    => __('Mantra has no data of this kind for this company.', 'grcmanager'),
-            MantraClient::ERROR_COMPANY      => __('Enter the company ID: these credentials give access to several companies, or not to the one entered.', 'grcmanager'),
-            MantraClient::ERROR_UNAVAILABLE  => __('Mantra is temporarily unavailable; the next synchronization will try again.', 'grcmanager'),
-            MantraClient::ERROR_RATE_LIMITED => __('Mantra asks to slow down; the next synchronization will try again.', 'grcmanager'),
-            MantraClient::ERROR_INTERNAL     => __('The address of Mantra is internal and internal addresses are not allowed.', 'grcmanager'),
+            MantraClient::ERROR_COMPANY      => __(
+                'Enter the company ID: these credentials give access to several companies, or not to the one '
+                    . 'entered.',
+                'grcmanager'
+            ),
+            MantraClient::ERROR_UNAVAILABLE  => __(
+                'Mantra is temporarily unavailable; the next synchronization will try again.',
+                'grcmanager'
+            ),
+            MantraClient::ERROR_RATE_LIMITED => __(
+                'Mantra asks to slow down; the next synchronization will try again.',
+                'grcmanager'
+            ),
+            MantraClient::ERROR_INTERNAL     => __(
+                'The address of Mantra is internal and internal addresses are not allowed.',
+                'grcmanager'
+            ),
             MantraClient::ERROR_INVALID      => __('Mantra sent an unexpected answer.', 'grcmanager'),
-            MantraClient::ERROR_UNREACHABLE  => __('Mantra could not be reached (network, proxy or timeout).', 'grcmanager'),
+            MantraClient::ERROR_UNREACHABLE  => __(
+                'Mantra could not be reached (network, proxy or timeout).',
+                'grcmanager'
+            ),
             default                          => __('Mantra returned an error.', 'grcmanager'),
         };
     }
@@ -697,16 +739,24 @@ class MantraAwareness extends CommonGLPI
             }
             $follow[] = [
                 'name'   => getUserName((int) $row['users_id']),
-                'url'    => User::getFormURLWithID((int) $row['users_id']) . '&forcetab=' . rawurlencode(self::class . '$1'),
+                'url'    => User::getFormURLWithID((int) $row['users_id'])
+                    . '&forcetab=' . rawurlencode(self::class . '$1'),
                 'status' => $infos[(string) $row['status']],
-                'rate'   => Rules::completionRate((int) $row['completed_subscribed_count'], (int) $row['subscribed_count']),
-                'last'   => $row['last_activity_date'] !== null ? Html::convDate((string) $row['last_activity_date']) : '',
+                'rate'   => Rules::completionRate(
+                    (int) $row['completed_subscribed_count'],
+                    (int) $row['subscribed_count']
+                ),
+                'last'   => $row['last_activity_date'] !== null
+                    ? Html::convDate((string) $row['last_activity_date']) : '',
             ];
         }
         usort($follow, static fn (array $a, array $b): int => strcasecmp((string) $a['name'], (string) $b['name']));
         sort($unmatched);
 
-        return ['follow' => array_slice($follow, 0, self::MAX_ROWS), 'unmatched' => array_slice($unmatched, 0, self::MAX_ROWS)];
+        return [
+            'follow'    => array_slice($follow, 0, self::MAX_ROWS),
+            'unmatched' => array_slice($unmatched, 0, self::MAX_ROWS),
+        ];
     }
 
     /**
@@ -798,9 +848,10 @@ class MantraAwareness extends CommonGLPI
             'campaigns'   => self::campaignRows(),
             'action_url'  => self::getSearchURL(),
             'config_path' => sprintf(
-                '%s > %s > %s',
+                '%s > %s > %s > %s',
                 __('Setup'),
                 __('Plugins'),
+                Menu::getMenuName(),
                 __('Connectors', 'grcmanager')
             ),
         ];
@@ -846,7 +897,9 @@ class MantraAwareness extends CommonGLPI
                     ],
                     'FROM'       => $participants,
                     'INNER JOIN' => [
-                        $trainings => ['FKEY' => [$participants => 'plugin_grcmanager_trainings_id', $trainings => 'id']],
+                        $trainings => [
+                            'FKEY' => [$participants => 'plugin_grcmanager_trainings_id', $trainings => 'id'],
+                        ],
                     ],
                     'WHERE'      => [$participants . '.users_id' => $usersId, $trainings . '.id' => $trainingIds]
                         + EntityPerimeter::criteria($trainings),
@@ -860,7 +913,8 @@ class MantraAwareness extends CommonGLPI
                     'status_label' => $statuses[(string) $lesson['completion_status']] ?? '',
                     'result' => (string) $lesson['assessment_result'],
                     'result_label' => $results[(string) $lesson['assessment_result']] ?? '',
-                    'date'   => $lesson['completion_date'] !== null ? Html::convDate((string) $lesson['completion_date']) : '',
+                    'date'   => $lesson['completion_date'] !== null
+                        ? Html::convDate((string) $lesson['completion_date']) : '',
                     'score'  => $lesson['score'] !== null ? (float) $lesson['score'] : null,
                 ];
             }
@@ -889,7 +943,8 @@ class MantraAwareness extends CommonGLPI
                 $simulations[] = [
                     'name' => (string) $result['name'],
                     'url'  => PhishingCampaign::getFormURLWithID((int) $result[PhishingCampaign::FK]),
-                    'date' => $result['campaign_date'] !== null ? Html::convDate((string) $result['campaign_date']) : '',
+                    'date' => $result['campaign_date'] !== null
+                        ? Html::convDate((string) $result['campaign_date']) : '',
                 ] + $steps;
             }
         }
@@ -904,12 +959,14 @@ class MantraAwareness extends CommonGLPI
             'completed_subscribed' => is_array($row) ? (int) $row['completed_subscribed_count'] : null,
             'completed'   => is_array($row) ? (int) $row['completed_count'] : null,
             'rate'        => is_array($row)
-                ? Rules::completionRate((int) $row['completed_subscribed_count'], (int) $row['subscribed_count']) : null,
+                ? Rules::completionRate((int) $row['completed_subscribed_count'], (int) $row['subscribed_count'])
+                : null,
             'last_activity'   => is_array($row) && $row['last_activity_date'] !== null
                 ? Html::convDate((string) $row['last_activity_date']) : '',
             'last_completion' => is_array($row) && $row['last_completion_date'] !== null
                 ? Html::convDate((string) $row['last_completion_date']) : '',
-            'date_sync'   => is_array($row) && $row['date_sync'] !== null ? Html::convDateTime((string) $row['date_sync']) : '',
+            'date_sync'   => is_array($row) && $row['date_sync'] !== null
+                ? Html::convDateTime((string) $row['date_sync']) : '',
             'lessons'     => $lessons,
             'simulations' => $simulations,
             'can_detail'  => self::canSeeDetail(),

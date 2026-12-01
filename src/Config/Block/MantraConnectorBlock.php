@@ -175,7 +175,11 @@ final class MantraConnectorBlock extends ConfigBlock
             return;
         }
         $message = sprintf(
-            __('Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s phishing simulation(s) visible.', 'grcmanager'),
+            __(
+                'Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s phishing simulation(s) '
+                    . 'visible.',
+                'grcmanager'
+            ),
             $test['company'],
             $test['users'] !== null ? (string) $test['users'] : '?',
             $test['simulations'] !== null ? (string) $test['simulations'] : '?'

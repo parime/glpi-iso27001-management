@@ -49,7 +49,7 @@ msgid "Created by the Mantra synchronization"
 msgstr "Créée par la synchronisation Mantra"
 
 msgid "Data entered (%)"
-msgstr "Informations communiquées (%)"
+msgstr "Données saisies (%)"
 
 msgid "Dropped off"
 msgstr "Décrochage"
@@ -171,8 +171,8 @@ msgstr "Personne n'a décroché ni omis de commencer."
 msgid "Not saved: the address of the API must start with https:// (or http:// when internal addresses are allowed), without user name, password or parameters."
 msgstr "Non enregistré : l'adresse de l'API doit commencer par https:// (ou http:// si les adresses internes sont autorisées), sans nom d'utilisateur, mot de passe ni paramètres."
 
-msgid "Not set up"
-msgstr "Non configuré"
+msgid "Not set up in Mantra"
+msgstr "Non activé dans Mantra"
 
 msgid "One person counts once per month, with all the steps reached in the month. Mantra does not track the openings reliably with Microsoft 365: an opening is then deduced from a click."
 msgstr "Une personne compte une fois par mois, avec toutes les étapes atteintes dans le mois. Mantra ne suit pas les ouvertures de façon fiable avec Microsoft 365 : une ouverture est alors déduite d'un clic."

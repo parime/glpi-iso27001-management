@@ -248,7 +248,10 @@ final class MantraClient
             if ($page > $maxPages) {
                 return $out;
             }
-            $result = $this->page($endpoint, $query + ['page' => (string) $page, 'page_size' => (string) self::PAGE_SIZE]);
+            $result = $this->page(
+                $endpoint,
+                $query + ['page' => (string) $page, 'page_size' => (string) self::PAGE_SIZE]
+            );
             if ($result['error'] !== '') {
                 return ['error' => $result['error']] + $out;
             }
@@ -266,7 +269,8 @@ final class MantraClient
      * Une page d'une liste.
      *
      * @param array<string, string> $query
-     * @return array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int, pages: int, error: string}
+     * @return array{items: list<array<string, mixed>>, meta: array<string, mixed>, total: int, pages: int,
+     *     error: string}
      */
     public function page(string $endpoint, array $query): array
     {

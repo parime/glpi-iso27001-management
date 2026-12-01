@@ -320,7 +320,11 @@ final class MantraRules
             'lesson_id'  => $id,
             'name'       => mb_substr($name, 0, 255),
             // Leçon attribuée (société, service ou personne) : obligatoire pour ceux qui la suivent.
-            'mandatory'  => in_array((string) ($lesson['subscription_scope'] ?? ''), ['company', 'department', 'user'], true),
+            'mandatory'  => in_array(
+                (string) ($lesson['subscription_scope'] ?? ''),
+                ['company', 'department', 'user'],
+                true
+            ),
             'deprecated' => ($lesson['deprecated'] ?? false) === true,
         ];
     }

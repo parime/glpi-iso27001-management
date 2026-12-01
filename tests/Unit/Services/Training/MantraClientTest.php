@@ -40,8 +40,11 @@ final class MantraClientTest extends TestCase
         $this->mock = new MockMantra();
     }
 
-    private function client(string $clientId = MockMantra::CLIENT, string $secret = MockMantra::SECRET, int $company = 0): MantraClient
-    {
+    private function client(
+        string $clientId = MockMantra::CLIENT,
+        string $secret = MockMantra::SECRET,
+        int $company = 0
+    ): MantraClient {
         $mock = $this->mock;
 
         return new MantraClient(
@@ -78,7 +81,8 @@ final class MantraClientTest extends TestCase
         $methods = array_column($this->mock->calls, 'method');
         self::assertSame(['POST'], array_values(array_unique(array_slice($methods, 0, 1))));
         self::assertSame(['GET'], array_values(array_unique(array_slice($methods, 1))));
-        self::assertSame(1, count(array_filter($this->mock->calls, static fn (array $c): bool => $c['path'] === '/v1/token')));
+        $tokens = array_filter($this->mock->calls, static fn (array $c): bool => $c['path'] === '/v1/token');
+        self::assertCount(1, $tokens);
         foreach (array_slice($this->mock->calls, 1) as $call) {
             self::assertStringStartsWith('/v1/companies/' . MockMantra::COMPANY . '/', $call['path']);
             self::assertSame((string) MantraClient::PAGE_SIZE, (string) $call['query']['page_size']);
@@ -105,16 +109,19 @@ final class MantraClientTest extends TestCase
         $multi = $this->client(MockMantra::MULTI_CLIENT);
         self::assertSame(MantraClient::ERROR_COMPANY, $multi->authenticate());
         self::assertSame([MockMantra::COMPANY, MockMantra::OTHER_COMPANY], $multi->companies());
-        self::assertSame('', $this->client(MockMantra::MULTI_CLIENT, MockMantra::SECRET, MockMantra::OTHER_COMPANY)->authenticate());
+        $chosen = $this->client(MockMantra::MULTI_CLIENT, MockMantra::SECRET, MockMantra::OTHER_COMPANY);
+        self::assertSame('', $chosen->authenticate());
         // Société réglée hors du jeton.
-        self::assertSame(MantraClient::ERROR_COMPANY, $this->client(MockMantra::CLIENT, MockMantra::SECRET, 9999)->authenticate());
+        $outside = $this->client(MockMantra::CLIENT, MockMantra::SECRET, 9999);
+        self::assertSame(MantraClient::ERROR_COMPANY, $outside->authenticate());
         // Société sans données de sensibilisation : 404 documenté, les simulations restent lisibles.
         $nodata = $this->client(MockMantra::NODATA_CLIENT);
         self::assertSame(MantraClient::ERROR_NOT_FOUND, $nodata->fetchAll('users')['error']);
         self::assertFalse($nodata->fetchAll('users')['complete']);
         self::assertSame('', $nodata->fetchAll('simulations')['error']);
-        self::assertSame(MantraClient::ERROR_UNAVAILABLE, MantraClient::errorOf(['status' => 503, 'body' => '', 'retry_after' => 0]));
-        self::assertSame(MantraClient::ERROR_UNREACHABLE, MantraClient::errorOf(['status' => 0, 'body' => '', 'retry_after' => 0]));
+        $status = static fn (int $code): array => ['status' => $code, 'body' => '', 'retry_after' => 0];
+        self::assertSame(MantraClient::ERROR_UNAVAILABLE, MantraClient::errorOf($status(503)));
+        self::assertSame(MantraClient::ERROR_UNREACHABLE, MantraClient::errorOf($status(0)));
     }
 
     public function testConnectionTestCountsOnly(): void
@@ -139,12 +146,17 @@ final class MantraClientTest extends TestCase
 
     public function testParticipationMapping(): void
     {
-        $finished = MantraRules::participation(['status' => 'finished', 'score' => 95, 'completion_date' => '2026-03-04']);
+        $finished = MantraRules::participation([
+            'status' => 'finished', 'score' => 95, 'completion_date' => '2026-03-04',
+        ]);
         self::assertSame(['completed', '2026-03-04', 'passed', 95.0], array_values((array) $finished));
-        $viewed = MantraRules::participation(['status' => 'viewed', 'score' => 40.5, 'completion_date' => '2026-03-04T10:00:00Z']);
+        $viewed = MantraRules::participation([
+            'status' => 'viewed', 'score' => 40.5, 'completion_date' => '2026-03-04T10:00:00Z',
+        ]);
         self::assertSame(['completed', '2026-03-04', 'failed', 40.5], array_values((array) $viewed));
         foreach (['ongoing', 'not_started', 'not_available_in_user_language'] as $status) {
-            self::assertSame('pending', MantraRules::participation(['status' => $status, 'score' => 50])['completion_status'] ?? null);
+            $pending = MantraRules::participation(['status' => $status, 'score' => 50]);
+            self::assertSame('pending', $pending['completion_status'] ?? null);
         }
         self::assertNull(MantraRules::participation(['status' => 'not_subscribed']));
         self::assertNull(MantraRules::participation(['status' => 'unknown']));
@@ -153,10 +165,12 @@ final class MantraClientTest extends TestCase
     public function testSimulationsGroupedByMonth(): void
     {
         $months = MantraRules::groupByMonth([
-            ['user' => ['email' => 'a@example.test'], 'template' => ['name' => 'PHPUNIT-T1'], 'sent_date' => '2026-03-02T09:00:00Z',
+            ['user' => ['email' => 'a@example.test'], 'template' => ['name' => 'PHPUNIT-T1'],
+                'sent_date' => '2026-03-02T09:00:00Z',
                 'open_date' => '2026-03-02T09:10:00Z', 'click_date' => null, 'reported_date' => '2026-03-02T09:20:00Z',
                 'user_was_compromised' => false],
-            ['user' => ['email' => 'b@example.test'], 'template' => ['name' => 'PHPUNIT-T2'], 'sent_date' => '2026-03-01',
+            ['user' => ['email' => 'b@example.test'], 'template' => ['name' => 'PHPUNIT-T2'],
+                'sent_date' => '2026-03-01',
                 'click_date' => '2026-03-01', 'user_was_compromised' => true],
             ['user' => ['email' => 'c@example.test'], 'sent_date' => '2026-04-01'],
             ['user' => ['email' => ''], 'sent_date' => '2026-04-01'],
@@ -177,7 +191,8 @@ final class MantraClientTest extends TestCase
     public function testSettings(): void
     {
         self::assertSame(MantraRules::DEFAULT_BASE_URL, MantraRules::normalizeBaseUrl(''));
-        self::assertSame('https://api.example.test/v1', MantraRules::normalizeBaseUrl(' https://API.example.test/v1/ '));
+        $normalized = MantraRules::normalizeBaseUrl(' https://API.example.test/v1/ ');
+        self::assertSame('https://api.example.test/v1', $normalized);
         self::assertNull(MantraRules::normalizeBaseUrl('http://api.example.test/v1'));
         self::assertSame('http://10.0.0.5:8098/v1', MantraRules::normalizeBaseUrl('http://10.0.0.5:8098/v1', true));
         self::assertNull(MantraRules::normalizeBaseUrl('https://user:pass@api.example.test/v1'));

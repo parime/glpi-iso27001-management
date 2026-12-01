@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\MantraAwareness;
+use GlpiPlugin\Grcmanager\Services\Training\MantraClient;
 use GlpiPlugin\Grcmanager\Services\Training\MantraConfig;
 
 // Issue #1225 : sensibilisation lue dans Mantra (LibraCyber), en lecture seule. Droit du plugin pour
@@ -27,7 +28,7 @@ if (isset($_POST['sync_mantra'])) {
     Session::checkRight(MantraAwareness::RIGHTNAME, UPDATE);
     if (!MantraConfig::isConfigured()) {
         Session::addMessageAfterRedirect(
-            htmlescape(MantraAwareness::errorLabel(\GlpiPlugin\Grcmanager\Services\Training\MantraClient::ERROR_CONFIG)),
+            htmlescape(MantraAwareness::errorLabel(MantraClient::ERROR_CONFIG)),
             false,
             ERROR
         );

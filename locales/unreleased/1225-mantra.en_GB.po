@@ -171,8 +171,8 @@ msgstr "Nobody has dropped off or failed to start."
 msgid "Not saved: the address of the API must start with https:// (or http:// when internal addresses are allowed), without user name, password or parameters."
 msgstr "Not saved: the address of the API must start with https:// (or http:// when internal addresses are allowed), without user name, password or parameters."
 
-msgid "Not set up"
-msgstr "Not set up"
+msgid "Not set up in Mantra"
+msgstr "Not set up in Mantra"
 
 msgid "One person counts once per month, with all the steps reached in the month. Mantra does not track the openings reliably with Microsoft 365: an opening is then deduced from a click."
 msgstr "One person counts once per month, with all the steps reached in the month. Mantra does not track the openings reliably with Microsoft 365: an opening is then deduced from a click."

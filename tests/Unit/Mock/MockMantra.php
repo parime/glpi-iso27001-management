@@ -130,7 +130,10 @@ final class MockMantra
     private function token(?string $body): array
     {
         $params = json_decode((string) $body, true);
-        if (!is_array($params) || !is_string($params['client_id'] ?? null) || !is_string($params['client_secret'] ?? null)) {
+        if (
+            !is_array($params) || !is_string($params['client_id'] ?? null)
+            || !is_string($params['client_secret'] ?? null)
+        ) {
             return $this->json(400, ['detail' => 'Bad request']);
         }
         $companies = match ([$params['client_id'], $params['client_secret']]) {
@@ -249,7 +252,14 @@ final class MockMantra
     {
         $month = gmdate('Y-m', $this->now);
         $previous = gmdate('Y-m', strtotime($month . '-01 -1 month', $this->now) ?: $this->now);
-        $sim = static fn (string $email, string $date, bool $open, bool $click, bool $report, bool $compromised): array => [
+        $sim = static fn (
+            string $email,
+            string $date,
+            bool $open,
+            bool $click,
+            bool $report,
+            bool $compromised
+        ): array => [
             'template'             => ['name' => 'PHPUNIT-MANTRA-TEMPLATE', 'language_code' => 'fr'],
             'user'                 => [
                 'firstname' => 'Prenom', 'lastname' => 'Nom', 'email' => $email,

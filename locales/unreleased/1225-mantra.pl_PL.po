@@ -171,8 +171,8 @@ msgstr "Nikt nie zrezygnował ani nie pominął rozpoczęcia."
 msgid "Not saved: the address of the API must start with https:// (or http:// when internal addresses are allowed), without user name, password or parameters."
 msgstr "Nie zapisano: adres API musi zaczynać się od https:// (lub http://, gdy adresy wewnętrzne są dozwolone), bez nazwy użytkownika, hasła i parametrów."
 
-msgid "Not set up"
-msgstr "Nie skonfigurowano"
+msgid "Not set up in Mantra"
+msgstr "Nieaktywowane w Mantra"
 
 msgid "One person counts once per month, with all the steps reached in the month. Mantra does not track the openings reliably with Microsoft 365: an opening is then deduced from a click."
 msgstr "Osoba liczy się raz w miesiącu, ze wszystkimi etapami osiągniętymi w tym miesiącu. Mantra nie śledzi otwarć wiarygodnie w Microsoft 365: otwarcie jest wtedy wywnioskowane z kliknięcia."
