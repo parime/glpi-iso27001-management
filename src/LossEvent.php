@@ -278,7 +278,8 @@ class LossEvent extends LossEventBase
             'amount'                                 => self::incidentCost($incidentId),
             'plugin_grcmanager_risks_id'             => (int) ($incident->fields['plugin_grcmanager_risks_id'] ?? 0),
             'plugin_grcmanager_securityincidents_id' => $incidentId,
-            'tickets_id'                             => self::canSeeLinkedItem(Ticket::class, $ticketId) ? $ticketId : 0,
+            'tickets_id'                             => self::canSeeLinkedItem(Ticket::class, $ticketId)
+                ? $ticketId : 0,
         ];
     }
 
