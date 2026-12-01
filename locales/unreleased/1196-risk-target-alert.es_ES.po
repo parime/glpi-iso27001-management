@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Treatment action owners"
+msgstr "Responsables de las acciones de tratamiento"
+
+#, php-format
+msgid "Profile \"%s\" in the entity of the risk"
+msgstr "Perfil «%s» en la entidad del riesgo"
+
+msgid "Warns by email when a risk treatment plan is completed without reaching the target risk"
+msgstr "Avisa por correo electrónico cuando un plan de tratamiento de riesgos termina sin alcanzar el riesgo objetivo"

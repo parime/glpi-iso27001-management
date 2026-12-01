@@ -60,6 +60,8 @@ use GlpiPlugin\Grcmanager\PolicyVersion;
 use GlpiPlugin\Grcmanager\ReadinessAlert;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\NotificationTargetRisk;
+use GlpiPlugin\Grcmanager\RiskTargetAlert;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
@@ -543,6 +545,17 @@ final class NotificationTemplateDefaults
                 ReportedRisk::class, ReportedRisk::DECIDED_EVENT, 'Your risk report has been examined', '',
                 [NotificationTargetReportedRisk::TARGET_AUTHOR],
                 'Votre signalement de risque a été examiné', '',
+            ],
+            // Issue #1196 : plan de traitement terminé sans atteindre le risque cible (règle de l'issue #1182).
+            'risk_target_not_reached' => [
+                // Nom repris du code (événement de NotificationTargetRisk).
+                Risk::class, RiskTargetAlert::EVENT, 'Plan completed, target not reached', '',
+                [
+                    Notification::ITEM_USER,
+                    NotificationTargetRisk::TARGET_TREATMENT_OWNERS,
+                    NotificationTargetRisk::TARGET_RISK_MANAGERS,
+                ],
+                'Plan terminé, cible non atteinte', '',
             ],
             // Issue #877 : récapitulatif de ce qui attend la personne (« Mon espace GRC »), adressé à elle seule.
             'personal_digest' => [
@@ -1114,6 +1127,16 @@ final class NotificationTemplateDefaults
                     . $line('Answer from the person in charge of risks', '##reportedrisk.comment##') . "\n\n"
                     . $t('Thank you for your report: every report helps protect the organisation.') . "\n\n"
                     . $line('My risk reports', '##reportedrisk.mineurl##'));
+
+            case 'risk_target_not_reached':
+                $title = $head('##risk.action##', '##risk.title##');
+
+                return self::simple($title, $title, [
+                    $line('Target risk level', '##risk.targetlevel##'),
+                    $line('Residual risk level', '##risk.residuallevel##'),
+                    $line('Actions completed', '##risk.actionsdone##'),
+                    $line('Effectiveness of the treatment', '##risk.effectiveness##'),
+                ], ['##risk.effectivenesshelp##'], '##risk.url##', $t('View the risk'), $head);
 
             case 'personal_digest':
                 return self::plain('##personaldigest.subject##', "##personaldigest.title##\n\n"
