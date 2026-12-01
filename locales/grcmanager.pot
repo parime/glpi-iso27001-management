@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:45+0000\n"
+"POT-Creation-Date: 2026-12-01 16:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -901,6 +901,14 @@ msgstr[1] ""
 msgid "Every decision already has its action."
 msgstr ""
 
+#: front/mantra.php:40
+msgid "Mantra synchronized."
+msgstr ""
+
+#: front/mantra.php:41
+msgid "Mantra synchronized with errors: see the details below."
+msgstr ""
+
 #: front/maturitycampaign.form.php:52
 #, php-format
 msgid "%d control updated."
@@ -1086,30 +1094,30 @@ msgid "Email received"
 msgstr ""
 
 #: front/phishingimport.php:131 templates/_phishing_rates.html.twig
-#: templates/gap_stock.html.twig templates/my_phishing_tab.html.twig
-#: templates/pdf/gap_stock_report.html.twig
+#: templates/gap_stock.html.twig templates/mantra_user_tab.html.twig
+#: templates/my_phishing_tab.html.twig templates/pdf/gap_stock_report.html.twig
 #: templates/phishing_results_tab.html.twig
 msgid "Opened"
 msgstr ""
 
 #: front/phishingimport.php:132 src/PhishingCampaign.php:478
 #: templates/_phishing_groups.html.twig templates/_phishing_rates.html.twig
-#: templates/my_phishing_tab.html.twig templates/phishing_results_tab.html.twig
-#: templates/phishing_trend.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
+#: templates/phishing_results_tab.html.twig templates/phishing_trend.html.twig
 msgid "Link clicked"
 msgstr ""
 
 #: front/phishingimport.php:133 src/PhishingCampaign.php:479
 #: templates/_phishing_groups.html.twig templates/_phishing_rates.html.twig
-#: templates/my_phishing_tab.html.twig templates/phishing_results_tab.html.twig
-#: templates/phishing_trend.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
+#: templates/phishing_results_tab.html.twig templates/phishing_trend.html.twig
 msgid "Data entered"
 msgstr ""
 
 #: front/phishingimport.php:134 src/PhishingCampaign.php:480
 #: templates/_phishing_groups.html.twig templates/_phishing_rates.html.twig
-#: templates/my_phishing_tab.html.twig templates/phishing_results_tab.html.twig
-#: templates/phishing_trend.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
+#: templates/phishing_results_tab.html.twig templates/phishing_trend.html.twig
 msgid "Reported"
 msgstr ""
 
@@ -2781,6 +2789,7 @@ msgstr ""
 
 #: src/AccessReview.php:318 templates/access_review_form.html.twig
 #: templates/business_process_programme.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/control_test_tab.html.twig
 #: templates/pdf/access_review_report.html.twig
 #: templates/periodic_reviews.html.twig
@@ -4473,7 +4482,8 @@ msgstr ""
 #: templates/configuration_compliance_report.html.twig
 #: templates/control_test_sample.html.twig templates/control_test_tab.html.twig
 #: templates/crisis_room.html.twig templates/edr_import.html.twig
-#: templates/pdf/action_log.html.twig templates/pdf/continuity_plan.html.twig
+#: templates/mantra_user_tab.html.twig templates/pdf/action_log.html.twig
+#: templates/pdf/continuity_plan.html.twig
 #: templates/pdf/control_test_record.html.twig
 #: templates/pdf/internal_audit_report.html.twig
 #: templates/tabs/action_log.html.twig
@@ -6000,8 +6010,8 @@ msgid ""
 "deadlines."
 msgstr ""
 
-#: src/CertificationReadiness.php:1297 src/Objective.php:82
-#: src/Objective.php:272
+#: src/CertificationReadiness.php:1297 src/MantraAwareness.php:604
+#: src/Objective.php:82 src/Objective.php:272
 msgid "On track"
 msgstr ""
 
@@ -7053,6 +7063,50 @@ msgid ""
 "\"Unknown\". Enter another DNS server."
 msgstr ""
 
+#: src/Config/Block/MantraConnectorBlock.php:74
+msgid "Every hour"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:75
+msgid "Every 6 hours"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:76
+msgid "Every 12 hours"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:77 src/PersonalDigest.php:75
+#: src/VulnerabilityDigest.php:96
+msgid "Every day"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:78 src/PersonalDigest.php:76
+#: src/VulnerabilityDigest.php:97
+msgid "Every week"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:146
+msgid ""
+"Not saved: the address of the API must start with https:// (or http:// when "
+"internal addresses are allowed), without user name, password or parameters."
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:158
+msgid "Mantra settings saved."
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:169
+#, php-format
+msgid "Companies available: %s"
+msgstr ""
+
+#: src/Config/Block/MantraConnectorBlock.php:179
+#, php-format
+msgid ""
+"Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s "
+"phishing simulation(s) visible."
+msgstr ""
+
 #: src/Config/Block/MfaRemoteAccessBlock.php:102
 msgid "Remote access groups saved."
 msgstr ""
@@ -7164,7 +7218,7 @@ msgstr ""
 msgid "Fleet"
 msgstr ""
 
-#: src/Config/Tab/ConnectorsTab.php:34
+#: src/Config/Tab/ConnectorsTab.php:34 src/MantraAwareness.php:865
 msgid "Connectors"
 msgstr ""
 
@@ -8391,8 +8445,8 @@ msgstr ""
 msgid "Partially applicable"
 msgstr ""
 
-#: src/Control.php:152 src/Control.php:1364 src/Objective.php:81
-#: src/Objective.php:271
+#: src/Control.php:152 src/Control.php:1364 src/MantraAwareness.php:607
+#: src/Objective.php:81 src/Objective.php:271
 msgid "Not started"
 msgstr ""
 
@@ -12227,6 +12281,37 @@ msgstr ""
 msgid "Mail domains without an enforced DMARC policy (%)"
 msgstr ""
 
+#: src/Feature/MantraAwarenessFeature.php:47
+msgid ""
+"Brings the security awareness followed in Mantra (LibraCyber) into GLPI, in "
+"read only: the lessons followed by each person with their progress and "
+"score, and the results of the phishing simulations (emails opened, links "
+"clicked, data entered, reports). The lessons become online trainings and the "
+"simulations become one phishing campaign per month, so that the existing "
+"rates, dashboards and evidence count them."
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:55
+msgid ""
+"Set up the connection in the plugin configuration (Connectors tab), "
+"synchronize, then follow up the people who dropped off or have not started, "
+"and the addresses that match no GLPI user. Each person's results are also on "
+"their user form. Nothing is ever changed in Mantra."
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:61 src/PageHelp.php:793
+#: src/PageHelp.php:806
+msgid "ISO/IEC 27001, clause 7.3 and control A.6.3"
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:71 src/MantraAwareness.php:1050
+msgid "Awareness lessons completed (Mantra) (%)"
+msgstr ""
+
+#: src/Feature/MantraAwarenessFeature.php:76 src/MantraAwareness.php:1032
+msgid "People dropping off their awareness training (Mantra)"
+msgstr ""
+
 #: src/Feature/MfaCoverageFeature.php:42
 msgid ""
 "Shows which active accounts are protected by multi-factor authentication: "
@@ -13295,7 +13380,8 @@ msgid "Expert"
 msgstr ""
 
 #: src/IsmsFunction.php:138 src/Training.php:69
-#: templates/competence_page.html.twig templates/my_trainings_tab.html.twig
+#: templates/competence_page.html.twig templates/mantra_page.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_trainings_tab.html.twig
 msgid "Training"
 msgid_plural "Trainings"
 msgstr[0] ""
@@ -14083,6 +14169,92 @@ msgstr ""
 #: src/ManagementReviewDossier.php:661
 #, php-format
 msgid "Management review preparatory file - %1$s (%2$s to %3$s)"
+msgstr ""
+
+#: src/MantraAwareness.php:81 templates/mantra_user_tab.html.twig
+msgid "Awareness (Mantra)"
+msgstr ""
+
+#: src/MantraAwareness.php:279
+msgid "Created by the Mantra synchronization"
+msgstr ""
+
+#: src/MantraAwareness.php:531
+msgid ""
+"Mantra: reads the awareness training and the phishing simulations (read only)"
+msgstr ""
+
+#: src/MantraAwareness.php:610
+msgid "Dropped off"
+msgstr ""
+
+#: src/MantraAwareness.php:613
+msgid "Not set up in Mantra"
+msgstr ""
+
+#: src/MantraAwareness.php:622 templates/mantra_user_tab.html.twig
+msgid "Lessons"
+msgstr ""
+
+#: src/MantraAwareness.php:623 templates/mantra_page.html.twig
+msgid "People followed"
+msgstr ""
+
+#: src/MantraAwareness.php:624
+msgid "Progress by lesson"
+msgstr ""
+
+#: src/MantraAwareness.php:625 templates/_phishing_summary.html.twig
+#: templates/control_form.html.twig templates/mantra_user_tab.html.twig
+msgid "Phishing simulations"
+msgstr ""
+
+#: src/MantraAwareness.php:632
+msgid "The connection to Mantra is not configured."
+msgstr ""
+
+#: src/MantraAwareness.php:633
+msgid "Mantra refused the client ID or the client secret."
+msgstr ""
+
+#: src/MantraAwareness.php:635
+msgid "Mantra refused access to this company with these credentials."
+msgstr ""
+
+#: src/MantraAwareness.php:638
+msgid "Mantra has no data of this kind for this company."
+msgstr ""
+
+#: src/MantraAwareness.php:640
+msgid ""
+"Enter the company ID: these credentials give access to several companies, or "
+"not to the one entered."
+msgstr ""
+
+#: src/MantraAwareness.php:645
+msgid ""
+"Mantra is temporarily unavailable; the next synchronization will try again."
+msgstr ""
+
+#: src/MantraAwareness.php:649
+msgid "Mantra asks to slow down; the next synchronization will try again."
+msgstr ""
+
+#: src/MantraAwareness.php:653
+msgid ""
+"The address of Mantra is internal and internal addresses are not allowed."
+msgstr ""
+
+#: src/MantraAwareness.php:656
+msgid "Mantra sent an unexpected answer."
+msgstr ""
+
+#: src/MantraAwareness.php:658
+msgid "Mantra could not be reached (network, proxy or timeout)."
+msgstr ""
+
+#: src/MantraAwareness.php:661
+msgid "Mantra returned an error."
 msgstr ""
 
 #: src/Maturity.php:82
@@ -15300,8 +15472,8 @@ msgstr ""
 msgid "Reviewers with accounts to review"
 msgstr ""
 
-#: src/NotificationTargetAccessReview.php:106
-#: templates/my_phishing_tab.html.twig
+#: src/NotificationTargetAccessReview.php:106 templates/mantra_page.html.twig
+#: templates/mantra_user_tab.html.twig templates/my_phishing_tab.html.twig
 #: templates/phishing_campaign_form.html.twig
 #: templates/phishing_trend.html.twig
 #: templates/tabs/control_access_reviews.html.twig
@@ -17181,10 +17353,6 @@ msgid ""
 "rates by group and by entity stay anonymous."
 msgstr ""
 
-#: src/PageHelp.php:793 src/PageHelp.php:806
-msgid "ISO/IEC 27001, clause 7.3 and control A.6.3"
-msgstr ""
-
 #: src/PageHelp.php:797
 msgid ""
 "Import of the results of a phishing simulation: each line of the file is "
@@ -18161,14 +18329,6 @@ msgid_plural "GRC summaries by email"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/PersonalDigest.php:75 src/VulnerabilityDigest.php:96
-msgid "Every day"
-msgstr ""
-
-#: src/PersonalDigest.php:76 src/VulnerabilityDigest.php:97
-msgid "Every week"
-msgstr ""
-
 #: src/PersonalDigest.php:77
 msgid "No summary (only the usual notifications, as they happen)"
 msgstr ""
@@ -18438,7 +18598,8 @@ msgid "Targeted population"
 msgstr ""
 
 #: src/PhishingCampaign.php:510 templates/_phishing_groups.html.twig
-#: templates/_phishing_rates.html.twig templates/phishing_trend.html.twig
+#: templates/_phishing_rates.html.twig templates/mantra_page.html.twig
+#: templates/phishing_trend.html.twig
 msgid "Emails received"
 msgstr ""
 
@@ -24242,6 +24403,7 @@ msgstr ""
 #: templates/_ad_attack_paths.html.twig templates/ad_security_audit.html.twig
 #: templates/backup_coverage.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/mfa_coverage.html.twig templates/privileged_vault.html.twig
@@ -24975,6 +25137,7 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_dora_register.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_mfa_remote_access.html.twig
 #: templates/config/blocks/_privileged_vault_policy.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
@@ -25690,10 +25853,6 @@ msgstr ""
 
 #: templates/_phishing_summary.html.twig
 msgid "Open the phishing simulations"
-msgstr ""
-
-#: templates/_phishing_summary.html.twig templates/control_form.html.twig
-msgid "Phishing simulations"
 msgstr ""
 
 #: templates/_privileged_vault_evidence.html.twig
@@ -28553,6 +28712,7 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -28654,11 +28814,13 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
-#: templates/mfa_coverage.html.twig templates/privileged_vault.html.twig
-#: templates/uptime_kuma.html.twig templates/zabbix_monitoring.html.twig
+#: templates/mantra_page.html.twig templates/mfa_coverage.html.twig
+#: templates/privileged_vault.html.twig templates/uptime_kuma.html.twig
+#: templates/zabbix_monitoring.html.twig
 msgid "Not configured"
 msgstr ""
 
@@ -30228,11 +30390,13 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Client ID"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Client secret"
 msgstr ""
 
@@ -30242,6 +30406,7 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Delete the saved secret"
 msgstr ""
 
@@ -30272,11 +30437,13 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Secret saved"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid "Secret saved (leave empty to keep it)"
 msgstr ""
 
@@ -30291,6 +30458,7 @@ msgstr ""
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
@@ -31007,6 +31175,7 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
 msgid ""
 "The secret is encrypted with the GLPI key, never displayed again nor logged."
 msgstr ""
@@ -31354,6 +31523,95 @@ msgstr ""
 
 #: templates/config/blocks/_mail_dns_connector.html.twig
 msgid "IP address of the DNS server"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "API address"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid ""
+"Ask Mantra for API credentials (client ID and client secret) of the public "
+"API."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Automatic action"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Company ID"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Connection to Mantra (LibraCyber)"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid ""
+"Copy them here. The company ID is only needed when the credentials give "
+"access to several companies: the connection test lists them."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Entity of the trainings and campaigns created"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid ""
+"GLPI reads from Mantra the awareness lessons followed by each person "
+"(progress, score) and the results of the phishing simulations (opened, "
+"clicked, data entered, reported). The people are matched with the GLPI users "
+"by email address. Nothing is ever sent to Mantra."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#, php-format
+msgid ""
+"How long to wait for each answer of Mantra (%1$d seconds by default, from "
+"%2$d to %3$d)."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "How to prepare Mantra:"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Leave empty to use the official address of the Mantra API."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Only the users of this entity (and its sub-entities) are matched."
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Open the automatic action"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "Request timeout (seconds)"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#, php-format
+msgid "Results and manual synchronization in the menu: %s"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+msgid "Synchronize automatically with Mantra"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "active"
+msgstr ""
+
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+msgid "disabled"
 msgstr ""
 
 #: templates/config/blocks/_maturity_scale.html.twig
@@ -31861,10 +32119,6 @@ msgid "API token"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
-msgid "Automatic action"
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
 msgid "Console address"
 msgstr ""
 
@@ -31903,18 +32157,10 @@ msgid "No error"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
-msgid "Open the automatic action"
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
 msgid ""
 "Raising the threshold deletes nothing: the vulnerabilities already imported "
 "below it stay listed until SentinelOne stops reporting them. Lowering it "
 "imports the others at the next reading."
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
-msgid "Request timeout (seconds)"
 msgstr ""
 
 #: templates/config/blocks/_sentinelone.html.twig
@@ -31948,14 +32194,6 @@ msgid ""
 "Vulnerabilities below this severity are skipped before being saved, which "
 "keeps the database light on a large fleet. The severity given by SentinelOne "
 "is used, otherwise the CVSS score; a vulnerability without either is kept."
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
-msgid "active"
-msgstr ""
-
-#: templates/config/blocks/_sentinelone.html.twig
-msgid "disabled"
 msgstr ""
 
 #: templates/config/blocks/_start_checklist.html.twig
@@ -34611,6 +34849,7 @@ msgid "Outcome"
 msgstr ""
 
 #: templates/crisis_room.html.twig templates/management_review_form.html.twig
+#: templates/mantra_page.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/pdf/training_session_report.html.twig
@@ -37575,6 +37814,163 @@ msgid ""
 "Topics actually covered (status of previous actions, changes in context, "
 "feedback from interested parties, audit results, nonconformities, "
 "opportunities for improvement...)."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "%d item read"
+msgid_plural "%d items read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Assigned lessons completed: %s %%"
+msgstr ""
+
+#: templates/mantra_page.html.twig templates/risk_indicator_values.html.twig
+msgid "Automatic"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Completed (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Data entered (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig templates/mantra_user_tab.html.twig
+msgid "Last activity"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Last synchronization: %s"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Lessons followed (trainings)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Link clicked (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Mantra addresses without GLPI user"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Manual only"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Matched with a GLPI user: %d"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Never synchronized yet."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "No lesson read from Mantra yet."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "No phishing simulation read from Mantra yet."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Nobody has dropped off or failed to start."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid ""
+"One person counts once per month, with all the steps reached in the month. "
+"Mantra does not track the openings reliably with Microsoft 365: an opening "
+"is then deduced from a click."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Opened (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "People to support"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Phishing simulations by month"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Reported (%)"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Synchronization"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid "Synchronize now"
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "The connection to Mantra is set up by an administrator in %s."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+msgid ""
+"Unknown address, address shared by several users, or user outside the entity "
+"of the connector: fix the email address of the GLPI user, then synchronize "
+"again."
+msgstr ""
+
+#: templates/mantra_page.html.twig
+#, php-format
+msgid "Without GLPI user: %d"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+#, php-format
+msgid "Assigned lessons completed: %1$d / %2$d"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "Awareness progress"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "Last lesson completed"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+#, php-format
+msgid "Lessons completed in all: %d"
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "No awareness data read from Mantra for this user."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "No lesson assigned."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "No phishing simulation received."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+#, php-format
+msgid "Read from Mantra on %s."
+msgstr ""
+
+#: templates/mantra_user_tab.html.twig
+msgid "Score (%)"
 msgstr ""
 
 #: templates/maturity.html.twig
@@ -43754,10 +44150,6 @@ msgstr ""
 
 #: templates/risk_indicator_values.html.twig
 msgid "Also measured every day by the scheduled task."
-msgstr ""
-
-#: templates/risk_indicator_values.html.twig
-msgid "Automatic"
 msgstr ""
 
 #: templates/risk_indicator_values.html.twig

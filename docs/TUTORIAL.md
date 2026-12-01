@@ -2834,6 +2834,30 @@ logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
    le résumé compte les corrections des 90 derniers jours. Si elle revient, la ligne est rouverte
    avec sa date de première détection d'origine.
 
+### Étape 100 : Suivre la sensibilisation et l'hameçonnage de Mantra (exigence 7.3, mesure A.6.3)
+
+Si vos collaborateurs suivent leurs modules de sensibilisation et reçoivent leurs simulations
+d'hameçonnage dans Mantra (LibraCyber), GLPI peut en reprendre les résultats, en lecture seule.
+
+1. Demandez à Mantra un identifiant et un secret de client de son API publique.
+2. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, carte **Connexion à Mantra**,
+   saisissez-les, choisissez l'entité des formations et campagnes créées (seuls ses utilisateurs
+   sont rapprochés), puis **Enregistrer** et **Tester la connexion**. Si l'identifiant donne accès à
+   plusieurs sociétés, le message les liste : saisissez la bonne dans **Identifiant de la société**.
+3. Pour une synchronisation automatique, cochez l'interrupteur et choisissez la **fréquence** (une
+   fois par jour par défaut).
+4. Ouvrez Personnes et sensibilisation > **Sensibilisation (Mantra)** et cliquez sur
+   **Synchroniser maintenant**. Chaque leçon devient une formation en ligne (note sur 100, seuil de
+   réussite de Mantra), avec la progression de chaque personne ; les simulations d'hameçonnage
+   deviennent une campagne par mois, avec les taux d'ouverture, de clic, d'informations
+   communiquées et de signalement.
+5. Le cadre **Personnes à accompagner** liste celles qui ont décroché ou pas commencé ; le cadre des
+   **adresses Mantra sans utilisateur GLPI** signale les adresses à corriger dans GLPI.
+6. Sur la fiche d'un utilisateur, l'onglet **Sensibilisation (Mantra)** montre son avancement, ses
+   leçons et, avec le droit des registres sensibles, ses résultats aux simulations.
+7. Les cartes du tableau de bord (taux de réalisation et de réussite des formations, tendance de
+   l'hameçonnage, décrochages Mantra) et la preuve de la mesure A.6.3 comptent ces données.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5516,3 +5540,26 @@ connector, nothing below appears.
 7. When SentinelOne no longer reports the vulnerability, the line is marked as fixed and leaves the
    list; the summary counts the fixes of the last 90 days. If it comes back, the line is reopened
    with its original first detection date.
+
+### Step 100: Follow the awareness training and phishing of Mantra (clause 7.3, control A.6.3)
+
+If your staff follow their awareness lessons and receive their phishing simulations in Mantra
+(LibraCyber), GLPI can bring their results in, in read only.
+
+1. Ask Mantra for a client ID and a client secret of its public API.
+2. In Setup > Plugins > GRC Manager, **Connectors** tab, **Connection to Mantra** card, enter them,
+   choose the entity of the trainings and campaigns created (only its users are matched), then
+   **Save** and **Test the connection**. If the client ID gives access to several companies, the
+   message lists them: enter the right one in **Company ID**.
+3. For an automatic synchronization, turn the switch on and choose the **frequency** (once a day by
+   default).
+4. Open People and awareness > **Awareness (Mantra)** and click **Synchronize now**. Each lesson
+   becomes an online training (scored out of 100, pass mark of Mantra), with the progress of each
+   person; the phishing simulations become one campaign per month, with the rates of opening,
+   clicking, data entered and reporting.
+5. The **People to support** frame lists those who dropped off or have not started; the frame of the
+   **Mantra addresses without GLPI user** shows the addresses to fix in GLPI.
+6. On a user form, the **Awareness (Mantra)** tab shows their progress, their lessons and, with the
+   right on the sensitive registers, their phishing simulation results.
+7. The dashboard cards (training completion and pass rates, phishing trend, Mantra drop-offs) and
+   the evidence of control A.6.3 count these data.
