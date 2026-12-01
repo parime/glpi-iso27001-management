@@ -107,9 +107,16 @@ final class RiskRegisterReportTest extends GrcmanagerIntegrationTestCase
         $owner  = $this->createTestUser('Paul', 'Fictif');
         $fields = $this->risk('PHPUNIT-PDF-1234-2', [
             'users_id' => $owner, 'residual_probability' => 'rare', 'residual_impact' => 'high',
-            'target_level' => 'low', 'treatment' => 'accept', 'justification' => 'PHPUNIT-PDF-1234-J',
+            'target_level' => 'low',
         ]);
-        // Signée par la personne connectée (2), autre que le propriétaire, avec une date d'expiration.
+        // Acceptation signée par la personne connectée (2), autre que le propriétaire, avec expiration.
+        $risk = new Risk();
+        $this->assertTrue($risk->update([
+            'id' => $fields['id'], 'treatment' => 'accept', 'justification' => 'PHPUNIT-PDF-1234-J',
+            'sign_acceptance' => 1,
+        ]));
+        $this->assertTrue($risk->getFromDB((int) $fields['id']));
+        $fields = $risk->fields;
         $this->assertSame(2, (int) $fields['users_id_acceptance']);
         $this->assertNotSame('', (string) $fields['residual_level']);
 
