@@ -145,6 +145,54 @@ final class LossEventRulesTest extends TestCase
         self::assertNull($noCriteria['impact']);
     }
 
+    public function testAnnualLossExpectancyIsFrequencyTimesAverageLoss(): void
+    {
+        $summary = Rules::history([
+            ['type' => 'loss', 'date' => '2099-01-10', 'amount' => '25000'],
+            ['type' => 'loss', 'date' => '2098-03-01', 'amount' => '800'],
+            ['type' => 'loss', 'date' => '2097-03-01', 'amount' => '200'],
+            // Ni les quasi-accidents, ni les gains, ni les pertes hors fenêtre ne comptent.
+            ['type' => 'near_miss', 'date' => '2097-09-15', 'amount' => '999999'],
+            ['type' => 'gain', 'date' => '2098-05-05', 'amount' => '3000'],
+            ['type' => 'loss', 'date' => '2090-01-01', 'amount' => '900000'],
+        ], self::TODAY);
+
+        self::assertSame(1.0, $summary['loss_frequency']);
+        self::assertSame(8666.67, $summary['average_loss']);
+        self::assertSame(8666.67, $summary['ale']);
+
+        $two = Rules::history([
+            ['type' => 'loss', 'date' => '2099-01-10', 'amount' => '1000'],
+            ['type' => 'loss', 'date' => '2099-02-10', 'amount' => '500'],
+        ], self::TODAY);
+        self::assertSame(0.67, $two['loss_frequency']);
+        self::assertSame(750.0, $two['average_loss']);
+        self::assertSame(500.0, $two['ale']);
+
+        // Même calcul que la cotation suggérée (aucun recalcul parallèle).
+        $suggested = Rules::suggest(
+            [['type' => 'loss', 'date' => '2099-01-10', 'amount' => '1000']],
+            self::TODAY,
+            self::PROBABILITIES,
+            self::IMPACTS,
+            self::frequencyBounds(),
+            self::amountBounds()
+        );
+        self::assertSame(333.33, $suggested['ale']);
+    }
+
+    public function testNoAnnualLossExpectancyWithoutActualLoss(): void
+    {
+        self::assertNull(Rules::history([], self::TODAY)['ale']);
+        $nearMiss = Rules::history([
+            ['type' => 'near_miss', 'date' => '2099-01-01', 'amount' => 0],
+            ['type' => 'gain', 'date' => '2099-01-01', 'amount' => 5000],
+            ['type' => 'loss', 'date' => '2001-01-01', 'amount' => 5000],
+        ], self::TODAY);
+        self::assertNull($nearMiss['ale']);
+        self::assertSame(0.0, $nearMiss['average_loss']);
+    }
+
     public function testFlagsUnderestimatedAxesOnly(): void
     {
         self::assertSame(

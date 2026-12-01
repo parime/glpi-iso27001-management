@@ -12,8 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
 {# Issue #1183 : onglet « Événements de perte » de la fiche d'un risque : historique, cotation
-   suggérée par les trois dernières années et alerte « risque sous-estimé ». Rien n'est modifié
-   automatiquement sur le risque. #}
+   suggérée par les trois dernières années, alerte « risque sous-estimé » et perte annuelle attendue
+   (lot 2). Rien n'est modifié automatiquement sur le risque. #}
 <div class="card mb-3" id="grc-loss-event-risk-tab">
    <div class="card-body">
       <p class="text-muted small">
@@ -73,6 +73,18 @@
                </div>
             </div>
          </div>
+      </div>
+
+      <div class="border rounded p-3 mb-3" id="grc-loss-event-ale">
+         <h5 class="mb-2"><i class="ti ti-calculator me-1"></i>{{ __('Annual loss expectancy', 'grcmanager') }}</h5>
+         {% if assessment.ale_text is not empty %}
+            <div class="mb-1">
+               <span class="badge bg-red-subtle text-red-emphasis fs-4">{{ __('%s per year', 'grcmanager')|format(assessment.ale_text) }}</span>
+            </div>
+            <div class="small text-muted">{{ __('Losses per year over %1$d years (%2$s) multiplied by the average loss per event (%3$s), in the currency of the organisation.', 'grcmanager')|format(years, assessment.loss_frequency_text, assessment.average_loss_text) }}</div>
+         {% else %}
+            <span class="text-muted">{{ __('Not calculated: no actual loss over the period.', 'grcmanager') }}</span>
+         {% endif %}
       </div>
 
       {% if can_create %}
