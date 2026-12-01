@@ -67,6 +67,9 @@ parameters:
         # RiskMatrixDefaults.php and ReviewReminderResult.php in the same directory stay in scope:
         # both are pure PHP with no GLPI dependency.
         - src/Services/Risk/RiskMatrixConfig.php
+        # Issue #1183 : lit et écrit la configuration de GLPI (Config), même raison. LossEventRules.php,
+        # dans le même dossier, reste dans le périmètre : PHP pur.
+        - src/Services/Risk/LossCriteriaConfig.php
         # Issue #109 : lit la table d'assetsign via le global $DB, Plugin et Session, même raison.
         - src/Services/Control/AssetsignEvidenceProvider.php
         # Issue #368 : lit les tables du plugin Wazuh via le global $DB, Plugin et Computer, même raison.
