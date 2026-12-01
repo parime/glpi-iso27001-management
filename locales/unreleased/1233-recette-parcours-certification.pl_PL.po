@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "GRC Manager - ISMS overview"
+msgstr "GRC Manager - przegląd SZBI"
+
+msgid "ISMS objective"
+msgid_plural "ISMS objectives"
+msgstr[0] "Cel SZBI"
+msgstr[1] "Cele SZBI"
+msgstr[2] "Celów SZBI"
+
+msgid "ISMS objective measurement"
+msgid_plural "ISMS objective measurements"
+msgstr[0] "Pomiar celu SZBI"
+msgstr[1] "Pomiary celów SZBI"
+msgstr[2] "Pomiarów celów SZBI"
+
+msgid "ISMS objectives discussed"
+msgstr "Omówione cele SZBI"
+
+msgid "ISMS objectives by status"
+msgstr "Cele SZBI według statusu"
+
+msgid "ISMS overview"
+msgstr "Przegląd SZBI"
+
+msgid "Access review of the last quarter"
+msgstr "Przegląd dostępów z ostatniego kwartału"

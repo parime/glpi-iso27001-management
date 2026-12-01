@@ -1158,7 +1158,10 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
             'accesses'        => AuditorAccess::getForAudit($auditId),
             'access_default_end' => Rules::defaultAccessEnd(date('Y-m-d')),
             'access_max_days' => Rules::MAX_ACCESS_DAYS,
-            'space_url'       => AuditorAccess::getSpaceURL($auditId),
+            // Recette des parcours de certification : adresse complète à transmettre à l'auditeur
+            // (chemin seul si l'adresse de GLPI n'est pas configurée).
+            'space_url'       => str_starts_with(AuditorAccess::getSpaceURL($auditId, true), 'http')
+                ? AuditorAccess::getSpaceURL($auditId, true) : AuditorAccess::getSpaceURL($auditId),
         ]);
     }
 
