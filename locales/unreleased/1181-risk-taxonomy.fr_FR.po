@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A risk category needs a name."
+msgstr "Une catégorie de risque doit avoir un nom."
+
+msgid "A sub-category without its own setting inherits the one of its parent, up to the family."
+msgstr "Une sous-catégorie sans réglage propre hérite de celui de son parent, jusqu'à la famille."
+
+msgid "A year or more"
+msgstr "Un an ou plus"
+
+msgid "Added family"
+msgstr "Famille ajoutée"
+
+#, php-format
+msgid "Appetite: %s"
+msgstr "Appétence : %s"
+
+msgid "Applicable appetite"
+msgstr "Appétence applicable"
+
+msgid "Built-in"
+msgstr "D'origine"
+
+msgid "Decreasing"
+msgstr "En baisse"
+
+msgid "Expected change of the exposure in the coming months."
+msgstr "Évolution attendue de l'exposition dans les prochains mois."
+
+msgid "How quickly the risk would produce its effects once it occurs."
+msgstr "Délai dans lequel le risque produirait ses effets une fois survenu."
+
+msgid "Immediate (days)"
+msgstr "Immédiate (jours)"
+
+msgid "Increasing"
+msgstr "En hausse"
+
+#, php-format
+msgid "Inherited from %s"
+msgstr "Héritée de %s"
+
+#, php-format
+msgid "Inherited: %s"
+msgstr "Héritée : %s"
+
+msgid "Manage the risk taxonomy"
+msgstr "Gérer la taxonomie des risques"
+
+msgid "New family (top level)"
+msgstr "Nouvelle famille (premier niveau)"
+
+msgid "Optional. The category above follows the family of the chosen sub-category; the appetite of the sub-category applies, or the one it inherits."
+msgstr "Facultatif. La catégorie ci-dessus suit la famille de la sous-catégorie choisie ; l'appétence de la sous-catégorie s'applique, ou celle dont elle hérite."
+
+#, php-format
+msgid "Organise the risk register as a tree: the built-in families, the families you add (strategic, financial, compliance, fraud, reputation...) and their sub-categories, on up to %d levels. Appetite and tolerance are then set for each category, and inherited by its sub-categories."
+msgstr "Organisez le registre des risques en arbre : les familles d'origine, les familles que vous ajoutez (stratégique, financier, conformité, fraude, réputation...) et leurs sous-catégories, sur %d niveaux au plus. L'appétence et la tolérance se fixent ensuite pour chaque catégorie, et ses sous-catégories en héritent."
+
+msgid "Place in the tree"
+msgstr "Place dans l'arbre"
+
+msgid "Position against appetite"
+msgstr "Position par rapport à l'appétence"
+
+msgid "Risk indicators use this family: change their category first."
+msgstr "Des indicateurs de risque utilisent cette famille : changez d'abord leur catégorie."
+
+msgid "Risk taxonomy"
+msgstr "Taxonomie des risques"
+
+msgid "Risks are filed in this category: move them to another category first."
+msgstr "Des risques sont rangés dans cette catégorie : déplacez-les d'abord dans une autre catégorie."
+
+msgid "Set the appetite by category"
+msgstr "Fixer l'appétence par catégorie"
+
+msgid "Sub-category"
+msgstr "Sous-catégorie"
+
+msgid "The parent category does not exist."
+msgstr "La catégorie parente n'existe pas."
+
+#, php-format
+msgid "The taxonomy is limited to %d levels under a family."
+msgstr "La taxonomie est limitée à %d niveaux sous une famille."
+
+msgid "This category has sub-categories: delete them first."
+msgstr "Cette catégorie a des sous-catégories : supprimez-les d'abord."
+
+#, php-format
+msgid "Tolerance: %s"
+msgstr "Tolérance : %s"
+
+msgid "Trend"
+msgstr "Tendance"
+
+#, php-format
+msgid "Under %s"
+msgstr "Sous %s"
+
+msgid "Unknown risk family."
+msgstr "Famille de risques inconnue."
+
+msgid "Velocity"
+msgstr "Vélocité"
+
+msgid "Within months"
+msgstr "En quelques mois"
+
+msgid "Within weeks"
+msgstr "En quelques semaines"
