@@ -7,6 +7,55 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.92.0] - 2026-12-01
+
+### Added
+
+- **Taxonomie hiérarchique des risques et appétence par catégorie** (issue #1181, ISO/IEC 27001
+  clause 6.1.2, ISO/IEC 27005 et ISO 31000 : critères de risque déclinés par catégorie).
+  - Configuration, onglet **Risques**, bloc **Taxonomie des risques** : ajout de familles aux cinq
+    familles d'origine (stratégique, financier, conformité, fraude, réputation...) et de
+    sous-catégories sur cinq niveaux au plus, avec un code court ; renommage ; suppression refusée
+    tant qu'une catégorie porte des risques, des indicateurs ou des sous-catégories.
+  - Page **Appétence et tolérance au risque** présentée en arbre : appétence, tolérance et
+    déclaration d'appétence à chaque niveau, avec l'approbateur et la date ; une sous-catégorie sans
+    réglage propre hérite de son parent le plus proche, puis de la famille (« Héritée de... »), et
+    chaque ligne compte les risques ouverts dans, au-dessus de l'appétence et au-delà de la tolérance.
+  - Fiche du risque : **sous-catégorie** (la famille la suit), **vélocité** (délai avant les effets)
+    et **tendance** (en hausse, stable, en baisse), catégorie dont vient l'appétence appliquée.
+  - Registre : colonnes et filtres **Sous-catégorie**, **Position par rapport à l'appétence**
+    (enregistrée et recalculée à chaque changement d'appétence), **Vélocité** et **Tendance** ; les
+    cartes du tableau de bord, les indicateurs et l'acceptation formelle tiennent compte de
+    l'appétence héritée.
+  - Mise à jour sans déplacement de données : les risques existants gardent leur famille, sans
+    sous-catégorie, et leur position est calculée une fois.
+
+- **Courriel quand un plan de traitement se termine sans atteindre le risque cible** (issue #1196,
+  suite de l'issue #1182, exigences 6.1.3 et 9.1). Nouvel événement de notification du risque
+  « Plan terminé, cible non atteinte », avec son modèle dans les langues du plugin, déclenché par la
+  tâche automatique quotidienne `treatmenttarget` selon la même règle que la fiche du risque,
+  l'onglet Revues de risque et la carte du tableau de bord (toutes les actions du plan terminées et
+  risque résiduel au-dessus de la cible, ou pas réévalué). Destinataires par défaut : propriétaire
+  du risque, responsables des actions du plan et personnes du profil « GRC - Gestionnaire des
+  risques » dans l'entité du risque ; chacun ne reçoit le courriel que s'il peut lire ce risque. Un
+  seul envoi par plan terminé : la mémoire de l'envoi est effacée quand une action est rouverte ou
+  que la cible est atteinte. Notification modifiable dans Configuration > Notifications ; aucune
+  donnée du risque n'est modifiée.
+
+- **Connecteur Mantra (LibraCyber) : sensibilisation et simulations d'hameçonnage** (issue #1225,
+  exigence 7.3 et mesure A.6.3). Lecture seule de l'API publique de Mantra
+  (https://api.mantra.ms/docs/) : les leçons deviennent des formations en ligne notées sur 100
+  (seuil de réussite de la société), la progression de chaque personne une participation (réalisée
+  et réussie, à repasser, en attente) ; les simulations d'hameçonnage sont regroupées en une
+  campagne par mois (ouvert, lien cliqué, informations communiquées, signalé), avec la tendance, les
+  taux par service, la conservation et la formation de rattrapage existants. Personnes rapprochées
+  des utilisateurs GLPI par adresse électronique ; seules les données utiles au suivi sont gardées.
+  Réglages (identifiant et secret chiffré, société, entité, délai d'attente, synchronisation
+  automatique et sa fréquence, essai de la connexion) dans Configuration > Plugins > GRC Manager,
+  onglet **Connecteurs** ; page **Sensibilisation (Mantra)** dans Personnes et sensibilisation
+  (synchronisation à la demande, personnes à accompagner, adresses sans utilisateur) ; onglet
+  **Sensibilisation (Mantra)** sur la fiche de l'utilisateur ; deux cartes du tableau de bord.
+
 ## [2.91.0] - 2026-11-30
 
 ### Added
