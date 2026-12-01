@@ -112,6 +112,8 @@ parameters:
         - src/Services/Incident/CraReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
+        # Issue #1225 : réglages du connecteur Mantra (Config, GLPIKey), même raison.
+        - src/Services/Training/MantraConfig.php
         # Security-incident module absorbed from glpi-security-incidents (ROADMAP.md "Version
         # 2.0"): depends on GLPI's runtime global $DB and legacy PluginGrcmanagerSecurityIncident
         # class, same rationale as DashboardCardService.php above.
