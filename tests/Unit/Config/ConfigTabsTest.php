@@ -97,8 +97,9 @@ final class ConfigTabsTest extends TestCase
         $keys = array_map(static fn (string $block): string => $block::key(), ConfigTabs::blocksOf('risks'));
         $this->assertSame(
             [
+                // Issue #1183 : critères de l'historique des pertes, juste après la matrice.
                 // Issue #1181 : taxonomie des risques, après l'appétence.
-                'RiskMatrix', 'RiskAppetite', 'RiskTaxonomy', 'KriAlert', 'ConsistencyRules', 'SecurityIncidents',
+                'RiskMatrix', 'LossCriteria', 'RiskAppetite', 'RiskTaxonomy', 'KriAlert', 'ConsistencyRules', 'SecurityIncidents',
                 'ContinuityPlan',
                 // Issue #1182 : profils prêts à attribuer.
                 'RiskProfiles',
