@@ -692,6 +692,15 @@ class Risk extends RiskBase
             'datatype'      => 'date',
             'massiveaction' => false,
         ];
+        // Issue #1234 : justification du traitement (acceptation), pour l'export CSV du registre.
+        $tab[] = [
+            'id'            => 25,
+            'table'         => $this->getTable(),
+            'field'         => 'justification',
+            'name'          => __('Justification', 'grcmanager'),
+            'datatype'      => 'text',
+            'massiveaction' => false,
+        ];
 
         // Issue #1181 : sous-catégorie de la taxonomie, position par rapport à l'appétence
         // (enregistrée, pour filtrer et trier le registre), vélocité et tendance.

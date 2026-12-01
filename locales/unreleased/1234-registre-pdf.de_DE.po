@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Legend"
+msgstr "Legende"
+
+msgid "The position compares the residual risk level (or the initial level while the residual risk is not assessed) with the appetite and the tolerance that apply to the category of the risk."
+msgstr "Die Position vergleicht die Stufe des Restrisikos (oder die Ausgangsstufe, solange das Restrisiko nicht bewertet ist) mit der Risikobereitschaft und der Toleranz, die für die Kategorie des Risikos gelten."
+
+msgid "No risk is accepted in the register."
+msgstr "Im Register ist kein Risiko akzeptiert."
