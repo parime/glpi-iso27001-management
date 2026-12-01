@@ -42624,7 +42624,7 @@ msgid ""
 "Not saved: the address of the API must start with https:// (or http:// when "
 "internal addresses are allowed), without user name, password or parameters."
 msgstr ""
-"Nie zapisano: adres API musi zaczynać się od https:// (lub http://, gdy "
+"Nie zapisano: adres API musi zaczynać się od https:// (lub http:// gdy "
 "adresy wewnętrzne są dozwolone), bez nazwy użytkownika, hasła i parametrów."
 
 msgid "Not set up in Mantra"
