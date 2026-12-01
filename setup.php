@@ -422,6 +422,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
+    // l'incident de sécurité (report dans la base sans double saisie).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, PluginGrcmanagerSecurityIncident::class],
+    ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);
     // Issue #774 : compétences d'une personne, sur chaque utilisateur et dans ses préférences.

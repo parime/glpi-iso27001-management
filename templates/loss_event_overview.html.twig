@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : en tête du registre des événements de perte : risques sous-estimés d'après
+   l'historique, et incidents de sécurité résolus ou clos encore à reporter. #}
+<div class="row g-3 mb-3">
+   <div class="col-lg-6">
+      <div class="card h-100" id="grc-loss-underestimated">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger"></i>{{ __('Risks underestimated according to loss history', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            {% if underestimated is empty %}
+               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success"></i>{{ __('No risk is assessed below what its last %d years of losses suggest.', 'grcmanager')|format(years) }}</p>
+            {% else %}
+               <ul class="list-unstyled mb-0">
+               {% for risk in underestimated %}
+                  <li class="mb-2">
+                     <a href="{{ risk.url }}"><strong>{{ risk.title }}</strong></a>
+                     <div class="small">
+                        <span class="badge bg-red-subtle text-red-emphasis me-1">{{ risk.underestimated|join(', ') }}</span>
+                        {% if risk.suggested_probability %}<span class="text-muted">{{ __('Likelihood', 'grcmanager') }}</span> {{ risk.current_probability }} <i class="ti ti-arrow-right"></i> {{ risk.suggested_probability }}{% endif %}
+                        {% if risk.suggested_impact %} &middot; <span class="text-muted">{{ __('Impact', 'grcmanager') }}</span> {{ risk.current_impact }} <i class="ti ti-arrow-right"></i> {{ risk.suggested_impact }}{% endif %}
+                     </div>
+                  </li>
+               {% endfor %}
+               </ul>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+   {% if show_incidents %}
+      <div class="col-lg-6">
+         <div class="card h-100" id="grc-loss-incidents">
+            <div class="card-header">
+               <h3 class="card-title"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Closed security incidents to record', 'grcmanager') }}</h3>
+            </div>
+            <div class="card-body">
+               {% if incidents is empty %}
+                  <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success"></i>{{ __('Every solved or closed incident of the last %d years is recorded.', 'grcmanager')|format(years) }}</p>
+               {% else %}
+                  <table class="table table-sm table-vcenter mb-0">
+                     <tbody>
+                     {% for incident in incidents %}
+                        <tr>
+                           <td><a href="{{ incident.url }}">{{ incident.name }}</a><div class="small text-muted">{{ incident.date_text }}</div></td>
+                           <td class="text-end text-nowrap">{{ __('Costs: %s', 'grcmanager')|format(incident.cost_text) }}</td>
+                           <td class="text-end">
+                              {% if can_create %}
+                                 <a class="btn btn-sm btn-outline-primary" href="{{ incident.add_url }}"><i class="ti ti-receipt-2 me-1"></i>{{ __('Record', 'grcmanager') }}</a>
+                              {% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                     </tbody>
+                  </table>
+               {% endif %}
+            </div>
+         </div>
+      </div>
+   {% endif %}
+</div>

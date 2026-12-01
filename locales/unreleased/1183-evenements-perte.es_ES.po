@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0.34 per year means about once in three years."
+msgstr "0,34 al año equivale aproximadamente a una vez cada tres años."
+
+msgid "A few words, e.g. ransomware on the accounting server, phishing email reported before any click."
+msgstr "Unas pocas palabras, p. ej. ransomware en el servidor de contabilidad, correo de phishing notificado antes de cualquier clic."
+
+msgid "A linked ticket, problem, change or incident cannot be found."
+msgstr "No se encuentra un ticket, problema, cambio o incidente vinculado."
+
+msgid "Above"
+msgstr "Por encima"
+
+msgid "Actual loss (direct and indirect costs) or gain, in the currency of the organisation. Not counted for a near miss."
+msgstr "Pérdida real (costes directos e indirectos) o ganancia, en la moneda de la organización. No se cuenta para un cuasi incidente."
+
+msgid "Amount"
+msgstr "Importe"
+
+msgid "Annual frequency over %d years: %s"
+msgstr "Frecuencia anual en %d años: %s"
+
+msgid "Choose the risk of the register concerned by the event."
+msgstr "Elija el riesgo del registro afectado por el evento."
+
+msgid "Closed security incidents to record"
+msgstr "Incidentes de seguridad cerrados por registrar"
+
+msgid "Costs: %s"
+msgstr "Costes: %s"
+
+msgid "Current assessment"
+msgstr "Evaluación actual"
+
+msgid "Date of the event"
+msgstr "Fecha del evento"
+
+msgid "Describe the event in a few words."
+msgstr "Describa el evento en pocas palabras."
+
+msgid "Documented by"
+msgstr "Documentado por"
+
+msgid "Economic impact criteria (largest loss)"
+msgstr "Criterios de impacto económico (mayor pérdida)"
+
+msgid "Every solved or closed incident of the last %d years is recorded."
+msgstr "Todos los incidentes resueltos o cerrados de los últimos %d años están registrados."
+
+msgid "Gain"
+msgstr "Ganancia"
+
+msgid "Gains: %s"
+msgstr "Ganancias: %s"
+
+msgid "Give the date of the event."
+msgstr "Indique la fecha del evento."
+
+msgid "How the amount was estimated, what was affected, what was learned."
+msgstr "Cómo se estimó el importe, qué se vio afectado, qué se aprendió."
+
+msgid "ISO/IEC 27001, clauses 6.1.2 and 10.2"
+msgstr "ISO/IEC 27001, cláusulas 6.1.2 y 10.2"
+
+msgid "Kind of event"
+msgstr "Tipo de evento"
+
+msgid "Largest loss: %s"
+msgstr "Mayor pérdida: %s"
+
+msgid "Likelihood criteria (events per year)"
+msgstr "Criterios de probabilidad (eventos por año)"
+
+msgid "Loss"
+msgstr "Pérdida"
+
+msgid "Loss event"
+msgid_plural "Loss events"
+msgstr[0] "Evento de pérdida"
+msgstr[1] "Eventos de pérdida"
+
+msgid "Loss events"
+msgstr "Eventos de pérdida"
+
+msgid "Loss history criteria"
+msgstr "Criterios del historial de pérdidas"
+
+msgid "Loss history criteria saved."
+msgstr "Criterios del historial de pérdidas guardados."
+
+msgid "Loss: the risk occurred and cost money. Near miss: it almost occurred, nothing was lost. Gain: a positive outcome (an insurance payment, a saving)."
+msgstr "Pérdida: el riesgo se materializó y costó dinero. Cuasi incidente: casi se materializó, no se perdió nada. Ganancia: un resultado positivo (una indemnización del seguro, un ahorro)."
+
+msgid "Losses, near misses and gains linked to this risk. The last %d years suggest its likelihood (how often it happened) and its impact (the largest loss compared with the economic impact criteria)."
+msgstr "Pérdidas, cuasi incidentes y ganancias vinculados a este riesgo. Los últimos %d años sugieren su probabilidad (con qué frecuencia ocurrió) y su impacto (la mayor pérdida comparada con los criterios de impacto económico)."
+
+msgid "Losses, near misses and gains, linked to the risks: the facts behind each assessment."
+msgstr "Pérdidas, cuasi incidentes y ganancias vinculados a los riesgos: los hechos detrás de cada evaluación."
+
+msgid "Losses: %d"
+msgstr "Pérdidas: %d"
+
+msgid "Near miss"
+msgstr "Cuasi incidente"
+
+msgid "Near misses: %d"
+msgstr "Cuasi incidentes: %d"
+
+msgid "No loss event recorded yet."
+msgstr "Aún no se ha registrado ningún evento de pérdida."
+
+msgid "No risk is assessed below what its last %d years of losses suggest."
+msgstr "Ningún riesgo está evaluado por debajo de lo que sugieren sus pérdidas de los últimos %d años."
+
+msgid "No suggestion: no actual loss over the period."
+msgstr "Sin sugerencia: ninguna pérdida real en el periodo."
+
+msgid "No suggestion: no loss or near miss over the period."
+msgstr "Sin sugerencia: ninguna pérdida ni cuasi incidente en el periodo."
+
+msgid "No suggestion: the economic impact criteria are not set."
+msgstr "Sin sugerencia: los criterios de impacto económico no están definidos."
+
+msgid "Open the loss event register"
+msgstr "Abrir el registro de eventos de pérdida"
+
+msgid "Record a loss event"
+msgstr "Registrar un evento de pérdida"
+
+msgid "Record as a loss event"
+msgstr "Registrar como evento de pérdida"
+
+msgid "Record each event with its date, amount and risk; a solved or closed security incident is recorded in one click from the list below or from its own tab. Then review the risks flagged as underestimated: nothing is changed automatically."
+msgstr "Registre cada evento con su fecha, importe y riesgo; un incidente de seguridad resuelto o cerrado se registra con un clic desde la lista de abajo o desde su propia pestaña. Después revise los riesgos marcados como subestimados: no se modifica nada automáticamente."
+
+msgid "Record what this incident cost in the loss event register: the form takes over its title, date, risk, ticket and the total of its costs (%s), to be checked."
+msgstr "Registre lo que costó este incidente en el registro de eventos de pérdida: el formulario retoma su título, fecha, riesgo, ticket y el total de sus costes (%s), por verificar."
+
+msgid "Records the losses, near misses and gains linked to the risks of the register, with the tickets, problems, changes and security incidents that document them. The last three years suggest the likelihood and the impact of each risk, so that the assessment rests on facts."
+msgstr "Registra las pérdidas, cuasi incidentes y ganancias vinculados a los riesgos del registro, con los tickets, problemas, cambios e incidentes de seguridad que los documentan. Los últimos tres años sugieren la probabilidad y el impacto de cada riesgo, para una evaluación basada en hechos."
+
+msgid "Risk concerned"
+msgstr "Riesgo afectado"
+
+msgid "Risk underestimated according to loss history"
+msgstr "Riesgo subestimado según el historial de pérdidas"
+
+msgid "Risks underestimated according to loss history"
+msgstr "Riesgos subestimados según el historial de pérdidas"
+
+msgid "Set the criteria"
+msgstr "Definir los criterios"
+
+msgid "Suggested by the history"
+msgstr "Sugerida por el historial"
+
+msgid "The facts suggest a higher level than the current assessment for: %s. Review the assessment of the risk (nothing is changed automatically)."
+msgstr "Los hechos sugieren un nivel más alto que la evaluación actual para: %s. Revise la evaluación del riesgo (no se modifica nada automáticamente)."
+
+msgid "The history of the risk suggests its likelihood and impact on the risk form, tab Loss events."
+msgstr "El historial del riesgo sugiere su probabilidad e impacto en la ficha del riesgo, pestaña Eventos de pérdida."
+
+msgid "The loss events of the last %d years suggest the likelihood and the impact of each risk. Give the upper limit of each level; the highest level covers everything above. Without economic impact criteria, no impact is suggested."
+msgstr "Los eventos de pérdida de los últimos %d años sugieren la probabilidad y el impacto de cada riesgo. Indique el límite superior de cada nivel; el nivel más alto cubre todo lo que lo supera. Sin criterios de impacto económico, no se sugiere ningún impacto."
+
+msgid "Total losses: %s"
+msgstr "Total de pérdidas: %s"
+
+msgid "Up to (amount)"
+msgstr "Hasta (importe)"
+
+msgid "Up to (per year)"
+msgstr "Hasta (por año)"
+
+msgid "What happened"
+msgstr "Qué ocurrió"

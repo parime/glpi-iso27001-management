@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : tableau des événements de perte (onglets du risque et de l'incident) #}
+{% if rows is empty %}
+   <p class="text-muted mb-0">{{ __('No loss event recorded yet.', 'grcmanager') }}</p>
+{% else %}
+   <div class="table-responsive">
+      <table class="table table-sm table-vcenter mb-0">
+         <thead>
+            <tr>
+               <th>{{ __('Date of the event', 'grcmanager') }}</th>
+               <th>{{ __('Kind of event', 'grcmanager') }}</th>
+               <th>{{ __('What happened', 'grcmanager') }}</th>
+               <th class="text-end">{{ __('Amount', 'grcmanager') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+         {% for row in rows %}
+            <tr>
+               <td class="text-nowrap">{{ row.date_text }}</td>
+               <td class="text-nowrap"><span class="badge {{ row.type_class }}"><i class="ti {{ row.type_icon }} me-1"></i>{{ row.type_label }}</span></td>
+               <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+               <td class="text-end text-nowrap">{{ row.amount_text }}</td>
+            </tr>
+         {% endfor %}
+         </tbody>
+      </table>
+   </div>
+{% endif %}
