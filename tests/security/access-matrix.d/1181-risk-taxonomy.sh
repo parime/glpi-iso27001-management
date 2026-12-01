@@ -3,13 +3,17 @@
 # sous-categorie (page d'appetence), sous-categorie, velocite et tendance sur la fiche du risque.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables). Seuls des envois
 # refuses sont tentes, ou des envois du super-admin annules aussitot (aucune donnee laissee).
-edit_risks=non; case $ROLE in limited|admin) edit_risks=oui ;; esac
-
 # Fiche du risque de A : sous-categorie, velocite et tendance ; celui de B reste invisible hors admin.
+# Les listes de GLPI (Dropdown::showFromArray) ecrivent leurs attributs entre apostrophes
+# (name='velocity') : on cherche l'identifiant de la liste, present quelle que soit la forme des
+# guillemets.
 risk_main() { tab 'GlpiPlugin%5CGrcmanager%5CRisk' 'GlpiPlugin%5CGrcmanager%5CRisk$main' "$1"; }
-contains "fiche du risque de A : champ sous-categorie" 'name="plugin_grcmanager_riskcategories_id"' $edit_risks \
-  "$(risk_main "$(id taxonomy_risk_A)")"
-contains "fiche du risque de A : champ velocite" 'name="velocity"' $edit_risks "$(risk_main "$(id taxonomy_risk_A)")"
+case $ROLE in
+  limited|admin)
+    risk_a=$(risk_main "$(id taxonomy_risk_A)")
+    contains "fiche du risque de A : champ sous-categorie" 'dropdown_plugin_grcmanager_riskcategories_id' oui "$risk_a"
+    contains "fiche du risque de A : champ velocite" 'dropdown_velocity' oui "$risk_a" ;;
+esac
 contains "fiche du risque de B (autre entite) : risque" 'Risque taxonomie securite B' $SEE_B \
   "$(risk_main "$(id taxonomy_risk_B)")"
 
