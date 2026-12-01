@@ -22,3 +22,7 @@ suggest the likelihood and the impact of each risk.
    automatically.
 5. The **Risks underestimated according to loss history** box of the page, and the dashboard card
    of the same name, list the risks to review.
+6. The same tab gives the **annual loss expectancy** of the risk: number of actual losses per year
+   over three years multiplied by the average loss per event (empty without a loss over the
+   period). The column of the same name in the risk register can be sorted and filtered (for
+   example ">10000"), and the **Annual loss expectancy by risk category** dashboard card totals it.

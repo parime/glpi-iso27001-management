@@ -23,6 +23,7 @@ use Change;
 use CommonDBTM;
 use CommonGLPI;
 use CommonITILObject;
+use CronTask;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\LossEventBase;
@@ -54,7 +55,11 @@ use Ticket;
  * sous-estimé, sur l'onglet « Événements de perte » de sa fiche, sur la page du registre et sur
  * une carte du tableau de bord. Un incident de sécurité résolu ou clos se reporte en un clic : le
  * formulaire reprend son titre, sa date, son risque, son ticket et le total de ses coûts. Rien
- * n'est modifié automatiquement sur le risque.
+ * n'est modifié automatiquement sur la cotation du risque.
+ *
+ * Lot 2 : perte annuelle attendue (LossEventRules::history()) sur l'onglet de la fiche du risque,
+ * enregistrée sur le risque (colonne triable et filtrable du registre, recalculée à chaque saisie
+ * et chaque nuit) et totalisée par catégorie sur une carte du tableau de bord.
  */
 class LossEvent extends LossEventBase
 {
@@ -68,6 +73,12 @@ class LossEvent extends LossEventBase
         'changes_id'                             => Change::class,
         'plugin_grcmanager_securityincidents_id' => PluginGrcmanagerSecurityIncident::class,
     ];
+
+    /** Tâche automatique quotidienne : perte annuelle attendue des risques. */
+    public const CRON_NAME = 'lossexpectancy';
+
+    /** Colonne « Perte annuelle attendue » du registre des risques (Risk::rawSearchOptions()). */
+    public const ALE_SEARCH_OPTION = 26;
 
     /** Nombre maximal d'incidents proposés au report sur la page. */
     private const INCIDENTS_LIMIT = 30;
@@ -157,6 +168,103 @@ class LossEvent extends LossEventBase
         unset($input['users_id']);
 
         return $this->checkInput($input, false);
+    }
+
+    public function post_addItem()
+    {
+        self::refreshAnnualLossExpectancy([(int) $this->fields['plugin_grcmanager_risks_id']]);
+    }
+
+    public function post_updateItem($history = true)
+    {
+        $riskIds = [(int) $this->fields['plugin_grcmanager_risks_id']];
+        if (isset($this->oldvalues['plugin_grcmanager_risks_id'])) {
+            $riskIds[] = (int) $this->oldvalues['plugin_grcmanager_risks_id'];
+        }
+        self::refreshAnnualLossExpectancy($riskIds);
+    }
+
+    public function post_purgeItem()
+    {
+        self::refreshAnnualLossExpectancy([(int) $this->fields['plugin_grcmanager_risks_id']]);
+    }
+
+    /**
+     * Recalcule la perte annuelle attendue enregistrée sur les risques donnés (tous si null), toutes
+     * entités : vide sans perte réelle sur trois ans. Seule cette colonne change sur le risque.
+     *
+     * @param list<int>|null $riskIds
+     *
+     * @return int nombre de risques modifiés
+     */
+    public static function refreshAnnualLossExpectancy(?array $riskIds = null, ?string $today = null): int
+    {
+        global $DB;
+
+        $risks = Risk::getTable();
+        if (!$DB->tableExists(self::getTable()) || !$DB->fieldExists($risks, LossEventTables::ALE_FIELD)) {
+            return 0;
+        }
+        if ($riskIds !== null) {
+            $riskIds = array_values(array_unique(array_filter($riskIds, static fn(int $id): bool => $id > 0)));
+            if ($riskIds === []) {
+                return 0;
+            }
+        }
+        $today ??= date('Y-m-d');
+        $where = [['event_date' => ['>=', Rules::windowStart($today)]], ['event_date' => ['<=', $today]]];
+        $where[] = $riskIds === null ? ['plugin_grcmanager_risks_id' => ['>', 0]]
+            : ['plugin_grcmanager_risks_id' => $riskIds];
+        $byRisk = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['plugin_grcmanager_risks_id', 'event_type', 'event_date', 'amount'],
+                'FROM'   => self::getTable(),
+                'WHERE'  => $where,
+            ]) as $row
+        ) {
+            $byRisk[(int) $row['plugin_grcmanager_risks_id']][] = self::eventFacts($row);
+        }
+        // Risques concernés : ceux demandés, ou ceux qui ont une valeur ou un historique.
+        $riskWhere = $riskIds !== null ? ['id' => $riskIds] : ['OR' => array_filter([
+            ['NOT' => [LossEventTables::ALE_FIELD => null]],
+            $byRisk !== [] ? ['id' => array_keys($byRisk)] : null,
+        ])];
+        $changed = 0;
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', LossEventTables::ALE_FIELD],
+                'FROM'   => $risks,
+                'WHERE'  => $riskWhere,
+            ]) as $row
+        ) {
+            $ale = Rules::history($byRisk[(int) $row['id']] ?? [], $today)['ale'];
+            $stored = $row[LossEventTables::ALE_FIELD];
+            if (($stored === null) !== ($ale === null) || ($ale !== null && abs((float) $stored - $ale) >= 0.005)) {
+                $DB->update($risks, [LossEventTables::ALE_FIELD => $ale], ['id' => (int) $row['id']]);
+                $changed++;
+            }
+        }
+
+        return $changed;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function cronInfo(string $name): array
+    {
+        return [
+            'description' => __('Updates the annual loss expectancy of the risks (last three years)', 'grcmanager'),
+        ];
+    }
+
+    public static function cronLossexpectancy(CronTask $task): int
+    {
+        $changed = self::refreshAnnualLossExpectancy();
+        $task->addVolume($changed);
+
+        return $changed > 0 ? 1 : 0;
     }
 
     /**
@@ -655,6 +763,10 @@ class LossEvent extends LossEventBase
             'max_loss_text'         => Html::formatNumber((float) $assessment['max_loss']),
             'total_loss_text'       => Html::formatNumber((float) $assessment['total_loss']),
             'total_gain_text'       => Html::formatNumber((float) $assessment['total_gain']),
+            'ale_text'              => $assessment['ale'] === null
+                ? '' : Html::formatNumber((float) $assessment['ale']),
+            'loss_frequency_text'   => Html::formatNumber((float) $assessment['loss_frequency']),
+            'average_loss_text'     => Html::formatNumber((float) $assessment['average_loss']),
             'suggested_probability' => is_string($probability) ? ($probabilities[$probability] ?? $probability) : '',
             'suggested_impact'      => is_string($impact) ? ($impacts[$impact] ?? $impact) : '',
             'current_probability'   => $probabilities[(string) $assessment['current_probability']] ?? $none,
@@ -769,6 +881,82 @@ class LossEvent extends LossEventBase
             'can_create'     => self::canCreate(),
             'years'          => Rules::WINDOW_YEARS,
         ]);
+    }
+
+    /**
+     * Perte annuelle attendue totale par catégorie de risque (entités de la session), calculée sur
+     * l'historique comme sur la fiche du risque ; seules les catégories qui en ont une. Vide sans
+     * la lecture du registre des risques.
+     *
+     * @return array<string, float> catégorie => total
+     */
+    public static function annualLossByCategory(?string $today = null): array
+    {
+        global $DB;
+
+        if (!Session::haveRight(self::RIGHTNAME, READ)) {
+            return [];
+        }
+        $today ??= date('Y-m-d');
+        $byRisk = self::recentEventsByRisk($today);
+        if ($byRisk === []) {
+            return [];
+        }
+        $totals = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'category'],
+                'FROM'   => Risk::getTable(),
+                'WHERE'  => array_merge(['id' => array_keys($byRisk)], EntityPerimeter::criteria(Risk::getTable())),
+            ]) as $row
+        ) {
+            $ale = Rules::history($byRisk[(int) $row['id']], $today)['ale'];
+            if ($ale !== null) {
+                $category = (string) $row['category'];
+                $totals[$category] = round(($totals[$category] ?? 0.0) + $ale, 2);
+            }
+        }
+        arsort($totals);
+
+        return $totals;
+    }
+
+    /**
+     * Carte du tableau de bord « Perte annuelle attendue par catégorie » : lien vers le registre
+     * des risques filtré sur la catégorie, trié par perte annuelle attendue.
+     *
+     * @param array<string, mixed> $params
+     *
+     * @return array<string, mixed>
+     */
+    public static function annualLossByCategoryCard(array $params = []): array
+    {
+        $labels = Risk::getCategories();
+        $data = [];
+        foreach (self::annualLossByCategory() as $category => $total) {
+            $data[] = [
+                'label'  => $labels[$category] ?? $category,
+                'number' => round($total),
+                'url'    => Risk::getSearchURL() . '?' . http_build_query([
+                    'criteria' => [
+                        ['field' => 2, 'searchtype' => 'equals', 'value' => $category],
+                        [
+                            'link' => 'AND', 'field' => self::ALE_SEARCH_OPTION,
+                            'searchtype' => 'contains', 'value' => '>0',
+                        ],
+                    ],
+                    'sort'     => self::ALE_SEARCH_OPTION,
+                    'order'    => 'DESC',
+                    'reset'    => 'reset',
+                ]),
+            ];
+        }
+
+        return [
+            'data'  => $data,
+            'label' => $params['label'] ?? __('Annual loss expectancy by risk category', 'grcmanager'),
+            'icon'  => 'ti ti-coin',
+        ];
     }
 
     /**

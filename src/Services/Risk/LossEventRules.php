@@ -30,6 +30,8 @@ namespace GlpiPlugin\Grcmanager\Services\Risk;
  *   (critères d'impact économique réglés dans la configuration).
  * Un niveau a une borne haute ; le dernier niveau de l'échelle n'en a pas (tout ce qui dépasse).
  * Les gains sont comptés à part : ils ne rendent jamais un risque plus probable ni plus grave.
+ * Perte annuelle attendue (ALE) : fréquence annuelle observée des pertes réelles (nombre / 3) multipliée
+ * par la perte moyenne par événement ; null sans perte réelle sur la période.
  * Un risque est sous-estimé quand le niveau suggéré dépasse son niveau actuel (résiduel s'il est
  * évalué, initial sinon) sur l'un des deux axes. Rien n'est modifié automatiquement.
  */
@@ -195,28 +197,21 @@ final class LossEventRules
     }
 
     /**
-     * Synthèse de l'historique d'un risque sur la fenêtre d'observation, et cotation suggérée.
+     * Synthèse de l'historique d'un risque sur la fenêtre d'observation (sans cotation) : nombres,
+     * fréquences, montants et perte annuelle attendue.
      *
      * @param list<array{type: string, date: string, amount: float|int|string}> $events
-     * @param list<string>              $probabilityKeys
-     * @param list<string>              $impactKeys
-     * @param array<string, float|null> $frequencyBounds
-     * @param array<string, float|null> $amountBounds
      *
      * @return array{losses: int, near_misses: int, gains: int, occurrences: int, frequency: float,
-     *     max_loss: float, total_loss: float, total_gain: float, probability: ?string, impact: ?string}
+     *     max_loss: float, total_loss: float, total_gain: float, loss_frequency: float,
+     *     average_loss: float, ale: ?float}
      */
-    public static function suggest(
-        array $events,
-        string $today,
-        array $probabilityKeys,
-        array $impactKeys,
-        array $frequencyBounds,
-        array $amountBounds
-    ): array {
+    public static function history(array $events, string $today): array
+    {
         $summary = [
             'losses' => 0, 'near_misses' => 0, 'gains' => 0, 'occurrences' => 0, 'frequency' => 0.0,
-            'max_loss' => 0.0, 'total_loss' => 0.0, 'total_gain' => 0.0, 'probability' => null, 'impact' => null,
+            'max_loss' => 0.0, 'total_loss' => 0.0, 'total_gain' => 0.0,
+            'loss_frequency' => 0.0, 'average_loss' => 0.0, 'ale' => null,
         ];
         foreach ($events as $event) {
             if (!self::inWindow((string) $event['date'], $today)) {
@@ -239,8 +234,41 @@ final class LossEventRules
         }
         $summary['occurrences'] = $summary['losses'] + $summary['near_misses'];
         $summary['frequency'] = round($summary['occurrences'] / self::WINDOW_YEARS, 2);
+        if ($summary['losses'] > 0) {
+            $lossFrequency = $summary['losses'] / self::WINDOW_YEARS;
+            $averageLoss = $summary['total_loss'] / $summary['losses'];
+            $summary['loss_frequency'] = round($lossFrequency, 2);
+            $summary['average_loss'] = round($averageLoss, 2);
+            $summary['ale'] = round($lossFrequency * $averageLoss, 2);
+        }
         $summary['total_loss'] = round($summary['total_loss'], 2);
         $summary['total_gain'] = round($summary['total_gain'], 2);
+
+        return $summary;
+    }
+
+    /**
+     * Synthèse de l'historique d'un risque sur la fenêtre d'observation, et cotation suggérée.
+     *
+     * @param list<array{type: string, date: string, amount: float|int|string}> $events
+     * @param list<string>              $probabilityKeys
+     * @param list<string>              $impactKeys
+     * @param array<string, float|null> $frequencyBounds
+     * @param array<string, float|null> $amountBounds
+     *
+     * @return array{losses: int, near_misses: int, gains: int, occurrences: int, frequency: float,
+     *     max_loss: float, total_loss: float, total_gain: float, loss_frequency: float,
+     *     average_loss: float, ale: ?float, probability: ?string, impact: ?string}
+     */
+    public static function suggest(
+        array $events,
+        string $today,
+        array $probabilityKeys,
+        array $impactKeys,
+        array $frequencyBounds,
+        array $amountBounds
+    ): array {
+        $summary = self::history($events, $today) + ['probability' => null, 'impact' => null];
         if ($summary['occurrences'] > 0) {
             $summary['probability'] = self::levelFor(
                 $summary['occurrences'] / self::WINDOW_YEARS,
