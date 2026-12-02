@@ -1,9 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "deprecated by Veeam"
-msgstr "obsoleta según Veeam"
-
-msgid "The password is encrypted with the GLPI key, never displayed again nor logged. Choose the revision of your Veeam version: 1.3-rev0 for Veeam 13.0, 1.3-rev1 from 13.0.1, 1.3-rev2 from 13.1; for Veeam 12 (revisions deprecated by Veeam 13): 1.1-rev1 from 12.1, 1.1-rev2 from 12.2, 1.2 from 12.3. An older revision stays accepted by a more recent server, not the reverse."
-msgstr "La contraseña se cifra con la clave de GLPI, nunca se vuelve a mostrar ni se registra. Elija la revisión de su versión de Veeam: 1.3-rev0 para Veeam 13.0, 1.3-rev1 desde 13.0.1, 1.3-rev2 desde 13.1; para Veeam 12 (revisiones obsoletas según Veeam 13): 1.1-rev1 desde 12.1, 1.1-rev2 desde 12.2, 1.2 desde 12.3. Un servidor más reciente sigue aceptando una revisión más antigua, pero no al revés."

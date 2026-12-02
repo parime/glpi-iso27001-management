@@ -1,2 +1,0 @@
-### Fixed
-- **Veeam : révisions de l'API de Veeam 13** (issue #1087). La révision 1.3-rev1 (Veeam 13.0.1) est proposée à côté de 1.3-rev0 et 1.3-rev2 (Veeam 13.1). Une nouvelle configuration utilise par défaut 1.3-rev0 au lieu de 1.1-rev2, marquée « dépréciée » par la documentation de Veeam 13 ; une révision déjà enregistrée n'est pas changée. Les révisions dépréciées (1.1 et 1.2, Veeam 12) restent proposées avec la mention « dépréciée par Veeam », et l'aide donne la révision de chaque version. D'après la table officielle des révisions ; non vérifié contre un vrai serveur.
