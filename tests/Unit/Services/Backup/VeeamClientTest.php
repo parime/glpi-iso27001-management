@@ -26,6 +26,9 @@ use PHPUnit\Framework\TestCase;
 /**
  * Issue #838 : lecture de Veeam Backup & Replication par un faux serveur REST (en mémoire, aucun
  * appel réseau). Assertions sur des codes et des nombres, jamais sur des textes traduits.
+ * Issue #1087 : le faux serveur enregistre l'en-tête x-api-version de chaque appel ; révisions
+ * d'après la documentation officielle (section Versioning,
+ * https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/SectionOverview).
  */
 final class VeeamClientTest extends TestCase
 {
@@ -41,13 +44,17 @@ final class VeeamClientTest extends TestCase
     /**
      * @param array<string, list<array{status: int, body: string, error?: string}>> $pages réponses par chemin
      */
-    private function client(array $pages, int $tokenStatus = 200, string $tokenError = ''): VeeamClient
-    {
+    private function client(
+        array $pages,
+        int $tokenStatus = 200,
+        string $tokenError = '',
+        string $apiVersion = '1.2-rev0'
+    ): VeeamClient {
         return new VeeamClient(
             self::BASE,
             self::USER,
             self::PASSWORD,
-            '1.2-rev0',
+            $apiVersion,
             function (
                 string $method,
                 string $url,
@@ -236,9 +243,49 @@ final class VeeamClientTest extends TestCase
         self::assertNull(VeeamClient::normalizeUrl('https://<script>/'));
         self::assertTrue(VeeamClient::isValidApiVersion('1.1-rev2'));
         self::assertFalse(VeeamClient::isValidApiVersion('9.9'));
-        // Issue #1087 : révision de la documentation actuelle (VBR 13) acceptée ; une révision sans
-        // source dans la documentation officielle reste refusée.
-        self::assertTrue(VeeamClient::isValidApiVersion('1.3-rev2'));
-        self::assertFalse(VeeamClient::isValidApiVersion('1.3-rev1'));
+        // Issue #1087 : révisions de la table officielle de VBR 13 acceptées, dépréciées signalées.
+        foreach (['1.3-rev0', '1.3-rev1', '1.3-rev2'] as $version) {
+            self::assertTrue(VeeamClient::isValidApiVersion($version));
+            self::assertFalse(VeeamClient::isDeprecatedApiVersion($version));
+        }
+        self::assertTrue(VeeamClient::isDeprecatedApiVersion('1.1-rev2'));
+        self::assertTrue(VeeamClient::isDeprecatedApiVersion('1.2-rev1'));
+        self::assertFalse(VeeamClient::isValidApiVersion('1.3-rev9'));
+        self::assertFalse(VeeamClient::isValidApiVersion('1.0-rev2'));
+    }
+
+    /**
+     * Issue #1087 : la révision par défaut n'est plus 1.1-rev2 (dépréciée en VBR 13) mais 1.3-rev0,
+     * envoyée dans l'en-tête x-api-version de la demande de jeton comme de chaque lecture.
+     */
+    public function testDefaultRevisionIsSupportedByVeeam13AndSentOnEveryCall(): void
+    {
+        self::assertSame('1.3-rev0', VeeamClient::DEFAULT_API_VERSION);
+        self::assertTrue(VeeamClient::isValidApiVersion(VeeamClient::DEFAULT_API_VERSION));
+        self::assertFalse(VeeamClient::isDeprecatedApiVersion(VeeamClient::DEFAULT_API_VERSION));
+        foreach (VeeamClient::DEPRECATED_API_VERSIONS as $version) {
+            self::assertTrue(VeeamClient::isValidApiVersion($version));
+        }
+
+        $result = $this->client([
+            VeeamClient::RESTORE_POINTS_PATH => [self::page([])],
+            VeeamClient::JOB_STATES_PATH     => [self::page([])],
+        ], 200, '', VeeamClient::DEFAULT_API_VERSION)->fetch(self::NOW);
+
+        self::assertSame('', $result['error']);
+        self::assertCount(3, $this->calls);
+        foreach ($this->calls as $call) {
+            self::assertSame('1.3-rev0', $call['headers']['x-api-version'] ?? null);
+        }
+    }
+
+    /** Issue #1087 : une révision choisie dans la configuration (ici 1.3-rev1) est envoyée telle quelle. */
+    public function testConfiguredRevisionIsSent(): void
+    {
+        $this->client([], 200, '', '1.3-rev1')->test();
+
+        self::assertCount(1, $this->calls);
+        self::assertSame('POST', $this->calls[0]['method']);
+        self::assertSame('1.3-rev1', $this->calls[0]['headers']['x-api-version'] ?? null);
     }
 }
