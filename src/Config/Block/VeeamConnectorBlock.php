@@ -76,6 +76,7 @@ final class VeeamConnectorBlock extends ConfigBlock
                 'username'     => VeeamConfig::username(),
                 'api_version'  => VeeamConfig::apiVersion(),
                 'api_versions' => VeeamClient::API_VERSIONS,
+                'deprecated'   => VeeamClient::DEPRECATED_API_VERSIONS,
                 'has_password' => VeeamConfig::hasPassword(),
                 'configured'   => VeeamConfig::isConfigured(),
                 'lookback'     => VeeamClient::LOOKBACK_DAYS,

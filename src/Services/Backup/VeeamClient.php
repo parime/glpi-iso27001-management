@@ -51,17 +51,33 @@ final class VeeamClient
     /**
      * Révisions de l'API proposées (en-tête x-api-version), de VBR 12 à VBR 13.
      *
-     * Issue #1087, d'après la documentation officielle (table des révisions et build d'introduction,
-     * https://helpcenter.veeam.com/archive/backup/120/vbr_rest/versioning.html, page du 19/03/2025) :
-     * 1.1-rev0 = 12.0.0.1420, 1.1-rev1 = 12.1.0.2131, 1.1-rev2 = 12.2.0.334, 1.2-rev0 = 12.3.0.310,
-     * 1.2-rev1 = 12.3.1.1139 ; « l'API REST est rétrocompatible » (une révision plus ancienne reste
-     * acceptée par un serveur plus récent). 1.3-rev2 : révision de la documentation actuelle (VBR 13,
-     * https://helpcenter.veeam.com/docs/backup/vbr_rest/1.3-rev2/). 1.3-rev0 était déjà proposée ;
-     * 1.3-rev1 n'est pas ajoutée faute de source. Non vérifié contre un vrai serveur : à confirmer
-     * avec la VM du laboratoire (parime/glpi-test-lab#15).
+     * Issue #1087, d'après la documentation officielle uniquement :
+     * - table des révisions de VBR 12 (build d'introduction,
+     *   https://helpcenter.veeam.com/archive/backup/120/vbr_rest/versioning.html) : 1.1-rev0 = 12.0.0.1420,
+     *   1.1-rev1 = 12.1.0.2131, 1.1-rev2 = 12.2.0.334, 1.2-rev0 = 12.3.0.310, 1.2-rev1 = 12.3.1.1139 ;
+     * - table des révisions de VBR 13 (section Versioning,
+     *   https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/SectionOverview) :
+     *   1.3-rev0 = 13.0.0.4967, 1.3-rev1 = 13.0.1.180, 1.3-rev2 = 13.1, toutes « Supported » ; 1.1-rev0
+     *   à 1.2-rev1 y sont « Deprecated » (encore utilisables, à remplacer par une révision récente) ;
+     * - « l'API REST est rétrocompatible » : une révision plus ancienne reste acceptée par un serveur
+     *   plus récent, pas l'inverse.
+     * Non vérifié contre un vrai serveur (produit payant) : à confirmer avec la VM du laboratoire.
      */
-    public const API_VERSIONS = ['1.1-rev0', '1.1-rev1', '1.1-rev2', '1.2-rev0', '1.2-rev1', '1.3-rev0', '1.3-rev2'];
-    public const DEFAULT_API_VERSION = '1.1-rev2';
+    public const API_VERSIONS = [
+        '1.1-rev0', '1.1-rev1', '1.1-rev2', '1.2-rev0', '1.2-rev1', '1.3-rev0', '1.3-rev1', '1.3-rev2',
+    ];
+
+    /** Révisions marquées « Deprecated » dans la documentation de VBR 13 (voir API_VERSIONS). */
+    public const DEPRECATED_API_VERSIONS = ['1.1-rev0', '1.1-rev1', '1.1-rev2', '1.2-rev0', '1.2-rev1'];
+
+    /**
+     * Révision par défaut d'une nouvelle configuration : la plus ancienne révision « Supported » de
+     * VBR 13, donc acceptée par tout serveur VBR 13. Une révision déjà enregistrée n'est pas changée
+     * (un serveur VBR 12 garde la sienne). La version du serveur n'est pas lue pour choisir : le seul
+     * point d'accès documenté qui la donne (GET /api/v1/serverInfo) est réservé au rôle « Veeam Backup
+     * Administrator », alors que le connecteur se contente d'un compte « Veeam Backup Viewer ».
+     */
+    public const DEFAULT_API_VERSION = '1.3-rev0';
 
     public const TOKEN_PATH = '/api/oauth2/token';
     public const RESTORE_POINTS_PATH = '/api/v1/restorePoints';
@@ -143,6 +159,12 @@ final class VeeamClient
     public static function isValidApiVersion(string $version): bool
     {
         return in_array($version, self::API_VERSIONS, true);
+    }
+
+    /** Révision dépréciée par Veeam (encore acceptée, à remplacer). */
+    public static function isDeprecatedApiVersion(string $version): bool
+    {
+        return in_array($version, self::DEPRECATED_API_VERSIONS, true);
     }
 
     /**
