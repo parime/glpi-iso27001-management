@@ -7,6 +7,57 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.93.0] - 2026-12-02
+
+### Added
+
+- **Base des événements de perte et cotation suggérée par l'historique** (issue #1183, exigence
+  6.1.2). Pertes, quasi-accidents et gains reliés à un risque du registre et, au choix, à un ticket,
+  un problème, un changement ou un incident de sécurité de GLPI ; page **Événements de perte** dans
+  la rubrique Analyses de risques (même droit que le registre des risques, entités de la session). Les trois
+  dernières années suggèrent la probabilité (fréquence annuelle des pertes et quasi-accidents) et
+  l'impact (plus grande perte comparée aux critères d'impact économique) de chaque risque : onglet
+  **Événements de perte** sur la fiche du risque, avec une alerte quand la cotation actuelle est plus
+  basse, cadre des risques sous-estimés et carte du tableau de bord. Un incident de sécurité résolu
+  ou clos se reporte sans double saisie (titre, date, risque, ticket et total de ses coûts repris),
+  depuis la page ou l'onglet de l'incident. Critères (bornes financières de l'impact, bornes de
+  fréquence de la probabilité) dans Configuration > Plugins > GRC Manager, onglet **Risques**. Rien
+  n'est modifié automatiquement sur les risques.
+
+- **Perte annuelle attendue des risques** (issue #1183, lot 2, exigence 6.1.2). À partir des
+  événements de perte reliés à chaque risque : fréquence annuelle des pertes réelles sur les trois
+  dernières années multipliée par la perte moyenne par événement, dans la devise de l'organisation
+  (la même que pour les montants des événements). Affichée sur l'onglet **Événements de perte** de
+  la fiche du risque, colonne **Perte annuelle attendue** du registre des risques (triable et
+  filtrable, par exemple « >10000 »), carte **Perte annuelle attendue par catégorie de risque** du
+  tableau de bord. Vide tant qu'aucune perte réelle n'est enregistrée sur la période ; recalculée à
+  chaque saisie et chaque nuit (tâche automatique `lossexpectancy`).
+
+- **Registre des risques en PDF : risque résiduel, cible et acceptations** (issue #1234). Le PDF passe en paysage et montre, pour chaque risque, le risque résiduel (probabilité, impact, niveau), le niveau cible, l'appétence et la tolérance applicables (taxonomie) et la position par rapport à l'appétence, avec une légende des niveaux et des positions. Une nouvelle section liste les acceptations formelles : signataire (et signature de la direction), date, justification, date d'expiration et état. Une valeur absente laisse la case vide. La justification devient aussi une colonne du registre, donc de son export CSV.
+
+### Fixed
+
+- **Recette des parcours de certification** (issue #1233) : petits défauts relevés en parcourant les
+  écrans et les exports comme un responsable sécurité.
+  - La fiche d'une revue de direction ou d'une formation affichait « N/A » au lieu de son titre ;
+    même correctif pour les objectifs et les obligations de conformité (listes déroulantes).
+  - « Objectifs ISMS » devient « Objectifs du SMSI » en français, comme dans le reste du plugin.
+  - PDF d'un plan de continuité ou du plan de continuité des processus métier : l'en-tête affichait
+    « Périmètre : 1 » au lieu du nom de l'entité ; le titre des PDF, plus compact, ne passe plus sous
+    le filet de l'en-tête quand il tient sur deux lignes.
+  - Dossier préparatoire de la revue de direction : une revue datée dans le futur n'ouvre plus la
+    période proposée (qui pouvait ne durer qu'un jour) ; les pastilles des clauses ne sont plus
+    tronquées.
+  - Onglet « Demandes de preuves » d'un audit : l'adresse de l'espace auditeur est affichée à copier,
+    et non plus comme un lien qui répondait « accès refusé » à l'administrateur ; l'exemple de fichier
+    CSV est traduit.
+
+- **Tableaux de bord du plugin conservés à la mise à jour** (issue #1241) : une mise à jour du plugin
+  ne remet plus les cartes des tableaux de bord « GRC Manager » à leurs réglages d'origine. Le type
+  de graphique choisi (barres horizontales, par exemple), la couleur, la taille, la place et le nom
+  du tableau de bord sont gardés ; une carte retirée ne revient pas. Seules les nouvelles cartes
+  proposées par une version sont ajoutées.
+
 ## [2.92.0] - 2026-12-01
 
 ### Added

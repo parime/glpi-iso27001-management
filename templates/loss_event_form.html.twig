@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : formulaire d'un événement de perte (perte, quasi-accident, gain) #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.textField('name', item.fields['name'], __('What happened', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('A few words, e.g. ransomware on the accounting server, phishing email reported before any click.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('event_type', item.fields['event_type'], types, __('Kind of event', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Loss: the risk occurred and cost money. Near miss: it almost occurred, nothing was lost. Gain: a positive outcome (an insurance payment, a saving).', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('event_date', item.fields['event_date'], __('Date of the event', 'grcmanager'), {'required': true}) }}
+   {{ fields.numberField('amount', item.fields['amount'], __('Amount', 'grcmanager'), {
+      'min': 0,
+      'step': 0.01,
+      'add_field_html': hints.hint(__('Actual loss (direct and indirect costs) or gain, in the currency of the organisation. Not counted for a near miss.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('plugin_grcmanager_risks_id', item.fields['plugin_grcmanager_risks_id'], risks, __('Risk concerned', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('The history of the risk suggests its likelihood and impact on the risk form, tab Loss events.', 'grcmanager')),
+   }) }}
+
+   {# Titre de section écrit ici : celui de fields.smallTitle (ruban bleu) n'a pas un contraste
+      suffisant (axe color-contrast). #}
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Documented by', 'grcmanager') }}</h4>
+   </div>
+   {% if show_incidents %}
+      {{ fields.dropdownField(incident_class, 'plugin_grcmanager_securityincidents_id', item.fields['plugin_grcmanager_securityincidents_id'], __('Security incident', 'grcmanager')) }}
+   {% endif %}
+   {% if show_tickets %}
+      {{ fields.dropdownField('Ticket', 'tickets_id', item.fields['tickets_id'], _n('Ticket', 'Tickets', 1)) }}
+   {% endif %}
+   {% if show_problems %}
+      {{ fields.dropdownField('Problem', 'problems_id', item.fields['problems_id'], _n('Problem', 'Problems', 1)) }}
+   {% endif %}
+   {% if show_changes %}
+      {{ fields.dropdownField('Change', 'changes_id', item.fields['changes_id'], _n('Change', 'Changes', 1)) }}
+   {% endif %}
+
+   {{ fields.textareaField('description', item.fields['description'], __('Description'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('How the amount was estimated, what was affected, what was learned.', 'grcmanager')),
+   }) }}
+{% endblock %}

@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.92.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.93.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -421,6 +421,11 @@ function plugin_init_grcmanager(): void
     // Issue #871 : trajectoire projetée du risque, d'après les échéances de son plan de traitement.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
+    // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
+    // l'incident de sécurité (report dans la base sans double saisie).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, PluginGrcmanagerSecurityIncident::class],
     ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);

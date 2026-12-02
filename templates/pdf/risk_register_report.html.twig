@@ -36,30 +36,105 @@
   {% endfor %}
 </table>
 
+{# Issue #1234 : couleurs des niveaux et des positions, mêmes teintes que les badges du registre. #}
+<style>
+  table.grcmanager-pdf-register th,
+  table.grcmanager-pdf-register td {
+    font-size: 7.5px;
+    padding: 2px 3px;
+  }
+
+  table.grcmanager-pdf-register th.grcmanager-pdf-group {
+    text-align: center;
+  }
+
+  .grcmanager-pdf-level-low,
+  .grcmanager-pdf-position-within { background-color: #d3f9d8; }
+  .grcmanager-pdf-level-medium { background-color: #fff3bf; }
+  .grcmanager-pdf-level-high,
+  .grcmanager-pdf-position-above_appetite { background-color: #ffe8cc; }
+  .grcmanager-pdf-level-critical,
+  .grcmanager-pdf-position-above_tolerance { background-color: #ffe3e3; }
+
+  .grcmanager-pdf-muted {
+    color: #6c757d;
+  }
+
+  table.grcmanager-pdf-legend td {
+    padding: 2px 6px 2px 0;
+    font-size: 8px;
+  }
+
+  .grcmanager-pdf-section {
+    page-break-before: always;
+  }
+
+  .grcmanager-pdf-chip {
+    border: 1px solid #dee2e6;
+    padding: 1px 4px;
+  }
+</style>
+
+<h2>{{ __('Legend', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-legend">
+  <tr>
+    <td><strong>{{ __('Level', 'grcmanager') }}</strong></td>
+    {% for key, label in levels %}
+      <td><span class="grcmanager-pdf-chip grcmanager-pdf-level-{{ key }}">{{ label }}</span></td>
+    {% endfor %}
+  </tr>
+  <tr>
+    <td><strong>{{ __('Position against appetite', 'grcmanager') }}</strong></td>
+    {% for key, label in positions %}
+      <td><span class="grcmanager-pdf-chip grcmanager-pdf-position-{{ key }}">{{ label }}</span></td>
+    {% endfor %}
+  </tr>
+</table>
+<p class="grcmanager-pdf-muted">{{ __('The position compares the residual risk level (or the initial level while the residual risk is not assessed) with the appetite and the tolerance that apply to the category of the risk.', 'grcmanager') }}</p>
+
 <h2>{{ __('Risk details', 'grcmanager') }}</h2>
-<table class="grcmanager-pdf-table">
+<table class="grcmanager-pdf-table grcmanager-pdf-register">
   <thead>
     <tr>
-      <th>{{ __('Title', 'grcmanager') }}</th>
-      <th>{{ __('Category', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Title', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Category', 'grcmanager') }}</th>
+      <th colspan="3" class="grcmanager-pdf-group">{{ __('Initial risk', 'grcmanager') }}</th>
+      <th colspan="3" class="grcmanager-pdf-group">{{ __('Residual risk', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Target risk level', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Appetite', 'grcmanager') }} / {{ __('Tolerance', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Position against appetite', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Treatment', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Status', 'grcmanager') }}</th>
+      <th rowspan="2">{{ _x('owner', 'Owner', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Review date', 'grcmanager') }}</th>
+      <th rowspan="2">{{ __('Risk treatment plan', 'grcmanager') }}</th>
+    </tr>
+    <tr>
       <th>{{ __('Probability', 'grcmanager') }}</th>
       <th>{{ __('Impact', 'grcmanager') }}</th>
-      <th>{{ __('Risk level', 'grcmanager') }}</th>
-      <th>{{ __('Treatment', 'grcmanager') }}</th>
-      <th>{{ __('Status', 'grcmanager') }}</th>
-      <th>{{ _x('owner', 'Owner', 'grcmanager') }}</th>
-      <th>{{ __('Review date', 'grcmanager') }}</th>
-      <th>{{ __('Risk treatment plan', 'grcmanager') }}</th>
+      <th>{{ __('Level', 'grcmanager') }}</th>
+      <th>{{ __('Probability', 'grcmanager') }}</th>
+      <th>{{ __('Impact', 'grcmanager') }}</th>
+      <th>{{ __('Level', 'grcmanager') }}</th>
     </tr>
   </thead>
   <tbody>
     {% for risk in risks %}
       <tr>
         <td>{{ risk.title }}</td>
-        <td>{{ risk.category }}</td>
+        <td>
+          {{ risk.category }}
+          {% if risk.subcategory %}<br><span class="grcmanager-pdf-muted">{{ risk.subcategory }}</span>{% endif %}
+        </td>
         <td>{{ risk.probability }}</td>
         <td>{{ risk.impact }}</td>
-        <td>{{ risk.risk_level }}</td>
+        <td class="grcmanager-pdf-level-{{ risk.risk_level_key }}">{{ risk.risk_level }}</td>
+        <td>{{ risk.residual_probability }}</td>
+        <td>{{ risk.residual_impact }}</td>
+        <td class="grcmanager-pdf-level-{{ risk.residual_level_key }}">{{ risk.residual_level }}</td>
+        <td class="grcmanager-pdf-level-{{ risk.target_level_key }}">{{ risk.target_level }}</td>
+        <td>{{ risk.appetite }}{% if risk.tolerance %} / {{ risk.tolerance }}{% endif %}</td>
+        <td class="grcmanager-pdf-position-{{ risk.position_key }}">{{ risk.position }}</td>
         <td>{{ risk.treatment }}</td>
         <td>{{ risk.status }}</td>
         <td>{{ risk.owner }}</td>
@@ -69,3 +144,42 @@
     {% endfor %}
   </tbody>
 </table>
+
+{# Issue #1234 : acceptations formelles (qui, quand, justification, expiration), #378 et #1182, sur une
+   nouvelle page pour que le titre ne reste pas seul en bas de la précédente. #}
+<h2 class="grcmanager-pdf-section">{{ __('Formal risk acceptance', 'grcmanager') }}</h2>
+{% if accepted is empty %}
+  <p class="grcmanager-pdf-muted">{{ __('No risk is accepted in the register.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table grcmanager-pdf-register">
+    <thead>
+      <tr>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        <th>{{ __('Level', 'grcmanager') }}</th>
+        <th>{{ __('Position against appetite', 'grcmanager') }}</th>
+        <th>{{ __('Formally accepted by', 'grcmanager') }}</th>
+        <th>{{ __('Formal acceptance date', 'grcmanager') }}</th>
+        <th>{{ __('Justification', 'grcmanager') }}</th>
+        <th>{{ __('Acceptance valid until', 'grcmanager') }}</th>
+        <th>{{ __('Status', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for acceptance in accepted %}
+        <tr>
+          <td>{{ acceptance.title }}</td>
+          <td class="grcmanager-pdf-level-{{ acceptance.level_key }}">{{ acceptance.level }}</td>
+          <td class="grcmanager-pdf-position-{{ acceptance.position_key }}">{{ acceptance.position }}</td>
+          <td>
+            {{ acceptance.accepted_by }}
+            {% if acceptance.management %}<br><span class="grcmanager-pdf-muted">{{ __('Management', 'grcmanager') }}</span>{% endif %}
+          </td>
+          <td>{{ acceptance.accepted_on }}</td>
+          <td>{{ acceptance.justification|nl2br }}</td>
+          <td>{{ acceptance.expiry }}</td>
+          <td>{{ acceptance.state }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

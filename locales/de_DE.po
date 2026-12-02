@@ -776,9 +776,6 @@ msgstr "Teilnehmer mit überfälliger Schulungserneuerung"
 msgid "Management reviews by status"
 msgstr "Managementbewertungen nach Status"
 
-msgid "GRC Manager - ISMS overview"
-msgstr "GRC Manager - ISMS-Übersicht"
-
 msgid "Plugin version"
 msgstr "Plugin-Version"
 
@@ -954,11 +951,6 @@ msgstr "Verpflichtungen nach Typ"
 msgid "Obligations by compliance status"
 msgstr "Verpflichtungen nach Konformitätsstatus"
 
-msgid "ISMS objective"
-msgid_plural "ISMS objectives"
-msgstr[0] "ISMS-Ziel"
-msgstr[1] "ISMS-Ziele"
-
 msgid "On track"
 msgstr "Im Plan"
 
@@ -1021,11 +1013,6 @@ msgstr "Noch keine Messung erfasst."
 msgid "Confirm deletion?"
 msgstr "Löschen bestätigen?"
 
-msgid "ISMS objective measurement"
-msgid_plural "ISMS objective measurements"
-msgstr[0] "Messung eines ISMS-Ziels"
-msgstr[1] "Messungen eines ISMS-Ziels"
-
 msgid "Objective not found."
 msgstr "Ziel nicht gefunden."
 
@@ -1042,18 +1029,12 @@ msgstr ""
 "Für eine Messung ohne numerischen Wert (qualitatives Ziel) ist ein Kommentar "
 "erforderlich."
 
-msgid "ISMS objectives discussed"
-msgstr "Besprochene ISMS-Ziele"
-
 msgid ""
 "ISO 27001 clause 6.2 objective(s) whose progress was reviewed at this "
 "meeting."
 msgstr ""
 "Ziel(e) gemäß ISO 27001 Abschnitt 6.2, deren Fortschritt in dieser Bewertung "
 "geprüft wurde."
-
-msgid "ISMS objectives by status"
-msgstr "ISMS-Ziele nach Status"
 
 msgid "Security incident"
 msgid_plural "Security incidents"
@@ -9999,9 +9980,6 @@ msgstr "Zu verfolgende behördliche Meldungen"
 
 msgid "GRC Manager - Security incidents"
 msgstr "GRC Manager - Sicherheitsvorfälle"
-
-msgid "ISMS overview"
-msgstr "ISMS-Übersicht"
 
 msgid "Data protection officer (DPO)"
 msgstr "Datenschutzbeauftragter (DSB)"
@@ -43484,3 +43462,312 @@ msgid "%d item read"
 msgid_plural "%d items read"
 msgstr[0] "%d Element gelesen"
 msgstr[1] "%d Elemente gelesen"
+
+msgid "0.34 per year means about once in three years."
+msgstr "0,34 pro Jahr entspricht etwa einmal in drei Jahren."
+
+msgid ""
+"A few words, e.g. ransomware on the accounting server, phishing email "
+"reported before any click."
+msgstr ""
+"Einige Worte, z. B. Ransomware auf dem Buchhaltungsserver, Phishing-Mail vor "
+"jedem Klick gemeldet."
+
+msgid "A linked ticket, problem, change or incident cannot be found."
+msgstr ""
+"Ein verknüpftes Ticket, Problem, Change oder ein verknüpfter Vorfall wurde "
+"nicht gefunden."
+
+msgid "Above"
+msgstr "Darüber"
+
+msgid ""
+"Actual loss (direct and indirect costs) or gain, in the currency of the "
+"organisation. Not counted for a near miss."
+msgstr ""
+"Tatsächlicher Verlust (direkte und indirekte Kosten) oder Gewinn, in der "
+"Währung der Organisation. Bei einem Beinahe-Vorfall nicht gezählt."
+
+msgid "Amount"
+msgstr "Betrag"
+
+msgid "Annual frequency over %d years: %s"
+msgstr "Jährliche Häufigkeit über %d Jahre: %s"
+
+msgid "Choose the risk of the register concerned by the event."
+msgstr "Wählen Sie das vom Ereignis betroffene Risiko des Registers."
+
+msgid "Closed security incidents to record"
+msgstr "Abgeschlossene Sicherheitsvorfälle zum Erfassen"
+
+msgid "Costs: %s"
+msgstr "Kosten: %s"
+
+msgid "Current assessment"
+msgstr "Aktuelle Bewertung"
+
+msgid "Date of the event"
+msgstr "Datum des Ereignisses"
+
+msgid "Describe the event in a few words."
+msgstr "Beschreiben Sie das Ereignis in wenigen Worten."
+
+msgid "Documented by"
+msgstr "Dokumentiert durch"
+
+msgid "Economic impact criteria (largest loss)"
+msgstr "Kriterien der wirtschaftlichen Auswirkung (größter Verlust)"
+
+msgid "Every solved or closed incident of the last %d years is recorded."
+msgstr ""
+"Jeder gelöste oder abgeschlossene Vorfall der letzten %d Jahre ist erfasst."
+
+msgid "Gain"
+msgstr "Gewinn"
+
+msgid "Gains: %s"
+msgstr "Gewinne: %s"
+
+msgid "Give the date of the event."
+msgstr "Geben Sie das Datum des Ereignisses an."
+
+msgid "How the amount was estimated, what was affected, what was learned."
+msgstr "Wie der Betrag geschätzt wurde, was betroffen war, was gelernt wurde."
+
+msgid "ISO/IEC 27001, clauses 6.1.2 and 10.2"
+msgstr "ISO/IEC 27001, Abschnitte 6.1.2 und 10.2"
+
+msgid "Kind of event"
+msgstr "Art des Ereignisses"
+
+msgid "Largest loss: %s"
+msgstr "Größter Verlust: %s"
+
+msgid "Likelihood criteria (events per year)"
+msgstr "Kriterien der Wahrscheinlichkeit (Ereignisse pro Jahr)"
+
+msgid "Loss"
+msgstr "Verlust"
+
+msgid "Loss event"
+msgid_plural "Loss events"
+msgstr[0] "Verlustereignis"
+msgstr[1] "Verlustereignisse"
+
+msgid "Loss events"
+msgstr "Verlustereignisse"
+
+msgid "Loss history criteria"
+msgstr "Kriterien der Verlusthistorie"
+
+msgid "Loss history criteria saved."
+msgstr "Kriterien der Verlusthistorie gespeichert."
+
+msgid ""
+"Loss: the risk occurred and cost money. Near miss: it almost occurred, "
+"nothing was lost. Gain: a positive outcome (an insurance payment, a saving)."
+msgstr ""
+"Verlust: Das Risiko ist eingetreten und hat Geld gekostet. Beinahe-Vorfall: "
+"Es wäre fast eingetreten, nichts ging verloren. Gewinn: ein positives "
+"Ergebnis (eine Versicherungsleistung, eine Einsparung)."
+
+msgid ""
+"Losses, near misses and gains linked to this risk. The last %d years suggest "
+"its likelihood (how often it happened) and its impact (the largest loss "
+"compared with the economic impact criteria)."
+msgstr ""
+"Verluste, Beinahe-Vorfälle und Gewinne zu diesem Risiko. Die letzten %d "
+"Jahre schlagen seine Wahrscheinlichkeit (wie oft es eingetreten ist) und "
+"seine Auswirkung (größter Verlust im Vergleich zu den Kriterien der "
+"wirtschaftlichen Auswirkung) vor."
+
+msgid ""
+"Losses, near misses and gains, linked to the risks: the facts behind each "
+"assessment."
+msgstr ""
+"Verluste, Beinahe-Vorfälle und Gewinne zu den Risiken: die Fakten hinter "
+"jeder Bewertung."
+
+msgid "Losses: %d"
+msgstr "Verluste: %d"
+
+msgid "Near miss"
+msgstr "Beinahe-Vorfall"
+
+msgid "Near misses: %d"
+msgstr "Beinahe-Vorfälle: %d"
+
+msgid "No loss event recorded yet."
+msgstr "Noch kein Verlustereignis erfasst."
+
+msgid "No risk is assessed below what its last %d years of losses suggest."
+msgstr ""
+"Kein Risiko ist niedriger bewertet, als es seine Verluste der letzten %d "
+"Jahre nahelegen."
+
+msgid "No suggestion: no actual loss over the period."
+msgstr "Kein Vorschlag: kein tatsächlicher Verlust im Zeitraum."
+
+msgid "No suggestion: no loss or near miss over the period."
+msgstr "Kein Vorschlag: kein Verlust und kein Beinahe-Vorfall im Zeitraum."
+
+msgid "No suggestion: the economic impact criteria are not set."
+msgstr ""
+"Kein Vorschlag: Die Kriterien der wirtschaftlichen Auswirkung sind nicht "
+"festgelegt."
+
+msgid "Open the loss event register"
+msgstr "Register der Verlustereignisse öffnen"
+
+msgid "Record a loss event"
+msgstr "Verlustereignis erfassen"
+
+msgid "Record as a loss event"
+msgstr "Als Verlustereignis erfassen"
+
+msgid ""
+"Record each event with its date, amount and risk; a solved or closed "
+"security incident is recorded in one click from the list below or from its "
+"own tab. Then review the risks flagged as underestimated: nothing is changed "
+"automatically."
+msgstr ""
+"Erfassen Sie jedes Ereignis mit Datum, Betrag und Risiko; ein gelöster oder "
+"abgeschlossener Sicherheitsvorfall wird mit einem Klick aus der Liste unten "
+"oder aus seiner eigenen Registerkarte übernommen. Prüfen Sie dann die als "
+"unterschätzt markierten Risiken: Nichts wird automatisch geändert."
+
+msgid ""
+"Record what this incident cost in the loss event register: the form takes "
+"over its title, date, risk, ticket and the total of its costs (%s), to be "
+"checked."
+msgstr ""
+"Erfassen Sie die Kosten dieses Vorfalls im Register der Verlustereignisse: "
+"Das Formular übernimmt Titel, Datum, Risiko, Ticket und die Summe seiner "
+"Kosten (%s), zu prüfen."
+
+msgid ""
+"Records the losses, near misses and gains linked to the risks of the "
+"register, with the tickets, problems, changes and security incidents that "
+"document them. The last three years suggest the likelihood and the impact of "
+"each risk, so that the assessment rests on facts."
+msgstr ""
+"Erfasst Verluste, Beinahe-Vorfälle und Gewinne zu den Risiken des Registers, "
+"mit den Tickets, Problemen, Changes und Sicherheitsvorfällen, die sie "
+"dokumentieren. Die letzten drei Jahre schlagen Wahrscheinlichkeit und "
+"Auswirkung jedes Risikos vor, damit die Bewertung auf Fakten beruht."
+
+msgid "Risk concerned"
+msgstr "Betroffenes Risiko"
+
+msgid "Risk underestimated according to loss history"
+msgstr "Laut Verlusthistorie unterschätztes Risiko"
+
+msgid "Risks underestimated according to loss history"
+msgstr "Laut Verlusthistorie unterschätzte Risiken"
+
+msgid "Set the criteria"
+msgstr "Kriterien festlegen"
+
+msgid "Suggested by the history"
+msgstr "Von der Historie vorgeschlagen"
+
+msgid ""
+"The facts suggest a higher level than the current assessment for: %s. Review "
+"the assessment of the risk (nothing is changed automatically)."
+msgstr ""
+"Die Fakten legen eine höhere Stufe als die aktuelle Bewertung nahe für: %s. "
+"Überprüfen Sie die Bewertung des Risikos (nichts wird automatisch geändert)."
+
+msgid ""
+"The history of the risk suggests its likelihood and impact on the risk form, "
+"tab Loss events."
+msgstr ""
+"Die Historie des Risikos schlägt seine Wahrscheinlichkeit und Auswirkung auf "
+"dem Risikoformular vor, Registerkarte Verlustereignisse."
+
+msgid ""
+"The loss events of the last %d years suggest the likelihood and the impact "
+"of each risk. Give the upper limit of each level; the highest level covers "
+"everything above. Without economic impact criteria, no impact is suggested."
+msgstr ""
+"Die Verlustereignisse der letzten %d Jahre schlagen Wahrscheinlichkeit und "
+"Auswirkung jedes Risikos vor. Geben Sie die Obergrenze jeder Stufe an; die "
+"höchste Stufe deckt alles darüber ab. Ohne Kriterien der wirtschaftlichen "
+"Auswirkung wird keine Auswirkung vorgeschlagen."
+
+msgid "Total losses: %s"
+msgstr "Summe der Verluste: %s"
+
+msgid "Up to (amount)"
+msgstr "Bis (Betrag)"
+
+msgid "Up to (per year)"
+msgstr "Bis (pro Jahr)"
+
+msgid "What happened"
+msgstr "Was ist passiert"
+
+msgid "%s per year"
+msgstr "%s pro Jahr"
+
+msgid "Annual loss expectancy"
+msgstr "Erwarteter jährlicher Verlust"
+
+msgid "Annual loss expectancy by risk category"
+msgstr "Erwarteter jährlicher Verlust nach Risikokategorie"
+
+msgid ""
+"Losses per year over %1$d years (%2$s) multiplied by the average loss per "
+"event (%3$s), in the currency of the organisation."
+msgstr ""
+"Verluste pro Jahr über %1$d Jahre (%2$s) multipliziert mit dem "
+"durchschnittlichen Verlust pro Ereignis (%3$s), in der Währung der "
+"Organisation."
+
+msgid "Not calculated: no actual loss over the period."
+msgstr "Nicht berechnet: kein tatsächlicher Verlust im Zeitraum."
+
+msgid "Updates the annual loss expectancy of the risks (last three years)"
+msgstr ""
+"Aktualisiert den erwarteten jährlichen Verlust der Risiken (letzte drei "
+"Jahre)"
+
+msgid "Access review of the last quarter"
+msgstr "Zugriffsüberprüfung des letzten Quartals"
+
+msgid "Legend"
+msgstr "Legende"
+
+msgid ""
+"The position compares the residual risk level (or the initial level while "
+"the residual risk is not assessed) with the appetite and the tolerance that "
+"apply to the category of the risk."
+msgstr ""
+"Die Position vergleicht die Stufe des Restrisikos (oder die Ausgangsstufe, "
+"solange das Restrisiko nicht bewertet ist) mit der Risikobereitschaft und "
+"der Toleranz, die für die Kategorie des Risikos gelten."
+
+msgid "No risk is accepted in the register."
+msgstr "Im Register ist kein Risiko akzeptiert."
+
+msgid "GRC Manager - ISMS overview"
+msgstr "GRC Manager - ISMS-Übersicht"
+
+msgid "ISMS objective"
+msgid_plural "ISMS objectives"
+msgstr[0] "ISMS-Ziel"
+msgstr[1] "ISMS-Ziele"
+
+msgid "ISMS objective measurement"
+msgid_plural "ISMS objective measurements"
+msgstr[0] "Messung eines ISMS-Ziels"
+msgstr[1] "Messungen eines ISMS-Ziels"
+
+msgid "ISMS objectives discussed"
+msgstr "Besprochene ISMS-Ziele"
+
+msgid "ISMS objectives by status"
+msgstr "ISMS-Ziele nach Status"
+
+msgid "ISMS overview"
+msgstr "ISMS-Übersicht"

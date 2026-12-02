@@ -19,7 +19,9 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
+use Config;
 use Glpi\Dashboard\Dashboard;
+use Glpi\Dashboard\Item;
 
 /**
  * Sprint 7 (tableaux de bord, consolidation) : tableau de bord natif GLPI "prêt à l'emploi",
@@ -70,10 +72,9 @@ use Glpi\Dashboard\Dashboard;
  * qui changerait avec la langue), `Dashboard::save()` fait un vrai upsert sur cette colonne
  * (`$DB->updateOrInsert(..., ['key' => $this->key])`), et `saveItems()` supprime puis réinsère
  * les items à chaque appel : ré-exécuter `seed()` (upgrade, `plugin:install --force`) ne duplique
- * jamais rien. Contrepartie assumée (voir TECH_DEBT.md) : un administrateur qui personnalise
- * ensuite ce tableau de bord depuis l'écran natif Tableaux de bord verra ses changements écrasés
- * au prochain upgrade du plugin, comme n'importe quelle configuration par défaut réinitialisée à
- * chaque mise à jour.
+ * jamais rien. Issue #1241 : les cartes personnalisées depuis l'écran natif Tableaux de bord
+ * (type de graphique, couleur, taille, place, cartes retirées) sont conservées à la mise à jour ;
+ * seules les nouvelles cartes par défaut sont ajoutées.
  */
 final class DefaultDashboardService
 {
@@ -117,25 +118,73 @@ final class DefaultDashboardService
         // Dashboard::$key is protected, and Dashboard::saveNew() forces users_id to the current
         // session's user (0 for a CLI install, but the installing admin's own ID if triggered from
         // the web UI, which would make the dashboard private to them, see class docblock above).
-        // Upserting the row directly with users_id=0 (same query shape as Dashboard::save(),
-        // Dashboard::getTable() so this can never diverge from the real table name) sidesteps
-        // both restrictions, then Dashboard::getFromDB()/saveItems() (both public) take over for
-        // the items, exactly the calls the native dashboard editor itself would make.
-        $DB->updateOrInsert(
-            Dashboard::getTable(),
-            [
+        // The row is written directly with users_id=0 (same table as Dashboard::save()), then
+        // Dashboard::getFromDB()/saveItems() (both public) take over for the items.
+        $exists = (new Dashboard())->getFromDB($key);
+        if (!$exists) {
+            $DB->insert(Dashboard::getTable(), [
                 'key'      => $key,
                 'name'     => $name,
                 'context'  => 'core',
                 'users_id' => 0,
-            ],
-            ['key' => $key]
-        );
+            ]);
+        }
 
         $dashboard = new Dashboard();
-        if ($dashboard->getFromDB($key)) {
-            $dashboard->saveItems($items);
+        if (!$dashboard->getFromDB($key)) {
+            return;
         }
+
+        // Issue #1241 : une mise à jour du plugin ne réinitialise plus le tableau de bord. Les
+        // cartes en place gardent leur type de graphique, leur couleur, leur taille et leur place ;
+        // seules les cartes par défaut jamais encore proposées sont ajoutées. Une carte retirée par
+        // l'utilisateur ne revient pas (liste des cartes déjà proposées gardée en configuration).
+        $existing = $exists ? Item::getForDashboard((int) $dashboard->fields['id']) : [];
+        $seeded   = self::seededCards($key);
+        $present  = array_column($existing, 'gridstack_id');
+        $merged   = $existing;
+        foreach ($items as $item) {
+            $id = (string) $item['gridstack_id'];
+            if (in_array($id, $present, true) || ($existing !== [] && in_array($id, $seeded, true))) {
+                continue;
+            }
+            $merged[] = $item;
+        }
+        if (!$exists || count($merged) !== count($existing)) {
+            $dashboard->saveItems($merged);
+        }
+        self::rememberSeededCards($key, array_values(array_unique(array_merge(
+            $seeded,
+            array_column($items, 'gridstack_id')
+        ))));
+    }
+
+    /**
+     * Cartes par défaut déjà proposées pour ce tableau de bord (issue #1241).
+     *
+     * @return list<string>
+     */
+    private static function seededCards(string $key): array
+    {
+        $value = Config::getConfigurationValues('plugin:grcmanager', [self::seededConfigName($key)]);
+        $list  = json_decode((string) ($value[self::seededConfigName($key)] ?? ''), true);
+
+        return is_array($list) ? array_values(array_map('strval', $list)) : [];
+    }
+
+    /**
+     * @param list<string> $cards
+     */
+    private static function rememberSeededCards(string $key, array $cards): void
+    {
+        Config::setConfigurationValues('plugin:grcmanager', [
+            self::seededConfigName($key) => json_encode($cards),
+        ]);
+    }
+
+    private static function seededConfigName(string $key): string
+    {
+        return 'dashboard_seeded_' . str_replace('-', '_', $key);
     }
 
     /**
