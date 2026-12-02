@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : onglet « Événements de perte » d'un incident de sécurité : le report dans la base
+   reprend l'incident (titre, date, risque, ticket, total des coûts), sans double saisie. #}
+<div class="card mb-3" id="grc-loss-event-incident-tab">
+   <div class="card-body">
+      <p class="text-muted small">
+         <i class="ti ti-info-circle me-1"></i>{{ __('Record what this incident cost in the loss event register: the form takes over its title, date, risk, ticket and the total of its costs (%s), to be checked.', 'grcmanager')|format(cost_text) }}
+      </p>
+      {% if can_create %}
+         <a class="btn btn-sm btn-primary mb-3" href="{{ add_url }}"><i class="ti ti-receipt-2 me-1"></i>{{ __('Record as a loss event', 'grcmanager') }}</a>
+      {% endif %}
+      {{ include('@grcmanager/_loss_event_rows.html.twig') }}
+   </div>
+</div>

@@ -157,6 +157,8 @@ class Risk extends RiskBase
             $input['trend'] = RiskTaxonomyRules::normalizeTrend($input['trend']);
         }
         unset($input['appetite_position']);
+        // Issue #1183 : perte annuelle attendue calculée depuis les événements de perte, jamais saisie.
+        unset($input['annual_loss_expectancy']);
 
         return $input;
     }
@@ -733,6 +735,17 @@ class Risk extends RiskBase
             'field'    => 'trend',
             'name'     => __('Trend', 'grcmanager'),
             'datatype' => 'specific',
+        ];
+
+        // Issue #1183 : perte annuelle attendue (pertes réelles des trois dernières années),
+        // enregistrée pour trier et filtrer le registre ; vide sans perte (LossEvent).
+        $tab[] = [
+            'id'            => LossEvent::ALE_SEARCH_OPTION,
+            'table'         => $this->getTable(),
+            'field'         => 'annual_loss_expectancy',
+            'name'          => __('Annual loss expectancy', 'grcmanager'),
+            'datatype'      => 'decimal',
+            'massiveaction' => false,
         ];
 
         // Issue #602 : référence du risque dans le registre tenu en tableur (clé de l'import CSV).

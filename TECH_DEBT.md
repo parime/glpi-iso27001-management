@@ -170,14 +170,10 @@ Journal des limites connues et compromis assumés, tenu à jour à chaque sprint
 
 ## Sprint 7 (Tableaux de bord, consolidation)
 
-- **Tableau de bord seedé écrasé au réinstall si un administrateur l'a personnalisé.**
-  `DefaultDashboardService::seed()` fait un upsert sur une clé fixe
-  (`grcmanager-isms-overview`) à chaque `plugin:install`/`plugin:install --force` : un
-  administrateur qui aurait déplacé/retiré des cartes depuis l'écran natif Tableaux de bord verrait
-  ses changements écrasés par une réinstallation ou une mise à niveau ultérieure du plugin. Assumé
-  pour ce sprint (comportement identique à n'importe quelle configuration par défaut réinitialisée
-  à chaque mise à jour) plutôt qu'une détection « déjà personnalisé, ne pas toucher » plus
-  complexe ; à réévaluer si ce comportement surprend un administrateur en conditions réelles.
+- **Tableau de bord seedé écrasé au réinstall si un administrateur l'a personnalisé.** Résolu par
+  l'issue #1241 : `DefaultDashboardService::seed()` conserve les cartes en place (type de graphique,
+  couleur, taille, place) et n'ajoute que les cartes par défaut jamais encore proposées ; une carte
+  retirée ne revient pas (liste gardée en configuration, `dashboard_seeded_*`).
 - **Nom du tableau de bord seedé non re-traduit par langue de session.** `__(...)` n'est évalué
   qu'une fois, au moment de l'installation : le nom stocké dans `glpi_dashboards_dashboards.name`
   reste figé dans la langue active à ce moment-là pour tous les utilisateurs ensuite, contrairement
