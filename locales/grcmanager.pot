@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:09+0000\n"
+"POT-Creation-Date: 2026-12-02 00:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,7 +150,7 @@ msgstr ""
 
 #: front/audit.report.php:77 front/databreach.export.php:65
 #: front/networkflow.report.php:31 front/processingactivity.export.php:64
-#: front/risk.report.php:75 src/AccessReview.php:854 src/AcnRequirement.php:805
+#: front/risk.report.php:46 src/AccessReview.php:854 src/AcnRequirement.php:805
 #: src/Audit.php:650 src/CertificationFinding.php:423
 #: src/CertificationReadiness.php:1559 src/CertificationResponse.php:433
 #: src/CompetenceMatrix.php:899 src/ConsistencyCheck.php:1535
@@ -164,7 +164,7 @@ msgstr ""
 #: src/PolicyVersion.php:847 src/RecyfRequirement.php:594
 #: src/ResponsibilityActivity.php:820 src/RiskCommitteeReport.php:525
 #: src/SecurityIncidentPostMortem.php:252
-#: src/Services/Control/SoaReportBuilder.php:121 src/Training.php:748
+#: src/Services/Control/SoaReportBuilder.php:121 src/Training.php:757
 #: templates/evidence_pack.html.twig
 #: templates/management_review_dossier_tab.html.twig
 #, php-format
@@ -532,7 +532,7 @@ msgid "Severity"
 msgstr ""
 
 #: front/consistencycheck.export.php:51 src/Cartography.php:358
-#: src/ComplianceEvent.php:223 src/ComplianceObligation.php:208
+#: src/ComplianceEvent.php:223 src/ComplianceObligation.php:217
 #: src/GapStockReport.php:460 src/NetworkFlow.php:273
 #: src/NotificationTargetComplianceEvent.php:113
 #: src/NotificationTargetComplianceObligation.php:94
@@ -1156,7 +1156,7 @@ msgstr ""
 msgid "Entity"
 msgstr ""
 
-#: front/policyacknowledgement.export.php:49 src/ContinuityPlan.php:1204
+#: front/policyacknowledgement.export.php:49 src/ContinuityPlan.php:1208
 #: src/NotificationTargetPolicy.php:133
 #: src/NotificationTargetPolicyVersion.php:140
 #: src/NotificationTargetSoaVersion.php:105 src/Policy.php:187
@@ -1433,7 +1433,7 @@ msgstr ""
 msgid "Responsibility matrix"
 msgstr ""
 
-#: front/risk.report.php:26 front/risk.report.php:73
+#: front/risk.report.php:27 front/risk.report.php:44
 #: src/Navigation/Section/RiskSection.php:75
 #: templates/dashboard_perimeters.html.twig
 #: templates/pdf/ebios_study_report.html.twig templates/risk_catalog.html.twig
@@ -2263,6 +2263,7 @@ msgstr ""
 
 #: inc/securityincident.class.php:88 src/GapStockReport.php:112
 #: templates/_causal_graph.html.twig templates/data_breach_form.html.twig
+#: templates/loss_event_form.html.twig
 #: templates/tabs/item_security_incidents.html.twig
 #: templates/tabs/ticket_security_incidents.html.twig
 #: templates/uptime_kuma.html.twig templates/zabbix_monitoring.html.twig
@@ -2297,8 +2298,8 @@ msgstr ""
 #: src/EbiosStakeholder.php:51 src/IsmsFunction.php:142 src/NetworkFlow.php:91
 #: src/ProcessingActivity.php:152 src/ProcessingActivity.php:169
 #: src/ProcessingActivity.php:202 src/SecurityIncidentAction.php:64
-#: src/SupplierQuestionnaireTemplate.php:70 src/Training.php:85
-#: src/Training.php:677
+#: src/SupplierQuestionnaireTemplate.php:70 src/Training.php:94
+#: src/Training.php:686
 msgid "Other"
 msgstr ""
 
@@ -2730,13 +2731,13 @@ msgstr ""
 
 #: src/AccessReview.php:311 src/Audit.php:221 src/BreachExposure.php:131
 #: src/ComplianceEvent.php:229 src/EndOfLife.php:643
-#: src/HardwareWarranty.php:435 src/ManagementReview.php:361
+#: src/HardwareWarranty.php:435 src/ManagementReview.php:370
 #: src/Nonconformity.php:410 src/NotificationTargetAuditEvidenceRequest.php:161
 #: src/NotificationTargetPolicy.php:134
-#: src/NotificationTargetRiskIndicator.php:150 src/Objective.php:168
+#: src/NotificationTargetRiskIndicator.php:150 src/Objective.php:177
 #: src/PersonnelCompliance.php:757 src/PhysicalSecurityAssessment.php:436
 #: src/Policy.php:195 src/ProcessingActivity.php:551
-#: src/ProcessingActivity.php:984 src/Risk.php:601 src/RiskIndicator.php:890
+#: src/ProcessingActivity.php:984 src/Risk.php:603 src/RiskIndicator.php:890
 #: src/RiskRegisterImport.php:614 src/SupplierRisk.php:252
 #: templates/_personnel_compliance.html.twig
 #: templates/access_review_form.html.twig
@@ -2811,7 +2812,7 @@ msgstr ""
 #: src/NotificationTargetBusinessProcess.php:167
 #: src/NotificationTargetNonconformity.php:95
 #: src/NotificationTargetPersonalDigest.php:201
-#: src/NotificationTargetRiskTreatmentAction.php:102 src/Objective.php:176
+#: src/NotificationTargetRiskTreatmentAction.php:102 src/Objective.php:185
 #: src/PersonnelCompliance.php:758 src/RecyfRequirement.php:559
 #: src/RecyfRequirement.php:621 templates/_crisis_review.html.twig
 #: templates/_personnel_compliance.html.twig
@@ -3205,7 +3206,7 @@ msgstr ""
 
 #: src/AcnRequirement.php:754 src/ContextItem.php:862 src/ContextItem.php:952
 #: src/Control.php:1050 src/MaturityAssessment.php:260 src/NetworkFlow.php:285
-#: src/RecyfRequirement.php:556 src/RiskRegisterImport.php:610
+#: src/RecyfRequirement.php:556 src/Risk.php:702 src/RiskRegisterImport.php:610
 #: src/SoaScoping.php:450 templates/acn_requirement_form.html.twig
 #: templates/application_security_tab.html.twig
 #: templates/audit_programme_tab.html.twig
@@ -3216,6 +3217,7 @@ msgstr ""
 #: templates/pdf/internal_audit_report.html.twig
 #: templates/pdf/maturity_campaign_report.html.twig
 #: templates/pdf/network_flow_report.html.twig
+#: templates/pdf/risk_register_report.html.twig
 #: templates/pdf/soa_report.html.twig templates/product_sbom_tab.html.twig
 #: templates/recyf_requirement_form.html.twig templates/risk_form.html.twig
 #: templates/soa_scoping.html.twig templates/supplier_risk_form.html.twig
@@ -3234,9 +3236,9 @@ msgid "Implementation status"
 msgstr ""
 
 #: src/AcnRequirement.php:756 src/AcnRequirement.php:834
-#: src/BusinessProcess.php:568 src/BusinessProcess.php:640
+#: src/BusinessProcess.php:573 src/BusinessProcess.php:645
 #: src/CertificationResponse.php:248 src/ComplianceEvent.php:231
-#: src/ContinuityPlan.php:1221 src/EbiosStudy.php:608
+#: src/ContinuityPlan.php:1225 src/EbiosStudy.php:608
 #: src/GapStockReport.php:461 src/IsmsRequirement.php:300
 #: src/Nonconformity.php:418 src/PrivilegedVault.php:135
 #: src/RecyfRequirement.php:558 src/RecyfRequirement.php:618
@@ -3811,7 +3813,7 @@ msgstr ""
 msgid "Exposure to the Internet"
 msgstr ""
 
-#: src/AssetClassification.php:218 src/Risk.php:1328
+#: src/AssetClassification.php:218 src/Risk.php:1356
 #: src/ZabbixMonitoring.php:137 templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
@@ -3868,8 +3870,8 @@ msgid "Security 360°"
 msgstr ""
 
 #: src/AssetSecurity360.php:182 src/AuditChecklist.php:102
-#: src/AuditProgramme.php:741 src/ComplianceObligation.php:108
-#: src/ComplianceObligation.php:344 src/ControlTestSample.php:125
+#: src/AuditProgramme.php:741 src/ComplianceObligation.php:117
+#: src/ComplianceObligation.php:353 src/ControlTestSample.php:125
 #: src/CustomRequirement.php:60 src/IsmsRequirement.php:155
 #: src/PersonnelCompliance.php:296 src/PhysicalSecurity.php:97
 #: src/SupplierQuestionnaireQuestion.php:191
@@ -3922,8 +3924,8 @@ msgstr ""
 msgid "You cannot create an audit in this entity."
 msgstr ""
 
-#: src/Audit.php:212 src/ComplianceObligation.php:199
-#: src/GapStockReport.php:460 src/ManagementReview.php:352
+#: src/Audit.php:212 src/ComplianceObligation.php:208
+#: src/GapStockReport.php:460 src/ManagementReview.php:361
 #: src/Nonconformity.php:383 src/NotificationTargetComplianceObligation.php:93
 #: src/NotificationTargetNonconformity.php:93
 #: src/NotificationTargetPersonalDigest.php:190
@@ -3932,9 +3934,9 @@ msgstr ""
 #: src/NotificationTargetReportedRisk.php:113
 #: src/NotificationTargetRisk.php:176
 #: src/NotificationTargetSupplierRisk.php:117
-#: src/NotificationTargetTraining.php:127 src/Objective.php:159
-#: src/Policy.php:178 src/PolicyCoverage.php:683 src/Risk.php:543
-#: src/RiskRegisterImport.php:602 src/SupplierRisk.php:179 src/Training.php:546
+#: src/NotificationTargetTraining.php:127 src/Objective.php:168
+#: src/Policy.php:178 src/PolicyCoverage.php:683 src/Risk.php:545
+#: src/RiskRegisterImport.php:602 src/SupplierRisk.php:179 src/Training.php:555
 #: templates/audit_checklist_tab.html.twig
 #: templates/audit_findings_tab.html.twig templates/audit_form.html.twig
 #: templates/auditor_space.html.twig
@@ -4315,16 +4317,16 @@ msgstr ""
 msgid "Line %d: no reference and no description."
 msgstr ""
 
-#: src/AuditEvidenceRequest.php:1211 src/Evidence.php:337
+#: src/AuditEvidenceRequest.php:1214 src/Evidence.php:337
 #: src/UptimeKumaMonitoring.php:170
 msgid "Valid"
 msgstr ""
 
-#: src/AuditEvidenceRequest.php:1212 src/Evidence.php:336
+#: src/AuditEvidenceRequest.php:1215 src/Evidence.php:336
 msgid "To renew"
 msgstr ""
 
-#: src/AuditEvidenceRequest.php:1213 src/Evidence.php:335
+#: src/AuditEvidenceRequest.php:1216 src/Evidence.php:335
 msgctxt "feminine"
 msgid "Expired"
 msgstr ""
@@ -4401,7 +4403,7 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: src/AuditLog.php:86
+#: src/AuditLog.php:86 templates/pdf/risk_register_report.html.twig
 msgid "Formal risk acceptance"
 msgstr ""
 
@@ -4720,7 +4722,7 @@ msgid "Warning"
 msgstr ""
 
 #: src/BackupCoverage.php:187 src/ConfigurationCompliance.php:168
-#: src/SecurityIncidentAction.php:80 src/Training.php:116
+#: src/SecurityIncidentAction.php:80 src/Training.php:125
 msgid "Failed"
 msgstr ""
 
@@ -5164,7 +5166,7 @@ msgstr ""
 msgid "Generated on %1$s by %2$s"
 msgstr ""
 
-#: src/BusinessProcess.php:569 src/BusinessProcess.php:648
+#: src/BusinessProcess.php:574 src/BusinessProcess.php:653
 #: src/NotificationTargetBusinessProcess.php:165
 #: templates/business_process_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -5172,7 +5174,7 @@ msgstr ""
 msgid "Business criticality"
 msgstr ""
 
-#: src/BusinessProcess.php:570 src/BusinessProcess.php:652
+#: src/BusinessProcess.php:575 src/BusinessProcess.php:657
 #: templates/business_process_form.html.twig
 #: templates/continuity_plan_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -5184,27 +5186,27 @@ msgstr ""
 msgid "MTPD"
 msgstr ""
 
-#: src/BusinessProcess.php:573 src/BusinessProcess.php:665
+#: src/BusinessProcess.php:578 src/BusinessProcess.php:670
 #: src/NotificationTargetBusinessProcess.php:168
 #: templates/business_process_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 msgid "Last business impact analysis"
 msgstr ""
 
-#: src/BusinessProcess.php:576
+#: src/BusinessProcess.php:581
 #, php-format
 msgid "Worst impact after %s"
 msgstr ""
 
-#: src/BusinessProcess.php:578 src/ImpactAnalysis.php:237
+#: src/BusinessProcess.php:583 src/ImpactAnalysis.php:237
 msgid "Depends on"
 msgstr ""
 
-#: src/BusinessProcess.php:579
+#: src/BusinessProcess.php:584
 msgid "Items not meeting the objectives"
 msgstr ""
 
-#: src/BusinessProcess.php:580 templates/control_blockers.html.twig
+#: src/BusinessProcess.php:585 templates/control_blockers.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/policy_coverage.html.twig
 #: templates/tabs/business_process_items.html.twig
@@ -5212,25 +5214,25 @@ msgstr ""
 msgid "Consistency checks"
 msgstr ""
 
-#: src/BusinessProcess.php:581 src/NotificationTargetBusinessProcess.php:170
+#: src/BusinessProcess.php:586 src/NotificationTargetBusinessProcess.php:170
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery time measured at the last test"
 msgstr ""
 
-#: src/BusinessProcess.php:678
+#: src/BusinessProcess.php:683
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Degraded mode"
 msgstr ""
 
-#: src/BusinessProcess.php:682
+#: src/BusinessProcess.php:687
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Backup solution"
 msgstr ""
 
-#: src/BusinessProcess.php:686
+#: src/BusinessProcess.php:691
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery procedure"
@@ -5342,8 +5344,8 @@ msgstr ""
 msgid "Due soon"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:711 src/ManagementReview.php:81
-#: src/ManagementReview.php:447 src/ManagementReviewAction.php:61
+#: src/BusinessProcessRecovery.php:711 src/ManagementReview.php:90
+#: src/ManagementReview.php:456 src/ManagementReviewAction.php:61
 #: src/RiskTreatmentAction.php:87 src/RiskTreatmentAction.php:186
 #: templates/audit_programme.html.twig templates/control_list_header.html.twig
 #: templates/pdf/soa_report.html.twig
@@ -6012,7 +6014,7 @@ msgid ""
 msgstr ""
 
 #: src/CertificationReadiness.php:1297 src/MantraAwareness.php:604
-#: src/Objective.php:82 src/Objective.php:272
+#: src/Objective.php:91 src/Objective.php:281
 msgid "On track"
 msgstr ""
 
@@ -6591,7 +6593,7 @@ msgid "Penetration test"
 msgstr ""
 
 #: src/ComplianceEvent.php:118 src/ConsistencyCheck.php:119
-#: src/GapStockReport.php:113 src/ManagementReview.php:67
+#: src/GapStockReport.php:113 src/ManagementReview.php:76
 #: src/ResponsibilityActivity.php:150
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Management review"
@@ -6717,62 +6719,62 @@ msgstr ""
 msgid "%d compliance event reminder(s)."
 msgstr ""
 
-#: src/ComplianceObligation.php:78
+#: src/ComplianceObligation.php:87
 msgid "Legal, regulatory or contractual obligation"
 msgid_plural "Legal, regulatory and contractual obligations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ComplianceObligation.php:96 src/ComplianceObligation.php:331
+#: src/ComplianceObligation.php:105 src/ComplianceObligation.php:340
 msgid "Legal"
 msgstr ""
 
-#: src/ComplianceObligation.php:97 src/ComplianceObligation.php:332
+#: src/ComplianceObligation.php:106 src/ComplianceObligation.php:341
 #: src/ContextItem.php:151
 msgid "Regulatory"
 msgstr ""
 
-#: src/ComplianceObligation.php:98 src/ComplianceObligation.php:333
+#: src/ComplianceObligation.php:107 src/ComplianceObligation.php:342
 msgid "Contractual"
 msgstr ""
 
-#: src/ComplianceObligation.php:109 src/ComplianceObligation.php:345
+#: src/ComplianceObligation.php:118 src/ComplianceObligation.php:354
 #: src/CustomRequirement.php:62 src/PhysicalSecurity.php:100
 #: src/SupplierQuestionnaireQuestion.php:192
 msgid "Partially compliant"
 msgstr ""
 
-#: src/ComplianceObligation.php:110 src/ComplianceObligation.php:346
+#: src/ComplianceObligation.php:119 src/ComplianceObligation.php:355
 #: src/ControlTestSample.php:128 src/CustomRequirement.php:64
 #: src/PhysicalSecurity.php:103 src/SupplierQuestionnaireQuestion.php:193
 msgid "Non-compliant"
 msgstr ""
 
-#: src/ComplianceObligation.php:111 src/ComplianceObligation.php:347
-#: src/CustomRequirement.php:58 src/PhysicalSecurity.php:94
-#: src/ProcessingActivity.php:212 src/Risk.php:1003 src/Risk.php:1004
-#: src/Risk.php:1053 src/Risk.php:1054 src/Risk.php:1075
+#: src/ComplianceObligation.php:120 src/ComplianceObligation.php:356
+#: src/CustomRequirement.php:58 src/LossEvent.php:754
+#: src/PhysicalSecurity.php:94 src/ProcessingActivity.php:212 src/Risk.php:1031
+#: src/Risk.php:1032 src/Risk.php:1081 src/Risk.php:1082 src/Risk.php:1103
 #: templates/maturity_campaign_compare_tab.html.twig
 #: templates/maturity_campaign_grid_tab.html.twig
 #: templates/risk_scale_change.html.twig
 msgid "Not assessed"
 msgstr ""
 
-#: src/ComplianceObligation.php:216
+#: src/ComplianceObligation.php:225
 #: templates/compliance_obligation_form.html.twig
 msgid "Reference / source"
 msgstr ""
 
-#: src/ComplianceObligation.php:224
+#: src/ComplianceObligation.php:233
 #: src/NotificationTargetComplianceObligation.php:95
 #: templates/compliance_obligation_form.html.twig
 msgid "Compliance status"
 msgstr ""
 
-#: src/ComplianceObligation.php:232 src/ContextItem.php:866
-#: src/ContextItem.php:942 src/NetworkFlow.php:286 src/Objective.php:200
+#: src/ComplianceObligation.php:241 src/ContextItem.php:866
+#: src/ContextItem.php:942 src/NetworkFlow.php:286 src/Objective.php:209
 #: src/Policy.php:219 src/ProcessingActivity.php:572
-#: src/ProcessingActivity.php:987 src/Risk.php:592 src/RiskIndicator.php:917
+#: src/ProcessingActivity.php:987 src/Risk.php:594 src/RiskIndicator.php:917
 #: src/RiskRegisterImport.php:611 src/RiskRegisterImport.php:612
 #: src/SupplierRisk.php:243 templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -6789,11 +6791,11 @@ msgctxt "owner"
 msgid "Owner"
 msgstr ""
 
-#: src/ComplianceObligation.php:241 src/ContextItem.php:867
-#: src/ContextItem.php:946 src/ManagementReview.php:369
+#: src/ComplianceObligation.php:250 src/ContextItem.php:867
+#: src/ContextItem.php:946 src/ManagementReview.php:378
 #: src/NotificationTargetComplianceObligation.php:96
 #: src/NotificationTargetContextItem.php:143 src/NotificationTargetRisk.php:179
-#: src/NotificationTargetSupplierRisk.php:121 src/Risk.php:609
+#: src/NotificationTargetSupplierRisk.php:121 src/Risk.php:611
 #: src/RiskRegisterImport.php:613 src/SupplierRisk.php:260
 #: templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -6805,12 +6807,12 @@ msgstr ""
 msgid "Review date"
 msgstr ""
 
-#: src/ComplianceObligation.php:257
+#: src/ComplianceObligation.php:266
 #: templates/compliance_obligation_form.html.twig
 msgid "Description / notes"
 msgstr ""
 
-#: src/ComplianceObligation.php:427
+#: src/ComplianceObligation.php:436
 #, php-format
 msgid "%d obligation(s) awaiting review, %d notification(s) raised."
 msgstr ""
@@ -7043,6 +7045,10 @@ msgstr ""
 
 #: src/Config/Block/LogCoverageBlock.php:98
 msgid "Logging settings saved."
+msgstr ""
+
+#: src/Config/Block/LossCriteriaBlock.php:107
+msgid "Loss history criteria saved."
 msgstr ""
 
 #: src/Config/Block/MailDnsConnectorBlock.php:85
@@ -7968,8 +7974,8 @@ msgstr ""
 msgid "Hosting provider"
 msgstr ""
 
-#: src/ContextItem.php:203 src/Risk.php:778 src/Risk.php:798 src/Risk.php:916
-#: src/Risk.php:917 templates/_risk_trajectory_register.html.twig
+#: src/ContextItem.php:203 src/Risk.php:800 src/Risk.php:820 src/Risk.php:938
+#: src/Risk.php:939 templates/_risk_trajectory_register.html.twig
 #: templates/risk_form.html.twig templates/risk_review_tab.html.twig
 #: templates/risk_trajectory_tab.html.twig
 #: templates/tabs/supplier_security.html.twig
@@ -8013,7 +8019,7 @@ msgstr ""
 #: src/NotificationTargetRisk.php:177
 #: src/NotificationTargetRiskIndicator.php:158
 #: src/NotificationTargetSupplierRisk.php:119 src/Playbook.php:214
-#: src/Policy.php:248 src/Risk.php:552 src/RiskIndicator.php:914
+#: src/Policy.php:248 src/Risk.php:554 src/RiskIndicator.php:914
 #: src/RiskRegisterImport.php:604 src/SupplierRisk.php:203
 #: templates/ad_security_audit.html.twig
 #: templates/config/blocks/_risk_taxonomy.html.twig
@@ -8328,12 +8334,12 @@ msgstr ""
 msgid "An element outside the entity of the plan was not linked."
 msgstr ""
 
-#: src/ContinuityPlan.php:1212 src/Policy.php:203
+#: src/ContinuityPlan.php:1216 src/Policy.php:203
 #: templates/acn_requirement_form.html.twig templates/policy_form.html.twig
 msgid "Approval date"
 msgstr ""
 
-#: src/ContinuityPlan.php:1216 src/NotificationTargetPolicy.php:135
+#: src/ContinuityPlan.php:1220 src/NotificationTargetPolicy.php:135
 #: src/Policy.php:211 src/PolicyCoverage.php:688
 #: templates/approved_application_page.html.twig
 #: templates/continuity_plan_register.html.twig
@@ -8381,7 +8387,7 @@ msgid "Withdrawn"
 msgstr ""
 
 #: src/ContinuityPlanVersion.php:92 src/PolicyVersion.php:129
-#: src/SoaVersion.php:104 src/Training.php:95 src/UptimeKumaMonitoring.php:143
+#: src/SoaVersion.php:104 src/Training.php:104 src/UptimeKumaMonitoring.php:143
 #: templates/pdf/soa_report.html.twig
 msgid "Pending"
 msgstr ""
@@ -8453,7 +8459,7 @@ msgid "Partially applicable"
 msgstr ""
 
 #: src/Control.php:152 src/Control.php:1364 src/MantraAwareness.php:607
-#: src/Objective.php:81 src/Objective.php:271
+#: src/Objective.php:90 src/Objective.php:280
 msgid "Not started"
 msgstr ""
 
@@ -9039,6 +9045,7 @@ msgid "Compensating measures"
 msgstr ""
 
 #: src/Control.php:1156 templates/control_form.html.twig
+#: templates/pdf/risk_register_report.html.twig
 #: templates/pdf/soa_report.html.twig templates/risk_review_tab.html.twig
 msgid "Residual risk"
 msgstr ""
@@ -9924,7 +9931,7 @@ msgstr ""
 msgid "Crisis team report - %s"
 msgstr ""
 
-#: src/CrisisExerciseReview.php:81 src/Objective.php:84 src/Objective.php:274
+#: src/CrisisExerciseReview.php:81 src/Objective.php:93 src/Objective.php:283
 #: templates/pdf/crisis_exercise_report.html.twig
 msgid "Achieved"
 msgstr ""
@@ -10115,8 +10122,8 @@ msgstr ""
 msgid "Critical process never tested in recovery"
 msgstr ""
 
-#: src/CrisisScenario.php:153 templates/risk_appetite.html.twig
-#: templates/risk_form.html.twig
+#: src/CrisisScenario.php:153 templates/pdf/risk_register_report.html.twig
+#: templates/risk_appetite.html.twig templates/risk_form.html.twig
 msgid "Management"
 msgstr ""
 
@@ -12260,6 +12267,45 @@ msgstr ""
 msgid "Mean time to close gaps (days, 12 months)"
 msgstr ""
 
+#: src/Feature/LossEventFeature.php:42
+msgid "Loss events"
+msgstr ""
+
+#: src/Feature/LossEventFeature.php:44
+msgid ""
+"Losses, near misses and gains, linked to the risks: the facts behind each "
+"assessment."
+msgstr ""
+
+#: src/Feature/LossEventFeature.php:57
+msgid ""
+"Records the losses, near misses and gains linked to the risks of the "
+"register, with the tickets, problems, changes and security incidents that "
+"document them. The last three years suggest the likelihood and the impact of "
+"each risk, so that the assessment rests on facts."
+msgstr ""
+
+#: src/Feature/LossEventFeature.php:64
+msgid ""
+"Record each event with its date, amount and risk; a solved or closed "
+"security incident is recorded in one click from the list below or from its "
+"own tab. Then review the risks flagged as underestimated: nothing is changed "
+"automatically."
+msgstr ""
+
+#: src/Feature/LossEventFeature.php:69
+msgid "ISO/IEC 27001, clauses 6.1.2 and 10.2"
+msgstr ""
+
+#: src/Feature/LossEventFeature.php:79 src/LossEvent.php:975
+#: templates/loss_event_overview.html.twig
+msgid "Risks underestimated according to loss history"
+msgstr ""
+
+#: src/Feature/LossEventFeature.php:85 src/LossEvent.php:957
+msgid "Annual loss expectancy by risk category"
+msgstr ""
+
 #: src/Feature/MailDomainSecurityFeature.php:39
 msgid ""
 "Shows whether the e-mail domains of the organisation are protected against "
@@ -13386,7 +13432,7 @@ msgctxt "competence level"
 msgid "Expert"
 msgstr ""
 
-#: src/IsmsFunction.php:138 src/Training.php:69
+#: src/IsmsFunction.php:138 src/Training.php:78
 #: templates/competence_page.html.twig templates/mantra_page.html.twig
 #: templates/mantra_user_tab.html.twig templates/my_trainings_tab.html.twig
 msgid "Training"
@@ -13688,6 +13734,91 @@ msgstr ""
 msgid ""
 "The file has no column for the host name or IP address (for example host, "
 "hostname, source, agent.name or ip)."
+msgstr ""
+
+#: src/LossEvent.php:93
+msgid "Loss event"
+msgid_plural "Loss events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/LossEvent.php:109
+msgid "Loss"
+msgstr ""
+
+#: src/LossEvent.php:110
+msgid "Near miss"
+msgstr ""
+
+#: src/LossEvent.php:111
+msgid "Gain"
+msgstr ""
+
+#: src/LossEvent.php:258
+msgid "Updates the annual loss expectancy of the risks (last three years)"
+msgstr ""
+
+#: src/LossEvent.php:283
+msgid "Describe the event in a few words."
+msgstr ""
+
+#: src/LossEvent.php:292
+msgid "Give the date of the event."
+msgstr ""
+
+#: src/LossEvent.php:306
+msgid "Choose the risk of the register concerned by the event."
+msgstr ""
+
+#: src/LossEvent.php:315
+msgid "A linked ticket, problem, change or incident cannot be found."
+msgstr ""
+
+#: src/LossEvent.php:452 templates/_loss_event_rows.html.twig
+#: templates/loss_event_form.html.twig
+msgid "Kind of event"
+msgstr ""
+
+#: src/LossEvent.php:457 templates/_loss_event_rows.html.twig
+#: templates/loss_event_form.html.twig
+msgid "Date of the event"
+msgstr ""
+
+#: src/LossEvent.php:460 templates/_loss_event_rows.html.twig
+#: templates/loss_event_form.html.twig
+msgid "Amount"
+msgstr ""
+
+#: src/LossEvent.php:481 templates/competence_declaration_form.html.twig
+#: templates/official_contact_history_tab.html.twig
+#: templates/official_contact_tab.html.twig
+#: templates/pdf/control_test_record.html.twig
+#: templates/tabs/business_process_recovery.html.twig
+msgid "Recorded by"
+msgstr ""
+
+#: src/LossEvent.php:738 src/Risk.php:570 src/RiskRegisterImport.php:606
+#: src/RiskScaleChange.php:128 src/SecurityIncidentTechnique.php:67
+#: src/SupplierRisk.php:219 templates/_loss_event_risk_tab.html.twig
+#: templates/config/blocks/_loss_criteria.html.twig
+#: templates/config/blocks/_risk_matrix.html.twig
+#: templates/itil_analysis_section.html.twig
+#: templates/loss_event_overview.html.twig
+#: templates/pdf/risk_committee_report.html.twig
+#: templates/pdf/risk_register_report.html.twig
+#: templates/risk_committee_report.html.twig templates/risk_form.html.twig
+#: templates/risk_heatmap.html.twig templates/risk_scale_change.html.twig
+#: templates/supplier_risk_form.html.twig
+#: templates/tabs/business_impact.html.twig
+msgid "Impact"
+msgstr ""
+
+#: src/LossEvent.php:738 templates/_loss_event_risk_tab.html.twig
+#: templates/config/blocks/_loss_criteria.html.twig
+#: templates/loss_event_overview.html.twig templates/pdf/dpia_report.html.twig
+#: templates/pdf/ebios_study_report.html.twig templates/tabs/dpia.html.twig
+#: templates/tabs/ebios_workshop4.html.twig
+msgid "Likelihood"
 msgstr ""
 
 #: src/MailDomainSecurity.php:66
@@ -14065,18 +14196,18 @@ msgstr ""
 msgid "%d domain(s) not checked yet"
 msgstr ""
 
-#: src/ManagementReview.php:82 src/ManagementReview.php:448
-#: src/PhysicalSecurityAssessment.php:418 src/Training.php:96
+#: src/ManagementReview.php:91 src/ManagementReview.php:457
+#: src/PhysicalSecurityAssessment.php:418 src/Training.php:105
 msgctxt "feminine"
 msgid "Completed"
 msgstr ""
 
-#: src/ManagementReview.php:377 templates/management_review_form.html.twig
+#: src/ManagementReview.php:386 templates/management_review_form.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Agenda"
 msgstr ""
 
-#: src/ManagementReview.php:385 templates/management_review_form.html.twig
+#: src/ManagementReview.php:394 templates/management_review_form.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Decisions and actions"
 msgstr ""
@@ -15338,8 +15469,8 @@ msgid "Closure verification date"
 msgstr ""
 
 #: src/Nonconformity.php:451 src/NotificationTargetAuditEvidenceRequest.php:157
-#: src/Objective.php:209 src/Policy.php:228 src/RiskRegisterImport.php:603
-#: src/Training.php:595 templates/_crisis_review.html.twig
+#: src/Objective.php:218 src/Policy.php:228 src/RiskRegisterImport.php:603
+#: src/Training.php:604 templates/_crisis_review.html.twig
 #: templates/audit_evidence_requests_tab.html.twig
 #: templates/nonconformity_form.html.twig templates/objective_form.html.twig
 #: templates/pdf/policy_version.html.twig
@@ -15970,12 +16101,11 @@ msgid "Risk no. %d"
 msgstr ""
 
 #: src/NotificationTargetRisk.php:178
-#: src/NotificationTargetSupplierRisk.php:120 src/Risk.php:576
+#: src/NotificationTargetSupplierRisk.php:120 src/Risk.php:578
 #: src/SupplierRisk.php:227 templates/pdf/business_continuity_report.html.twig
-#: templates/pdf/ebios_study_report.html.twig
-#: templates/pdf/risk_register_report.html.twig
-#: templates/risk_appetite.html.twig templates/risk_asset_tab.html.twig
-#: templates/risk_form.html.twig templates/risk_scale_change.html.twig
+#: templates/pdf/ebios_study_report.html.twig templates/risk_appetite.html.twig
+#: templates/risk_asset_tab.html.twig templates/risk_form.html.twig
+#: templates/risk_scale_change.html.twig
 #: templates/risk_treatment_item_tab.html.twig
 #: templates/supplier_risk_form.html.twig
 #: templates/tabs/business_process_risks.html.twig
@@ -15990,12 +16120,14 @@ msgstr ""
 msgid "Effectiveness of the treatment"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:182 src/Risk.php:683 src/RiskReview.php:285
-#: templates/_risk_target_fields.html.twig templates/risk_review_tab.html.twig
+#: src/NotificationTargetRisk.php:182 src/Risk.php:685 src/RiskReview.php:285
+#: templates/_risk_target_fields.html.twig
+#: templates/pdf/risk_register_report.html.twig
+#: templates/risk_review_tab.html.twig
 msgid "Target risk level"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:183 src/Risk.php:647 src/RiskReview.php:284
+#: src/NotificationTargetRisk.php:183 src/Risk.php:649 src/RiskReview.php:284
 #: templates/risk_form.html.twig templates/risk_scale_change.html.twig
 msgid "Residual risk level"
 msgstr ""
@@ -16099,13 +16231,13 @@ msgstr ""
 msgid "Participants overdue for renewal"
 msgstr ""
 
-#: src/NotificationTargetTraining.php:128 src/Training.php:555
+#: src/NotificationTargetTraining.php:128 src/Training.php:564
 #: templates/pdf/training_session_report.html.twig
 #: templates/product_sbom_list.html.twig templates/training_form.html.twig
 msgid "Format"
 msgstr ""
 
-#: src/NotificationTargetTraining.php:129 src/Training.php:587
+#: src/NotificationTargetTraining.php:129 src/Training.php:596
 #: templates/training_form.html.twig
 msgid "Renewal (months)"
 msgstr ""
@@ -16285,25 +16417,25 @@ msgstr ""
 msgid "Owner (accepts the risk)"
 msgstr ""
 
-#: src/Objective.php:67
+#: src/Objective.php:76
 msgid "ISMS objective"
 msgid_plural "ISMS objectives"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Objective.php:83 src/Objective.php:273
+#: src/Objective.php:92 src/Objective.php:282
 msgid "At risk"
 msgstr ""
 
-#: src/Objective.php:85 src/Objective.php:275
+#: src/Objective.php:94 src/Objective.php:284
 msgid "Missed"
 msgstr ""
 
-#: src/Objective.php:184 templates/objective_form.html.twig
+#: src/Objective.php:193 templates/objective_form.html.twig
 msgid "Target value"
 msgstr ""
 
-#: src/Objective.php:192 templates/objective_form.html.twig
+#: src/Objective.php:201 templates/objective_form.html.twig
 msgid "Qualitative target"
 msgstr ""
 
@@ -20035,7 +20167,7 @@ msgstr[1] ""
 msgid "ISMS responsibility matrix - %s"
 msgstr ""
 
-#: src/Risk.php:175 templates/_causal_graph.html.twig
+#: src/Risk.php:177 templates/_causal_graph.html.twig
 #: templates/_risk_trajectory_register.html.twig
 #: templates/pdf/dpia_report.html.twig templates/risk_appetite.html.twig
 #: templates/risk_treatment_item_tab.html.twig
@@ -20046,23 +20178,23 @@ msgid_plural "Risks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Risk.php:213
+#: src/Risk.php:215
 msgid "You cannot create a risk in this entity."
 msgstr ""
 
-#: src/Risk.php:273
+#: src/Risk.php:275
 msgid ""
 "A treatment plan (at least one action) is required to close a risk being "
 "mitigated or transferred."
 msgstr ""
 
-#: src/Risk.php:443
+#: src/Risk.php:445
 msgid ""
 "This risk exceeds the appetite of its category: accepting it requires a "
 "justification."
 msgstr ""
 
-#: src/Risk.php:468
+#: src/Risk.php:470
 #, php-format
 msgid ""
 "This risk exceeds the tolerance of its category: only a member of the "
@@ -20070,13 +20202,13 @@ msgid ""
 "to sign the acceptance."
 msgstr ""
 
-#: src/Risk.php:494
+#: src/Risk.php:496
 msgid ""
 "The owner of a risk cannot sign its acceptance (segregation of duties). Ask "
 "the risk manager, the risk committee or management to sign it."
 msgstr ""
 
-#: src/Risk.php:560 src/RiskRegisterImport.php:605 src/RiskScaleChange.php:128
+#: src/Risk.php:562 src/RiskRegisterImport.php:605 src/RiskScaleChange.php:128
 #: src/SupplierRisk.php:211 templates/config/blocks/_risk_matrix.html.twig
 #: templates/pdf/risk_committee_report.html.twig
 #: templates/pdf/risk_register_report.html.twig
@@ -20086,20 +20218,7 @@ msgstr ""
 msgid "Probability"
 msgstr ""
 
-#: src/Risk.php:568 src/RiskRegisterImport.php:606 src/RiskScaleChange.php:128
-#: src/SecurityIncidentTechnique.php:67 src/SupplierRisk.php:219
-#: templates/config/blocks/_risk_matrix.html.twig
-#: templates/itil_analysis_section.html.twig
-#: templates/pdf/risk_committee_report.html.twig
-#: templates/pdf/risk_register_report.html.twig
-#: templates/risk_committee_report.html.twig templates/risk_form.html.twig
-#: templates/risk_heatmap.html.twig templates/risk_scale_change.html.twig
-#: templates/supplier_risk_form.html.twig
-#: templates/tabs/business_impact.html.twig
-msgid "Impact"
-msgstr ""
-
-#: src/Risk.php:584 src/RiskRegisterImport.php:609 src/SupplierRisk.php:235
+#: src/Risk.php:586 src/RiskRegisterImport.php:609 src/SupplierRisk.php:235
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/pdf/risk_register_report.html.twig
 #: templates/risk_appetite.html.twig templates/risk_form.html.twig
@@ -20110,91 +20229,96 @@ msgstr ""
 msgid "Treatment"
 msgstr ""
 
-#: src/Risk.php:631
+#: src/Risk.php:633 templates/pdf/risk_register_report.html.twig
 msgid "Formally accepted by"
 msgstr ""
 
-#: src/Risk.php:639
+#: src/Risk.php:641 templates/pdf/risk_register_report.html.twig
 msgid "Formal acceptance date"
 msgstr ""
 
-#: src/Risk.php:645 src/RiskRegisterImport.php:607
+#: src/Risk.php:647 src/RiskRegisterImport.php:607
 #: templates/risk_form.html.twig
 msgid "Residual probability"
 msgstr ""
 
-#: src/Risk.php:646 src/RiskRegisterImport.php:608
+#: src/Risk.php:648 src/RiskRegisterImport.php:608
 #: templates/risk_form.html.twig
 msgid "Residual impact"
 msgstr ""
 
-#: src/Risk.php:665 templates/risk_form.html.twig
+#: src/Risk.php:667 templates/risk_form.html.twig
 msgid "Initial score"
 msgstr ""
 
-#: src/Risk.php:673 templates/risk_form.html.twig
+#: src/Risk.php:675 templates/risk_form.html.twig
 msgid "Residual score"
 msgstr ""
 
-#: src/Risk.php:691 templates/_risk_acceptance_fields.html.twig
+#: src/Risk.php:693 templates/_risk_acceptance_fields.html.twig
+#: templates/pdf/risk_register_report.html.twig
 msgid "Acceptance valid until"
 msgstr ""
 
-#: src/Risk.php:702 templates/_risk_taxonomy_fields.html.twig
+#: src/Risk.php:713 templates/_risk_taxonomy_fields.html.twig
 msgid "Sub-category"
 msgstr ""
 
-#: src/Risk.php:710
+#: src/Risk.php:721 templates/pdf/risk_register_report.html.twig
 msgid "Position against appetite"
 msgstr ""
 
-#: src/Risk.php:718 templates/_risk_taxonomy_fields.html.twig
+#: src/Risk.php:729 templates/_risk_taxonomy_fields.html.twig
 msgid "Velocity"
 msgstr ""
 
-#: src/Risk.php:725 templates/_risk_taxonomy_fields.html.twig
+#: src/Risk.php:736 templates/_risk_taxonomy_fields.html.twig
 msgid "Trend"
 msgstr ""
 
-#: src/Risk.php:734 templates/risk_form.html.twig
+#: src/Risk.php:746 templates/_loss_event_risk_tab.html.twig
+msgid "Annual loss expectancy"
+msgstr ""
+
+#: src/Risk.php:756 templates/risk_form.html.twig
 msgid "External reference"
 msgstr ""
 
-#: src/Risk.php:790 src/Risk.php:1096
+#: src/Risk.php:812 src/Risk.php:1124
 #: templates/asset_classification_tab.html.twig
 #: templates/dora/function_tab.html.twig
 msgid "Not defined"
 msgstr ""
 
-#: src/Risk.php:1021
+#: src/Risk.php:1049
 msgid "Immediate (days)"
 msgstr ""
 
-#: src/Risk.php:1022
+#: src/Risk.php:1050
 msgid "Within weeks"
 msgstr ""
 
-#: src/Risk.php:1023
+#: src/Risk.php:1051
 msgid "Within months"
 msgstr ""
 
-#: src/Risk.php:1024
+#: src/Risk.php:1052
 msgid "A year or more"
 msgstr ""
 
-#: src/Risk.php:1036
+#: src/Risk.php:1064
 msgid "Increasing"
 msgstr ""
 
-#: src/Risk.php:1037 templates/risk_indicator_values.html.twig
+#: src/Risk.php:1065 templates/risk_indicator_values.html.twig
 msgid "Stable"
 msgstr ""
 
-#: src/Risk.php:1038
+#: src/Risk.php:1066
 msgid "Decreasing"
 msgstr ""
 
-#: src/Risk.php:1050 templates/application_security_tab.html.twig
+#: src/Risk.php:1078 templates/application_security_tab.html.twig
 #: templates/competence_page.html.twig templates/dashboard_perimeters.html.twig
 #: templates/dora/register.html.twig
 #: templates/secure_development_page.html.twig templates/share_access.html.twig
@@ -20204,17 +20328,17 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: src/Risk.php:1156
+#: src/Risk.php:1184
 #, php-format
 msgid "(C: %1$s, I: %2$s, A: %3$s)"
 msgstr ""
 
-#: src/Risk.php:1273
+#: src/Risk.php:1301
 #, php-format
 msgid "%1$s #%2$d (deleted)"
 msgstr ""
 
-#: src/Risk.php:1614
+#: src/Risk.php:1642
 #, php-format
 msgid "%d risk(s) awaiting review, %d notification(s) raised."
 msgstr ""
@@ -22789,15 +22913,15 @@ msgstr ""
 msgid "SoA controls reviewed (%d total)"
 msgstr ""
 
-#: src/Services/Dashboard/DefaultDashboardService.php:94
+#: src/Services/Dashboard/DefaultDashboardService.php:95
 msgid "GRC Manager - ISMS overview"
 msgstr ""
 
-#: src/Services/Dashboard/DefaultDashboardService.php:95
+#: src/Services/Dashboard/DefaultDashboardService.php:96
 msgid "GRC Manager - Management"
 msgstr ""
 
-#: src/Services/Dashboard/DefaultDashboardService.php:98
+#: src/Services/Dashboard/DefaultDashboardService.php:99
 msgid "GRC Manager - Security incidents"
 msgstr ""
 
@@ -23856,85 +23980,85 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
-#: src/Training.php:83 src/Training.php:675
+#: src/Training.php:92 src/Training.php:684
 msgid "In person"
 msgstr ""
 
-#: src/Training.php:84 src/Training.php:676
+#: src/Training.php:93 src/Training.php:685
 msgid "E-learning"
 msgstr ""
 
-#: src/Training.php:97
+#: src/Training.php:106
 msgid "Exempted"
 msgstr ""
 
-#: src/Training.php:114
+#: src/Training.php:123
 msgctxt "no assessment"
 msgid "Not assessed"
 msgstr ""
 
-#: src/Training.php:115
+#: src/Training.php:124
 msgid "Passed"
 msgstr ""
 
-#: src/Training.php:219
+#: src/Training.php:228
 msgid "None (main training)"
 msgstr ""
 
-#: src/Training.php:563 templates/pdf/training_session_report.html.twig
+#: src/Training.php:572 templates/pdf/training_session_report.html.twig
 #: templates/policy_acknowledgement_tab.html.twig
 #: templates/training_form.html.twig
 msgid "Target audience"
 msgstr ""
 
-#: src/Training.php:571 templates/my_trainings_tab.html.twig
+#: src/Training.php:580 templates/my_trainings_tab.html.twig
 #: templates/pdf/training_session_report.html.twig
 #: templates/risk_treatment_plan.html.twig templates/training_form.html.twig
 #: templates/training_sessions_tab.html.twig
 msgid "Completion date"
 msgstr ""
 
-#: src/Training.php:579 templates/pdf/remediation_plan.html.twig
+#: src/Training.php:588 templates/pdf/remediation_plan.html.twig
 #: templates/pdf/training_session_report.html.twig
 #: templates/tabs/incident_playbook.html.twig
 #: templates/tabs/playbook_steps.html.twig templates/training_form.html.twig
 msgid "Mandatory"
 msgstr ""
 
-#: src/Training.php:616 templates/training_form.html.twig
+#: src/Training.php:625 templates/training_form.html.twig
 #: templates/training_sessions_tab.html.twig
 msgid "Trainer"
 msgstr ""
 
-#: src/Training.php:624 templates/training_form.html.twig
+#: src/Training.php:633 templates/training_form.html.twig
 #: templates/training_sessions_tab.html.twig
 msgid "Location or link"
 msgstr ""
 
-#: src/Training.php:740 templates/training_form.html.twig
+#: src/Training.php:749 templates/training_form.html.twig
 msgid "To retake"
 msgstr ""
 
-#: src/Training.php:746
+#: src/Training.php:755
 #, php-format
 msgid "Training session: %s"
 msgstr ""
 
-#: src/Training.php:779
+#: src/Training.php:788
 #, php-format
 msgid "%s - retake"
 msgstr ""
 
-#: src/Training.php:803
+#: src/Training.php:812
 #, php-format
 msgid "Phishing awareness - %s"
 msgstr ""
 
-#: src/Training.php:804
+#: src/Training.php:813
 msgid "People caught by the phishing simulation"
 msgstr ""
 
-#: src/Training.php:883
+#: src/Training.php:892
 #, php-format
 msgid ""
 "%d training(s) with at least one participant overdue for renewal, %d "
@@ -25220,6 +25344,7 @@ msgid "Reason for returning to draft (required)"
 msgstr ""
 
 #: templates/_crisis_review.html.twig templates/crisis_room.html.twig
+#: templates/loss_event_overview.html.twig
 #: templates/share_access_detail.html.twig
 msgid "Record"
 msgstr ""
@@ -25769,6 +25894,123 @@ msgstr ""
 
 #: templates/_impact_graph.html.twig
 msgid "an outage of the source affects the item pointed to"
+msgstr ""
+
+#: templates/_loss_event_incident_tab.html.twig
+msgid "Record as a loss event"
+msgstr ""
+
+#: templates/_loss_event_incident_tab.html.twig
+#, php-format
+msgid ""
+"Record what this incident cost in the loss event register: the form takes "
+"over its title, date, risk, ticket and the total of its costs (%s), to be "
+"checked."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "%s per year"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "Annual frequency over %d years: %s"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Current assessment"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "Gains: %s"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "Largest loss: %s"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid ""
+"Losses per year over %1$d years (%2$s) multiplied by the average loss per "
+"event (%3$s), in the currency of the organisation."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid ""
+"Losses, near misses and gains linked to this risk. The last %d years suggest "
+"its likelihood (how often it happened) and its impact (the largest loss "
+"compared with the economic impact criteria)."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "Losses: %d"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "Near misses: %d"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "No suggestion: no actual loss over the period."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "No suggestion: no loss or near miss over the period."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "No suggestion: the economic impact criteria are not set."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Not calculated: no actual loss over the period."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Open the loss event register"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Record a loss event"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Risk underestimated according to loss history"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Set the criteria"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+msgid "Suggested by the history"
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid ""
+"The facts suggest a higher level than the current assessment for: %s. Review "
+"the assessment of the risk (nothing is changed automatically)."
+msgstr ""
+
+#: templates/_loss_event_risk_tab.html.twig
+#, php-format
+msgid "Total losses: %s"
+msgstr ""
+
+#: templates/_loss_event_rows.html.twig
+msgid "No loss event recorded yet."
+msgstr ""
+
+#: templates/_loss_event_rows.html.twig templates/loss_event_form.html.twig
+msgid "What happened"
 msgstr ""
 
 #: templates/_mfa_coverage_evidence.html.twig
@@ -28062,6 +28304,10 @@ msgid "Accepted requests"
 msgstr ""
 
 #: templates/audit_evidence_requests_tab.html.twig
+msgid "Access review of the last quarter"
+msgstr ""
+
+#: templates/audit_evidence_requests_tab.html.twig
 msgid "Access until"
 msgstr ""
 
@@ -29865,14 +30111,6 @@ msgid "Level acquired"
 msgstr ""
 
 #: templates/competence_declaration_form.html.twig
-#: templates/official_contact_history_tab.html.twig
-#: templates/official_contact_tab.html.twig
-#: templates/pdf/control_test_record.html.twig
-#: templates/tabs/business_process_recovery.html.twig
-msgid "Recorded by"
-msgstr ""
-
-#: templates/competence_declaration_form.html.twig
 msgid "Reference of the evidence"
 msgstr ""
 
@@ -31622,6 +31860,42 @@ msgstr ""
 #: templates/config/blocks/_log_coverage.html.twig
 #: templates/log_coverage.html.twig
 msgid "Which assets must send their logs?"
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "0.34 per year means about once in three years."
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "Above"
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "Economic impact criteria (largest loss)"
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "Likelihood criteria (events per year)"
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "Loss history criteria"
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+#, php-format
+msgid ""
+"The loss events of the last %d years suggest the likelihood and the impact "
+"of each risk. Give the upper limit of each level; the highest level covers "
+"everything above. Without economic impact criteria, no impact is suggested."
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "Up to (amount)"
+msgstr ""
+
+#: templates/config/blocks/_loss_criteria.html.twig
+msgid "Up to (per year)"
 msgstr ""
 
 #: templates/config/blocks/_mail_dns_connector.html.twig
@@ -37673,6 +37947,61 @@ msgid ""
 "one host per line."
 msgstr ""
 
+#: templates/loss_event_form.html.twig
+msgid ""
+"A few words, e.g. ransomware on the accounting server, phishing email "
+"reported before any click."
+msgstr ""
+
+#: templates/loss_event_form.html.twig
+msgid ""
+"Actual loss (direct and indirect costs) or gain, in the currency of the "
+"organisation. Not counted for a near miss."
+msgstr ""
+
+#: templates/loss_event_form.html.twig
+msgid "Documented by"
+msgstr ""
+
+#: templates/loss_event_form.html.twig
+msgid "How the amount was estimated, what was affected, what was learned."
+msgstr ""
+
+#: templates/loss_event_form.html.twig
+msgid ""
+"Loss: the risk occurred and cost money. Near miss: it almost occurred, "
+"nothing was lost. Gain: a positive outcome (an insurance payment, a saving)."
+msgstr ""
+
+#: templates/loss_event_form.html.twig
+msgid "Risk concerned"
+msgstr ""
+
+#: templates/loss_event_form.html.twig
+msgid ""
+"The history of the risk suggests its likelihood and impact on the risk form, "
+"tab Loss events."
+msgstr ""
+
+#: templates/loss_event_overview.html.twig
+msgid "Closed security incidents to record"
+msgstr ""
+
+#: templates/loss_event_overview.html.twig
+#, php-format
+msgid "Costs: %s"
+msgstr ""
+
+#: templates/loss_event_overview.html.twig
+#, php-format
+msgid "Every solved or closed incident of the last %d years is recorded."
+msgstr ""
+
+#: templates/loss_event_overview.html.twig
+#, php-format
+msgid "No risk is assessed below what its last %d years of losses suggest."
+msgstr ""
+
 #: templates/mail_domain_security.html.twig
 #, php-format
 msgid "%d domain checked"
@@ -40486,12 +40815,6 @@ msgstr ""
 msgid "Is a DPIA needed?"
 msgstr ""
 
-#: templates/pdf/dpia_report.html.twig
-#: templates/pdf/ebios_study_report.html.twig templates/tabs/dpia.html.twig
-#: templates/tabs/ebios_workshop4.html.twig
-msgid "Likelihood"
-msgstr ""
-
 #: templates/pdf/dpia_report.html.twig templates/tabs/dpia.html.twig
 msgid "Likelihood after measures"
 msgstr ""
@@ -41379,6 +41702,24 @@ msgid "Supplier risks"
 msgstr ""
 
 #: templates/pdf/risk_register_report.html.twig
+#: templates/risk_appetite.html.twig
+msgid "Appetite"
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
+#: templates/risk_review_tab.html.twig
+msgid "Initial risk"
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
+msgid "Legend"
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
+msgid "No risk is accepted in the register."
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
 msgid "Risk details"
 msgstr ""
 
@@ -41389,6 +41730,18 @@ msgstr ""
 
 #: templates/pdf/risk_register_report.html.twig
 msgid "Risks in the register"
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
+msgid ""
+"The position compares the residual risk level (or the initial level while "
+"the residual risk is not assessed) with the appetite and the tolerance that "
+"apply to the category of the risk."
+msgstr ""
+
+#: templates/pdf/risk_register_report.html.twig
+#: templates/risk_appetite.html.twig
+msgid "Tolerance"
 msgstr ""
 
 #: templates/pdf/soa_report.html.twig
@@ -43900,10 +44253,6 @@ msgid ""
 msgstr ""
 
 #: templates/risk_appetite.html.twig
-msgid "Appetite"
-msgstr ""
-
-#: templates/risk_appetite.html.twig
 msgid "Appetite and tolerance by risk category"
 msgstr ""
 
@@ -43960,10 +44309,6 @@ msgstr ""
 
 #: templates/risk_appetite.html.twig
 msgid "To be signed by management"
-msgstr ""
-
-#: templates/risk_appetite.html.twig
-msgid "Tolerance"
 msgstr ""
 
 #: templates/risk_asset_tab.html.twig
@@ -44405,10 +44750,6 @@ msgstr ""
 
 #: templates/risk_review_tab.html.twig
 msgid "Finding of the review"
-msgstr ""
-
-#: templates/risk_review_tab.html.twig
-msgid "Initial risk"
 msgstr ""
 
 #: templates/risk_review_tab.html.twig
