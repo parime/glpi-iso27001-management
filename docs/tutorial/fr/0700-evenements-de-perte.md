@@ -22,3 +22,7 @@ trois dernières années suggèrent la probabilité et l'impact de chaque risque
    signale un risque sous-estimé ; rien n'est modifié automatiquement.
 5. Le cadre **Risques sous-estimés d'après l'historique des pertes** de la page, et la carte du même
    nom du tableau de bord, listent les risques à revoir.
+6. Le même onglet donne la **perte annuelle attendue** du risque : nombre de pertes réelles par an
+   sur trois ans multiplié par la perte moyenne par événement (vide sans perte sur la période). La
+   colonne du même nom du registre des risques se trie et se filtre (par exemple « >10000 »), et
+   la carte **Perte annuelle attendue par catégorie de risque** du tableau de bord en fait le total.

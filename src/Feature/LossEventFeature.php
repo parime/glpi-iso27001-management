@@ -28,7 +28,8 @@ use GlpiPlugin\Grcmanager\RiskCommitteeReport;
  * après le rapport au comité (la rubrique « Risques » a déjà ses 7 onglets) ; aide de la page ;
  * carte « Risques sous-estimés d'après l'historique des pertes », après celle des plans terminés
  * sans atteindre la cible. Son fournisseur refuse lui-même sans la lecture du registre des risques
- * (LossEvent::underestimatedRisks()).
+ * (LossEvent::underestimatedRisks()). Lot 2 : carte « Perte annuelle attendue par catégorie de
+ * risque », juste après, refusée de même (LossEvent::annualLossByCategory()).
  */
 final class LossEventFeature implements MenuPagesProvider, PageHelpProvider, DashboardCardsProvider
 {
@@ -78,6 +79,12 @@ final class LossEventFeature implements MenuPagesProvider, PageHelpProvider, Das
                 'label'      => __('Risks underestimated according to loss history', 'grcmanager'),
                 'provider'   => LossEvent::class . '::underestimatedCard',
                 'after'      => 'grcmanager_risks_target_not_reached',
+            ],
+            'grcmanager_annual_loss_expectancy_by_category' => [
+                'widgettype' => ['multipleNumber', 'pie', 'donut', 'bar', 'hbar'],
+                'label'      => __('Annual loss expectancy by risk category', 'grcmanager'),
+                'provider'   => LossEvent::class . '::annualLossByCategoryCard',
+                'after'      => 'grcmanager_risks_underestimated_by_losses',
             ],
         ];
     }

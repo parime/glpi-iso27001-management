@@ -127,6 +127,64 @@ final class LossEventTest extends GrcmanagerIntegrationTestCase
         $this->assertNotContains($riskId, array_column(LossEvent::underestimatedRisks(), 'id'));
     }
 
+    private function storedAle(int $riskId): ?float
+    {
+        $risk = new Risk();
+        $this->assertTrue($risk->getFromDB($riskId));
+        $value = $risk->fields['annual_loss_expectancy'];
+
+        return $value === null ? null : (float) $value;
+    }
+
+    public function testAnnualLossExpectancyIsStoredAndTotalledByCategory(): void
+    {
+        $riskId = (int) (new Risk())->add([
+            'title' => 'PHPUNIT-ALE-1', 'entities_id' => 0, 'probability' => 'rare', 'impact' => 'low',
+            'category' => 'technical',
+        ]);
+        $this->assertGreaterThan(0, $riskId);
+        $otherId = $this->risk('PHPUNIT-ALE-2');
+        // Sans historique : valeur vide, jamais zéro ; jamais saisie à la main.
+        $this->assertNull($this->storedAle($riskId));
+        $this->assertTrue((new Risk())->update(['id' => $riskId, 'annual_loss_expectancy' => 99]));
+        $this->assertNull($this->storedAle($riskId));
+
+        $today = date('Y-m-d');
+        $first = $this->event([
+            'name' => 'PHPUNIT-ALE-1', 'event_type' => 'loss', 'event_date' => $today,
+            'amount' => 3000, 'plugin_grcmanager_risks_id' => $riskId,
+        ]);
+        $this->event([
+            'name' => 'PHPUNIT-ALE-1', 'event_type' => 'near_miss', 'event_date' => $today,
+            'plugin_grcmanager_risks_id' => $riskId,
+        ]);
+        $this->assertSame(1000.0, $this->storedAle($riskId));
+        $second = $this->event([
+            'name' => 'PHPUNIT-ALE-1', 'event_type' => 'loss', 'event_date' => $today,
+            'amount' => 600, 'plugin_grcmanager_risks_id' => $riskId,
+        ]);
+        $this->assertSame(1200.0, $this->storedAle($riskId));
+
+        $totals = LossEvent::annualLossByCategory();
+        $this->assertArrayHasKey('technical', $totals);
+        $this->assertGreaterThanOrEqual(1200.0, $totals['technical']);
+        $labels = array_column(LossEvent::annualLossByCategoryCard()['data'], 'label');
+        $this->assertContains(Risk::getCategories()['technical'], $labels);
+
+        // Événement déplacé vers un autre risque : les deux valeurs suivent.
+        $this->assertTrue((new LossEvent())->update(['id' => $second, 'plugin_grcmanager_risks_id' => $otherId]));
+        $this->assertSame(1000.0, $this->storedAle($riskId));
+        $this->assertSame(200.0, $this->storedAle($otherId));
+
+        // Plus de perte : de nouveau vide ; un historique sorti de la fenêtre aussi (tâche du jour).
+        $this->assertTrue((new LossEvent())->delete(['id' => $first], true));
+        $this->assertNull($this->storedAle($riskId));
+        LossEvent::refreshAnnualLossExpectancy(null, date('Y-m-d', strtotime('+4 years')));
+        $this->assertNull($this->storedAle($otherId));
+        LossEvent::refreshAnnualLossExpectancy();
+        $this->assertSame(200.0, $this->storedAle($otherId));
+    }
+
     public function testWithoutTheRiskRightNothingIsShown(): void
     {
         $riskId = $this->risk('PHPUNIT-LOSS-RISK-3');
@@ -140,6 +198,7 @@ final class LossEventTest extends GrcmanagerIntegrationTestCase
             $this->assertSame([], LossEvent::underestimatedRisks());
             $this->assertSame([], LossEvent::incidentsToRecord());
             $this->assertSame(0, LossEvent::underestimatedCard()['number']);
+            $this->assertSame([], LossEvent::annualLossByCategoryCard()['data']);
         } finally {
             $_SESSION['glpiactiveprofile'][LossEvent::RIGHTNAME] = $saved;
         }

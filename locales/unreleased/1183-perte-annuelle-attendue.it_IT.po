@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%s per year"
+msgstr "%s all'anno"
+
+msgid "Annual loss expectancy"
+msgstr "Perdita annua attesa"
+
+msgid "Annual loss expectancy by risk category"
+msgstr "Perdita annua attesa per categoria di rischio"
+
+msgid "Losses per year over %1$d years (%2$s) multiplied by the average loss per event (%3$s), in the currency of the organisation."
+msgstr "Perdite all'anno su %1$d anni (%2$s) moltiplicate per la perdita media per evento (%3$s), nella valuta dell'organizzazione."
+
+msgid "Not calculated: no actual loss over the period."
+msgstr "Non calcolata: nessuna perdita effettiva nel periodo."
+
+msgid "Updates the annual loss expectancy of the risks (last three years)"
+msgstr "Aggiorna la perdita annua attesa dei rischi (ultimi tre anni)"
