@@ -11626,10 +11626,6 @@ msgid "Decisions and actions"
 msgstr "Decisions and actions"
 
 #: templates/management_review_form.html.twig
-msgid "ISMS objectives discussed"
-msgstr "ISMS objectives discussed"
-
-#: templates/management_review_form.html.twig
 msgid ""
 "ISO 27001 clause 6.2 objective(s) whose progress was reviewed at this "
 "meeting."
@@ -12877,10 +12873,6 @@ msgstr "Obligations by type"
 #: hook.php:346 src/Services/Dashboard/DashboardCardService.php:775
 msgid "Obligations by compliance status"
 msgstr "Obligations by compliance status"
-
-#: hook.php:353 src/Services/Dashboard/DashboardCardService.php:926
-msgid "ISMS objectives by status"
-msgstr "ISMS objectives by status"
 
 #: hook.php:360 src/Services/Dashboard/SecurityIncidentCardProvider.php:281
 msgid "Security incidents by status"
@@ -15687,10 +15679,6 @@ msgid_plural "Custom requirements"
 msgstr[0] "Custom requirement"
 msgstr[1] "Custom requirements"
 
-#: src/Dashboard.php:83
-msgid "ISMS overview"
-msgstr "ISMS overview"
-
 #: src/Dashboard.php:99
 msgid "Perimeters"
 msgstr "Perimeters"
@@ -17649,12 +17637,6 @@ msgstr "Score and exploitation"
 msgid "Waiver ending soon"
 msgstr "Waiver ending soon"
 
-#: src/Objective.php:67
-msgid "ISMS objective"
-msgid_plural "ISMS objectives"
-msgstr[0] "ISMS objective"
-msgstr[1] "ISMS objectives"
-
 #: src/Objective.php:82 src/Objective.php:257
 msgid "On track"
 msgstr "On track"
@@ -17670,12 +17652,6 @@ msgstr "Achieved"
 #: src/Objective.php:85 src/Objective.php:260
 msgid "Missed"
 msgstr "Missed"
-
-#: src/ObjectiveMeasurement.php:51
-msgid "ISMS objective measurement"
-msgid_plural "ISMS objective measurements"
-msgstr[0] "ISMS objective measurement"
-msgstr[1] "ISMS objective measurements"
 
 #: src/ObjectiveMeasurement.php:76
 msgid "Objective not found."
@@ -21039,10 +21015,6 @@ msgstr "ISMS consistency gaps to fix before the audit"
 #, php-format
 msgid "SoA controls reviewed (%d total)"
 msgstr "SoA controls reviewed (%d total)"
-
-#: src/Services/Dashboard/DefaultDashboardService.php:89
-msgid "GRC Manager - ISMS overview"
-msgstr "GRC Manager - ISMS overview"
 
 #: src/Services/Dashboard/DefaultDashboardService.php:90
 msgid "GRC Manager - Management"
@@ -46370,6 +46342,302 @@ msgid "%d item read"
 msgid_plural "%d items read"
 msgstr[0] "%d item read"
 msgstr[1] "%d items read"
+
+msgid "0.34 per year means about once in three years."
+msgstr "0.34 per year means about once in three years."
+
+msgid ""
+"A few words, e.g. ransomware on the accounting server, phishing email "
+"reported before any click."
+msgstr ""
+"A few words, e.g. ransomware on the accounting server, phishing email "
+"reported before any click."
+
+msgid "A linked ticket, problem, change or incident cannot be found."
+msgstr "A linked ticket, problem, change or incident cannot be found."
+
+msgid "Above"
+msgstr "Above"
+
+msgid ""
+"Actual loss (direct and indirect costs) or gain, in the currency of the "
+"organisation. Not counted for a near miss."
+msgstr ""
+"Actual loss (direct and indirect costs) or gain, in the currency of the "
+"organisation. Not counted for a near miss."
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Annual frequency over %d years: %s"
+msgstr "Annual frequency over %d years: %s"
+
+msgid "Choose the risk of the register concerned by the event."
+msgstr "Choose the risk of the register concerned by the event."
+
+msgid "Closed security incidents to record"
+msgstr "Closed security incidents to record"
+
+msgid "Costs: %s"
+msgstr "Costs: %s"
+
+msgid "Current assessment"
+msgstr "Current assessment"
+
+msgid "Date of the event"
+msgstr "Date of the event"
+
+msgid "Describe the event in a few words."
+msgstr "Describe the event in a few words."
+
+msgid "Documented by"
+msgstr "Documented by"
+
+msgid "Economic impact criteria (largest loss)"
+msgstr "Economic impact criteria (largest loss)"
+
+msgid "Every solved or closed incident of the last %d years is recorded."
+msgstr "Every solved or closed incident of the last %d years is recorded."
+
+msgid "Gain"
+msgstr "Gain"
+
+msgid "Gains: %s"
+msgstr "Gains: %s"
+
+msgid "Give the date of the event."
+msgstr "Give the date of the event."
+
+msgid "How the amount was estimated, what was affected, what was learned."
+msgstr "How the amount was estimated, what was affected, what was learned."
+
+msgid "ISO/IEC 27001, clauses 6.1.2 and 10.2"
+msgstr "ISO/IEC 27001, clauses 6.1.2 and 10.2"
+
+msgid "Kind of event"
+msgstr "Kind of event"
+
+msgid "Largest loss: %s"
+msgstr "Largest loss: %s"
+
+msgid "Likelihood criteria (events per year)"
+msgstr "Likelihood criteria (events per year)"
+
+msgid "Loss"
+msgstr "Loss"
+
+msgid "Loss event"
+msgid_plural "Loss events"
+msgstr[0] "Loss event"
+msgstr[1] "Loss events"
+
+msgid "Loss events"
+msgstr "Loss events"
+
+msgid "Loss history criteria"
+msgstr "Loss history criteria"
+
+msgid "Loss history criteria saved."
+msgstr "Loss history criteria saved."
+
+msgid ""
+"Loss: the risk occurred and cost money. Near miss: it almost occurred, "
+"nothing was lost. Gain: a positive outcome (an insurance payment, a saving)."
+msgstr ""
+"Loss: the risk occurred and cost money. Near miss: it almost occurred, "
+"nothing was lost. Gain: a positive outcome (an insurance payment, a saving)."
+
+msgid ""
+"Losses, near misses and gains linked to this risk. The last %d years suggest "
+"its likelihood (how often it happened) and its impact (the largest loss "
+"compared with the economic impact criteria)."
+msgstr ""
+"Losses, near misses and gains linked to this risk. The last %d years suggest "
+"its likelihood (how often it happened) and its impact (the largest loss "
+"compared with the economic impact criteria)."
+
+msgid ""
+"Losses, near misses and gains, linked to the risks: the facts behind each "
+"assessment."
+msgstr ""
+"Losses, near misses and gains, linked to the risks: the facts behind each "
+"assessment."
+
+msgid "Losses: %d"
+msgstr "Losses: %d"
+
+msgid "Near miss"
+msgstr "Near miss"
+
+msgid "Near misses: %d"
+msgstr "Near misses: %d"
+
+msgid "No loss event recorded yet."
+msgstr "No loss event recorded yet."
+
+msgid "No risk is assessed below what its last %d years of losses suggest."
+msgstr "No risk is assessed below what its last %d years of losses suggest."
+
+msgid "No suggestion: no actual loss over the period."
+msgstr "No suggestion: no actual loss over the period."
+
+msgid "No suggestion: no loss or near miss over the period."
+msgstr "No suggestion: no loss or near miss over the period."
+
+msgid "No suggestion: the economic impact criteria are not set."
+msgstr "No suggestion: the economic impact criteria are not set."
+
+msgid "Open the loss event register"
+msgstr "Open the loss event register"
+
+msgid "Record a loss event"
+msgstr "Record a loss event"
+
+msgid "Record as a loss event"
+msgstr "Record as a loss event"
+
+msgid ""
+"Record each event with its date, amount and risk; a solved or closed "
+"security incident is recorded in one click from the list below or from its "
+"own tab. Then review the risks flagged as underestimated: nothing is changed "
+"automatically."
+msgstr ""
+"Record each event with its date, amount and risk; a solved or closed "
+"security incident is recorded in one click from the list below or from its "
+"own tab. Then review the risks flagged as underestimated: nothing is changed "
+"automatically."
+
+msgid ""
+"Record what this incident cost in the loss event register: the form takes "
+"over its title, date, risk, ticket and the total of its costs (%s), to be "
+"checked."
+msgstr ""
+"Record what this incident cost in the loss event register: the form takes "
+"over its title, date, risk, ticket and the total of its costs (%s), to be "
+"checked."
+
+msgid ""
+"Records the losses, near misses and gains linked to the risks of the "
+"register, with the tickets, problems, changes and security incidents that "
+"document them. The last three years suggest the likelihood and the impact of "
+"each risk, so that the assessment rests on facts."
+msgstr ""
+"Records the losses, near misses and gains linked to the risks of the "
+"register, with the tickets, problems, changes and security incidents that "
+"document them. The last three years suggest the likelihood and the impact of "
+"each risk, so that the assessment rests on facts."
+
+msgid "Risk concerned"
+msgstr "Risk concerned"
+
+msgid "Risk underestimated according to loss history"
+msgstr "Risk underestimated according to loss history"
+
+msgid "Risks underestimated according to loss history"
+msgstr "Risks underestimated according to loss history"
+
+msgid "Set the criteria"
+msgstr "Set the criteria"
+
+msgid "Suggested by the history"
+msgstr "Suggested by the history"
+
+msgid ""
+"The facts suggest a higher level than the current assessment for: %s. Review "
+"the assessment of the risk (nothing is changed automatically)."
+msgstr ""
+"The facts suggest a higher level than the current assessment for: %s. Review "
+"the assessment of the risk (nothing is changed automatically)."
+
+msgid ""
+"The history of the risk suggests its likelihood and impact on the risk form, "
+"tab Loss events."
+msgstr ""
+"The history of the risk suggests its likelihood and impact on the risk form, "
+"tab Loss events."
+
+msgid ""
+"The loss events of the last %d years suggest the likelihood and the impact "
+"of each risk. Give the upper limit of each level; the highest level covers "
+"everything above. Without economic impact criteria, no impact is suggested."
+msgstr ""
+"The loss events of the last %d years suggest the likelihood and the impact "
+"of each risk. Give the upper limit of each level; the highest level covers "
+"everything above. Without economic impact criteria, no impact is suggested."
+
+msgid "Total losses: %s"
+msgstr "Total losses: %s"
+
+msgid "Up to (amount)"
+msgstr "Up to (amount)"
+
+msgid "Up to (per year)"
+msgstr "Up to (per year)"
+
+msgid "What happened"
+msgstr "What happened"
+
+msgid "%s per year"
+msgstr "%s per year"
+
+msgid "Annual loss expectancy"
+msgstr "Annual loss expectancy"
+
+msgid "Annual loss expectancy by risk category"
+msgstr "Annual loss expectancy by risk category"
+
+msgid ""
+"Losses per year over %1$d years (%2$s) multiplied by the average loss per "
+"event (%3$s), in the currency of the organisation."
+msgstr ""
+"Losses per year over %1$d years (%2$s) multiplied by the average loss per "
+"event (%3$s), in the currency of the organisation."
+
+msgid "Not calculated: no actual loss over the period."
+msgstr "Not calculated: no actual loss over the period."
+
+msgid "Updates the annual loss expectancy of the risks (last three years)"
+msgstr "Updates the annual loss expectancy of the risks (last three years)"
+
+msgid "Access review of the last quarter"
+msgstr "Access review of the last quarter"
+
+msgid "Legend"
+msgstr "Legend"
+
+msgid ""
+"The position compares the residual risk level (or the initial level while "
+"the residual risk is not assessed) with the appetite and the tolerance that "
+"apply to the category of the risk."
+msgstr ""
+"The position compares the residual risk level (or the initial level while "
+"the residual risk is not assessed) with the appetite and the tolerance that "
+"apply to the category of the risk."
+
+msgid "No risk is accepted in the register."
+msgstr "No risk is accepted in the register."
+
+msgid "GRC Manager - ISMS overview"
+msgstr "GRC Manager - ISMS overview"
+
+msgid "ISMS objective"
+msgid_plural "ISMS objectives"
+msgstr[0] "ISMS objective"
+msgstr[1] "ISMS objectives"
+
+msgid "ISMS objective measurement"
+msgid_plural "ISMS objective measurements"
+msgstr[0] "ISMS objective measurement"
+msgstr[1] "ISMS objective measurements"
+
+msgid "ISMS objectives discussed"
+msgstr "ISMS objectives discussed"
+
+msgid "ISMS objectives by status"
+msgstr "ISMS objectives by status"
+
+msgid "ISMS overview"
+msgstr "ISMS overview"
 
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
