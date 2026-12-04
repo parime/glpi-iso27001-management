@@ -139,24 +139,134 @@ final class DefaultDashboardService
         // cartes en place gardent leur type de graphique, leur couleur, leur taille et leur place ;
         // seules les cartes par défaut jamais encore proposées sont ajoutées. Une carte retirée par
         // l'utilisateur ne revient pas (liste des cartes déjà proposées gardée en configuration).
+        //
+        // Issue #1253 : l'écran natif donne un nouvel identifiant (card_id + "_" + uuid) à toute
+        // carte modifiée. Une carte passée en barres horizontales n'est donc plus retrouvée par son
+        // identifiant d'origine : la carte présente est reconnue par son type (card_id). Sinon la
+        // carte par défaut revenait par-dessus la carte modifiée, et GLPI n'affichait plus du tout
+        // une grille pleine où deux cartes se chevauchent (récursion sans fin de gridstack).
+        $default  = array_column($items, 'gridstack_id');
         $existing = $exists ? Item::getForDashboard((int) $dashboard->fields['id']) : [];
+        $repaired = self::withoutOverlappingDuplicates($existing, $default);
         $seeded   = self::seededCards($key);
-        $present  = array_column($existing, 'gridstack_id');
-        $merged   = $existing;
+        $present  = array_column($repaired, 'gridstack_id');
+        $cards    = array_column($repaired, 'card_id');
+        $merged   = $repaired;
         foreach ($items as $item) {
             $id = (string) $item['gridstack_id'];
-            if (in_array($id, $present, true) || ($existing !== [] && in_array($id, $seeded, true))) {
+            if (
+                in_array($id, $present, true)
+                || ($repaired !== [] && (in_array($id, $seeded, true) || in_array($item['card_id'], $cards, true)))
+            ) {
                 continue;
             }
-            $merged[] = $item;
+            $merged[] = $repaired === [] ? $item : self::placeFreely($item, $merged);
         }
-        if (!$exists || count($merged) !== count($existing)) {
+        if (!$exists || $merged !== $existing) {
             $dashboard->saveItems($merged);
         }
         self::rememberSeededCards($key, array_values(array_unique(array_merge(
             $seeded,
             array_column($items, 'gridstack_id')
         ))));
+    }
+
+    /**
+     * Issue #1253 : nombre de rangées à donner à la grille pour qu'aucune carte n'en sorte. GLPI
+     * borne la grille au nombre de rangées demandé ; une carte placée plus bas y était repoussée
+     * sur une autre, et la grille entière ne s'affichait plus.
+     */
+    public static function rowsNeeded(string $key, int $minimum): int
+    {
+        $dashboard = new Dashboard();
+        if (!$dashboard->getFromDB($key)) {
+            return $minimum;
+        }
+
+        return max($minimum, self::bottom(Item::getForDashboard((int) $dashboard->fields['id'])));
+    }
+
+    /**
+     * Issue #1253 : la version 2.93.0 a pu remettre une carte par défaut par-dessus la même carte
+     * modifiée depuis l'écran natif (nouvel identifiant). Retire ces doublons : carte par défaut
+     * (identifiant d'origine) dont le type est déjà affiché par une autre carte, et qui en chevauche
+     * une. Une carte ajoutée volontairement en double, à une place libre, est gardée.
+     *
+     * @param list<array<string, mixed>> $existing
+     * @param list<string> $defaultIds
+     * @return list<array<string, mixed>>
+     */
+    private static function withoutOverlappingDuplicates(array $existing, array $defaultIds): array
+    {
+        $kept = [];
+        foreach ($existing as $index => $item) {
+            if (in_array((string) $item['gridstack_id'], $defaultIds, true)) {
+                $twin = false;
+                $overlap = false;
+                foreach ($existing as $other => $candidate) {
+                    if ($other === $index) {
+                        continue;
+                    }
+                    $twin    = $twin || $candidate['card_id'] === $item['card_id'];
+                    $overlap = $overlap || self::overlaps($item, $candidate);
+                }
+                if ($twin && $overlap) {
+                    continue;
+                }
+            }
+            $kept[] = $item;
+        }
+
+        return $kept;
+    }
+
+    /**
+     * Une nouvelle carte par défaut garde sa place prévue si elle est libre, sinon elle est posée
+     * sous la dernière carte du tableau de bord (jamais par-dessus une carte existante).
+     *
+     * @param array<string, mixed> $item
+     * @param list<array<string, mixed>> $placed
+     * @return array<string, mixed>
+     */
+    private static function placeFreely(array $item, array $placed): array
+    {
+        foreach ($placed as $other) {
+            if (self::overlaps($item, $other)) {
+                $item['x'] = 0;
+                $item['y'] = self::bottom($placed);
+
+                return $item;
+            }
+        }
+
+        return $item;
+    }
+
+    /**
+     * @param array<string, mixed> $a
+     * @param array<string, mixed> $b
+     */
+    private static function overlaps(array $a, array $b): bool
+    {
+        return (int) $a['x'] < (int) $b['x'] + (int) $b['width']
+            && (int) $b['x'] < (int) $a['x'] + (int) $a['width']
+            && (int) $a['y'] < (int) $b['y'] + (int) $b['height']
+            && (int) $b['y'] < (int) $a['y'] + (int) $a['height'];
+    }
+
+    /**
+     * Première rangée libre sous toutes les cartes.
+     *
+     * @param list<array<string, mixed>> $items
+     */
+    private static function bottom(array $items): int
+    {
+        $bottom = 0;
+        foreach ($items as $item) {
+            $bottom = max($bottom, (int) $item['y'] + (int) $item['height']);
+        }
+
+        return $bottom;
     }
 
     /**
