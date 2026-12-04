@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:01+0000\n"
+"POT-Creation-Date: 2026-12-04 21:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,7 +92,7 @@ msgid "Import deleted."
 msgstr ""
 
 #: front/adsecurityaudit.php:134 front/scannerimport.php:121
-#: front/securityincidentticket.form.php:39 front/zabbixmonitoring.php:75
+#: front/securityincidentticket.form.php:39 front/zabbixmonitoring.php:77
 msgid "The ticket could not be created."
 msgstr ""
 
@@ -1638,7 +1638,7 @@ msgstr ""
 
 #: front/securityincidentlinkeditem.form.php:41
 #: front/securityincidentticket.form.php:57 front/uptimekuma.php:67
-#: front/zabbixmonitoring.php:63
+#: front/zabbixmonitoring.php:65
 msgid "The security incident could not be created."
 msgstr ""
 
@@ -1858,21 +1858,21 @@ msgstr ""
 msgid "Uptime Kuma readings deleted."
 msgstr ""
 
-#: front/uptimekuma.php:83 front/zabbixmonitoring.php:88
+#: front/uptimekuma.php:83 front/zabbixmonitoring.php:90
 msgid "Business process saved."
 msgstr ""
 
-#: front/uptimekuma.php:84 front/zabbixmonitoring.php:89
+#: front/uptimekuma.php:84 front/zabbixmonitoring.php:91
 msgid "The business process could not be saved."
 msgstr ""
 
-#: front/zabbixmonitoring.php:40
+#: front/zabbixmonitoring.php:41
 #, php-format
-msgid "Zabbix read: %1$d host(s), %2$d problem(s), %3$d service(s)."
+msgid "%4$s read: %1$d host(s), %2$d problem(s), %3$d service(s)."
 msgstr ""
 
-#: front/zabbixmonitoring.php:52
-msgid "Zabbix readings deleted."
+#: front/zabbixmonitoring.php:54
+msgid "Monitoring (NMS) readings deleted."
 msgstr ""
 
 #: hook.php:44 src/Profile.php:44 templates/profile_rights.html.twig
@@ -2941,7 +2941,7 @@ msgstr ""
 
 #: src/AccessReviewBmcAccount.php:209 src/CodeSecurity.php:209
 #: src/ServerManagement.php:339 src/UptimeKumaMonitoring.php:212
-#: src/ZabbixMonitoring.php:231
+#: src/ZabbixMonitoring.php:238 src/ZabbixMonitoring.php:278
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -3433,7 +3433,7 @@ msgstr ""
 #: src/ScannerImport.php:119 src/ShareAccess.php:268
 #: src/SupplierSecurityTab.php:176 src/Traits/RiskAssessmentTrait.php:122
 #: src/Traits/RiskAssessmentTrait.php:138
-#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:141
+#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
 #: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
 msgid "High"
 msgstr ""
@@ -3461,7 +3461,7 @@ msgid "Low"
 msgstr ""
 
 #: src/AdSecurityAudit.php:224 src/AssetSecurity360.php:187
-#: src/ConfigurationCompliance.php:157 src/ZabbixMonitoring.php:138
+#: src/ConfigurationCompliance.php:157 src/ZabbixMonitoring.php:141
 msgid "Information"
 msgstr ""
 
@@ -3814,7 +3814,7 @@ msgid "Exposure to the Internet"
 msgstr ""
 
 #: src/AssetClassification.php:218 src/Risk.php:1356
-#: src/ZabbixMonitoring.php:137 templates/asset_classification_tab.html.twig
+#: src/ZabbixMonitoring.php:140 templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
 msgid "Not classified"
@@ -4717,7 +4717,7 @@ msgid "Success"
 msgstr ""
 
 #: src/BackupCoverage.php:185 src/ServerHealth.php:106
-#: src/ZabbixMonitoring.php:139 templates/server_management.html.twig
+#: src/ZabbixMonitoring.php:142 templates/server_management.html.twig
 msgid "Warning"
 msgstr ""
 
@@ -4767,12 +4767,12 @@ msgid "Critical assets and servers"
 msgstr ""
 
 #: src/BackupCoverage.php:236 src/LogCoverage.php:174
-#: src/ZabbixMonitoring.php:182
+#: src/ZabbixMonitoring.php:185
 msgid "Critical assets only"
 msgstr ""
 
 #: src/BackupCoverage.php:237 src/LogCoverage.php:175
-#: src/ZabbixMonitoring.php:183
+#: src/ZabbixMonitoring.php:186
 msgid "All computers and network devices"
 msgstr ""
 
@@ -6859,7 +6859,7 @@ msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:127
 #: src/Config/Block/UptimeKumaConnectorBlock.php:143
-#: src/Config/Block/ZabbixConnectorBlock.php:139
+#: src/Config/Block/ZabbixConnectorBlock.php:152
 msgid ""
 "Not saved: the address must start with https:// (or http:// when internal "
 "addresses are allowed), without user name, password or parameters."
@@ -6870,6 +6870,7 @@ msgid "Code security settings saved."
 msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:162
+#: src/Config/Block/ZabbixConnectorBlock.php:195
 #, php-format
 msgid "Connection to %s succeeded."
 msgstr ""
@@ -6945,7 +6946,7 @@ msgstr ""
 #: src/Config/Block/PrivilegedVaultPolicyBlock.php:90
 #: src/Config/Block/SupplierPortalBlock.php:75
 #: src/Config/Block/UptimeKumaConnectorBlock.php:171
-#: src/Config/Block/ZabbixConnectorBlock.php:164
+#: src/Config/Block/ZabbixConnectorBlock.php:177
 msgid "Settings saved."
 msgstr ""
 
@@ -7157,11 +7158,11 @@ msgstr ""
 msgid "Connection to Veeam succeeded."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:150
-msgid "Zabbix settings saved."
+#: src/Config/Block/ZabbixConnectorBlock.php:163
+msgid "Monitoring (NMS) settings saved."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:181
+#: src/Config/Block/ZabbixConnectorBlock.php:196
 #, php-format
 msgid "Connection to Zabbix %s succeeded."
 msgstr ""
@@ -12731,7 +12732,9 @@ msgid "Endpoint protection (EDR)"
 msgstr ""
 
 #: src/Feature/Security360MoreSourcesFeature.php:106
-msgid "Monitoring (Zabbix)"
+#: src/Feature/ZabbixMonitoringFeature.php:98 src/ZabbixMonitoring.php:84
+#: templates/zabbix_item_tab.html.twig
+msgid "Monitoring (NMS)"
 msgstr ""
 
 #: src/Feature/Security360MoreSourcesFeature.php:120
@@ -13021,41 +13024,38 @@ msgstr ""
 
 #: src/Feature/ZabbixMonitoringFeature.php:40
 msgid ""
-"Reads your Zabbix monitoring server, in read only: hosts, problems and "
-"availability of the services. Hosts are matched with the computers and "
-"network devices of GLPI to show the assets that nobody monitors, the "
-"measured availability compared with the recovery time objectives of the "
-"business processes, and the saturations of disk, memory or processor."
+"Reads your network monitoring system (NMS: Zabbix or ManageEngine "
+"OpManager), in read only: hosts, problems and, with Zabbix, availability of "
+"the services. Hosts are matched with the computers and network devices of "
+"GLPI to show the assets that nobody monitors, the measured availability "
+"compared with the recovery time objectives of the business processes, and "
+"the saturations of disk, memory or processor."
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:47
+#: src/Feature/ZabbixMonitoringFeature.php:48
 msgid ""
-"Enter the address of the Zabbix server and the API token of a read-only "
-"Zabbix user, read now, then follow up the critical assets not monitored, the "
-"open high-severity problems and the services below their objective. A high-"
-"severity problem can be turned into a security incident or a ticket with one "
-"click; nothing is created automatically and nothing is changed in Zabbix."
+"Choose the NMS type, enter the address of its server and the API token or "
+"key of a read-only user, read now, then follow up the critical assets not "
+"monitored, the open high-severity problems and the services below their "
+"objective. A high-severity problem can be turned into a security incident or "
+"a ticket with one click; nothing is created automatically and nothing is "
+"changed in the NMS."
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:54
+#: src/Feature/ZabbixMonitoringFeature.php:55
 msgid "ISO/IEC 27001, controls A.8.16, A.8.6 and A.5.30"
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:64
-msgid "Service availability this month, lowest (%) (Zabbix)"
+#: src/Feature/ZabbixMonitoringFeature.php:65
+msgid "Service availability this month, lowest (%) (NMS)"
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:74
-msgid "Open high-severity problems (Zabbix)"
+#: src/Feature/ZabbixMonitoringFeature.php:75
+msgid "Open high-severity problems (NMS)"
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:84
-msgid "Critical assets not monitored (Zabbix)"
-msgstr ""
-
-#: src/Feature/ZabbixMonitoringFeature.php:97 src/ZabbixMonitoring.php:81
-#: templates/zabbix_item_tab.html.twig
-msgid "Zabbix monitoring"
+#: src/Feature/ZabbixMonitoringFeature.php:85
+msgid "Critical assets not monitored (NMS)"
 msgstr ""
 
 #: src/FrameworkAssessment.php:72 templates/custom_framework_form.html.twig
@@ -13714,7 +13714,7 @@ msgstr ""
 msgid "A log platform received an event from this asset recently."
 msgstr ""
 
-#: src/LogCoverage.php:173 src/ZabbixMonitoring.php:181
+#: src/LogCoverage.php:173 src/ZabbixMonitoring.php:184
 msgid "Critical assets, servers and network devices"
 msgstr ""
 
@@ -24413,109 +24413,153 @@ msgstr ""
 msgid "Wazuh: %1$s (%2$s)"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:140
+#: src/ZabbixMonitoring.php:143
 msgid "Average"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:142
+#: src/ZabbixMonitoring.php:145
 msgid "Disaster"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:153 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:156 templates/zabbix_monitoring.html.twig
 msgid "Monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:158
+#: src/ZabbixMonitoring.php:161
 msgid "Monitored, unreachable"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:163 templates/zabbix_monitoring.html.twig
-msgid "Monitoring disabled in Zabbix"
+#: src/ZabbixMonitoring.php:166 templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "Monitoring disabled in %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:168 templates/uptime_kuma.html.twig
+#: src/ZabbixMonitoring.php:171 templates/uptime_kuma.html.twig
 msgid "Not monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:193
+#: src/ZabbixMonitoring.php:196
 msgid "Disk space"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:194
+#: src/ZabbixMonitoring.php:197
 msgid "Memory"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:195
+#: src/ZabbixMonitoring.php:198
 msgid "Processor"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:206
+#: src/ZabbixMonitoring.php:213
 msgid "Enter the address of the Zabbix server and an API token first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:210
+#: src/ZabbixMonitoring.php:217
 msgid ""
 "Zabbix refused the API token: check that it is valid, not expired, and that "
 "its user is enabled."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:214
+#: src/ZabbixMonitoring.php:221
 msgid ""
 "Zabbix refused access: give the user of the token read access to the host "
 "groups and services."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:218
+#: src/ZabbixMonitoring.php:225
 msgid ""
 "The Zabbix server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:223
+#: src/ZabbixMonitoring.php:230
 msgid ""
 "The Zabbix server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:227
+#: src/ZabbixMonitoring.php:234
 msgid "This version of Zabbix is too old: version 5.4 or later is required."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:230
+#: src/ZabbixMonitoring.php:237
 msgid "Refused: the connector only reads from Zabbix."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:232
+#: src/ZabbixMonitoring.php:239
 msgid "Zabbix returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1058
-#, php-format
-msgid "Problem reported by Zabbix: %s"
+#: src/ZabbixMonitoring.php:250
+msgid "Enter the address of the OpManager server and an API key first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1059
+#: src/ZabbixMonitoring.php:254
+msgid ""
+"OpManager refused the API key: check that it is valid and that REST API "
+"access is enabled for its user (Settings > User Management)."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:259
+msgid ""
+"OpManager refused access: the user of the API key may not read the devices "
+"and alarms, or this edition of OpManager does not offer the REST API."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:264
+msgid ""
+"The OpManager server has an internal address, refused by default: allow "
+"internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:269
+msgid ""
+"The OpManager server could not be reached: check the address, the network "
+"access or the GLPI proxy."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:274
+msgid ""
+"OpManager refused the request (for example more than 500 requests per "
+"minute): try again later."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:277
+msgid "Refused: the connector only reads from OpManager."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:279
+msgid "OpManager returned an unexpected answer."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:1132
+#, php-format
+msgid "Problem reported by %1$s: %2$s"
+msgstr ""
+
+#: src/ZabbixMonitoring.php:1133
 #, php-format
 msgid "Host: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1060
+#: src/ZabbixMonitoring.php:1134
 #, php-format
 msgid "Severity: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1061
+#: src/ZabbixMonitoring.php:1135
 #, php-format
 msgid "Started on: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1062
+#: src/ZabbixMonitoring.php:1136
 #, php-format
-msgid "Zabbix event: %s"
+msgid "%1$s event: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1215
-msgid "Zabbix: reads hosts, problems and service availability (read only)"
+#: src/ZabbixMonitoring.php:1298
+msgid ""
+"Monitoring (NMS): reads hosts, problems and service availability (read only)"
 msgstr ""
 
 #: templates/_ad_attack_path_evidence.html.twig
@@ -26708,7 +26752,7 @@ msgstr ""
 
 #: templates/_zabbix_monitoring_evidence.html.twig
 #, php-format
-msgid "Over %1$d days, read from Zabbix on %2$s"
+msgid "Over %1$d days, read from %3$s on %2$s"
 msgstr ""
 
 #: templates/_zabbix_monitoring_evidence.html.twig
@@ -30851,6 +30895,7 @@ msgstr ""
 
 #: templates/config/blocks/_breach_monitoring.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Delete the saved key"
 msgstr ""
 
@@ -30896,6 +30941,7 @@ msgstr ""
 
 #: templates/config/blocks/_breach_monitoring.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Key saved (leave empty to keep it)"
 msgstr ""
 
@@ -32674,9 +32720,9 @@ msgstr ""
 
 #: templates/config/blocks/_start_checklist.html.twig
 msgid ""
-"Enter the address and the key of a tool you use (SentinelOne, Zabbix, Uptime "
-"Kuma, GitHub or GitLab, endoflife.date): the step is done after a first "
-"successful read."
+"Enter the address and the key of a tool you use (SentinelOne, Zabbix, "
+"OpManager, Uptime Kuma, GitHub or GitLab, endoflife.date): the step is done "
+"after a first successful read."
 msgstr ""
 
 #: templates/config/blocks/_start_checklist.html.twig
@@ -32718,6 +32764,7 @@ msgid "Supplier answer by secure link"
 msgstr ""
 
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "API key"
 msgstr ""
 
@@ -32751,6 +32798,7 @@ msgid "Identifiers separated by commas."
 msgstr ""
 
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Key saved"
 msgstr ""
 
@@ -32865,9 +32913,13 @@ msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
 msgid ""
-"A Zabbix server on an internal address (private network) is refused by "
+"A monitoring server on an internal address (private network) is refused by "
 "default: an administrator can allow internal addresses in the plugin "
 "configuration."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid "Address of the OpManager server"
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -32876,7 +32928,8 @@ msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
 #: templates/zabbix_monitoring.html.twig
-msgid "Connection to Zabbix (read only)"
+#, php-format
+msgid "Connection to %s (read only)"
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -32887,7 +32940,27 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
+msgid "How to prepare OpManager:"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "How to prepare Zabbix:"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Logged in as this user, gear icon > Quick Links > REST API Key: copy the key "
+"here with the address of the OpManager server."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid "NMS type"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Only the devices and their alarms are read (listDevices and listAlarms); "
+"OpManager provides no service level (SLA) through them."
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -32896,6 +32969,25 @@ msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Read automatically every day (automatic action \"zabbix\")"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Settings > User Management: edit (or create) a user with read-only access to "
+"the devices to monitor, and enable its REST API access (disabled by default)."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"The fields below depend on the NMS type; the settings of the other type are "
+"kept."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"The key is encrypted with the GLPI key, never displayed again nor logged. "
+"Only the address of this server is called, only to read, and its certificate "
+"is checked."
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -48932,6 +49024,11 @@ msgstr ""
 msgid "the %d most recent are listed."
 msgstr ""
 
+#: templates/zabbix_item_tab.html.twig templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "%1$s host: %2$s"
+msgstr ""
+
 #: templates/zabbix_item_tab.html.twig
 msgid "Assets this process depends on"
 msgstr ""
@@ -48956,13 +49053,13 @@ msgid "High: %d"
 msgstr ""
 
 #: templates/zabbix_item_tab.html.twig
-msgid ""
-"No Zabbix service is linked to this process: link one on the Zabbix "
-"monitoring page."
+msgid "No computer or network device in the dependencies of this process."
 msgstr ""
 
 #: templates/zabbix_item_tab.html.twig
-msgid "No computer or network device in the dependencies of this process."
+msgid ""
+"No monitored service is linked to this process: link one on the Monitoring "
+"(NMS) page."
 msgstr ""
 
 #: templates/zabbix_item_tab.html.twig
@@ -48970,7 +49067,8 @@ msgid "No problem over the period."
 msgstr ""
 
 #: templates/zabbix_item_tab.html.twig
-msgid "Nothing has been read from Zabbix yet."
+#, php-format
+msgid "Nothing has been read from %s yet."
 msgstr ""
 
 #: templates/zabbix_item_tab.html.twig templates/zabbix_monitoring.html.twig
@@ -48996,14 +49094,10 @@ msgid "Started"
 msgstr ""
 
 #: templates/zabbix_item_tab.html.twig
-msgid ""
-"This asset is not concerned by the monitoring settings and no Zabbix host "
-"matches it."
-msgstr ""
-
-#: templates/zabbix_item_tab.html.twig templates/zabbix_monitoring.html.twig
 #, php-format
-msgid "Zabbix host: %s"
+msgid ""
+"This asset is not concerned by the monitoring settings and no %s host "
+"matches it."
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
@@ -49022,6 +49116,16 @@ msgid "%1$d service(s), %2$d below their objective"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "%s host"
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "%s hosts not matched with a GLPI asset"
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
 msgid "Acknowledged in Zabbix"
 msgstr ""
 
@@ -49035,7 +49139,8 @@ msgid "Assets concerned: %d"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
-msgid "Assets monitored by Zabbix"
+#, php-format
+msgid "Assets monitored by %s"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
@@ -49054,15 +49159,16 @@ msgid "Below the objective"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
+#, php-format
 msgid ""
 "Check them: the asset may be missing from the inventory, or named "
-"differently in GLPI and in Zabbix."
+"differently in GLPI and in %s."
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
 #, php-format
 msgid ""
-"Concerned assets: %s. A Zabbix host is matched with an asset by its serial "
+"Concerned assets: %1$s. A %2$s host is matched with an asset by its serial "
 "number, its name, its short name (without the domain) or its IP address. The "
 "availability is the share of time without a high-severity problem over the "
 "period."
@@ -49111,8 +49217,9 @@ msgid ""
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
+#, php-format
 msgid ""
-"Nothing has been read from Zabbix yet: set up the connection in the "
+"Nothing has been read from %s yet: set up the connection in the "
 "configuration, then click \"Read now\". Until then, every asset concerned is "
 "shown as not monitored."
 msgstr ""
@@ -49145,19 +49252,12 @@ msgid "Read automatically every day"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
-msgid "Read only: nothing is ever changed in Zabbix from GLPI."
+#, php-format
+msgid "Read only: nothing is ever changed in %s from GLPI."
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
 msgid "Technical name"
-msgstr ""
-
-#: templates/zabbix_monitoring.html.twig
-msgid "Zabbix host"
-msgstr ""
-
-#: templates/zabbix_monitoring.html.twig
-msgid "Zabbix hosts not matched with a GLPI asset"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
