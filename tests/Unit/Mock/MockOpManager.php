@@ -38,7 +38,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Mock;
  * - alertType=ActiveAlarms renvoie ici les alarmes qui ne sont pas revenues à « Clear » ;
  * - listAlarms n'a pas de pagination (aucun paramètre documenté).
  *
- * Clés reconnues (en-tête « apikey », 32 caractères hexadécimaux comme la spécification) :
+ * Clés reconnues (en-tête « apikey » ; fictives, la spécification attend 32 caractères hexadécimaux) :
  * - VIEWER_KEY     : trois équipements et leurs alarmes ;
  * - EMPTY_KEY      : clé acceptée qui ne voit aucun équipement ;
  * - MANY_KEY       : 2 500 équipements, pour la pagination de listDevices v2 ;
@@ -50,11 +50,11 @@ namespace GlpiPlugin\Grcmanager\Tests\Mock;
  */
 final class MockOpManager
 {
-    public const VIEWER_KEY = '0123456789abcdef0123456789abcdef';
-    public const EMPTY_KEY = 'ffffffffffffffffffffffffffffffff';
-    public const MANY_KEY = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
-    public const RATE_LIMIT_KEY = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
-    public const FORBIDDEN_KEY = 'cccccccccccccccccccccccccccccccc';
+    public const VIEWER_KEY = 'mockviewerkey';
+    public const EMPTY_KEY = 'mockemptykey';
+    public const MANY_KEY = 'mockmanykey';
+    public const RATE_LIMIT_KEY = 'mockratelimitkey';
+    public const FORBIDDEN_KEY = 'mockforbiddenkey';
 
     public const MANY_DEVICES = 2500;
 

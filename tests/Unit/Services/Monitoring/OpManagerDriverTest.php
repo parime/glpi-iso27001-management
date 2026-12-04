@@ -165,7 +165,7 @@ final class OpManagerDriverTest extends TestCase
     public static function refusals(): array
     {
         return [
-            'clé inconnue'  => ['0000000000000000000000000000dead', ZabbixClient::ERROR_UNAUTHORIZED],
+            'clé inconnue'  => ['mockunknownkey', ZabbixClient::ERROR_UNAUTHORIZED],
             'droits'        => [MockOpManager::FORBIDDEN_KEY, ZabbixClient::ERROR_FORBIDDEN],
             'débit dépassé' => [MockOpManager::RATE_LIMIT_KEY, ZabbixClient::ERROR_STATUS],
             'clé absente'   => ['', ZabbixClient::ERROR_CONFIG],

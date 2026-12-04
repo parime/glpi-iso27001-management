@@ -128,9 +128,9 @@ final class ZabbixTables implements FeatureTables
 
     /** Identifiants de chaque table, passés de varchar(32) à varchar(255) (issue #1254). */
     private const IDENTIFIERS = [
-        self::HOSTS    => ['hostid'],
-        self::PROBLEMS => ['eventid', 'hostid'],
-        self::SERVICES => ['slaid', 'serviceid'],
+        self::HOSTS    => ['hostid' => 'Identifiant dans l outil'],
+        self::PROBLEMS => ['eventid' => 'Evenement ou alarme du probleme', 'hostid' => ''],
+        self::SERVICES => ['slaid' => '', 'serviceid' => ''],
     ];
 
     /**
@@ -150,8 +150,15 @@ final class ZabbixTables implements FeatureTables
                 'comment' => 'Outil lu : zabbix, opmanager',
                 'after'   => 'is_recursive',
             ]);
-            foreach ($fields as $field) {
-                $migration->changeField($table, $field, $field, "varchar(255) NOT NULL DEFAULT ''");
+            // Commentaires identiques à ceux d'une installation neuve.
+            foreach ($fields as $field => $comment) {
+                $migration->changeField(
+                    $table,
+                    $field,
+                    $field,
+                    "varchar(255) NOT NULL DEFAULT ''",
+                    $comment !== '' ? ['comment' => $comment] : []
+                );
             }
             $migration->migrationOneTable($table);
         }
