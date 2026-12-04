@@ -29,8 +29,11 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
+use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
+use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixRules as Rules;
 use Html;
 use NetworkEquipment;
@@ -78,7 +81,7 @@ class ZabbixMonitoring extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return __('Zabbix monitoring', 'grcmanager');
+        return __('Monitoring (NMS)', 'grcmanager');
     }
 
     public static function getIcon()
@@ -160,7 +163,7 @@ class ZabbixMonitoring extends CommonGLPI
                 'icon'  => 'ti ti-plug-connected-x',
             ],
             Rules::STATUS_DISABLED    => [
-                'label' => __('Monitoring disabled in Zabbix', 'grcmanager'),
+                'label' => sprintf(__('Monitoring disabled in %s', 'grcmanager'), ZabbixConfig::typeName()),
                 'color' => 'orange',
                 'icon'  => 'ti ti-player-pause',
             ],
@@ -199,8 +202,12 @@ class ZabbixMonitoring extends CommonGLPI
     /**
      * Message d'une erreur de lecture (jamais le jeton ni l'adresse complète).
      */
-    public static function errorMessage(string $code): string
+    public static function errorMessage(string $code, ?string $source = null): string
     {
+        if (($source ?? ZabbixConfig::type()) === OpManagerDriver::SOURCE) {
+            return self::opManagerErrorMessage($code);
+        }
+
         return match ($code) {
             ZabbixClient::ERROR_CONFIG       => __(
                 'Enter the address of the Zabbix server and an API token first.',
@@ -233,6 +240,46 @@ class ZabbixMonitoring extends CommonGLPI
         };
     }
 
+    /**
+     * Issue #1254 : messages propres à OpManager (clé d'API, droits de l'utilisateur OpManager).
+     */
+    private static function opManagerErrorMessage(string $code): string
+    {
+        return match ($code) {
+            ZabbixClient::ERROR_CONFIG       => __(
+                'Enter the address of the OpManager server and an API key first.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNAUTHORIZED => __(
+                'OpManager refused the API key: check that it is valid and that REST API access is enabled for '
+                    . 'its user (Settings > User Management).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_FORBIDDEN    => __(
+                'OpManager refused access: the user of the API key may not read the devices and alarms, or this '
+                    . 'edition of OpManager does not offer the REST API.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_INTERNAL     => __(
+                'The OpManager server has an internal address, refused by default: allow internal addresses in '
+                    . 'the plugin configuration page (Outgoing connections).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNREACHABLE  => __(
+                'The OpManager server could not be reached: check the address, the network access or the GLPI '
+                    . 'proxy.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_STATUS       => __(
+                'OpManager refused the request (for example more than 500 requests per minute): try again later.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from OpManager.', 'grcmanager'),
+            'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
+            default                          => __('OpManager returned an unexpected answer.', 'grcmanager'),
+        };
+    }
+
     // ------------------------------------------------------------------ Lecture.
 
     /**
@@ -240,19 +287,25 @@ class ZabbixMonitoring extends CommonGLPI
      * seulement : une lecture en échec ne remplace rien. $automatic : tâche automatique (sans
      * session, pas de contrôle de droits).
      *
+     * Issue #1254 : la lecture passe par le pilote de l'outil choisi (Zabbix, OpManager) ; un
+     * ZabbixClient reçu directement est enveloppé dans son pilote, sans changement de comportement.
+     *
      * @return array{error: string, hosts: int, problems: int, services: int, truncated: bool}
      */
-    public static function read(?ZabbixClient $client = null, bool $automatic = false): array
+    public static function read(MonitoringDriver|ZabbixClient|null $driver = null, bool $automatic = false): array
     {
         $result = ['error' => '', 'hosts' => 0, 'problems' => 0, 'services' => 0, 'truncated' => false];
         if (!$automatic && !self::canManage()) {
             return ['error' => 'rights'] + $result;
         }
-        $client ??= ZabbixConfig::client();
+        if ($driver instanceof ZabbixClient) {
+            $driver = new ZabbixDriver($driver);
+        }
+        $driver ??= ZabbixConfig::driver();
         $settings = ZabbixConfig::settings();
         $nowDate = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $now = (int) strtotime($nowDate);
-        $fetch = $client->fetch($settings['period_days'], $now);
+        $fetch = $driver->fetch($settings['period_days'], $now);
         $previous = ZabbixConfig::lastRead();
         if ($fetch['error'] !== '' || !$fetch['complete']) {
             $error = $fetch['error'] !== '' ? $fetch['error'] : ZabbixClient::ERROR_INVALID;
@@ -262,10 +315,10 @@ class ZabbixMonitoring extends CommonGLPI
             return ['error' => $error] + $result;
         }
 
-        $hosts = ZabbixClient::hostRows($fetch['hosts']);
-        $problems = ZabbixClient::problemRows($fetch['events'], $fetch['open'], $fetch['recoveries']);
-        $services = ZabbixClient::serviceRows($fetch['slas']);
-        self::store(ZabbixConfig::entity(), $hosts, $problems, $services, $nowDate);
+        $hosts = $fetch['hosts'];
+        $problems = $fetch['problems'];
+        $services = $fetch['services'];
+        self::store(ZabbixConfig::entity(), $driver->source(), $hosts, $problems, $services, $nowDate);
         $result = [
             'error'     => '',
             'hosts'     => count($hosts),
@@ -301,8 +354,14 @@ class ZabbixMonitoring extends CommonGLPI
      * @param list<array<string, mixed>> $problems
      * @param list<array<string, mixed>> $services
      */
-    private static function store(int $entity, array $hosts, array $problems, array $services, string $now): void
-    {
+    private static function store(
+        int $entity,
+        string $source,
+        array $hosts,
+        array $problems,
+        array $services,
+        string $now
+    ): void {
         global $DB;
 
         $links = [];
@@ -338,6 +397,7 @@ class ZabbixMonitoring extends CommonGLPI
         foreach ($hosts as $host) {
             $DB->insert(ZabbixTables::HOSTS, [
                 'entities_id'  => $entity,
+                'source'       => $source,
                 'is_recursive' => 1,
                 'hostid'       => $host['hostid'],
                 'host'         => $host['host'],
@@ -354,6 +414,7 @@ class ZabbixMonitoring extends CommonGLPI
             $link = $links[$problem['eventid'] . '|' . $problem['hostid']] ?? [];
             $DB->insert(ZabbixTables::PROBLEMS, [
                 'entities_id'     => $entity,
+                'source'          => $source,
                 'is_recursive'    => 1,
                 'eventid'         => $problem['eventid'],
                 'hostid'          => $problem['hostid'],
@@ -373,6 +434,7 @@ class ZabbixMonitoring extends CommonGLPI
         foreach ($services as $service) {
             $DB->insert(ZabbixTables::SERVICES, [
                 'entities_id'  => $entity,
+                'source'       => $source,
                 'is_recursive' => 1,
                 'slaid'        => $service['slaid'],
                 'sla_name'     => $service['sla_name'],
@@ -720,6 +782,7 @@ class ZabbixMonitoring extends CommonGLPI
                 $problem = [
                     'id'          => (int) $row['id'],
                     'eventid'     => (string) $row['eventid'],
+                    'source'      => (string) ($row['source'] ?? '') !== '' ? (string) $row['source'] : 'zabbix',
                     'hostid'      => (string) $row['hostid'],
                     'host'        => $host['name'],
                     'asset_key'   => $host['key'],
@@ -1046,6 +1109,17 @@ class ZabbixMonitoring extends CommonGLPI
     }
 
     /**
+     * Issue #1254 : nom de l'outil qui a signalé le problème (nom de produit, non traduit).
+     *
+     * @param array<string, mixed> $problem
+     */
+    private static function sourceName(array $problem): string
+    {
+        return ZabbixConfig::typeName(isset(ZabbixConfig::TYPES[$problem['source'] ?? ''])
+            ? (string) $problem['source'] : null);
+    }
+
+    /**
      * Texte de l'incident ou du ticket proposé (texte brut).
      *
      * @param array<string, mixed> $problem
@@ -1055,11 +1129,11 @@ class ZabbixMonitoring extends CommonGLPI
         $severity = self::severityInfos()[$problem['severity']]['label'] ?? '';
 
         return implode("\n", [
-            sprintf(__('Problem reported by Zabbix: %s', 'grcmanager'), $problem['name']),
+            sprintf(__('Problem reported by %1$s: %2$s', 'grcmanager'), self::sourceName($problem), $problem['name']),
             sprintf(__('Host: %s', 'grcmanager'), $problem['host']),
             sprintf(__('Severity: %s', 'grcmanager'), $severity),
             sprintf(__('Started on: %s', 'grcmanager'), Html::convDateTime($problem['date'])),
-            sprintf(__('Zabbix event: %s', 'grcmanager'), $problem['eventid']),
+            sprintf(__('%1$s event: %2$s', 'grcmanager'), self::sourceName($problem), $problem['eventid']),
         ]);
     }
 
@@ -1083,14 +1157,18 @@ class ZabbixMonitoring extends CommonGLPI
             ? (int) $asset['entities_id'] : (int) Session::getActiveEntity();
         $incident = new PluginGrcmanagerSecurityIncident();
         $incidentId = (int) $incident->add([
-            'name'        => mb_substr(sprintf('Zabbix: %s (%s)', $problem['name'], $problem['host']), 0, 250),
+            'name'        => mb_substr(
+                sprintf('%s: %s (%s)', self::sourceName($problem), $problem['name'], $problem['host']),
+                0,
+                250
+            ),
             'content'     => self::problemText($problem),
             'date'        => $problem['date'] !== ''
                 ? $problem['date'] : ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')),
             'severity'    => Rules::incidentSeverity($problem['severity']),
             'category'    => 'availability',
             'source'      => 'monitoring',
-            'external_id' => mb_substr('zabbix:' . $problem['eventid'], 0, 255),
+            'external_id' => mb_substr($problem['source'] . ':' . $problem['eventid'], 0, 255),
             'entities_id' => $entity,
         ]);
         if ($incidentId <= 0) {
@@ -1133,7 +1211,11 @@ class ZabbixMonitoring extends CommonGLPI
         $entity = $asset !== null && Session::haveAccessToEntity((int) $asset['entities_id'])
             ? (int) $asset['entities_id'] : (int) Session::getActiveEntity();
         $input = [
-            'name'        => mb_substr(sprintf('Zabbix: %s (%s)', $problem['name'], $problem['host']), 0, 250),
+            'name'        => mb_substr(
+                sprintf('%s: %s (%s)', self::sourceName($problem), $problem['name'], $problem['host']),
+                0,
+                250
+            ),
             'content'     => nl2br(htmlescape(self::problemText($problem))),
             'type'        => Ticket::INCIDENT_TYPE,
             'entities_id' => $entity,
@@ -1212,7 +1294,10 @@ class ZabbixMonitoring extends CommonGLPI
     public static function cronInfo(string $name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Zabbix: reads hosts, problems and service availability (read only)', 'grcmanager')]
+            ? ['description' => __(
+                'Monitoring (NMS): reads hosts, problems and service availability (read only)',
+                'grcmanager'
+            )]
             : [];
     }
 
@@ -1382,6 +1467,9 @@ class ZabbixMonitoring extends CommonGLPI
             'readings'        => $data['readings'],
             'settings'        => $settings,
             'scopes'          => self::scopeLabels(),
+            // Issue #1254 : outil lu et ce qu'il fournit (les SLA ne viennent que de Zabbix).
+            'nms'             => ZabbixConfig::typeName(),
+            'sla_capable'     => ZabbixConfig::type() === ZabbixDriver::SOURCE,
             // Le jeton n'est jamais renvoyé, seulement sa présence.
             'connection'      => [
                 'url'        => ZabbixConfig::rawUrl(),
@@ -1508,6 +1596,8 @@ class ZabbixMonitoring extends CommonGLPI
             'capacities'  => self::capacityInfos(),
             'period_days' => ZabbixConfig::settings()['period_days'],
             'page_url'    => self::getSearchURL(),
+            'nms'         => ZabbixConfig::typeName(),
+            'sla_capable' => ZabbixConfig::type() === ZabbixDriver::SOURCE,
         ];
     }
 
@@ -1547,6 +1637,7 @@ class ZabbixMonitoring extends CommonGLPI
             'period_days'     => $summary['period_days'],
             'date'            => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
             'url'             => self::getSearchURL(),
+            'nms'             => ZabbixConfig::typeName(),
         ];
     }
 }

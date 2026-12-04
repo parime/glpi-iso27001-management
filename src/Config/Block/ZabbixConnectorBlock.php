@@ -25,12 +25,15 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
+use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\ZabbixMonitoring;
 use Html;
 use Session;
 
 /**
+ * Issue #1254 : outil de supervision (NMS) choisi, Zabbix par défaut ou ManageEngine OpManager, avec
+ * les champs propres à chacun.
  * Issue #1042 : connexion à Zabbix (adresse, jeton chiffré jamais réaffiché, entité, lecture
  * automatique) et actifs à superviser, déplacés de front/zabbixmonitoring.php. La page d'exploitation
  * garde les résultats et le bouton « Lire maintenant ». Droits d'origine : lecture du plugin et des
@@ -74,6 +77,12 @@ final class ZabbixConnectorBlock extends ConfigBlock
                 // Le jeton n'est jamais renvoyé, seulement sa présence.
                 'url'           => ZabbixConfig::rawUrl(),
                 'has_token'     => ZabbixConfig::hasToken(),
+                // Issue #1254 : outil choisi et champs propres à OpManager (clé jamais renvoyée).
+                'type'          => ZabbixConfig::type(),
+                'types'         => ZabbixConfig::TYPES,
+                'nms_name'      => ZabbixConfig::typeName(),
+                'opm_url'       => ZabbixConfig::opManagerRawUrl(),
+                'opm_has_key'   => ZabbixConfig::hasOpManagerKey(),
                 'configured'    => ZabbixConfig::isConfigured(),
                 'entity'        => ZabbixConfig::entity(),
                 'enabled'       => ZabbixConfig::isEnabled(),
@@ -81,7 +90,8 @@ final class ZabbixConnectorBlock extends ConfigBlock
                 'settings'      => ZabbixConfig::settings(),
                 'scopes'        => ZabbixMonitoring::scopeLabels(),
                 'last_read'     => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
-                'last_error'    => $lastRead['error'] !== '' ? ZabbixMonitoring::errorMessage($lastRead['error']) : '',
+                'last_error'    => $lastRead['error'] !== ''
+                    ? ZabbixMonitoring::errorMessage($lastRead['error'], ZabbixConfig::type()) : '',
                 'page_path'     => AssetSecurity::menuPath(ZabbixMonitoring::getTypeName(2)),
             ],
         ];
@@ -127,12 +137,15 @@ final class ZabbixConnectorBlock extends ConfigBlock
         if (!Session::haveAccessToEntity($entity)) {
             $entity = (int) Session::getActiveEntity();
         }
+        $type = (string) ($_POST['zabbix_nms_type'] ?? ZabbixConfig::type());
+        $opManager = $type === OpManagerDriver::SOURCE;
         $saved = ZabbixConfig::save(
-            (string) ($_POST['zabbix_url'] ?? ''),
-            (string) ($_POST['zabbix_api_token'] ?? ''),
-            !empty($_POST['zabbix_clear_token']),
+            (string) ($_POST[$opManager ? 'opmanager_url' : 'zabbix_url'] ?? ''),
+            (string) ($_POST[$opManager ? 'opmanager_api_key' : 'zabbix_api_token'] ?? ''),
+            !empty($_POST[$opManager ? 'opmanager_clear_key' : 'zabbix_clear_token']),
             $entity,
-            !empty($_POST['zabbix_enabled'])
+            !empty($_POST['zabbix_enabled']),
+            $type
         );
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
@@ -147,7 +160,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
             AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);
         }
         ZabbixMonitoring::syncCronState(ZabbixConfig::isEnabled());
-        Session::addMessageAfterRedirect(htmlescape(__('Zabbix settings saved.', 'grcmanager')));
+        Session::addMessageAfterRedirect(htmlescape(__('Monitoring (NMS) settings saved.', 'grcmanager')));
     }
 
     private static function saveSettings(): void
@@ -167,19 +180,19 @@ final class ZabbixConnectorBlock extends ConfigBlock
     /** Essai de la connexion enregistrée : rien n'est lu ni enregistré. */
     private static function test(): void
     {
-        $result = ZabbixConfig::client()->test();
+        $driver = ZabbixConfig::driver();
+        $result = $driver->test();
         if ($result['error'] !== '') {
             Session::addMessageAfterRedirect(
-                htmlescape(ZabbixMonitoring::errorMessage($result['error'])),
+                htmlescape(ZabbixMonitoring::errorMessage($result['error'], $driver->source())),
                 false,
                 ERROR
             );
 
             return;
         }
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('Connection to Zabbix %s succeeded.', 'grcmanager'),
-            $result['version']
-        )));
+        Session::addMessageAfterRedirect(htmlescape($driver->source() === OpManagerDriver::SOURCE
+            ? sprintf(__('Connection to %s succeeded.', 'grcmanager'), ZabbixConfig::typeName())
+            : sprintf(__('Connection to Zabbix %s succeeded.', 'grcmanager'), $result['version'])));
     }
 }

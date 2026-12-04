@@ -9,7 +9,7 @@ ordinateurs et des matériels réseau.
      fin de vie des matériels, retard des correctifs, licences ;
    - **Durcissement** : contrôles techniques automatiques, conformité de configuration, chiffrement
      des disques (l'audit de l'Active Directory est dans **GRC & Conformité > Accès et comptes**) ;
-   - **Supervision** : journalisation, Zabbix, Uptime Kuma, contrôleurs de serveurs ;
+   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager), Uptime Kuma, contrôleurs de serveurs ;
    - **Sauvegardes et réseau** : sauvegardes, messagerie et domaines, matrice des flux ;
    - **Sites et développement** : sécurité physique, développement sécurisé, sécurité du code.
 2. La barre d'onglets en haut de chaque page montre un onglet par thème ; la seconde barre montre les

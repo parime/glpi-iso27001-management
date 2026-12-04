@@ -52,7 +52,7 @@ session.
 | Page de configuration du plugin | Outils > GRC Manager (une seule longue page) | Configuration > Plugins > GRC Manager, en huit onglets |
 | Changement de taille de la matrice des risques | Outils | Configuration > Plugins > GRC Manager, onglet Risques |
 | Création et import de référentiels personnalisés | GRC > Conformité > Référentiels personnalisés | Configuration, onglet **Référentiels** |
-| Connexion à Zabbix, Uptime Kuma, Veeam, serveur DNS de la messagerie | page de chaque écran | Configuration, onglet **Connecteurs** |
+| Connexion à Zabbix ou OpManager (Supervision NMS), Uptime Kuma, Veeam, serveur DNS de la messagerie | page de chaque écran | Configuration, onglet **Connecteurs** |
 | Connexion à Microsoft Entra ID (Graph), GitHub et GitLab | page de chaque écran | Configuration, onglet **Connecteurs** |
 | Groupes d'accès distant de la couverture MFA | Couverture MFA | Configuration, onglet **Personnes et politiques** |
 | Ordinateurs à chiffrer, délais des correctifs, éditeurs de logiciels suivis, journalisation attendue, actifs à sauvegarder | page de chaque écran | Configuration, onglet **Parc** |
