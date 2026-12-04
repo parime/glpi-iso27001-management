@@ -35,17 +35,17 @@
    {% set c = summary.concerned %}
    {% set rate_color = c.rate is null ? 'secondary' : (c.rate >= 95 ? 'success' : (c.rate >= 80 ? 'warning' : 'danger')) %}
    <div class="row row-cards mb-3">
-      {{ _self.stat_card('grc-zabbix-rate', 'ti ti-activity-heartbeat', rate_color, c.rate is null ? '-' : c.rate ~ ' %', __('Assets monitored by Zabbix', 'grcmanager'), __('Assets concerned: %d', 'grcmanager')|format(c.total)) }}
+      {{ _self.stat_card('grc-zabbix-rate', 'ti ti-activity-heartbeat', rate_color, c.rate is null ? '-' : c.rate ~ ' %', __('Assets monitored by %s', 'grcmanager')|format(nms), __('Assets concerned: %d', 'grcmanager')|format(c.total)) }}
       {{ _self.stat_card('grc-zabbix-critical', 'ti ti-eye-off', summary.critical.uncovered > 0 ? 'danger' : 'success', summary.critical.uncovered, __('Critical assets not monitored', 'grcmanager'), __('out of %d critical assets', 'grcmanager')|format(summary.critical.total)) }}
       {{ _self.stat_card('grc-zabbix-open-high', 'ti ti-alert-octagon', summary.open_high > 0 ? 'danger' : 'success', summary.open_high, __('Open high-severity problems', 'grcmanager'), __('%1$d problem(s) over %2$d days', 'grcmanager')|format(summary.problems, summary.period_days)) }}
-      {{ _self.stat_card('grc-zabbix-sli', 'ti ti-chart-line', summary.services_below > 0 ? 'danger' : (summary.lowest_sli is null ? 'secondary' : 'success'), summary.lowest_sli is null ? '-' : summary.lowest_sli|number_format(2) ~ ' %', __('Lowest service availability', 'grcmanager'), summary.services > 0 ? __('%1$d service(s), %2$d below their objective', 'grcmanager')|format(summary.services, summary.services_below) : __('No service level (SLA) read', 'grcmanager')) }}
+      {% if sla_capable %}{{ _self.stat_card('grc-zabbix-sli', 'ti ti-chart-line', summary.services_below > 0 ? 'danger' : (summary.lowest_sli is null ? 'secondary' : 'success'), summary.lowest_sli is null ? '-' : summary.lowest_sli|number_format(2) ~ ' %', __('Lowest service availability', 'grcmanager'), summary.services > 0 ? __('%1$d service(s), %2$d below their objective', 'grcmanager')|format(summary.services, summary.services_below) : __('No service level (SLA) read', 'grcmanager')) }}{% endif %}
       {{ _self.stat_card('grc-zabbix-capacity', 'ti ti-gauge', summary.capacity_assets > 0 ? 'warning' : 'success', summary.capacity_assets, __('Assets with a saturation', 'grcmanager'), __('Disk, memory or processor, over %d days', 'grcmanager')|format(summary.period_days)) }}
    </div>
 
    {% if not readings %}
       <div class="alert alert-info d-flex align-items-start gap-2 mb-3" id="grc-zabbix-empty">
          <i class="ti ti-info-circle fs-2"></i>
-         <div>{{ __('Nothing has been read from Zabbix yet: set up the connection in the configuration, then click "Read now". Until then, every asset concerned is shown as not monitored.', 'grcmanager') }}</div>
+         <div>{{ __('Nothing has been read from %s yet: set up the connection in the configuration, then click "Read now". Until then, every asset concerned is shown as not monitored.', 'grcmanager')|format(nms) }}</div>
       </div>
    {% elseif last_read.error_label %}
       <div class="alert alert-warning d-flex align-items-start gap-2 mb-3">
@@ -60,7 +60,7 @@
          <h3 class="card-title"><i class="ti ti-server-2 me-2"></i>{{ __('Assets and their monitoring', 'grcmanager') }}</h3>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
-      <div class="card-body small pb-0 text-muted">{{ __('Concerned assets: %s. A Zabbix host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address. The availability is the share of time without a high-severity problem over the period.', 'grcmanager')|format(scopes[settings.scope]) }}</div>
+      <div class="card-body small pb-0 text-muted">{{ __('Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address. The availability is the share of time without a high-severity problem over the period.', 'grcmanager')|format(scopes[settings.scope], nms) }}</div>
       {% if rows is empty %}
          <div class="card-body text-muted">{{ __('No computer or network device concerned in your entities.', 'grcmanager') }}</div>
       {% else %}
@@ -89,7 +89,7 @@
                      </td>
                      <td>
                         <span class="badge bg-{{ st.color }}-subtle text-{{ st.color }}-emphasis"><i class="{{ st.icon }} me-1"></i>{{ st.label }}</span>
-                        {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('Zabbix host: %s', 'grcmanager')|format(row.hosts|join(', ')) }}</div>{% endif %}
+                        {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('%1$s host: %2$s', 'grcmanager')|format(nms, row.hosts|join(', ')) }}</div>{% endif %}
                      </td>
                      <td>
                         {% if row.availability is null %}
@@ -193,7 +193,8 @@
       {% endif %}
    </div>
 
-   {# Disponibilité des services (SLA Zabbix), rattachés aux processus métier. #}
+   {# Disponibilité des services (SLA Zabbix), rattachés aux processus métier ; masquée si l'outil ne fournit pas de SLA (issue #1254). #}
+   {% if sla_capable %}
    <div class="card mb-3" id="grc-zabbix-services">
       <div class="card-header">
          <h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Availability of the services (Zabbix SLA)', 'grcmanager') }}</h3>
@@ -254,18 +255,19 @@
          </div>
       {% endif %}
    </div>
+   {% endif %}
 
    {# Hôtes Zabbix sans actif GLPI reconnu. #}
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-zabbix-unmatched">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-help-hexagon me-2"></i>{{ __('Zabbix hosts not matched with a GLPI asset', 'grcmanager') }}</h3>
+            <h3 class="card-title"><i class="ti ti-help-hexagon me-2"></i>{{ __('%s hosts not matched with a GLPI asset', 'grcmanager')|format(nms) }}</h3>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_unmatched }}</span></div>
          </div>
-         <div class="card-body small pb-0 text-muted">{{ __('Check them: the asset may be missing from the inventory, or named differently in GLPI and in Zabbix.', 'grcmanager') }}</div>
+         <div class="card-body small pb-0 text-muted">{{ __('Check them: the asset may be missing from the inventory, or named differently in GLPI and in %s.', 'grcmanager')|format(nms) }}</div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">
-               <thead><tr><th>{{ __('Zabbix host', 'grcmanager') }}</th><th>{{ __('Technical name', 'grcmanager') }}</th><th>{{ __('IP addresses', 'grcmanager') }}</th><th>{{ __('Monitoring', 'grcmanager') }}</th></tr></thead>
+               <thead><tr><th>{{ __('%s host', 'grcmanager')|format(nms) }}</th><th>{{ __('Technical name', 'grcmanager') }}</th><th>{{ __('IP addresses', 'grcmanager') }}</th><th>{{ __('Monitoring', 'grcmanager') }}</th></tr></thead>
                <tbody>
                {% for host in unmatched %}
                   <tr>
@@ -276,7 +278,7 @@
                         {% if host.monitored %}
                            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-activity-heartbeat me-1"></i>{{ __('Monitored', 'grcmanager') }}</span>
                         {% else %}
-                           <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Monitoring disabled in Zabbix', 'grcmanager') }}</span>
+                           <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Monitoring disabled in %s', 'grcmanager')|format(nms) }}</span>
                         {% endif %}
                      </td>
                   </tr>
@@ -290,7 +292,7 @@
    {# Dernière lecture et lecture sur clic ; la connexion se règle dans la configuration (issue #1042). #}
    <div class="card mb-3" id="grc-zabbix-connection">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to Zabbix (read only)', 'grcmanager') }}</h3>
+         <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to %s (read only)', 'grcmanager')|format(nms) }}</h3>
          <div class="card-actions">
             {% if connection.configured %}
                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
@@ -303,7 +305,7 @@
          <p class="small mb-2">
             {% if last_read.date_label %}
                <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(last_read.date_label) }}</span>
-               {% if last_read.version %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">Zabbix {{ last_read.version }}</span>{% endif %}
+               {% if last_read.version %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ nms }} {{ last_read.version }}</span>{% endif %}
                {{ __('%1$d host(s), %2$d problem(s), %3$d service(s).', 'grcmanager')|format(last_read.hosts, last_read.problems, last_read.services) }}
                {% if last_read.truncated %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ __('Only the most recent items were read', 'grcmanager') }}</span>{% endif %}
             {% else %}
@@ -334,7 +336,7 @@
    </div>
 
    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-      <span class="text-muted small me-auto"><i class="ti ti-lock me-1"></i>{{ __('Read only: nothing is ever changed in Zabbix from GLPI.', 'grcmanager') }}</span>
+      <span class="text-muted small me-auto"><i class="ti ti-lock me-1"></i>{{ __('Read only: nothing is ever changed in %s from GLPI.', 'grcmanager')|format(nms) }}</span>
       <a class="btn btn-sm btn-outline-secondary" href="{{ processes_url }}"><i class="ti ti-building-factory-2 me-1"></i>{{ __('Business processes', 'grcmanager') }}</a>
       <a class="btn btn-sm btn-outline-primary" href="{{ audit_url }}"><i class="ti ti-shield-check me-1"></i>{{ __('Technical security', 'grcmanager') }}</a>
    </div>
