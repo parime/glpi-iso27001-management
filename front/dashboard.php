@@ -58,7 +58,9 @@ if ($view === 'perimeters') {
     ]);
 } elseif ((new Dashboard($key))->canViewCurrent()) {
     // Vue d'ensemble ISMS : 48 rangées, au-delà des 24 par défaut (sans quoi GLPI les superpose).
-    (new Grid($key, 26, 48))->showDefault();
+    // Issue #1253 : plus si une carte est posée plus bas (sinon la grille ne s'affiche pas).
+    $rows = \GlpiPlugin\Grcmanager\Services\Dashboard\DefaultDashboardService::rowsNeeded($key, 48);
+    (new Grid($key, 26, $rows))->showDefault();
 } else {
     // Tableau de bord supprimé ou non partagé avec ce profil.
     TemplateRenderer::getInstance()->display('@grcmanager/dashboard_unavailable.html.twig');
