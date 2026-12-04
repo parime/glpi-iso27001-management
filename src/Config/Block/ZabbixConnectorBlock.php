@@ -167,7 +167,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
     /** Essai de la connexion enregistrée : rien n'est lu ni enregistré. */
     private static function test(): void
     {
-        $result = ZabbixConfig::client()->test();
+        $result = ZabbixConfig::driver()->test();
         if ($result['error'] !== '') {
             Session::addMessageAfterRedirect(
                 htmlescape(ZabbixMonitoring::errorMessage($result['error'])),

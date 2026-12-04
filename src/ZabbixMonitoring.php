@@ -29,8 +29,10 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
+use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
+use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixRules as Rules;
 use Html;
 use NetworkEquipment;
@@ -78,7 +80,7 @@ class ZabbixMonitoring extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return __('Zabbix monitoring', 'grcmanager');
+        return __('Monitoring (NMS)', 'grcmanager');
     }
 
     public static function getIcon()
@@ -240,19 +242,25 @@ class ZabbixMonitoring extends CommonGLPI
      * seulement : une lecture en échec ne remplace rien. $automatic : tâche automatique (sans
      * session, pas de contrôle de droits).
      *
+     * Issue #1254 : la lecture passe par le pilote de l'outil choisi (Zabbix, OpManager) ; un
+     * ZabbixClient reçu directement est enveloppé dans son pilote, sans changement de comportement.
+     *
      * @return array{error: string, hosts: int, problems: int, services: int, truncated: bool}
      */
-    public static function read(?ZabbixClient $client = null, bool $automatic = false): array
+    public static function read(MonitoringDriver|ZabbixClient|null $driver = null, bool $automatic = false): array
     {
         $result = ['error' => '', 'hosts' => 0, 'problems' => 0, 'services' => 0, 'truncated' => false];
         if (!$automatic && !self::canManage()) {
             return ['error' => 'rights'] + $result;
         }
-        $client ??= ZabbixConfig::client();
+        if ($driver instanceof ZabbixClient) {
+            $driver = new ZabbixDriver($driver);
+        }
+        $driver ??= ZabbixConfig::driver();
         $settings = ZabbixConfig::settings();
         $nowDate = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $now = (int) strtotime($nowDate);
-        $fetch = $client->fetch($settings['period_days'], $now);
+        $fetch = $driver->fetch($settings['period_days'], $now);
         $previous = ZabbixConfig::lastRead();
         if ($fetch['error'] !== '' || !$fetch['complete']) {
             $error = $fetch['error'] !== '' ? $fetch['error'] : ZabbixClient::ERROR_INVALID;
@@ -262,9 +270,9 @@ class ZabbixMonitoring extends CommonGLPI
             return ['error' => $error] + $result;
         }
 
-        $hosts = ZabbixClient::hostRows($fetch['hosts']);
-        $problems = ZabbixClient::problemRows($fetch['events'], $fetch['open'], $fetch['recoveries']);
-        $services = ZabbixClient::serviceRows($fetch['slas']);
+        $hosts = $fetch['hosts'];
+        $problems = $fetch['problems'];
+        $services = $fetch['services'];
         self::store(ZabbixConfig::entity(), $hosts, $problems, $services, $nowDate);
         $result = [
             'error'     => '',

@@ -61,7 +61,7 @@ final class ZabbixMonitoringFeature implements
         return [
             // Disponibilité des services du mois (SLA Zabbix), la plus basse.
             'zabbix_month_availability' => [
-                'label'     => __('Service availability this month, lowest (%) (Zabbix)', 'grcmanager'),
+                'label'     => __('Service availability this month, lowest (%) (NMS)', 'grcmanager'),
                 'unit'      => '%',
                 'direction' => KriRules::LOWER_IS_WORSE,
                 'rights'    => ['computer' => READ],
@@ -71,7 +71,7 @@ final class ZabbixMonitoringFeature implements
             ],
             // Problèmes ouverts de gravité haute.
             'zabbix_open_high_problems' => [
-                'label'     => __('Open high-severity problems (Zabbix)', 'grcmanager'),
+                'label'     => __('Open high-severity problems (NMS)', 'grcmanager'),
                 'unit'      => '',
                 'direction' => KriRules::HIGHER_IS_WORSE,
                 'rights'    => ['computer' => READ],
@@ -81,7 +81,7 @@ final class ZabbixMonitoringFeature implements
             ],
             // Actifs critiques non supervisés.
             'zabbix_unmonitored_critical' => [
-                'label'     => __('Critical assets not monitored (Zabbix)', 'grcmanager'),
+                'label'     => __('Critical assets not monitored (NMS)', 'grcmanager'),
                 'unit'      => '',
                 'direction' => KriRules::HIGHER_IS_WORSE,
                 'rights'    => ['computer' => READ],
@@ -94,7 +94,7 @@ final class ZabbixMonitoringFeature implements
 
     public static function controlEvidenceTitle(): string
     {
-        return __('Zabbix monitoring', 'grcmanager');
+        return __('Monitoring (NMS)', 'grcmanager');
     }
 
     public static function controlEvidenceTemplate(): string

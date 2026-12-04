@@ -103,7 +103,7 @@ final class Security360MoreSourcesFeature implements AssetSecuritySourcesProvide
                 'compute'   => [self::class, 'edr'],
             ],
             'monitoring' => [
-                'label'     => __('Monitoring (Zabbix)', 'grcmanager'),
+                'label'     => __('Monitoring (NMS)', 'grcmanager'),
                 'icon'      => 'ti ti-activity-heartbeat',
                 'itemtypes' => $both,
                 'weight'    => 1,

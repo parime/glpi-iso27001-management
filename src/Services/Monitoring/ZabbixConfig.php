@@ -100,6 +100,14 @@ final class ZabbixConfig
         return $normalized;
     }
 
+    /**
+     * Issue #1254 : pilote de l'outil de supervision configuré.
+     */
+    public static function driver(): MonitoringDriver
+    {
+        return new ZabbixDriver(self::client());
+    }
+
     public static function client(): ZabbixClient
     {
         $stored = (string) (self::values()[self::TOKEN_KEY] ?? '');

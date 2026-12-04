@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Monitoring (NMS)"
+msgstr "Überwachung (NMS)"
+
+msgid "Open high-severity problems (NMS)"
+msgstr "Offene Probleme hoher Schwere (NMS)"
+
+msgid "Critical assets not monitored (NMS)"
+msgstr "Nicht überwachte kritische Assets (NMS)"
+
+msgid "Service availability this month, lowest (%) (NMS)"
+msgstr "Dienstverfügbarkeit dieses Monats, niedrigste (%) (NMS)"
