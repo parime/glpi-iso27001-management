@@ -96,7 +96,9 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
             'accounts' => [
                 $account(['account' => 'demo-leaver', 'glpi_users_id' => 2, 'glpi_user_active' => false,
                     'entities_id' => $this->entity, 'severity' => 'critical',
-                    'findings' => [['code' => 'glpi_disabled', 'label' => 'GLPI user disabled', 'severity' => 'critical']]]),
+                    'findings' => [
+                        ['code' => 'glpi_disabled', 'label' => 'GLPI user disabled', 'severity' => 'critical'],
+                    ]]),
                 $account(['account' => 'demo-admin', 'privileged' => true, 'role' => 'Administrator',
                     'glpi_users_id' => 2, 'glpi_user_active' => true, 'entities_id' => $this->entity]),
                 $account(['account' => 'demo-ops', 'glpi_users_id' => 2, 'glpi_user_active' => true,
@@ -139,11 +141,12 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
     public function testAccountsAreFrozenSuggestedAndDecided(): void
     {
         $draft = $this->campaign(false);
-        $this->assertSame(0, AccessReviewContainerAccount::snapshot($draft, $this->fakeReview()), 'Draft: nothing copied.');
+        $this->assertSame(0, AccessReviewContainerAccount::snapshot($draft, $this->fakeReview()), 'Draft.');
 
         $campaign = $this->campaign(true);
-        $this->assertSame(4, AccessReviewContainerAccount::snapshot($campaign, $this->fakeReview()), 'Entity of the campaign only.');
-        $this->assertSame(0, AccessReviewContainerAccount::snapshot($campaign, $this->fakeReview()), 'Copied once only.');
+        $review = $this->fakeReview();
+        $this->assertSame(4, AccessReviewContainerAccount::snapshot($campaign, $review), 'Campaign entity only.');
+        $this->assertSame(0, AccessReviewContainerAccount::snapshot($campaign, $review), 'Copied once only.');
 
         // Une revue figée reste visible, même sans le plugin.
         $this->assertNotSame('', (new AccessReviewContainerAccount())->getTabNameForItem($campaign));
@@ -169,10 +172,11 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
 
         $actor = (int) \Session::getLoginUserID();
         $leaver = $lines['demo-leaver']['id'];
-        $this->assertNotSame('', AccessReviewContainerAccount::decide($leaver, 'keep', '', $actor), 'Keeping must be justified.');
+        $this->assertNotSame('', AccessReviewContainerAccount::decide($leaver, 'keep', '', $actor), 'Justify.');
         $this->assertNotSame('', AccessReviewContainerAccount::decide($leaver, 'modify', 'x', $actor));
         $this->assertSame('', AccessReviewContainerAccount::decide($leaver, 'remove', '', $actor));
-        $this->assertSame('', AccessReviewContainerAccount::decide($lines['demo-admin']['id'], 'keep', 'Named admin', $actor));
+        $admin = $lines['demo-admin']['id'];
+        $this->assertSame('', AccessReviewContainerAccount::decide($admin, 'keep', 'Named admin', $actor));
         $data = AccessReviewContainerAccount::tabData($campaign);
         $this->assertSame([2, 2], [$data['pending'], $data['decided']]);
 
@@ -180,7 +184,10 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
         $this->assertNull(AccessReviewContainerAccount::evidence('A.8.5'));
         $evidence = AccessReviewContainerAccount::evidence('A.5.18');
         $this->assertNotNull($evidence);
-        $this->assertSame([4, 2, 1, 1], [$evidence['accounts'], $evidence['pending'], $evidence['removed'], $evidence['stale']]);
+        $this->assertSame(
+            [4, 2, 1, 1],
+            [$evidence['accounts'], $evidence['pending'], $evidence['removed'], $evidence['stale']]
+        );
         $this->assertContains(ContainerAccessReviewFeature::class, FeatureRegistry::implementing(
             \GlpiPlugin\Grcmanager\Feature\ControlEvidenceProvider::class
         ));

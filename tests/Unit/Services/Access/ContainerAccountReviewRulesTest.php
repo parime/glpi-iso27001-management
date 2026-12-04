@@ -38,7 +38,8 @@ final class ContainerAccountReviewRulesTest extends TestCase
             'platform' => 'portainer', 'source' => 'portainer-demo', 'connections_id' => 3,
             'account' => 'alice', 'kind' => 'user', 'privileged' => false, 'role' => 'Standard user',
             'scope' => 'production', 'findings' => [], 'severity' => '', 'glpi_users_id' => 12,
-            'glpi_user_active' => true, 'entities_id' => 5, 'url' => '/plugins/dockerinventory/front/portaineraccess.php',
+            'glpi_user_active' => true, 'entities_id' => 5,
+            'url' => '/plugins/dockerinventory/front/portaineraccess.php',
         ];
     }
 
@@ -89,7 +90,8 @@ final class ContainerAccountReviewRulesTest extends TestCase
                     'url' => 'javascript:alert(1)', 'severity' => 'bogus']),
             ],
             'sources' => [
-                ['platform' => 'portainer', 'connections_id' => 3, 'name' => 'portainer-demo', 'date' => '2026-01-10 08:00:00'],
+                ['platform' => 'portainer', 'connections_id' => 3, 'name' => 'portainer-demo',
+                    'date' => '2026-01-10 08:00:00'],
                 ['platform' => 'kubernetes', 'connections_id' => 4, 'name' => 'cluster', 'date' => ''],
             ],
         ];
