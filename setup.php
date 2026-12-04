@@ -295,6 +295,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\AccessReviewBmcAccount::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\AccessReview::class],
     ]);
+    // Issue #1269 : onglet « Comptes des plateformes de conteneurs » des campagnes de revue des accès
+    // (affiché seulement avec le plugin Inventaire Docker, ou si des comptes sont déjà figés).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\AccessReviewContainerAccount::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\AccessReview::class],
+    ]);
     // Issue #859 : onglet « Comptes à privilèges » des campagnes de revue des accès (coffre-fort).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PrivilegedVault::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\AccessReview::class],
