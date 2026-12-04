@@ -1509,44 +1509,54 @@ ni le score de maturité.
 6. Les libellés de l'échelle se renomment dans la configuration du plugin, cadre
    **Échelle de maturité par mesure** (un champ vide garde le libellé par défaut, traduit).
 
-### Étape 49 : Lire la supervision Zabbix (mesures A.8.16, A.8.6 et A.5.30)
+### Étape 49 : Lire la supervision NMS (mesures A.8.16, A.8.6 et A.5.30)
 
 L'auditeur demande comment les serveurs et services sont surveillés, s'ils sont disponibles comme
-prévu et si leur capacité est suivie. Le plugin lit votre serveur **Zabbix en lecture seule** et
-rapproche ses hôtes des ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans
-Zabbix. Il faut le droit du plugin et la lecture native des ordinateurs.
+prévu et si leur capacité est suivie. Le module **Supervision (NMS)** lit votre outil de supervision
+réseau **en lecture seule**, Zabbix ou ManageEngine OpManager, et rapproche ses hôtes des
+ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans l'outil. Il faut le droit
+du plugin et la lecture native des ordinateurs.
 
-1. Dans Zabbix, préparez un compte de lecture : Utilisateurs > Rôles utilisateur, un rôle de type
-   Utilisateur dont l'API est limitée à host.get, problem.get, event.get, service.get, sla.get et
-   sla.getsli ; Utilisateurs > Utilisateurs, un utilisateur de ce rôle dans un groupe qui a la
-   lecture des groupes d'hôtes à superviser ; Utilisateurs > Jetons d'API, un jeton pour lui.
+1. Préparez un compte de lecture dans votre outil :
+   - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
+     limitée à host.get, problem.get, event.get, service.get, sla.get et sla.getsli ;
+     Utilisateurs > Utilisateurs, un utilisateur de ce rôle dans un groupe qui a la lecture des
+     groupes d'hôtes à superviser ; Utilisateurs > Jetons d'API, un jeton pour lui.
+   - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
+     équipements à superviser, avec l'accès à l'API REST activé (désactivé par défaut) ; connecté
+     avec lui, icône d'engrenage > Quick Links > REST API Key pour copier sa clé.
 2. Ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs** (ou le bouton **Régler la
-   connexion** de Sécurité technique > **Supervision Zabbix**). Dans **Connexion à Zabbix (lecture
-   seule)**, saisissez l'adresse de l'interface Zabbix (par exemple
-   `https://zabbix.exemple.test/zabbix`) et le jeton, choisissez l'entité des lectures puis
-   enregistrez ; **Tester la connexion** vérifie l'adresse et le jeton sans rien lire. Le jeton est
-   chiffré par GLPI et n'est jamais réaffiché. Un serveur sur une adresse
+   connexion** de Sécurité technique > **Supervision (NMS)**). Choisissez le **Type de NMS**
+   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux de l'autre type sont gardés.
+   Saisissez l'adresse (par exemple `https://zabbix.exemple.test/zabbix` ou
+   `https://opmanager.exemple.test:8061`) et le jeton ou la clé, choisissez l'entité des lectures
+   puis enregistrez ; **Tester la connexion** vérifie l'adresse et le secret sans rien enregistrer.
+   Le jeton ou la clé est chiffré par GLPI et n'est jamais réaffiché. Un serveur sur une adresse
    interne demande d'autoriser les adresses internes (Configuration du plugin > Connexions
    sortantes).
-3. Sur la page **Supervision Zabbix**, cliquez sur **Lire maintenant**. Une lecture en échec ne remplace pas la précédente ; la case
-   « Lire automatiquement chaque jour » active la tâche automatique « zabbix », désactivée par
-   défaut.
+3. Sur la page **Supervision (NMS)**, cliquez sur **Lire maintenant**. Une lecture en échec ne
+   remplace pas la précédente ; la case « Lire automatiquement chaque jour » active la tâche
+   automatique « zabbix » (nom gardé pour les deux outils), désactivée par défaut.
 4. Dans **Quels actifs doivent être supervisés ?**, choisissez les actifs concernés (actifs
    critiques, serveurs et matériels réseau, par défaut) et la période des problèmes.
 5. Les compteurs donnent le taux d'actifs supervisés, les **actifs critiques non supervisés**, les
-   problèmes ouverts de gravité haute, la disponibilité de service la plus faible et les actifs
-   saturés (disque, mémoire, processeur). La liste des actifs montre pour chacun sa supervision, sa
-   disponibilité mesurée, ses problèmes ouverts et son plus long arrêt comparé au RTO des processus
-   métier qui en dépendent.
+   problèmes ouverts de gravité haute et les actifs saturés (disque, mémoire, processeur) ; avec
+   Zabbix, aussi la disponibilité de service la plus faible. La liste des actifs montre pour chacun
+   sa supervision, sa disponibilité mesurée, ses problèmes ouverts et son plus long arrêt comparé au
+   RTO des processus métier qui en dépendent.
 6. Dans **Problèmes des N derniers jours**, un problème de gravité haute peut être **proposé comme
    incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic.
-7. Dans **Disponibilité des services (SLA Zabbix)**, rattachez chaque service au processus métier
-   qu'il porte. Les hôtes Zabbix non rapprochés d'un actif sont listés à part.
-8. Sur la fiche des mesures A.8.16, A.8.6 et A.5.30, le cadre « Supervision Zabbix » montre la
-   couverture, les saturations ou la disponibilité, avec la date de la lecture. Les ordinateurs,
-   matériels réseau et processus métier ont un onglet « Supervision Zabbix », et les indicateurs de
-   risque proposent trois sources : disponibilité des services du mois, problèmes ouverts de
-   gravité haute, actifs critiques non supervisés.
+7. Avec Zabbix, dans **Disponibilité des services (SLA Zabbix)**, rattachez chaque service au
+   processus métier qu'il porte. OpManager ne fournit pas de SLA par les appels lus : ce cadre est
+   alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
+8. Avec OpManager, un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
+   série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue, sans
+   durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+9. Sur la fiche des mesures A.8.16, A.8.6 et A.5.30, le cadre « Supervision (NMS) » montre la
+   couverture, les saturations ou la disponibilité, avec la date de la lecture et l'outil lu. Les
+   ordinateurs, matériels réseau et processus métier ont un onglet « Supervision (NMS) », et les
+   indicateurs de risque proposent trois sources : disponibilité des services du mois, problèmes
+   ouverts de gravité haute, actifs critiques non supervisés.
 
 ### Étape 50 : Recenser et contrôler les cartes de gestion des serveurs (mesures A.8.2, A.8.9 et A.8.22)
 
@@ -1891,7 +1901,7 @@ sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
    de fin de support déjà rempli ; une fin de vie constructeur atteinte est critique.
 3. **EDR** : avec le connecteur SentinelOne, l'onglet montre si un agent actif protège l'ordinateur
    et si des alertes attendent une vérification.
-4. **Supervision**, **sauvegardes** et **journaux** : après une lecture Zabbix ou un import des
+4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix ou OpManager) ou un import des
    outils de sauvegarde et de collecte, l'actif affiche son état et le lien vers la page du module.
 
 Le score global tient compte de toutes les sources évaluées ; aucune n'est modifiée depuis l'onglet.
@@ -2278,7 +2288,7 @@ avec un pourcentage d'avancement :
 3. **Donner les droits à un profil** : seul Super-Admin utilise le plugin après l'installation ;
    ouvrez un profil, puis son onglet GRC Manager.
 4. **Choisir le groupe RSSI** : ses membres voient tous les audits et leurs documents.
-5. **Tester au moins un connecteur** (SentinelOne, Zabbix, Uptime Kuma, GitHub ou GitLab,
+5. **Tester au moins un connecteur** (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub ou GitLab,
    endoflife.date) : l'étape est faite après une première lecture réussie.
 6. **Cadrer la SoA** : répondez à toutes les questions de l'écran **Cadrage de la SoA**, dans le
    menu GRC.
@@ -2364,7 +2374,7 @@ ordinateurs et des matériels réseau.
      fin de vie des matériels, retard des correctifs, licences ;
    - **Durcissement** : contrôles techniques automatiques, conformité de configuration, chiffrement
      des disques (l'audit de l'Active Directory est dans **GRC & Conformité > Accès et comptes**) ;
-   - **Supervision** : journalisation, Zabbix, Uptime Kuma, contrôleurs de serveurs ;
+   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager), Uptime Kuma, contrôleurs de serveurs ;
    - **Sauvegardes et réseau** : sauvegardes, messagerie et domaines, matrice des flux ;
    - **Sites et développement** : sécurité physique, développement sécurisé, sécurité du code.
 2. La barre d'onglets en haut de chaque page montre un onglet par thème ; la seconde barre montre les
@@ -2497,7 +2507,7 @@ session.
 | Page de configuration du plugin | Outils > GRC Manager (une seule longue page) | Configuration > Plugins > GRC Manager, en huit onglets |
 | Changement de taille de la matrice des risques | Outils | Configuration > Plugins > GRC Manager, onglet Risques |
 | Création et import de référentiels personnalisés | GRC > Conformité > Référentiels personnalisés | Configuration, onglet **Référentiels** |
-| Connexion à Zabbix, Uptime Kuma, Veeam, serveur DNS de la messagerie | page de chaque écran | Configuration, onglet **Connecteurs** |
+| Connexion à Zabbix ou OpManager (Supervision NMS), Uptime Kuma, Veeam, serveur DNS de la messagerie | page de chaque écran | Configuration, onglet **Connecteurs** |
 | Connexion à Microsoft Entra ID (Graph), GitHub et GitLab | page de chaque écran | Configuration, onglet **Connecteurs** |
 | Groupes d'accès distant de la couverture MFA | Couverture MFA | Configuration, onglet **Personnes et politiques** |
 | Ordinateurs à chiffrer, délais des correctifs, éditeurs de logiciels suivis, journalisation attendue, actifs à sauvegarder | page de chaque écran | Configuration, onglet **Parc** |
@@ -4322,40 +4332,52 @@ optional: they change neither the implementation status of the controls nor the 
 6. The labels of the scale are renamed in the plugin configuration, box **Maturity scale by
    control** (an empty field keeps the default label, translated).
 
-### Step 49: Read the Zabbix monitoring (controls A.8.16, A.8.6 and A.5.30)
+### Step 49: Read the NMS monitoring (controls A.8.16, A.8.6 and A.5.30)
 
 The auditor asks how servers and services are monitored, whether they are as available as planned
-and whether their capacity is followed up. The plugin reads your **Zabbix server in read only** and
-matches its hosts with the computers and network devices of GLPI; it never changes anything in
-Zabbix. You need the plugin right and the native read right on computers.
+and whether their capacity is followed up. The **Monitoring (NMS)** module reads your network
+monitoring system **in read only**, Zabbix or ManageEngine OpManager, and matches its hosts with
+the computers and network devices of GLPI; it never changes anything in the tool. It needs the
+plugin right and the native read right on computers.
 
-1. In Zabbix, prepare a reading account: Users > User roles, a role of type User whose API is
-   limited to host.get, problem.get, event.get, service.get, sla.get and sla.getsli; Users > Users,
-   a user with this role in a group that can read the host groups to monitor; Users > API tokens, a
-   token for this user.
-2. Open Setup > Plugins > GRC Manager, **Connectors** tab (or the **Set up the connection** button of
-   Technical security > **Zabbix monitoring**). In **Connection to Zabbix (read only)**, enter
-   the address of the Zabbix interface (for example `https://zabbix.example.test/zabbix`) and the
-   token, choose the entity of the readings and save; **Test the connection** checks the address and
-   the token without reading anything. The token is encrypted by GLPI and never
+1. Prepare a read account in your tool:
+   - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
+     problem.get, event.get, service.get, sla.get and sla.getsli; Users > Users, a user with this
+     role in a group that can read the host groups to monitor; Users > API tokens, a token for it.
+   - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
+     REST API access enabled (disabled by default); logged in as this user, gear icon > Quick
+     Links > REST API Key to copy its key.
+2. Open Setup > Plugins > GRC Manager, **Connectors** tab (or the **Set up the connection** button
+   of Technical security > **Monitoring (NMS)**). Choose the **NMS type** (Zabbix by default): only
+   the fields of this type are shown, those of the other type are kept. Enter the address (for
+   example `https://zabbix.example.test/zabbix` or `https://opmanager.example.test:8061`) and the
+   token or key, choose the entity of the readings, then save; **Test the connection** checks the
+   address and the secret without saving anything. The token or key is encrypted by GLPI and never
    displayed again. A server on an internal address requires allowing internal addresses (plugin
    configuration > Outgoing connections).
-3. On the **Zabbix monitoring** page, click **Read now**. A failed reading does not replace the previous one; the box "Read
-   automatically every day" enables the automatic action "zabbix", disabled by default.
-4. In **Which assets must be monitored?**, choose the concerned assets (critical assets, servers
-   and network devices, by default) and the period of the problems.
-5. The counters give the share of monitored assets, the **critical assets not monitored**, the open
-   high-severity problems, the lowest service availability and the saturated assets (disk, memory,
-   processor). The asset list shows for each one its monitoring, measured availability, open
-   problems and longest outage compared with the RTO of the business processes that depend on it.
-6. In **Problems over the last N days**, a high-severity problem can be **proposed as a security
-   incident** or turned into a **ticket**: it is only created when you click.
-7. In **Availability of the services (Zabbix SLA)**, link each service to the business process it
-   supports. Zabbix hosts not matched with an asset are listed separately.
-8. On controls A.8.16, A.8.6 and A.5.30, the "Zabbix monitoring" box shows the coverage, the
-   saturations or the availability, with the date of the reading. Computers, network devices and
-   business processes have a "Zabbix monitoring" tab, and risk indicators offer three sources:
-   service availability of the month, open high-severity problems, critical assets not monitored.
+3. On the **Monitoring (NMS)** page, click **Read now**. A failed reading does not replace the
+   previous one; the "Read automatically every day" box enables the "zabbix" automatic action (name
+   kept for both tools), disabled by default.
+4. In **Which assets must be monitored?**, choose the assets concerned (critical assets, servers and
+   network devices, by default) and the period of the problems.
+5. The counters give the rate of monitored assets, the **critical assets not monitored**, the open
+   high-severity problems and the saturated assets (disk, memory, processor); with Zabbix, also the
+   lowest service availability. The list of assets shows for each its monitoring, its measured
+   availability, its open problems and its longest outage compared with the RTO of the business
+   processes that depend on it.
+6. In **Problems of the last N days**, a high-severity problem can be **proposed as a security
+   incident** or turned into a **ticket**: it is only created on your click.
+7. With Zabbix, in **Availability of the services (Zabbix SLA)**, link each service to the business
+   process it supports. OpManager provides no SLA through the calls read: this frame is then
+   hidden. Hosts not matched with an asset are listed apart.
+8. With OpManager, a device is matched by its name or its IP address (no serial number in the
+   device list); an alarm back to "Clear" shows as resolved, with no known duration, because
+   OpManager only gives the time of its last change.
+9. On the record of controls A.8.16, A.8.6 and A.5.30, the "Monitoring (NMS)" frame shows the
+   coverage, the saturations or the availability, with the date of the reading and the tool read.
+   Computers, network devices and business processes have a "Monitoring (NMS)" tab, and risk
+   indicators offer three sources: service availability of the month, open high-severity problems,
+   critical assets not monitored.
 
 ### Step 50: Inventory and check the server management controllers (controls A.8.2, A.8.9 and A.8.22)
 
@@ -4686,7 +4708,7 @@ source only appears once its data has been imported.
    support cache already filled; a manufacturer end of life reached is critical.
 3. **EDR**: with the SentinelOne connector, the tab shows whether an active agent protects the
    computer and whether alerts are waiting to be reviewed.
-4. **Monitoring**, **backups** and **logs**: after a Zabbix reading or an import from the backup and
+4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix or OpManager) or an import from the backup and
    log collection tools, the asset shows its status and the link to the module page.
 
 The overall score takes every evaluated source into account; nothing is changed from the tab.
@@ -5060,7 +5082,7 @@ completion percentage:
 3. **Give the rights to a profile**: after installation, only Super-Admin can use the plugin;
    open a profile, then its GRC Manager tab.
 4. **Choose the CISO group**: its members can see every audit and its documents.
-5. **Test at least one connector** (SentinelOne, Zabbix, Uptime Kuma, GitHub or GitLab,
+5. **Test at least one connector** (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub or GitLab,
    endoflife.date): the step is done after a first successful read.
 6. **Scope the Statement of Applicability**: answer every question of the **SoA scoping** screen,
    in the GRC menu.
@@ -5143,7 +5165,7 @@ devices.
      end of life, late patches, licences;
    - **Hardening**: automated technical checks, configuration compliance, disk encryption (the Active
      Directory audit is in **GRC & Compliance > Access and accounts**);
-   - **Monitoring**: logging, Zabbix, Uptime Kuma, server management controllers;
+   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager), Uptime Kuma, server management controllers;
    - **Backups and network**: backups, mail and domains, network flow matrix;
    - **Sites and development**: physical security, secure development, code security.
 2. The tab bar at the top of each page shows one tab per theme; the second bar shows the pages of the
@@ -5272,7 +5294,7 @@ work, and the breadcrumb at the top of each page shows the new location.
 | Configuration page of the plugin | Tools > GRC Manager (one long page) | Setup > Plugins > GRC Manager, in eight tabs |
 | Change of the risk matrix size | Tools | Setup > Plugins > GRC Manager, Risks tab |
 | Creation and import of custom frameworks | GRC > Compliance > Custom frameworks | Setup, **Frameworks** tab |
-| Connection to Zabbix, Uptime Kuma, Veeam, DNS server of the mail checks | page of each screen | Setup, **Connectors** tab |
+| Connection to Zabbix or OpManager (NMS monitoring), Uptime Kuma, Veeam, DNS server of the mail checks | page of each screen | Setup, **Connectors** tab |
 | Connection to Microsoft Entra ID (Graph), GitHub and GitLab | page of each screen | Setup, **Connectors** tab |
 | Remote access groups of the MFA coverage | MFA coverage | Setup, **People and policies** tab |
 | Computers to encrypt, patch deadlines, watched software publishers, expected logging, assets to back up | page of each screen | Setup, **Fleet** tab |

@@ -23,9 +23,9 @@ use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\ZabbixMonitoring;
 
 /**
- * Issue #836 : supervision lue dans Zabbix (lecture seule). Aide de la page, trois sources de KRI et cadre de
- * preuve des mesures A.8.16, A.8.6 et A.5.30, déclarés ici plutôt que dans les listes communes (voir
- * FeatureRegistry).
+ * Issue #836 : supervision lue dans Zabbix (lecture seule) ; « Supervision (NMS) » avec OpManager
+ * depuis #1254. Aide de la page, trois sources de KRI et cadre de preuve des mesures A.8.16, A.8.6
+ * et A.5.30, déclarés ici plutôt que dans les listes communes (voir FeatureRegistry).
  */
 final class ZabbixMonitoringFeature implements
     RiskIndicatorSourcesProvider,
@@ -37,18 +37,19 @@ final class ZabbixMonitoringFeature implements
         return [
             'zabbixmonitoring' => [
                 'purpose'   => __(
-                    'Reads your Zabbix monitoring server, in read only: hosts, problems and availability of the '
-                        . 'services. Hosts are matched with the computers and network devices of GLPI to show the '
-                        . 'assets that nobody monitors, the measured availability compared with the recovery time '
-                        . 'objectives of the business processes, and the saturations of disk, memory or processor.',
+                    'Reads your network monitoring system (NMS: Zabbix or ManageEngine OpManager), in read only: '
+                        . 'hosts, problems and, with Zabbix, availability of the services. Hosts are matched with the '
+                        . 'computers and network devices of GLPI to show the assets that nobody monitors, the measured '
+                        . 'availability compared with the recovery time objectives of the business processes, and the '
+                        . 'saturations of disk, memory or processor.',
                     'grcmanager'
                 ),
                 'expected'  => __(
-                    'Enter the address of the Zabbix server and the API token of a read-only Zabbix user, read now, '
-                        . 'then follow up the critical assets not monitored, the open high-severity problems and the '
-                        . 'services below their objective. A high-severity problem can be turned into a security '
-                        . 'incident or a ticket with one click; nothing is created automatically and nothing is '
-                        . 'changed in Zabbix.',
+                    'Choose the NMS type, enter the address of its server and the API token or key of a read-only '
+                        . 'user, read now, then follow up the critical assets not monitored, the open high-severity '
+                        . 'problems and the services below their objective. A high-severity problem can be turned into '
+                        . 'a security incident or a ticket with one click; nothing is created automatically and '
+                        . 'nothing is changed in the NMS.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, controls A.8.16, A.8.6 and A.5.30', 'grcmanager'),
@@ -61,7 +62,7 @@ final class ZabbixMonitoringFeature implements
         return [
             // Disponibilité des services du mois (SLA Zabbix), la plus basse.
             'zabbix_month_availability' => [
-                'label'     => __('Service availability this month, lowest (%) (Zabbix)', 'grcmanager'),
+                'label'     => __('Service availability this month, lowest (%) (NMS)', 'grcmanager'),
                 'unit'      => '%',
                 'direction' => KriRules::LOWER_IS_WORSE,
                 'rights'    => ['computer' => READ],
@@ -71,7 +72,7 @@ final class ZabbixMonitoringFeature implements
             ],
             // Problèmes ouverts de gravité haute.
             'zabbix_open_high_problems' => [
-                'label'     => __('Open high-severity problems (Zabbix)', 'grcmanager'),
+                'label'     => __('Open high-severity problems (NMS)', 'grcmanager'),
                 'unit'      => '',
                 'direction' => KriRules::HIGHER_IS_WORSE,
                 'rights'    => ['computer' => READ],
@@ -81,7 +82,7 @@ final class ZabbixMonitoringFeature implements
             ],
             // Actifs critiques non supervisés.
             'zabbix_unmonitored_critical' => [
-                'label'     => __('Critical assets not monitored (Zabbix)', 'grcmanager'),
+                'label'     => __('Critical assets not monitored (NMS)', 'grcmanager'),
                 'unit'      => '',
                 'direction' => KriRules::HIGHER_IS_WORSE,
                 'rights'    => ['computer' => READ],
@@ -94,7 +95,7 @@ final class ZabbixMonitoringFeature implements
 
     public static function controlEvidenceTitle(): string
     {
-        return __('Zabbix monitoring', 'grcmanager');
+        return __('Monitoring (NMS)', 'grcmanager');
     }
 
     public static function controlEvidenceTemplate(): string

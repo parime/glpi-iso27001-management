@@ -50,7 +50,7 @@ work, and the breadcrumb at the top of each page shows the new location.
 | Configuration page of the plugin | Tools > GRC Manager (one long page) | Setup > Plugins > GRC Manager, in eight tabs |
 | Change of the risk matrix size | Tools | Setup > Plugins > GRC Manager, Risks tab |
 | Creation and import of custom frameworks | GRC > Compliance > Custom frameworks | Setup, **Frameworks** tab |
-| Connection to Zabbix, Uptime Kuma, Veeam, DNS server of the mail checks | page of each screen | Setup, **Connectors** tab |
+| Connection to Zabbix or OpManager (NMS monitoring), Uptime Kuma, Veeam, DNS server of the mail checks | page of each screen | Setup, **Connectors** tab |
 | Connection to Microsoft Entra ID (Graph), GitHub and GitLab | page of each screen | Setup, **Connectors** tab |
 | Remote access groups of the MFA coverage | MFA coverage | Setup, **People and policies** tab |
 | Computers to encrypt, patch deadlines, watched software publishers, expected logging, assets to back up | page of each screen | Setup, **Fleet** tab |

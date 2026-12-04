@@ -12,7 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1042 : connexion à Zabbix et actifs à superviser (déplacés de front/zabbixmonitoring.php).
+{# Issue #1254 : outil de supervision (NMS) choisi, Zabbix ou OpManager, et champs propres à chacun.
+   Issue #1042 : connexion à Zabbix et actifs à superviser (déplacés de front/zabbixmonitoring.php).
    Le jeton n'est jamais renvoyé au navigateur : le champ reste vide, un badge indique s'il est enregistré. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set z = zabbix %}
@@ -20,7 +21,7 @@
 <div class="card mb-3" id="grc-zabbix-config">
   <div class="card-body">
     <h4 class="d-flex align-items-center flex-wrap gap-2">
-      <i class="ti ti-activity-heartbeat"></i>{{ __('Connection to Zabbix (read only)', 'grcmanager') }}
+      <i class="ti ti-activity-heartbeat"></i>{{ __('Connection to %s (read only)', 'grcmanager')|format(z.nms_name) }}
       {% if z.configured %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
       {% else %}
@@ -41,35 +42,72 @@
       <span class="ms-1 text-secondary"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(z.page_path) }}</span>
       {% if z.last_error %}<span class="d-block text-danger mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ z.last_error }}</span>{% endif %}
     </p>
-    <p class="small text-muted mb-1">{{ __('How to prepare Zabbix:', 'grcmanager') }}</p>
-    <ol class="small text-muted">
-      <li>{{ __('Users > User roles: create a role of type User with API access limited to the methods host.get, problem.get, event.get, service.get, sla.get and sla.getsli.', 'grcmanager') }}</li>
-      <li>{{ __('Users > Users: create a user with this role, in a user group with read permission on the host groups to monitor (and on the services).', 'grcmanager') }}</li>
-      <li>{{ __('Users > API tokens: create a token for this user, then copy it here with the address of the Zabbix interface.', 'grcmanager') }}</li>
-    </ol>
+    <div class="grc-nms-fields" data-grc-nms="zabbix">
+      <p class="small text-muted mb-1">{{ __('How to prepare Zabbix:', 'grcmanager') }}</p>
+      <ol class="small text-muted">
+        <li>{{ __('Users > User roles: create a role of type User with API access limited to the methods host.get, problem.get, event.get, service.get, sla.get and sla.getsli.', 'grcmanager') }}</li>
+        <li>{{ __('Users > Users: create a user with this role, in a user group with read permission on the host groups to monitor (and on the services).', 'grcmanager') }}</li>
+        <li>{{ __('Users > API tokens: create a token for this user, then copy it here with the address of the Zabbix interface.', 'grcmanager') }}</li>
+      </ol>
+    </div>
+    <div class="grc-nms-fields" data-grc-nms="opmanager">
+      <p class="small text-muted mb-1">{{ __('How to prepare OpManager:', 'grcmanager') }}</p>
+      <ol class="small text-muted">
+        <li>{{ __('Settings > User Management: edit (or create) a user with read-only access to the devices to monitor, and enable its REST API access (disabled by default).', 'grcmanager') }}</li>
+        <li>{{ __('Logged in as this user, gear icon > Quick Links > REST API Key: copy the key here with the address of the OpManager server.', 'grcmanager') }}</li>
+        <li>{{ __('Only the devices and their alarms are read (listDevices and listAlarms); OpManager provides no service level (SLA) through them.', 'grcmanager') }}</li>
+      </ol>
+    </div>
     {% if not z.allow_private %}
       <div class="alert alert-info small py-2">
-        <i class="ti ti-info-circle me-1"></i>{{ __('A Zabbix server on an internal address (private network) is refused by default: an administrator can allow internal addresses in the plugin configuration.', 'grcmanager') }}
+        <i class="ti ti-info-circle me-1"></i>{{ __('A monitoring server on an internal address (private network) is refused by default: an administrator can allow internal addresses in the plugin configuration.', 'grcmanager') }}
         <a href="#grc-outgoing-http">{{ __('Outgoing connections', 'grcmanager') }}</a>
       </div>
     {% endif %}
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="col-md-6">
+        <label class="form-label" for="grc-zabbix-type">{{ __('NMS type', 'grcmanager') }}</label>
+        <select class="form-select" id="grc-zabbix-type" name="zabbix_nms_type" {{ disabled }}>
+          {% for key, label in z.types %}
+            <option value="{{ key }}" {{ key == z.type ? 'selected' }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6 form-hint">{{ __('The fields below depend on the NMS type; the settings of the other type are kept.', 'grcmanager') }}</div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="zabbix">
         <label class="form-label" for="grc-zabbix-url">{{ __('Address of the Zabbix interface', 'grcmanager') }}</label>
         <input type="url" class="form-control" id="grc-zabbix-url" name="zabbix_url" value="{{ z.url }}" maxlength="255" placeholder="https://zabbix.example.test/zabbix" autocomplete="off" {{ disabled }}>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="zabbix">
         <label class="form-label" for="grc-zabbix-token">{{ __('API token', 'grcmanager') }}</label>
         <input type="password" class="form-control" id="grc-zabbix-token" name="zabbix_api_token" value="" autocomplete="new-password" placeholder="{{ z.has_token ? __('Token saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
       </div>
-      <div class="col-12 form-hint">
+      <div class="col-12 form-hint grc-nms-fields" data-grc-nms="zabbix">
         {% if z.has_token %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Token saved', 'grcmanager') }}</span>{% endif %}
         {{ __('The token is encrypted with the GLPI key, never displayed again nor logged. Only the address of this server is called, and only to read.', 'grcmanager') }}
         {% if z.has_token and can_edit_config %}
           <span class="form-check form-check-inline ms-2">
             <input type="checkbox" class="form-check-input" id="grc-zabbix-clear" name="zabbix_clear_token" value="1">
             <label class="form-check-label" for="grc-zabbix-clear">{{ __('Delete the saved token', 'grcmanager') }}</label>
+          </span>
+        {% endif %}
+      </div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="opmanager">
+        <label class="form-label" for="grc-opmanager-url">{{ __('Address of the OpManager server', 'grcmanager') }}</label>
+        <input type="url" class="form-control" id="grc-opmanager-url" name="opmanager_url" value="{{ z.opm_url }}" maxlength="255" placeholder="https://opmanager.example.test:8061" autocomplete="off" {{ disabled }}>
+      </div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="opmanager">
+        <label class="form-label" for="grc-opmanager-key">{{ __('API key', 'grcmanager') }}</label>
+        <input type="password" class="form-control" id="grc-opmanager-key" name="opmanager_api_key" value="" autocomplete="new-password" placeholder="{{ z.opm_has_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
+      </div>
+      <div class="col-12 form-hint grc-nms-fields" data-grc-nms="opmanager">
+        {% if z.opm_has_key %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Key saved', 'grcmanager') }}</span>{% endif %}
+        {{ __('The key is encrypted with the GLPI key, never displayed again nor logged. Only the address of this server is called, only to read, and its certificate is checked.', 'grcmanager') }}
+        {% if z.opm_has_key and can_edit_config %}
+          <span class="form-check form-check-inline ms-2">
+            <input type="checkbox" class="form-check-input" id="grc-opmanager-clear" name="opmanager_clear_key" value="1">
+            <label class="form-check-label" for="grc-opmanager-clear">{{ __('Delete the saved key', 'grcmanager') }}</label>
           </span>
         {% endif %}
       </div>
@@ -95,6 +133,18 @@
         </div>
       {% endif %}
     </form>
+    <script>
+      $(function () {
+        var nmsType = $('#grc-zabbix-type');
+        var toggle = function () {
+          $('#grc-zabbix-config .grc-nms-fields').each(function () {
+            $(this).toggleClass('d-none', $(this).data('grc-nms') !== nmsType.val());
+          });
+        };
+        nmsType.on('change', toggle);
+        toggle();
+      });
+    </script>
 
     <h5 class="mt-4"><i class="ti ti-adjustments me-1"></i>{{ __('Which assets must be monitored?', 'grcmanager') }}</h5>
     <p class="small mb-2">{{ __('Critical assets are those with a high confidentiality, integrity or availability level (C/I/A classification tab), or published on the Internet (network flow matrix).', 'grcmanager') }}</p>
