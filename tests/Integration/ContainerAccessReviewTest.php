@@ -41,15 +41,32 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
 
     private string $suffix;
 
+    /** @var array<string, mixed> */
+    private array $savedSession;
+
     protected function setUp(): void
     {
         parent::setUp();
+        $this->savedSession = [
+            'glpiactiveentities'        => $_SESSION['glpiactiveentities'],
+            'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
+            'glpiactive_entity'         => $_SESSION['glpiactive_entity'],
+        ];
         $this->suffix = (string) random_int(1000, 9999);
         $this->entity = $this->createTestEntity(0, 'PhpUnitDemo conteneurs ' . $this->suffix);
         $this->other = $this->createTestEntity(0, 'PhpUnitDemo conteneurs autre ' . $this->suffix);
         $_SESSION['glpiactiveentities'] = [$this->entity];
         $_SESSION['glpiactiveentities_string'] = (string) $this->entity;
         $_SESSION['glpiactive_entity'] = $this->entity;
+    }
+
+    protected function tearDown(): void
+    {
+        // Les entités de test disparaissent au retour arrière : la session retrouve les siennes.
+        foreach ($this->savedSession as $key => $value) {
+            $_SESSION[$key] = $value;
+        }
+        parent::tearDown();
     }
 
     private static function dockerUsable(): bool
