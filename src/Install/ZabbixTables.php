@@ -22,7 +22,8 @@ namespace GlpiPlugin\Grcmanager\Install;
 use Migration;
 
 /**
- * Issue #836 : dernière lecture de Zabbix (photographie, lecture seule) : hôtes, problèmes de la
+ * Issue #836 : dernière lecture de l'outil de supervision (Zabbix, ou OpManager depuis l'issue #1254 ;
+ * photographie, lecture seule) : hôtes, problèmes de la
  * période et disponibilité des services (SLA). Une lecture complète remplace la précédente dans
  * l'entité des lectures ; les liens créés dans GLPI (incident ou ticket proposé depuis un problème,
  * processus métier d'un service) sont gardés d'une lecture à l'autre. Aucun jeton n'y est stocké.
@@ -43,7 +44,8 @@ final class ZabbixTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Entite des lectures',
                 `is_recursive` tinyint NOT NULL DEFAULT 1,
-                `hostid` varchar(32) NOT NULL DEFAULT '' COMMENT 'Identifiant Zabbix',
+                `source` varchar(32) NOT NULL DEFAULT 'zabbix' COMMENT 'Outil lu : zabbix, opmanager',
+                `hostid` varchar(255) NOT NULL DEFAULT '' COMMENT 'Identifiant dans l outil',
                 `host` varchar(255) NOT NULL DEFAULT '' COMMENT 'Nom technique',
                 `name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Nom visible',
                 `ips` text COMMENT 'Adresses IP des interfaces, separees par des virgules',
@@ -64,8 +66,9 @@ final class ZabbixTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0,
                 `is_recursive` tinyint NOT NULL DEFAULT 1,
-                `eventid` varchar(32) NOT NULL DEFAULT '' COMMENT 'Evenement Zabbix du probleme',
-                `hostid` varchar(32) NOT NULL DEFAULT '',
+                `source` varchar(32) NOT NULL DEFAULT 'zabbix' COMMENT 'Outil lu : zabbix, opmanager',
+                `eventid` varchar(255) NOT NULL DEFAULT '' COMMENT 'Evenement ou alarme du probleme',
+                `hostid` varchar(255) NOT NULL DEFAULT '',
                 `name` varchar(255) NOT NULL DEFAULT '',
                 `severity` tinyint NOT NULL DEFAULT 0 COMMENT '0 a 5, gravite Zabbix',
                 `date_problem` timestamp NULL DEFAULT NULL,
@@ -93,10 +96,11 @@ final class ZabbixTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0,
                 `is_recursive` tinyint NOT NULL DEFAULT 1,
-                `slaid` varchar(32) NOT NULL DEFAULT '',
+                `source` varchar(32) NOT NULL DEFAULT 'zabbix' COMMENT 'Outil lu : zabbix, opmanager',
+                `slaid` varchar(255) NOT NULL DEFAULT '',
                 `sla_name` varchar(255) NOT NULL DEFAULT '',
                 `slo` decimal(8,4) DEFAULT NULL COMMENT 'Objectif en %',
-                `serviceid` varchar(32) NOT NULL DEFAULT '',
+                `serviceid` varchar(255) NOT NULL DEFAULT '',
                 `service_name` varchar(255) NOT NULL DEFAULT '',
                 `sli` decimal(8,4) DEFAULT NULL COMMENT 'Disponibilite de la periode en cours, %',
                 `sli_previous` decimal(8,4) DEFAULT NULL COMMENT 'Disponibilite de la periode precedente, %',
@@ -122,8 +126,35 @@ final class ZabbixTables implements FeatureTables
         $migration->dropTable(self::SERVICES);
     }
 
+    /** Identifiants de chaque table, passés de varchar(32) à varchar(255) (issue #1254). */
+    private const IDENTIFIERS = [
+        self::HOSTS    => ['hostid'],
+        self::PROBLEMS => ['eventid', 'hostid'],
+        self::SERVICES => ['slaid', 'serviceid'],
+    ];
+
+    /**
+     * Issue #1254 : colonne « source » (outil lu) et identifiants en varchar(255) (OpManager désigne
+     * un équipement par son nom, souvent un nom DNS). Rejouable : rien n'est fait sur une table déjà
+     * à jour ; les lignes existantes viennent de Zabbix.
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        foreach (self::IDENTIFIERS as $table => $fields) {
+            if (!$DB->tableExists($table) || $DB->fieldExists($table, 'source')) {
+                continue;
+            }
+            $migration->addField($table, 'source', "varchar(32) NOT NULL DEFAULT 'zabbix'", [
+                'comment' => 'Outil lu : zabbix, opmanager',
+                'after'   => 'is_recursive',
+            ]);
+            foreach ($fields as $field) {
+                $migration->changeField($table, $field, $field, "varchar(255) NOT NULL DEFAULT ''");
+            }
+            $migration->migrationOneTable($table);
+        }
     }
 
     public static function pluginClasses(): array

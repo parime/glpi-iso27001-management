@@ -18,7 +18,7 @@
    {% if not readings %}
       <div class="alert alert-info d-flex align-items-start gap-2">
          <i class="ti ti-info-circle fs-2"></i>
-         <div>{{ __('Nothing has been read from Zabbix yet.', 'grcmanager') }} <a href="{{ page_url }}">{{ __('Monitoring (NMS)', 'grcmanager') }}</a></div>
+         <div>{{ __('Nothing has been read from %s yet.', 'grcmanager')|format(nms) }} <a href="{{ page_url }}">{{ __('Monitoring (NMS)', 'grcmanager') }}</a></div>
       </div>
    {% endif %}
 
@@ -26,7 +26,7 @@
       <h4><i class="ti ti-server-2 me-1"></i>{{ __('Assets this process depends on', 'grcmanager') }}</h4>
    {% endif %}
    {% if assets is empty %}
-      <p class="text-muted">{{ is_process ? __('No computer or network device in the dependencies of this process.', 'grcmanager') : __('This asset is not concerned by the monitoring settings and no Zabbix host matches it.', 'grcmanager') }}</p>
+      <p class="text-muted">{{ is_process ? __('No computer or network device in the dependencies of this process.', 'grcmanager') : __('This asset is not concerned by the monitoring settings and no %s host matches it.', 'grcmanager')|format(nms) }}</p>
    {% else %}
       <div class="table-responsive mb-3">
          <table class="table table-vcenter table-sm">
@@ -45,7 +45,7 @@
                   {% if is_process %}<td><a href="{{ row.url }}">{{ row.name }}</a>{% if row.critical %} <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-flame me-1"></i>{{ __('Critical', 'grcmanager') }}</span>{% endif %}</td>{% endif %}
                   <td>
                      <span class="badge bg-{{ st.color }}-subtle text-{{ st.color }}-emphasis"><i class="{{ st.icon }} me-1"></i>{{ st.label }}</span>
-                     {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('Zabbix host: %s', 'grcmanager')|format(row.hosts|join(', ')) }}</div>{% endif %}
+                     {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('%1$s host: %2$s', 'grcmanager')|format(nms, row.hosts|join(', ')) }}</div>{% endif %}
                   </td>
                   <td>
                      {% if row.availability is null %}-{% else %}
@@ -76,10 +76,10 @@
       </div>
    {% endif %}
 
-   {% if is_process %}
+   {% if is_process and sla_capable %}
       <h4><i class="ti ti-chart-line me-1"></i>{{ __('Availability of the services (Zabbix SLA)', 'grcmanager') }}</h4>
       {% if services is empty %}
-         <p class="text-muted">{{ __('No Zabbix service is linked to this process: link one on the Zabbix monitoring page.', 'grcmanager') }} <a href="{{ page_url }}#grc-zabbix-services">{{ __('Monitoring (NMS)', 'grcmanager') }}</a></p>
+         <p class="text-muted">{{ __('No monitored service is linked to this process: link one on the Monitoring (NMS) page.', 'grcmanager') }} <a href="{{ page_url }}#grc-zabbix-services">{{ __('Monitoring (NMS)', 'grcmanager') }}</a></p>
       {% else %}
          <ul class="list-unstyled mb-3">
          {% for service in services %}

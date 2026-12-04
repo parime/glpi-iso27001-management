@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\ZabbixMonitoring;
 
 // Issue #836 : supervision lue dans Zabbix (A.8.16, A.8.6, A.5.30). Droit du plugin et lecture native
@@ -37,10 +38,11 @@ if (isset($_POST['read_zabbix'])) {
         Session::addMessageAfterRedirect(htmlescape(ZabbixMonitoring::errorMessage($result['error'])), false, ERROR);
     } else {
         Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('Zabbix read: %1$d host(s), %2$d problem(s), %3$d service(s).', 'grcmanager'),
+            __('%4$s read: %1$d host(s), %2$d problem(s), %3$d service(s).', 'grcmanager'),
             $result['hosts'],
             $result['problems'],
-            $result['services']
+            $result['services'],
+            ZabbixConfig::typeName()
         )), false, $result['hosts'] > 0 ? INFO : WARNING);
     }
     $back('grc-zabbix-connection');
@@ -49,7 +51,7 @@ if (isset($_POST['read_zabbix'])) {
 if (isset($_POST['clear_zabbix'])) {
     Session::checkRight(ZabbixMonitoring::RIGHTNAME, UPDATE);
     ZabbixMonitoring::clear();
-    Session::addMessageAfterRedirect(htmlescape(__('Zabbix readings deleted.', 'grcmanager')));
+    Session::addMessageAfterRedirect(htmlescape(__('Monitoring (NMS) readings deleted.', 'grcmanager')));
     $back('grc-zabbix-connection');
 }
 

@@ -13,3 +13,123 @@ msgstr "Ativos críticos não monitorados (NMS)"
 
 msgid "Service availability this month, lowest (%) (NMS)"
 msgstr "Disponibilidade dos serviços do mês, a mais baixa (%) (NMS)"
+
+msgid "%1$s event: %2$s"
+msgstr "Evento do %1$s: %2$s"
+
+msgid "%1$s host: %2$s"
+msgstr "Host do %1$s: %2$s"
+
+msgid "%4$s read: %1$d host(s), %2$d problem(s), %3$d service(s)."
+msgstr "Leitura do %4$s: %1$d host(s), %2$d problema(s), %3$d serviço(s)."
+
+msgid "%s host"
+msgstr "Host do %s"
+
+msgid "%s hosts not matched with a GLPI asset"
+msgstr "Hosts do %s não associados a um ativo do GLPI"
+
+msgid "Assets monitored by %s"
+msgstr "Ativos monitorados pelo %s"
+
+msgid "Check them: the asset may be missing from the inventory, or named differently in GLPI and in %s."
+msgstr "Verifique-os: o ativo pode estar ausente do inventário ou ter um nome diferente no GLPI e no %s."
+
+msgid "Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address. The availability is the share of time without a high-severity problem over the period."
+msgstr "Ativos abrangidos: %1$s. Um host do %2$s é associado a um ativo pelo número de série, nome, nome curto (sem o domínio) ou endereço IP. A disponibilidade é a parte do tempo sem problema de gravidade alta no período."
+
+msgid "Connection to %s (read only)"
+msgstr "Conexão com o %s (somente leitura)"
+
+msgid "Enter the address and the key of a tool you use (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub or GitLab, endoflife.date): the step is done after a first successful read."
+msgstr "Informe o endereço e a chave de uma ferramenta que você usa (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub ou GitLab, endoflife.date): o passo é concluído após uma primeira leitura bem-sucedida."
+
+msgid "Monitoring disabled in %s"
+msgstr "Monitoramento desativado no %s"
+
+msgid "Nothing has been read from %s yet."
+msgstr "Nada foi lido do %s ainda."
+
+msgid "Nothing has been read from %s yet: set up the connection in the configuration, then click \"Read now\". Until then, every asset concerned is shown as not monitored."
+msgstr "Nada foi lido do %s ainda: configure a conexão na configuração e clique em \"Ler agora\". Até lá, cada ativo envolvido aparece como não monitorado."
+
+msgid "Over %1$d days, read from %3$s on %2$s"
+msgstr "Em %1$d dias, lido do %3$s em %2$s"
+
+msgid "Problem reported by %1$s: %2$s"
+msgstr "Problema relatado pelo %1$s: %2$s"
+
+msgid "Read only: nothing is ever changed in %s from GLPI."
+msgstr "Somente leitura: nada é alterado no %s a partir do GLPI."
+
+msgid "This asset is not concerned by the monitoring settings and no %s host matches it."
+msgstr "Este ativo não é abrangido pelas configurações de monitoramento e nenhum host do %s corresponde a ele."
+
+msgid "Monitoring (NMS): reads hosts, problems and service availability (read only)"
+msgstr "Monitoramento (NMS): lê os hosts, os problemas e a disponibilidade dos serviços (somente leitura)"
+
+msgid "Refused: the connector only reads from OpManager."
+msgstr "Recusado: o conector apenas lê do OpManager."
+
+msgid "OpManager returned an unexpected answer."
+msgstr "O OpManager retornou uma resposta inesperada."
+
+msgid "The OpManager server could not be reached: check the address, the network access or the GLPI proxy."
+msgstr "Não foi possível acessar o servidor OpManager: verifique o endereço, o acesso à rede ou o proxy do GLPI."
+
+msgid "The OpManager server has an internal address, refused by default: allow internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr "O servidor OpManager tem um endereço interno, recusado por padrão: permita os endereços internos na página de configuração do plugin (Conexões de saída)."
+
+msgid "NMS type"
+msgstr "Tipo de NMS"
+
+msgid "Address of the OpManager server"
+msgstr "Endereço do servidor OpManager"
+
+msgid "How to prepare OpManager:"
+msgstr "Como preparar o OpManager:"
+
+msgid "Settings > User Management: edit (or create) a user with read-only access to the devices to monitor, and enable its REST API access (disabled by default)."
+msgstr "Settings > User Management: edite (ou crie) um usuário com acesso somente leitura aos equipamentos a monitorar e ative o acesso dele à API REST (desativado por padrão)."
+
+msgid "Logged in as this user, gear icon > Quick Links > REST API Key: copy the key here with the address of the OpManager server."
+msgstr "Conectado com este usuário, ícone de engrenagem > Quick Links > REST API Key: copie aqui a chave com o endereço do servidor OpManager."
+
+msgid "Only the devices and their alarms are read (listDevices and listAlarms); OpManager provides no service level (SLA) through them."
+msgstr "Somente os equipamentos e seus alarmes são lidos (listDevices e listAlarms); o OpManager não fornece por eles nenhum nível de serviço (SLA)."
+
+msgid "A monitoring server on an internal address (private network) is refused by default: an administrator can allow internal addresses in the plugin configuration."
+msgstr "Um servidor de monitoramento com endereço interno (rede privada) é recusado por padrão: um administrador pode autorizar os endereços internos na configuração do plugin."
+
+msgid "The fields below depend on the NMS type; the settings of the other type are kept."
+msgstr "Os campos abaixo dependem do tipo de NMS; as configurações do outro tipo são mantidas."
+
+msgid "The key is encrypted with the GLPI key, never displayed again nor logged. Only the address of this server is called, only to read, and its certificate is checked."
+msgstr "A chave é criptografada com a chave do GLPI, nunca mais exibida nem registrada. Somente o endereço deste servidor é chamado, somente para leitura, e o certificado dele é verificado."
+
+msgid "Enter the address of the OpManager server and an API key first."
+msgstr "Informe primeiro o endereço do servidor OpManager e uma chave de API."
+
+msgid "OpManager refused the API key: check that it is valid and that REST API access is enabled for its user (Settings > User Management)."
+msgstr "O OpManager recusou a chave de API: verifique se ela é válida e se o acesso à API REST está ativado para o usuário dela (Settings > User Management)."
+
+msgid "OpManager refused access: the user of the API key may not read the devices and alarms, or this edition of OpManager does not offer the REST API."
+msgstr "O OpManager recusou o acesso: o usuário da chave de API não pode ler os equipamentos e os alarmes, ou esta edição do OpManager não oferece a API REST."
+
+msgid "OpManager refused the request (for example more than 500 requests per minute): try again later."
+msgstr "O OpManager recusou a solicitação (por exemplo, mais de 500 solicitações por minuto): tente novamente mais tarde."
+
+msgid "Monitoring (NMS) settings saved."
+msgstr "Configurações do Monitoramento (NMS) salvas."
+
+msgid "Monitoring (NMS) readings deleted."
+msgstr "Leituras do Monitoramento (NMS) excluídas."
+
+msgid "No monitored service is linked to this process: link one on the Monitoring (NMS) page."
+msgstr "Nenhum serviço monitorado está vinculado a este processo: vincule um na página Monitoramento (NMS)."
+
+msgid "Reads your network monitoring system (NMS: Zabbix or ManageEngine OpManager), in read only: hosts, problems and, with Zabbix, availability of the services. Hosts are matched with the computers and network devices of GLPI to show the assets that nobody monitors, the measured availability compared with the recovery time objectives of the business processes, and the saturations of disk, memory or processor."
+msgstr "Lê o seu sistema de monitoramento de rede (NMS: Zabbix ou ManageEngine OpManager), somente leitura: hosts, problemas e, com o Zabbix, disponibilidade dos serviços. Os hosts são associados aos computadores e equipamentos de rede do GLPI para mostrar os ativos que ninguém monitora, a disponibilidade medida comparada aos objetivos de tempo de recuperação (RTO) dos processos de negócio e as saturações de disco, memória ou processador."
+
+msgid "Choose the NMS type, enter the address of its server and the API token or key of a read-only user, read now, then follow up the critical assets not monitored, the open high-severity problems and the services below their objective. A high-severity problem can be turned into a security incident or a ticket with one click; nothing is created automatically and nothing is changed in the NMS."
+msgstr "Escolha o tipo de NMS, informe o endereço do servidor e o token ou a chave de API de um usuário somente leitura, inicie a leitura e depois acompanhe os ativos críticos não monitorados, os problemas abertos de gravidade alta e os serviços abaixo do objetivo. Um problema de gravidade alta pode virar um incidente de segurança ou um chamado com um clique; nada é criado automaticamente e nada é alterado no NMS."

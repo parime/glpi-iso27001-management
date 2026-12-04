@@ -30,6 +30,10 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * Le jeton d'API est déclaré « configuration sécurisée » (Hooks::SECURED_CONFIGS, setup.php) : GLPI
  * le chiffre avec sa clé à l'enregistrement et le masque dans l'historique ; il n'est déchiffré qu'au
  * moment de l'appel et n'est jamais renvoyé au navigateur ni journalisé.
+ *
+ * Issue #1254 : le connecteur devient « Supervision (NMS) » ; l'outil choisi (Zabbix par défaut, ou
+ * ManageEngine OpManager) donne le pilote. Les clés zabbix_* sont gardées (pas de migration) ; la
+ * clé d'API d'OpManager suit la même règle que le jeton de Zabbix.
  */
 final class ZabbixConfig
 {
@@ -45,8 +49,20 @@ final class ZabbixConfig
     /** Bilan de la dernière lecture (JSON : date, version, nombres, erreur). */
     public const LAST_READ_KEY = 'zabbix_last_read';
 
+    /** Issue #1254 : outil de supervision choisi (Zabbix par défaut). */
+    public const TYPE_KEY = 'zabbix_nms_type';
+    /** Issue #1254 : adresse du serveur OpManager et clé d'API (chiffrée, jamais réaffichée). */
+    public const OPMANAGER_URL_KEY = 'opmanager_url';
+    public const OPMANAGER_KEY_KEY = 'opmanager_api_key';
+
+    /** Outils pris en charge : clé => nom de produit (non traduit). */
+    public const TYPES = [
+        ZabbixDriver::SOURCE    => 'Zabbix',
+        OpManagerDriver::SOURCE => 'ManageEngine OpManager',
+    ];
+
     /** Clés à déclarer en configuration sécurisée. */
-    public const SECURED = [self::TOKEN_KEY];
+    public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY];
 
     public static function rawUrl(): string
     {
@@ -74,10 +90,44 @@ final class ZabbixConfig
         return (string) (self::values()[self::ENABLED_KEY] ?? '0') === '1';
     }
 
-    /** Adresse et jeton présents : la lecture peut être lancée. */
+    /** Adresse et jeton (ou clé d'API) de l'outil choisi présents : la lecture peut être lancée. */
     public static function isConfigured(): bool
     {
+        if (self::type() === OpManagerDriver::SOURCE) {
+            return self::opManagerUrl() !== '' && self::hasOpManagerKey();
+        }
+
         return self::apiUrl() !== '' && self::hasToken();
+    }
+
+    /** Issue #1254 : outil de supervision choisi (clé de TYPES), Zabbix par défaut. */
+    public static function type(): string
+    {
+        $type = (string) (self::values()[self::TYPE_KEY] ?? '');
+
+        return isset(self::TYPES[$type]) ? $type : ZabbixDriver::SOURCE;
+    }
+
+    /** Nom de l'outil (nom de produit, non traduit). */
+    public static function typeName(?string $type = null): string
+    {
+        return self::TYPES[$type ?? self::type()] ?? self::TYPES[ZabbixDriver::SOURCE];
+    }
+
+    public static function opManagerRawUrl(): string
+    {
+        return (string) (self::values()[self::OPMANAGER_URL_KEY] ?? '');
+    }
+
+    /** Adresse du serveur OpManager, normalisée (vide si absente ou refusée). */
+    public static function opManagerUrl(): string
+    {
+        return OpManagerDriver::normalizeBaseUrl(self::opManagerRawUrl(), Http::allowsPrivateNetworks()) ?? '';
+    }
+
+    public static function hasOpManagerKey(): bool
+    {
+        return (string) (self::values()[self::OPMANAGER_KEY_KEY] ?? '') !== '';
     }
 
     /**
@@ -105,6 +155,15 @@ final class ZabbixConfig
      */
     public static function driver(): MonitoringDriver
     {
+        if (self::type() === OpManagerDriver::SOURCE) {
+            $stored = (string) (self::values()[self::OPMANAGER_KEY_KEY] ?? '');
+
+            return new OpManagerDriver(
+                self::opManagerUrl(),
+                $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
+            );
+        }
+
         return new ZabbixDriver(self::client());
     }
 
@@ -126,26 +185,44 @@ final class ZabbixConfig
         #[\SensitiveParameter] string $token,
         bool $clearToken,
         int $entity,
-        bool $enabled
+        bool $enabled,
+        ?string $type = null
     ): array {
+        // Issue #1254 : $type choisit l'outil (et les champs enregistrés) ; null = Zabbix, sans
+        // changer l'outil choisi.
+        if ($type !== null && !isset(self::TYPES[$type])) {
+            return ['saved' => false, 'changes' => []];
+        }
+        $opManager = $type === OpManagerDriver::SOURCE;
+        $urlKey = $opManager ? self::OPMANAGER_URL_KEY : self::URL_KEY;
+        $tokenKey = $opManager ? self::OPMANAGER_KEY_KEY : self::TOKEN_KEY;
         $url = trim($url);
-        if ($url !== '' && ZabbixRules::normalizeApiUrl($url, Http::allowsPrivateNetworks()) === null) {
+        $allowHttp = Http::allowsPrivateNetworks();
+        $valid = $opManager
+            ? OpManagerDriver::normalizeBaseUrl($url, $allowHttp) !== null
+            : ZabbixRules::normalizeApiUrl($url, $allowHttp) !== null;
+        if ($url !== '' && !$valid) {
             return ['saved' => false, 'changes' => []];
         }
         $token = trim($token);
         $changes = [];
         $values = [];
-        if ($url !== self::rawUrl()) {
-            $values[self::URL_KEY] = $url;
-            $changes[self::URL_KEY] = $url;
+        if ($type !== null && $type !== self::type()) {
+            $values[self::TYPE_KEY] = $type;
+            $changes[self::TYPE_KEY] = $type;
         }
-        if ($clearToken && self::hasToken()) {
-            $values[self::TOKEN_KEY] = '';
-            $changes[self::TOKEN_KEY] = 'changed';
+        if ($url !== (string) (self::values()[$urlKey] ?? '')) {
+            $values[$urlKey] = $url;
+            $changes[$urlKey] = $url;
+        }
+        $hasToken = (string) (self::values()[$tokenKey] ?? '') !== '';
+        if ($clearToken && $hasToken) {
+            $values[$tokenKey] = '';
+            $changes[$tokenKey] = 'changed';
         } elseif (!$clearToken && $token !== '') {
-            $values[self::TOKEN_KEY] = $token;
+            $values[$tokenKey] = $token;
             // Seulement le fait qu'il ait changé, jamais sa valeur.
-            $changes[self::TOKEN_KEY] = 'changed';
+            $changes[$tokenKey] = 'changed';
         }
         $entity = max(0, $entity);
         if ($entity !== self::entity()) {
@@ -199,7 +276,7 @@ final class ZabbixConfig
     {
         return Config::getConfigurationValues(self::CONTEXT, [
             self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY, self::ENABLED_KEY, self::SETTINGS_KEY,
-            self::LAST_READ_KEY,
+            self::LAST_READ_KEY, self::TYPE_KEY, self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY,
         ]);
     }
 }
