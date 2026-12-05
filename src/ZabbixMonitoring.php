@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerAlarmMemory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
