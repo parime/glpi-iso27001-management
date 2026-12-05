@@ -43501,3 +43501,29 @@ msgstr "Platformy odczytane zbyt długo przed uruchomieniem: %d"
 
 msgid "Campaign %1$s, launched on %2$s"
 msgstr "Kampania %1$s, uruchomiona %2$s"
+
+#, php-format
+msgid ""
+"%s gives no start or end time for an alarm: the start is the first reading "
+"where the alarm was seen open (or its last change, if earlier), the end is "
+"the first reading where it was no longer open. Precision: the interval "
+"between two readings."
+msgstr ""
+"%s nie podaje czasu rozpoczęcia ani zakończenia alarmu: początek to pierwszy "
+"odczyt, w którym alarm był otwarty (lub jego ostatnia zmiana, jeśli "
+"wcześniejsza), koniec to pierwszy odczyt, w którym już nie był otwarty. "
+"Dokładność: odstęp między dwoma odczytami."
+
+#, php-format
+msgid ""
+"Truncated reading: %1$s returned %2$d alarms, more than the limit of %3$d. "
+"All open alarms were kept, then the most recent ones: the oldest alarms of "
+"the period are missing from these figures."
+msgstr ""
+"Odczyt obcięty: %1$s zwrócił %2$d alarmów, ponad limit %3$d. Zachowano "
+"wszystkie otwarte alarmy, a następnie najnowsze: w tych danych brakuje "
+"najstarszych alarmów z okresu."
+
+#, php-format
+msgid "Recurring alarm (occurrences over the period: %d)"
+msgstr "Alarm powtarzający się (wystąpienia w okresie: %d)"

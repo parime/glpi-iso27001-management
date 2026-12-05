@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:58+0000\n"
+"POT-Creation-Date: 2026-12-05 05:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2949,8 +2949,8 @@ msgstr ""
 
 #: src/AccessReviewBmcAccount.php:209 src/AccessReviewContainerAccount.php:183
 #: src/CodeSecurity.php:209 src/ServerManagement.php:339
-#: src/UptimeKumaMonitoring.php:212 src/ZabbixMonitoring.php:238
-#: src/ZabbixMonitoring.php:278
+#: src/UptimeKumaMonitoring.php:212 src/ZabbixMonitoring.php:239
+#: src/ZabbixMonitoring.php:279
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -3011,7 +3011,7 @@ msgstr ""
 #: src/DoraRegister.php:243 src/ScannerImport.php:119 src/ShareAccess.php:268
 #: src/SupplierSecurityTab.php:176 src/Traits/RiskAssessmentTrait.php:122
 #: src/Traits/RiskAssessmentTrait.php:138
-#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
+#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:145
 #: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
 msgid "High"
 msgstr ""
@@ -3500,7 +3500,7 @@ msgid "Worrying"
 msgstr ""
 
 #: src/AdSecurityAudit.php:224 src/AssetSecurity360.php:187
-#: src/ConfigurationCompliance.php:157 src/ZabbixMonitoring.php:141
+#: src/ConfigurationCompliance.php:157 src/ZabbixMonitoring.php:142
 msgid "Information"
 msgstr ""
 
@@ -3853,7 +3853,7 @@ msgid "Exposure to the Internet"
 msgstr ""
 
 #: src/AssetClassification.php:218 src/Risk.php:1356
-#: src/ZabbixMonitoring.php:140 templates/asset_classification_tab.html.twig
+#: src/ZabbixMonitoring.php:141 templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
 msgid "Not classified"
@@ -4756,7 +4756,7 @@ msgid "Success"
 msgstr ""
 
 #: src/BackupCoverage.php:185 src/ServerHealth.php:106
-#: src/ZabbixMonitoring.php:142 templates/server_management.html.twig
+#: src/ZabbixMonitoring.php:143 templates/server_management.html.twig
 msgid "Warning"
 msgstr ""
 
@@ -4806,12 +4806,12 @@ msgid "Critical assets and servers"
 msgstr ""
 
 #: src/BackupCoverage.php:236 src/LogCoverage.php:174
-#: src/ZabbixMonitoring.php:185
+#: src/ZabbixMonitoring.php:186
 msgid "Critical assets only"
 msgstr ""
 
 #: src/BackupCoverage.php:237 src/LogCoverage.php:175
-#: src/ZabbixMonitoring.php:186
+#: src/ZabbixMonitoring.php:187
 msgid "All computers and network devices"
 msgstr ""
 
@@ -12777,7 +12777,7 @@ msgid "Endpoint protection (EDR)"
 msgstr ""
 
 #: src/Feature/Security360MoreSourcesFeature.php:106
-#: src/Feature/ZabbixMonitoringFeature.php:98 src/ZabbixMonitoring.php:84
+#: src/Feature/ZabbixMonitoringFeature.php:98 src/ZabbixMonitoring.php:85
 #: templates/zabbix_item_tab.html.twig
 msgid "Monitoring (NMS)"
 msgstr ""
@@ -13760,7 +13760,7 @@ msgstr ""
 msgid "A log platform received an event from this asset recently."
 msgstr ""
 
-#: src/LogCoverage.php:173 src/ZabbixMonitoring.php:184
+#: src/LogCoverage.php:173 src/ZabbixMonitoring.php:185
 msgid "Critical assets, servers and network devices"
 msgstr ""
 
@@ -24461,151 +24461,151 @@ msgstr ""
 msgid "Wazuh: %1$s (%2$s)"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:143
+#: src/ZabbixMonitoring.php:144
 msgid "Average"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:145
+#: src/ZabbixMonitoring.php:146
 msgid "Disaster"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:156 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:157 templates/zabbix_monitoring.html.twig
 msgid "Monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:161
+#: src/ZabbixMonitoring.php:162
 msgid "Monitored, unreachable"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:166 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:167 templates/zabbix_monitoring.html.twig
 #, php-format
 msgid "Monitoring disabled in %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:171 templates/uptime_kuma.html.twig
+#: src/ZabbixMonitoring.php:172 templates/uptime_kuma.html.twig
 msgid "Not monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:196
+#: src/ZabbixMonitoring.php:197
 msgid "Disk space"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:197
+#: src/ZabbixMonitoring.php:198
 msgid "Memory"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:198
+#: src/ZabbixMonitoring.php:199
 msgid "Processor"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:213
+#: src/ZabbixMonitoring.php:214
 msgid "Enter the address of the Zabbix server and an API token first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:217
+#: src/ZabbixMonitoring.php:218
 msgid ""
 "Zabbix refused the API token: check that it is valid, not expired, and that "
 "its user is enabled."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:221
+#: src/ZabbixMonitoring.php:222
 msgid ""
 "Zabbix refused access: give the user of the token read access to the host "
 "groups and services."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:225
+#: src/ZabbixMonitoring.php:226
 msgid ""
 "The Zabbix server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:230
+#: src/ZabbixMonitoring.php:231
 msgid ""
 "The Zabbix server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:234
+#: src/ZabbixMonitoring.php:235
 msgid "This version of Zabbix is too old: version 5.4 or later is required."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:237
+#: src/ZabbixMonitoring.php:238
 msgid "Refused: the connector only reads from Zabbix."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:239
+#: src/ZabbixMonitoring.php:240
 msgid "Zabbix returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:250
+#: src/ZabbixMonitoring.php:251
 msgid "Enter the address of the OpManager server and an API key first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:254
+#: src/ZabbixMonitoring.php:255
 msgid ""
 "OpManager refused the API key: check that it is valid and that REST API "
 "access is enabled for its user (Settings > User Management)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:259
+#: src/ZabbixMonitoring.php:260
 msgid ""
 "OpManager refused access: the user of the API key may not read the devices "
 "and alarms, or this edition of OpManager does not offer the REST API."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:264
+#: src/ZabbixMonitoring.php:265
 msgid ""
 "The OpManager server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:269
+#: src/ZabbixMonitoring.php:270
 msgid ""
 "The OpManager server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:274
+#: src/ZabbixMonitoring.php:275
 msgid ""
 "OpManager refused the request (for example more than 500 requests per "
 "minute): try again later."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:277
+#: src/ZabbixMonitoring.php:278
 msgid "Refused: the connector only reads from OpManager."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:279
+#: src/ZabbixMonitoring.php:280
 msgid "OpManager returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1132
+#: src/ZabbixMonitoring.php:1150
 #, php-format
 msgid "Problem reported by %1$s: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1133
+#: src/ZabbixMonitoring.php:1151
 #, php-format
 msgid "Host: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1134
+#: src/ZabbixMonitoring.php:1152
 #, php-format
 msgid "Severity: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1135
+#: src/ZabbixMonitoring.php:1153
 #, php-format
 msgid "Started on: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1136
+#: src/ZabbixMonitoring.php:1154
 #, php-format
 msgid "%1$s event: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1298
+#: src/ZabbixMonitoring.php:1318
 msgid ""
 "Monitoring (NMS): reads hosts, problems and service availability (read only)"
 msgstr ""
@@ -49257,6 +49257,15 @@ msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
 #, php-format
+msgid ""
+"%s gives no start or end time for an alarm: the start is the first reading "
+"where the alarm was seen open (or its last change, if earlier), the end is "
+"the first reading where it was no longer open. Precision: the interval "
+"between two readings."
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
+#, php-format
 msgid "%s host"
 msgstr ""
 
@@ -49397,7 +49406,20 @@ msgid "Read only: nothing is ever changed in %s from GLPI."
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "Recurring alarm (occurrences over the period: %d)"
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
 msgid "Technical name"
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid ""
+"Truncated reading: %1$s returned %2$d alarms, more than the limit of %3$d. "
+"All open alarms were kept, then the most recent ones: the oldest alarms of "
+"the period are missing from these figures."
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
