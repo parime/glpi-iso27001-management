@@ -29,3 +29,4 @@ translated-assertion tests/Unit/Services/Incident/MitreAttackTest.php::testEmbed
 translated-assertion tests/Unit/Services/Network/NetworkFlowStormshieldTest.php::testSidesAreLocatedWithoutTheObjectsExport : faux positif : valeur fixe « Tous » produite par la lecture de l'export Stormshield, non traduite
 translated-assertion tests/Unit/Services/Notification/MoCatalogTest.php::testFallsBackToTheMsgid : teste le catalogue .mo d'une langue passée explicitement, sans GLPI
 translated-assertion tests/Unit/Services/Notification/MoCatalogTest.php::testTranslatesFromThePluginCatalogOfTheGivenLanguage : teste le catalogue .mo d'une langue passée explicitement, sans GLPI
+translated-assertion tests/Integration/ParkVulnerabilityTest.php::testNewCveAboveTheThresholdsGivesAFollowupOnTheOpenTicket : libellé d'interface vérifié avec la langue forcée en en_GB (ForcesEnglishLanguage), même résultat en CI et en développement
