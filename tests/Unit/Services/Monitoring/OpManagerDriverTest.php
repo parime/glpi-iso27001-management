@@ -311,7 +311,8 @@ final class OpManagerDriverTest extends TestCase
         $this->assertSame($now, $memory['b']['first_seen']);
         // Deuxième lecture : « a » toujours ouverte (début gardé), « b » effacée (passée à 5 : la
         // gravité vue ouverte est gardée).
-        $memory = OpManagerAlarmMemory::merge($memory, [$row('a', $now + 500, ZabbixRules::SEVERITY_NOT_CLASSIFIED)], $now + 600, 0);
+        $cleared = $row('a', $now + 500, ZabbixRules::SEVERITY_NOT_CLASSIFIED);
+        $memory = OpManagerAlarmMemory::merge($memory, [$cleared], $now + 600, 0);
         $this->assertSame($now - 50, $memory['a']['first_seen']);
         $this->assertSame($now + 600, $memory['a']['last_seen']);
         $this->assertSame(ZabbixRules::SEVERITY_HIGH, $memory['a']['severity']);
