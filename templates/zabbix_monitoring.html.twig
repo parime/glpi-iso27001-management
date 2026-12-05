@@ -136,6 +136,15 @@
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_problems }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Problems of severity Warning or higher, open ones first. A high-severity problem can be turned into a security incident or a ticket: it is only created when you click, never automatically.', 'grcmanager') }}</div>
+      {# Issue #1281 : OpManager ne donne ni début ni fin d'alarme ; lecture tronquée signalée. #}
+      {% if observed_times %}
+         <div class="card-body small pb-0 text-muted"><i class="ti ti-clock-search me-1"></i>{{ __('%s gives no start or end time for an alarm: the start is the first reading where the alarm was seen open (or its last change, if earlier), the end is the first reading where it was no longer open. Precision: the interval between two readings.', 'grcmanager')|format(nms) }}</div>
+      {% endif %}
+      {% if last_read.alarms_total > 0 %}
+         <div class="card-body pb-0">
+            <div class="alert alert-warning mb-0" role="alert"><i class="ti ti-alert-triangle me-1"></i>{{ __('Truncated reading: %1$s returned %2$d alarms, more than the limit of %3$d. All open alarms were kept, then the most recent ones: the oldest alarms of the period are missing from these figures.', 'grcmanager')|format(nms, last_read.alarms_total, alarms_limit) }}</div>
+         </div>
+      {% endif %}
       {% if problems is empty %}
          <div class="card-body text-muted">{{ __('No problem on your assets over the period.', 'grcmanager') }}</div>
       {% else %}
@@ -163,6 +172,7 @@
                            {% endif %}
                            {% if problem.acknowledged %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-check me-1"></i>{{ __('Acknowledged in Zabbix', 'grcmanager') }}</span>{% endif %}
                            {% if problem.capacity %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="{{ capacities[problem.capacity].icon }} me-1"></i>{{ capacities[problem.capacity].label }}</span>{% endif %}
+                           {% if problem.recurrences > 1 %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-repeat me-1"></i>{{ __('Recurring alarm (occurrences over the period: %d)', 'grcmanager')|format(problem.recurrences) }}</span>{% endif %}
                         </div>
                      </td>
                      <td>
