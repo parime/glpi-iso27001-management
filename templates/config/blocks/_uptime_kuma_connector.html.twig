@@ -56,7 +56,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="col-md-6">
         <label class="form-label" for="grc-kuma-url">{{ __('Address of Uptime Kuma', 'grcmanager') }}</label>
-        {% include '@grcmanager/config/blocks/_connector_address.html.twig' with {field: 'uptimekuma_url', id: 'grc-kuma-url', parts: k.url_parts, placeholder: 'status.example.test', allow_http: k.allow_private, disabled: disabled} only %}
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'uptimekuma_url', id: 'grc-kuma-url', parts: k.url_parts, placeholder: 'status.example.test', allow_http: k.allow_private, disabled: disabled} only %}
       </div>
       <div class="col-md-6">
         <label class="form-label" for="grc-kuma-key">{{ __('API key', 'grcmanager') }}</label>

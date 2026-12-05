@@ -77,7 +77,7 @@
       <div class="col-md-6 form-hint">{{ __('The fields below depend on the NMS type; the settings of the other type are kept.', 'grcmanager') }}</div>
       <div class="col-md-6 grc-nms-fields" data-grc-nms="zabbix">
         <label class="form-label" for="grc-zabbix-url">{{ __('Address of the Zabbix interface', 'grcmanager') }}</label>
-        {% include '@grcmanager/config/blocks/_connector_address.html.twig' with {field: 'zabbix_url', id: 'grc-zabbix-url', parts: z.url_parts, placeholder: 'zabbix.example.test/zabbix', allow_http: z.allow_private, disabled: disabled} only %}
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'zabbix_url', id: 'grc-zabbix-url', parts: z.url_parts, placeholder: 'zabbix.example.test/zabbix', allow_http: z.allow_private, disabled: disabled} only %}
       </div>
       <div class="col-md-6 grc-nms-fields" data-grc-nms="zabbix">
         <label class="form-label" for="grc-zabbix-token">{{ __('API token', 'grcmanager') }}</label>
@@ -95,7 +95,7 @@
       </div>
       <div class="col-md-6 grc-nms-fields" data-grc-nms="opmanager">
         <label class="form-label" for="grc-opmanager-url">{{ __('Address of the OpManager server', 'grcmanager') }}</label>
-        {% include '@grcmanager/config/blocks/_connector_address.html.twig' with {field: 'opmanager_url', id: 'grc-opmanager-url', parts: z.opm_url_parts, placeholder: 'opmanager.example.test', port_placeholder: '8061', allow_http: z.allow_private, disabled: disabled} only %}
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'opmanager_url', id: 'grc-opmanager-url', parts: z.opm_url_parts, placeholder: 'opmanager.example.test', port_placeholder: '8061', allow_http: z.allow_private, disabled: disabled} only %}
       </div>
       <div class="col-md-6 grc-nms-fields" data-grc-nms="opmanager">
         <label class="form-label" for="grc-opmanager-key">{{ __('API key', 'grcmanager') }}</label>

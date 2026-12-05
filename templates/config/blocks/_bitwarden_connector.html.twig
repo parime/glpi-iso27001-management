@@ -51,7 +51,7 @@
       </div>
       <div class="col-md-8">
         <label class="form-label" for="grc-bitwarden-url">{{ __('Address of the self-hosted server', 'grcmanager') }}</label>
-        {% include '@grcmanager/config/blocks/_connector_address.html.twig' with {field: 'bitwarden_url', id: 'grc-bitwarden-url', parts: bw.url_parts, placeholder: 'vault.example.test', allow_http: bw.allow_private, disabled: disabled} only %}
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'bitwarden_url', id: 'grc-bitwarden-url', parts: bw.url_parts, placeholder: 'vault.example.test', allow_http: bw.allow_private, disabled: disabled} only %}
         <div class="form-hint">{{ __('Only for a self-hosted server: GLPI calls its /identity and /api paths.', 'grcmanager') }}</div>
       </div>
       <div class="col-md-6">
