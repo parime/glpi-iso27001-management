@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #621 : onglet « Systèmes d'IA » d'un logiciel, d'une application ou d'un fournisseur de GLPI :
+   systèmes du registre qui y sont liés, ajout d'un système déjà relié à l'objet. #}
+<div class="card" id="grc-ai-system-tab">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('AI systems linked to this item', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         {% if can_create %}
+            <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an AI system', 'grcmanager') }}</a>
+         {% endif %}
+         <a class="btn btn-sm btn-outline-secondary" href="{{ list_url }}"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Open the register', 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      {% if rows is empty %}
+         <p class="text-muted mb-0">{{ __('No AI system of the register is linked to this item.', 'grcmanager') }}</p>
+      {% else %}
+         <table class="table table-sm table-vcenter mb-0">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Name') }}</th>
+                  <th scope="col">{{ __('Role of the organisation', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Risk category', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Approval status', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Periodic review', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                     <td>{{ row.role }}</td>
+                     <td><span class="badge {{ row.category.class }}"><i class="ti {{ row.category.icon }} me-1" aria-hidden="true"></i>{{ row.category.label }}</span></td>
+                     <td><span class="badge {{ row.status.class }}"><i class="ti {{ row.status.icon }} me-1" aria-hidden="true"></i>{{ row.status.label }}</span></td>
+                     <td><span class="badge {{ row.review.class }}"><i class="ti {{ row.review.icon }} me-1" aria-hidden="true"></i>{{ row.review.label }}</span>
+                        {% if row.next_review %}<div class="small text-muted">{{ row.next_review }}</div>{% endif %}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      {% endif %}
+   </div>
+</div>
