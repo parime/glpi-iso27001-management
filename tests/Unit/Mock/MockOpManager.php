@@ -286,18 +286,11 @@ final class MockOpManager
             $this->alarm('1003', 4, 'core-sw01.example.test', 'Device is not responding', 120 * 86400, 'DEVICE_DOWN'),
             $this->alarm('1004', 3, 'unknown-host.example.test', '<b>Memory</b> utilization is high', 600, 'MEM_UTIL'),
             // VM sur un hôte VMware : deviceName absent de listDevices ; rattachée par displayName.
-            $this->alarm(
-                '1005', 2, '192.0.2.200.3', 'CPU utilization is high', 1800, 'CPU_UTIL', 'vm-app01', '192.0.2.99'
-            ),
+            $this->alarm('1005', 2, '192.0.2.200.3', 'CPU load is high', 1800, 'CPU_UTIL', 'vm-app01', '192.0.2.99'),
             // Idem, displayName inconnu : rattachée par ipAddress.
-            $this->alarm(
-                '1006', 2, '192.0.2.200.7', 'Disk space utilization is high', 900, 'DISK_UTIL', 'vm-db-renamed',
-                '192.0.2.22'
-            ),
+            $this->alarm('1006', 2, '192.0.2.200.7', 'Disk almost full', 900, 'DISK_UTIL', 'vm-db-old', '192.0.2.22'),
             // La même alarme (appareil + alarmcode) qui revient : déjà effacée une fois sur la période.
-            $this->alarm(
-                '1007', 5, 'srv-web01.example.test', 'Disk space utilization is critical', 5 * 86400, 'DISK_UTIL'
-            ),
+            $this->alarm('1007', 5, 'srv-web01.example.test', 'Disk space is critical', 5 * 86400, 'DISK_UTIL'),
         ];
     }
 
