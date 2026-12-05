@@ -29,6 +29,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Install\ServerManagementTables as Tables;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
@@ -1151,6 +1152,8 @@ class ServerManagement extends CommonGLPI
                     'id'                => (int) $row['id'],
                     'name'              => (string) $row['name'],
                     'url'               => (string) $row['url'],
+                    // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
+                    'url_parts'         => ConnectorAddress::parts((string) $row['url']),
                     'username'          => (string) $row['username'],
                     'has_password'      => (string) ($row['password'] ?? '') !== '',
                     'allow_self_signed' => (int) $row['allow_self_signed'] === 1,

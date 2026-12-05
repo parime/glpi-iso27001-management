@@ -41,8 +41,7 @@
       <div class="row g-2">
         <div class="col-md-6">
           <label class="form-label" for="grc-s1-url">{{ __('Console address', 'grcmanager') }}</label>
-          <input type="url" class="form-control" id="grc-s1-url" name="sentinelone_url" value="{{ s1.url }}" placeholder="https://euce1-100.sentinelone.net" maxlength="255" {{ can_edit_config ? '' : 'disabled' }}>
-          <div class="form-hint">{{ __('The address you use to open the SentinelOne console, in HTTPS.', 'grcmanager') }}</div>
+          {% include '@grcmanager/config/blocks/_connector_address.html.twig' with {field: 'sentinelone_url', id: 'grc-s1-url', parts: s1.url_parts, placeholder: 'euce1-100.sentinelone.net', allow_http: s1.allow_private, disabled: can_edit_config ? '' : 'disabled', hint: __('The address you use to open the SentinelOne console, in HTTPS.', 'grcmanager')} only %}
         </div>
         <div class="col-md-6">
           <label class="form-label" for="grc-s1-token">{{ __('API token', 'grcmanager') }}</label>

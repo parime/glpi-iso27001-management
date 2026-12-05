@@ -1,0 +1,28 @@
+{#
+ # Issue #1288 : adresse d'un serveur en champs séparés (hôte et chemin, port, HTTP), sans adresse
+ # complète dans la requête : un pare-feu applicatif bloque un champ qui contient « https://… ».
+ # Le serveur reconstruit l'adresse (GlpiPlugin\Grcmanager\Config\ConnectorAddress).
+ #
+ # Paramètres :
+ #   field        nom du champ d'origine (ex. zabbix_url) ; envoie field_host, field_port, field_http
+ #   id           id du champ de l'hôte (celui du <label for> existant)
+ #   parts        {host, port, http} (ConnectorAddress::parts())
+ #   placeholder  exemple d'hôte, sans protocole (ex. zabbix.example.test/zabbix)
+ #   port_placeholder  exemple de port (443 par défaut)
+ #   allow_http   propose la case « Utiliser HTTP » (adresses internes autorisées)
+ #   disabled     'disabled' ou ''
+ #   required     champ obligatoire
+ #   hint         aide sous les champs (sinon l'aide générale)
+ #}
+<div class="input-group">
+  <input type="text" class="form-control" id="{{ id }}" name="{{ field }}_host" value="{{ parts.host }}" maxlength="255" placeholder="{{ placeholder }}" autocomplete="off" spellcheck="false" {{ required|default(false) ? 'required' : '' }} {{ disabled|default('') }}>
+  <span class="input-group-text">:</span>
+  <input type="number" class="form-control flex-grow-0 w-auto" id="{{ id }}-port" name="{{ field }}_port" value="{{ parts.port }}" min="1" max="65535" style="max-width: 7rem" placeholder="{{ port_placeholder|default('443') }}" aria-label="{{ __('Port') }}" {{ disabled|default('') }}>
+</div>
+{% if allow_http|default(false) %}
+  <span class="form-check form-check-inline mt-1">
+    <input type="checkbox" class="form-check-input" id="{{ id }}-http" name="{{ field }}_http" value="1" {{ parts.http ? 'checked' : '' }} {{ disabled|default('') }}>
+    <label class="form-check-label" for="{{ id }}-http">{{ __('Use HTTP (not encrypted)', 'grcmanager') }}</label>
+  </span>
+{% endif %}
+<div class="form-hint">{{ hint|default(__('Name or IP address of the server, with a path if needed, and the port. The plugin adds the protocol itself.', 'grcmanager')) }}</div>

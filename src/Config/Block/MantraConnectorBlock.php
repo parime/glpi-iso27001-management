@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\MantraAwareness;
 use GlpiPlugin\Grcmanager\Menu;
@@ -84,6 +85,9 @@ final class MantraConnectorBlock extends ConfigBlock
                 'enabled'         => MantraConfig::isEnabled(),
                 'url'             => MantraConfig::rawUrl(),
                 'default_url'     => MantraRules::DEFAULT_BASE_URL,
+                // Issue #1288 : adresses découpées pour le formulaire, jamais une adresse complète.
+                'url_parts'         => ConnectorAddress::parts(MantraConfig::rawUrl()),
+                'default_url_parts' => ConnectorAddress::parts(MantraRules::DEFAULT_BASE_URL),
                 'client_id'       => MantraConfig::clientId(),
                 'has_secret'      => MantraConfig::hasSecret(),
                 'company_id'      => MantraConfig::companyId() > 0 ? MantraConfig::companyId() : '',
@@ -133,7 +137,7 @@ final class MantraConnectorBlock extends ConfigBlock
         }
         $saved = MantraConfig::save(
             !empty($_POST['mantra_enabled']),
-            (string) ($_POST['mantra_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, 'mantra_url'),
             (string) ($_POST['mantra_client_id'] ?? ''),
             (string) ($_POST['mantra_client_secret'] ?? ''),
             !empty($_POST['mantra_clear_secret']),
