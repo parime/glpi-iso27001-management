@@ -45,6 +45,15 @@ l'organisation. Compter une demi-heure.
 
    Profil type : le RSSI a tout ; un technicien a la lecture du SMSI ; la direction n'a besoin
    d'aucun droit pour approuver (voir [Direction](#direction)).
+
+   Indicateurs de risque (KRI) : le droit des registres sensibles ne suffit pas toujours. Un KRI
+   alimenté automatiquement n'est montré (liste, export, fiche, cartes du tableau de bord, fiche du
+   risque, rapport au comité, alertes) qu'à qui peut lire les données qu'il mesure : par exemple la
+   lecture des ordinateurs pour le taux de postes non chiffrés, le droit général du SMSI pour les
+   tests d'efficacité ou les actions correctives en retard. Une source qui compte par entité exige
+   aussi de voir l'entité du KRI et toutes ses sous-entités. Seuls les KRI saisis à la main et ceux
+   du registre des risques (risques hors tolérance, actions de traitement en retard) se contentent
+   du droit des registres sensibles.
 3. **Régler les entités** : les risques, les mesures de la SoA et ses versions appartiennent à une
    entité GLPI (depuis la version 2.53.0). Après une mise à jour, tout est dans l'entité racine :
    rangez les risques de chaque filiale par une modification en masse (colonne « Entité ») dans
