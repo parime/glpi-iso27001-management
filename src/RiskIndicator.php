@@ -358,8 +358,9 @@ class RiskIndicator extends RiskIndicatorBase
 
     /**
      * Même règle pour les listes (moteur de recherche de GLPI), le tableau de bord et la fiche d'un
-     * risque : sources manuelle et globales, ou source automatique que la personne peut utiliser
-     * dans une entité dont elle voit tout le périmètre. S'ajoute au filtre d'entité habituel.
+     * risque : saisie manuelle, source globale dont la personne a les droits natifs, ou source
+     * automatique qu'elle peut utiliser dans une entité dont elle voit tout le périmètre (même règle
+     * que canUseSource(), issue #1273). S'ajoute au filtre d'entité habituel.
      *
      * @return array<int|string, mixed>
      */
@@ -371,10 +372,17 @@ class RiskIndicator extends RiskIndicatorBase
         // Issue #1263 : même règle que canUseSource(), mais les droits sont vérifiés une fois par
         // source et le périmètre une fois par entité (et non pour chaque couple source et entité :
         // 27 sources fois chaque entité active, à chaque requête du moteur de recherche).
+        // Issue #1273 : une source globale exige aussi ses droits natifs (par exemple la lecture des
+        // non-conformités ou des mesures), comme dans canUseSource() : sans eux, ni le nom ni la
+        // dernière valeur du KRI ne s'affichent (moindre privilège). Les sources globales sans
+        // droit propre (registre des risques) restent ouvertes à qui voit les registres sensibles.
         foreach (self::sourceDefinitions() as $source => $definition) {
+            if (!self::hasSourceRights($source, $definition)) {
+                continue;
+            }
             if ($definition['global']) {
                 $open[] = $source;
-            } elseif (self::hasSourceRights($source, $definition)) {
+            } else {
                 $bySource[] = $source;
             }
         }
