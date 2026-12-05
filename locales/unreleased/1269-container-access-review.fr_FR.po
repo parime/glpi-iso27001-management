@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Container platform accounts"
+msgstr "Comptes des plateformes de conteneurs"
+
+msgid "The matching GLPI user is disabled"
+msgstr "L'utilisateur GLPI correspondant est désactivé"
+
+msgid "Administrator or privileged role on the platform"
+msgstr "Rôle d'administrateur ou à privilèges sur la plateforme"
+
+msgid "No matching GLPI user: whose account is it?"
+msgstr "Aucun utilisateur GLPI correspondant : à qui est ce compte ?"
+
+msgid "Access to all the environments"
+msgstr "Accès à tous les environnements"
+
+msgid "Serious gap reported by the platform"
+msgstr "Écart grave signalé par la plateforme"
+
+msgid "Service account"
+msgstr "Compte de service"
+
+msgid "Review of the container platform accounts"
+msgstr "Revue des comptes des plateformes de conteneurs"
+
+msgid "%d account(s) of the container platforms added to the campaign."
+msgstr "%d compte(s) des plateformes de conteneurs ajouté(s) à la campagne."
+
+msgid "Container platforms (Portainer, Kubernetes) have their own accounts and roles, outside the GLPI profiles. When the campaign is launched, the accounts read by the Docker Inventory plugin in the entities of the campaign are copied here with a suggestion. Keep or remove each access: the plugin changes nothing on the platforms, use the link to act there."
+msgstr "Les plateformes de conteneurs (Portainer, Kubernetes) ont leurs propres comptes et rôles, hors des profils GLPI. Au lancement de la campagne, les comptes lus par le plugin Inventaire Docker dans les entités de la campagne sont copiés ici avec une suggestion. Gardez ou retirez chaque accès : le plugin ne change rien sur les plateformes, utilisez le lien pour agir sur place."
+
+msgid "The accounts of the container platforms are copied when the campaign is launched."
+msgstr "Les comptes des plateformes de conteneurs sont copiés au lancement de la campagne."
+
+msgid "No account of a container platform in this campaign: no Portainer account or Kubernetes subject read in its entities when it was launched."
+msgstr "Aucun compte de plateforme de conteneurs dans cette campagne : aucun compte Portainer ni sujet Kubernetes lu dans ses entités à son lancement."
+
+msgid "Add the accounts of the container platforms"
+msgstr "Ajouter les comptes des plateformes de conteneurs"
+
+msgid "Last reading of the platforms"
+msgstr "Dernière lecture des plateformes"
+
+msgid "At least one platform had not been read for more than %d days when the campaign was launched: the review may rely on outdated accounts. Run an import in the Docker Inventory plugin, then compare."
+msgstr "Au moins une plateforme n'avait pas été lue depuis plus de %d jours au lancement de la campagne : la revue peut porter sur des comptes périmés. Lancez un import dans le plugin Inventaire Docker, puis comparez."
+
+msgid "read on %s"
+msgstr "lue le %s"
+
+msgid "never read"
+msgstr "jamais lue"
+
+msgid "Platform"
+msgstr "Plateforme"
+
+msgid "Act on the platform"
+msgstr "Agir sur la plateforme"
+
+msgid "Disabled in GLPI"
+msgstr "Désactivé dans GLPI"
+
+msgid "Privileged"
+msgstr "À privilèges"
+
+msgid "Remove it on the platform"
+msgstr "Le retirer sur la plateforme"
+
+msgid "Accounts reviewed: %d"
+msgstr "Comptes revus : %d"
+
+msgid "Accesses to remove: %d"
+msgstr "Accès à retirer : %d"
+
+msgid "Platforms read too long before the launch: %d"
+msgstr "Plateformes lues trop longtemps avant le lancement : %d"
+
+msgid "Campaign %1$s, launched on %2$s"
+msgstr "Campagne %1$s, lancée le %2$s"
