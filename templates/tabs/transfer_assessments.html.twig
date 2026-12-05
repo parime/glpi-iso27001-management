@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : formulaire d'un événement de perte (perte, quasi-accident, gain) #}
+{# Issue #615 : onglet « Transferts hors EEE » de la fiche d'un traitement ou d'un sous-traitant
+   ultérieur : ses évaluations, l'alerte d'un transfert déclaré sans évaluation et, pour un
+   traitement, les sous-traitants ultérieurs des fournisseurs qu'il cite. #}
+<div class="card" id="grc-transfer-tab">
+  <div class="card-body">
+    <div class="alert alert-info d-flex gap-2">
+      <i class="ti ti-info-circle fs-2" aria-hidden="true"></i>
+      <div>
+        <strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
+        <div>{{ __('A transfer of personal data outside the European Economic Area needs a legal basis and, unless the country has an adequacy decision, an assessment of the laws of that country and of the supplementary measures. Record that assessment here and review it every year.', 'grcmanager') }}</div>
+      </div>
+    </div>
+
+    {% for alert in alerts %}
+      <div class="alert alert-danger d-flex gap-2"><i class="ti ti-alert-triangle fs-2" aria-hidden="true"></i><div>{{ alert.label }}</div></div>
+    {% endfor %}
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <span class="small text-muted">{{ __('List of adequacy decisions checked on %s', 'grcmanager')|format(as_of|formatted_date) }}
+        <a class="ms-1" href="{{ adequacy_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official list of the European Commission', 'grcmanager') }}</a></span>
+      <span class="ms-auto"></span>
+      <a class="btn btn-sm btn-outline-secondary" href="{{ list_url }}"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('All transfer assessments', 'grcmanager') }}</a>
+      {% if create_url %}
+        <a class="btn btn-sm btn-primary" href="{{ create_url }}" id="grc-transfer-create"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Assess a transfer', 'grcmanager') }}</a>
+      {% endif %}
+    </div>
+
+    {% if assessments is empty %}
+      <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No transfer assessment is recorded here in your entities.', 'grcmanager') }}</p>
+    {% else %}
+      {% include '@grcmanager/tabs/_transfer_assessment_rows.html.twig' with {'rows': assessments} only %}
+    {% endif %}
+
+    {% if is_activity %}
+      <h3 class="mt-4 mb-2"><i class="ti ti-hierarchy-2 me-1" aria-hidden="true"></i>{{ __('Sub-processors of the linked suppliers', 'grcmanager') }}</h3>
+      {% if subprocessors is empty %}
+        <p class="text-muted mb-0">{{ __('No sub-processor is recorded for the suppliers linked to this processing activity (Linked items section). Add them in the Security tab of each supplier.', 'grcmanager') }}</p>
+      {% else %}
+        {% include '@grcmanager/tabs/_subprocessor_rows.html.twig' with {'rows': subprocessors, 'show_supplier': true} only %}
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

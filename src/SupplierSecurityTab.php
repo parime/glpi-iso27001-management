@@ -43,9 +43,13 @@ class SupplierSecurityTab extends CommonGLPI
         return 'ti ti-shield-check';
     }
 
+    /**
+     * Issue #615 : l'onglet s'ouvre aussi au DPO (droit du registre des traitements) pour les
+     * sous-traitants ultérieurs ; chaque section garde son propre droit.
+     */
     public static function canView(): bool
     {
-        return (bool) SupplierRisk::canView();
+        return (bool) SupplierRisk::canView() || (bool) SubProcessor::canView();
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
@@ -54,7 +58,7 @@ class SupplierSecurityTab extends CommonGLPI
             return '';
         }
         // Issue #1095 : les risques généraux liés comptent aussi.
-        $count = (bool) ($_SESSION['glpishow_count_on_tabs'] ?? false)
+        $count = (bool) ($_SESSION['glpishow_count_on_tabs'] ?? false) && (bool) SupplierRisk::canView()
             ? count(self::risks($item->getID())) + count(Risk::getRisksLinkedToSupplier($item->getID()))
             : 0;
 
@@ -72,7 +76,9 @@ class SupplierSecurityTab extends CommonGLPI
         }
         TemplateRenderer::getInstance()->display(
             '@grcmanager/tabs/supplier_security.html.twig',
-            self::tabData($item->getID(), date('Y-m-d'))
+            ((bool) SupplierRisk::canView() ? self::tabData($item->getID(), date('Y-m-d')) : ['show_risks' => false])
+                // Issue #615 : sous-traitants ultérieurs, avec le droit du registre des traitements.
+                + ['subprocessors' => (bool) SubProcessor::canView() ? SubProcessor::supplierTabData($item->getID()) : null]
         );
 
         return true;
@@ -119,6 +125,7 @@ class SupplierSecurityTab extends CommonGLPI
         }
 
         return [
+            'show_risks'     => true,
             'risks'          => $risks,
             'next_review'    => $nextReview,
             'review_overdue' => $nextReview !== null && $nextReview < $today,

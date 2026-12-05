@@ -163,6 +163,10 @@ function plugin_init_grcmanager(): void
     // diplôme), réservée aux lecteurs de la déclaration (RestrictedDocument::onDocumentItemAdd()).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsFunction::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CompetenceDeclaration::class;
+    // Issue #615 : preuves d'une évaluation de transfert hors EEE et d'un sous-traitant ultérieur,
+    // réservées au droit du registre des traitements (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TransferAssessment::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SubProcessor::class;
     // Echeances de conformite dans le planning GLPI de chaque responsable (lecture seule).
     $CFG_GLPI['planning_types'][] = \GlpiPlugin\Grcmanager\ComplianceEvent::class;
 
