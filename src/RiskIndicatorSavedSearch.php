@@ -334,21 +334,40 @@ final class RiskIndicatorSavedSearch
         if ($active === []) {
             return [];
         }
+        $rows = iterator_to_array($DB->request([
+            'SELECT'     => ['k.id', 'k.entities_id', 'l.savedsearches_id'],
+            'FROM'       => RiskIndicator::getTable() . ' AS k',
+            'INNER JOIN' => [
+                self::TABLE . ' AS l' => ['FKEY' => ['l' => 'plugin_grcmanager_riskindicators_id', 'k' => 'id']],
+            ],
+            'WHERE'      => ['k.source' => self::SOURCE, 'k.entities_id' => $active],
+        ]), false);
+        if ($rows === []) {
+            return [];
+        }
+        // Issue #1263 : même règle que canUse(), sans requête par KRI : les recherches citées sont
+        // lues en une fois, chacune jugée une fois, et le périmètre une fois par entité.
+        $searchIds = array_values(array_unique(array_filter(array_map(
+            static fn (array $row): int => (int) $row['savedsearches_id'],
+            $rows
+        ), static fn (int $id): bool => $id > 0)));
+        $usable = [];
+        if ($searchIds !== []) {
+            foreach ($DB->request(['FROM' => SavedSearch::getTable(), 'WHERE' => ['id' => $searchIds]]) as $data) {
+                $search = new SavedSearch();
+                $search->getFromResultSet($data);
+                $usable[(int) $data['id']] = self::canUseSavedSearch($search);
+            }
+        }
         $ids = [];
-        $allowed = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => ['k.id', 'k.entities_id', 'l.savedsearches_id'],
-                'FROM'       => RiskIndicator::getTable() . ' AS k',
-                'INNER JOIN' => [
-                    self::TABLE . ' AS l' => ['FKEY' => ['l' => 'plugin_grcmanager_riskindicators_id', 'k' => 'id']],
-                ],
-                'WHERE'      => ['k.source' => self::SOURCE, 'k.entities_id' => $active],
-            ]) as $row
-        ) {
-            $key = $row['savedsearches_id'] . '-' . $row['entities_id'];
-            $allowed[$key] ??= self::canUse((int) $row['savedsearches_id'], (int) $row['entities_id']);
-            if ($allowed[$key]) {
+        $perimeterOk = [];
+        foreach ($rows as $row) {
+            if (!($usable[(int) $row['savedsearches_id']] ?? false)) {
+                continue;
+            }
+            $entity = (int) $row['entities_id'];
+            $perimeterOk[$entity] ??= Session::haveAccessToAllOfEntities(RiskIndicator::perimeter($entity));
+            if ($perimeterOk[$entity]) {
                 $ids[] = (int) $row['id'];
             }
         }
