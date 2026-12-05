@@ -125,6 +125,39 @@ final class DockerInventoryEvidenceProvider
         );
     }
 
+    /** Méthode de l'API qui donne les comptes des plateformes (0.20.0 et suivantes). */
+    public const ACCESS_REVIEW_METHOD = 'accessReview';
+
+    /**
+     * Issue #1269 : le plugin est actif et fournit Evidence::accessReview() (comptes Portainer et
+     * sujets Kubernetes à revoir).
+     */
+    public static function hasAccessReview(): bool
+    {
+        return self::isAvailable() && is_callable([DockerInventoryEvidence::API_CLASS, self::ACCESS_REVIEW_METHOD]);
+    }
+
+    /**
+     * Issue #1269 : comptes des plateformes de conteneurs pour une campagne de revue des accès (voir
+     * ContainerAccountReviewRules). Null sans le plugin, avec une version sans cette méthode, sans
+     * droit de lecture ou en cas d'erreur.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function fetchAccessReview(int $limit): ?array
+    {
+        if (!self::hasAccessReview()) {
+            return null;
+        }
+        try {
+            $result = call_user_func([DockerInventoryEvidence::API_CLASS, self::ACCESS_REVIEW_METHOD], $limit);
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        return is_array($result) ? $result : null;
+    }
+
     /**
      * @return array<string, mixed>|null
      */

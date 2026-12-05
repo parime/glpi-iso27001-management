@@ -1,0 +1,126 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1269 : comptes Portainer et sujets Kubernetes (plugin Inventaire Docker) figés dans la campagne. #}
+<div class="alert alert-info d-flex align-items-start gap-2 mb-3" id="grc-arcont-help">
+   <i class="ti ti-help-circle fs-2"></i>
+   <div>
+      <div class="fw-bold">{{ __('What is this tab for?', 'grcmanager') }}</div>
+      {{ __('Container platforms (Portainer, Kubernetes) have their own accounts and roles, outside the GLPI profiles. When the campaign is launched, the accounts read by the Docker Inventory plugin in the entities of the campaign are copied here with a suggestion. Keep or remove each access: the plugin changes nothing on the platforms, use the link to act there.', 'grcmanager') }}
+   </div>
+</div>
+
+{% if lines is empty and is_draft %}
+   <div class="card mb-3"><div class="card-body text-muted" id="grc-arcont-draft"><i class="ti ti-info-circle me-1"></i>{{ __('The accounts of the container platforms are copied when the campaign is launched.', 'grcmanager') }}</div></div>
+{% elseif lines is empty %}
+   <div class="card mb-3"><div class="card-body d-flex flex-wrap align-items-center gap-3" id="grc-arcont-empty">
+      <span class="text-muted flex-grow-1">{{ __('No account of a container platform in this campaign: no Portainer account or Kubernetes subject read in its entities when it was launched.', 'grcmanager') }}</span>
+      {% if can_snapshot %}
+         <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="campaign_id" value="{{ campaign_id }}">
+            <button type="submit" name="snapshot" value="1" class="btn btn-outline-primary"><i class="ti ti-download me-1"></i>{{ __('Add the accounts of the container platforms', 'grcmanager') }}</button>
+         </form>
+      {% endif %}
+   </div></div>
+{% else %}
+   <div class="card mb-3" id="grc-arcont-sources">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-clock-search me-2"></i>{{ __('Last reading of the platforms', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         {% if has_stale %}
+            <div class="alert alert-warning d-flex align-items-start gap-2" id="grc-arcont-stale">
+               <i class="ti ti-alert-triangle fs-2"></i>
+               <div>{{ __('At least one platform had not been read for more than %d days when the campaign was launched: the review may rely on outdated accounts. Run an import in the Docker Inventory plugin, then compare.', 'grcmanager')|format(stale_days) }}</div>
+            </div>
+         {% endif %}
+         {% for source in sources %}
+            <span class="badge {{ source.stale ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1 mb-1">
+               <i class="{{ source.platform.icon }} me-1"></i>{{ source.platform.label }} · {{ source.name }} ·
+               {% if source.date %}{{ __('read on %s', 'grcmanager')|format(source.date) }}{% else %}{{ __('never read', 'grcmanager') }}{% endif %}
+            </span>
+         {% endfor %}
+      </div>
+   </div>
+   <div class="card mb-3" id="grc-arcont-list">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-brand-docker me-2"></i>{{ __('Container platform accounts', 'grcmanager') }}</h3>
+         <div class="card-actions">
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('%d to review', 'grcmanager')|format(pending) }}</span>
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('%d decided', 'grcmanager')|format(decided) }}</span>
+         </div>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead><tr>
+               <th>{{ __('Platform', 'grcmanager') }}</th>
+               <th>{{ __('Account', 'grcmanager') }}</th>
+               <th>{{ __('Role', 'grcmanager') }}</th>
+               <th>{{ __('Gaps', 'grcmanager') }}</th>
+               <th>{{ __('Suggestion', 'grcmanager') }}</th>
+               <th>{{ __('Decision', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for line in lines %}
+               <tr id="grc-arcont-{{ line.id }}">
+                  <td>
+                     <span class="fw-bold"><i class="{{ line.platform.icon }} me-1"></i>{{ line.platform.label }}</span>
+                     <div class="small text-muted">{{ line.source }}</div>
+                     {% if line.url %}<div class="small"><a href="{{ line.url }}"><i class="ti ti-external-link me-1"></i>{{ __('Act on the platform', 'grcmanager') }}</a></div>{% endif %}
+                  </td>
+                  <td>
+                     {{ line.account }}
+                     <div class="small text-muted">{{ line.kind }}</div>
+                     {% if line.user %}
+                        <div class="small"><i class="ti ti-user me-1"></i><a href="{{ line.user.url }}">{{ line.user.name }}</a>
+                        {% if line.user_inactive %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-user-off me-1"></i>{{ __('Disabled in GLPI', 'grcmanager') }}</span>{% endif %}</div>
+                     {% endif %}
+                  </td>
+                  <td>
+                     {% if line.privileged %}<span class="badge bg-danger-subtle text-danger-emphasis me-1"><i class="ti ti-crown me-1"></i>{{ __('Privileged', 'grcmanager') }}</span>{% endif %}
+                     {{ line.role ?: '-' }}
+                     {% if line.scope %}<div class="small text-muted">{{ line.scope }}</div>{% endif %}
+                  </td>
+                  <td>
+                     {% if line.severity %}<span class="badge bg-{{ line.severity.color }}-subtle text-{{ line.severity.color }}-emphasis mb-1">{{ line.severity.label }}</span>{% endif %}
+                     {% for finding in line.findings %}<div class="small"><i class="ti ti-point-filled text-{{ finding.color }} me-1"></i>{{ finding.label }}</div>{% else %}<span class="text-muted">-</span>{% endfor %}
+                  </td>
+                  <td>
+                     {% if line.suggestion %}<span class="badge bg-{{ line.suggestion.color }}-subtle text-{{ line.suggestion.color }}-emphasis"><i class="{{ line.suggestion.icon }} me-1"></i>{{ line.suggestion.short }}</span>{% endif %}
+                     {% for reason in line.reasons %}<div class="small text-muted">{{ reason }}</div>{% endfor %}
+                  </td>
+                  <td>
+                     {% if line.pending and can_decide %}
+                        <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1 align-items-start">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="line_id" value="{{ line.id }}">
+                           <input type="text" name="comment" class="form-control form-control-sm" maxlength="2000" placeholder="{{ __('Comment', 'grcmanager') }}" aria-label="{{ __('Comment', 'grcmanager') }}">
+                           <button type="submit" name="decide" value="keep" class="btn btn-sm btn-outline-success"><i class="ti ti-user-check me-1"></i>{{ decisions.keep }}</button>
+                           <button type="submit" name="decide" value="remove" class="btn btn-sm btn-outline-danger"><i class="ti ti-user-x me-1"></i>{{ decisions.remove }}</button>
+                        </form>
+                     {% elseif line.pending %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ line.decision_label }}</span>
+                     {% else %}
+                        <span class="badge bg-{{ line.decision == 'remove' ? 'danger' : 'success' }}-subtle text-{{ line.decision == 'remove' ? 'danger' : 'success' }}-emphasis">{{ line.decision_label }}</span>
+                        <div class="small text-muted">{{ line.decided_by }} · {{ line.date_decision }}</div>
+                        {% if line.comment %}<div class="small">{{ line.comment }}</div>{% endif %}
+                        {% if line.decision == 'remove' and line.url %}<div class="small"><a href="{{ line.url }}"><i class="ti ti-external-link me-1"></i>{{ __('Remove it on the platform', 'grcmanager') }}</a></div>{% endif %}
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+{% endif %}

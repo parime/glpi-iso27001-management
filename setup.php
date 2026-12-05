@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.96.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.97.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -293,6 +293,11 @@ function plugin_init_grcmanager(): void
     ]);
     // Issue #843, lot 2 : onglet « Comptes des contrôleurs de serveurs » des campagnes de revue des accès.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\AccessReviewBmcAccount::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\AccessReview::class],
+    ]);
+    // Issue #1269 : onglet « Comptes des plateformes de conteneurs » des campagnes de revue des accès
+    // (affiché seulement avec le plugin Inventaire Docker, ou si des comptes sont déjà figés).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\AccessReviewContainerAccount::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\AccessReview::class],
     ]);
     // Issue #859 : onglet « Comptes à privilèges » des campagnes de revue des accès (coffre-fort).
