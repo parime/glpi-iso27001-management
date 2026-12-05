@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Issue #1266, étape 2 : règles des tickets par CVE (identifiants CVE fictifs).
+ * Issue #1266, étapes 2 et 3 : règles des tickets par CVE (identifiants CVE fictifs).
  */
 final class ParkCveTicketRulesTest extends TestCase
 {
@@ -100,6 +100,57 @@ final class ParkCveTicketRulesTest extends TestCase
         $pairs = ParkCveTicketRules::pairsToCreate($due, [], $softwareTickets, 10);
 
         $this->assertSame([$due[1], $due[3]], $pairs);
+    }
+
+    public function testCoveredBySoftwareTicket(): void
+    {
+        $softwareTickets = [1 => ['CVE-2099-0001'], 2 => null];
+
+        $this->assertTrue(ParkCveTicketRules::coveredBySoftwareTicket($softwareTickets, 1, 'CVE-2099-0001'));
+        $this->assertFalse(ParkCveTicketRules::coveredBySoftwareTicket($softwareTickets, 1, 'CVE-2099-0002'));
+        $this->assertTrue(
+            ParkCveTicketRules::coveredBySoftwareTicket($softwareTickets, 2, 'CVE-2099-0002'),
+            'Ticket d\'avant la liste des CVE signalées : il couvre tout le produit.'
+        );
+        $this->assertFalse(ParkCveTicketRules::coveredBySoftwareTicket($softwareTickets, 3, 'CVE-2099-0001'));
+    }
+
+    public function testCheckIdentifiersNormalisesAndDeduplicates(): void
+    {
+        $parsed = ParkCveTicketRules::checkIdentifiers(" cve-2099-0001,CVE-2099-12345\n\tCVE-2099-0001 ; ", 5);
+
+        $this->assertSame(['CVE-2099-0001', 'CVE-2099-12345'], $parsed['ids']);
+        $this->assertSame([], $parsed['invalid']);
+        $this->assertFalse($parsed['truncated']);
+    }
+
+    public function testCheckIdentifiersSetsAsideMalformedOnes(): void
+    {
+        $parsed = ParkCveTicketRules::checkIdentifiers('CVE-2099-001 GHSA-xxxx CVE-2099-0002 CVE-99-0001 ghsa-xxxx', 5);
+
+        $this->assertSame(['CVE-2099-0002'], $parsed['ids']);
+        $this->assertSame(['CVE-2099-001', 'GHSA-XXXX', 'CVE-99-0001'], $parsed['invalid']);
+    }
+
+    public function testCheckIdentifiersStopsAtTheMaximum(): void
+    {
+        $raw = 'CVE-2099-0001 CVE-2099-0002 CVE-2099-0003 CVE-2099-0001 CVE-2099-0004';
+
+        $parsed = ParkCveTicketRules::checkIdentifiers($raw, 2);
+
+        $this->assertSame(['CVE-2099-0001', 'CVE-2099-0002'], $parsed['ids']);
+        $this->assertTrue($parsed['truncated']);
+        $this->assertSame(
+            ['ids' => [], 'invalid' => [], 'truncated' => false],
+            ParkCveTicketRules::checkIdentifiers("  \n ", ParkCveTicketRules::MAX_CHECK)
+        );
+    }
+
+    public function testCheckIdentifiersShortensLongJunk(): void
+    {
+        $parsed = ParkCveTicketRules::checkIdentifiers(str_repeat('a', 300), 5);
+
+        $this->assertSame([str_repeat('A', 40)], $parsed['invalid']);
     }
 
     /** @return iterable<string, array{?float, bool, string}> */

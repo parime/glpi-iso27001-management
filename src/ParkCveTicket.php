@@ -30,7 +30,7 @@ use Session;
 use Ticket;
 
 /**
- * Issue #1266, étape 2 : tickets des vulnérabilités du parc regroupés par CVE (un ticket par CVE et
+ * Issue #1266, étapes 2 et 3 : tickets des vulnérabilités du parc regroupés par CVE (un ticket par CVE et
  * par produit du catalogue), au choix de l'administrateur. Mêmes seuils, même plafond par passage,
  * mêmes liaisons de machines (#702) et mêmes motifs de suivi que les tickets par logiciel
  * (ParkVulnerability), qui restent le regroupement par défaut. Les tickets déjà ouverts gardent
@@ -208,6 +208,44 @@ final class ParkCveTicket
         }
 
         return $ticketsId;
+    }
+
+    /**
+     * Issue #1266, étape 3 : ticket à la demande pour une CVE et un produit du catalogue (bouton de
+     * « Vérifier une CVE »). Dans l'ordre :
+     * - le ticket par CVE ouvert du couple, s'il existe ;
+     * - sinon le ticket par logiciel ouvert du produit s'il signale déjà la CVE (jamais deux tickets
+     *   pour la même CVE) ;
+     * - sinon un nouveau ticket par CVE, seulement si le couple figure dans les vulnérabilités du
+     *   parc, limité aux machines et aux entités de l'utilisateur.
+     * Un ticket ouvert que l'utilisateur ne peut pas lire n'est ni ouvert ni dupliqué : 0, comme un
+     * couple absent du parc.
+     */
+    public static function ticketForPair(int $canonicalId, string $cveId): int
+    {
+        $cveId = strtoupper(trim($cveId));
+        if ($canonicalId <= 0 || ParkCveTicketRules::checkIdentifiers($cveId, 1)['ids'] !== [$cveId]) {
+            return 0;
+        }
+        $open = self::openTicketIds()[ParkCveTicketRules::pairKey($canonicalId, $cveId)] ?? 0;
+        if ($open > 0) {
+            return (new Ticket())->can($open, READ) ? $open : 0;
+        }
+        $software = ParkVulnerability::openSoftwareTickets();
+        $coverage = array_map(static fn (array $ticket): ?array => $ticket['reported'], $software);
+        if (ParkCveTicketRules::coveredBySoftwareTicket($coverage, $canonicalId, $cveId)) {
+            $ticketsId = $software[$canonicalId]['tickets_id'];
+
+            return (new Ticket())->can($ticketsId, READ) ? $ticketsId : 0;
+        }
+        $criteria = ParkVulnerability::entityCriteria();
+        foreach (ParkVulnerability::getVulnerabilityRows(false, $criteria) as $row) {
+            if ($row['canonical_id'] === $canonicalId && $row['cve_id'] === $cveId) {
+                return self::createTicket($row, $criteria);
+            }
+        }
+
+        return 0;
     }
 
     /**

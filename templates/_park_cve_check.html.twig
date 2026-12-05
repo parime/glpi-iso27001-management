@@ -1,0 +1,130 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1266, étape 3 : « Vérifier une CVE ». Le parc est-il touché ? Fiche NVD, signaux KEV et EPSS,
+   produits du parc touchés avec leur ticket (ou le bouton pour le créer) et, quand le parc n'a rien,
+   les actifs que le rapprochement de l'inventaire désigne, pour information.
+   Variables : cve_check (ParkCveCheck::run() ou null), cve_check_input, cve_check_max, action, can_ticket,
+   csrf_token. #}
+<div class="card mb-3" id="grc-cve-check">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-zoom-question me-2"></i>{{ __('Check a CVE', 'grcmanager') }}</h3>
+   </div>
+   <div class="card-body">
+      <form method="post" action="{{ action }}#grc-cve-check" class="d-flex flex-wrap align-items-end gap-2">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <div class="flex-grow-1" style="min-width: 16rem">
+            <label class="form-label" for="grc-check-cves">{{ __('CVE identifiers', 'grcmanager') }}</label>
+            <input type="text" class="form-control" id="grc-check-cves" name="check_cves" maxlength="500" value="{{ cve_check_input }}" placeholder="CVE-2026-0001, CVE-2026-0002">
+         </div>
+         <button type="submit" name="check_cve" value="1" class="btn btn-primary"><i class="ti ti-search me-1"></i>{{ __('Check', 'grcmanager') }}</button>
+      </form>
+      <p class="text-muted small mt-2 mb-0">{{ __('Is the fleet affected? Enter up to %d CVE identifiers, separated by spaces or commas. A product affected in your fleet can receive a ticket for the CVE.', 'grcmanager')|format(cve_check_max) }}</p>
+
+      {% if cve_check %}
+         {% if cve_check.invalid is not empty %}
+            <div class="alert alert-warning mt-3 mb-0">{{ __('Not a CVE identifier, ignored: %s', 'grcmanager')|format(cve_check.invalid|join(', ')) }}</div>
+         {% endif %}
+         {% if cve_check.truncated %}
+            <div class="alert alert-info mt-3 mb-0">{{ __('Only the first %d identifiers were checked.', 'grcmanager')|format(cve_check.max) }}</div>
+         {% endif %}
+         {% for result in cve_check.results %}
+            {% set cvss_class = result.cvss is null ? 'bg-secondary-lt' : (result.cvss >= 9 ? 'bg-red text-white' : (result.cvss >= 7 ? 'bg-orange text-white' : (result.cvss >= 4 ? 'bg-yellow text-dark' : 'bg-green-lt'))) %}
+            <div class="border rounded p-3 mt-3">
+               <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <strong>{{ result.cve_id }}</strong>
+                  <span class="badge {{ cvss_class }}" title="{{ __('CVSS', 'grcmanager') }}">{{ result.cvss is null ? __('n/a', 'grcmanager') : result.cvss|number_format(1, ',') }}</span>
+                  {% if result.epss is not null %}<span class="badge bg-secondary-lt" title="{{ __('EPSS', 'grcmanager') }}">EPSS {{ (result.epss * 100)|number_format(1, ',') }} %</span>{% endif %}
+                  {% if result.is_kev %}
+                     <span class="badge bg-red text-white" title="{{ __('CISA catalog of known exploited vulnerabilities', 'grcmanager') }}"><i class="ti ti-flame me-1"></i>KEV</span>
+                     {% if result.ransomware %}<span class="badge bg-dark text-white">{{ __('Ransomware', 'grcmanager') }}</span>{% endif %}
+                     {% if result.kev_due %}<span class="small text-muted">{{ __('CISA due date', 'grcmanager') }} {{ result.kev_due|formatted_date }}</span>{% endif %}
+                  {% endif %}
+                  {% if result.published %}<span class="small text-muted ms-auto">{{ __('Published', 'grcmanager') }} {{ result.published|formatted_date }}</span>{% endif %}
+               </div>
+               {% if result.known %}
+                  {% if result.description %}<p class="text-muted small mb-2">{{ result.description }}</p>{% endif %}
+                  {% if result.links is not empty %}
+                     <div class="small mb-2"><strong>{{ __('Patches and advisories', 'grcmanager') }}</strong>
+                        {% for l in result.links %}<div class="text-truncate"><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.url }}</a></div>{% endfor %}
+                     </div>
+                  {% endif %}
+               {% elseif result.status == 'not_found' %}
+                  <p class="text-muted small mb-2"><i class="ti ti-help-circle me-1"></i>{{ __('Not found in NVD.', 'grcmanager') }}</p>
+               {% else %}
+                  <p class="text-muted small mb-2"><i class="ti ti-clock me-1"></i>{{ __('No NVD record yet: the details are shown once NVD enrichment has read it.', 'grcmanager') }}</p>
+               {% endif %}
+
+               {% if result.products is not empty %}
+                  <div class="table-responsive">
+                     <table class="table table-sm table-vcenter mb-0">
+                        <thead>
+                           <tr>
+                              <th>{{ __('Software', 'grcmanager') }}</th>
+                              <th>{{ __('Affected versions', 'grcmanager') }}</th>
+                              <th class="text-end">{{ __('Machines', 'grcmanager') }}</th>
+                              <th>{{ __('Ticket', 'grcmanager') }}</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                        {% for product in result.products %}
+                           <tr>
+                              <td>{{ product.product }}</td>
+                              <td>{% for v in product.versions %}<span class="badge bg-azure-lt me-1 mb-1">{{ v }}</span>{% endfor %}</td>
+                              <td class="text-end"><strong>{{ product.machines }}</strong></td>
+                              <td class="text-nowrap">
+                                 {% if product.tickets_id %}
+                                    <a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ product.tickets_id }}" title="{{ __('Open the ticket', 'grcmanager') }}">#{{ product.tickets_id }}</a>
+                                 {% elseif can_ticket %}
+                                    <form method="post" action="{{ action }}" class="d-inline">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                       <input type="hidden" name="canonical_id" value="{{ product.canonical_id }}">
+                                       <input type="hidden" name="cve_id" value="{{ result.cve_id }}">
+                                       <button type="submit" name="create_cve_ticket" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-ticket me-1"></i>{{ __('Create the ticket for this CVE', 'grcmanager') }}</button>
+                                    </form>
+                                 {% endif %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                        </tbody>
+                     </table>
+                  </div>
+               {% elseif result.assets is not empty %}
+                  <p class="small mb-1"><i class="ti ti-alert-triangle me-1 text-orange"></i>{{ __('Assets matched by the inventory, for information: the fleet check does not list this CVE yet, so no ticket can be created from here.', 'grcmanager') }}</p>
+                  <ul class="small mb-0">
+                     {% for asset in result.assets %}
+                        <li>
+                           {% if asset.url %}<a href="{{ asset.url }}">{{ asset.item_name }}</a>{% else %}{{ asset.item_name }}{% endif %}
+                           <span class="text-muted">({{ asset.type }})</span>
+                           - {{ asset.software_name }} {{ asset.version }}
+                           {% if asset.source == 'firmware' %}
+                              <span class="badge bg-secondary-lt"><i class="ti ti-cpu me-1"></i>{{ __('Firmware', 'grcmanager') }}</span>
+                           {% elseif asset.source == 'os' %}
+                              <span class="badge bg-secondary-lt"><i class="ti ti-device-desktop me-1"></i>{{ __('Operating system', 'grcmanager') }}</span>
+                           {% endif %}
+                           {% if asset.state == 'unknown' %}<span class="text-muted">({{ __('version not verifiable', 'grcmanager') }})</span>{% endif %}
+                        </li>
+                     {% endfor %}
+                  </ul>
+                  {% if result.assets_total > result.assets|length %}
+                     <p class="text-muted small mb-0">{{ __('%1$d of %2$d shown.', 'grcmanager')|format(result.assets|length, result.assets_total) }}</p>
+                  {% endif %}
+               {% else %}
+                  <p class="small mb-0"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('None of your watched software is affected, according to the last check of the fleet.', 'grcmanager') }}</p>
+               {% endif %}
+            </div>
+         {% endfor %}
+      {% endif %}
+   </div>
+</div>
