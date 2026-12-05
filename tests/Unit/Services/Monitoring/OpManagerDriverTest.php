@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Unit\Services\Monitoring;
 
 use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerAlarmMemory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixRules;
@@ -39,9 +40,20 @@ final class OpManagerDriverTest extends TestCase
     /** @var list<array{method: string, url: string, headers: array<string, string>}> */
     private array $calls = [];
 
-    private function driver(string $key = MockOpManager::VIEWER_KEY): OpManagerDriver
-    {
-        $server = new MockOpManager(self::NOW);
+    /**
+     * Mémoire des alarmes, en mémoire vive (issue #1281).
+     *
+     * @var array<string, array{eventid: string, hostid: string, code: string, name: string, severity: int,
+     *     capacity: string, first_seen: int, last_seen: int, cleared: ?int}>
+     */
+    private array $memory = [];
+
+    private function driver(
+        string $key = MockOpManager::VIEWER_KEY,
+        ?MockOpManager $server = null,
+        bool $memory = false
+    ): OpManagerDriver {
+        $server ??= new MockOpManager(self::NOW);
 
         return new OpManagerDriver(
             self::URL,
@@ -58,7 +70,12 @@ final class OpManagerDriverTest extends TestCase
                     array_map('strval', $query),
                     $headers
                 );
-            }
+            },
+            $memory ? function (array $active, int $now, int $keepFrom): array {
+                $this->memory = OpManagerAlarmMemory::merge($this->memory, $active, $now, $keepFrom);
+
+                return $this->memory;
+            } : null
         );
     }
 
@@ -73,7 +90,7 @@ final class OpManagerDriverTest extends TestCase
         $this->assertSame([], $fetch['services']);
 
         $hosts = array_column($fetch['hosts'], null, 'hostid');
-        $this->assertCount(3, $hosts);
+        $this->assertCount(5, $hosts);
         $web = $hosts['srv-web01.example.test'];
         $this->assertSame('Web server', $web['name']);
         $this->assertSame(['192.0.2.10'], $web['ips']);
@@ -90,21 +107,32 @@ final class OpManagerDriverTest extends TestCase
         $this->assertSame([], $hosts['192.0.2.50']['dns']);
 
         $problems = array_column($fetch['problems'], null, 'eventid');
-        $this->assertSame(['1001', '1002', '1004', '1003'], array_column($fetch['problems'], 'eventid'));
+        // Alarmes en cours d'abord, puis celles de la période, les plus récentes d'abord.
+        $this->assertSame(
+            ['1001', '1003', '1004', '1005', '1006', '1002', '1007'],
+            array_column($fetch['problems'], 'eventid')
+        );
+        $this->assertSame(0, $fetch['alarms_total'] ?? 0);
         $this->assertSame(ZabbixRules::SEVERITY_DISASTER, $problems['1001']['severity']);
         $this->assertTrue($problems['1001']['is_open']);
         $this->assertSame(self::NOW - 7200, $problems['1001']['clock']);
         $this->assertSame(ZabbixRules::CAPACITY_STORAGE, $problems['1001']['capacity']);
         $this->assertNull($problems['1001']['r_clock']);
         $this->assertFalse($problems['1001']['acknowledged']);
-        // Revenue à la normale : fermée, gravité d'origine inconnue.
+        $this->assertSame('DISK_UTIL', $problems['1001']['code']);
+        // Revenue à la normale sans avoir été vue ouverte : fermée, gravité d'origine et fin inconnues.
         $this->assertFalse($problems['1002']['is_open']);
         $this->assertSame(ZabbixRules::SEVERITY_NOT_CLASSIFIED, $problems['1002']['severity']);
+        $this->assertNull($problems['1002']['r_clock']);
         // Ouverte avant la période : lue par les alarmes en cours.
         $this->assertTrue($problems['1003']['is_open']);
         $this->assertSame(ZabbixRules::SEVERITY_DISASTER, $problems['1003']['severity']);
         $this->assertSame(ZabbixRules::SEVERITY_AVERAGE, $problems['1004']['severity']);
         $this->assertSame(ZabbixRules::CAPACITY_MEMORY, $problems['1004']['capacity']);
+        // Repli de rattachement (VM d'un hôte VMware) : displayName, puis ipAddress ; sinon deviceName.
+        $this->assertSame('vm-app01.example.test', $problems['1005']['hostid']);
+        $this->assertSame('vm-db01.example.test', $problems['1006']['hostid']);
+        $this->assertSame('unknown-host.example.test', $problems['1004']['hostid']);
     }
 
     public function testOnlyDocumentedReadCallsAreSent(): void
@@ -122,10 +150,11 @@ final class OpManagerDriverTest extends TestCase
         }
         $query = [];
         parse_str((string) parse_url($this->calls[1]['url'], PHP_URL_QUERY), $query);
+        $this->assertSame(['alertType' => 'ActiveAlarms'], $query);
+        // L'appel de la période garde toujours son filtre : sans lui, tout l'historique arriverait.
+        parse_str((string) parse_url($this->calls[2]['url'], PHP_URL_QUERY), $query);
         $this->assertSame(date('Y-m-d H:i:s', self::NOW - 30 * 86400), $query['fromTime']);
         $this->assertSame(date('Y-m-d H:i:s', self::NOW), $query['toTime']);
-        parse_str((string) parse_url($this->calls[2]['url'], PHP_URL_QUERY), $query);
-        $this->assertSame('ActiveAlarms', $query['alertType']);
     }
 
     public function testAnyOtherPathIsRefusedBeforeSending(): void
@@ -237,5 +266,126 @@ final class OpManagerDriverTest extends TestCase
         $this->assertCount(1, $rows);
         $this->assertSame([], $rows[0]['ips']);
         $this->assertSame([], OpManagerDriver::alarmRows([['alarmId' => '1'], ['deviceName' => 'x']]));
+    }
+
+    /**
+     * Issue #1281 : début observé (première lecture où l'alarme est ouverte, ou sa dernière
+     * modification si plus ancienne), fin observée (première lecture où elle ne l'est plus) et
+     * gravité vue ouverte, sur deux lectures successives.
+     */
+    public function testMemoryGivesObservedStartEndAndSeverity(): void
+    {
+        $server = new MockOpManager(self::NOW);
+        $first = $this->driver(MockOpManager::VIEWER_KEY, $server, true)->fetch(30, self::NOW);
+        $this->assertTrue($first['complete']);
+        $this->assertNull($this->memory['1001']['cleared']);
+        $this->assertSame(self::NOW - 7200, $this->memory['1001']['first_seen']);
+
+        $server->clearAlarm('1001', self::NOW + 300);
+        $server->setNow(self::NOW + 600);
+        $second = $this->driver(MockOpManager::VIEWER_KEY, $server, true)->fetch(30, self::NOW + 600);
+        $problems = array_column($second['problems'], null, 'eventid');
+
+        $this->assertFalse($problems['1001']['is_open']);
+        $this->assertSame(self::NOW - 7200, $problems['1001']['clock']);
+        $this->assertSame(self::NOW + 600, $problems['1001']['r_clock']);
+        // Gravité vue ouverte, pas « non classée » (numericSeverity 5 une fois effacée).
+        $this->assertSame(ZabbixRules::SEVERITY_DISASTER, $problems['1001']['severity']);
+        $this->assertSame(self::NOW + 600, $this->memory['1001']['cleared']);
+        // Toujours ouverte : début gardé.
+        $this->assertTrue($problems['1003']['is_open']);
+        $this->assertSame(self::NOW - 120 * 86400, $problems['1003']['clock']);
+        $this->assertNull($problems['1003']['r_clock']);
+    }
+
+    public function testMemoryMerge(): void
+    {
+        $row = static fn (string $id, int $clock, int $severity = ZabbixRules::SEVERITY_HIGH): array => [
+            'eventid' => $id, 'hostid' => 'h.example.test', 'code' => 'CPU_UTIL', 'name' => 'CPU',
+            'severity' => $severity, 'capacity' => '', 'clock' => $clock,
+        ];
+        $now = self::NOW;
+        // Première lecture : début = dernière modification si plus ancienne, sinon la lecture.
+        $memory = OpManagerAlarmMemory::merge([], [$row('a', $now - 50), $row('b', $now + 99), $row('b', 0)], $now, 0);
+        $this->assertSame($now - 50, $memory['a']['first_seen']);
+        $this->assertSame($now, $memory['b']['first_seen']);
+        // Deuxième lecture : « a » toujours ouverte (début gardé), « b » effacée (passée à 5 : la
+        // gravité vue ouverte est gardée).
+        $memory = OpManagerAlarmMemory::merge($memory, [$row('a', $now + 500, ZabbixRules::SEVERITY_NOT_CLASSIFIED)], $now + 600, 0);
+        $this->assertSame($now - 50, $memory['a']['first_seen']);
+        $this->assertSame($now + 600, $memory['a']['last_seen']);
+        $this->assertSame(ZabbixRules::SEVERITY_HIGH, $memory['a']['severity']);
+        $this->assertSame($now + 600, $memory['b']['cleared']);
+        $this->assertSame($now, $memory['b']['last_seen']);
+        // « b » de nouveau ouverte sous le même identifiant : nouvelle occurrence.
+        $memory = OpManagerAlarmMemory::merge($memory, [$row('b', $now + 1000)], $now + 1200, 0);
+        $this->assertSame($now + 1000, $memory['b']['first_seen']);
+        $this->assertNull($memory['b']['cleared']);
+        $this->assertSame($now + 1200, $memory['a']['cleared']);
+        // Effacée avant le début de la période : oubliée.
+        $memory = OpManagerAlarmMemory::merge($memory, [], $now + 1800, $now + 1500);
+        $this->assertArrayNotHasKey('a', $memory);
+        $this->assertSame($now + 1800, $memory['b']['cleared']);
+    }
+
+    public function testMemoryOnlyAlarmIsAdded(): void
+    {
+        $rows = OpManagerDriver::withMemory([], [
+            'x' => [
+                'eventid' => 'x', 'hostid' => 'h.example.test', 'code' => 'CPU_UTIL', 'name' => 'CPU',
+                'severity' => ZabbixRules::SEVERITY_HIGH, 'capacity' => '', 'first_seen' => 100,
+                'last_seen' => 200, 'cleared' => 300,
+            ],
+            'y' => [
+                'eventid' => 'y', 'hostid' => 'h.example.test', 'code' => 'CPU_UTIL', 'name' => 'CPU',
+                'severity' => ZabbixRules::SEVERITY_HIGH, 'capacity' => '', 'first_seen' => 100,
+                'last_seen' => 200, 'cleared' => null,
+            ],
+        ]);
+        // Seule l'alarme effacée que la lecture n'a pas renvoyée est ajoutée, avec début et fin observés.
+        $this->assertCount(1, $rows);
+        $this->assertSame(['x', 100, 300, false, 'CPU_UTIL'], [
+            $rows[0]['eventid'], $rows[0]['clock'], $rows[0]['r_clock'], $rows[0]['is_open'], $rows[0]['code'],
+        ]);
+    }
+
+    /**
+     * Issue #1281 : sans filtre, listAlarms renvoie tout l'historique sans pagination. Au-delà de
+     * MAX_ALARMS, la lecture est tronquée et le dit (alarms_total) ; les alarmes en cours sont gardées.
+     */
+    public function testTruncatedHistoryKeepsOpenAlarms(): void
+    {
+        $fetch = $this->driver(MockOpManager::HISTORY_KEY)->fetch(30, self::NOW);
+
+        $this->assertTrue($fetch['complete']);
+        $this->assertTrue($fetch['truncated']);
+        $this->assertSame(7 + MockOpManager::HISTORY_ALARMS, $fetch['alarms_total'] ?? 0);
+        $this->assertCount(OpManagerDriver::MAX_ALARMS, $fetch['problems']);
+        $ids = array_column($fetch['problems'], 'eventid');
+        foreach (['1001', '1003', '1004', '1005', '1006'] as $open) {
+            $this->assertContains($open, $ids);
+        }
+        // Les plus anciennes alarmes de l'historique sont celles qui manquent.
+        $this->assertContains('500001', $ids);
+        $this->assertNotContains((string) (500000 + MockOpManager::HISTORY_ALARMS), $ids);
+    }
+
+    public function testHostResolverFallbacks(): void
+    {
+        $resolve = OpManagerDriver::hostResolver([
+            ['deviceName' => 'a.example.test', 'displayName' => 'Same', 'ipaddress' => '192.0.2.1'],
+            ['deviceName' => 'b.example.test', 'displayName' => 'same', 'ipaddress' => '192.0.2.2'],
+            ['deviceName' => 'c.example.test', 'displayName' => 'Unique VM', 'ipaddress' => '192.0.2.2'],
+        ]);
+        $this->assertSame('a.example.test', $resolve(['deviceName' => 'a.example.test', 'displayName' => 'Unique VM']));
+        $this->assertSame('c.example.test', $resolve(['deviceName' => '192.0.2.200.1', 'displayName' => 'unique vm']));
+        // Nom porté par deux équipements : pas de choix au hasard, repli sur l'adresse.
+        $this->assertSame('a.example.test', $resolve([
+            'deviceName' => '192.0.2.200.2', 'displayName' => 'Same', 'ipAddress' => '192.0.2.1',
+        ]));
+        // Adresse ambiguë aussi : l'alarme garde son deviceName (hôte inconnu).
+        $this->assertSame('192.0.2.200.3', $resolve([
+            'deviceName' => '192.0.2.200.3', 'displayName' => 'Same', 'ipAddress' => '192.0.2.2',
+        ]));
     }
 }

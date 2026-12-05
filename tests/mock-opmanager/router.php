@@ -23,7 +23,8 @@
  *   php -S 0.0.0.0:8098 tests/mock-opmanager/router.php
  *
  * Dans GLPI : type de NMS « ManageEngine OpManager », adresse http://<hôte>:8098 (adresses internes
- * autorisées), clé d'API mockviewerkey (fictive).
+ * autorisées), clé d'API mockviewerkey (fictive) ; mockhistorykey pour une lecture tronquée (historique
+ * au-delà de la limite de lecture du pilote, issue #1281).
  */
 
 require_once dirname(__DIR__) . '/Unit/Mock/MockOpManager.php';

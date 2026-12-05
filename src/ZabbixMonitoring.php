@@ -335,6 +335,7 @@ class ZabbixMonitoring extends CommonGLPI
             'services'      => $result['services'],
             'truncated'     => $fetch['truncated'],
             'sla_supported' => $fetch['sla_supported'],
+            'alarms_total'  => (int) ($fetch['alarms_total'] ?? 0),
         ]);
         AuditLog::record('import', self::class, 0, 0, 'success', [
             'source'    => $automatic ? 'cron' : 'click',
@@ -425,6 +426,7 @@ class ZabbixMonitoring extends CommonGLPI
                 'is_open'         => $problem['is_open'] ? 1 : 0,
                 'is_acknowledged' => $problem['acknowledged'] ? 1 : 0,
                 'capacity'        => $problem['capacity'],
+                'problem_code'    => mb_substr((string) ($problem['code'] ?? ''), 0, 255),
                 'plugin_grcmanager_securityincidents_id'
                     => (int) ($link['plugin_grcmanager_securityincidents_id'] ?? 0),
                 'tickets_id'      => (int) ($link['tickets_id'] ?? 0),
@@ -794,6 +796,8 @@ class ZabbixMonitoring extends CommonGLPI
                     'is_open'     => $open,
                     'acknowledged' => (bool) $row['is_acknowledged'],
                     'capacity'    => (string) $row['capacity'],
+                    'code'        => (string) ($row['problem_code'] ?? ''),
+                    'recurrences' => 1,
                     'duration'    => $open || $recovered !== null ? Rules::duration($clock, $recovered, $now) : null,
                     'clock'       => $clock,
                     'end'         => $open ? $now : ($recovered ?? $clock),
@@ -801,7 +805,20 @@ class ZabbixMonitoring extends CommonGLPI
                     'ticket_id'   => (int) $row['tickets_id'],
                 ];
                 $problems[] = $problem;
-                $byHost[$problem['hostid']][] = $problem;
+            }
+            // Issue #1281 : la même alarme qui revient = même hôte et même code (OpManager : alarmcode),
+            // comptée sur la période.
+            $occurrences = [];
+            foreach ($problems as $problem) {
+                if ($problem['code'] !== '' && ($problem['is_open'] || $problem['end'] >= $from)) {
+                    $occurrences[$problem['hostid'] . '|' . $problem['code']][$problem['eventid']] = true;
+                }
+            }
+            foreach ($problems as $index => $problem) {
+                $problems[$index]['recurrences'] = max(1, count(
+                    $occurrences[$problem['hostid'] . '|' . $problem['code']] ?? []
+                ));
+                $byHost[$problem['hostid']][] = $problems[$index];
             }
         }
 
@@ -1280,6 +1297,8 @@ class ZabbixMonitoring extends CommonGLPI
         foreach ([ZabbixTables::HOSTS, ZabbixTables::PROBLEMS, ZabbixTables::SERVICES] as $table) {
             $DB->delete($table, ['entities_id' => ZabbixConfig::entity()]);
         }
+        // Issue #1281 : la mémoire des alarmes OpManager vues ouvertes fait partie des lectures.
+        OpManagerAlarmMemory::forget();
         AuditLog::record('purge', self::class, 0, 0, 'success', []);
         self::reset();
 
@@ -1470,6 +1489,9 @@ class ZabbixMonitoring extends CommonGLPI
             // Issue #1254 : outil lu et ce qu'il fournit (les SLA ne viennent que de Zabbix).
             'nms'             => ZabbixConfig::typeName(),
             'sla_capable'     => ZabbixConfig::type() === ZabbixDriver::SOURCE,
+            // Issue #1281 : heures d'OpManager observées par la mémoire locale ; limite de lecture.
+            'observed_times'  => ZabbixConfig::type() === OpManagerDriver::SOURCE,
+            'alarms_limit'    => OpManagerDriver::MAX_ALARMS,
             // Le jeton n'est jamais renvoyé, seulement sa présence.
             'connection'      => [
                 'url'        => ZabbixConfig::rawUrl(),

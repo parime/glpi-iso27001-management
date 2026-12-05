@@ -36,15 +36,20 @@ namespace GlpiPlugin\Grcmanager\Services\Monitoring;
  * - codes d'erreur communs (constantes ERROR_* de ZabbixClient, messages dans
  *   ZabbixMonitoring::errorMessage()).
  *
+ * Issue #1281 : code (facultatif) = code du problème qui revient sur un même hôte (OpManager :
+ * alarmcode) ; alarms_total (facultatif) = nombre d'alarmes lues avant la troncature à la limite du
+ * pilote (0 si rien n'a été tronqué).
+ *
  * @phpstan-type HostRow array{hostid: string, host: string, name: string, monitored: bool,
  *     ips: list<string>, dns: list<string>, availability: list<int>, serial: string}
  * @phpstan-type ProblemRow array{eventid: string, hostid: string, name: string, severity: int, clock: int,
- *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string}
+ *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string, code?: string}
  * @phpstan-type ServiceRow array{slaid: string, sla_name: string, slo: ?float, serviceid: string,
  *     service_name: string, sli: ?float, sli_previous: ?float, downtime: int, period_from: ?int,
  *     period_to: ?int}
  * @phpstan-type FetchResult array{version: string, hosts: list<HostRow>, problems: list<ProblemRow>,
- *     services: list<ServiceRow>, sla_supported: bool, truncated: bool, complete: bool, error: string}
+ *     services: list<ServiceRow>, sla_supported: bool, truncated: bool, complete: bool, error: string,
+ *     alarms_total?: int}
  */
 interface MonitoringDriver
 {
