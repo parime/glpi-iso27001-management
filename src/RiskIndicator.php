@@ -139,6 +139,12 @@ class RiskIndicator extends RiskIndicatorBase
      */
     public static function sourceDefinitions(): array
     {
+        // Issue #1263 : les fonctionnalités construisent leurs sources avec leurs libellés traduits,
+        // ce qui coûte quelques millisecondes sous GLPI 11 ; la liste ne dépend que du code (ni de
+        // la langue ni des droits) : calculée une fois par requête.
+        if (self::$sourceDefinitions !== null) {
+            return self::$sourceDefinitions;
+        }
         $features = [];
         foreach (FeatureRegistry::riskIndicatorSources() as $key => $source) {
             $features[$key] = [
@@ -147,9 +153,18 @@ class RiskIndicator extends RiskIndicatorBase
             ];
         }
 
-        /** @var array<string, array{unit: string, direction: string, rights: array<string, int>, global: bool}> */
-        return FeatureRegistry::insertAfter(self::SOURCES, $features);
+        /** @var array<string, array{unit: string, direction: string, rights: array<string, int>, global: bool}> $definitions */
+        $definitions = FeatureRegistry::insertAfter(self::SOURCES, $features);
+        self::$sourceDefinitions = $definitions;
+
+        return $definitions;
     }
+
+    /** @var array<string, array{unit: string, direction: string, rights: array<string, int>, global: bool}>|null */
+    private static ?array $sourceDefinitions = null;
+
+    /** @var array<string, array<string, string>> libellés des sources, par langue (getSources()) */
+    private static array $sourceLabels = [];
 
     /** Score CVSS à partir duquel une vulnérabilité est critique. */
     public const CRITICAL_CVSS = 9.0;
@@ -174,6 +189,12 @@ class RiskIndicator extends RiskIndicatorBase
      */
     public static function getSources(): array
     {
+        // Issue #1263 : appelée pour chaque ligne de la liste (colonne « Source ») : une fois par
+        // requête et par langue.
+        $language = (string) ($_SESSION['glpilanguage'] ?? '');
+        if (isset(self::$sourceLabels[$language])) {
+            return self::$sourceLabels[$language];
+        }
         $labels = self::coreSourceLabels();
         $order = array_merge([self::SOURCE_MANUAL], array_keys(self::sourceDefinitions()));
         foreach (FeatureRegistry::riskIndicatorSources() as $key => $source) {
@@ -187,6 +208,7 @@ class RiskIndicator extends RiskIndicatorBase
         }
         // Issue #1184 : recherche enregistrée de GLPI (nombre de résultats), à la fin de la liste.
         $sources[RiskIndicatorSavedSearch::SOURCE] = __('GLPI saved search (number of results)', 'grcmanager');
+        self::$sourceLabels[$language] = $sources;
 
         return $sources;
     }
@@ -346,21 +368,21 @@ class RiskIndicator extends RiskIndicatorBase
         $prefix = ($tablename ?? self::getTable()) . '.';
         $open = [self::SOURCE_MANUAL];
         $bySource = [];
+        // Issue #1263 : même règle que canUseSource(), mais les droits sont vérifiés une fois par
+        // source et le périmètre une fois par entité (et non pour chaque couple source et entité :
+        // 27 sources fois chaque entité active, à chaque requête du moteur de recherche).
         foreach (self::sourceDefinitions() as $source => $definition) {
             if ($definition['global']) {
                 $open[] = $source;
-            } else {
+            } elseif (self::hasSourceRights($source, $definition)) {
                 $bySource[] = $source;
             }
         }
         $or = [[$prefix . 'source' => $open]];
-        foreach ($bySource as $source) {
-            $entities = array_values(array_filter(
-                array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? [])),
-                static fn (int $entity): bool => self::canUseSource($source, $entity)
-            ));
+        if ($bySource !== []) {
+            $entities = self::fullyVisibleEntities();
             if ($entities !== []) {
-                $or[] = [$prefix . 'source' => $source, $prefix . 'entities_id' => $entities];
+                $or[] = [$prefix . 'source' => $bySource, $prefix . 'entities_id' => $entities];
             }
         }
         // Issue #1184 : KRI d'une recherche enregistrée, un par un (recherche, types lus, périmètre).
@@ -388,20 +410,55 @@ class RiskIndicator extends RiskIndicatorBase
             return RiskIndicatorSavedSearch::canUse($savedSearchId, $entitiesId);
         }
         $definition = self::sourceDefinitions()[$source] ?? null;
-        if ($definition === null) {
+        if ($definition === null || !self::hasSourceRights($source, $definition)) {
             return false;
         }
+
+        return $definition['global'] || Session::haveAccessToAllOfEntities(self::perimeter($entitiesId));
+    }
+
+    /**
+     * Droits natifs de lecture des données qu'une source automatique mesure (sans le périmètre).
+     *
+     * @param array{rights: array<string, int>} $definition
+     */
+    private static function hasSourceRights(string $source, array $definition): bool
+    {
         foreach ($definition['rights'] as $right => $value) {
             if (!Session::haveRight($right, $value)) {
                 return false;
             }
         }
         $fleet = ['critical_vulnerabilities', 'exploited_vulnerabilities'];
-        if (in_array($source, $fleet, true) && !ParkVulnerability::canView()) {
-            return false;
+
+        return !in_array($source, $fleet, true) || ParkVulnerability::canView();
+    }
+
+    /**
+     * Issue #1263 : entités actives dont la personne voit tout le périmètre (l'entité et toutes ses
+     * sous-entités), calculées en une passe sur les entités actives.
+     *
+     * @return list<int>
+     */
+    private static function fullyVisibleEntities(): array
+    {
+        $active = array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []));
+        $isActive = array_fill_keys($active, true);
+        $visible = [];
+        foreach ($active as $entity) {
+            $complete = true;
+            foreach (self::perimeter($entity) as $son) {
+                if (!isset($isActive[$son])) {
+                    $complete = false;
+                    break;
+                }
+            }
+            if ($complete) {
+                $visible[] = $entity;
+            }
         }
 
-        return $definition['global'] || Session::haveAccessToAllOfEntities(self::perimeter($entitiesId));
+        return $visible;
     }
 
     /**
