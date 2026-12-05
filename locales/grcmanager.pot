@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:42+0000\n"
+"POT-Creation-Date: 2026-12-05 02:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1991,7 +1991,7 @@ msgstr ""
 msgid "Average supplier score"
 msgstr ""
 
-#: hook.php:202 src/RiskIndicator.php:221
+#: hook.php:202 src/RiskIndicator.php:243
 #: src/Services/Dashboard/PilotageCards.php:881
 msgid "Overdue periodic reviews"
 msgstr ""
@@ -2048,7 +2048,7 @@ msgstr ""
 msgid "Computers that must be encrypted and are (%)"
 msgstr ""
 
-#: hook.php:293 src/AdSecurityAudit.php:1026 src/RiskIndicator.php:224
+#: hook.php:293 src/AdSecurityAudit.php:1026 src/RiskIndicator.php:246
 msgid ""
 "Active Directory security score (PingCastle or Purple Knight, 0 is best)"
 msgstr ""
@@ -2130,7 +2130,7 @@ msgstr ""
 msgid "Security incidents by severity"
 msgstr ""
 
-#: hook.php:423 src/ConsistencyCheck.php:271 src/RiskIndicator.php:214
+#: hook.php:423 src/ConsistencyCheck.php:271 src/RiskIndicator.php:236
 #: src/Services/Dashboard/DashboardCardService.php:913
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/pdf/risk_committee_report.html.twig
@@ -2149,7 +2149,7 @@ msgstr ""
 msgid "Open risks above appetite"
 msgstr ""
 
-#: hook.php:442 src/RiskIndicator.php:213
+#: hook.php:442 src/RiskIndicator.php:235
 #: src/Services/Dashboard/DashboardCardService.php:1025
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Open risks above tolerance"
@@ -2546,7 +2546,7 @@ msgstr ""
 
 #: inc/securityincident.class.php:933 src/NetworkFlow.php:275
 #: src/NetworkFlow.php:459 src/NotificationTargetRiskIndicator.php:157
-#: src/RiskIndicator.php:910 templates/_cartography_map.html.twig
+#: src/RiskIndicator.php:967 templates/_cartography_map.html.twig
 #: templates/asset_security_360_tab.html.twig
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/custom_framework_form.html.twig
@@ -2743,7 +2743,7 @@ msgstr ""
 #: src/NotificationTargetRiskIndicator.php:150 src/Objective.php:177
 #: src/PersonnelCompliance.php:757 src/PhysicalSecurityAssessment.php:436
 #: src/Policy.php:195 src/ProcessingActivity.php:551
-#: src/ProcessingActivity.php:984 src/Risk.php:603 src/RiskIndicator.php:890
+#: src/ProcessingActivity.php:984 src/Risk.php:603 src/RiskIndicator.php:947
 #: src/RiskRegisterImport.php:614 src/SupplierRisk.php:252
 #: templates/_personnel_compliance.html.twig
 #: templates/access_review_form.html.twig
@@ -6814,7 +6814,7 @@ msgstr ""
 #: src/ComplianceObligation.php:241 src/ContextItem.php:866
 #: src/ContextItem.php:942 src/NetworkFlow.php:286 src/Objective.php:209
 #: src/Policy.php:219 src/ProcessingActivity.php:572
-#: src/ProcessingActivity.php:987 src/Risk.php:594 src/RiskIndicator.php:917
+#: src/ProcessingActivity.php:987 src/Risk.php:594 src/RiskIndicator.php:974
 #: src/RiskRegisterImport.php:611 src/RiskRegisterImport.php:612
 #: src/SupplierRisk.php:243 templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -8060,7 +8060,7 @@ msgstr ""
 #: src/NotificationTargetRisk.php:177
 #: src/NotificationTargetRiskIndicator.php:158
 #: src/NotificationTargetSupplierRisk.php:119 src/Playbook.php:214
-#: src/Policy.php:248 src/Risk.php:554 src/RiskIndicator.php:914
+#: src/Policy.php:248 src/Risk.php:554 src/RiskIndicator.php:971
 #: src/RiskRegisterImport.php:604 src/SupplierRisk.php:203
 #: templates/ad_security_audit.html.twig
 #: templates/config/blocks/_risk_taxonomy.html.twig
@@ -16202,24 +16202,24 @@ msgstr ""
 msgid "Previous status"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:152 src/RiskIndicator.php:894
+#: src/NotificationTargetRiskIndicator.php:152 src/RiskIndicator.php:951
 #: templates/risk_indicator_form.html.twig
 #: templates/ticket/risk_indicator.html.twig
 msgid "Last value"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:153 src/RiskIndicator.php:898
+#: src/NotificationTargetRiskIndicator.php:153 src/RiskIndicator.php:955
 msgid "Last measured on"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:154 src/RiskIndicator.php:902
-#: src/RiskIndicator.php:1076 templates/risk_indicator_form.html.twig
+#: src/NotificationTargetRiskIndicator.php:154 src/RiskIndicator.php:959
+#: src/RiskIndicator.php:1133 templates/risk_indicator_form.html.twig
 #: templates/ticket/risk_indicator.html.twig
 msgid "Orange threshold"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:155 src/RiskIndicator.php:906
-#: src/RiskIndicator.php:1077 templates/risk_indicator_form.html.twig
+#: src/NotificationTargetRiskIndicator.php:155 src/RiskIndicator.php:963
+#: src/RiskIndicator.php:1134 templates/risk_indicator_form.html.twig
 #: templates/ticket/risk_indicator.html.twig
 msgid "Red threshold"
 msgstr ""
@@ -21010,125 +21010,125 @@ msgstr ""
 msgid "Acceptance without expiry date"
 msgstr ""
 
-#: src/RiskIndicator.php:164
+#: src/RiskIndicator.php:179
 msgid "Risk indicator (KRI)"
 msgid_plural "Risk indicators (KRI)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/RiskIndicator.php:189
+#: src/RiskIndicator.php:210
 msgid "GLPI saved search (number of results)"
 msgstr ""
 
-#: src/RiskIndicator.php:202
+#: src/RiskIndicator.php:224
 msgid "Manual entry"
 msgstr ""
 
-#: src/RiskIndicator.php:203
+#: src/RiskIndicator.php:225
 msgid "Computers with an unencrypted disk (%)"
 msgstr ""
 
-#: src/RiskIndicator.php:204
+#: src/RiskIndicator.php:226
 msgid "Computers without an up-to-date antivirus (%)"
 msgstr ""
 
-#: src/RiskIndicator.php:205
+#: src/RiskIndicator.php:227
 msgid "Laptops with an unencrypted disk (%)"
 msgstr ""
 
-#: src/RiskIndicator.php:206 templates/patch_compliance.html.twig
+#: src/RiskIndicator.php:228 templates/patch_compliance.html.twig
 msgid "Critical servers with overdue patches"
 msgstr ""
 
-#: src/RiskIndicator.php:208
+#: src/RiskIndicator.php:230
 msgid "Scanned computers with a high severity configuration rule failed (%)"
 msgstr ""
 
-#: src/RiskIndicator.php:211
+#: src/RiskIndicator.php:233
 msgid "Critical assets without logging (%)"
 msgstr ""
 
-#: src/RiskIndicator.php:212
+#: src/RiskIndicator.php:234
 msgid "Open critical vulnerabilities in the fleet"
 msgstr ""
 
-#: src/RiskIndicator.php:216
+#: src/RiskIndicator.php:238
 msgid "Actively exploited vulnerabilities in the fleet (CISA KEV)"
 msgstr ""
 
-#: src/RiskIndicator.php:219
+#: src/RiskIndicator.php:241
 msgid "Overdue corrective actions (non-conformities)"
 msgstr ""
 
-#: src/RiskIndicator.php:220
+#: src/RiskIndicator.php:242
 msgid "Overdue control effectiveness tests"
 msgstr ""
 
-#: src/RiskIndicator.php:222
+#: src/RiskIndicator.php:244
 msgid "Click rate of the last phishing simulation (%)"
 msgstr ""
 
-#: src/RiskIndicator.php:236
+#: src/RiskIndicator.php:258
 msgid "A high value is bad"
 msgstr ""
 
-#: src/RiskIndicator.php:237
+#: src/RiskIndicator.php:259
 msgid "A low value is bad"
 msgstr ""
 
-#: src/RiskIndicator.php:247
+#: src/RiskIndicator.php:269
 msgid "Green"
 msgstr ""
 
-#: src/RiskIndicator.php:248
+#: src/RiskIndicator.php:270
 msgid "Orange"
 msgstr ""
 
-#: src/RiskIndicator.php:249
+#: src/RiskIndicator.php:271
 msgid "Red"
 msgstr ""
 
-#: src/RiskIndicator.php:250 templates/tabs/business_process_recovery.html.twig
+#: src/RiskIndicator.php:272 templates/tabs/business_process_recovery.html.twig
 msgid "Not measured"
 msgstr ""
 
-#: src/RiskIndicator.php:462
+#: src/RiskIndicator.php:519
 msgid ""
 "You cannot use this saved search: choose one of your own searches or a "
 "public search, on a type of item you can read in full in this entity and its "
 "sub-entities."
 msgstr ""
 
-#: src/RiskIndicator.php:467
+#: src/RiskIndicator.php:524
 msgid ""
 "You cannot use this automatic source: it measures data you cannot read in "
 "this entity and its sub-entities."
 msgstr ""
 
-#: src/RiskIndicator.php:510
+#: src/RiskIndicator.php:567
 msgid ""
 "The red threshold must be beyond the orange threshold, in the direction of "
 "the indicator."
 msgstr ""
 
-#: src/RiskIndicator.php:520
+#: src/RiskIndicator.php:577
 msgid "The indicator needs a name."
 msgstr ""
 
-#: src/RiskIndicator.php:762
+#: src/RiskIndicator.php:819
 msgid "Measure automatic risk indicators (KRI)"
 msgstr ""
 
-#: src/RiskIndicator.php:837
+#: src/RiskIndicator.php:894
 #, php-format
 msgid "Risk indicator in the red: %s"
 msgstr ""
 
-#: src/RiskIndicator.php:926 templates/risk_indicator_form.html.twig
+#: src/RiskIndicator.php:983 templates/risk_indicator_form.html.twig
 msgid "Unit"
 msgstr ""
 
-#: src/RiskIndicator.php:1075 templates/maturity.html.twig
+#: src/RiskIndicator.php:1132 templates/maturity.html.twig
 #: templates/objective_measurements.html.twig
 #: templates/pdf/soa_report.html.twig templates/risk_indicator_values.html.twig
 #: templates/tabs/ioc.html.twig
