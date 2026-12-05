@@ -44,20 +44,48 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * - appels par Http::send() : proxy de GLPI, redirections refusées, adresses internes seulement si
  *   l'administrateur les a autorisées, certificat TLS vérifié.
  *
- * Points NON documentés, laissés de côté (aucune supposition) :
- * - l'heure de DÉBUT d'une alarme : listAlarms ne donne que modTimeLong (dernière modification, en
- *   millisecondes d'après les réponses d'exemple). Elle sert d'heure du problème (« au moins depuis ») ;
- *   la durée d'une alarme revenue à la normale reste inconnue (pas d'heure de retour à la normale) ;
- * - l'historique des alarmes de la période : fromTime et toTime filtrent les alarmes, sans dire sur
- *   quelle date ni dans quel fuseau horaire (heure du serveur GLPI envoyée) ;
- * - la pagination de listAlarms (aucun paramètre documenté) : un seul appel, tronqué à MAX_ALARMS ;
- * - la gravité d'origine d'une alarme revenue à « Clear » (5) : gravité « non classée » ;
+ * Faits vérifiés sur une instance OpManager de production par un contributeur (lecture seule ; issue
+ * #1254, commentaire du 05/12 : https://github.com/parime/glpi-iso27001-management/issues/1254 ;
+ * repris dans l'issue #1281) :
+ * - une ligne de listAlarms n'a ni heure de début ni heure de fin, seulement modTime / modTimeLong
+ *   (epoch en millisecondes) ; une alarme effacée reste dans la liste sans filtre avec
+ *   numericSeverity 5 ;
+ * - alertType=ActiveAlarms ne renvoie que les alarmes non effacées ;
+ * - sans filtre, listAlarms renvoie tout l'historique en une seule liste JSON, sans pagination ;
+ * - le deviceName d'une alarme n'est pas toujours dans listDevices (VM sur un hôte VMware :
+ *   deviceName = « <IP de l'hôte>.<nombre> », displayName = nom de la VM, ipAddress = adresse de la
+ *   VM) : repli de rattachement par displayName puis ipAddress (attachHost()) ;
+ * - le champ severity est du HTML : seuls numericSeverity / severityString sont lus ;
+ * - les erreurs arrivent en HTTP 200 avec un objet « error », sous deux formes ({code, message} et
+ *   {message, errorcode}) : toutes deux refusées par get() ;
+ * - entity est unique par alarme : « la même alarme qui revient » = appareil + alarmcode (code()).
+ *
+ * D'où :
+ * - heure de DÉBUT d'une alarme : première lecture où elle est vue ouverte, gardée dans une mémoire
+ *   locale (OpManagerAlarmMemory, précision = intervalle entre deux lectures) ; fin = première
+ *   lecture où elle n'est plus ouverte. Sans mémoire (alarme jamais vue ouverte), modTimeLong sert
+ *   d'heure du problème (« au moins depuis ») et la durée reste inconnue ;
+ * - volume : les alarmes en cours passent en premier ; au-delà de MAX_ALARMS la lecture est
+ *   tronquée et l'écran le dit (alarms_total).
+ *
+ * Points ENCORE OUVERTS (en attente du test du contributeur ; rien n'est tranché ici) :
+ * - modTimeLong d'une alarme effacée est-il l'heure de l'effacement ? Il n'est pas utilisé comme fin ;
+ * - fromTime et toTime : sur quelle date filtrent-ils, et dans quel fuseau horaire ? L'heure du
+ *   serveur GLPI est envoyée, au format « yyyy-MM-dd HH:mm:ss » de la spécification.
+ *
+ * Autres points non documentés, laissés de côté :
+ * - la gravité d'origine d'une alarme revenue à « Clear » (5) sans avoir été vue ouverte : « non
+ *   classée » (vue ouverte : celle de la mémoire) ;
  * - l'acquittement : le champ « who » ne montre que « Unacknowledged » dans les exemples, il n'est
  *   pas lu (capacité désactivée) ;
  * - le numéro de série et les SLA des services : absents de ces deux appels (capacités désactivées).
  *
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
+ * @phpstan-type Memory Closure(list<array{eventid: string, hostid: string, code: string, name: string,
+ *     severity: int, capacity: string, clock: int}>, int, int): array<string, array{eventid: string,
+ *     hostid: string, code: string, name: string, severity: int, capacity: string, first_seen: int,
+ *     last_seen: int, cleared: ?int}>
  * @phpstan-import-type FetchResult from MonitoringDriver
  */
 final class OpManagerDriver implements MonitoringDriver
@@ -92,15 +120,23 @@ final class OpManagerDriver implements MonitoringDriver
     /** @var Transport */
     private Closure $transport;
 
+    /** @var Memory */
+    private Closure $memory;
+
     /**
      * @param string $baseUrl adresse du serveur, déjà normalisée (normalizeBaseUrl())
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
+     * @param Memory|null $memory mémoire des alarmes vues ouvertes (OpManagerAlarmMemory::observe() en
+     *     production) ; sans elle, chaque lecture ne connaît que ce qu'elle lit
      */
     public function __construct(
         private readonly string $baseUrl,
         #[\SensitiveParameter] private readonly string $apiKey,
-        ?Closure $transport = null
+        ?Closure $transport = null,
+        ?Closure $memory = null
     ) {
+        $this->memory = $memory ?? static fn (array $active, int $now, int $keepFrom): array
+            => OpManagerAlarmMemory::merge([], $active, $now, $keepFrom);
         $this->transport = $transport ?? static function (
             string $method,
             string $url,
@@ -189,7 +225,8 @@ final class OpManagerDriver implements MonitoringDriver
         if (!is_array($data)) {
             return ['result' => null, 'error' => ZabbixClient::ERROR_INVALID];
         }
-        // Erreur au format ErrorResponse de la spécification ({"error": {"code", "message"}}).
+        // Erreur au format ErrorResponse de la spécification ({"error": {"code", "message"}}) ; vu
+        // aussi en production en HTTP 200, sous la forme {"error": {"message", "errorcode"}}.
         if (isset($data['error']) && is_array($data['error'])) {
             return ['result' => null, 'error' => ZabbixClient::ERROR_API];
         }
@@ -218,14 +255,23 @@ final class OpManagerDriver implements MonitoringDriver
     {
         $out = [
             'version' => '', 'hosts' => [], 'problems' => [], 'services' => [], 'sla_supported' => false,
-            'truncated' => false, 'complete' => false, 'error' => '',
+            'truncated' => false, 'complete' => false, 'error' => '', 'alarms_total' => 0,
         ];
         $devices = $this->devices();
         if ($devices['error'] !== '') {
             return ['error' => $devices['error']] + $out;
         }
-        // Alarmes de la période (fromTime, toTime : « yyyy-MM-dd HH:mm:ss ») puis alarmes en cours
-        // (alertType=ActiveAlarms), pour garder celles ouvertes avant la période.
+        // Alarmes en cours (alertType=ActiveAlarms : seulement les non effacées, un petit
+        // sous-ensemble), lues en premier et gardées en priorité.
+        $active = $this->get(self::PATH_ALARMS, ['alertType' => 'ActiveAlarms']);
+        if ($active['error'] !== '' || !array_is_list((array) $active['result'])) {
+            return ['error' => $active['error'] !== '' ? $active['error'] : ZabbixClient::ERROR_INVALID] + $out;
+        }
+        // Alarmes de la période (fromTime, toTime : « yyyy-MM-dd HH:mm:ss »), pour celles effacées
+        // entre deux lectures. POINT OUVERT (issue #1281, en attente d'un test sur un vrai
+        // OpManager) : la date sur laquelle fromTime / toTime filtrent et leur fuseau horaire ne sont
+        // pas connus ; l'heure du serveur GLPI est envoyée. Sans filtre, listAlarms renverrait tout
+        // l'historique sans pagination (vérifié) : ce filtre n'est donc jamais retiré.
         $period = $this->get(self::PATH_ALARMS, [
             'fromTime' => date('Y-m-d H:i:s', $now - $periodDays * 86400),
             'toTime'   => date('Y-m-d H:i:s', $now),
@@ -233,29 +279,122 @@ final class OpManagerDriver implements MonitoringDriver
         if ($period['error'] !== '' || !array_is_list((array) $period['result'])) {
             return ['error' => $period['error'] !== '' ? $period['error'] : ZabbixClient::ERROR_INVALID] + $out;
         }
-        $active = $this->get(self::PATH_ALARMS, ['alertType' => 'ActiveAlarms']);
-        if ($active['error'] !== '' || !array_is_list((array) $active['result'])) {
-            return ['error' => $active['error'] !== '' ? $active['error'] : ZabbixClient::ERROR_INVALID] + $out;
-        }
-        $alarms = [];
-        foreach ([(array) $period['result'], (array) $active['result']] as $list) {
-            foreach ($list as $alarm) {
-                if (is_array($alarm)) {
-                    $alarms[(string) ($alarm['alarmId'] ?? '')] ??= $alarm;
-                }
-            }
-        }
-        unset($alarms['']);
-        if (count($alarms) > self::MAX_ALARMS) {
+        $activeAlarms = self::byId((array) $active['result']);
+        $periodAlarms = self::byId((array) $period['result']);
+        // Les plus récentes d'abord (modTimeLong), pour ne perdre que les plus anciennes.
+        uasort($periodAlarms, static fn (array $a, array $b): int
+            => self::modified($b) <=> self::modified($a));
+        $alarms = $activeAlarms + $periodAlarms;
+        $total = count($alarms);
+        if ($total > self::MAX_ALARMS) {
             $alarms = array_slice($alarms, 0, self::MAX_ALARMS, true);
             $out['truncated'] = true;
+            $out['alarms_total'] = $total;
         }
+
         $out['hosts'] = self::deviceRows($devices['devices']);
-        $out['problems'] = self::alarmRows(array_values($alarms));
+        $resolve = self::hostResolver($devices['devices']);
+        $activeRows = self::alarmRows(array_values($activeAlarms), $resolve);
+        $memory = ($this->memory)(
+            array_map(static fn (array $row): array => [
+                'eventid'  => $row['eventid'],
+                'hostid'   => $row['hostid'],
+                'code'     => $row['code'],
+                'name'     => $row['name'],
+                'severity' => $row['severity'],
+                'capacity' => $row['capacity'],
+                'clock'    => $row['clock'],
+            ], $activeRows),
+            $now,
+            $now - $periodDays * 86400
+        );
+        $out['problems'] = self::withMemory(self::alarmRows(array_values($alarms), $resolve), $memory);
         $out['truncated'] = $out['truncated'] || $devices['truncated'];
         $out['complete'] = true;
 
         return $out;
+    }
+
+    /**
+     * Alarmes d'une réponse, par alarmId (la première l'emporte).
+     *
+     * @param array<mixed> $list
+     * @return array<string, array<string, mixed>>
+     */
+    private static function byId(array $list): array
+    {
+        $alarms = [];
+        foreach ($list as $alarm) {
+            if (is_array($alarm)) {
+                $id = self::identifier($alarm['alarmId'] ?? '');
+                if ($id !== '') {
+                    $alarms[$id] ??= $alarm;
+                }
+            }
+        }
+
+        return $alarms;
+    }
+
+    /**
+     * Dernière modification d'une alarme (modTimeLong, millisecondes), en secondes.
+     *
+     * @param array<string, mixed> $alarm
+     */
+    private static function modified(array $alarm): int
+    {
+        return is_numeric($alarm['modTimeLong'] ?? null) ? max(0, intdiv((int) $alarm['modTimeLong'], 1000)) : 0;
+    }
+
+    /**
+     * Applique la mémoire des alarmes vues ouvertes : début observé, fin observée et gravité vue
+     * ouverte pour les alarmes effacées ; ajoute les alarmes effacées de la période que la mémoire
+     * connaît mais que la lecture de la période n'a pas renvoyées (lecture tronquée, filtre
+     * fromTime / toTime).
+     *
+     * @param list<array{eventid: string, hostid: string, name: string, severity: int, clock: int,
+     *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string, code: string}> $rows
+     * @param array<string, array{eventid: string, hostid: string, code: string, name: string,
+     *     severity: int, capacity: string, first_seen: int, last_seen: int, cleared: ?int}> $memory
+     * @return list<array{eventid: string, hostid: string, name: string, severity: int, clock: int,
+     *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string, code: string}>
+     */
+    public static function withMemory(array $rows, array $memory): array
+    {
+        $listed = [];
+        foreach ($rows as $index => $row) {
+            $listed[$row['eventid']] = true;
+            $entry = $memory[$row['eventid']] ?? null;
+            if ($entry === null) {
+                continue;
+            }
+            $rows[$index]['clock'] = $entry['first_seen'];
+            if (!$row['is_open'] && $entry['cleared'] !== null) {
+                $rows[$index]['r_clock'] = max($entry['first_seen'], $entry['cleared']);
+            }
+            if ($row['severity'] === ZabbixRules::SEVERITY_NOT_CLASSIFIED) {
+                $rows[$index]['severity'] = $entry['severity'];
+            }
+        }
+        foreach ($memory as $id => $entry) {
+            if (isset($listed[$id]) || $entry['cleared'] === null || count($rows) >= self::MAX_ALARMS) {
+                continue;
+            }
+            $rows[] = [
+                'eventid'      => (string) $id,
+                'hostid'       => $entry['hostid'],
+                'name'         => $entry['name'],
+                'severity'     => $entry['severity'],
+                'clock'        => $entry['first_seen'],
+                'r_clock'      => max($entry['first_seen'], $entry['cleared']),
+                'is_open'      => false,
+                'acknowledged' => false,
+                'capacity'     => $entry['capacity'],
+                'code'         => $entry['code'],
+            ];
+        }
+
+        return $rows;
     }
 
     /**
@@ -358,35 +497,100 @@ final class OpManagerDriver implements MonitoringDriver
     }
 
     /**
-     * Alarmes au format des lignes stockées : une ligne par alarme, rattachée à deviceName.
+     * Rattachement d'une alarme à un équipement de listDevices : deviceName, puis (repli, cas vérifié
+     * des VM sur un hôte VMware dont le deviceName « <IP de l'hôte>.<nombre> » n'est pas un
+     * équipement) displayName puis ipAddress de l'alarme. Un nom ou une adresse portés par plusieurs
+     * équipements ne rattachent rien (pas de choix au hasard). Sans rattachement, l'alarme garde son
+     * deviceName (hôte inconnu : elle n'apparaît pas sur un actif).
+     *
+     * @param list<array<string, mixed>> $devices
+     * @return Closure(array<string, mixed>): string
+     */
+    public static function hostResolver(array $devices): Closure
+    {
+        $ids = [];
+        $names = [];
+        $ips = [];
+        foreach ($devices as $device) {
+            $id = self::identifier($device['deviceName'] ?? '');
+            if ($id === '') {
+                continue;
+            }
+            $ids[$id] = true;
+            $name = mb_strtolower(trim((string) ($device['displayName'] ?? '')));
+            if ($name !== '') {
+                $names[$name][$id] = true;
+            }
+            $ip = trim((string) ($device['ipaddress'] ?? ''));
+            if ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP) !== false) {
+                $ips[$ip][$id] = true;
+            }
+        }
+
+        return static function (array $alarm) use ($ids, $names, $ips): string {
+            $deviceName = self::identifier($alarm['deviceName'] ?? '');
+            if ($deviceName !== '' && isset($ids[$deviceName])) {
+                return $deviceName;
+            }
+            $name = mb_strtolower(trim(is_scalar($alarm['displayName'] ?? null) ? (string) $alarm['displayName'] : ''));
+            if ($name !== '' && count($names[$name] ?? []) === 1) {
+                return (string) array_key_first($names[$name]);
+            }
+            $ip = trim(is_scalar($alarm['ipAddress'] ?? null) ? (string) $alarm['ipAddress'] : '');
+            if ($ip !== '' && count($ips[$ip] ?? []) === 1) {
+                return (string) array_key_first($ips[$ip]);
+            }
+
+            return $deviceName;
+        };
+    }
+
+    /**
+     * Code de récurrence d'une alarme : alarmcode (vérifié : entity est unique par alarme, la même
+     * alarme qui revient garde son alarmcode sur le même appareil). Vide si absent.
+     *
+     * @param array<string, mixed> $alarm
+     */
+    public static function code(array $alarm): string
+    {
+        return self::identifier($alarm['alarmcode'] ?? '');
+    }
+
+    /**
+     * Alarmes au format des lignes stockées : une ligne par alarme, rattachée à un équipement
+     * (hostResolver(), deviceName par défaut).
      *
      * @param list<array<string, mixed>> $alarms
+     * @param (Closure(array<string, mixed>): string)|null $resolve
      * @return list<array{eventid: string, hostid: string, name: string, severity: int, clock: int,
-     *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string}>
+     *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string, code: string}>
      */
-    public static function alarmRows(array $alarms): array
+    public static function alarmRows(array $alarms, ?Closure $resolve = null): array
     {
         $rows = [];
         foreach ($alarms as $alarm) {
             $id = self::identifier($alarm['alarmId'] ?? '');
-            $hostId = self::identifier($alarm['deviceName'] ?? '');
+            $hostId = $resolve !== null ? $resolve($alarm) : self::identifier($alarm['deviceName'] ?? '');
             if ($id === '' || $hostId === '') {
                 continue;
             }
             $name = mb_substr(trim((string) ($alarm['message'] ?? '')), 0, 255);
-            $modified = is_numeric($alarm['modTimeLong'] ?? null) ? intdiv((int) $alarm['modTimeLong'], 1000) : 0;
             $rows[] = [
                 'eventid'      => $id,
                 'hostid'       => $hostId,
                 'name'         => $name,
                 'severity'     => self::severity($alarm['numericSeverity'] ?? 0),
-                'clock'        => max(0, $modified),
-                // Heure de retour à la normale non documentée : inconnue.
+                // Dernière modification : remplacée par le début observé quand la mémoire le connaît
+                // (withMemory()).
+                'clock'        => self::modified($alarm),
+                // Fin observée par la mémoire seulement (withMemory()) : modTimeLong d'une alarme
+                // effacée n'est pas utilisé (point ouvert, voir l'en-tête de la classe).
                 'r_clock'      => null,
                 'is_open'      => (int) ($alarm['numericSeverity'] ?? 0) !== self::ALARM_CLEAR,
                 // Acquittement non documenté : non lu.
                 'acknowledged' => false,
                 'capacity'     => (string) ZabbixRules::capacityKind($name),
+                'code'         => self::code($alarm),
             ];
         }
 

@@ -158,9 +158,12 @@ final class ZabbixConfig
         if (self::type() === OpManagerDriver::SOURCE) {
             $stored = (string) (self::values()[self::OPMANAGER_KEY_KEY] ?? '');
 
+            // Issue #1281 : mémoire locale des alarmes vues ouvertes (heure de début observée).
             return new OpManagerDriver(
                 self::opManagerUrl(),
-                $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
+                $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored),
+                null,
+                OpManagerAlarmMemory::observe(...)
             );
         }
 
@@ -242,7 +245,7 @@ final class ZabbixConfig
 
     /**
      * @return array{date: string, version: string, error: string, hosts: int, problems: int, services: int,
-     *     truncated: bool, sla_supported: bool}
+     *     truncated: bool, sla_supported: bool, alarms_total: int}
      */
     public static function lastRead(): array
     {
@@ -258,6 +261,8 @@ final class ZabbixConfig
             'services'      => (int) ($raw['services'] ?? 0),
             'truncated'     => (bool) ($raw['truncated'] ?? false),
             'sla_supported' => (bool) ($raw['sla_supported'] ?? false),
+            // Issue #1281 : alarmes renvoyées par l'outil quand la lecture a été tronquée (0 sinon).
+            'alarms_total'  => (int) ($raw['alarms_total'] ?? 0),
         ];
     }
 

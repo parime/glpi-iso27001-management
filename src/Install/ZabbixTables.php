@@ -76,6 +76,7 @@ final class ZabbixTables implements FeatureTables
                 `is_open` tinyint NOT NULL DEFAULT 0,
                 `is_acknowledged` tinyint NOT NULL DEFAULT 0,
                 `capacity` varchar(16) NOT NULL DEFAULT '' COMMENT 'storage, memory, cpu ou vide',
+                `problem_code` varchar(255) NOT NULL DEFAULT '' COMMENT 'Code du probleme (recurrence)',
                 `plugin_grcmanager_securityincidents_id` int {$keySign} NOT NULL DEFAULT 0
                     COMMENT 'Incident cree sur clic',
                 `tickets_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ticket cree sur clic',
@@ -161,6 +162,16 @@ final class ZabbixTables implements FeatureTables
                 );
             }
             $migration->migrationOneTable($table);
+        }
+
+        // Issue #1281 : code du problème (OpManager : alarmcode), pour repérer la même alarme qui
+        // revient sur un appareil. Rejouable.
+        if ($DB->tableExists(self::PROBLEMS) && !$DB->fieldExists(self::PROBLEMS, 'problem_code')) {
+            $migration->addField(self::PROBLEMS, 'problem_code', "varchar(255) NOT NULL DEFAULT ''", [
+                'comment' => 'Code du probleme (recurrence)',
+                'after'   => 'capacity',
+            ]);
+            $migration->migrationOneTable(self::PROBLEMS);
         }
     }
 

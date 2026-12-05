@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s gives no start or end time for an alarm: the start is the first reading where the alarm was seen open (or its last change, if earlier), the end is the first reading where it was no longer open. Precision: the interval between two readings."
+msgstr "%s non fornisce l'ora di inizio né di fine di un allarme: l'inizio è la prima lettura in cui l'allarme è stato visto aperto (o la sua ultima modifica, se precedente), la fine è la prima lettura in cui non lo era più. Precisione: l'intervallo tra due letture."
+
+#, php-format
+msgid "Truncated reading: %1$s returned %2$d alarms, more than the limit of %3$d. All open alarms were kept, then the most recent ones: the oldest alarms of the period are missing from these figures."
+msgstr "Lettura troncata: %1$s ha restituito %2$d allarmi, oltre il limite di %3$d. Sono stati mantenuti tutti gli allarmi aperti, poi i più recenti: gli allarmi più vecchi del periodo mancano da questi dati."
+
+#, php-format
+msgid "Recurring alarm (occurrences over the period: %d)"
+msgstr "Allarme ricorrente (occorrenze nel periodo: %d)"
