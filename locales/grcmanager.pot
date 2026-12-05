@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:22+0000\n"
+"POT-Creation-Date: 2026-12-05 00:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,6 +46,11 @@ msgstr ""
 #: front/accessreviewbmcaccount.php:33
 #, php-format
 msgid "%d account(s) of the controllers added to the campaign."
+msgstr ""
+
+#: front/accessreviewcontaineraccount.php:33
+#, php-format
+msgid "%d account(s) of the container platforms added to the campaign."
 msgstr ""
 
 #: front/accounthygiene.php:31
@@ -150,7 +155,7 @@ msgstr ""
 
 #: front/audit.report.php:77 front/databreach.export.php:65
 #: front/networkflow.report.php:31 front/processingactivity.export.php:64
-#: front/risk.report.php:46 src/AccessReview.php:854 src/AcnRequirement.php:805
+#: front/risk.report.php:46 src/AccessReview.php:858 src/AcnRequirement.php:805
 #: src/Audit.php:650 src/CertificationFinding.php:423
 #: src/CertificationReadiness.php:1559 src/CertificationResponse.php:433
 #: src/CompetenceMatrix.php:899 src/ConsistencyCheck.php:1535
@@ -1130,7 +1135,7 @@ msgid "Give the zone a name."
 msgstr ""
 
 #: front/policyacknowledgement.export.php:47
-#: templates/competence_page.html.twig
+#: src/AccessReviewContainerAccount.php:236 templates/competence_page.html.twig
 #: templates/pdf/competence_report.html.twig
 #: templates/pdf/policy_acknowledgement_report.html.twig
 #: templates/policy_acknowledgement_tab.html.twig
@@ -2386,11 +2391,12 @@ msgid "Major"
 msgstr ""
 
 #: inc/securityincident.class.php:254 inc/securityincident.class.php:1185
-#: src/AssetSecurity360.php:172 src/BusinessImpact.php:75
-#: src/CodeSecurity.php:150 src/Control.php:200 src/Nonconformity.php:115
-#: src/Nonconformity.php:654 src/PatchCompliance.php:180
-#: src/ScannerImport.php:118 src/ServerHealth.php:103
-#: src/SupplierSecurityTab.php:177 src/Traits/RiskAssessmentTrait.php:123
+#: src/AccessReviewContainerAccount.php:248 src/AssetSecurity360.php:172
+#: src/BusinessImpact.php:75 src/CodeSecurity.php:150 src/Control.php:200
+#: src/Nonconformity.php:115 src/Nonconformity.php:654
+#: src/PatchCompliance.php:180 src/ScannerImport.php:118
+#: src/ServerHealth.php:103 src/SupplierSecurityTab.php:177
+#: src/Traits/RiskAssessmentTrait.php:123
 #: src/Traits/RiskAssessmentTrait.php:139
 #: src/Traits/RiskAssessmentTrait.php:323 templates/backup_coverage.html.twig
 #: templates/continuity_plan_form.html.twig
@@ -2729,7 +2735,7 @@ msgstr ""
 msgid "The campaign name is required."
 msgstr ""
 
-#: src/AccessReview.php:311 src/Audit.php:221 src/BreachExposure.php:131
+#: src/AccessReview.php:313 src/Audit.php:221 src/BreachExposure.php:131
 #: src/ComplianceEvent.php:229 src/EndOfLife.php:643
 #: src/HardwareWarranty.php:435 src/ManagementReview.php:370
 #: src/Nonconformity.php:410 src/NotificationTargetAuditEvidenceRequest.php:161
@@ -2788,7 +2794,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/AccessReview.php:318 templates/access_review_form.html.twig
+#: src/AccessReview.php:320 templates/access_review_form.html.twig
 #: templates/business_process_programme.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/control_test_tab.html.twig
@@ -2797,14 +2803,14 @@ msgstr ""
 msgid "Frequency"
 msgstr ""
 
-#: src/AccessReview.php:325 src/Waiver.php:521
+#: src/AccessReview.php:327 src/Waiver.php:521
 #: templates/access_review_form.html.twig
 #: templates/tabs/control_access_reviews.html.twig
 #: templates/waiver_form.html.twig
 msgid "Start date"
 msgstr ""
 
-#: src/AccessReview.php:332 src/AcnRequirement.php:757
+#: src/AccessReview.php:334 src/AcnRequirement.php:757
 #: src/AcnRequirement.php:837 src/CertificationResponse.php:249
 #: src/GapStockReport.php:462 src/Nonconformity.php:427
 #: src/NotificationTargetAccessReview.php:108
@@ -2843,94 +2849,96 @@ msgstr ""
 msgid "Due date"
 msgstr ""
 
-#: src/AccessReview.php:339 src/NotificationTargetAccessReview.php:107
+#: src/AccessReview.php:341 src/NotificationTargetAccessReview.php:107
 #: templates/access_review_form.html.twig
 #: templates/pdf/access_review_report.html.twig
 msgctxt "process pilot"
 msgid "Owner"
 msgstr ""
 
-#: src/AccessReview.php:347
+#: src/AccessReview.php:349
 msgid "Closing date"
 msgstr ""
 
-#: src/AccessReview.php:464
+#: src/AccessReview.php:466
 msgid "Rule disabled"
 msgstr ""
 
-#: src/AccessReview.php:465 src/BackupCoverage.php:826
+#: src/AccessReview.php:467 src/BackupCoverage.php:826
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AccessReview.php:636 src/ManagementReviewDossier.php:283
+#: src/AccessReview.php:638 src/ManagementReviewDossier.php:283
 #: templates/pdf/access_review_report.html.twig
 #: templates/policy_acknowledgement_tab.html.twig
 msgid "(and sub-entities)"
 msgstr ""
 
-#: src/AccessReview.php:640
+#: src/AccessReview.php:642
 msgid "No active account has a profile in this entity."
 msgstr ""
 
-#: src/AccessReview.php:715 src/AccessReviewBmcAccount.php:206
+#: src/AccessReview.php:719 src/AccessReviewBmcAccount.php:206
+#: src/AccessReviewContainerAccount.php:180
 msgid "This line does not belong to an ongoing campaign."
 msgstr ""
 
-#: src/AccessReview.php:730
+#: src/AccessReview.php:734
 msgid "This line is assigned to another reviewer."
 msgstr ""
 
-#: src/AccessReview.php:734 src/AccessReviewBmcAccount.php:212
-#: src/ReleaseValidation.php:353 src/ReportedRisk.php:183
-#: src/ShareAccess.php:1268
+#: src/AccessReview.php:738 src/AccessReviewBmcAccount.php:212
+#: src/AccessReviewContainerAccount.php:186 src/ReleaseValidation.php:353
+#: src/ReportedRisk.php:183 src/ShareAccess.php:1268
 msgid "Unknown decision."
 msgstr ""
 
-#: src/AccessReview.php:738
+#: src/AccessReview.php:742
 msgid ""
 "A ticket has already been created for this account: the decision can no "
 "longer change."
 msgstr ""
 
-#: src/AccessReview.php:743
+#: src/AccessReview.php:747
 msgid "State what must be changed or removed."
 msgstr ""
 
-#: src/AccessReview.php:749 src/AccessReviewBmcAccount.php:216
+#: src/AccessReview.php:753 src/AccessReviewBmcAccount.php:216
+#: src/AccessReviewContainerAccount.php:190
 msgid ""
 "The rules suggest removing this account: explain in the comment why it is "
 "kept."
 msgstr ""
 
-#: src/AccessReview.php:798
+#: src/AccessReview.php:802
 #, php-format
 msgid "Access review: remove the access of %s"
 msgstr ""
 
-#: src/AccessReview.php:799
+#: src/AccessReview.php:803
 #, php-format
 msgid "Access review: change the access of %s"
 msgstr ""
 
-#: src/AccessReview.php:852
+#: src/AccessReview.php:856
 #, php-format
 msgid "Access review: %s"
 msgstr ""
 
-#: src/AccessReview.php:886
+#: src/AccessReview.php:890
 #, php-format
 msgid "Access review report - %s"
 msgstr ""
 
-#: src/AccessReview.php:924
+#: src/AccessReview.php:928
 #, php-format
 msgid "Access review of %s"
 msgstr ""
 
-#: src/AccessReview.php:1005
+#: src/AccessReview.php:1009
 msgid "Reminds reviewers who are late on an access review"
 msgstr ""
 
@@ -2939,9 +2947,10 @@ msgstr ""
 msgid "Server controller accounts"
 msgstr ""
 
-#: src/AccessReviewBmcAccount.php:209 src/CodeSecurity.php:209
-#: src/ServerManagement.php:339 src/UptimeKumaMonitoring.php:212
-#: src/ZabbixMonitoring.php:238 src/ZabbixMonitoring.php:278
+#: src/AccessReviewBmcAccount.php:209 src/AccessReviewContainerAccount.php:183
+#: src/CodeSecurity.php:209 src/ServerManagement.php:339
+#: src/UptimeKumaMonitoring.php:212 src/ZabbixMonitoring.php:238
+#: src/ZabbixMonitoring.php:278
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -2961,8 +2970,72 @@ msgstr ""
 msgid "Administrator role: full control of the server"
 msgstr ""
 
-#: src/AccessReviewBmcAccount.php:239 src/AccessReviewSuggestion.php:120
+#: src/AccessReviewBmcAccount.php:239 src/AccessReviewContainerAccount.php:214
+#: src/AccessReviewSuggestion.php:120
 msgid "No warning sign"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:49
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Container platform accounts"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:209
+msgid "The matching GLPI user is disabled"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:210
+msgid "Administrator or privileged role on the platform"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:211
+msgid "No matching GLPI user: whose account is it?"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:212
+msgid "Access to all the environments"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:213
+msgid "Serious gap reported by the platform"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:238
+msgid "Service account"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:249 src/AdSecurityAudit.php:221
+#: src/AssetClassification.php:95 src/AssetClassification.php:214
+#: src/CodeSecurity.php:151 src/ConfigurationCompliance.php:154
+#: src/ConsistencyCheck.php:132 src/Control.php:199 src/DoraRegister.php:238
+#: src/DoraRegister.php:243 src/ScannerImport.php:119 src/ShareAccess.php:268
+#: src/SupplierSecurityTab.php:176 src/Traits/RiskAssessmentTrait.php:122
+#: src/Traits/RiskAssessmentTrait.php:138
+#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
+#: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
+msgid "High"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:250 src/AdSecurityAudit.php:222
+#: src/AssetClassification.php:94 src/AssetClassification.php:213
+#: src/CodeSecurity.php:152 src/ConfigurationCompliance.php:155
+#: src/ConsistencyCheck.php:137 src/Control.php:198 src/DoraRegister.php:237
+#: src/DoraRegister.php:242 src/ScannerImport.php:120 src/ShareAccess.php:267
+#: src/SupplierSecurityTab.php:175 src/Traits/RiskAssessmentTrait.php:121
+#: src/Traits/RiskAssessmentTrait.php:137
+#: src/Traits/RiskAssessmentTrait.php:321 templates/risk_heatmap.html.twig
+msgid "Medium"
+msgstr ""
+
+#: src/AccessReviewContainerAccount.php:251 src/AdSecurityAudit.php:223
+#: src/AssetClassification.php:93 src/AssetClassification.php:212
+#: src/CodeSecurity.php:153 src/ConfigurationCompliance.php:156
+#: src/ConsistencyCheck.php:142 src/Control.php:197 src/DoraRegister.php:236
+#: src/DoraRegister.php:241 src/ScannerImport.php:121 src/ShareAccess.php:266
+#: src/SupplierSecurityTab.php:174 src/Traits/RiskAssessmentTrait.php:120
+#: src/Traits/RiskAssessmentTrait.php:136
+#: src/Traits/RiskAssessmentTrait.php:320 templates/risk_heatmap.html.twig
+msgid "Low"
 msgstr ""
 
 #: src/AccessReviewSuggestion.php:57
@@ -3424,40 +3497,6 @@ msgstr ""
 
 #: src/AdSecurityAudit.php:208
 msgid "Worrying"
-msgstr ""
-
-#: src/AdSecurityAudit.php:221 src/AssetClassification.php:95
-#: src/AssetClassification.php:214 src/CodeSecurity.php:151
-#: src/ConfigurationCompliance.php:154 src/ConsistencyCheck.php:132
-#: src/Control.php:199 src/DoraRegister.php:238 src/DoraRegister.php:243
-#: src/ScannerImport.php:119 src/ShareAccess.php:268
-#: src/SupplierSecurityTab.php:176 src/Traits/RiskAssessmentTrait.php:122
-#: src/Traits/RiskAssessmentTrait.php:138
-#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
-#: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
-msgid "High"
-msgstr ""
-
-#: src/AdSecurityAudit.php:222 src/AssetClassification.php:94
-#: src/AssetClassification.php:213 src/CodeSecurity.php:152
-#: src/ConfigurationCompliance.php:155 src/ConsistencyCheck.php:137
-#: src/Control.php:198 src/DoraRegister.php:237 src/DoraRegister.php:242
-#: src/ScannerImport.php:120 src/ShareAccess.php:267
-#: src/SupplierSecurityTab.php:175 src/Traits/RiskAssessmentTrait.php:121
-#: src/Traits/RiskAssessmentTrait.php:137
-#: src/Traits/RiskAssessmentTrait.php:321 templates/risk_heatmap.html.twig
-msgid "Medium"
-msgstr ""
-
-#: src/AdSecurityAudit.php:223 src/AssetClassification.php:93
-#: src/AssetClassification.php:212 src/CodeSecurity.php:153
-#: src/ConfigurationCompliance.php:156 src/ConsistencyCheck.php:142
-#: src/Control.php:197 src/DoraRegister.php:236 src/DoraRegister.php:241
-#: src/ScannerImport.php:121 src/ShareAccess.php:266
-#: src/SupplierSecurityTab.php:174 src/Traits/RiskAssessmentTrait.php:120
-#: src/Traits/RiskAssessmentTrait.php:136
-#: src/Traits/RiskAssessmentTrait.php:320 templates/risk_heatmap.html.twig
-msgid "Low"
 msgstr ""
 
 #: src/AdSecurityAudit.php:224 src/AssetSecurity360.php:187
@@ -4871,6 +4910,7 @@ msgstr ""
 #: templates/_ad_attack_paths.html.twig
 #: templates/_approved_application_evidence.html.twig
 #: templates/_code_security_evidence.html.twig
+#: templates/_container_access_review_evidence.html.twig
 #: templates/_continuity_plan_evidence.html.twig
 #: templates/_gap_stock_evidence.html.twig
 #: templates/_mfa_coverage_evidence.html.twig
@@ -8067,6 +8107,7 @@ msgstr ""
 #: templates/pdf/policy_approval_record.html.twig
 #: templates/share_access_detail.html.twig templates/soa_scoping.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 msgid "Decision"
 msgstr ""
 
@@ -12180,6 +12221,10 @@ msgid ""
 "its settings."
 msgstr ""
 
+#: src/Feature/ContainerAccessReviewFeature.php:33
+msgid "Review of the container platform accounts"
+msgstr ""
+
 #: src/Feature/ContinuityPlanFeature.php:51
 msgid ""
 "The continuity and recovery plans of the organisation: business continuity "
@@ -13661,6 +13706,7 @@ msgstr ""
 #: templates/risk_indicator_values.html.twig
 #: templates/share_access_detail.html.twig templates/supplier_portal.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 #: templates/tabs/business_process_risks.html.twig
 #: templates/tabs/mitre_attack.html.twig
@@ -14496,6 +14542,7 @@ msgstr ""
 #: templates/personnel_compliance_list.html.twig
 #: templates/privileged_vault.html.twig templates/server_management.html.twig
 #: templates/share_access.html.twig templates/share_access_detail.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 #: templates/tabs/access_review_privileged_vault.html.twig
 msgid "Gaps"
 msgstr ""
@@ -21670,6 +21717,7 @@ msgstr ""
 #: templates/share_access_detail.html.twig
 #: templates/tabs/_access_review_rows.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 msgid "Account"
 msgstr ""
 
@@ -25154,6 +25202,37 @@ msgstr ""
 msgid "Rules passed out of the rules checked (not applicable rules excluded)"
 msgstr ""
 
+#: templates/_container_access_review_evidence.html.twig
+#: templates/audit_evidence_requests_tab.html.twig
+#: templates/control_form.html.twig
+#: templates/operating_procedure_register.html.twig
+#: templates/share_access.html.twig
+#: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
+#, php-format
+msgid "%d to review"
+msgstr ""
+
+#: templates/_container_access_review_evidence.html.twig
+#, php-format
+msgid "Accesses to remove: %d"
+msgstr ""
+
+#: templates/_container_access_review_evidence.html.twig
+#, php-format
+msgid "Accounts reviewed: %d"
+msgstr ""
+
+#: templates/_container_access_review_evidence.html.twig
+#, php-format
+msgid "Campaign %1$s, launched on %2$s"
+msgstr ""
+
+#: templates/_container_access_review_evidence.html.twig
+#, php-format
+msgid "Platforms read too long before the launch: %d"
+msgstr ""
+
 #: templates/_context_summary.html.twig
 #, php-format
 msgid "%1$d item changed since %2$s"
@@ -28284,6 +28363,7 @@ msgstr ""
 #: templates/risk_review_tab.html.twig templates/risk_trajectory_tab.html.twig
 #: templates/risk_treatment_item_tab.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 #: templates/tabs/crisis_scenario_readiness.html.twig
 #: templates/tabs/supplier_evaluation_file.html.twig
 #: templates/tabs/supplier_evaluation_link.html.twig
@@ -28332,15 +28412,6 @@ msgstr ""
 #: templates/audit_evidence_requests_tab.html.twig
 #, php-format
 msgid "%d to provide"
-msgstr ""
-
-#: templates/audit_evidence_requests_tab.html.twig
-#: templates/control_form.html.twig
-#: templates/operating_procedure_register.html.twig
-#: templates/share_access.html.twig
-#: templates/tabs/access_review_bmc_accounts.html.twig
-#, php-format
-msgid "%d to review"
 msgstr ""
 
 #: templates/audit_evidence_requests_tab.html.twig
@@ -28974,6 +29045,7 @@ msgstr ""
 #: templates/responsibility_activity_form.html.twig
 #: templates/server_management.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 #: templates/tabs/access_review_privileged_vault.html.twig
 #: templates/tabs/business_process_items.html.twig
 #: templates/tabs/business_process_links.html.twig
@@ -46619,6 +46691,7 @@ msgid ""
 msgstr ""
 
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 #, php-format
 msgid "%d decided"
 msgstr ""
@@ -46644,12 +46717,79 @@ msgid ""
 msgstr ""
 
 #: templates/tabs/access_review_bmc_accounts.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
 msgid "Suggestion"
 msgstr ""
 
 #: templates/tabs/access_review_bmc_accounts.html.twig
 msgid ""
 "The accounts of the controllers are copied when the campaign is launched."
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Act on the platform"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Add the accounts of the container platforms"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+#, php-format
+msgid ""
+"At least one platform had not been read for more than %d days when the "
+"campaign was launched: the review may rely on outdated accounts. Run an "
+"import in the Docker Inventory plugin, then compare."
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid ""
+"Container platforms (Portainer, Kubernetes) have their own accounts and "
+"roles, outside the GLPI profiles. When the campaign is launched, the "
+"accounts read by the Docker Inventory plugin in the entities of the campaign "
+"are copied here with a suggestion. Keep or remove each access: the plugin "
+"changes nothing on the platforms, use the link to act there."
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Disabled in GLPI"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Last reading of the platforms"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid ""
+"No account of a container platform in this campaign: no Portainer account or "
+"Kubernetes subject read in its entities when it was launched."
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Platform"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Privileged"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "Remove it on the platform"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid ""
+"The accounts of the container platforms are copied when the campaign is "
+"launched."
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+msgid "never read"
+msgstr ""
+
+#: templates/tabs/access_review_container_accounts.html.twig
+#, php-format
+msgid "read on %s"
 msgstr ""
 
 #: templates/tabs/access_review_lines.html.twig

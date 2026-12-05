@@ -43581,3 +43581,105 @@ msgstr ""
 "servizi sotto il loro obiettivo. Un problema di gravità alta può diventare "
 "un incidente di sicurezza o un ticket con un clic; nulla viene creato "
 "automaticamente e nulla viene modificato nell'NMS."
+
+msgid "Container platform accounts"
+msgstr "Account delle piattaforme di container"
+
+msgid "The matching GLPI user is disabled"
+msgstr "L'utente GLPI corrispondente è disattivato"
+
+msgid "Administrator or privileged role on the platform"
+msgstr "Ruolo di amministratore o privilegiato sulla piattaforma"
+
+msgid "No matching GLPI user: whose account is it?"
+msgstr "Nessun utente GLPI corrispondente: di chi è questo account?"
+
+msgid "Access to all the environments"
+msgstr "Accesso a tutti gli ambienti"
+
+msgid "Serious gap reported by the platform"
+msgstr "Scostamento grave segnalato dalla piattaforma"
+
+msgid "Service account"
+msgstr "Account di servizio"
+
+msgid "Review of the container platform accounts"
+msgstr "Revisione degli account delle piattaforme di container"
+
+msgid "%d account(s) of the container platforms added to the campaign."
+msgstr "%d account delle piattaforme di container aggiunti alla campagna."
+
+msgid ""
+"Container platforms (Portainer, Kubernetes) have their own accounts and "
+"roles, outside the GLPI profiles. When the campaign is launched, the "
+"accounts read by the Docker Inventory plugin in the entities of the campaign "
+"are copied here with a suggestion. Keep or remove each access: the plugin "
+"changes nothing on the platforms, use the link to act there."
+msgstr ""
+"Le piattaforme di container (Portainer, Kubernetes) hanno account e ruoli "
+"propri, al di fuori dei profili GLPI. All'avvio della campagna, gli account "
+"letti dal plugin Docker Inventory nelle entità della campagna vengono "
+"copiati qui con un suggerimento. Mantenete o rimuovete ogni accesso: il "
+"plugin non modifica nulla sulle piattaforme, usate il link per agire lì."
+
+msgid ""
+"The accounts of the container platforms are copied when the campaign is "
+"launched."
+msgstr ""
+"Gli account delle piattaforme di container vengono copiati all'avvio della "
+"campagna."
+
+msgid ""
+"No account of a container platform in this campaign: no Portainer account or "
+"Kubernetes subject read in its entities when it was launched."
+msgstr ""
+"Nessun account di piattaforma di container in questa campagna: nessun "
+"account Portainer né soggetto Kubernetes letto nelle sue entità all'avvio."
+
+msgid "Add the accounts of the container platforms"
+msgstr "Aggiungi gli account delle piattaforme di container"
+
+msgid "Last reading of the platforms"
+msgstr "Ultima lettura delle piattaforme"
+
+msgid ""
+"At least one platform had not been read for more than %d days when the "
+"campaign was launched: the review may rely on outdated accounts. Run an "
+"import in the Docker Inventory plugin, then compare."
+msgstr ""
+"Almeno una piattaforma non veniva letta da più di %d giorni all'avvio della "
+"campagna: la revisione può basarsi su account obsoleti. Eseguite "
+"un'importazione nel plugin Docker Inventory, poi confrontate."
+
+msgid "read on %s"
+msgstr "letta il %s"
+
+msgid "never read"
+msgstr "mai letta"
+
+msgid "Platform"
+msgstr "Piattaforma"
+
+msgid "Act on the platform"
+msgstr "Agisci sulla piattaforma"
+
+msgid "Disabled in GLPI"
+msgstr "Disattivato in GLPI"
+
+msgid "Privileged"
+msgstr "Privilegiato"
+
+msgid "Remove it on the platform"
+msgstr "Rimuovilo sulla piattaforma"
+
+msgid "Accounts reviewed: %d"
+msgstr "Account revisionati: %d"
+
+msgid "Accesses to remove: %d"
+msgstr "Accessi da rimuovere: %d"
+
+msgid "Platforms read too long before the launch: %d"
+msgstr "Piattaforme lette troppo tempo prima dell'avvio: %d"
+
+msgid "Campaign %1$s, launched on %2$s"
+msgstr "Campagna %1$s, avviata il %2$s"

@@ -2923,6 +2923,26 @@ trois dernières années suggèrent la probabilité et l'impact de chaque risque
    colonne du même nom du registre des risques se trie et se filtre (par exemple « >10000 »), et
    la carte **Perte annuelle attendue par catégorie de risque** du tableau de bord en fait le total.
 
+### Étape 103 : Revoir les accès à Portainer et à Kubernetes dans une campagne
+
+Les plateformes de conteneurs ont leurs propres comptes et rôles, hors des profils GLPI. Avec le
+plugin Inventaire Docker (0.20.0 ou plus récent), ils entrent dans la revue des accès.
+
+1. Dans le plugin Inventaire Docker, lancez un import des connexions Portainer et Kubernetes, pour
+   que la lecture soit récente.
+2. Ouvrez la rubrique Accès et comptes > **Revues des accès**, puis lancez la campagne de l'entité. Les
+   comptes Portainer et les sujets Kubernetes de ses entités sont copiés dans l'onglet
+   **Comptes des plateformes de conteneurs**, chacun avec une suggestion : retirer (utilisateur GLPI
+   désactivé) ou examiner (administrateur, personne sans utilisateur GLPI, accès à tous les
+   environnements, écart grave).
+3. En haut de l'onglet, vérifiez la date de dernière lecture de chaque plateforme : un avertissement
+   signale une lecture de plus de 7 jours au lancement.
+4. Pour chaque accès, cliquez sur **Garder** ou **Retirer** (un commentaire est demandé pour garder un
+   compte que les règles proposent de retirer). Le plugin ne change rien sur les plateformes : suivez
+   le lien **Agir sur la plateforme** pour retirer l'accès dans Portainer ou Kubernetes.
+5. Sur la fiche des mesures A.5.18 et A.8.2, le cadre **Revue des comptes des plateformes de
+   conteneurs** résume la dernière campagne (comptes revus, à revoir, à retirer) comme preuve.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5694,3 +5714,22 @@ suggest the likelihood and the impact of each risk.
    over three years multiplied by the average loss per event (empty without a loss over the
    period). The column of the same name in the risk register can be sorted and filtered (for
    example ">10000"), and the **Annual loss expectancy by risk category** dashboard card totals it.
+
+### Step 103: Review the accesses to Portainer and Kubernetes in a campaign
+
+Container platforms have their own accounts and roles, outside the GLPI profiles. With the Docker
+Inventory plugin (0.20.0 or later), they join the access review.
+
+1. In the Docker Inventory plugin, run an import of the Portainer and Kubernetes connections, so
+   that the reading is recent.
+2. Open the Access and accounts section > **Access reviews**, then launch the campaign of the entity. The
+   Portainer accounts and Kubernetes subjects of its entities are copied in the
+   **Container platform accounts** tab, each with a suggestion: remove (GLPI user disabled) or
+   examine (administrator, person without a GLPI user, access to all the environments, serious gap).
+3. At the top of the tab, check the date of the last reading of each platform: a warning flags a
+   reading older than 7 days at the launch.
+4. For each access, click **Keep** or **Remove** (a comment is required to keep an account that the
+   rules suggest removing). The plugin changes nothing on the platforms: follow the
+   **Act on the platform** link to remove the access in Portainer or Kubernetes.
+5. On the record of the controls A.5.18 and A.8.2, the **Review of the container platform accounts**
+   frame sums up the last campaign (accounts reviewed, to review, to remove) as evidence.
