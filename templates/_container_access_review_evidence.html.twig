@@ -1,0 +1,24 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1269 : cadre de preuve de la revue des comptes des plateformes de conteneurs (mesures
+   A.5.18 et A.8.2). Reçoit « evidence » (AccessReviewContainerAccount::evidence()). #}
+<div id="grc-container-review-evidence">
+   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-brand-docker me-1"></i>{{ __('Accounts reviewed: %d', 'grcmanager')|format(evidence.accounts) }}</span>
+   <span class="badge {{ evidence.pending > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-hourglass me-1"></i>{{ __('%d to review', 'grcmanager')|format(evidence.pending) }}</span>
+   <span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-user-x me-1"></i>{{ __('Accesses to remove: %d', 'grcmanager')|format(evidence.removed) }}</span>
+   {% if evidence.stale > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis me-1"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Platforms read too long before the launch: %d', 'grcmanager')|format(evidence.stale) }}</span>{% endif %}
+   <span class="small text-muted me-2">{{ __('Campaign %1$s, launched on %2$s', 'grcmanager')|format(evidence.campaign, evidence.date) }}</span>
+   <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>
