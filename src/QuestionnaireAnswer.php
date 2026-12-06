@@ -144,9 +144,9 @@ class QuestionnaireAnswer extends QuestionnaireAnswerBase
     public static function statusLabels(): array
     {
         return [
-            Rules::STATUS_DRAFT     => __('Draft', 'grcmanager'),
-            Rules::STATUS_VALIDATED => __('Validated', 'grcmanager'),
-            Rules::STATUS_RETIRED   => __('Retired', 'grcmanager'),
+            Rules::STATUS_DRAFT     => _x('answer status', 'Draft', 'grcmanager'),
+            Rules::STATUS_VALIDATED => _x('answer status', 'Validated', 'grcmanager'),
+            Rules::STATUS_RETIRED   => _x('answer status', 'Retired', 'grcmanager'),
         ];
     }
 
@@ -805,7 +805,7 @@ class QuestionnaireAnswer extends QuestionnaireAnswerBase
             'datatype' => 'text',
         ];
         $tab[] = [
-            'id' => 9, 'table' => $table, 'field' => 'answer', 'name' => __('Answer', 'grcmanager'),
+            'id' => 9, 'table' => $table, 'field' => 'answer', 'name' => __('Answer text', 'grcmanager'),
             'datatype' => 'text', 'massiveaction' => false,
         ];
         $tab[] = [

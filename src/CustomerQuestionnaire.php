@@ -51,6 +51,9 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
     public const STATUS_IN_PROGRESS = 'in_progress';
     public const STATUS_SENT = 'sent';
 
+    public const CUSTOMER_SUPPLIER = 'supplier';
+    public const CUSTOMER_ENTITY = 'entity';
+
     public const SEARCH_STATUS = 3;
 
     /** Champs écrits seulement par l'import du fichier (jamais depuis le formulaire). */
@@ -94,6 +97,21 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             self::STATUS_IN_PROGRESS => __('In progress', 'grcmanager'),
             self::STATUS_SENT        => __('Sent to the customer', 'grcmanager'),
         ];
+    }
+
+    /** @return array<string, string> */
+    public static function customerTypeLabels(): array
+    {
+        return [
+            ''                      => __('Not specified', 'grcmanager'),
+            self::CUSTOMER_SUPPLIER => __('A supplier of GLPI', 'grcmanager'),
+            self::CUSTOMER_ENTITY   => __('An entity of GLPI', 'grcmanager'),
+        ];
+    }
+
+    public static function sanitizeCustomerType(mixed $type): string
+    {
+        return is_string($type) && isset(self::customerTypeLabels()[$type]) ? $type : '';
     }
 
     public static function sanitizeStatus(mixed $status): string
@@ -183,13 +201,19 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
     {
         global $DB;
 
-        if ($customerId <= 0 || !self::canView()) {
+        if ($customerId < 0 || ($customerId === 0 && $field === 'suppliers_id') || !self::canView()) {
             return [];
         }
 
         return array_values(iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
-            'WHERE' => array_merge([$field => $customerId], EntityPerimeter::criteria(self::getTable())),
+            'WHERE' => array_merge(
+                [
+                    $field          => $customerId,
+                    'customer_type' => $field === 'suppliers_id' ? self::CUSTOMER_SUPPLIER : self::CUSTOMER_ENTITY,
+                ],
+                EntityPerimeter::criteria(self::getTable())
+            ),
             'ORDER' => ['date_received DESC', 'id DESC'],
         ]), false));
     }
@@ -217,7 +241,10 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
         TemplateRenderer::getInstance()->display('@grcmanager/customer_questionnaire_history.html.twig', [
             'rows'    => $rows,
             'add_url' => self::canCreate()
-                ? self::getFormURL() . '?' . http_build_query([$field => $customer->getID()])
+                ? self::getFormURL() . '?' . http_build_query([
+                    'customer_type' => $field === 'suppliers_id' ? self::CUSTOMER_SUPPLIER : self::CUSTOMER_ENTITY,
+                    $field          => $customer->getID(),
+                ])
                 : '',
         ]);
     }
@@ -278,6 +305,17 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
         if (array_key_exists('comment', $input)) {
             $input['comment'] = AnswerLibraryRules::cleanText($input['comment']);
         }
+        if ($isAdd || array_key_exists('customer_type', $input)) {
+            $input['customer_type'] = self::sanitizeCustomerType($input['customer_type'] ?? '');
+        }
+        $type = (string) ($input['customer_type'] ?? $this->fields['customer_type'] ?? '');
+        // Un seul client : celui du type choisi, l'autre champ est remis à zéro.
+        if ($type !== self::CUSTOMER_SUPPLIER && ($isAdd || array_key_exists('customer_type', $input))) {
+            $input['suppliers_id'] = 0;
+        }
+        if ($type !== self::CUSTOMER_ENTITY && ($isAdd || array_key_exists('customer_type', $input))) {
+            $input['customer_entities_id'] = 0;
+        }
         if (array_key_exists('suppliers_id', $input)) {
             $input['suppliers_id'] = max(0, (int) $input['suppliers_id']);
             $supplier = new Supplier();
@@ -288,14 +326,17 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
         }
-        if (array_key_exists('customer_entities_id', $input)) {
-            $input['customer_entities_id'] = max(0, (int) $input['customer_entities_id']);
+        if (array_key_exists('customer_entities_id', $input) || ($isAdd && $type === self::CUSTOMER_ENTITY)) {
+            $input['customer_entities_id'] = max(0, (int) ($input['customer_entities_id'] ?? 0));
             if (
-                $input['customer_entities_id'] > 0
+                $type === self::CUSTOMER_ENTITY
                 && !Session::haveAccessToEntity($input['customer_entities_id'])
             ) {
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
+        }
+        if ($type === self::CUSTOMER_SUPPLIER && (int) ($input['suppliers_id'] ?? $this->fields['suppliers_id'] ?? 0) <= 0) {
+            return self::refuse(__('Choose the supplier who is the customer.', 'grcmanager'));
         }
         if (array_key_exists('users_id', $input)) {
             $input['users_id'] = max(0, (int) $input['users_id']);
@@ -330,13 +371,19 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             $this->fields['status'] = self::STATUS_IN_PROGRESS;
             $this->fields['users_id'] = (int) Session::getLoginUserID();
             $this->fields['date_received'] = date('Y-m-d');
+            $type = self::sanitizeCustomerType($options['customer_type'] ?? '');
             $supplierId = max(0, (int) ($options['suppliers_id'] ?? 0));
             $supplier = new Supplier();
-            if ($supplierId > 0 && $supplier->getFromDB($supplierId) && $supplier->canViewItem()) {
+            if (
+                $type === self::CUSTOMER_SUPPLIER && $supplierId > 0
+                && $supplier->getFromDB($supplierId) && $supplier->canViewItem()
+            ) {
+                $this->fields['customer_type'] = $type;
                 $this->fields['suppliers_id'] = $supplierId;
             }
             $entityId = max(0, (int) ($options['customer_entities_id'] ?? 0));
-            if ($entityId > 0 && Session::haveAccessToEntity($entityId)) {
+            if ($type === self::CUSTOMER_ENTITY && Session::haveAccessToEntity($entityId)) {
+                $this->fields['customer_type'] = $type;
                 $this->fields['customer_entities_id'] = $entityId;
             }
         }
@@ -355,6 +402,7 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             'item'           => $this,
             'params'         => $options,
             'statuses'       => self::statusLabels(),
+            'customer_types' => self::customerTypeLabels(),
             'summary'        => $summary,
             'show_suppliers' => (bool) Supplier::canView(),
         ]);
@@ -387,7 +435,7 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             'name' => __('Customer (entity)', 'grcmanager'), 'datatype' => 'dropdown', 'massiveaction' => false,
         ];
         $tab[] = [
-            'id' => 6, 'table' => $table, 'field' => 'date_received', 'name' => __('Received on', 'grcmanager'),
+            'id' => 6, 'table' => $table, 'field' => 'date_received', 'name' => __('Date received', 'grcmanager'),
             'datatype' => 'date',
         ];
         $tab[] = [
@@ -402,6 +450,10 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             'id' => 9, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id',
             'name' => __('In charge', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
             'massiveaction' => false,
+        ];
+        $tab[] = [
+            'id' => 11, 'table' => $table, 'field' => 'customer_type', 'name' => __('Type of customer', 'grcmanager'),
+            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id' => 10, 'table' => $table, 'field' => 'date_mod', 'name' => __('Last update'),
@@ -419,6 +471,9 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
         if ($field === 'status') {
             return htmlescape(self::statusLabels()[self::sanitizeStatus($values[$field] ?? '')]);
         }
+        if ($field === 'customer_type') {
+            return htmlescape(self::customerTypeLabels()[self::sanitizeCustomerType($values[$field] ?? '')]);
+        }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
     }
@@ -427,6 +482,9 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
     {
         if ($field === 'status') {
             return Dropdown::showFromArray($name, self::statusLabels(), ['display' => false] + $options);
+        }
+        if ($field === 'customer_type') {
+            return Dropdown::showFromArray($name, self::customerTypeLabels(), ['display' => false] + $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

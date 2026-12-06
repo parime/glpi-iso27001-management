@@ -41,14 +41,18 @@
    {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status')) }}
 
    {{ fields.smallTitle(__('Customer', 'grcmanager'), 'ti ti-building') }}
+   {{ fields.dropdownArrayField('customer_type', item.fields['customer_type'], customer_types, __('Type of customer', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('A customer recorded in Management > Suppliers, or an entity of GLPI (internal customer, subsidiary). The sheet of the supplier or of the entity shows the history of its questionnaires.', 'grcmanager')),
+   }) }}
    {% if show_suppliers %}
       {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Customer (supplier)', 'grcmanager'), {
          'entity': item.fields['entities_id'],
-         'add_field_html': hints.hint(__('A customer recorded in Management > Suppliers. Its sheet shows the history of its questionnaires.', 'grcmanager')),
+         'add_field_html': hints.hint(__('Used when the type of customer is "A supplier of GLPI".', 'grcmanager')),
       }) }}
    {% endif %}
    {{ fields.dropdownField('Entity', 'customer_entities_id', item.fields['customer_entities_id'], __('Customer (entity)', 'grcmanager'), {
-      'add_field_html': hints.hint(__('Or an entity of GLPI, for an internal customer or a subsidiary.', 'grcmanager')),
+      'add_field_html': hints.hint(__('Used when the type of customer is "An entity of GLPI".', 'grcmanager')),
    }) }}
    {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('In charge', 'grcmanager'), {
       'right': 'all',
@@ -56,7 +60,7 @@
    }) }}
 
    {{ fields.smallTitle(__('Dates', 'grcmanager'), 'ti ti-calendar') }}
-   {{ fields.dateField('date_received', item.fields['date_received'], __('Received on', 'grcmanager')) }}
+   {{ fields.dateField('date_received', item.fields['date_received'], __('Date received', 'grcmanager')) }}
    {{ fields.dateField('date_due', item.fields['date_due'], __('Due date', 'grcmanager')) }}
    {{ fields.dateField('date_sent', item.fields['date_sent'], __('Sent on', 'grcmanager'), {
       'add_field_html': hints.hint(__('Filled in with today when the status becomes "Sent to the customer".', 'grcmanager')),

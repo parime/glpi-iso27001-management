@@ -37,6 +37,6 @@ TemplateRenderer::getInstance()->display('@grcmanager/customer_questionnaire_nav
 ]);
 
 $params = QueryBuilder::manageParams(CustomerQuestionnaire::class, $_GET);
-\GlpiPlugin\Grcmanager\Services\Ui\SearchPage::show(CustomerQuestionnaire::class, $params, [1, 3, 4, 5, 6, 7, 8]);
+\GlpiPlugin\Grcmanager\Services\Ui\SearchPage::show(CustomerQuestionnaire::class, $params, [1, 3, 11, 4, 6, 7, 8]);
 
 Html::footer();

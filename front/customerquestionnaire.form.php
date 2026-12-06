@@ -44,6 +44,7 @@ if (isset($_POST['add'])) {
 
     $item->display([
         'id'                   => (int) ($_GET['id'] ?? 0),
+        'customer_type'        => (string) ($_GET['customer_type'] ?? ''),
         'suppliers_id'         => (int) ($_GET['suppliers_id'] ?? 0),
         'customer_entities_id' => (int) ($_GET['customer_entities_id'] ?? 0),
     ]);

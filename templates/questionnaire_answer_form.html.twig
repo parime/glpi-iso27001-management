@@ -46,7 +46,7 @@
       'full_width': true,
       'add_field_html': hints.hint(__('How customers usually ask it, e.g. "Is customer data encrypted at rest?"', 'grcmanager')),
    }) }}
-   {{ fields.textareaField('answer', item.fields['answer'], __('Answer', 'grcmanager'), {
+   {{ fields.textareaField('answer', item.fields['answer'], __('Answer text', 'grcmanager'), {
       'full_width': true,
       'required': true,
       'add_field_html': hints.hint(__('The text sent to customers. Write it so that it can be read alone, without internal names or secrets.', 'grcmanager')),

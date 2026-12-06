@@ -477,7 +477,7 @@ final class CustomerQuestionnaireQuestion
         return Csv::build(
             $header,
             (int) $questionnaire->fields['column_answer'],
-            __('Answer', 'grcmanager'),
+            __('Our answer', 'grcmanager'),
             $rows
         );
     }
