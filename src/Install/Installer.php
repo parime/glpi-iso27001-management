@@ -2085,6 +2085,7 @@ final class Installer
                 `machines` int NOT NULL DEFAULT 0,
                 `is_kev` tinyint NOT NULL DEFAULT 0,
                 `resolved_notified` tinyint NOT NULL DEFAULT 0,
+                `reported_cves` mediumtext NULL COMMENT 'JSON - CVE deja signalees sur le ticket',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_grcmanager_canonicalproducts_id`),
