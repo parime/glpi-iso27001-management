@@ -618,8 +618,29 @@ class ComplianceAudit extends CommonGLPI
             $confidentiality[(int) $row['items_id']] = (string) $row['confidentiality'];
         }
         $rule = self::getEncryptionRule();
-        $entities = [];
-        $locations = [];
+        // Issue #1149 : noms d'entité et de lieu gardés pour la requête (chiffrement, chiffrement des
+        // portables et page du chiffrement relisent les mêmes ordinateurs).
+        static $entities = [];
+        static $locations = [];
+        // Un lieu par ordinateur : noms lus en une requête plutôt qu'un par lieu.
+        $missing = array_values(array_diff(
+            array_unique(array_filter(array_map(
+                static fn (array $computer): int => (int) ($computer['locations_id'] ?? 0),
+                $computers
+            ))),
+            array_keys($locations)
+        ));
+        if ($missing !== []) {
+            foreach (
+                $DB->request([
+                    'SELECT' => ['id', 'completename'],
+                    'FROM'   => Location::getTable(),
+                    'WHERE'  => ['id' => $missing],
+                ]) as $row
+            ) {
+                $locations[(int) $row['id']] = (string) $row['completename'];
+            }
+        }
         $rows = [];
         foreach ($computers as $id => $computer) {
             $volumes = $disks[$id] ?? [];

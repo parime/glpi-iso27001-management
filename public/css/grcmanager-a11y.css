@@ -155,28 +155,10 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 }
 
 /*
- * 5. Issue #1149 : liens des écrans du plugin lisibles quelle que soit la palette de GLPI
- *    (contraste d'au moins 4,5:1, WCAG 1.4.3, RGAA 3.2). La couleur des liens de la palette par
- *    défaut « auror » (#fec95c, 1,4:1 sur fond clair) et celle du survol d'une ligne de liste
- *    descendaient sous le seuil : la teinte de la palette est gardée, mêlée pour deux tiers à la
- *    couleur du texte de la page, qui contraste toujours avec le fond (clair comme sombre). Dans un
- *    encadré, le lien prend la couleur du texte de l'encadré. Même périmètre que la règle 4.
- */
-main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
-    a:not(.btn, .nav-link, .dropdown-item, .badge, .list-group-item, .page-link, .card-link, .stretched-link, [role="button"], [role="tab"]) {
-    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 35%, var(--tblr-body-color, #182433));
-}
-
-main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
-    .alert a:not(.btn, .badge) {
-    color: inherit;
-    text-decoration: underline;
-}
-
-/*
- * 6. Issue #1149 : étapes d'un assistant (import EDR) : libellés des étapes à venir écrits dans
+ * 5. Issue #1149 : étapes d'un assistant (import EDR) : libellés des étapes à venir écrits dans
  *    la couleur du texte, et non dans le gris pâle de Tabler (sous 4,5:1 avec certaines palettes).
  */
-.grcmanager-steps .step-item {
+.steps.grcmanager-steps .step-item,
+.steps.grcmanager-steps .step-item.active ~ .step-item {
     color: var(--tblr-body-color);
 }
