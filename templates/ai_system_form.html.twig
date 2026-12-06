@@ -1,0 +1,174 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #621 : fiche d'un système d'IA (registre AI Act / ISO/IEC 42001) : synthèse, champs, puis
+   obligations du catalogue AI Act qui s'appliquent selon le rôle et la catégorie. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if summary %}
+      <div class="col-12 mb-3" id="grc-ai-system-summary">
+         <span class="badge {{ summary.category.class }} me-1"><i class="ti {{ summary.category.icon }} me-1" aria-hidden="true"></i>{{ summary.category.label }}</span>
+         <span class="badge {{ summary.status.class }} me-1"><i class="ti {{ summary.status.icon }} me-1" aria-hidden="true"></i>{{ summary.status.label }}</span>
+         <span class="badge {{ summary.review.class }} me-1"><i class="ti {{ summary.review.icon }} me-1" aria-hidden="true"></i>{{ summary.review.label }}</span>
+         {% if summary.next_review %}
+            <span class="small text-muted me-2">{{ __('Next review: %s', 'grcmanager')|format(summary.next_review) }}</span>
+         {% endif %}
+         {% if summary.ticket_url %}
+            <a class="small me-2" href="{{ summary.ticket_url }}"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Open review ticket', 'grcmanager') }}</a>
+         {% endif %}
+         {% if summary.risk_url %}
+            <a class="small me-2" href="{{ summary.risk_url }}"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Open the linked risk', 'grcmanager') }}</a>
+         {% endif %}
+         {% if summary.dpia %}
+            <div class="small mt-1">
+               <i class="ti ti-shield-lock me-1" aria-hidden="true"></i>
+               <a href="{{ summary.dpia.url }}">{{ summary.dpia.name }}</a>
+               {% if summary.dpia.state == 'approved' %}
+                  <span class="badge bg-green-subtle text-green-emphasis">{{ __('DPIA approved', 'grcmanager') }}</span>
+               {% elseif summary.dpia.state == 'none' %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('No DPIA', 'grcmanager') }}</span>
+               {% else %}
+                  <span class="badge bg-yellow-subtle text-yellow-emphasis">{{ __('DPIA in progress', 'grcmanager') }}</span>
+               {% endif %}
+            </div>
+         {% endif %}
+         {% if summary.gaps is not empty %}
+            <div class="small mt-1">
+               <i class="ti ti-alert-circle text-warning me-1" aria-hidden="true"></i>{{ __('To complete:', 'grcmanager') }}
+               {% for gap in summary.gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. online writing assistant, CV sorting tool, chatbot of the website.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Approval status', 'grcmanager'), {
+      'add_field_html': hints.hint(__('A prohibited AI practice cannot be approved.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('org_role', item.fields['org_role'], roles, __('Role of the organisation', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Deployer: you use the system under your authority. Provider: you develop it or have it developed and place it on the market or put it into service under your name.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('risk_category', item.fields['risk_category'], categories, __('Risk category', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Prohibited: article 5. High risk: article 6 and Annex III (recruitment, credit, education...). Transparency: article 50 (chatbots, generated content). Otherwise minimal risk.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('category_justification', item.fields['category_justification'], __('Justification of the category', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Why this category: what the system decides or produces, who is affected, which annex or article was checked.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Use and owner', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('purpose', item.fields['purpose'], __('Purpose', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What the system is used for and what it must not be used for.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('user_services', item.fields['user_services'], __('User services', 'grcmanager')) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+   }) }}
+   {% if show_suppliers %}
+      {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], _n('Supplier', 'Suppliers', 1), {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {% if show_software %}
+      {{ fields.dropdownField('Software', 'softwares_id', item.fields['softwares_id'], _n('Software', 'Software', 1), {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {% if show_appliances %}
+      {{ fields.dropdownField('Appliance', 'appliances_id', item.fields['appliances_id'], _n('Appliance', 'Appliances', 1), {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-database me-1" aria-hidden="true"></i>{{ __('Data and oversight', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('data_description', item.fields['data_description'], __('Data used', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Data given to the system or used to train it: personal data, customer files, source code...', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('max_data_level', item.fields['max_data_level'], levels, __('Highest data level allowed', 'grcmanager'), {
+      'add_field_html': hints.hint(__('High: confidential data may be entered. Low: public or internal data only.', 'grcmanager')),
+   }) }}
+   {% if show_processing %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_processingactivities_id', item.fields['plugin_grcmanager_processingactivities_id'], processing, __('Processing activity (GDPR)', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Its DPIA, if any, is shown at the top of this sheet.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.textareaField('human_oversight', item.fields['human_oversight'], __('Human oversight', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Who checks the results, who can stop or overrule the system, and how.', 'grcmanager')),
+   }) }}
+   {% if show_risks %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_risks_id', item.fields['plugin_grcmanager_risks_id'], risks, __('Risk of the register', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Its treatment plan lists the measures taken.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-calendar-repeat me-1" aria-hidden="true"></i>{{ __('Periodic review', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.numberField('review_months', item.fields['review_months'], __('Review every (months)', 'grcmanager'), {
+      'min': 0,
+      'max': max_months,
+      'add_field_html': hints.hint(__('0: no periodic review. When due, a review ticket is opened for the owner.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('last_review_date', item.fields['last_review_date'], __('Last review', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+
+   {% if obligations %}
+      <div class="col-12 mt-3" id="grc-ai-system-obligations">
+         <h4 class="mb-2"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('AI Act obligations that apply', 'grcmanager') }}</h4>
+         {% if obligations.prohibited %}
+            <div class="alert alert-danger" role="alert"><i class="ti ti-ban me-1" aria-hidden="true"></i>{{ __('A prohibited practice must not be used or provided: stop it and record the decision.', 'grcmanager') }}</div>
+         {% endif %}
+         {% if obligations.not_classified %}
+            <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Choose the risk category to see the obligations of your role.', 'grcmanager') }}</div>
+         {% endif %}
+         {% if obligations.role_not_detailed %}
+            <div class="alert alert-warning" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('The obligations of importers and distributors of high-risk systems (articles 23 and 24) are not detailed here: check them in the regulation.', 'grcmanager') }}</div>
+         {% endif %}
+         <table class="table table-sm table-vcenter">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Article', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Obligation', 'grcmanager') }}</th>
+                  <th scope="col" class="text-nowrap">{{ __('Applies from', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for article in obligations.articles %}
+                  <tr>
+                     <td class="text-nowrap"><a href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ __('Art. %s', 'grcmanager')|format(article.number) }}</a></td>
+                     <td><strong>{{ article.title }}</strong><div class="small text-muted">{{ article.summary }}</div></td>
+                     <td class="text-nowrap">{{ article.applies }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+         <p class="small text-muted mb-0">{{ __('Summaries written by this project; only the text published in the Official Journal of the EU is authentic.', 'grcmanager') }}
+            <a href="{{ obligations.source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/1689 on EUR-Lex', 'grcmanager') }}</a></p>
+      </div>
+   {% endif %}
+{% endblock %}
