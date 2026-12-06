@@ -51,7 +51,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #540 : le registre DORA n'apparaît qu'avec son référentiel, optionnel (annulé avec la transaction).
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dora', true);
         // Issue #1038 : registres ReCyF et ACN, sous-pages de « Réglementations » avec NIS2 et leur déclinaison.
-        foreach (['nis2', 'recyf', 'acn_it'] as $framework) {
+        // Issue #1255 : registre NIS2 Portugal, même place.
+        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt'] as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();

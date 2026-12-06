@@ -63,8 +63,9 @@ final class FrameworkFamiliesTest extends TestCase
     public function testNationalImplementationsBelongToNis2(): void
     {
         $this->assertSame([
-            FrameworkSelection::RECYF  => FrameworkSelection::NIS2,
-            FrameworkSelection::ACN_IT => FrameworkSelection::NIS2,
+            FrameworkSelection::RECYF    => FrameworkSelection::NIS2,
+            FrameworkSelection::ACN_IT   => FrameworkSelection::NIS2,
+            FrameworkSelection::DL125_PT => FrameworkSelection::NIS2,
         ], FrameworkFamilies::parents());
     }
 }

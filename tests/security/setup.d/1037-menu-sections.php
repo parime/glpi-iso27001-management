@@ -18,6 +18,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 // liste des pages soit la même au premier passage et quand le jeu de données est relancé.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('nis2', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('recyf', true);
+// Issue #1255 : même chose pour le registre NIS2 Portugal (setup.d/1255-nis2-portugal.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
 Sections::reset();
 

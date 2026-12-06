@@ -46,7 +46,7 @@ final class FrameworkSelectionTest extends TestCase
                 FrameworkSelection::ISO42001, FrameworkSelection::PCI_DSS,
                 FrameworkSelection::SOC2, FrameworkSelection::AI_ACT, FrameworkSelection::HDS,
                 FrameworkSelection::ACN_IT, FrameworkSelection::MSS, FrameworkSelection::ETSI_319401,
-                FrameworkSelection::SCF, FrameworkSelection::RECYF],
+                FrameworkSelection::SCF, FrameworkSelection::RECYF, FrameworkSelection::DL125_PT],
             FrameworkSelection::decode($stored)
         );
         $this->assertSame(
