@@ -2,13 +2,12 @@
 
 /**
  * Issue #621 : registre des systemes d'IA. Fragment inclus par tests/security/setup.php (jeu de
- * donnees). Le referentiel AI Act est active (le registre suit son activation).
+ * donnees). Le referentiel AI Act est active par setup.php, avant les fragments (le registre suit
+ * son activation et 1037-menu-sections, charge avant ce fragment, releve les ecrans du menu).
  *
  * - systeme de A, lie a l'application et au fournisseur communs (registre, fiche, onglets) ;
  * - systeme de B, lie a l'application de B (jamais montre aux profils de A).
  */
-
-\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('ai_act', true);
 
 $ids['aisystem_A'] = $insertOnce('glpi_plugin_grcmanager_aisystems', [
     'name' => 'Systeme IA fictif securite A', 'entities_id' => $a, 'org_role' => 'deployer',
