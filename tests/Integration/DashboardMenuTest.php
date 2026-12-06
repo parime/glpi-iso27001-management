@@ -114,6 +114,9 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
                     \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
                     // Issue #620 : registre des violations, même droit RGPD.
                     \GlpiPlugin\Grcmanager\DataBreach::class,
+                    // Issue #615 : transferts hors EEE et sous-traitants ultérieurs, même droit RGPD.
+                    \GlpiPlugin\Grcmanager\TransferAssessment::class,
+                    \GlpiPlugin\Grcmanager\SubProcessor::class,
                 ],
                 array_keys($menu['options']),
                 'Les seules sous-pages couvertes par le droit RGPD.'
