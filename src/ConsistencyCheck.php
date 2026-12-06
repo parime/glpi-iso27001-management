@@ -527,7 +527,7 @@ class ConsistencyCheck extends CommonGLPI
         foreach (ConsistencyRules::RULES as $key => $rule) {
             $result = ['evaluated' => false, 'total' => 0, 'gaps' => []];
             if ($settings[$key]['enabled'] && ($only === null || in_array($key, $only, true))) {
-                $evaluated = self::evaluate($key, $settings[$key]['threshold'], $today, $cache);
+                $evaluated = self::evaluateOnce($key, $settings[$key]['threshold'], $today, $cache);
                 if ($evaluated !== null) {
                     $result = ['evaluated' => true] + $evaluated;
                 }
@@ -542,6 +542,35 @@ class ConsistencyCheck extends CommonGLPI
         }
 
         return $results;
+    }
+
+    /**
+     * Issue #1149 : une même règle est lue plusieurs fois dans une requête (préparation à la
+     * certification, mesures bloquées, calendrier de conformité) : son résultat est gardé pour la
+     * requête, par personne et entités de la session. Pas en ligne de commande (tâches
+     * automatiques, tests) : un processus long y voit les données changer.
+     *
+     * @param array<string, mixed> $cache
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function evaluateOnce(string $key, int|string|null $threshold, string $today, array &$cache): ?array
+    {
+        if (PHP_SAPI === 'cli') {
+            return self::evaluate($key, $threshold, $today, $cache);
+        }
+        static $done = [];
+        $id = implode('|', [
+            $key,
+            (string) $threshold,
+            $today,
+            (int) Session::getLoginUserID(),
+            implode(',', (array) ($_SESSION['glpiactiveentities'] ?? [])),
+        ]);
+        if (!array_key_exists($id, $done)) {
+            $done[$id] = self::evaluate($key, $threshold, $today, $cache);
+        }
+
+        return $done[$id];
     }
 
     /**
@@ -635,14 +664,20 @@ class ConsistencyCheck extends CommonGLPI
     /**
      * Élément listé seulement s'il est lisible par la personne (droit, entité, restrictions propres
      * à l'objet).
+     *
+     * @param array<string, mixed>|null $row ligne entière de la table de l'objet, si déjà lue
      */
-    private static function canRead(string $itemtype, int $id): bool
+    private static function canRead(string $itemtype, int $id, ?array $row = null): bool
     {
         static $items = [];
         $items[$itemtype] ??= getItemForItemtype($itemtype);
         $item = $items[$itemtype];
+        if (!$item instanceof CommonDBTM) {
+            return false;
+        }
 
-        return $item instanceof CommonDBTM && $item->can($id, READ);
+        // Issue #1149 : ligne déjà lue en entier, sans relire l'objet (une requête par ligne).
+        return $row !== null ? EntityPerimeter::canRow($item, $row) : $item->can($id, READ);
     }
 
     /**
@@ -687,7 +722,7 @@ class ConsistencyCheck extends CommonGLPI
             }
             $total++;
             $text = $detail($row);
-            if ($text !== null && self::canRead($itemtype, (int) $row['id'])) {
+            if ($text !== null && self::canRead($itemtype, (int) $row['id'], $row)) {
                 $gaps[] = self::gap($itemtype, (int) $row['id'], $name($row), $text);
             }
         }

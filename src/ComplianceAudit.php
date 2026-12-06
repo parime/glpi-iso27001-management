@@ -53,6 +53,13 @@ use User;
  */
 class ComplianceAudit extends CommonGLPI
 {
+    /**
+     * Issue #1149 : contrôles déjà calculés dans la requête en cours (voir runCheck()).
+     *
+     * @var array<string, array{evaluated: bool, total: int, gaps: list<array<string, mixed>>}>
+     */
+    private static array $checkCache = [];
+
     public const RIGHTNAME = 'plugin_grcmanager';
 
     public const TICKETS_TABLE = 'glpi_plugin_grcmanager_complianceaudittickets';
@@ -263,6 +270,30 @@ class ComplianceAudit extends CommonGLPI
     public static function runCheck(string $check, int $approvals = 1, ?string $now = null): array
     {
         $now ??= Session::getCurrentTime();
+        // Issue #1149 : la page des mesures bloquées, le calendrier et la préparation à la
+        // certification relancent le même contrôle pour plusieurs mesures dans une même requête
+        // (parc entier relu, nom du lieu de chaque ordinateur). Résultat gardé pour la requête,
+        // par personne et entités de la session. Pas en ligne de commande (tâches automatiques,
+        // tests) : un processus long y voit les données changer entre deux appels.
+        if (PHP_SAPI === 'cli') {
+            return self::computeCheck($check, $approvals, $now);
+        }
+        $key = implode('|', [
+            $check,
+            $approvals,
+            (string) $now,
+            (int) Session::getLoginUserID(),
+            implode(',', (array) ($_SESSION['glpiactiveentities'] ?? [])),
+        ]);
+
+        return self::$checkCache[$key] ??= self::computeCheck($check, $approvals, $now);
+    }
+
+    /**
+     * @return array{evaluated: bool, total: int, gaps: list<array<string, mixed>>}
+     */
+    private static function computeCheck(string $check, int $approvals, ?string $now): array
+    {
         if (in_array($check, self::COMPUTER_CHECKS, true)) {
             if (!Computer::canView()) {
                 return self::notEvaluated();
