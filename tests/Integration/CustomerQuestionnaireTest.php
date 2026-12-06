@@ -89,7 +89,9 @@ final class CustomerQuestionnaireTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, countElementsInTable(Tables::VERSIONS, [Tables::ANSWER_FK => $id]));
 
         // Nouveau texte : version 2 en brouillon, version 1 archivée.
-        $this->assertTrue($answer->update(['id' => $id, 'answer' => 'AES-256, keys in a HSM.', 'status' => 'validated']));
+        $this->assertTrue($answer->update([
+            'id' => $id, 'answer' => 'AES-256, keys in a HSM.', 'status' => 'validated',
+        ]));
         $answer->getFromDB($id);
         $this->assertSame(2, (int) $answer->fields['version']);
         $this->assertSame(Rules::STATUS_DRAFT, $answer->fields['status']);
@@ -196,7 +198,10 @@ final class CustomerQuestionnaireTest extends GrcmanagerIntegrationTestCase
         // Réimport du même fichier : aucun doublon.
         $again = CustomerQuestionnaireQuestion::import($questionnaire, $analysis, 'customer.csv');
         $this->assertSame(['added' => 0, 'updated' => 0, 'unchanged' => 2], $again);
-        $this->assertSame(['total' => 2, 'answered' => 1], CustomerQuestionnaireQuestion::counts($questionnaire->getID()));
+        $this->assertSame(
+            ['total' => 2, 'answered' => 1],
+            CustomerQuestionnaireQuestion::counts($questionnaire->getID())
+        );
 
         // La réponse validée est proposée pour la première question.
         $data = CustomerQuestionnaireQuestion::pageData($questionnaire, 1);

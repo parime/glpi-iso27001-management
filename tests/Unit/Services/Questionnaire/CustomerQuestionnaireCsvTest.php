@@ -54,7 +54,8 @@ final class CustomerQuestionnaireCsvTest extends TestCase
 
     public function testCommaSeparatedAndWindows1252FilesAreRead(): void
     {
-        $file = Csv::read(mb_convert_encoding("Id,Question\n7,\"Données chiffrées, au repos ?\"\n", 'Windows-1252', 'UTF-8'));
+        $content = mb_convert_encoding("Id,Question\n7,\"Données chiffrées, au repos ?\"\n", 'Windows-1252', 'UTF-8');
+        $file = Csv::read($content);
         $this->assertSame(['Id', 'Question'], $file['header']);
         $this->assertSame('Données chiffrées, au repos ?', $file['rows'][0]['cells'][1]);
     }
@@ -75,7 +76,8 @@ final class CustomerQuestionnaireCsvTest extends TestCase
 
     public function testWithoutATitleTheLongestTextIsTheQuestion(): void
     {
-        $file = Csv::read("A;B;C\nx;Do you test your backups every month?;y\nz;Is MFA enforced for administrators?;w\n");
+        $file = Csv::read("A;B;C\nx;Do you test your backups every month?;y\n"
+            . "z;Is MFA enforced for administrators?;w\n");
         $this->assertSame(
             ['code' => -1, 'section' => -1, 'question' => 1, 'answer' => -1],
             Csv::detectColumns($file['header'], $file['rows'])

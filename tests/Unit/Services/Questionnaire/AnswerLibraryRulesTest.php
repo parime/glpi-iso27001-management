@@ -57,7 +57,8 @@ final class AnswerLibraryRulesTest extends TestCase
             'answer' => 'Old text', 'status' => Rules::STATUS_VALIDATED, 'version' => 3,
             'users_id_validator' => 7, 'date_validation' => '2099-01-01 08:00:00',
         ];
-        $result = Rules::applyUpdate($current, ['answer' => 'New text', 'status' => Rules::STATUS_VALIDATED], 9, self::NOW);
+        $input = ['answer' => 'New text', 'status' => Rules::STATUS_VALIDATED];
+        $result = Rules::applyUpdate($current, $input, 9, self::NOW);
         $this->assertTrue($result['archive']);
         $this->assertTrue($result['revalidate']);
         $this->assertSame(4, $result['input']['version']);
@@ -69,7 +70,8 @@ final class AnswerLibraryRulesTest extends TestCase
     public function testSameTextKeepsTheVersionAndTheValidation(): void
     {
         $current = ['answer' => 'Same', 'status' => Rules::STATUS_VALIDATED, 'version' => 2];
-        $result = Rules::applyUpdate($current, ['answer' => ' Same ', 'status' => Rules::STATUS_VALIDATED], 9, self::NOW);
+        $input = ['answer' => ' Same ', 'status' => Rules::STATUS_VALIDATED];
+        $result = Rules::applyUpdate($current, $input, 9, self::NOW);
         $this->assertFalse($result['archive']);
         $this->assertFalse($result['revalidate']);
         $this->assertArrayNotHasKey('version', $result['input']);
@@ -85,7 +87,8 @@ final class AnswerLibraryRulesTest extends TestCase
         $this->assertSame('2100-06-30', $result['input']['review_date']);
 
         // Nouveau texte et validation dans le même envoi, depuis un brouillon : validé par cette personne.
-        $result = Rules::applyUpdate($current, ['answer' => 'Final', 'status' => Rules::STATUS_VALIDATED], 9, self::NOW);
+        $input = ['answer' => 'Final', 'status' => Rules::STATUS_VALIDATED];
+        $result = Rules::applyUpdate($current, $input, 9, self::NOW);
         $this->assertSame(2, $result['input']['version']);
         $this->assertSame(Rules::STATUS_VALIDATED, $result['input']['status']);
         $this->assertSame(9, $result['input']['users_id_validator']);
@@ -151,9 +154,11 @@ final class AnswerLibraryRulesTest extends TestCase
     {
         $answers = [
             ['id' => 1, 'status' => Rules::STATUS_VALIDATED, 'name' => 'Backups',
-                'question' => 'How are backups tested?', 'answer' => 'Restore tests every month.', 'keywords' => 'backup'],
+                'question' => 'How are backups tested?', 'answer' => 'Restore tests every month.',
+                'keywords' => 'backup'],
             ['id' => 2, 'status' => Rules::STATUS_VALIDATED, 'name' => 'Encryption at rest',
-                'question' => '', 'answer' => 'AES-256 for databases and backups.', 'keywords' => 'encryption, at rest'],
+                'question' => '', 'answer' => 'AES-256 for databases and backups.',
+                'keywords' => 'encryption, at rest'],
             ['id' => 3, 'status' => Rules::STATUS_DRAFT, 'name' => 'Encryption in transit',
                 'question' => '', 'answer' => 'TLS 1.3.', 'keywords' => 'encryption'],
             ['id' => 4, 'status' => Rules::STATUS_VALIDATED, 'name' => 'Physical security',
