@@ -95,7 +95,8 @@ final class SystemPostureProbe implements PostureProbe
         $meta = stream_get_meta_data($socket);
         fclose($socket);
         $certificate = $params['options']['ssl']['peer_certificate'] ?? null;
-        $parsed = $certificate !== null ? openssl_x509_parse($certificate) : false;
+        $parsed = $certificate instanceof \OpenSSLCertificate ? openssl_x509_parse($certificate) : false;
+        $crypto = $meta['crypto'] ?? [];
         if (!is_array($parsed)) {
             return $result;
         }
@@ -112,7 +113,7 @@ final class SystemPostureProbe implements PostureProbe
             'trusted'  => $verified !== null,
             'issuer'   => SupplierPostureRules::issuer($parsed),
             'expires'  => $validTo > 0 ? gmdate('Y-m-d', $validTo) : null,
-            'protocol' => (string) ($meta['crypto']['protocol'] ?? ''),
+            'protocol' => is_array($crypto) ? (string) ($crypto['protocol'] ?? '') : '',
         ];
     }
 

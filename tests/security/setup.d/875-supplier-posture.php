@@ -9,7 +9,9 @@
 use GlpiPlugin\Grcmanager\Install\SupplierPostureTables;
 use GlpiPlugin\Grcmanager\Services\SupplierPosture\SupplierPostureRules;
 
-if (!empty($ids['supplier_tab']) && countElementsInTable(SupplierPostureTables::POSTURES, ['suppliers_id' => $ids['supplier_tab']]) === 0) {
+$postureSupplier = (int) ($ids['supplier_tab'] ?? 0);
+$postureExists = countElementsInTable(SupplierPostureTables::POSTURES, ['suppliers_id' => $postureSupplier]) > 0;
+if (!empty($ids['supplier_tab']) && !$postureExists) {
     $DB->insert(SupplierPostureTables::POSTURES, [
         'suppliers_id'  => $ids['supplier_tab'],
         'entities_id'   => $a,

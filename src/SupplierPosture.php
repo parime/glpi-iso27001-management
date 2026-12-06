@@ -153,8 +153,11 @@ class SupplierPosture extends CommonGLPI
             'grcmanager'
         );
         $infos = [];
-        foreach (['unresolved', 'spf_missing', 'spf_multiple', 'spf_pass_all', 'spf_neutral', 'spf_softfail',
-            'dmarc_missing', 'dmarc_invalid', 'dmarc_none'] as $code) {
+        $mailCodes = [
+            'unresolved', 'spf_missing', 'spf_multiple', 'spf_pass_all', 'spf_neutral', 'spf_softfail',
+            'dmarc_missing', 'dmarc_invalid', 'dmarc_none',
+        ];
+        foreach ($mailCodes as $code) {
             $infos[$code] = [
                 'label'  => $mail[$code]['label'],
                 'advice' => $code === 'unresolved'
@@ -544,11 +547,17 @@ class SupplierPosture extends CommonGLPI
      */
     private static function checks(?array $result, string $today): array
     {
-        $line = static fn (string $key, string $label, string $color, string $icon, string $text, string $detail = '')
-            : array => [
-                'key' => $key, 'label' => $label, 'color' => $color, 'icon' => $icon, 'text' => $text,
-                'detail' => $detail,
-            ];
+        $line = static fn (
+            string $key,
+            string $label,
+            string $color,
+            string $icon,
+            string $text,
+            string $detail = ''
+        ): array => [
+            'key' => $key, 'label' => $label, 'color' => $color, 'icon' => $icon, 'text' => $text,
+            'detail' => $detail,
+        ];
         $labels = [
             'spf'    => __('Senders allowed (SPF)', 'grcmanager'),
             'dmarc'  => __('Policy against fake e-mails (DMARC)', 'grcmanager'),

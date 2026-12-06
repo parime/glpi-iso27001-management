@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 use GlpiPlugin\Grcmanager\SupplierPosture;
 
 // Issue #875 : posture externe passive d'un fournisseur (onglet Sécurité de la fiche Fournisseur,
