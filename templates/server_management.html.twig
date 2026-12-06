@@ -287,8 +287,7 @@
                   </div>
                   <div class="col-md-6">
                      <label class="form-label" for="grc-bmc-url">{{ __('Address of the controller', 'grcmanager') }}</label>
-                     <input type="text" class="form-control" id="grc-bmc-url" name="bmc_url" value="{{ edit ? edit.url : '' }}" maxlength="255" required placeholder="https://ilo-srv-db-01.example.test">
-                     <div class="form-hint">{{ __('https:// only, with the name or the IP address of the controller and an optional port.', 'grcmanager') }}</div>
+                     {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'bmc_url', id: 'grc-bmc-url', parts: edit ? edit.url_parts : {host: '', port: '', http: false}, placeholder: 'ilo-srv-db-01.example.test', required: true, hint: __('Name or IP address of the controller and an optional port. The plugin always uses HTTPS.', 'grcmanager')} only %}
                   </div>
                   <div class="col-md-6">
                      <label class="form-label" for="grc-bmc-username">{{ __('Account (read only)', 'grcmanager') }}</label>

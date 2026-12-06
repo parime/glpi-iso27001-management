@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Use HTTP (not encrypted)"
+msgstr "Usar HTTP (sin cifrar)"
+
+msgid ""
+"Name or IP address of the server, with a path if needed, and the port. The "
+"plugin adds the protocol itself."
+msgstr ""
+"Nombre o dirección IP del servidor, con una ruta si es necesario, y el "
+"puerto. El plugin añade el protocolo por sí mismo."
+
+msgid ""
+"Name or IP address of the controller and an optional port. The plugin always "
+"uses HTTPS."
+msgstr ""
+"Nombre o dirección IP del controlador y un puerto opcional. El plugin "
+"siempre usa HTTPS."
