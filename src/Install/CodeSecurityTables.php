@@ -24,7 +24,8 @@ use GlpiPlugin\Grcmanager\CodeSecurity;
 use Migration;
 
 /**
- * Issue #858 : alertes de sécurité du code lues dans GitHub et GitLab (lecture seule).
+ * Issue #858 : alertes de sécurité du code lues dans GitHub et GitLab (lecture seule), et (#1106)
+ * tickets de sécurité lus dans Forgejo ou Gitea (colonne issue_scan, catégorie « issue »).
  * - REPOSITORIES : dernière lecture du dépôt de chaque application du registre (#777) : fournisseur,
  *   analyses activées ou non, erreur éventuelle ;
  * - ALERTS : alertes ouvertes du dépôt (remplacées à chaque lecture réussie du dépôt). Aucune valeur
@@ -45,13 +46,14 @@ final class CodeSecurityTables implements FeatureTables
             $DB->doQuery("CREATE TABLE `" . self::REPOSITORIES . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `appliances_id` int {$keySign} NOT NULL DEFAULT 0,
-                `provider` varchar(16) NOT NULL DEFAULT '' COMMENT 'github, gitlab ; vide : non reconnu',
+                `provider` varchar(16) NOT NULL DEFAULT '' COMMENT 'github, gitlab, forgejo ; vide : non reconnu',
                 `repository` varchar(255) NOT NULL DEFAULT '' COMMENT 'proprietaire/depot ou groupe/projet',
                 `status` varchar(16) NOT NULL DEFAULT '' COMMENT 'ok, unsupported, not_configured, error',
                 `error` varchar(32) NOT NULL DEFAULT '' COMMENT 'Code d erreur de la derniere lecture',
                 `dependency_scan` varchar(16) NOT NULL DEFAULT '' COMMENT 'ok, unavailable ; vide : non lu',
                 `secret_scan` varchar(16) NOT NULL DEFAULT '',
                 `code_scan` varchar(16) NOT NULL DEFAULT '',
+                `issue_scan` varchar(16) NOT NULL DEFAULT '' COMMENT 'Tickets de securite (Forgejo, Gitea)',
                 `truncated` tinyint NOT NULL DEFAULT 0 COMMENT 'Premieres alertes seulement',
                 `date_read` timestamp NULL DEFAULT NULL COMMENT 'Derniere lecture reussie',
                 `date_attempt` timestamp NULL DEFAULT NULL COMMENT 'Derniere tentative',
@@ -66,7 +68,7 @@ final class CodeSecurityTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `appliances_id` int {$keySign} NOT NULL DEFAULT 0,
                 `provider` varchar(16) NOT NULL DEFAULT '',
-                `category` varchar(16) NOT NULL DEFAULT '' COMMENT 'dependency, secret, code',
+                `category` varchar(16) NOT NULL DEFAULT '' COMMENT 'dependency, secret, code, issue',
                 `alert_key` varchar(32) NOT NULL DEFAULT '' COMMENT 'Numero de l alerte chez le fournisseur',
                 `severity` varchar(16) NOT NULL DEFAULT '' COMMENT 'critical, high, medium, low',
                 `title` varchar(255) NOT NULL DEFAULT '',
@@ -88,7 +90,7 @@ final class CodeSecurityTables implements FeatureTables
             CodeSecurity::CRON_NAME,
             DAY_TIMESTAMP,
             [
-                'comment' => 'Lit les alertes de securite du code de GitHub et GitLab (lecture seule)',
+                'comment' => 'Lit les alertes de securite du code de GitHub, GitLab et Forgejo (lecture seule)',
                 'mode'    => CronTask::MODE_EXTERNAL,
                 'state'   => CronTask::STATE_DISABLE,
             ]
@@ -97,6 +99,17 @@ final class CodeSecurityTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #1106 : tickets de sécurité de Forgejo ou de Gitea.
+        if (!$DB->tableExists(self::REPOSITORIES) || $DB->fieldExists(self::REPOSITORIES, 'issue_scan')) {
+            return;
+        }
+        $migration->addField(self::REPOSITORIES, 'issue_scan', "varchar(16) NOT NULL DEFAULT ''", [
+            'comment' => 'Tickets de securite (Forgejo, Gitea)',
+            'after'   => 'code_scan',
+        ]);
+        $migration->migrationOneTable(self::REPOSITORIES);
     }
 
     public static function uninstall(Migration $migration): void

@@ -20,14 +20,16 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\CodeSecurity;
 
 /**
- * Issue #858 : règles pures (sans base de données) de la sécurité du code lue dans GitHub et GitLab.
+ * Issue #858 : règles pures (sans base de données) de la sécurité du code lue dans GitHub et GitLab,
+ * et (#1106) dans Forgejo ou Gitea.
  *
  * - Reconnaissance du dépôt d'une application (adresse https ou ssh de la fiche « Développement
  *   sécurisé ») : GitHub (github.com ou un serveur GitHub Enterprise) ou GitLab (gitlab.com ou le
- *   serveur configuré).
+ *   serveur configuré), ou Forgejo / Gitea (serveur configuré, #1106).
  * - Trois familles d'alertes : dépendances vulnérables (Dependabot, analyse des dépendances et des
  *   conteneurs de GitLab), secrets exposés (secret scanning, détection de secrets) et analyse du code
- *   (code scanning, SAST et DAST de GitLab).
+ *   (code scanning, SAST et DAST de GitLab) ; une quatrième (#1106) pour Forgejo et Gitea, qui n'ont
+ *   aucune de ces alertes dans leur API : les tickets ouverts portant une étiquette de sécurité.
  * - Gravité ramenée à quatre niveaux ; délai de correction de la politique des vulnérabilités du parc
  *   (#601) : celui du niveau de gravité, et celui des vulnérabilités activement exploitées pour un
  *   secret exposé, qui doit être révoqué sans attendre.
@@ -40,14 +42,29 @@ final class CodeSecurityRules
 {
     public const PROVIDER_GITHUB = 'github';
     public const PROVIDER_GITLAB = 'gitlab';
+    /** Issue #1106 : Forgejo ou Gitea (même API, https://forgejo.org/docs/latest/user/api-usage/). */
+    public const PROVIDER_FORGEJO = 'forgejo';
 
-    public const PROVIDERS = [self::PROVIDER_GITHUB, self::PROVIDER_GITLAB];
+    public const PROVIDERS = [self::PROVIDER_GITHUB, self::PROVIDER_GITLAB, self::PROVIDER_FORGEJO];
 
     public const CATEGORY_DEPENDENCY = 'dependency';
     public const CATEGORY_SECRET = 'secret';
     public const CATEGORY_CODE = 'code';
+    /**
+     * Issue #1106 : ticket ouvert portant une étiquette de sécurité (Forgejo, Gitea). Ces forges
+     * n'exposent aucune alerte de dépendance, de secret ni d'analyse du code dans leur API.
+     */
+    public const CATEGORY_ISSUE = 'issue';
 
-    public const CATEGORIES = [self::CATEGORY_SECRET, self::CATEGORY_DEPENDENCY, self::CATEGORY_CODE];
+    public const CATEGORIES = [
+        self::CATEGORY_SECRET, self::CATEGORY_DEPENDENCY, self::CATEGORY_CODE, self::CATEGORY_ISSUE,
+    ];
+
+    /**
+     * Étiquettes de sécurité proposées : « Kind/Security » vient du jeu d'étiquettes « Advanced »
+     * livré avec Forgejo et Gitea (GET /api/v1/label/templates/Advanced).
+     */
+    public const DEFAULT_SECURITY_LABELS = ['Kind/Security', 'security'];
 
     public const CRITICAL = 'critical';
     public const HIGH = 'high';
@@ -126,12 +143,17 @@ final class CodeSecurityRules
     /**
      * Dépôt reconnu dans l'adresse de la fiche : https://hôte/chemin, ssh://git@hôte[:port]/chemin ou
      * git@hôte:chemin, avec ou sans « .git ». GitHub : propriétaire/dépôt (github.com, ou l'hôte de
-     * GitHub Enterprise) ; GitLab : groupe(s)/projet (hôte du serveur GitLab). null sinon.
+     * GitHub Enterprise) ; GitLab : groupe(s)/projet (hôte du serveur GitLab) ; Forgejo ou Gitea
+     * (#1106) : propriétaire/dépôt sous l'adresse du serveur, sous-chemin éventuel compris. null sinon.
      *
      * @return array{provider: string, path: string, host: string}|null
      */
-    public static function parseRepository(string $url, string $githubHost, string $gitlabHost): ?array
-    {
+    public static function parseRepository(
+        string $url,
+        string $githubHost,
+        string $gitlabHost,
+        string $forgejoServer = ''
+    ): ?array {
         $url = trim($url);
         if ($url === '') {
             return null;
@@ -183,8 +205,74 @@ final class CodeSecurityRules
 
             return ['provider' => self::PROVIDER_GITLAB, 'path' => implode('/', $segments), 'host' => $host];
         }
+        $forgejoHost = self::hostOf($forgejoServer);
+        if ($forgejoHost !== '' && $host === $forgejoHost) {
+            // Serveur installé sous un sous-chemin (ROOT_URL https://hôte/git/) : préfixe retiré.
+            $serverPath = trim((string) parse_url($forgejoServer, PHP_URL_PATH), '/');
+            $prefix = $serverPath === '' ? [] : explode('/', $serverPath);
+            if ($prefix !== [] && array_slice($segments, 0, count($prefix)) === $prefix) {
+                $segments = array_slice($segments, count($prefix));
+            }
+            if (count($segments) < 2) {
+                return null;
+            }
+
+            // Pages du dépôt (« /src/branch/main », « /issues/3 ») ignorées : propriétaire/dépôt.
+            return [
+                'provider' => self::PROVIDER_FORGEJO,
+                'path'     => $segments[0] . '/' . preg_replace('#\.git$#i', '', $segments[1]),
+                'host'     => $host,
+            ];
+        }
 
         return null;
+    }
+
+    /**
+     * Issue #1106 : liste d'étiquettes saisie (séparées par des virgules ou des retours à la ligne),
+     * sans doublon ni vide ; les étiquettes proposées si rien n'est saisi.
+     *
+     * @return list<string>
+     */
+    public static function parseLabels(string $labels): array
+    {
+        $out = [];
+        foreach (preg_split('/[,\r\n]+/', $labels) ?: [] as $label) {
+            $label = mb_substr(trim($label), 0, 100);
+            if ($label !== '' && !in_array(mb_strtolower($label), array_map('mb_strtolower', $out), true)) {
+                $out[] = $label;
+            }
+        }
+
+        return $out !== [] ? array_slice($out, 0, 20) : self::DEFAULT_SECURITY_LABELS;
+    }
+
+    /**
+     * Issue #1106 : gravité d'un ticket, lue dans ses étiquettes. Forgejo et Gitea n'ont pas de champ
+     * de gravité : une étiquette dont le dernier segment est un niveau (« Priority/High » du jeu
+     * « Advanced », « severity::critical », « high ») le donne ; la plus grave l'emporte. '' sinon.
+     *
+     * @param list<string> $labels
+     */
+    public static function labelSeverity(array $labels): string
+    {
+        $found = [];
+        foreach ($labels as $label) {
+            $parts = preg_split('#\s*(?:/|::|:)\s*#', mb_strtolower(trim($label))) ?: [];
+            $last = trim((string) end($parts));
+            $level = match ($last) {
+                'critical', 'critique'                    => self::CRITICAL,
+                'high', 'haute', 'élevée', 'elevee'       => self::HIGH,
+                'medium', 'moderate', 'moyenne'           => self::MEDIUM,
+                'low', 'basse', 'faible'                  => self::LOW,
+                default                                   => '',
+            };
+            if ($level !== '') {
+                $found[] = $level;
+            }
+        }
+
+        return self::worstSeverity($found);
     }
 
     /**

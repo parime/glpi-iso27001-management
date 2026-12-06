@@ -17,7 +17,7 @@
 {% import '@grcmanager/_code_security_macros.html.twig' as cs %}
 <div class="container-fluid" id="grc-code-security-tab">
    <p class="text-muted">
-      <i class="ti ti-info-circle me-1"></i>{{ __('Security alerts of the code repository of this application, read from GitHub or GitLab in read only: vulnerable dependencies, exposed secrets and code analysis.', 'grcmanager') }}
+      <i class="ti ti-info-circle me-1"></i>{{ __('Security alerts of the code repository of this application, read only: vulnerable dependencies, exposed secrets and code analysis from GitHub or GitLab, issues bearing a security label from Forgejo or Gitea.', 'grcmanager') }}
       <a href="{{ page_url }}">{{ __('Open the code security page', 'grcmanager') }}</a>
    </p>
 
@@ -41,7 +41,7 @@
       {% if repository.date_read %}
          <div class="row g-2 mb-3">
             {% for key, info in categories %}
-               <div class="col-md-4"><div class="card card-sm h-100"><div class="card-body">
+               <div class="col-md-6 col-xl-3"><div class="card card-sm h-100"><div class="card-body">
                   <div class="d-flex align-items-center justify-content-between">
                      <span><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
                      {{ cs.scan(repository, key, severities) }}
