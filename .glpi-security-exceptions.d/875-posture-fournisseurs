@@ -1,0 +1,2 @@
+# Issue #875 : posture externe passive des fournisseurs.
+crawl orphan front/supplierposture.php : point d'envoi sans écran (saisie du domaine et « Vérifier maintenant »), cible du formulaire du bloc Posture externe de l'onglet Sécurité de la fiche Fournisseur et de l'onglet de l'évaluation, affichés seulement quand la fonction est activée (désactivée par défaut, donc absente du parcours) ; un accès direct renvoie à la liste des fournisseurs
