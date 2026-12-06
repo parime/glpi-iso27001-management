@@ -368,6 +368,11 @@ function plugin_init_grcmanager(): void
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
 
+    // Issue #875 : onglet « Posture externe » de l'évaluation d'un fournisseur (lecture passive).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierPosture::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\SupplierEvaluation::class],
+    ]);
+
     // Issue #164 : onglet « Couverture des preuves » sur les mesures et les exigences du SMSI.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CoverageRule::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Control::class, \GlpiPlugin\Grcmanager\IsmsRequirement::class],

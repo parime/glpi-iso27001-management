@@ -137,6 +137,8 @@ class SupplierSecurityTab extends CommonGLPI
                 'risk_level' => (string) $risk['risk_level'],
             ], Risk::getRisksLinkedToSupplier($suppliersId)),
             'risk_register_url' => Risk::getSearchURL(),
+            // Issue #875 : posture externe passive (domaine, SPF, DMARC, certificat, expiration).
+            'posture'        => SupplierPosture::view($suppliersId),
         ];
     }
 
