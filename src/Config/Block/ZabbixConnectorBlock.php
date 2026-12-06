@@ -24,6 +24,7 @@ use Computer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
@@ -76,12 +77,15 @@ final class ZabbixConnectorBlock extends ConfigBlock
             'zabbix' => [
                 // Le jeton n'est jamais renvoyé, seulement sa présence.
                 'url'           => ZabbixConfig::rawUrl(),
+                // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
+                'url_parts'     => ConnectorAddress::parts(ZabbixConfig::rawUrl()),
                 'has_token'     => ZabbixConfig::hasToken(),
                 // Issue #1254 : outil choisi et champs propres à OpManager (clé jamais renvoyée).
                 'type'          => ZabbixConfig::type(),
                 'types'         => ZabbixConfig::TYPES,
                 'nms_name'      => ZabbixConfig::typeName(),
                 'opm_url'       => ZabbixConfig::opManagerRawUrl(),
+                'opm_url_parts' => ConnectorAddress::parts(ZabbixConfig::opManagerRawUrl()),
                 'opm_has_key'   => ZabbixConfig::hasOpManagerKey(),
                 'configured'    => ZabbixConfig::isConfigured(),
                 'entity'        => ZabbixConfig::entity(),
@@ -140,7 +144,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
         $type = (string) ($_POST['zabbix_nms_type'] ?? ZabbixConfig::type());
         $opManager = $type === OpManagerDriver::SOURCE;
         $saved = ZabbixConfig::save(
-            (string) ($_POST[$opManager ? 'opmanager_url' : 'zabbix_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, $opManager ? 'opmanager_url' : 'zabbix_url'),
             (string) ($_POST[$opManager ? 'opmanager_api_key' : 'zabbix_api_token'] ?? ''),
             !empty($_POST[$opManager ? 'opmanager_clear_key' : 'zabbix_clear_token']),
             $entity,

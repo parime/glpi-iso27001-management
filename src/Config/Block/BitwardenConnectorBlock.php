@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Navigation\Section\AccessReviewSection;
@@ -74,6 +75,8 @@ final class BitwardenConnectorBlock extends ConfigBlock
                 'server'        => PrivilegedVaultConfig::server(),
                 'servers'       => self::servers(),
                 'url'           => PrivilegedVaultConfig::rawUrl(),
+                // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
+                'url_parts'     => ConnectorAddress::parts(PrivilegedVaultConfig::rawUrl()),
                 'client_id'     => PrivilegedVaultConfig::clientId(),
                 'has_secret'    => PrivilegedVaultConfig::hasSecret(),
                 'configured'    => PrivilegedVaultConfig::isConfigured(),
@@ -110,7 +113,7 @@ final class BitwardenConnectorBlock extends ConfigBlock
     {
         $saved = PrivilegedVaultConfig::save(
             (string) ($_POST['bitwarden_server'] ?? ''),
-            (string) ($_POST['bitwarden_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, 'bitwarden_url'),
             (string) ($_POST['bitwarden_client_id'] ?? ''),
             (string) ($_POST['bitwarden_secret'] ?? ''),
             !empty($_POST['bitwarden_clear_secret'])
