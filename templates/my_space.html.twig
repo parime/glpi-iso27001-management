@@ -75,7 +75,8 @@
                   </td>
                   <td class="text-nowrap"><i class="ti {{ row.icon }} me-1"></i>{{ row.label }}</td>
                   <td><a href="{{ row.url }}">{{ row.name }}</a></td>
-                  <td class="text-muted small">{{ row.detail }}</td>
+                  {# Issue #1149 : sur le fond rouge pâle d'une ligne en retard, le gris atténué passait sous 4,5:1. #}
+                  <td class="small{{ row.urgency != 'overdue' ? ' text-muted' }}">{{ row.detail }}</td>
                </tr>
             {% endfor %}
             </tbody>

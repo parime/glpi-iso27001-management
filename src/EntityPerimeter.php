@@ -114,6 +114,28 @@ final class EntityPerimeter
     }
 
     /**
+     * Issue #1149 : droit sur une ligne déjà lue en entier (SELECT * de la table de l'objet), sans
+     * relire l'objet en base. CommonDBTM::can() ne relit l'objet que si ses champs ne sont pas ceux
+     * de cet identifiant : les écrans de calcul (mesures bloquées, contrôles de cohérence,
+     * couverture des politiques) faisaient une requête par ligne. Une ligne incomplète (sans
+     * entité) garde la relecture.
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function canRow(CommonDBTM $item, array $row, int $right = READ): bool
+    {
+        $id = (int) ($row['id'] ?? 0);
+        if ($id <= 0) {
+            return false;
+        }
+        if (array_key_exists('entities_id', $row)) {
+            $item->fields = $row;
+        }
+
+        return (bool) $item->can($id, $right);
+    }
+
+    /**
      * Entité active de la session (racine hors session).
      */
     public static function activeEntity(): int
