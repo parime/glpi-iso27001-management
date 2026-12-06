@@ -45,7 +45,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="col-md-4">
         <label class="form-label" for="grc-veeam-url">{{ __('Address of the Veeam server', 'grcmanager') }}</label>
-        <input type="text" class="form-control" id="grc-veeam-url" name="veeam_url" value="{{ v.url }}" maxlength="255" placeholder="https://veeam.example.test:9419" autocomplete="off" {{ disabled }}>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'veeam_url', id: 'grc-veeam-url', parts: v.url_parts, placeholder: 'veeam.example.test', port_placeholder: '9419', allow_http: v.allow_private, disabled: disabled} only %}
       </div>
       <div class="col-md-3">
         <label class="form-label" for="grc-veeam-user">{{ __('Read-only account', 'grcmanager') }}</label>

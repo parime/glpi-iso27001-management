@@ -1,0 +1,68 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #621 : en tête du registre des systèmes d'IA : nombre par catégorie de risque (liens vers la
+   liste filtrée), non approuvés, revues en retard, puis systèmes à revoir ou à compléter. #}
+{% set i = indicators %}
+<div class="row g-3 mb-3">
+   <div class="col-lg-6">
+      <div class="card h-100" id="grc-ai-system-categories">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('AI systems by risk category', 'grcmanager') }}</h3>
+            {% if can_create %}
+               <div class="card-actions">
+                  <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an AI system', 'grcmanager') }}</a>
+               </div>
+            {% endif %}
+         </div>
+         <div class="card-body">
+            <div class="mb-2">
+               {% for category in by_category %}
+                  <a class="badge {{ category.class }} me-1 mb-1 text-decoration-none" href="{{ category.url }}"><i class="ti {{ category.icon }} me-1" aria-hidden="true"></i>{{ category.label }}<span class="ms-1 fw-bold">{{ category.count }}</span></a>
+               {% endfor %}
+            </div>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('AI systems in the register: %d', 'grcmanager')|format(i.total) }}</span>
+            <span class="badge {{ i.not_approved > 0 ? 'bg-blue-subtle text-blue-emphasis' : 'bg-green-subtle text-green-emphasis' }} me-1"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Not approved: %d', 'grcmanager')|format(i.not_approved) }}</span>
+            <span class="badge {{ i.review_overdue > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-calendar-repeat me-1" aria-hidden="true"></i>{{ __('Reviews overdue: %d', 'grcmanager')|format(i.review_overdue) }}</span>
+            {% if ai_act %}
+               <p class="small text-muted mt-2 mb-0">
+                  <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/1689 on EUR-Lex', 'grcmanager') }}</a>
+               </p>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+   <div class="col-lg-6">
+      <div class="card h-100" id="grc-ai-system-attention">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('AI systems to review or complete', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            {% if attention is empty %}
+               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success" aria-hidden="true"></i>{{ __('Every AI system is classified, complete and reviewed on time.', 'grcmanager') }}</p>
+            {% else %}
+               <ul class="list-unstyled mb-0">
+                  {% for row in attention %}
+                     <li class="mb-2">
+                        <a href="{{ row.url }}"><strong>{{ row.name }}</strong></a>
+                        <span class="badge {{ row.review.class }} ms-1"><i class="ti {{ row.review.icon }} me-1" aria-hidden="true"></i>{{ row.review.label }}</span>
+                        {% for gap in row.gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}
+                     </li>
+                  {% endfor %}
+               </ul>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+</div>

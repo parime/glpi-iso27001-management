@@ -153,3 +153,12 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
     :is(p, li, td, dd, small, span, label, .card-body, .card-footer, .form-text, .text-muted, .alert, .small) a:not(.btn, .nav-link, .dropdown-item, .badge, .list-group-item, .page-link, .card-link, .stretched-link, [role="button"], [role="tab"]) {
     text-decoration: underline;
 }
+
+/*
+ * 5. Issue #1149 : étapes d'un assistant (import EDR) : libellés des étapes à venir écrits dans
+ *    la couleur du texte, et non dans le gris pâle de Tabler (sous 4,5:1 avec certaines palettes).
+ */
+.steps.grcmanager-steps .step-item,
+.steps.grcmanager-steps .step-item.active ~ .step-item {
+    color: var(--tblr-body-color);
+}

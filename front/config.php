@@ -204,7 +204,8 @@ if (
         $previousTimeout = SentinelOneConfig::timeout();
         $accepted = SentinelOneConfig::save(
             !empty($_POST['sentinelone_enabled']),
-            (string) ($_POST['sentinelone_url'] ?? ''),
+            // Issue #1288 : adresse reçue en champs séparés (pare-feu applicatif), ou complète.
+            \GlpiPlugin\Grcmanager\Config\ConnectorAddress::fromPost($_POST, 'sentinelone_url'),
             (string) ($_POST['sentinelone_api_token'] ?? ''),
             !empty($_POST['sentinelone_clear_token']),
             (int) ($_POST['sentinelone_entities_id'] ?? 0)

@@ -23,7 +23,9 @@ use GlpiPlugin\Grcmanager\AssetSecurity;
 use Computer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\BackupCoverage;
+use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamClient;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig;
@@ -73,6 +75,9 @@ final class VeeamConnectorBlock extends ConfigBlock
             'veeam' => [
                 // Le mot de passe n'est jamais renvoyé, seulement sa présence.
                 'url'          => VeeamConfig::rawUrl(),
+                // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
+                'url_parts'    => ConnectorAddress::parts(VeeamConfig::rawUrl()),
+                'allow_private' => Http::allowsPrivateNetworks(),
                 'username'     => VeeamConfig::username(),
                 'api_version'  => VeeamConfig::apiVersion(),
                 'api_versions' => VeeamClient::API_VERSIONS,
@@ -116,7 +121,7 @@ final class VeeamConnectorBlock extends ConfigBlock
     private static function save(): void
     {
         $saved = VeeamConfig::save(
-            (string) ($_POST['veeam_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, 'veeam_url'),
             (string) ($_POST['veeam_username'] ?? ''),
             (string) ($_POST['veeam_password'] ?? ''),
             (string) ($_POST['veeam_api_version'] ?? ''),

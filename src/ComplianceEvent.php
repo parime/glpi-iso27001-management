@@ -552,8 +552,9 @@ class ComplianceEvent extends ComplianceEventBase
         $list = [];
         $rows = $DB->request(['FROM' => PeriodicReview::getTable(), 'WHERE' => ['is_active' => 1]]);
         foreach ($rows as $row) {
+            // Issue #1149 : ligne déjà lue en entier, sans relire la revue en base.
             $review = new PeriodicReview();
-            $review->getFromDB((int) $row['id']);
+            $review->fields = $row;
             $list[] = self::deadline(
                 'periodic_review',
                 (int) $row['id'],
@@ -639,8 +640,10 @@ class ComplianceEvent extends ComplianceEventBase
         $list = [];
         $rows = $DB->request(['FROM' => $table, 'WHERE' => getEntitiesRestrictCriteria($table, '', '', true)]);
         foreach ($rows as $row) {
+            // Issue #1149 : ligne déjà lue en entier, sans relire la preuve en base.
             $evidence = new Evidence();
-            if (!$evidence->getFromDB((int) $row['id']) || !$evidence->canViewItem()) {
+            $evidence->fields = $row;
+            if (!$evidence->canViewItem()) {
                 continue;
             }
             $list[] = self::deadline(
