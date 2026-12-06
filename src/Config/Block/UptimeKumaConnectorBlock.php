@@ -24,6 +24,7 @@ use Computer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig;
 use GlpiPlugin\Grcmanager\UptimeKumaMonitoring;
@@ -73,6 +74,8 @@ final class UptimeKumaConnectorBlock extends ConfigBlock
             'kuma' => [
                 // La clé n'est jamais renvoyée, seulement sa présence.
                 'url'           => UptimeKumaConfig::rawUrl(),
+                // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
+                'url_parts'     => ConnectorAddress::parts(UptimeKumaConfig::rawUrl()),
                 'has_key'       => UptimeKumaConfig::hasApiKey(),
                 'pages'         => implode(', ', UptimeKumaConfig::statusPages()),
                 'configured'    => UptimeKumaConfig::isConfigured(),
@@ -131,7 +134,7 @@ final class UptimeKumaConnectorBlock extends ConfigBlock
             $entity = (int) Session::getActiveEntity();
         }
         $saved = UptimeKumaConfig::save(
-            (string) ($_POST['uptimekuma_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, 'uptimekuma_url'),
             (string) ($_POST['uptimekuma_api_key'] ?? ''),
             !empty($_POST['uptimekuma_clear_key']),
             (string) ($_POST['uptimekuma_status_pages'] ?? ''),

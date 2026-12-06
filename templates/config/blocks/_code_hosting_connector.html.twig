@@ -62,7 +62,7 @@
       </div>
       <div class="col-md-6">
         <label class="form-label" for="grc-cs-github-url">{{ __('GitHub Enterprise Server address (optional)', 'grcmanager') }}</label>
-        <input type="url" class="form-control" id="grc-cs-github-url" name="codesecurity_github_url" value="{{ c.github_url }}" maxlength="255" placeholder="https://github.example.test" autocomplete="off" {{ disabled }}>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'codesecurity_github_url', id: 'grc-cs-github-url', parts: c.github_url_parts, placeholder: 'github.example.test', allow_http: c.allow_private, disabled: disabled} only %}
         <div class="form-hint">{{ __('Leave empty for github.com.', 'grcmanager') }}</div>
       </div>
       <div class="col-12"><h5 class="mb-0 mt-2"><i class="ti ti-brand-gitlab me-1"></i>GitLab</h5></div>
@@ -81,7 +81,7 @@
       </div>
       <div class="col-md-6">
         <label class="form-label" for="grc-cs-gitlab-url">{{ __('GitLab server address (optional)', 'grcmanager') }}</label>
-        <input type="url" class="form-control" id="grc-cs-gitlab-url" name="codesecurity_gitlab_url" value="{{ c.gitlab_url }}" maxlength="255" placeholder="https://gitlab.example.test" autocomplete="off" {{ disabled }}>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'codesecurity_gitlab_url', id: 'grc-cs-gitlab-url', parts: c.gitlab_url_parts, placeholder: 'gitlab.example.test', allow_http: c.allow_private, disabled: disabled} only %}
         <div class="form-hint">{{ __('Leave empty for gitlab.com.', 'grcmanager') }}</div>
       </div>
       <div class="col-12 form-hint">{{ __('The tokens are encrypted with the GLPI key, never displayed again nor logged. Only the security alerts are read; the value of an exposed secret is never requested.', 'grcmanager') }}</div>

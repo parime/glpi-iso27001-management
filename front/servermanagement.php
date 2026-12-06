@@ -45,7 +45,8 @@ if (isset($_POST['save_bmc'])) {
     }
     $saved = ServerManagement::saveController([
         'name'              => $_POST['bmc_name'] ?? '',
-        'url'               => $_POST['bmc_url'] ?? '',
+        // Issue #1288 : adresse reçue en champs séparés (pare-feu applicatif), ou complète.
+        'url'               => \GlpiPlugin\Grcmanager\Config\ConnectorAddress::fromPost($_POST, 'bmc_url'),
         'username'          => $_POST['bmc_username'] ?? '',
         'password'          => $_POST['bmc_password'] ?? '',
         'allow_self_signed' => !empty($_POST['bmc_allow_self_signed']),
