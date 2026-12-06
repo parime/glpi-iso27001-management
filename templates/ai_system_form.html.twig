@@ -60,7 +60,7 @@
       'add_field_html': hints.hint(__('E.g. online writing assistant, CV sorting tool, chatbot of the website.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Approval status', 'grcmanager'), {
-      'add_field_html': hints.hint(__('A prohibited practice cannot be approved.', 'grcmanager')),
+      'add_field_html': hints.hint(__('A prohibited AI practice cannot be approved.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('org_role', item.fields['org_role'], roles, __('Role of the organisation', 'grcmanager'), {
       'add_field_html': hints.hint(__('Deployer: you use the system under your authority. Provider: you develop it or have it developed and place it on the market or put it into service under your name.', 'grcmanager')),
@@ -74,7 +74,7 @@
    }) }}
 
    <div class="col-12 mt-3 mb-2">
-      <h4 class="mb-0"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Use', 'grcmanager') }}</h4>
+      <h4 class="mb-0"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Use and owner', 'grcmanager') }}</h4>
    </div>
    {{ fields.textareaField('purpose', item.fields['purpose'], __('Purpose', 'grcmanager'), {
       'full_width': true,

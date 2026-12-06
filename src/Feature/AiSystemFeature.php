@@ -68,7 +68,10 @@ final class AiSystemFeature implements MenuPagesProvider, PageHelpProvider, Dash
                         . 'automatically.',
                     'grcmanager'
                 ),
-                'reference' => __('Regulation (EU) 2024/1689, articles 4, 5, 6, 26 and 50; ISO/IEC 42001', 'grcmanager'),
+                'reference' => __(
+                    'Regulation (EU) 2024/1689, articles 4, 5, 6, 26 and 50; ISO/IEC 42001',
+                    'grcmanager'
+                ),
             ],
         ];
     }
