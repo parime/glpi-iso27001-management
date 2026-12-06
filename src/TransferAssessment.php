@@ -62,7 +62,10 @@ class TransferAssessment extends TransferAssessmentBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Transfer impact assessment', 'Transfers outside the EEA', $nb, 'grcmanager');
+        // Deux chaînes simples : « Transfer impact assessment » sert aussi de titre de section.
+        return $nb > 1
+            ? __('Transfers outside the EEA', 'grcmanager')
+            : __('Transfer impact assessment', 'grcmanager');
     }
 
     public static function getIcon()

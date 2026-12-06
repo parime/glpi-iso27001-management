@@ -1,0 +1,347 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A linked processing activity, supplier or sub-processor cannot be found."
+msgstr "No se encuentra un tratamiento, proveedor o subencargado vinculado."
+
+msgid "A transfer of personal data outside the European Economic Area needs a legal basis and, unless the country has an adequacy decision, an assessment of the laws of that country and of the supplementary measures. Record that assessment here and review it every year."
+msgstr "Una transferencia de datos personales fuera del Espacio Económico Europeo necesita una base jurídica y, salvo decisión de adecuación para el país, una evaluación de la legislación de ese país y de las medidas complementarias. Registre esa evaluación aquí y revísela cada año."
+
+msgid "Acceptable with supplementary measures"
+msgstr "Aceptable con medidas complementarias"
+
+msgid "Ad hoc clauses authorised by the authority (art. 46.3)"
+msgstr "Cláusulas ad hoc autorizadas por la autoridad (art. 46.3)"
+
+msgid "Add a sub-processor"
+msgstr "Añadir un subencargado"
+
+msgid "Adequacy decision (art. 45)"
+msgstr "Decisión de adecuación (art. 45)"
+
+msgid "Adequacy decisions"
+msgstr "Decisiones de adecuación"
+
+msgid "All sub-processors"
+msgstr "Todos los subencargados"
+
+msgid "All transfer assessments"
+msgstr "Todas las evaluaciones de transferencia"
+
+msgid "An adequacy decision needs no further assessment. Clauses, binding corporate rules, codes and certifications call for an assessment of the laws of the country. A derogation is for occasional transfers only."
+msgstr "Una decisión de adecuación no requiere otra evaluación. Las cláusulas, normas corporativas vinculantes, códigos y certificaciones requieren una evaluación de la legislación del país. Una excepción solo vale para transferencias ocasionales."
+
+msgid "As written in the contract with the supplier: a general authorisation lets it add sub-processors after informing you, so you can object; a specific one needs your approval each time."
+msgstr "Según el contrato con el proveedor: una autorización general le permite añadir subencargados tras informarle, para que pueda oponerse; una específica requiere su aprobación cada vez."
+
+msgid "Assess a transfer"
+msgstr "Evaluar una transferencia"
+
+msgid "Assess every transfer flagged below, attach the signed clauses and the legal analysis in the Documents tab, and review each assessment at least once a year. The list of adequacy decisions is dated: check it against the page of the European Commission."
+msgstr "Evalúe cada transferencia señalada abajo, adjunte las cláusulas firmadas y el análisis jurídico en la pestaña Documentos y revise cada evaluación al menos una vez al año. La lista de decisiones de adecuación está fechada: compruébela en la página de la Comisión Europea."
+
+msgid "Assess the transfer"
+msgstr "Evaluar la transferencia"
+
+msgid "Assessed by"
+msgstr "Evaluado por"
+
+msgid "Assessment in progress"
+msgstr "Evaluación en curso"
+
+msgid "Assessments"
+msgstr "Evaluaciones"
+
+msgid "Attach the list of sub-processors sent by the supplier or your objection in the Documents tab."
+msgstr "Adjunte la lista de subencargados enviada por el proveedor o su oposición en la pestaña Documentos."
+
+msgid "Attach the signed clauses, the legal analysis and the evidence of the measures in the Documents tab."
+msgstr "Adjunte las cláusulas firmadas, el análisis jurídico y las pruebas de las medidas en la pestaña Documentos."
+
+msgid "Authorisation"
+msgstr "Autorización"
+
+msgid "Authorisation and changes"
+msgstr "Autorización y cambios"
+
+msgid "Binding corporate rules (art. 47)"
+msgstr "Normas corporativas vinculantes (art. 47)"
+
+msgid "Can public authorities of that country access the data, under which conditions, with which remedies for the people concerned? Cite your sources."
+msgstr "¿Pueden las autoridades públicas de ese país acceder a los datos, en qué condiciones y con qué recursos para los interesados? Cite sus fuentes."
+
+msgid "Categories of personal data the sub-processor can access, e.g. contact details of customers, support tickets."
+msgstr "Categorías de datos personales a las que accede el subencargado, p. ej. datos de contacto de clientes, tickets de soporte."
+
+msgid "Change of sub-processor to be examined"
+msgstr "Cambio de subencargado por examinar"
+
+msgid "Choose the country where the data are sent."
+msgstr "Elija el país al que se envían los datos."
+
+msgid "Choose the supplier (processor) that uses this sub-processor."
+msgstr "Elija el proveedor (encargado) que utiliza este subencargado."
+
+msgid "Code of conduct or certification (art. 46.2.e and f)"
+msgstr "Código de conducta o certificación (art. 46.2.e y f)"
+
+msgid "Commercial organisations only"
+msgstr "Solo organizaciones comerciales"
+
+msgid "Concluded: %d"
+msgstr "Concluidas: %d"
+
+msgid "Countries recognised by the European Commission as offering adequate protection. List checked on %s: always confirm on the official page before concluding."
+msgstr "Países reconocidos por la Comisión Europea como garantes de una protección adecuada. Lista comprobada el %s: confirme siempre en la página oficial antes de concluir."
+
+msgid "Country not in the list of adequacy decisions"
+msgstr "País ausente de la lista de decisiones de adecuación"
+
+msgid "Data concerned"
+msgstr "Datos afectados"
+
+msgid "Date the supplier informed you of this sub-processor (or of the change)."
+msgstr "Fecha en que el proveedor le informó de este subencargado (o del cambio)."
+
+msgid "Destination country"
+msgstr "País de destino"
+
+msgid "Details of the tool"
+msgstr "Detalles del instrumento"
+
+msgid "E.g. Email hosting: support sub-processor outside the EEA."
+msgstr "P. ej.: Alojamiento del correo: subencargado de soporte fuera del EEE."
+
+msgid "EDPB recommendations on supplementary measures"
+msgstr "Recomendaciones del CEPD sobre medidas complementarias"
+
+msgid "EEA"
+msgstr "EEE"
+
+msgid "Engaged by"
+msgstr "Contratado por"
+
+msgid "European Patent Organisation"
+msgstr "Organización Europea de Patentes"
+
+msgid "Every transfer outside the EEA is assessed and up to date."
+msgstr "Cada transferencia fuera del EEE está evaluada y al día."
+
+msgid "For a chain: the sub-processor that itself uses this one. Save the supplier first to see its other sub-processors."
+msgstr "Para una cadena: el subencargado que a su vez utiliza este. Guarde primero el proveedor para ver sus otros subencargados."
+
+msgid "GDPR, article 28.2 and 28.4"
+msgstr "RGPD, artículo 28.2 y 28.4"
+
+msgid "GDPR, articles 28 and 44 to 49; ISO/IEC 27001, control A.5.34"
+msgstr "RGPD, artículos 28 y 44 a 49; ISO/IEC 27001, control A.5.34"
+
+msgid "General written authorisation (informed of changes)"
+msgstr "Autorización por escrito general (informado de los cambios)"
+
+msgid "Give the assessment a name, e.g. the transfer and its recipient."
+msgstr "Dé un nombre a la evaluación, p. ej. la transferencia y su destinatario."
+
+msgid "Give the name of the sub-processor."
+msgstr "Indique el nombre del subencargado."
+
+msgid "High: access likely without effective remedy"
+msgstr "Alto: acceso probable sin recurso efectivo"
+
+msgid "Laws and practices of the destination country"
+msgstr "Legislación y prácticas del país de destino"
+
+msgid "Left empty, set one year after the assessment date."
+msgstr "Si se deja vacía, se fija un año después de la fecha de evaluación."
+
+msgid "Legal basis of the transfer"
+msgstr "Base jurídica de la transferencia"
+
+msgid "List of adequacy decisions checked on %s"
+msgstr "Lista de decisiones de adecuación comprobada el %s"
+
+msgid "Lists the sub-processors used by your suppliers (the processors), with the service, the countries where the data are processed and stored, the authorisation given and the date you were informed of the change."
+msgstr "Enumera los subencargados de sus proveedores (los encargados), con la prestación, los países donde se tratan y almacenan los datos, la autorización dada y la fecha en que se le informó del cambio."
+
+msgid "Low: no problematic law or practice identified"
+msgstr "Bajo: ninguna ley ni práctica problemática identificada"
+
+msgid "Medium: laws allow access, mitigated by the measures"
+msgstr "Medio: la ley permite el acceso, mitigado por las medidas"
+
+msgid "Module 1: controller to controller"
+msgstr "Módulo 1: responsable a responsable"
+
+msgid "Module 2: controller to processor"
+msgstr "Módulo 2: responsable a encargado"
+
+msgid "Module 3: processor to processor"
+msgstr "Módulo 3: encargado a encargado"
+
+msgid "Module 4: processor to controller"
+msgstr "Módulo 4: encargado a responsable"
+
+msgid "Module of the standard contractual clauses"
+msgstr "Módulo de las cláusulas contractuales tipo"
+
+msgid "No longer used"
+msgstr "Ya no se usa"
+
+msgid "No sub-processor is recorded for the suppliers linked to this processing activity (Linked items section). Add them in the Security tab of each supplier."
+msgstr "No hay ningún subencargado registrado para los proveedores vinculados a este tratamiento (sección Elementos vinculados). Añádalos en la pestaña Seguridad de cada proveedor."
+
+msgid "No sub-processor is recorded for this supplier in your entities."
+msgstr "No hay ningún subencargado registrado para este proveedor en sus entidades."
+
+msgid "No transfer assessment is recorded here in your entities."
+msgstr "No hay ninguna evaluación de transferencia registrada aquí en sus entidades."
+
+msgid "None: engaged directly by the supplier"
+msgstr "Ninguno: contratado directamente por el proveedor"
+
+msgid "Not acceptable: suspend or end the transfer"
+msgstr "No aceptable: suspender o finalizar la transferencia"
+
+msgid "Not visible"
+msgstr "No visible"
+
+msgid "Nothing to handle"
+msgstr "Nada que tratar"
+
+msgid "Objected"
+msgstr "Rechazado"
+
+msgid "Official list of the European Commission"
+msgstr "Lista oficial de la Comisión Europea"
+
+msgid "Only for the 2021 standard contractual clauses (Commission decision 2021/914)."
+msgstr "Solo para las cláusulas contractuales tipo de 2021 (decisión 2021/914 de la Comisión)."
+
+msgid "Only organisations certified under the EU-US Data Privacy Framework"
+msgstr "Solo organizaciones certificadas en el Marco de Privacidad de Datos UE-EE. UU."
+
+msgid "Or sub-processor"
+msgstr "O subencargado"
+
+msgid "Points to handle"
+msgstr "Puntos por tratar"
+
+msgid "Points to handle: %d"
+msgstr "Puntos por tratar: %d"
+
+msgid "Processing activities declaring a transfer outside the EU without assessment"
+msgstr "Tratamientos que declaran una transferencia fuera de la UE sin evaluación"
+
+msgid "Processing country"
+msgstr "País de tratamiento"
+
+msgid "Processor (supplier)"
+msgstr "Encargado (proveedor)"
+
+msgid "Recipient (supplier)"
+msgstr "Destinatario (proveedor)"
+
+msgid "Record each sub-processor announced by a supplier, decide whether you accept it, and assess the transfer when it processes or stores data outside the EEA in a country without an adequacy decision."
+msgstr "Registre cada subencargado anunciado por un proveedor, decida si lo acepta y evalúe la transferencia cuando trate o almacene datos fuera del EEE en un país sin decisión de adecuación."
+
+msgid "Records the assessment of each transfer of personal data outside the European Economic Area: the processing activity and the recipient, the country, the transfer tool (adequacy decision, standard contractual clauses, binding corporate rules, derogation), the laws and practices of the country, the supplementary measures and the conclusion."
+msgstr "Registra la evaluación de cada transferencia de datos personales fuera del Espacio Económico Europeo: el tratamiento y el destinatario, el país, el instrumento de transferencia (decisión de adecuación, cláusulas contractuales tipo, normas corporativas vinculantes, excepción), la legislación y prácticas del país, las medidas complementarias y la conclusión."
+
+msgid "Reference and date of the signed clauses, certification of the recipient, or reason for the derogation."
+msgstr "Referencia y fecha de las cláusulas firmadas, certificación del destinatario o motivo de la excepción."
+
+msgid "Review of the assessment overdue"
+msgstr "Revisión de la evaluación atrasada"
+
+msgid "Risk of access by public authorities"
+msgstr "Riesgo de acceso por las autoridades públicas"
+
+msgid "Service provided"
+msgstr "Servicio prestado"
+
+msgid "Specific written authorisation (approved one by one)"
+msgstr "Autorización por escrito específica (aprobados uno a uno)"
+
+msgid "Standard contractual clauses (art. 46.2.c)"
+msgstr "Cláusulas contractuales tipo (art. 46.2.c)"
+
+msgid "Storage country"
+msgstr "País de almacenamiento"
+
+msgid "Sub-processor outside the EEA without assessment"
+msgstr "Subencargado fuera del EEE sin evaluación"
+
+msgid "Sub-processors of the linked suppliers"
+msgstr "Subencargados de los proveedores vinculados"
+
+msgid "Supplementary measures"
+msgstr "Medidas complementarias"
+
+msgid "Technical, contractual and organisational measures, e.g. encryption with keys kept in the EEA, pseudonymisation, commitment to challenge access requests."
+msgstr "Medidas técnicas, contractuales y organizativas, p. ej. cifrado con claves conservadas en el EEE, seudonimización, compromiso de impugnar las solicitudes de acceso."
+
+msgid "The companies this supplier uses to process your personal data (GDPR article 28): where they process and store the data, and whether you accepted them. A country outside the EEA without an adequacy decision calls for a transfer impact assessment."
+msgstr "Las empresas que este proveedor utiliza para tratar sus datos personales (RGPD artículo 28): dónde tratan y almacenan los datos, y si usted las aceptó. Un país fuera del EEE sin decisión de adecuación requiere una evaluación de impacto de la transferencia."
+
+msgid "The company the supplier relies on, e.g. a hosting provider or a support centre."
+msgstr "La empresa en la que se apoya el proveedor, p. ej. un proveedor de alojamiento o un centro de soporte."
+
+msgid "The sub-processors of each supplier, their countries and the changes to examine."
+msgstr "Los subencargados de cada proveedor, sus países y los cambios por examinar."
+
+msgid "Third country without adequacy"
+msgstr "Tercer país sin adecuación"
+
+msgid "Tier %d"
+msgstr "Nivel %d"
+
+msgid "Tier %d of the chain"
+msgstr "Nivel %d de la cadena"
+
+msgid "To be examined"
+msgstr "Por examinar"
+
+msgid "Transfer acceptable"
+msgstr "Transferencia aceptable"
+
+msgid "Transfer concluded not acceptable"
+msgstr "Transferencia considerada no aceptable"
+
+msgid "Transfer impact assessment"
+msgstr "Evaluación de impacto de la transferencia"
+
+msgid "Transfer impact assessment to be completed"
+msgstr "Evaluación de impacto de la transferencia por realizar"
+
+msgid "Transfer impact assessments: country, transfer tool, supplementary measures, conclusion and review."
+msgstr "Evaluaciones de impacto de las transferencias: país, instrumento, medidas complementarias, conclusión y revisión."
+
+msgid "Transfer outside the EEA without a legal basis"
+msgstr "Transferencia fuera del EEE sin base jurídica"
+
+msgid "Transfer outside the EU declared without assessment"
+msgstr "Transferencia fuera de la UE declarada sin evaluación"
+
+msgid "Transfer tool"
+msgstr "Instrumento de transferencia"
+
+msgid "Transfers outside the EEA"
+msgstr "Transferencias fuera del EEE"
+
+msgid "When the data leave the EEA through a sub-processor; its supplier is then filled in automatically."
+msgstr "Cuando los datos salen del EEE a través de un subencargado; su proveedor se rellena entonces automáticamente."
+
+msgid "Your supplier that processes the data on your behalf and uses this sub-processor."
+msgstr "Su proveedor que trata los datos por cuenta de usted y utiliza este subencargado."
+
+msgid "Sub-processor"
+msgid_plural "Sub-processors"
+msgstr[0] "Subencargado"
+msgstr[1] "Subencargados"
+
+msgid "%d transfer assessment"
+msgid_plural "%d transfer assessments"
+msgstr[0] "%d evaluación de transferencia"
+msgstr[1] "%d evaluaciones de transferencia"

@@ -46,7 +46,7 @@ final class DataTransferFeature implements MenuPagesProvider, PageHelpProvider, 
                 ],
                 SubProcessor::class => [
                     'after'            => TransferAssessment::class,
-                    'card_title'       => __('Sub-processors', 'grcmanager'),
+                    'card_title'       => _n('Sub-processor', 'Sub-processors', 2, 'grcmanager'),
                     'card_description' => __(
                         'The sub-processors of each supplier, their countries and the changes to examine.',
                         'grcmanager'

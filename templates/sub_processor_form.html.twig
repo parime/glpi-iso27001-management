@@ -18,7 +18,7 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
-   {{ fields.textField('name', item.fields['name'], __('Sub-processor', 'grcmanager'), {
+   {{ fields.textField('name', item.fields['name'], _n('Sub-processor', 'Sub-processors', 1, 'grcmanager'), {
       'required': true,
       'add_field_html': hints.hint(__('The company the supplier relies on, e.g. a hosting provider or a support centre.', 'grcmanager')),
    }) }}
