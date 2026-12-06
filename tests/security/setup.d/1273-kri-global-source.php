@@ -9,7 +9,8 @@
  *   ni les non-conformités.
  * - KRI de A sur deux sources globales : « tests d'efficacité en retard » (exige la lecture des
  *   mesures) et « risques au-delà de la tolérance » (aucun droit propre, registre des risques).
- *   Insertion directe avec une dernière valeur : seule la visibilité est contrôlée.
+ *   Insertion directe avec une dernière valeur : seule la visibilité est contrôlée. KRI inactifs :
+ *   la tâche planifiée de relevé ne les mesure pas pendant le passage des profils en lecture seule.
  */
 
 $ids['user_sensitive_only'] = $userId('iso-sensible-seul', $a, $profileId('Securite ISO - registres sensibles seuls', [
@@ -22,7 +23,7 @@ $ids['user_sensitive_only'] = $userId('iso-sensible-seul', $a, $profileId('Secur
 
 $kriGlobal = static function (string $name, string $source) use ($insertOnce, $a): int {
     return $insertOnce('glpi_plugin_grcmanager_riskindicators', [
-        'name' => $name, 'entities_id' => $a, 'source' => $source, 'is_active' => 1,
+        'name' => $name, 'entities_id' => $a, 'source' => $source, 'is_active' => 0,
         'last_value' => 7, 'last_value_date' => date('Y-m-d'), 'status' => 'none',
     ]);
 };
