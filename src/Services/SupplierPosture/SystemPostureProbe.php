@@ -57,7 +57,7 @@ final class SystemPostureProbe implements PostureProbe
         $records = @dns_get_record($domain, DNS_CAA);
         $values = [];
         foreach (is_array($records) ? $records : [] as $record) {
-            if (is_array($record) && isset($record['tag'])) {
+            if (isset($record['tag'])) {
                 $values[] = trim((string) $record['tag'] . ' ' . (string) ($record['value'] ?? ''));
             }
         }
@@ -113,7 +113,7 @@ final class SystemPostureProbe implements PostureProbe
             'trusted'  => $verified !== null,
             'issuer'   => SupplierPostureRules::issuer($parsed),
             'expires'  => $validTo > 0 ? gmdate('Y-m-d', $validTo) : null,
-            'protocol' => is_array($crypto) ? (string) ($crypto['protocol'] ?? '') : '',
+            'protocol' => (string) ($crypto['protocol'] ?? ''),
         ];
     }
 

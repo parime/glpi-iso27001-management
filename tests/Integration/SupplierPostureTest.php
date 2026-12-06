@@ -159,10 +159,11 @@ final class SupplierPostureTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue((bool) $GLOBALS['DB']->tableExists(SupplierPostureTables::POSTURES));
         $supplierId = $this->createSupplier('PhpUnitDemo fournisseur posture', 'https://www.example.com/');
         SupplierPosture::saveSettings(false, 20);
+        $this->assertNull(SupplierPosture::view($supplierId), 'module désactivé : bloc absent');
 
+        SupplierPosture::saveSettings(true, 20);
         $view = SupplierPosture::view($supplierId);
         $this->assertNotNull($view);
-        $this->assertFalse($view['enabled'], 'désactivée par défaut');
         $this->assertSame('', $view['domain']);
         $this->assertSame('example.com', $view['suggestion'], 'tiré du site web du fournisseur');
 
@@ -178,6 +179,7 @@ final class SupplierPostureTest extends GrcmanagerIntegrationTestCase
             'protocol' => 'TLSv1.1'], date('Y-m-d', strtotime('+10 days')));
 
         // Désactivée : aucune lecture, ni sur clic ni par la tâche automatique.
+        SupplierPosture::saveSettings(false, 20);
         $this->assertSame('disabled', SupplierPosture::checkSupplier($supplierId, $dns, $probe));
         $this->assertSame(0, SupplierPosture::review($dns, $probe));
         $this->assertSame([], $probe->hosts);

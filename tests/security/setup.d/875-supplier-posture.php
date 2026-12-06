@@ -4,6 +4,8 @@
  * Issue #875 : posture externe passive des fournisseurs. Fragment inclus par tests/security/setup.php
  * (jeu de données), lu par access-matrix.d/875-supplier-posture.sh : domaine fictif déjà lu pour le
  * fournisseur de A de l'onglet Sécurité (setup.d/1040-supplier-security.php), aucune requête réseau.
+ * La fonction est activée (sinon le bloc n'apparaît pas) : la matrice ne clique jamais sur
+ * « Vérifier maintenant », aucune connexion n'est donc ouverte.
  */
 
 use GlpiPlugin\Grcmanager\Install\SupplierPostureTables;
@@ -29,3 +31,4 @@ if (!empty($ids['supplier_tab']) && !$postureExists) {
         'date_mod'      => date('Y-m-d H:i:s'),
     ]);
 }
+Config::setConfigurationValues('plugin:grcmanager', [\GlpiPlugin\Grcmanager\SupplierPosture::ENABLED_KEY => 1]);

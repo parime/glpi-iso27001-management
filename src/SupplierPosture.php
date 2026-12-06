@@ -490,11 +490,12 @@ class SupplierPosture extends CommonGLPI
     /**
      * Données du bloc « Posture externe » d'un fournisseur (fiche Fournisseur, évaluation).
      *
-     * @return array<string, mixed>|null null sans droit ou fournisseur invisible
+     * @return array<string, mixed>|null null sans droit, fournisseur invisible ou module désactivé
+     *     (le bloc n'apparaît alors nulle part, charte section 9)
      */
     public static function view(int $suppliersId, string $back = ''): ?array
     {
-        if (!self::canView()) {
+        if (!self::canView() || !self::isEnabled()) {
             return null;
         }
         $supplier = self::supplier($suppliersId);
@@ -525,7 +526,6 @@ class SupplierPosture extends CommonGLPI
 
         return [
             'suppliers_id'     => $suppliersId,
-            'enabled'          => self::isEnabled(),
             'can_manage'       => self::canManage(),
             'domain'           => (string) ($row['domain'] ?? ''),
             'suggestion'       => $suggestion,
@@ -538,9 +538,6 @@ class SupplierPosture extends CommonGLPI
             'severities'       => MailDomainSecurity::severityInfos(),
             'action'           => self::actionUrl(),
             'back'             => $back,
-            'settings_url'     => \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl(
-                \GlpiPlugin\Grcmanager\Config\Block\SupplierPostureBlock::ANCHOR
-            ),
             'review_days'      => self::REVIEW_DAYS,
         ];
     }
@@ -724,7 +721,8 @@ class SupplierPosture extends CommonGLPI
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof SupplierEvaluation || $item->isNewItem() || !self::canView()) {
+        // Module désactivé : l'onglet n'apparaît pas (charte, section 9).
+        if (!$item instanceof SupplierEvaluation || $item->isNewItem() || !self::canView() || !self::isEnabled()) {
             return '';
         }
 
@@ -733,7 +731,7 @@ class SupplierPosture extends CommonGLPI
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof SupplierEvaluation || $item->isNewItem() || !$item->canViewItem()) {
+        if (!$item instanceof SupplierEvaluation || $item->isNewItem() || !$item->canViewItem() || !self::isEnabled()) {
             return false;
         }
         $risk = $item->getRisk();
@@ -758,7 +756,7 @@ class SupplierPosture extends CommonGLPI
     {
         global $DB;
 
-        if (!in_array($code, self::CONTROLS, true) || !self::canView()) {
+        if (!in_array($code, self::CONTROLS, true) || !self::canView() || !self::isEnabled()) {
             return null;
         }
         $summary = ['total' => 0, 'checked' => 0, 'danger' => 0, 'success' => 0];
@@ -783,7 +781,7 @@ class SupplierPosture extends CommonGLPI
             'icon'   => self::getIcon(),
             'label'  => __('External posture of suppliers', 'grcmanager'),
             'badges' => [],
-            'note'   => self::isEnabled() ? '' : __('Disabled: no check is made.', 'grcmanager'),
+            'note'   => '',
             'url'    => Supplier::getSearchURL(),
             'link'   => __('Suppliers', 'grcmanager'),
         ];

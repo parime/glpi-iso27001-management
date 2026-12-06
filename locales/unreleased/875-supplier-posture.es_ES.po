@@ -110,9 +110,6 @@ msgstr "Protocolo obsoleto"
 msgid "External posture of suppliers"
 msgstr "Postura externa de los proveedores"
 
-msgid "Disabled: no check is made."
-msgstr "Desactivada: no se realiza ninguna comprobación."
-
 msgid "No supplier domain entered yet"
 msgstr "Aún no se ha introducido ningún dominio de proveedor"
 
@@ -133,9 +130,6 @@ msgstr "Postura externa del proveedor comprobada."
 
 msgid "A quick look at what anyone can see from outside about the domain of this supplier: protection of its e-mails against spoofing (SPF, DMARC), certificate of its website, expiry of its domain. Only public information is read (DNS, certificate shown on port 443, public RDAP registry): no port scan, no page read, nothing sent to the supplier. Use it to complete the questionnaire, not to replace it."
 msgstr "Un vistazo rápido a lo que cualquiera puede ver desde fuera del dominio de este proveedor: protección de sus correos contra la suplantación (SPF, DMARC), certificado de su sitio web, caducidad de su dominio. Solo se lee información pública (DNS, certificado presentado en el puerto 443, registro público RDAP): ningún escaneo de puertos, ninguna página leída, nada enviado al proveedor. Úselo para completar el cuestionario, no para sustituirlo."
-
-msgid "The checks are disabled: no connection is made. An administrator can enable them in Setup > Plugins > GRC Manager, Connectors tab."
-msgstr "Las comprobaciones están desactivadas: no se realiza ninguna conexión. Un administrador puede activarlas en Configuración > Plugins > GRC Manager, pestaña Conectores."
 
 msgid "Domain of the supplier"
 msgstr "Dominio del proveedor"
