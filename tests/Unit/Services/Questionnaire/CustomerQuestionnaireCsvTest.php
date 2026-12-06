@@ -39,7 +39,9 @@ final class CustomerQuestionnaireCsvTest extends TestCase
     {
         $file = Csv::read(self::FILE);
         $this->assertNull($file['error']);
-        $this->assertSame(['N°', 'Domaine', 'Question', 'Réponse', 'Commentaire'], $file['header']);
+        // Cinq titres, BOM retiré du premier (les titres reconnus sont vérifiés par detectColumns).
+        $this->assertCount(5, $file['header']);
+        $this->assertSame('N°', $file['header'][0]);
         $this->assertCount(4, $file['rows']);
         $this->assertSame(4, $file['rows'][1]['line'], 'Numéro de ligne du fichier, ligne vide comprise.');
     }

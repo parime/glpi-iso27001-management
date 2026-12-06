@@ -16,7 +16,10 @@ cq_list=$(curl -s -c "$JAR" -b "$JAR" "$P/customerquestionnaire.php")
 contains "questionnaires clients : celui de A" "Questionnaire client fictif securite A" $see_cq "$cq_list"
 contains "questionnaires clients : celui de B" "Questionnaire client fictif securite B" $SEE_B "$cq_list"
 supplier_tab=$(tab Supplier 'GlpiPlugin%5CGrcmanager%5CCustomerQuestionnaire$1' "$(id supplier)")
-contains "onglet Questionnaires clients du fournisseur : celui de A" "Questionnaire client fictif securite A" $see_cq "$supplier_tab"
+# La fiche Fournisseur demande le droit natif contact_enterprise, que le profil general n'a pas
+# (setup.d/1040-supplier-security.php) : l'onglet ne lui montre rien, comme la fiche elle-meme.
+see_cq_tab=$see_cq; [ "$ROLE" = general ] && see_cq_tab=non
+contains "onglet Questionnaires clients du fournisseur : celui de A" "Questionnaire client fictif securite A" $see_cq_tab "$supplier_tab"
 contains "onglet Questionnaires clients du fournisseur : celui de B" "Questionnaire client fictif securite B" $SEE_B "$supplier_tab"
 case $ROLE in
   none)
