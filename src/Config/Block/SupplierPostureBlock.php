@@ -64,6 +64,7 @@ final class SupplierPostureBlock extends ConfigBlock
                 'budget'      => SupplierPosture::budget(),
                 'max_budget'  => SupplierPosture::MAX_BUDGET,
                 'review_days' => SupplierPosture::REVIEW_DAYS,
+                'can_edit'    => (bool) Session::haveRight('config', UPDATE),
             ],
         ];
     }
@@ -73,7 +74,9 @@ final class SupplierPostureBlock extends ConfigBlock
         if (!isset($_POST['save_supplier_posture'])) {
             return false;
         }
+        // Connexions sortantes : même exigence que la politique des adresses internes (OutgoingHttpBlock).
         Session::checkRight(Installer::RIGHT_NAME, UPDATE);
+        Session::checkRight('config', UPDATE);
         SupplierPosture::saveSettings(
             !empty($_POST['supplier_posture_enabled']),
             (int) ($_POST['supplier_posture_budget'] ?? SupplierPosture::DEFAULT_BUDGET)
