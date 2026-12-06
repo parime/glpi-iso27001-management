@@ -150,7 +150,7 @@ class ControlBlocker extends CommonGLPI
         $controls = [];
         $byCode = [];
         foreach ($DB->request(['FROM' => Control::getTable(), 'WHERE' => $where]) as $row) {
-            if (!$item->can((int) $row['id'], READ)) {
+            if (!EntityPerimeter::canRow($item, $row)) {
                 continue;
             }
             $controls[(int) $row['id']] = ['control' => $row, 'blockers' => []];
@@ -399,7 +399,7 @@ class ControlBlocker extends CommonGLPI
                 'WHERE' => ['id' => array_keys($ncControls), ['NOT' => ['status' => Nonconformity::CLOSED_STATUSES]]],
             ]) as $row
         ) {
-            if (!$item->can((int) $row['id'], READ)) {
+            if (!EntityPerimeter::canRow($item, $row)) {
                 continue;
             }
             $overdue = ConsistencyRules::nonconformityOverdue($row, $today, $grace);
@@ -438,7 +438,7 @@ class ControlBlocker extends CommonGLPI
             'ORDER' => 'title',
         ];
         foreach ($DB->request($drafts) as $row) {
-            if (!$item->can((int) $row['id'], READ)) {
+            if (!EntityPerimeter::canRow($item, $row)) {
                 continue;
             }
             $add($targets, self::blocker(

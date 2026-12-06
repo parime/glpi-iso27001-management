@@ -94,8 +94,8 @@
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('A controller is matched with a computer of GLPI by the serial number of the server, or by the server chosen by hand. Gaps are only reported: nothing is changed on the controller. Hover a gap to see what to do.', 'grcmanager') }}</div>
-      <div class="card-body small pb-0 text-muted" id="grc-bmc-firmware-help">
-         <i class="ti ti-bug me-1"></i>{{ __('The firmware of each controller and its BIOS are compared with the known vulnerabilities of the fleet and with the end of support dates, like the other firmwares: link their name to a product once, on the same pages.', 'grcmanager') }}
+      <div class="card-body small pb-0" id="grc-bmc-firmware-help">
+         <span class="text-muted"><i class="ti ti-bug me-1"></i>{{ __('The firmware of each controller and its BIOS are compared with the known vulnerabilities of the fleet and with the end of support dates, like the other firmwares: link their name to a product once, on the same pages.', 'grcmanager') }}</span>
          {% if fleet_url %}<a href="{{ fleet_url }}">{{ __('Fleet vulnerabilities', 'grcmanager') }}</a>{% endif %}
          {% if eol_config_url %}{% if fleet_url %} · {% endif %}<a href="{{ eol_config_url }}">{{ eol_enabled ? __('End of support', 'grcmanager') : __('Enable the end of support check', 'grcmanager') }}</a>{% endif %}
       </div>
