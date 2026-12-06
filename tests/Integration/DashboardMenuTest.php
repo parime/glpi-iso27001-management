@@ -52,7 +52,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dora', true);
         // Issue #1038 : registres ReCyF et ACN, sous-pages de « Réglementations » avec NIS2 et leur déclinaison.
         // Issue #1255 : registre NIS2 Portugal, même place.
-        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt'] as $framework) {
+        // Issue #621 : systèmes d'IA, sous-page de « Réglementations » avec AI Act.
+        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act'] as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();

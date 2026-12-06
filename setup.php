@@ -140,6 +140,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
     // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
+    // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Waiver::class;
     // Issue #139 : feuille d'émargement, support et quiz d'une session de formation.
@@ -428,6 +430,10 @@ function plugin_init_grcmanager(): void
     // Issue #871 : trajectoire projetée du risque, d'après les échéances de son plan de traitement.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
+    // Issue #621 : onglet « Systèmes d'IA » des logiciels, applications et fournisseurs.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\AiSystem::class, [
+        'addtabon' => array_values(\GlpiPlugin\Grcmanager\AiSystem::ASSET_FIELDS),
     ]);
     // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
     // l'incident de sécurité (report dans la base sans double saisie).
