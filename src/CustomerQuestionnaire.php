@@ -335,7 +335,8 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
         }
-        if ($type === self::CUSTOMER_SUPPLIER && (int) ($input['suppliers_id'] ?? $this->fields['suppliers_id'] ?? 0) <= 0) {
+        $supplierId = (int) ($input['suppliers_id'] ?? $this->fields['suppliers_id'] ?? 0);
+        if ($type === self::CUSTOMER_SUPPLIER && $supplierId <= 0) {
             return self::refuse(__('Choose the supplier who is the customer.', 'grcmanager'));
         }
         if (array_key_exists('users_id', $input)) {
