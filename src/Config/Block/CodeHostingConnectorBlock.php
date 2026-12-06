@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\CodeSecurity;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\ConnectorsTab;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
@@ -74,6 +75,9 @@ final class CodeHostingConnectorBlock extends ConfigBlock
                 // Les jetons ne sont jamais renvoyés, seulement leur présence.
                 'github_url'    => CodeSecurityConfig::rawGithubUrl(),
                 'gitlab_url'    => CodeSecurityConfig::rawGitlabUrl(),
+                // Issue #1288 : adresses découpées pour le formulaire, jamais une adresse complète.
+                'github_url_parts' => ConnectorAddress::parts(CodeSecurityConfig::rawGithubUrl()),
+                'gitlab_url_parts' => ConnectorAddress::parts(CodeSecurityConfig::rawGitlabUrl()),
                 'has_github'    => CodeSecurityConfig::hasGithubToken(),
                 'has_gitlab'    => CodeSecurityConfig::hasGitlabToken(),
                 'configured'    => CodeSecurityConfig::isConfigured(),
@@ -114,10 +118,10 @@ final class CodeHostingConnectorBlock extends ConfigBlock
     private static function save(): void
     {
         $saved = CodeSecurityConfig::save(
-            (string) ($_POST['codesecurity_github_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, 'codesecurity_github_url'),
             (string) ($_POST['codesecurity_github_token'] ?? ''),
             !empty($_POST['codesecurity_github_clear']),
-            (string) ($_POST['codesecurity_gitlab_url'] ?? ''),
+            ConnectorAddress::fromPost($_POST, 'codesecurity_gitlab_url'),
             (string) ($_POST['codesecurity_gitlab_token'] ?? ''),
             !empty($_POST['codesecurity_gitlab_clear']),
             !empty($_POST['codesecurity_enabled'])

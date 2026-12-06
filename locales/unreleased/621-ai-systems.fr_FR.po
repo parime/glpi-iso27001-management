@@ -1,0 +1,216 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "AI system"
+msgid_plural "AI systems"
+msgstr[0] "Système d'IA"
+msgstr[1] "Systèmes d'IA"
+
+msgid "%1$d AI system(s) to review, %2$d ticket(s) opened."
+msgstr "%1$d système(s) d'IA à revoir, %2$d ticket(s) ouvert(s)."
+
+msgid "0: no periodic review. When due, a review ticket is opened for the owner."
+msgstr "0 : aucune revue périodique. À l'échéance, un ticket de revue est ouvert pour le responsable."
+
+msgid "A linked item cannot be found."
+msgstr "Un élément lié est introuvable."
+
+msgid "A prohibited AI practice cannot be approved."
+msgstr "Une pratique d'IA interdite ne peut pas être approuvée."
+
+msgid "A prohibited practice must not be used or provided: stop it and record the decision."
+msgstr "Une pratique interdite ne doit être ni utilisée ni fournie : arrêtez-la et consignez la décision."
+
+msgid "AI Act obligations that apply"
+msgstr "Obligations du règlement sur l'IA qui s'appliquent"
+
+msgid "AI systems by risk category"
+msgstr "Systèmes d'IA par catégorie de risque"
+
+msgid "AI systems in the register: %d"
+msgstr "Systèmes d'IA au registre : %d"
+
+msgid "AI systems linked to this item"
+msgstr "Systèmes d'IA liés à cet élément"
+
+msgid "AI systems not approved"
+msgstr "Systèmes d'IA non approuvés"
+
+msgid "AI systems to review or complete"
+msgstr "Systèmes d'IA à revoir ou à compléter"
+
+msgid "Add an AI system"
+msgstr "Ajouter un système d'IA"
+
+msgid "Applies from"
+msgstr "S'applique à partir du"
+
+msgid "Approval status"
+msgstr "Statut d'approbation"
+
+msgid "Category not justified"
+msgstr "Catégorie non justifiée"
+
+msgid "Check that the role, the risk category, the data used and the human oversight are still right, then record the date of the review on the sheet of the system."
+msgstr "Vérifiez que le rôle, la catégorie de risque, les données utilisées et le contrôle humain sont toujours justes, puis enregistrez la date de la revue sur la fiche du système."
+
+msgid "Choose the risk category to see the obligations of your role."
+msgstr "Choisissez la catégorie de risque pour voir les obligations de votre rôle."
+
+msgid "DPIA in progress"
+msgstr "AIPD en cours"
+
+msgid "Data and oversight"
+msgstr "Données et contrôle humain"
+
+msgid "Data given to the system or used to train it: personal data, customer files, source code..."
+msgstr "Données confiées au système ou utilisées pour l'entraîner : données personnelles, fichiers clients, code source..."
+
+msgid "Data level not set"
+msgstr "Niveau de données non défini"
+
+msgid "Data used"
+msgstr "Données utilisées"
+
+msgid "Deployer (uses the system)"
+msgstr "Déployeur (utilise le système)"
+
+msgid "Deployer: you use the system under your authority. Provider: you develop it or have it developed and place it on the market or put it into service under your name."
+msgstr "Déployeur : vous utilisez le système sous votre autorité. Fournisseur : vous le développez ou le faites développer et le mettez sur le marché ou en service sous votre nom."
+
+msgid "Distributor"
+msgstr "Distributeur"
+
+msgid "E.g. online writing assistant, CV sorting tool, chatbot of the website."
+msgstr "Par exemple : assistant de rédaction en ligne, outil de tri de CV, agent conversationnel du site web."
+
+msgid "Every AI system is classified, complete and reviewed on time."
+msgstr "Chaque système d'IA est classé, complet et revu dans les temps."
+
+msgid "Give the name of the AI system."
+msgstr "Indiquez le nom du système d'IA."
+
+msgid "High: confidential data may be entered. Low: public or internal data only."
+msgstr "Élevé : des données confidentielles peuvent être saisies. Faible : données publiques ou internes seulement."
+
+msgid "Highest data level allowed"
+msgstr "Niveau de données maximal autorisé"
+
+msgid "Human oversight"
+msgstr "Contrôle humain"
+
+msgid "Importer"
+msgstr "Importateur"
+
+msgid "Its DPIA, if any, is shown at the top of this sheet."
+msgstr "Son AIPD, s'il y en a une, est affichée en haut de cette fiche."
+
+msgid "Its treatment plan lists the measures taken."
+msgstr "Son plan de traitement liste les mesures prises."
+
+msgid "Justification of the category"
+msgstr "Justification de la catégorie"
+
+msgid "Lists the AI systems the organisation uses or provides (chat assistants, AI features built into software, tools that sort applications...). For each one: the role of the organisation, the risk category under the European AI Act, the data used, the human oversight, the approval and the periodic review. The obligations that apply are shown on each sheet when the AI Act framework is enabled."
+msgstr "Recense les systèmes d'IA que l'organisation utilise ou fournit (assistants conversationnels, fonctions d'IA intégrées aux logiciels, outils de tri de candidatures...). Pour chacun : le rôle de l'organisation, la catégorie de risque selon le règlement européen sur l'IA, les données utilisées, le contrôle humain, l'approbation et la revue périodique. Les obligations qui s'appliquent sont affichées sur chaque fiche quand le référentiel AI Act est activé."
+
+msgid "Minimal risk"
+msgstr "Risque minimal"
+
+msgid "No AI system of the register is linked to this item."
+msgstr "Aucun système d'IA du registre n'est lié à cet élément."
+
+msgid "No DPIA"
+msgstr "Pas d'AIPD"
+
+msgid "No human oversight measure"
+msgstr "Aucune mesure de contrôle humain"
+
+msgid "Not approved: %d"
+msgstr "Non approuvés : %d"
+
+msgid "Not classified yet"
+msgstr "Pas encore classé"
+
+msgid "Obligation"
+msgstr "Obligation"
+
+msgid "Open review ticket"
+msgstr "Ticket de revue ouvert"
+
+msgid "Open the AI system"
+msgstr "Ouvrir le système d'IA"
+
+msgid "Open the linked risk"
+msgstr "Ouvrir le risque lié"
+
+msgid "Opens a review ticket for each AI system whose review is due"
+msgstr "Ouvre un ticket de revue pour chaque système d'IA dont la revue est échue"
+
+msgid "Processing activity (GDPR)"
+msgstr "Traitement (RGPD)"
+
+msgid "Prohibited practice"
+msgstr "Pratique interdite"
+
+msgid "Prohibited: article 5. High risk: article 6 and Annex III (recruitment, credit, education...). Transparency: article 50 (chatbots, generated content). Otherwise minimal risk."
+msgstr "Interdite : article 5. Haut risque : article 6 et annexe III (recrutement, crédit, éducation...). Transparence : article 50 (agents conversationnels, contenus générés). Sinon risque minimal."
+
+msgid "Provider (develops or markets the system)"
+msgstr "Fournisseur (développe ou commercialise le système)"
+
+msgid "Purpose not described"
+msgstr "Finalité non décrite"
+
+msgid "Record each AI system, classify it and justify the category, link it to its supplier, software, processing activity and risk, attach the evidence in the Documents tab, then review it when due (a review ticket is opened for its owner). Nothing is changed automatically."
+msgstr "Enregistrez chaque système d'IA, classez-le et justifiez la catégorie, reliez-le à son fournisseur, son logiciel, son traitement et son risque, joignez les preuves dans l'onglet Documents, puis revoyez-le à l'échéance (un ticket de revue est ouvert pour son responsable). Rien n'est modifié automatiquement."
+
+msgid "Regulation (EU) 2024/1689 on EUR-Lex"
+msgstr "Règlement (UE) 2024/1689 sur EUR-Lex"
+
+msgid "Regulation (EU) 2024/1689, articles 4, 5, 6, 26 and 50; ISO/IEC 42001"
+msgstr "Règlement (UE) 2024/1689, articles 4, 5, 6, 26 et 50 ; ISO/IEC 42001"
+
+msgid "Review the AI system %s"
+msgstr "Revoir le système d'IA %s"
+
+msgid "Risk category not set"
+msgstr "Catégorie de risque non définie"
+
+msgid "Risk of the register"
+msgstr "Risque du registre"
+
+msgid "Summaries written by this project; only the text published in the Official Journal of the EU is authentic."
+msgstr "Résumés rédigés par ce projet ; seul le texte publié au Journal officiel de l'UE fait foi."
+
+msgid "The AI tools your teams use or that you provide: role, risk category, data, approval and review."
+msgstr "Les outils d'IA utilisés par vos équipes ou que vous fournissez : rôle, catégorie de risque, données, approbation et revue."
+
+msgid "The obligations of importers and distributors of high-risk systems (articles 23 and 24) are not detailed here: check them in the regulation."
+msgstr "Les obligations des importateurs et distributeurs de systèmes à haut risque (articles 23 et 24) ne sont pas détaillées ici : vérifiez-les dans le règlement."
+
+msgid "The periodic review of the AI system \"%1$s\" was due on %2$s."
+msgstr "La revue périodique du système d'IA « %1$s » était due le %2$s."
+
+msgid "To complete:"
+msgstr "À compléter :"
+
+msgid "Transparency obligations (limited risk)"
+msgstr "Obligations de transparence (risque limité)"
+
+msgid "Use and owner"
+msgstr "Usage et responsable"
+
+msgid "User services"
+msgstr "Services utilisateurs"
+
+msgid "What the system is used for and what it must not be used for."
+msgstr "Ce à quoi sert le système et ce à quoi il ne doit pas servir."
+
+msgid "Who checks the results, who can stop or overrule the system, and how."
+msgstr "Qui vérifie les résultats, qui peut arrêter ou contredire le système, et comment."
+
+msgid "Why this category: what the system decides or produces, who is affected, which annex or article was checked."
+msgstr "Pourquoi cette catégorie : ce que le système décide ou produit, qui est concerné, quelle annexe ou quel article a été vérifié."

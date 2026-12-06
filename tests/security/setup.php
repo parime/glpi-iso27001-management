@@ -1468,6 +1468,9 @@ foreach ($lot3 as $key => [$item, $input]) {
 
 // Issue #540 : référentiel DORA activé, pour que le registre et ses onglets soient testés.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dora', true);
+// Issue #621 : référentiel AI Act activé ici, avant les fragments : le registre des systèmes d'IA
+// le suit, et 1037-menu-sections (chargé avant 621-ai-systems) relève les écrans du menu.
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('ai_act', true);
 // Issue #703 : registre NIS2 Italia - ACN, entité A importante et entité B essentielle.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('acn_it', true);
 foreach (['A' => [$a, 'important'], 'B' => [$b, 'essential']] as $suffix => [$entity, $category]) {
