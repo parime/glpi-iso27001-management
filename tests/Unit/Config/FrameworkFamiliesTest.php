@@ -41,7 +41,7 @@ final class FrameworkFamiliesTest extends TestCase
         ], $ids);
         $keys = array_map(static fn (string $block): string => $block::key(), ConfigTabs::blocksOf('frameworks'));
         $this->assertSame('Frameworks', $keys[0]);
-        $this->assertSame(['Recyf', 'Acn'], array_slice($keys, -2));
+        $this->assertSame(['Recyf', 'Acn', 'Dl125'], array_slice($keys, -3));
     }
 
     public function testEveryBuiltInFrameworkIsDeclaredInAFamily(): void
