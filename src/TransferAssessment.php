@@ -359,10 +359,10 @@ class TransferAssessment extends TransferAssessmentBase
             }
         }
         // Revue proposée un an après l'évaluation, si rien n'est saisi.
-        if (
-            array_key_exists('assessment_date', $input) && $input['assessment_date'] !== null
-            && array_key_exists('next_review_date', $input) && $input['next_review_date'] === null
-        ) {
+        $noReview = array_key_exists('next_review_date', $input)
+            ? $input['next_review_date'] === null
+            : $isAdd || ($this->fields['next_review_date'] ?? null) === null;
+        if (array_key_exists('assessment_date', $input) && $input['assessment_date'] !== null && $noReview) {
             $input['next_review_date'] = Rules::suggestedReview((string) $input['assessment_date']);
         }
 
