@@ -2943,6 +2943,26 @@ plugin Inventaire Docker (0.20.0 ou plus récent), ils entrent dans la revue des
 5. Sur la fiche des mesures A.5.18 et A.8.2, le cadre **Revue des comptes des plateformes de
    conteneurs** résume la dernière campagne (comptes revus, à revoir, à retirer) comme preuve.
 
+### Étape 104 : Tenir le registre des systèmes d'IA (règlement (UE) 2024/1689, ISO/IEC 42001)
+
+Le registre recense les outils d'IA que vos équipes utilisent ou que vous fournissez, avec ce que
+le règlement européen sur l'IA attend selon votre rôle et la catégorie de risque de chaque système.
+
+1. Dans Configuration > Plugins > GRC Manager, onglet **Référentiels**, activez **AI Act** (ou
+   ISO/IEC 42001) : le registre apparaît dans GRC > **Réglementations** > **Systèmes d'IA**.
+2. Cliquez sur **Ajouter un système d'IA**. Exemple fictif : « Assistant de rédaction en ligne »,
+   rôle **Déployeur**, catégorie **Risque minimal** avec sa justification (aucune décision sur des
+   personnes), niveau de données maximal **Faible** (données confidentielles interdites), service
+   Communication, statut **Approuvé**.
+3. Reliez le système à son fournisseur, à son logiciel ou à son application de GLPI, au traitement
+   du registre RGPD (son AIPD s'affiche en tête de fiche) et au risque du registre ; joignez les
+   preuves dans l'onglet **Documents**.
+4. Avec le référentiel AI Act activé, la fiche liste les articles qui s'appliquent, avec le lien vers
+   le texte officiel sur EUR-Lex.
+5. À l'échéance de la revue, un ticket est ouvert pour le responsable ; indiquez ensuite la date de
+   la dernière revue sur la fiche. Les cartes **Systèmes d'IA par catégorie de risque** et
+   **Systèmes d'IA non approuvés** s'ajoutent au tableau de bord.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5733,3 +5753,22 @@ Inventory plugin (0.20.0 or later), they join the access review.
    **Act on the platform** link to remove the access in Portainer or Kubernetes.
 5. On the record of the controls A.5.18 and A.8.2, the **Review of the container platform accounts**
    frame sums up the last campaign (accounts reviewed, to review, to remove) as evidence.
+
+### Step 104: Keep the register of AI systems (Regulation (EU) 2024/1689, ISO/IEC 42001)
+
+The register lists the AI tools your teams use or that you provide, with what the European AI Act
+expects depending on your role and on the risk category of each system.
+
+1. In Setup > Plugins > GRC Manager, **Frameworks** tab, enable **AI Act** (or ISO/IEC 42001): the
+   register appears in GRC > **Regulations** > **AI systems**.
+2. Click **Add an AI system**. Fictitious example: "Online writing assistant", role **Deployer**,
+   category **Minimal risk** with its justification (no decision about people), highest data level
+   **Low** (confidential data not allowed), Communication department, status **Approved**.
+3. Link the system to its supplier, its GLPI software or appliance, the processing activity of the
+   GDPR record (its DPIA is shown at the top of the sheet) and the risk of the register; attach the
+   evidence in the **Documents** tab.
+4. With the AI Act framework enabled, the sheet lists the articles that apply, with a link to the
+   official text on EUR-Lex.
+5. When the review is due, a ticket is opened for the owner; then record the date of the last review
+   on the sheet. The **AI systems by risk category** and **AI systems not approved** cards are added
+   to the dashboard.
