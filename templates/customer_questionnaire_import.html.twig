@@ -1,0 +1,99 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : aperçu du fichier d'un client avant import (front/customerquestionnairefile.php) :
+   colonnes reconnues, à corriger au besoin, et premières questions. Rien n'est enregistré sans le
+   bouton « Importer ». #}
+<div class="card" id="grc-customer-import">
+   <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Check the file of the customer', 'grcmanager') }}</h3>
+      <span class="badge bg-secondary-lt"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ file_name }}</span>
+      <a href="{{ questionnaire.url }}" class="ms-auto"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ questionnaire.name }}</a>
+   </div>
+   <div class="card-body">
+      {% if error %}
+         <div class="alert alert-danger" id="grc-customer-import-error" role="alert"><i class="ti ti-file-alert me-2" aria-hidden="true"></i>{{ error }} {{ __('Choose the column of the questions below.', 'grcmanager') }}</div>
+      {% endif %}
+      {% if warnings is not empty %}
+         <div class="alert alert-warning" id="grc-customer-import-warnings">
+            <h4 class="alert-title"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ _n('%d point to check', '%d points to check', warnings|length, 'grcmanager')|format(warnings|length) }}</h4>
+            <ul class="mb-0">{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+         </div>
+      {% endif %}
+      <form method="post" action="{{ action }}" id="grc-customer-import-form">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="id" value="{{ questionnaire.id }}">
+         <div class="row g-3 mb-3">
+            {% set kinds = {
+               'question': __('Column of the questions', 'grcmanager'),
+               'code': __('Column of the codes', 'grcmanager'),
+               'section': __('Column of the sections', 'grcmanager'),
+               'answer': __('Column of the answers', 'grcmanager'),
+            } %}
+            {% for kind, label in kinds %}
+               <div class="col-md-6 col-xl-3">
+                  <label class="form-label" for="grc-import-column-{{ kind }}">{{ label }}</label>
+                  <select class="form-select" id="grc-import-column-{{ kind }}" name="columns[{{ kind }}]">
+                     {% for index, title in choices %}
+                        <option value="{{ index }}"{% if columns[kind] == index %} selected{% endif %}>{{ title }}</option>
+                     {% endfor %}
+                  </select>
+               </div>
+            {% endfor %}
+         </div>
+         <div class="form-hint mb-3">{{ __('The code (the number of the question in the file) lets a new version of the file find its questions. Without an answer column, the answers are added in a last column when exporting.', 'grcmanager') }}</div>
+         {% if plan %}
+            <div class="mb-3" id="grc-customer-import-plan">
+               <span class="badge bg-green-lt me-1"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('New questions: %d', 'grcmanager')|format(plan.added) }}</span>
+               <span class="badge bg-blue-lt me-1"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Updated questions: %d', 'grcmanager')|format(plan.updated) }}</span>
+               <span class="badge bg-secondary-lt me-1"><i class="ti ti-equal me-1" aria-hidden="true"></i>{{ __('Unchanged questions: %d', 'grcmanager')|format(plan.unchanged) }}</span>
+            </div>
+         {% endif %}
+         {% if questions is not empty %}
+            <p class="text-muted small">{{ _n('%d question found. The first ones:', '%d questions found. The first ones:', count, 'grcmanager')|format(count) }}</p>
+            <div class="table-responsive mb-3">
+               <table class="table table-sm table-vcenter" id="grc-customer-import-questions">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Line', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Code', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Section', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Question', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Answer in the file', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for question in questions %}
+                        <tr>
+                           <td class="small">{{ question.line }}</td>
+                           <td class="small text-nowrap">{{ question.code }}</td>
+                           <td class="small">{{ question.section }}</td>
+                           <td>{{ question.question }}</td>
+                           <td class="small">{{ question.answer }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+         <div class="d-flex flex-wrap gap-2">
+            <button type="submit" name="preview" value="1" class="btn btn-outline-secondary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Apply these columns', 'grcmanager') }}</button>
+            {% if not error %}
+               <button type="submit" name="confirm" value="1" class="btn btn-primary" id="grc-customer-import-confirm"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Import', 'grcmanager') }}</button>
+            {% endif %}
+            <button type="submit" name="cancel" value="1" class="btn btn-outline-danger" formnovalidate><i class="ti ti-x me-1" aria-hidden="true"></i>{{ __('Cancel', 'grcmanager') }}</button>
+         </div>
+      </form>
+   </div>
+</div>

@@ -1,0 +1,58 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : onglet « Questionnaires clients » d'un fournisseur ou d'une entité : historique des
+   questionnaires de ce client. #}
+<div class="card" id="grc-customer-questionnaire-history">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-clipboard-list me-1" aria-hidden="true"></i>{{ __('Security questionnaires received from this customer', 'grcmanager') }}</h3>
+      {% if add_url %}
+         <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a customer questionnaire', 'grcmanager') }}</a>
+         </div>
+      {% endif %}
+   </div>
+   {% if rows is empty %}
+      <div class="card-body">
+         <p class="text-muted mb-0">{{ __('No questionnaire received from this customer yet.', 'grcmanager') }}</p>
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Name') }}</th>
+                  <th scope="col">{{ __('Status') }}</th>
+                  <th scope="col">{{ __('Received on', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Due date', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Sent on', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Progress', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                     <td><span class="badge {{ row.status.class }}"><i class="ti {{ row.status.icon }} me-1" aria-hidden="true"></i>{{ row.status.label }}</span></td>
+                     <td class="text-nowrap">{{ row.received }}</td>
+                     <td class="text-nowrap">{{ row.due }}</td>
+                     <td class="text-nowrap">{{ row.sent }}</td>
+                     <td class="text-nowrap"><span class="badge {{ row.total > 0 and row.answered == row.total ? 'bg-green-lt' : 'bg-orange-lt' }}">{{ __('%1$d of %2$d questions answered', 'grcmanager')|format(row.answered, row.total) }}</span></td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>
