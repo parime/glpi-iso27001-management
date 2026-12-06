@@ -57,6 +57,14 @@ final class DataTransferTest extends GrcmanagerIntegrationTestCase
         return (int) (new TransferAssessment())->add($fields + ['entities_id' => 0]);
     }
 
+    /**
+     * @return list<string>
+     */
+    private function flaggedActivities(): array
+    {
+        return array_column(TransferAssessment::overview('2026-06-01')['activities'], 'name');
+    }
+
     public function testRefusesIncompleteInput(): void
     {
         $supplierId = $this->supplier('PHPUNIT-615-SUPPLIER-0');
@@ -142,7 +150,7 @@ final class DataTransferTest extends GrcmanagerIntegrationTestCase
 
         $data = TransferAssessment::tabData($activity, '2026-06-01');
         $this->assertSame([TransferRules::ALERT_ACTIVITY_UNASSESSED], array_column($data['alerts'], 'key'));
-        $this->assertContains('PHPUNIT-615-ACTIVITY', array_column(TransferAssessment::overview('2026-06-01')['activities'], 'name'));
+        $this->assertContains('PHPUNIT-615-ACTIVITY', $this->flaggedActivities());
 
         $tiaId = $this->assessment([
             'name' => 'PHPUNIT-615-TIA-2', 'destination_country' => 'IN',
@@ -155,7 +163,7 @@ final class DataTransferTest extends GrcmanagerIntegrationTestCase
             [TransferRules::ALERT_NO_BASIS, TransferRules::ALERT_REVIEW_OVERDUE],
             array_column($data['assessments'][0]['alerts'], 'key')
         );
-        $this->assertNotContains('PHPUNIT-615-ACTIVITY', array_column(TransferAssessment::overview('2026-06-01')['activities'], 'name'));
+        $this->assertNotContains('PHPUNIT-615-ACTIVITY', $this->flaggedActivities());
 
         $evidence = TransferAssessment::evidence('A.5.34');
         $this->assertIsArray($evidence);

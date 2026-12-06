@@ -40,7 +40,8 @@ final class DataTransferFeature implements MenuPagesProvider, PageHelpProvider, 
                     'after'            => DataBreach::class,
                     'card_title'       => __('Transfers outside the EEA', 'grcmanager'),
                     'card_description' => __(
-                        'Transfer impact assessments: country, transfer tool, supplementary measures, conclusion and review.',
+                        'Transfer impact assessments: country, transfer tool, supplementary measures, conclusion '
+                            . 'and review.',
                         'grcmanager'
                     ),
                 ],

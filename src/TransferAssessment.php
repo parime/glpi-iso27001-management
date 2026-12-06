@@ -148,10 +148,26 @@ class TransferAssessment extends TransferAssessmentBase
     public static function getConclusions(): array
     {
         return [
-            'pending'                  => [__('Assessment in progress', 'grcmanager'), 'bg-secondary-subtle text-secondary-emphasis', 'ti-hourglass'],
-            'acceptable'               => [__('Transfer acceptable', 'grcmanager'), 'bg-green-subtle text-green-emphasis', 'ti-circle-check'],
-            'acceptable_with_measures' => [__('Acceptable with supplementary measures', 'grcmanager'), 'bg-blue-subtle text-blue-emphasis', 'ti-shield-check'],
-            'not_acceptable'           => [__('Not acceptable: suspend or end the transfer', 'grcmanager'), 'bg-red-subtle text-red-emphasis', 'ti-ban'],
+            'pending'                  => [
+                __('Assessment in progress', 'grcmanager'),
+                'bg-secondary-subtle text-secondary-emphasis',
+                'ti-hourglass',
+            ],
+            'acceptable'               => [
+                __('Transfer acceptable', 'grcmanager'),
+                'bg-green-subtle text-green-emphasis',
+                'ti-circle-check',
+            ],
+            'acceptable_with_measures' => [
+                __('Acceptable with supplementary measures', 'grcmanager'),
+                'bg-blue-subtle text-blue-emphasis',
+                'ti-shield-check',
+            ],
+            'not_acceptable'           => [
+                __('Not acceptable: suspend or end the transfer', 'grcmanager'),
+                'bg-red-subtle text-red-emphasis',
+                'ti-ban',
+            ],
         ];
     }
 
@@ -163,9 +179,15 @@ class TransferAssessment extends TransferAssessmentBase
             Rules::ALERT_REVIEW_OVERDUE           => __('Review of the assessment overdue', 'grcmanager'),
             Rules::ALERT_NOT_ACCEPTABLE           => __('Transfer concluded not acceptable', 'grcmanager'),
             Rules::ALERT_ADEQUACY_NOT_LISTED      => __('Country not in the list of adequacy decisions', 'grcmanager'),
-            Rules::ALERT_SUBPROCESSOR_UNASSESSED  => __('Sub-processor outside the EEA without assessment', 'grcmanager'),
+            Rules::ALERT_SUBPROCESSOR_UNASSESSED  => __(
+                'Sub-processor outside the EEA without assessment',
+                'grcmanager'
+            ),
             Rules::ALERT_DECISION_PENDING         => __('Change of sub-processor to be examined', 'grcmanager'),
-            Rules::ALERT_ACTIVITY_UNASSESSED      => __('Transfer outside the EU declared without assessment', 'grcmanager'),
+            Rules::ALERT_ACTIVITY_UNASSESSED      => __(
+                'Transfer outside the EU declared without assessment',
+                'grcmanager'
+            ),
             default                               => $alert,
         };
     }
@@ -223,7 +245,10 @@ class TransferAssessment extends TransferAssessmentBase
         [$label, $class] = match ($zone) {
             Rules::ZONE_EEA      => [__('EEA', 'grcmanager'), 'bg-green-subtle text-green-emphasis'],
             Rules::ZONE_ADEQUATE => [__('Adequacy decision', 'grcmanager'), 'bg-blue-subtle text-blue-emphasis'],
-            Rules::ZONE_THIRD    => [__('Third country without adequacy', 'grcmanager'), 'bg-orange-subtle text-orange-emphasis'],
+            Rules::ZONE_THIRD    => [
+                __('Third country without adequacy', 'grcmanager'),
+                'bg-orange-subtle text-orange-emphasis',
+            ],
             default              => ['', ''],
         };
         $scope = match (Rules::adequacyScope($code)) {
@@ -280,7 +305,9 @@ class TransferAssessment extends TransferAssessmentBase
         if ($isAdd || array_key_exists('name', $input)) {
             $input['name'] = trim((string) ($input['name'] ?? ''));
             if ($input['name'] === '') {
-                return self::refuse(__('Give the assessment a name, e.g. the transfer and its recipient.', 'grcmanager'));
+                return self::refuse(
+                    __('Give the assessment a name, e.g. the transfer and its recipient.', 'grcmanager')
+                );
             }
         }
         if ($isAdd || array_key_exists('destination_country', $input)) {
@@ -300,7 +327,9 @@ class TransferAssessment extends TransferAssessmentBase
             }
             $input[$field] = max(0, (int) $input[$field]);
             if ($input[$field] > 0 && !self::canSee($itemtype, $input[$field])) {
-                return self::refuse(__('A linked processing activity, supplier or sub-processor cannot be found.', 'grcmanager'));
+                return self::refuse(
+                    __('A linked processing activity, supplier or sub-processor cannot be found.', 'grcmanager')
+                );
             }
         }
         // Un sous-traitant ultérieur désigne aussi son fournisseur.
@@ -341,11 +370,15 @@ class TransferAssessment extends TransferAssessmentBase
     }
 
     /**
-     * @param class-string<CommonDBTM> $itemtype
+     * L'élément lié existe-t-il et la personne peut-elle le lire ? Types fixés par le code.
      */
     private static function canSee(string $itemtype, int $id): bool
     {
-        $item = new $itemtype();
+        $item = match ($itemtype) {
+            ProcessingActivity::class => new ProcessingActivity(),
+            SubProcessor::class       => new SubProcessor(),
+            default                   => new Supplier(),
+        };
 
         return $item->getFromDB($id) && $item->canViewItem();
     }
@@ -688,7 +721,12 @@ class TransferAssessment extends TransferAssessmentBase
         $count = (bool) ($_SESSION['glpishow_count_on_tabs'] ?? false)
             ? count(self::rows([self::fkFor($item) => (int) $item->getID()])) : 0;
 
-        return self::createTabEntry(self::getTypeName(Session::getPluralNumber()), $count, $item::class, self::getIcon());
+        return self::createTabEntry(
+            self::getTypeName(Session::getPluralNumber()),
+            $count,
+            $item::class,
+            self::getIcon()
+        );
     }
 
     private static function fkFor(CommonGLPI $item): string
@@ -813,7 +851,8 @@ class TransferAssessment extends TransferAssessmentBase
             ]) as $row
         ) {
             $id = (int) $row['id'];
-            if (Rules::activityNeedsAssessment(true, (string) $row['transfer_safeguards'], isset($counted[$id]) ? 1 : 0)) {
+            $assessed = isset($counted[$id]) ? 1 : 0;
+            if (Rules::activityNeedsAssessment(true, (string) $row['transfer_safeguards'], $assessed)) {
                 $activities[] = [
                     'name'       => (string) $row['name'],
                     'url'        => ProcessingActivity::getFormURLWithID($id),
@@ -836,7 +875,8 @@ class TransferAssessment extends TransferAssessmentBase
             $adequate[] = self::countryView($code);
         }
         usort($adequate, static fn (array $a, array $b): int => strcoll($a['name'], $b['name']));
-        TemplateRenderer::getInstance()->display('@grcmanager/transfer_assessment_overview.html.twig', self::overview() + [
+        $template = '@grcmanager/transfer_assessment_overview.html.twig';
+        TemplateRenderer::getInstance()->display($template, self::overview() + [
             'adequate'       => $adequate,
             'adequacy_as_of' => Rules::ADEQUACY_AS_OF,
             'adequacy_url'   => Rules::ADEQUACY_SOURCE,
@@ -884,7 +924,10 @@ class TransferAssessment extends TransferAssessmentBase
 
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/transfer_assessment_report.html.twig', [
             'report_title'       => sprintf(__('%1$s: %2$s'), self::getTypeName(1), (string) $fields['name']),
-            'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s'))),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
             'fields'             => $fields,
             'country'            => self::countryView((string) $fields['destination_country']),
             'tool'               => self::getTools()[(string) $fields['transfer_tool']] ?? '',

@@ -78,7 +78,10 @@ class SupplierSecurityTab extends CommonGLPI
             '@grcmanager/tabs/supplier_security.html.twig',
             ((bool) SupplierRisk::canView() ? self::tabData($item->getID(), date('Y-m-d')) : ['show_risks' => false])
                 // Issue #615 : sous-traitants ultérieurs, avec le droit du registre des traitements.
-                + ['subprocessors' => (bool) SubProcessor::canView() ? SubProcessor::supplierTabData($item->getID()) : null]
+                + [
+                    'subprocessors' => (bool) SubProcessor::canView()
+                        ? SubProcessor::supplierTabData($item->getID()) : null,
+                ]
         );
 
         return true;

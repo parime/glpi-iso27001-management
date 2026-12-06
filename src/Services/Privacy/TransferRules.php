@@ -29,10 +29,9 @@ namespace GlpiPlugin\Grcmanager\Services\Privacy;
  *   articles 44 à 49 (transferts) : https://eur-lex.europa.eu/eli/reg/2016/679/oj
  * - Clauses contractuelles types de 2021, décision d'exécution (UE) 2021/914 de la Commission
  *   (modules 1 à 4) : https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj
- * - Décisions d'adéquation de la Commission européenne :
- *   https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en
+ * - Décisions d'adéquation de la Commission européenne : adresse dans ADEQUACY_SOURCE ;
  * - Recommandations 01/2020 de l'EDPB sur les mesures complémentaires (évaluation de l'impact du
- *   transfert) : https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en
+ *   transfert) : adresse dans EDPB_SOURCE.
  *
  * MISE À JOUR DE LA LISTE DES PAYS ADÉQUATS : modifier ADEQUACY et ADEQUACY_AS_OF ci-dessous
  * d'après la page de la Commission, puis lancer tests/Unit/Services/Privacy/TransferRulesTest.php.

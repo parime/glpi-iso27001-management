@@ -92,7 +92,11 @@ class SubProcessor extends SubProcessorBase
             'pending'  => [__('To be examined', 'grcmanager'), 'bg-orange-subtle text-orange-emphasis', 'ti-hourglass'],
             'accepted' => [__('Accepted', 'grcmanager'), 'bg-green-subtle text-green-emphasis', 'ti-check'],
             'objected' => [__('Objected', 'grcmanager'), 'bg-red-subtle text-red-emphasis', 'ti-ban'],
-            'ended'    => [__('No longer used', 'grcmanager'), 'bg-secondary-subtle text-secondary-emphasis', 'ti-archive'],
+            'ended'    => [
+                __('No longer used', 'grcmanager'),
+                'bg-secondary-subtle text-secondary-emphasis',
+                'ti-archive',
+            ],
         ];
     }
 

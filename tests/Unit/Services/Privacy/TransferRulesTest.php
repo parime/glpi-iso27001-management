@@ -116,13 +116,17 @@ final class TransferRulesTest extends TestCase
     public function testSubProcessorAlerts(): void
     {
         $third = ['processing_country' => 'FR', 'storage_country' => 'IN', 'decision' => 'accepted'];
-        $this->assertSame([TransferRules::ALERT_SUBPROCESSOR_UNASSESSED], TransferRules::subProcessorAlerts($third, false));
+        $this->assertSame(
+            [TransferRules::ALERT_SUBPROCESSOR_UNASSESSED],
+            TransferRules::subProcessorAlerts($third, false)
+        );
         $this->assertSame([], TransferRules::subProcessorAlerts($third, true));
         $this->assertSame(
             [TransferRules::ALERT_DECISION_PENDING],
             TransferRules::subProcessorAlerts(['processing_country' => 'JP', 'decision' => 'pending'], false)
         );
-        $this->assertSame([], TransferRules::subProcessorAlerts(['storage_country' => 'IN', 'decision' => 'ended'], false));
+        $ended = ['storage_country' => 'IN', 'decision' => 'ended'];
+        $this->assertSame([], TransferRules::subProcessorAlerts($ended, false));
         $this->assertTrue(TransferRules::activityNeedsAssessment(true, 'scc', 0));
         $this->assertFalse(TransferRules::activityNeedsAssessment(true, 'adequacy', 0));
         $this->assertFalse(TransferRules::activityNeedsAssessment(true, '', 1));
