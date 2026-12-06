@@ -1,0 +1,79 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1255 : rapport de conformité du registre NIS2 Portugal (DL n.º 125/2025) d'une entité. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  <tr><td>{{ __('Classification', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ category_label }}</td></tr>
+  <tr><td>{{ __('Reference', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ law }}, {{ regulation }}</td></tr>
+  <tr><td>{{ __('Requirements', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.total }} ({{ __('%d not applicable', 'grcmanager')|format(summary.not_applicable) }})</td></tr>
+  <tr><td>{{ __('Implementation rate', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.rate is null ? '-' : summary.rate ~ ' %' }}</td></tr>
+  <tr><td>{{ __('Implemented requirements', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.done }} / {{ summary.applicable }}</td></tr>
+  <tr><td>{{ __('Overdue', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.overdue }}</td></tr>
+</table>
+
+<table class="grcmanager-pdf-table">
+  <thead>
+    <tr>
+      <th>{{ __('Theme', 'grcmanager') }}</th>
+      <th>{{ __('Requirements', 'grcmanager') }}</th>
+      <th>{{ __('Implementation rate', 'grcmanager') }}</th>
+      <th>{{ __('Overdue', 'grcmanager') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for theme in themes %}
+      <tr>
+        <td>{{ theme.number }}. {{ theme.name }}</td>
+        <td>{{ theme.summary.total }}</td>
+        <td>{{ theme.summary.rate is null ? '-' : theme.summary.rate ~ ' %' }}</td>
+        <td>{{ theme.summary.overdue }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for theme in themes %}
+  <h2>{{ theme.number }}. {{ theme.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">{{ __('Requirement', 'grcmanager') }}</th>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Applicability', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Implementation status', 'grcmanager') }}</th>
+        <th style="width: 13%;">{{ __('Owner', 'grcmanager') }}</th>
+        <th style="width: 10%;">{{ __('Due date', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in theme.lines %}
+        <tr>
+          <td><strong>{{ line.code }}</strong></td>
+          <td>{{ line.title }}<br>{{ line.source }}</td>
+          <td>{{ line.applicability_label }}</td>
+          <td>{{ line.status_label }}</td>
+          <td>{{ line.owner }}</td>
+          <td>{{ line.due_date }}{% if line.overdue %} ({{ __('overdue', 'grcmanager') }}){% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<p style="font-size: 8px; color: #6c757d;">
+  {{ __('Only the text published in the Diário da República is authentic; English and French translations are made by this project.', 'grcmanager') }}
+</p>
