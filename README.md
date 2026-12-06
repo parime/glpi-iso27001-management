@@ -499,6 +499,16 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   les articles 20 et 23 sont résumés. © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée
   (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de l'UE
   fait foi. La correspondance avec l'Annexe A ISO 27001 est indicative et établie par ce projet.
+- **NIS2 Portugal** (déclinaison facultative) : Decreto-Lei n.º 125/2025 du 4 décembre 2025
+  ([Diário da República](https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401),
+  1.ª série, n.º 234), qui approuve le Regime Jurídico da Cibersegurança, et Regulamento
+  n.º 756/2026 du CNCS
+  ([Diário da República](https://diariodarepublica.pt/dr/detalhe/regulamento/756-2026-1134399056),
+  2.ª série, n.º 118). Catalogue de 34 exigences proposé par
+  [spyki77](https://github.com/spyki77) (issue #1255) : textes portugais, articles sources,
+  références du QNRCS et correspondance indicative avec l'Annexe A ISO 27001. Traductions anglaise et
+  française et correspondance avec NIS2 faites par ce projet. Seul le texte publié au Diário da
+  República fait foi.
 - **Règlement (UE) 2022/2554 « DORA »** : intitulés de 19 articles clés (5 à 45) d'après les versions
   officielles française, anglaise et italienne publiées sur
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) ; les exigences sont résumées par ce
