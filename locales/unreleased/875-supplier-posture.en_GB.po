@@ -166,3 +166,6 @@ msgstr "Domains checked per run of the automatic task"
 
 msgid "The automatic task checks again the domains not checked for %d days, oldest first."
 msgstr "The automatic task checks again the domains not checked for %d days, oldest first."
+
+msgid "Point checked"
+msgstr "Point checked"

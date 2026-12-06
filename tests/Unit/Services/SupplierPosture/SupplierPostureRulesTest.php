@@ -38,7 +38,7 @@ final class SupplierPostureRulesTest extends TestCase
      * @param list<string> $caa
      * @return array<string, mixed>
      */
-    private static function result(
+    private static function posture(
         array $tls = [],
         array $rdap = [],
         array $txt = ['v=spf1 include:_spf.example.net -all'],
@@ -66,7 +66,7 @@ final class SupplierPostureRulesTest extends TestCase
 
     public function testCleanDomainHasNoGap(): void
     {
-        $result = self::result();
+        $result = self::posture();
         $this->assertSame([], self::codes($result));
         $this->assertSame('success', Rules::worst(Rules::findings($result, self::TODAY)));
         $this->assertSame('-all', $result['spf']['all']);
@@ -87,39 +87,39 @@ final class SupplierPostureRulesTest extends TestCase
 
     public function testMailGaps(): void
     {
-        $this->assertSame(['spf_missing', 'dmarc_missing'], self::codes(self::result([], [], [], [])));
+        $this->assertSame(['spf_missing', 'dmarc_missing'], self::codes(self::posture([], [], [], [])));
         $this->assertSame(
             ['spf_pass_all', 'dmarc_none'],
-            self::codes(self::result([], [], ['v=spf1 +all'], ['v=DMARC1; p=none']))
+            self::codes(self::posture([], [], ['v=spf1 +all'], ['v=DMARC1; p=none']))
         );
-        $this->assertSame(['spf_softfail'], self::codes(self::result([], [], ['v=spf1 mx ~all'])));
+        $this->assertSame(['spf_softfail'], self::codes(self::posture([], [], ['v=spf1 mx ~all'])));
         $this->assertSame(
             ['spf_neutral', 'dmarc_invalid'],
-            self::codes(self::result([], [], ['v=spf1 mx'], ['v=DMARC1; p=bad']))
+            self::codes(self::posture([], [], ['v=spf1 mx'], ['v=DMARC1; p=bad']))
         );
     }
 
     public function testTlsGaps(): void
     {
-        $this->assertSame(['tls_untrusted'], self::codes(self::result(['trusted' => false])));
-        $this->assertSame(['tls_expired'], self::codes(self::result(['expires' => '2026-05-01'])));
-        $this->assertSame(['tls_expiring'], self::codes(self::result(['expires' => '2026-06-20'])));
-        $this->assertSame(['tls_old_protocol'], self::codes(self::result(['protocol' => 'TLSv1.1'])));
-        $this->assertSame(['tls_unreachable'], self::codes(self::result(['status' => 'unreachable'])));
-        $this->assertSame(['tls_internal'], self::codes(self::result(['status' => 'internal'])));
-        $this->assertSame([], self::codes(self::result(['status' => 'unavailable'])));
+        $this->assertSame(['tls_untrusted'], self::codes(self::posture(['trusted' => false])));
+        $this->assertSame(['tls_expired'], self::codes(self::posture(['expires' => '2026-05-01'])));
+        $this->assertSame(['tls_expiring'], self::codes(self::posture(['expires' => '2026-06-20'])));
+        $this->assertSame(['tls_old_protocol'], self::codes(self::posture(['protocol' => 'TLSv1.1'])));
+        $this->assertSame(['tls_unreachable'], self::codes(self::posture(['status' => 'unreachable'])));
+        $this->assertSame(['tls_internal'], self::codes(self::posture(['status' => 'internal'])));
+        $this->assertSame([], self::codes(self::posture(['status' => 'unavailable'])));
     }
 
     public function testDomainExpiryAndCaa(): void
     {
-        $this->assertSame(['domain_expired'], self::codes(self::result([], ['expires' => '2026-01-01'])));
-        $this->assertSame(['domain_expiring'], self::codes(self::result([], ['expires' => '2026-06-15'])));
+        $this->assertSame(['domain_expired'], self::codes(self::posture([], ['expires' => '2026-01-01'])));
+        $this->assertSame(['domain_expiring'], self::codes(self::posture([], ['expires' => '2026-06-15'])));
         $this->assertSame(
             ['domain_expiry_unknown'],
-            self::codes(self::result([], ['status' => 'unavailable', 'expires' => null]))
+            self::codes(self::posture([], ['status' => 'unavailable', 'expires' => null]))
         );
-        $this->assertSame(['caa_missing'], self::codes(self::result([], [], caa: [])));
-        $danger = Rules::findings(self::result(['trusted' => false], ['expires' => '2026-06-15']), self::TODAY);
+        $this->assertSame(['caa_missing'], self::codes(self::posture([], [], caa: [])));
+        $danger = Rules::findings(self::posture(['trusted' => false], ['expires' => '2026-06-15']), self::TODAY);
         $this->assertSame('danger', Rules::worst($danger));
     }
 
@@ -170,7 +170,7 @@ final class SupplierPostureRulesTest extends TestCase
 
     public function testStoredResultIsBounded(): void
     {
-        $result = self::result(['issuer' => str_repeat('x', 400), 'expires' => 'not a date']);
+        $result = self::posture(['issuer' => str_repeat('x', 400), 'expires' => 'not a date']);
         $this->assertSame(255, mb_strlen($result['tls']['issuer']));
         $this->assertNull($result['tls']['expires']);
         $this->assertSame(['spf', 'dmarc', 'caa', 'tls', 'rdap'], array_values(array_intersect(

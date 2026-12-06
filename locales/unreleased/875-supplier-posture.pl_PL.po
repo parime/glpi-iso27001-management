@@ -166,3 +166,6 @@ msgstr "Domeny sprawdzane w jednym uruchomieniu zadania automatycznego"
 
 msgid "The automatic task checks again the domains not checked for %d days, oldest first."
 msgstr "Zadanie automatyczne ponownie sprawdza domeny niesprawdzane od %d dni, najstarsze najpierw."
+
+msgid "Point checked"
+msgstr "Sprawdzany element"

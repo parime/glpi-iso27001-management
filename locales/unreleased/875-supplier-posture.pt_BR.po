@@ -166,3 +166,6 @@ msgstr "Domínios verificados por execução da ação automática"
 
 msgid "The automatic task checks again the domains not checked for %d days, oldest first."
 msgstr "A ação automática verifica novamente os domínios não verificados há %d dias, os mais antigos primeiro."
+
+msgid "Point checked"
+msgstr "Ponto verificado"

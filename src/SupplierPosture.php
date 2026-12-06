@@ -461,14 +461,20 @@ class SupplierPosture extends CommonGLPI
         }
         $limit = date('Y-m-d H:i:s', time() - self::REVIEW_DAYS * DAY_TIMESTAMP);
         $count = 0;
+        $table = SupplierPostureTables::POSTURES;
         foreach (
             $DB->request([
-                'FROM'  => SupplierPostureTables::POSTURES,
-                'WHERE' => [
-                    'NOT' => ['domain' => ''],
-                    'OR'  => [['last_check' => null], ['last_check' => ['<', $limit]]],
+                'SELECT'     => [SupplierPostureTables::POSTURES . '.*'],
+                'FROM'       => SupplierPostureTables::POSTURES,
+                'INNER JOIN' => self::activeSupplierJoin(),
+                'WHERE'      => [
+                    'NOT' => [SupplierPostureTables::POSTURES . '.domain' => ''],
+                    'OR'  => [
+                        [SupplierPostureTables::POSTURES . '.last_check' => null],
+                        [SupplierPostureTables::POSTURES . '.last_check' => ['<', $limit]],
+                    ],
                 ],
-                'ORDER' => ['last_check ASC', 'id ASC'],
+                'ORDER'      => [$table . '.last_check ASC', $table . '.id ASC'],
                 'LIMIT' => self::budget(),
             ]) as $row
         ) {
@@ -688,6 +694,25 @@ class SupplierPosture extends CommonGLPI
         return $line($key, $label, $color, $icon, $text, $detail);
     }
 
+    /**
+     * Jointure sur les fournisseurs encore présents (ni supprimés ni à la corbeille) : la ligne d'un
+     * fournisseur purgé n'est plus relue ni comptée.
+     *
+     * @return array<string, mixed>
+     */
+    private static function activeSupplierJoin(): array
+    {
+        return [
+            Supplier::getTable() => [
+                'ON' => [
+                    Supplier::getTable()             => 'id',
+                    SupplierPostureTables::POSTURES => 'suppliers_id',
+                    ['AND' => [Supplier::getTable() . '.is_deleted' => 0]],
+                ],
+            ],
+        ];
+    }
+
     public static function actionUrl(): string
     {
         global $CFG_GLPI;
@@ -737,11 +762,13 @@ class SupplierPosture extends CommonGLPI
             return null;
         }
         $summary = ['total' => 0, 'checked' => 0, 'danger' => 0, 'success' => 0];
+        $table = SupplierPostureTables::POSTURES;
         foreach (
             $DB->request([
-                'SELECT' => ['last_check', 'worst'],
-                'FROM'   => SupplierPostureTables::POSTURES,
-                'WHERE'  => getEntitiesRestrictCriteria(SupplierPostureTables::POSTURES),
+                'SELECT'     => [$table . '.last_check', $table . '.worst'],
+                'FROM'       => SupplierPostureTables::POSTURES,
+                'INNER JOIN' => self::activeSupplierJoin(),
+                'WHERE'      => getEntitiesRestrictCriteria(SupplierPostureTables::POSTURES),
             ]) as $row
         ) {
             $summary['total']++;
