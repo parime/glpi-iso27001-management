@@ -25,9 +25,10 @@ concurrency:
 
 jobs:
   security:
-    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.12.2
+    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@mesure/1149-temps-parcours
     with:
       plugin-key: grcmanager
+      security-ref: mesure/1149-temps-parcours
       # Contrôles lourds (vrai GLPI : onglets et notifications, intégration en français, mise à
       # jour, parcours des pages) seulement si la PR touche autre chose que la documentation ; tout
       # tourne sur les push (main, dev) et les publications. Même liste que le job detect de ci.yml.
