@@ -448,11 +448,21 @@ final class LibreNmsDriver implements MonitoringDriver
     }
 
     /**
+     * Fuseau des horodatages de LibreNMS (TIMESTAMP_ZONE), vide = fuseau de GLPI. Passé par une
+     * méthode : la constante reste vide tant que le fuseau n'est pas vérifié sur une vraie instance.
+     */
+    private static function timestampZone(): string
+    {
+        return self::TIMESTAMP_ZONE;
+    }
+
+    /**
      * Heure d'un timestamp « Y-m-d H:i:s » lu dans TIMESTAMP_ZONE ; null si le format diffère.
      */
     public static function timestamp(string $value): ?int
     {
-        $zone = new DateTimeZone(self::TIMESTAMP_ZONE !== '' ? self::TIMESTAMP_ZONE : date_default_timezone_get());
+        $configured = self::timestampZone();
+        $zone = new DateTimeZone($configured !== '' ? $configured : date_default_timezone_get());
         $date = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $value, $zone);
 
         return $date !== false && $date->format('Y-m-d H:i:s') === $value ? $date->getTimestamp() : null;
