@@ -105,12 +105,12 @@ class PolicyCoverage extends CommonGLPI
 
     public static function getControlTabURL(int $controlsId): string
     {
-        return Control::getFormURLWithID($controlsId) . '&forcetab=' . rawurlencode(self::class . '$1');
+        return TabLink::forItem(Control::class, $controlsId, self::class);
     }
 
     public static function getPolicyTabURL(int $policiesId): string
     {
-        return Policy::getFormURLWithID($policiesId) . '&forcetab=' . rawurlencode(self::class . '$1');
+        return TabLink::forItem(Policy::class, $policiesId, self::class);
     }
 
     /**

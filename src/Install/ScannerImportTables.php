@@ -27,6 +27,10 @@ use Migration;
  * rapport, ou importer l'analyse suivante, met à jour le constat au lieu d'en créer un autre. Un
  * même rapport (report_uuid) n'a qu'une ligne d'import par entité. Le fichier n'est pas conservé.
  *
+ * Issue #841 : formats du commerce (Nessus, Qualys, InsightVM). Suivi d'un import à l'autre : constats
+ * apparus (ou réapparus) et persistants comptés par import, à côté des corrigés ; origine du score
+ * de chaque constat (CVSS v3, v2, niveau de l'outil ou inconnu).
+ *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation. Aucune autre table n'est
  * modifiée.
  */
@@ -59,6 +63,8 @@ final class ScannerImportTables implements FeatureTables
                 `medium_count` int NOT NULL DEFAULT 0,
                 `low_count` int NOT NULL DEFAULT 0,
                 `resolved_count` int NOT NULL DEFAULT 0 COMMENT 'Constats absents de cette analyse',
+                `new_count` int NOT NULL DEFAULT 0,
+                `persistent_count` int NOT NULL DEFAULT 0,
                 `file_name` varchar(255) NOT NULL DEFAULT '',
                 `file_sha256` char(64) NOT NULL DEFAULT '',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0,
@@ -83,6 +89,7 @@ final class ScannerImportTables implements FeatureTables
                 `name` varchar(255) NOT NULL DEFAULT '',
                 `family` varchar(128) NOT NULL DEFAULT '',
                 `severity` decimal(3,1) NOT NULL DEFAULT 0.0 COMMENT 'Score CVSS 0 a 10',
+                `score_source` varchar(16) NOT NULL DEFAULT '',
                 `qod` int DEFAULT NULL COMMENT 'Qualite de detection (%)',
                 `cves` text,
                 `solution_type` varchar(32) NOT NULL DEFAULT '',
@@ -105,8 +112,26 @@ final class ScannerImportTables implements FeatureTables
         }
     }
 
+    /**
+     * Issue #841 : colonnes ajoutées aux tables créées par #543.
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::IMPORTS) && !$DB->fieldExists(self::IMPORTS, 'new_count')) {
+            $migration->addField(self::IMPORTS, 'new_count', 'int NOT NULL DEFAULT 0', ['after' => 'resolved_count']);
+            $migration->addField(self::IMPORTS, 'persistent_count', 'int NOT NULL DEFAULT 0', [
+                'after' => 'new_count',
+            ]);
+            $migration->migrationOneTable(self::IMPORTS);
+        }
+        if ($DB->tableExists(self::FINDINGS) && !$DB->fieldExists(self::FINDINGS, 'score_source')) {
+            $migration->addField(self::FINDINGS, 'score_source', "varchar(16) NOT NULL DEFAULT ''", [
+                'after' => 'severity',
+            ]);
+            $migration->migrationOneTable(self::FINDINGS);
+        }
     }
 
     public static function uninstall(Migration $migration): void

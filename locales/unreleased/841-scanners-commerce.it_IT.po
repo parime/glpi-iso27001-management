@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) into the ISMS: each finding is matched to a GLPI computer, kept from one scan to the next and marked fixed when a later scan of the same host no longer reports it."
+msgstr "Porta nell'SGSI i risultati del suo scanner di vulnerabilità di rete (Greenbone / OpenVAS, Tenable Nessus, Qualys VM o Rapid7 InsightVM): ogni rilievo viene collegato a un computer GLPI, conservato da una scansione all'altra e segnato come corretto quando una scansione successiva dello stesso host non lo segnala più."
+
+msgid "Import the exported report after each scan, match the hosts that were not recognised, then handle the critical and high findings first, within the remediation deadlines of the plugin (ticket proposed on click only). Only files are read: nothing is changed automatically, neither in GLPI nor on the scanner."
+msgstr "Importi il rapporto esportato dopo ogni scansione, colleghi gli host non riconosciuti, poi tratti prima i rilievi critici ed elevati, entro i termini di correzione del plugin (ticket proposto solo con un clic). Vengono letti solo file: nulla viene modificato automaticamente, né in GLPI né sullo scanner."
+
+msgid "Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV export."
+msgstr "Formato non riconosciuto: importi un rapporto XML di Greenbone (OpenVAS), un file .nessus di Nessus, un rapporto di scansione XML di Qualys o un'esportazione CSV di Rapid7 InsightVM."
+
+msgid "Export the report of a finished scan from your scanner, then import the file here. Each finding is matched to the GLPI computer of the same name or IP address. Importing the same report again updates it without creating duplicates; a finding missing from a later scan of the same host is marked fixed."
+msgstr "Esporti dal suo scanner il rapporto di una scansione terminata, poi importi qui il file. Ogni rilievo viene collegato al computer GLPI con lo stesso nome o lo stesso indirizzo IP. Importare di nuovo lo stesso rapporto lo aggiorna senza creare duplicati; un rilievo assente da una scansione successiva dello stesso host viene segnato come corretto."
+
+msgid "open the report, choose Download and the XML format."
+msgstr "apra il rapporto, scelga Scarica e il formato XML."
+
+msgid "in the scan, choose Report, then the Nessus format (.nessus file)."
+msgstr "nella scansione, scelga Report, poi il formato Nessus (file .nessus)."
+
+msgid "generate a host-based scan report in the XML format, then download it."
+msgstr "generi un rapporto di scansione per host in formato XML, poi lo scarichi."
+
+msgid "create a report in the CSV Export format with at least the columns Asset IP Address, Vulnerability ID and Vulnerability Test Result Code."
+msgstr "crei un rapporto in formato CSV Export con almeno le colonne Asset IP Address, Vulnerability ID e Vulnerability Test Result Code."
+
+#, php-format
+msgid "%d MB at most. The file itself is not kept: only the findings."
+msgstr "Al massimo %d MB. Il file non viene conservato: solo i rilievi."
+
+msgid "Download an example file:"
+msgstr "Scarica un file di esempio:"
+
+msgid "No report imported yet. Import a report from your vulnerability scanner to list the vulnerabilities found on the network."
+msgstr "Nessun rapporto ancora importato. Importi un rapporto del suo scanner di vulnerabilità per elencare le vulnerabilità trovate sulla rete."
+
+msgid "These CVEs are already listed in the fleet vulnerabilities for this computer (software watch or EDR): the finding is not counted twice in the 360° security view."
+msgstr "Queste CVE figurano già nelle vulnerabilità del parco per questo computer (monitoraggio del software o EDR): il rilievo non viene contato due volte nella vista Sicurezza 360°."
+
+#, php-format
+msgid "Already known in the fleet: %s"
+msgstr "Già nota nel parco: %s"
+
+msgid "Another scanner reports the same CVEs on this computer: the finding is counted once in the 360° security view."
+msgstr "Un altro scanner segnala le stesse CVE su questo computer: il rilievo viene contato una sola volta nella vista Sicurezza 360°."
+
+#, php-format
+msgid "Also seen by: %s"
+msgstr "Visto anche da: %s"
+
+msgid "Appeared"
+msgstr "Comparso"
+
+#, php-format
+msgid "Present for %d day(s)"
+msgstr "Presente da %d giorno/i"
+
+#, php-format
+msgid "Fixed after %d day(s)"
+msgstr "Corretto dopo %d giorno/i"
+
+msgid "Remediation deadlines are shown once the deadline policy is enabled."
+msgstr "I termini di correzione vengono mostrati una volta attivata la politica dei termini."
+
+msgid "Configure the remediation deadlines"
+msgstr "Configurare i termini di correzione"
+
+msgid "New or reappeared"
+msgstr "Nuovi o ricomparsi"
+
+msgid "Still present"
+msgstr "Ancora presenti"
+
+msgid "No CVSS score in the report: severity treated as medium, like any unknown severity in the plugin."
+msgstr "Nessun punteggio CVSS nel rapporto: gravità trattata come media, come ogni gravità sconosciuta nel plugin."
+
+msgid "Level given by the scanner, without a CVSS score of the same level in the report."
+msgstr "Livello indicato dallo scanner, senza punteggio CVSS dello stesso livello nel rapporto."
+
+msgid "Choose a report exported from the scanner: XML (Greenbone, Qualys), .nessus (Nessus) or CSV (InsightVM)."
+msgstr "Scelga un rapporto esportato dallo scanner: XML (Greenbone, Qualys), .nessus (Nessus) o CSV (InsightVM)."
+
+#, php-format
+msgid "Follow-up: %1$d finding(s) new or reappeared, %2$d still present since the previous scan."
+msgstr "Andamento: %1$d rilievo/i nuovo/i o ricomparso/i, %2$d ancora presente/i dalla scansione precedente."
+
+#, php-format
+msgid "%d more already counted (fleet vulnerabilities or another scanner)."
+msgstr "%d altri già contati (vulnerabilità del parco o altro scanner)."

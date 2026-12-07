@@ -40,6 +40,13 @@ namespace GlpiPlugin\Grcmanager\Services\Monitoring;
  * alarmcode) ; alarms_total (facultatif) = nombre d'alarmes lues avant la troncature à la limite du
  * pilote (0 si rien n'a été tronqué).
  *
+ * Issue #945 : availability (facultatif) = disponibilité de chaque hôte mesurée par l'outil sur la
+ * période (AvailabilityRules::normalizeRow() : hostid, rate en %, method icmp, agent ou tool, seconds
+ * mesurées, estimated_seconds), fournie seulement par un pilote qui déclare
+ * CAPABILITY_HOST_AVAILABILITY ; availability_error (facultatif) = code d'erreur de cette mesure,
+ * qui n'empêche pas la lecture du reste. Sans mesure, la disponibilité d'un actif est déduite des
+ * problèmes de gravité haute, et l'interface le dit.
+ *
  * @phpstan-type HostRow array{hostid: string, host: string, name: string, monitored: bool,
  *     ips: list<string>, dns: list<string>, availability: list<int>, serial: string}
  * @phpstan-type ProblemRow array{eventid: string, hostid: string, name: string, severity: int, clock: int,
@@ -47,9 +54,11 @@ namespace GlpiPlugin\Grcmanager\Services\Monitoring;
  * @phpstan-type ServiceRow array{slaid: string, sla_name: string, slo: ?float, serviceid: string,
  *     service_name: string, sli: ?float, sli_previous: ?float, downtime: int, period_from: ?int,
  *     period_to: ?int}
+ * @phpstan-type AvailabilityRow array{hostid: string, rate: float, method: string, seconds: int,
+ *     estimated_seconds: int}
  * @phpstan-type FetchResult array{version: string, hosts: list<HostRow>, problems: list<ProblemRow>,
  *     services: list<ServiceRow>, sla_supported: bool, truncated: bool, complete: bool, error: string,
- *     alarms_total?: int}
+ *     alarms_total?: int, availability?: list<AvailabilityRow>, availability_error?: string}
  */
 interface MonitoringDriver
 {
@@ -61,6 +70,12 @@ interface MonitoringDriver
     public const CAPABILITY_SERIAL = 'serial';
     /** Heure de retour à la normale des problèmes résolus. */
     public const CAPABILITY_RECOVERY = 'recovery';
+    /**
+     * Issue #945 : disponibilité de chaque hôte mesurée par l'outil (Zabbix : ping ICMP ou de
+     * l'agent ; un autre outil : son propre pourcentage, méthode « tool »), clé « availability » de
+     * fetch(). Absente ou fausse : disponibilité déduite des problèmes de gravité haute.
+     */
+    public const CAPABILITY_HOST_AVAILABILITY = 'host_availability';
 
     /** Clé de l'outil (colonne « source » des lignes stockées) : zabbix, opmanager. */
     public function source(): string;
@@ -81,7 +96,8 @@ interface MonitoringDriver
     public function fetch(int $periodDays, int $now): array;
 
     /**
-     * Ce que l'outil fournit (constantes CAPABILITY_*) : ce qui manque est masqué à l'écran.
+     * Ce que l'outil fournit (constantes CAPABILITY_*) : ce qui manque est masqué à l'écran ou
+     * signalé. Une capacité absente du tableau vaut false.
      *
      * @return array<string, bool>
      */
