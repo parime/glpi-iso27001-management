@@ -6,7 +6,8 @@ inscrits dans des journaux publics (transparence des certificats) : on y retrouv
 sans contacter aucun de vos serveurs.
 
 1. Un administrateur ouvre **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc
-   **Surface d'attaque externe**. Il active la recherche (désactivée par défaut), puis ajoute les
+   **Surface d'attaque externe**. Il active le module (désactivé par défaut ; l'onglet n'apparaît
+   qu'ensuite), puis ajoute les
    domaines de l'organisation, par exemple `example.org`, et active ceux à rechercher. Seul le nom de
    domaine est envoyé au service public crt.sh.
 2. Dans **Parc > Sécurité du parc**, groupe **Sauvegardes et réseau**, onglet **Surface d'attaque

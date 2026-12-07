@@ -63,7 +63,7 @@ final class AttackSurfaceBlock extends ConfigBlock
     public static function data(): array
     {
         return [
-            'attack_surface' => [
+            'attack_surface_settings' => [
                 'enabled'      => ExternalAttackSurface::isEnabled(),
                 'budget'       => ExternalAttackSurface::budget(),
                 'max_budget'   => ExternalAttackSurface::MAX_BUDGET,
@@ -71,7 +71,6 @@ final class AttackSurfaceBlock extends ConfigBlock
                 'service_name' => ExternalAttackSurface::SERVICE_NAME,
                 'service_url'  => ExternalAttackSurface::SERVICE_URL,
                 'domains'      => ExternalAttackSurface::domainRows(),
-                'page_url'     => ExternalAttackSurface::getSearchURL(),
                 'can_edit'     => (bool) Session::haveRight('config', UPDATE),
             ],
         ];

@@ -6,7 +6,8 @@ logs (certificate transparency): the published names can be found there, without
 your servers.
 
 1. An administrator opens **Setup > Plugins > GRC Manager**, **Connectors** tab, **External attack
-   surface** block. They enable the search (disabled by default), then add the domains of the
+   surface** block. They enable the module (disabled by default; the tab only appears afterwards),
+   then add the domains of the
    organisation, for example `example.org`, and enable the ones to search. Only the domain name is
    sent to the public service crt.sh.
 2. In **Assets > Asset security**, **Backups and network** group, **External attack surface** tab,

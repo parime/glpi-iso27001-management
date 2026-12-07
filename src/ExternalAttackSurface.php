@@ -119,7 +119,8 @@ class ExternalAttackSurface extends CommonGLPI
 
     public static function getMenuContent()
     {
-        if (!self::canView()) {
+        // Module désactivé par défaut : l'entrée de menu n'apparaît qu'une fois activé (charte, section 9).
+        if (!self::isEnabled() || !self::canView()) {
             return false;
         }
 
