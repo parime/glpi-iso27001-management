@@ -1190,7 +1190,7 @@ class UptimeKumaMonitoring extends CommonGLPI
             ? PluginGrcmanagerSecurityIncident::getFormURLWithID($monitor['incident_id']) : '';
         // Annonce aux utilisateurs : onglet « Communication de crise » de l'incident (#616).
         $monitor['crisis_url'] = $monitor['incident_id'] > 0 && CrisisCommunication::canView()
-            ? $monitor['incident_url'] . '&forcetab=' . rawurlencode(CrisisCommunication::class . '$1') : '';
+            ? TabLink::url($monitor['incident_url'], CrisisCommunication::class) : '';
         $monitor['can_propose'] = $monitor['long_outage'] && !self::hasIncidentForOutage($monitor);
 
         return $monitor;

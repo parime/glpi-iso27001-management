@@ -112,7 +112,7 @@ class SupplierSecurityTab extends CommonGLPI
                 'id'              => (int) $row['id'],
                 'title'           => (string) $row['title'],
                 'url'             => $riskUrl,
-                'questionnaires'  => $riskUrl . '&forcetab=' . rawurlencode(SupplierAssessment::class . '$1'),
+                'questionnaires'  => TabLink::url($riskUrl, SupplierAssessment::class),
                 'risk_level'      => (string) $row['risk_level'],
                 'status'          => (string) $row['status'],
                 'review_date'     => $review,

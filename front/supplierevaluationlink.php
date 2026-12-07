@@ -22,6 +22,7 @@ use GlpiPlugin\Grcmanager\Config\Block\SupplierPortalBlock;
 use GlpiPlugin\Grcmanager\SupplierEvaluation;
 use GlpiPlugin\Grcmanager\SupplierEvaluationLink;
 use GlpiPlugin\Grcmanager\SupplierRisk;
+use GlpiPlugin\Grcmanager\TabLink;
 
 // Issue #865, lot 2 : lien sécurisé de réponse du fournisseur, côté GLPI : création et révocation
 // d'un lien, relecture puis enregistrement ou rejet des réponses reçues (droit de modifier
@@ -45,7 +46,7 @@ $evaluation->check($id, UPDATE);
 if (!SupplierEvaluationLink::canManage($evaluation)) {
     throw new AccessDeniedHttpException();
 }
-$back = SupplierEvaluation::getFormURLWithID($id) . '&forcetab=' . rawurlencode(SupplierEvaluationLink::class . '$1');
+$back = TabLink::forItem(SupplierEvaluation::class, $id, SupplierEvaluationLink::class);
 
 if (isset($_POST['create_link'])) {
     if (!SupplierEvaluationLink::isEnabled()) {

@@ -22,20 +22,20 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonGLPI;
 use Computer;
-use ComputerType;
 use CronTask;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
-use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
-use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
+use GlpiPlugin\Grcmanager\Services\Monitoring\AvailabilityRules;
 use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerAlarmMemory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Reconciliation\HostReconciliation;
 use Html;
 use NetworkEquipment;
 use PluginGrcmanagerSecurityIncident;
@@ -71,11 +71,6 @@ class ZabbixMonitoring extends CommonGLPI
 
     /** Actifs, hôtes et problèmes listés au plus sur la page (écarts d'abord). */
     public const MAX_ROWS = 300;
-
-    /** Numéros de série trop génériques pour rapprocher un hôte. */
-    private const GENERIC_SERIALS = [
-        'to be filled by o.e.m.', 'default string', 'system serial number', 'none', 'n/a', '0', '123456789',
-    ];
 
     /** @var array<string, mixed>|null calcul de la requête (session) */
     private static ?array $memo = null;
@@ -201,12 +196,29 @@ class ZabbixMonitoring extends CommonGLPI
     }
 
     /**
+     * Issue #945 : comment la disponibilité d'un hôte a été mesurée (AvailabilityRules::METHOD_*).
+     *
+     * @return array<string, string>
+     */
+    public static function methodLabels(): array
+    {
+        return [
+            AvailabilityRules::METHOD_ICMP  => __('ICMP ping', 'grcmanager'),
+            AvailabilityRules::METHOD_AGENT => __('Agent ping', 'grcmanager'),
+            AvailabilityRules::METHOD_TOOL  => sprintf(__('Measured by %s', 'grcmanager'), ZabbixConfig::typeName()),
+        ];
+    }
+
+    /**
      * Message d'une erreur de lecture (jamais le jeton ni l'adresse complète).
      */
     public static function errorMessage(string $code, ?string $source = null): string
     {
         if (($source ?? ZabbixConfig::type()) === OpManagerDriver::SOURCE) {
             return self::opManagerErrorMessage($code);
+        }
+        if (($source ?? ZabbixConfig::type()) === LibreNmsDriver::SOURCE) {
+            return self::libreNmsErrorMessage($code);
         }
 
         return match ($code) {
@@ -281,6 +293,40 @@ class ZabbixMonitoring extends CommonGLPI
         };
     }
 
+    /**
+     * Issue #1284 : messages propres à LibreNMS (jeton d'API, droits de son utilisateur).
+     */
+    private static function libreNmsErrorMessage(string $code): string
+    {
+        return match ($code) {
+            ZabbixClient::ERROR_CONFIG       => __(
+                'Enter the address of the LibreNMS server and an API token first.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNAUTHORIZED => __(
+                'LibreNMS refused the API token: check that it is valid and that its user still exists.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_FORBIDDEN    => __(
+                'LibreNMS refused access: give the user of the token the Global Read level.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_INTERNAL     => __(
+                'The LibreNMS server has an internal address, refused by default: allow internal addresses in '
+                    . 'the plugin configuration page (Outgoing connections).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNREACHABLE  => __(
+                'The LibreNMS server could not be reached: check the address, the network access or the GLPI '
+                    . 'proxy.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from LibreNMS.', 'grcmanager'),
+            'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
+            default                          => __('LibreNMS returned an unexpected answer.', 'grcmanager'),
+        };
+    }
+
     // ------------------------------------------------------------------ Lecture.
 
     /**
@@ -319,7 +365,16 @@ class ZabbixMonitoring extends CommonGLPI
         $hosts = $fetch['hosts'];
         $problems = $fetch['problems'];
         $services = $fetch['services'];
-        self::store(ZabbixConfig::entity(), $driver->source(), $hosts, $problems, $services, $nowDate);
+        // Issue #945 : disponibilité mesurée, seulement si le pilote déclare la savoir fournir.
+        $capable = (bool) ($driver->capabilities()[MonitoringDriver::CAPABILITY_HOST_AVAILABILITY] ?? false);
+        $availability = [];
+        foreach ($capable ? ($fetch['availability'] ?? []) : [] as $row) {
+            $row = AvailabilityRules::normalizeRow($row);
+            if ($row !== null) {
+                $availability[$row['hostid']] = $row;
+            }
+        }
+        self::store(ZabbixConfig::entity(), $driver->source(), $hosts, $problems, $services, $nowDate, $availability);
         $result = [
             'error'     => '',
             'hosts'     => count($hosts),
@@ -337,6 +392,9 @@ class ZabbixMonitoring extends CommonGLPI
             'truncated'     => $fetch['truncated'],
             'sla_supported' => $fetch['sla_supported'],
             'alarms_total'  => (int) ($fetch['alarms_total'] ?? 0),
+            'availability_capable' => $capable,
+            'availability_hosts'   => count($availability),
+            'availability_error'   => $capable ? (string) ($fetch['availability_error'] ?? '') : '',
         ]);
         AuditLog::record('import', self::class, 0, 0, 'success', [
             'source'    => $automatic ? 'cron' : 'click',
@@ -355,6 +413,8 @@ class ZabbixMonitoring extends CommonGLPI
      * @param list<array<string, mixed>> $hosts
      * @param list<array<string, mixed>> $problems
      * @param list<array<string, mixed>> $services
+     * @param array<string, array{hostid: string, rate: float, method: string, seconds: int,
+     *     estimated_seconds: int}> $availability disponibilité mesurée, par hôte
      */
     private static function store(
         int $entity,
@@ -362,7 +422,8 @@ class ZabbixMonitoring extends CommonGLPI
         array $hosts,
         array $problems,
         array $services,
-        string $now
+        string $now,
+        array $availability = []
     ): void {
         global $DB;
 
@@ -409,6 +470,9 @@ class ZabbixMonitoring extends CommonGLPI
                 'serial'       => $host['serial'],
                 'is_monitored' => $host['monitored'] ? 1 : 0,
                 'availability' => mb_substr(implode(',', $host['availability']), 0, 64),
+                'measured_availability' => $availability[$host['hostid']]['rate'] ?? null,
+                'availability_method'   => $availability[$host['hostid']]['method'] ?? '',
+                'availability_seconds'  => $availability[$host['hostid']]['seconds'] ?? 0,
                 'date_import'  => $now,
             ]);
         }
@@ -487,158 +551,6 @@ class ZabbixMonitoring extends CommonGLPI
     }
 
     /**
-     * Ordinateurs et matériels réseau des entités données, ou de la session.
-     *
-     * @param list<int>|null $entities
-     * @return array<string, array<string, mixed>> par clé « type:id »
-     */
-    private static function assets(?array $entities): array
-    {
-        global $DB;
-
-        $excluded = ComplianceAudit::getExcludedStateIds();
-        $itemtypes = [Computer::class => 'computer'];
-        if ($entities !== null || (bool) NetworkEquipment::canView()) {
-            $itemtypes[NetworkEquipment::class] = 'network';
-        }
-        $assets = [];
-        foreach ($itemtypes as $itemtype => $kind) {
-            $table = $itemtype::getTable();
-            $where = ['is_deleted' => 0, 'is_template' => 0]
-                + ($entities === null
-                    ? getEntitiesRestrictCriteria($table, '', '', true)
-                    : [$table . '.entities_id' => $entities === [] ? [-1] : $entities]);
-            if ($excluded !== []) {
-                $where[] = ['NOT' => ['states_id' => $excluded]];
-            }
-            $select = ['id', 'name', 'serial', 'entities_id'];
-            if ($itemtype === Computer::class) {
-                $select[] = 'computertypes_id';
-            }
-            foreach ($DB->request(['SELECT' => $select, 'FROM' => $table, 'WHERE' => $where]) as $row) {
-                $id = (int) $row['id'];
-                $assets[$itemtype . ':' . $id] = [
-                    'itemtype'    => $itemtype,
-                    'kind'        => $kind,
-                    'id'          => $id,
-                    'name'        => (string) $row['name'],
-                    'serial'      => (string) $row['serial'],
-                    'entities_id' => (int) $row['entities_id'],
-                    'type_id'     => (int) ($row['computertypes_id'] ?? 0),
-                ];
-            }
-        }
-
-        return $assets;
-    }
-
-    /**
-     * Classification C/I/D et publication sur Internet des actifs.
-     *
-     * @param array<string, array<string, mixed>> $assets
-     * @return array<string, bool> clé => actif critique
-     */
-    private static function criticality(array $assets): array
-    {
-        global $DB;
-
-        $byType = [];
-        foreach ($assets as $asset) {
-            $byType[(string) $asset['itemtype']][] = (int) $asset['id'];
-        }
-        $levels = [];
-        $exposed = [];
-        foreach ($byType as $itemtype => $ids) {
-            foreach (
-                $DB->request([
-                    'SELECT' => ['items_id', 'confidentiality', 'integrity', 'availability'],
-                    'FROM'   => AssetClassification::getTable(),
-                    'WHERE'  => ['itemtype' => $itemtype, 'items_id' => $ids],
-                ]) as $row
-            ) {
-                $levels[$itemtype . ':' . (int) $row['items_id']] = $row;
-            }
-            foreach (
-                $DB->request([
-                    'SELECT' => ['destination_items_id'],
-                    'FROM'   => NetworkFlow::getTable(),
-                    'WHERE'  => [
-                        'flow_type'            => 'internet_publication',
-                        'is_active'            => 1,
-                        'destination_itemtype' => $itemtype,
-                        'destination_items_id' => $ids,
-                    ],
-                ]) as $row
-            ) {
-                $exposed[$itemtype . ':' . (int) $row['destination_items_id']] = true;
-            }
-        }
-        $critical = [];
-        foreach (array_keys($assets) as $key) {
-            $level = $levels[$key] ?? [];
-            $critical[$key] = Rules::isCritical(
-                (string) ($level['confidentiality'] ?? ''),
-                (string) ($level['integrity'] ?? ''),
-                (string) ($level['availability'] ?? ''),
-                isset($exposed[$key])
-            );
-        }
-
-        return $critical;
-    }
-
-    /**
-     * Index de rapprochement : numéros de série uniques, noms complets et courts, adresses IP.
-     *
-     * @param array<string, array<string, mixed>> $assets
-     * @return array{serials: array<string, string>, names: array<string, string>, ips: array<string, string>}
-     */
-    private static function lookup(array $assets): array
-    {
-        global $DB;
-
-        $names = [];
-        $serials = [];
-        $duplicates = [];
-        $byType = [];
-        foreach ($assets as $key => $asset) {
-            $name = mb_strtolower(trim((string) $asset['name']));
-            if ($name !== '') {
-                $names[$name] ??= $key;
-                $names[Rules::normalizeHost($name)] ??= $key;
-            }
-            $serial = mb_strtolower(trim((string) $asset['serial']));
-            if (mb_strlen($serial) >= 4 && !in_array($serial, self::GENERIC_SERIALS, true)) {
-                if (isset($serials[$serial])) {
-                    $duplicates[$serial] = true;
-                }
-                $serials[$serial] = $key;
-            }
-            $byType[(string) $asset['itemtype']][] = (int) $asset['id'];
-        }
-        foreach (array_keys($duplicates) as $serial) {
-            unset($serials[$serial]);
-        }
-        $ips = [];
-        foreach ($byType as $itemtype => $ids) {
-            foreach (
-                $DB->request([
-                    'SELECT' => ['mainitems_id', 'name'],
-                    'FROM'   => 'glpi_ipaddresses',
-                    'WHERE'  => ['mainitemtype' => $itemtype, 'mainitems_id' => $ids, 'is_deleted' => 0],
-                ]) as $row
-            ) {
-                $address = mb_strtolower(trim((string) $row['name']));
-                if ($address !== '') {
-                    $ips[$address] ??= $itemtype . ':' . (int) $row['mainitems_id'];
-                }
-            }
-        }
-
-        return ['serials' => $serials, 'names' => $names, 'ips' => $ips];
-    }
-
-    /**
      * Processus métier qui dépendent des actifs (onglet « Dépendances » du processus), lisibles par
      * la personne ; aucun sans session.
      *
@@ -707,9 +619,9 @@ class ZabbixMonitoring extends CommonGLPI
         $now = (int) strtotime($nowDate);
         $from = $now - $settings['period_days'] * 86400;
         $session = $entities === null;
-        $assets = self::assets($entities);
-        $critical = self::criticality($assets);
-        $lookup = self::lookup($assets);
+        // Issue #945 : inventaire et rapprochement communs (journalisation, sauvegardes, supervision).
+        $inventory = HostReconciliation::inventory($entities, $session);
+        $assets = $inventory['assets'];
 
         // Hôtes lus, rapprochés.
         $hosts = [];
@@ -726,9 +638,9 @@ class ZabbixMonitoring extends CommonGLPI
                 [(string) $row['host'], (string) $row['name']],
                 $ips,
                 $dns,
-                $lookup['serials'],
-                $lookup['names'],
-                $lookup['ips']
+                $inventory['serials'],
+                $inventory['names'],
+                $inventory['ips']
             );
             $hosts[(string) $row['hostid']] = [
                 'hostid'       => (string) $row['hostid'],
@@ -742,6 +654,11 @@ class ZabbixMonitoring extends CommonGLPI
                 )),
                 'key'          => $key,
                 'entities_id'  => (int) $row['entities_id'],
+                // Issue #945 : disponibilité mesurée par l'outil (null : non fournie).
+                'measured'     => $row['measured_availability'] !== null
+                    ? round((float) $row['measured_availability'], 2) : null,
+                'method'       => (string) $row['availability_method'],
+                'measured_seconds' => (int) $row['availability_seconds'],
             ];
         }
         $readings = $hosts !== [];
@@ -823,51 +740,26 @@ class ZabbixMonitoring extends CommonGLPI
             }
         }
 
-        // Types et systèmes des ordinateurs (serveurs).
-        $computerIds = [];
-        $typeIds = [];
-        foreach ($assets as $asset) {
-            if ($asset['itemtype'] === Computer::class) {
-                $computerIds[] = (int) $asset['id'];
-                $typeIds[(int) $asset['type_id']] = true;
-            }
-        }
-        $systems = OperatingSystemInventory::forComputers($computerIds);
-        unset($typeIds[0]);
-        $typeNames = [];
-        if ($typeIds !== []) {
-            foreach (
-                $DB->request([
-                    'SELECT' => ['id', 'name'],
-                    'FROM'   => ComputerType::getTable(),
-                    'WHERE'  => ['id' => array_keys($typeIds)],
-                ]) as $row
-            ) {
-                $typeNames[(int) $row['id']] = (string) $row['name'];
-            }
-        }
-
         $concerned = [];
         foreach ($assets as $key => $asset) {
             $isNetwork = $asset['kind'] === 'network';
-            $typeName = $typeNames[(int) $asset['type_id']] ?? '';
-            $isServer = !$isNetwork
-                && PatchLagRules::isServer($typeName, (string) ($systems[(int) $asset['id']]['name'] ?? ''));
-            $assetHosts = $byAsset[$key] ?? [];
-            if (!Rules::isConcerned($settings['scope'], $critical[$key], $isServer, $isNetwork) && $assetHosts === []) {
+            if (
+                !Rules::isConcerned($settings['scope'], $asset['critical'], $asset['is_server'], $isNetwork)
+                && !isset($byAsset[$key])
+            ) {
                 continue;
             }
-            $concerned[$key] = $asset + ['is_server' => $isServer, 'type' => $isNetwork ? '' : $typeName];
+            $concerned[$key] = $asset;
         }
         $processes = self::processes($concerned, $session);
 
-        $entityNames = [];
         $rows = [];
         foreach ($concerned as $key => $asset) {
             $assetHosts = $byAsset[$key] ?? [];
             $monitored = false;
             $states = [];
             $hostNames = [];
+            $measured = [];
             $intervals = [];
             $open = ['high' => 0, 'other' => 0];
             $longest = 0;
@@ -878,6 +770,9 @@ class ZabbixMonitoring extends CommonGLPI
                 $monitored = $monitored || $host['monitored'];
                 $states = array_merge($states, $host['availability']);
                 $hostNames[] = $host['name'];
+                if ($host['measured'] !== null) {
+                    $measured[] = ['host' => $host['name'], 'rate' => $host['measured'], 'method' => $host['method']];
+                }
                 foreach ($byHost[$hostId] ?? [] as $problem) {
                     if ($problem['is_open']) {
                         $open[$problem['high'] ? 'high' : 'other']++;
@@ -907,26 +802,29 @@ class ZabbixMonitoring extends CommonGLPI
                     'exceeded' => $exceeded,
                 ];
             }
-            $entityId = (int) $asset['entities_id'];
-            $entityNames[$entityId] ??= $session ? (string) Dropdown::getDropdownName('glpi_entities', $entityId) : '';
-            $itemtype = (string) $asset['itemtype'];
-            $name = (string) $asset['name'];
+            $availability = AvailabilityRules::assetAvailability(
+                $measured,
+                Rules::isCovered($status) ? Rules::availability($intervals, $from, $now) : null
+            );
             $rows[] = [
                 'key'          => $key,
-                'itemtype'     => $itemtype,
-                'id'           => (int) $asset['id'],
-                'name'         => $name !== ''
-                    ? $name : sprintf('%s %d', $itemtype::getTypeName(1), (int) $asset['id']),
-                'url'          => $session ? $itemtype::getFormURLWithID((int) $asset['id']) : '',
+                'itemtype'     => $asset['itemtype'],
+                'id'           => $asset['id'],
+                'name'         => $asset['name'],
+                'url'          => $asset['url'],
                 'kind'         => $asset['kind'],
-                'type'         => $asset['kind'] === 'network' ? NetworkEquipment::getTypeName(1) : $asset['type'],
-                'entity'       => $entityNames[$entityId],
-                'entities_id'  => $entityId,
+                'type'         => $asset['type'],
+                'entity'       => $asset['entity'],
+                'entities_id'  => $asset['entities_id'],
                 'is_server'    => $asset['is_server'],
-                'critical'     => $critical[$key],
+                'critical'     => $asset['critical'],
                 'status'       => $status,
                 'hosts'        => $hostNames,
-                'availability' => Rules::isCovered($status) ? Rules::availability($intervals, $from, $now) : null,
+                'availability' => $availability['rate'],
+                // Issue #945 : « measured » (mesurée par l'outil), « problems » (déduite des problèmes).
+                'availability_source' => $availability['source'],
+                'availability_method' => $availability['method'],
+                'measured_hosts' => $measured,
                 'longest'      => $longest,
                 'open_high'    => $open['high'],
                 'open_other'   => $open['other'],
@@ -1006,6 +904,7 @@ class ZabbixMonitoring extends CommonGLPI
         $critical = array_values(array_filter($assets, static fn (array $row): bool => (bool) $row['critical']));
         $events = [];
         $openHigh = [];
+        $openHighMatched = [];
         $resolvedHigh = [];
         $capacity = array_fill_keys(Rules::CAPACITIES, 0);
         $capacityAssets = [];
@@ -1017,6 +916,9 @@ class ZabbixMonitoring extends CommonGLPI
             if ($problem['high']) {
                 if ($problem['is_open']) {
                     $openHigh[$problem['eventid']] = true;
+                    if ($problem['asset_key'] !== null) {
+                        $openHighMatched[$problem['eventid']] = true;
+                    }
                 } else {
                     $resolvedHigh[$problem['eventid']] = true;
                 }
@@ -1038,6 +940,8 @@ class ZabbixMonitoring extends CommonGLPI
             'critical'        => Rules::summary($critical),
             'problems'        => count($events),
             'open_high'       => count($openHigh),
+            // Issue #945 : problèmes ouverts de gravité haute des seuls actifs rapprochés (KRI).
+            'open_high_matched' => count($openHighMatched),
             'resolved_high'   => count($resolvedHigh),
             'capacity'        => $capacity,
             'capacity_assets' => count($capacityAssets),
@@ -1049,6 +953,12 @@ class ZabbixMonitoring extends CommonGLPI
             )),
             'lowest_sli'      => $availabilities === [] ? null : min($availabilities),
             'period_days'     => $settings['period_days'],
+            // Issue #945 : actifs concernés dont la disponibilité est mesurée par l'outil.
+            'measured_assets' => count(array_filter(
+                $assets,
+                static fn (array $row): bool
+                    => ($row['availability_source'] ?? '') === AvailabilityRules::SOURCE_MEASURED
+            )),
         ];
     }
 
@@ -1069,6 +979,8 @@ class ZabbixMonitoring extends CommonGLPI
 
     /**
      * KRI « problèmes ouverts de gravité haute » sur les actifs du périmètre, null sans lecture.
+     * Issue #945 : les hôtes non rapprochés d'un actif (même dans l'entité des lectures) ne comptent
+     * pas, l'indicateur porte sur les actifs du périmètre.
      *
      * @param list<int> $perimeter
      */
@@ -1076,7 +988,7 @@ class ZabbixMonitoring extends CommonGLPI
     {
         $data = self::compute($perimeter);
 
-        return $data['readings'] ? (float) self::summary($data)['open_high'] : null;
+        return $data['readings'] ? (float) self::summary($data)['open_high_matched'] : null;
     }
 
     /**
@@ -1089,6 +1001,52 @@ class ZabbixMonitoring extends CommonGLPI
         $data = self::compute($perimeter);
 
         return $data['readings'] ? (float) self::summary($data)['critical']['uncovered'] : null;
+    }
+
+    // ------------------------------------------------------------------ Tableau de bord et préparation.
+
+    /**
+     * Issue #945 : carte du tableau de bord « actifs critiques non supervisés ». Sans les droits de la
+     * page, la carte reste vide (aucune donnée).
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function unmonitoredCriticalCard(array $params = []): array
+    {
+        $number = self::canView() ? (int) self::summary()['critical']['uncovered'] : 0;
+
+        return [
+            'number' => $number,
+            'url'    => self::canView() ? self::getSearchURL() : '',
+            'label'  => $params['label'] ?? __('Critical assets not monitored (NMS)', 'grcmanager'),
+            'icon'   => 'ti ti-eye-off',
+        ];
+    }
+
+    /**
+     * Issue #945 : constat de la préparation à la certification (A.8.16), null sans les droits, sans
+     * lecture ou sans actif critique.
+     */
+    public static function readinessFact(): ?string
+    {
+        if (!self::canView()) {
+            return null;
+        }
+        $data = self::data();
+        if (!$data['readings']) {
+            return null;
+        }
+        $critical = self::summary($data)['critical'];
+        if ($critical['total'] === 0) {
+            return null;
+        }
+
+        return sprintf(
+            __('Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored', 'grcmanager'),
+            $critical['uncovered'],
+            $critical['total']
+        );
     }
 
     // ------------------------------------------------------------------ Actions sur clic.
@@ -1470,6 +1428,7 @@ class ZabbixMonitoring extends CommonGLPI
             ];
         }
         $lastRead = ZabbixConfig::lastRead();
+        $capabilities = ZabbixConfig::capabilities();
 
         return [
             'summary'         => $summary,
@@ -1487,9 +1446,11 @@ class ZabbixMonitoring extends CommonGLPI
             'readings'        => $data['readings'],
             'settings'        => $settings,
             'scopes'          => self::scopeLabels(),
-            // Issue #1254 : outil lu et ce qu'il fournit (les SLA ne viennent que de Zabbix).
+            // Issue #1254 : outil lu et ce qu'il fournit ; issue #945 : capacités déclarées par le pilote.
             'nms'             => ZabbixConfig::typeName(),
-            'sla_capable'     => ZabbixConfig::type() === ZabbixDriver::SOURCE,
+            'sla_capable'     => $capabilities[MonitoringDriver::CAPABILITY_SLA] ?? false,
+            'availability_capable' => $capabilities[MonitoringDriver::CAPABILITY_HOST_AVAILABILITY] ?? false,
+            'methods'         => self::methodLabels(),
             // Issue #1281 : heures d'OpManager observées par la mémoire locale ; limite de lecture.
             'observed_times'  => ZabbixConfig::type() === OpManagerDriver::SOURCE,
             'alarms_limit'    => OpManagerDriver::MAX_ALARMS,
@@ -1506,6 +1467,8 @@ class ZabbixMonitoring extends CommonGLPI
             'last_read'       => $lastRead + [
                 'date_label'  => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
                 'error_label' => $lastRead['error'] !== '' ? self::errorMessage($lastRead['error']) : '',
+                'availability_error_label' => $lastRead['availability_error'] !== ''
+                    ? self::errorMessage($lastRead['availability_error']) : '',
             ],
             'can_manage'      => self::canManage(),
             'can_incident'    => (bool) PluginGrcmanagerSecurityIncident::canCreate(),
@@ -1620,7 +1583,8 @@ class ZabbixMonitoring extends CommonGLPI
             'period_days' => ZabbixConfig::settings()['period_days'],
             'page_url'    => self::getSearchURL(),
             'nms'         => ZabbixConfig::typeName(),
-            'sla_capable' => ZabbixConfig::type() === ZabbixDriver::SOURCE,
+            'sla_capable' => ZabbixConfig::capabilities()[MonitoringDriver::CAPABILITY_SLA] ?? false,
+            'methods'     => self::methodLabels(),
         ];
     }
 

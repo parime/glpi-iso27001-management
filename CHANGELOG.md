@@ -7,6 +7,61 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.102.0] - 2026-12-07
+
+### Added
+
+- **Supervision (NMS) : pilote LibreNMS** (issue #1284, mesures A.8.16, A.8.6 et A.5.30). Nouveau
+  type de NMS « LibreNMS », en lecture seule : version, équipements, règles d'alerte et alertes
+  ouvertes, par l'API REST v0 et un jeton d'API envoyé dans l'en-tête `X-Auth-Token`, jamais dans
+  l'adresse. Les équipements sont rapprochés des actifs GLPI par leur nom, leur adresse IP ou leur
+  numéro de série ; un équipement désactivé ou ignoré n'est pas supervisé ; la gravité vient de la
+  règle (critical, warning) ; l'acquittement fait dans LibreNMS est affiché. Pas de SLA ni d'heure
+  de retour à la normale. Écrit d'après la documentation officielle avec un faux serveur
+  (`tests/mock-librenms/`), pas encore vérifié sur une instance réelle ; le fuseau horaire des
+  heures d'alerte est une hypothèse à vérifier (`LibreNmsDriver::TIMESTAMP_ZONE`). Code repris du
+  plugin « NMS Integration » (Teguh DHAMAR, GPL-3.0-or-later), voir `NOTICE`.
+
+- **Conformité de configuration : Lynis, dossier surveillé et carte du tableau de bord** (issue #933,
+  suite de #781, mesure A.8.9). La page Sécurité technique > **Conformité de configuration** importe
+  aussi les résultats de **Lynis** : rapport `lynis-report.dat` ou journal `lynis.log`, reconnus
+  d'après leur contenu. Un avertissement de Lynis compte comme une règle de gravité haute, une
+  suggestion comme une règle de gravité basse ; le taux est la part des tests exécutés sans constat
+  et l'indice de durcissement est gardé comme score de l'outil. Même rapprochement avec les
+  ordinateurs, même détection des doublons, mêmes tickets de remédiation qu'avec OpenSCAP. Un
+  fichier d'exemple Lynis (vraie analyse rendue anonyme) est téléchargeable. Nouveau bloc
+  **Conformité de configuration : dossier surveillé** dans Configuration > Plugins > GRC Manager,
+  onglet **Connecteurs** : dossier sous le dossier des fichiers de GLPI (sans remontée de chemin ni
+  lien symbolique qui en sortirait), action automatique `configscanimport` (toutes les heures,
+  **désactivée par défaut**) qui importe les fichiers déposés puis les range dans `imported` ou
+  `rejected`, bouton « Importer le dossier maintenant ». Nouvelle carte du tableau de bord
+  « Ordinateurs avec une règle de configuration de gravité haute en échec », qui ouvre la liste
+  filtrée de ces ordinateurs. CIS-CAT : ses rapports ARF suivent le format SCAP standard déjà lu,
+  mais aucun fichier CIS-CAT réel n'a pu être vérifié ; les formats CSV et JSON de CIS-CAT ne sont
+  pas lus (colonnes et champs non publiés par le CIS).
+
+- **Disponibilité des hôtes mesurée par la supervision** (issue #945, suite de #836). Avec Zabbix,
+  la disponibilité de chaque hôte est lue dans les tendances horaires de ses éléments de ping
+  (`icmpping`, sinon `agent.ping`) par `item.get`, `trend.get` et `history.get` (heures où l'hôte a
+  été tour à tour joignable et injoignable), toujours en lecture seule. La liste des actifs, les
+  hôtes non rapprochés et l'onglet de l'actif disent si le chiffre est mesuré (ping ICMP, ping de
+  l'agent) ou estimé d'après les problèmes de gravité haute. Capacité déclarée par chaque pilote
+  (`MonitoringDriver::CAPABILITY_HOST_AVAILABILITY`) : un pilote qui ne la fournit pas (OpManager)
+  garde l'estimation et la page l'indique. Une mesure refusée ou en échec n'empêche pas la lecture.
+- **Carte du tableau de bord « Actifs critiques non supervisés (NMS) »** et constat de la
+  préparation à la certification (étape de la déclaration d'applicabilité).
+
+### Changed
+
+- Supervision (NMS) : le badge d'acquittement d'un problème nomme l'outil lu (« Acquitté dans
+  LibreNMS »), et non plus toujours Zabbix.
+
+- **Rapprochement d'hôtes commun** (`Services/Reconciliation`) à la supervision, à la couverture de
+  la journalisation et aux sauvegardes : même inventaire des actifs, même criticité, même ordre de
+  rapprochement (numéro de série, nom, nom court, adresse IP), sans changement de comportement.
+- L'indicateur de risque « Problèmes ouverts de gravité haute (NMS) » ne compte plus les hôtes non
+  rapprochés d'un actif de l'entité des lectures.
+
 ## [2.101.0] - 2026-12-07
 
 ### Added

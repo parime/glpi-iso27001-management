@@ -43,6 +43,8 @@ final class ZabbixClient
     /** Seules méthodes appelées : des lectures. */
     public const READ_METHODS = [
         'apiinfo.version', 'host.get', 'problem.get', 'event.get', 'sla.get', 'sla.getsli', 'service.get',
+        // Issue #945 : disponibilité des hôtes (éléments de ping, tendances horaires, historique).
+        'item.get', 'trend.get', 'history.get',
     ];
 
     public const ERROR_CONFIG = 'not_configured';
@@ -65,6 +67,15 @@ final class ZabbixClient
     public const MAX_SLAS = 50;
 
     public const TIMEOUT = 30;
+
+    /** Issue #945 : hôtes dont la disponibilité est mesurée au plus, éléments par appel de tendances. */
+    public const MAX_AVAILABILITY_HOSTS = 2000;
+    public const TREND_BATCH = 20;
+    /** Historique lu pour les heures mêlées (joignable puis non) : éléments au plus, valeurs par élément. */
+    public const MAX_HISTORY_ITEMS = 20;
+    public const MAX_HISTORY_ROWS = 20000;
+    /** Valeur numérique non signée (history.get, item.value_type). */
+    private const VALUE_UNSIGNED = 3;
 
     private const MIN_VERSION = '5.4';
     private const BEARER_VERSION = '6.4';
@@ -367,6 +378,218 @@ final class ZabbixClient
         $out['complete'] = true;
 
         return $out;
+    }
+
+    /**
+     * Issue #945 : disponibilité des hôtes mesurée par Zabbix, en lecture seule.
+     *
+     * 1. item.get : éléments actifs « icmpping » (ping ICMP, 1 joignable, 0 non) et « agent.ping »
+     *    (1 quand l'agent répond, rien sinon) des hôtes donnés ; un seul par hôte, le ping ICMP
+     *    d'abord. https://www.zabbix.com/documentation/current/en/manual/api/reference/item/get
+     * 2. trend.get : tendances horaires (num, value_min, value_max) de la période.
+     *    https://www.zabbix.com/documentation/current/en/manual/api/reference/trend/get
+     * 3. history.get : valeurs brutes des heures mêlées d'un ping ICMP (la moyenne horaire d'un
+     *    élément entier est arrondie par Zabbix), dans la limite de MAX_HISTORY_ITEMS éléments.
+     *    https://www.zabbix.com/documentation/current/en/manual/api/reference/history/get
+     *
+     * Non bloquant : un refus (droits, méthode absente) donne « supported = false » sans erreur ; une
+     * autre erreur est renvoyée et l'appelant garde la lecture des hôtes et des problèmes.
+     *
+     * @param list<string> $hostIds
+     * @return array{items: array<string, array{itemid: string, hostid: string, method: string}>,
+     *     trends: array<string, list<array{clock: int, num: int, min: float, max: float}>>,
+     *     samples: array<string, list<array{clock: int, value: float}>>, supported: bool, truncated: bool,
+     *     error: string}
+     */
+    public function hostAvailability(array $hostIds, int $from, int $to): array
+    {
+        $out = [
+            'items' => [], 'trends' => [], 'samples' => [], 'supported' => true, 'truncated' => false, 'error' => '',
+        ];
+        $hostIds = array_values(array_unique(array_filter(
+            array_map('strval', $hostIds),
+            static fn (string $id): bool => preg_match('/^\d{1,20}$/', $id) === 1
+        )));
+        if ($hostIds === [] || $to <= $from) {
+            return $out;
+        }
+        if (count($hostIds) > self::MAX_AVAILABILITY_HOSTS) {
+            $hostIds = array_slice($hostIds, 0, self::MAX_AVAILABILITY_HOSTS);
+            $out['truncated'] = true;
+        }
+        $items = $this->call('item.get', [
+            'output'      => ['itemid', 'hostid', 'key_', 'value_type'],
+            'hostids'     => $hostIds,
+            'search'      => ['key_' => ['icmpping', 'agent.ping']],
+            'searchByAny' => true,
+            'startSearch' => true,
+            'filter'      => ['status' => 0, 'value_type' => self::VALUE_UNSIGNED],
+        ]);
+        if ($items['error'] === self::ERROR_FORBIDDEN || $items['error'] === self::ERROR_NOT_FOUND) {
+            return ['supported' => false] + $out;
+        }
+        if ($items['error'] !== '' || !is_array($items['result'])) {
+            return ['error' => $items['error'] !== '' ? $items['error'] : self::ERROR_INVALID] + $out;
+        }
+        $out['items'] = self::availabilityItems(self::lists($items['result']));
+        if ($out['items'] === []) {
+            return $out;
+        }
+        $hours = (int) ceil(($to - $from) / AvailabilityRules::HOUR);
+        foreach (array_chunk(array_keys($out['items']), self::TREND_BATCH) as $batch) {
+            $limit = count($batch) * ($hours + 1);
+            $trends = $this->call('trend.get', [
+                'output'    => ['itemid', 'clock', 'num', 'value_min', 'value_max'],
+                'itemids'   => array_map('strval', $batch),
+                'time_from' => $from,
+                'time_till' => $to - 1,
+                'limit'     => $limit,
+            ]);
+            if ($trends['error'] === self::ERROR_FORBIDDEN || $trends['error'] === self::ERROR_NOT_FOUND) {
+                return ['supported' => false, 'items' => []] + $out;
+            }
+            if ($trends['error'] !== '' || !is_array($trends['result'])) {
+                return ['error' => $trends['error'] !== '' ? $trends['error'] : self::ERROR_INVALID] + $out;
+            }
+            $rows = self::lists($trends['result']);
+            if (count($rows) >= $limit) {
+                $out['truncated'] = true;
+            }
+            foreach ($rows as $row) {
+                $itemId = (string) ($row['itemid'] ?? '');
+                if (!isset($out['items'][$itemId]) || !is_numeric($row['clock'] ?? null)) {
+                    continue;
+                }
+                $out['trends'][$itemId][] = [
+                    'clock' => (int) $row['clock'],
+                    'num'   => (int) ($row['num'] ?? 0),
+                    'min'   => (float) ($row['value_min'] ?? 0),
+                    'max'   => (float) ($row['value_max'] ?? 0),
+                ];
+            }
+        }
+
+        // Heures mêlées des pings ICMP : part exacte lue dans l'historique, s'il est encore gardé.
+        $read = 0;
+        foreach ($out['trends'] as $itemId => $buckets) {
+            if ($out['items'][$itemId]['method'] !== AvailabilityRules::METHOD_ICMP) {
+                continue;
+            }
+            $mixed = array_column(array_filter(
+                $buckets,
+                static fn (array $bucket): bool => $bucket['num'] > 0 && $bucket['min'] < 1 && $bucket['max'] > 0
+            ), 'clock');
+            if ($mixed === []) {
+                continue;
+            }
+            if ($read >= self::MAX_HISTORY_ITEMS) {
+                $out['truncated'] = true;
+                break;
+            }
+            $read++;
+            $history = $this->call('history.get', [
+                'output'    => ['itemid', 'clock', 'value'],
+                'history'   => self::VALUE_UNSIGNED,
+                'itemids'   => [(string) $itemId],
+                'time_from' => max($from, min($mixed)),
+                'time_till' => min($to - 1, max($mixed) + AvailabilityRules::HOUR - 1),
+                'sortfield' => 'clock',
+                'sortorder' => 'ASC',
+                'limit'     => self::MAX_HISTORY_ROWS,
+            ]);
+            if ($history['error'] !== '' || !is_array($history['result'])) {
+                // Historique refusé ou absent : les heures mêlées restent estimées.
+                continue;
+            }
+            foreach (self::lists($history['result']) as $row) {
+                if (is_numeric($row['clock'] ?? null) && is_numeric($row['value'] ?? null)) {
+                    $out['samples'][(string) $itemId][] = [
+                        'clock' => (int) $row['clock'],
+                        'value' => (float) $row['value'],
+                    ];
+                }
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Un élément de disponibilité par hôte : « icmpping » (avec ou sans paramètres) d'abord, sinon
+     * « agent.ping ». Les autres clés qui commencent pareil (icmppingloss, icmppingsec) sont écartées.
+     *
+     * @param list<array<string, mixed>> $items
+     * @return array<string, array{itemid: string, hostid: string, method: string}> par itemid
+     */
+    public static function availabilityItems(array $items): array
+    {
+        $byHost = [];
+        foreach ($items as $item) {
+            $itemId = (string) ($item['itemid'] ?? '');
+            $hostId = (string) ($item['hostid'] ?? '');
+            $key = (string) ($item['key_'] ?? '');
+            if (preg_match('/^\d{1,20}$/', $itemId) !== 1 || preg_match('/^\d{1,20}$/', $hostId) !== 1) {
+                continue;
+            }
+            $method = match (true) {
+                $key === 'icmpping' || str_starts_with($key, 'icmpping[') => AvailabilityRules::METHOD_ICMP,
+                $key === 'agent.ping'                                   => AvailabilityRules::METHOD_AGENT,
+                default                                                 => null,
+            };
+            if ($method === null) {
+                continue;
+            }
+            $current = $byHost[$hostId] ?? null;
+            if (
+                $current === null
+                || ($current['method'] !== AvailabilityRules::METHOD_ICMP && $method === AvailabilityRules::METHOD_ICMP)
+                || ($current['method'] === $method && strcmp($itemId, $current['itemid']) < 0)
+            ) {
+                $byHost[$hostId] = ['itemid' => $itemId, 'hostid' => $hostId, 'method' => $method];
+            }
+        }
+        $out = [];
+        foreach ($byHost as $item) {
+            $out[$item['itemid']] = $item;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Lignes de disponibilité au format commun (AvailabilityRules) à partir de hostAvailability().
+     *
+     * @param array{items: array<string, array{itemid: string, hostid: string, method: string}>,
+     *     trends: array<string, list<array{clock: int, num: int, min: float, max: float}>>,
+     *     samples: array<string, list<array{clock: int, value: float}>>} $read
+     * @return list<array{hostid: string, rate: float, method: string, seconds: int, estimated_seconds: int}>
+     */
+    public static function availabilityRows(array $read, int $from, int $to): array
+    {
+        $rows = [];
+        foreach ($read['items'] as $itemId => $item) {
+            $buckets = $read['trends'][$itemId] ?? [];
+            $result = $item['method'] === AvailabilityRules::METHOD_ICMP
+                ? AvailabilityRules::fromStateBuckets(
+                    $buckets,
+                    AvailabilityRules::hourFractions($read['samples'][$itemId] ?? []),
+                    $from,
+                    $to
+                )
+                : AvailabilityRules::fromPresenceBuckets($buckets, $from, $to);
+            if ($result['rate'] === null) {
+                continue;
+            }
+            $rows[] = [
+                'hostid'            => $item['hostid'],
+                'rate'              => $result['rate'],
+                'method'            => $item['method'],
+                'seconds'           => $result['seconds'],
+                'estimated_seconds' => $result['estimated_seconds'],
+            ];
+        }
+
+        return $rows;
     }
 
     /**
