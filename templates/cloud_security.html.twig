@@ -191,7 +191,7 @@
                {% for a in accounts %}<option value="{{ a.id }}" {{ filters.account == a.id ? 'selected' }}>{{ a.provider_label }} {{ a.account_uid }}</option>{% endfor %}
             </select>
             <select name="status" class="form-select form-select-sm w-auto" aria-label="{{ __('Status', 'grcmanager') }}">
-               <option value="open" {{ filters.status == 'open' ? 'selected' }}>{{ __('Open', 'grcmanager') }}</option>
+               <option value="open" {{ filters.status == 'open' ? 'selected' }}>{{ _x('masculine', 'Open', 'grcmanager') }}</option>
                <option value="new" {{ filters.status == 'new' ? 'selected' }}>{{ tracking.new.label }}</option>
                <option value="fixed" {{ filters.status == 'fixed' ? 'selected' }}>{{ tracking.fixed.label }}</option>
                <option value="all" {{ filters.status == 'all' ? 'selected' }}>{{ __('All', 'grcmanager') }}</option>
