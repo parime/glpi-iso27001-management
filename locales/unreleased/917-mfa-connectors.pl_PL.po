@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "The same application reads the MFA methods of the accounts and the sharing rights of SharePoint, OneDrive and Teams, when you click the button on these pages. The MFA methods can also be read by an automatic action, disabled by default (below). Nothing is ever written in Entra ID or Microsoft 365."
+msgstr "Ta sama aplikacja odczytuje metody MFA kont oraz uprawnienia udostępniania SharePoint, OneDrive i Teams po kliknięciu przycisku na tych stronach. Metody MFA mogą być też odczytywane przez akcję automatyczną, domyślnie wyłączoną (poniżej). W Entra ID ani w Microsoft 365 nic nigdy nie jest zapisywane."
+
+msgid "Read the MFA methods automatically (automatic action, once a day by default)"
+msgstr "Odczytuj metody MFA automatycznie (akcja automatyczna, domyślnie raz dziennie)"
+
+msgid "Disabled by default. When enabled, the result replaces the import of this identity provider in the entity below; a reading that fails or stops early replaces nothing."
+msgstr "Domyślnie wyłączone. Po włączeniu wynik zastępuje import tego dostawcy tożsamości w poniższej jednostce; odczyt, który się nie powiedzie lub zakończy przedwcześnie, niczego nie zastępuje."
+
+msgid "Entity of the scheduled reading"
+msgstr "Jednostka zaplanowanego odczytu"
+
+msgid "Google Workspace: 2-step verification"
+msgstr "Google Workspace: weryfikacja dwuetapowa"
+
+msgid "GLPI reads the list of Google Workspace users with the Admin SDK Directory API: enrolled in 2-step verification or not, and administrator or not. Google does not tell which method is used, so SMS cannot be told apart from a security key. Nothing is ever written in Google Workspace. Without this connection, the CSV import of the MFA coverage page remains available."
+msgstr "GLPI odczytuje listę użytkowników Google Workspace przez Directory API pakietu Admin SDK: zapisany lub nie do weryfikacji dwuetapowej, administrator lub nie. Google nie podaje, jaka metoda jest używana, więc SMS-a nie da się odróżnić od klucza bezpieczeństwa. W Google Workspace nic nigdy nie jest zapisywane. Bez tego połączenia import CSV na stronie Pokrycie MFA pozostaje dostępny."
+
+msgid "The openssl PHP extension is missing: GLPI cannot sign the requests of the service account."
+msgstr "Brak rozszerzenia PHP openssl: GLPI nie może podpisywać żądań konta usługi."
+
+msgid "In the Google Cloud console, enable the Admin SDK API, create a service account (IAM & Admin > Service Accounts) and a JSON key for it."
+msgstr "W konsoli Google Cloud włącz Admin SDK API, utwórz konto usługi (Uprawnienia i administracja > Konta usługi) i klucz JSON dla niego."
+
+msgid "In the Google Admin console, Security > Access and data control > API controls > Manage Domain Wide Delegation: add the client ID of the service account with only this scope:"
+msgstr "W konsoli administracyjnej Google, Bezpieczeństwo > Kontrola dostępu i danych > Ustawienia API > Zarządzaj przekazywaniem uprawnień w całej domenie: dodaj identyfikator klienta konta usługi tylko z tym zakresem:"
+
+msgid "Paste here the content of the JSON key and the address of an administrator allowed to read the users: the service account acts on their behalf, read only."
+msgstr "Wklej tutaj zawartość klucza JSON i adres administratora uprawnionego do odczytu użytkowników: konto usługi działa w jego imieniu, tylko do odczytu."
+
+msgid "Administrator address"
+msgstr "Adres administratora"
+
+msgid "Customer ID (optional)"
+msgstr "Identyfikator klienta Google Workspace (opcjonalnie)"
+
+msgid "Leave empty to read the account of the administrator (my_customer)."
+msgstr "Pozostaw puste, aby odczytać konto administratora (my_customer)."
+
+msgid "JSON key of the service account"
+msgstr "Klucz JSON konta usługi"
+
+msgid "Service account: %s"
+msgstr "Konto usługi: %s"
+
+msgid "Only the address and the private key of the service account are kept, encrypted with the GLPI key, never displayed again nor logged."
+msgstr "Zachowywane są tylko adres i klucz prywatny konta usługi, zaszyfrowane kluczem GLPI, nigdy ponownie nie wyświetlane ani nie rejestrowane."
+
+msgid "Okta: MFA factors"
+msgstr "Okta: czynniki MFA"
+
+msgid "GLPI reads the list of Okta users and, for each of them, the active factors (Okta Verify, authenticator app, security key, SMS, call, email...). Only factor types are kept. Nothing is ever written in Okta. Without this connection, the CSV import of the MFA coverage page remains available."
+msgstr "GLPI odczytuje listę użytkowników Okta i dla każdego z nich aktywne czynniki (Okta Verify, aplikacja uwierzytelniająca, klucz bezpieczeństwa, SMS, połączenie, e-mail...). Zachowywane są tylko typy czynników. W Okta nic nigdy nie jest zapisywane. Bez tego połączenia import CSV na stronie Pokrycie MFA pozostaje dostępny."
+
+msgid "In the Okta Admin Console, use a dedicated administrator account with read-only rights: an API token gets the rights of the administrator who creates it."
+msgstr "W Okta Admin Console użyj dedykowanego konta administratora z uprawnieniami tylko do odczytu: token API otrzymuje uprawnienia administratora, który go tworzy."
+
+msgid "Security > API > Tokens > Create token, then copy here the token value and the domain of your Okta organization."
+msgstr "Security > API > Tokens > Create token, a następnie skopiuj tutaj wartość tokenu i domenę swojej organizacji Okta."
+
+msgid "Okta domain"
+msgstr "Domena Okta"
+
+msgid "The token is encrypted with the GLPI key, sent only in a request header, never displayed again nor logged."
+msgstr "Token jest szyfrowany kluczem GLPI, wysyłany tylko w nagłówku żądania, nigdy ponownie nie wyświetlany ani nie rejestrowany."
+
+msgid "Instead of downloading the CSV export, GLPI can read the same report (user registration details) from Microsoft Graph when you click the button, or every day if the scheduled reading is enabled in the configuration. The result replaces the Microsoft Entra ID import of the current entity. Nothing is ever written in Entra ID."
+msgstr "Zamiast pobierać eksport CSV, GLPI może odczytać ten sam raport (szczegóły rejestracji użytkowników) z Microsoft Graph po kliknięciu przycisku lub codziennie, jeśli zaplanowany odczyt jest włączony w konfiguracji. Wynik zastępuje import Microsoft Entra ID bieżącej jednostki. W Entra ID nic nigdy nie jest zapisywane."
+
+msgid "Scheduled reading enabled"
+msgstr "Zaplanowany odczyt włączony"
+
+msgid "Read Okta and Google Workspace directly"
+msgstr "Odczytuj bezpośrednio Okta i Google Workspace"
+
+msgid "Instead of importing a CSV file, GLPI can read Okta (active factors of each user) and Google Workspace (2-step verification enrollment) when you click the button, or every day if the scheduled reading is enabled in the configuration. The result replaces the import of the same provider in the current entity. Nothing is ever written at the provider."
+msgstr "Zamiast importować plik CSV, GLPI może odczytać Okta (aktywne czynniki każdego użytkownika) i Google Workspace (zapis do weryfikacji dwuetapowej) po kliknięciu przycisku lub codziennie, jeśli zaplanowany odczyt jest włączony w konfiguracji. Wynik zastępuje import tego samego dostawcy w bieżącej jednostce. U dostawcy nic nigdy nie jest zapisywane."
+
+msgid "%d Google Workspace account where 2-step verification is not enforced."
+msgid_plural "%d Google Workspace accounts where 2-step verification is not enforced."
+msgstr[0] "%d konto Google Workspace, w którym weryfikacja dwuetapowa nie jest wymuszona."
+msgstr[1] "%d konta Google Workspace, w których weryfikacja dwuetapowa nie jest wymuszona."
+msgstr[2] "%d kont Google Workspace, w których weryfikacja dwuetapowa nie jest wymuszona."
+
+msgid "Not saved: paste the whole JSON key of a service account, enter an email address for the administrator, and leave the customer ID empty or enter letters and digits only."
+msgstr "Nie zapisano: wklej cały klucz JSON konta usługi, wpisz adres e-mail administratora i pozostaw identyfikator klienta pusty lub wpisz tylko litery i cyfry."
+
+msgid "Google Workspace settings saved."
+msgstr "Zapisano ustawienia Google Workspace."
+
+msgid "Connection to Google Workspace succeeded."
+msgstr "Połączenie z Google Workspace powiodło się."
+
+msgid "Not saved: the Okta domain must be a domain name such as example.okta.com."
+msgstr "Nie zapisano: domena Okta musi być nazwą domeny, np. example.okta.com."
+
+msgid "Okta settings saved."
+msgstr "Zapisano ustawienia Okta."
+
+msgid "Connection to Okta succeeded."
+msgstr "Połączenie z Okta powiodło się."
+
+msgid "Shows which active accounts are protected by multi-factor authentication: GLPI two-factor authentication, and the methods registered with your identity provider (Microsoft Entra ID, Okta, Google Workspace, on-premises solution), imported from a CSV export or read directly, read only, from Microsoft Graph, Okta or Google Workspace. Rates are given for all accounts, administrators and remote access accounts."
+msgstr "Pokazuje, które aktywne konta są chronione uwierzytelnianiem wieloskładnikowym: uwierzytelnianie dwuskładnikowe GLPI oraz metody zarejestrowane u dostawcy tożsamości (Microsoft Entra ID, Okta, Google Workspace, rozwiązanie lokalne), zaimportowane z eksportu CSV lub odczytane bezpośrednio, tylko do odczytu, z Microsoft Graph, Okta lub Google Workspace. Wskaźniki podawane są dla wszystkich kont, administratorów i kont z dostępem zdalnym."
+
+msgid "Import the export of your identity provider, or set up its direct reading in the plugin configuration (Connectors tab) and click Read now, or enable the scheduled reading, disabled by default. Choose the remote access groups, then follow up the gaps: administrator or remote access without MFA, SMS or call only, account excluded without justification. Nothing is changed automatically, neither in GLPI nor at the provider. Record the result as an effectiveness test of the control to keep the evidence."
+msgstr "Zaimportuj eksport dostawcy tożsamości albo skonfiguruj jego bezpośredni odczyt w konfiguracji wtyczki (karta Konektory) i kliknij Odczytaj teraz, albo włącz zaplanowany odczyt, domyślnie wyłączony. Wybierz grupy z dostępem zdalnym, a następnie śledź odstępstwa: administrator lub dostęp zdalny bez MFA, tylko SMS lub połączenie, konto wyłączone bez uzasadnienia. Nic nie jest zmieniane automatycznie, ani w GLPI, ani u dostawcy. Zapisz wynik jako test skuteczności zabezpieczenia, aby zachować dowód."
+
+msgid "Enter the Okta domain and the API token first."
+msgstr "Najpierw wpisz domenę Okta i token API."
+
+msgid "Enter the service account key and the administrator address first."
+msgstr "Najpierw wpisz klucz konta usługi i adres administratora."
+
+msgid "Okta refused the API token."
+msgstr "Okta odrzuciła token API."
+
+msgid "Google refused the service account: check the key, the domain-wide delegation of its client ID with the admin.directory.user.readonly scope, and the administrator address."
+msgstr "Google odrzucił konto usługi: sprawdź klucz, przekazanie uprawnień w całej domenie dla jego identyfikatora klienta z zakresem admin.directory.user.readonly oraz adres administratora."
+
+msgid "Access refused by Okta: the API token must belong to an administrator allowed to read the users and their factors."
+msgstr "Okta odmówiła dostępu: token API musi należeć do administratora uprawnionego do odczytu użytkowników i ich czynników."
+
+msgid "Access refused by Google: the administrator must be allowed to read the users of the account."
+msgstr "Google odmówił dostępu: administrator musi mieć uprawnienie do odczytu użytkowników konta."
+
+msgid "The private key of the service account cannot be used: paste the JSON key again (the openssl PHP extension is required)."
+msgstr "Klucza prywatnego konta usługi nie można użyć: wklej ponownie klucz JSON (wymagane jest rozszerzenie PHP openssl)."
+
+msgid "The identity provider asks to slow down: try again in a few minutes."
+msgstr "Dostawca tożsamości prosi o spowolnienie: spróbuj ponownie za kilka minut."
+
+msgid "Too many accounts to read in one click: enable the scheduled reading or import a CSV export."
+msgstr "Zbyt wiele kont do odczytania jednym kliknięciem: włącz zaplanowany odczyt lub zaimportuj eksport CSV."
+
+msgid "The identity provider could not be reached: check the network access or the GLPI proxy."
+msgstr "Nie można połączyć się z dostawcą tożsamości: sprawdź dostęp do sieci lub serwer proxy GLPI."
+
+msgid "The identity provider returned an unexpected answer."
+msgstr "Dostawca tożsamości zwrócił nieoczekiwaną odpowiedź."
+
+msgid "MFA coverage: reads the registered methods from Microsoft Graph, Okta and Google Workspace (read only)"
+msgstr "Pokrycie MFA: odczytuje zarejestrowane metody z Microsoft Graph, Okta i Google Workspace (tylko do odczytu)"
