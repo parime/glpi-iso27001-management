@@ -111,7 +111,7 @@ final class MfaDirectConnectorsTest extends GrcmanagerIntegrationTestCase
         return new OktaMfaClient('example.okta.com', 'jeton-fictif', Closure::fromCallable($transport));
     }
 
-    private function count(string $provider, int $entity): int
+    private function storedRows(string $provider, int $entity): int
     {
         return countElementsInTable(MfaCoverageTables::ACCOUNTS, ['provider' => $provider, 'entities_id' => $entity]);
     }
@@ -122,16 +122,16 @@ final class MfaDirectConnectorsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', $result['graph_error']);
         $this->assertSame(2, $result['imported']);
         $this->assertSame(1, $result['matched']);
-        $this->assertSame(2, $this->count('okta', $this->entity));
+        $this->assertSame(2, $this->storedRows('okta', $this->entity));
 
         // Relancée : remplace, sans doublon.
         MfaCoverage::importFromProvider($this->okta());
-        $this->assertSame(2, $this->count('okta', $this->entity));
+        $this->assertSame(2, $this->storedRows('okta', $this->entity));
 
         // Une lecture refusée ne remplace rien.
         $refused = MfaCoverage::importFromProvider($this->okta(403));
         $this->assertSame(MfaDirectoryReader::ERROR_FORBIDDEN, $refused['graph_error']);
-        $this->assertSame(2, $this->count('okta', $this->entity));
+        $this->assertSame(2, $this->storedRows('okta', $this->entity));
 
         // Profil en lecture seule : rien n'est écrit.
         MfaCoverage::clear('okta');
@@ -139,7 +139,7 @@ final class MfaDirectConnectorsTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
         try {
             $this->assertSame(['rights'], MfaCoverage::importFromProvider($this->okta())['errors']);
-            $this->assertSame(0, $this->count('okta', $this->entity));
+            $this->assertSame(0, $this->storedRows('okta', $this->entity));
         } finally {
             $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
         }
@@ -155,11 +155,11 @@ final class MfaDirectConnectorsTest extends GrcmanagerIntegrationTestCase
         $result = MfaCoverage::readScheduled($this->okta(), $this->entity);
         $this->assertSame('', $result['graph_error']);
         $this->assertSame(1, $result['matched'], 'Rapprochement avec les comptes de l\'entité choisie.');
-        $this->assertSame(2, $this->count('okta', $this->entity));
-        $this->assertSame(0, $this->count('okta', $this->otherEntity));
+        $this->assertSame(2, $this->storedRows('okta', $this->entity));
+        $this->assertSame(0, $this->storedRows('okta', $this->otherEntity));
 
         MfaCoverage::readScheduled($this->okta(), $this->entity);
-        $this->assertSame(2, $this->count('okta', $this->entity), 'Relancée sans doublon.');
+        $this->assertSame(2, $this->storedRows('okta', $this->entity), 'Relancée sans doublon.');
     }
 
     public function testAutomaticActionIsDisabledByDefaultAndFollowsTheSwitches(): void
