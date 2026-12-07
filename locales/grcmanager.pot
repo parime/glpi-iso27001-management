@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 03:39+0000\n"
+"POT-Creation-Date: 2026-12-07 11:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -144,7 +144,7 @@ msgid "Export PDF"
 msgstr ""
 
 #: front/audit.php:51 front/auditcoverage.php:33
-#: src/CertificationReadiness.php:1021 templates/audit_checklist_tab.html.twig
+#: src/CertificationReadiness.php:1031 templates/audit_checklist_tab.html.twig
 #: templates/audit_coverage.html.twig templates/audit_programme.html.twig
 msgid "Audit programme coverage"
 msgstr ""
@@ -157,7 +157,7 @@ msgstr ""
 #: front/networkflow.report.php:31 front/processingactivity.export.php:64
 #: front/risk.report.php:46 src/AccessReview.php:858 src/AcnRequirement.php:805
 #: src/Audit.php:650 src/CertificationFinding.php:423
-#: src/CertificationReadiness.php:1559 src/CertificationResponse.php:433
+#: src/CertificationReadiness.php:1569 src/CertificationResponse.php:433
 #: src/CompetenceMatrix.php:899 src/ConsistencyCheck.php:1570
 #: src/ContextItem.php:904 src/ControlTest.php:994 src/CrisisExercise.php:677
 #: src/CrisisScenario.php:942 src/Dl125Requirement.php:609 src/Dpia.php:443
@@ -345,7 +345,7 @@ msgstr ""
 msgid "Code security readings deleted."
 msgstr ""
 
-#: front/complianceaudit.php:42 front/configcompliance.php:114
+#: front/complianceaudit.php:42 front/configcompliance.php:151
 msgid "No gap to handle: the ticket was not created."
 msgstr ""
 
@@ -443,48 +443,55 @@ msgstr ""
 msgid "Configuration"
 msgstr ""
 
-#: front/configcompliance.php:42 front/configcompliance.php:55
+#: front/configcompliance.php:52 front/configcompliance.php:64
 #: front/phishingimport.php:76 front/scannerimport.php:44
 #: front/scannerimport.php:56 front/securityincidentedrimport.php:104
-#: src/ConfigurationCompliance.php:179 src/ScannerImport.php:128
+#: src/ConfigurationCompliance.php:197 src/ScannerImport.php:128
 msgid "The file is too large."
 msgstr ""
 
-#: front/configcompliance.php:43 front/phishingimport.php:71
+#: front/configcompliance.php:53 front/phishingimport.php:71
 #: front/phishingimport.php:98 front/scannerimport.php:45
 #: front/securityincidentedrimport.php:100
 #: front/securityincidentedrimport.php:119 front/supplierevaluationfile.php:91
 #: front/supplierevaluationfile.php:105 front/supplierevaluationfile.php:145
-#: src/ConfigurationCompliance.php:191 src/ControlTest.php:653
+#: src/ConfigurationCompliance.php:214 src/ControlTest.php:653
 msgid "The file could not be received."
 msgstr ""
 
-#: front/configcompliance.php:49
-msgid "Choose an XML results file produced by OpenSCAP (XCCDF or ARF)."
+#: front/configcompliance.php:58
+msgid ""
+"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-"
+"report.dat or lynis.log of Lynis."
 msgstr ""
 
-#: front/configcompliance.php:70
+#: front/configcompliance.php:79
 #, php-format
 msgid ""
 "%1$d scan result(s) imported: %2$d matched to a computer, %3$d not matched, "
 "%4$d already imported."
 msgstr ""
 
-#: front/configcompliance.php:80
+#: front/configcompliance.php:89
 msgid ""
 "The file holds more results or failed rules than the import keeps: only the "
 "first ones were kept."
 msgstr ""
 
-#: front/configcompliance.php:90 front/scannerimport.php:94
+#: front/configcompliance.php:109
+#, php-format
+msgid "%1$d file(s) read: %2$d scan result(s) imported, %3$d file(s) rejected."
+msgstr ""
+
+#: front/configcompliance.php:127 front/scannerimport.php:94
 msgid "Choose a computer you can see."
 msgstr ""
 
-#: front/configcompliance.php:92
+#: front/configcompliance.php:129
 msgid "Scan result matched to the computer."
 msgstr ""
 
-#: front/configcompliance.php:102
+#: front/configcompliance.php:139
 msgid "Scan result deleted."
 msgstr ""
 
@@ -2882,7 +2889,7 @@ msgstr ""
 msgid "Rule disabled"
 msgstr ""
 
-#: src/AccessReview.php:467 src/BackupCoverage.php:826
+#: src/AccessReview.php:467 src/BackupCoverage.php:828
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
@@ -2967,8 +2974,8 @@ msgstr ""
 
 #: src/AccessReviewBmcAccount.php:209 src/AccessReviewContainerAccount.php:183
 #: src/CodeSecurity.php:218 src/ServerManagement.php:340
-#: src/UptimeKumaMonitoring.php:212 src/ZabbixMonitoring.php:239
-#: src/ZabbixMonitoring.php:279
+#: src/UptimeKumaMonitoring.php:212 src/ZabbixMonitoring.php:251
+#: src/ZabbixMonitoring.php:291 src/ZabbixMonitoring.php:325
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -3024,19 +3031,19 @@ msgstr ""
 
 #: src/AccessReviewContainerAccount.php:249 src/AdSecurityAudit.php:221
 #: src/AssetClassification.php:95 src/AssetClassification.php:214
-#: src/CodeSecurity.php:159 src/ConfigurationCompliance.php:154
+#: src/CodeSecurity.php:159 src/ConfigurationCompliance.php:169
 #: src/ConsistencyCheck.php:132 src/Control.php:199 src/DoraRegister.php:238
 #: src/DoraRegister.php:243 src/ScannerImport.php:119 src/ShareAccess.php:268
 #: src/SupplierSecurityTab.php:188 src/Traits/RiskAssessmentTrait.php:122
 #: src/Traits/RiskAssessmentTrait.php:138
-#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:145
+#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:140
 #: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
 msgid "High"
 msgstr ""
 
 #: src/AccessReviewContainerAccount.php:250 src/AdSecurityAudit.php:222
 #: src/AssetClassification.php:94 src/AssetClassification.php:213
-#: src/CodeSecurity.php:160 src/ConfigurationCompliance.php:155
+#: src/CodeSecurity.php:160 src/ConfigurationCompliance.php:170
 #: src/ConsistencyCheck.php:137 src/Control.php:198 src/DoraRegister.php:237
 #: src/DoraRegister.php:242 src/ScannerImport.php:120 src/ShareAccess.php:267
 #: src/SupplierSecurityTab.php:187 src/Traits/RiskAssessmentTrait.php:121
@@ -3047,7 +3054,7 @@ msgstr ""
 
 #: src/AccessReviewContainerAccount.php:251 src/AdSecurityAudit.php:223
 #: src/AssetClassification.php:93 src/AssetClassification.php:212
-#: src/CodeSecurity.php:161 src/ConfigurationCompliance.php:156
+#: src/CodeSecurity.php:161 src/ConfigurationCompliance.php:171
 #: src/ConsistencyCheck.php:142 src/Control.php:197 src/DoraRegister.php:236
 #: src/DoraRegister.php:241 src/ScannerImport.php:121 src/ShareAccess.php:266
 #: src/SupplierSecurityTab.php:186 src/Traits/RiskAssessmentTrait.php:120
@@ -3454,7 +3461,7 @@ msgid "You do not have the right to import a report."
 msgstr ""
 
 #: src/AdAttackPath.php:91 src/AdSecurityAudit.php:262
-#: src/BackupCoverage.php:255 src/LogCoverage.php:212 src/MfaCoverage.php:195
+#: src/BackupCoverage.php:256 src/LogCoverage.php:210 src/MfaCoverage.php:195
 #: src/PrivilegedVault.php:212 src/ProductSbom.php:253 src/ShareAccess.php:293
 msgid "The file could not be read."
 msgstr ""
@@ -3537,7 +3544,7 @@ msgid "Worrying"
 msgstr ""
 
 #: src/AdSecurityAudit.php:224 src/AssetSecurity360.php:187
-#: src/ConfigurationCompliance.php:157 src/ZabbixMonitoring.php:142
+#: src/ConfigurationCompliance.php:172 src/ZabbixMonitoring.php:137
 msgid "Information"
 msgstr ""
 
@@ -4049,7 +4056,7 @@ msgid "Exposure to the Internet"
 msgstr ""
 
 #: src/AssetClassification.php:218 src/Risk.php:1356
-#: src/ZabbixMonitoring.php:141 templates/asset_classification_tab.html.twig
+#: src/ZabbixMonitoring.php:136 templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
 msgid "Not classified"
@@ -4912,64 +4919,64 @@ msgstr ""
 msgid "Give an end date between today and %d days from now."
 msgstr ""
 
-#: src/BackupCoverage.php:72 src/Feature/BackupCoverageFeature.php:75
+#: src/BackupCoverage.php:73 src/Feature/BackupCoverageFeature.php:75
 msgid "Backup coverage"
 msgstr ""
 
-#: src/BackupCoverage.php:132
+#: src/BackupCoverage.php:133
 msgid "Other backup tool"
 msgstr ""
 
-#: src/BackupCoverage.php:143
+#: src/BackupCoverage.php:144
 msgid "No backup"
 msgstr ""
 
-#: src/BackupCoverage.php:147
+#: src/BackupCoverage.php:148
 msgid ""
 "No backup tool knows a successful backup of this asset (name or IP address)."
 msgstr ""
 
-#: src/BackupCoverage.php:152
+#: src/BackupCoverage.php:153
 msgid "Backup too old"
 msgstr ""
 
-#: src/BackupCoverage.php:155
+#: src/BackupCoverage.php:156
 msgid "The last successful backup is older than the maximum age allowed (RPO)."
 msgstr ""
 
-#: src/BackupCoverage.php:158
+#: src/BackupCoverage.php:159
 msgid "Last backup failed"
 msgstr ""
 
-#: src/BackupCoverage.php:162
+#: src/BackupCoverage.php:163
 msgid ""
 "The last attempt failed; the previous successful backup is still within the "
 "maximum age."
 msgstr ""
 
-#: src/BackupCoverage.php:167
+#: src/BackupCoverage.php:168
 msgid "Recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:170
+#: src/BackupCoverage.php:171
 msgid "The last successful backup is within the maximum age allowed."
 msgstr ""
 
-#: src/BackupCoverage.php:182
+#: src/BackupCoverage.php:183
 msgid "Success"
 msgstr ""
 
-#: src/BackupCoverage.php:185 src/ServerHealth.php:106
-#: src/ZabbixMonitoring.php:143 templates/server_management.html.twig
+#: src/BackupCoverage.php:186 src/ServerHealth.php:106
+#: src/ZabbixMonitoring.php:138 templates/server_management.html.twig
 msgid "Warning"
 msgstr ""
 
-#: src/BackupCoverage.php:187 src/ConfigurationCompliance.php:168
+#: src/BackupCoverage.php:188 src/ConfigurationCompliance.php:183
 #: src/SecurityIncidentAction.php:80 src/Training.php:125
 msgid "Failed"
 msgstr ""
 
-#: src/BackupCoverage.php:189 src/ConfigurationCompliance.php:158
+#: src/BackupCoverage.php:190 src/ConfigurationCompliance.php:173
 #: src/DiskEncryption.php:143 src/MailDomainSecurity.php:661
 #: src/PatchCompliance.php:155 src/ServerHealth.php:112
 #: src/ServerManagement.php:1071 src/SupplierPosture.php:688
@@ -4977,115 +4984,115 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: src/BackupCoverage.php:201
+#: src/BackupCoverage.php:202
 msgid "Restore tested"
 msgstr ""
 
-#: src/BackupCoverage.php:205
+#: src/BackupCoverage.php:206
 msgid "Restore test failed"
 msgstr ""
 
-#: src/BackupCoverage.php:208
+#: src/BackupCoverage.php:209
 msgid "Restore test too old"
 msgstr ""
 
-#: src/BackupCoverage.php:211
+#: src/BackupCoverage.php:212
 msgid "Restore never tested"
 msgstr ""
 
-#: src/BackupCoverage.php:223
+#: src/BackupCoverage.php:224
 msgid "RPO of the asset"
 msgstr ""
 
-#: src/BackupCoverage.php:224
+#: src/BackupCoverage.php:225
 msgid "RPO of a business process"
 msgstr ""
 
-#: src/BackupCoverage.php:225
+#: src/BackupCoverage.php:226
 msgid "Default maximum age"
 msgstr ""
 
-#: src/BackupCoverage.php:235
+#: src/BackupCoverage.php:236
 msgid "Critical assets and servers"
 msgstr ""
 
-#: src/BackupCoverage.php:236 src/LogCoverage.php:174
-#: src/ZabbixMonitoring.php:186
+#: src/BackupCoverage.php:237 src/LogCoverage.php:172
+#: src/ZabbixMonitoring.php:181
 msgid "Critical assets only"
 msgstr ""
 
-#: src/BackupCoverage.php:237 src/LogCoverage.php:175
-#: src/ZabbixMonitoring.php:187
+#: src/BackupCoverage.php:238 src/LogCoverage.php:173
+#: src/ZabbixMonitoring.php:182
 msgid "All computers and network devices"
 msgstr ""
 
-#: src/BackupCoverage.php:245
+#: src/BackupCoverage.php:246
 msgid ""
 "The file has no column for the machine name or IP address (for example host, "
 "hostname, vm, device, client or backup-id)."
 msgstr ""
 
-#: src/BackupCoverage.php:250
+#: src/BackupCoverage.php:251
 msgid ""
 "The file has no column for the date of the backup (for example last_success, "
 "last backup, backup-time, end time or date)."
 msgstr ""
 
-#: src/BackupCoverage.php:254 src/LogCoverage.php:211 src/ScannerImport.php:137
+#: src/BackupCoverage.php:255 src/LogCoverage.php:209 src/ScannerImport.php:137
 msgid "You do not have the right to import."
 msgstr ""
 
-#: src/BackupCoverage.php:266
+#: src/BackupCoverage.php:267
 msgid ""
 "Veeam is not configured: enter the address of the server, the account and "
 "its password."
 msgstr ""
 
-#: src/BackupCoverage.php:270
+#: src/BackupCoverage.php:271
 msgid ""
 "Veeam refused the account: check the user name (DOMAIN\\user) and the "
 "password."
 msgstr ""
 
-#: src/BackupCoverage.php:274
+#: src/BackupCoverage.php:275
 msgid ""
 "Access refused by Veeam: give the account at least the Veeam Backup Viewer "
 "role."
 msgstr ""
 
-#: src/BackupCoverage.php:277
+#: src/BackupCoverage.php:278
 msgid "Veeam asks to slow down: try again in a few minutes."
 msgstr ""
 
-#: src/BackupCoverage.php:279
+#: src/BackupCoverage.php:280
 msgid ""
 "The Veeam server has an internal address: an administrator must allow "
 "internal addresses in the configuration page of the plugin."
 msgstr ""
 
-#: src/BackupCoverage.php:284
+#: src/BackupCoverage.php:285
 msgid ""
 "The Veeam server could not be reached: check the address, the port (9419 by "
 "default), the network access and that its certificate is trusted by the GLPI "
 "server."
 msgstr ""
 
-#: src/BackupCoverage.php:289
+#: src/BackupCoverage.php:290
 msgid ""
 "Veeam returned too many restore points to be read at once: nothing was "
 "replaced. Import a CSV export instead."
 msgstr ""
 
-#: src/BackupCoverage.php:294
+#: src/BackupCoverage.php:295
 msgid ""
 "Veeam returned an error: check the REST API revision chosen for your version."
 msgstr ""
 
-#: src/BackupCoverage.php:297
+#: src/BackupCoverage.php:298
 msgid "Veeam returned an unexpected answer."
 msgstr ""
 
-#: src/BackupCoverage.php:827 templates/_official_contact_rows.html.twig
+#: src/BackupCoverage.php:829 templates/_official_contact_rows.html.twig
 #: templates/pdf/_official_contacts_table.html.twig
 #, php-format
 msgid "%d hour"
@@ -5093,7 +5100,7 @@ msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BackupCoverage.php:951
+#: src/BackupCoverage.php:953
 #: templates/_approved_application_evidence.html.twig
 #: templates/_data_transfer_evidence.html.twig
 #: templates/_mfa_coverage_evidence.html.twig
@@ -5105,12 +5112,12 @@ msgstr[1] ""
 msgid "Computed on %s"
 msgstr ""
 
-#: src/BackupCoverage.php:958 src/Feature/Security360MoreSourcesFeature.php:113
+#: src/BackupCoverage.php:960 src/Feature/Security360MoreSourcesFeature.php:113
 msgid "Backups"
 msgstr ""
 
-#: src/BackupCoverage.php:962 src/BackupCoverage.php:1021
-#: src/ConfigurationCompliance.php:707 src/MailDomainSecurity.php:810
+#: src/BackupCoverage.php:964 src/BackupCoverage.php:1023
+#: src/ConfigurationCompliance.php:870 src/MailDomainSecurity.php:810
 #: templates/_ad_attack_path_evidence.html.twig
 #: templates/_ad_attack_paths.html.twig
 #: templates/_approved_application_evidence.html.twig
@@ -5132,38 +5139,38 @@ msgstr ""
 msgid "View the details"
 msgstr ""
 
-#: src/BackupCoverage.php:967
+#: src/BackupCoverage.php:969
 msgid "No backup tool read yet"
 msgstr ""
 
-#: src/BackupCoverage.php:969 src/ConfigurationCompliance.php:713
+#: src/BackupCoverage.php:971 src/ConfigurationCompliance.php:876
 msgid "Import results"
 msgstr ""
 
-#: src/BackupCoverage.php:980
+#: src/BackupCoverage.php:982
 msgid "Backup coverage: not measured"
 msgstr ""
 
-#: src/BackupCoverage.php:981
+#: src/BackupCoverage.php:983
 #, php-format
 msgid "Recent backups: %d%%"
 msgstr ""
 
-#: src/BackupCoverage.php:990
+#: src/BackupCoverage.php:992
 #, php-format
 msgid "%d critical asset(s) without a recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:999
+#: src/BackupCoverage.php:1001
 #, php-format
 msgid "%1$d asset(s) whose last backup failed, %2$d job(s) failed"
 msgstr ""
 
-#: src/BackupCoverage.php:1008
+#: src/BackupCoverage.php:1010
 msgid "Restore tests"
 msgstr ""
 
-#: src/BackupCoverage.php:1015
+#: src/BackupCoverage.php:1017
 #, php-format
 msgid "%d critical asset(s) without a recent restore test"
 msgstr ""
@@ -6124,165 +6131,165 @@ msgstr ""
 msgid "Statement of Applicability"
 msgstr ""
 
-#: src/CertificationReadiness.php:875
+#: src/CertificationReadiness.php:885
 #, php-format
 msgid "Objectives: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:876
+#: src/CertificationReadiness.php:886
 #, php-format
 msgid "With at least one measurement: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:894
+#: src/CertificationReadiness.php:904
 #, php-format
 msgid "ISMS functions: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:895
+#: src/CertificationReadiness.php:905
 #, php-format
 msgid "Functions without required competences: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:898
+#: src/CertificationReadiness.php:908
 #, php-format
 msgid "Functions that nobody holds: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:902
+#: src/CertificationReadiness.php:912
 #, php-format
 msgid "Competence gaps: %1$d, of which %2$d without a planned training"
 msgstr ""
 
-#: src/CertificationReadiness.php:907
+#: src/CertificationReadiness.php:917
 #, php-format
 msgid "Archived competence files: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:937
+#: src/CertificationReadiness.php:947
 #, php-format
 msgid "Trainings and sessions: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:939
+#: src/CertificationReadiness.php:949
 #, php-format
 msgid "Delivered in the last %1$d months: %2$d"
 msgstr ""
 
-#: src/CertificationReadiness.php:946
+#: src/CertificationReadiness.php:956
 #, php-format
 msgid "Participants who completed their training: %1$d %% (target: %2$d %%)"
 msgstr ""
 
-#: src/CertificationReadiness.php:978
+#: src/CertificationReadiness.php:988
 #, php-format
 msgid "Exercises in the last %1$d months: %2$d"
 msgstr ""
 
-#: src/CertificationReadiness.php:982
+#: src/CertificationReadiness.php:992
 #, php-format
 msgid "With a validated review: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1008
+#: src/CertificationReadiness.php:1018
 #, php-format
 msgid "Last internal audit completed on %s"
 msgstr ""
 
-#: src/CertificationReadiness.php:1009
+#: src/CertificationReadiness.php:1019
 msgid "No internal audit completed yet"
 msgstr ""
 
-#: src/CertificationReadiness.php:1011
+#: src/CertificationReadiness.php:1021
 #, php-format
 msgid ""
 "Audit programme coverage: %1$d %% (%2$d of %3$d requirements and controls)"
 msgstr ""
 
-#: src/CertificationReadiness.php:1016
+#: src/CertificationReadiness.php:1026
 #, php-format
 msgid "Coverage target: %d %%"
 msgstr ""
 
-#: src/CertificationReadiness.php:1059
+#: src/CertificationReadiness.php:1069
 msgid "Open the last management review"
 msgstr ""
 
-#: src/CertificationReadiness.php:1069
+#: src/CertificationReadiness.php:1079
 #, php-format
 msgid "Last management review completed on %s"
 msgstr ""
 
-#: src/CertificationReadiness.php:1070
+#: src/CertificationReadiness.php:1080
 msgid "No management review completed yet"
 msgstr ""
 
-#: src/CertificationReadiness.php:1072
+#: src/CertificationReadiness.php:1082
 msgid "Input file prepared for the last review"
 msgstr ""
 
-#: src/CertificationReadiness.php:1073
+#: src/CertificationReadiness.php:1083
 msgid "No input file prepared for the last review"
 msgstr ""
 
-#: src/CertificationReadiness.php:1103
+#: src/CertificationReadiness.php:1113
 #, php-format
 msgid "Open nonconformities: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1104 templates/_gap_stock_evidence.html.twig
+#: src/CertificationReadiness.php:1114 templates/_gap_stock_evidence.html.twig
 #, php-format
 msgid "Overdue: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1105
+#: src/CertificationReadiness.php:1115
 #, php-format
 msgid "Closed without a corrective action: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1114
+#: src/CertificationReadiness.php:1124
 #, php-format
 msgid ""
 "Findings of previous certification audits not lifted: %1$d (including %2$d "
 "nonconformities)"
 msgstr ""
 
-#: src/CertificationReadiness.php:1130
+#: src/CertificationReadiness.php:1140
 #, php-format
 msgid ""
 "To send to the certification body: %1$d action plans and %2$d evidence "
 "(overdue: %3$d)"
 msgstr ""
 
-#: src/CertificationReadiness.php:1279
+#: src/CertificationReadiness.php:1289
 #, php-format
 msgid ""
 "\"%1$s\" is advised after \"%2$s\", which relies on it: check the advised "
 "deadlines."
 msgstr ""
 
-#: src/CertificationReadiness.php:1297 src/MantraAwareness.php:604
+#: src/CertificationReadiness.php:1307 src/MantraAwareness.php:604
 #: src/Objective.php:91 src/Objective.php:281
 msgid "On track"
 msgstr ""
 
-#: src/CertificationReadiness.php:1302
+#: src/CertificationReadiness.php:1312
 #: templates/certification_readiness.html.twig
 #: templates/pdf/certification_readiness_report.html.twig
 msgid "At risk of being late"
 msgstr ""
 
-#: src/CertificationReadiness.php:1307
+#: src/CertificationReadiness.php:1317
 #: templates/certification_readiness.html.twig
 #: templates/pdf/certification_readiness_report.html.twig
 msgid "Advised deadline passed"
 msgstr ""
 
-#: src/CertificationReadiness.php:1492
+#: src/CertificationReadiness.php:1502
 msgid "Advised deadline for the certification"
 msgstr ""
 
-#: src/CertificationReadiness.php:1498
+#: src/CertificationReadiness.php:1508
 #: src/NotificationTargetReadinessAlert.php:94
 #: templates/certification_readiness.html.twig
 #: templates/config/blocks/_certification_readiness.html.twig
@@ -6290,7 +6297,7 @@ msgstr ""
 msgid "Target date of the certification audit"
 msgstr ""
 
-#: src/CertificationReadiness.php:1557
+#: src/CertificationReadiness.php:1567
 msgid "Certification readiness report"
 msgstr ""
 
@@ -7118,7 +7125,7 @@ msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:139
 #: src/Config/Block/UptimeKumaConnectorBlock.php:146
-#: src/Config/Block/ZabbixConnectorBlock.php:156
+#: src/Config/Block/ZabbixConnectorBlock.php:166
 msgid ""
 "Not saved: the address must start with https:// (or http:// when internal "
 "addresses are allowed), without user name, password or parameters."
@@ -7129,9 +7136,30 @@ msgid "Code security settings saved."
 msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:174
-#: src/Config/Block/ZabbixConnectorBlock.php:199
+#: src/Config/Block/ZabbixConnectorBlock.php:209
 #, php-format
 msgid "Connection to %s succeeded."
+msgstr ""
+
+#: src/Config/Block/ConfigScanImportBlock.php:121
+msgid "Set the watched folder before enabling the automatic import."
+msgstr ""
+
+#: src/Config/Block/ConfigScanImportBlock.php:123
+msgid ""
+"Not saved: the folder could not be created under the GLPI files folder. "
+"Check the rights of the web server."
+msgstr ""
+
+#: src/Config/Block/ConfigScanImportBlock.php:128
+msgid ""
+"Not saved: give a folder relative to the GLPI files folder, made of simple "
+"names (letters, digits, dot, dash, underscore) separated by /, without \".."
+"\"."
+msgstr ""
+
+#: src/Config/Block/ConfigScanImportBlock.php:140
+msgid "Watched folder settings saved."
 msgstr ""
 
 #: src/Config/Block/ContinuityPlanBlock.php:70
@@ -7207,7 +7235,7 @@ msgstr ""
 #: src/Config/Block/PrivilegedVaultPolicyBlock.php:90
 #: src/Config/Block/SupplierPortalBlock.php:75
 #: src/Config/Block/UptimeKumaConnectorBlock.php:174
-#: src/Config/Block/ZabbixConnectorBlock.php:181
+#: src/Config/Block/ZabbixConnectorBlock.php:191
 msgid "Settings saved."
 msgstr ""
 
@@ -7427,13 +7455,28 @@ msgstr ""
 msgid "Connection to Veeam succeeded."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:167
+#: src/Config/Block/ZabbixConnectorBlock.php:177
 msgid "Monitoring (NMS) settings saved."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:200
+#: src/Config/Block/ZabbixConnectorBlock.php:210
 #, php-format
 msgid "Connection to Zabbix %s succeeded."
+msgstr ""
+
+#: src/Config/ConfigScanWatchSettings.php:139
+msgid "No watched folder is set."
+msgstr ""
+
+#: src/Config/ConfigScanWatchSettings.php:141
+msgid ""
+"The watched folder cannot be found or created under the GLPI files folder."
+msgstr ""
+
+#: src/Config/ConfigScanWatchSettings.php:145
+msgid ""
+"A file could not be moved to the imported or rejected folder: check the "
+"rights of the web server on the watched folder."
 msgstr ""
 
 #: src/Config/MovedSetting.php:34
@@ -7525,139 +7568,163 @@ msgstr ""
 msgid "Risks and incidents"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:67
+#: src/ConfigurationCompliance.php:76
 #: src/Feature/Security360CoreSourcesFeature.php:70
 #: templates/control_form.html.twig
 msgid "Configuration compliance"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:169
+#: src/ConfigurationCompliance.php:184
 msgid "Error during the check"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:181
+#: src/ConfigurationCompliance.php:186
+msgid "Lynis warning"
+msgstr ""
+
+#: src/ConfigurationCompliance.php:187
+msgid "Lynis suggestion"
+msgstr ""
+
+#: src/ConfigurationCompliance.php:199
 msgid ""
 "The file contains a document type or entity declaration, refused for "
 "security reasons. OpenSCAP never writes one: export the results again with "
 "oscap."
 msgstr ""
 
-#: src/ConfigurationCompliance.php:186
+#: src/ConfigurationCompliance.php:204
 msgid ""
 "No scan result was found in the file. Choose the results file (option --"
 "results or --results-arf of oscap), not the benchmark or the HTML report."
 msgstr ""
 
-#: src/ConfigurationCompliance.php:190
+#: src/ConfigurationCompliance.php:208
 msgid "The file is not valid XML, or it is truncated."
 msgstr ""
 
-#: src/ConfigurationCompliance.php:516
+#: src/ConfigurationCompliance.php:210
+msgid ""
+"The file is not recognised. Choose an XCCDF or ARF results file (OpenSCAP), "
+"or the lynis-report.dat or lynis.log file written by Lynis."
+msgstr ""
+
+#: src/ConfigurationCompliance.php:459
+msgid ""
+"Configuration compliance: imports the scan results dropped in the watched "
+"folder"
+msgstr ""
+
+#: src/ConfigurationCompliance.php:667
 #, php-format
 msgid "Configuration remediation: %1$s (%2$d rule(s) failed)"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:703
-msgid "OpenSCAP scans (XCCDF/ARF)"
+#: src/ConfigurationCompliance.php:866
+msgid "Configuration scans (OpenSCAP, Lynis)"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:711
+#: src/ConfigurationCompliance.php:874
 msgid "No scan imported yet"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:721
+#: src/ConfigurationCompliance.php:884
 msgid "Average compliance: not measured"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:722
+#: src/ConfigurationCompliance.php:885
 #, php-format
 msgid "Average compliance: %d%%"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:727
+#: src/ConfigurationCompliance.php:890
 #, php-format
 msgid "%d machine(s) scanned"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:733
+#: src/ConfigurationCompliance.php:896
 #, php-format
 msgid "%1$d below %2$d%%"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:741
+#: src/ConfigurationCompliance.php:904
 #, php-format
 msgid "%d with a high severity rule failed"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:747
+#: src/ConfigurationCompliance.php:910
 #, php-format
 msgid "%d not matched to a computer"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:751
+#: src/ConfigurationCompliance.php:914
 #, php-format
 msgid "Last scan on %s"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:774
+#: src/ConfigurationCompliance.php:937
 msgid "Docker inventory: risky configuration"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:778
+#: src/ConfigurationCompliance.php:941
 msgid "View the risky configuration"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:784
+#: src/ConfigurationCompliance.php:947
 msgid "No service analysed yet"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:793
+#: src/ConfigurationCompliance.php:956
 msgid "Without critical or high gap: not measured"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:794
+#: src/ConfigurationCompliance.php:957
 #, php-format
 msgid "Without critical or high gap: %d%%"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:800
+#: src/ConfigurationCompliance.php:963
 #, php-format
 msgid "Without any open gap: %d%%"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:806
+#: src/ConfigurationCompliance.php:969
 #, php-format
 msgid "%d service(s) analysed"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:815
+#: src/ConfigurationCompliance.php:978
 #, php-format
 msgid "%d with a critical gap"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:816
+#: src/ConfigurationCompliance.php:979
 #, php-format
 msgid "%d with a high gap"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:824
+#: src/ConfigurationCompliance.php:987
 #, php-format
 msgid "%d expired exception(s)"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:832
+#: src/ConfigurationCompliance.php:995
 #, php-format
 msgid "%1$d exception(s) ending within %2$d days"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:838
+#: src/ConfigurationCompliance.php:1001
 #, php-format
 msgid "Next exception end: %s"
 msgstr ""
 
-#: src/ConfigurationCompliance.php:846
+#: src/ConfigurationCompliance.php:1009
 #, php-format
 msgid "%d service(s) not analysed"
+msgstr ""
+
+#: src/ConfigurationCompliance.php:1060 src/Feature/ConfigScanFeature.php:59
+msgid "Computers with a high severity configuration rule failed"
 msgstr ""
 
 #: src/ConsistencyCheck.php:58
@@ -12490,6 +12557,27 @@ msgstr ""
 msgid "Code security (GitHub, GitLab, Forgejo)"
 msgstr ""
 
+#: src/Feature/ConfigScanFeature.php:37
+msgid ""
+"Measures how well the configuration of the computers follows a hardening "
+"guide (CIS, ANSSI, DISA STIG...), from the results files of OpenSCAP and "
+"Lynis: rate of rules passed per computer, change since the previous scan, "
+"most frequent failed rules and history."
+msgstr ""
+
+#: src/Feature/ConfigScanFeature.php:43
+msgid ""
+"Scan the machines with OpenSCAP or Lynis, import the results file here or "
+"drop it in the watched folder, match the results that are not matched to a "
+"computer, then fix the failed rules, starting with the high severity ones. A "
+"remediation ticket can be proposed for a computer: it is created only when "
+"you click. Nothing is changed on the machines."
+msgstr ""
+
+#: src/Feature/ConfigScanFeature.php:49
+msgid "ISO/IEC 27001, control A.8.9"
+msgstr ""
+
 #: src/Feature/ConfigTabsFeature.php:32
 msgid ""
 "Gathers the settings of the plugin, by tab: frameworks, risk method, audits "
@@ -12634,7 +12722,7 @@ msgid ""
 "absence."
 msgstr ""
 
-#: src/Feature/DelegationFeature.php:42 src/PageHelp.php:670
+#: src/Feature/DelegationFeature.php:42 src/PageHelp.php:653
 msgid "ISO/IEC 27001, clause 5.3 and control A.5.3"
 msgstr ""
 
@@ -12748,8 +12836,8 @@ msgid ""
 "their user form. Nothing is ever changed in Mantra."
 msgstr ""
 
-#: src/Feature/MantraAwarenessFeature.php:61 src/PageHelp.php:793
-#: src/PageHelp.php:806
+#: src/Feature/MantraAwarenessFeature.php:61 src/PageHelp.php:776
+#: src/PageHelp.php:789
 msgid "ISO/IEC 27001, clause 7.3 and control A.6.3"
 msgstr ""
 
@@ -13127,7 +13215,7 @@ msgid "Endpoint protection (EDR)"
 msgstr ""
 
 #: src/Feature/Security360MoreSourcesFeature.php:106
-#: src/Feature/ZabbixMonitoringFeature.php:98 src/ZabbixMonitoring.php:85
+#: src/Feature/ZabbixMonitoringFeature.php:114 src/ZabbixMonitoring.php:80
 #: templates/zabbix_item_tab.html.twig
 msgid "Monitoring (NMS)"
 msgstr ""
@@ -13422,17 +13510,17 @@ msgstr ""
 msgid "Computers with untreated critical vulnerabilities (Wazuh)"
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:40
+#: src/Feature/ZabbixMonitoringFeature.php:42
 msgid ""
-"Reads your network monitoring system (NMS: Zabbix or ManageEngine "
-"OpManager), in read only: hosts, problems and, with Zabbix, availability of "
+"Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager or "
+"LibreNMS), in read only: hosts, problems and, with Zabbix, availability of "
 "the services. Hosts are matched with the computers and network devices of "
 "GLPI to show the assets that nobody monitors, the measured availability "
 "compared with the recovery time objectives of the business processes, and "
 "the saturations of disk, memory or processor."
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:48
+#: src/Feature/ZabbixMonitoringFeature.php:51
 msgid ""
 "Choose the NMS type, enter the address of its server and the API token or "
 "key of a read-only user, read now, then follow up the critical assets not "
@@ -13442,20 +13530,21 @@ msgid ""
 "changed in the NMS."
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:55
+#: src/Feature/ZabbixMonitoringFeature.php:58
 msgid "ISO/IEC 27001, controls A.8.16, A.8.6 and A.5.30"
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:65
+#: src/Feature/ZabbixMonitoringFeature.php:69
+#: src/Feature/ZabbixMonitoringFeature.php:101 src/ZabbixMonitoring.php:1022
+msgid "Critical assets not monitored (NMS)"
+msgstr ""
+
+#: src/Feature/ZabbixMonitoringFeature.php:81
 msgid "Service availability this month, lowest (%) (NMS)"
 msgstr ""
 
-#: src/Feature/ZabbixMonitoringFeature.php:75
+#: src/Feature/ZabbixMonitoringFeature.php:91
 msgid "Open high-severity problems (NMS)"
-msgstr ""
-
-#: src/Feature/ZabbixMonitoringFeature.php:85
-msgid "Critical assets not monitored (NMS)"
 msgstr ""
 
 #: src/FrameworkAssessment.php:73 templates/custom_framework_form.html.twig
@@ -14079,60 +14168,60 @@ msgstr ""
 msgid "From orange"
 msgstr ""
 
-#: src/LogCoverage.php:76 templates/backup_coverage.html.twig
+#: src/LogCoverage.php:74 templates/backup_coverage.html.twig
 #: templates/control_form.html.twig
 msgid "Logging coverage"
 msgstr ""
 
-#: src/LogCoverage.php:135
+#: src/LogCoverage.php:133
 msgid "Syslog server"
 msgstr ""
 
-#: src/LogCoverage.php:136
+#: src/LogCoverage.php:134
 msgid "Other log platform"
 msgstr ""
 
-#: src/LogCoverage.php:147
+#: src/LogCoverage.php:145
 msgid "No logs received"
 msgstr ""
 
-#: src/LogCoverage.php:150
+#: src/LogCoverage.php:148
 msgid "No log platform knows this asset (name or IP address)."
 msgstr ""
 
-#: src/LogCoverage.php:153
+#: src/LogCoverage.php:151
 msgid "Logs stopped"
 msgstr ""
 
-#: src/LogCoverage.php:156
+#: src/LogCoverage.php:154
 msgid "The last event received is older than the threshold."
 msgstr ""
 
-#: src/LogCoverage.php:159
+#: src/LogCoverage.php:157
 msgid "Logs received"
 msgstr ""
 
-#: src/LogCoverage.php:162
+#: src/LogCoverage.php:160
 msgid "A log platform received an event from this asset recently."
 msgstr ""
 
-#: src/LogCoverage.php:173 src/ZabbixMonitoring.php:185
+#: src/LogCoverage.php:171 src/ZabbixMonitoring.php:180
 msgid "Critical assets, servers and network devices"
 msgstr ""
 
-#: src/LogCoverage.php:186
+#: src/LogCoverage.php:184
 msgid "Long enough"
 msgstr ""
 
-#: src/LogCoverage.php:191
+#: src/LogCoverage.php:189
 msgid "Too short"
 msgstr ""
 
-#: src/LogCoverage.php:196 templates/disk_encryption.html.twig
+#: src/LogCoverage.php:194 templates/disk_encryption.html.twig
 msgid "Not declared"
 msgstr ""
 
-#: src/LogCoverage.php:207
+#: src/LogCoverage.php:205
 msgid ""
 "The file has no column for the host name or IP address (for example host, "
 "hostname, source, agent.name or ip)."
@@ -17640,34 +17729,13 @@ msgstr ""
 
 #: src/PageHelp.php:545
 msgid ""
-"Measures how well the configuration of the computers follows a hardening "
-"guide (CIS, ANSSI, DISA STIG...), from the results files of the OpenSCAP "
-"scanner: rate of rules passed per computer, change since the previous scan, "
-"most frequent failed rules and history."
-msgstr ""
-
-#: src/PageHelp.php:551
-msgid ""
-"Scan the machines with OpenSCAP, import the results file (XCCDF or ARF), "
-"match the results that are not matched to a computer, then fix the failed "
-"rules, starting with the high severity ones. A remediation ticket can be "
-"proposed for a computer: it is created only when you click. Nothing is "
-"changed on the machines."
-msgstr ""
-
-#: src/PageHelp.php:557
-msgid "ISO/IEC 27001, control A.8.9"
-msgstr ""
-
-#: src/PageHelp.php:562
-msgid ""
 "Shows which important assets send their logs to a log platform (Wazuh, "
 "Graylog, Elastic or OpenSearch, Splunk, syslog), which send nothing or "
 "nothing for several days, and whether each platform keeps the logs long "
 "enough and synchronizes the clocks."
 msgstr ""
 
-#: src/PageHelp.php:568
+#: src/PageHelp.php:551
 msgid ""
 "Choose the assets that must send their logs, import the list of hosts of "
 "each log platform (or let the Wazuh plugin be read), connect the assets "
@@ -17676,18 +17744,18 @@ msgid ""
 "result as an effectiveness test of the control to keep the evidence."
 msgstr ""
 
-#: src/PageHelp.php:575
+#: src/PageHelp.php:558
 msgid "ISO/IEC 27001, controls A.8.15, A.8.16 and A.8.17"
 msgstr ""
 
-#: src/PageHelp.php:579
+#: src/PageHelp.php:562
 msgid ""
 "The context of the organization: the internal and external issues that "
 "affect information security, and the interested parties with their "
 "expectations and what the ISMS retains."
 msgstr ""
 
-#: src/PageHelp.php:584
+#: src/PageHelp.php:567
 msgid ""
 "List the issues and the interested parties, decide for each one whether the "
 "ISMS retains it, link the related risks, obligations and controls, answer "
@@ -17695,18 +17763,18 @@ msgid ""
 "the export of the list for the auditor."
 msgstr ""
 
-#: src/PageHelp.php:589
+#: src/PageHelp.php:572
 msgid "ISO/IEC 27001, clauses 4.1 and 4.2"
 msgstr ""
 
-#: src/PageHelp.php:594
+#: src/PageHelp.php:577
 msgid ""
 "Shows, for each site (a location of GLPI), the last physical security "
 "assessment: the state of each control A.7.1 to A.7.14 side by side, the "
 "score, and when the site must be assessed again (at least once a year)."
 msgstr ""
 
-#: src/PageHelp.php:600
+#: src/PageHelp.php:583
 msgid ""
 "Assess each site: walk through it, record the state, the finding and the "
 "evidence (photos, reports) of each control, and list its zones with their "
@@ -17715,18 +17783,18 @@ msgid ""
 "shown."
 msgstr ""
 
-#: src/PageHelp.php:606
+#: src/PageHelp.php:589
 msgid "ISO/IEC 27001, controls A.7.1 to A.7.14"
 msgstr ""
 
-#: src/PageHelp.php:611
+#: src/PageHelp.php:594
 msgid ""
 "Shows whether each main IT operations activity (backup, restore, monitoring, "
 "updates...) has a documented procedure that is approved and reviewed on "
 "time, with its version, its owner and who has acknowledged it."
 msgstr ""
 
-#: src/PageHelp.php:617
+#: src/PageHelp.php:600
 msgid ""
 "For each domain without an up-to-date procedure, add one or update it: "
 "attach the document, have it approved, set its next review date, then launch "
@@ -17734,11 +17802,11 @@ msgid ""
 "Archive the register on control A.5.37 before an audit."
 msgstr ""
 
-#: src/PageHelp.php:623
+#: src/PageHelp.php:606
 msgid "ISO/IEC 27001, control A.5.37"
 msgstr ""
 
-#: src/PageHelp.php:628
+#: src/PageHelp.php:611
 msgid ""
 "The applications developed or maintained in-house, with their secure "
 "development practices (framework, code review, SAST, DAST and dependency "
@@ -17747,7 +17815,7 @@ msgid ""
 "with their security validation."
 msgstr ""
 
-#: src/PageHelp.php:635
+#: src/PageHelp.php:618
 msgid ""
 "Fill in the \"Secure development\" tab of each application, link the changes "
 "to their application, then have each release approved by the CIO or the CISO "
@@ -17755,11 +17823,11 @@ msgid ""
 "into production."
 msgstr ""
 
-#: src/PageHelp.php:640
+#: src/PageHelp.php:623
 msgid "ISO/IEC 27001, controls A.8.25 to A.8.31"
 msgstr ""
 
-#: src/PageHelp.php:645
+#: src/PageHelp.php:628
 msgid ""
 "Who to contact outside the organization when something happens: authorities "
 "(data protection authority, national CSIRT, police), regulators, insurers "
@@ -17767,7 +17835,7 @@ msgid ""
 "time limit and who is allowed to call them."
 msgstr ""
 
-#: src/PageHelp.php:651
+#: src/PageHelp.php:634
 msgid ""
 "Record each official contact, tick the events (and, if needed, the types of "
 "incident) for which it must be informed, verify the details at least once a "
@@ -17775,32 +17843,32 @@ msgid ""
 "archive it on controls A.5.5 and A.5.6 after each review."
 msgstr ""
 
-#: src/PageHelp.php:657
+#: src/PageHelp.php:640
 msgid "ISO/IEC 27001, controls A.5.5 and A.5.6"
 msgstr ""
 
-#: src/PageHelp.php:661
+#: src/PageHelp.php:644
 msgid ""
 "Who performs, approves, is consulted on or is informed of each activity of "
 "the ISMS, with the GLPI users and groups. Conflicts of duties and missing "
 "approvers are reported here."
 msgstr ""
 
-#: src/PageHelp.php:666
+#: src/PageHelp.php:649
 msgid ""
 "For each activity, add who performs it and a single approver, mark the "
 "sensitive activities, fix the alerts, then archive the matrix as evidence "
 "before the audit."
 msgstr ""
 
-#: src/PageHelp.php:675
+#: src/PageHelp.php:658
 msgid ""
 "The competences each ISMS function needs (CISO, DPO, administrator...), who "
 "holds each function, what each person has acquired through passed trainings "
 "or declared evidence, and the gaps."
 msgstr ""
 
-#: src/PageHelp.php:680
+#: src/PageHelp.php:663
 msgid ""
 "Add the functions and their required competences with the expected level, "
 "say who holds them, link the trainings that give each competence, declare "
@@ -17808,41 +17876,41 @@ msgid ""
 "file as evidence before the audit."
 msgstr ""
 
-#: src/PageHelp.php:685 src/PageHelp.php:697 src/PageHelp.php:710
+#: src/PageHelp.php:668 src/PageHelp.php:680 src/PageHelp.php:693
 msgid "ISO/IEC 27001, clause 7.2"
 msgstr ""
 
-#: src/PageHelp.php:689
+#: src/PageHelp.php:672
 msgid ""
 "The catalogue of the information security competences of the organization, "
 "and the trainings that give each one once passed."
 msgstr ""
 
-#: src/PageHelp.php:694
+#: src/PageHelp.php:677
 msgid ""
 "Describe each competence and link the trainings that give it, with the level "
 "reached."
 msgstr ""
 
-#: src/PageHelp.php:701
+#: src/PageHelp.php:684
 msgid ""
 "The competences acquired outside the trainings of the plugin, each one with "
 "its evidence: certificate, diploma, annual review or proven experience."
 msgstr ""
 
-#: src/PageHelp.php:706
+#: src/PageHelp.php:689
 msgid ""
 "Record the reference of the evidence, its date and its end of validity, and "
 "attach the file in the Documents tab."
 msgstr ""
 
-#: src/PageHelp.php:714
+#: src/PageHelp.php:697
 msgid ""
 "The register of personal data breaches: every breach is documented, whether "
 "or not it was notified, with its facts, effects and the measures taken."
 msgstr ""
 
-#: src/PageHelp.php:719
+#: src/PageHelp.php:702
 msgid ""
 "Record each breach as soon as it is known (from the security incident when "
 "there is one), decide within 72 h whether to notify the supervisory "
@@ -17850,82 +17918,82 @@ msgid ""
 "then export the register when the authority asks for it."
 msgstr ""
 
-#: src/PageHelp.php:725
+#: src/PageHelp.php:708
 msgid "GDPR, articles 33 and 34"
 msgstr ""
 
-#: src/PageHelp.php:729
+#: src/PageHelp.php:712
 msgid ""
 "The internal audit programme: scope, dates, auditors, report and findings."
 msgstr ""
 
-#: src/PageHelp.php:733
+#: src/PageHelp.php:716
 msgid ""
 "Plan the year's audits, enter the report and the findings; each "
 "nonconformity opens an action plan."
 msgstr ""
 
-#: src/PageHelp.php:737
+#: src/PageHelp.php:720
 msgid "ISO 27001, 9.2"
 msgstr ""
 
-#: src/PageHelp.php:742
+#: src/PageHelp.php:725
 msgid ""
 "The internal audit programme over the certification cycle: which ISMS "
 "process is audited which year, and which one is not covered yet."
 msgstr ""
 
-#: src/PageHelp.php:747
+#: src/PageHelp.php:730
 msgid ""
 "Make sure every process is audited at least once over the cycle: plan an "
 "audit for each process in red or orange, and choose its processes in the "
 "\"Programme and independence\" tab of the audit."
 msgstr ""
 
-#: src/PageHelp.php:752
+#: src/PageHelp.php:735
 msgid "ISO 27001, 9.2.2; ISO 19011, 5"
 msgstr ""
 
-#: src/PageHelp.php:756
+#: src/PageHelp.php:739
 msgid ""
 "Nonconformities and observations, with their corrective and preventive "
 "actions (CAPA)."
 msgstr ""
 
-#: src/PageHelp.php:760
+#: src/PageHelp.php:743
 msgid ""
 "Analyse the cause, describe the corrective action, assign an owner and a due "
 "date, then check its effectiveness before closing."
 msgstr ""
 
-#: src/PageHelp.php:764
+#: src/PageHelp.php:747
 msgid "ISO 27001, 10.2"
 msgstr ""
 
-#: src/PageHelp.php:768
+#: src/PageHelp.php:751
 msgid ""
 "Security training and awareness sessions, with their participants and "
 "results."
 msgstr ""
 
-#: src/PageHelp.php:772
+#: src/PageHelp.php:755
 msgid ""
 "Record each session, its participants and its renewal date; a reminder is "
 "sent when it is due."
 msgstr ""
 
-#: src/PageHelp.php:775
+#: src/PageHelp.php:758
 msgid "ISO 27001, 7.2 and 7.3"
 msgstr ""
 
-#: src/PageHelp.php:780
+#: src/PageHelp.php:763
 msgid ""
 "Phishing simulations: the fake phishing campaigns sent with an external tool "
 "(GoPhish, a provider...), their results and the trend from one campaign to "
 "the next. The plugin never sends any email."
 msgstr ""
 
-#: src/PageHelp.php:786
+#: src/PageHelp.php:769
 msgid ""
 "Record each campaign (date, tool, scenario, targeted population), then "
 "import the results file of the tool in the Results tab. Offer a remedial "
@@ -17935,188 +18003,188 @@ msgid ""
 "rates by group and by entity stay anonymous."
 msgstr ""
 
-#: src/PageHelp.php:797
+#: src/PageHelp.php:780
 msgid ""
 "Import of the results of a phishing simulation: each line of the file is "
 "matched with a GLPI user by email address or login."
 msgstr ""
 
-#: src/PageHelp.php:802
+#: src/PageHelp.php:785
 msgid ""
 "Check the column of each field, then import. The lines not matched are "
 "listed on the campaign so that you can correct them."
 msgstr ""
 
-#: src/PageHelp.php:810
+#: src/PageHelp.php:793
 msgid ""
 "Management reviews: the periodic review of the information security "
 "management system by top management."
 msgstr ""
 
-#: src/PageHelp.php:815
+#: src/PageHelp.php:798
 msgid ""
 "At least once a year, prepare the review (indicators, audits, incidents, "
 "risks), record the decisions and the resulting actions."
 msgstr ""
 
-#: src/PageHelp.php:819
+#: src/PageHelp.php:802
 msgid "ISO 27001, 9.3"
 msgstr ""
 
-#: src/PageHelp.php:822
+#: src/PageHelp.php:805
 msgid "Security objectives and their indicators measured over time."
 msgstr ""
 
-#: src/PageHelp.php:824
+#: src/PageHelp.php:807
 msgid ""
 "Define measurable objectives, enter the measurements each period and track "
 "progress towards the target."
 msgstr ""
 
-#: src/PageHelp.php:828
+#: src/PageHelp.php:811
 msgid "ISO 27001, 6.2 and 9.1"
 msgstr ""
 
-#: src/PageHelp.php:832
+#: src/PageHelp.php:815
 msgid ""
 "Access rights review campaigns: each manager confirms or removes the rights "
 "of their team."
 msgstr ""
 
-#: src/PageHelp.php:836
+#: src/PageHelp.php:819
 msgid ""
 "Start a campaign; managers decide line by line, helped by a suggestion "
 "(keep, remove or examine) and its reason. Removing a right opens a ticket, "
 "it is never applied automatically."
 msgstr ""
 
-#: src/PageHelp.php:841
+#: src/PageHelp.php:824
 msgid "ISO 27001, Annex A 5.18"
 msgstr ""
 
-#: src/PageHelp.php:845
+#: src/PageHelp.php:828
 msgid ""
 "Accounts to check: inactive accounts, accounts missing from the directory, "
 "duplicates or never used."
 msgstr ""
 
-#: src/PageHelp.php:850
+#: src/PageHelp.php:833
 msgid ""
 "Review the list and open a ticket for each account to disable; nothing is "
 "disabled automatically."
 msgstr ""
 
-#: src/PageHelp.php:858
+#: src/PageHelp.php:841
 msgid ""
 "Security compliance of each person: screening, confidentiality agreement, "
 "mandatory trainings, IT charter, security policies read, access review and "
 "account hygiene."
 msgstr ""
 
-#: src/PageHelp.php:863
+#: src/PageHelp.php:846
 msgid ""
 "Follow up the gaps with the person and their manager; nothing is changed "
 "automatically. The deadline for newcomers and the weight of each component "
 "are set in the plugin configuration."
 msgstr ""
 
-#: src/PageHelp.php:868
+#: src/PageHelp.php:851
 msgid "ISO 27001, Annex A 6.1, 6.2, 6.3, 6.5, 6.6 and 5.18"
 msgstr ""
 
-#: src/PageHelp.php:872
+#: src/PageHelp.php:855
 msgid ""
 "Periodic reviews (backups, logs, rights, continuity plan...) scheduled as "
 "recurring tickets."
 msgstr ""
 
-#: src/PageHelp.php:876
+#: src/PageHelp.php:859
 msgid ""
 "Enable the useful reviews and their frequency; a ticket is created at each "
 "due date for the person in charge."
 msgstr ""
 
-#: src/PageHelp.php:883
+#: src/PageHelp.php:866
 msgid ""
 "The matrix of authorised network flows: who talks to whom, on which port, "
 "and why."
 msgstr ""
 
-#: src/PageHelp.php:887
+#: src/PageHelp.php:870
 msgid ""
 "Describe each flow with its justification and owner, or import your firewall "
 "export, then review the matrix regularly."
 msgstr ""
 
-#: src/PageHelp.php:891
+#: src/PageHelp.php:874
 msgid "ISO 27001, Annex A 8.20 to 8.22"
 msgstr ""
 
-#: src/PageHelp.php:895
+#: src/PageHelp.php:878
 msgid ""
 "Work email addresses found in known data breaches, checked every day with "
 "the provider chosen in the plugin configuration (XposedOrNot or Have I Been "
 "Pwned), to which these addresses are sent."
 msgstr ""
 
-#: src/PageHelp.php:901
+#: src/PageHelp.php:884
 msgid ""
 "For each new exposure, have the password changed (and enable multi-factor "
 "authentication) if passwords were exposed, then mark it as handled."
 msgstr ""
 
-#: src/PageHelp.php:905
+#: src/PageHelp.php:888
 msgid "ISO 27001, Annex A 5.7 and 5.17"
 msgstr ""
 
-#: src/PageHelp.php:909
+#: src/PageHelp.php:892
 msgid ""
 "The compliance calendar: all due dates (reviews, audits, renewals, "
 "obligations) in one place, also visible in the GLPI planning."
 msgstr ""
 
-#: src/PageHelp.php:914
+#: src/PageHelp.php:897
 msgid ""
 "Check it to anticipate due dates; subscribe your calendar with the iCal link."
 msgstr ""
 
-#: src/PageHelp.php:920
+#: src/PageHelp.php:903
 msgid ""
 "One-off compliance events to add to the calendar (regulator inspection, "
 "crisis exercise, contractual deadline...)."
 msgstr ""
 
-#: src/PageHelp.php:925
+#: src/PageHelp.php:908
 msgid ""
 "Add the event with its date and owner; it appears in the compliance calendar."
 msgstr ""
 
-#: src/PageHelp.php:931
+#: src/PageHelp.php:914
 msgid ""
 "The library of security policies, versioned, with their approval and review "
 "date."
 msgstr ""
 
-#: src/PageHelp.php:935
+#: src/PageHelp.php:918
 msgid ""
 "Upload each policy, have it approved, distribute it and review it when due."
 msgstr ""
 
-#: src/PageHelp.php:938
+#: src/PageHelp.php:921
 msgid "ISO 27001, 5.2; Annex A 5.1"
 msgstr ""
 
-#: src/PageHelp.php:942
+#: src/PageHelp.php:925
 msgid "Dated evidence (reports, attestations, certificates) and its validity."
 msgstr ""
 
-#: src/PageHelp.php:946
+#: src/PageHelp.php:929
 msgid ""
 "State how long each piece of evidence is valid; a renewal ticket is opened "
 "when it expires."
 msgstr ""
 
-#: src/PageHelp.php:953
+#: src/PageHelp.php:936
 msgid ""
 "Prepare the evidence pack the auditor asks for: one ZIP archive per "
 "perimeter, with the evidence of each control and each requirement, the "
@@ -18124,7 +18192,7 @@ msgid ""
 "SHA-256 fingerprint."
 msgstr ""
 
-#: src/PageHelp.php:959
+#: src/PageHelp.php:942
 msgid ""
 "Choose the perimeter and check its contents: renew expired evidence and "
 "attach what is missing first. Then generate the pack and download it from "
@@ -18132,62 +18200,62 @@ msgid ""
 "the index, not included. Nothing is changed in the registers."
 msgstr ""
 
-#: src/PageHelp.php:966
+#: src/PageHelp.php:949
 msgid ""
 "ISO/IEC 27001, clauses 7.5.3 (control of documented information) and 9.2 "
 "(internal audit)"
 msgstr ""
 
-#: src/PageHelp.php:972
+#: src/PageHelp.php:955
 msgid ""
 "The effectiveness tests of the Annex A controls: a control in place is "
 "checked to really work, with its method, result and evidence."
 msgstr ""
 
-#: src/PageHelp.php:977
+#: src/PageHelp.php:960
 msgid ""
 "Set a test plan on each control, record each test from the control's "
 "\"Effectiveness tests\" tab and carry out the tests that are due first. An "
 "ineffective control opens a non-conformity."
 msgstr ""
 
-#: src/PageHelp.php:982
+#: src/PageHelp.php:965
 msgid "ISO 27001, 9.1; ISO 27002, 5.35 and 5.36"
 msgstr ""
 
-#: src/PageHelp.php:986
+#: src/PageHelp.php:969
 msgid ""
 "The audit log of the security incidents: who consulted or changed what, "
 "when, with which profile and from which address, including impersonations."
 msgstr ""
 
-#: src/PageHelp.php:991
+#: src/PageHelp.php:974
 msgid ""
 "Filter the entries, export them for an audit or a court, and check the "
 "integrity regularly: each entry is sealed with the previous one."
 msgstr ""
 
-#: src/PageHelp.php:998
+#: src/PageHelp.php:981
 msgid ""
 "Import of a CSV export of the alerts from an EDR or XDR console: each alert "
 "becomes an incident with its indicators, MITRE ATT&CK techniques, hosts and "
 "accounts."
 msgstr ""
 
-#: src/PageHelp.php:1003
+#: src/PageHelp.php:986
 msgid ""
 "Check the columns proposed, choose how to group the alerts, then import. An "
 "alert already imported is ignored; the original lines are kept unchanged on "
 "the incident."
 msgstr ""
 
-#: src/PageHelp.php:1010
+#: src/PageHelp.php:993
 msgid ""
 "EBIOS Risk Manager studies: the risk assessment method of ANSSI, the French "
 "national cybersecurity agency, published under an open licence."
 msgstr ""
 
-#: src/PageHelp.php:1015
+#: src/PageHelp.php:998
 msgid ""
 "Create one study per scope, then work through its workshops in order: "
 "business values and feared events, risk sources, stakeholders and strategic "
@@ -18195,20 +18263,20 @@ msgid ""
 "register."
 msgstr ""
 
-#: src/PageHelp.php:1023
+#: src/PageHelp.php:1006
 msgid ""
 "Remediation playbooks: the standard steps to follow for each type of "
 "incident (ransomware, phishing, compromised account...)."
 msgstr ""
 
-#: src/PageHelp.php:1028
+#: src/PageHelp.php:1011
 msgid ""
 "Adapt the five playbooks provided to your context; from an incident, apply "
 "one to get its plan of tasks. Mandatory steps must be done or marked not "
 "applicable before closing."
 msgstr ""
 
-#: src/PageHelp.php:1036
+#: src/PageHelp.php:1019
 msgid ""
 "Information security crisis scenarios of the continuity plan: ransomware, "
 "data leak, compromise of privileged accounts, unavailability of a critical "
@@ -18217,7 +18285,7 @@ msgid ""
 "follow."
 msgstr ""
 
-#: src/PageHelp.php:1043
+#: src/PageHelp.php:1026
 msgid ""
 "Add the default scenarios, then adapt each one: choose the impacted "
 "processes, check the secure degraded mode and the roles, link the response "
@@ -18225,18 +18293,18 @@ msgid ""
 "should be exercised at least once a year."
 msgstr ""
 
-#: src/PageHelp.php:1048
+#: src/PageHelp.php:1031
 msgid "ISO/IEC 27001, control A.5.29"
 msgstr ""
 
-#: src/PageHelp.php:1053
+#: src/PageHelp.php:1036
 msgid ""
 "Crisis message templates: the messages prepared in advance for each kind of "
 "crisis (major incident, personal data breach, unavailability, ransomware), "
 "with the people and organizations to inform for each one."
 msgstr ""
 
-#: src/PageHelp.php:1059
+#: src/PageHelp.php:1042
 msgid ""
 "Adapt the templates provided and fill in the distribution list of each one "
 "(users, groups and official contacts). During a crisis, open the Crisis "
@@ -18245,11 +18313,11 @@ msgid ""
 "email."
 msgstr ""
 
-#: src/PageHelp.php:1065
+#: src/PageHelp.php:1048
 msgid "ISO/IEC 27001, control A.5.26 and clause 7.4"
 msgstr ""
 
-#: src/PageHelp.php:1070
+#: src/PageHelp.php:1053
 msgid ""
 "Supplier questionnaire templates: the questions asked to your suppliers, "
 "grouped by section, with their weight, the expected answer and the evidence "
@@ -18257,7 +18325,7 @@ msgid ""
 "artificial intelligence..."
 msgstr ""
 
-#: src/PageHelp.php:1076
+#: src/PageHelp.php:1059
 msgid ""
 "Adapt the historical questionnaire or create your own templates, then start "
 "an evaluation from the Questionnaires tab of a supplier risk. A supplier can "
@@ -18265,46 +18333,46 @@ msgid ""
 "history."
 msgstr ""
 
-#: src/PageHelp.php:1082
+#: src/PageHelp.php:1065
 msgid ""
 "ISO/IEC 27001, controls A.5.19 to A.5.21; NIS2 art. 21(2)(d); DORA art. 28"
 msgstr ""
 
-#: src/PageHelp.php:1090
+#: src/PageHelp.php:1073
 msgid ""
 "Coverage rules: which assets must have which document (for example, every "
 "server must have its operations sheet)."
 msgstr ""
 
-#: src/PageHelp.php:1095
+#: src/PageHelp.php:1078
 msgid ""
 "Create one rule per requirement; the result lists the covered assets and "
 "those to complete."
 msgstr ""
 
-#: src/PageHelp.php:1101
+#: src/PageHelp.php:1084
 msgid ""
 "Security exemptions: accepted exceptions to a policy or a control, limited "
 "in time and compensated."
 msgstr ""
 
-#: src/PageHelp.php:1106
+#: src/PageHelp.php:1089
 msgid ""
 "Justify each exemption, describe the compensating measures, have it approved "
 "and set its end date; it is reassessed when due."
 msgstr ""
 
-#: src/PageHelp.php:1110
+#: src/PageHelp.php:1093
 msgid "ISO 27001, 6.1.3; Annex A 5.36"
 msgstr ""
 
-#: src/PageHelp.php:1114
+#: src/PageHelp.php:1097
 msgid ""
 "Business processes: who owns them, how critical they are, how long they can "
 "be interrupted and which GLPI items they depend on."
 msgstr ""
 
-#: src/PageHelp.php:1119
+#: src/PageHelp.php:1102
 msgid ""
 "For each process, rate the impact of an interruption over time (business "
 "impact analysis), set its MTPD, RTO and RPO, and link the applications, "
@@ -18312,17 +18380,17 @@ msgid ""
 "Export the result for your continuity plan."
 msgstr ""
 
-#: src/PageHelp.php:1124
+#: src/PageHelp.php:1107
 msgid "ISO 22301, 8.2.2; ISO 27001, Annex A 5.29 and 5.30"
 msgstr ""
 
-#: src/PageHelp.php:1129
+#: src/PageHelp.php:1112
 msgid ""
 "Recovery test programme: when each business process was last tested, whether "
 "the test met its RTO and RPO, and which processes are not tested in time."
 msgstr ""
 
-#: src/PageHelp.php:1134
+#: src/PageHelp.php:1117
 msgid ""
 "Plan a test for each process reported as overdue or not tested this year, "
 "then record the measured recovery time and data loss in its \"Recovery "
@@ -18330,111 +18398,111 @@ msgid ""
 "continuity is tested regularly."
 msgstr ""
 
-#: src/PageHelp.php:1139
+#: src/PageHelp.php:1122
 msgid "ISO 22301, 8.5; ISO 27001, Annex A 5.30"
 msgstr ""
 
-#: src/PageHelp.php:1143
+#: src/PageHelp.php:1126
 msgid ""
 "Single points of failure: critical items that depend on a single source, "
 "according to GLPI's impact analysis."
 msgstr ""
 
-#: src/PageHelp.php:1148
+#: src/PageHelp.php:1131
 msgid ""
 "Create the matching risk or add redundancy; export the list for your "
 "business continuity plan."
 msgstr ""
 
-#: src/PageHelp.php:1151
+#: src/PageHelp.php:1134
 msgid "ISO 27001, Annex A 5.29, 5.30 and 8.14"
 msgstr ""
 
-#: src/PageHelp.php:1154
+#: src/PageHelp.php:1137
 msgid "The domino effect: how one incident or risk can lead to others."
 msgstr ""
 
-#: src/PageHelp.php:1156
+#: src/PageHelp.php:1139
 msgid ""
 "Link items from the \"Domino effect\" tab of a risk or an incident; this "
 "page shows the whole picture."
 msgstr ""
 
-#: src/PageHelp.php:1163
+#: src/PageHelp.php:1146
 msgid ""
 "Security incidents: qualification, affected assets, CVEs, costs, regulatory "
 "notifications (data protection authority, NIS2)."
 msgstr ""
 
-#: src/PageHelp.php:1168
+#: src/PageHelp.php:1151
 msgid ""
 "Declare the incident, qualify it, follow up the actions and meet the "
 "notification deadlines shown on the record."
 msgstr ""
 
-#: src/PageHelp.php:1172
+#: src/PageHelp.php:1155
 msgid "ISO 27001, Annex A 5.24 to 5.28"
 msgstr ""
 
-#: src/PageHelp.php:1176
+#: src/PageHelp.php:1159
 msgid ""
 "Known vulnerabilities (CVEs) of the software installed on your fleet, with "
 "their real-world exploitation (KEV, EPSS) and CERT-FR advisories."
 msgstr ""
 
-#: src/PageHelp.php:1181
+#: src/PageHelp.php:1164
 msgid ""
 "Handle exploited and priority vulnerabilities first; open one update ticket "
 "per software."
 msgstr ""
 
-#: src/PageHelp.php:1184 src/PageHelp.php:1208
+#: src/PageHelp.php:1167 src/PageHelp.php:1191
 msgid "ISO 27001, Annex A 8.8"
 msgstr ""
 
-#: src/PageHelp.php:1188
+#: src/PageHelp.php:1171
 msgid ""
 "Fleet software to match with a CPE reference so that its vulnerabilities are "
 "tracked."
 msgstr ""
 
-#: src/PageHelp.php:1192
+#: src/PageHelp.php:1175
 msgid ""
 "Start with the most exposed (browsers, remote access, VPN): search for the "
 "CPE, confirm it, or ignore software with no stakes."
 msgstr ""
 
-#: src/PageHelp.php:1199
+#: src/PageHelp.php:1182
 msgid ""
 "The machines most exposed to the known vulnerabilities of their watched "
 "software, operating system and firmware, to know where to start updating."
 msgstr ""
 
-#: src/PageHelp.php:1204
+#: src/PageHelp.php:1187
 msgid ""
 "Handle the machines at the top of the list first; the \"Vulnerabilities\" "
 "tab of each one details the CVEs and the update ticket."
 msgstr ""
 
-#: src/PageHelp.php:1212
+#: src/PageHelp.php:1195
 msgid ""
 "The correlation catalogue: reference products, their CPEs and the names "
 "under which they appear in the inventory."
 msgstr ""
 
-#: src/PageHelp.php:1217
+#: src/PageHelp.php:1200
 msgid ""
 "It is filled from \"Software to watch\"; correct an alias or a CPE here if "
 "needed."
 msgstr ""
 
-#: src/PageHelp.php:1223
+#: src/PageHelp.php:1206
 msgid ""
 "Mappings between Annex A and other frameworks, to reuse your work across "
 "several standards."
 msgstr ""
 
-#: src/PageHelp.php:1226
+#: src/PageHelp.php:1209
 msgid "Check the mappings before an audit against another framework."
 msgstr ""
 
@@ -25242,151 +25310,204 @@ msgstr ""
 msgid "Wazuh: %1$s (%2$s)"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:144
+#: src/ZabbixMonitoring.php:139
 msgid "Average"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:146
+#: src/ZabbixMonitoring.php:141
 msgid "Disaster"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:157 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:152 templates/zabbix_monitoring.html.twig
 msgid "Monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:162
+#: src/ZabbixMonitoring.php:157
 msgid "Monitored, unreachable"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:167 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:162 templates/zabbix_monitoring.html.twig
 #, php-format
 msgid "Monitoring disabled in %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:172 templates/uptime_kuma.html.twig
+#: src/ZabbixMonitoring.php:167 templates/uptime_kuma.html.twig
 msgid "Not monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:197
+#: src/ZabbixMonitoring.php:192
 msgid "Disk space"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:198
+#: src/ZabbixMonitoring.php:193
 msgid "Memory"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:199
+#: src/ZabbixMonitoring.php:194
 msgid "Processor"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:214
+#: src/ZabbixMonitoring.php:206
+msgid "ICMP ping"
+msgstr ""
+
+#: src/ZabbixMonitoring.php:207
+msgid "Agent ping"
+msgstr ""
+
+#: src/ZabbixMonitoring.php:208
+#, php-format
+msgid "Measured by %s"
+msgstr ""
+
+#: src/ZabbixMonitoring.php:226
 msgid "Enter the address of the Zabbix server and an API token first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:218
+#: src/ZabbixMonitoring.php:230
 msgid ""
 "Zabbix refused the API token: check that it is valid, not expired, and that "
 "its user is enabled."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:222
+#: src/ZabbixMonitoring.php:234
 msgid ""
 "Zabbix refused access: give the user of the token read access to the host "
 "groups and services."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:226
+#: src/ZabbixMonitoring.php:238
 msgid ""
 "The Zabbix server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:231
+#: src/ZabbixMonitoring.php:243
 msgid ""
 "The Zabbix server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:235
+#: src/ZabbixMonitoring.php:247
 msgid "This version of Zabbix is too old: version 5.4 or later is required."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:238
+#: src/ZabbixMonitoring.php:250
 msgid "Refused: the connector only reads from Zabbix."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:240
+#: src/ZabbixMonitoring.php:252
 msgid "Zabbix returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:251
+#: src/ZabbixMonitoring.php:263
 msgid "Enter the address of the OpManager server and an API key first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:255
+#: src/ZabbixMonitoring.php:267
 msgid ""
 "OpManager refused the API key: check that it is valid and that REST API "
 "access is enabled for its user (Settings > User Management)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:260
+#: src/ZabbixMonitoring.php:272
 msgid ""
 "OpManager refused access: the user of the API key may not read the devices "
 "and alarms, or this edition of OpManager does not offer the REST API."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:265
+#: src/ZabbixMonitoring.php:277
 msgid ""
 "The OpManager server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:270
+#: src/ZabbixMonitoring.php:282
 msgid ""
 "The OpManager server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:275
+#: src/ZabbixMonitoring.php:287
 msgid ""
 "OpManager refused the request (for example more than 500 requests per "
 "minute): try again later."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:278
+#: src/ZabbixMonitoring.php:290
 msgid "Refused: the connector only reads from OpManager."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:280
+#: src/ZabbixMonitoring.php:292
 msgid "OpManager returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1150
+#: src/ZabbixMonitoring.php:303
+msgid "Enter the address of the LibreNMS server and an API token first."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:307
+msgid ""
+"LibreNMS refused the API token: check that it is valid and that its user "
+"still exists."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:311
+msgid ""
+"LibreNMS refused access: give the user of the token the Global Read level."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:315
+msgid ""
+"The LibreNMS server has an internal address, refused by default: allow "
+"internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:320
+msgid ""
+"The LibreNMS server could not be reached: check the address, the network "
+"access or the GLPI proxy."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:324
+msgid "Refused: the connector only reads from LibreNMS."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:326
+msgid "LibreNMS returned an unexpected answer."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:1046
+#, php-format
+msgid "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
+msgstr ""
+
+#: src/ZabbixMonitoring.php:1108
 #, php-format
 msgid "Problem reported by %1$s: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1151
+#: src/ZabbixMonitoring.php:1109
 #, php-format
 msgid "Host: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1152
+#: src/ZabbixMonitoring.php:1110
 #, php-format
 msgid "Severity: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1153
+#: src/ZabbixMonitoring.php:1111
 #, php-format
 msgid "Started on: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1154
+#: src/ZabbixMonitoring.php:1112
 #, php-format
 msgid "%1$s event: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1318
+#: src/ZabbixMonitoring.php:1276
 msgid ""
 "Monitoring (NMS): reads hosts, problems and service availability (read only)"
 msgstr ""
@@ -27602,6 +27723,10 @@ msgstr ""
 #: templates/_wazuh_alert_review.html.twig
 #, php-format
 msgid "since %s"
+msgstr ""
+
+#: templates/_zabbix_availability.html.twig
+msgid "Estimated from problems"
 msgstr ""
 
 #: templates/_zabbix_monitoring_evidence.html.twig
@@ -32239,6 +32364,76 @@ msgstr ""
 msgid "Token saved (leave empty to keep it)"
 msgstr ""
 
+#: templates/config/blocks/_config_scan_import.html.twig
+#, php-format
+msgid "%d file(s) read"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+#, php-format
+msgid "%d file(s) rejected"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+#, php-format
+msgid "%d scan result(s) imported"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Automatic import disabled"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Automatic import enabled"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Configuration compliance: watched folder"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid ""
+"Drop the results files of your scans in this folder (OpenSCAP XCCDF or ARF "
+"results, lynis-report.dat or lynis.log of Lynis), for example with a "
+"scheduled copy from the machines. The automatic action imports them, then "
+"moves each file into the \"imported\" or \"rejected\" sub-folder."
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Folder not found"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Folder, relative to the GLPI files folder"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Import automatically every hour (automatic action \"configscanimport\")"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+#, php-format
+msgid "Last run: %s"
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "No run yet."
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid ""
+"Results not matched to a computer are kept in the root entity: match them on "
+"the configuration compliance page."
+msgstr ""
+
+#: templates/config/blocks/_config_scan_import.html.twig
+#, php-format
+msgid ""
+"Simple names separated by /, without \"..\": the folder always stays inside "
+"the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at "
+"most per run; the file itself is not kept in GLPI."
+msgstr ""
+
 #: templates/config/blocks/_consistency_rules.html.twig
 msgid "Threshold"
 msgstr ""
@@ -34072,6 +34267,10 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
+msgid "Address of the LibreNMS server"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Address of the OpManager server"
 msgstr ""
 
@@ -34090,6 +34289,22 @@ msgid ""
 "Critical assets are those with a high confidentiality, integrity or "
 "availability level (C/I/A classification tab), or published on the Internet "
 "(network flow matrix)."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Gear menu > API > API Tokens: create a token for this user, then copy it "
+"here with the address of the LibreNMS server."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Gear menu > Manage Users: create a user with the Global Read level, which "
+"can read everything and change nothing."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid "How to prepare LibreNMS:"
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -34114,6 +34329,12 @@ msgstr ""
 msgid ""
 "Only the devices and their alarms are read (listDevices and listAlarms); "
 "OpManager provides no service level (SLA) through them."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Only the version, the devices, the alert rules and the open alerts are read; "
+"LibreNMS provides no service level (SLA)."
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -34157,6 +34378,13 @@ msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
 msgid ""
+"The token is encrypted with the GLPI key, never displayed again nor logged. "
+"Only the address of this server is called, only to read, and its certificate "
+"is checked."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
 "Users > API tokens: create a token for this user, then copy it here with the "
 "address of the Zabbix interface."
 msgstr ""
@@ -34181,6 +34409,13 @@ msgstr ""
 #: templates/configuration_compliance.html.twig
 #, php-format
 msgid "%1$d of %2$d computers shown, the least compliant first."
+msgstr ""
+
+#: templates/configuration_compliance.html.twig
+#, php-format
+msgid ""
+"%d MB at most. The file itself is not kept: only the counts and the failed "
+"rules."
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
@@ -34209,7 +34444,11 @@ msgid "Host name in the report"
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
-msgid "Import OpenSCAP results"
+msgid "Import scan results (OpenSCAP, Lynis)"
+msgstr ""
+
+#: templates/configuration_compliance.html.twig
+msgid "Import the folder now"
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
@@ -34235,6 +34474,10 @@ msgid "Most frequent failed rules"
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
+msgid "No computer has a high severity rule failed in its last scan."
+msgstr ""
+
+#: templates/configuration_compliance.html.twig
 msgid ""
 "No computer you can see bears this name, or several do. Check the name of "
 "the computer in GLPI, or choose it here."
@@ -34250,12 +34493,16 @@ msgstr ""
 
 #: templates/configuration_compliance.html.twig
 msgid ""
-"No scan imported yet. Import an OpenSCAP results file to measure the "
-"configuration compliance."
+"No scan imported yet. Import an OpenSCAP or Lynis results file to measure "
+"the configuration compliance."
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
 msgid "No scan result is matched to a computer yet: match them below."
+msgstr ""
+
+#: templates/configuration_compliance.html.twig
+msgid "Only the computers with a high severity rule failed are shown."
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
@@ -34275,9 +34522,10 @@ msgstr ""
 
 #: templates/configuration_compliance.html.twig
 msgid ""
-"Run the scan on the machine, then import the results file (XCCDF or ARF). "
-"One file can hold several machines. Each result is matched to the GLPI "
-"computer of the same name."
+"Run the scan on the machine, then import the results file: XCCDF or ARF file "
+"of OpenSCAP (one file can hold several machines), or the lynis-report.dat or "
+"lynis.log file of Lynis. Each result is matched to the GLPI computer of the "
+"same name."
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
@@ -34291,14 +34539,21 @@ msgid "Scan results not matched to a computer"
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
-msgid "With a high severity rule failed"
+msgid "Show all the computers"
 msgstr ""
 
 #: templates/configuration_compliance.html.twig
-#, php-format
 msgid ""
-"XML file, %d MB at most. The file itself is not kept: only the counts and "
-"the failed rules."
+"To import the files automatically, set a watched folder in the plugin "
+"configuration."
+msgstr ""
+
+#: templates/configuration_compliance.html.twig
+msgid "Watched folder"
+msgstr ""
+
+#: templates/configuration_compliance.html.twig
+msgid "With a high severity rule failed"
 msgstr ""
 
 #: templates/configuration_compliance_report.html.twig
@@ -50720,6 +50975,14 @@ msgstr ""
 #: templates/zabbix_monitoring.html.twig
 #, php-format
 msgid ""
+"%s does not provide a measured availability of the hosts: the availability "
+"is estimated as the share of time without a high-severity problem over the "
+"period."
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid ""
 "%s gives no start or end time for an alarm: the start is the first reading "
 "where the alarm was seen open (or its last change, if earlier), the end is "
 "the first reading where it was no longer open. Precision: the interval "
@@ -50737,7 +51000,8 @@ msgid "%s hosts not matched with a GLPI asset"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
-msgid "Acknowledged in Zabbix"
+#, php-format
+msgid "Acknowledged in %s"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
@@ -50766,6 +51030,11 @@ msgid ""
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "Availability measured for %d host(s)"
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
 msgid "Below the objective"
 msgstr ""
 
@@ -50780,9 +51049,7 @@ msgstr ""
 #, php-format
 msgid ""
 "Concerned assets: %1$s. A %2$s host is matched with an asset by its serial "
-"number, its name, its short name (without the domain) or its IP address. The "
-"availability is the share of time without a high-severity problem over the "
-"period."
+"number, its name, its short name (without the domain) or its IP address."
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
@@ -50874,6 +51141,20 @@ msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
 msgid "Technical name"
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid ""
+"The availability is measured by %s over the period (ICMP ping, or else agent "
+"ping, of each host); for a host without such a measure, it is estimated as "
+"the share of time without a high-severity problem."
+msgstr ""
+
+#: templates/zabbix_monitoring.html.twig
+msgid ""
+"The availability of the hosts could not be measured, it is estimated from "
+"the problems:"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
