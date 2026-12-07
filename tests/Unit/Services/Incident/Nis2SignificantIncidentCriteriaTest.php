@@ -50,7 +50,7 @@ final class Nis2SignificantIncidentCriteriaTest extends TestCase
         self::assertStringContainsString('30 minutes', $byEntity[7]['criteria']['a']['en']);
         self::assertStringContainsString('20 minutes', $byEntity[14]['criteria']['a']['en']);
         self::assertStringContainsString('200 000', $byEntity[14]['criteria']['c']['en']);
-        self::assertStringContainsString('6 months', Nis2SignificantIncidentCriteria::RECURRING['a']['en']);
+        self::assertStringContainsString('twice within 6', Nis2SignificantIncidentCriteria::RECURRING['a']['en']);
     }
 
     public function testDescribeInEnglishByDefaultForALanguageWithoutText(): void
