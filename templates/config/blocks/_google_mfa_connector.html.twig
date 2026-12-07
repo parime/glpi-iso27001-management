@@ -1,0 +1,83 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #917 : lecture de la validation en deux étapes de Google Workspace, en lecture seule. La clé
+   du compte de service n'est jamais renvoyée au navigateur : le champ reste vide, seule l'adresse du
+   compte de service (qui n'est pas un secret) est affichée. #}
+{% set gw = google_mfa %}
+{% set disabled = can_edit_config ? '' : 'disabled' %}
+<div class="card mb-3" id="grc-google-mfa-config">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-brand-google"></i>{{ __('Google Workspace: 2-step verification', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if gw.configured %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="small mb-2">
+      {% if gw.last_read %}
+        <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(gw.last_read) }}</span>
+      {% else %}
+        {{ __('No reading yet.', 'grcmanager') }}
+      {% endif %}
+    </p>
+    <p class="small">{{ __('GLPI reads the list of Google Workspace users with the Admin SDK Directory API: enrolled in 2-step verification or not, and administrator or not. Google does not tell which method is used, so SMS cannot be told apart from a security key. Nothing is ever written in Google Workspace. Without this connection, the CSV import of the MFA coverage page remains available.', 'grcmanager') }}</p>
+    {% if not gw.openssl %}
+      <div class="alert alert-warning small"><i class="ti ti-alert-triangle me-1"></i>{{ __('The openssl PHP extension is missing: GLPI cannot sign the requests of the service account.', 'grcmanager') }}</div>
+    {% endif %}
+    <ol class="small text-muted">
+      <li>{{ __('In the Google Cloud console, enable the Admin SDK API, create a service account (IAM & Admin > Service Accounts) and a JSON key for it.', 'grcmanager') }}</li>
+      <li>{{ __('In the Google Admin console, Security > Access and data control > API controls > Manage Domain Wide Delegation: add the client ID of the service account with only this scope:', 'grcmanager') }} <code class="user-select-all">{{ gw.scope }}</code></li>
+      <li>{{ __('Paste here the content of the JSON key and the address of an administrator allowed to read the users: the service account acts on their behalf, read only.', 'grcmanager') }}</li>
+    </ol>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-6">
+        <label class="form-label" for="grc-mfa-google-admin">{{ __('Administrator address', 'grcmanager') }}</label>
+        <input type="email" class="form-control" id="grc-mfa-google-admin" name="mfa_google_admin" value="{{ gw.admin }}" maxlength="255" placeholder="admin@example.test" autocomplete="off" {{ disabled }}>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="grc-mfa-google-customer">{{ __('Customer ID (optional)', 'grcmanager') }}</label>
+        <input type="text" class="form-control" id="grc-mfa-google-customer" name="mfa_google_customer" value="{{ gw.customer }}" maxlength="64" placeholder="my_customer" autocomplete="off" {{ disabled }}>
+        <div class="form-hint">{{ __('Leave empty to read the account of the administrator (my_customer).', 'grcmanager') }}</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="grc-mfa-google-key">{{ __('JSON key of the service account', 'grcmanager') }}</label>
+        <textarea class="form-control font-monospace" id="grc-mfa-google-key" name="mfa_google_key" rows="3" autocomplete="off" spellcheck="false" placeholder="{{ gw.has_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}></textarea>
+      </div>
+      <div class="col-12 form-hint">
+        {% if gw.has_key %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Key saved', 'grcmanager') }}</span> {{ __('Service account: %s', 'grcmanager')|format(gw.service_account) }}{% endif %}
+        {{ __('Only the address and the private key of the service account are kept, encrypted with the GLPI key, never displayed again nor logged.', 'grcmanager') }}
+        {% if gw.has_key and can_edit_config %}
+          <span class="form-check form-check-inline ms-2">
+            <input type="checkbox" class="form-check-input" id="grc-mfa-google-clear" name="mfa_google_clear_key" value="1">
+            <label class="form-check-label" for="grc-mfa-google-clear">{{ __('Delete the saved key', 'grcmanager') }}</label>
+          </span>
+        {% endif %}
+      </div>
+      {% include '@grcmanager/config/_mfa_schedule_fields.html.twig' with {s: gw.schedule, disabled: disabled} only %}
+      {% if can_edit_config %}
+        <div class="col-12 d-flex flex-wrap gap-2">
+          <button type="submit" class="btn btn-primary" name="save_mfa_google" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+          {% if gw.configured %}
+            <button type="submit" class="btn btn-outline-secondary" name="test_mfa_google" value="1"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

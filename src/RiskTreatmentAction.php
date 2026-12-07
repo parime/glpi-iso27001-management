@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CronTask;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskTreatmentActionBase;
+use GlpiPlugin\Grcmanager\Services\Risk\FinancialExposureRules;
 use GlpiPlugin\Grcmanager\Services\Risk\OverdueTreatmentActionService;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
@@ -169,6 +170,14 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
         // form field ever submits it directly, it is only ever auto-stamped below.
         if (array_key_exists('due_date', $input) && $input['due_date'] === '') {
             $input['due_date'] = null;
+        }
+
+        // Issue #541 : coût et part de la réduction du risque (vides : non chiffrés), saisis dans
+        // l'onglet « Estimation financière » du risque.
+        foreach (['cost' => FinancialExposureRules::AMOUNT_MAX, 'reduction_share' => 100.0] as $field => $max) {
+            if (array_key_exists($field, $input)) {
+                $input[$field] = FinancialExposureRules::parseNumber($input[$field], $max)[0];
+            }
         }
 
         $completionDate = $input['completion_date'] ?? ($this->fields['completion_date'] ?? null);

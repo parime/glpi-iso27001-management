@@ -275,6 +275,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
+        \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
+        \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig::SECURED,
         // Issue #838 : mot de passe du compte de lecture de Veeam Backup & Replication.
         \GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig::SECURED,
@@ -463,6 +465,10 @@ function plugin_init_grcmanager(): void
     // l'incident de sécurité (report dans la base sans double saisie).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, PluginGrcmanagerSecurityIncident::class],
+    ]);
+    // Issue #541 : onglet « Estimation financière » du risque (affiché si l'estimation est activée).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);

@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "amount with currency"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+msgid "%s months"
+msgstr "%s mies."
+
+msgid "%s years"
+msgstr "%s lat"
+
+msgid "0.5 events per year means about once every two years. An empty minimum or maximum takes the most likely loss. After treatment, an empty value keeps the value before treatment; leave the whole column empty if the treatment is not estimated."
+msgstr "0,5 zdarzenia rocznie oznacza mniej więcej raz na dwa lata. Puste minimum lub maksimum przyjmuje najbardziej prawdopodobną stratę. Po postępowaniu pusta wartość zachowuje wartość sprzed postępowania; pozostaw całą kolumnę pustą, jeśli postępowanie nie jest szacowane."
+
+msgid "A share of the reduction is a percentage between 0 and 100."
+msgstr "Udział w redukcji to wartość procentowa od 0 do 100."
+
+msgid "A value of the financial estimate is too large."
+msgstr "Jedna z wartości szacunku finansowego jest zbyt duża."
+
+msgid "After treatment"
+msgstr "Po postępowaniu"
+
+msgid "After treatment, the minimum loss cannot exceed the most likely loss, nor the most likely loss the maximum loss."
+msgstr "Po postępowaniu strata minimalna nie może przekraczać najbardziej prawdopodobnej, a ta maksymalnej."
+
+msgid "After treatment: %1$s events per year x %2$s per event."
+msgstr "Po postępowaniu: %1$s zdarzeń rocznie x %2$s na zdarzenie."
+
+msgid "Annual loss expectancy from the loss events of the last %d years (actual losses, not this estimate)"
+msgstr "Oczekiwana roczna strata według zdarzeń strat z ostatnich %d lat (rzeczywiste straty, nie ten szacunek)"
+
+msgid "Before treatment"
+msgstr "Przed postępowaniem"
+
+msgid "Before treatment, the minimum loss cannot exceed the most likely loss, nor the most likely loss the maximum loss."
+msgstr "Przed postępowaniem strata minimalna nie może przekraczać najbardziej prawdopodobnej, a ta maksymalnej."
+
+msgid "Before treatment: %1$s events per year x %2$s per event."
+msgstr "Przed postępowaniem: %1$s zdarzeń rocznie x %2$s na zdarzenie."
+
+msgid "Cost"
+msgstr "Koszt"
+
+msgid "Cost: what the action costs over its first year (set-up and running). Share of the reduction: the part of the loss avoided by the treatment that this action brings; the shares of a risk add up to 100% at most. Without an estimate after treatment, no loss avoided is calculated."
+msgstr "Koszt: ile działanie kosztuje w pierwszym roku (wdrożenie i utrzymanie). Udział w redukcji: część straty unikniętej dzięki postępowaniu, którą przynosi to działanie; udziały jednego ryzyka sumują się najwyżej do 100%. Bez szacunku po postępowaniu nie jest obliczana uniknięta strata."
+
+msgid "Enable the financial estimate of the risks"
+msgstr "Włącz szacunek finansowy ryzyk"
+
+msgid "Estimate the risk before treatment first: the values after treatment are compared with it."
+msgstr "Najpierw oszacuj ryzyko przed postępowaniem: wartości po postępowaniu są z nim porównywane."
+
+msgid "Estimate"
+msgstr "Szacunek"
+
+msgid "Estimated annual exposure by risk category, after treatment"
+msgstr "Szacowana roczna ekspozycja według kategorii ryzyka, po postępowaniu"
+
+msgid "Estimated annual exposure by risk category, before treatment"
+msgstr "Szacowana roczna ekspozycja według kategorii ryzyka, przed postępowaniem"
+
+msgid "Estimated annual financial exposure by risk category"
+msgstr "Szacowana roczna ekspozycja finansowa według kategorii ryzyka"
+
+msgid "Estimated annual loss after treatment"
+msgstr "Szacowana roczna strata po postępowaniu"
+
+msgid "Estimated annual loss before treatment"
+msgstr "Szacowana roczna strata przed postępowaniem"
+
+msgid "Estimated annual loss: loss events per year x loss per event, before and after treatment."
+msgstr "Szacowana roczna strata: zdarzenia strat rocznie x strata na zdarzenie, przed postępowaniem i po nim."
+
+msgid "Estimated annual loss: loss events per year x loss per event, the loss per event being (minimum + 4 x most likely + maximum) / 6 (three-point PERT estimate, as in the FAIR method of The Open Group). A risk without an estimate after treatment counts for its value before treatment. Estimates entered on each risk, to support decisions; not accounting figures."
+msgstr "Szacowana roczna strata: zdarzenia strat rocznie x strata na zdarzenie, przy czym strata na zdarzenie to (minimum + 4 x najbardziej prawdopodobna + maksimum) / 6 (trzypunktowy szacunek PERT, jak w metodzie FAIR organizacji The Open Group). Ryzyko bez szacunku po postępowaniu liczy się według wartości sprzed postępowania. Szacunki wprowadzone przy każdym ryzyku, jako pomoc w decyzjach; nie są to dane księgowe."
+
+msgid "Estimated risks"
+msgstr "Oszacowane ryzyka"
+
+msgid "Fill in at least the annual frequency and the most likely loss per event before treatment."
+msgstr "Wypełnij co najmniej roczną częstotliwość i najbardziej prawdopodobną stratę na zdarzenie przed postępowaniem."
+
+msgid "Financial estimate of the risks"
+msgstr "Szacunek finansowy ryzyk"
+
+msgid "Financial estimate saved."
+msgstr "Szacunek finansowy zapisany."
+
+msgid "Financial estimate settings saved."
+msgstr "Ustawienia szacunku finansowego zapisane."
+
+msgid "Financial estimate"
+msgstr "Szacunek finansowy"
+
+msgid "Financial impact in the business impact analysis of the threatened processes"
+msgstr "Skutek finansowy w analizie wpływu na działalność (BIA) zagrożonych procesów"
+
+msgid "Frequencies, amounts and costs cannot be negative."
+msgstr "Częstotliwości, kwoty i koszty nie mogą być ujemne."
+
+msgid "From the estimate entered below"
+msgstr "Według szacunku wprowadzonego poniżej"
+
+msgid "Give at least the annual frequency and the most likely loss per event before treatment."
+msgstr "Podaj co najmniej roczną częstotliwość i najbardziej prawdopodobną stratę na zdarzenie przed postępowaniem."
+
+msgid "How is it calculated?"
+msgstr "Jak to jest obliczane?"
+
+msgid "Loss avoided by the treatment"
+msgstr "Strata uniknięta dzięki postępowaniu"
+
+msgid "Loss avoided by the treatment: estimated annual loss before treatment - estimated annual loss after treatment."
+msgstr "Strata uniknięta dzięki postępowaniu: szacowana roczna strata przed postępowaniem - szacowana roczna strata po postępowaniu."
+
+msgid "Loss avoided per year"
+msgstr "Uniknięta strata rocznie"
+
+msgid "Loss events per year"
+msgstr "Zdarzenia strat rocznie"
+
+msgid "Loss per event: weighted average of the three amounts, (minimum + 4 x most likely + maximum) / 6 (three-point PERT estimate)."
+msgstr "Strata na zdarzenie: średnia ważona trzech kwot, (minimum + 4 x najbardziej prawdopodobna + maksimum) / 6 (trzypunktowy szacunek PERT)."
+
+msgid "Maximum loss per event"
+msgstr "Maksymalna strata na zdarzenie"
+
+msgid "Minimum loss per event"
+msgstr "Minimalna strata na zdarzenie"
+
+msgid "Most likely loss per event"
+msgstr "Najbardziej prawdopodobna strata na zdarzenie"
+
+msgid "No actual loss recorded over the period."
+msgstr "Brak rzeczywistych strat zarejestrowanych w okresie."
+
+msgid "No open risk has a financial estimate yet."
+msgstr "Żadne otwarte ryzyko nie ma jeszcze szacunku finansowego."
+
+msgid "No treatment action yet: add them in the treatment plan of the main tab, then give their cost here."
+msgstr "Brak działań postępowania: dodaj je w planie postępowania na głównej karcie, a następnie podaj tutaj ich koszt."
+
+msgid "No treatment plan for this risk: the treatment decision is not \"mitigate\" or \"transfer\"."
+msgstr "Brak planu postępowania dla tego ryzyka: decyzja o postępowaniu to nie \"ograniczenie\" ani \"przeniesienie\"."
+
+msgid "Not estimated"
+msgstr "Nie oszacowano"
+
+msgid "Optional. Adds a \"Financial estimate\" tab to each risk: estimated annual frequency and loss per event (minimum, most likely, maximum), before and after treatment, the cost of the treatment actions and their return on investment, and the total exposure by risk category on the dashboard and in the risk register PDF. The qualitative assessment (probability x impact) is not changed."
+msgstr "Opcjonalne. Dodaje do każdego ryzyka kartę \"Szacunek finansowy\": szacowaną roczną częstotliwość i stratę na zdarzenie (minimalną, najbardziej prawdopodobną, maksymalną), przed postępowaniem i po nim, koszt działań postępowania i ich zwrot z inwestycji oraz łączną ekspozycję według kategorii ryzyka na pulpicie i w PDF rejestru ryzyk. Ocena jakościowa (prawdopodobieństwo x skutek) się nie zmienia."
+
+msgid "Optional. Estimate in money what this risk could cost each year, before and after treatment, to compare it with the cost of the treatment actions. The probability x impact assessment of the risk is not changed."
+msgstr "Opcjonalne. Oszacuj w pieniądzu, ile to ryzyko mogłoby kosztować każdego roku, przed postępowaniem i po nim, aby porównać to z kosztem działań postępowania. Ocena prawdopodobieństwo x skutek ryzyka się nie zmienia."
+
+msgid "Pays for itself in"
+msgstr "Zwraca się w"
+
+msgid "Return on investment (one year)"
+msgstr "Zwrot z inwestycji (jeden rok)"
+
+msgid "Return on investment of an action: (loss avoided per year by the action - cost) / cost. It pays for itself in cost / loss avoided per year."
+msgstr "Zwrot z inwestycji działania: (strata uniknięta rocznie dzięki działaniu - koszt) / koszt. Zwraca się w czasie koszt / uniknięta strata rocznie."
+
+msgid "Return on investment of the treatment actions"
+msgstr "Zwrot z inwestycji działań postępowania"
+
+msgid "Settings of the financial estimate"
+msgstr "Ustawienia szacunku finansowego"
+
+msgid "Share of the reduction (%)"
+msgstr "Udział w redukcji (%)"
+
+msgid "Sources: the split into loss event frequency and loss magnitude, with calibrated minimum, most likely and maximum estimates, follows the FAIR method (The Open Group, Risk Analysis standard O-RA); the return on security investment follows ENISA, \"Introduction to Return on Security Investment\" (2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and consequences. These are estimates to support decisions, not accounting figures."
+msgstr "Źródła: podział na częstotliwość zdarzeń strat i wielkość straty, ze skalibrowanymi szacunkami minimum, najbardziej prawdopodobnej wartości i maksimum, odpowiada metodzie FAIR (The Open Group, standard analizy ryzyka O-RA); zwrot z inwestycji w bezpieczeństwo odpowiada ENISA, \"Introduction to Return on Security Investment\" (2012); ISO/IEC 27005 dopuszcza ilościowe szacunki prawdopodobieństwa i konsekwencji. To szacunki jako pomoc w decyzjach, a nie dane księgowe."
+
+msgid "The actual losses are higher than the estimate after treatment: check the estimate."
+msgstr "Rzeczywiste straty są wyższe niż szacunek po postępowaniu: sprawdź szacunek."
+
+msgid "The currency must be a three-letter ISO 4217 code, such as EUR or USD."
+msgstr "Waluta musi być trzyliterowym kodem ISO 4217, np. EUR lub USD."
+
+msgid "The financial estimate contains a value that is not a number."
+msgstr "Szacunek finansowy zawiera wartość, która nie jest liczbą."
+
+msgid "The financial estimate could not be saved."
+msgstr "Nie udało się zapisać szacunku finansowego."
+
+msgid "The financial estimate of the risks is disabled."
+msgstr "Szacunek finansowy ryzyk jest wyłączony."
+
+msgid "The shares of the reduction given to the actions of a risk cannot exceed 100% in total."
+msgstr "Udziały w redukcji przypisane działaniom jednego ryzyka nie mogą łącznie przekraczać 100%."
+
+msgid "Three-letter ISO 4217 code (EUR, USD, CHF...). Amounts use the number format of GLPI."
+msgstr "Trzyliterowy kod ISO 4217 (EUR, USD, CHF...). Kwoty używają formatu liczb GLPI."
+
+msgid "Whole treatment plan (costed actions)"
+msgstr "Cały plan postępowania (wycenione działania)"
+

@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\ConnectorsTab;
 use GlpiPlugin\Grcmanager\MfaCoverage;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
+use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
 use Session;
 use User;
 
@@ -33,7 +34,7 @@ use User;
  * chiffré jamais réaffiché), déplacée de front/mfacoverage.php. Elle sert à la couverture MFA et aux
  * droits SharePoint, OneDrive et Teams (front/shareaccess.php), qui gardent leurs boutons de lecture.
  * Droits d'origine : lecture du plugin et des utilisateurs pour voir, modification du plugin pour
- * enregistrer ou tester.
+ * enregistrer ou tester. #917 : lecture planifiée des méthodes MFA (désactivée par défaut) et son entité.
  */
 final class EntraGraphConnectorBlock extends ConfigBlock
 {
@@ -66,8 +67,6 @@ final class EntraGraphConnectorBlock extends ConfigBlock
 
     public static function data(): array
     {
-        $imports = MfaCoverage::imports();
-
         return [
             'entra_graph' => [
                 // Le secret n'est jamais renvoyé, seulement sa présence.
@@ -75,7 +74,8 @@ final class EntraGraphConnectorBlock extends ConfigBlock
                 'client_id'  => EntraGraphConfig::clientId(),
                 'has_secret' => EntraGraphConfig::hasSecret(),
                 'configured' => EntraGraphConfig::isConfigured(),
-                'last_read'  => (string) ($imports['entra']['date'] ?? ''),
+                'last_read'  => MfaCoverage::lastRead('entra'),
+                'schedule'   => MfaScheduleConfig::blockData('entra'),
             ],
         ];
     }
@@ -124,8 +124,9 @@ final class EntraGraphConnectorBlock extends ConfigBlock
 
             return;
         }
-        if ($saved['changes'] !== []) {
-            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);
+        $changes = $saved['changes'] + MfaScheduleConfig::saveFromPost('entra', $_POST);
+        if ($changes !== []) {
+            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $changes]);
         }
         Session::addMessageAfterRedirect(htmlescape(__('Microsoft Graph settings saved.', 'grcmanager')));
     }

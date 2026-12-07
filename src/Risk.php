@@ -287,6 +287,11 @@ class Risk extends RiskBase
             $input['external_ref'] = mb_substr(trim((string) $input['external_ref']), 0, 100);
         }
         $input = $this->applyTaxonomy($input);
+        // Issue #541 : estimation financière facultative ; pertes annuelles estimées recalculées.
+        $input = RiskFinancialEstimate::prepareRiskInput($input, $this->fields);
+        if ($input === false) {
+            return false;
+        }
         $input = $this->computeRiskLevel($input);
         $input = $this->computeResidualLevel($input);
 
@@ -747,6 +752,9 @@ class Risk extends RiskBase
             'datatype'      => 'decimal',
             'massiveaction' => false,
         ];
+
+        // Issue #541 : pertes annuelles estimées avant et après traitement (si l'estimation est activée).
+        array_push($tab, ...RiskFinancialEstimate::searchOptions($this->getTable()));
 
         // Issue #602 : référence du risque dans le registre tenu en tableur (clé de l'import CSV).
         $tab[] = [

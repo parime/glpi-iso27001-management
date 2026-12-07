@@ -21,15 +21,22 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Config;
+use CronTask;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\Block\EntraGraphConnectorBlock;
+use GlpiPlugin\Grcmanager\Config\Block\GoogleMfaConnectorBlock;
 use GlpiPlugin\Grcmanager\Config\Block\MfaRemoteAccessBlock;
+use GlpiPlugin\Grcmanager\Config\Block\OktaMfaConnectorBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\MfaCoverageTables;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphClient;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
+use GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig;
 use GlpiPlugin\Grcmanager\Services\Access\MfaCoverageRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Access\MfaDirectoryReader;
+use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
+use GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig;
 use Group;
 use Html;
 use Session;
@@ -43,8 +50,9 @@ use User;
  *   regarde seulement si elle est activée, il ne lit jamais le secret.
  * - Import CSV générique des méthodes enregistrées chez le fournisseur d'identité (Entra ID, Okta,
  *   Google Workspace, solution sur site), rapproché des comptes GLPI (identifiant, e-mail, UPN).
- * - Pour Entra ID, lecture directe du même rapport par Microsoft Graph, sur clic (EntraGraphClient,
- *   lecture seule, aucune tâche automatique).
+ * - Lecture directe, en lecture seule : Entra ID par Microsoft Graph (EntraGraphClient), Okta
+ *   (OktaMfaClient) et Google Workspace (GoogleWorkspaceMfaClient), sur clic ou par la tâche
+ *   automatique « mfasync » (#917), désactivée par défaut et activée fournisseur par fournisseur.
  * - Taux global, des administrateurs (profils qui modifient la configuration ou les profils de GLPI,
  *   ou rôle d'administrateur déclaré par le fournisseur) et des comptes à accès distant (groupes
  *   choisis ou colonne de l'import) ; écarts : administrateur ou accès distant sans MFA, méthode
@@ -58,6 +66,9 @@ class MfaCoverage extends CommonGLPI
     public const RIGHTNAME = 'plugin_grcmanager';
 
     public const REMOTE_GROUPS_KEY = 'mfa_remote_groups';
+
+    /** #917 : tâche automatique de lecture des fournisseurs d'identité (désactivée par défaut). */
+    public const CRON_NAME = 'mfasync';
 
     /** Comptes listés au plus sur la page (écarts d'abord). */
     public const MAX_ROWS = 300;
@@ -228,6 +239,61 @@ class MfaCoverage extends CommonGLPI
                 'grcmanager'
             ),
             default                              => __('Microsoft Graph returned an unexpected answer.', 'grcmanager'),
+        };
+    }
+
+    /**
+     * #917 : message d'une erreur de lecture directe, selon le fournisseur (jamais le secret ni le jeton).
+     */
+    public static function providerErrorMessage(string $provider, string $code): string
+    {
+        if ($provider === 'entra') {
+            return self::graphErrorMessage($code);
+        }
+        $okta = $provider === 'okta';
+
+        return match ($code) {
+            MfaDirectoryReader::ERROR_CONFIG       => $okta
+                ? __('Enter the Okta domain and the API token first.', 'grcmanager')
+                : __('Enter the service account key and the administrator address first.', 'grcmanager'),
+            MfaDirectoryReader::ERROR_UNAUTHORIZED => $okta
+                ? __('Okta refused the API token.', 'grcmanager')
+                : __(
+                    'Google refused the service account: check the key, the domain-wide delegation of its client '
+                        . 'ID with the admin.directory.user.readonly scope, and the administrator address.',
+                    'grcmanager'
+                ),
+            MfaDirectoryReader::ERROR_FORBIDDEN    => $okta
+                ? __(
+                    'Access refused by Okta: the API token must belong to an administrator allowed to read the '
+                        . 'users and their factors.',
+                    'grcmanager'
+                )
+                : __(
+                    'Access refused by Google: the administrator must be allowed to read the users of the account.',
+                    'grcmanager'
+                ),
+            MfaDirectoryReader::ERROR_KEY          => __(
+                'The private key of the service account cannot be used: paste the JSON key again (the openssl PHP '
+                    . 'extension is required).',
+                'grcmanager'
+            ),
+            MfaDirectoryReader::ERROR_RATE_LIMITED => __(
+                'The identity provider asks to slow down: try again in a few minutes.',
+                'grcmanager'
+            ),
+            MfaDirectoryReader::ERROR_TOO_LARGE    => __(
+                'Too many accounts to read in one click: enable the scheduled reading or import a CSV export.',
+                'grcmanager'
+            ),
+            MfaDirectoryReader::ERROR_UNREACHABLE  => __(
+                'The identity provider could not be reached: check the network access or the GLPI proxy.',
+                'grcmanager'
+            ),
+            default                                => __(
+                'The identity provider returned an unexpected answer.',
+                'grcmanager'
+            ),
         };
     }
 
@@ -597,13 +663,36 @@ class MfaCoverage extends CommonGLPI
     }
 
     /**
-     * Comptes GLPI visibles, pour le rapprochement : identifiant et adresses en minuscules.
+     * #917 : date du dernier import ou de la dernière lecture d'un fournisseur, '' s'il n'y en a pas.
+     */
+    public static function lastRead(string $provider): string
+    {
+        foreach (self::imports() as $import) {
+            if ($import['provider'] === $provider) {
+                return $import['date'];
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Comptes GLPI visibles, pour le rapprochement : identifiant et adresses en minuscules. Sans
+     * session (tâche automatique, #917), ceux de l'entité donnée et de ses sous-entités.
      *
      * @return array{logins: array<string, int>, emails: array<string, int>}
      */
-    private static function lookup(): array
+    private static function lookup(?int $entity = null): array
     {
         global $DB;
+
+        $criteria = $entity === null
+            ? getEntitiesRestrictCriteria('glpi_profiles_users', '', '', true)
+            : [
+                'glpi_profiles_users.entities_id' => array_values(
+                    array_map('intval', getSonsOf('glpi_entities', $entity))
+                ),
+            ];
 
         $logins = [];
         foreach (
@@ -614,8 +703,7 @@ class MfaCoverage extends CommonGLPI
                 'INNER JOIN' => [
                     'glpi_profiles_users' => ['ON' => ['glpi_profiles_users' => 'users_id', 'glpi_users' => 'id']],
                 ],
-                'WHERE'      => ['glpi_users.is_deleted' => 0]
-                    + getEntitiesRestrictCriteria('glpi_profiles_users', '', '', true),
+                'WHERE'      => ['glpi_users.is_deleted' => 0] + $criteria,
             ]) as $row
         ) {
             $logins[mb_strtolower((string) $row['name'])] = (int) $row['id'];
@@ -667,24 +755,66 @@ class MfaCoverage extends CommonGLPI
      * seulement : une lecture interrompue ne remplace rien.
      *
      * @return array{imported: int, matched: int, unmatched: int, errors: list<string>, truncated: bool,
-     *     graph_error: string}
+     *     graph_error: string, notes: array<string, int>}
      */
     public static function importFromGraph(?EntraGraphClient $client = null): array
     {
+        return self::importFromProvider($client ?? EntraGraphConfig::client());
+    }
+
+    /**
+     * #917 : lecture directe d'un fournisseur (Graph, Okta, Google Workspace) sur clic, rangée comme un
+     * import de ce fournisseur dans l'entité active. Droit de modifier. Une lecture interrompue ou en
+     * erreur ne remplace rien.
+     *
+     * @return array{imported: int, matched: int, unmatched: int, errors: list<string>, truncated: bool,
+     *     graph_error: string, notes: array<string, int>}
+     */
+    public static function importFromProvider(MfaDirectoryReader $reader): array
+    {
         $empty = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'errors' => [], 'truncated' => false];
         if (!self::canManage()) {
-            return ['errors' => ['rights'], 'graph_error' => ''] + $empty;
-        }
-        $client ??= EntraGraphConfig::client();
-        $fetch = $client->fetchRegistrationDetails();
-        if ($fetch['error'] !== '') {
-            return ['graph_error' => $fetch['error']] + $empty;
-        }
-        if (!$fetch['complete']) {
-            return ['graph_error' => EntraGraphClient::ERROR_TOO_LARGE] + $empty;
+            return ['errors' => ['rights'], 'graph_error' => '', 'notes' => []] + $empty;
         }
 
-        return self::store('entra', EntraGraphClient::rows($fetch['items']), false, 'graph') + ['graph_error' => ''];
+        return self::readAndStore($reader, null);
+    }
+
+    /**
+     * @return array{imported: int, matched: int, unmatched: int, errors: list<string>, truncated: bool,
+     *     graph_error: string, notes: array<string, int>}
+     */
+    private static function readAndStore(MfaDirectoryReader $reader, ?int $entity): array
+    {
+        $empty = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'errors' => [], 'truncated' => false];
+        $read = $reader->readAccounts($entity !== null);
+        if ($read['error'] !== '' || !$read['complete']) {
+            return [
+                'graph_error' => $read['error'] !== '' ? $read['error'] : MfaDirectoryReader::ERROR_TOO_LARGE,
+                'notes'       => [],
+            ] + $empty;
+        }
+        $source = $entity === null ? 'api' : 'scheduled';
+        if ($reader->provider() === 'entra') {
+            // Source historique du journal d'audit (#852) pour la lecture sur clic.
+            $source = $entity === null ? 'graph' : 'graph_scheduled';
+        }
+
+        return self::store($reader->provider(), $read['rows'], false, $source, $entity)
+            + ['graph_error' => '', 'notes' => $read['notes']];
+    }
+
+    /**
+     * #917 : lecteur configuré d'un fournisseur lisible directement, null sinon.
+     */
+    public static function reader(string $provider): ?MfaDirectoryReader
+    {
+        return match ($provider) {
+            'entra'  => EntraGraphConfig::isConfigured() ? EntraGraphConfig::client() : null,
+            'okta'   => OktaMfaConfig::isConfigured() ? OktaMfaConfig::client() : null,
+            'google' => GoogleMfaConfig::isConfigured() ? GoogleMfaConfig::client() : null,
+            default  => null,
+        };
     }
 
     /**
@@ -695,13 +825,18 @@ class MfaCoverage extends CommonGLPI
      *     admin: ?bool, remote: ?bool, excluded: bool, reason: string}> $rows
      * @return array{imported: int, matched: int, unmatched: int, errors: list<string>, truncated: bool}
      */
-    private static function store(string $provider, array $rows, bool $truncated, string $source): array
-    {
+    private static function store(
+        string $provider,
+        array $rows,
+        bool $truncated,
+        string $source,
+        ?int $entity = null
+    ): array {
         global $DB;
 
         $result = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'errors' => [], 'truncated' => false];
-        $entity = (int) Session::getActiveEntity();
-        $lookup = self::lookup();
+        $lookup = self::lookup($entity);
+        $entity ??= (int) Session::getActiveEntity();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $DB->delete(MfaCoverageTables::ACCOUNTS, ['provider' => $provider, 'entities_id' => $entity]);
         foreach ($rows as $row) {
@@ -718,6 +853,7 @@ class MfaCoverage extends CommonGLPI
                 'is_remote'         => $row['remote'] === true ? 1 : 0,
                 'is_excluded'       => $row['excluded'] ? 1 : 0,
                 'exclusion_reason'  => $row['reason'],
+                // 0 pour la tâche automatique (aucune personne connectée).
                 'users_id_import'   => (int) Session::getLoginUserID(),
                 'date_import'       => $now,
             ]);
@@ -755,6 +891,97 @@ class MfaCoverage extends CommonGLPI
         self::reset();
 
         return (bool) $ok;
+    }
+
+    // ------------------------------------------------------------------ Tâche automatique (#917).
+
+    /**
+     * @return array<string, string>
+     */
+    public static function cronInfo(string $name): array
+    {
+        return $name === self::CRON_NAME
+            ? ['description' => __(
+                'MFA coverage: reads the registered methods from Microsoft Graph, Okta and Google Workspace '
+                    . '(read only)',
+                'grcmanager'
+            )]
+            : [];
+    }
+
+    /**
+     * Lit chaque fournisseur dont la lecture automatique est activée et range le résultat dans
+     * l'entité choisie pour lui. Codes d'erreur seulement dans le journal de la tâche.
+     */
+    public static function cronMfasync(CronTask $task): int
+    {
+        $volume = 0;
+        $done = false;
+        foreach (MfaScheduleConfig::PROVIDERS as $provider) {
+            if (!MfaScheduleConfig::isEnabled($provider)) {
+                continue;
+            }
+            $reader = self::reader($provider);
+            if ($reader === null) {
+                $task->log($provider . ': ' . MfaDirectoryReader::ERROR_CONFIG);
+                continue;
+            }
+            $result = self::readScheduled($reader, MfaScheduleConfig::entity($provider));
+            if ($result['graph_error'] !== '') {
+                $task->log($provider . ': ' . $result['graph_error']);
+                continue;
+            }
+            $done = true;
+            $volume += $result['imported'];
+            $task->log(sprintf('%s: %d / %d', $provider, $result['matched'], $result['imported']));
+        }
+        $task->addVolume($volume);
+
+        return $done ? 1 : 0;
+    }
+
+    /**
+     * Lecture de la tâche automatique, sans session : rangée dans $entity (rapprochement avec les
+     * comptes de cette entité et de ses sous-entités). Utilisée aussi par les tests.
+     *
+     * @return array{imported: int, matched: int, unmatched: int, errors: list<string>, truncated: bool,
+     *     graph_error: string, notes: array<string, int>}
+     */
+    public static function readScheduled(MfaDirectoryReader $reader, int $entity): array
+    {
+        return self::readAndStore($reader, max(0, $entity));
+    }
+
+    /** La tâche automatique tourne dès qu'un fournisseur est lu automatiquement. */
+    public static function syncCron(): void
+    {
+        $task = new CronTask();
+        if (!$task->getFromDBbyName(self::class, self::CRON_NAME)) {
+            return;
+        }
+        $state = MfaScheduleConfig::anyEnabled() ? CronTask::STATE_WAITING : CronTask::STATE_DISABLE;
+        if ((int) $task->fields['state'] !== CronTask::STATE_RUNNING && (int) $task->fields['state'] !== $state) {
+            $task->update(['id' => (int) $task->fields['id'], 'state' => $state]);
+        }
+    }
+
+    /**
+     * État de la tâche automatique : active, fréquence (secondes) et lien vers sa fiche.
+     *
+     * @return array{active: bool, frequency: int, url: string}
+     */
+    public static function cronState(): array
+    {
+        $task = new CronTask();
+        if (!$task->getFromDBbyName(self::class, self::CRON_NAME)) {
+            return ['active' => false, 'frequency' => DAY_TIMESTAMP, 'url' => ''];
+        }
+
+        return [
+            'active'    => (int) $task->fields['state'] !== CronTask::STATE_DISABLE,
+            'frequency' => (int) $task->fields['frequency'],
+            'url'       => CronTask::getFormURLWithID((int) $task->fields['id']),
+        ];
     }
 
     // ------------------------------------------------------------------ Page.
@@ -801,6 +1028,26 @@ class MfaCoverage extends CommonGLPI
             'graph'          => [
                 'tenant'     => EntraGraphConfig::tenant(),
                 'configured' => EntraGraphConfig::isConfigured(),
+                'scheduled'  => MfaScheduleConfig::isEnabled('entra'),
+            ],
+            // #917 : lecture directe d'Okta et de Google Workspace, réglée dans la configuration.
+            'direct'         => [
+                'okta'   => [
+                    'label'      => __('Okta', 'grcmanager'),
+                    'icon'       => 'ti ti-shield-lock',
+                    'configured' => OktaMfaConfig::isConfigured(),
+                    'target'     => OktaMfaConfig::domain(),
+                    'scheduled'  => MfaScheduleConfig::isEnabled('okta'),
+                    'url'        => ConfigTabs::anchorUrl(OktaMfaConnectorBlock::ANCHOR),
+                ],
+                'google' => [
+                    'label'      => __('Google Workspace', 'grcmanager'),
+                    'icon'       => 'ti ti-brand-google',
+                    'configured' => GoogleMfaConfig::isConfigured(),
+                    'target'     => GoogleMfaConfig::admin(),
+                    'scheduled'  => MfaScheduleConfig::isEnabled('google'),
+                    'url'        => ConfigTabs::anchorUrl(GoogleMfaConnectorBlock::ANCHOR),
+                ],
             ],
             'connector_url'  => ConfigTabs::anchorUrl(EntraGraphConnectorBlock::ANCHOR),
             'remote_url'     => ConfigTabs::anchorUrl(MfaRemoteAccessBlock::ANCHOR),

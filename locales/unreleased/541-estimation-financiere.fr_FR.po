@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "amount with currency"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+msgid "%s months"
+msgstr "%s mois"
+
+msgid "%s years"
+msgstr "%s ans"
+
+msgid "0.5 events per year means about once every two years. An empty minimum or maximum takes the most likely loss. After treatment, an empty value keeps the value before treatment; leave the whole column empty if the treatment is not estimated."
+msgstr "0,5 événement par an signifie environ une fois tous les deux ans. Un minimum ou un maximum vide prend la valeur de la perte probable. Après traitement, une valeur vide reprend celle d'avant traitement ; laissez toute la colonne vide si le traitement n'est pas estimé."
+
+msgid "A share of the reduction is a percentage between 0 and 100."
+msgstr "Une part de la réduction est un pourcentage entre 0 et 100."
+
+msgid "A value of the financial estimate is too large."
+msgstr "Une valeur de l'estimation financière est trop grande."
+
+msgid "After treatment"
+msgstr "Après traitement"
+
+msgid "After treatment, the minimum loss cannot exceed the most likely loss, nor the most likely loss the maximum loss."
+msgstr "Après traitement, la perte minimale ne peut pas dépasser la perte probable, ni la perte probable la perte maximale."
+
+msgid "After treatment: %1$s events per year x %2$s per event."
+msgstr "Après traitement : %1$s événements par an x %2$s par événement."
+
+msgid "Annual loss expectancy from the loss events of the last %d years (actual losses, not this estimate)"
+msgstr "Perte annuelle attendue d'après les événements de perte des %d dernières années (pertes réelles, pas cette estimation)"
+
+msgid "Before treatment"
+msgstr "Avant traitement"
+
+msgid "Before treatment, the minimum loss cannot exceed the most likely loss, nor the most likely loss the maximum loss."
+msgstr "Avant traitement, la perte minimale ne peut pas dépasser la perte probable, ni la perte probable la perte maximale."
+
+msgid "Before treatment: %1$s events per year x %2$s per event."
+msgstr "Avant traitement : %1$s événements par an x %2$s par événement."
+
+msgid "Cost"
+msgstr "Coût"
+
+msgid "Cost: what the action costs over its first year (set-up and running). Share of the reduction: the part of the loss avoided by the treatment that this action brings; the shares of a risk add up to 100% at most. Without an estimate after treatment, no loss avoided is calculated."
+msgstr "Coût : ce que coûte l'action sur sa première année (mise en place et fonctionnement). Part de la réduction : la part de la perte évitée par le traitement qu'apporte cette action ; les parts d'un risque font 100 % au plus. Sans estimation après traitement, aucune perte évitée n'est calculée."
+
+msgid "Enable the financial estimate of the risks"
+msgstr "Activer l'estimation financière des risques"
+
+msgid "Estimate the risk before treatment first: the values after treatment are compared with it."
+msgstr "Estimez d'abord le risque avant traitement : les valeurs après traitement lui sont comparées."
+
+msgid "Estimate"
+msgstr "Estimation"
+
+msgid "Estimated annual exposure by risk category, after treatment"
+msgstr "Exposition annuelle estimée par catégorie de risque, après traitement"
+
+msgid "Estimated annual exposure by risk category, before treatment"
+msgstr "Exposition annuelle estimée par catégorie de risque, avant traitement"
+
+msgid "Estimated annual financial exposure by risk category"
+msgstr "Exposition financière annuelle estimée par catégorie de risque"
+
+msgid "Estimated annual loss after treatment"
+msgstr "Perte annuelle estimée après traitement"
+
+msgid "Estimated annual loss before treatment"
+msgstr "Perte annuelle estimée avant traitement"
+
+msgid "Estimated annual loss: loss events per year x loss per event, before and after treatment."
+msgstr "Perte annuelle estimée : événements de perte par an x perte par événement, avant et après traitement."
+
+msgid "Estimated annual loss: loss events per year x loss per event, the loss per event being (minimum + 4 x most likely + maximum) / 6 (three-point PERT estimate, as in the FAIR method of The Open Group). A risk without an estimate after treatment counts for its value before treatment. Estimates entered on each risk, to support decisions; not accounting figures."
+msgstr "Perte annuelle estimée : événements de perte par an x perte par événement, la perte par événement valant (minimum + 4 x probable + maximum) / 6 (estimation PERT à trois points, comme dans la méthode FAIR de The Open Group). Un risque sans estimation après traitement compte pour sa valeur avant traitement. Estimations saisies sur chaque risque, pour aider à décider ; pas des chiffres comptables."
+
+msgid "Estimated risks"
+msgstr "Risques estimés"
+
+msgid "Fill in at least the annual frequency and the most likely loss per event before treatment."
+msgstr "Renseignez au moins la fréquence annuelle et la perte probable par événement avant traitement."
+
+msgid "Financial estimate of the risks"
+msgstr "Estimation financière des risques"
+
+msgid "Financial estimate saved."
+msgstr "Estimation financière enregistrée."
+
+msgid "Financial estimate settings saved."
+msgstr "Réglages de l'estimation financière enregistrés."
+
+msgid "Financial estimate"
+msgstr "Estimation financière"
+
+msgid "Financial impact in the business impact analysis of the threatened processes"
+msgstr "Impact financier dans l'analyse d'impact (BIA) des processus menacés"
+
+msgid "Frequencies, amounts and costs cannot be negative."
+msgstr "Les fréquences, montants et coûts ne peuvent pas être négatifs."
+
+msgid "From the estimate entered below"
+msgstr "D'après l'estimation saisie ci-dessous"
+
+msgid "Give at least the annual frequency and the most likely loss per event before treatment."
+msgstr "Indiquez au moins la fréquence annuelle et la perte probable par événement avant traitement."
+
+msgid "How is it calculated?"
+msgstr "Comment est-ce calculé ?"
+
+msgid "Loss avoided by the treatment"
+msgstr "Perte évitée par le traitement"
+
+msgid "Loss avoided by the treatment: estimated annual loss before treatment - estimated annual loss after treatment."
+msgstr "Perte évitée par le traitement : perte annuelle estimée avant traitement - perte annuelle estimée après traitement."
+
+msgid "Loss avoided per year"
+msgstr "Perte évitée par an"
+
+msgid "Loss events per year"
+msgstr "Événements de perte par an"
+
+msgid "Loss per event: weighted average of the three amounts, (minimum + 4 x most likely + maximum) / 6 (three-point PERT estimate)."
+msgstr "Perte par événement : moyenne pondérée des trois montants, (minimum + 4 x probable + maximum) / 6 (estimation PERT à trois points)."
+
+msgid "Maximum loss per event"
+msgstr "Perte maximale par événement"
+
+msgid "Minimum loss per event"
+msgstr "Perte minimale par événement"
+
+msgid "Most likely loss per event"
+msgstr "Perte probable par événement"
+
+msgid "No actual loss recorded over the period."
+msgstr "Aucune perte réelle enregistrée sur la période."
+
+msgid "No open risk has a financial estimate yet."
+msgstr "Aucun risque ouvert n'a encore d'estimation financière."
+
+msgid "No treatment action yet: add them in the treatment plan of the main tab, then give their cost here."
+msgstr "Aucune action de traitement pour l'instant : ajoutez-les dans le plan de traitement de l'onglet principal, puis indiquez leur coût ici."
+
+msgid "No treatment plan for this risk: the treatment decision is not \"mitigate\" or \"transfer\"."
+msgstr "Pas de plan de traitement pour ce risque : la décision de traitement n'est pas \"réduire\" ou \"transférer\"."
+
+msgid "Not estimated"
+msgstr "Non estimée"
+
+msgid "Optional. Adds a \"Financial estimate\" tab to each risk: estimated annual frequency and loss per event (minimum, most likely, maximum), before and after treatment, the cost of the treatment actions and their return on investment, and the total exposure by risk category on the dashboard and in the risk register PDF. The qualitative assessment (probability x impact) is not changed."
+msgstr "Facultatif. Ajoute un onglet \"Estimation financière\" à chaque risque : fréquence annuelle estimée et perte par événement (minimum, probable, maximum), avant et après traitement, coût des actions de traitement et leur retour sur investissement, et l'exposition totale par catégorie de risque au tableau de bord et dans le PDF du registre des risques. La cotation qualitative (probabilité x impact) ne change pas."
+
+msgid "Optional. Estimate in money what this risk could cost each year, before and after treatment, to compare it with the cost of the treatment actions. The probability x impact assessment of the risk is not changed."
+msgstr "Facultatif. Estimez en argent ce que ce risque pourrait coûter chaque année, avant et après traitement, pour le comparer au coût des actions de traitement. La cotation probabilité x impact du risque ne change pas."
+
+msgid "Pays for itself in"
+msgstr "Rentabilisée en"
+
+msgid "Return on investment (one year)"
+msgstr "Retour sur investissement (un an)"
+
+msgid "Return on investment of an action: (loss avoided per year by the action - cost) / cost. It pays for itself in cost / loss avoided per year."
+msgstr "Retour sur investissement d'une action : (perte évitée par an grâce à l'action - coût) / coût. Elle est rentabilisée en coût / perte évitée par an."
+
+msgid "Return on investment of the treatment actions"
+msgstr "Retour sur investissement des actions de traitement"
+
+msgid "Settings of the financial estimate"
+msgstr "Réglages de l'estimation financière"
+
+msgid "Share of the reduction (%)"
+msgstr "Part de la réduction (%)"
+
+msgid "Sources: the split into loss event frequency and loss magnitude, with calibrated minimum, most likely and maximum estimates, follows the FAIR method (The Open Group, Risk Analysis standard O-RA); the return on security investment follows ENISA, \"Introduction to Return on Security Investment\" (2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and consequences. These are estimates to support decisions, not accounting figures."
+msgstr "Sources : le découpage en fréquence des événements de perte et ampleur de la perte, avec des estimations calibrées minimum, probable et maximum, suit la méthode FAIR (The Open Group, norme d'analyse des risques O-RA) ; le retour sur investissement de sécurité suit l'ENISA, \"Introduction to Return on Security Investment\" (2012) ; l'ISO/IEC 27005 admet des estimations quantitatives de la vraisemblance et des conséquences. Ce sont des estimations pour aider à décider, pas des chiffres comptables."
+
+msgid "The actual losses are higher than the estimate after treatment: check the estimate."
+msgstr "Les pertes réelles dépassent l'estimation après traitement : vérifiez l'estimation."
+
+msgid "The currency must be a three-letter ISO 4217 code, such as EUR or USD."
+msgstr "La devise doit être un code ISO 4217 de trois lettres, comme EUR ou USD."
+
+msgid "The financial estimate contains a value that is not a number."
+msgstr "L'estimation financière contient une valeur qui n'est pas un nombre."
+
+msgid "The financial estimate could not be saved."
+msgstr "L'estimation financière n'a pas pu être enregistrée."
+
+msgid "The financial estimate of the risks is disabled."
+msgstr "L'estimation financière des risques est désactivée."
+
+msgid "The shares of the reduction given to the actions of a risk cannot exceed 100% in total."
+msgstr "Les parts de la réduction attribuées aux actions d'un risque ne peuvent pas dépasser 100 % au total."
+
+msgid "Three-letter ISO 4217 code (EUR, USD, CHF...). Amounts use the number format of GLPI."
+msgstr "Code ISO 4217 de trois lettres (EUR, USD, CHF...). Les montants suivent le format des nombres de GLPI."
+
+msgid "Whole treatment plan (costed actions)"
+msgstr "Plan de traitement entier (actions chiffrées)"
+

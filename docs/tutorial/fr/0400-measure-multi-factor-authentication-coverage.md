@@ -26,13 +26,30 @@ jamais de secret. Il faut le droit du plugin et la lecture native des utilisateu
    enregistrez ; **Tester la connexion** les vérifie sans rien lire. De retour sur la page,
    **Lire maintenant dans Microsoft Graph** remplace l'import Entra ID de l'entité ; rien n'est
    écrit dans Entra ID.
-4. Choisissez les groupes GLPI des utilisateurs du VPN ou du bureau à distance dans Configuration >
+4. Pour **Okta** et **Google Workspace**, la lecture directe remplace aussi l'export CSV, toujours
+   en lecture seule. Dans l'onglet **Connecteurs** de la configuration : bloc **Okta : facteurs
+   MFA**, saisissez le domaine de l'organisation (par exemple `exemple.okta.com`) et un jeton d'API
+   créé par un administrateur en lecture seule (Security > API > Tokens) ; bloc **Google
+   Workspace : validation en deux étapes**, collez la clé JSON d'un compte de service dont l'ID
+   client a reçu, dans la console d'administration Google, la délégation au niveau du domaine
+   pour le seul champ d'application `admin.directory.user.readonly`, et l'adresse d'un
+   administrateur qui peut lire les utilisateurs. Le jeton et la clé sont chiffrés et jamais
+   réaffichés. Sur la page, le cadre **Lire directement Okta et Google Workspace** propose
+   **Lire maintenant** pour chacun. Google indique seulement si le compte est inscrit à la
+   validation en deux étapes, pas la méthode : un SMS n'y est donc pas signalé comme méthode
+   faible.
+5. Pour que la couverture reste à jour sans clic, cochez dans chaque bloc **Lire les méthodes MFA
+   automatiquement** et choisissez l'entité où ranger le résultat. L'action automatique
+   « mfasync » est désactivée par défaut ; elle tourne une fois par jour dès qu'un fournisseur est
+   coché (fréquence modifiable depuis le lien **Ouvrir l'action automatique**). Une lecture en
+   erreur ou incomplète ne remplace rien.
+6. Choisissez les groupes GLPI des utilisateurs du VPN ou du bureau à distance dans Configuration >
    Plugins > GRC Manager, onglet **Personnes et politiques**, cadre **Quels comptes ont un accès
    distant ?** (le bouton **Modifier les réglages** de la page y mène).
-5. La liste commence par les **écarts** : administrateur sans MFA, accès distant sans MFA, SMS,
+7. La liste commence par les **écarts** : administrateur sans MFA, accès distant sans MFA, SMS,
    appel ou e-mail seul, compte exclu sans justification. Traitez-les dans votre fournisseur
    d'identité, puis importez un nouvel export.
-6. Sur la fiche des mesures A.8.5 et A.5.17, le cadre « Couverture MFA » montre les taux, le nombre
+8. Sur la fiche des mesures A.8.5 et A.5.17, le cadre « Couverture MFA » montre les taux, le nombre
    d'administrateurs sans MFA et la date du calcul. Le tableau de bord propose la carte
    « Administrateurs protégés par MFA (%) », les indicateurs de risque la source « Administrateurs
    sans MFA », et la page Hygiène des comptes rappelle leur nombre.

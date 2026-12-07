@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE ASSET_DATA_REPORT SYSTEM "https://qualysapi.qualys.com/asset_data_report.dtd">
+<!--
+  Rapport Qualys VM d'exemple (rapport de scan fondé sur les hôtes, XML), fictif (adresses
+  192.0.2.0/24 de la RFC 5737, domaine example.test). Structure de la DTD asset_data_report.dtd
+  publiée par Qualys (« Qualys API (VM, PC) XML/DTD Reference », chapitre 6, VM Scan Report Output :
+  https://cdn2.qualys.com/docs/qualys-api-vmpc-dtd-reference.pdf) et de l'exemple de
+  https://docs.qualys.com/en/vm/qweb-all-api/mergedProjects/qapi-rep/reports/download_saved_report.htm.
+  QID, titres et CVE d'exemple, textes raccourcis. La DTD déclarée n'est jamais chargée à l'import.
+-->
+<ASSET_DATA_REPORT>
+<HEADER>
+<COMPANY><![CDATA[Example]]></COMPANY>
+<USERNAME>exmpl_ab</USERNAME>
+<GENERATION_DATETIME>2026-03-03T08:00:00Z</GENERATION_DATETIME>
+<TEMPLATE><![CDATA[Technical Report]]></TEMPLATE>
+<TARGET><USER_IP_LIST><RANGE><START>192.0.2.20</START><END>192.0.2.40</END></RANGE></USER_IP_LIST></TARGET>
+</HEADER>
+<HOST_LIST>
+<HOST>
+<IP>192.0.2.20</IP>
+<TRACKING_METHOD>IP</TRACKING_METHOD>
+<HOST_ID>1001</HOST_ID>
+<DNS><![CDATA[pc-compta-02.example.test]]></DNS>
+<NETBIOS><![CDATA[PC-COMPTA-02]]></NETBIOS>
+<OPERATING_SYSTEM><![CDATA[Windows 10 Pro]]></OPERATING_SYSTEM>
+<VULN_INFO_LIST>
+<VULN_INFO>
+<QID id="qid_38628">38628</QID>
+<TYPE>Vuln</TYPE>
+<PORT>443</PORT>
+<SERVICE>http over ssl</SERVICE>
+<PROTOCOL>tcp</PROTOCOL>
+<SSL>true</SSL>
+<FIRST_FOUND>2026-02-02T07:30:00Z</FIRST_FOUND>
+<LAST_FOUND>2026-03-02T07:30:00Z</LAST_FOUND>
+<TIMES_FOUND>3</TIMES_FOUND>
+<VULN_STATUS>Active</VULN_STATUS>
+<CVSS3_FINAL>6.5</CVSS3_FINAL>
+</VULN_INFO>
+<VULN_INFO>
+<QID id="qid_105936">105936</QID>
+<TYPE>Ig</TYPE>
+<FIRST_FOUND>2026-02-02T07:30:00Z</FIRST_FOUND>
+<LAST_FOUND>2026-03-02T07:30:00Z</LAST_FOUND>
+</VULN_INFO>
+<VULN_INFO>
+<QID id="qid_90043">90043</QID>
+<TYPE>Practice</TYPE>
+<PORT>445</PORT>
+<PROTOCOL>tcp</PROTOCOL>
+<FIRST_FOUND>2026-03-02T07:30:00Z</FIRST_FOUND>
+<LAST_FOUND>2026-03-02T07:30:00Z</LAST_FOUND>
+<TIMES_FOUND>1</TIMES_FOUND>
+<VULN_STATUS>New</VULN_STATUS>
+</VULN_INFO>
+<VULN_INFO>
+<QID id="qid_11827">11827</QID>
+<TYPE>Vuln</TYPE>
+<PORT>80</PORT>
+<PROTOCOL>tcp</PROTOCOL>
+<FIRST_FOUND>2026-01-05T07:30:00Z</FIRST_FOUND>
+<LAST_FOUND>2026-02-02T07:30:00Z</LAST_FOUND>
+<VULN_STATUS>Fixed</VULN_STATUS>
+</VULN_INFO>
+</VULN_INFO_LIST>
+</HOST>
+<HOST>
+<IP>192.0.2.40</IP>
+<TRACKING_METHOD>IP</TRACKING_METHOD>
+<HOST_ID>1002</HOST_ID>
+<DNS><![CDATA[srv-file01.example.test]]></DNS>
+<VULN_INFO_LIST>
+<VULN_INFO>
+<QID id="qid_91345">91345</QID>
+<TYPE>Vuln</TYPE>
+<FIRST_FOUND>2026-03-02T07:40:00Z</FIRST_FOUND>
+<LAST_FOUND>2026-03-02T07:40:00Z</LAST_FOUND>
+<TIMES_FOUND>1</TIMES_FOUND>
+<VULN_STATUS>New</VULN_STATUS>
+</VULN_INFO>
+</VULN_INFO_LIST>
+</HOST>
+</HOST_LIST>
+<GLOSSARY>
+<VULN_DETAILS_LIST>
+<VULN_DETAILS id="qid_38628">
+<QID id="qid_38628">38628</QID>
+<TITLE><![CDATA[SSL/TLS Server supports TLSv1.0]]></TITLE>
+<SEVERITY>3</SEVERITY>
+<CATEGORY>General remote services</CATEGORY>
+<THREAT><![CDATA[The server supports the TLSv1.0 protocol.]]></THREAT>
+<IMPACT><![CDATA[An attacker may weaken the encryption.]]></IMPACT>
+<SOLUTION><![CDATA[Disable the use of TLSv1.0 protocol in favor of a cryptographically stronger protocol such as <b>TLSv1.2</b>.]]></SOLUTION>
+<PCI_FLAG>1</PCI_FLAG>
+<CVSS3_SCORE><CVSS3_BASE>6.5</CVSS3_BASE></CVSS3_SCORE>
+<CVE_ID_LIST><CVE_ID><ID><![CDATA[CVE-2011-3389]]></ID><URL><![CDATA[https://nvd.nist.gov/vuln/detail/CVE-2011-3389]]></URL></CVE_ID></CVE_ID_LIST>
+</VULN_DETAILS>
+<VULN_DETAILS id="qid_90043">
+<QID id="qid_90043">90043</QID>
+<TITLE><![CDATA[SMB Signing Disabled or SMB Signing Not Required]]></TITLE>
+<SEVERITY>2</SEVERITY>
+<CATEGORY>Windows</CATEGORY>
+<THREAT><![CDATA[SMB signing is not required.]]></THREAT>
+<IMPACT><![CDATA[Man-in-the-middle attacks become possible.]]></IMPACT>
+<SOLUTION><![CDATA[Require SMB signing on the host.]]></SOLUTION>
+<PCI_FLAG>0</PCI_FLAG>
+</VULN_DETAILS>
+<VULN_DETAILS id="qid_91345">
+<QID id="qid_91345">91345</QID>
+<TITLE><![CDATA[Microsoft Windows Security Update (example)]]></TITLE>
+<SEVERITY>5</SEVERITY>
+<CATEGORY>Windows</CATEGORY>
+<THREAT><![CDATA[A remote code execution vulnerability exists.]]></THREAT>
+<IMPACT><![CDATA[Remote code execution.]]></IMPACT>
+<SOLUTION><![CDATA[Apply the vendor security update.]]></SOLUTION>
+<PCI_FLAG>1</PCI_FLAG>
+<CVSS_SCORE><CVSS_BASE source="service">9.3</CVSS_BASE></CVSS_SCORE>
+<CVSS3_SCORE><CVSS3_BASE>9.8</CVSS3_BASE></CVSS3_SCORE>
+<CVE_ID_LIST><CVE_ID><ID><![CDATA[CVE-2017-0144]]></ID><URL><![CDATA[https://nvd.nist.gov/vuln/detail/CVE-2017-0144]]></URL></CVE_ID></CVE_ID_LIST>
+</VULN_DETAILS>
+</VULN_DETAILS_LIST>
+</GLOSSARY>
+</ASSET_DATA_REPORT>

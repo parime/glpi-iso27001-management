@@ -187,8 +187,13 @@ final class Http
      * $verifyTls = false (#843) : certificat du serveur accepté sans vérification (contrôleur de
      * gestion d'un serveur au certificat auto-signé), seulement sur option explicite de
      * l'administrateur pour cette adresse ; tous les autres contrôles restent appliqués.
+     * $responseHeaders (#917) : en-têtes de la réponse, noms en minuscules, valeurs multiples
+     * jointes par « , » comme le permet la RFC 9110 (en-têtes Link de la pagination d'Okta,
+     * X-Rate-Limit-Reset…).
      *
      * @param array<string, string> $headers
+     * @param array<string, string>|null $responseHeaders
+     * @param-out array<string, string> $responseHeaders
      * @return array{status: int, body: string, retry_after: int}
      */
     public static function send(
@@ -198,9 +203,11 @@ final class Http
         ?string &$error = null,
         int $timeout = self::DEFAULT_TIMEOUT,
         ?string $body = null,
-        bool $verifyTls = true
+        bool $verifyTls = true,
+        ?array &$responseHeaders = null
     ): array {
         $error = null;
+        $responseHeaders = [];
         $failed = ['status' => 0, 'body' => '', 'retry_after' => 0];
 
         $allowPrivate = self::allowsPrivateNetworks();
@@ -244,6 +251,8 @@ final class Http
             return $failed;
         }
 
+        $responseHeaders = $response['headers'];
+        unset($response['headers']);
         if ($response['status'] >= 300 && $response['status'] < 400) {
             $error = self::ERROR_REDIRECT . ': HTTP ' . $response['status'];
 
@@ -311,7 +320,7 @@ final class Http
 
     /**
      * @param array<string, string> $headers
-     * @return array{status: int, body: string, retry_after: int}
+     * @return array{status: int, body: string, retry_after: int, headers: array<string, string>}
      */
     private static function sendWithGlpi12(
         string $method,
@@ -353,17 +362,22 @@ final class Http
             }
         }
         $responseHeaders = $response->getHeaders(false);
+        $first = [];
+        foreach ($responseHeaders as $name => $values) {
+            $first[strtolower((string) $name)] = implode(', ', array_map('strval', (array) $values));
+        }
 
         return [
             'status'      => (int) $response->getStatusCode(),
             'body'        => (string) $response->getContent(false),
             'retry_after' => (int) ($responseHeaders['retry-after'][0] ?? 0),
+            'headers'     => $first,
         ];
     }
 
     /**
      * @param array<string, string> $headers
-     * @return array{status: int, body: string, retry_after: int}
+     * @return array{status: int, body: string, retry_after: int, headers: array<string, string>}
      */
     private static function sendWithGlpi11(
         string $method,
@@ -396,11 +410,16 @@ final class Http
             }
         }
         $response = \Toolbox::getGuzzleClient(['timeout' => $timeout])->request($method, $url, $options);
+        $first = [];
+        foreach ($response->getHeaders() as $name => $values) {
+            $first[strtolower((string) $name)] = implode(', ', array_map('strval', (array) $values));
+        }
 
         return [
             'status'      => $response->getStatusCode(),
             'body'        => (string) $response->getBody(),
             'retry_after' => (int) $response->getHeaderLine('Retry-After'),
+            'headers'     => $first,
         ];
     }
 
