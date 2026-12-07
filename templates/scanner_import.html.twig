@@ -13,11 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #543 : rapports de scanners de vulnérabilités importés (A.8.8), dans les entités de la
-   personne. Le contenu des rapports est non fiable : il n'est affiché qu'échappé par Twig. #}
+   personne. Le contenu des rapports est non fiable : il n'est affiché qu'échappé par Twig.
+   Issue #841 : formats Nessus, Qualys et InsightVM, suivi d'un import à l'autre, délai de correction
+   de la politique du plugin, CVE déjà connues du parc et doublons d'un autre scanner. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% macro level(row, levels) %}
    {% set info = levels[row.level] ?? {'label': row.level, 'color': 'secondary'} %}
-   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis text-nowrap"><i class="ti ti-alert-triangle me-1"></i>{{ info.label }} {{ row.severity|number_format(1) }}</span>
+   {% set exact = row.score_source not in ['tool', 'unknown'] %}
+   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis text-nowrap"{% if not exact %} title="{{ row.score_source == 'unknown' ? __('No CVSS score in the report: severity treated as medium, like any unknown severity in the plugin.', 'grcmanager') : __('Level given by the scanner, without a CVSS score of the same level in the report.', 'grcmanager') }}"{% endif %}><i class="ti ti-alert-triangle me-1"></i>{{ info.label }}{% if exact %} {{ row.severity|number_format(1) }}{% else %} <i class="ti ti-help-circle"></i>{% endif %}</span>
 {% endmacro %}
 {% import _self as m %}
 
@@ -43,17 +46,25 @@
       <div class="card mb-3" id="grc-scanner-upload">
          <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2"></i>{{ __('Import a scanner report', 'grcmanager') }}</h3></div>
          <div class="card-body">
-            <p class="small mb-2">{{ __('In Greenbone (OpenVAS), open the finished report, choose Download and the XML format, then import the file here. Each finding is matched to the GLPI computer of the same name or IP address. Importing the same report again updates it without creating duplicates; a finding missing from a later scan of the same host is marked fixed.', 'grcmanager') }}</p>
+            <p class="small mb-2">{{ __('Export the report of a finished scan from your scanner, then import the file here. Each finding is matched to the GLPI computer of the same name or IP address. Importing the same report again updates it without creating duplicates; a finding missing from a later scan of the same host is marked fixed.', 'grcmanager') }}</p>
+            <ul class="small mb-2 ps-3">
+               <li><b>Greenbone / OpenVAS</b> : {{ __('open the report, choose Download and the XML format.', 'grcmanager') }}</li>
+               <li><b>Tenable Nessus</b> : {{ __('in the scan, choose Report, then the Nessus format (.nessus file).', 'grcmanager') }}</li>
+               <li><b>Qualys VM</b> : {{ __('generate a host-based scan report in the XML format, then download it.', 'grcmanager') }}</li>
+               <li><b>Rapid7 InsightVM</b> : {{ __('create a report in the CSV Export format with at least the columns Asset IP Address, Vulnerability ID and Vulnerability Test Result Code.', 'grcmanager') }}</li>
+            </ul>
             <p class="small mb-2"><span class="text-muted">{{ __('Formats read:', 'grcmanager') }}</span>
-               {% for label in formats %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-radar-2 me-1"></i>{{ label }} (XML)</span>{% endfor %}
+               {% for format in formats %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-radar-2 me-1"></i>{{ format.label }} ({{ format.extensions|join(', ') }})</span>{% endfor %}
             </p>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-               <input type="file" name="scanner_file" accept=".xml" class="form-control w-auto" required aria-label="{{ __('Report file', 'grcmanager') }}">
+               <input type="file" name="scanner_file" accept="{{ accept }}" class="form-control w-auto" required aria-label="{{ __('Report file', 'grcmanager') }}">
                <button type="submit" name="import_scanner" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button>
-               <span class="small text-muted">{{ __('XML file, %d MB at most. The file itself is not kept: only the findings.', 'grcmanager')|format(max_mb) }}</span>
-               <a class="small" href="{{ example_url }}"><i class="ti ti-download me-1"></i>{{ __('Download an example file', 'grcmanager') }}</a>
+               <span class="small text-muted">{{ __('%d MB at most. The file itself is not kept: only the findings.', 'grcmanager')|format(max_mb) }}</span>
             </form>
+            <p class="small mt-2 mb-0"><i class="ti ti-download me-1"></i>{{ __('Download an example file:', 'grcmanager') }}
+               {% for format in formats %}{% if format.example_url %}<a class="me-2" href="{{ format.example_url }}">{{ format.label }}</a>{% endif %}{% endfor %}
+            </p>
          </div>
       </div>
    {% endif %}
@@ -79,7 +90,7 @@
       </div>
       {% if rows is empty %}
          <div class="card-body text-muted">
-            <i class="ti ti-info-circle me-1"></i>{{ imports is empty ? __('No report imported yet. Import a Greenbone (OpenVAS) report to list the vulnerabilities found on the network.', 'grcmanager') : __('No finding matches these filters.', 'grcmanager') }}
+            <i class="ti ti-info-circle me-1"></i>{{ imports is empty ? __('No report imported yet. Import a report from your vulnerability scanner to list the vulnerabilities found on the network.', 'grcmanager') : __('No finding matches these filters.', 'grcmanager') }}
          </div>
       {% else %}
          <div class="table-responsive">
@@ -89,7 +100,8 @@
                   <th>{{ __('Vulnerability', 'grcmanager') }}</th>
                   <th>{{ __('Computer', 'grcmanager') }}</th>
                   <th>{{ __('Port', 'grcmanager') }}</th>
-                  <th>{{ __('Last seen', 'grcmanager') }}</th>
+                  <th>{{ __('Follow-up', 'grcmanager') }}</th>
+                  <th>{{ __('Remediation deadline', 'grcmanager') }}</th>
                   <th>{{ __('Ticket', 'grcmanager') }}</th>
                </tr></thead>
                <tbody>
@@ -100,11 +112,22 @@
                         <div class="fw-bold">{{ row.name }}</div>
                         <div class="small text-muted">{{ row.scanner_label }}{% if row.family %} · {{ row.family }}{% endif %}{% if row.qod is not null %} · {{ __('Detection quality %d%%', 'grcmanager')|format(row.qod) }}{% endif %}</div>
                         {% if row.cve_list is not empty %}<div class="small">{% for cve in row.cve_list|slice(0, 5) %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ cve }}</span>{% endfor %}{% if row.cve_list|length > 5 %}<span class="small text-muted">+{{ row.cve_list|length - 5 }}</span>{% endif %}</div>{% endif %}
+                        {% if row.park_cves is not empty %}<div class="small"><span class="badge bg-info-subtle text-info-emphasis" title="{{ __('These CVEs are already listed in the fleet vulnerabilities for this computer (software watch or EDR): the finding is not counted twice in the 360° security view.', 'grcmanager') }}"><i class="ti ti-copy-check me-1"></i>{{ __('Already known in the fleet: %s', 'grcmanager')|format(row.park_cves|join(', ')) }}</span></div>{% endif %}
+                        {% if row.other_scanners is not empty %}<div class="small"><span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Another scanner reports the same CVEs on this computer: the finding is counted once in the 360° security view.', 'grcmanager') }}"><i class="ti ti-copy me-1"></i>{{ __('Also seen by: %s', 'grcmanager')|format(row.other_scanners|join(', ')) }}</span></div>{% endif %}
                         {% if row.solution %}<details class="small"><summary>{{ __('Solution', 'grcmanager') }}{% if row.solution_type %} ({{ row.solution_type }}){% endif %}</summary><div class="text-break" style="white-space: pre-line">{{ row.solution }}</div></details>{% endif %}
                      </td>
                      <td>{% if row.computer_url %}<a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer_name }}</a>{% else %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-link-off me-1"></i>{{ __('Not matched', 'grcmanager') }}</span>{% endif %}<div class="small text-muted">{{ row.host }}{% if row.hostname and row.hostname != row.host %} · {{ row.hostname }}{% endif %}</div></td>
                      <td class="text-nowrap small">{{ row.port }}</td>
-                     <td class="text-nowrap small">{{ row.last_seen_label }}</td>
+                     <td class="text-nowrap small">
+                        {% if row.tracking.status == 'new' %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-sparkles me-1"></i>{{ __('Appeared', 'grcmanager') }}</span>
+                        {% elseif row.tracking.status == 'persistent' %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-repeat me-1"></i>{{ __('Present for %d day(s)', 'grcmanager')|format(row.tracking.days) }}</span>
+                        {% else %}<span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Fixed after %d day(s)', 'grcmanager')|format(row.tracking.days) }}</span>{% endif %}
+                        <div class="text-muted">{{ __('Last seen', 'grcmanager') }} {{ row.last_seen_label }}</div>
+                     </td>
+                     <td class="text-nowrap small">
+                        {% if row.remediation %}<span class="badge {{ row.remediation.badge.class }}"><i class="{{ row.remediation.badge.icon }} me-1"></i>{{ row.remediation.badge.label }}</span>
+                        {% else %}<span class="text-muted">-</span>{% endif %}
+                     </td>
                      <td>
                         {% if row.ticket_url %}
                            <a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.tickets_id) }}</a>
@@ -121,6 +144,9 @@
                </tbody>
             </table>
          </div>
+         {% if not policy %}
+            <div class="card-footer small text-muted"><i class="ti ti-calendar-time me-1"></i>{{ __('Remediation deadlines are shown once the deadline policy is enabled.', 'grcmanager') }}{% if can_policy %} <a href="{{ policy_url }}">{{ __('Configure the remediation deadlines', 'grcmanager') }}</a>{% endif %}</div>
+         {% endif %}
          {% if rows|length >= max_rows %}
             <div class="card-footer small text-muted">{{ __('Only the first %d findings are shown, the most severe first: use the filters.', 'grcmanager')|format(max_rows) }}</div>
          {% endif %}
@@ -179,6 +205,8 @@
                   <th class="text-end">{{ __('Hosts', 'grcmanager') }}</th>
                   <th>{{ __('Findings by severity', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Change', 'grcmanager') }}</th>
+                  <th class="text-end">{{ __('New or reappeared', 'grcmanager') }}</th>
+                  <th class="text-end">{{ __('Still present', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Fixed since the previous scan', 'grcmanager') }}</th>
                   {% if can_manage %}<th></th>{% endif %}
                </tr></thead>
@@ -198,6 +226,8 @@
                         {% elseif import.trend < 0 %}<span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-trending-down me-1"></i>{{ import.trend }}</span>
                         {% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">=</span>{% endif %}
                      </td>
+                     <td class="text-end">{{ import.new_count }}</td>
+                     <td class="text-end">{{ import.persistent_count }}</td>
                      <td class="text-end">{{ import.resolved_count }}</td>
                      {% if can_manage %}
                         <td>

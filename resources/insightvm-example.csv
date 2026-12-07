@@ -1,0 +1,5 @@
+Asset IP Address,Asset Names,Vulnerability ID,Vulnerability Title,Vulnerability CVE IDs,Vulnerability CVSS Score,Vulnerability CVSSv3 Score,Service Port,Service Protocol,Vulnerability Test Date,Vulnerability Test Result Code,Vulnerability Solution,Scan ID
+192.0.2.20,pc-compta-02.example.test,tls-server-supports-tls-1_0,TLS Server Supports TLS version 1.0,"CVE-2011-3389, CVE-2015-0204",4.3,6.5,443,TCP,03/04/2026,vv,"Disable TLS 1.0 on the server.",4711
+192.0.2.20,pc-compta-02.example.test,ssh-cbc-ciphers,SSH CBC vulnerability,,2.6,,22,TCP,03/04/2026,nv,"Disable CBC ciphers.",4711
+192.0.2.50,srv-app01.example.test,"apache-httpd-cve-2021-41773",Apache HTTPD: Path traversal (CVE-2021-41773),CVE-2021-41773,4.3,7.5,80,TCP,03/04/2026,ve,"Upgrade Apache HTTPD to version 2.4.51 or later.",4711
+192.0.2.50,srv-app01.example.test,generic-icmp-timestamp,ICMP timestamp response,CVE-1999-0524,0,,0,ICMP,03/04/2026,vp,"Filter ICMP timestamp requests at the firewall.",4711
