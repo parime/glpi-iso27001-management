@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #857 : cadre de preuve de la sécurité du cloud public (mesures A.5.23 et A.8.9), dans les
+   entités de la personne. Reçoit « evidence » (CloudSecurity::evidence()), affiché par
+   control_form.html.twig. #}
+<div id="grc-cloud-security-evidence">
+   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-cloud me-1" aria-hidden="true"></i>{{ __('Cloud accounts analysed', 'grcmanager') }} {{ evidence.accounts }}</span>
+   {% set unlinked = evidence.accounts - evidence.linked %}
+   <span class="badge bg-{{ unlinked > 0 ? 'warning' : 'success' }}-subtle text-{{ unlinked > 0 ? 'warning' : 'success' }}-emphasis me-1"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ __('Linked to their supplier', 'grcmanager') }} {{ evidence.linked }}/{{ evidence.accounts }}</span>
+   {% for key in ['critical', 'high', 'medium'] %}
+      {% set info = evidence.levels[key] %}
+      {% set n = evidence.counts[key] %}
+      <span class="badge bg-{{ n > 0 ? info.color : 'success' }}-subtle text-{{ n > 0 ? info.color : 'success' }}-emphasis me-1"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ __('Open findings: %s', 'grcmanager')|format(info.label) }} {{ n }}</span>
+   {% endfor %}
+   {% if evidence.last_scan %}<span class="small text-muted me-2">{{ __('Last report imported: %s', 'grcmanager')|format(evidence.last_scan) }}</span>{% endif %}
+   <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>
