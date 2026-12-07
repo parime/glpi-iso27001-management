@@ -727,7 +727,7 @@ class DoraRegister extends CommonGLPI
      */
     private static function tabURL(string $url, int $tab): string
     {
-        return $url . (str_contains($url, '?') ? '&' : '?') . 'forcetab=' . rawurlencode(self::class . '$' . $tab);
+        return TabLink::url($url, self::class, $tab);
     }
 
     /**

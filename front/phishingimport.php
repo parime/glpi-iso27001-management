@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\PhishingCampaign;
 use GlpiPlugin\Grcmanager\PhishingResult;
 use GlpiPlugin\Grcmanager\Services\Phishing\PhishingRules;
+use GlpiPlugin\Grcmanager\TabLink;
 
 // Issue #604 : import des résultats d'une campagne de simulation d'hameçonnage (fichier CSV, puis
 // correspondance des colonnes). Il faut pouvoir modifier la campagne (droit du plugin et entité) et
@@ -40,7 +41,7 @@ $campaignId = (int) ($_POST['id'] ?? ($_GET['id'] ?? 0));
 if ($campaignId <= 0 || !$campaign->getFromDB($campaignId) || !PhishingResult::canImport($campaign)) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
-$back = PhishingCampaign::getFormURLWithID($campaignId) . '&forcetab=' . urlencode(PhishingResult::class . '$1');
+$back = TabLink::forItem(PhishingCampaign::class, $campaignId, PhishingResult::class);
 $action = PhishingResult::getImportURL();
 $tmpKey = 'grcmanager_phishing_import';
 

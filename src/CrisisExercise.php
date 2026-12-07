@@ -323,8 +323,7 @@ class CrisisExercise extends CrisisExerciseBase
 
         return [
             'contacts' => $contacts,
-            'url'      => PluginGrcmanagerSecurityIncident::getFormURLWithID((int) $incident->getID())
-                . '&forcetab=' . rawurlencode(OfficialContact::class . '$1'),
+            'url'      => TabLink::forItem(PluginGrcmanagerSecurityIncident::class, (int) $incident->getID(), OfficialContact::class),
         ];
     }
 
@@ -632,7 +631,7 @@ class CrisisExercise extends CrisisExerciseBase
                 ? CrisisCommunication::historyFor($incident)
                 : [],
             'communications_url' => $incident !== null && $incident->canUpdateItem()
-                ? $incident->getLinkURL() . '&forcetab=' . urlencode(CrisisCommunication::class . '$1')
+                ? TabLink::url($incident->getLinkURL(), CrisisCommunication::class)
                 : '',
             'incident'     => [
                 'id'      => (int) $this->fields['plugin_grcmanager_securityincidents_id'],

@@ -331,8 +331,7 @@ class MaturityAssessment
             $lines[] = [
                 'title'    => self::lineTitle((string) $line['code']),
                 'campaign' => $campaign->getName(),
-                'url'      => MaturityCampaign::getFormURLWithID($campaign->getID())
-                    . '&forcetab=' . rawurlencode(MaturityCampaign::class . '$2'),
+                'url'      => TabLink::forItem(MaturityCampaign::class, (int) $campaign->getID(), MaturityCampaign::class, 2),
             ];
         }
 

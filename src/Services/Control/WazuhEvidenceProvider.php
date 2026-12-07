@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\ParkVulnerability;
 use GlpiPlugin\Grcmanager\Services\Cve\EndpointVulnerabilityRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilityRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
+use GlpiPlugin\Grcmanager\TabLink;
 
 /**
  * Issue #368 : lecture seule des tables du plugin Wazuh (voir WazuhEvidence). Toute absence (plugin
@@ -599,8 +600,7 @@ final class WazuhEvidenceProvider
      */
     public static function alertsTabUrl(int $computerId): string
     {
-        return Computer::getFormURLWithID($computerId) . '&forcetab='
-            . rawurlencode('GlpiPlugin\\Wazuh\\ComputerAlertsTab$1');
+        return TabLink::forItem(Computer::class, $computerId, 'GlpiPlugin\\Wazuh\\ComputerAlertsTab');
     }
 
     /** Liste des agents dans le plugin Wazuh, si sa classe expose une recherche. */

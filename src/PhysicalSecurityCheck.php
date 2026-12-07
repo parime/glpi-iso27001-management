@@ -329,8 +329,7 @@ class PhysicalSecurityCheck
                 'state'       => $state[0],
                 'state_class' => $state[1],
                 'site'        => $assessment->getName(),
-                'url'         => PhysicalSecurityAssessment::getFormURLWithID($assessment->getID())
-                    . '&forcetab=' . rawurlencode(PhysicalSecurityAssessment::class . '$1'),
+                'url'         => TabLink::forItem(PhysicalSecurityAssessment::class, (int) $assessment->getID(), PhysicalSecurityAssessment::class),
             ];
         }
 

@@ -486,6 +486,8 @@ class MaturityCampaign extends MaturityCampaignBase
             'other_id'    => $otherId,
             'comparison'  => self::comparisonData($campaign, $otherId),
             'action'      => self::getFormURL(),
+            // Issue #1317 : le formulaire de choix revient sur l'onglet « Comparer ».
+            'tab_name'    => TabLink::name(self::class, 3),
             'can_create'  => self::canCreate(),
             'add_url'     => self::getFormURL(),
         ]);

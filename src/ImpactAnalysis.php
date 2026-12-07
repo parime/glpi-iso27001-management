@@ -23,6 +23,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Classification\ClassificationLevels;
 use GlpiPlugin\Grcmanager\Services\Impact\ImpactGraph;
 use GlpiPlugin\Grcmanager\Services\Impact\RecoveryObjectives;
+use Impact;
 use Session;
 
 /**
@@ -147,6 +148,8 @@ class ImpactAnalysis extends CommonGLPI
         return [
             'label'   => $itemtype::getTypeName(1) . ' ' . $item->getName(),
             'url'     => $item->getLinkURL(),
+            // Issue #1317 : la fiche ouverte sur l'onglet « Impact d'une panne ».
+            'impact_url' => TabLink::url($item->getLinkURL(), self::class),
             'visible' => true,
         ] + $base;
     }
@@ -417,7 +420,7 @@ class ImpactAnalysis extends CommonGLPI
             'itemtype'   => $item::class,
             'items_id'   => $item->getID(),
             'can_create' => Session::haveRight(Risk::$rightname, CREATE),
-            'impact_url' => $item->getLinkURL() . '&forcetab=Impact$1',
+            'impact_url' => TabLink::url($item->getLinkURL(), Impact::class),
             'recovery_labels' => AssetClassification::getRecoveryOptions(),
         ]);
 
