@@ -170,7 +170,7 @@
                            {% else %}
                               <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Resolved', 'grcmanager') }}</span>
                            {% endif %}
-                           {% if problem.acknowledged %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-check me-1"></i>{{ __('Acknowledged in Zabbix', 'grcmanager') }}</span>{% endif %}
+                           {% if problem.acknowledged %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-check me-1"></i>{{ __('Acknowledged in %s', 'grcmanager')|format(nms) }}</span>{% endif %}
                            {% if problem.capacity %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="{{ capacities[problem.capacity].icon }} me-1"></i>{{ capacities[problem.capacity].label }}</span>{% endif %}
                            {% if problem.recurrences > 1 %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-repeat me-1"></i>{{ __('Recurring alarm (occurrences over the period: %d)', 'grcmanager')|format(problem.recurrences) }}</span>{% endif %}
                         </div>

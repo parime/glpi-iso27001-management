@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerAlarmMemory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
@@ -208,6 +209,9 @@ class ZabbixMonitoring extends CommonGLPI
         if (($source ?? ZabbixConfig::type()) === OpManagerDriver::SOURCE) {
             return self::opManagerErrorMessage($code);
         }
+        if (($source ?? ZabbixConfig::type()) === LibreNmsDriver::SOURCE) {
+            return self::libreNmsErrorMessage($code);
+        }
 
         return match ($code) {
             ZabbixClient::ERROR_CONFIG       => __(
@@ -278,6 +282,40 @@ class ZabbixMonitoring extends CommonGLPI
             ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from OpManager.', 'grcmanager'),
             'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
             default                          => __('OpManager returned an unexpected answer.', 'grcmanager'),
+        };
+    }
+
+    /**
+     * Issue #1284 : messages propres à LibreNMS (jeton d'API, droits de son utilisateur).
+     */
+    private static function libreNmsErrorMessage(string $code): string
+    {
+        return match ($code) {
+            ZabbixClient::ERROR_CONFIG       => __(
+                'Enter the address of the LibreNMS server and an API token first.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNAUTHORIZED => __(
+                'LibreNMS refused the API token: check that it is valid and that its user still exists.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_FORBIDDEN    => __(
+                'LibreNMS refused access: give the user of the token the Global Read level.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_INTERNAL     => __(
+                'The LibreNMS server has an internal address, refused by default: allow internal addresses in '
+                    . 'the plugin configuration page (Outgoing connections).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNREACHABLE  => __(
+                'The LibreNMS server could not be reached: check the address, the network access or the GLPI '
+                    . 'proxy.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from LibreNMS.', 'grcmanager'),
+            'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
+            default                          => __('LibreNMS returned an unexpected answer.', 'grcmanager'),
         };
     }
 
