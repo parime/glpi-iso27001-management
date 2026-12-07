@@ -62,6 +62,54 @@ final class CodeSecurityRulesTest extends TestCase
         $this->assertSame('team/portal', $ssh['path'] ?? null);
     }
 
+    /** Issue #1106 : dépôt Forgejo ou Gitea, serveur à la racine ou sous un sous-chemin. */
+    public function testForgejoRepositoryForms(): void
+    {
+        $expected = ['provider' => Rules::PROVIDER_FORGEJO, 'path' => 'demo/shop', 'host' => 'forgejo.example.test'];
+        foreach (
+            [
+                'https://forgejo.example.test/demo/shop',
+                'https://forgejo.example.test/demo/shop.git',
+                'https://forgejo.example.test/demo/shop/src/branch/main',
+                'https://forgejo.example.test/demo/shop/issues/3',
+                'git@forgejo.example.test:demo/shop.git',
+            ] as $url
+        ) {
+            $this->assertSame(
+                $expected,
+                Rules::parseRepository($url, 'github.com', 'gitlab.com', 'https://forgejo.example.test'),
+                $url
+            );
+        }
+        $this->assertSame(
+            ['provider' => Rules::PROVIDER_FORGEJO, 'path' => 'demo/shop', 'host' => '192.0.2.10'],
+            Rules::parseRepository(
+                'http://192.0.2.10:3000/git/demo/shop',
+                'github.com',
+                'gitlab.com',
+                'http://192.0.2.10:3000/git'
+            )
+        );
+        // Sans serveur Forgejo configuré, ou propriétaire seul : non reconnu.
+        $this->assertNull(Rules::parseRepository('https://forgejo.example.test/demo/shop', 'github.com', 'gitlab.com'));
+        $this->assertNull(Rules::parseRepository(
+            'https://forgejo.example.test/demo',
+            'github.com',
+            'gitlab.com',
+            'https://forgejo.example.test'
+        ));
+    }
+
+    public function testSecurityLabelsAndTheirSeverity(): void
+    {
+        $this->assertSame(Rules::DEFAULT_SECURITY_LABELS, Rules::parseLabels(''));
+        $this->assertSame(['security', 'Kind/Security'], Rules::parseLabels(" security ,\nKind/Security, SECURITY,, "));
+        $this->assertSame(Rules::HIGH, Rules::labelSeverity(['Kind/Security', 'Priority/High']));
+        $this->assertSame(Rules::CRITICAL, Rules::labelSeverity(['low', 'severity::critical']));
+        $this->assertSame(Rules::LOW, Rules::labelSeverity(['Priority/Low']));
+        $this->assertSame('', Rules::labelSeverity(['Kind/Security', 'bug']));
+    }
+
     public function testUnsupportedRepositories(): void
     {
         foreach (

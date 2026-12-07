@@ -32,9 +32,10 @@ use Html;
 use Session;
 
 /**
- * Issue #1043 : connexion à GitHub et GitLab (jetons chiffrés jamais réaffichés, serveurs, lecture
- * automatique), déplacée de front/codesecurity.php. La page d'exploitation garde les résultats et les
- * boutons « Lire maintenant » et « Supprimer les relevés ». Droits d'origine : lecture du plugin et
+ * Issue #1043 : connexion à GitHub, GitLab et (#1106) Forgejo / Gitea (jetons chiffrés jamais
+ * réaffichés, serveurs, lecture automatique), déplacée de front/codesecurity.php. La page
+ * d'exploitation garde les résultats et les boutons « Lire maintenant » et « Supprimer les relevés ».
+ * Droits d'origine : lecture du plugin et
  * des applications pour voir, modification du plugin pour enregistrer ou tester.
  */
 final class CodeHostingConnectorBlock extends ConfigBlock
@@ -78,8 +79,11 @@ final class CodeHostingConnectorBlock extends ConfigBlock
                 // Issue #1288 : adresses découpées pour le formulaire, jamais une adresse complète.
                 'github_url_parts' => ConnectorAddress::parts(CodeSecurityConfig::rawGithubUrl()),
                 'gitlab_url_parts' => ConnectorAddress::parts(CodeSecurityConfig::rawGitlabUrl()),
+                'forgejo_url_parts' => ConnectorAddress::parts(CodeSecurityConfig::rawForgejoUrl()),
+                'forgejo_labels' => implode(', ', CodeSecurityConfig::forgejoLabels()),
                 'has_github'    => CodeSecurityConfig::hasGithubToken(),
                 'has_gitlab'    => CodeSecurityConfig::hasGitlabToken(),
+                'has_forgejo'   => CodeSecurityConfig::hasForgejoToken(),
                 'configured'    => CodeSecurityConfig::isConfigured(),
                 'enabled'       => CodeSecurityConfig::isEnabled(),
                 'allow_private' => Http::allowsPrivateNetworks(),
@@ -124,7 +128,11 @@ final class CodeHostingConnectorBlock extends ConfigBlock
             ConnectorAddress::fromPost($_POST, 'codesecurity_gitlab_url'),
             (string) ($_POST['codesecurity_gitlab_token'] ?? ''),
             !empty($_POST['codesecurity_gitlab_clear']),
-            !empty($_POST['codesecurity_enabled'])
+            !empty($_POST['codesecurity_enabled']),
+            ConnectorAddress::fromPost($_POST, 'codesecurity_forgejo_url'),
+            (string) ($_POST['codesecurity_forgejo_token'] ?? ''),
+            !empty($_POST['codesecurity_forgejo_clear']),
+            (string) ($_POST['codesecurity_forgejo_labels'] ?? '')
         );
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(

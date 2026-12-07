@@ -17,11 +17,14 @@
 {# Dépôt lu : fournisseur et chemin, ou dépôt non reconnu, ou fournisseur sans jeton. #}
 {% macro repository(repo, providers) %}
    {% if repo.status == 'unsupported' %}
-      <span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Only repositories hosted on GitHub or on the GitLab server of the connection are read.', 'grcmanager') }}"><i class="ti ti-help-hexagon me-1"></i>{{ __('Repository not recognised', 'grcmanager') }}</span>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Only repositories hosted on GitHub, or on the GitLab, Forgejo or Gitea server of the connection, are read.', 'grcmanager') }}"><i class="ti ti-help-hexagon me-1"></i>{{ __('Repository not recognised', 'grcmanager') }}</span>
    {% else %}
       {% set provider = providers[repo.provider]|default(null) %}
       {% if provider %}<span class="badge bg-{{ provider.color }}-subtle text-{{ provider.color }}-emphasis me-1"><i class="{{ provider.icon }} me-1"></i>{{ provider.label }}</span>{% endif %}
       <span class="small text-break">{{ repo.repository }}</span>
+      {% if repo.provider == 'forgejo' and repo.date_read %}
+         <div class="small text-muted mt-1"><i class="ti ti-info-circle me-1"></i>{{ __('Forgejo and Gitea have no dependency, secret or code analysis alerts in their API: only the issues bearing a security label are read.', 'grcmanager') }}</div>
+      {% endif %}
       {% if repo.status == 'not_configured' %}
          <div><span class="badge bg-warning-subtle text-warning-emphasis mt-1"><i class="ti ti-plug-x me-1"></i>{{ __('No token for this service', 'grcmanager') }}</span></div>
       {% endif %}
@@ -90,7 +93,7 @@
                   {% endif %}
                </td>
                <td>
-                  {% if alert.url %}<a class="btn btn-sm btn-outline-secondary" href="{{ alert.url }}" target="_blank" rel="noopener noreferrer" title="{{ __('Open the alert at GitHub or GitLab', 'grcmanager') }}"><i class="ti ti-external-link"></i></a>{% endif %}
+                  {% if alert.url %}<a class="btn btn-sm btn-outline-secondary" href="{{ alert.url }}" target="_blank" rel="noopener noreferrer" title="{{ __('Open the alert at the code forge', 'grcmanager') }}"><i class="ti ti-external-link"></i></a>{% endif %}
                </td>
             </tr>
          {% endfor %}
