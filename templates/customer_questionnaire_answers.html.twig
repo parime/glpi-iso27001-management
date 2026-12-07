@@ -1,0 +1,142 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : réponses d'un questionnaire client, page par page : pour chaque question, réponses
+   de la bibliothèque proposées (les meilleures d'abord, avec l'état de leurs preuves), choix d'une
+   réponse ou texte libre. Rien n'est envoyé au client par le plugin. #}
+<div class="card mb-3" id="grc-customer-answers-header">
+   <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-clipboard-list me-1" aria-hidden="true"></i><a href="{{ questionnaire.url }}">{{ questionnaire.name }}</a></h3>
+      <span class="badge {{ questionnaire.status.class }}"><i class="ti {{ questionnaire.status.icon }} me-1" aria-hidden="true"></i>{{ questionnaire.status.label }}</span>
+      <span class="badge {{ total > 0 and answered == total ? 'bg-green-lt' : 'bg-orange-lt' }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d questions answered', 'grcmanager')|format(answered, total) }}</span>
+      <div class="ms-auto d-flex flex-wrap gap-2">
+         <a class="btn btn-sm btn-outline-secondary" href="{{ library_url }}"><i class="ti ti-message-check me-1" aria-hidden="true"></i>{{ __('Answer library', 'grcmanager') }}</a>
+         {% if can_add_answer %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ add_answer_url }}" target="_blank" rel="noopener"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an answer to the library', 'grcmanager') }}</a>
+         {% endif %}
+         {% if export_url %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ export_url }}"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Export the completed questionnaire (CSV)', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   </div>
+</div>
+
+{% if items is empty %}
+   <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No question yet: import the file of the customer in the Questions tab of the questionnaire.', 'grcmanager') }}</div>
+{% else %}
+   {% set pager %}
+      {% if pages > 1 %}
+         <nav aria-label="{{ __('Pages of questions', 'grcmanager') }}">
+            <ul class="pagination pagination-sm mb-0">
+               {% for url in pages_urls %}
+                  <li class="page-item{% if loop.index == page %} active{% endif %}"><a class="page-link" href="{{ url }}"{% if loop.index == page %} aria-current="page"{% endif %}>{{ loop.index }}</a></li>
+               {% endfor %}
+            </ul>
+         </nav>
+      {% endif %}
+   {% endset %}
+   <div class="mb-2">{{ pager }}</div>
+   <form method="post" action="{{ action }}" id="grc-customer-answers-form">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="id" value="{{ questionnaire.id }}">
+      <input type="hidden" name="page" value="{{ page }}">
+      {% for row in items %}
+         {% set suggested_ids = row.suggestions|map(s => s.id) %}
+         <div class="card mb-3 grc-customer-question" id="grc-question-{{ row.id }}">
+            <div class="card-header d-flex flex-wrap align-items-center gap-2">
+               {% if row.code %}<span class="badge bg-secondary-lt">{{ row.code }}</span>{% endif %}
+               {% if row.section %}<span class="text-muted small">{{ row.section }}</span>{% endif %}
+               {% if row.response|trim %}
+                  <span class="badge bg-green-lt ms-auto"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Answered', 'grcmanager') }}</span>
+               {% else %}
+                  <span class="badge bg-orange-lt ms-auto"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('To answer', 'grcmanager') }}</span>
+               {% endif %}
+            </div>
+            <div class="card-body">
+               <p class="fw-bold mb-3">{{ row.question|nl2br }}</p>
+               <div class="row g-3">
+                  <div class="col-lg-5">
+                     <h4 class="h5"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('Suggested answers', 'grcmanager') }}</h4>
+                     {% if row.suggestions is empty %}
+                        <p class="text-muted small mb-0">{{ __('No validated answer of the library matches the words of this question. Choose one in the list or write your own.', 'grcmanager') }}</p>
+                     {% else %}
+                        <ol class="ps-3 mb-0">
+                           {% for suggestion in row.suggestions %}
+                              <li class="mb-2">
+                                 <a href="{{ suggestion.url }}" target="_blank" rel="noopener">{{ suggestion.name }}</a>
+                                 <span class="badge bg-secondary-lt ms-1">{{ __('Version %d', 'grcmanager')|format(suggestion.version) }}</span>
+                                 <span class="badge {{ suggestion.evidence.class }} ms-1"><i class="ti {{ suggestion.evidence.icon }} me-1" aria-hidden="true"></i>{{ suggestion.evidence.label }}</span>
+                                 {% if suggestion.review.key == 'overdue' %}<span class="badge {{ suggestion.review.class }} ms-1"><i class="ti {{ suggestion.review.icon }} me-1" aria-hidden="true"></i>{{ suggestion.review.label }}</span>{% endif %}
+                                 <details class="small mt-1">
+                                    <summary>{{ __('Read the answer', 'grcmanager') }}</summary>
+                                    <div class="border rounded p-2 mt-1">{{ suggestion.answer|nl2br }}</div>
+                                 </details>
+                              </li>
+                           {% endfor %}
+                        </ol>
+                     {% endif %}
+                  </div>
+                  <div class="col-lg-7">
+                     <label class="form-label" for="grc-answer-choice-{{ row.id }}">{{ __('Answer of the library', 'grcmanager') }}</label>
+                     <select class="form-select mb-1" id="grc-answer-choice-{{ row.id }}" name="rows[{{ row.id }}][answer]"{% if not can_edit %} disabled{% endif %}>
+                        <option value="0"{% if row.chosen_id == 0 %} selected{% endif %}>{{ __('None: I write my own answer', 'grcmanager') }}</option>
+                        {% if row.chosen_gone %}
+                           <option value="{{ row.chosen_id }}" selected>{{ __('Answer chosen earlier (no longer validated)', 'grcmanager') }}</option>
+                        {% endif %}
+                        {% if row.suggestions is not empty %}
+                           <optgroup label="{{ __('Suggested', 'grcmanager') }}">
+                              {% for suggestion in row.suggestions %}
+                                 <option value="{{ suggestion.id }}"{% if row.chosen_id == suggestion.id %} selected{% endif %}>{{ suggestion.name }}</option>
+                              {% endfor %}
+                           </optgroup>
+                        {% endif %}
+                        <optgroup label="{{ __('Other validated answers', 'grcmanager') }}">
+                           {% for answer_id, name in library %}
+                              {% if answer_id not in suggested_ids %}
+                                 <option value="{{ answer_id }}"{% if row.chosen_id == answer_id %} selected{% endif %}>{{ name }}</option>
+                              {% endif %}
+                           {% endfor %}
+                        </optgroup>
+                     </select>
+                     <div class="form-hint mb-2">{{ __('Choosing another answer of the library replaces the text below when you save; you can then complete it and save again.', 'grcmanager') }}</div>
+                     {% if row.chosen %}
+                        <div class="small mb-2">
+                           <i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('From the library: %1$s, version %2$d', 'grcmanager')|format(row.chosen.name, row.chosen_version) }}
+                           <span class="badge {{ row.chosen.evidence.class }} ms-1"><i class="ti {{ row.chosen.evidence.icon }} me-1" aria-hidden="true"></i>{{ row.chosen.evidence.label }}</span>
+                        </div>
+                        {% if row.outdated and can_edit %}
+                           <div class="form-check mb-2">
+                              <input class="form-check-input" type="checkbox" id="grc-answer-refresh-{{ row.id }}" name="rows[{{ row.id }}][refresh]" value="1">
+                              <label class="form-check-label" for="grc-answer-refresh-{{ row.id }}">{{ __('A newer version (%d) is in the library: replace the text with it', 'grcmanager')|format(row.chosen.version) }}</label>
+                           </div>
+                        {% endif %}
+                     {% endif %}
+                     <label class="form-label" for="grc-answer-text-{{ row.id }}">{{ __('Answer sent to the customer', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-answer-text-{{ row.id }}" name="rows[{{ row.id }}][response]" rows="5"{% if not can_edit %} readonly{% endif %}>{{ row.response }}</textarea>
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endfor %}
+      {% if can_edit %}
+         <div class="d-flex flex-wrap gap-2 mb-3">
+            <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save this page', 'grcmanager') }}</button>
+            {% if page < pages %}
+               <button type="submit" name="next" value="1" class="btn btn-outline-primary"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Save and go to the next page', 'grcmanager') }}</button>
+            {% endif %}
+         </div>
+      {% endif %}
+   </form>
+   <div class="mb-3">{{ pager }}</div>
+{% endif %}
