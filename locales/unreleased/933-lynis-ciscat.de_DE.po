@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d file(s) read: %2$d scan result(s) imported, %3$d file(s) rejected."
+msgstr "%1$d Datei(en) gelesen: %2$d Scanergebnis(se) importiert, %3$d Datei(en) abgelehnt."
+
+msgid "%d MB at most. The file itself is not kept: only the counts and the failed rules."
+msgstr "Höchstens %d MB. Die Datei selbst wird nicht aufbewahrt: nur die Zähler und die nicht erfüllten Regeln."
+
+msgid "%d file(s) read"
+msgstr "%d Datei(en) gelesen"
+
+msgid "%d file(s) rejected"
+msgstr "%d Datei(en) abgelehnt"
+
+msgid "%d scan result(s) imported"
+msgstr "%d Scanergebnis(se) importiert"
+
+msgid "A file could not be moved to the imported or rejected folder: check the rights of the web server on the watched folder."
+msgstr "Eine Datei konnte nicht in den Ordner der importierten oder abgelehnten Dateien verschoben werden: Prüfen Sie die Rechte des Webservers auf den überwachten Ordner."
+
+msgid "Automatic import disabled"
+msgstr "Automatischer Import deaktiviert"
+
+msgid "Automatic import enabled"
+msgstr "Automatischer Import aktiviert"
+
+msgid "Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-report.dat or lynis.log of Lynis."
+msgstr "Wählen Sie eine Ergebnisdatei: XML-Datei von OpenSCAP (XCCDF oder ARF) oder lynis-report.dat bzw. lynis.log von Lynis."
+
+msgid "Computers with a high severity configuration rule failed"
+msgstr "Computer mit einer nicht erfüllten Konfigurationsregel hohen Schweregrads"
+
+msgid "Configuration compliance: imports the scan results dropped in the watched folder"
+msgstr "Konfigurationskonformität: importiert die im überwachten Ordner abgelegten Scanergebnisse"
+
+msgid "Configuration compliance: watched folder"
+msgstr "Konfigurationskonformität: überwachter Ordner"
+
+msgid "Configuration scans (OpenSCAP, Lynis)"
+msgstr "Konfigurationsscans (OpenSCAP, Lynis)"
+
+msgid "Drop the results files of your scans in this folder (OpenSCAP XCCDF or ARF results, lynis-report.dat or lynis.log of Lynis), for example with a scheduled copy from the machines. The automatic action imports them, then moves each file into the \"imported\" or \"rejected\" sub-folder."
+msgstr "Legen Sie die Ergebnisdateien Ihrer Scans in diesem Ordner ab (XCCDF- oder ARF-Ergebnisse von OpenSCAP, lynis-report.dat oder lynis.log von Lynis), zum Beispiel per geplanter Kopie von den Rechnern. Die automatische Aktion importiert sie und verschiebt jede Datei in den Unterordner „imported“ oder „rejected“."
+
+msgid "Folder not found"
+msgstr "Ordner nicht gefunden"
+
+msgid "Folder, relative to the GLPI files folder"
+msgstr "Ordner, relativ zum Dateiordner von GLPI"
+
+msgid "Import automatically every hour (automatic action \"configscanimport\")"
+msgstr "Stündlich automatisch importieren (automatische Aktion „configscanimport“)"
+
+msgid "Import scan results (OpenSCAP, Lynis)"
+msgstr "Scanergebnisse importieren (OpenSCAP, Lynis)"
+
+msgid "Import the folder now"
+msgstr "Ordner jetzt importieren"
+
+msgid "Last run: %s"
+msgstr "Letzter Lauf: %s"
+
+msgid "Lynis suggestion"
+msgstr "Lynis-Vorschlag"
+
+msgid "Lynis warning"
+msgstr "Lynis-Warnung"
+
+msgid "Measures how well the configuration of the computers follows a hardening guide (CIS, ANSSI, DISA STIG...), from the results files of OpenSCAP and Lynis: rate of rules passed per computer, change since the previous scan, most frequent failed rules and history."
+msgstr "Misst, wie gut die Konfiguration der Computer einem Härtungsleitfaden folgt (CIS, ANSSI, DISA STIG...), anhand der Ergebnisdateien von OpenSCAP und Lynis: Anteil erfüllter Regeln je Computer, Veränderung seit dem vorherigen Scan, häufigste nicht erfüllte Regeln und Verlauf."
+
+msgid "No computer has a high severity rule failed in its last scan."
+msgstr "Kein Computer hat in seinem letzten Scan eine nicht erfüllte Regel hohen Schweregrads."
+
+msgid "No run yet."
+msgstr "Noch kein Lauf."
+
+msgid "No scan imported yet. Import an OpenSCAP or Lynis results file to measure the configuration compliance."
+msgstr "Noch kein Scan importiert. Importieren Sie eine Ergebnisdatei von OpenSCAP oder Lynis, um die Konfigurationskonformität zu messen."
+
+msgid "No watched folder is set."
+msgstr "Es ist kein überwachter Ordner eingestellt."
+
+msgid "Not saved: give a folder relative to the GLPI files folder, made of simple names (letters, digits, dot, dash, underscore) separated by /, without \"..\"."
+msgstr "Nicht gespeichert: Geben Sie einen Ordner relativ zum Dateiordner von GLPI an, aus einfachen Namen (Buchstaben, Ziffern, Punkt, Bindestrich, Unterstrich), getrennt durch /, ohne „..“."
+
+msgid "Not saved: the folder could not be created under the GLPI files folder. Check the rights of the web server."
+msgstr "Nicht gespeichert: Der Ordner konnte unter dem Dateiordner von GLPI nicht angelegt werden. Prüfen Sie die Rechte des Webservers."
+
+msgid "Only the computers with a high severity rule failed are shown."
+msgstr "Es werden nur die Computer mit einer nicht erfüllten Regel hohen Schweregrads angezeigt."
+
+msgid "Results not matched to a computer are kept in the root entity: match them on the configuration compliance page."
+msgstr "Nicht zugeordnete Ergebnisse werden in der Stammeinheit aufbewahrt: Ordnen Sie sie auf der Seite der Konfigurationskonformität zu."
+
+msgid "Run the scan on the machine, then import the results file: XCCDF or ARF file of OpenSCAP (one file can hold several machines), or the lynis-report.dat or lynis.log file of Lynis. Each result is matched to the GLPI computer of the same name."
+msgstr "Führen Sie den Scan auf dem Rechner aus und importieren Sie dann die Ergebnisdatei: XCCDF- oder ARF-Datei von OpenSCAP (eine Datei kann mehrere Rechner enthalten) oder die Datei lynis-report.dat bzw. lynis.log von Lynis. Jedes Ergebnis wird dem GLPI-Computer mit demselben Namen zugeordnet."
+
+msgid "Scan the machines with OpenSCAP or Lynis, import the results file here or drop it in the watched folder, match the results that are not matched to a computer, then fix the failed rules, starting with the high severity ones. A remediation ticket can be proposed for a computer: it is created only when you click. Nothing is changed on the machines."
+msgstr "Scannen Sie die Rechner mit OpenSCAP oder Lynis, importieren Sie die Ergebnisdatei hier oder legen Sie sie im überwachten Ordner ab, ordnen Sie die nicht zugeordneten Ergebnisse einem Computer zu und beheben Sie dann die nicht erfüllten Regeln, beginnend mit denen hohen Schweregrads. Für einen Computer kann ein Behebungsticket vorgeschlagen werden: Es wird nur auf Ihren Klick erstellt. Auf den Rechnern wird nichts geändert."
+
+msgid "Set the watched folder before enabling the automatic import."
+msgstr "Legen Sie den überwachten Ordner fest, bevor Sie den automatischen Import aktivieren."
+
+msgid "Show all the computers"
+msgstr "Alle Computer anzeigen"
+
+msgid "Simple names separated by /, without \"..\": the folder always stays inside the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at most per run; the file itself is not kept in GLPI."
+msgstr "Einfache Namen, getrennt durch /, ohne „..“: Der Ordner bleibt immer innerhalb des Dateiordners von GLPI. Er wird angelegt, falls er fehlt. Gelesene Dateien: %1$s, höchstens %2$d pro Lauf; die Datei selbst wird nicht in GLPI aufbewahrt."
+
+msgid "The file is not recognised. Choose an XCCDF or ARF results file (OpenSCAP), or the lynis-report.dat or lynis.log file written by Lynis."
+msgstr "Die Datei wird nicht erkannt. Wählen Sie eine XCCDF- oder ARF-Ergebnisdatei (OpenSCAP) oder die von Lynis geschriebene Datei lynis-report.dat bzw. lynis.log."
+
+msgid "The watched folder cannot be found or created under the GLPI files folder."
+msgstr "Der überwachte Ordner kann unter dem Dateiordner von GLPI nicht gefunden oder angelegt werden."
+
+msgid "To import the files automatically, set a watched folder in the plugin configuration."
+msgstr "Um die Dateien automatisch zu importieren, legen Sie in der Plugin-Konfiguration einen überwachten Ordner fest."
+
+msgid "Watched folder settings saved."
+msgstr "Einstellungen des überwachten Ordners gespeichert."
+
+msgid "Watched folder"
+msgstr "Überwachter Ordner"
