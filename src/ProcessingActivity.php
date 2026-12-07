@@ -90,6 +90,8 @@ class ProcessingActivity extends ProcessingActivityBase
         $tabs = [];
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(Dpia::class, $tabs, $options)
+            // Issue #615 : évaluations des transferts hors EEE et sous-traitants ultérieurs concernés.
+            ->addStandardTab(TransferAssessment::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
 
         return $tabs;
