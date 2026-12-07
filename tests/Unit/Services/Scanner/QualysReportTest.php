@@ -91,15 +91,13 @@ final class QualysReportTest extends TestCase
 
     public function testExternalDtdIsAllowedButInternalSubsetRefused(): void
     {
-        $this->assertFalse(R::refusedDoctype(
-            '<?xml version="1.0"?><!DOCTYPE ASSET_DATA_REPORT SYSTEM "https://qualysapi.qualys.com/asset_data_report.dtd">'
-        ));
+        $dtd = '<!DOCTYPE ASSET_DATA_REPORT SYSTEM "https://qualysapi.qualys.com/asset_data_report.dtd"';
+        $this->assertFalse(R::refusedDoctype('<?xml version="1.0"?>' . $dtd . '>'));
         foreach (
             [
                 '<!DOCTYPE ASSET_DATA_REPORT SYSTEM "file:///etc/passwd">',
-                '<!DOCTYPE ASSET_DATA_REPORT SYSTEM "https://qualysapi.qualys.com/asset_data_report.dtd" [<!ENTITY x "y">]>',
-                '<!DOCTYPE ASSET_DATA_REPORT SYSTEM "https://qualysapi.qualys.com/asset_data_report.dtd">'
-                    . '<!DOCTYPE x SYSTEM "https://example.test/x.dtd">',
+                $dtd . ' [<!ENTITY x "y">]>',
+                $dtd . '><!DOCTYPE x SYSTEM "https://example.test/x.dtd">',
                 '<!DOCTYPE SCAN SYSTEM "https://qualysapi.qualys.com/scan-1.dtd">',
             ] as $head
         ) {

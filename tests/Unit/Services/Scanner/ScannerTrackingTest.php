@@ -32,7 +32,7 @@ final class ScannerTrackingTest extends TestCase
 {
     public function testStatus(): void
     {
-        $new = ['first_seen' => '2026-03-02 09:00:00', 'last_seen' => '2026-03-02 09:00:00', 'is_resolved' => 0];
+        $new = ['first_seen' => '2026-03-02 09:00:00', 'last_seen' => '2026-03-02 09:00:00'] + ['is_resolved' => 0];
         $this->assertSame(['status' => T::STATUS_NEW, 'days' => 3], T::status($new, '2026-03-05'));
         $persistent = ['last_seen' => '2026-03-04 09:00:00'] + $new;
         $this->assertSame(T::STATUS_PERSISTENT, T::status($persistent, '2026-03-05')['status']);
@@ -64,12 +64,16 @@ final class ScannerTrackingTest extends TestCase
 
     public function testDuplicatesWithFleetAndOtherScanners(): void
     {
+        $row = static fn (int $id, int $computer, string $scanner, float $severity, array $cves): array => [
+            'id' => $id, 'computers_id' => $computer, 'scanner' => $scanner, 'severity' => $severity,
+            'cve_list' => $cves,
+        ];
         $rows = [
-            ['id' => 1, 'computers_id' => 7, 'scanner' => 'openvas', 'severity' => 4.3, 'cve_list' => ['CVE-2011-3389']],
-            ['id' => 2, 'computers_id' => 7, 'scanner' => 'nessus', 'severity' => 6.5, 'cve_list' => ['CVE-2011-3389']],
-            ['id' => 3, 'computers_id' => 7, 'scanner' => 'nessus', 'severity' => 9.8, 'cve_list' => ['CVE-2017-0144']],
-            ['id' => 4, 'computers_id' => 7, 'scanner' => 'nessus', 'severity' => 5.0, 'cve_list' => []],
-            ['id' => 5, 'computers_id' => 0, 'scanner' => 'qualys', 'severity' => 5.0, 'cve_list' => ['CVE-2011-3389']],
+            $row(1, 7, 'openvas', 4.3, ['CVE-2011-3389']),
+            $row(2, 7, 'nessus', 6.5, ['CVE-2011-3389']),
+            $row(3, 7, 'nessus', 9.8, ['CVE-2017-0144']),
+            $row(4, 7, 'nessus', 5.0, []),
+            $row(5, 0, 'qualys', 5.0, ['CVE-2011-3389']),
         ];
         $flags = T::duplicates($rows, [7 => ['CVE-2017-0144' => true]]);
 
@@ -100,11 +104,17 @@ final class ScannerTrackingTest extends TestCase
             ['score' => 9.0, 'source' => R::SCORE_TOOL],
             R::resolveScore([R::SCORE_CVSS3 => 8.1], R::SEVERITY_CRITICAL)
         );
-        $this->assertSame(['score' => 4.0, 'source' => R::SCORE_UNKNOWN], R::resolveScore([R::SCORE_CVSS3 => null]));
+        $this->assertSame(
+            ['score' => 4.0, 'source' => R::SCORE_UNKNOWN],
+            R::resolveScore([R::SCORE_CVSS3 => null])
+        );
         $this->assertSame(7.5, R::score('7.5 (AV:N/AC:L)'));
         $this->assertSame(5.0, R::score('5,0'));
         $this->assertNull(R::score('11'));
         $this->assertNull(R::score('n/a'));
-        $this->assertSame(['CVE-2021-41773', 'CVE-2015-0204'], R::cves(['cve-2021-41773, CVE-2015-0204', 'CVE-21']));
+        $this->assertSame(
+            ['CVE-2021-41773', 'CVE-2015-0204'],
+            R::cves(['cve-2021-41773, CVE-2015-0204', 'CVE-21'])
+        );
     }
 }
