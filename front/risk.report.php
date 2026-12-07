@@ -57,6 +57,8 @@ $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
         ),
         'open_count'         => DashboardCardService::openRisksCount(),
         'total_count'        => count($risks),
+        // Issue #541 : exposition financière estimée par catégorie (null si l'estimation est désactivée).
+        'financial_exposure' => \GlpiPlugin\Grcmanager\RiskFinancialEstimate::reportData(),
     ]
 );
 

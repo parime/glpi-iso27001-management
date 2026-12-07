@@ -183,3 +183,8 @@
     </tbody>
   </table>
 {% endif %}
+
+{# Issue #541 : exposition financière estimée par catégorie de risque, si l'estimation est activée. #}
+{% if financial_exposure %}
+  {{ include('@grcmanager/pdf/_risk_financial_exposure.html.twig') }}
+{% endif %}
