@@ -8,7 +8,8 @@ plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
    - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
-     problem.get, event.get, service.get, sla.get and sla.getsli; Users > Users, a user with this
+     problem.get, event.get, service.get, sla.get, sla.getsli, item.get, trend.get and history.get
+     (the last three for the measured availability of the hosts); Users > Users, a user with this
      role in a group that can read the host groups to monitor; Users > API tokens, a token for it.
    - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
      REST API access enabled (disabled by default); logged in as this user, gear icon > Quick

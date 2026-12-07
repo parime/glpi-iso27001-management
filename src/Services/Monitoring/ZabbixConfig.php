@@ -203,6 +203,16 @@ final class ZabbixConfig
         return new ZabbixDriver(self::client());
     }
 
+    /**
+     * Issue #945 : ce que fournit l'outil configuré (MonitoringDriver::CAPABILITY_*), sans appel réseau.
+     *
+     * @return array<string, bool>
+     */
+    public static function capabilities(): array
+    {
+        return self::driver()->capabilities();
+    }
+
     public static function client(): ZabbixClient
     {
         $stored = (string) (self::values()[self::TOKEN_KEY] ?? '');
@@ -280,7 +290,8 @@ final class ZabbixConfig
 
     /**
      * @return array{date: string, version: string, error: string, hosts: int, problems: int, services: int,
-     *     truncated: bool, sla_supported: bool, alarms_total: int}
+     *     truncated: bool, sla_supported: bool, alarms_total: int, availability_capable: bool,
+     *     availability_hosts: int, availability_error: string}
      */
     public static function lastRead(): array
     {
@@ -298,6 +309,10 @@ final class ZabbixConfig
             'sla_supported' => (bool) ($raw['sla_supported'] ?? false),
             // Issue #1281 : alarmes renvoyées par l'outil quand la lecture a été tronquée (0 sinon).
             'alarms_total'  => (int) ($raw['alarms_total'] ?? 0),
+            // Issue #945 : disponibilité des hôtes mesurée par l'outil (capacité du pilote, hôtes mesurés).
+            'availability_capable' => (bool) ($raw['availability_capable'] ?? false),
+            'availability_hosts'   => (int) ($raw['availability_hosts'] ?? 0),
+            'availability_error'   => (string) ($raw['availability_error'] ?? ''),
         ];
     }
 

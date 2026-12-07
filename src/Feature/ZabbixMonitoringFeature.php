@@ -24,10 +24,12 @@ use GlpiPlugin\Grcmanager\ZabbixMonitoring;
 
 /**
  * Issue #836 : supervision lue dans Zabbix (lecture seule) ; « Supervision (NMS) » avec OpManager
- * depuis #1254. Aide de la page, trois sources de KRI et cadre de preuve des mesures A.8.16, A.8.6
- * et A.5.30, déclarés ici plutôt que dans les listes communes (voir FeatureRegistry).
+ * depuis #1254. Aide de la page, trois sources de KRI, carte du tableau de bord (#945) et cadre de
+ * preuve des mesures A.8.16, A.8.6 et A.5.30, déclarés ici plutôt que dans les listes communes (voir
+ * FeatureRegistry).
  */
 final class ZabbixMonitoringFeature implements
+    DashboardCardsProvider,
     RiskIndicatorSourcesProvider,
     ControlEvidenceProvider,
     PageHelpProvider
@@ -54,6 +56,19 @@ final class ZabbixMonitoringFeature implements
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, controls A.8.16, A.8.6 and A.5.30', 'grcmanager'),
+            ],
+        ];
+    }
+
+    public static function dashboardCards(): array
+    {
+        return [
+            // Issue #945 : actifs critiques non supervisés, après la conformité des correctifs.
+            'grcmanager_nms_unmonitored_critical' => [
+                'widgettype' => ['bigNumber'],
+                'label'      => __('Critical assets not monitored (NMS)', 'grcmanager'),
+                'provider'   => ZabbixMonitoring::class . '::unmonitoredCriticalCard',
+                'after'      => 'grcmanager_patch_compliance_rate',
             ],
         ];
     }

@@ -60,7 +60,14 @@
          <h3 class="card-title"><i class="ti ti-server-2 me-2"></i>{{ __('Assets and their monitoring', 'grcmanager') }}</h3>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
-      <div class="card-body small pb-0 text-muted">{{ __('Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address. The availability is the share of time without a high-severity problem over the period.', 'grcmanager')|format(scopes[settings.scope], nms) }}</div>
+      <div class="card-body small pb-0 text-muted">
+         {{ __('Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address.', 'grcmanager')|format(scopes[settings.scope], nms) }}
+         {% if availability_capable %}
+            {{ __('The availability is measured by %s over the period (ICMP ping, or else agent ping, of each host); for a host without such a measure, it is estimated as the share of time without a high-severity problem.', 'grcmanager')|format(nms) }}
+         {% else %}
+            <span id="grc-zabbix-availability-estimated">{{ __('%s does not provide a measured availability of the hosts: the availability is estimated as the share of time without a high-severity problem over the period.', 'grcmanager')|format(nms) }}</span>
+         {% endif %}
+      </div>
       {% if rows is empty %}
          <div class="card-body text-muted">{{ __('No computer or network device concerned in your entities.', 'grcmanager') }}</div>
       {% else %}
@@ -92,12 +99,7 @@
                         {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('%1$s host: %2$s', 'grcmanager')|format(nms, row.hosts|join(', ')) }}</div>{% endif %}
                      </td>
                      <td>
-                        {% if row.availability is null %}
-                           <span class="text-muted">-</span>
-                        {% else %}
-                           {% set av_color = row.availability >= 99.9 ? 'success' : (row.availability >= 99 ? 'warning' : 'danger') %}
-                           <span class="badge bg-{{ av_color }}-subtle text-{{ av_color }}-emphasis">{{ row.availability|number_format(2) }} %</span>
-                        {% endif %}
+                        {{ include('@grcmanager/_zabbix_availability.html.twig', {rate: row.availability, source: row.availability_source, method: row.availability_method, methods: methods}, with_context = false) }}
                      </td>
                      <td>
                         {% if row.open_high > 0 %}<span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-alert-octagon me-1"></i>{{ __('High: %d', 'grcmanager')|format(row.open_high) }}</span>{% endif %}
@@ -277,7 +279,7 @@
          <div class="card-body small pb-0 text-muted">{{ __('Check them: the asset may be missing from the inventory, or named differently in GLPI and in %s.', 'grcmanager')|format(nms) }}</div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">
-               <thead><tr><th>{{ __('%s host', 'grcmanager')|format(nms) }}</th><th>{{ __('Technical name', 'grcmanager') }}</th><th>{{ __('IP addresses', 'grcmanager') }}</th><th>{{ __('Monitoring', 'grcmanager') }}</th></tr></thead>
+               <thead><tr><th>{{ __('%s host', 'grcmanager')|format(nms) }}</th><th>{{ __('Technical name', 'grcmanager') }}</th><th>{{ __('IP addresses', 'grcmanager') }}</th><th>{{ __('Monitoring', 'grcmanager') }}</th>{% if availability_capable %}<th>{{ __('Availability', 'grcmanager') }}</th>{% endif %}</tr></thead>
                <tbody>
                {% for host in unmatched %}
                   <tr>
@@ -291,6 +293,9 @@
                            <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Monitoring disabled in %s', 'grcmanager')|format(nms) }}</span>
                         {% endif %}
                      </td>
+                     {% if availability_capable %}
+                        <td>{{ include('@grcmanager/_zabbix_availability.html.twig', {rate: host.measured, source: host.measured is null ? '' : 'measured', method: host.method, methods: methods}, with_context = false) }}</td>
+                     {% endif %}
                   </tr>
                {% endfor %}
                </tbody>
@@ -318,10 +323,12 @@
                {% if last_read.version %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ nms }} {{ last_read.version }}</span>{% endif %}
                {{ __('%1$d host(s), %2$d problem(s), %3$d service(s).', 'grcmanager')|format(last_read.hosts, last_read.problems, last_read.services) }}
                {% if last_read.truncated %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ __('Only the most recent items were read', 'grcmanager') }}</span>{% endif %}
+               {% if availability_capable and last_read.availability_capable %}<span class="badge bg-blue-lt ms-1" id="grc-zabbix-measured"><i class="ti ti-activity me-1"></i>{{ __('Availability measured for %d host(s)', 'grcmanager')|format(last_read.availability_hosts) }}</span>{% endif %}
             {% else %}
                {{ __('No reading yet.', 'grcmanager') }}
             {% endif %}
             {% if last_read.error_label %}<span class="d-block text-danger mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ last_read.error_label }}</span>{% endif %}
+            {% if availability_capable and last_read.availability_error_label %}<span class="d-block text-warning mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('The availability of the hosts could not be measured, it is estimated from the problems:', 'grcmanager') }} {{ last_read.availability_error_label }}</span>{% endif %}
          </p>
          <p class="small mb-2">
             <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-adjustments me-1"></i>{{ scopes[settings.scope] }}</span>
