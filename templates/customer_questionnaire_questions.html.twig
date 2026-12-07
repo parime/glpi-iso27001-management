@@ -1,0 +1,79 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : onglet « Questions » d'un questionnaire client : import du fichier du client, export
+   du questionnaire rempli, lien vers l'écran des réponses, liste des questions. #}
+<div class="card mb-3" id="grc-customer-questionnaire-file">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('File of the customer', 'grcmanager') }}</h3>
+      <div class="card-actions d-flex flex-wrap gap-2">
+         {% if total > 0 %}
+            <a class="btn btn-sm btn-primary" href="{{ answers_url }}"><i class="ti ti-message-check me-1" aria-hidden="true"></i>{{ __('Answer the questions', 'grcmanager') }}</a>
+         {% endif %}
+         {% if can_export %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ export_url }}"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Export the completed questionnaire (CSV)', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   </div>
+   <div class="card-body">
+      <span class="badge {{ total > 0 and answered == total ? 'bg-green-lt' : 'bg-orange-lt' }} me-1"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d questions answered', 'grcmanager')|format(answered, total) }}</span>
+      {% if source %}<span class="badge bg-secondary-lt me-1"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ source }}</span>{% endif %}
+      {% if can_edit %}
+         <form method="post" action="{{ file_url }}" enctype="multipart/form-data" class="mt-3" id="grc-customer-questionnaire-upload">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="id" value="{{ questionnaire_id }}">
+            <label class="form-label" for="grc-customer-questionnaire-csv">{{ total > 0 ? __('Import a new version of the file', 'grcmanager') : __('Import the file of the customer', 'grcmanager') }}</label>
+            <div class="d-flex flex-wrap gap-2">
+               <input type="file" class="form-control w-auto" id="grc-customer-questionnaire-csv" name="questionnaire_file" accept=".csv,text/csv" required>
+               <button type="submit" name="upload" value="1" class="btn btn-outline-primary"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('Preview', 'grcmanager') }}</button>
+            </div>
+            <div class="form-hint">{{ __('Save the questionnaire of the customer as CSV (UTF-8) from your spreadsheet, one question per line, with a title line. %d questions at most. You check the columns before anything is saved.', 'grcmanager')|format(max_rows) }}</div>
+         </form>
+      {% endif %}
+   </div>
+</div>
+{% if rows is empty %}
+   <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No question yet: import the file of the customer above.', 'grcmanager') }}</div>
+{% else %}
+   <div class="card">
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table" id="grc-customer-questionnaire-list">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Code', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Section', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Question', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Status') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td class="text-nowrap small">{{ row.code }}</td>
+                     <td class="small">{{ row.section }}</td>
+                     <td>{{ row.question }}</td>
+                     <td class="text-nowrap">
+                        {% if row.answered %}
+                           <span class="badge bg-green-lt"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ row.library ? __('From the library', 'grcmanager') : __('Answered', 'grcmanager') }}</span>
+                        {% else %}
+                           <span class="badge bg-orange-lt"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('To answer', 'grcmanager') }}</span>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+{% endif %}
