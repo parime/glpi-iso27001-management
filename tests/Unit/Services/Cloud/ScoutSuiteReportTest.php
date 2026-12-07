@@ -79,7 +79,10 @@ final class ScoutSuiteReportTest extends TestCase
         $this->assertSame('iam', $mfa['service']);
         $this->assertSame(R::SEVERITY_HIGH, $mfa['severity']);
         $this->assertSame(
-            ['CIS Amazon Web Services Foundations 1.1.0' => ['1.13'], 'CIS Amazon Web Services Foundations 1.2.0' => ['1.13']],
+            [
+                'CIS Amazon Web Services Foundations 1.1.0' => ['1.13'],
+                'CIS Amazon Web Services Foundations 1.2.0' => ['1.13'],
+            ],
             $mfa['frameworks']
         );
         $this->assertStringContainsString('Enable MFA for the root account', $mfa['remediation']);
@@ -132,7 +135,10 @@ final class ScoutSuiteReportTest extends TestCase
         );
         $frameworks = ['ISO27001-2022' => ['A.8.9', 'A.5.23'], 'CIS-3.0' => ['1.20']];
         $text = R::frameworksText($frameworks);
-        $this->assertSame('CIS-3.0: 1.20 | ISO27001-2022: A.8.9, A.5.23', R::frameworksText(R::keepFrameworks($frameworks)));
+        $this->assertSame(
+            'CIS-3.0: 1.20 | ISO27001-2022: A.8.9, A.5.23',
+            R::frameworksText(R::keepFrameworks($frameworks))
+        );
         $this->assertSame(['A.5.23', 'A.8.9'], R::isoControls($frameworks));
         $this->assertSame('ISO27001-2022', R::parseFrameworksText($text)[0]['name']);
         $this->assertTrue(R::parseFrameworksText($text)[0]['iso']);

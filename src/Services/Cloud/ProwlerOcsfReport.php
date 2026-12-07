@@ -24,7 +24,8 @@ namespace GlpiPlugin\Grcmanager\Services\Cloud;
  * « *.ocsf.json »), une liste d'objets « Detection Finding » (classe OCSF 2004).
  *
  * Sources officielles, lues au commit a38d6d62a563ff88646ccc102f682120ea10e72b du dépôt
- * https://github.com/prowler-cloud/prowler (liens courts : https://github.com/prowler-cloud/prowler/blob/a38d6d6/<fichier>) :
+ * https://github.com/prowler-cloud/prowler (lien court d'un fichier :
+ * https://github.com/prowler-cloud/prowler/blob/a38d6d6/<fichier>) :
  * - format et correspondance des champs : https://docs.prowler.com/user-guide/cli/tutorials/reporting
  *   (docs/user-guide/cli/tutorials/reporting.mdx), section « JSON-OCSF » et tableau « V4 Deprecations » ;
  * - code qui écrit le fichier : prowler/lib/outputs/ocsf/ocsf.py ;
@@ -141,7 +142,9 @@ final class ProwlerOcsfReport
                 continue;
             }
             // Constat mis en sourdine dans Prowler (status_id 3 « Suppressed ») : compté, non suivi.
-            if ((int) ($item['status_id'] ?? 0) === 3 || strtolower((string) ($item['status'] ?? '')) === 'suppressed') {
+            $suppressed = (int) ($item['status_id'] ?? 0) === 3
+                || strtolower((string) ($item['status'] ?? '')) === 'suppressed';
+            if ($suppressed) {
                 $accounts[$key]['muted']++;
                 continue;
             }

@@ -102,7 +102,10 @@ final class ProwlerOcsfReportTest extends TestCase
         $this->assertSame('ecs', $ecs['service']);
         $this->assertSame('eu-central-1', $ecs['region']);
         $this->assertSame('manufacturer-api:7', $ecs['resource_name']);
-        $this->assertSame('arn:aws:ecs:eu-central-1:123456789012:task-definition/manufacturer-api:7', $ecs['resource_uid']);
+        $this->assertSame(
+            'arn:aws:ecs:eu-central-1:123456789012:task-definition/manufacturer-api:7',
+            $ecs['resource_uid']
+        );
         $this->assertStringContainsString('DB_PASSWORD', $ecs['detail']);
         $this->assertStringContainsString('Secrets Manager', $ecs['remediation']);
         $this->assertStringContainsString('https://docs.aws.amazon.com/', $ecs['remediation']);

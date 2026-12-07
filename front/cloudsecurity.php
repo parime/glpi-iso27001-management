@@ -29,7 +29,8 @@ if (isset($_GET['example'])) {
     header('Content-Type: ' . ($scout ? 'text/javascript' : 'application/json') . '; charset=UTF-8');
     header('Content-Disposition: attachment; filename="'
         . ($scout ? 'scoutsuite_results_aws-example.js' : 'prowler-output-example.ocsf.json') . '"');
-    readfile(dirname(__DIR__) . '/resources/' . ($scout ? 'scoutsuite-results-example.js' : 'prowler-example.ocsf.json'));
+    $example = $scout ? 'scoutsuite-results-example.js' : 'prowler-example.ocsf.json';
+    readfile(dirname(__DIR__) . '/resources/' . $example);
 
     return;
 }

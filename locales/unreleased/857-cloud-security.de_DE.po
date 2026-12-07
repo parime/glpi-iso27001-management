@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d open cloud findings, %2$d of them critical or high."
+msgstr "%1$d offene Cloud-Feststellungen, davon %2$d kritisch oder hoch."
+
+msgid "%1$s report imported: %2$d account(s), %3$d open finding(s) of which %4$d new, %5$d finding(s) fixed since the previous report."
+msgstr "%1$s-Bericht importiert: %2$d Konto/Konten, %3$d offene Feststellung(en), davon %4$d neu, %5$d seit dem vorherigen Bericht behoben."
+
+msgid "%d resource(s)"
+msgstr "%d Ressource(n)"
+
+msgid "All accounts"
+msgstr "Alle Konten"
+
+msgid "Also azure, gcp or m365 instead of aws. Import the file ending in .ocsf.json from the output folder."
+msgstr "Auch azure, gcp oder m365 statt aws. Importieren Sie die Datei mit der Endung .ocsf.json aus dem Ordner output."
+
+msgid "Back to the cloud findings"
+msgstr "Zurück zu den Cloud-Feststellungen"
+
+msgid "Brings the results of the cloud configuration scanners Prowler and ScoutSuite into the ISMS: findings by cloud account and by service, with their severity and their CIS and ISO/IEC 27001 references, followed from one report to the next (new, still present, fixed)."
+msgstr "Übernimmt die Ergebnisse der Cloud-Konfigurationsscanner Prowler und ScoutSuite in das ISMS: Feststellungen nach Cloud-Konto und Dienst, mit Schweregrad und Verweisen auf CIS und ISO/IEC 27001, von einem Bericht zum nächsten verfolgt (neu, weiterhin vorhanden, behoben)."
+
+msgid "Check: %s"
+msgstr "Prüfung: %s"
+
+msgid "Choose a supplier you can see."
+msgstr "Wählen Sie einen Lieferanten, den Sie sehen können."
+
+msgid "Choose the JSON-OCSF report of Prowler (.json) or the results file of ScoutSuite (.js)."
+msgstr "Wählen Sie den JSON-OCSF-Bericht von Prowler (.json) oder die Ergebnisdatei von ScoutSuite (.js)."
+
+msgid "Choose the risk to treat"
+msgstr "Zu behandelndes Risiko wählen"
+
+msgid "Clear the filters"
+msgstr "Filter zurücksetzen"
+
+msgid "Cloud account linked to the supplier."
+msgstr "Cloud-Konto mit dem Lieferanten verknüpft."
+
+msgid "Cloud account: %s"
+msgstr "Cloud-Konto: %s"
+
+msgid "Cloud accounts"
+msgstr "Cloud-Konten"
+
+msgid "Cloud accounts analysed"
+msgstr "Analysierte Cloud-Konten"
+
+msgid "Cloud accounts at this supplier"
+msgstr "Cloud-Konten bei diesem Lieferanten"
+
+msgid "Cloud configuration findings"
+msgstr "Feststellungen zur Cloud-Konfiguration"
+
+msgid "Cloud: %1$s (%2$s)"
+msgstr "Cloud: %1$s (%2$s)"
+
+msgid "Configuration gaps found by Prowler or ScoutSuite in your accounts at this supplier (A.5.23). Read from the imported reports only."
+msgstr "Von Prowler oder ScoutSuite gefundene Konfigurationsabweichungen in Ihren Konten bei diesem Lieferanten (A.5.23). Nur aus den importierten Berichten gelesen."
+
+msgid "Deletes this import and the findings it was the last to see."
+msgstr "Löscht diesen Import und die Feststellungen, die er als letzter gesehen hat."
+
+msgid "Finding of the %1$s report of %2$s."
+msgstr "Feststellung aus dem %1$s-Bericht vom %2$s."
+
+msgid "Format not recognised: import the JSON-OCSF report of Prowler (file ending in .ocsf.json) or the scoutsuite_results_*.js file of ScoutSuite."
+msgstr "Format nicht erkannt: Importieren Sie den JSON-OCSF-Bericht von Prowler (Datei mit der Endung .ocsf.json) oder die Datei scoutsuite_results_*.js von ScoutSuite."
+
+msgid "Frameworks: %s"
+msgstr "Rahmenwerke: %s"
+
+msgid "ISO/IEC 27001, controls A.5.23 and A.8.9"
+msgstr "ISO/IEC 27001, Maßnahmen A.5.23 und A.8.9"
+
+msgid "Import a cloud report"
+msgstr "Cloud-Bericht importieren"
+
+msgid "Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js. It is read as data only: nothing in it is run."
+msgstr "Importieren Sie die Datei scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js. Sie wird nur als Daten gelesen: nichts darin wird ausgeführt."
+
+msgid "JSON or JS file, %d MB at most. The file itself is not kept: only the failed checks."
+msgstr "JSON- oder JS-Datei, höchstens %d MB. Die Datei selbst wird nicht aufbewahrt: nur die fehlgeschlagenen Prüfungen."
+
+msgid "Last report imported: %s"
+msgstr "Zuletzt importierter Bericht: %s"
+
+msgid "Linked to their supplier"
+msgstr "Mit ihrem Lieferanten verknüpft"
+
+msgid "Muted in the tool"
+msgstr "Im Werkzeug stummgeschaltet"
+
+msgid "New in the last report"
+msgstr "Neu im letzten Bericht"
+
+msgid "New: appeared in the last report. Still present: already in a previous report. Fixed: missing from a later report of the same account."
+msgstr "Neu: im letzten Bericht aufgetaucht. Weiterhin vorhanden: bereits in einem früheren Bericht. Behoben: fehlt in einem späteren Bericht desselben Kontos."
+
+msgid "No open finding"
+msgstr "Keine offene Feststellung"
+
+msgid "No open finding in the last cloud reports for this resource."
+msgstr "Keine offene Feststellung in den letzten Cloud-Berichten für diese Ressource."
+
+msgid "No report imported yet. Import a Prowler or ScoutSuite report to see the configuration gaps of your cloud accounts."
+msgstr "Noch kein Bericht importiert. Importieren Sie einen Prowler- oder ScoutSuite-Bericht, um die Konfigurationsabweichungen Ihrer Cloud-Konten zu sehen."
+
+msgid "No risk you can modify: create the risk first to add a treatment action."
+msgstr "Kein Risiko, das Sie ändern können: Legen Sie zuerst das Risiko an, um eine Behandlungsmaßnahme hinzuzufügen."
+
+msgid "None given by the tool"
+msgstr "Vom Werkzeug keine angegeben"
+
+msgid "Not linked to a supplier"
+msgstr "Nicht mit einem Lieferanten verknüpft"
+
+msgid "Nothing has been proposed for this finding yet."
+msgstr "Für diese Feststellung wurde noch nichts vorgeschlagen."
+
+msgid "Nothing is created without your click. The new record holds the finding, its account, its resource and the remediation advised by the tool; complete it with an owner and a due date."
+msgstr "Ohne Ihren Klick wird nichts angelegt. Der neue Datensatz enthält die Feststellung, ihr Konto, ihre Ressource und die vom Werkzeug empfohlene Behebung; ergänzen Sie ihn mit einem Verantwortlichen und einem Fälligkeitsdatum."
+
+msgid "Nothing was created: check your rights, and choose a risk you can modify for a treatment action."
+msgstr "Es wurde nichts angelegt: Prüfen Sie Ihre Rechte und wählen Sie für eine Behandlungsmaßnahme ein Risiko, das Sie ändern können."
+
+msgid "Only the first %d are shown: see the report of the tool for the others."
+msgstr "Nur die ersten %d werden angezeigt: die übrigen finden Sie im Bericht des Werkzeugs."
+
+msgid "Open critical or high cloud findings"
+msgstr "Offene kritische oder hohe Cloud-Feststellungen"
+
+msgid "Open findings by account and service"
+msgstr "Offene Feststellungen nach Konto und Dienst"
+
+msgid "Propose a non-conformity"
+msgstr "Eine Nichtkonformität vorschlagen"
+
+msgid "Propose a treatment action"
+msgstr "Eine Behandlungsmaßnahme vorschlagen"
+
+msgid "Proposed from the name of the supplier: check it, then click Link."
+msgstr "Anhand des Lieferantennamens vorgeschlagen: Prüfen Sie ihn und klicken Sie dann auf Verknüpfen."
+
+msgid "Public cloud security"
+msgstr "Sicherheit der Public Cloud"
+
+msgid "Remediation advised by the tool"
+msgstr "Vom Werkzeug empfohlene Behebung"
+
+msgid "Resource"
+msgstr "Ressource"
+
+msgid "Resource: %s"
+msgstr "Ressource: %s"
+
+msgid "Run Prowler or ScoutSuite on your accounts yourself, import the report after each run, link each account to its supplier, then handle the critical and high findings first. A non-conformity or a treatment action is proposed on click only. The plugin never connects to your cloud accounts and changes nothing there."
+msgstr "Führen Sie Prowler oder ScoutSuite selbst auf Ihren Konten aus, importieren Sie den Bericht nach jedem Lauf, verknüpfen Sie jedes Konto mit seinem Lieferanten und behandeln Sie zuerst die kritischen und hohen Feststellungen. Eine Nichtkonformität oder Behandlungsmaßnahme wird nur auf Klick vorgeschlagen. Das Plugin verbindet sich nie mit Ihren Cloud-Konten und ändert dort nichts."
+
+msgid "Run Prowler or ScoutSuite yourself, with a read-only account, then import the file it produced. The plugin never connects to your cloud accounts. Importing the same report again updates it without duplicates; a finding missing from a later report of the same account is marked fixed."
+msgstr "Führen Sie Prowler oder ScoutSuite selbst mit einem Nur-Lese-Konto aus und importieren Sie dann die erzeugte Datei. Das Plugin verbindet sich nie mit Ihren Cloud-Konten. Ein erneuter Import desselben Berichts aktualisiert ihn ohne Duplikate; eine Feststellung, die in einem späteren Bericht desselben Kontos fehlt, wird als behoben markiert."
+
+msgid "Service and resource"
+msgstr "Dienst und Ressource"
+
+msgid "Service: %s"
+msgstr "Dienst: %s"
+
+msgid "Since the previous report"
+msgstr "Seit dem vorherigen Bericht"
+
+msgid "Still present"
+msgstr "Weiterhin vorhanden"
+
+msgid "The file is not valid JSON, or it is truncated. It is read as data only: nothing in it is run."
+msgstr "Die Datei ist kein gültiges JSON oder sie ist abgeschnitten. Sie wird nur als Daten gelesen: nichts darin wird ausgeführt."
+
+msgid "The report holds no finding of a cloud account."
+msgstr "Der Bericht enthält keine Feststellung zu einem Cloud-Konto."
+
+msgid "This finding is fixed: nothing to propose."
+msgstr "Diese Feststellung ist behoben: nichts vorzuschlagen."
+
+msgid "To check by hand"
+msgstr "Manuell zu prüfen"
+
+msgid "Tool and check"
+msgstr "Werkzeug und Prüfung"
+
+msgid "What the tool found"
+msgstr "Was das Werkzeug gefunden hat"
+
+msgid "fixed on %s"
+msgstr "behoben am %s"

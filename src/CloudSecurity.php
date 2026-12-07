@@ -306,7 +306,14 @@ class CloudSecurity extends CommonGLPI
 
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $scanDate = (string) ($account['scan_date'] !== '' ? $account['scan_date'] : $now);
-        $accountId = self::accountId($entity, (string) $account['provider'], (string) $account['uid'], (string) $account['name'], $scanDate, $now);
+        $accountId = self::accountId(
+            $entity,
+            (string) $account['provider'],
+            (string) $account['uid'],
+            (string) $account['name'],
+            $scanDate,
+            $now
+        );
 
         $existing = $DB->request([
             'SELECT' => ['id'],
@@ -337,7 +344,9 @@ class CloudSecurity extends CommonGLPI
         $known = [];
         foreach (
             $DB->request([
-                'SELECT' => ['id', 'finding_key', 'first_seen', 'opened_at', 'last_seen', 'is_resolved'],
+                'SELECT' => [
+                    'id', 'finding_key', 'first_seen', 'opened_at', 'last_seen', 'is_resolved', 'date_resolved',
+                ],
                 'FROM'   => Tables::FINDINGS,
                 'WHERE'  => ['entities_id' => $entity, Tables::ACCOUNT_FK => $accountId, 'tool' => $tool],
             ]) as $known_row
@@ -349,7 +358,8 @@ class CloudSecurity extends CommonGLPI
         $new = 0;
         $still = 0;
         foreach ($account['findings'] as $finding) {
-            $resource = (string) ($finding['resource_uid'] !== '' ? $finding['resource_uid'] : $finding['resource_name']);
+            $resource = (string) ($finding['resource_uid'] !== ''
+                ? $finding['resource_uid'] : $finding['resource_name']);
             $key = Reports::findingKey(
                 $tool,
                 (string) $account['provider'],
@@ -363,7 +373,16 @@ class CloudSecurity extends CommonGLPI
                 continue;
             }
             $seen[$key] = true;
-            $openedAt = self::storeFinding($finding, $key, $known[$key] ?? null, $tool, $entity, $accountId, $importId, $scanDate);
+            $openedAt = self::storeFinding(
+                $finding,
+                $key,
+                $known[$key] ?? null,
+                $tool,
+                $entity,
+                $accountId,
+                $importId,
+                $scanDate
+            );
             if ($openedAt === $scanDate) {
                 $new++;
             } else {
@@ -521,8 +540,11 @@ class CloudSecurity extends CommonGLPI
         if ((string) $current['first_seen'] === '' || $scanDate < (string) $current['first_seen']) {
             $update['first_seen'] = $scanDate;
         }
-        // Rapport plus ancien rejoué : le constat garde l'état de l'analyse la plus récente.
-        if ($scanDate >= (string) $current['last_seen']) {
+        // Rapport plus ancien rejoué (y compris antérieur à la correction constatée) : le constat garde
+        // l'état de l'analyse la plus récente.
+        $resolvedLater = (int) $current['is_resolved'] === 1
+            && (string) ($current['date_resolved'] ?? '') !== '' && $scanDate < (string) $current['date_resolved'];
+        if ($scanDate >= (string) $current['last_seen'] && !$resolvedLater) {
             if ((int) $current['is_resolved'] === 1) {
                 // Corrigé puis revu : il réapparaît, nouveau à cette analyse.
                 $openedAt = $scanDate;
@@ -1061,8 +1083,8 @@ class CloudSecurity extends CommonGLPI
         $row['url'] = self::getFindingURL($row['id']);
         $row['item_url'] = '';
         $row['item_label'] = '';
-        if ((string) $row['itemtype'] !== '' && $row['items_id'] > 0 && is_a((string) $row['itemtype'], \CommonDBTM::class, true)) {
-            $itemtype = (string) $row['itemtype'];
+        $itemtype = (string) $row['itemtype'];
+        if ($itemtype !== '' && $row['items_id'] > 0 && is_a($itemtype, \CommonDBTM::class, true)) {
             $row['item_url'] = $itemtype::getFormURLWithID($row['items_id']);
             $row['item_label'] = $itemtype::getTypeName(1) . ' ' . $row['items_id'];
         }
@@ -1085,7 +1107,8 @@ class CloudSecurity extends CommonGLPI
             $accountId = 0;
         }
         $status = in_array($filters['status'] ?? '', self::STATUSES, true) ? (string) $filters['status'] : 'open';
-        $severity = in_array($filters['severity'] ?? '', Reports::SEVERITIES, true) ? (string) $filters['severity'] : '';
+        $severity = in_array($filters['severity'] ?? '', Reports::SEVERITIES, true)
+            ? (string) $filters['severity'] : '';
         $service = Reports::text($filters['service'] ?? '', 64);
 
         $where = [];
@@ -1118,20 +1141,22 @@ class CloudSecurity extends CommonGLPI
         foreach ($imports as &$import) {
             $latest[$import[Tables::ACCOUNT_FK]][(string) $import['tool']] ??= $import;
             $account = $accounts[$import[Tables::ACCOUNT_FK]] ?? null;
-            $import['account_label'] = $account === null ? '' : $account['provider_label'] . ' ' . $account['account_uid'];
+            $import['account_label'] = $account === null
+                ? '' : $account['provider_label'] . ' ' . $account['account_uid'];
             $import['tool_label'] = self::toolLabels()[(string) $import['tool']] ?? (string) $import['tool'];
             $import['scan_label'] = (string) Html::convDateTime((string) $import['scan_date']);
         }
         unset($import);
-        $suggestions = [];
         foreach ($accounts as $id => &$account) {
             $account['counts'] = self::openCounts([Tables::ACCOUNT_FK => $id]);
             $account['services'] = $byService[$id] ?? [];
             $account['latest'] = array_values($latest[$id] ?? []);
             $account['suggestion'] = 0;
             if ($account['suppliers_id'] === 0 && self::canManage()) {
-                $suggestions[$id] = self::supplierSuggestion((string) $account['provider'], (int) $account['entities_id']);
-                $account['suggestion'] = $suggestions[$id];
+                $account['suggestion'] = self::supplierSuggestion(
+                    (string) $account['provider'],
+                    (int) $account['entities_id']
+                );
             }
         }
         unset($account);
