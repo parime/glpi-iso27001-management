@@ -66,7 +66,8 @@ final class CveRecordRules
      * enregistrements réels : « 7-Zip » / « 7-Zip » chez ZDI, « Wireshark Foundation » /
      * « Wireshark », « TeamViewer » / « Remote Full Client », « curl » / « curl »...).
      *
-     * @var array<string, array{label: string, keyword: string, cpes: list<string>, vendors: list<string>, products: list<string>}>
+     * @var array<string, array{label: string, keyword: string, cpes: list<string>, vendors: list<string>,
+     *     products: list<string>}>
      */
     public const PRODUCTS = [
         '7zip'       => ['label' => '7-Zip', 'keyword' => '7-Zip', 'cpes' => ['7-zip:7-zip', '7-zip:7zip'],
@@ -79,7 +80,8 @@ final class CveRecordRules
             'vendors' => ['putty', 'simontatham'], 'products' => ['putty']],
         'winscp'     => ['label' => 'WinSCP', 'keyword' => 'WinSCP', 'cpes' => ['winscp:winscp'],
             'vendors' => ['winscp', 'martinprikryl'], 'products' => ['winscp']],
-        'filezilla'  => ['label' => 'FileZilla', 'keyword' => 'FileZilla', 'cpes' => ['filezilla-project:filezilla_client'],
+        'filezilla'  => ['label' => 'FileZilla', 'keyword' => 'FileZilla',
+            'cpes' => ['filezilla-project:filezilla_client'],
             'vendors' => ['filezilla'], 'products' => ['filezilla', 'filezillaclient']],
         'wireshark'  => ['label' => 'Wireshark', 'keyword' => 'Wireshark', 'cpes' => ['wireshark:wireshark'],
             'vendors' => ['wireshark'], 'products' => ['wireshark']],
@@ -242,7 +244,11 @@ final class CveRecordRules
             return self::UNKNOWN;
         }
         foreach (is_array($product['versions'] ?? null) ? $product['versions'] : [] as $entry) {
-            if (!is_array($entry) || !is_string($entry['version'] ?? null) || !self::isStatus($entry['status'] ?? null)) {
+            if (
+                !is_array($entry)
+                || !is_string($entry['version'] ?? null)
+                || !self::isStatus($entry['status'] ?? null)
+            ) {
                 return self::UNKNOWN;
             }
             $start = trim($entry['version']);
@@ -276,7 +282,11 @@ final class CveRecordRules
             $status = (string) $entry['status'];
             $changes = [];
             foreach (is_array($entry['changes'] ?? null) ? $entry['changes'] : [] as $change) {
-                if (!is_array($change) || !is_string($change['at'] ?? null) || !self::isStatus($change['status'] ?? null)) {
+                if (
+                    !is_array($change)
+                    || !is_string($change['at'] ?? null)
+                    || !self::isStatus($change['status'] ?? null)
+                ) {
                     return self::UNKNOWN;
                 }
                 $changes[] = $change;
@@ -396,7 +406,8 @@ final class CveRecordRules
         foreach (is_array($cve['configurations'] ?? null) ? $cve['configurations'] : [] as $configuration) {
             foreach (is_array($configuration['nodes'] ?? null) ? $configuration['nodes'] : [] as $node) {
                 foreach (is_array($node['cpeMatch'] ?? null) ? $node['cpeMatch'] : [] as $match) {
-                    if (is_array($match) && in_array(self::vendorProduct((string) ($match['criteria'] ?? '')), $cpes, true)) {
+                    $criteria = is_array($match) ? (string) ($match['criteria'] ?? '') : '';
+                    if (in_array(self::vendorProduct($criteria), $cpes, true)) {
                         return true;
                     }
                 }
@@ -411,7 +422,8 @@ final class CveRecordRules
      * ses noms d'éditeur et de produit.
      *
      * @param array<mixed> $affected
-     * @param array{label: string, keyword: string, cpes: list<string>, vendors: list<string>, products: list<string>} $product
+     * @param array{label: string, keyword: string, cpes: list<string>, vendors: list<string>,
+     *     products: list<string>} $product
      */
     private static function designates(array $affected, array $product): bool
     {

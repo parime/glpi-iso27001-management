@@ -158,7 +158,11 @@ final class DistroFixRules
             $ranges = [];
             $fixed = '';
             foreach (is_array($affected['ranges'] ?? null) ? $affected['ranges'] : [] as $range) {
-                if (!is_array($range) || ($range['type'] ?? '') !== 'ECOSYSTEM' || !is_array($range['events'] ?? null)) {
+                if (
+                    !is_array($range)
+                    || ($range['type'] ?? '') !== 'ECOSYSTEM'
+                    || !is_array($range['events'] ?? null)
+                ) {
                     continue;
                 }
                 $events = [];
@@ -244,8 +248,13 @@ final class DistroFixRules
      * @return list<array{distro: string, release: string, package: string, fixed: string}>|null Les
      *         correctifs qui couvrent chaque version de distribution, ou null si la CVE reste.
      */
-    public static function verdict(string $version, array $releases, bool $allKnown, array $packages, array $entries): ?array
-    {
+    public static function verdict(
+        string $version,
+        array $releases,
+        bool $allKnown,
+        array $packages,
+        array $entries
+    ): ?array {
         if (!$allKnown || $releases === [] || !DpkgVersion::isValid($version)) {
             return null;
         }

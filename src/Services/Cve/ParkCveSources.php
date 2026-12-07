@@ -74,7 +74,8 @@ final class ParkCveSources
      * début de chacun.
      *
      * @var array{settings?: array{distro: bool, cna: bool}, prefixes?: array<int, string>,
-     *     records?: array<string, array<string, list<array{provider: string, container: string, product: array<mixed>}>>>}
+     *     records?: array<string, array<string, list<array{provider: string, container: string,
+     *     product: array<mixed>}>>>}
      */
     private static array $cache = [];
 
@@ -145,7 +146,9 @@ final class ParkCveSources
         }
         $checked = [];
         foreach ($DB->request(['FROM' => Tables::DISTRO_CHECKS]) as $row) {
-            $checked[$row['cve_id'] . "\0" . $row['distro']] = $row['status'] === 'error' ? '' : (string) $row['checked_at'];
+            $checked[$row['cve_id'] . "\0" . $row['distro']] = $row['status'] === 'error'
+                ? ''
+                : (string) $row['checked_at'];
         }
         $cutoff = date('Y-m-d H:i:s', strtotime('-' . self::REFRESH_DAYS . ' days'));
         $due = [];
@@ -404,7 +407,10 @@ final class ParkCveSources
                 }
             }
         }
-        self::$cache = ['settings' => self::settings(), 'prefixes' => ParkVulnerabilitySync::prefixByCanonicalProduct()];
+        self::$cache = [
+            'settings' => self::settings(),
+            'prefixes' => ParkVulnerabilitySync::prefixByCanonicalProduct(),
+        ];
         foreach ($pairs as [$canonicalId, $version]) {
             self::reconcile($canonicalId, $version);
         }
@@ -427,7 +433,10 @@ final class ParkCveSources
         }
         $dismissed = [];
         foreach ($DB->request(['FROM' => Tables::DISMISSALS, 'WHERE' => $pair]) as $row) {
-            $dismissed[(string) $row['cve_id']] = ['origin' => (string) $row['origin'], 'reasons' => (string) $row['reasons']];
+            $dismissed[(string) $row['cve_id']] = [
+                'origin'  => (string) $row['origin'],
+                'reasons' => (string) $row['reasons'],
+            ];
         }
 
         $candidates = [];
@@ -573,7 +582,10 @@ final class ParkCveSources
                     continue;
                 }
                 $item = [
-                    'label'   => DistroFixRules::releaseLabel((string) ($reason['distro'] ?? ''), (string) ($reason['release'] ?? '')),
+                    'label'   => DistroFixRules::releaseLabel(
+                        (string) ($reason['distro'] ?? ''),
+                        (string) ($reason['release'] ?? '')
+                    ),
                     'package' => (string) ($reason['package'] ?? ''),
                     'fixed'   => (string) ($reason['fixed'] ?? ''),
                 ];
@@ -775,7 +787,10 @@ final class ParkCveSources
                     'ORDER'     => [OperatingSystemInventory::LINK_TABLE . '.id'],
                 ]) as $row
             ) {
-                $systems[(int) $row['items_id']] ??= [(string) ($row['os_name'] ?? ''), (string) ($row['os_version'] ?? '')];
+                $systems[(int) $row['items_id']] ??= [
+                    (string) ($row['os_name'] ?? ''),
+                    (string) ($row['os_version'] ?? ''),
+                ];
             }
             foreach (array_keys($ids) as $id) {
                 [$name, $osVersion] = $systems[$id] ?? ['', ''];

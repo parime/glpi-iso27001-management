@@ -51,14 +51,16 @@ final class CveRecordRulesTest extends TestCase
       {
         "providerMetadata": {"orgId": "00000000-0000-0000-0000-000000000002", "shortName": "CISA-ADP"},
         "affected": [
-          {"vendor": "7-zip", "product": "7zip", "cpes": ["cpe:2.3:a:7-zip:7zip:*:*:*:*:*:*:*:*"], "defaultStatus": "unknown",
+          {"vendor": "7-zip", "product": "7zip", "cpes": ["cpe:2.3:a:7-zip:7zip:*:*:*:*:*:*:*:*"],
+           "defaultStatus": "unknown",
            "versions": [{"version": "0", "lessThan": "24.09", "status": "affected", "versionType": "custom"}]}
         ]
       },
       {
         "providerMetadata": {"orgId": "00000000-0000-0000-0000-000000000003", "shortName": "demo-ADP"},
         "affected": [
-          {"vendor": "7-Zip", "product": "7-Zip", "versions": [{"version": "0", "lessThan": "99", "status": "affected", "versionType": "semver"}]}
+          {"vendor": "7-Zip", "product": "7-Zip",
+           "versions": [{"version": "0", "lessThan": "99", "status": "affected", "versionType": "semver"}]}
         ]
       }
     ]
@@ -105,7 +107,10 @@ JSON;
     {
         $matches = CveRecordRules::matchingProducts($this->record(), '7zip', 'CVE-2099-2001');
         // « 24.08 (x64) » n'est pas un numéro : le CNA ne permet pas de conclure, CISA-ADP oui.
-        $this->assertSame(['status' => 'affected', 'provider' => 'CISA-ADP'], CveRecordRules::evaluate($matches, '24.08'));
+        $this->assertSame(
+            ['status' => 'affected', 'provider' => 'CISA-ADP'],
+            CveRecordRules::evaluate($matches, '24.08')
+        );
         $this->assertSame(['status' => 'unknown', 'provider' => ''], CveRecordRules::evaluate($matches, '24.09'));
         $this->assertSame('unknown', CveRecordRules::evaluate($matches, '24.08 beta')['status']);
     }
@@ -117,7 +122,10 @@ JSON;
             'versions'      => [
                 ['version' => '1.0', 'status' => 'affected'],
                 ['version' => '2.0', 'lessThan' => '2.*', 'status' => 'affected', 'versionType' => 'semver',
-                    'changes' => [['at' => '2.5.1', 'status' => 'unaffected'], ['at' => '2.3', 'status' => 'unaffected']]],
+                    'changes' => [
+                        ['at' => '2.5.1', 'status' => 'unaffected'],
+                        ['at' => '2.3', 'status' => 'unaffected'],
+                    ]],
                 ['version' => '3.0', 'lessThanOrEqual' => '3.2', 'status' => 'affected', 'versionType' => 'semver'],
             ],
         ];
@@ -129,12 +137,14 @@ JSON;
         $this->assertSame('unaffected', CveRecordRules::status($product, '2.3'));
         $this->assertSame('affected', CveRecordRules::status($product, '3.2'));
         $this->assertSame('unaffected', CveRecordRules::status($product, '3.2.1'));
-        $this->assertSame('unknown', CveRecordRules::status(['versions' => [['version' => '1.0', 'status' => 'affected']]], '1.1'));
+        $this->assertSame('unknown', CveRecordRules::status($this->single('1.0'), '1.1'));
         // Bornes en texte libre ou type git : inconnu, jamais deviné.
-        $this->assertSame('unknown', CveRecordRules::status(['versions' => [['version' => '< 8.8.2', 'status' => 'affected']]], '8.8.1'));
-        $this->assertSame('unknown', CveRecordRules::status(['versions' => [['version' => '2.6.9 and earlier', 'status' => 'affected']]], '2.6.8'));
+        $this->assertSame('unknown', CveRecordRules::status($this->single('< 8.8.2'), '8.8.1'));
+        $this->assertSame('unknown', CveRecordRules::status($this->single('2.6.9 and earlier'), '2.6.8'));
         $this->assertSame('unknown', CveRecordRules::status(
-            ['versions' => [['version' => 'abc123', 'lessThan' => 'def456', 'status' => 'affected', 'versionType' => 'git']]],
+            ['versions' => [
+                ['version' => 'abc123', 'lessThan' => 'def456', 'status' => 'affected', 'versionType' => 'git'],
+            ]],
             '1.0'
         ));
     }
@@ -143,15 +153,18 @@ JSON;
     {
         $response = ['vulnerabilities' => [
             ['cve' => ['id' => 'CVE-2099-3001', 'vulnStatus' => 'Awaiting Analysis']],
-            ['cve' => ['id' => 'CVE-2099-3002', 'vulnStatus' => 'Analyzed', 'configurations' => [['nodes' => [['cpeMatch' => [
-                ['vulnerable' => true, 'criteria' => 'cpe:2.3:a:7-zip:7-zip:*:*:*:*:*:*:*:*', 'versionEndExcluding' => '24.09'],
-            ]]]]]]],
-            ['cve' => ['id' => 'CVE-2099-3003', 'vulnStatus' => 'Analyzed', 'configurations' => [['nodes' => [['cpeMatch' => [
-                ['vulnerable' => true, 'criteria' => 'cpe:2.3:a:demo:demo:*:*:*:*:*:*:*:*'],
-            ]]]]]]],
+            ['cve' => ['id' => 'CVE-2099-3002', 'vulnStatus' => 'Analyzed', 'configurations' => $this->configuration(
+                'cpe:2.3:a:7-zip:7-zip:*:*:*:*:*:*:*:*'
+            )]],
+            ['cve' => ['id' => 'CVE-2099-3003', 'vulnStatus' => 'Analyzed', 'configurations' => $this->configuration(
+                'cpe:2.3:a:demo:demo:*:*:*:*:*:*:*:*'
+            )]],
             ['cve' => ['id' => 'CVE-2099-3004', 'vulnStatus' => 'Rejected']],
         ]];
-        $this->assertSame(['CVE-2099-3001', 'CVE-2099-3003'], array_keys(CveRecordRules::cvesWithoutNvdRanges($response, '7zip')));
+        $this->assertSame(
+            ['CVE-2099-3001', 'CVE-2099-3003'],
+            array_keys(CveRecordRules::cvesWithoutNvdRanges($response, '7zip'))
+        );
         $this->assertSame([], CveRecordRules::cvesWithoutNvdRanges(['message' => 'error'], '7zip'));
     }
 
@@ -165,6 +178,28 @@ JSON;
         $this->assertNull(CveRecordRules::compare('1.0-beta', '1.0'));
         $this->assertSame('notepad++', CveRecordRules::normalizeName('Notepad++'));
         $this->assertSame('wiresharkfoundation', CveRecordRules::normalizeName('Wireshark Foundation'));
+    }
+
+    /**
+     * Produit à une seule version touchée.
+     *
+     * @return array<mixed>
+     */
+    private function single(string $version): array
+    {
+        return ['versions' => [['version' => $version, 'status' => 'affected']]];
+    }
+
+    /**
+     * `configurations` d'une CVE de NVD avec un seul critère CPE vulnérable.
+     *
+     * @return list<array<mixed>>
+     */
+    private function configuration(string $criteria): array
+    {
+        return [['nodes' => [['cpeMatch' => [
+            ['vulnerable' => true, 'criteria' => $criteria, 'versionEndExcluding' => '24.09'],
+        ]]]]];
     }
 
     /**
