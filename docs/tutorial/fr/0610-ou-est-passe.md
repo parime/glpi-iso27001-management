@@ -25,7 +25,7 @@ session.
 | Applications approuvées | GRC > Risques | GRC > Politiques et procédures |
 | Cadrage de la SoA, mesures bloquées, tests d'efficacité | GRC > Conformité | GRC > Mesures de sécurité (SoA) |
 | Référentiels | GRC > Conformité | GRC > Réglementations (activation : Configuration, onglet Référentiels) |
-| Mesures ReCyF, exigences NIS2 Italie (ACN) | hors menu (lien de la configuration) | GRC > Réglementations, si le référentiel est activé |
+| Mesures ReCyF, exigences NIS2 Italie (ACN) et NIS2 Portugal | hors menu (lien de la configuration) | GRC > Réglementations, si le référentiel est activé |
 | Exigences SMSI, enjeux et parties intéressées, matrice des responsabilités, contacts officiels, obligations | GRC > Conformité | GRC > Organisation du SMSI |
 | Décisions déléguées | Outils | GRC > Organisation du SMSI |
 | Registre des traitements, demandes d'exercice des droits, registre des violations | GRC > Conformité | GRC > Vie privée (RGPD) |

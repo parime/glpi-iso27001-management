@@ -28,6 +28,8 @@ parameters:
         - src/Services/Consistency
         - src/Services/Perimeter
         - src/Services/Acn
+        # Issue #1255 : catalogue et règles NIS2 Portugal (DL n.º 125/2025), PHP pur.
+        - src/Services/Dl125
         - src/Services/Lifecycle
         # Issue #1046 : avancement de la liste de démarrage de la configuration, PHP pur.
         - src/Services/Setup
