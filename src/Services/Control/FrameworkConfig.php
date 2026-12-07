@@ -73,7 +73,7 @@ final class FrameworkConfig
     }
 
     /**
-     * Référentiels actifs : une déclinaison nationale (ReCyF, ACN) ne l'est que si NIS2 l'est
+     * Référentiels actifs : une déclinaison nationale (ReCyF, ACN, DL 125/2025) ne l'est que si NIS2 l'est
      * (issue #1053, regroupements déclarés dans src/Config/Block, voir FrameworkFamilies).
      *
      * @return list<string>
@@ -247,6 +247,12 @@ final class FrameworkConfig
             FrameworkSelection::RECYF        => __(
                 'French NIS2 framework of ANSSI (ReCyF): a register with one record per measure, per GLPI entity set '
                     . 'as important or essential below; NIS2 is then assessed on these measures. Requires NIS2.',
+                'grcmanager'
+            ),
+            // Issue #1255 : déclinaison Portugal de NIS2, avec son registre par entité.
+            FrameworkSelection::DL125_PT     => __(
+                'Portuguese NIS2 law (Decree-Law 125/2025 and CNCS Regulation 756/2026): a register with one record '
+                    . 'per requirement, per GLPI entity classified below. Requires NIS2.',
                 'grcmanager'
             ),
             FrameworkSelection::SCF          => __(

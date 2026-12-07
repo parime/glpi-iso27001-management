@@ -54,6 +54,11 @@ final class FrameworkSelection
      * réglage propre ; il est désormais coché sous NIS2 (et dans le bloc ANSSI).
      */
     public const RECYF = 'recyf';
+    /**
+     * Issue #1255 : Decreto-Lei n.º 125/2025 et Regulamento n.º 756/2026 (CNCS), déclinaison Portugal
+     * de NIS2, avec son registre par entité.
+     */
+    public const DL125_PT = 'dl125_pt';
 
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
@@ -61,7 +66,7 @@ final class FrameworkSelection
      */
     public const OPTIONAL = [
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
-        self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF,
+        self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
     ];
 
     /**
@@ -89,6 +94,7 @@ final class FrameworkSelection
         self::ETSI_319401  => 'ETSI EN 319 401 V3.2.1',
         self::SCF          => 'Secure Controls Framework (SCF)',
         self::RECYF        => 'ReCyF (NIS2 France)',
+        self::DL125_PT     => 'NIS2 Portugal – DL 125/2025',
     ];
 
     /**

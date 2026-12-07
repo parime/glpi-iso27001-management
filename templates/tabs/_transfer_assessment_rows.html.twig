@@ -1,0 +1,48 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : formulaire d'un événement de perte (perte, quasi-accident, gain) #}
+{# Issue #615 : tableau des évaluations de transfert. Reçoit « rows » (TransferAssessment::viewRow()). #}
+<div class="table-responsive">
+  <table class="table table-sm table-vcenter mb-0">
+    <thead>
+      <tr>
+        <th>{{ __('Assessment', 'grcmanager') }}</th>
+        <th>{{ __('Destination country', 'grcmanager') }}</th>
+        <th>{{ __('Transfer tool', 'grcmanager') }}</th>
+        <th>{{ __('Conclusion', 'grcmanager') }}</th>
+        <th>{{ __('Next review', 'grcmanager') }}</th>
+        <th>{{ __('Points to handle', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><a href="{{ row.url }}"><i class="ti ti-world-share me-1" aria-hidden="true"></i>{{ row.name }}</a>
+            {% if row.date %}<div class="small text-muted">{{ row.date|formatted_date }}</div>{% endif %}</td>
+          <td>{{ row.country.name }} {% if row.country.label %}<span class="badge {{ row.country.class }} ms-1">{{ row.country.label }}</span>{% endif %}</td>
+          <td>{{ row.tool ?: '-' }}</td>
+          <td><span class="badge {{ row.conclusion[1] }}"><i class="ti {{ row.conclusion[2] }} me-1" aria-hidden="true"></i>{{ row.conclusion[0] }}</span></td>
+          <td>{{ row.next_review ? row.next_review|formatted_date : '-' }}</td>
+          <td>
+            {% for alert in row.alerts %}
+              <span class="badge {{ alert.blocking ? 'bg-red-subtle text-red-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ alert.label }}</span>
+            {% else %}
+              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Nothing to handle', 'grcmanager') }}</span>
+            {% endfor %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\FrameworkFamilyBlock;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
-/** Issue #1053 : réglementations européennes ; NIS2 avec ses déclinaisons nationales (ReCyF, ACN). */
+/** Issue #1053 : réglementations européennes ; NIS2 avec ses déclinaisons nationales (ReCyF, ACN, DL 125/2025). */
 final class FrameworksEuropeBlock extends FrameworkFamilyBlock
 {
     public static function order(): int
@@ -51,7 +51,7 @@ final class FrameworksEuropeBlock extends FrameworkFamilyBlock
             [
                 'group'    => 'nis2',
                 'parent'   => FrameworkSelection::NIS2,
-                'children' => [FrameworkSelection::RECYF, FrameworkSelection::ACN_IT],
+                'children' => [FrameworkSelection::RECYF, FrameworkSelection::ACN_IT, FrameworkSelection::DL125_PT],
             ],
             FrameworkSelection::DORA,
             FrameworkSelection::AI_ACT,
@@ -69,8 +69,9 @@ final class FrameworksEuropeBlock extends FrameworkFamilyBlock
             ),
             'children_label' => __('National implementation', 'grcmanager'),
             'labels'         => [
-                FrameworkSelection::RECYF  => __('France (ReCyF)', 'grcmanager'),
-                FrameworkSelection::ACN_IT => __('Italy (ACN)', 'grcmanager'),
+                FrameworkSelection::RECYF    => __('France (ReCyF)', 'grcmanager'),
+                FrameworkSelection::ACN_IT   => __('Italy (ACN)', 'grcmanager'),
+                FrameworkSelection::DL125_PT => __('Portugal (DL 125/2025)', 'grcmanager'),
             ],
         ]];
     }
