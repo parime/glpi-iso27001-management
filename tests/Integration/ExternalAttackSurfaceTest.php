@@ -166,13 +166,15 @@ final class ExternalAttackSurfaceTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(['example.test'], $service->asked, 'seul le domaine est envoyé');
 
         $hosts = self::hostsByName();
+        $names = array_keys($hosts);
+        sort($names);
         $this->assertSame(
             ['example.test', 'old-intranet.example.test', 'vpn.example.test', 'www.example.test'],
-            array_values(array_intersect(array_keys($hosts), [
-                'example.test', 'old-intranet.example.test', 'vpn.example.test', 'www.example.test',
-            ]))
+            $names,
+            'adresses e-mail, noms avec espaces, adresses IP et autres domaines ignorés'
         );
-        $this->assertCount(4, $hosts);
+        // Les inconnus de l'inventaire d'abord.
+        $this->assertSame(Rules::VERDICT_UNKNOWN, array_values($hosts)[0]['verdict']);
         $this->assertSame(Rules::VERDICT_KNOWN, $hosts['vpn.example.test']['verdict']);
         $this->assertSame(Rules::VERDICT_UNDECLARED, $hosts['www.example.test']['verdict']);
         $this->assertSame(Rules::VERDICT_UNKNOWN, $hosts['old-intranet.example.test']['verdict']);
