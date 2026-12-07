@@ -23,9 +23,9 @@ use Computer;
 use Config;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
-use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanConfig;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 use Html;
@@ -75,15 +75,15 @@ final class ConfigScanImportBlock extends ConfigBlock
 
     public static function data(): array
     {
-        $last = ConfigScanConfig::lastRun();
-        $relative = ConfigScanConfig::relativeDir();
+        $last = ConfigScanWatchSettings::lastRun();
+        $relative = ConfigScanWatchSettings::relativeDir();
 
         return [
             'config_scan_watch' => [
                 'relative'     => $relative,
                 'default'      => ConfigScanFolder::DEFAULT_RELATIVE,
-                'enabled'      => ConfigScanConfig::isEnabled(),
-                'found'        => $relative !== '' && ConfigScanConfig::directory() !== null,
+                'enabled'      => ConfigScanWatchSettings::isEnabled(),
+                'found'        => $relative !== '' && ConfigScanWatchSettings::directory() !== null,
                 'extensions'   => implode(', ', array_map(
                     static fn (string $ext): string => '.' . $ext,
                     ConfigScanParser::EXTENSIONS
@@ -124,7 +124,7 @@ final class ConfigScanImportBlock extends ConfigBlock
 
     private static function save(): void
     {
-        $saved = ConfigScanConfig::save(
+        $saved = ConfigScanWatchSettings::save(
             (string) ($_POST['configscan_watch_dir'] ?? ''),
             !empty($_POST['configscan_watch_enabled'])
         );
@@ -148,7 +148,7 @@ final class ConfigScanImportBlock extends ConfigBlock
         if ($saved['changes'] !== []) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);
         }
-        ConfigurationCompliance::syncCronState(ConfigScanConfig::isEnabled());
+        ConfigurationCompliance::syncCronState(ConfigScanWatchSettings::isEnabled());
         Session::addMessageAfterRedirect(htmlescape(__('Watched folder settings saved.', 'grcmanager')));
     }
 

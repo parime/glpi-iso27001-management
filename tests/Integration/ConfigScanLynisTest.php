@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use GlpiPlugin\Grcmanager\Config\Block\ConfigScanImportBlock;
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use GlpiPlugin\Grcmanager\Install\ConfigScanTables;
-use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanConfig;
+use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 
@@ -203,11 +203,11 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
     public function testWatchedFolderImportsAndFilesAway(): void
     {
         $relative = '_plugins/grcmanager/phpunit-933-' . $this->suffix;
-        $this->assertFalse(ConfigScanConfig::save('../outside', false)['saved']);
-        $this->assertFalse(ConfigScanConfig::save('', true)['saved'], 'No automatic import without a folder.');
-        $saved = ConfigScanConfig::save($relative, false);
+        $this->assertFalse(ConfigScanWatchSettings::save('../outside', false)['saved']);
+        $this->assertFalse(ConfigScanWatchSettings::save('', true)['saved'], 'No automatic import without a folder.');
+        $saved = ConfigScanWatchSettings::save($relative, false);
         $this->assertTrue($saved['saved']);
-        $dir = ConfigScanConfig::directory();
+        $dir = ConfigScanWatchSettings::directory();
         $this->assertNotNull($dir);
         $this->folder = $dir;
 
@@ -230,7 +230,7 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(3, glob($dir . '/' . ConfigScanFolder::IMPORTED . '/*-lynis-report.dat') ?: []);
         $this->assertCount(1, glob($dir . '/' . ConfigScanFolder::REJECTED . '/*-notes.log') ?: []);
         $this->assertSame([], ConfigScanFolder::pending($dir));
-        $this->assertSame(3, ConfigScanConfig::lastRun()['reports']);
+        $this->assertSame(3, ConfigScanWatchSettings::lastRun()['reports']);
 
         // Sans session : rapproché de tout ordinateur du nom, entité racine sinon, sans auteur.
         $hidden = (new \DbUtils())->getAllDataFromTable(ConfigScanTables::REPORTS, [

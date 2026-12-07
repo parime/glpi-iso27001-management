@@ -17,15 +17,16 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Services\Compliance;
+namespace GlpiPlugin\Grcmanager\Config;
 
 use Config;
+use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 
 /**
  * Issue #933 : réglages de l'import automatique depuis un dossier surveillé (contexte
  * plugin:grcmanager, supprimés à la désinstallation avec les autres réglages du plugin).
  */
-final class ConfigScanConfig
+final class ConfigScanWatchSettings
 {
     public const CONTEXT = 'plugin:grcmanager';
     /** Dossier surveillé, relatif à GLPI_VAR_DIR (vide : aucun). */

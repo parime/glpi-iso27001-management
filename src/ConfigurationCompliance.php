@@ -23,12 +23,11 @@ use CommonGLPI;
 use Computer;
 use CronTask;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Install\ConfigScanTables as Tables;
-use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanConfig;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanRules as Rules;
-use GlpiPlugin\Grcmanager\Services\Compliance\LynisParser;
 use GlpiPlugin\Grcmanager\Services\Compliance\XccdfParser;
 use GlpiPlugin\Grcmanager\Services\Control\DockerHardeningEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\DockerInventoryEvidenceProvider;
@@ -407,8 +406,8 @@ class ConfigurationCompliance extends CommonGLPI
     public static function importFolder(): array
     {
         $run = ['error' => '', 'files' => 0, 'reports' => 0, 'rejected' => 0];
-        $relative = ConfigScanConfig::relativeDir();
-        $dir = $relative === '' ? null : ConfigScanFolder::ensure(ConfigScanConfig::base(), $relative);
+        $relative = ConfigScanWatchSettings::relativeDir();
+        $dir = $relative === '' ? null : ConfigScanFolder::ensure(ConfigScanWatchSettings::base(), $relative);
         if ($dir === null) {
             $run['error'] = $relative === '' ? 'not_configured' : 'folder';
             self::saveRun($run);
@@ -447,7 +446,7 @@ class ConfigurationCompliance extends CommonGLPI
      */
     private static function saveRun(array $run): void
     {
-        ConfigScanConfig::saveLastRun(['date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s')] + $run);
+        ConfigScanWatchSettings::saveLastRun(['date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s')] + $run);
     }
 
     /**
@@ -485,7 +484,7 @@ class ConfigurationCompliance extends CommonGLPI
 
     public static function cronConfigscanimport(CronTask $task): int
     {
-        if (!ConfigScanConfig::isEnabled()) {
+        if (!ConfigScanWatchSettings::isEnabled()) {
             return 0;
         }
         $run = self::importFolder();
