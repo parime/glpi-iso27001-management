@@ -1,0 +1,69 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : fiche d'un questionnaire client : état, avancement, client (fournisseur ou entité),
+   dates. Les questions, l'import et l'export sont dans l'onglet « Questions ». #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if summary %}
+      <div class="col-12 mb-3" id="grc-customer-questionnaire-summary">
+         <span class="badge {{ summary.status.class }} me-1"><i class="ti {{ summary.status.icon }} me-1" aria-hidden="true"></i>{{ summary.status.label }}</span>
+         <span class="badge {{ summary.total > 0 and summary.answered == summary.total ? 'bg-green-lt' : 'bg-orange-lt' }} me-1"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d questions answered', 'grcmanager')|format(summary.answered, summary.total) }}</span>
+         {% if summary.source %}
+            <span class="badge bg-secondary-lt me-1"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ summary.source }}</span>
+         {% endif %}
+         {% if summary.total > 0 %}
+            <a class="btn btn-sm btn-primary ms-2" href="{{ summary.answers_url }}"><i class="ti ti-message-check me-1" aria-hidden="true"></i>{{ __('Answer the questions', 'grcmanager') }}</a>
+         {% else %}
+            <span class="small text-muted ms-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Import the file of the customer in the Questions tab.', 'grcmanager') }}</span>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. "Security questionnaire 2026 - Example Corp".', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status')) }}
+
+   {{ fields.smallTitle(__('Customer', 'grcmanager'), 'ti ti-building') }}
+   {{ fields.dropdownArrayField('customer_type', item.fields['customer_type'], customer_types, __('Type of customer', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('A customer recorded in Management > Suppliers, or an entity of GLPI (internal customer, subsidiary). The sheet of the supplier or of the entity shows the history of its questionnaires.', 'grcmanager')),
+   }) }}
+   {% if show_suppliers %}
+      {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Customer (supplier)', 'grcmanager'), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Used when the type of customer is "A supplier of GLPI".', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.dropdownField('Entity', 'customer_entities_id', item.fields['customer_entities_id'], __('Customer (entity)', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Used when the type of customer is "An entity of GLPI".', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('In charge', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+   }) }}
+
+   {{ fields.smallTitle(__('Dates', 'grcmanager'), 'ti ti-calendar') }}
+   {{ fields.dateField('date_received', item.fields['date_received'], __('Date received', 'grcmanager')) }}
+   {{ fields.dateField('date_due', item.fields['date_due'], __('Due date', 'grcmanager')) }}
+   {{ fields.dateField('date_sent', item.fields['date_sent'], __('Sent on', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Filled in with today when the status becomes "Sent to the customer".', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+{% endblock %}

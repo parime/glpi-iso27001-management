@@ -31,7 +31,8 @@ namespace GlpiPlugin\Grcmanager\Services\Scanner;
  * - hosts : adresse (ou nom) => nom d'hôte, pour chaque hôte analysé, même sans constat (un constat
  *   absent d'un hôte analysé par une analyse plus récente est considéré corrigé) ;
  * - findings : liste de { host, hostname, port, test_id, name, family, severity (CVSS 0-10), qod,
- *   cves (liste), solution_type, solution } ;
+ *   cves (liste), solution_type, solution }, plus score_source (ScannerReports::SCORE_*, issue #841,
+ *   '' si absent : score CVSS donné par l'outil) ;
  * - skipped : résultats d'information (gravité nulle, faux positifs, erreurs) non gardés ;
  * - truncated : true si le fichier dépassait le nombre de constats lus.
  */
@@ -42,6 +43,13 @@ interface ScannerReportParser
 
     /** Nom de l'outil, non traduit (nom propre). */
     public static function label(): string;
+
+    /**
+     * Extensions de fichier acceptées à l'envoi, en minuscules et sans point (issue #841).
+     *
+     * @return list<string>
+     */
+    public static function extensions(): array;
 
     /** Vrai si le début du fichier ressemble à ce format. */
     public static function accepts(string $head): bool;

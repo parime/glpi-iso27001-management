@@ -198,32 +198,36 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     {
         $id = (int) $this->getID();
         $where = ['plugin_grcmanager_securityincidents_id' => $id];
-        $tab = static fn (string $tab): string => self::getFormURLWithID($id) . '&forcetab=' . urlencode($tab);
+        $tab = static fn (string $tabItemtype): string => \GlpiPlugin\Grcmanager\TabLink::forItem(
+            self::class,
+            $id,
+            $tabItemtype
+        );
 
         return [
             [
                 'icon'  => \GlpiPlugin\Grcmanager\SecurityIncidentAction::getIcon(),
                 'label' => __('Action log', 'grcmanager'),
                 'count' => countElementsInTable(\GlpiPlugin\Grcmanager\SecurityIncidentAction::getTable(), $where),
-                'url'   => $tab(\GlpiPlugin\Grcmanager\SecurityIncidentAction::class . '$1'),
+                'url'   => $tab(\GlpiPlugin\Grcmanager\SecurityIncidentAction::class),
             ],
             [
                 'icon'  => \GlpiPlugin\Grcmanager\SecurityIncidentIoc::getIcon(),
                 'label' => __('IOC', 'grcmanager'),
                 'count' => countElementsInTable(\GlpiPlugin\Grcmanager\SecurityIncidentIoc::getTable(), $where),
-                'url'   => $tab(\GlpiPlugin\Grcmanager\SecurityIncidentIoc::class . '$1'),
+                'url'   => $tab(\GlpiPlugin\Grcmanager\SecurityIncidentIoc::class),
             ],
             [
                 'icon'  => 'ti ti-package',
                 'label' => _n('Item', 'Items', Session::getPluralNumber()),
                 'count' => countElementsInTable(PluginGrcmanagerSecurityIncident_Item::getTable(), $where),
-                'url'   => $tab(PluginGrcmanagerSecurityIncident_Item::class . '$1'),
+                'url'   => $tab(PluginGrcmanagerSecurityIncident_Item::class),
             ],
             [
                 'icon'  => Ticket::getIcon(),
                 'label' => __('Linked tickets', 'grcmanager'),
                 'count' => count(\GlpiPlugin\Grcmanager\SecurityIncidentTicket::getTicketIdsForIncident($id)),
-                'url'   => $tab(\GlpiPlugin\Grcmanager\SecurityIncidentTicket::class . '$1'),
+                'url'   => $tab(\GlpiPlugin\Grcmanager\SecurityIncidentTicket::class),
             ],
         ];
     }

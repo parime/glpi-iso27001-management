@@ -1,0 +1,115 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #857 : détail d'un constat cloud (Prowler ou ScoutSuite) et propositions sur clic
+   (non-conformité, action de traitement d'un risque). Contenu du rapport échappé par Twig. #}
+{% import '@grcmanager/_cloud_security_macros.html.twig' as cs %}
+{% set f = finding %}
+
+<div id="grc-cloud-finding" data-finding="{{ f.id }}">
+   <p><a href="{{ back }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the cloud findings', 'grcmanager') }}</a></p>
+
+   <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h3 class="card-title me-auto"><i class="ti ti-cloud-lock me-2" aria-hidden="true"></i>{{ f.title is empty ? f.check_id : f.title }}</h3>
+         {{ cs.severity(f.severity, levels) }}
+         {{ cs.tracking(f.status, tracking) }}
+      </div>
+      <div class="card-body">
+         <dl class="row mb-0">
+            <dt class="col-sm-3">{{ __('Account', 'grcmanager') }}</dt>
+            <dd class="col-sm-9">{% if account %}{{ cs.account(account) }}{% if account.supplier_url %}<div class="small"><a href="{{ account.supplier_url }}"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ account.supplier_name }}</a></div>{% endif %}{% endif %}</dd>
+            <dt class="col-sm-3">{{ __('Tool and check', 'grcmanager') }}</dt>
+            <dd class="col-sm-9">{{ f.tool_label }} · <span class="text-break">{{ f.check_id }}</span></dd>
+            {% if f.service or f.region %}
+               <dt class="col-sm-3">{{ __('Service', 'grcmanager') }}</dt>
+               <dd class="col-sm-9">{% if f.service %}<span class="badge bg-azure-lt me-1"><i class="ti ti-box me-1" aria-hidden="true"></i>{{ f.service }}</span>{% endif %}{{ f.region }}</dd>
+            {% endif %}
+            {% if f.resource_uid or f.resource_name or samples is not empty %}
+               <dt class="col-sm-3">{{ __('Resource', 'grcmanager') }}</dt>
+               <dd class="col-sm-9 text-break">
+                  {% if f.resource_name %}<div class="fw-bold">{{ f.resource_name }}</div>{% endif %}
+                  {% if f.resource_uid and f.resource_uid != f.resource_name %}<div class="small text-muted">{{ f.resource_uid }}</div>{% endif %}
+                  {% if f.resource_type %}<div class="small text-muted">{{ f.resource_type }}</div>{% endif %}
+                  {% if samples is not empty %}
+                     <div class="small">{{ __('%d resource(s)', 'grcmanager')|format(f.resource_count) }}</div>
+                     <ul class="small mb-0">{% for sample in samples %}<li class="text-break">{{ sample }}</li>{% endfor %}</ul>
+                     {% if f.resource_count > samples|length %}<div class="small text-muted">{{ __('Only the first %d are shown: see the report of the tool for the others.', 'grcmanager')|format(samples|length) }}</div>{% endif %}
+                  {% endif %}
+               </dd>
+            {% endif %}
+            <dt class="col-sm-3">{{ __('Frameworks', 'grcmanager') }}</dt>
+            <dd class="col-sm-9 small">{% if f.framework_list is empty %}<span class="text-muted">{{ __('None given by the tool', 'grcmanager') }}</span>{% else %}{{ cs.frameworks(f) }}{% endif %}</dd>
+            <dt class="col-sm-3">{{ __('First seen', 'grcmanager') }}</dt>
+            <dd class="col-sm-9">{{ f.first_seen_label }}</dd>
+            <dt class="col-sm-3">{{ __('Last seen', 'grcmanager') }}</dt>
+            <dd class="col-sm-9">{{ f.last_seen_label }}{% if f.is_resolved %} <span class="small text-muted">({{ __('fixed on %s', 'grcmanager')|format(f.resolved_label) }})</span>{% endif %}</dd>
+         </dl>
+      </div>
+   </div>
+
+   {% for block in [
+      {'key': 'detail', 'icon': 'ti ti-file-description', 'title': __('What the tool found', 'grcmanager')},
+      {'key': 'risk', 'icon': 'ti ti-alert-triangle', 'title': __('Risk', 'grcmanager')},
+      {'key': 'remediation', 'icon': 'ti ti-tool', 'title': __('Remediation advised by the tool', 'grcmanager')}
+   ] %}
+      {% if f[block.key] is not empty %}
+         <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title"><i class="{{ block.icon }} me-2" aria-hidden="true"></i>{{ block.title }}</h3></div>
+            <div class="card-body text-break">{{ f[block.key]|nl2br }}</div>
+         </div>
+      {% endif %}
+   {% endfor %}
+
+   <div class="card mb-3" id="grc-cloud-proposal">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-checklist me-2" aria-hidden="true"></i>{{ __('Follow-up', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         {% if f.item_url %}
+            <a href="{{ f.item_url }}"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ f.item_label }}</a>
+         {% elseif f.is_resolved %}
+            <span class="text-muted">{{ __('This finding is fixed: nothing to propose.', 'grcmanager') }}</span>
+         {% elseif can_manage and types is not empty %}
+            <p class="small text-muted">{{ __('Nothing is created without your click. The new record holds the finding, its account, its resource and the remediation advised by the tool; complete it with an owner and a due date.', 'grcmanager') }}</p>
+            <div class="d-flex flex-wrap gap-3">
+               {% if types.nonconformity is defined %}
+                  <form method="post" action="{{ action }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="finding" value="{{ f.id }}">
+                     <input type="hidden" name="type" value="nonconformity">
+                     <button type="submit" name="propose_cloud" value="1" class="btn btn-outline-primary"><i class="ti ti-alert-square me-1" aria-hidden="true"></i>{{ __('Propose a non-conformity', 'grcmanager') }}</button>
+                  </form>
+               {% endif %}
+               {% if types.treatment is defined %}
+                  <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="finding" value="{{ f.id }}">
+                     <input type="hidden" name="type" value="treatment">
+                     {% if risks is empty %}
+                        <span class="small text-muted">{{ __('No risk you can modify: create the risk first to add a treatment action.', 'grcmanager') }}</span>
+                     {% else %}
+                        <select name="risks_id" class="form-select w-auto" required aria-label="{{ __('Risk', 'grcmanager') }}">
+                           <option value="">{{ __('Choose the risk to treat', 'grcmanager') }}</option>
+                           {% for id, title in risks %}<option value="{{ id }}">{{ title }}</option>{% endfor %}
+                        </select>
+                        <button type="submit" name="propose_cloud" value="1" class="btn btn-outline-primary"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Propose a treatment action', 'grcmanager') }}</button>
+                     {% endif %}
+                  </form>
+               {% endif %}
+            </div>
+         {% else %}
+            <span class="text-muted">{{ __('Nothing has been proposed for this finding yet.', 'grcmanager') }}</span>
+         {% endif %}
+      </div>
+   </div>
+</div>

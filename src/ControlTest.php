@@ -21,6 +21,7 @@ use CommonGLPI;
 use Config;
 use CronTask;
 use Document;
+use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ControlTestBase;
@@ -853,7 +854,7 @@ class ControlTest extends ControlTestBase
      */
     public static function getControlTabURL(int $controlsId): string
     {
-        return Control::getFormURLWithID($controlsId) . '&forcetab=' . urlencode(self::class . '$1');
+        return TabLink::forItem(Control::class, $controlsId, self::class);
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
@@ -953,7 +954,7 @@ class ControlTest extends ControlTestBase
             'sample_url'      => ControlTestSample::getFormURL(),
             'review_enabled'  => self::isReviewEnabled(),
             'technical_threshold' => ControlTestRules::TECHNICAL_PARTIAL_THRESHOLD,
-            'documents_url'   => Control::getFormURLWithID($controlsId) . '&forcetab=Document_Item$1',
+            'documents_url'   => TabLink::forItem(Control::class, $controlsId, Document_Item::class),
             'today'           => date('Y-m-d'),
             'form_url'        => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/controltest.form.php',
             // Listes déroulantes natives de GLPI (utilisateurs actifs que la session peut voir).

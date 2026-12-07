@@ -1,0 +1,285 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #856 : surface d'attaque externe passive (A.5.9, A.8.20, A.8.22), noms des entités de la
+   personne. Recherche sur clic seulement, import d'un export déjà réalisé ; rien n'est modifié. #}
+{% macro badge(color, icon, text, title) %}<span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis text-nowrap"{% if title %} title="{{ title }}"{% endif %}><i class="{{ icon }} me-1" aria-hidden="true"></i>{{ text }}</span>{% endmacro %}
+
+<div id="grc-attack-surface">
+   {% if not enabled %}
+      <div class="alert alert-info" id="grc-attack-surface-disabled">
+         <i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('The search in the certificate transparency logs is disabled: no request leaves GLPI. You can still import an export already made with Shodan or Censys.', 'grcmanager') }}
+         {% if settings_url %}
+            <a href="{{ settings_url }}" class="ms-1"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Enable it in the Connectors tab of the configuration', 'grcmanager') }}</a>
+         {% else %}
+            {{ __('Ask an administrator to enable it.', 'grcmanager') }}
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {# Synthèse. #}
+   <div class="row row-cards mb-3">
+      {% set cards = [
+         {'value': summary.active, 'label': __('Domains searched', 'grcmanager'), 'help': _n('%d domain watched', '%d domains watched', summary.domains, 'grcmanager')|format(summary.domains), 'icon': 'ti ti-world', 'color': summary.active == 0 ? 'secondary' : 'primary'},
+         {'value': summary.hosts, 'label': __('Published names found', 'grcmanager'), 'help': __('Certificate logs and imported exports', 'grcmanager'), 'icon': 'ti ti-world-www', 'color': summary.hosts == 0 ? 'secondary' : 'primary'},
+         {'value': summary.unknown, 'label': __('Unknown to the inventory', 'grcmanager'), 'help': _n('%d publication not declared', '%d publications not declared', summary.undeclared, 'grcmanager')|format(summary.undeclared), 'icon': 'ti ti-alert-octagon', 'color': summary.hosts == 0 ? 'secondary' : (summary.unknown > 0 ? 'danger' : 'success')},
+         {'value': summary.services, 'label': __('Exposed services imported', 'grcmanager'), 'help': _n('%d without a known asset', '%d without a known asset', summary.unknown_services, 'grcmanager')|format(summary.unknown_services), 'icon': 'ti ti-plug', 'color': summary.services == 0 ? 'secondary' : (summary.unknown_services > 0 ? 'warning' : 'success')},
+      ] %}
+      {% for card in cards %}
+         <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body">
+            <div class="d-flex align-items-center">
+               <span class="badge bg-{{ card.color }}-subtle text-{{ card.color }}-emphasis me-2 fs-3"><i class="{{ card.icon }}" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold fs-3">{{ card.value }}</div>
+                  <div class="small">{{ card.label }}</div>
+               </div>
+            </div>
+            <div class="small text-muted mt-1">{{ card.help }}</div>
+         </div></div></div>
+      {% endfor %}
+   </div>
+
+   {# Domaines surveillés. #}
+   <div class="card mb-3" id="grc-attack-surface-domains">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-world me-2" aria-hidden="true"></i>{{ __('Watched domains', 'grcmanager') }}</h3>
+         {% if settings_url %}
+            <div class="card-actions"><a href="{{ settings_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Manage the domains', 'grcmanager') }}</a></div>
+         {% endif %}
+      </div>
+      <div class="card-body">
+         <p class="text-muted small mb-2"><i class="ti ti-lock-access me-1" aria-hidden="true"></i>{{ __('The search only sends the domain name to the public service %s, which lists the certificates published in the certificate transparency logs. No server of yours is contacted.', 'grcmanager')|format(service_name) }} <a href="{{ service_url }}" target="_blank" rel="noopener noreferrer">{{ service_name }}</a></p>
+         {% if domains is empty %}
+            <div class="alert alert-info mb-0" id="grc-attack-surface-no-domain"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No domain watched yet: an administrator adds and enables them in the Connectors tab of the configuration.', 'grcmanager') }}</div>
+         {% else %}
+            <div class="table-responsive" tabindex="0">
+               <table class="table table-sm table-hover align-middle mb-0">
+                  <thead><tr>
+                     <th>{{ __('Domain', 'grcmanager') }}</th>
+                     <th>{{ __('Search', 'grcmanager') }}</th>
+                     <th>{{ __('Last search', 'grcmanager') }}</th>
+                     <th>{{ __('Names found', 'grcmanager') }}</th>
+                     {% if can_manage %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
+                  </tr></thead>
+                  <tbody>
+                  {% for d in domains %}
+                     <tr data-domain="{{ d.name }}">
+                        <td class="fw-bold">{{ d.name }}</td>
+                        <td>{{ d.is_active ? _self.badge('success', 'ti ti-circle-check', __('Enabled', 'grcmanager')) : _self.badge('secondary', 'ti ti-circle-dashed', __('Disabled', 'grcmanager')) }}</td>
+                        <td class="small">
+                           {% if d.last_check is empty %}
+                              {{ __('Never searched', 'grcmanager') }}
+                           {% else %}
+                              {{ d.last_check }}
+                              {{ d.status == 'ok' ? _self.badge('success', 'ti ti-check', d.status_label) : _self.badge('warning', 'ti ti-clock-exclamation', d.status_label) }}
+                           {% endif %}
+                        </td>
+                        <td>{{ d.hosts_found }}</td>
+                        {% if can_manage %}
+                           <td class="text-end">
+                              {% if enabled and d.is_active %}
+                                 <form method="post" action="{{ action }}" class="d-inline">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ d.id }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary" name="search_domain" value="1" title="{{ __('Can take up to a minute: the public service is sometimes slow.', 'grcmanager') }}"><i class="ti ti-search me-1" aria-hidden="true"></i>{{ __('Search now', 'grcmanager') }}</button>
+                                 </form>
+                              {% endif %}
+                           </td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   </div>
+
+   {# Noms publiés et rapprochement avec l'inventaire. #}
+   <div class="card mb-3" id="grc-attack-surface-hosts">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-world-www me-2" aria-hidden="true"></i>{{ __('Published names', 'grcmanager') }}</h3>
+         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ hosts|length }}</span></div>
+      </div>
+      {% if hosts is empty %}
+         <div class="card-body"><div class="alert alert-info mb-0" id="grc-attack-surface-no-host"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No name found yet: search an enabled domain, or import an export below.', 'grcmanager') }}</div></div>
+      {% else %}
+         <div class="table-responsive" tabindex="0">
+            <table class="table table-sm card-table table-hover align-middle mb-0">
+               <thead><tr>
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  <th>{{ __('Name', 'grcmanager') }}</th>
+                  <th>{{ __('Seen in', 'grcmanager') }}</th>
+                  <th>{{ __('Certificate', 'grcmanager') }}</th>
+                  <th>{{ __('In the inventory', 'grcmanager') }}</th>
+                  {% if can_manage or appliance_form or flow_form %}<th>{{ __('Proposals', 'grcmanager') }}</th>{% endif %}
+               </tr></thead>
+               <tbody>
+               {% for h in hosts %}
+                  {% set v = verdicts[h.verdict] %}
+                  {% set m = h.matches %}
+                  <tr data-host="{{ h.hostname }}" data-verdict="{{ h.verdict }}">
+                     <td>{{ _self.badge(v.color, v.icon, v.label) }}</td>
+                     <td>
+                        <div class="fw-bold text-break">{{ h.hostname }}</div>
+                        {% if h.wildcard %}<div>{{ _self.badge('info', 'ti ti-asterisk', __('Wildcard certificate', 'grcmanager'), __('A certificate covers every name under this one', 'grcmanager')) }}</div>{% endif %}
+                        {% if h.review_comment %}<div class="small text-muted"><i class="ti ti-message me-1" aria-hidden="true"></i>{{ h.review_comment }}</div>{% endif %}
+                     </td>
+                     <td>
+                        {% for s in h.sources %}{% if sources[s] is defined %}{{ _self.badge('blue', sources[s].icon, sources[s].label) }} {% endif %}{% endfor %}
+                     </td>
+                     <td class="small">
+                        {% if h.cert_expiry %}
+                           {{ h.cert_expired ? _self.badge('secondary', 'ti ti-certificate-off', __('Expired on %s', 'grcmanager')|format(h.cert_expiry)) : _self.badge('green', 'ti ti-certificate', __('Valid until %s', 'grcmanager')|format(h.cert_expiry)) }}
+                           <div class="text-muted">{{ h.issuer }} ({{ _n('%d certificate', '%d certificates', h.cert_count, 'grcmanager')|format(h.cert_count) }})</div>
+                        {% else %}
+                           <span class="text-muted">-</span>
+                        {% endif %}
+                     </td>
+                     <td class="small">
+                        {% for a in m.assets %}<div><i class="ti ti-device-desktop me-1" aria-hidden="true"></i><a href="{{ a.url }}">{{ a.name }}</a> <span class="text-muted">({{ a.type }})</span></div>{% endfor %}
+                        {% for r in m.records %}<div><i class="ti ti-world me-1" aria-hidden="true"></i>{{ __('DNS record of %s', 'grcmanager')|format(r) }}</div>{% endfor %}
+                        {% for c in m.certificates %}<div><i class="ti ti-certificate me-1" aria-hidden="true"></i>{{ __('Certificate %s', 'grcmanager')|format(c) }}</div>{% endfor %}
+                        {% for t in m.traefik %}<div><i class="ti ti-route me-1" aria-hidden="true"></i>{{ __('Traefik route of %s', 'grcmanager')|format(t) }}</div>{% endfor %}
+                        {% for k in m.monitors %}<div><i class="ti ti-activity-heartbeat me-1" aria-hidden="true"></i>{% if uptime_kuma_url %}<a href="{{ uptime_kuma_url }}">{{ __('Uptime Kuma monitor %s', 'grcmanager')|format(k) }}</a>{% else %}{{ __('Uptime Kuma monitor %s', 'grcmanager')|format(k) }}{% endif %}</div>{% endfor %}
+                        {% if m.published %}<div>{{ _self.badge('orange', 'ti ti-world-upload', __('Published on the Internet (network flows)', 'grcmanager')) }}</div>{% endif %}
+                        {% if h.verdict == 'unknown' %}<span class="text-muted">{{ __('Nothing matches this name.', 'grcmanager') }}</span>{% endif %}
+                     </td>
+                     {% if can_manage or appliance_form or flow_form %}
+                        <td class="small">
+                           {% if h.verdict == 'unknown' and appliance_form %}
+                              <a class="btn btn-sm btn-ghost-primary mb-1" href="{{ appliance_form }}"><i class="ti ti-apps me-1" aria-hidden="true"></i>{{ __('Declare the application', 'grcmanager') }}</a>
+                           {% endif %}
+                           {% if h.verdict in ['unknown', 'undeclared'] and flow_form %}
+                              <a class="btn btn-sm btn-ghost-primary mb-1" href="{{ flow_form }}"><i class="ti ti-world-upload me-1" aria-hidden="true"></i>{{ __('Declare the publication', 'grcmanager') }}</a>
+                           {% endif %}
+                           {% if can_manage %}
+                              {% if h.verdict == 'reviewed' %}
+                                 <form method="post" action="{{ action }}" class="d-inline">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ h.id }}">
+                                    <button type="submit" class="btn btn-sm btn-ghost-secondary" name="unreview_host" value="1"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Review again', 'grcmanager') }}</button>
+                                 </form>
+                              {% elseif h.verdict != 'known' %}
+                                 <form method="post" action="{{ action }}" class="d-flex gap-1">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ h.id }}">
+                                    <label class="visually-hidden" for="grc-review-{{ h.id }}">{{ __('Comment', 'grcmanager') }}</label>
+                                    <input type="text" class="form-control form-control-sm" id="grc-review-{{ h.id }}" name="review_comment" maxlength="255" placeholder="{{ __('Why (decommissioned, test...)', 'grcmanager') }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary text-nowrap" name="review_host" value="1"><i class="ti ti-eye-check me-1" aria-hidden="true"></i>{{ __('Mark as reviewed', 'grcmanager') }}</button>
+                                 </form>
+                              {% endif %}
+                           {% endif %}
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {# Services exposés importés. #}
+   <div class="card mb-3" id="grc-attack-surface-services">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-plug me-2" aria-hidden="true"></i>{{ __('Exposed services (imported exports)', 'grcmanager') }}</h3>
+         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ services|length }}</span></div>
+      </div>
+      {% if services is empty %}
+         <div class="card-body"><div class="alert alert-info mb-0" id="grc-attack-surface-no-service"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No export imported yet.', 'grcmanager') }}</div></div>
+      {% else %}
+         <div class="table-responsive" tabindex="0">
+            <table class="table table-sm card-table table-hover align-middle mb-0">
+               <thead><tr>
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  <th>{{ __('Address', 'grcmanager') }}</th>
+                  <th>{{ __('Port', 'grcmanager') }}</th>
+                  <th>{{ __('Service', 'grcmanager') }}</th>
+                  <th>{{ __('Names', 'grcmanager') }}</th>
+                  <th>{{ __('Known vulnerabilities', 'grcmanager') }}</th>
+                  <th>{{ __('Source', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for s in services %}
+                  <tr data-service="{{ s.ip }}:{{ s.port }}">
+                     <td>
+                        {% if s.assets is empty %}
+                           {{ _self.badge('danger', 'ti ti-alert-octagon', __('Unknown to the inventory', 'grcmanager')) }}
+                        {% else %}
+                           {% for a in s.assets %}<div><a href="{{ a.url }}">{{ a.name }}</a> <span class="small text-muted">({{ a.type }})</span></div>{% endfor %}
+                        {% endif %}
+                     </td>
+                     <td class="text-nowrap">{{ s.ip }}</td>
+                     <td class="text-nowrap">{{ s.port }}/{{ s.transport }}</td>
+                     <td class="small">{{ s.service ?: '-' }}</td>
+                     <td class="small text-break">{{ s.hostnames|join(', ') ?: '-' }}</td>
+                     <td>
+                        {% if s.vulns is empty %}
+                           <span class="text-muted">-</span>
+                        {% else %}
+                           {{ _self.badge('red', 'ti ti-bug', _n('%d CVE', '%d CVE', s.vulns|length, 'grcmanager')|format(s.vulns|length), s.vulns|join(', ')) }}
+                        {% endif %}
+                     </td>
+                     <td class="small">{{ sources[s.source] is defined ? sources[s.source].label : s.source }}<div class="text-muted">{{ s.observed_at }}</div></td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {# Import d'un export Shodan ou Censys. #}
+   {% if can_manage %}
+      <div class="card mb-3" id="grc-attack-surface-import">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-file-import me-2" aria-hidden="true"></i>{{ __('Import an export from Shodan or Censys', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            <p class="text-muted small"><i class="ti ti-lock-access me-1" aria-hidden="true"></i>{{ __('Optional. GLPI never queries Shodan or Censys: choose a file your team has already downloaded. The file is read then forgotten; importing it again updates the same lines, without duplicates.', 'grcmanager') }}</p>
+            <ul class="small text-muted">
+               <li><strong>Shodan</strong> : {{ __('data file of the website or of the "shodan download" command (.json or .json.gz, one banner per line).', 'grcmanager') }} <a href="https://help.shodan.io/mastery/working-with-shodan-data-files" target="_blank" rel="noopener noreferrer">{{ __('Format', 'grcmanager') }}</a></li>
+               <li><strong>Censys</strong> : {{ __('JSON host records of Censys Search (result list of the command line tool, or a single host).', 'grcmanager') }} <a href="https://docs.censys.com/docs/ls-hosts" target="_blank" rel="noopener noreferrer">{{ __('Format', 'grcmanager') }}</a></li>
+            </ul>
+            <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <div class="col-md-3">
+                  <label class="form-label" for="grc-attack-surface-source">{{ __('Source', 'grcmanager') }}</label>
+                  <select class="form-select" id="grc-attack-surface-source" name="source" required>
+                     <option value="shodan">Shodan</option>
+                     <option value="censys">Censys</option>
+                  </select>
+               </div>
+               <div class="col-md-5">
+                  <label class="form-label" for="grc-attack-surface-file">{{ __('Export file', 'grcmanager') }}</label>
+                  <input type="file" class="form-control" id="grc-attack-surface-file" name="export_file" accept=".json,.gz,.ndjson,application/json,application/gzip" required>
+                  <div class="form-text">{{ __('At most %s.', 'grcmanager')|format(max_upload_label) }}</div>
+               </div>
+               <div class="col-md-4">
+                  <button type="submit" class="btn btn-primary" name="import_export" value="1"><i class="ti ti-upload me-1" aria-hidden="true"></i>{{ __('Import', 'grcmanager') }}</button>
+               </div>
+            </form>
+            {% if services is not empty %}
+               <form method="post" action="{{ action }}" class="mt-3 d-flex gap-2 flex-wrap">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="clear_import" value="1">
+                  {% for key in ['shodan', 'censys'] %}
+                     <button type="submit" class="btn btn-sm btn-ghost-danger" name="source" value="{{ key }}" onclick="return confirm('{{ __('Remove the services imported from this source in the current entity?', 'grcmanager')|e('js') }}');"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove the %s import', 'grcmanager')|format(sources[key].label) }}</button>
+                  {% endfor %}
+               </form>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
+</div>

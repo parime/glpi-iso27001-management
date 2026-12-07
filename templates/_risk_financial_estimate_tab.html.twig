@@ -1,0 +1,189 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #541 : onglet « Estimation financière » du risque : estimation saisie avant et après
+   traitement, repères (historique des pertes #1183, BIA), coût et retour sur investissement des
+   actions du plan. La cotation qualitative du risque n'est pas modifiée. #}
+<div class="card mb-3" id="{{ anchor }}">
+  <div class="card-body">
+    <p class="text-muted small">
+      <i class="ti ti-info-circle me-1"></i>{{ __('Optional. Estimate in money what this risk could cost each year, before and after treatment, to compare it with the cost of the treatment actions. The probability x impact assessment of the risk is not changed.', 'grcmanager') }}
+    </p>
+
+    <div class="row g-3 mb-3">
+      <div class="col-lg-7">
+        <div class="border rounded p-3 h-100" id="grc-financial-estimate-result">
+          <h5 class="mb-2"><i class="ti ti-calculator me-1"></i>{{ __('From the estimate entered below', 'grcmanager') }}</h5>
+          {% if estimated %}
+            <div class="d-flex flex-wrap gap-3 mb-2">
+              <div>
+                <div class="text-muted small">{{ __('Estimated annual loss before treatment', 'grcmanager') }}</div>
+                <span class="badge bg-red-lt fs-4"><i class="ti ti-trending-up me-1"></i>{{ __('%s per year', 'grcmanager')|format(ale_before) }}</span>
+              </div>
+              <div>
+                <div class="text-muted small">{{ __('Estimated annual loss after treatment', 'grcmanager') }}</div>
+                {% if residual %}
+                  <span class="badge bg-orange-lt fs-4"><i class="ti ti-shield-check me-1"></i>{{ __('%s per year', 'grcmanager')|format(ale_after) }}</span>
+                {% else %}
+                  <span class="badge bg-secondary-lt"><i class="ti ti-circle-dashed me-1"></i>{{ __('Not estimated', 'grcmanager') }}</span>
+                {% endif %}
+              </div>
+              {% if residual %}
+                <div>
+                  <div class="text-muted small">{{ __('Loss avoided by the treatment', 'grcmanager') }}</div>
+                  <span class="badge {{ avoided_value >= 0 ? 'bg-green-lt' : 'bg-red-lt' }} fs-4"><i class="ti ti-pig-money me-1"></i>{{ __('%s per year', 'grcmanager')|format(avoided) }}</span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="small text-muted">
+              {{ __('Before treatment: %1$s events per year x %2$s per event.', 'grcmanager')|format(frequency_before, per_event_before) }}
+              {% if residual %}<br>{{ __('After treatment: %1$s events per year x %2$s per event.', 'grcmanager')|format(frequency_after, per_event_after) }}{% endif %}
+            </div>
+          {% else %}
+            <span class="badge bg-secondary-lt"><i class="ti ti-circle-dashed me-1"></i>{{ __('Not estimated', 'grcmanager') }}</span>
+            <div class="small text-muted mt-1">{{ __('Fill in at least the annual frequency and the most likely loss per event before treatment.', 'grcmanager') }}</div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="border rounded p-3 h-100" id="grc-financial-estimate-references">
+          <h5 class="mb-2"><i class="ti ti-history me-1"></i>{{ __('References', 'grcmanager') }}</h5>
+          <div class="mb-2">
+            <div class="text-muted small">{{ __('Annual loss expectancy from the loss events of the last %d years (actual losses, not this estimate)', 'grcmanager')|format(history_years) }}</div>
+            {% if history %}
+              <span class="badge bg-blue-lt">{{ __('%s per year', 'grcmanager')|format(history) }}</span>
+              {% if history_higher %}
+                <div class="small text-orange mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('The actual losses are higher than the estimate after treatment: check the estimate.', 'grcmanager') }}</div>
+              {% endif %}
+            {% else %}
+              <span class="text-muted">{{ __('No actual loss recorded over the period.', 'grcmanager') }}</span>
+            {% endif %}
+          </div>
+          {% if bia is not empty %}
+            <div class="text-muted small">{{ __('Financial impact in the business impact analysis of the threatened processes', 'grcmanager') }}</div>
+            <ul class="list-unstyled mb-0">
+              {% for process in bia %}
+                <li><a href="{{ process.url }}">{{ process.name }}</a> <span class="badge {{ process.class }}">{{ process.level }}</span></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="{{ form_action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="id" value="{{ risk_id }}">
+      <h5><i class="ti ti-pencil me-1"></i>{{ __('Estimate', 'grcmanager') }}</h5>
+      <table class="table table-sm table-vcenter mb-1">
+        <thead>
+          <tr>
+            <th></th>
+            <th>{{ __('Before treatment', 'grcmanager') }}</th>
+            <th>{{ __('After treatment', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set rows = [
+            {label: __('Loss events per year', 'grcmanager'), before: 'financial_frequency', after: 'financial_residual_frequency', step: '0.0001'},
+            {label: __('Minimum loss per event', 'grcmanager') ~ ' (' ~ currency ~ ')', before: 'financial_loss_min', after: 'financial_residual_loss_min', step: '0.01'},
+            {label: __('Most likely loss per event', 'grcmanager') ~ ' (' ~ currency ~ ')', before: 'financial_loss_likely', after: 'financial_residual_loss_likely', step: '0.01'},
+            {label: __('Maximum loss per event', 'grcmanager') ~ ' (' ~ currency ~ ')', before: 'financial_loss_max', after: 'financial_residual_loss_max', step: '0.01'},
+          ] %}
+          {% for row in rows %}
+            <tr>
+              <th scope="row" class="fw-normal">{{ row.label }}</th>
+              <td><input type="number" min="0" step="{{ row.step }}" class="form-control form-control-sm" name="{{ row.before }}" id="grc-fe-{{ row.before }}" aria-label="{{ row.label }} - {{ __('Before treatment', 'grcmanager') }}" value="{{ values[row.before] }}" {{ can_edit ? '' : 'disabled' }}></td>
+              <td><input type="number" min="0" step="{{ row.step }}" class="form-control form-control-sm" name="{{ row.after }}" id="grc-fe-{{ row.after }}" aria-label="{{ row.label }} - {{ __('After treatment', 'grcmanager') }}" value="{{ values[row.after] }}" {{ can_edit ? '' : 'disabled' }}></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="form-hint mb-3">
+        {{ __('0.5 events per year means about once every two years. An empty minimum or maximum takes the most likely loss. After treatment, an empty value keeps the value before treatment; leave the whole column empty if the treatment is not estimated.', 'grcmanager') }}
+      </div>
+
+      <h5><i class="ti ti-list-check me-1"></i>{{ __('Return on investment of the treatment actions', 'grcmanager') }}</h5>
+      {% if actions is empty %}
+        <p class="text-muted">
+          {% if plan_relevant %}
+            {{ __('No treatment action yet: add them in the treatment plan of the main tab, then give their cost here.', 'grcmanager') }}
+          {% else %}
+            {{ __('No treatment plan for this risk: the treatment decision is not "mitigate" or "transfer".', 'grcmanager') }}
+          {% endif %}
+        </p>
+      {% else %}
+        <table class="table table-sm table-vcenter mb-1">
+          <thead>
+            <tr>
+              <th>{{ __('Action', 'grcmanager') }}</th>
+              <th>{{ __('Status', 'grcmanager') }}</th>
+              <th>{{ __('Cost', 'grcmanager') }} ({{ currency }})</th>
+              <th>{{ __('Share of the reduction (%)', 'grcmanager') }}</th>
+              <th>{{ __('Loss avoided per year', 'grcmanager') }}</th>
+              <th>{{ __('Return on investment (one year)', 'grcmanager') }}</th>
+              <th>{{ __('Pays for itself in', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for action in actions %}
+              <tr>
+                <td>{{ action.description }}</td>
+                <td>{{ action.status }}</td>
+                <td><input type="number" min="0" step="0.01" class="form-control form-control-sm" name="action_cost[{{ action.id }}]" aria-label="{{ __('Cost', 'grcmanager') }} - {{ action.description }}" value="{{ action.cost }}" {{ can_edit ? '' : 'disabled' }}></td>
+                <td><input type="number" min="0" max="100" step="0.01" class="form-control form-control-sm" name="action_share[{{ action.id }}]" aria-label="{{ __('Share of the reduction (%)', 'grcmanager') }} - {{ action.description }}" value="{{ action.share }}" {{ can_edit ? '' : 'disabled' }}></td>
+                <td>{{ action.avoided_text ?: '-' }}</td>
+                <td>{% if action.rosi_text %}<span class="badge {{ action.rosi_class }}">{{ action.rosi_text }} %</span>{% else %}-{% endif %}</td>
+                <td>{{ action.payback_text ?: '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+          {% if plan %}
+            <tfoot>
+              <tr class="fw-bold">
+                <td colspan="2">{{ __('Whole treatment plan (costed actions)', 'grcmanager') }}</td>
+                <td>{{ plan.cost_text }}</td>
+                <td>{{ shares_total }} %</td>
+                <td>{{ plan.avoided_text ?: '-' }}</td>
+                <td>{% if plan.rosi_text %}<span class="badge {{ plan.rosi_class }}">{{ plan.rosi_text }} %</span>{% else %}-{% endif %}</td>
+                <td>{{ plan.payback_text ?: '-' }}</td>
+              </tr>
+            </tfoot>
+          {% endif %}
+        </table>
+        <div class="form-hint mb-3">
+          {{ __('Cost: what the action costs over its first year (set-up and running). Share of the reduction: the part of the loss avoided by the treatment that this action brings; the shares of a risk add up to 100% at most. Without an estimate after treatment, no loss avoided is calculated.', 'grcmanager') }}
+        </div>
+      {% endif %}
+
+      {% if can_edit %}
+        <button type="submit" name="save_financial_estimate" value="1" class="btn btn-primary mb-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+
+    <details class="border rounded p-3" id="grc-financial-estimate-method">
+      <summary class="fw-bold"><i class="ti ti-book me-1"></i>{{ __('How is it calculated?', 'grcmanager') }}</summary>
+      <ul class="mt-2 mb-2">
+        <li>{{ __('Loss per event: weighted average of the three amounts, (minimum + 4 x most likely + maximum) / 6 (three-point PERT estimate).', 'grcmanager') }}</li>
+        <li>{{ __('Estimated annual loss: loss events per year x loss per event, before and after treatment.', 'grcmanager') }}</li>
+        <li>{{ __('Loss avoided by the treatment: estimated annual loss before treatment - estimated annual loss after treatment.', 'grcmanager') }}</li>
+        <li>{{ __('Return on investment of an action: (loss avoided per year by the action - cost) / cost. It pays for itself in cost / loss avoided per year.', 'grcmanager') }}</li>
+      </ul>
+      <div class="small text-muted">
+        {{ __('Sources: the split into loss event frequency and loss magnitude, with calibrated minimum, most likely and maximum estimates, follows the FAIR method (The Open Group, Risk Analysis standard O-RA); the return on security investment follows ENISA, "Introduction to Return on Security Investment" (2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and consequences. These are estimates to support decisions, not accounting figures.', 'grcmanager') }}
+        {% if config_url %}<a href="{{ config_url }}">{{ __('Settings of the financial estimate', 'grcmanager') }}</a>{% endif %}
+      </div>
+    </details>
+  </div>
+</div>

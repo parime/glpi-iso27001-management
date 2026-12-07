@@ -749,8 +749,7 @@ class MantraAwareness extends CommonGLPI
             }
             $follow[] = [
                 'name'   => getUserName((int) $row['users_id']),
-                'url'    => User::getFormURLWithID((int) $row['users_id'])
-                    . '&forcetab=' . rawurlencode(self::class . '$1'),
+                'url'    => TabLink::forItem(User::class, (int) $row['users_id'], self::class),
                 'status' => $infos[(string) $row['status']],
                 'rate'   => Rules::completionRate(
                     (int) $row['completed_subscribed_count'],

@@ -41,15 +41,18 @@ final class MfaCoverageFeature implements
                 'purpose'   => __(
                     'Shows which active accounts are protected by multi-factor authentication: GLPI two-factor '
                         . 'authentication, and the methods registered with your identity provider (Microsoft Entra '
-                        . 'ID, Okta, Google Workspace, on-premises solution) imported from a CSV export. Rates are '
-                        . 'given for all accounts, administrators and remote access accounts.',
+                        . 'ID, Okta, Google Workspace, on-premises solution), imported from a CSV export or read '
+                        . 'directly, read only, from Microsoft Graph, Okta or Google Workspace. Rates are given for '
+                        . 'all accounts, administrators and remote access accounts.',
                     'grcmanager'
                 ),
                 'expected'  => __(
-                    'Import the export of your identity provider, choose the remote access groups, then follow up '
-                        . 'the gaps: administrator or remote access without MFA, SMS or call only, account excluded '
-                        . 'without justification. Nothing is changed automatically. Record the result as an '
-                        . 'effectiveness test of the control to keep the evidence.',
+                    'Import the export of your identity provider, or set up its direct reading in the plugin '
+                        . 'configuration (Connectors tab) and click Read now. A scheduled reading, disabled by '
+                        . 'default, can also be enabled there. Choose the remote access groups, then follow up the '
+                        . 'gaps: administrator or remote access without MFA, SMS or call only, account excluded '
+                        . 'without justification. Nothing is changed automatically, neither in GLPI nor at the '
+                        . 'provider. Record the result as an effectiveness test of the control to keep the evidence.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, controls A.8.5 and A.5.17', 'grcmanager'),

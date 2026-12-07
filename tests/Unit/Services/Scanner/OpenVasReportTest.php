@@ -115,7 +115,8 @@ final class OpenVasReportTest extends TestCase
         $this->assertSame(R::ERROR_INVALID, OpenVasReport::parseString('<Benchmark><gmp/></Benchmark>')['error']);
         $this->assertSame(R::ERROR_INVALID, OpenVasReport::parseString('not xml at all')['error']);
         $path = tempnam(sys_get_temp_dir(), 'grc');
-        file_put_contents($path, '<NessusClientData_v2><Report/></NessusClientData_v2>');
+        // Issue #841 : Nessus est désormais reconnu ; un format XML inconnu reste refusé.
+        file_put_contents($path, '<Benchmark xmlns="http://checklists.nist.gov/xccdf/1.2"><Rule/></Benchmark>');
         try {
             $this->assertSame(R::ERROR_UNKNOWN_FORMAT, R::parseFile($path)['error']);
         } finally {

@@ -1051,10 +1051,6 @@ msgstr "Accès non autorisé"
 msgid "Unavailability / denial of service"
 msgstr "Indisponibilité / déni de service"
 
-msgctxt "masculine"
-msgid "Open"
-msgstr "Ouvert"
-
 msgid "Investigating"
 msgstr "En investigation"
 
@@ -45537,3 +45533,1988 @@ msgstr ""
 msgid "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
 msgstr ""
 "Supervision (NMS) : %1$d actif(s) critique(s) sur %2$d non supervisé(s)"
+
+msgid "Number of treatment actions"
+msgstr "Nombre d'actions de traitement"
+
+msgctxt "amount with currency"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+msgid "%s months"
+msgstr "%s mois"
+
+msgid "%s years"
+msgstr "%s ans"
+
+msgid ""
+"0.5 events per year means about once every two years. An empty minimum or "
+"maximum takes the most likely loss. After treatment, an empty value keeps "
+"the value before treatment; leave the whole column empty if the treatment is "
+"not estimated."
+msgstr ""
+"0,5 événement par an signifie environ une fois tous les deux ans. Un minimum "
+"ou un maximum vide prend la valeur de la perte probable. Après traitement, "
+"une valeur vide reprend celle d'avant traitement ; laissez toute la colonne "
+"vide si le traitement n'est pas estimé."
+
+msgid "A share of the reduction is a percentage between 0 and 100."
+msgstr "Une part de la réduction est un pourcentage entre 0 et 100."
+
+msgid "A value of the financial estimate is too large."
+msgstr "Une valeur de l'estimation financière est trop grande."
+
+msgid "After treatment"
+msgstr "Après traitement"
+
+msgid ""
+"After treatment, the minimum loss cannot exceed the most likely loss, nor "
+"the most likely loss the maximum loss."
+msgstr ""
+"Après traitement, la perte minimale ne peut pas dépasser la perte probable, "
+"ni la perte probable la perte maximale."
+
+msgid "After treatment: %1$s events per year x %2$s per event."
+msgstr "Après traitement : %1$s événements par an x %2$s par événement."
+
+msgid ""
+"Annual loss expectancy from the loss events of the last %d years (actual "
+"losses, not this estimate)"
+msgstr ""
+"Perte annuelle attendue d'après les événements de perte des %d dernières "
+"années (pertes réelles, pas cette estimation)"
+
+msgid "Before treatment"
+msgstr "Avant traitement"
+
+msgid ""
+"Before treatment, the minimum loss cannot exceed the most likely loss, nor "
+"the most likely loss the maximum loss."
+msgstr ""
+"Avant traitement, la perte minimale ne peut pas dépasser la perte probable, "
+"ni la perte probable la perte maximale."
+
+msgid "Before treatment: %1$s events per year x %2$s per event."
+msgstr "Avant traitement : %1$s événements par an x %2$s par événement."
+
+msgid "Cost"
+msgstr "Coût"
+
+msgid ""
+"Cost: what the action costs over its first year (set-up and running). Share "
+"of the reduction: the part of the loss avoided by the treatment that this "
+"action brings; the shares of a risk add up to 100% at most. Without an "
+"estimate after treatment, no loss avoided is calculated."
+msgstr ""
+"Coût : ce que coûte l'action sur sa première année (mise en place et "
+"fonctionnement). Part de la réduction : la part de la perte évitée par le "
+"traitement qu'apporte cette action ; les parts d'un risque font 100 % au "
+"plus. Sans estimation après traitement, aucune perte évitée n'est calculée."
+
+msgid "Enable the financial estimate of the risks"
+msgstr "Activer l'estimation financière des risques"
+
+msgid ""
+"Estimate the risk before treatment first: the values after treatment are "
+"compared with it."
+msgstr ""
+"Estimez d'abord le risque avant traitement : les valeurs après traitement "
+"lui sont comparées."
+
+msgid "Estimate"
+msgstr "Estimation"
+
+msgid "Estimated annual exposure by risk category, after treatment"
+msgstr "Exposition annuelle estimée par catégorie de risque, après traitement"
+
+msgid "Estimated annual exposure by risk category, before treatment"
+msgstr "Exposition annuelle estimée par catégorie de risque, avant traitement"
+
+msgid "Estimated annual financial exposure by risk category"
+msgstr "Exposition financière annuelle estimée par catégorie de risque"
+
+msgid "Estimated annual loss after treatment"
+msgstr "Perte annuelle estimée après traitement"
+
+msgid "Estimated annual loss before treatment"
+msgstr "Perte annuelle estimée avant traitement"
+
+msgid ""
+"Estimated annual loss: loss events per year x loss per event, before and "
+"after treatment."
+msgstr ""
+"Perte annuelle estimée : événements de perte par an x perte par événement, "
+"avant et après traitement."
+
+msgid ""
+"Estimated annual loss: loss events per year x loss per event, the loss per "
+"event being (minimum + 4 x most likely + maximum) / 6 (three-point PERT "
+"estimate, as in the FAIR method of The Open Group). A risk without an "
+"estimate after treatment counts for its value before treatment. Estimates "
+"entered on each risk, to support decisions; not accounting figures."
+msgstr ""
+"Perte annuelle estimée : événements de perte par an x perte par événement, "
+"la perte par événement valant (minimum + 4 x probable + maximum) / 6 "
+"(estimation PERT à trois points, comme dans la méthode FAIR de The Open "
+"Group). Un risque sans estimation après traitement compte pour sa valeur "
+"avant traitement. Estimations saisies sur chaque risque, pour aider à "
+"décider ; pas des chiffres comptables."
+
+msgid "Estimated risks"
+msgstr "Risques estimés"
+
+msgid ""
+"Fill in at least the annual frequency and the most likely loss per event "
+"before treatment."
+msgstr ""
+"Renseignez au moins la fréquence annuelle et la perte probable par événement "
+"avant traitement."
+
+msgid "Financial estimate of the risks"
+msgstr "Estimation financière des risques"
+
+msgid "Financial estimate saved."
+msgstr "Estimation financière enregistrée."
+
+msgid "Financial estimate settings saved."
+msgstr "Réglages de l'estimation financière enregistrés."
+
+msgid "Financial estimate"
+msgstr "Estimation financière"
+
+msgid ""
+"Financial impact in the business impact analysis of the threatened processes"
+msgstr "Impact financier dans l'analyse d'impact (BIA) des processus menacés"
+
+msgid "Frequencies, amounts and costs cannot be negative."
+msgstr "Les fréquences, montants et coûts ne peuvent pas être négatifs."
+
+msgid "From the estimate entered below"
+msgstr "D'après l'estimation saisie ci-dessous"
+
+msgid ""
+"Give at least the annual frequency and the most likely loss per event before "
+"treatment."
+msgstr ""
+"Indiquez au moins la fréquence annuelle et la perte probable par événement "
+"avant traitement."
+
+msgid "How is it calculated?"
+msgstr "Comment est-ce calculé ?"
+
+msgid "Loss avoided by the treatment"
+msgstr "Perte évitée par le traitement"
+
+msgid ""
+"Loss avoided by the treatment: estimated annual loss before treatment - "
+"estimated annual loss after treatment."
+msgstr ""
+"Perte évitée par le traitement : perte annuelle estimée avant traitement - "
+"perte annuelle estimée après traitement."
+
+msgid "Loss avoided per year"
+msgstr "Perte évitée par an"
+
+msgid "Loss events per year"
+msgstr "Événements de perte par an"
+
+msgid ""
+"Loss per event: weighted average of the three amounts, (minimum + 4 x most "
+"likely + maximum) / 6 (three-point PERT estimate)."
+msgstr ""
+"Perte par événement : moyenne pondérée des trois montants, (minimum + 4 x "
+"probable + maximum) / 6 (estimation PERT à trois points)."
+
+msgid "Maximum loss per event"
+msgstr "Perte maximale par événement"
+
+msgid "Minimum loss per event"
+msgstr "Perte minimale par événement"
+
+msgid "Most likely loss per event"
+msgstr "Perte probable par événement"
+
+msgid "No actual loss recorded over the period."
+msgstr "Aucune perte réelle enregistrée sur la période."
+
+msgid "No open risk has a financial estimate yet."
+msgstr "Aucun risque ouvert n'a encore d'estimation financière."
+
+msgid ""
+"No treatment action yet: add them in the treatment plan of the main tab, "
+"then give their cost here."
+msgstr ""
+"Aucune action de traitement pour l'instant : ajoutez-les dans le plan de "
+"traitement de l'onglet principal, puis indiquez leur coût ici."
+
+msgid ""
+"No treatment plan for this risk: the treatment decision is not \"mitigate\" "
+"or \"transfer\"."
+msgstr ""
+"Pas de plan de traitement pour ce risque : la décision de traitement n'est "
+"pas \"réduire\" ou \"transférer\"."
+
+msgid "Not estimated"
+msgstr "Non estimée"
+
+msgid ""
+"Optional. Adds a \"Financial estimate\" tab to each risk: estimated annual "
+"frequency and loss per event (minimum, most likely, maximum), before and "
+"after treatment, the cost of the treatment actions and their return on "
+"investment, and the total exposure by risk category on the dashboard and in "
+"the risk register PDF. The qualitative assessment (probability x impact) is "
+"not changed."
+msgstr ""
+"Facultatif. Ajoute un onglet \"Estimation financière\" à chaque risque : "
+"fréquence annuelle estimée et perte par événement (minimum, probable, "
+"maximum), avant et après traitement, coût des actions de traitement et leur "
+"retour sur investissement, et l'exposition totale par catégorie de risque au "
+"tableau de bord et dans le PDF du registre des risques. La cotation "
+"qualitative (probabilité x impact) ne change pas."
+
+msgid ""
+"Optional. Estimate in money what this risk could cost each year, before and "
+"after treatment, to compare it with the cost of the treatment actions. The "
+"probability x impact assessment of the risk is not changed."
+msgstr ""
+"Facultatif. Estimez en argent ce que ce risque pourrait coûter chaque année, "
+"avant et après traitement, pour le comparer au coût des actions de "
+"traitement. La cotation probabilité x impact du risque ne change pas."
+
+msgid "Pays for itself in"
+msgstr "Rentabilisée en"
+
+msgid "Return on investment (one year)"
+msgstr "Retour sur investissement (un an)"
+
+msgid ""
+"Return on investment of an action: (loss avoided per year by the action - "
+"cost) / cost. It pays for itself in cost / loss avoided per year."
+msgstr ""
+"Retour sur investissement d'une action : (perte évitée par an grâce à "
+"l'action - coût) / coût. Elle est rentabilisée en coût / perte évitée par an."
+
+msgid "Return on investment of the treatment actions"
+msgstr "Retour sur investissement des actions de traitement"
+
+msgid "Settings of the financial estimate"
+msgstr "Réglages de l'estimation financière"
+
+msgid "Share of the reduction (%)"
+msgstr "Part de la réduction (%)"
+
+msgid ""
+"Sources: the split into loss event frequency and loss magnitude, with "
+"calibrated minimum, most likely and maximum estimates, follows the FAIR "
+"method (The Open Group, Risk Analysis standard O-RA); the return on security "
+"investment follows ENISA, \"Introduction to Return on Security Investment\" "
+"(2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and "
+"consequences. These are estimates to support decisions, not accounting "
+"figures."
+msgstr ""
+"Sources : le découpage en fréquence des événements de perte et ampleur de la "
+"perte, avec des estimations calibrées minimum, probable et maximum, suit la "
+"méthode FAIR (The Open Group, norme d'analyse des risques O-RA) ; le retour "
+"sur investissement de sécurité suit l'ENISA, \"Introduction to Return on "
+"Security Investment\" (2012) ; l'ISO/IEC 27005 admet des estimations "
+"quantitatives de la vraisemblance et des conséquences. Ce sont des "
+"estimations pour aider à décider, pas des chiffres comptables."
+
+msgid ""
+"The actual losses are higher than the estimate after treatment: check the "
+"estimate."
+msgstr ""
+"Les pertes réelles dépassent l'estimation après traitement : vérifiez "
+"l'estimation."
+
+msgid "The currency must be a three-letter ISO 4217 code, such as EUR or USD."
+msgstr ""
+"La devise doit être un code ISO 4217 de trois lettres, comme EUR ou USD."
+
+msgid "The financial estimate contains a value that is not a number."
+msgstr "L'estimation financière contient une valeur qui n'est pas un nombre."
+
+msgid "The financial estimate could not be saved."
+msgstr "L'estimation financière n'a pas pu être enregistrée."
+
+msgid "The financial estimate of the risks is disabled."
+msgstr "L'estimation financière des risques est désactivée."
+
+msgid ""
+"The shares of the reduction given to the actions of a risk cannot exceed "
+"100% in total."
+msgstr ""
+"Les parts de la réduction attribuées aux actions d'un risque ne peuvent pas "
+"dépasser 100 % au total."
+
+msgid ""
+"Three-letter ISO 4217 code (EUR, USD, CHF...). Amounts use the number format "
+"of GLPI."
+msgstr ""
+"Code ISO 4217 de trois lettres (EUR, USD, CHF...). Les montants suivent le "
+"format des nombres de GLPI."
+
+msgid "Whole treatment plan (costed actions)"
+msgstr "Plan de traitement entier (actions chiffrées)"
+
+msgid "File of the customer"
+msgstr "Fichier du client"
+
+msgid "Answer the questions"
+msgstr "Répondre aux questions"
+
+msgid "Export the completed questionnaire (CSV)"
+msgstr "Exporter le questionnaire rempli (CSV)"
+
+msgid "Import a new version of the file"
+msgstr "Importer une nouvelle version du fichier"
+
+msgid "Import the file of the customer"
+msgstr "Importer le fichier du client"
+
+msgid ""
+"Save the questionnaire of the customer as CSV (UTF-8) from your spreadsheet, "
+"one question per line, with a title line. %d questions at most. You check "
+"the columns before anything is saved."
+msgstr ""
+"Enregistrez le questionnaire du client en CSV (UTF-8) depuis votre tableur, "
+"une question par ligne, avec une ligne de titres. %d questions au plus. Vous "
+"vérifiez les colonnes avant tout enregistrement."
+
+msgid "No question yet: import the file of the customer above."
+msgstr ""
+"Aucune question pour l'instant : importez le fichier du client ci-dessus."
+
+msgid "From the library"
+msgstr "Depuis la bibliothèque"
+
+msgid "To answer"
+msgstr "À répondre"
+
+msgid "Check the file of the customer"
+msgstr "Vérifier le fichier du client"
+
+msgid "Choose the column of the questions below."
+msgstr "Choisissez ci-dessous la colonne des questions."
+
+msgid "Column of the questions"
+msgstr "Colonne des questions"
+
+msgid "Column of the codes"
+msgstr "Colonne des codes"
+
+msgid "Column of the sections"
+msgstr "Colonne des sections"
+
+msgid "Column of the answers"
+msgstr "Colonne des réponses"
+
+msgid ""
+"The code (the number of the question in the file) lets a new version of the "
+"file find its questions. Without an answer column, the answers are added in "
+"a last column when exporting."
+msgstr ""
+"Le code (le numéro de la question dans le fichier) permet à une nouvelle "
+"version du fichier de retrouver ses questions. Sans colonne de réponse, les "
+"réponses sont ajoutées dans une dernière colonne à l'export."
+
+msgid "New questions: %d"
+msgstr "Nouvelles questions : %d"
+
+msgid "Updated questions: %d"
+msgstr "Questions mises à jour : %d"
+
+msgid "Unchanged questions: %d"
+msgstr "Questions inchangées : %d"
+
+msgid "%d question found. The first ones:"
+msgid_plural "%d questions found. The first ones:"
+msgstr[0] "%d question trouvée. Les premières :"
+msgstr[1] "%d questions trouvées. Les premières :"
+
+msgid "Apply these columns"
+msgstr "Appliquer ces colonnes"
+
+msgid "Security questionnaires received from this customer"
+msgstr "Questionnaires de sécurité reçus de ce client"
+
+msgid "Add a customer questionnaire"
+msgstr "Ajouter un questionnaire client"
+
+msgid "No questionnaire received from this customer yet."
+msgstr "Aucun questionnaire reçu de ce client pour l'instant."
+
+msgid "Date received"
+msgstr "Date de réception"
+
+msgid "Import the file of the customer in the Questions tab."
+msgstr "Importez le fichier du client dans l'onglet Questions."
+
+msgid "E.g. \"Security questionnaire 2026 - Example Corp\"."
+msgstr "Par ex. « Questionnaire de sécurité 2026 - Example Corp »."
+
+msgid "Type of customer"
+msgstr "Type de client"
+
+msgid ""
+"A customer recorded in Management > Suppliers, or an entity of GLPI "
+"(internal customer, subsidiary). The sheet of the supplier or of the entity "
+"shows the history of its questionnaires."
+msgstr ""
+"Un client enregistré dans Gestion > Fournisseurs, ou une entité de GLPI "
+"(client interne, filiale). La fiche du fournisseur ou de l'entité affiche "
+"l'historique de ses questionnaires."
+
+msgid "Customer (supplier)"
+msgstr "Client (fournisseur)"
+
+msgid "Used when the type of customer is \"A supplier of GLPI\"."
+msgstr "Utilisé quand le type de client est « Un fournisseur de GLPI »."
+
+msgid "Customer (entity)"
+msgstr "Client (entité)"
+
+msgid "Used when the type of customer is \"An entity of GLPI\"."
+msgstr "Utilisé quand le type de client est « Une entité de GLPI »."
+
+msgid "In charge"
+msgstr "En charge"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Filled in with today when the status becomes \"Sent to the customer\"."
+msgstr ""
+"Renseignée avec la date du jour quand le statut devient « Envoyé au client »."
+
+msgid "Validated by %1$s on %2$s"
+msgstr "Validée par %1$s le %2$s"
+
+msgid ""
+"A piece of evidence behind this answer has expired: renew it before giving "
+"this answer to a customer."
+msgstr ""
+"Une preuve qui appuie cette réponse a expiré : renouvelez-la avant de donner "
+"cette réponse à un client."
+
+msgid "E.g. encryption of data at rest, backups, multi-factor authentication."
+msgstr ""
+"Par ex. chiffrement des données au repos, sauvegardes, authentification "
+"multifacteur."
+
+msgid ""
+"Only validated answers are suggested for the questionnaires of customers. "
+"Changing the text of a validated answer makes it a draft again."
+msgstr ""
+"Seules les réponses validées sont proposées pour les questionnaires des "
+"clients. Modifier le texte d'une réponse validée la repasse en brouillon."
+
+msgid "Typical question"
+msgstr "Question type"
+
+msgid ""
+"How customers usually ask it, e.g. \"Is customer data encrypted at rest?\""
+msgstr ""
+"Comment les clients la posent d'habitude, par ex. « Les données des clients "
+"sont-elles chiffrées au repos ? »"
+
+msgid "Answer text"
+msgstr "Texte de la réponse"
+
+msgid ""
+"The text sent to customers. Write it so that it can be read alone, without "
+"internal names or secrets."
+msgstr ""
+"Le texte envoyé aux clients. Rédigez-le pour qu'il se lise seul, sans nom "
+"interne ni secret."
+
+msgid "Keywords"
+msgstr "Mots-clés"
+
+msgid ""
+"Words or expressions separated by commas, e.g. \"encryption, at rest, AES\". "
+"A question that contains them gets this answer suggested first."
+msgstr ""
+"Mots ou expressions séparés par des virgules, par ex. « chiffrement, au "
+"repos, AES ». Une question qui les contient se voit proposer cette réponse "
+"en premier."
+
+msgid "Set to %d months after the validation when left empty."
+msgstr "Fixée à %d mois après la validation si elle est laissée vide."
+
+msgid "What supports this answer"
+msgstr "Ce qui appuie cette réponse"
+
+msgid "Controls of the SoA"
+msgstr "Mesures de la DdA"
+
+msgid "The security controls that this answer describes."
+msgstr "Les mesures de sécurité que décrit cette réponse."
+
+msgid "The policies that state the rule."
+msgstr "Les politiques qui énoncent la règle."
+
+msgid ""
+"Dated evidence (certificate, audit report, test). The evidence of the linked "
+"controls and policies is also checked."
+msgstr ""
+"Preuves datées (certificat, rapport d'audit, test). Les preuves des mesures "
+"et politiques liées sont aussi vérifiées."
+
+msgid "Answer library"
+msgstr "Bibliothèque de réponses"
+
+msgid "Add an answer to the library"
+msgstr "Ajouter une réponse à la bibliothèque"
+
+msgid ""
+"No question yet: import the file of the customer in the Questions tab of the "
+"questionnaire."
+msgstr ""
+"Aucune question pour l'instant : importez le fichier du client dans l'onglet "
+"Questions du questionnaire."
+
+msgid "Pages of questions"
+msgstr "Pages de questions"
+
+msgid "Suggested answers"
+msgstr "Réponses proposées"
+
+msgid ""
+"No validated answer of the library matches the words of this question. "
+"Choose one in the list or write your own."
+msgstr ""
+"Aucune réponse validée de la bibliothèque ne correspond aux mots de cette "
+"question. Choisissez-en une dans la liste ou rédigez la vôtre."
+
+msgid "Read the answer"
+msgstr "Lire la réponse"
+
+msgid "Answer of the library"
+msgstr "Réponse de la bibliothèque"
+
+msgid "None: I write my own answer"
+msgstr "Aucune : je rédige ma propre réponse"
+
+msgid "Answer chosen earlier (no longer validated)"
+msgstr "Réponse choisie précédemment (plus validée)"
+
+msgid "Suggested"
+msgstr "Proposées"
+
+msgid "Other validated answers"
+msgstr "Autres réponses validées"
+
+msgid ""
+"Choosing another answer of the library replaces the text below when you "
+"save; you can then complete it and save again."
+msgstr ""
+"Choisir une autre réponse de la bibliothèque remplace le texte ci-dessous à "
+"l'enregistrement ; vous pouvez ensuite le compléter et enregistrer à nouveau."
+
+msgid "From the library: %1$s, version %2$d"
+msgstr "Depuis la bibliothèque : %1$s, version %2$d"
+
+msgid "A newer version (%d) is in the library: replace the text with it"
+msgstr ""
+"Une version plus récente (%d) est dans la bibliothèque : remplacer le texte "
+"par celle-ci"
+
+msgid "Answer sent to the customer"
+msgstr "Réponse envoyée au client"
+
+msgid "Save this page"
+msgstr "Enregistrer cette page"
+
+msgid "Save and go to the next page"
+msgstr "Enregistrer et passer à la page suivante"
+
+msgid "Add an answer"
+msgstr "Ajouter une réponse"
+
+msgid "Answers in use: %d"
+msgstr "Réponses en usage : %d"
+
+msgid "Validated: %d"
+msgstr "Validées : %d"
+
+msgid "Evidence expired: %d"
+msgstr "Preuve expirée : %d"
+
+msgid ""
+"No answer yet: add the answers you give most often (encryption, backups, "
+"access control...), link them to your controls, policies and evidence, then "
+"validate them."
+msgstr ""
+"Aucune réponse pour l'instant : ajoutez les réponses que vous donnez le plus "
+"souvent (chiffrement, sauvegardes, contrôle d'accès...), reliez-les à vos "
+"mesures, politiques et preuves, puis validez-les."
+
+msgid "Answers to check"
+msgstr "Réponses à vérifier"
+
+msgid "No answer relies on expired evidence and no review is due."
+msgstr ""
+"Aucune réponse ne repose sur une preuve expirée et aucune revue n'est due."
+
+msgid "Validation"
+msgstr "Validation"
+
+msgid "Replaced"
+msgstr "Remplacée"
+
+msgid "Current"
+msgstr "Actuelle"
+
+msgid ""
+"No earlier version: a new version is created each time the text of the "
+"answer changes."
+msgstr ""
+"Aucune version précédente : une nouvelle version est créée chaque fois que "
+"le texte de la réponse change."
+
+msgid "%d answer saved."
+msgid_plural "%d answers saved."
+msgstr[0] "%d réponse enregistrée."
+msgstr[1] "%d réponses enregistrées."
+
+msgid "Answers to the questionnaire"
+msgstr "Réponses au questionnaire"
+
+msgid "%1$d question(s) added, %2$d updated, %3$d unchanged."
+msgstr "%1$d question(s) ajoutée(s), %2$d mise(s) à jour, %3$d inchangée(s)."
+
+msgid "Import of the customer questionnaire"
+msgstr "Import du questionnaire client"
+
+msgid "Questionnaire answers"
+msgstr "Réponses aux questionnaires"
+
+msgid "Customer questionnaire"
+msgid_plural "Customer questionnaires"
+msgstr[0] "Questionnaire client"
+msgstr[1] "Questionnaires clients"
+
+msgid "Sent to the customer"
+msgstr "Envoyé au client"
+
+msgid "A supplier of GLPI"
+msgstr "Un fournisseur de GLPI"
+
+msgid "An entity of GLPI"
+msgstr "Une entité de GLPI"
+
+msgid "Give the name of the questionnaire."
+msgstr "Indiquez le nom du questionnaire."
+
+msgid "Choose the supplier who is the customer."
+msgstr "Choisissez le fournisseur qui est le client."
+
+msgid "Our answer"
+msgstr "Notre réponse"
+
+msgid "The file is too large (2 MB at most)."
+msgstr "Le fichier est trop volumineux (2 Mo au plus)."
+
+msgid ""
+"This is not a CSV file. Save the questionnaire as CSV (UTF-8) from your "
+"spreadsheet, then try again."
+msgstr ""
+"Ce n'est pas un fichier CSV. Enregistrez le questionnaire en CSV (UTF-8) "
+"depuis votre tableur, puis réessayez."
+
+msgid "No question was found in the chosen column."
+msgstr "Aucune question n'a été trouvée dans la colonne choisie."
+
+msgid "More than %s questions: the following lines were not read."
+msgstr "Plus de %s questions : les lignes suivantes n'ont pas été lues."
+
+msgid "Line %1$d: question already in the file (%2$s), ignored."
+msgstr "Ligne %1$d : question déjà présente dans le fichier (%2$s), ignorée."
+
+msgid "Column %1$d: %2$s"
+msgstr "Colonne %1$d : %2$s"
+
+msgid ""
+"Validated answers to the security questionnaires sent by your customers, "
+"linked to controls, policies and evidence; import a customer questionnaire "
+"and export it filled in."
+msgstr ""
+"Réponses validées aux questionnaires de sécurité envoyés par vos clients, "
+"reliées aux mesures, politiques et preuves ; importez un questionnaire "
+"client et exportez-le rempli."
+
+msgid "ISO/IEC 27001, controls A.5.31 and A.5.37; ISO/IEC 27001, clause 7.5"
+msgstr "ISO/IEC 27001, mesures A.5.31 et A.5.37 ; ISO/IEC 27001, article 7.5"
+
+msgid ""
+"Keeps the answers you give to the security questionnaires of your customers: "
+"one validated text per subject, with its owner, its version and its next "
+"review, linked to the controls of the SoA, the policies and the evidence "
+"that support it. An answer whose evidence has expired is flagged."
+msgstr ""
+"Conserve les réponses que vous donnez aux questionnaires de sécurité de vos "
+"clients : un texte validé par sujet, avec son propriétaire, sa version et sa "
+"prochaine revue, relié aux mesures de la DdA, aux politiques et aux preuves "
+"qui l'appuient. Une réponse dont la preuve a expiré est signalée."
+
+msgid ""
+"Write each answer once, add keywords (for example \"encryption, TLS, at "
+"rest\"), link the controls, policies and evidence, then validate it. "
+"Changing the text creates a new version that must be validated again. To "
+"answer a customer, open \"Customer questionnaires\"."
+msgstr ""
+"Rédigez chaque réponse une fois, ajoutez des mots-clés (par exemple "
+"« chiffrement, TLS, au repos »), reliez les mesures, politiques et preuves, "
+"puis validez-la. Modifier le texte crée une nouvelle version à valider de "
+"nouveau. Pour répondre à un client, ouvrez « Questionnaires clients »."
+
+msgid ""
+"Lists the security questionnaires received from your customers (a supplier "
+"or an entity of GLPI), with their status and dates. The questionnaires you "
+"send to your own suppliers are in \"Supplier security\"."
+msgstr ""
+"Liste les questionnaires de sécurité reçus de vos clients (un fournisseur ou "
+"une entité de GLPI), avec leur statut et leurs dates. Les questionnaires que "
+"vous envoyez à vos propres fournisseurs sont dans « Sécurité des "
+"fournisseurs »."
+
+msgid ""
+"Create a questionnaire for the customer, import its CSV file in the "
+"Questions tab, answer each question (the plugin suggests answers from the "
+"library), then export the file filled in and send it. The history of a "
+"customer is shown on its supplier or entity sheet."
+msgstr ""
+"Créez un questionnaire pour le client, importez son fichier CSV dans "
+"l'onglet Questions, répondez à chaque question (le plugin propose des "
+"réponses de la bibliothèque), puis exportez le fichier rempli et envoyez-le. "
+"L'historique d'un client s'affiche sur sa fiche fournisseur ou entité."
+
+msgid ""
+"Shows each question of the customer with the validated answers of the "
+"library that match its words, best first, and the state of their evidence."
+msgstr ""
+"Affiche chaque question du client avec les réponses validées de la "
+"bibliothèque qui correspondent à ses mots, la meilleure d'abord, et l'état "
+"de leurs preuves."
+
+msgid ""
+"Choose an answer of the library (its text is copied, then you can complete "
+"it) or write your own, save each page, then export the questionnaire filled "
+"in. Nothing is sent to the customer by the plugin."
+msgstr ""
+"Choisissez une réponse de la bibliothèque (son texte est copié, puis vous "
+"pouvez le compléter) ou rédigez la vôtre, enregistrez chaque page, puis "
+"exportez le questionnaire rempli. Le plugin n'envoie rien au client."
+
+msgid ""
+"Shows what was found in the file of the customer: the columns used and the "
+"first questions."
+msgstr ""
+"Montre ce qui a été trouvé dans le fichier du client : les colonnes "
+"utilisées et les premières questions."
+
+msgid ""
+"Check the column of the questions (and of the codes, sections and answers if "
+"any), then import. Importing the same file again updates the questions "
+"without duplicates and keeps the answers already given."
+msgstr ""
+"Vérifiez la colonne des questions (et celles des codes, des sections et des "
+"réponses s'il y en a), puis importez. Importer de nouveau le même fichier "
+"met à jour les questions sans doublon et garde les réponses déjà données."
+
+msgid "Questionnaire answer"
+msgid_plural "Questionnaire answers"
+msgstr[0] "Réponse aux questionnaires"
+msgstr[1] "Réponses aux questionnaires"
+
+msgctxt "answer status"
+msgid "Draft"
+msgstr "Brouillon"
+
+msgctxt "answer status"
+msgid "Validated"
+msgstr "Validée"
+
+msgctxt "answer status"
+msgid "Retired"
+msgstr "Retirée"
+
+msgid "Evidence to renew soon"
+msgstr "Preuve à renouveler bientôt"
+
+msgid "Evidence valid"
+msgstr "Preuve valide"
+
+msgid "No dated evidence"
+msgstr "Aucune preuve datée"
+
+msgid "The text changed: version %d is a draft and must be validated again."
+msgstr ""
+"Le texte a changé : la version %d est un brouillon et doit être validée de "
+"nouveau."
+
+msgid "Give the subject of the answer."
+msgstr "Indiquez le sujet de la réponse."
+
+msgid "Write the text of the answer."
+msgstr "Rédigez le texte de la réponse."
+
+msgid "%1$s (valid until %2$s)"
+msgstr "%1$s (valide jusqu'au %2$s)"
+
+msgid "Customer questionnaires"
+msgstr "Questionnaires clients"
+
+msgid "Validation date"
+msgstr "Date de validation"
+
+msgid ""
+"Brings the results of your network vulnerability scanner (Greenbone / "
+"OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) into the ISMS: each "
+"finding is matched to a GLPI computer, kept from one scan to the next and "
+"marked fixed when a later scan of the same host no longer reports it."
+msgstr ""
+"Fait entrer dans le SMSI les résultats de votre scanner de vulnérabilités "
+"réseau (Greenbone / OpenVAS, Tenable Nessus, Qualys VM ou Rapid7 "
+"InsightVM) : chaque constat est rattaché à un ordinateur GLPI, conservé "
+"d'une analyse à l'autre et marqué corrigé quand une analyse plus récente du "
+"même hôte ne le signale plus."
+
+msgid ""
+"Import the exported report after each scan, match the hosts that were not "
+"recognised, then handle the critical and high findings first, within the "
+"remediation deadlines of the plugin (ticket proposed on click only). Only "
+"files are read: nothing is changed automatically, neither in GLPI nor on the "
+"scanner."
+msgstr ""
+"Importez le rapport exporté après chaque analyse, rattachez les hôtes non "
+"reconnus, puis traitez d'abord les constats critiques et élevés, dans les "
+"délais de correction du plugin (ticket proposé sur clic seulement). Seuls "
+"des fichiers sont lus : rien n'est modifié automatiquement, ni dans GLPI ni "
+"sur le scanner."
+
+msgid ""
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV "
+"export."
+msgstr ""
+"Format non reconnu : importez un rapport XML de Greenbone (OpenVAS), un "
+"fichier .nessus de Nessus, un rapport de scan XML de Qualys ou un export CSV "
+"de Rapid7 InsightVM."
+
+msgid ""
+"Export the report of a finished scan from your scanner, then import the file "
+"here. Each finding is matched to the GLPI computer of the same name or IP "
+"address. Importing the same report again updates it without creating "
+"duplicates; a finding missing from a later scan of the same host is marked "
+"fixed."
+msgstr ""
+"Exportez depuis votre scanner le rapport d'une analyse terminée, puis "
+"importez le fichier ici. Chaque constat est rattaché à l'ordinateur GLPI de "
+"même nom ou de même adresse IP. Importer à nouveau le même rapport le met à "
+"jour sans créer de doublon ; un constat absent d'une analyse plus récente du "
+"même hôte passe corrigé."
+
+msgid "open the report, choose Download and the XML format."
+msgstr "ouvrez le rapport, choisissez Télécharger et le format XML."
+
+msgid "in the scan, choose Report, then the Nessus format (.nessus file)."
+msgstr ""
+"dans l'analyse, choisissez Report, puis le format Nessus (fichier .nessus)."
+
+msgid "generate a host-based scan report in the XML format, then download it."
+msgstr ""
+"générez un rapport de scan par hôte au format XML, puis téléchargez-le."
+
+msgid ""
+"create a report in the CSV Export format with at least the columns Asset IP "
+"Address, Vulnerability ID and Vulnerability Test Result Code."
+msgstr ""
+"créez un rapport au format CSV Export avec au moins les colonnes Asset IP "
+"Address, Vulnerability ID et Vulnerability Test Result Code."
+
+#, php-format
+msgid "%d MB at most. The file itself is not kept: only the findings."
+msgstr ""
+"%d Mo au plus. Le fichier lui-même n'est pas conservé : seulement les "
+"constats."
+
+msgid "Download an example file:"
+msgstr "Télécharger un fichier d'exemple :"
+
+msgid ""
+"No report imported yet. Import a report from your vulnerability scanner to "
+"list the vulnerabilities found on the network."
+msgstr ""
+"Aucun rapport importé pour l'instant. Importez un rapport de votre scanner "
+"de vulnérabilités pour lister les vulnérabilités trouvées sur le réseau."
+
+msgid ""
+"These CVEs are already listed in the fleet vulnerabilities for this computer "
+"(software watch or EDR): the finding is not counted twice in the 360° "
+"security view."
+msgstr ""
+"Ces CVE figurent déjà dans les vulnérabilités du parc pour cet ordinateur "
+"(veille des logiciels ou EDR) : le constat n'est pas compté deux fois dans "
+"la vue Sécurité 360°."
+
+#, php-format
+msgid "Already known in the fleet: %s"
+msgstr "Déjà connue du parc : %s"
+
+msgid ""
+"Another scanner reports the same CVEs on this computer: the finding is "
+"counted once in the 360° security view."
+msgstr ""
+"Un autre scanner signale les mêmes CVE sur cet ordinateur : le constat est "
+"compté une seule fois dans la vue Sécurité 360°."
+
+#, php-format
+msgid "Also seen by: %s"
+msgstr "Aussi vu par : %s"
+
+msgid "Appeared"
+msgstr "Apparu"
+
+#, php-format
+msgid "Present for %d day(s)"
+msgstr "Présent depuis %d jour(s)"
+
+#, php-format
+msgid "Fixed after %d day(s)"
+msgstr "Corrigé en %d jour(s)"
+
+msgid "Remediation deadlines are shown once the deadline policy is enabled."
+msgstr ""
+"Les délais de correction s'affichent une fois la politique de délais activée."
+
+msgid "Configure the remediation deadlines"
+msgstr "Configurer les délais de correction"
+
+msgid "New or reappeared"
+msgstr "Apparus ou réapparus"
+
+msgid "Still present"
+msgstr "Toujours présents"
+
+msgid ""
+"No CVSS score in the report: severity treated as medium, like any unknown "
+"severity in the plugin."
+msgstr ""
+"Pas de score CVSS dans le rapport : gravité traitée comme moyenne, comme "
+"toute gravité inconnue dans le plugin."
+
+msgid ""
+"Level given by the scanner, without a CVSS score of the same level in the "
+"report."
+msgstr ""
+"Niveau donné par le scanner, sans score CVSS du même niveau dans le rapport."
+
+msgid ""
+"Choose a report exported from the scanner: XML (Greenbone, Qualys), .nessus "
+"(Nessus) or CSV (InsightVM)."
+msgstr ""
+"Choisissez un rapport exporté depuis le scanner : XML (Greenbone, "
+"Qualys), .nessus (Nessus) ou CSV (InsightVM)."
+
+#, php-format
+msgid ""
+"Follow-up: %1$d finding(s) new or reappeared, %2$d still present since the "
+"previous scan."
+msgstr ""
+"Suivi : %1$d constat(s) apparu(s) ou réapparu(s), %2$d toujours présent(s) "
+"depuis l'analyse précédente."
+
+#, php-format
+msgid "%d more already counted (fleet vulnerabilities or another scanner)."
+msgstr "%d autre(s) déjà compté(s) (vulnérabilités du parc ou autre scanner)."
+
+msgid "%1$d exposed service(s) imported, %2$d without a known asset"
+msgstr "%1$d service(s) exposé(s) importé(s), %2$d sans actif connu"
+
+msgid "%d CVE"
+msgid_plural "%d CVE"
+msgstr[0] "%d CVE"
+msgstr[1] "%d CVE"
+
+msgid "%d certificate"
+msgid_plural "%d certificates"
+msgstr[0] "%d certificat"
+msgstr[1] "%d certificats"
+
+msgid "%d domain watched"
+msgid_plural "%d domains watched"
+msgstr[0] "%d domaine surveillé"
+msgstr[1] "%d domaines surveillés"
+
+msgid "%d imported service removed."
+msgid_plural "%d imported services removed."
+msgstr[0] "%d service importé retiré."
+msgstr[1] "%d services importés retirés."
+
+msgid "%d publication not declared"
+msgid_plural "%d publications not declared"
+msgstr[0] "%d publication non déclarée"
+msgstr[1] "%d publications non déclarées"
+
+msgid "%d published name(s) found"
+msgstr "%d nom(s) publié(s) trouvé(s)"
+
+msgid "%d unknown to the inventory"
+msgstr "%d inconnu(s) de l'inventaire"
+
+msgid "%d without a known asset"
+msgid_plural "%d without a known asset"
+msgstr[0] "%d sans actif connu"
+msgstr[1] "%d sans actif connu"
+
+msgid "A certificate covers every name under this one"
+msgstr "Un certificat couvre tous les noms sous celui-ci"
+
+msgid ""
+"Added in the current entity, disabled: nothing is searched until you enable "
+"it."
+msgstr ""
+"Ajouté dans l'entité courante, désactivé : rien n'est recherché tant que "
+"vous ne l'activez pas."
+
+msgid "Address refused by the outgoing connection policy"
+msgstr "Adresse refusée par la politique des connexions sortantes"
+
+msgid "Answer too large"
+msgstr "Réponse trop volumineuse"
+
+msgid "Ask an administrator to enable it."
+msgstr "Demandez à un administrateur de l'activer."
+
+msgid "At most %d domains per entity."
+msgstr "%d domaines au plus par entité."
+
+msgid "At most %s."
+msgstr "%s au plus."
+
+msgid "Can take up to a minute: the public service is sometimes slow."
+msgstr "Peut prendre jusqu'à une minute : le service public est parfois lent."
+
+msgid "Certificate %s"
+msgstr "Certificat %s"
+
+msgid "Certificate logs"
+msgstr "Journaux des certificats"
+
+msgid "Certificate logs and imported exports"
+msgstr "Journaux des certificats et exports importés"
+
+msgid "Choose the source of the export."
+msgstr "Choisissez la source de l'export."
+
+msgid "DNS record of %s"
+msgstr "Enregistrement DNS de %s"
+
+msgid "Declare the application"
+msgstr "Déclarer l'application"
+
+msgid "Declare the publication"
+msgstr "Déclarer la publication"
+
+msgid "Domain added, not enabled yet: enable it to allow the search."
+msgstr ""
+"Domaine ajouté, pas encore activé : activez-le pour permettre la recherche."
+
+msgid "Domain removed from the watch list."
+msgstr "Domaine retiré de la liste de surveillance."
+
+msgid "Domain to watch"
+msgstr "Domaine à surveiller"
+
+msgid "Domains searched"
+msgstr "Domaines recherchés"
+
+msgid "Domains searched per run of the automatic task"
+msgstr "Domaines recherchés par exécution de la tâche automatique"
+
+msgid "Enable it in the Connectors tab of the configuration"
+msgstr "L'activer dans l'onglet Connecteurs de la configuration"
+
+msgid "Enable the search in the certificate transparency logs"
+msgstr "Activer la recherche dans les journaux de transparence des certificats"
+
+msgid ""
+"Enter a domain name only, for example example.org (no address, no https://)."
+msgstr ""
+"Saisissez seulement un nom de domaine, par exemple example.org (pas "
+"d'adresse, pas de https://)."
+
+msgid "Export file"
+msgstr "Fichier d'export"
+
+msgid ""
+"Export imported: %1$d new service(s), %2$d updated, %3$d line(s) ignored, "
+"%4$d name(s) of the watched domains added."
+msgstr ""
+"Export importé : %1$d nouveau(x) service(s), %2$d mis à jour, %3$d ligne(s) "
+"ignorée(s), %4$d nom(s) des domaines surveillés ajouté(s)."
+
+msgid "Exposed services (imported exports)"
+msgstr "Services exposés (exports importés)"
+
+msgid "Exposed services imported"
+msgstr "Services exposés importés"
+
+msgid "External attack surface"
+msgstr "Surface d'attaque externe"
+
+msgid "External attack surface settings saved."
+msgstr "Réglages de la surface d'attaque externe enregistrés."
+
+msgid ""
+"External attack surface: periodic search of the subdomains in the "
+"certificate transparency logs"
+msgstr ""
+"Surface d'attaque externe : recherche périodique des sous-domaines dans les "
+"journaux de transparence des certificats"
+
+msgid ""
+"Have an administrator enable the search and the watched domains "
+"(Configuration, Connectors tab), click \"Search now\", then handle the names "
+"unknown to the inventory: declare the application, declare its publication "
+"in the network flows, or mark the name as reviewed. Nothing is launched and "
+"nothing is changed automatically; Shodan and Censys are never queried."
+msgstr ""
+"Faites activer la recherche et les domaines surveillés par un administrateur "
+"(Configuration, onglet Connecteurs), cliquez sur « Rechercher maintenant », "
+"puis traitez les noms inconnus de l'inventaire : déclarez l'application, "
+"déclarez sa publication dans les flux réseau, ou marquez le nom comme revu. "
+"Rien n'est lancé et rien n'est modifié automatiquement ; Shodan et Censys ne "
+"sont jamais interrogés."
+
+msgid "ISO/IEC 27001, controls A.5.9, A.8.20 and A.8.22"
+msgstr "ISO/IEC 27001, mesures A.5.9, A.8.20 et A.8.22"
+
+msgid "Import an export from Shodan or Censys"
+msgstr "Importer un export de Shodan ou de Censys"
+
+msgid "In the inventory"
+msgstr "Dans l'inventaire"
+
+msgid "Item not found."
+msgstr "Élément introuvable."
+
+msgid ""
+"JSON host records of Censys Search (result list of the command line tool, or "
+"a single host)."
+msgstr ""
+"Enregistrements d'hôtes JSON de Censys Search (liste de résultats de l'outil "
+"en ligne de commande, ou un seul hôte)."
+
+msgid "Known and declared"
+msgstr "Connu et déclaré"
+
+msgid "Last search"
+msgstr "Dernière recherche"
+
+msgid ""
+"Looks for the subdomains of your domains in the public certificate "
+"transparency logs, through the free public search service %s. Only the "
+"domain name is sent; no server of yours is contacted and no port is scanned. "
+"Disabled by default because it makes outgoing HTTPS requests; each domain "
+"must also be enabled below."
+msgstr ""
+"Recherche les sous-domaines de vos domaines dans les journaux publics de "
+"transparence des certificats, par le service public et gratuit de recherche "
+"%s. Seul le nom de domaine est envoyé ; aucun de vos serveurs n'est contacté "
+"et aucun port n'est balayé. Désactivée par défaut car elle fait des requêtes "
+"HTTPS sortantes ; chaque domaine doit aussi être activé ci-dessous."
+
+msgid "Manage the domains"
+msgstr "Gérer les domaines"
+
+msgid "Mark as reviewed"
+msgstr "Marquer comme revu"
+
+msgid "Names"
+msgstr "Noms"
+
+msgid "Names found"
+msgstr "Noms trouvés"
+
+msgid "Never searched"
+msgstr "Jamais recherché"
+
+msgid ""
+"No domain watched yet. Add the domains your organisation owns (for example "
+"example.org), then enable the ones to search."
+msgstr ""
+"Aucun domaine surveillé pour l'instant. Ajoutez les domaines de votre "
+"organisation (par exemple example.org), puis activez ceux à rechercher."
+
+msgid ""
+"No domain watched yet: an administrator adds and enables them in the "
+"Connectors tab of the configuration."
+msgstr ""
+"Aucun domaine surveillé pour l'instant : un administrateur les ajoute et les "
+"active dans l'onglet Connecteurs de la configuration."
+
+msgid "No export imported yet."
+msgstr "Aucun export importé pour l'instant."
+
+msgid "No name found yet: search an enabled domain, or import an export below."
+msgstr ""
+"Aucun nom trouvé pour l'instant : recherchez un domaine activé, ou importez "
+"un export ci-dessous."
+
+msgid "Nothing matches this name."
+msgstr "Rien ne correspond à ce nom."
+
+msgid ""
+"Optional. GLPI never queries Shodan or Censys: choose a file your team has "
+"already downloaded. The file is read then forgotten; importing it again "
+"updates the same lines, without duplicates."
+msgstr ""
+"Facultatif. GLPI n'interroge jamais Shodan ni Censys : choisissez un fichier "
+"déjà téléchargé par votre équipe. Le fichier est lu puis oublié ; l'importer "
+"de nouveau met à jour les mêmes lignes, sans doublon."
+
+msgid "Proposals"
+msgstr "Propositions"
+
+msgid "Publication not declared"
+msgstr "Publication non déclarée"
+
+msgid "Published names"
+msgstr "Noms publiés"
+
+msgid "Published names found"
+msgstr "Noms publiés trouvés"
+
+msgid "Published on the Internet (network flows)"
+msgstr "Publié sur Internet (flux réseau)"
+
+msgid "Remove the %s import"
+msgstr "Retirer l'import %s"
+
+msgid "Remove the services imported from this source in the current entity?"
+msgstr "Retirer les services importés de cette source dans l'entité courante ?"
+
+msgid ""
+"Remove this domain and the names found for it? Nothing is changed outside "
+"GLPI."
+msgstr ""
+"Retirer ce domaine et les noms trouvés pour lui ? Rien n'est modifié hors de "
+"GLPI."
+
+msgid "Results: Assets > Asset security > External attack surface."
+msgstr "Résultats : Parc > Sécurité du parc > Surface d'attaque externe."
+
+msgid "Review again"
+msgstr "Revoir"
+
+msgid "Search done"
+msgstr "Recherche faite"
+
+msgid "Search now"
+msgstr "Rechercher maintenant"
+
+msgid "Seen in"
+msgstr "Vu dans"
+
+msgid "Service slow or unavailable, try again later"
+msgstr "Service lent ou indisponible, réessayez plus tard"
+
+msgid ""
+"Shows what your organisation publishes on the Internet, including what the "
+"team may have forgotten: the subdomains found in the public certificate "
+"transparency logs and the exposed services of an export already made with "
+"Shodan or Censys. Each name is compared with the GLPI inventory (computers, "
+"network devices, applications, domain records, certificates), the network "
+"flows published on the Internet, the Traefik routes of the Docker inventory "
+"and the Uptime Kuma monitors. A name unknown to the inventory is reported."
+msgstr ""
+"Montre ce que votre organisation publie sur Internet, y compris ce que "
+"l'équipe a pu oublier : les sous-domaines trouvés dans les journaux publics "
+"de transparence des certificats et les services exposés d'un export déjà "
+"réalisé avec Shodan ou Censys. Chaque nom est comparé à l'inventaire de GLPI "
+"(ordinateurs, matériels réseau, applications, enregistrements des domaines, "
+"certificats), aux flux réseau publiés sur Internet, aux routes Traefik de "
+"l'Inventaire Docker et aux sondes Uptime Kuma. Un nom inconnu de "
+"l'inventaire est signalé."
+
+msgid ""
+"The automatic task searches again the enabled domains not searched for %d "
+"days, oldest first."
+msgstr ""
+"La tâche automatique recherche de nouveau les domaines activés non "
+"recherchés depuis %d jours, les plus anciens d'abord."
+
+msgid ""
+"The file holds more services than the import keeps: only the first ones were "
+"kept."
+msgstr ""
+"Le fichier contient plus de services que l'import n'en garde : seuls les "
+"premiers ont été gardés."
+
+msgid ""
+"The file is not an export of the chosen source (Shodan: one JSON banner per "
+"line; Censys: JSON host records)."
+msgstr ""
+"Le fichier n'est pas un export de la source choisie (Shodan : une bannière "
+"JSON par ligne ; Censys : enregistrements d'hôtes JSON)."
+
+msgid ""
+"The search in the certificate transparency logs is disabled, or this domain "
+"is not enabled."
+msgstr ""
+"La recherche dans les journaux de transparence des certificats est "
+"désactivée, ou ce domaine n'est pas activé."
+
+msgid ""
+"The search in the certificate transparency logs is disabled: no request "
+"leaves GLPI. You can still import an export already made with Shodan or "
+"Censys."
+msgstr ""
+"La recherche dans les journaux de transparence des certificats est "
+"désactivée : aucune requête ne sort de GLPI. Vous pouvez toujours importer "
+"un export déjà réalisé avec Shodan ou Censys."
+
+msgid ""
+"The search only sends the domain name to the public service %s, which lists "
+"the certificates published in the certificate transparency logs. No server "
+"of yours is contacted."
+msgstr ""
+"La recherche envoie seulement le nom de domaine au service public %s, qui "
+"liste les certificats publiés dans les journaux de transparence des "
+"certificats. Aucun de vos serveurs n'est contacté."
+
+msgid "This domain is already watched in this entity."
+msgstr "Ce domaine est déjà surveillé dans cette entité."
+
+msgid "Too many requests, try again later"
+msgstr "Trop de requêtes, réessayez plus tard"
+
+msgid "Traefik route of %s"
+msgstr "Route Traefik de %s"
+
+msgid "Unknown to the inventory"
+msgstr "Inconnu de l'inventaire"
+
+msgid "Unreadable answer from the service"
+msgstr "Réponse illisible du service"
+
+msgid "Uptime Kuma monitor %s"
+msgstr "Sonde Uptime Kuma %s"
+
+msgid "Watched domains"
+msgstr "Domaines surveillés"
+
+msgid "Why (decommissioned, test...)"
+msgstr "Pourquoi (retiré, test...)"
+
+msgid "Wildcard certificate"
+msgstr "Certificat générique"
+
+msgid ""
+"data file of the website or of the \"shodan download\" command (.json "
+"or .json.gz, one banner per line)."
+msgstr ""
+"fichier de données du site web ou de la commande « shodan download » (.json "
+"ou .json.gz, une bannière par ligne)."
+
+msgid "%1$d open cloud findings, %2$d of them critical or high."
+msgstr "%1$d constats cloud ouverts, dont %2$d critiques ou élevés."
+
+msgid ""
+"%1$s report imported: %2$d account(s), %3$d open finding(s) of which %4$d "
+"new, %5$d finding(s) fixed since the previous report."
+msgstr ""
+"Rapport %1$s importé : %2$d compte(s), %3$d constat(s) ouvert(s) dont %4$d "
+"nouveau(x), %5$d constat(s) corrigé(s) depuis le rapport précédent."
+
+msgid "%d resource(s)"
+msgstr "%d ressource(s)"
+
+msgid "All accounts"
+msgstr "Tous les comptes"
+
+msgid ""
+"Also azure, gcp or m365 instead of aws. Import the file ending in .ocsf.json "
+"from the output folder."
+msgstr ""
+"Aussi azure, gcp ou m365 à la place de aws. Importez le fichier qui se "
+"termine par .ocsf.json dans le dossier output."
+
+msgid "Back to the cloud findings"
+msgstr "Retour aux constats cloud"
+
+msgid ""
+"Brings the results of the cloud configuration scanners Prowler and "
+"ScoutSuite into the ISMS: findings by cloud account and by service, with "
+"their severity and their CIS and ISO/IEC 27001 references, followed from one "
+"report to the next (new, still present, fixed)."
+msgstr ""
+"Fait entrer dans le SMSI les résultats des outils d'analyse de configuration "
+"cloud Prowler et ScoutSuite : constats par compte cloud et par service, avec "
+"leur gravité et leurs références CIS et ISO/IEC 27001, suivis d'un rapport à "
+"l'autre (nouveau, toujours présent, corrigé)."
+
+msgid "Check: %s"
+msgstr "Contrôle : %s"
+
+msgid "Choose a supplier you can see."
+msgstr "Choisissez un fournisseur que vous pouvez voir."
+
+msgid ""
+"Choose the JSON-OCSF report of Prowler (.json) or the results file of "
+"ScoutSuite (.js)."
+msgstr ""
+"Choisissez le rapport JSON-OCSF de Prowler (.json) ou le fichier de "
+"résultats de ScoutSuite (.js)."
+
+msgid "Choose the risk to treat"
+msgstr "Choisissez le risque à traiter"
+
+msgid "Clear the filters"
+msgstr "Effacer les filtres"
+
+msgid "Cloud account linked to the supplier."
+msgstr "Compte cloud lié au fournisseur."
+
+msgid "Cloud account: %s"
+msgstr "Compte cloud : %s"
+
+msgid "Cloud accounts"
+msgstr "Comptes cloud"
+
+msgid "Cloud accounts analysed"
+msgstr "Comptes cloud analysés"
+
+msgid "Cloud accounts at this supplier"
+msgstr "Comptes cloud chez ce fournisseur"
+
+msgid "Cloud configuration findings"
+msgstr "Constats de configuration cloud"
+
+msgid "Cloud: %1$s (%2$s)"
+msgstr "Cloud : %1$s (%2$s)"
+
+msgid ""
+"Configuration gaps found by Prowler or ScoutSuite in your accounts at this "
+"supplier (A.5.23). Read from the imported reports only."
+msgstr ""
+"Écarts de configuration trouvés par Prowler ou ScoutSuite dans vos comptes "
+"chez ce fournisseur (A.5.23). Lus seulement dans les rapports importés."
+
+msgid "Deletes this import and the findings it was the last to see."
+msgstr "Supprime cet import et les constats qu'il a été le dernier à voir."
+
+msgid "Finding of the %1$s report of %2$s."
+msgstr "Constat du rapport %1$s du %2$s."
+
+msgid ""
+"Format not recognised: import the JSON-OCSF report of Prowler (file ending "
+"in .ocsf.json) or the scoutsuite_results_*.js file of ScoutSuite."
+msgstr ""
+"Format non reconnu : importez le rapport JSON-OCSF de Prowler (fichier qui "
+"se termine par .ocsf.json) ou le fichier scoutsuite_results_*.js de "
+"ScoutSuite."
+
+msgid "Frameworks: %s"
+msgstr "Référentiels : %s"
+
+msgid "ISO/IEC 27001, controls A.5.23 and A.8.9"
+msgstr "ISO/IEC 27001, mesures A.5.23 et A.8.9"
+
+msgid "Import a cloud report"
+msgstr "Importer un rapport cloud"
+
+msgid ""
+"Import the file scoutsuite-report/scoutsuite-results/"
+"scoutsuite_results_*.js. It is read as data only: nothing in it is run."
+msgstr ""
+"Importez le fichier scoutsuite-report/scoutsuite-results/"
+"scoutsuite_results_*.js. Il est lu comme des données seulement : rien de ce "
+"qu'il contient n'est exécuté."
+
+msgid ""
+"JSON or JS file, %d MB at most. The file itself is not kept: only the failed "
+"checks."
+msgstr ""
+"Fichier JSON ou JS, %d Mo au plus. Le fichier lui-même n'est pas conservé : "
+"seulement les contrôles en échec."
+
+msgid "Last report imported: %s"
+msgstr "Dernier rapport importé : %s"
+
+msgid "Linked to their supplier"
+msgstr "Liés à leur fournisseur"
+
+msgid "Muted in the tool"
+msgstr "Mis en sourdine dans l'outil"
+
+msgid "New in the last report"
+msgstr "Nouveaux au dernier rapport"
+
+msgid ""
+"New: appeared in the last report. Still present: already in a previous "
+"report. Fixed: missing from a later report of the same account."
+msgstr ""
+"Nouveau : apparu au dernier rapport. Toujours présent : déjà dans un rapport "
+"précédent. Corrigé : absent d'un rapport plus récent du même compte."
+
+msgid "No open finding"
+msgstr "Aucun constat ouvert"
+
+msgid "No open finding in the last cloud reports for this resource."
+msgstr ""
+"Aucun constat ouvert dans les derniers rapports cloud pour cette ressource."
+
+msgid ""
+"No report imported yet. Import a Prowler or ScoutSuite report to see the "
+"configuration gaps of your cloud accounts."
+msgstr ""
+"Aucun rapport importé pour l'instant. Importez un rapport Prowler ou "
+"ScoutSuite pour voir les écarts de configuration de vos comptes cloud."
+
+msgid ""
+"No risk you can modify: create the risk first to add a treatment action."
+msgstr ""
+"Aucun risque que vous pouvez modifier : créez d'abord le risque pour y "
+"ajouter une action de traitement."
+
+msgid "None given by the tool"
+msgstr "Aucun donné par l'outil"
+
+msgid "Not linked to a supplier"
+msgstr "Non lié à un fournisseur"
+
+msgid "Nothing has been proposed for this finding yet."
+msgstr "Rien n'a encore été proposé pour ce constat."
+
+msgid ""
+"Nothing is created without your click. The new record holds the finding, its "
+"account, its resource and the remediation advised by the tool; complete it "
+"with an owner and a due date."
+msgstr ""
+"Rien n'est créé sans votre clic. La nouvelle fiche reprend le constat, son "
+"compte, sa ressource et la correction conseillée par l'outil ; complétez-la "
+"avec un responsable et une échéance."
+
+msgid ""
+"Nothing was created: check your rights, and choose a risk you can modify for "
+"a treatment action."
+msgstr ""
+"Rien n'a été créé : vérifiez vos droits, et choisissez un risque que vous "
+"pouvez modifier pour une action de traitement."
+
+msgid "Only the first %d are shown: see the report of the tool for the others."
+msgstr ""
+"Seules les %d premières sont affichées : voyez le rapport de l'outil pour "
+"les autres."
+
+msgid "Open critical or high cloud findings"
+msgstr "Constats cloud critiques ou élevés ouverts"
+
+msgid "Open findings by account and service"
+msgstr "Constats ouverts par compte et par service"
+
+msgid "Propose a non-conformity"
+msgstr "Proposer une non-conformité"
+
+msgid "Propose a treatment action"
+msgstr "Proposer une action de traitement"
+
+msgid "Proposed from the name of the supplier: check it, then click Link."
+msgstr ""
+"Proposé d'après le nom du fournisseur : vérifiez-le, puis cliquez sur Relier."
+
+msgid "Public cloud security"
+msgstr "Sécurité du cloud public"
+
+msgid "Remediation advised by the tool"
+msgstr "Correction conseillée par l'outil"
+
+msgid "Resource"
+msgstr "Ressource"
+
+msgid "Resource: %s"
+msgstr "Ressource : %s"
+
+msgid ""
+"Run Prowler or ScoutSuite on your accounts yourself, import the report after "
+"each run, link each account to its supplier, then handle the critical and "
+"high findings first. A non-conformity or a treatment action is proposed on "
+"click only. The plugin never connects to your cloud accounts and changes "
+"nothing there."
+msgstr ""
+"Lancez vous-même Prowler ou ScoutSuite sur vos comptes, importez le rapport "
+"après chaque analyse, liez chaque compte à son fournisseur, puis traitez "
+"d'abord les constats critiques et élevés. Une non-conformité ou une action "
+"de traitement est proposée sur clic seulement. Le plugin ne se connecte "
+"jamais à vos comptes cloud et n'y change rien."
+
+msgid ""
+"Run Prowler or ScoutSuite yourself, with a read-only account, then import "
+"the file it produced. The plugin never connects to your cloud accounts. "
+"Importing the same report again updates it without duplicates; a finding "
+"missing from a later report of the same account is marked fixed."
+msgstr ""
+"Lancez vous-même Prowler ou ScoutSuite, avec un compte en lecture seule, "
+"puis importez le fichier produit. Le plugin ne se connecte jamais à vos "
+"comptes cloud. Réimporter le même rapport le met à jour sans doublon ; un "
+"constat absent d'un rapport plus récent du même compte est marqué corrigé."
+
+msgid "Service and resource"
+msgstr "Service et ressource"
+
+msgid "Service: %s"
+msgstr "Service : %s"
+
+msgid "Since the previous report"
+msgstr "Depuis le rapport précédent"
+
+msgid ""
+"The file is not valid JSON, or it is truncated. It is read as data only: "
+"nothing in it is run."
+msgstr ""
+"Le fichier n'est pas un JSON valide, ou il est tronqué. Il est lu comme des "
+"données seulement : rien de ce qu'il contient n'est exécuté."
+
+msgid "The report holds no finding of a cloud account."
+msgstr "Le rapport ne contient aucun constat d'un compte cloud."
+
+msgid "This finding is fixed: nothing to propose."
+msgstr "Ce constat est corrigé : rien à proposer."
+
+msgid "To check by hand"
+msgstr "À vérifier à la main"
+
+msgid "Tool and check"
+msgstr "Outil et contrôle"
+
+msgid "What the tool found"
+msgstr "Ce que l'outil a trouvé"
+
+msgid "fixed on %s"
+msgstr "corrigé le %s"
+
+msgid ""
+"The same application reads the MFA methods of the accounts and the sharing "
+"rights of SharePoint, OneDrive and Teams, when you click the button on these "
+"pages. The MFA methods can also be read by an automatic action, disabled by "
+"default (below). Nothing is ever written in Entra ID or Microsoft 365."
+msgstr ""
+"La même application lit les méthodes MFA des comptes et les droits de "
+"partage de SharePoint, OneDrive et Teams, quand vous cliquez sur le bouton "
+"de ces pages. Les méthodes MFA peuvent aussi être lues par une action "
+"automatique, désactivée par défaut (ci-dessous). Rien n'est jamais écrit "
+"dans Entra ID ni dans Microsoft 365."
+
+msgid ""
+"Read the MFA methods automatically (automatic action, once a day by default)"
+msgstr ""
+"Lire les méthodes MFA automatiquement (action automatique, une fois par jour "
+"par défaut)"
+
+msgid ""
+"Disabled by default. When enabled, the result replaces the import of this "
+"identity provider in the entity below; a reading that fails or stops early "
+"replaces nothing."
+msgstr ""
+"Désactivée par défaut. Activée, son résultat remplace l'import de ce "
+"fournisseur d'identité dans l'entité ci-dessous ; une lecture qui échoue ou "
+"s'arrête avant la fin ne remplace rien."
+
+msgid "Entity of the scheduled reading"
+msgstr "Entité de la lecture planifiée"
+
+msgid "Google Workspace: 2-step verification"
+msgstr "Google Workspace : validation en deux étapes"
+
+msgid ""
+"GLPI reads the list of Google Workspace users with the Admin SDK Directory "
+"API: enrolled in 2-step verification or not, and administrator or not. "
+"Google does not tell which method is used, so SMS cannot be told apart from "
+"a security key. Nothing is ever written in Google Workspace. Without this "
+"connection, the CSV import of the MFA coverage page remains available."
+msgstr ""
+"GLPI lit la liste des utilisateurs de Google Workspace par l'API Directory "
+"de l'Admin SDK : inscrit ou non à la validation en deux étapes, "
+"administrateur ou non. Google ne dit pas quelle méthode est utilisée : un "
+"SMS ne se distingue pas d'une clé de sécurité. Rien n'est jamais écrit dans "
+"Google Workspace. Sans cette connexion, l'import CSV de la page Couverture "
+"MFA reste disponible."
+
+msgid ""
+"The openssl PHP extension is missing: GLPI cannot sign the requests of the "
+"service account."
+msgstr ""
+"L'extension PHP openssl manque : GLPI ne peut pas signer les demandes du "
+"compte de service."
+
+msgid ""
+"In the Google Cloud console, enable the Admin SDK API, create a service "
+"account (IAM & Admin > Service Accounts) and a JSON key for it."
+msgstr ""
+"Dans la console Google Cloud, activez l'API Admin SDK, créez un compte de "
+"service (IAM et administration > Comptes de service) et une clé JSON pour "
+"lui."
+
+msgid ""
+"In the Google Admin console, Security > Access and data control > API "
+"controls > Manage Domain Wide Delegation: add the client ID of the service "
+"account with only this scope:"
+msgstr ""
+"Dans la console d'administration Google, Sécurité > Accès et contrôle des "
+"données > Commandes des API > Gérer la délégation au niveau du domaine : "
+"ajoutez l'ID client du compte de service avec seulement ce champ "
+"d'application :"
+
+msgid ""
+"Paste here the content of the JSON key and the address of an administrator "
+"allowed to read the users: the service account acts on their behalf, read "
+"only."
+msgstr ""
+"Collez ici le contenu de la clé JSON et l'adresse d'un administrateur "
+"autorisé à lire les utilisateurs : le compte de service agit en son nom, en "
+"lecture seule."
+
+msgid "Administrator address"
+msgstr "Adresse de l'administrateur"
+
+msgid "Customer ID (optional)"
+msgstr "Identifiant du compte Google Workspace (facultatif)"
+
+msgid "Leave empty to read the account of the administrator (my_customer)."
+msgstr "Laissez vide pour lire le compte de l'administrateur (my_customer)."
+
+msgid "JSON key of the service account"
+msgstr "Clé JSON du compte de service"
+
+msgid "Service account: %s"
+msgstr "Compte de service : %s"
+
+msgid ""
+"Only the address and the private key of the service account are kept, "
+"encrypted with the GLPI key, never displayed again nor logged."
+msgstr ""
+"Seules l'adresse et la clé privée du compte de service sont gardées, "
+"chiffrées avec la clé de GLPI, jamais réaffichées ni journalisées."
+
+msgid "Okta: MFA factors"
+msgstr "Okta : facteurs MFA"
+
+msgid ""
+"GLPI reads the list of Okta users and, for each of them, the active factors "
+"(Okta Verify, authenticator app, security key, SMS, call, email...). Only "
+"factor types are kept. Nothing is ever written in Okta. Without this "
+"connection, the CSV import of the MFA coverage page remains available."
+msgstr ""
+"GLPI lit la liste des utilisateurs d'Okta et, pour chacun, ses facteurs "
+"actifs (Okta Verify, application d'authentification, clé de sécurité, SMS, "
+"appel, e-mail...). Seuls les types de facteurs sont gardés. Rien n'est "
+"jamais écrit dans Okta. Sans cette connexion, l'import CSV de la page "
+"Couverture MFA reste disponible."
+
+msgid ""
+"In the Okta Admin Console, use a dedicated administrator account with read-"
+"only rights: an API token gets the rights of the administrator who creates "
+"it."
+msgstr ""
+"Dans la console d'administration d'Okta, utilisez un compte d'administrateur "
+"dédié aux droits en lecture seule : un jeton d'API a les droits de "
+"l'administrateur qui le crée."
+
+msgid ""
+"Security > API > Tokens > Create token, then copy here the token value and "
+"the domain of your Okta organization."
+msgstr ""
+"Security > API > Tokens > Create token, puis copiez ici la valeur du jeton "
+"et le domaine de votre organisation Okta."
+
+msgid "Okta domain"
+msgstr "Domaine Okta"
+
+msgid ""
+"The token is encrypted with the GLPI key, sent only in a request header, "
+"never displayed again nor logged."
+msgstr ""
+"Le jeton est chiffré avec la clé de GLPI, envoyé seulement dans un en-tête "
+"de requête, jamais réaffiché ni journalisé."
+
+msgid ""
+"Instead of downloading the CSV export, GLPI can read the same report (user "
+"registration details) from Microsoft Graph when you click the button, or "
+"every day if the scheduled reading is enabled in the configuration. The "
+"result replaces the Microsoft Entra ID import of the current entity. Nothing "
+"is ever written in Entra ID."
+msgstr ""
+"Au lieu de télécharger l'export CSV, GLPI peut lire le même rapport (détails "
+"de l'inscription des utilisateurs) dans Microsoft Graph quand vous cliquez "
+"sur le bouton, ou chaque jour si la lecture planifiée est activée dans la "
+"configuration. Le résultat remplace l'import Microsoft Entra ID de l'entité "
+"courante. Rien n'est jamais écrit dans Entra ID."
+
+msgid "Scheduled reading enabled"
+msgstr "Lecture planifiée activée"
+
+msgid "Read Okta and Google Workspace directly"
+msgstr "Lire directement Okta et Google Workspace"
+
+msgid ""
+"Instead of importing a CSV file, GLPI can read Okta (active factors of each "
+"user) and Google Workspace (2-step verification enrollment) when you click "
+"the button, or every day if the scheduled reading is enabled in the "
+"configuration. The result replaces the import of the same provider in the "
+"current entity. Nothing is ever written at the provider."
+msgstr ""
+"Au lieu d'importer un fichier CSV, GLPI peut lire Okta (facteurs actifs de "
+"chaque utilisateur) et Google Workspace (inscription à la validation en deux "
+"étapes) quand vous cliquez sur le bouton, ou chaque jour si la lecture "
+"planifiée est activée dans la configuration. Le résultat remplace l'import "
+"du même fournisseur dans l'entité courante. Rien n'est jamais écrit chez le "
+"fournisseur."
+
+msgid "%d Google Workspace account where 2-step verification is not enforced."
+msgid_plural ""
+"%d Google Workspace accounts where 2-step verification is not enforced."
+msgstr[0] ""
+"%d compte Google Workspace où la validation en deux étapes n'est pas imposée."
+msgstr[1] ""
+"%d comptes Google Workspace où la validation en deux étapes n'est pas "
+"imposée."
+
+msgid ""
+"Not saved: paste the whole JSON key of a service account, enter an email "
+"address for the administrator, and leave the customer ID empty or enter "
+"letters and digits only."
+msgstr ""
+"Non enregistré : collez la clé JSON complète d'un compte de service, "
+"saisissez une adresse e-mail pour l'administrateur, et laissez l'identifiant "
+"du compte vide ou saisissez seulement des lettres et des chiffres."
+
+msgid "Google Workspace settings saved."
+msgstr "Réglages de Google Workspace enregistrés."
+
+msgid "Connection to Google Workspace succeeded."
+msgstr "Connexion à Google Workspace réussie."
+
+msgid ""
+"Not saved: the Okta domain must be a domain name such as example.okta.com."
+msgstr ""
+"Non enregistré : le domaine Okta doit être un nom de domaine comme "
+"example.okta.com."
+
+msgid "Okta settings saved."
+msgstr "Réglages d'Okta enregistrés."
+
+msgid "Connection to Okta succeeded."
+msgstr "Connexion à Okta réussie."
+
+msgid ""
+"Shows which active accounts are protected by multi-factor authentication: "
+"GLPI two-factor authentication, and the methods registered with your "
+"identity provider (Microsoft Entra ID, Okta, Google Workspace, on-premises "
+"solution), imported from a CSV export or read directly, read only, from "
+"Microsoft Graph, Okta or Google Workspace. Rates are given for all accounts, "
+"administrators and remote access accounts."
+msgstr ""
+"Montre quels comptes actifs sont protégés par une authentification "
+"multifacteur : double authentification de GLPI, et méthodes enregistrées "
+"chez votre fournisseur d'identité (Microsoft Entra ID, Okta, Google "
+"Workspace, solution sur site), importées d'un export CSV ou lues "
+"directement, en lecture seule, dans Microsoft Graph, Okta ou Google "
+"Workspace. Les taux sont donnés pour tous les comptes, les administrateurs "
+"et les comptes à accès distant."
+
+msgid ""
+"Import the export of your identity provider, or set up its direct reading in "
+"the plugin configuration (Connectors tab) and click Read now. A scheduled "
+"reading, disabled by default, can also be enabled there. Choose the remote "
+"access groups, then follow up the gaps: administrator or remote access "
+"without MFA, SMS or call only, account excluded without justification. "
+"Nothing is changed automatically, neither in GLPI nor at the provider. "
+"Record the result as an effectiveness test of the control to keep the "
+"evidence."
+msgstr ""
+"Importez l'export de votre fournisseur d'identité, ou réglez sa lecture "
+"directe dans la configuration du plugin (onglet Connecteurs) et cliquez sur "
+"Lire maintenant. Une lecture planifiée, désactivée par défaut, peut aussi y "
+"être activée. Choisissez les groupes d'accès distant, puis suivez les "
+"écarts : administrateur ou accès distant sans MFA, SMS ou appel seul, compte "
+"exclu sans justification. Rien n'est modifié automatiquement, ni dans GLPI "
+"ni chez le fournisseur. Enregistrez le résultat comme test d'efficacité de "
+"la mesure pour garder la preuve."
+
+msgid "Enter the Okta domain and the API token first."
+msgstr "Saisissez d'abord le domaine Okta et le jeton d'API."
+
+msgid "Enter the service account key and the administrator address first."
+msgstr ""
+"Saisissez d'abord la clé du compte de service et l'adresse de "
+"l'administrateur."
+
+msgid "Okta refused the API token."
+msgstr "Okta a refusé le jeton d'API."
+
+msgid ""
+"Google refused the service account: check the key, the domain-wide "
+"delegation of its client ID with the admin.directory.user.readonly scope, "
+"and the administrator address."
+msgstr ""
+"Google a refusé le compte de service : vérifiez la clé, la délégation au "
+"niveau du domaine de son ID client avec le champ d'application "
+"admin.directory.user.readonly, et l'adresse de l'administrateur."
+
+msgid ""
+"Access refused by Okta: the API token must belong to an administrator "
+"allowed to read the users and their factors."
+msgstr ""
+"Accès refusé par Okta : le jeton d'API doit appartenir à un administrateur "
+"autorisé à lire les utilisateurs et leurs facteurs."
+
+msgid ""
+"Access refused by Google: the administrator must be allowed to read the "
+"users of the account."
+msgstr ""
+"Accès refusé par Google : l'administrateur doit être autorisé à lire les "
+"utilisateurs du compte."
+
+msgid ""
+"The private key of the service account cannot be used: paste the JSON key "
+"again (the openssl PHP extension is required)."
+msgstr ""
+"La clé privée du compte de service est inutilisable : collez de nouveau la "
+"clé JSON (l'extension PHP openssl est requise)."
+
+msgid "The identity provider asks to slow down: try again in a few minutes."
+msgstr ""
+"Le fournisseur d'identité demande de ralentir : réessayez dans quelques "
+"minutes."
+
+msgid ""
+"Too many accounts to read in one click: enable the scheduled reading or "
+"import a CSV export."
+msgstr ""
+"Trop de comptes à lire en un clic : activez la lecture planifiée ou importez "
+"un export CSV."
+
+msgid ""
+"The identity provider could not be reached: check the network access or the "
+"GLPI proxy."
+msgstr ""
+"Le fournisseur d'identité est injoignable : vérifiez l'accès réseau ou le "
+"proxy de GLPI."
+
+msgid "The identity provider returned an unexpected answer."
+msgstr "Le fournisseur d'identité a donné une réponse inattendue."
+
+msgid ""
+"MFA coverage: reads the registered methods from Microsoft Graph, Okta and "
+"Google Workspace (read only)"
+msgstr ""
+"Couverture MFA : lit les méthodes enregistrées dans Microsoft Graph, Okta et "
+"Google Workspace (lecture seule)"
+
+msgctxt "masculine"
+msgid "Open"
+msgstr "Ouvert"
