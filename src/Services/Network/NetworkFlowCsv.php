@@ -52,6 +52,9 @@ final class NetworkFlowCsv
         'partenaire' => 'partner_tunnel', 'partner' => 'partner_tunnel',
         'admin' => 'admin_access', 'administration' => 'admin_access', 'bastion' => 'admin_access',
         'sauvegarde' => 'backup', 'autre' => 'other',
+        // Issue #832 : VPN d'accès à distance.
+        'nomade' => 'remote_access', 'nomades' => 'remote_access', 'teletravail' => 'remote_access',
+        'remote_access' => 'remote_access', 'acces_distant' => 'remote_access', 'vpn_utilisateur' => 'remote_access',
     ];
 
     /**

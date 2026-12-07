@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Network\NetworkFlowMatrix;
 use GlpiPlugin\Grcmanager\Services\Network\NetworkFlowPfsense;
 use GlpiPlugin\Grcmanager\Services\Network\NetworkFlowRules;
 use GlpiPlugin\Grcmanager\Services\Network\NetworkFlowStormshield;
+use GlpiPlugin\Grcmanager\Services\Network\NetworkFlowVpnRules;
 use Html;
 use IPNetwork;
 use Log;
@@ -88,6 +89,8 @@ class NetworkFlow extends NetworkFlowBase
             'partner_tunnel'       => __('Tunnel to a partner', 'grcmanager'),
             'admin_access'         => __('Administration access', 'grcmanager'),
             'backup'               => __('Backup', 'grcmanager'),
+            // Issue #832 : nomades et télétravail.
+            'remote_access'        => __('Remote access VPN', 'grcmanager'),
             'other'                => __('Other', 'grcmanager'),
         ];
     }
@@ -98,12 +101,18 @@ class NetworkFlow extends NetworkFlowBase
     public static function getProtocols(): array
     {
         return [
-            'tcp'     => 'TCP',
-            'udp'     => 'UDP',
-            'tcp_udp' => 'TCP + UDP',
-            'icmp'    => 'ICMP',
-            'ipsec'   => 'IPsec',
-            'any'     => __('All', 'grcmanager'),
+            'tcp'       => 'TCP',
+            'udp'       => 'UDP',
+            'tcp_udp'   => 'TCP + UDP',
+            'icmp'      => 'ICMP',
+            'ipsec'     => 'IPsec',
+            // Issue #832 : protocoles de VPN.
+            'esp'       => 'ESP',
+            'gre'       => 'GRE',
+            'wireguard' => 'WireGuard',
+            'openvpn'   => 'OpenVPN',
+            'sslvpn'    => __('SSL VPN', 'grcmanager'),
+            'any'       => __('All', 'grcmanager'),
         ];
     }
 
@@ -124,8 +133,29 @@ class NetworkFlow extends NetworkFlowBase
             NetworkFlowRules::CHECK_ADMIN_ZONE_OPEN   => __('Full access to an administration zone', 'grcmanager'),
             NetworkFlowRules::CHECK_TEMPORARY         => __('Temporary rule still active', 'grcmanager'),
             NetworkFlowRules::CHECK_ANY_PORT_OUTBOUND => __('All ports open towards the Internet', 'grcmanager'),
-            default                                   => $check,
+            // Issue #832 : contrôles des VPN.
+            default                                   => NetworkFlowVpn::getCheckLabel($check),
         };
+    }
+
+    /**
+     * Contrôles d'un flux (ligne de la table) : ceux de la matrice et, issue #832, ceux des VPN
+     * (paramètres cryptographiques, VPN d'accès à distance).
+     *
+     * @param array<string, mixed> $flow
+     * @return list<string>
+     */
+    public static function flowChecks(array $flow, string $today): array
+    {
+        return array_values(array_merge(
+            NetworkFlowRules::checks($flow, $today, self::internalNetworks()),
+            NetworkFlowVpn::checks($flow)
+        ));
+    }
+
+    private static function isBlockingCheck(string $check): bool
+    {
+        return NetworkFlowRules::isBlocking($check) || NetworkFlowVpnRules::isBlocking($check);
     }
 
     /**
@@ -293,7 +323,7 @@ class NetworkFlow extends NetworkFlowBase
         $tab[] = ['id' => 11, 'table' => $table, 'field' => 'id', 'name' => __('Checks', 'grcmanager'),
             'datatype' => 'specific', 'nosearch' => true, 'nosort' => true, 'massiveaction' => false,
             'additionalfields' => ['flow_type', 'ports', 'justification', 'users_id', 'date_end', 'is_active',
-                'name', 'comment', 'source_label', 'destination_label']];
+                'name', 'comment', 'source_label', 'destination_label', 'protocol']];
         $tab[] = ['id' => 12, 'table' => $table, 'field' => 'comment', 'name' => __('Comments', 'grcmanager'),
             'datatype' => 'text'];
         $tab[] = ['id' => 13, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'itemlink',
@@ -330,7 +360,7 @@ class NetworkFlow extends NetworkFlowBase
                 );
             case 'id':
                 if (array_key_exists('flow_type', $values)) {
-                    return self::checksHtml(NetworkFlowRules::checks($values, date('Y-m-d'), self::internalNetworks()));
+                    return self::checksHtml(self::flowChecks($values, date('Y-m-d')));
                 }
                 break;
         }
@@ -363,6 +393,7 @@ class NetworkFlow extends NetworkFlowBase
             'partner_tunnel'       => ['bg-purple-lt', 'ti-users-group'],
             'admin_access'         => ['bg-red-lt', 'ti-shield-lock'],
             'backup'               => ['bg-teal-lt', 'ti-database-export'],
+            'remote_access'        => ['bg-green-lt', 'ti-device-laptop'],
             'other'                => ['bg-secondary-lt', 'ti-dots'],
         ];
         [$class, $icon] = $map[$type] ?? $map['other'];
@@ -388,7 +419,7 @@ class NetworkFlow extends NetworkFlowBase
     {
         $items = [];
         foreach ($checks as $check) {
-            $items[] = ['label' => self::getCheckLabel($check), 'blocking' => NetworkFlowRules::isBlocking($check)];
+            $items[] = ['label' => self::getCheckLabel($check), 'blocking' => self::isBlockingCheck($check)];
         }
 
         return self::renderBadges(['kind' => 'checks', 'checks' => $items]);
@@ -412,9 +443,37 @@ class NetworkFlow extends NetworkFlowBase
         return self::renderBadges(['kind' => 'endpoint', 'item' => $linked, 'label' => $label]);
     }
 
+    /**
+     * Issue #832 : paramètres VPN soumis avec le flux (bloc de la fiche ou import).
+     */
+    public function post_addItem()
+    {
+        parent::post_addItem();
+        $this->saveVpn();
+    }
+
+    public function post_updateItem($history = true)
+    {
+        parent::post_updateItem($history);
+        $this->saveVpn();
+    }
+
+    private function saveVpn(): void
+    {
+        $vpn = $this->input['_vpn'] ?? null;
+        if (is_array($vpn)) {
+            NetworkFlowVpn::save((int) $this->getID(), $vpn);
+        }
+    }
+
+    public function cleanDBonPurge()
+    {
+        NetworkFlowVpn::delete((int) $this->getID());
+    }
+
     public function getChecks(): array
     {
-        return NetworkFlowRules::checks($this->fields, date('Y-m-d'), self::internalNetworks());
+        return self::flowChecks($this->fields, date('Y-m-d'));
     }
 
     /**
@@ -489,6 +548,8 @@ class NetworkFlow extends NetworkFlowBase
             'ports'            => $ports === 'any' ? '' : $ports,
             'checks'           => $this->isNewItem() ? '' : self::checksHtml($this->getChecks()),
             'prefilled'        => $prefill !== [],
+            // Issue #832 : paramètres VPN (accès à distance, cryptographie).
+            'vpn'              => NetworkFlowVpn::formData($this->fields, $this->isNewItem()),
         ]);
 
         return true;
@@ -511,10 +572,10 @@ class NetworkFlow extends NetworkFlowBase
         ];
         foreach ($DB->request($activeFlows) as $row) {
             $active++;
-            foreach (NetworkFlowRules::checks($row, $today, self::internalNetworks()) as $check) {
+            foreach (self::flowChecks($row, $today) as $check) {
                 $byCheck[$check] ??= [
                     'label'    => self::getCheckLabel($check),
-                    'blocking' => NetworkFlowRules::isBlocking($check),
+                    'blocking' => self::isBlockingCheck($check),
                     'count'    => 0,
                 ];
                 $byCheck[$check]['count']++;
@@ -613,7 +674,7 @@ class NetworkFlow extends NetworkFlowBase
                 continue;
             }
             $active++;
-            $checks = NetworkFlowRules::checks($row, $today, self::internalNetworks());
+            $checks = self::flowChecks($row, $today);
             foreach ($checks as $check) {
                 $byCheck[$check] ??= ['label' => self::getCheckLabel($check), 'count' => 0];
                 $byCheck[$check]['count']++;
@@ -693,7 +754,7 @@ class NetworkFlow extends NetworkFlowBase
             'WHERE' => array_merge(['is_active' => 1], self::entityCriteria()),
         ];
         foreach ($DB->request($activeFlows) as $row) {
-            $checks = NetworkFlowRules::checks($row, $today, self::internalNetworks());
+            $checks = self::flowChecks($row, $today);
             $flows[(int) $row['id']] = [
                 'id'          => (int) $row['id'],
                 'source'      => self::endpointText(
@@ -811,16 +872,22 @@ class NetworkFlow extends NetworkFlowBase
                     )];
                 }
             }
-            $exists = countElementsInTable(self::getTable(), [
+            $same = [
                 'source_label'      => $row['source_label'],
                 'destination_label' => $row['destination_label'],
                 'protocol'          => $row['protocol'],
                 'ports'             => $row['ports'],
-            ]) > 0;
+            ];
+            $exists = countElementsInTable(self::getTable(), $same) > 0;
             $row['status'] = $exists ? 'skipped' : 'created';
             $result['rows'][] = $row;
             if ($exists) {
                 $result['skipped']++;
+                // Issue #832 : un tunnel déjà importé reçoit les paramètres VPN de l'export ; la
+                // population et la MFA saisies sur la fiche sont gardées.
+                if (!$simulate && is_array($row['vpn'] ?? null)) {
+                    self::refreshImportedVpn($same, $row['vpn']);
+                }
                 continue;
             }
             $result['created']++;
@@ -836,11 +903,38 @@ class NetworkFlow extends NetworkFlowBase
                     'users_id'          => $usersId,
                     'date_end'          => $row['date_end'] ?? '',
                     'is_active'         => 1,
+                    // Issue #832 : paramètres VPN lus dans l'export (tunnels IPsec de pfSense).
+                    '_vpn'              => $row['vpn'] ?? null,
                 ]);
             }
         }
 
         return $result;
+    }
+
+    /**
+     * Issue #832 : paramètres VPN d'un export appliqués aux flux identiques déjà enregistrés (dans
+     * les entités de la session), sans effacer ce que l'export ne contient pas (population, MFA,
+     * TLS).
+     *
+     * @param array<string, string> $same
+     * @param array<string, mixed> $vpn
+     */
+    private static function refreshImportedVpn(array $same, array $vpn): void
+    {
+        global $DB;
+
+        $flows = ['SELECT' => 'id', 'FROM' => self::getTable(), 'WHERE' => array_merge($same, self::entityCriteria())];
+        foreach ($DB->request($flows) as $flow) {
+            $flowId = (int) $flow['id'];
+            $flowItem = new self();
+            if (!$flowItem->can($flowId, UPDATE)) {
+                continue;
+            }
+            $current = NetworkFlowVpn::forFlow($flowId);
+            $kept = array_intersect_key($current, array_flip(['groups_id', 'has_mfa', 'tls_versions', 'tls_ciphers']));
+            NetworkFlowVpn::save($flowId, array_merge($vpn, $kept));
+        }
     }
 
     private static function csvErrorLabel(string $code): string

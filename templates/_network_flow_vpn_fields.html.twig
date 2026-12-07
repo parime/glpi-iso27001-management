@@ -1,0 +1,120 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #832 : bloc VPN de la fiche d'un flux (NetworkFlowVpn::formData()). Champs envoyés dans
+   « _vpn[...] » et enregistrés par NetworkFlow::post_addItem() / post_updateItem(). Les parties qui
+   ne concernent pas la technologie choisie sont masquées après l'enregistrement (aucun JavaScript). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+{% set v = vpn.values %}
+{% set tech = vpn.technology %}
+{% set show_ipsec = tech in ['', 'ipsec'] %}
+{% set show_tls = tech in ['', 'openvpn', 'sslvpn'] %}
+{% set show_algos = tech in ['', 'ipsec', 'openvpn', 'sslvpn'] %}
+{{ fields.smallTitle(__('VPN', 'grcmanager'), 'ti ti-lock-square') }}
+<input type="hidden" name="_vpn[present]" value="1">
+<div class="col-12 mb-3" id="grc-networkflow-vpn-help">
+   <div class="alert alert-info d-flex align-items-start mb-0">
+      <i class="ti ti-help-circle fs-2 me-2"></i>
+      <div>
+         {% if is_new %}
+            {{ __('To fill in only for a tunnel or a remote access VPN. Leave empty for another flow.', 'grcmanager') }}
+         {% endif %}
+         {{ __('The algorithms are compared with the cryptography policy of the plugin (by default, the ANSSI recommendations for IPsec and TLS). Nothing is changed on the equipment.', 'grcmanager') }}
+      </div>
+   </div>
+</div>
+{{ fields.dropdownArrayField('_vpn[technology]', tech, vpn.technologies, __('VPN technology', 'grcmanager'), {
+   'display_emptychoice': true,
+   'add_field_html': hints.hint(__('Suggested from the protocol of the flow.', 'grcmanager')),
+}) }}
+{{ fields.dropdownArrayField('_vpn[auth_method]', v.auth_method, vpn.auth_methods, __('Authentication', 'grcmanager'), {
+   'display_emptychoice': true,
+}) }}
+{% if vpn.show_remote %}
+   {{ fields.dropdownField('Group', '_vpn[groups_id]', v.groups_id, __('Users concerned (group)', 'grcmanager'), {
+      'entity': -1,
+      'add_field_html': hints.hint(__('Remote access VPN: GLPI group of the users allowed to connect.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownYesNo('_vpn[has_mfa]', v.has_mfa, __('Multi-factor authentication (MFA)', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Remote access VPN: a second factor is required from every user.', 'grcmanager')),
+   }) }}
+{% else %}
+   <input type="hidden" name="_vpn[groups_id]" value="{{ v.groups_id }}">
+   <input type="hidden" name="_vpn[has_mfa]" value="{{ v.has_mfa }}">
+{% endif %}
+{% if tech == 'wireguard' %}
+   <div class="col-12 mb-3">
+      <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Fixed parameters', 'grcmanager') }}</span>
+      {{ __('WireGuard uses algorithms fixed by the protocol (ChaCha20-Poly1305, Curve25519, BLAKE2s): there is no cryptographic parameter to choose.', 'grcmanager') }}
+   </div>
+{% elseif tech == 'gre' %}
+   <div class="col-12 mb-3">
+      <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-lock-open me-1"></i>{{ __('No encryption', 'grcmanager') }}</span>
+      {{ __('GRE carries the traffic without encrypting it: protect it with IPsec if it crosses an untrusted network.', 'grcmanager') }}
+   </div>
+{% endif %}
+{% if show_ipsec %}
+   {{ fields.dropdownArrayField('_vpn[ike_version]', v.ike_version, vpn.ike_versions, __('IKE version', 'grcmanager'), {
+      'display_emptychoice': true,
+      'add_field_html': hints.hint(__('IPsec only.', 'grcmanager')),
+   }) }}
+{% endif %}
+{% if show_algos %}
+   {{ fields.dropdownArrayField('_vpn[encryption]', null, vpn.encryption, __('Encryption', 'grcmanager'), {
+      'multiple': true, 'values': v.encryption,
+      'add_field_html': hints.hint(__('Every algorithm accepted by the tunnel: the weakest one sets its level.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('_vpn[integrity]', null, vpn.integrity, __('Integrity', 'grcmanager'), {
+      'multiple': true, 'values': v.integrity,
+      'add_field_html': hints.hint(__('Empty with AES-GCM or ChaCha20-Poly1305, which include it.', 'grcmanager')),
+   }) }}
+{% endif %}
+{% if show_ipsec %}
+   {{ fields.dropdownArrayField('_vpn[dh_groups]', null, vpn.dh_groups, __('Diffie-Hellman groups', 'grcmanager'), {
+      'multiple': true, 'values': v.dh_groups,
+      'add_field_html': hints.hint(__('Phase 1 groups, and the phase 2 group when PFS is enabled.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('_vpn[pfs]', v.pfs, vpn.pfs_choices, __('Perfect forward secrecy (PFS)', 'grcmanager'), {
+      'display_emptychoice': true,
+      'add_field_html': hints.hint(__('New Diffie-Hellman exchange in phase 2.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('_vpn[lifetime_phase1]', v.lifetime_phase1 ?: '', __('Phase 1 lifetime (seconds)', 'grcmanager'), {
+      'min': 0, 'max': vpn.max_lifetime, 'step': 1,
+      'add_field_html': hints.hint(__('Empty or 0: unknown.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('_vpn[lifetime_phase2]', v.lifetime_phase2 ?: '', __('Phase 2 lifetime (seconds)', 'grcmanager'), {
+      'min': 0, 'max': vpn.max_lifetime, 'step': 1,
+      'add_field_html': hints.hint(__('Empty or 0: unknown.', 'grcmanager')),
+   }) }}
+{% endif %}
+{% if show_tls %}
+   {{ fields.dropdownArrayField('_vpn[tls_versions]', null, vpn.tls_versions, __('TLS versions', 'grcmanager'), {
+      'multiple': true, 'values': v.tls_versions,
+      'add_field_html': hints.hint(__('OpenVPN and SSL VPN only.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('_vpn[tls_ciphers]', v.tls_ciphers, __('TLS cipher suites', 'grcmanager'), {
+      'add_field_html': hints.hint(__('As shown by the equipment, for the record.', 'grcmanager')),
+   }) }}
+{% endif %}
+{% if vpn.weak is not empty or vpn.not_allowed is not empty %}
+   <div class="col-12 mb-3" id="grc-networkflow-vpn-gaps">
+      {% if vpn.weak is not empty %}
+         <div class="mb-1"><span class="badge bg-danger-subtle text-danger-emphasis me-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Weak or obsolete', 'grcmanager') }}</span>{{ vpn.weak|join(', ') }}</div>
+      {% endif %}
+      {% if vpn.not_allowed is not empty %}
+         <div><span class="badge bg-warning-subtle text-warning-emphasis me-1"><i class="ti ti-shield-x me-1"></i>{{ __('Outside the cryptography policy', 'grcmanager') }}</span>{{ vpn.not_allowed|join(', ') }}</div>
+      {% endif %}
+   </div>
+{% endif %}
