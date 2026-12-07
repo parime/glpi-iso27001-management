@@ -48,6 +48,7 @@ use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
 use GlpiPlugin\Grcmanager\PolicyVersion;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
+use GlpiPlugin\Grcmanager\TabLink;
 use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingQuiz;
 use Html;
@@ -506,7 +507,7 @@ final class MySpaceProvider
         $canView = Training::canView();
         $url = static fn (int $id): string => $canView
             ? Training::getFormURLWithID($id)
-            : $CFG_GLPI['root_doc'] . '/front/preference.php?forcetab=' . rawurlencode(TrainingQuiz::class . '$1');
+            : TabLink::url($CFG_GLPI['root_doc'] . '/front/preference.php', TrainingQuiz::class);
         $list = [];
         $completed = [];
         foreach (

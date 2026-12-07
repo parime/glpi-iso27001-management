@@ -208,7 +208,7 @@ class RiskTrajectory extends CommonGLPI
             }
             $rows[] = [
                 'name'          => (string) $risk['title'],
-                'url'           => Risk::getFormURLWithID($id) . '&forcetab=' . rawurlencode(self::class . '$1'),
+                'url'           => TabLink::forItem(Risk::class, $id, self::class),
                 'current_level' => self::levelBadge((string) $risk['risk_level']),
                 'target_level'  => self::levelBadge((string) ($risk['residual_level'] ?? '')),
                 'state'         => self::stateStyle($trajectory['state']),
