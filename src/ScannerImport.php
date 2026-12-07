@@ -872,7 +872,14 @@ class ScannerImport extends CommonGLPI
         $rows = self::annotate($rows);
         $imports = self::imports();
         foreach ($imports as $index => &$import) {
-            $older = $imports[$index + 1] ?? null;
+            // Issue #841 : évolution comparée à l'import précédent du même outil.
+            $older = null;
+            foreach (array_slice($imports, $index + 1) as $candidate) {
+                if ($candidate['scanner'] === $import['scanner']) {
+                    $older = $candidate;
+                    break;
+                }
+            }
             $import['trend'] = $older === null ? null : (int) $import['finding_count'] - (int) $older['finding_count'];
             $import['scan_label'] = (string) Html::convDateTime((string) $import['scan_start']);
             $import['scanner_label'] = Reports::label((string) $import['scanner']);
@@ -912,7 +919,7 @@ class ScannerImport extends CommonGLPI
             $formats[] = [
                 'scanner'     => $parser::scanner(),
                 'label'       => $parser::label(),
-                'extensions'  => array_map('strtoupper', $parser::extensions()),
+                'extensions'  => array_map(static fn (string $ext): string => '.' . $ext, $parser::extensions()),
                 'example_url' => isset(self::EXAMPLES[$parser::scanner()])
                     ? self::getSearchURL() . '?example=' . $parser::scanner()
                     : '',
