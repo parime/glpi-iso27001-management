@@ -1267,13 +1267,14 @@ class Accreditation extends AccreditationBase
 
     /**
      * ajax/common.tabs.php sert ce contenu sans passer par getTabNameForItem() : les droits sont
-     * vérifiés ici aussi (droit du plugin, objet lisible avec son entité).
+     * vérifiés ici aussi (droit du plugin, objet lisible avec son entité). Comme l'onglet Développement
+     * sécurisé, l'application se lit avec son entité, sans exiger le droit GLPI des applications.
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView()
-            || !$item->can($item->getID(), READ)
+            || !$item->canViewItem()
         ) {
             return false;
         }
