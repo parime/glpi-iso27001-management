@@ -12,7 +12,7 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1254 : outil de supervision (NMS) choisi, Zabbix ou OpManager (LibreNMS depuis l'issue #1284), et
+{# Issue #1254 : outil de supervision (NMS) choisi, Zabbix ou OpManager (LibreNMS et PRTG depuis l'issue #1284), et
    champs propres à chacun.
    Issue #1042 : connexion à Zabbix et actifs à superviser (déplacés de front/zabbixmonitoring.php).
    Le jeton n'est jamais renvoyé au navigateur : le champ reste vide, un badge indique s'il est enregistré. #}
@@ -65,6 +65,14 @@
         <li>{{ __('Gear menu > Manage Users: create a user with the Global Read level, which can read everything and change nothing.', 'grcmanager') }}</li>
         <li>{{ __('Gear menu > API > API Tokens: create a token for this user, then copy it here with the address of the LibreNMS server.', 'grcmanager') }}</li>
         <li>{{ __('Only the version, the devices, the alert rules and the open alerts are read; LibreNMS provides no service level (SLA).', 'grcmanager') }}</li>
+      </ol>
+    </div>
+    <div class="grc-nms-fields" data-grc-nms="prtg">
+      <p class="small text-muted mb-1">{{ __('How to prepare PRTG:', 'grcmanager') }}</p>
+      <ol class="small text-muted">
+        <li>{{ __('Setup > System Administration > User Accounts: create a read-only user, in a user group with read access to the groups to monitor.', 'grcmanager') }}</li>
+        <li>{{ __('Logged in as this user, Setup > Account Settings > API Keys: add a key with read access, then copy it here with the address of the PRTG server.', 'grcmanager') }}</li>
+        <li>{{ __('Only the devices and the sensors in an alarm state are read (table.json of the classic API); PRTG provides no service level (SLA) through it.', 'grcmanager') }}</li>
       </ol>
     </div>
     {% if not z.allow_private %}
@@ -135,6 +143,24 @@
           <span class="form-check form-check-inline ms-2">
             <input type="checkbox" class="form-check-input" id="grc-librenms-clear" name="librenms_clear_token" value="1">
             <label class="form-check-label" for="grc-librenms-clear">{{ __('Delete the saved token', 'grcmanager') }}</label>
+          </span>
+        {% endif %}
+      </div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="prtg">
+        <label class="form-label" for="grc-prtg-url">{{ __('Address of the PRTG server', 'grcmanager') }}</label>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'prtg_url', id: 'grc-prtg-url', parts: z.prtg_parts, placeholder: 'prtg.example.test', allow_http: z.allow_private, disabled: disabled} only %}
+      </div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="prtg">
+        <label class="form-label" for="grc-prtg-key">{{ __('API key', 'grcmanager') }}</label>
+        <input type="password" class="form-control" id="grc-prtg-key" name="prtg_api_key" value="" autocomplete="new-password" placeholder="{{ z.prtg_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
+      </div>
+      <div class="col-12 form-hint grc-nms-fields" data-grc-nms="prtg">
+        {% if z.prtg_key %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Key saved', 'grcmanager') }}</span>{% endif %}
+        {{ __('The key is encrypted with the GLPI key, never displayed again nor logged. Only the address of this server is called, only to read, and its certificate is checked.', 'grcmanager') }}
+        {% if z.prtg_key and can_edit_config %}
+          <span class="form-check form-check-inline ms-2">
+            <input type="checkbox" class="form-check-input" id="grc-prtg-clear" name="prtg_clear_key" value="1">
+            <label class="form-check-label" for="grc-prtg-clear">{{ __('Delete the saved key', 'grcmanager') }}</label>
           </span>
         {% endif %}
       </div>
