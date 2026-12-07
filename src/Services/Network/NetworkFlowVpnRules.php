@@ -365,7 +365,7 @@ final class NetworkFlowVpnRules
             $weak[] = self::tlsLabel($key);
         }
 
-        return array_values($weak);
+        return $weak;
     }
 
     /**
@@ -397,7 +397,7 @@ final class NetworkFlowVpnRules
             $out[] = self::tlsLabel($key);
         }
 
-        return array_values($out);
+        return $out;
     }
 
     /** Version d'IKE (nom technique, non traduit ; le mode de l'IKEv1 est traduit par l'appelant). */
