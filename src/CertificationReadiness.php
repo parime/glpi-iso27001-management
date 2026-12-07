@@ -852,6 +852,12 @@ class CertificationReadiness extends CommonGLPI
                 'ti-activity-heartbeat'
             );
         }
+        // Issue #924 : actifs critiques sans journaux, conservation trop courte (A.8.15), sans effet sur l'état.
+        $logging = LogCoverage::readinessFact();
+        if ($logging !== null) {
+            $facts[] = $logging;
+            $links[] = self::link(LogCoverage::getTypeName(), LogCoverage::getSearchURL(), 'ti-file-search');
+        }
 
         return [
             'status' => Rules::soa($state, $pending),
