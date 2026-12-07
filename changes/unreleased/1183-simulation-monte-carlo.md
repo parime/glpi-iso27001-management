@@ -1,7 +1,8 @@
 ### Added
 
 - **Simulation de Monte-Carlo des pertes** (issue #1183, dernier lot, après le registre des événements
-  de perte et l'estimation financière #541) : Risques > Analyses de risques > Simulation des pertes.
+  de perte et l'estimation financière #541) : GRC & Conformité > Analyses de risques > Pertes financières >
+  Simulation des pertes (onglet replié partagé avec les événements de perte).
   Chaque année simulée tire le nombre de pertes de chaque risque (loi de Poisson sur sa fréquence
   annuelle) et leur montant : loi bêta-PERT sur la fourchette minimum, probable, maximum de
   l'estimation financière, ou, sans estimation, loi lognormale ajustée sur les pertes réelles des trois

@@ -56,6 +56,9 @@ msgstr "Ereignisse pro Jahr"
 msgid "Extreme year, one in a hundred (P99)"
 msgstr "Extremes Jahr, eines von hundert (P99)"
 
+msgid "Financial losses"
+msgstr "Finanzielle Verluste"
+
 msgid "How does the simulation work?"
 msgstr "Wie funktioniert die Simulation?"
 

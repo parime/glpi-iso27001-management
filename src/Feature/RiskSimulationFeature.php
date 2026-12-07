@@ -26,7 +26,8 @@ use GlpiPlugin\Grcmanager\RiskSimulation;
 /**
  * Issue #1183, dernier lot : simulation de Monte-Carlo de la perte annuelle. Sous-page de la
  * rubrique « Analyses de risques », juste après les événements de perte qui la nourrissent ; aide
- * de la page.
+ * de la page. La barre de la rubrique ayant déjà 7 onglets, les deux pages partagent un onglet
+ * replié « Pertes financières » (option tab_group, voir lossGroup()).
  */
 final class RiskSimulationFeature implements MenuPagesProvider, PageHelpProvider
 {
@@ -36,6 +37,8 @@ final class RiskSimulationFeature implements MenuPagesProvider, PageHelpProvider
             ImpactAnalysis::class => [
                 RiskSimulation::class => [
                     'after'            => LossEvent::class,
+                    'tab_group'        => self::lossGroup()['label'],
+                    'tab_group_icon'   => self::lossGroup()['icon'],
                     'card_title'       => __('Loss simulation', 'grcmanager'),
                     'card_description' => __(
                         'Thousands of possible years drawn from the loss history and the financial estimates: '
@@ -45,6 +48,16 @@ final class RiskSimulationFeature implements MenuPagesProvider, PageHelpProvider
                 ],
             ],
         ];
+    }
+
+    /**
+     * Onglet replié commun aux événements de perte et à la simulation des pertes.
+     *
+     * @return array{label: string, icon: string}
+     */
+    public static function lossGroup(): array
+    {
+        return ['label' => __('Financial losses', 'grcmanager'), 'icon' => 'ti ti-coin'];
     }
 
     public static function pageHelp(): array

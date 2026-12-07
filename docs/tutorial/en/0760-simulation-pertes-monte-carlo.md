@@ -8,7 +8,7 @@ years (step {{step:0700-evenements-de-perte}}).
 1. Optional: in Setup > Plugins > GRC Manager, **Risks** tab, **Monte Carlo simulation of the losses**
    box, set the number of **simulated years** (10,000 by default) and the **seed of the random
    draws**. The same seed gives the same figures again for the same data.
-2. Open Risks > **Risk analyses** > **Loss simulation**. The **How does the simulation work?** box
+2. Open GRC & Compliance > **Risk analyses** > **Financial losses** > **Loss simulation**. The **How does the simulation work?** box
    sums up the method in plain words.
 3. Click **Run the simulation** (you need the right to modify the risk register). It takes a few
    seconds; the result is kept and the page then shows it without computing again. A banner tells

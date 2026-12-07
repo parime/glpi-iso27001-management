@@ -9,7 +9,7 @@ trois dernières années (étape {{step:0700-evenements-de-perte}}).
    Monte-Carlo des pertes**, réglez le nombre d'**années simulées** (10 000 par défaut) et la
    **graine des tirages aléatoires**. Une même graine redonne les mêmes chiffres pour les mêmes
    données.
-2. Ouvrez Risques > **Analyses de risques** > **Simulation des pertes**. Le cadre **Comment fonctionne
+2. Ouvrez GRC & Conformité > **Analyses de risques** > **Pertes financières** > **Simulation des pertes**. Le cadre **Comment fonctionne
    la simulation ?** résume la méthode en langage simple.
 3. Cliquez sur **Lancer la simulation** (il faut pouvoir modifier le registre des risques). Le calcul
    prend quelques secondes ; son résultat est gardé et la page l'affiche ensuite sans recalculer. Un
