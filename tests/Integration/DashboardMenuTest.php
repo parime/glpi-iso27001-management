@@ -61,8 +61,17 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             true,
             \GlpiPlugin\Grcmanager\ExternalAttackSurface::DEFAULT_BUDGET
         );
+        // Issue #840 : virtualisation, sous-page de « Sécurité du parc » une fois un hyperviseur configuré.
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::saveConnection(
+            'proxmox',
+            'https://pve.example.test:8006',
+            'audit@pve!grc',
+            'secret-fictif',
+            false,
+            true
+        );
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
-        $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
+        $entries =array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
         foreach (\GlpiPlugin\Grcmanager\Menu::sections() as $parent => $children) {
             // Issues #1039 et #1041 : une rubrique d'un secteur du cœur (Parc, Assistance...) a son entrée
