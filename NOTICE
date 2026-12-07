@@ -22,3 +22,19 @@ conserver les en-têtes de copyright et ce fichier NOTICE, rester sous la même 
 avec son code source, et indiquer clairement les modifications apportées. En cas de
 reprise d'idées, de structures ou de gabarits sans le code, une mention du projet
 d'origine avec le lien https://github.com/parime/glpi-iso27001-management est appréciée.
+
+---
+
+Third-party portions / Parties reprises
+
+The LibreNMS driver of Monitoring (NMS) (src/Services/Monitoring/LibreNmsDriver.php, with its
+fake server and tests) is adapted from the LibreNMS driver of the "NMS Integration" GLPI plugin,
+Portions Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 or later.
+Changes (December 2026, issue #1284): read paths only, client and parsers merged into one class
+implementing MonitoringDriver, calls through Http::send(), no device group filter.
+
+Le pilote LibreNMS de la Supervision (NMS) (src/Services/Monitoring/LibreNmsDriver.php, avec son
+faux serveur et ses tests) est adapté du pilote LibreNMS du plugin GLPI « NMS Integration »,
+Portions Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 ou ultérieure.
+Modifications (décembre 2026, issue #1284) : lectures seulement, client et analyse réunis en une
+classe qui implémente MonitoringDriver, appels par Http::send(), sans filtre de groupes d'équipements.

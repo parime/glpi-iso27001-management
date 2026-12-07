@@ -34,6 +34,8 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * Issue #1254 : le connecteur devient « Supervision (NMS) » ; l'outil choisi (Zabbix par défaut, ou
  * ManageEngine OpManager) donne le pilote. Les clés zabbix_* sont gardées (pas de migration) ; la
  * clé d'API d'OpManager suit la même règle que le jeton de Zabbix.
+ *
+ * Issue #1284 : LibreNMS, troisième outil ; son jeton d'API suit la même règle.
  */
 final class ZabbixConfig
 {
@@ -54,15 +56,19 @@ final class ZabbixConfig
     /** Issue #1254 : adresse du serveur OpManager et clé d'API (chiffrée, jamais réaffichée). */
     public const OPMANAGER_URL_KEY = 'opmanager_url';
     public const OPMANAGER_KEY_KEY = 'opmanager_api_key';
+    /** Issue #1284 : adresse du serveur LibreNMS et jeton d'API (chiffré, jamais réaffiché). */
+    public const LIBRENMS_URL_KEY = 'librenms_url';
+    public const LIBRENMS_TOKEN_KEY = 'librenms_api_token';
 
     /** Outils pris en charge : clé => nom de produit (non traduit). */
     public const TYPES = [
         ZabbixDriver::SOURCE    => 'Zabbix',
         OpManagerDriver::SOURCE => 'ManageEngine OpManager',
+        LibreNmsDriver::SOURCE  => 'LibreNMS',
     ];
 
     /** Clés à déclarer en configuration sécurisée. */
-    public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY];
+    public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY, self::LIBRENMS_TOKEN_KEY];
 
     public static function rawUrl(): string
     {
@@ -96,6 +102,9 @@ final class ZabbixConfig
         if (self::type() === OpManagerDriver::SOURCE) {
             return self::opManagerUrl() !== '' && self::hasOpManagerKey();
         }
+        if (self::type() === LibreNmsDriver::SOURCE) {
+            return self::libreNmsUrl() !== '' && self::hasLibreNmsToken();
+        }
 
         return self::apiUrl() !== '' && self::hasToken();
     }
@@ -128,6 +137,22 @@ final class ZabbixConfig
     public static function hasOpManagerKey(): bool
     {
         return (string) (self::values()[self::OPMANAGER_KEY_KEY] ?? '') !== '';
+    }
+
+    public static function libreNmsRawUrl(): string
+    {
+        return (string) (self::values()[self::LIBRENMS_URL_KEY] ?? '');
+    }
+
+    /** Issue #1284 : adresse du serveur LibreNMS, normalisée (vide si absente ou refusée). */
+    public static function libreNmsUrl(): string
+    {
+        return LibreNmsDriver::normalizeBaseUrl(self::libreNmsRawUrl(), Http::allowsPrivateNetworks()) ?? '';
+    }
+
+    public static function hasLibreNmsToken(): bool
+    {
+        return (string) (self::values()[self::LIBRENMS_TOKEN_KEY] ?? '') !== '';
     }
 
     /**
@@ -166,8 +191,26 @@ final class ZabbixConfig
                 OpManagerAlarmMemory::observe(...)
             );
         }
+        if (self::type() === LibreNmsDriver::SOURCE) {
+            $stored = (string) (self::values()[self::LIBRENMS_TOKEN_KEY] ?? '');
+
+            return new LibreNmsDriver(
+                self::libreNmsUrl(),
+                $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
+            );
+        }
 
         return new ZabbixDriver(self::client());
+    }
+
+    /**
+     * Issue #945 : ce que fournit l'outil configuré (MonitoringDriver::CAPABILITY_*), sans appel réseau.
+     *
+     * @return array<string, bool>
+     */
+    public static function capabilities(): array
+    {
+        return self::driver()->capabilities();
     }
 
     public static function client(): ZabbixClient
@@ -196,12 +239,14 @@ final class ZabbixConfig
         if ($type !== null && !isset(self::TYPES[$type])) {
             return ['saved' => false, 'changes' => []];
         }
-        $opManager = $type === OpManagerDriver::SOURCE;
-        $urlKey = $opManager ? self::OPMANAGER_URL_KEY : self::URL_KEY;
-        $tokenKey = $opManager ? self::OPMANAGER_KEY_KEY : self::TOKEN_KEY;
+        [$urlKey, $tokenKey] = match ($type) {
+            OpManagerDriver::SOURCE => [self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY],
+            LibreNmsDriver::SOURCE  => [self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY],
+            default                 => [self::URL_KEY, self::TOKEN_KEY],
+        };
         $url = trim($url);
         $allowHttp = Http::allowsPrivateNetworks();
-        $valid = $opManager
+        $valid = $type === OpManagerDriver::SOURCE || $type === LibreNmsDriver::SOURCE
             ? OpManagerDriver::normalizeBaseUrl($url, $allowHttp) !== null
             : ZabbixRules::normalizeApiUrl($url, $allowHttp) !== null;
         if ($url !== '' && !$valid) {
@@ -245,7 +290,8 @@ final class ZabbixConfig
 
     /**
      * @return array{date: string, version: string, error: string, hosts: int, problems: int, services: int,
-     *     truncated: bool, sla_supported: bool, alarms_total: int}
+     *     truncated: bool, sla_supported: bool, alarms_total: int, availability_capable: bool,
+     *     availability_hosts: int, availability_error: string}
      */
     public static function lastRead(): array
     {
@@ -263,6 +309,10 @@ final class ZabbixConfig
             'sla_supported' => (bool) ($raw['sla_supported'] ?? false),
             // Issue #1281 : alarmes renvoyées par l'outil quand la lecture a été tronquée (0 sinon).
             'alarms_total'  => (int) ($raw['alarms_total'] ?? 0),
+            // Issue #945 : disponibilité des hôtes mesurée par l'outil (capacité du pilote, hôtes mesurés).
+            'availability_capable' => (bool) ($raw['availability_capable'] ?? false),
+            'availability_hosts'   => (int) ($raw['availability_hosts'] ?? 0),
+            'availability_error'   => (string) ($raw['availability_error'] ?? ''),
         ];
     }
 
@@ -282,6 +332,7 @@ final class ZabbixConfig
         return Config::getConfigurationValues(self::CONTEXT, [
             self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY, self::ENABLED_KEY, self::SETTINGS_KEY,
             self::LAST_READ_KEY, self::TYPE_KEY, self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY,
+            self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY,
         ]);
     }
 }

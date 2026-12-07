@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Monitoring;
 
+use GlpiPlugin\Grcmanager\Services\Reconciliation\HostMatchRules;
+
 /**
  * Issue #836 : logique pure de la supervision lue dans Zabbix (A.8.16, A.8.6, A.5.30), sans base de
  * données : adresse de l'API, gravités, problèmes de saturation, durées et disponibilité mesurée,
@@ -281,7 +283,7 @@ final class ZabbixRules
         string $availability,
         bool $exposed
     ): bool {
-        return $exposed || in_array('high', [$confidentiality, $integrity, $availability], true);
+        return HostMatchRules::isCritical($confidentiality, $integrity, $availability, $exposed);
     }
 
     public static function isConcerned(string $scope, bool $critical, bool $isServer, bool $isNetwork): bool
@@ -348,13 +350,7 @@ final class ZabbixRules
      */
     public static function normalizeHost(string $host): string
     {
-        $host = mb_strtolower(trim($host));
-        if ($host === '' || filter_var($host, FILTER_VALIDATE_IP) !== false) {
-            return $host;
-        }
-        $short = strstr($host, '.', true);
-
-        return $short !== false && $short !== '' ? $short : $host;
+        return HostMatchRules::normalizeHost($host);
     }
 
     /**
@@ -378,30 +374,7 @@ final class ZabbixRules
         array $byName,
         array $byIp
     ): ?string {
-        $serial = mb_strtolower(trim($serial));
-        if ($serial !== '' && isset($bySerial[$serial])) {
-            return $bySerial[$serial];
-        }
-        $candidates = array_merge($names, $dns);
-        foreach ($candidates as $name) {
-            $full = mb_strtolower(trim($name));
-            if ($full !== '' && isset($byName[$full])) {
-                return $byName[$full];
-            }
-        }
-        foreach ($candidates as $name) {
-            $short = self::normalizeHost($name);
-            if ($short !== '' && isset($byName[$short])) {
-                return $byName[$short];
-            }
-        }
-        foreach ($ips as $ip) {
-            $ip = mb_strtolower(trim($ip));
-            if ($ip !== '' && isset($byIp[$ip])) {
-                return $byIp[$ip];
-            }
-        }
-
-        return null;
+        // Issue #945 : règle commune (HostMatchRules), partagée avec la journalisation et les sauvegardes.
+        return HostMatchRules::match($serial, array_merge($names, $dns), $ips, $bySerial, $byName, $byIp);
     }
 }

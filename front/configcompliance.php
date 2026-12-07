@@ -17,11 +17,21 @@
 
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 
-// Issue #781 : conformité de configuration (A.8.9) d'après les résultats OpenSCAP (XCCDF/ARF). Droit
+// Issue #781 : conformité de configuration (A.8.9) d'après les résultats OpenSCAP (XCCDF/ARF), et
+// Lynis (issue #933). Droit
 // du plugin et lecture native des ordinateurs ; rapports des entités de la session seulement. Le
 // jeton CSRF est contrôlé par GLPI sur tout POST. Le fichier reçu n'est jamais conservé.
 Session::checkRight(ConfigurationCompliance::RIGHTNAME, READ);
 Session::checkRight(Computer::$rightname, READ);
+
+if (($_GET['example'] ?? '') === 'lynis') {
+    // Issue #933 : rapport réel de Lynis rendu anonyme (example.test, 192.0.2.x).
+    header('Content-Type: text/plain; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="lynis-report-example.dat"');
+    readfile(dirname(__DIR__) . '/resources/lynis-report-example.dat');
+
+    return;
+}
 
 if (isset($_GET['example'])) {
     header('Content-Type: application/xml; charset=UTF-8');
@@ -43,10 +53,9 @@ if (isset($_POST['upload'])) {
             : __('The file could not be received.', 'grcmanager')), false, ERROR);
         Html::redirect($page);
     }
-    $extension = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
-    if ($extension !== 'xml') {
+    if (!\GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser::acceptedName((string) $file['name'])) {
         Session::addMessageAfterRedirect(htmlescape(__(
-            'Choose an XML results file produced by OpenSCAP (XCCDF or ARF).',
+            'Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-report.dat or lynis.log of Lynis.',
             'grcmanager'
         )), false, ERROR);
         Html::redirect($page);
@@ -80,6 +89,34 @@ if (isset($_POST['upload'])) {
             'The file holds more results or failed rules than the import keeps: only the first ones were kept.',
             'grcmanager'
         )), false, WARNING);
+    }
+    Html::redirect($page);
+}
+
+if (isset($_POST['run_configscan_watch'])) {
+    // Issue #933 : passage immédiat sur le dossier surveillé (réglé dans la configuration du plugin).
+    Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
+    $run = ConfigurationCompliance::importFolder();
+    if ($run['error'] !== '' && $run['files'] === 0) {
+        Session::addMessageAfterRedirect(
+            htmlescape(\GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings::folderErrorMessage($run['error'])),
+            false,
+            ERROR
+        );
+        Html::redirect($page);
+    }
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('%1$d file(s) read: %2$d scan result(s) imported, %3$d file(s) rejected.', 'grcmanager'),
+        $run['files'],
+        $run['reports'],
+        $run['rejected']
+    )), false, $run['rejected'] > 0 || $run['error'] !== '' ? WARNING : INFO);
+    if ($run['error'] !== '') {
+        Session::addMessageAfterRedirect(
+            htmlescape(\GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings::folderErrorMessage($run['error'])),
+            false,
+            WARNING
+        );
     }
     Html::redirect($page);
 }
@@ -137,7 +174,7 @@ if ($reportId > 0 && ConfigurationCompliance::getReport($reportId) === null) {
 if ($reportId > 0) {
     ConfigurationCompliance::showReport($reportId);
 } else {
-    ConfigurationCompliance::showPage();
+    ConfigurationCompliance::showPage(!empty($_GET['high']));
 }
 
 Html::footer();
