@@ -153,6 +153,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
+    // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Accreditation::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Waiver::class;
     // Issue #139 : feuille d'émargement, support et quiz d'une session de formation.
@@ -463,6 +465,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CustomerQuestionnaire::class, [
         'addtabon' => [Supplier::class, Entity::class],
     ]);
+    // Issue #547 : onglet « Homologation » des applications (dossiers d'homologation de sécurité).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\Accreditation::class, ['addtabon' => [Appliance::class]]);
     // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
     // l'incident de sécurité (report dans la base sans double saisie).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
