@@ -164,7 +164,7 @@ final class AvailabilityRules
         }
         $fractions = [];
         foreach ($counts as $hour => [$up, $total]) {
-            $fractions[$hour] = $total > 0 ? $up / $total : 0.0;
+            $fractions[$hour] = $up / $total;
         }
 
         return $fractions;
