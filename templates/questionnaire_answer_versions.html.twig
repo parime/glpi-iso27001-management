@@ -1,0 +1,51 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : onglet « Versions » d'une réponse : version actuelle puis versions précédentes. #}
+<div class="card" id="grc-answer-versions">
+   <div class="card-body">
+      <table class="table table-sm table-vcenter">
+         <thead>
+            <tr>
+               <th scope="col">{{ _n('Version', 'Versions', 1) }}</th>
+               <th scope="col">{{ __('Status') }}</th>
+               <th scope="col">{{ __('Answer text', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Validation', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Replaced', 'grcmanager') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            <tr class="table-active">
+               <td class="text-nowrap"><strong>{{ current.version }}</strong> <span class="badge bg-blue-lt">{{ __('Current', 'grcmanager') }}</span></td>
+               <td><span class="badge {{ current.status.class }}"><i class="ti {{ current.status.icon }} me-1" aria-hidden="true"></i>{{ current.status.label }}</span></td>
+               <td class="small">{{ current.answer|nl2br }}</td>
+               <td class="small text-nowrap">{% if current.validator %}{{ current.validator }}<br>{{ current.validated }}{% else %}-{% endif %}</td>
+               <td class="small">-</td>
+            </tr>
+            {% for version in versions %}
+               <tr>
+                  <td class="text-nowrap">{{ version.version }}</td>
+                  <td><span class="badge {{ version.status.class }}"><i class="ti {{ version.status.icon }} me-1" aria-hidden="true"></i>{{ version.status.label }}</span></td>
+                  <td class="small">{{ version.answer|nl2br }}</td>
+                  <td class="small text-nowrap">{% if version.validator %}{{ version.validator }}<br>{{ version.validated }}{% else %}-{% endif %}</td>
+                  <td class="small text-nowrap">{{ version.replaced }}{% if version.by %}<br>{{ version.by }}{% endif %}</td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+      {% if versions is empty %}
+         <p class="text-muted small mb-0">{{ __('No earlier version: a new version is created each time the text of the answer changes.', 'grcmanager') }}</p>
+      {% endif %}
+   </div>
+</div>

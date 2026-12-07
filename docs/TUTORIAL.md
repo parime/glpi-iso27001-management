@@ -1519,7 +1519,8 @@ du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
    - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
-     limitée à host.get, problem.get, event.get, service.get, sla.get et sla.getsli ;
+     limitée à host.get, problem.get, event.get, service.get, sla.get, sla.getsli, item.get,
+     trend.get et history.get (les trois dernières pour la disponibilité mesurée des hôtes) ;
      Utilisateurs > Utilisateurs, un utilisateur de ce rôle dans un groupe qui a la lecture des
      groupes d'hôtes à superviser ; Utilisateurs > Jetons d'API, un jeton pour lui.
    - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
@@ -3063,6 +3064,119 @@ Il faut le droit « Protection des données personnelles » du profil.
    vérifiée à la date indiquée, avec le lien vers la page officielle de la Commission européenne :
    confirmez-y toujours avant de conclure.
 
+### Étape 109 : Importer les résultats de Lynis et les déposer dans un dossier surveillé (mesure A.8.9)
+
+Lynis (CISOfy, logiciel libre) audite la configuration d'une machine Linux ou Unix. La page de la
+conformité de configuration lit ses résultats comme ceux d'OpenSCAP (43) :
+elle ne lance aucune analyse et ne modifie rien sur les machines.
+
+1. Sur la machine, lancez `lynis audit system --quiet`. Lynis écrit le rapport
+   `/var/log/lynis-report.dat` et le journal `/var/log/lynis.log` ; l'un ou l'autre s'importe.
+2. Ouvrez Sécurité technique > **Conformité de configuration**. Dans **Importer des résultats
+   d'analyse (OpenSCAP, Lynis)**, choisissez le fichier et cliquez sur **Importer**. Un fichier
+   d'exemple Lynis fictif est téléchargeable. Le format est reconnu d'après le contenu du fichier.
+3. Chaque avertissement de Lynis devient une règle de gravité haute, chaque suggestion une règle de
+   gravité basse. Le taux est la part des tests exécutés sans constat ; l'indice de durcissement de
+   Lynis s'affiche comme score de l'outil dans le détail de l'analyse.
+4. Pour importer sans passer par le navigateur, ouvrez Configuration > Plugins > GRC Manager, onglet
+   **Connecteurs**, bloc **Conformité de configuration : dossier surveillé**. Indiquez un dossier
+   relatif au dossier des fichiers de GLPI (par exemple `_plugins/grcmanager/configscan`), cochez
+   **Importer automatiquement toutes les heures** et enregistrez : l'action automatique
+   `configscanimport`, désactivée par défaut, est alors activée. Il faut le droit de modifier le
+   plugin et la configuration de GLPI.
+5. Déposez les fichiers dans ce dossier (copie planifiée depuis les machines, partage...). Chaque
+   fichier lu est rangé dans `imported` ou `rejected`. Le bouton **Importer le dossier maintenant**
+   fait un passage tout de suite. Les résultats sans ordinateur du même nom vont dans l'entité racine,
+   à rattacher sur la page.
+6. Au tableau de bord, ajoutez la carte **Ordinateurs avec une règle de configuration de gravité
+   haute en échec** : un clic ouvre la liste réduite à ces ordinateurs.
+
+CIS-CAT : les rapports ARF de CIS-CAT Pro suivent le format SCAP standard lu par la page, mais aucun
+fichier CIS-CAT réel n'a été vérifié ; les exports CSV et JSON de CIS-CAT ne sont pas lus.
+
+### Étape 110 : Disponibilité mesurée par la supervision et actifs critiques non supervisés (A.8.16, A.5.30)
+
+Pour montrer à l'auditeur la disponibilité réelle de vos serveurs, GRC Manager lit la mesure de
+votre outil de supervision au lieu de la déduire des seuls problèmes graves.
+
+1. Avec **Zabbix**, ajoutez à chaque hôte à suivre le modèle **ICMP Ping** (élément `icmpping`) ou
+   un modèle d'agent (élément `agent.ping`). Donnez au rôle de l'utilisateur du jeton les méthodes
+   `item.get`, `trend.get` et `history.get`. Zabbix garde les tendances horaires un an par défaut :
+   la mesure couvre toute la période choisie dès que les éléments existent depuis assez longtemps.
+2. Dans Parc > **Sécurité du parc**, groupe **Supervision**, onglet **Supervision (NMS)**, cliquez sur
+   **Lire maintenant**. La dernière lecture indique « Disponibilité mesurée pour N hôte(s) ».
+3. Dans la liste des actifs, la colonne **Disponibilité** dit d'où vient le chiffre : **Ping ICMP**
+   ou **Ping de l'agent** (mesuré par Zabbix sur les heures complètes de la période), ou **Estimée
+   d'après les problèmes** (part du temps sans problème de gravité haute) pour un hôte sans ces
+   éléments. Un actif suivi par plusieurs hôtes prend la plus basse. Les hôtes non rapprochés
+   d'un actif affichent aussi leur disponibilité mesurée.
+4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager aujourd'hui), la page
+   l'indique et garde la disponibilité estimée d'après les problèmes.
+5. Ajoutez la carte **Actifs critiques non supervisés (NMS)** au tableau de bord : elle mène à la page
+   de la supervision. Dans GRC > Tableau de bord > **Préparation à la certification**, l'étape de la
+   déclaration d'applicabilité affiche le constat « Supervision (NMS) : N actif(s) critique(s) sur M
+   non supervisé(s) ».
+6. L'indicateur de risque « Problèmes ouverts de gravité haute (NMS) » ne compte plus que les
+   problèmes des actifs rapprochés du périmètre : un hôte inconnu de GLPI ne le fausse plus.
+
+### Étape 111 : Répondre aux questionnaires de sécurité de vos clients
+
+Vos clients vous envoient des questionnaires de sécurité qui se ressemblent. La bibliothèque garde
+une réponse validée par sujet, reliée à vos mesures, politiques et preuves, et la propose pour
+chaque question d'un nouveau questionnaire.
+
+1. Ouvrez GRC > **Politiques et procédures** > **Réponses aux questionnaires**, puis **Ajouter une
+   réponse**. Exemple fictif : sujet « Chiffrement des données au repos », question type « Les
+   données des clients sont-elles chiffrées au repos ? », texte de la réponse, mots-clés
+   « chiffrement, au repos, AES ».
+2. Reliez la réponse aux mesures de la SoA, aux politiques et aux preuves qui l'appuient, puis
+   passez son statut à **Validée** : la personne, la date et la prochaine revue sont notées.
+   Modifier le texte crée une nouvelle version (onglet **Versions**) à valider de nouveau.
+3. Une preuve expirée (liée à la réponse, ou à une mesure ou une politique liée) est signalée sur la
+   fiche et dans l'encadré **Réponses à vérifier** : renouvelez-la avant de répondre.
+4. Cliquez sur **Questionnaires clients**, puis **Ajouter un questionnaire client** : nom, type de
+   client (un fournisseur ou une entité de GLPI) et dates.
+5. Dans l'onglet **Questions**, importez le fichier du client enregistré en CSV depuis votre
+   tableur ; vérifiez les colonnes reconnues dans l'aperçu, puis importez. Une nouvelle version du
+   fichier met les questions à jour sans doublon.
+6. Cliquez sur **Répondre aux questions** : pour chaque question, les réponses validées dont les
+   mots correspondent sont proposées, la meilleure d'abord. Choisissez-en une (son texte est repris)
+   ou écrivez la vôtre, complétez au besoin et enregistrez chaque page.
+7. Cliquez sur **Exporter le questionnaire rempli (CSV)** et envoyez le fichier à votre client. La
+   fiche du fournisseur ou de l'entité garde l'historique de ses questionnaires.
+
+### Étape 112 : Voir sa surface d'attaque externe sans rien balayer
+
+Ce que l'organisation publie sur Internet n'est pas toujours dans l'inventaire : un site de test
+oublié, une ancienne application, un service ouvert par un prestataire. Les certificats TLS sont
+inscrits dans des journaux publics (transparence des certificats) : on y retrouve les noms publiés,
+sans contacter aucun de vos serveurs.
+
+1. Un administrateur ouvre **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc
+   **Surface d'attaque externe**. Il active le module (désactivé par défaut ; l'onglet n'apparaît
+   qu'ensuite), puis ajoute les
+   domaines de l'organisation, par exemple `example.org`, et active ceux à rechercher. Seul le nom de
+   domaine est envoyé au service public crt.sh.
+2. Dans **Parc > Sécurité du parc**, groupe **Sauvegardes et réseau**, onglet **Surface d'attaque
+   externe**, cliquez sur **Rechercher maintenant** à côté d'un domaine. Le service public est parfois
+   lent ou indisponible : le message le dit, réessayez plus tard. La tâche automatique refait la
+   recherche chaque semaine, dans la limite du nombre de domaines réglé.
+3. Chaque nom trouvé porte un badge : **Inconnu de l'inventaire** (rien dans GLPI ne lui correspond),
+   **Publication non déclarée** (l'actif existe, mais aucun flux « publié sur Internet » de la matrice
+   des flux), **Connu et déclaré**, ou **Revu**. La colonne **Dans l'inventaire** montre ce qui a été
+   rapproché : ordinateur, application, enregistrement de domaine, certificat, route Traefik de
+   l'Inventaire Docker, sonde Uptime Kuma.
+4. Pour un nom inconnu, cliquez sur **Déclarer l'application** ou **Déclarer la publication**, ou
+   marquez-le **comme revu** avec une raison (site retiré, environnement de test). Rien n'est créé ni
+   modifié automatiquement.
+5. Facultatif : si l'équipe a déjà un export **Shodan** (fichier `.json` ou `.json.gz` du site web ou
+   de la commande `shodan download`) ou **Censys** (enregistrements d'hôtes JSON), importez-le en bas
+   de la page. GLPI n'interroge jamais ces services. Les services exposés sont rapprochés des
+   adresses IP de l'inventaire ; une adresse inconnue est signalée. Réimporter le même fichier met à
+   jour les mêmes lignes.
+6. Sur la fiche des mesures A.5.9, A.8.20 et A.8.22, le cadre de preuve résume les noms publiés et
+   ceux qui restent inconnus de l'inventaire.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -4482,7 +4596,8 @@ plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
    - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
-     problem.get, event.get, service.get, sla.get and sla.getsli; Users > Users, a user with this
+     problem.get, event.get, service.get, sla.get, sla.getsli, item.get, trend.get and history.get
+     (the last three for the measured availability of the hosts); Users > Users, a user with this
      role in a group that can read the host groups to monitor; Users > API tokens, a token for it.
    - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
      REST API access enabled (disabled by default); logged in as this user, gear icon > Quick
@@ -5966,3 +6081,112 @@ Personal data often leave the Union through the sub-processors of your suppliers
    without a legal basis, concluded not acceptable or due for review. The **Adequacy decisions**
    frame gives the list checked on the date shown, with a link to the official page of the European
    Commission: always confirm there before concluding.
+
+### Step 109: Import Lynis results and drop them in a watched folder (control A.8.9)
+
+Lynis (CISOfy, free software) audits the configuration of a Linux or Unix machine. The configuration
+compliance page reads its results like those of OpenSCAP (43):
+it runs no scan and changes nothing on the machines.
+
+1. On the machine, run `lynis audit system --quiet`. Lynis writes the report
+   `/var/log/lynis-report.dat` and the log `/var/log/lynis.log`; either can be imported.
+2. Open Technical security > **Configuration compliance**. In **Import scan results (OpenSCAP,
+   Lynis)**, choose the file and click **Import**. A fictitious Lynis example file can be
+   downloaded. The format is recognised from the content of the file.
+3. Each Lynis warning becomes a high severity rule, each suggestion a low severity rule. The rate is
+   the share of the executed tests without finding; the Lynis hardening index is shown as the score
+   of the tool in the detail of the scan.
+4. To import without the browser, open Setup > Plugins > GRC Manager, **Connectors** tab, block
+   **Configuration compliance: watched folder**. Give a folder relative to the GLPI files folder
+   (for example `_plugins/grcmanager/configscan`), tick **Import automatically every hour** and save:
+   the `configscanimport` automatic action, disabled by default, is then enabled. You need the right
+   to update the plugin and the GLPI setup.
+5. Drop the files in this folder (scheduled copy from the machines, share...). Each file read is
+   moved into `imported` or `rejected`. The **Import the folder now** button runs a pass at once.
+   Results without a computer of the same name go to the root entity, to be matched on the page.
+6. On the dashboard, add the card **Computers with a high severity configuration rule failed**: a
+   click opens the list reduced to these computers.
+
+CIS-CAT: the ARF reports of CIS-CAT Pro follow the standard SCAP format read by the page, but no
+real CIS-CAT file was checked; the CSV and JSON exports of CIS-CAT are not read.
+
+### Step 110: Availability measured by the monitoring and critical assets not monitored (A.8.16, A.5.30)
+
+To show the auditor the real availability of your servers, GRC Manager reads the measure of your
+monitoring tool instead of deducing it from serious problems only.
+
+1. With **Zabbix**, add to each host to follow the **ICMP Ping** template (`icmpping` item) or an
+   agent template (`agent.ping` item). Give the role of the token user the `item.get`, `trend.get`
+   and `history.get` methods. Zabbix keeps hourly trends for one year by default: the measure
+   covers the whole chosen period as soon as the items have existed long enough.
+2. In Assets > **Asset security**, **Monitoring** group, **Monitoring (NMS)** tab, click **Read
+   now**. The last reading says "Availability measured for N host(s)".
+3. In the list of assets, the **Availability** column says where the figure comes from: **ICMP
+   ping** or **Agent ping** (measured by Zabbix over the complete hours of the period), or
+   **Estimated from problems** (share of time without a high-severity problem) for a host without
+   these items. An asset followed by several hosts takes the lowest one. The hosts not matched with
+   an asset also show their measured availability.
+4. With a tool that does not provide this measure (ManageEngine OpManager today), the page says so
+   and keeps the availability estimated from the problems.
+5. Add the **Critical assets not monitored (NMS)** card to the dashboard: it leads to the
+   monitoring page. In GRC > Dashboard > **Certification readiness**, the step of the statement of
+   applicability shows the finding "Monitoring (NMS): N of M critical asset(s) not monitored".
+6. The risk indicator "Open high-severity problems (NMS)" now only counts the problems of the
+   matched assets of the perimeter: a host unknown to GLPI no longer distorts it.
+
+### Step 111: Answering the security questionnaires of your customers
+
+Your customers send you security questionnaires that look alike. The library keeps one validated
+answer per subject, linked to your controls, policies and evidence, and suggests it for each
+question of a new questionnaire.
+
+1. Open GRC > **Policies and procedures** > **Questionnaire answers**, then **Add an answer**.
+   Fictitious example: subject "Encryption of data at rest", typical question "Is customer data
+   encrypted at rest?", answer text, keywords "encryption, at rest, AES".
+2. Link the answer to the controls of the SoA, the policies and the evidence that support it, then
+   set its status to **Validated**: the person, the date and the next review are recorded. Changing
+   the text creates a new version (**Versions** tab) that must be validated again.
+3. Expired evidence (linked to the answer, or to a linked control or policy) is flagged on the
+   sheet and in the **Answers to check** box: renew it before answering.
+4. Click **Customer questionnaires**, then **Add a customer questionnaire**: name, type of customer
+   (a supplier or an entity of GLPI) and dates.
+5. In the **Questions** tab, import the file of the customer saved as CSV from your spreadsheet;
+   check the columns found in the preview, then import. A new version of the file updates the
+   questions without duplicates.
+6. Click **Answer the questions**: for each question, the validated answers whose words match are
+   suggested, best first. Choose one (its text is copied) or write your own, complete it if needed
+   and save each page.
+7. Click **Export the completed questionnaire (CSV)** and send the file to your customer. The sheet
+   of the supplier or of the entity keeps the history of its questionnaires.
+
+### Step 112: See your external attack surface without scanning anything
+
+What the organisation publishes on the Internet is not always in the inventory: a forgotten test
+site, an old application, a service opened by a contractor. TLS certificates are written in public
+logs (certificate transparency): the published names can be found there, without contacting any of
+your servers.
+
+1. An administrator opens **Setup > Plugins > GRC Manager**, **Connectors** tab, **External attack
+   surface** block. They enable the module (disabled by default; the tab only appears afterwards),
+   then add the domains of the
+   organisation, for example `example.org`, and enable the ones to search. Only the domain name is
+   sent to the public service crt.sh.
+2. In **Assets > Asset security**, **Backups and network** group, **External attack surface** tab,
+   click **Search now** next to a domain. The public service is sometimes slow or unavailable: the
+   message says so, try again later. The automatic task searches again every week, within the number
+   of domains set.
+3. Each name found has a badge: **Unknown to the inventory** (nothing in GLPI matches it),
+   **Publication not declared** (the asset exists, but no "published on the Internet" flow in the
+   network flow matrix), **Known and declared**, or **Reviewed**. The **In the inventory** column shows
+   what was matched: computer, application, domain record, certificate, Traefik route of the Docker
+   inventory, Uptime Kuma monitor.
+4. For an unknown name, click **Declare the application** or **Declare the publication**, or mark it
+   **as reviewed** with a reason (decommissioned site, test environment). Nothing is created or changed
+   automatically.
+5. Optional: if the team already has a **Shodan** export (`.json` or `.json.gz` file of the website
+   or of the `shodan download` command) or a **Censys** export (JSON host records), import it at the
+   bottom of the page. GLPI never queries these services. The exposed services are matched with the IP
+   addresses of the inventory; an unknown address is reported. Importing the same file again updates
+   the same lines.
+6. On the record of controls A.5.9, A.8.20 and A.8.22, the evidence frame sums up the published names
+   and those still unknown to the inventory.

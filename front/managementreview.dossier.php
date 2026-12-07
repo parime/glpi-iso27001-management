@@ -21,6 +21,7 @@
 use GlpiPlugin\Grcmanager\ManagementReview;
 use GlpiPlugin\Grcmanager\ManagementReviewDossier;
 use GlpiPlugin\Grcmanager\Services\Review\ManagementReviewDossierRules;
+use GlpiPlugin\Grcmanager\TabLink;
 
 $reviewId = (int) ($_POST['id'] ?? 0);
 $review = new ManagementReview();
@@ -51,5 +52,5 @@ if ($period === null) {
 }
 
 Html::redirect(
-    ManagementReview::getFormURLWithID($reviewId) . '&forcetab=' . urlencode(ManagementReviewDossier::class . '$1')
+    TabLink::forItem(ManagementReview::class, $reviewId, ManagementReviewDossier::class)
 );

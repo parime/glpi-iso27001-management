@@ -842,6 +842,16 @@ class CertificationReadiness extends CommonGLPI
             $facts[] = $mfa;
             $links[] = self::link(MfaCoverage::getTypeName(), MfaCoverage::getSearchURL(), 'ti-shield-check');
         }
+        // Issue #945 : actifs critiques non supervisés (A.8.16), sans effet sur l'état.
+        $monitoring = ZabbixMonitoring::readinessFact();
+        if ($monitoring !== null) {
+            $facts[] = $monitoring;
+            $links[] = self::link(
+                ZabbixMonitoring::getTypeName(),
+                ZabbixMonitoring::getSearchURL(),
+                'ti-activity-heartbeat'
+            );
+        }
 
         return [
             'status' => Rules::soa($state, $pending),
