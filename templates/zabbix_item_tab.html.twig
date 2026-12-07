@@ -48,10 +48,7 @@
                      {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('%1$s host: %2$s', 'grcmanager')|format(nms, row.hosts|join(', ')) }}</div>{% endif %}
                   </td>
                   <td>
-                     {% if row.availability is null %}-{% else %}
-                        {% set av_color = row.availability >= 99.9 ? 'success' : (row.availability >= 99 ? 'warning' : 'danger') %}
-                        <span class="badge bg-{{ av_color }}-subtle text-{{ av_color }}-emphasis">{{ row.availability|number_format(2) }} %</span>
-                     {% endif %}
+                     {{ include('@grcmanager/_zabbix_availability.html.twig', {rate: row.availability, source: row.availability_source, method: row.availability_method, methods: methods}, with_context = false) }}
                   </td>
                   <td>
                      {% if row.open_high > 0 %}<span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-alert-octagon me-1"></i>{{ __('High: %d', 'grcmanager')|format(row.open_high) }}</span>{% endif %}

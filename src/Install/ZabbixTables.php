@@ -53,6 +53,9 @@ final class ZabbixTables implements FeatureTables
                 `serial` varchar(255) NOT NULL DEFAULT '' COMMENT 'Numero de serie de l inventaire Zabbix',
                 `is_monitored` tinyint NOT NULL DEFAULT 0,
                 `availability` varchar(64) NOT NULL DEFAULT '' COMMENT 'Etat des interfaces (0, 1, 2)',
+                `measured_availability` decimal(8,4) DEFAULT NULL COMMENT 'Disponibilite mesuree par l outil, %',
+                `availability_method` varchar(16) NOT NULL DEFAULT '' COMMENT 'Mesure : icmp, agent, tool',
+                `availability_seconds` int NOT NULL DEFAULT 0 COMMENT 'Duree mesuree, secondes',
                 `date_import` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
@@ -173,7 +176,27 @@ final class ZabbixTables implements FeatureTables
             ]);
             $migration->migrationOneTable(self::PROBLEMS);
         }
+
+        // Issue #945 : disponibilité de chaque hôte mesurée par l'outil (ping ICMP ou de l'agent
+        // dans Zabbix). Mêmes définitions et commentaires qu'une installation neuve. Rejouable.
+        if ($DB->tableExists(self::HOSTS) && !$DB->fieldExists(self::HOSTS, 'measured_availability')) {
+            foreach (self::AVAILABILITY_FIELDS as $field => [$type, $comment, $after]) {
+                $migration->addField(self::HOSTS, $field, $type, ['comment' => $comment, 'after' => $after]);
+            }
+            $migration->migrationOneTable(self::HOSTS);
+        }
     }
+
+    /** Issue #945 : colonnes de la disponibilité mesurée (type, commentaire, colonne précédente). */
+    private const AVAILABILITY_FIELDS = [
+        'measured_availability' => [
+            'decimal(8,4) DEFAULT NULL', 'Disponibilite mesuree par l outil, %', 'availability',
+        ],
+        'availability_method'   => [
+            "varchar(16) NOT NULL DEFAULT ''", 'Mesure : icmp, agent, tool', 'measured_availability',
+        ],
+        'availability_seconds'  => ['int NOT NULL DEFAULT 0', 'Duree mesuree, secondes', 'availability_method'],
+    ];
 
     public static function pluginClasses(): array
     {
