@@ -55,6 +55,11 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         foreach (['nis2', 'recyf', 'acn_it', 'ai_act'] as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }
+        // Issue #856 : surface d'attaque externe, sous-page de « Sécurité du parc » une fois le module activé.
+        \GlpiPlugin\Grcmanager\ExternalAttackSurface::saveSettings(
+            true,
+            \GlpiPlugin\Grcmanager\ExternalAttackSurface::DEFAULT_BUDGET
+        );
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
         $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
