@@ -26,6 +26,8 @@ use Migration;
 /**
  * Issue #858 : alertes de sécurité du code lues dans GitHub et GitLab (lecture seule), et (#1106)
  * tickets de sécurité lus dans Forgejo ou Gitea (colonne issue_scan, catégorie « issue »).
+ * Les commentaires des colonnes existantes ne changent pas (provider « forgejo », catégorie « issue ») :
+ * une mise à jour doit donner le même schéma qu'une installation neuve.
  * - REPOSITORIES : dernière lecture du dépôt de chaque application du registre (#777) : fournisseur,
  *   analyses activées ou non, erreur éventuelle ;
  * - ALERTS : alertes ouvertes du dépôt (remplacées à chaque lecture réussie du dépôt). Aucune valeur
@@ -46,7 +48,7 @@ final class CodeSecurityTables implements FeatureTables
             $DB->doQuery("CREATE TABLE `" . self::REPOSITORIES . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `appliances_id` int {$keySign} NOT NULL DEFAULT 0,
-                `provider` varchar(16) NOT NULL DEFAULT '' COMMENT 'github, gitlab, forgejo ; vide : non reconnu',
+                `provider` varchar(16) NOT NULL DEFAULT '' COMMENT 'github, gitlab ; vide : non reconnu',
                 `repository` varchar(255) NOT NULL DEFAULT '' COMMENT 'proprietaire/depot ou groupe/projet',
                 `status` varchar(16) NOT NULL DEFAULT '' COMMENT 'ok, unsupported, not_configured, error',
                 `error` varchar(32) NOT NULL DEFAULT '' COMMENT 'Code d erreur de la derniere lecture',
@@ -68,7 +70,7 @@ final class CodeSecurityTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `appliances_id` int {$keySign} NOT NULL DEFAULT 0,
                 `provider` varchar(16) NOT NULL DEFAULT '',
-                `category` varchar(16) NOT NULL DEFAULT '' COMMENT 'dependency, secret, code, issue',
+                `category` varchar(16) NOT NULL DEFAULT '' COMMENT 'dependency, secret, code',
                 `alert_key` varchar(32) NOT NULL DEFAULT '' COMMENT 'Numero de l alerte chez le fournisseur',
                 `severity` varchar(16) NOT NULL DEFAULT '' COMMENT 'critical, high, medium, low',
                 `title` varchar(255) NOT NULL DEFAULT '',
