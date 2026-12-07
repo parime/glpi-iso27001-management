@@ -22,16 +22,14 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use CommonDBTM;
 use Computer;
-use ComputerType;
 use Config;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\LogCoverageTables;
-use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
-use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
 use GlpiPlugin\Grcmanager\Services\Logging\LogCoverageRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Reconciliation\HostReconciliation;
 use Html;
 use NetworkEquipment;
 use Session;
@@ -241,140 +239,6 @@ class LogCoverage extends CommonGLPI
     // ------------------------------------------------------------------ Lecture.
 
     /**
-     * Actifs (ordinateurs et matériels réseau) des entités données, ou de la session.
-     *
-     * @param list<int>|null $entities
-     * @return array<string, array<string, mixed>> par clé « type:id »
-     */
-    private static function assets(?array $entities): array
-    {
-        global $DB;
-
-        $excluded = ComplianceAudit::getExcludedStateIds();
-        $itemtypes = [Computer::class => 'computer'];
-        if ($entities !== null || (bool) NetworkEquipment::canView()) {
-            $itemtypes[NetworkEquipment::class] = 'network';
-        }
-        $assets = [];
-        foreach ($itemtypes as $itemtype => $kind) {
-            $table = $itemtype::getTable();
-            $where = ['is_deleted' => 0, 'is_template' => 0]
-                + ($entities === null
-                    ? getEntitiesRestrictCriteria($table, '', '', true)
-                    : [$table . '.entities_id' => $entities]);
-            if ($excluded !== []) {
-                $where[] = ['NOT' => ['states_id' => $excluded]];
-            }
-            $select = ['id', 'name', 'entities_id'];
-            if ($itemtype === Computer::class) {
-                $select[] = 'computertypes_id';
-            }
-            foreach ($DB->request(['SELECT' => $select, 'FROM' => $table, 'WHERE' => $where]) as $row) {
-                $id = (int) $row['id'];
-                $assets[$itemtype . ':' . $id] = [
-                    'itemtype'    => $itemtype,
-                    'kind'        => $kind,
-                    'id'          => $id,
-                    'name'        => (string) $row['name'],
-                    'entities_id' => (int) $row['entities_id'],
-                    'type_id'     => (int) ($row['computertypes_id'] ?? 0),
-                ];
-            }
-        }
-
-        return $assets;
-    }
-
-    /**
-     * Classification C/I/D et publication sur Internet des actifs.
-     *
-     * @param array<string, array<string, mixed>> $assets
-     * @return array{levels: array<string, array{confidentiality: string, integrity: string, availability: string}>,
-     *     exposed: array<string, true>}
-     */
-    private static function criticality(array $assets): array
-    {
-        global $DB;
-
-        $byType = [];
-        foreach ($assets as $asset) {
-            $byType[(string) $asset['itemtype']][] = (int) $asset['id'];
-        }
-        $levels = [];
-        $exposed = [];
-        foreach ($byType as $itemtype => $ids) {
-            foreach (
-                $DB->request([
-                    'SELECT' => ['items_id', 'confidentiality', 'integrity', 'availability'],
-                    'FROM'   => AssetClassification::getTable(),
-                    'WHERE'  => ['itemtype' => $itemtype, 'items_id' => $ids],
-                ]) as $row
-            ) {
-                $levels[$itemtype . ':' . (int) $row['items_id']] = [
-                    'confidentiality' => (string) $row['confidentiality'],
-                    'integrity'       => (string) $row['integrity'],
-                    'availability'    => (string) $row['availability'],
-                ];
-            }
-            foreach (
-                $DB->request([
-                    'SELECT' => ['destination_items_id'],
-                    'FROM'   => NetworkFlow::getTable(),
-                    'WHERE'  => [
-                        'flow_type'            => 'internet_publication',
-                        'is_active'            => 1,
-                        'destination_itemtype' => $itemtype,
-                        'destination_items_id' => $ids,
-                    ],
-                ]) as $row
-            ) {
-                $exposed[$itemtype . ':' . (int) $row['destination_items_id']] = true;
-            }
-        }
-
-        return ['levels' => $levels, 'exposed' => $exposed];
-    }
-
-    /**
-     * Index de rapprochement : noms complets et courts, adresses IP inventoriées.
-     *
-     * @param array<string, array<string, mixed>> $assets
-     * @return array{names: array<string, string>, ips: array<string, string>}
-     */
-    private static function lookup(array $assets): array
-    {
-        global $DB;
-
-        $names = [];
-        $byType = [];
-        foreach ($assets as $key => $asset) {
-            $name = mb_strtolower(trim((string) $asset['name']));
-            if ($name !== '') {
-                $names[$name] ??= $key;
-                $names[Rules::normalizeHost($name)] ??= $key;
-            }
-            $byType[(string) $asset['itemtype']][] = (int) $asset['id'];
-        }
-        $ips = [];
-        foreach ($byType as $itemtype => $ids) {
-            foreach (
-                $DB->request([
-                    'SELECT' => ['mainitems_id', 'name'],
-                    'FROM'   => 'glpi_ipaddresses',
-                    'WHERE'  => ['mainitemtype' => $itemtype, 'mainitems_id' => $ids, 'is_deleted' => 0],
-                ]) as $row
-            ) {
-                $address = mb_strtolower(trim((string) $row['name']));
-                if ($address !== '') {
-                    $ips[$address] ??= $itemtype . ':' . (int) $row['mainitems_id'];
-                }
-            }
-        }
-
-        return ['names' => $names, 'ips' => $ips];
-    }
-
-    /**
      * Agents Wazuh actifs, lus dans le plugin Wazuh (lecture seule), avec l'actif qui leur est
      * rattaché quand le plugin le donne. Liste vide si le plugin manque.
      *
@@ -450,95 +314,19 @@ class LogCoverage extends CommonGLPI
     }
 
     /**
-     * Description des actifs : nom affiché, lien, entité, type, serveur, critique, publié sur
-     * Internet. Partagée avec la couverture des sauvegardes (issue #838).
-     *
-     * @param array<string, array<string, mixed>> $assets
-     * @param array{levels: array<string, array{confidentiality: string, integrity: string, availability: string}>,
-     *     exposed: array<string, true>} $criticality
-     * @return array<string, array{key: string, itemtype: string, id: int, name: string, url: string, kind: string,
-     *     type: string, entity: string, is_server: bool, critical: bool, exposed: bool}>
-     */
-    private static function describe(array $assets, array $criticality): array
-    {
-        global $DB;
-
-        // Types et systèmes des ordinateurs (serveurs).
-        $computerIds = [];
-        $typeIds = [];
-        foreach ($assets as $asset) {
-            if ($asset['itemtype'] === Computer::class) {
-                $computerIds[] = (int) $asset['id'];
-                $typeIds[(int) $asset['type_id']] = true;
-            }
-        }
-        $systems = OperatingSystemInventory::forComputers($computerIds);
-        $typeNames = [];
-        unset($typeIds[0]);
-        if ($typeIds !== []) {
-            foreach (
-                $DB->request([
-                    'SELECT' => ['id', 'name'],
-                    'FROM'   => ComputerType::getTable(),
-                    'WHERE'  => ['id' => array_keys($typeIds)],
-                ]) as $row
-            ) {
-                $typeNames[(int) $row['id']] = (string) $row['name'];
-            }
-        }
-
-        $entityNames = [];
-        $described = [];
-        foreach ($assets as $key => $asset) {
-            $levels = $criticality['levels'][$key]
-                ?? ['confidentiality' => '', 'integrity' => '', 'availability' => ''];
-            $exposed = isset($criticality['exposed'][$key]);
-            $isNetwork = $asset['kind'] === 'network';
-            $typeName = $typeNames[(int) $asset['type_id']] ?? '';
-            $entityId = (int) $asset['entities_id'];
-            $entityNames[$entityId] ??= (string) Dropdown::getDropdownName('glpi_entities', $entityId);
-            $itemtype = (string) $asset['itemtype'];
-            $name = (string) $asset['name'];
-            $described[$key] = [
-                'key'       => $key,
-                'itemtype'  => $itemtype,
-                'id'        => (int) $asset['id'],
-                'name'      => $name !== '' ? $name : sprintf('%s %d', $itemtype::getTypeName(1), (int) $asset['id']),
-                'url'       => $itemtype::getFormURLWithID((int) $asset['id']),
-                'kind'      => (string) $asset['kind'],
-                'type'      => $isNetwork ? NetworkEquipment::getTypeName(1) : $typeName,
-                'entity'    => $entityNames[$entityId],
-                'is_server' => !$isNetwork
-                    && PatchLagRules::isServer($typeName, (string) ($systems[(int) $asset['id']]['name'] ?? '')),
-                'critical'  => Rules::isCritical(
-                    $levels['confidentiality'],
-                    $levels['integrity'],
-                    $levels['availability'],
-                    $exposed
-                ),
-                'exposed'   => $exposed,
-            ];
-        }
-
-        return $described;
-    }
-
-    /**
      * Inventaire des actifs (ordinateurs et matériels réseau) des entités données, ou de la
-     * session, décrits par describe(), avec l'index de rapprochement par nom et adresse IP.
-     * Partagé avec la couverture des sauvegardes (issue #838).
+     * session, avec l'index de rapprochement par nom et adresse IP. Partagé avec la couverture des
+     * sauvegardes (issue #838) ; issue #945 : service commun HostReconciliation, aussi utilisé par
+     * la supervision.
      *
      * @param list<int>|null $entities
      * @return array{assets: array<string, array{key: string, itemtype: string, id: int, name: string, url: string,
-     *     kind: string, type: string, entity: string, is_server: bool, critical: bool, exposed: bool}>,
-     *     names: array<string, string>, ips: array<string, string>}
+     *     kind: string, type: string, entity: string, entities_id: int, is_server: bool, critical: bool,
+     *     exposed: bool}>, serials: array<string, string>, names: array<string, string>, ips: array<string, string>}
      */
     public static function inventory(?array $entities): array
     {
-        $assets = self::assets($entities);
-        $lookup = self::lookup($assets);
-
-        return ['assets' => self::describe($assets, self::criticality($assets))] + $lookup;
+        return HostReconciliation::inventory($entities);
     }
 
     /**
@@ -554,9 +342,9 @@ class LogCoverage extends CommonGLPI
 
         $settings = self::getSettings();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
-        $assets = self::assets($entities);
-        $criticality = self::criticality($assets);
-        $lookup = self::lookup($assets);
+        $assets = HostReconciliation::assets($entities);
+        $criticality = HostReconciliation::criticality($assets);
+        $lookup = HostReconciliation::lookup($assets);
         $labels = self::platformLabels();
 
         // Hôtes émetteurs : Wazuh lu en direct, puis les imports des entités.
@@ -614,7 +402,7 @@ class LogCoverage extends CommonGLPI
         }
 
         $rows = [];
-        foreach (self::describe($assets, $criticality) as $key => $asset) {
+        foreach (HostReconciliation::describe($assets, $criticality) as $key => $asset) {
             $isNetwork = $asset['kind'] === 'network';
             if (!Rules::isConcerned($settings['scope'], $asset['critical'], $asset['is_server'], $isNetwork)) {
                 continue;
@@ -865,7 +653,7 @@ class LogCoverage extends CommonGLPI
         }
         $entity = (int) Session::getActiveEntity();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
-        $lookup = self::lookup(self::assets(null));
+        $lookup = HostReconciliation::lookup(HostReconciliation::assets(null));
         $DB->delete(LogCoverageTables::HOSTS, ['platform' => $platform, 'entities_id' => $entity]);
         foreach ($parsed['rows'] as $row) {
             $DB->insert(LogCoverageTables::HOSTS, [

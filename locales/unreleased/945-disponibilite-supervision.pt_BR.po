@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "ICMP ping"
+msgstr "Ping ICMP"
+
+msgid "Agent ping"
+msgstr "Ping do agente"
+
+msgid "Measured by %s"
+msgstr "Medida por %s"
+
+msgid "Estimated from problems"
+msgstr "Estimada a partir dos problemas"
+
+msgid "Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address."
+msgstr "Ativos envolvidos: %1$s. Um host do %2$s é associado a um ativo pelo número de série, nome, nome curto (sem o domínio) ou endereço IP."
+
+msgid "The availability is measured by %s over the period (ICMP ping, or else agent ping, of each host); for a host without such a measure, it is estimated as the share of time without a high-severity problem."
+msgstr "A disponibilidade é medida pelo %s no período (ping ICMP ou, na falta dele, ping do agente de cada host); para um host sem essa medida, ela é estimada como a parte do tempo sem problema de gravidade alta."
+
+msgid "%s does not provide a measured availability of the hosts: the availability is estimated as the share of time without a high-severity problem over the period."
+msgstr "O %s não fornece uma disponibilidade medida dos hosts: a disponibilidade é estimada como a parte do tempo sem problema de gravidade alta no período."
+
+msgid "Availability measured for %d host(s)"
+msgstr "Disponibilidade medida para %d host(s)"
+
+msgid "The availability of the hosts could not be measured, it is estimated from the problems:"
+msgstr "Não foi possível medir a disponibilidade dos hosts, ela é estimada a partir dos problemas:"
+
+msgid "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
+msgstr "Monitoramento (NMS): %1$d de %2$d ativo(s) crítico(s) não monitorado(s)"

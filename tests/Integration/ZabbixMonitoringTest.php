@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\BusinessProcessItem;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\Services\Monitoring\AvailabilityRules;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixRules as Rules;
@@ -119,11 +120,13 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
     /**
      * Faux serveur Zabbix 7.0 : un hôte rapproché par le numéro de série, un hôte de l'entité cachée,
      * un hôte inconnu ; un problème haut ouvert depuis deux heures, une saturation résolue.
+     *
+     * @param array<string, mixed> $extra réponses ajoutées (issue #945 : item.get, trend.get)
      */
-    private function client(int $status = 200): ZabbixClient
+    private function client(int $status = 200, array $extra = []): ZabbixClient
     {
         $now = time();
-        $answers = [
+        $answers = $extra + [
             'apiinfo.version' => '7.0.0',
             'host.get'        => [
                 [
@@ -340,8 +343,10 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
             $this->assertArrayHasKey($source, RiskIndicator::getSources());
         }
         $this->assertSame(99.5, ZabbixMonitoring::lowestServiceAvailability([$this->entity]));
-        // Problème haut ouvert de l'actif rapproché et de l'hôte non rapproché de l'entité des lectures.
-        $this->assertSame(2.0, ZabbixMonitoring::openHighProblems([$this->entity]));
+        // Issue #945 : seul le problème haut ouvert de l'actif rapproché compte, pas celui de l'hôte
+        // non rapproché de l'entité des lectures.
+        $this->assertSame(1.0, ZabbixMonitoring::openHighProblems([$this->entity]));
+        $this->assertSame(2, ZabbixMonitoring::summary()['open_high'], 'La page garde tous les problèmes visibles.');
         $this->assertSame(1.0, ZabbixMonitoring::unmonitoredCriticalAssets([$this->entity]));
 
         foreach (['A.8.16', 'A.8.6', 'A.5.30'] as $code) {
@@ -379,6 +384,108 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
         } finally {
             $_SESSION['glpiactiveprofile']['computer'] = $computerRight;
         }
+    }
+
+    /**
+     * Issue #945 : disponibilité mesurée par Zabbix (ping ICMP), carte du tableau de bord, constat de
+     * la préparation à la certification ; sans mesure, disponibilité déduite des problèmes.
+     */
+    public function testMeasuredAvailabilityCardAndReadinessFact(): void
+    {
+        $to = AvailabilityRules::lastFullHour(time());
+        $trends = [];
+        for ($i = 1; $i <= 10; $i++) {
+            $down = $i === 4 ? '0' : '1';
+            $trends[] = ['itemid' => '50001', 'clock' => (string) ($to - $i * 3600), 'num' => '60',
+                'value_min' => $down, 'value_max' => $down];
+            $trends[] = ['itemid' => '50003', 'clock' => (string) ($to - $i * 3600), 'num' => '60',
+                'value_min' => '1', 'value_max' => '1'];
+        }
+        $extra = [
+            'item.get'  => [
+                ['itemid' => '50001', 'hostid' => '20001', 'key_' => 'icmpping', 'value_type' => '3'],
+                ['itemid' => '50003', 'hostid' => '20002', 'key_' => 'icmpping', 'value_type' => '3'],
+            ],
+            'trend.get' => $trends,
+        ];
+        $result = ZabbixMonitoring::read($this->client(200, $extra));
+        $this->assertSame('', $result['error']);
+        $this->assertSame(2, ZabbixConfig::lastRead()['availability_hosts']);
+        $this->assertTrue(ZabbixConfig::lastRead()['availability_capable']);
+
+        $web = $this->asset('web');
+        $this->assertSame(90.0, $web['availability']);
+        $this->assertSame(AvailabilityRules::SOURCE_MEASURED, $web['availability_source']);
+        $this->assertSame(AvailabilityRules::METHOD_ICMP, $web['availability_method']);
+        $this->assertSame(1, ZabbixMonitoring::summary()['measured_assets']);
+        // Hôte non rapproché (actif d'une entité cachée) : mesure visible sur la ligne de l'hôte.
+        $page = ZabbixMonitoring::pageData();
+        $this->assertTrue($page['availability_capable']);
+        $hidden = array_values(array_filter(
+            $page['unmatched'],
+            static fn (array $h): bool => $h['hostid'] === '20002'
+        ));
+        $this->assertSame(100.0, $hidden[0]['measured']);
+        $html = \Glpi\Application\View\TemplateRenderer::getInstance()
+            ->render('@grcmanager/zabbix_monitoring.html.twig', $page);
+        $this->assertStringContainsString('grc-zabbix-measured', $html);
+        $this->assertStringContainsString('90.00 %', $html);
+        $this->assertStringContainsString('ti-activity', $html);
+
+        // Carte du tableau de bord et constat : un actif critique sur deux n'est pas supervisé.
+        $card = ZabbixMonitoring::unmonitoredCriticalCard();
+        $this->assertSame(1, $card['number']);
+        $this->assertSame(ZabbixMonitoring::getSearchURL(), $card['url']);
+        $this->assertArrayHasKey(
+            'grcmanager_nms_unmonitored_critical',
+            \GlpiPlugin\Grcmanager\Feature\ZabbixMonitoringFeature::dashboardCards()
+        );
+        $fact = ZabbixMonitoring::readinessFact();
+        $this->assertNotNull($fact);
+        $this->assertStringContainsString('1', $fact);
+        $this->assertStringContainsString('2', $fact);
+
+        // Sans mesure (élément absent), retour à la disponibilité déduite des problèmes.
+        ZabbixMonitoring::read($this->client());
+        $web = $this->asset('web');
+        $this->assertSame(AvailabilityRules::SOURCE_PROBLEMS, $web['availability_source']);
+        $this->assertLessThan(100.0, $web['availability']);
+
+        // Sans droit de lecture des ordinateurs : carte vide, aucun constat.
+        $computerRight = $_SESSION['glpiactiveprofile']['computer'];
+        $_SESSION['glpiactiveprofile']['computer'] = 0;
+        ZabbixMonitoring::reset();
+        try {
+            $this->assertSame(0, ZabbixMonitoring::unmonitoredCriticalCard()['number']);
+            $this->assertSame('', ZabbixMonitoring::unmonitoredCriticalCard()['url']);
+            $this->assertNull(ZabbixMonitoring::readinessFact());
+        } finally {
+            $_SESSION['glpiactiveprofile']['computer'] = $computerRight;
+        }
+    }
+
+    /**
+     * Issue #945 : un profil en lecture seule ne fait rien écrire, même avec une mesure disponible.
+     */
+    public function testReadOnlyProfileWritesNothing(): void
+    {
+        global $DB;
+
+        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
+        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        ZabbixMonitoring::reset();
+        try {
+            $before = countElementsInTable(ZabbixTables::HOSTS);
+            $this->assertSame('rights', ZabbixMonitoring::read($this->client())['error']);
+            $this->assertSame($before, countElementsInTable(ZabbixTables::HOSTS));
+            ZabbixMonitoring::pageData();
+            ZabbixMonitoring::unmonitoredCriticalCard();
+            ZabbixMonitoring::readinessFact();
+            $this->assertSame($before, countElementsInTable(ZabbixTables::HOSTS));
+        } finally {
+            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+        }
+        $this->assertTrue($DB->fieldExists(ZabbixTables::HOSTS, 'measured_availability'));
     }
 
     public function testSettingsAndNoTokenColumn(): void

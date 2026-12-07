@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "ICMP ping"
+msgstr "ICMP ping"
+
+msgid "Agent ping"
+msgstr "Agent ping"
+
+msgid "Measured by %s"
+msgstr "Measured by %s"
+
+msgid "Estimated from problems"
+msgstr "Estimated from problems"
+
+msgid "Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address."
+msgstr "Concerned assets: %1$s. A %2$s host is matched with an asset by its serial number, its name, its short name (without the domain) or its IP address."
+
+msgid "The availability is measured by %s over the period (ICMP ping, or else agent ping, of each host); for a host without such a measure, it is estimated as the share of time without a high-severity problem."
+msgstr "The availability is measured by %s over the period (ICMP ping, or else agent ping, of each host); for a host without such a measure, it is estimated as the share of time without a high-severity problem."
+
+msgid "%s does not provide a measured availability of the hosts: the availability is estimated as the share of time without a high-severity problem over the period."
+msgstr "%s does not provide a measured availability of the hosts: the availability is estimated as the share of time without a high-severity problem over the period."
+
+msgid "Availability measured for %d host(s)"
+msgstr "Availability measured for %d host(s)"
+
+msgid "The availability of the hosts could not be measured, it is estimated from the problems:"
+msgstr "The availability of the hosts could not be measured, it is estimated from the problems:"
+
+msgid "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
+msgstr "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
