@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
 use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
+use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
 
 /**
  * Data providers for the plugin's `Hooks::DASHBOARD_CARDS` entries (registered in
@@ -938,14 +939,21 @@ final class DashboardCardService
             ],
             // Issue #536 : risques des entités de la session.
             'WHERE' => array_merge([
-                'r.treatment' => ['mitigate', 'transfer'],
-                'r.status'    => ['identified', 'in_treatment'],
+                'r.treatment' => TreatmentPlanRules::TREATMENTS_REQUIRING_A_PLAN,
+                'r.status'    => TreatmentPlanRules::OPEN_RISK_STATUSES,
                 new QueryExpression('a.id IS NULL'),
             ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('r')),
         ])->current()['c'];
 
         return [
             'number' => $count,
+            // Issue #1198 : le chiffre ouvre la liste exacte (mêmes constantes, aucune action de
+            // traitement), sous les droits et les entités de la liste des risques.
+            'url' => self::searchUrl(\GlpiPlugin\Grcmanager\Risk::class, TreatmentPlanRules::missingPlanSearchCriteria(
+                6,
+                8,
+                \GlpiPlugin\Grcmanager\Risk::TREATMENT_ACTIONS_SEARCH_OPTION
+            )),
             'label' => $params['label'] ?? __('Risks to mitigate/transfer with no treatment plan', 'grcmanager'),
             'icon' => 'ti ti-list-details',
         ];

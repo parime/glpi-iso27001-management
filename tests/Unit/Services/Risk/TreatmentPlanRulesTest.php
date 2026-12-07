@@ -127,4 +127,36 @@ final class TreatmentPlanRulesTest extends TestCase
 
         self::assertFalse(TreatmentPlanRules::isOverdue('2020-01-01', 'done', $now));
     }
+
+    // --- missingPlanSearchCriteria() : issue #1198, même définition que le chiffre ------------
+
+    public function testMissingPlanSearchCriteriaMirrorTheDashboardCount(): void
+    {
+        self::assertSame([
+            ['criteria' => [
+                ['field' => 6, 'searchtype' => 'equals', 'value' => 'mitigate'],
+                ['link' => 'OR', 'field' => 6, 'searchtype' => 'equals', 'value' => 'transfer'],
+            ]],
+            ['link' => 'AND', 'criteria' => [
+                ['field' => 8, 'searchtype' => 'equals', 'value' => 'identified'],
+                ['link' => 'OR', 'field' => 8, 'searchtype' => 'equals', 'value' => 'in_treatment'],
+            ]],
+            ['link' => 'AND', 'field' => 29, 'searchtype' => 'equals', 'value' => 0],
+        ], TreatmentPlanRules::missingPlanSearchCriteria(6, 8, 29));
+    }
+
+    public function testMissingPlanSearchCriteriaFollowTheTreatmentsThatNeedAPlan(): void
+    {
+        $treatments = array_column(TreatmentPlanRules::missingPlanSearchCriteria(6, 8, 29)[0]['criteria'], 'value');
+
+        self::assertSame(TreatmentPlanRules::TREATMENTS_REQUIRING_A_PLAN, $treatments);
+        foreach ($treatments as $treatment) {
+            self::assertTrue(TreatmentPlanRules::isTreatmentPlanRelevant($treatment));
+        }
+    }
+
+    public function testOpenRiskStatusesExcludeClosedRisks(): void
+    {
+        self::assertNotContains('closed', TreatmentPlanRules::OPEN_RISK_STATUSES);
+    }
 }
