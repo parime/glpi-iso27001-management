@@ -26,8 +26,16 @@ Session::checkRight(Computer::$rightname, READ);
 
 if (isset($_GET['example'])) {
     // Exemples fictifs connus seulement : le fichier lu et son nom ne viennent jamais de la valeur reçue.
-    $example = ScannerImport::example(is_string($_GET['example']) ? $_GET['example'] : '')
-        ?? ScannerImport::example('openvas');
+    // La valeur reçue choisit seulement une clé écrite ici en dur.
+    $example = ScannerImport::example(match ($_GET['example']) {
+        'nessus'    => 'nessus',
+        'qualys'    => 'qualys',
+        'insightvm' => 'insightvm',
+        default     => 'openvas',
+    });
+    if ($example === null) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
     header('Content-Type: ' . $example['mime'] . '; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . $example['name'] . '"');
     readfile(dirname(__DIR__) . '/resources/' . $example['file']);
