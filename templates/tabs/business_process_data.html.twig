@@ -1,0 +1,121 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1329 : données métier utilisées par un processus, voir
+   GlpiPlugin\\Grcmanager\\BusinessDataProcess::displayTabContentForItem(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% macro level(levels, value) %}
+  {% set classes = {'low': 'bg-green-subtle text-green-emphasis', 'medium': 'bg-yellow-subtle text-yellow-emphasis', 'high': 'bg-orange-subtle text-orange-emphasis'} %}
+  {% if levels[value] is defined %}
+    <span class="badge {{ classes[value] }}">{{ levels[value] }}</span>
+  {% else %}
+    <span class="text-muted">{{ __('Not classified', 'grcmanager') }}</span>
+  {% endif %}
+{% endmacro %}
+{% import _self as grc %}
+
+{% if can_edit %}
+<form method="post" action="{{ form_url }}" class="card card-body mb-3">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ item.getID() }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-5">
+      {{ fields.dropdownField('GlpiPlugin\\Grcmanager\\BusinessData', 'plugin_grcmanager_businessdatas_id', 0, __('Business data used by this process', 'grcmanager'), {
+         'used': used,
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-2">
+      {{ fields.dropdownArrayField('data_usage', 'read', usages, __('Usage', 'grcmanager'), {
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="grc-process-data-comment">{{ __('Comment') }}</label>
+      <input type="text" id="grc-process-data-comment" name="comment" class="form-control" maxlength="255"
+             placeholder="{{ __('E.g. "Monthly payslips"', 'grcmanager') }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
+    </div>
+  </div>
+  {% if new_url %}
+    <div class="form-hint mt-2"><a href="{{ new_url }}"><i class="ti ti-plus me-1"></i>{{ __('Data not listed? Describe it in the business data register', 'grcmanager') }}</a></div>
+  {% endif %}
+</form>
+{% endif %}
+
+<p class="text-muted">{{ __('The business data this process needs, separate from the applications and servers of the Dependencies tab. Their classification and RPO are set on each business data.', 'grcmanager') }}</p>
+
+{% if analysis.data is empty %}
+  <p class="text-muted">{{ __('No business data yet: add the files and information this process creates, updates or reads.', 'grcmanager') }}</p>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">{{ _n('Business data', 'Business data', 1, 'grcmanager') }}</th>
+          <th scope="col">{{ __('Usage', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Comment') }}</th>
+          <th scope="col">{{ __('Confidentiality', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Integrity', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Availability', 'grcmanager') }}</th>
+          <th scope="col">RPO</th>
+          <th scope="col">{{ __('Consistency checks', 'grcmanager') }}</th>
+          {% if can_edit %}<th scope="col"><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for data in analysis.data %}
+          <tr>
+            <td>
+              <a href="{{ data.url }}">{{ data.name }}</a>
+              {% if data.personal %}<span class="badge bg-purple-subtle text-purple-emphasis ms-1"><i class="ti ti-user-shield me-1"></i>{{ __('Personal data', 'grcmanager') }}</span>{% endif %}
+            </td>
+            <td><span class="badge {{ data.style.class }}"><i class="ti {{ data.style.icon }} me-1"></i>{{ data.style.label }}</span></td>
+            <td>{{ data.comment }}</td>
+            <td>{{ grc.level(levels, data.confidentiality) }}</td>
+            <td>{{ grc.level(levels, data.integrity) }}</td>
+            <td>{{ grc.level(levels, data.availability) }}</td>
+            <td>{{ data.rpo_label }}</td>
+            <td>
+              {% if data.too_loose %}
+                <span class="badge bg-orange-subtle text-orange-emphasis text-wrap">{{ __('Data RPO looser than the process RPO', 'grcmanager') }}</span>
+              {% else %}
+                <span class="badge bg-green-subtle text-green-emphasis">{{ __('OK', 'grcmanager') }}</span>
+              {% endif %}
+            </td>
+            {% if can_edit %}
+              <td>
+                <form method="post" action="{{ form_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="id" value="{{ data.link_id }}">
+                  <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger"
+                          title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"
+                          onclick="return confirm('{{ __('Remove this link?', 'grcmanager')|e('js') }}');"><i class="ti ti-trash"></i></button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if analysis.hidden > 0 %}
+  <p class="text-muted small">{{ _n('%d other business data you cannot see is not listed.', '%d other business data you cannot see are not listed.', analysis.hidden, 'grcmanager')|format(analysis.hidden) }}</p>
+{% endif %}

@@ -380,6 +380,15 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessProcessItem::getItemtypes(),
     ]);
 
+    // Issue #1329 : onglet « Données métier » du processus (données qu'il crée, modifie ou lit), et
+    // onglet « Données métier » des éléments qui en stockent ou en traitent (seulement s'il y en a).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\BusinessDataProcess::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
+    ]);
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\BusinessDataItem::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
+    ]);
+
     // Issue #540 : onglet « Registre DORA » des fournisseurs (prestataires TIC), des contrats (accords
     // contractuels) et des processus métier (fonctions soutenues), si le référentiel DORA est activé.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\DoraRegister::class, [
