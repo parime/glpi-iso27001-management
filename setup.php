@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.103.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.104.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -282,6 +282,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig::SECURED,
         // Issue #842 : clé d'API d'Uptime Kuma (lecture de /metrics).
         \GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig::SECURED,
+        // Issue #924 : secrets de lecture de Graylog, d'Elastic ou d'OpenSearch et de Splunk.
+        \GlpiPlugin\Grcmanager\Services\Logging\LogApiConfig::SECURED,
         // Issue #858 : jetons de lecture des alertes de sécurité du code (GitHub, GitLab).
         \GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig::SECURED,
         // Issue #859 : secret de la clé d'API d'organisation de Bitwarden (lecture des membres).
