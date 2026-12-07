@@ -15,9 +15,9 @@ acc_list=$(curl -s -c "$JAR" -b "$JAR" "$P/accreditation.php")
 contains "homologations : dossier de A" "Homologation fictive securite A" $see_acc "$acc_list"
 contains "homologations : dossier de B" "Homologation fictive securite B" $SEE_B "$acc_list"
 contains "onglet Homologation de l'application de A" "Homologation fictive securite A" $see_acc_tab \
-  "$(tab Appliance 'GlpiPlugin%5CGrcmanager%5CAccreditation$1' "$(id appliance_A)")"
+  "$(tab Appliance 'GlpiPlugin%5CGrcmanager%5CAccreditation$1' "$(id accreditation_appliance_A)")"
 contains "onglet Homologation de l'application de B" "Homologation fictive securite B" $SEE_B \
-  "$(tab Appliance 'GlpiPlugin%5CGrcmanager%5CAccreditation$1' "$(id appliance_B)")"
+  "$(tab Appliance 'GlpiPlugin%5CGrcmanager%5CAccreditation$1' "$(id accreditation_appliance_B)")"
 case $ROLE in
   none)
     expect "front/accreditation.form.php : fiche du dossier de A : sans droit" 403 \
