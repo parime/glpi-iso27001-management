@@ -48,11 +48,11 @@ final class MfaCoverageFeature implements
                 ),
                 'expected'  => __(
                     'Import the export of your identity provider, or set up its direct reading in the plugin '
-                        . 'configuration (Connectors tab) and click Read now, or enable the scheduled reading, '
-                        . 'disabled by default. Choose the remote access groups, then follow up the gaps: '
-                        . 'administrator or remote access without MFA, SMS or call only, account excluded without '
-                        . 'justification. Nothing is changed automatically, neither in GLPI nor at the provider. '
-                        . 'Record the result as an effectiveness test of the control to keep the evidence.',
+                        . 'configuration (Connectors tab) and click Read now. A scheduled reading, disabled by '
+                        . 'default, can also be enabled there. Choose the remote access groups, then follow up the '
+                        . 'gaps: administrator or remote access without MFA, SMS or call only, account excluded '
+                        . 'without justification. Nothing is changed automatically, neither in GLPI nor at the '
+                        . 'provider. Record the result as an effectiveness test of the control to keep the evidence.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, controls A.8.5 and A.5.17', 'grcmanager'),

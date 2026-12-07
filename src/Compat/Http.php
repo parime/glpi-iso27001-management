@@ -193,6 +193,7 @@ final class Http
      *
      * @param array<string, string> $headers
      * @param array<string, string>|null $responseHeaders
+     * @param-out array<string, string> $responseHeaders
      * @return array{status: int, body: string, retry_after: int}
      */
     public static function send(
