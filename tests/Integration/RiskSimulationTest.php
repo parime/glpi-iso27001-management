@@ -153,7 +153,8 @@ final class RiskSimulationTest extends GrcmanagerIntegrationTestCase
 
         $latest = RiskSimulation::latest();
         $this->assertNotNull($latest);
-        $this->assertSame($result['portfolio'], $latest['result']['portfolio']);
+        // Relu depuis le JSON enregistré : 76384.0 revient en 76384, d'où une comparaison souple.
+        $this->assertEquals($result['portfolio'], $latest['result']['portfolio']);
         $risk = null;
         foreach ($latest['result']['risks'] as $row) {
             if ((int) $row['id'] === $estimated) {
