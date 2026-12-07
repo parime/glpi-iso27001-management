@@ -199,7 +199,7 @@
 
 {# Issue #617 : règlement d'exécution (UE) 2024/2690, exigences NIS2 des fournisseurs de services numériques. #}
 {% if nis2_2690 is not empty %}
-  {{ include('\grcmanager/referentiels_iso_card.html.twig', {
+  {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'nis2-2690', groups: nis2_2690, source: nis2_2690_source, source_label: 'eur-lex.europa.eu',
     badge_class: 'bg-purple-lt',
     title: __('NIS2: Implementing Regulation (EU) 2024/2690 for digital service providers', 'grcmanager'),

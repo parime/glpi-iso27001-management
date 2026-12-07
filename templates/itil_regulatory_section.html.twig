@@ -63,7 +63,7 @@
          {# Issue #617 : critères d'incident important du règlement d'exécution (UE) 2024/2690, rappelés
             pour décider de cocher « Soumis à NIS2 » ; texte officiel, rien n'est calculé. #}
          {% if nis2_2690_criteria|default(null) %}
-            {{ include('\grcmanager/_nis2_2690_incident_criteria.html.twig', {
+            {{ include('@grcmanager/_nis2_2690_incident_criteria.html.twig', {
                criteria: nis2_2690_criteria, source: nis2_2690_source
             }) }}
          {% endif %}
