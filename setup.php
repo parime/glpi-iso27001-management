@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.100.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.101.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -138,6 +138,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AcnRequirement::class;
     // Issue #599 : documents et preuves d'une mesure du ReCyF (procédures, plans, comptes rendus).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
+    // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.
@@ -165,6 +167,10 @@ function plugin_init_grcmanager(): void
     // diplôme), réservée aux lecteurs de la déclaration (RestrictedDocument::onDocumentItemAdd()).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsFunction::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CompetenceDeclaration::class;
+    // Issue #615 : preuves d'une évaluation de transfert hors EEE et d'un sous-traitant ultérieur,
+    // réservées au droit du registre des traitements (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TransferAssessment::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SubProcessor::class;
     // Echeances de conformite dans le planning GLPI de chaque responsable (lecture seule).
     $CFG_GLPI['planning_types'][] = \GlpiPlugin\Grcmanager\ComplianceEvent::class;
 
@@ -369,6 +375,11 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+
+    // Issue #875 : onglet « Posture externe » de l'évaluation d'un fournisseur (lecture passive).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierPosture::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\SupplierEvaluation::class],
+    ]);
 
     // Issue #164 : onglet « Couverture des preuves » sur les mesures et les exigences du SMSI.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CoverageRule::class, [

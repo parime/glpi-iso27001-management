@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
+use GlpiPlugin\Grcmanager\Services\Dl125\Dl125CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Recyf\RecyfCatalogDefaults;
 use Session;
 
@@ -230,6 +231,14 @@ class FrameworkAssessment extends CommonGLPI
                 'basis' => self::BASIS_OWN,
             ] + FrameworkAssessmentRules::assessMeasures($acn);
         }
+        // Issue #1255 : registre NIS2 Portugal (DL n.º 125/2025), comme NIS2 Italia.
+        $dl125 = self::dl125Measures($today);
+        if ($dl125 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::DL125_PT]] = [
+                'key'   => FrameworkSelection::DL125_PT,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($dl125);
+        }
 
         return $builtin + $custom;
     }
@@ -335,6 +344,44 @@ class FrameworkAssessment extends CommonGLPI
                 'id'                    => $id,
                 'title'                 => $summary !== '' ? $summary : AcnCatalogDefaults::measureTitle($code),
                 'url'                   => AcnRequirement::getFormURLWithID($id),
+                'status_label'          => $statuses[$status] ?? $status,
+                'applicable'            => AcnRules::isApplicable($row),
+                'implementation_status' => $status,
+                'evidence'              => FrameworkAssessmentRules::evidenceStatus($documents[$id] ?? [], $today),
+            ];
+        }
+
+        return $measures;
+    }
+
+    /**
+     * Issue #1255 : exigences du registre NIS2 Portugal que la personne peut ouvrir (celui de l'entité
+     * active d'abord), avec leur état de preuve (documents liés à la fiche). Null quand le référentiel
+     * est désactivé, que le droit manque ou qu'aucun registre n'est accessible.
+     *
+     * @return list<array<string, mixed>>|null
+     */
+    private static function dl125Measures(string $today): ?array
+    {
+        if (!Dl125Requirement::canView()) {
+            return null;
+        }
+        $entityId = Dl125Requirement::selectedRegister(Dl125Requirement::availableRegisters(), null);
+        if ($entityId === null) {
+            return null;
+        }
+        $documents = self::documentValidities(Dl125Requirement::class);
+        $statuses = Control::getImplementationStatuses();
+        $measures = [];
+        foreach (Dl125Requirement::registerRows($entityId) as $row) {
+            $id = (int) $row['id'];
+            $code = (string) $row['code'];
+            $status = AcnRules::normalizeStatus($row['implementation_status'] ?? '');
+            $measures[] = [
+                'code'                  => $code,
+                'id'                    => $id,
+                'title'                 => Dl125CatalogDefaults::title($code),
+                'url'                   => Dl125Requirement::getFormURLWithID($id),
                 'status_label'          => $statuses[$status] ?? $status,
                 'applicable'            => AcnRules::isApplicable($row),
                 'implementation_status' => $status,
@@ -465,6 +512,9 @@ class FrameworkAssessment extends CommonGLPI
 
         if ($key === FrameworkSelection::ACN_IT) {
             return AcnRequirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::DL125_PT) {
+            return Dl125Requirement::getSearchURL();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [
