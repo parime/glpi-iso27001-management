@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.101.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.103.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -51,6 +51,15 @@ function plugin_init_grcmanager(): void
 
     if (!Plugin::isPluginActive('grcmanager')) {
         return;
+    }
+
+    // Issue #1317 : un lien direct vers un onglet d'une fiche du plugin (`forcetab`) ouvrait
+    // l'onglet principal ; le cœur range l'onglet demandé sous un autre type (voir TabLink).
+    if (isset($_GET['forcetab'], $_SERVER['REQUEST_URI'])) {
+        \GlpiPlugin\Grcmanager\TabLink::restoreForcedTab(
+            (string) parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH),
+            $_GET['forcetab']
+        );
     }
 
     // Issue #142, phase 2 : le flux iCal d'abonnement est lu par un agenda externe, sans session.
@@ -142,6 +151,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
+    // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Waiver::class;
     // Issue #139 : feuille d'émargement, support et quiz d'une session de formation.
@@ -264,6 +275,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
+        \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
+        \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig::SECURED,
         // Issue #838 : mot de passe du compte de lecture de Veeam Backup & Replication.
         \GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig::SECURED,
@@ -444,10 +457,18 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\AiSystem::class, [
         'addtabon' => array_values(\GlpiPlugin\Grcmanager\AiSystem::ASSET_FIELDS),
     ]);
+    // Issue #544 : onglet « Questionnaires clients » (historique) des fournisseurs et des entités.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CustomerQuestionnaire::class, [
+        'addtabon' => [Supplier::class, Entity::class],
+    ]);
     // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
     // l'incident de sécurité (report dans la base sans double saisie).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, PluginGrcmanagerSecurityIncident::class],
+    ]);
+    // Issue #541 : onglet « Estimation financière » du risque (affiché si l'estimation est activée).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);

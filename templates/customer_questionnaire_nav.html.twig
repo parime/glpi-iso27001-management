@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : page des questionnaires des clients : boutons de passage à la bibliothèque. #}
+{{ include('@grcmanager/_questionnaire_nav.html.twig', {
+   'nav': nav,
+   'can_create': can_create,
+   'add_url': add_url,
+   'add_label': __('Add a customer questionnaire', 'grcmanager'),
+}) }}

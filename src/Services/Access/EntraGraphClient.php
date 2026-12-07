@@ -41,27 +41,23 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  */
-final class EntraGraphClient
+final class EntraGraphClient implements MfaDirectoryReader
 {
     public const LOGIN_BASE = 'https://login.microsoftonline.com/';
     public const GRAPH_BASE = 'https://graph.microsoft.com/';
     public const REPORT_URL = self::GRAPH_BASE . 'v1.0/reports/authenticationMethods/userRegistrationDetails';
     public const SCOPE = 'https://graph.microsoft.com/.default';
 
-    public const ERROR_CONFIG = 'not_configured';
-    public const ERROR_UNAUTHORIZED = 'unauthorized';
-    public const ERROR_FORBIDDEN = 'forbidden';
-    public const ERROR_RATE_LIMITED = 'rate_limited';
-    public const ERROR_UNREACHABLE = 'unreachable';
-    public const ERROR_INVALID = 'invalid_response';
-    public const ERROR_STATUS = 'http_error';
-    /** Ressource absente (404), par exemple un compte sans OneDrive (#846). */
-    public const ERROR_NOT_FOUND = 'not_found';
-    /** Limite de pages atteinte : rien n'est remplacé (MfaCoverage::importFromGraph()). */
-    public const ERROR_TOO_LARGE = 'too_large';
+    // Codes d'erreur : ceux de MfaDirectoryReader (ERROR_CONFIG, ERROR_RATE_LIMITED, ERROR_TOO_LARGE…).
 
     /** Pages lues au plus par lecture (sur clic : la page web doit répondre). */
     public const MAX_PAGES = 100;
+
+    /** #917 : pages lues au plus par la tâche automatique, qui n'a pas de page à servir. */
+    public const MAX_PAGES_SCHEDULED = 2000;
+
+    /** #917 : attente totale accordée à la tâche automatique sur des réponses 429 (secondes). */
+    public const SCHEDULED_WAIT = 600;
 
     public const TIMEOUT = 20;
 
@@ -75,15 +71,25 @@ final class EntraGraphClient
 
     private int $requests = 0;
 
+    /** #917 : attente permise sur une réponse 429 (aucune sur clic). */
+    private RetryBudget $budget;
+
+    /** @var Closure(int): void|null */
+    private ?Closure $sleep;
+
     /**
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
+     * @param Closure(int): void|null $sleep attente sur une réponse 429 (tests : aucune vraie attente)
      */
     public function __construct(
         private readonly string $tenant,
         private readonly string $clientId,
         #[\SensitiveParameter] private readonly string $secret,
-        ?Closure $transport = null
+        ?Closure $transport = null,
+        ?Closure $sleep = null
     ) {
+        $this->budget = RetryBudget::none();
+        $this->sleep = $sleep;
         $this->transport = $transport ?? static function (
             string $method,
             string $url,
@@ -125,6 +131,34 @@ final class EntraGraphClient
         return $this->token()['error'];
     }
 
+    public function provider(): string
+    {
+        return 'entra';
+    }
+
+    /**
+     * #917 : comptes du rapport des inscriptions, pour un clic ou pour la tâche automatique (plus de
+     * pages, attente sur les réponses 429 dans la limite de SCHEDULED_WAIT).
+     */
+    public function readAccounts(bool $scheduled = false): array
+    {
+        if ($scheduled) {
+            $this->budget = new RetryBudget(self::SCHEDULED_WAIT, $this->sleep);
+        }
+        $fetch = $this->fetchRegistrationDetails($scheduled ? self::MAX_PAGES_SCHEDULED : self::MAX_PAGES);
+        $error = $fetch['error'];
+        if ($error === '' && !$fetch['complete']) {
+            $error = self::ERROR_TOO_LARGE;
+        }
+
+        return [
+            'rows'     => $error === '' ? self::rows($fetch['items']) : [],
+            'complete' => $error === '',
+            'error'    => $error,
+            'notes'    => [],
+        ];
+    }
+
     /**
      * Lit tout le rapport (complete = false si la limite de pages est atteinte ou en cas d'erreur).
      *
@@ -163,11 +197,21 @@ final class EntraGraphClient
             if ($out['pages'] >= $maxPages) {
                 return $out;
             }
-            $this->requests++;
-            $result = ($this->transport)('GET', $next, [
-                'Authorization' => 'Bearer ' . $this->token,
-                'Accept'        => 'application/json',
-            ] + $headers, null);
+            $attempt = 0;
+            do {
+                $attempt++;
+                $this->requests++;
+                $result = ($this->transport)('GET', $next, [
+                    'Authorization' => 'Bearer ' . $this->token,
+                    'Accept'        => 'application/json',
+                ] + $headers, null);
+                // 429 : attendre Retry-After (secondes), sinon une attente exponentielle, puis
+                // redemander la même page (https://learn.microsoft.com/en-us/graph/throttling).
+                $retry = $result['status'] === 429 && $this->budget->wait(
+                    $result['retry_after'] > 0 ? $result['retry_after'] : RetryBudget::backoff($attempt),
+                    $attempt
+                );
+            } while ($retry);
             $error = self::errorOf($result['status']);
             if ($error !== '') {
                 return ['error' => $error] + $out;

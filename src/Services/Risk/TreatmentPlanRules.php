@@ -66,6 +66,45 @@ final class TreatmentPlanRules
     public const TREATMENTS_REQUIRING_A_PLAN = ['mitigate', 'transfer'];
 
     /**
+     * Issue #1198 : statuts d'un risque encore ouvert, donc à doter d'un plan quand son traitement
+     * en demande un (un risque clos ne compte plus, voir Risk::validateTreatmentPlanAndComputeRiskLevel()).
+     *
+     * @var array<int, string>
+     */
+    public const OPEN_RISK_STATUSES = ['identified', 'in_treatment'];
+
+    /**
+     * Issue #1198 : critères de recherche GLPI de la liste des risques à atténuer ou transférer,
+     * encore ouverts, sans aucune action de traitement. Même définition que le chiffre du tableau
+     * de bord (DashboardCardService::risksMissingTreatmentPlanCount()), qui lit les mêmes constantes.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function missingPlanSearchCriteria(int $treatmentField, int $statusField, int $actionsField): array
+    {
+        return [
+            ['criteria' => self::anyOf($treatmentField, self::TREATMENTS_REQUIRING_A_PLAN)],
+            ['link' => 'AND', 'criteria' => self::anyOf($statusField, self::OPEN_RISK_STATUSES)],
+            ['link' => 'AND', 'field' => $actionsField, 'searchtype' => 'equals', 'value' => 0],
+        ];
+    }
+
+    /**
+     * @param array<int, string> $values
+     * @return list<array<string, mixed>>
+     */
+    private static function anyOf(int $field, array $values): array
+    {
+        $criteria = [];
+        foreach (array_values($values) as $i => $value) {
+            $criteria[] = ($i === 0 ? [] : ['link' => 'OR'])
+                + ['field' => $field, 'searchtype' => 'equals', 'value' => $value];
+        }
+
+        return $criteria;
+    }
+
+    /**
      * True only for `mitigate`/`transfer`: the two treatment decisions ISO 27001 clause 8.3/6.1.3
      * requires an organization to actually IMPLEMENT and TRACK, as opposed to `accept` (no
      * treatment by definition) and `avoid` (the risk source itself is eliminated, nothing ongoing

@@ -19,6 +19,7 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\MaturityAssessment;
 use GlpiPlugin\Grcmanager\MaturityCampaign;
+use GlpiPlugin\Grcmanager\TabLink;
 
 // Issue #603 : campagne de maturité par mesure et sa grille. Chaque action vérifie le droit du plugin
 // et l'entité de la campagne (check() du cœur) ; la grille exige de pouvoir modifier la campagne. Le
@@ -29,8 +30,7 @@ if (isset($_POST['add'])) {
     $item->check(-1, CREATE, $_POST);
     $newID = $item->add($_POST);
     if ($newID) {
-        Html::redirect(MaturityCampaign::getFormURLWithID((int) $newID)
-            . '&forcetab=' . rawurlencode(MaturityCampaign::class . '$1'));
+        Html::redirect(TabLink::forItem(MaturityCampaign::class, (int) $newID, MaturityCampaign::class));
     }
     Html::back();
 } elseif (isset($_POST['purge'])) {

@@ -1247,13 +1247,30 @@ jamais de secret. Il faut le droit du plugin et la lecture native des utilisateu
    enregistrez ; **Tester la connexion** les vérifie sans rien lire. De retour sur la page,
    **Lire maintenant dans Microsoft Graph** remplace l'import Entra ID de l'entité ; rien n'est
    écrit dans Entra ID.
-4. Choisissez les groupes GLPI des utilisateurs du VPN ou du bureau à distance dans Configuration >
+4. Pour **Okta** et **Google Workspace**, la lecture directe remplace aussi l'export CSV, toujours
+   en lecture seule. Dans l'onglet **Connecteurs** de la configuration : bloc **Okta : facteurs
+   MFA**, saisissez le domaine de l'organisation (par exemple `exemple.okta.com`) et un jeton d'API
+   créé par un administrateur en lecture seule (Security > API > Tokens) ; bloc **Google
+   Workspace : validation en deux étapes**, collez la clé JSON d'un compte de service dont l'ID
+   client a reçu, dans la console d'administration Google, la délégation au niveau du domaine
+   pour le seul champ d'application `admin.directory.user.readonly`, et l'adresse d'un
+   administrateur qui peut lire les utilisateurs. Le jeton et la clé sont chiffrés et jamais
+   réaffichés. Sur la page, le cadre **Lire directement Okta et Google Workspace** propose
+   **Lire maintenant** pour chacun. Google indique seulement si le compte est inscrit à la
+   validation en deux étapes, pas la méthode : un SMS n'y est donc pas signalé comme méthode
+   faible.
+5. Pour que la couverture reste à jour sans clic, cochez dans chaque bloc **Lire les méthodes MFA
+   automatiquement** et choisissez l'entité où ranger le résultat. L'action automatique
+   « mfasync » est désactivée par défaut ; elle tourne une fois par jour dès qu'un fournisseur est
+   coché (fréquence modifiable depuis le lien **Ouvrir l'action automatique**). Une lecture en
+   erreur ou incomplète ne remplace rien.
+6. Choisissez les groupes GLPI des utilisateurs du VPN ou du bureau à distance dans Configuration >
    Plugins > GRC Manager, onglet **Personnes et politiques**, cadre **Quels comptes ont un accès
    distant ?** (le bouton **Modifier les réglages** de la page y mène).
-5. La liste commence par les **écarts** : administrateur sans MFA, accès distant sans MFA, SMS,
+7. La liste commence par les **écarts** : administrateur sans MFA, accès distant sans MFA, SMS,
    appel ou e-mail seul, compte exclu sans justification. Traitez-les dans votre fournisseur
    d'identité, puis importez un nouvel export.
-6. Sur la fiche des mesures A.8.5 et A.5.17, le cadre « Couverture MFA » montre les taux, le nombre
+8. Sur la fiche des mesures A.8.5 et A.5.17, le cadre « Couverture MFA » montre les taux, le nombre
    d'administrateurs sans MFA et la date du calcul. Le tableau de bord propose la carte
    « Administrateurs protégés par MFA (%) », les indicateurs de risque la source « Administrateurs
    sans MFA », et la page Hygiène des comptes rappelle leur nombre.
@@ -1519,7 +1536,8 @@ du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
    - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
-     limitée à host.get, problem.get, event.get, service.get, sla.get et sla.getsli ;
+     limitée à host.get, problem.get, event.get, service.get, sla.get, sla.getsli, item.get,
+     trend.get et history.get (les trois dernières pour la disponibilité mesurée des hôtes) ;
      Utilisateurs > Utilisateurs, un utilisateur de ce rôle dans un groupe qui a la lecture des
      groupes d'hôtes à superviser ; Utilisateurs > Jetons d'API, un jeton pour lui.
    - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
@@ -2570,28 +2588,41 @@ l'égalité exacte compte (version et précisions entre parenthèses mises à pa
 
 ### Étape 90 : Importer les rapports d'un scanner de vulnérabilités
 
-Les vulnérabilités du parc viennent d'abord des logiciels inventoriés. Un scanner réseau gratuit
-comme Greenbone Community Edition (OpenVAS) en trouve d'autres : services exposés, protocoles
-obsolètes, fichiers sensibles. Pour en faire une preuve de la mesure A.8.8 :
+Les vulnérabilités du parc viennent d'abord des logiciels inventoriés. Un scanner réseau en trouve
+d'autres : services exposés, protocoles obsolètes, fichiers sensibles. Le plugin lit les rapports
+de Greenbone Community Edition (OpenVAS), gratuit, et ceux de Tenable Nessus, Qualys VM et Rapid7
+InsightVM. Il ne lit que des fichiers : il ne lance aucune analyse et n'appelle aucun de ces
+outils. Pour en faire une preuve de la mesure A.8.8 :
 
-1. Dans Greenbone, ouvrez le rapport d'une analyse terminée, choisissez **Télécharger** et le
-   format **XML**.
+1. Exportez le rapport d'une analyse terminée :
+   - **Greenbone** : ouvrez le rapport, choisissez **Télécharger** et le format **XML** ;
+   - **Nessus** : dans l'analyse, choisissez **Report**, puis le format **Nessus** (fichier
+     `.nessus`) ;
+   - **Qualys** : générez un rapport de scan par hôte au format **XML**, puis téléchargez-le ;
+   - **InsightVM** : créez un rapport au format **CSV Export** avec au moins les colonnes
+     **Asset IP Address**, **Vulnerability ID** et **Vulnerability Test Result Code** (ajoutez
+     **Asset Names**, **Vulnerability Title**, **Vulnerability CVE IDs**, **Vulnerability CVSSv3
+     Score**, **Service Port** et **Vulnerability Test Date** pour un constat complet).
 2. Dans GLPI, ouvrez **Parc > Sécurité du parc**, carte **Vulnérabilités**, puis **Rapports des
-   scanners de vulnérabilités**. Le lien **Télécharger un fichier d'exemple** donne un rapport
-   fictif pour essayer.
-3. Choisissez le fichier et cliquez sur **Importer**. Chaque constat est rattaché à l'ordinateur
-   GLPI de même nom ou de même adresse IP. Les hôtes non reconnus sont listés dans **Hôtes analysés
-   non rattachés à un ordinateur** : choisissez l'ordinateur et cliquez sur **Rattacher**, les
-   imports suivants reprendront ce choix.
-4. Traitez d'abord les constats critiques et élevés : le bouton **Proposer un ticket** crée un
-   ticket lié à l'ordinateur, avec le constat et sa solution. Rien n'est créé sans ce clic.
-5. Après l'analyse suivante, importez le nouveau rapport : les constats encore présents sont mis à
-   jour sans doublon, ceux qui ont disparu passent **Corrigé**. L'**Historique des imports** montre
-   l'évolution d'une analyse à l'autre.
+   scanners de vulnérabilités**. Les liens **Télécharger un fichier d'exemple** donnent un rapport
+   fictif pour chaque outil.
+3. Choisissez le fichier et cliquez sur **Importer** : le format est reconnu tout seul. Chaque
+   constat est rattaché à l'ordinateur GLPI de même nom ou de même adresse IP. Les hôtes non
+   reconnus sont listés dans **Hôtes analysés non rattachés à un ordinateur** : choisissez
+   l'ordinateur et cliquez sur **Rattacher**, les imports suivants reprendront ce choix.
+4. Traitez d'abord les constats critiques et élevés. La colonne **Échéance de correction** compare
+   chaque constat aux délais du plugin (**Configuration**, onglet **Parc**, délais de correction des
+   vulnérabilités). Le bouton **Proposer un ticket** crée un ticket lié à l'ordinateur, avec le
+   constat et sa solution. Rien n'est créé sans ce clic.
+5. Après l'analyse suivante, importez le nouveau rapport. La colonne **Suivi** indique pour chaque
+   constat s'il est **Apparu**, **Présent depuis** quelques jours ou **Corrigé**. L'**Historique des
+   imports** compte, pour chaque analyse, les constats apparus, toujours présents et corrigés.
 
-Les constats ouverts apparaissent aussi sur la fiche de la mesure A.8.8 et dans l'onglet
-**Sécurité 360°** de l'ordinateur ; le KRI « Constats critiques ou élevés ouverts (scanner) » suit
-leur nombre dans le temps.
+Un constat dont les CVE sont déjà connues du parc pour le même ordinateur (veille des logiciels ou
+EDR) porte le badge **Déjà connue du parc** ; un constat qu'un autre scanner signale aussi porte le
+badge **Aussi vu par**. Ni l'un ni l'autre n'est compté deux fois dans l'onglet **Sécurité 360°**
+de l'ordinateur. Les constats ouverts apparaissent aussi sur la fiche de la mesure A.8.8 ; le KRI
+« Constats critiques ou élevés ouverts (scanner) » suit leur nombre dans le temps.
 
 ### Étape 91 : Cartographier le SI par couches, du switch au processus métier
 
@@ -3062,6 +3093,178 @@ Il faut le droit « Protection des données personnelles » du profil.
    base juridique, défavorables ou à revoir. Le cadre **Décisions d'adéquation** donne la liste
    vérifiée à la date indiquée, avec le lien vers la page officielle de la Commission européenne :
    confirmez-y toujours avant de conclure.
+
+### Étape 109 : Importer les résultats de Lynis et les déposer dans un dossier surveillé (mesure A.8.9)
+
+Lynis (CISOfy, logiciel libre) audite la configuration d'une machine Linux ou Unix. La page de la
+conformité de configuration lit ses résultats comme ceux d'OpenSCAP (43) :
+elle ne lance aucune analyse et ne modifie rien sur les machines.
+
+1. Sur la machine, lancez `lynis audit system --quiet`. Lynis écrit le rapport
+   `/var/log/lynis-report.dat` et le journal `/var/log/lynis.log` ; l'un ou l'autre s'importe.
+2. Ouvrez Sécurité technique > **Conformité de configuration**. Dans **Importer des résultats
+   d'analyse (OpenSCAP, Lynis)**, choisissez le fichier et cliquez sur **Importer**. Un fichier
+   d'exemple Lynis fictif est téléchargeable. Le format est reconnu d'après le contenu du fichier.
+3. Chaque avertissement de Lynis devient une règle de gravité haute, chaque suggestion une règle de
+   gravité basse. Le taux est la part des tests exécutés sans constat ; l'indice de durcissement de
+   Lynis s'affiche comme score de l'outil dans le détail de l'analyse.
+4. Pour importer sans passer par le navigateur, ouvrez Configuration > Plugins > GRC Manager, onglet
+   **Connecteurs**, bloc **Conformité de configuration : dossier surveillé**. Indiquez un dossier
+   relatif au dossier des fichiers de GLPI (par exemple `_plugins/grcmanager/configscan`), cochez
+   **Importer automatiquement toutes les heures** et enregistrez : l'action automatique
+   `configscanimport`, désactivée par défaut, est alors activée. Il faut le droit de modifier le
+   plugin et la configuration de GLPI.
+5. Déposez les fichiers dans ce dossier (copie planifiée depuis les machines, partage...). Chaque
+   fichier lu est rangé dans `imported` ou `rejected`. Le bouton **Importer le dossier maintenant**
+   fait un passage tout de suite. Les résultats sans ordinateur du même nom vont dans l'entité racine,
+   à rattacher sur la page.
+6. Au tableau de bord, ajoutez la carte **Ordinateurs avec une règle de configuration de gravité
+   haute en échec** : un clic ouvre la liste réduite à ces ordinateurs.
+
+CIS-CAT : les rapports ARF de CIS-CAT Pro suivent le format SCAP standard lu par la page, mais aucun
+fichier CIS-CAT réel n'a été vérifié ; les exports CSV et JSON de CIS-CAT ne sont pas lus.
+
+### Étape 110 : Disponibilité mesurée par la supervision et actifs critiques non supervisés (A.8.16, A.5.30)
+
+Pour montrer à l'auditeur la disponibilité réelle de vos serveurs, GRC Manager lit la mesure de
+votre outil de supervision au lieu de la déduire des seuls problèmes graves.
+
+1. Avec **Zabbix**, ajoutez à chaque hôte à suivre le modèle **ICMP Ping** (élément `icmpping`) ou
+   un modèle d'agent (élément `agent.ping`). Donnez au rôle de l'utilisateur du jeton les méthodes
+   `item.get`, `trend.get` et `history.get`. Zabbix garde les tendances horaires un an par défaut :
+   la mesure couvre toute la période choisie dès que les éléments existent depuis assez longtemps.
+2. Dans Parc > **Sécurité du parc**, groupe **Supervision**, onglet **Supervision (NMS)**, cliquez sur
+   **Lire maintenant**. La dernière lecture indique « Disponibilité mesurée pour N hôte(s) ».
+3. Dans la liste des actifs, la colonne **Disponibilité** dit d'où vient le chiffre : **Ping ICMP**
+   ou **Ping de l'agent** (mesuré par Zabbix sur les heures complètes de la période), ou **Estimée
+   d'après les problèmes** (part du temps sans problème de gravité haute) pour un hôte sans ces
+   éléments. Un actif suivi par plusieurs hôtes prend la plus basse. Les hôtes non rapprochés
+   d'un actif affichent aussi leur disponibilité mesurée.
+4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager aujourd'hui), la page
+   l'indique et garde la disponibilité estimée d'après les problèmes.
+5. Ajoutez la carte **Actifs critiques non supervisés (NMS)** au tableau de bord : elle mène à la page
+   de la supervision. Dans GRC > Tableau de bord > **Préparation à la certification**, l'étape de la
+   déclaration d'applicabilité affiche le constat « Supervision (NMS) : N actif(s) critique(s) sur M
+   non supervisé(s) ».
+6. L'indicateur de risque « Problèmes ouverts de gravité haute (NMS) » ne compte plus que les
+   problèmes des actifs rapprochés du périmètre : un hôte inconnu de GLPI ne le fausse plus.
+
+### Étape 111 : Chiffrer l'exposition financière des risques (exigences 6.1.2 et 6.1.3)
+
+La matrice probabilité x impact ne dit pas combien un risque peut coûter. L'estimation financière,
+facultative, traduit un risque en perte annuelle estimée, avant et après traitement, et compare le
+coût des actions de traitement à la perte qu'elles évitent. Elle ne change pas la cotation du
+risque.
+
+1. Dans Configuration > Plugins > GRC Manager, onglet **Risques**, cadre **Estimation financière des
+   risques**, cochez **Activer l'estimation financière des risques** et vérifiez la devise (code à
+   trois lettres, EUR par défaut). Les montants s'affichent au format des nombres de GLPI.
+2. Ouvrez un risque, onglet **Estimation financière**. Dans la colonne **Avant traitement**,
+   indiquez combien de fois par an l'événement redouté peut survenir (0,5 = une fois tous les deux
+   ans) et ce qu'il coûterait à chaque fois : perte minimale, probable et maximale. Seules la
+   fréquence et la perte probable sont obligatoires.
+3. Dans la colonne **Après traitement**, indiquez ce qui change une fois le plan de traitement
+   réalisé (souvent la fréquence) ; une case vide reprend la valeur d'avant traitement. Enregistrez.
+4. Le cadre du haut donne la **perte annuelle estimée** avant et après traitement et la **perte
+   évitée**. Le cadre **Repères** rappelle, à part, la perte annuelle attendue d'après les
+   événements de perte réellement enregistrés (étape 103) et l'impact
+   financier noté dans le BIA des processus menacés : si les pertes réelles dépassent l'estimation
+   après traitement, revoyez l'estimation.
+5. Sous **Retour sur investissement des actions de traitement**, donnez le coût de chaque action
+   sur sa première année et la part de la réduction qu'elle apporte (les parts d'un risque font
+   100 % au plus). Le plugin affiche la perte évitée par an, le retour sur investissement et le
+   délai de rentabilisation de chaque action, puis du plan entier.
+6. **Comment est-ce calculé ?**, en bas de l'onglet : perte par événement = (minimum + 4 x probable
+   + maximum) / 6 (estimation PERT à trois points), perte annuelle = fréquence x perte par
+   événement (découpage de la méthode FAIR), retour sur investissement = (perte évitée - coût) /
+   coût (ROSI de l'ENISA).
+7. Le registre des risques a deux colonnes triables, **Perte annuelle estimée avant traitement** et
+   **après traitement**. Les cartes **Exposition annuelle estimée par catégorie de risque** (avant
+   et après traitement) du tableau de bord et la dernière page du registre des risques en PDF font
+   le total par catégorie des risques non clos.
+
+### Étape 112 : Répondre aux questionnaires de sécurité de vos clients
+
+Vos clients vous envoient des questionnaires de sécurité qui se ressemblent. La bibliothèque garde
+une réponse validée par sujet, reliée à vos mesures, politiques et preuves, et la propose pour
+chaque question d'un nouveau questionnaire.
+
+1. Ouvrez GRC > **Politiques et procédures** > **Réponses aux questionnaires**, puis **Ajouter une
+   réponse**. Exemple fictif : sujet « Chiffrement des données au repos », question type « Les
+   données des clients sont-elles chiffrées au repos ? », texte de la réponse, mots-clés
+   « chiffrement, au repos, AES ».
+2. Reliez la réponse aux mesures de la SoA, aux politiques et aux preuves qui l'appuient, puis
+   passez son statut à **Validée** : la personne, la date et la prochaine revue sont notées.
+   Modifier le texte crée une nouvelle version (onglet **Versions**) à valider de nouveau.
+3. Une preuve expirée (liée à la réponse, ou à une mesure ou une politique liée) est signalée sur la
+   fiche et dans l'encadré **Réponses à vérifier** : renouvelez-la avant de répondre.
+4. Cliquez sur **Questionnaires clients**, puis **Ajouter un questionnaire client** : nom, type de
+   client (un fournisseur ou une entité de GLPI) et dates.
+5. Dans l'onglet **Questions**, importez le fichier du client enregistré en CSV depuis votre
+   tableur ; vérifiez les colonnes reconnues dans l'aperçu, puis importez. Une nouvelle version du
+   fichier met les questions à jour sans doublon.
+6. Cliquez sur **Répondre aux questions** : pour chaque question, les réponses validées dont les
+   mots correspondent sont proposées, la meilleure d'abord. Choisissez-en une (son texte est repris)
+   ou écrivez la vôtre, complétez au besoin et enregistrez chaque page.
+7. Cliquez sur **Exporter le questionnaire rempli (CSV)** et envoyez le fichier à votre client. La
+   fiche du fournisseur ou de l'entité garde l'historique de ses questionnaires.
+
+### Étape 113 : Voir sa surface d'attaque externe sans rien balayer
+
+Ce que l'organisation publie sur Internet n'est pas toujours dans l'inventaire : un site de test
+oublié, une ancienne application, un service ouvert par un prestataire. Les certificats TLS sont
+inscrits dans des journaux publics (transparence des certificats) : on y retrouve les noms publiés,
+sans contacter aucun de vos serveurs.
+
+1. Un administrateur ouvre **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc
+   **Surface d'attaque externe**. Il active le module (désactivé par défaut ; l'onglet n'apparaît
+   qu'ensuite), puis ajoute les
+   domaines de l'organisation, par exemple `example.org`, et active ceux à rechercher. Seul le nom de
+   domaine est envoyé au service public crt.sh.
+2. Dans **Parc > Sécurité du parc**, groupe **Sauvegardes et réseau**, onglet **Surface d'attaque
+   externe**, cliquez sur **Rechercher maintenant** à côté d'un domaine. Le service public est parfois
+   lent ou indisponible : le message le dit, réessayez plus tard. La tâche automatique refait la
+   recherche chaque semaine, dans la limite du nombre de domaines réglé.
+3. Chaque nom trouvé porte un badge : **Inconnu de l'inventaire** (rien dans GLPI ne lui correspond),
+   **Publication non déclarée** (l'actif existe, mais aucun flux « publié sur Internet » de la matrice
+   des flux), **Connu et déclaré**, ou **Revu**. La colonne **Dans l'inventaire** montre ce qui a été
+   rapproché : ordinateur, application, enregistrement de domaine, certificat, route Traefik de
+   l'Inventaire Docker, sonde Uptime Kuma.
+4. Pour un nom inconnu, cliquez sur **Déclarer l'application** ou **Déclarer la publication**, ou
+   marquez-le **comme revu** avec une raison (site retiré, environnement de test). Rien n'est créé ni
+   modifié automatiquement.
+5. Facultatif : si l'équipe a déjà un export **Shodan** (fichier `.json` ou `.json.gz` du site web ou
+   de la commande `shodan download`) ou **Censys** (enregistrements d'hôtes JSON), importez-le en bas
+   de la page. GLPI n'interroge jamais ces services. Les services exposés sont rapprochés des
+   adresses IP de l'inventaire ; une adresse inconnue est signalée. Réimporter le même fichier met à
+   jour les mêmes lignes.
+6. Sur la fiche des mesures A.5.9, A.8.20 et A.8.22, le cadre de preuve résume les noms publiés et
+   ceux qui restent inconnus de l'inventaire.
+
+### Étape 114 : Suivre la sécurité de vos comptes cloud avec Prowler ou ScoutSuite
+
+Prowler et ScoutSuite sont deux outils libres qui relisent la configuration de vos comptes AWS,
+Azure ou Google Cloud et signalent ce qui s'écarte des bonnes pratiques (CIS, ISO/IEC 27001). GRC
+Manager ne se connecte jamais à vos comptes : vous lancez l'outil vous-même et vous importez son
+rapport.
+
+1. Lancez l'outil avec un compte en lecture seule, par exemple `prowler aws -M json-ocsf` (le
+   fichier `*.ocsf.json` est dans le dossier `output`) ou `scout aws` (le fichier
+   `scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js`).
+2. Ouvrez **Parc > Sécurité du parc**, groupe **Durcissement**, onglet **Sécurité du cloud
+   public**. Dans **Importer un rapport cloud**, choisissez le fichier puis **Importer**. Pour
+   essayer sans compte cloud, le lien **Télécharger un fichier d'exemple** donne un rapport fictif.
+3. Le tableau **Constats ouverts par compte et par service** montre où sont les écarts. Les
+   badges de gravité vont de Critique (rouge) à Information ; chaque constat indique s'il est
+   **Nouveau** au dernier rapport ou **Toujours présent**.
+4. Dans **Comptes cloud**, liez chaque compte à son fournisseur du registre (le plugin en propose
+   un d'après le nom : vérifiez-le) puis **Relier**. La fiche du fournisseur, onglet **Sécurité**,
+   montre alors les constats ouverts de ses comptes.
+5. Cliquez sur un constat pour voir le détail, la correction conseillée par l'outil et ses
+   références. **Proposer une non-conformité** ou **Proposer une action de traitement** (sur un
+   risque choisi) crée la fiche, que vous complétez avec un responsable et une échéance.
+6. Après la correction, relancez l'outil et importez le nouveau rapport : les constats disparus
+   sont marqués **Corrigé**. Les mesures A.5.23 et A.8.9 affichent ces résultats comme preuve.
 
 ## 🇬🇧 English
 
@@ -4223,13 +4426,28 @@ secret. You need the plugin right and the native right to read users.
    **Microsoft Entra ID and Microsoft Graph** and save; **Test the connection** checks them without
    reading anything. Back on the page, **Read now from Microsoft Graph** replaces the Entra ID
    import of the entity; nothing is written in Entra ID.
-4. Choose the GLPI groups of the VPN or remote desktop users in Setup > Plugins > GRC Manager, tab
+4. For **Okta** and **Google Workspace**, a direct reading also replaces the CSV export, still read
+   only. In the **Connectors** tab of the configuration: in the **Okta: MFA factors** box, enter the
+   domain of the organization (for example `example.okta.com`) and an API token created by a
+   read-only administrator (Security > API > Tokens); in the **Google Workspace: 2-step
+   verification** box, paste the JSON key of a service account whose client ID was granted, in the
+   Google Admin console, domain-wide delegation for the `admin.directory.user.readonly` scope only,
+   and the address of an administrator who can read the users. The token and the key are encrypted
+   and never displayed again. On the page, the **Read Okta and Google Workspace directly** box
+   offers **Read now** for each of them. Google only tells whether the account is enrolled in
+   2-step verification, not the method: an SMS is therefore not reported there as a weak method.
+5. To keep the coverage up to date without clicking, tick **Read the MFA methods automatically**
+   in each box and choose the entity where the result is stored. The automatic action "mfasync" is
+   disabled by default; it runs once a day as soon as a provider is ticked (frequency can be
+   changed from the **Open the automatic action** link). A reading that fails or stops early
+   replaces nothing.
+6. Choose the GLPI groups of the VPN or remote desktop users in Setup > Plugins > GRC Manager, tab
    **People and policies**, box **Which accounts have remote access?** (the **Change the
    settings** button of the page leads there).
-5. The list starts with the **gaps**: administrator without MFA, remote access without MFA, SMS,
+7. The list starts with the **gaps**: administrator without MFA, remote access without MFA, SMS,
    call or email only, account excluded without justification. Fix them in your identity provider,
    then import a new export.
-6. On controls A.8.5 and A.5.17, the "MFA coverage" box shows the rates, the number of
+8. On controls A.8.5 and A.5.17, the "MFA coverage" box shows the rates, the number of
    administrators without MFA and the date of the computation. The dashboard offers the card
    "Administrators protected by MFA (%)", risk indicators the source "Administrators without MFA",
    and the Account hygiene page recalls their number.
@@ -4482,7 +4700,8 @@ plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
    - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
-     problem.get, event.get, service.get, sla.get and sla.getsli; Users > Users, a user with this
+     problem.get, event.get, service.get, sla.get, sla.getsli, item.get, trend.get and history.get
+     (the last three for the measured availability of the hosts); Users > Users, a user with this
      role in a group that can read the host groups to monitor; Users > API tokens, a token for it.
    - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
      REST API access enabled (disabled by default); logged in as this user, gear icon > Quick
@@ -5493,24 +5712,39 @@ counts (version and details in brackets aside).
 
 ### Step 90: Import the reports of a vulnerability scanner
 
-The vulnerabilities of the fleet first come from the inventoried software. A free network scanner
-such as Greenbone Community Edition (OpenVAS) finds others: exposed services, obsolete protocols,
-sensitive files. To turn them into evidence for control A.8.8:
+The vulnerabilities of the fleet first come from the inventoried software. A network scanner finds
+others: exposed services, obsolete protocols, sensitive files. The plugin reads the reports of the
+free Greenbone Community Edition (OpenVAS), and those of Tenable Nessus, Qualys VM and Rapid7
+InsightVM. It only reads files: it starts no scan and calls none of these tools. To turn them into
+evidence for control A.8.8:
 
-1. In Greenbone, open the report of a finished scan, choose **Download** and the **XML** format.
+1. Export the report of a finished scan:
+   - **Greenbone**: open the report, choose **Download** and the **XML** format;
+   - **Nessus**: in the scan, choose **Report**, then the **Nessus** format (`.nessus` file);
+   - **Qualys**: generate a host-based scan report in the **XML** format, then download it;
+   - **InsightVM**: create a report in the **CSV Export** format with at least the columns
+     **Asset IP Address**, **Vulnerability ID** and **Vulnerability Test Result Code** (add
+     **Asset Names**, **Vulnerability Title**, **Vulnerability CVE IDs**, **Vulnerability CVSSv3
+     Score**, **Service Port** and **Vulnerability Test Date** for a complete finding).
 2. In GLPI, open **Assets > Asset security**, card **Vulnerabilities**, then **Vulnerability scanner
-   reports**. The **Download an example file** link gives a fictitious report to try.
-3. Choose the file and click **Import**. Each finding is matched to the GLPI computer with the same
-   name or IP address. Hosts that are not recognised are listed in **Scanned hosts not matched to a
-   computer**: choose the computer and click **Match**; the next imports reuse this choice.
-4. Handle the critical and high findings first: the **Propose a ticket** button creates a ticket
-   linked to the computer, with the finding and its solution. Nothing is created without this click.
-5. After the next scan, import the new report: findings still present are updated without
-   duplicates, those that disappeared become **Fixed**. The **Import history** shows the change from
-   one scan to the next.
+   reports**. The **Download an example file** links give a fictitious report for each tool.
+3. Choose the file and click **Import**: the format is recognised automatically. Each finding is
+   matched to the GLPI computer with the same name or IP address. Hosts that are not recognised are
+   listed in **Scanned hosts not matched to a computer**: choose the computer and click **Match**;
+   the next imports reuse this choice.
+4. Handle the critical and high findings first. The **Remediation deadline** column compares each
+   finding with the deadlines of the plugin (**Configuration**, **Fleet** tab, vulnerability
+   remediation deadlines). The **Propose a ticket** button creates a ticket linked to the computer,
+   with the finding and its solution. Nothing is created without this click.
+5. After the next scan, import the new report. The **Follow-up** column shows whether each finding
+   **Appeared**, has been **Present for** some days or is **Fixed**. The **Import history** counts,
+   for each scan, the findings that appeared, are still present and were fixed.
 
-Open findings also appear on the form of control A.8.8 and in the **Security 360°** tab of the
-computer; the KRI "Open critical or high scanner findings" tracks their number over time.
+A finding whose CVEs are already known in the fleet for the same computer (software watch or EDR)
+carries the **Already known in the fleet** badge; a finding also reported by another scanner
+carries the **Also seen by** badge. Neither is counted twice in the **Security 360°** tab of the
+computer. Open findings also appear on the form of control A.8.8; the KRI "Open critical or high
+scanner findings" tracks their number over time.
 
 ### Step 91: Map the information system by layer, from the switch to the business process
 
@@ -5966,3 +6200,169 @@ Personal data often leave the Union through the sub-processors of your suppliers
    without a legal basis, concluded not acceptable or due for review. The **Adequacy decisions**
    frame gives the list checked on the date shown, with a link to the official page of the European
    Commission: always confirm there before concluding.
+
+### Step 109: Import Lynis results and drop them in a watched folder (control A.8.9)
+
+Lynis (CISOfy, free software) audits the configuration of a Linux or Unix machine. The configuration
+compliance page reads its results like those of OpenSCAP (43):
+it runs no scan and changes nothing on the machines.
+
+1. On the machine, run `lynis audit system --quiet`. Lynis writes the report
+   `/var/log/lynis-report.dat` and the log `/var/log/lynis.log`; either can be imported.
+2. Open Technical security > **Configuration compliance**. In **Import scan results (OpenSCAP,
+   Lynis)**, choose the file and click **Import**. A fictitious Lynis example file can be
+   downloaded. The format is recognised from the content of the file.
+3. Each Lynis warning becomes a high severity rule, each suggestion a low severity rule. The rate is
+   the share of the executed tests without finding; the Lynis hardening index is shown as the score
+   of the tool in the detail of the scan.
+4. To import without the browser, open Setup > Plugins > GRC Manager, **Connectors** tab, block
+   **Configuration compliance: watched folder**. Give a folder relative to the GLPI files folder
+   (for example `_plugins/grcmanager/configscan`), tick **Import automatically every hour** and save:
+   the `configscanimport` automatic action, disabled by default, is then enabled. You need the right
+   to update the plugin and the GLPI setup.
+5. Drop the files in this folder (scheduled copy from the machines, share...). Each file read is
+   moved into `imported` or `rejected`. The **Import the folder now** button runs a pass at once.
+   Results without a computer of the same name go to the root entity, to be matched on the page.
+6. On the dashboard, add the card **Computers with a high severity configuration rule failed**: a
+   click opens the list reduced to these computers.
+
+CIS-CAT: the ARF reports of CIS-CAT Pro follow the standard SCAP format read by the page, but no
+real CIS-CAT file was checked; the CSV and JSON exports of CIS-CAT are not read.
+
+### Step 110: Availability measured by the monitoring and critical assets not monitored (A.8.16, A.5.30)
+
+To show the auditor the real availability of your servers, GRC Manager reads the measure of your
+monitoring tool instead of deducing it from serious problems only.
+
+1. With **Zabbix**, add to each host to follow the **ICMP Ping** template (`icmpping` item) or an
+   agent template (`agent.ping` item). Give the role of the token user the `item.get`, `trend.get`
+   and `history.get` methods. Zabbix keeps hourly trends for one year by default: the measure
+   covers the whole chosen period as soon as the items have existed long enough.
+2. In Assets > **Asset security**, **Monitoring** group, **Monitoring (NMS)** tab, click **Read
+   now**. The last reading says "Availability measured for N host(s)".
+3. In the list of assets, the **Availability** column says where the figure comes from: **ICMP
+   ping** or **Agent ping** (measured by Zabbix over the complete hours of the period), or
+   **Estimated from problems** (share of time without a high-severity problem) for a host without
+   these items. An asset followed by several hosts takes the lowest one. The hosts not matched with
+   an asset also show their measured availability.
+4. With a tool that does not provide this measure (ManageEngine OpManager today), the page says so
+   and keeps the availability estimated from the problems.
+5. Add the **Critical assets not monitored (NMS)** card to the dashboard: it leads to the
+   monitoring page. In GRC > Dashboard > **Certification readiness**, the step of the statement of
+   applicability shows the finding "Monitoring (NMS): N of M critical asset(s) not monitored".
+6. The risk indicator "Open high-severity problems (NMS)" now only counts the problems of the
+   matched assets of the perimeter: a host unknown to GLPI no longer distorts it.
+
+### Step 111: Put a financial figure on the risks (requirements 6.1.2 and 6.1.3)
+
+The probability x impact matrix does not say how much a risk can cost. The optional financial
+estimate turns a risk into an estimated annual loss, before and after treatment, and compares the
+cost of the treatment actions with the loss they avoid. It does not change the assessment of the
+risk.
+
+1. In Setup > Plugins > GRC Manager, **Risks** tab, **Financial estimate of the risks** box, tick
+   **Enable the financial estimate of the risks** and check the currency (three-letter code, EUR by
+   default). Amounts use the number format of GLPI.
+2. Open a risk, **Financial estimate** tab. In the **Before treatment** column, give how many times
+   a year the feared event can happen (0.5 = once every two years) and what it would cost each
+   time: minimum, most likely and maximum loss. Only the frequency and the most likely loss are
+   required.
+3. In the **After treatment** column, give what changes once the treatment plan is done (often the
+   frequency); an empty box keeps the value before treatment. Save.
+4. The top box gives the **estimated annual loss** before and after treatment and the **loss
+   avoided**. The **References** box shows, separately, the annual loss expectancy from the loss
+   events actually recorded (step 103) and the financial impact rated in
+   the business impact analysis of the threatened processes: if the actual losses exceed the
+   estimate after treatment, review the estimate.
+5. Under **Return on investment of the treatment actions**, give the cost of each action over its
+   first year and the share of the reduction it brings (the shares of a risk add up to 100% at
+   most). The plugin shows the loss avoided per year, the return on investment and the payback
+   time of each action, then of the whole plan.
+6. **How is it calculated?**, at the bottom of the tab: loss per event = (minimum + 4 x most likely
+   + maximum) / 6 (three-point PERT estimate), annual loss = frequency x loss per event (split used
+   by the FAIR method), return on investment = (loss avoided - cost) / cost (ENISA's ROSI).
+7. The risk register has two sortable columns, **Estimated annual loss before treatment** and
+   **after treatment**. The **Estimated annual exposure by risk category** dashboard cards (before
+   and after treatment) and the last page of the risk register PDF total the open risks by
+   category.
+
+### Step 112: Answering the security questionnaires of your customers
+
+Your customers send you security questionnaires that look alike. The library keeps one validated
+answer per subject, linked to your controls, policies and evidence, and suggests it for each
+question of a new questionnaire.
+
+1. Open GRC > **Policies and procedures** > **Questionnaire answers**, then **Add an answer**.
+   Fictitious example: subject "Encryption of data at rest", typical question "Is customer data
+   encrypted at rest?", answer text, keywords "encryption, at rest, AES".
+2. Link the answer to the controls of the SoA, the policies and the evidence that support it, then
+   set its status to **Validated**: the person, the date and the next review are recorded. Changing
+   the text creates a new version (**Versions** tab) that must be validated again.
+3. Expired evidence (linked to the answer, or to a linked control or policy) is flagged on the
+   sheet and in the **Answers to check** box: renew it before answering.
+4. Click **Customer questionnaires**, then **Add a customer questionnaire**: name, type of customer
+   (a supplier or an entity of GLPI) and dates.
+5. In the **Questions** tab, import the file of the customer saved as CSV from your spreadsheet;
+   check the columns found in the preview, then import. A new version of the file updates the
+   questions without duplicates.
+6. Click **Answer the questions**: for each question, the validated answers whose words match are
+   suggested, best first. Choose one (its text is copied) or write your own, complete it if needed
+   and save each page.
+7. Click **Export the completed questionnaire (CSV)** and send the file to your customer. The sheet
+   of the supplier or of the entity keeps the history of its questionnaires.
+
+### Step 113: See your external attack surface without scanning anything
+
+What the organisation publishes on the Internet is not always in the inventory: a forgotten test
+site, an old application, a service opened by a contractor. TLS certificates are written in public
+logs (certificate transparency): the published names can be found there, without contacting any of
+your servers.
+
+1. An administrator opens **Setup > Plugins > GRC Manager**, **Connectors** tab, **External attack
+   surface** block. They enable the module (disabled by default; the tab only appears afterwards),
+   then add the domains of the
+   organisation, for example `example.org`, and enable the ones to search. Only the domain name is
+   sent to the public service crt.sh.
+2. In **Assets > Asset security**, **Backups and network** group, **External attack surface** tab,
+   click **Search now** next to a domain. The public service is sometimes slow or unavailable: the
+   message says so, try again later. The automatic task searches again every week, within the number
+   of domains set.
+3. Each name found has a badge: **Unknown to the inventory** (nothing in GLPI matches it),
+   **Publication not declared** (the asset exists, but no "published on the Internet" flow in the
+   network flow matrix), **Known and declared**, or **Reviewed**. The **In the inventory** column shows
+   what was matched: computer, application, domain record, certificate, Traefik route of the Docker
+   inventory, Uptime Kuma monitor.
+4. For an unknown name, click **Declare the application** or **Declare the publication**, or mark it
+   **as reviewed** with a reason (decommissioned site, test environment). Nothing is created or changed
+   automatically.
+5. Optional: if the team already has a **Shodan** export (`.json` or `.json.gz` file of the website
+   or of the `shodan download` command) or a **Censys** export (JSON host records), import it at the
+   bottom of the page. GLPI never queries these services. The exposed services are matched with the IP
+   addresses of the inventory; an unknown address is reported. Importing the same file again updates
+   the same lines.
+6. On the record of controls A.5.9, A.8.20 and A.8.22, the evidence frame sums up the published names
+   and those still unknown to the inventory.
+
+### Step 114: Follow the security of your cloud accounts with Prowler or ScoutSuite
+
+Prowler and ScoutSuite are two free tools that read the configuration of your AWS, Azure or Google
+Cloud accounts and report what departs from good practice (CIS, ISO/IEC 27001). GRC Manager never
+connects to your accounts: you run the tool yourself and import its report.
+
+1. Run the tool with a read-only account, for example `prowler aws -M json-ocsf` (the
+   `*.ocsf.json` file is in the `output` folder) or `scout aws` (the file
+   `scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js`).
+2. Open **Assets > Asset security**, **Hardening** group, **Public cloud security** tab. In
+   **Import a cloud report**, choose the file then **Import**. To try it without a cloud account,
+   the **Download an example file** link gives a fictitious report.
+3. The **Open findings by account and service** table shows where the gaps are. The severity
+   badges go from Critical (red) to Information; each finding tells whether it is **New** in the
+   last report or **Still present**.
+4. In **Cloud accounts**, link each account to its supplier from the register (the plugin
+   suggests one from the name: check it) then **Link**. The supplier form, **Security** tab, then
+   shows the open findings of its accounts.
+5. Click a finding to see the detail, the remediation advised by the tool and its references.
+   **Propose a non-conformity** or **Propose a treatment action** (on a chosen risk) creates the
+   record, which you complete with an owner and a due date.
+6. Once fixed, run the tool again and import the new report: the findings that are gone are
+   marked **Fixed**. Controls A.5.23 and A.8.9 show these results as evidence.

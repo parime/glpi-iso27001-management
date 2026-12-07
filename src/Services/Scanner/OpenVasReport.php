@@ -62,6 +62,11 @@ final class OpenVasReport implements ScannerReportParser
         return 'Greenbone / OpenVAS';
     }
 
+    public static function extensions(): array
+    {
+        return ['xml'];
+    }
+
     public static function accepts(string $head): bool
     {
         if (preg_match('/<(get_reports_response|report)[\s>]/', $head) !== 1) {

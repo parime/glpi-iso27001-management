@@ -30,6 +30,8 @@ use Migration;
  * La table elle-même est créée par Installer::install() après le passage des tables découvertes ;
  * sur une installation neuve, elle est donc créée ici, avec toutes ses colonnes (l'installeur
  * la trouve alors existante et les migrations suivantes trouvent leurs colonnes). Rejouable.
+ * Issue #541 : coût de l'action et part de la réduction du risque qu'on lui attribue, à la fin
+ * (ajoutés à une table existante par FinancialExposureTables, au même endroit).
  * Supprimée à la désinstallation par Installer::uninstall().
  */
 final class RiskTreatmentItemTables implements FeatureTables
@@ -58,6 +60,8 @@ final class RiskTreatmentItemTables implements FeatureTables
             `items_id` int {$keySign} NOT NULL DEFAULT 0,
             `date_creation` timestamp NULL DEFAULT NULL,
             `date_mod` timestamp NULL DEFAULT NULL,
+            `cost` decimal(14,2) DEFAULT NULL,
+            `reduction_share` decimal(5,2) DEFAULT NULL,
             PRIMARY KEY (`id`),
             KEY `risks_id` (`plugin_grcmanager_risks_id`),
             KEY `status` (`status`),

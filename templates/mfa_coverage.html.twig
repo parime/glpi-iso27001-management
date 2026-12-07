@@ -223,9 +223,10 @@
          </h3>
       </div>
       <div class="card-body">
-         <p class="small">{{ __('Instead of downloading the CSV export, GLPI can read the same report (user registration details) from Microsoft Graph when you click the button. The result replaces the Microsoft Entra ID import of the current entity. Nothing is ever written in Entra ID and nothing runs automatically.', 'grcmanager') }}</p>
+         <p class="small">{{ __('Instead of downloading the CSV export, GLPI can read the same report (user registration details) from Microsoft Graph when you click the button, or every day if the scheduled reading is enabled in the configuration. The result replaces the Microsoft Entra ID import of the current entity. Nothing is ever written in Entra ID.', 'grcmanager') }}</p>
          {% if graph.configured %}
-            <p class="small mb-2"><span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Microsoft Graph connected', 'grcmanager') }}</span> {{ graph.tenant }}</p>
+            <p class="small mb-2"><span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Microsoft Graph connected', 'grcmanager') }}</span> {{ graph.tenant }}
+               {% if graph.scheduled %}<span class="badge bg-azure-subtle text-azure-emphasis ms-1"><i class="ti ti-clock me-1"></i>{{ __('Scheduled reading enabled', 'grcmanager') }}</span>{% endif %}</p>
          {% else %}
             <p class="small text-muted mb-2">{{ __('The tenant, the application ID and the client secret are entered in the plugin configuration, Connectors tab.', 'grcmanager') }}</p>
          {% endif %}
@@ -237,6 +238,44 @@
                </form>
             {% endif %}
             <a class="btn btn-outline-secondary" href="{{ connector_url }}"><i class="ti ti-settings me-1"></i>{{ __('Set up the connection', 'grcmanager') }}</a>
+         </div>
+      </div>
+   </div>
+
+   {# Issue #917 : lecture directe d'Okta et de Google Workspace, sur clic ou planifiée, en lecture seule.
+      Les connexions se règlent dans la configuration, onglet Connecteurs. #}
+   <div class="card mb-3" id="grc-mfa-direct">
+      <div class="card-header">
+         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+            <i class="ti ti-cloud-download"></i>{{ __('Read Okta and Google Workspace directly', 'grcmanager') }}
+            <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+         </h3>
+      </div>
+      <div class="card-body">
+         <p class="small">{{ __('Instead of importing a CSV file, GLPI can read Okta (active factors of each user) and Google Workspace (2-step verification enrollment) when you click the button, or every day if the scheduled reading is enabled in the configuration. The result replaces the import of the same provider in the current entity. Nothing is ever written at the provider.', 'grcmanager') }}</p>
+         <div class="list-group list-group-flush">
+            {% for code, p in direct %}
+               <div class="list-group-item d-flex flex-wrap align-items-center gap-2 px-0">
+                  <span class="fw-bold me-1"><i class="{{ p.icon }} me-1"></i>{{ p.label }}</span>
+                  {% if p.configured %}
+                     <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
+                     <span class="small text-muted">{{ p.target }}</span>
+                     {% if p.scheduled %}<span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Scheduled reading enabled', 'grcmanager') }}</span>{% endif %}
+                  {% else %}
+                     <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
+                  {% endif %}
+                  <span class="ms-auto d-flex flex-wrap gap-2">
+                     {% if can_manage and p.configured %}
+                        <form method="post" action="{{ action }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="provider" value="{{ code }}">
+                           <button type="submit" class="btn btn-sm btn-primary" name="fetch_mfa_provider" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
+                        </form>
+                     {% endif %}
+                     <a class="btn btn-sm btn-outline-secondary" href="{{ p.url }}"><i class="ti ti-settings me-1"></i>{{ __('Set up the connection', 'grcmanager') }}</a>
+                  </span>
+               </div>
+            {% endfor %}
          </div>
       </div>
    </div>

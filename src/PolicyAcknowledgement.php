@@ -92,7 +92,7 @@ class PolicyAcknowledgement extends CommonGLPI
     {
         global $CFG_GLPI;
 
-        return $CFG_GLPI['root_doc'] . '/front/preference.php?forcetab=' . rawurlencode(self::class . '$1');
+        return TabLink::url($CFG_GLPI['root_doc'] . '/front/preference.php', self::class);
     }
 
     /** Même lien, absolu (notifications). */
@@ -100,8 +100,7 @@ class PolicyAcknowledgement extends CommonGLPI
     {
         global $CFG_GLPI;
 
-        return rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
-            . '/front/preference.php?forcetab=' . rawurlencode(self::class . '$1');
+        return TabLink::url(rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') . '/front/preference.php', self::class);
     }
 
     public static function getExportURL(int $campaignId, string $format): string

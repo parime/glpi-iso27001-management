@@ -7,6 +7,182 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.103.0] - 2026-12-07
+
+### Added
+
+- **Tableau de bord des risques : « Risques à atténuer/transférer sans plan de traitement » cliquable**
+  (issue #1198, clause 9.3). Le chiffre ouvre la liste exacte de ces risques (traitement « atténuer »
+  ou « transférer », encore ouverts, sans aucune action de traitement), sous les droits et les
+  entités habituels de la liste des risques. La liste des risques gagne pour cela la colonne et le
+  critère de recherche « Nombre d'actions de traitement ». « Actions de traitement en retard » reste
+  non cliquable : les actions de traitement n'ont pas de liste propre.
+
+- **Estimation financière des risques** (issue #541, exigences 6.1.2 et 6.1.3). Facultative et
+  désactivée par défaut : Configuration > Plugins > GRC Manager, onglet **Risques**, cadre
+  **Estimation financière des risques** (activation et devise, EUR par défaut ; les montants suivent
+  le format des nombres de GLPI). Une fois activée, la fiche de chaque risque a un onglet
+  **Estimation financière** : fréquence annuelle des événements de perte et perte par événement
+  (minimum, probable, maximum), avant et après traitement. Le plugin calcule la perte annuelle
+  estimée avant et après traitement (perte par événement en moyenne PERT, (minimum + 4 x probable +
+  maximum) / 6, multipliée par la fréquence, découpage de la méthode FAIR) et la perte évitée par
+  le traitement. L'onglet la compare, sans les mélanger, à la perte annuelle attendue d'après
+  l'historique des pertes (#1183) et au niveau d'impact financier du BIA des processus menacés. Pour
+  chaque action du plan de traitement : coût et part de la réduction qu'elle apporte, perte évitée
+  par an, retour sur investissement (ROSI de l'ENISA) et délai de rentabilisation, puis le total du
+  plan. Colonnes **Perte annuelle estimée avant traitement** et **après traitement** du registre
+  des risques (triables et filtrables), cartes **Exposition annuelle estimée par catégorie de
+  risque** (avant et après traitement) du tableau de bord, et page **Exposition financière annuelle
+  estimée par catégorie de risque** dans le PDF du registre. La cotation qualitative (probabilité x
+  impact) ne change pas.
+
+- **Réponses aux questionnaires de sécurité des clients** (issue #544). Nouvelle sous-page
+  **Réponses aux questionnaires** de la rubrique Politiques et procédures : une bibliothèque de
+  réponses validées et versionnées (sujet, question type, texte, mots-clés, propriétaire, prochaine
+  revue fixée à douze mois de la validation par défaut), reliées aux mesures de la SoA, aux
+  politiques et aux validités de preuves. Modifier le texte crée une nouvelle version, à valider de
+  nouveau (onglet **Versions**) ; une réponse dont une preuve a expiré (liée directement, ou
+  rattachée à une mesure ou une politique liée) est signalée sur sa fiche, dans l'encadré
+  « Réponses à vérifier » et dans les réponses proposées. Depuis la même page, **Questionnaires
+  clients** : un questionnaire par client (fournisseur ou entité de GLPI), import du fichier CSV du
+  client avec aperçu et colonnes reconnues (code, section, question, réponse), réimport sans
+  doublon, réponses validées proposées par mots-clés pour chaque question, puis export du fichier
+  du client rempli. Historique des questionnaires d'un client dans l'onglet **Questionnaires
+  clients** de sa fiche fournisseur ou entité. Sens inverse des questionnaires envoyés aux
+  fournisseurs (Sécurité des fournisseurs), qui ne changent pas. Le menu est gardé en session : la
+  sous-page apparaît à la connexion suivante.
+
+- **Rapports des scanners du commerce : Tenable Nessus, Qualys VM et Rapid7 InsightVM** (issue #841,
+  mesure A.8.8). La page **Parc > Sécurité du parc > Rapports des scanners de vulnérabilités** lit
+  désormais, en plus de Greenbone / OpenVAS, les fichiers `.nessus` de Nessus, les rapports de scan
+  XML de Qualys (rapport par hôte) et les exports CSV d'InsightVM, format reconnu tout seul, avec
+  un fichier d'exemple fictif par outil. Même écran de rattachement des hôtes aux ordinateurs GLPI
+  (nom ou adresse IP). Chaque constat indique son suivi d'un import à l'autre (apparu, présent
+  depuis N jours, corrigé) et son échéance de correction d'après la politique de délais du plugin
+  (Configuration, onglet Parc) ; l'historique compte les constats apparus, toujours présents et
+  corrigés. Les constats dont les CVE sont déjà connues du parc pour le même ordinateur (veille des
+  logiciels, EDR), ou signalées par un autre scanner, sont marqués et ne sont pas comptés deux fois
+  dans la Sécurité 360° de l'ordinateur. Lecture de fichiers seulement : aucun appel aux outils.
+  Formats lus d'après la documentation officielle des éditeurs, citée dans le code ; le CSV de
+  Qualys n'est pas lu, ses en-têtes de colonnes n'étant pas publiés.
+
+- **Surface d'attaque externe en mode passif** (issue #856, mesures A.5.9, A.8.20 et A.8.22). Nouvel
+  écran **Parc > Sécurité du parc**, groupe **Sauvegardes et réseau**, onglet **Surface d'attaque
+  externe** : les sous-domaines de vos domaines trouvés dans les journaux publics de transparence des
+  certificats (service public et gratuit crt.sh, seul le nom de domaine est envoyé, User-Agent
+  générique, délai d'attente et budget par exécution de la tâche automatique, service lent ou
+  indisponible signalé), comparés à l'inventaire de GLPI (ordinateurs, matériels réseau, applications,
+  enregistrements des domaines, certificats), aux flux « publié sur Internet » de la matrice des flux,
+  aux routes Traefik de l'Inventaire Docker (s'il est installé) et aux sondes Uptime Kuma. Un nom
+  inconnu de l'inventaire est signalé ; sur clic, on déclare l'application ou la publication, ou on
+  marque le nom comme revu. Import facultatif d'un export **Shodan** (fichier de bannières, `.json` ou
+  `.json.gz`) ou **Censys** (enregistrements d'hôtes JSON) déjà réalisé par l'équipe : GLPI
+  n'interroge jamais ces services ; taille plafonnée, JSON strict, import rejouable sans doublon.
+  Preuve sur les mesures A.5.9, A.8.20 et A.8.22. Désactivé par défaut : l'interrupteur, les domaines
+  surveillés (activés un par un) et le budget de la tâche automatique sont dans **Configuration >
+  Plugins > GRC Manager**, onglet **Connecteurs**. Le nouvel onglet apparaît à la connexion suivante.
+
+- **Sécurité du cloud public par import des rapports Prowler et ScoutSuite** (issue #857, mesures
+  A.5.23 et A.8.9). Nouvelle page **Parc > Sécurité du parc > Durcissement > Sécurité du cloud
+  public** : on importe le rapport JSON-OCSF de Prowler (`prowler aws -M json-ocsf`, aussi Azure,
+  GCP, Microsoft 365, Kubernetes) ou le fichier `scoutsuite_results_*.js` de ScoutSuite. Les
+  contrôles en échec deviennent des constats par compte cloud et par service, avec leur gravité,
+  leurs références CIS et ISO/IEC 27001 et la correction conseillée par l'outil, suivis d'un import
+  à l'autre (nouveau, toujours présent, corrigé) ; réimporter le même rapport ne crée aucun
+  doublon. Chaque compte se lie à son fournisseur du registre (proposé d'après le nom), dont
+  l'onglet **Sécurité** montre alors les constats ouverts. Sur un constat, une non-conformité ou
+  une action de traitement d'un risque est proposée sur clic seulement. Preuve sur les mesures
+  A.5.23 et A.8.9, indicateur de risque des constats critiques ou élevés ouverts, source de la vue
+  Sécurité 360° d'un ordinateur. Lecture seule : le plugin ne se connecte à aucun compte cloud, ne
+  conserve pas le fichier et n'exécute rien de son contenu (JSON strict, taille plafonnée).
+
+- **Couverture MFA : lecture planifiée et connecteurs Okta et Google Workspace** (issue #917, suite
+  de #852, mesures A.8.5 et A.5.17). Une action automatique « mfasync », désactivée par défaut,
+  relit chaque jour le rapport des inscriptions MFA d'Entra ID par Microsoft Graph, et désormais
+  aussi Okta (facteurs actifs de chaque utilisateur, jeton d'API) et Google Workspace (inscription
+  à la validation en deux étapes, compte de service avec délégation au niveau du domaine). Chaque
+  fournisseur se règle et s'active dans Configuration > Plugins > GRC Manager, onglet Connecteurs,
+  avec l'entité où ranger le résultat ; la page Couverture MFA propose « Lire maintenant » pour
+  Okta et Google Workspace. Lecture seule, secrets chiffrés et jamais réaffichés, attente
+  respectée quand le fournisseur demande de ralentir ; une lecture en erreur ou incomplète ne
+  remplace rien. L'import CSV reste disponible. L'encadré « À quoi sert cette page ? » présente la
+  lecture directe.
+
+### Fixed
+
+- **Liens directs vers un onglet** (issue #1317). Un lien qui ouvre une fiche du plugin sur un
+  onglet précis (notification, tableau de bord, mon espace, liens entre fiches : « Trajectoire
+  projetée » d'un risque, « Grille d'audit », « Tests d'efficacité » d'une mesure...) ouvrait
+  l'onglet principal de la fiche. Il ouvre désormais l'onglet demandé, sous GLPI 11 et 12. Tous
+  les liens vers un onglet passent par un utilitaire commun ; deux liens qui nommaient mal leur
+  onglet sont corrigés : « Voir l'impact » des points de défaillance uniques et l'onglet des vulnérabilités
+  d'une machine depuis la liste des machines touchées par une vulnérabilité.
+
+- **Couverture MFA** (issue #917) : le bloc Microsoft Graph de l'onglet Connecteurs affiche de
+  nouveau la date de la dernière lecture.
+
+### Security
+
+- **Lecture des rapports de scanners** (issue #841) : XML lu sans réseau, sans chargement de DTD
+  ni entité (seule la déclaration de DTD externe des rapports Qualys est admise, sans être
+  chargée), taille plafonnée, CSV lu de façon stricte (même nombre de colonnes sur chaque ligne,
+  aucun octet nul), aucun chemin repris du fichier.
+
+## [2.102.0] - 2026-12-07
+
+### Added
+
+- **Supervision (NMS) : pilote LibreNMS** (issue #1284, mesures A.8.16, A.8.6 et A.5.30). Nouveau
+  type de NMS « LibreNMS », en lecture seule : version, équipements, règles d'alerte et alertes
+  ouvertes, par l'API REST v0 et un jeton d'API envoyé dans l'en-tête `X-Auth-Token`, jamais dans
+  l'adresse. Les équipements sont rapprochés des actifs GLPI par leur nom, leur adresse IP ou leur
+  numéro de série ; un équipement désactivé ou ignoré n'est pas supervisé ; la gravité vient de la
+  règle (critical, warning) ; l'acquittement fait dans LibreNMS est affiché. Pas de SLA ni d'heure
+  de retour à la normale. Écrit d'après la documentation officielle avec un faux serveur
+  (`tests/mock-librenms/`), pas encore vérifié sur une instance réelle ; le fuseau horaire des
+  heures d'alerte est une hypothèse à vérifier (`LibreNmsDriver::TIMESTAMP_ZONE`). Code repris du
+  plugin « NMS Integration » (Teguh DHAMAR, GPL-3.0-or-later), voir `NOTICE`.
+
+- **Conformité de configuration : Lynis, dossier surveillé et carte du tableau de bord** (issue #933,
+  suite de #781, mesure A.8.9). La page Sécurité technique > **Conformité de configuration** importe
+  aussi les résultats de **Lynis** : rapport `lynis-report.dat` ou journal `lynis.log`, reconnus
+  d'après leur contenu. Un avertissement de Lynis compte comme une règle de gravité haute, une
+  suggestion comme une règle de gravité basse ; le taux est la part des tests exécutés sans constat
+  et l'indice de durcissement est gardé comme score de l'outil. Même rapprochement avec les
+  ordinateurs, même détection des doublons, mêmes tickets de remédiation qu'avec OpenSCAP. Un
+  fichier d'exemple Lynis (vraie analyse rendue anonyme) est téléchargeable. Nouveau bloc
+  **Conformité de configuration : dossier surveillé** dans Configuration > Plugins > GRC Manager,
+  onglet **Connecteurs** : dossier sous le dossier des fichiers de GLPI (sans remontée de chemin ni
+  lien symbolique qui en sortirait), action automatique `configscanimport` (toutes les heures,
+  **désactivée par défaut**) qui importe les fichiers déposés puis les range dans `imported` ou
+  `rejected`, bouton « Importer le dossier maintenant ». Nouvelle carte du tableau de bord
+  « Ordinateurs avec une règle de configuration de gravité haute en échec », qui ouvre la liste
+  filtrée de ces ordinateurs. CIS-CAT : ses rapports ARF suivent le format SCAP standard déjà lu,
+  mais aucun fichier CIS-CAT réel n'a pu être vérifié ; les formats CSV et JSON de CIS-CAT ne sont
+  pas lus (colonnes et champs non publiés par le CIS).
+
+- **Disponibilité des hôtes mesurée par la supervision** (issue #945, suite de #836). Avec Zabbix,
+  la disponibilité de chaque hôte est lue dans les tendances horaires de ses éléments de ping
+  (`icmpping`, sinon `agent.ping`) par `item.get`, `trend.get` et `history.get` (heures où l'hôte a
+  été tour à tour joignable et injoignable), toujours en lecture seule. La liste des actifs, les
+  hôtes non rapprochés et l'onglet de l'actif disent si le chiffre est mesuré (ping ICMP, ping de
+  l'agent) ou estimé d'après les problèmes de gravité haute. Capacité déclarée par chaque pilote
+  (`MonitoringDriver::CAPABILITY_HOST_AVAILABILITY`) : un pilote qui ne la fournit pas (OpManager)
+  garde l'estimation et la page l'indique. Une mesure refusée ou en échec n'empêche pas la lecture.
+- **Carte du tableau de bord « Actifs critiques non supervisés (NMS) »** et constat de la
+  préparation à la certification (étape de la déclaration d'applicabilité).
+
+### Changed
+
+- Supervision (NMS) : le badge d'acquittement d'un problème nomme l'outil lu (« Acquitté dans
+  LibreNMS »), et non plus toujours Zabbix.
+
+- **Rapprochement d'hôtes commun** (`Services/Reconciliation`) à la supervision, à la couverture de
+  la journalisation et aux sauvegardes : même inventaire des actifs, même criticité, même ordre de
+  rapprochement (numéro de série, nom, nom court, adresse IP), sans changement de comportement.
+- L'indicateur de risque « Problèmes ouverts de gravité haute (NMS) » ne compte plus les hôtes non
+  rapprochés d'un actif de l'entité des lectures.
+
 ## [2.101.0] - 2026-12-07
 
 ### Added
