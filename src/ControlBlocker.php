@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
+use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceAuditScore;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
@@ -87,7 +88,7 @@ class ControlBlocker extends CommonGLPI
 
     public static function getControlTabURL(int $controlsId): string
     {
-        return Control::getFormURLWithID($controlsId) . '&forcetab=' . rawurlencode(self::class . '$1');
+        return TabLink::forItem(Control::class, $controlsId, self::class);
     }
 
     /**
@@ -270,7 +271,7 @@ class ControlBlocker extends CommonGLPI
                     ),
                     // Pas de preuve valide : l'onglet Documents de la mesure.
                     $rule === 'control_without_evidence'
-                        ? Control::getFormURLWithID($id) . '&forcetab=Document_Item$1'
+                        ? TabLink::forItem(Control::class, $id, Document_Item::class)
                         : (string) $gap['url'],
                     (string) ($texts[$rule]['fix'] ?? '')
                 ));

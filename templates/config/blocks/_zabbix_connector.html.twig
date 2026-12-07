@@ -12,7 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1254 : outil de supervision (NMS) choisi, Zabbix ou OpManager, et champs propres à chacun.
+{# Issue #1254 : outil de supervision (NMS) choisi, Zabbix ou OpManager (LibreNMS depuis l'issue #1284), et
+   champs propres à chacun.
    Issue #1042 : connexion à Zabbix et actifs à superviser (déplacés de front/zabbixmonitoring.php).
    Le jeton n'est jamais renvoyé au navigateur : le champ reste vide, un badge indique s'il est enregistré. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -56,6 +57,14 @@
         <li>{{ __('Settings > User Management: edit (or create) a user with read-only access to the devices to monitor, and enable its REST API access (disabled by default).', 'grcmanager') }}</li>
         <li>{{ __('Logged in as this user, gear icon > Quick Links > REST API Key: copy the key here with the address of the OpManager server.', 'grcmanager') }}</li>
         <li>{{ __('Only the devices and their alarms are read (listDevices and listAlarms); OpManager provides no service level (SLA) through them.', 'grcmanager') }}</li>
+      </ol>
+    </div>
+    <div class="grc-nms-fields" data-grc-nms="librenms">
+      <p class="small text-muted mb-1">{{ __('How to prepare LibreNMS:', 'grcmanager') }}</p>
+      <ol class="small text-muted">
+        <li>{{ __('Gear menu > Manage Users: create a user with the Global Read level, which can read everything and change nothing.', 'grcmanager') }}</li>
+        <li>{{ __('Gear menu > API > API Tokens: create a token for this user, then copy it here with the address of the LibreNMS server.', 'grcmanager') }}</li>
+        <li>{{ __('Only the version, the devices, the alert rules and the open alerts are read; LibreNMS provides no service level (SLA).', 'grcmanager') }}</li>
       </ol>
     </div>
     {% if not z.allow_private %}
@@ -108,6 +117,24 @@
           <span class="form-check form-check-inline ms-2">
             <input type="checkbox" class="form-check-input" id="grc-opmanager-clear" name="opmanager_clear_key" value="1">
             <label class="form-check-label" for="grc-opmanager-clear">{{ __('Delete the saved key', 'grcmanager') }}</label>
+          </span>
+        {% endif %}
+      </div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="librenms">
+        <label class="form-label" for="grc-librenms-url">{{ __('Address of the LibreNMS server', 'grcmanager') }}</label>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'librenms_url', id: 'grc-librenms-url', parts: z.lnms_parts, placeholder: 'librenms.example.test', allow_http: z.allow_private, disabled: disabled} only %}
+      </div>
+      <div class="col-md-6 grc-nms-fields" data-grc-nms="librenms">
+        <label class="form-label" for="grc-librenms-token">{{ __('API token', 'grcmanager') }}</label>
+        <input type="password" class="form-control" id="grc-librenms-token" name="librenms_api_token" value="" autocomplete="new-password" placeholder="{{ z.lnms_token ? __('Token saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
+      </div>
+      <div class="col-12 form-hint grc-nms-fields" data-grc-nms="librenms">
+        {% if z.lnms_token %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Token saved', 'grcmanager') }}</span>{% endif %}
+        {{ __('The token is encrypted with the GLPI key, never displayed again nor logged. Only the address of this server is called, only to read, and its certificate is checked.', 'grcmanager') }}
+        {% if z.lnms_token and can_edit_config %}
+          <span class="form-check form-check-inline ms-2">
+            <input type="checkbox" class="form-check-input" id="grc-librenms-clear" name="librenms_clear_token" value="1">
+            <label class="form-check-label" for="grc-librenms-clear">{{ __('Delete the saved token', 'grcmanager') }}</label>
           </span>
         {% endif %}
       </div>

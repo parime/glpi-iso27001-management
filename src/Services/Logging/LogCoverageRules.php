@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Logging;
 
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
+use GlpiPlugin\Grcmanager\Services\Reconciliation\HostMatchRules;
 
 /**
  * Issue #853 : logique pure de la couverture de la journalisation (A.8.15, A.8.16, A.8.17), sans
@@ -117,13 +118,7 @@ final class LogCoverageRules
      */
     public static function normalizeHost(string $host): string
     {
-        $host = mb_strtolower(trim($host));
-        if ($host === '' || filter_var($host, FILTER_VALIDATE_IP) !== false) {
-            return $host;
-        }
-        $short = strstr($host, '.', true);
-
-        return $short !== false && $short !== '' ? $short : $host;
+        return HostMatchRules::normalizeHost($host);
     }
 
     /**
@@ -136,7 +131,7 @@ final class LogCoverageRules
         string $availability,
         bool $exposed
     ): bool {
-        return $exposed || in_array('high', [$confidentiality, $integrity, $availability], true);
+        return HostMatchRules::isCritical($confidentiality, $integrity, $availability, $exposed);
     }
 
     /**
@@ -291,20 +286,7 @@ final class LogCoverageRules
      */
     public static function match(string $host, string $ip, array $byName, array $byIp): ?string
     {
-        $full = mb_strtolower(trim($host));
-        if ($full !== '' && isset($byName[$full])) {
-            return $byName[$full];
-        }
-        $short = self::normalizeHost($host);
-        if ($short !== '' && isset($byName[$short])) {
-            return $byName[$short];
-        }
-        foreach ([trim($ip), $full] as $address) {
-            if ($address !== '' && isset($byIp[$address])) {
-                return $byIp[$address];
-            }
-        }
-
-        return null;
+        // Issue #945 : règle commune (HostMatchRules) ; le nom d'hôte peut aussi être une adresse.
+        return HostMatchRules::match('', [$host], [$ip, $host], [], $byName, $byIp);
     }
 }

@@ -20,6 +20,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonDropdown;
 use CommonGLPI;
+use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\QuerySubQuery;
@@ -243,7 +244,7 @@ class CoverageRule extends CoverageRuleBase
             foreach ($rows as $row) {
                 $uncovered[] = [
                     'name' => (string) ($row['name'] ?: '#' . $row['id']),
-                    'url'  => $itemtype::getFormURLWithID((int) $row['id']) . '&forcetab=Document_Item$1',
+                    'url'  => TabLink::forItem($itemtype, (int) $row['id'], Document_Item::class),
                 ];
             }
         }

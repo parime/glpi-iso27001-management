@@ -188,4 +188,59 @@ final class EntraGraphClientTest extends TestCase
         self::assertSame(MfaCoverageRules::LEVEL_STRONG, MfaCoverageRules::level($rows[0]['methods']));
         self::assertSame(MfaCoverageRules::LEVEL_WEAK, MfaCoverageRules::level($rows[1]['methods']));
     }
+    /**
+     * #917 : la tâche automatique attend le délai de Retry-After sur une réponse 429 puis redemande
+     * la même page (https://learn.microsoft.com/en-us/graph/throttling) ; sur clic, aucune attente.
+     */
+    public function testScheduledReadingWaitsRetryAfterThenRetriesTheSamePage(): void
+    {
+        $responses = [
+            ['status' => 429, 'body' => '', 'retry_after' => 7],
+            ['status' => 200, 'retry_after' => 0, 'body' => (string) json_encode(['value' => [
+                ['userPrincipalName' => 'a.demo@example.test', 'methodsRegistered' => ['fido2']],
+            ]])],
+        ];
+        $urls = [];
+        $slept = [];
+        $transport = static function (string $method, string $url) use (&$responses, &$urls): array {
+            if ($method === 'POST') {
+                return ['status' => 200, 'body' => '{"access_token":"' . self::TOKEN . '"}', 'retry_after' => 0];
+            }
+            $urls[] = $url;
+
+            return array_shift($responses) ?? ['status' => 500, 'body' => '', 'retry_after' => 0];
+        };
+        $sleep = static function (int $seconds) use (&$slept): void {
+            $slept[] = $seconds;
+        };
+        $transport = \Closure::fromCallable($transport);
+        $client = new EntraGraphClient(self::TENANT, self::CLIENT, self::SECRET, $transport, $sleep);
+
+        $read = $client->readAccounts(true);
+        self::assertSame('', $read['error']);
+        self::assertTrue($read['complete']);
+        self::assertCount(1, $read['rows']);
+        self::assertSame([7], $slept);
+        self::assertSame([EntraGraphClient::REPORT_URL, EntraGraphClient::REPORT_URL], $urls);
+
+        // Sur clic : pas d'attente, code « trop de requêtes ».
+        $responses = [['status' => 429, 'body' => '', 'retry_after' => 7]];
+        $slept = [];
+        $click = new EntraGraphClient(self::TENANT, self::CLIENT, self::SECRET, $transport, $sleep);
+        $read = $click->readAccounts();
+        self::assertSame(EntraGraphClient::ERROR_RATE_LIMITED, $read['error']);
+        self::assertFalse($read['complete']);
+        self::assertSame([], $read['rows']);
+        self::assertSame([], $slept);
+    }
+
+    public function testReadAccountsReportsAnIncompleteReadAsTooLarge(): void
+    {
+        $loop = self::page([['userPrincipalName' => 'a.demo@example.test']], EntraGraphClient::REPORT_URL . '?n');
+        $read = $this->client(array_fill(0, EntraGraphClient::MAX_PAGES + 1, $loop))->readAccounts();
+
+        self::assertSame(EntraGraphClient::ERROR_TOO_LARGE, $read['error']);
+        self::assertSame([], $read['rows']);
+        self::assertSame('entra', $this->client([])->provider());
+    }
 }

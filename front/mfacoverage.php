@@ -96,6 +96,48 @@ if (isset($_POST['fetch_mfa_graph'])) {
     Html::redirect(MfaCoverage::getSearchURL() . '#grc-mfa-graph');
 }
 
+// Issue #917 : lecture directe d'Okta ou de Google Workspace, sur clic, droit de modifier.
+if (isset($_POST['fetch_mfa_provider'])) {
+    Session::checkRight(MfaCoverage::RIGHTNAME, UPDATE);
+    $provider = (string) ($_POST['provider'] ?? '');
+    $reader = in_array($provider, ['okta', 'google'], true) ? MfaCoverage::reader($provider) : null;
+    if ($reader === null) {
+        Session::addMessageAfterRedirect(htmlescape(MfaCoverage::providerErrorMessage(
+            $provider === 'google' ? 'google' : 'okta',
+            \GlpiPlugin\Grcmanager\Services\Access\MfaDirectoryReader::ERROR_CONFIG
+        )), false, ERROR);
+    } else {
+        $result = MfaCoverage::importFromProvider($reader);
+        if ($result['graph_error'] !== '') {
+            Session::addMessageAfterRedirect(
+                htmlescape(MfaCoverage::providerErrorMessage($provider, $result['graph_error'])),
+                false,
+                ERROR
+            );
+        } elseif ($result['errors'] === []) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('%1$d account(s) imported: %2$d matched with a GLPI account, %3$d not matched.', 'grcmanager'),
+                $result['imported'],
+                $result['matched'],
+                $result['unmatched']
+            )), false, $result['imported'] > 0 ? INFO : WARNING);
+            $notEnforced = (int) ($result['notes']['not_enforced'] ?? 0);
+            if ($notEnforced > 0) {
+                Session::addMessageAfterRedirect(htmlescape(sprintf(
+                    _n(
+                        '%d Google Workspace account where 2-step verification is not enforced.',
+                        '%d Google Workspace accounts where 2-step verification is not enforced.',
+                        $notEnforced,
+                        'grcmanager'
+                    ),
+                    $notEnforced
+                )), false, WARNING);
+            }
+        }
+    }
+    Html::redirect(MfaCoverage::getSearchURL() . '#grc-mfa-direct');
+}
+
 \GlpiPlugin\Grcmanager\Menu::header(
     MfaCoverage::class,
     MfaCoverage::getTypeName(),

@@ -29,7 +29,7 @@
       {% else %}
          <form method="get" action="{{ action }}" class="row g-2 align-items-end mb-3">
             <input type="hidden" name="id" value="{{ campaign_id }}">
-            <input type="hidden" name="forcetab" value="GlpiPlugin\Grcmanager\MaturityCampaign$3">
+            <input type="hidden" name="forcetab" value="{{ tab_name }}">
             <div class="col-md-6">
                <label class="form-label" for="grc-maturity-compare-with">{{ __('Compare with', 'grcmanager') }}</label>
                <select class="form-select" name="compare_with" id="grc-maturity-compare-with">

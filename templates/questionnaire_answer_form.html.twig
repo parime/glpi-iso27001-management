@@ -1,0 +1,97 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #544 : fiche d'une réponse de la bibliothèque : état, preuves, revue, puis champs et liens
+   vers les mesures, politiques et preuves. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   <input type="hidden" name="{{ links_marker }}" value="1">
+   {% if summary %}
+      <div class="col-12 mb-3" id="grc-answer-summary">
+         <span class="badge {{ summary.status.class }} me-1"><i class="ti {{ summary.status.icon }} me-1" aria-hidden="true"></i>{{ summary.status.label }}</span>
+         <span class="badge bg-secondary-lt me-1"><i class="ti ti-versions me-1" aria-hidden="true"></i>{{ __('Version %d', 'grcmanager')|format(summary.version) }}</span>
+         <span class="badge {{ summary.evidence.class }} me-1"><i class="ti {{ summary.evidence.icon }} me-1" aria-hidden="true"></i>{{ summary.evidence.label }}</span>
+         <span class="badge {{ summary.review.class }} me-1"><i class="ti {{ summary.review.icon }} me-1" aria-hidden="true"></i>{{ summary.review.label }}</span>
+         {% if summary.validator %}
+            <span class="small text-muted me-2">{{ __('Validated by %1$s on %2$s', 'grcmanager')|format(summary.validator, summary.validated) }}</span>
+         {% endif %}
+         {% if summary.evidence.key == 'expired' %}
+            <div class="alert alert-danger mt-2 mb-0" role="alert"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('A piece of evidence behind this answer has expired: renew it before giving this answer to a customer.', 'grcmanager') }}</div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {{ fields.textField('name', item.fields['name'], __('Subject', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. encryption of data at rest, backups, multi-factor authentication.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('Only validated answers are suggested for the questionnaires of customers. Changing the text of a validated answer makes it a draft again.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('question', item.fields['question'], __('Typical question', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('How customers usually ask it, e.g. "Is customer data encrypted at rest?"', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('answer', item.fields['answer'], __('Answer text', 'grcmanager'), {
+      'full_width': true,
+      'required': true,
+      'add_field_html': hints.hint(__('The text sent to customers. Write it so that it can be read alone, without internal names or secrets.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('keywords', item.fields['keywords'], __('Keywords', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Words or expressions separated by commas, e.g. "encryption, at rest, AES". A question that contains them gets this answer suggested first.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+   }) }}
+   {{ fields.dateField('review_date', item.fields['review_date'], __('Next review', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Set to %d months after the validation when left empty.', 'grcmanager')|format(review_months)),
+   }) }}
+
+   {{ fields.smallTitle(__('What supports this answer', 'grcmanager'), 'ti ti-link') }}
+   {% set labels = {
+      '_linked_controls': [__('Controls of the SoA', 'grcmanager'), __('The security controls that this answer describes.', 'grcmanager')],
+      '_linked_policies': [__('Policies', 'grcmanager'), __('The policies that state the rule.', 'grcmanager')],
+      '_linked_evidences': [__('Evidence', 'grcmanager'), __('Dated evidence (certificate, audit report, test). The evidence of the linked controls and policies is also checked.', 'grcmanager')],
+   } %}
+   {% for field, link in links %}
+      {{ fields.dropdownArrayField(field, '', link.choices, labels[field][0], {
+         'multiple': true,
+         'values': link.values,
+         'full_width': true,
+         'add_field_html': link.hidden > 0
+            ? hints.hint(_n('%d other linked item is not shown to you.', '%d other linked items are not shown to you.', link.hidden, 'grcmanager')|format(link.hidden))
+            : hints.hint(labels[field][1]),
+      }) }}
+   {% endfor %}
+   {% if summary and summary.items is not empty %}
+      {% set items_html %}
+         <ul class="list-unstyled mb-0" id="grc-answer-links">
+         {% for linked in summary.items %}
+            <li class="mb-1">
+               <span class="text-muted small me-1">{{ linked.type }}</span>
+               <a href="{{ linked.url }}"><i class="ti {{ linked.icon }} me-1" aria-hidden="true"></i>{{ linked.label }}</a>
+               {% if linked.badge %}<span class="badge {{ linked.badge.class }} ms-1"><i class="ti {{ linked.badge.icon }} me-1" aria-hidden="true"></i>{{ linked.badge.label }}</span>{% endif %}
+            </li>
+         {% endfor %}
+         </ul>
+      {% endset %}
+      {{ fields.htmlField('', items_html, __('Linked items', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+{% endblock %}

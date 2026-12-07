@@ -29,6 +29,8 @@ use GlpiPlugin\Grcmanager\Services\Security360\Security360Rules as Rules;
 /**
  * Issue #543 : rapports de scanners de vulnérabilités. Aide de la page, KRI des constats critiques
  * ou élevés ouverts, preuve de la mesure A.8.8 et source de l'onglet Sécurité 360° de l'ordinateur.
+ * Issue #841 : la source 360° ne recompte ni les constats dont les CVE sont déjà connues du parc
+ * (source « vulnérabilités »), ni les doublons d'un autre scanner.
  */
 final class ScannerImportFeature implements
     PageHelpProvider,
@@ -41,15 +43,17 @@ final class ScannerImportFeature implements
         return [
             'scannerimport' => [
                 'purpose'   => __(
-                    'Brings the results of your network vulnerability scanner (Greenbone / OpenVAS) into the ISMS: '
+                    'Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable Nessus, '
+                        . 'Qualys VM or Rapid7 InsightVM) into the ISMS: '
                         . 'each finding is matched to a GLPI computer, kept from one scan to the next and marked '
                         . 'fixed when a later scan of the same host no longer reports it.',
                     'grcmanager'
                 ),
                 'expected'  => __(
-                    'Import the XML report after each scan, match the hosts that were not recognised, then handle '
-                        . 'the critical and high findings first (ticket proposed on click only). Nothing is changed '
-                        . 'automatically, neither in GLPI nor on the scanner.',
+                    'Import the exported report after each scan, match the hosts that were not recognised, then '
+                        . 'handle the critical and high findings first, within the remediation deadlines of the plugin '
+                        . '(ticket proposed on click only). Only files are read: nothing is changed automatically, '
+                        . 'neither in GLPI nor on the scanner.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, control A.8.8', 'grcmanager'),
@@ -114,12 +118,20 @@ final class ScannerImportFeature implements
         if ($ever === []) {
             return null;
         }
-        $counts = ScannerReports::countBySeverity(ScannerImport::getForItem($item));
+        $unique = ScannerImport::uniqueForItem($item);
+        $counts = ScannerReports::countBySeverity($unique['findings']);
         $url = ScannerImport::getSearchURL() . '?computers_id=' . (int) $item->getID();
+        $others = $unique['known'] + $unique['duplicates'];
+        $note = $others > 0
+            ? ' ' . sprintf(
+                __('%d more already counted (fleet vulnerabilities or another scanner).', 'grcmanager'),
+                $others
+            )
+            : '';
         if ($counts['total'] === 0) {
             return [
                 'status'  => Rules::STATUS_OK,
-                'summary' => __('No open finding in the last network scans of this computer.', 'grcmanager'),
+                'summary' => __('No open finding in the last network scans of this computer.', 'grcmanager') . $note,
                 'url'     => $url,
             ];
         }
@@ -131,7 +143,7 @@ final class ScannerImportFeature implements
                 __('%1$d open findings, %2$d of them critical or high.', 'grcmanager'),
                 $counts['total'],
                 $serious
-            ),
+            ) . $note,
             'url'     => $url,
         ];
     }
