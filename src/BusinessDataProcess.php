@@ -251,7 +251,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
                 'analysis' => self::dataForProcess($item),
                 'usages'   => self::getUsages(),
                 'levels'   => AssetClassification::getLevels(),
-                'can_edit' => $item->canUpdateItem() && BusinessData::canView(),
+                'can_edit' => $item->canUpdateItem(),
                 'form_url' => self::getFormURL(),
                 'new_url'  => BusinessData::canCreate() ? BusinessData::getFormURL() : '',
                 'used'     => array_map(
