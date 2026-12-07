@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\"After treatment\" uses the values after treatment of the financial estimates; a risk without them keeps its loss. The risks are simulated independently and the portfolio adds them up year by year."
+msgstr "«Dopo il trattamento» usa i valori dopo il trattamento delle stime finanziarie; un rischio senza tali valori mantiene la sua perdita. I rischi sono simulati in modo indipendente e il portafoglio li somma anno per anno."
+
+msgid "%1$d risks simulated: %2$d from their financial estimate, %3$d from their loss history."
+msgstr "%1$d rischi simulati: %2$d in base alla stima finanziaria, %3$d in base allo storico delle perdite."
+
+msgid "%1$s simulated years, seed %2$d."
+msgstr "%1$s anni simulati, seme %2$d."
+
+msgid "%1$s simulated years, seed %2$d. It takes a few seconds."
+msgstr "%1$s anni simulati, seme %2$d. Il calcolo richiede alcuni secondi."
+
+msgid "%d open risks have neither a financial estimate nor a real loss over the period and are left out."
+msgstr "%d rischi aperti non hanno né stima finanziaria né perdite reali nel periodo e non sono simulati."
+
+msgid "%d risks have values after treatment; the others keep their loss."
+msgstr "%d rischi hanno valori dopo il trattamento; gli altri mantengono la loro perdita."
+
+msgid "A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %."
+msgstr "Un punto (X, Y) si legge: la perdita dell'anno supera X con una probabilità di Y %."
+
+msgid "All the simulated risks"
+msgstr "Tutti i rischi simulati"
+
+msgid "Annual loss (%s)"
+msgstr "Perdita annua (%s)"
+
+msgid "Any whole number. Keep it unchanged to compare two simulations."
+msgstr "Un numero intero qualsiasi. Lasciarlo invariato per confrontare due simulazioni."
+
+msgid "Average year"
+msgstr "Anno medio"
+
+msgid "Average year after treatment"
+msgstr "Anno medio dopo il trattamento"
+
+msgid "Average year before treatment"
+msgstr "Anno medio prima del trattamento"
+
+msgid "Bad year, one in ten (P90)"
+msgstr "Anno cattivo, uno su dieci (P90)"
+
+msgid "Between %1$d and %2$d. With many risks, fewer years are simulated to keep the computation short."
+msgstr "Tra %1$d e %2$d. Con molti rischi si simulano meno anni, per mantenere breve il calcolo."
+
+msgid "By risk"
+msgstr "Per rischio"
+
+msgid "Curve of"
+msgstr "Curva di"
+
+msgid "Each simulated year draws how many losses hit each risk, around its annual frequency (Poisson distribution), and what each loss costs."
+msgstr "Ogni anno simulato estrae quante perdite colpiscono ciascun rischio, attorno alla sua frequenza annua (distribuzione di Poisson), e quanto costa ciascuna perdita."
+
+msgid "Estimates how much the risks could cost in a year, from an average year to an extreme one, by simulating thousands of possible years (Monte Carlo method) from the financial estimate of each risk or, failing that, from its real losses of the last three years."
+msgstr "Stima quanto potrebbero costare i rischi in un anno, da un anno medio a uno estremo, simulando migliaia di anni possibili (metodo Monte Carlo) a partire dalla stima finanziaria di ciascun rischio o, in mancanza, dalle sue perdite reali degli ultimi tre anni."
+
+msgid "Events per year"
+msgstr "Eventi all'anno"
+
+msgid "Extreme year, one in a hundred (P99)"
+msgstr "Anno estremo, uno su cento (P99)"
+
+msgid "How does the simulation work?"
+msgstr "Come funziona la simulazione?"
+
+msgid "ISO/IEC 27001, clauses 6.1.2 and 6.1.3"
+msgstr "ISO/IEC 27001, punti 6.1.2 e 6.1.3"
+
+msgid "Last simulation: %1$s by %2$s"
+msgstr "Ultima simulazione: %1$s da %2$s"
+
+msgid "Last simulation: %s"
+msgstr "Ultima simulazione: %s"
+
+msgid "Loss exceedance curve"
+msgstr "Curva di superamento delle perdite"
+
+msgid "Loss exceedance curve, before and after treatment"
+msgstr "Curva di superamento delle perdite, prima e dopo il trattamento"
+
+msgid "Loss history"
+msgstr "Storico delle perdite"
+
+msgid "Loss of the year"
+msgstr "Perdita dell'anno"
+
+msgid "Loss simulation"
+msgstr "Simulazione delle perdite"
+
+msgid "Monte Carlo simulation of the losses"
+msgstr "Simulazione Monte Carlo delle perdite"
+
+msgid "Monte Carlo simulation settings saved."
+msgstr "Impostazioni della simulazione Monte Carlo salvate."
+
+msgid "No risk could be simulated: give a financial estimate on the risks or record their loss events."
+msgstr "Nessun rischio ha potuto essere simulato: indicare una stima finanziaria sui rischi o registrarne gli eventi di perdita."
+
+msgid "No risk has values after treatment yet: both columns are equal. Fill in the \"After treatment\" column of the financial estimate of the risks."
+msgstr "Nessun rischio ha ancora valori dopo il trattamento: le due colonne sono uguali. Compilare la colonna «Dopo il trattamento» della stima finanziaria dei rischi."
+
+msgid "No simulation has been run yet for your entities."
+msgstr "Nessuna simulazione è stata ancora avviata per le vostre entità."
+
+msgid "One year in two (P50, median)"
+msgstr "Un anno su due (P50, mediana)"
+
+msgid "Only a person who can modify the risk register can run the simulation."
+msgstr "Solo chi può modificare il registro dei rischi può avviare la simulazione."
+
+msgid "P95 after treatment"
+msgstr "P95 dopo il trattamento"
+
+msgid "P95 before treatment"
+msgstr "P95 prima del trattamento"
+
+msgid "P99 before treatment"
+msgstr "P99 prima del trattamento"
+
+msgid "Probability of a loss in the year"
+msgstr "Probabilità di una perdita nell'anno"
+
+msgid "Probability of at least one loss in the year"
+msgstr "Probabilità di almeno una perdita nell'anno"
+
+msgid "Probability of exceeding it (%)"
+msgstr "Probabilità di superarla (%)"
+
+msgid "Reduction"
+msgstr "Riduzione"
+
+msgid "Repeating this thousands of times gives the range of possible years: P90 is the loss exceeded only one year in ten, P99 one year in a hundred. The curve gives, for each amount, the probability that the loss of the year exceeds it."
+msgstr "Ripetuto migliaia di volte, fornisce la gamma degli anni possibili: P90 è la perdita superata solo un anno su dieci, P99 un anno su cento. La curva indica, per ogni importo, la probabilità che la perdita dell'anno lo superi."
+
+msgid "Risks or loss events have changed since this simulation: run it again to update the figures."
+msgstr "Rischi o eventi di perdita sono cambiati da questa simulazione: riavviarla per aggiornare i valori."
+
+msgid "Run the simulation"
+msgstr "Avvia la simulazione"
+
+msgid "Run the simulation after updating the estimates or recording losses, then read what a bad year could cost and how much the treatment plans reduce it. The figures help decide the treatment and inform the management; nothing is changed automatically."
+msgstr "Avviare la simulazione dopo aver aggiornato le stime o registrato perdite, poi leggere quanto potrebbe costare un anno cattivo e di quanto i piani di trattamento lo riducono. I valori aiutano a decidere il trattamento e a informare la direzione; nulla viene modificato automaticamente."
+
+msgid "Seed of the random draws"
+msgstr "Seme delle estrazioni casuali"
+
+msgid "Settings of the simulation"
+msgstr "Impostazioni della simulazione"
+
+msgid "Simulated years"
+msgstr "Anni simulati"
+
+msgid "Simulation"
+msgstr "Simulazione"
+
+msgid "Simulation done: %1$d risks, %2$s simulated years."
+msgstr "Simulazione completata: %1$d rischi, %2$s anni simulati."
+
+msgid "The cost of a loss comes from the financial estimate of the risk (minimum, most likely and maximum loss, PERT distribution). Without an estimate, it comes from the real losses of the last %d years (lognormal distribution fitted on their amounts): the average simulated year then matches the annual loss expectancy of the history."
+msgstr "Il costo di una perdita deriva dalla stima finanziaria del rischio (perdita minima, più probabile e massima, distribuzione PERT). Senza stima, deriva dalle perdite reali degli ultimi %d anni (distribuzione lognormale adattata ai loro importi): l'anno simulato medio coincide allora con la perdita annua attesa dello storico."
+
+msgid "The financial estimate of the risks is disabled: only the loss history is used."
+msgstr "La stima finanziaria dei rischi è disattivata: viene usato solo lo storico delle perdite."
+
+msgid "The same data and the same seed always give the same figures. They are orders of magnitude, only as reliable as the estimates and the recorded losses."
+msgstr "Gli stessi dati e lo stesso seme danno sempre gli stessi valori. Sono ordini di grandezza, affidabili quanto le stime e le perdite registrate."
+
+msgid "The settings have changed since this simulation (simulated years or seed)."
+msgstr "Le impostazioni sono cambiate da questa simulazione (anni simulati o seme)."
+
+msgid "The simulation draws many possible years from the loss history and the financial estimates of the risks. More simulated years give steadier figures but take longer. The same seed always gives the same figures for the same data."
+msgstr "La simulazione estrae molti anni possibili dallo storico delle perdite e dalle stime finanziarie dei rischi. Più anni simulati danno valori più stabili ma richiedono più tempo. Lo stesso seme dà sempre gli stessi valori con gli stessi dati."
+
+msgid "Thousands of possible years drawn from the loss history and the financial estimates: what a bad year could cost, before and after treatment."
+msgstr "Migliaia di anni possibili dallo storico delle perdite e dalle stime finanziarie: quanto potrebbe costare un anno cattivo, prima e dopo il trattamento."
+
+msgid "Very bad year, one in twenty (P95)"
+msgstr "Anno molto cattivo, uno su venti (P95)"
+
+msgid "With this many risks, fewer years were simulated than the setting, to keep the computation short."
+msgstr "Con così tanti rischi sono stati simulati meno anni dell'impostazione, per mantenere breve il calcolo."
