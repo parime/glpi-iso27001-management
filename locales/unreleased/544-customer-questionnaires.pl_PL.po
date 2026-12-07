@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "File of the customer"
+msgstr "Plik klienta"
+
+msgid "Answer the questions"
+msgstr "Odpowiedz na pytania"
+
+msgid "Export the completed questionnaire (CSV)"
+msgstr "Eksportuj wypełniony kwestionariusz (CSV)"
+
+msgid "Import a new version of the file"
+msgstr "Importuj nową wersję pliku"
+
+msgid "Import the file of the customer"
+msgstr "Importuj plik klienta"
+
+msgid "Save the questionnaire of the customer as CSV (UTF-8) from your spreadsheet, one question per line, with a title line. %d questions at most. You check the columns before anything is saved."
+msgstr "Zapisz kwestionariusz klienta jako CSV (UTF-8) w arkuszu kalkulacyjnym, jedno pytanie w wierszu, z wierszem tytułów. Najwyżej %d pytań. Kolumny sprawdzasz przed zapisaniem czegokolwiek."
+
+msgid "No question yet: import the file of the customer above."
+msgstr "Brak pytań: zaimportuj powyżej plik klienta."
+
+msgid "From the library"
+msgstr "Z biblioteki"
+
+msgid "To answer"
+msgstr "Do odpowiedzi"
+
+msgid "Check the file of the customer"
+msgstr "Sprawdź plik klienta"
+
+msgid "Choose the column of the questions below."
+msgstr "Wybierz poniżej kolumnę pytań."
+
+msgid "Column of the questions"
+msgstr "Kolumna pytań"
+
+msgid "Column of the codes"
+msgstr "Kolumna kodów"
+
+msgid "Column of the sections"
+msgstr "Kolumna sekcji"
+
+msgid "Column of the answers"
+msgstr "Kolumna odpowiedzi"
+
+msgid "The code (the number of the question in the file) lets a new version of the file find its questions. Without an answer column, the answers are added in a last column when exporting."
+msgstr "Kod (numer pytania w pliku) pozwala nowej wersji pliku odnaleźć jej pytania. Bez kolumny odpowiedzi odpowiedzi są dodawane w ostatniej kolumnie przy eksporcie."
+
+msgid "New questions: %d"
+msgstr "Nowe pytania: %d"
+
+msgid "Updated questions: %d"
+msgstr "Zaktualizowane pytania: %d"
+
+msgid "Unchanged questions: %d"
+msgstr "Pytania bez zmian: %d"
+
+msgid "%d question found. The first ones:"
+msgid_plural "%d questions found. The first ones:"
+msgstr[0] "Znaleziono %d pytanie. Pierwsze:"
+msgstr[1] "Znaleziono %d pytania. Pierwsze:"
+msgstr[2] "Znaleziono %d pytań. Pierwsze:"
+
+msgid "Apply these columns"
+msgstr "Zastosuj te kolumny"
+
+msgid "Security questionnaires received from this customer"
+msgstr "Kwestionariusze bezpieczeństwa otrzymane od tego klienta"
+
+msgid "Add a customer questionnaire"
+msgstr "Dodaj kwestionariusz klienta"
+
+msgid "No questionnaire received from this customer yet."
+msgstr "Nie otrzymano jeszcze żadnego kwestionariusza od tego klienta."
+
+msgid "Date received"
+msgstr "Data otrzymania"
+
+msgid "Import the file of the customer in the Questions tab."
+msgstr "Zaimportuj plik klienta w zakładce Pytania."
+
+msgid "E.g. \"Security questionnaire 2026 - Example Corp\"."
+msgstr "Np. „Kwestionariusz bezpieczeństwa 2026 - Example Corp”."
+
+msgid "Type of customer"
+msgstr "Typ klienta"
+
+msgid "A customer recorded in Management > Suppliers, or an entity of GLPI (internal customer, subsidiary). The sheet of the supplier or of the entity shows the history of its questionnaires."
+msgstr "Klient zapisany w Zarządzanie > Dostawcy lub jednostka GLPI (klient wewnętrzny, spółka zależna). Karta dostawcy lub jednostki pokazuje historię jego kwestionariuszy."
+
+msgid "Customer (supplier)"
+msgstr "Klient (dostawca)"
+
+msgid "Used when the type of customer is \"A supplier of GLPI\"."
+msgstr "Używane, gdy typ klienta to „Dostawca w GLPI”."
+
+msgid "Customer (entity)"
+msgstr "Klient (jednostka)"
+
+msgid "Used when the type of customer is \"An entity of GLPI\"."
+msgstr "Używane, gdy typ klienta to „Jednostka GLPI”."
+
+msgid "In charge"
+msgstr "Odpowiedzialny"
+
+msgid "Dates"
+msgstr "Daty"
+
+msgid "Filled in with today when the status becomes \"Sent to the customer\"."
+msgstr "Uzupełniana dzisiejszą datą, gdy status zmienia się na „Wysłano do klienta”."
+
+msgid "Validated by %1$s on %2$s"
+msgstr "Zatwierdzona przez %1$s dnia %2$s"
+
+msgid "A piece of evidence behind this answer has expired: renew it before giving this answer to a customer."
+msgstr "Dowód potwierdzający tę odpowiedź wygasł: odnów go przed przekazaniem tej odpowiedzi klientowi."
+
+msgid "E.g. encryption of data at rest, backups, multi-factor authentication."
+msgstr "Np. szyfrowanie danych w spoczynku, kopie zapasowe, uwierzytelnianie wieloskładnikowe."
+
+msgid "Only validated answers are suggested for the questionnaires of customers. Changing the text of a validated answer makes it a draft again."
+msgstr "Dla kwestionariuszy klientów proponowane są tylko zatwierdzone odpowiedzi. Zmiana tekstu zatwierdzonej odpowiedzi przywraca ją do wersji roboczej."
+
+msgid "Typical question"
+msgstr "Typowe pytanie"
+
+msgid "How customers usually ask it, e.g. \"Is customer data encrypted at rest?\""
+msgstr "Jak klienci zwykle je zadają, np. „Czy dane klientów są szyfrowane w spoczynku?”"
+
+msgid "Answer text"
+msgstr "Treść odpowiedzi"
+
+msgid "The text sent to customers. Write it so that it can be read alone, without internal names or secrets."
+msgstr "Tekst wysyłany klientom. Napisz go tak, aby był zrozumiały samodzielnie, bez wewnętrznych nazw i tajemnic."
+
+msgid "Keywords"
+msgstr "Słowa kluczowe"
+
+msgid "Words or expressions separated by commas, e.g. \"encryption, at rest, AES\". A question that contains them gets this answer suggested first."
+msgstr "Słowa lub wyrażenia oddzielone przecinkami, np. „szyfrowanie, w spoczynku, AES”. Pytaniu, które je zawiera, ta odpowiedź jest proponowana jako pierwsza."
+
+msgid "Set to %d months after the validation when left empty."
+msgstr "Ustawiana na %d miesięcy po zatwierdzeniu, jeśli pozostanie pusta."
+
+msgid "What supports this answer"
+msgstr "Co potwierdza tę odpowiedź"
+
+msgid "Controls of the SoA"
+msgstr "Zabezpieczenia z SoA"
+
+msgid "The security controls that this answer describes."
+msgstr "Zabezpieczenia opisane w tej odpowiedzi."
+
+msgid "The policies that state the rule."
+msgstr "Polityki, które określają zasadę."
+
+msgid "Dated evidence (certificate, audit report, test). The evidence of the linked controls and policies is also checked."
+msgstr "Datowane dowody (certyfikat, raport z audytu, test). Sprawdzane są również dowody powiązanych zabezpieczeń i polityk."
+
+msgid "Answer library"
+msgstr "Biblioteka odpowiedzi"
+
+msgid "Add an answer to the library"
+msgstr "Dodaj odpowiedź do biblioteki"
+
+msgid "No question yet: import the file of the customer in the Questions tab of the questionnaire."
+msgstr "Brak pytań: zaimportuj plik klienta w zakładce Pytania kwestionariusza."
+
+msgid "Pages of questions"
+msgstr "Strony pytań"
+
+msgid "Suggested answers"
+msgstr "Proponowane odpowiedzi"
+
+msgid "No validated answer of the library matches the words of this question. Choose one in the list or write your own."
+msgstr "Żadna zatwierdzona odpowiedź z biblioteki nie pasuje do słów tego pytania. Wybierz jedną z listy lub napisz własną."
+
+msgid "Read the answer"
+msgstr "Przeczytaj odpowiedź"
+
+msgid "Answer of the library"
+msgstr "Odpowiedź z biblioteki"
+
+msgid "None: I write my own answer"
+msgstr "Brak: piszę własną odpowiedź"
+
+msgid "Answer chosen earlier (no longer validated)"
+msgstr "Wcześniej wybrana odpowiedź (już niezatwierdzona)"
+
+msgid "Suggested"
+msgstr "Proponowane"
+
+msgid "Other validated answers"
+msgstr "Inne zatwierdzone odpowiedzi"
+
+msgid "Choosing another answer of the library replaces the text below when you save; you can then complete it and save again."
+msgstr "Wybranie innej odpowiedzi z biblioteki zastępuje poniższy tekst przy zapisie; potem możesz go uzupełnić i zapisać ponownie."
+
+msgid "From the library: %1$s, version %2$d"
+msgstr "Z biblioteki: %1$s, wersja %2$d"
+
+msgid "A newer version (%d) is in the library: replace the text with it"
+msgstr "W bibliotece jest nowsza wersja (%d): zastąp nią tekst"
+
+msgid "Answer sent to the customer"
+msgstr "Odpowiedź wysłana do klienta"
+
+msgid "Save this page"
+msgstr "Zapisz tę stronę"
+
+msgid "Save and go to the next page"
+msgstr "Zapisz i przejdź do następnej strony"
+
+msgid "Add an answer"
+msgstr "Dodaj odpowiedź"
+
+msgid "Answers in use: %d"
+msgstr "Odpowiedzi w użyciu: %d"
+
+msgid "Validated: %d"
+msgstr "Zatwierdzone: %d"
+
+msgid "Evidence expired: %d"
+msgstr "Dowód wygasł: %d"
+
+msgid "No answer yet: add the answers you give most often (encryption, backups, access control...), link them to your controls, policies and evidence, then validate them."
+msgstr "Brak odpowiedzi: dodaj te, których udzielasz najczęściej (szyfrowanie, kopie zapasowe, kontrola dostępu...), powiąż je z zabezpieczeniami, politykami i dowodami, a następnie zatwierdź."
+
+msgid "Answers to check"
+msgstr "Odpowiedzi do sprawdzenia"
+
+msgid "No answer relies on expired evidence and no review is due."
+msgstr "Żadna odpowiedź nie opiera się na wygasłym dowodzie i żaden przegląd nie jest wymagany."
+
+msgid "Validation"
+msgstr "Zatwierdzenie"
+
+msgid "Replaced"
+msgstr "Zastąpiona"
+
+msgid "Current"
+msgstr "Bieżąca"
+
+msgid "No earlier version: a new version is created each time the text of the answer changes."
+msgstr "Brak wcześniejszej wersji: nowa wersja powstaje przy każdej zmianie treści odpowiedzi."
+
+msgid "%d answer saved."
+msgid_plural "%d answers saved."
+msgstr[0] "Zapisano %d odpowiedź."
+msgstr[1] "Zapisano %d odpowiedzi."
+msgstr[2] "Zapisano %d odpowiedzi."
+
+msgid "Answers to the questionnaire"
+msgstr "Odpowiedzi na kwestionariusz"
+
+msgid "%1$d question(s) added, %2$d updated, %3$d unchanged."
+msgstr "Dodano pytań: %1$d, zaktualizowano: %2$d, bez zmian: %3$d."
+
+msgid "Import of the customer questionnaire"
+msgstr "Import kwestionariusza klienta"
+
+msgid "Questionnaire answers"
+msgstr "Odpowiedzi na kwestionariusze"
+
+msgid "Customer questionnaire"
+msgid_plural "Customer questionnaires"
+msgstr[0] "Kwestionariusz klienta"
+msgstr[1] "Kwestionariusze klientów"
+msgstr[2] "Kwestionariuszy klientów"
+
+msgid "Sent to the customer"
+msgstr "Wysłano do klienta"
+
+msgid "A supplier of GLPI"
+msgstr "Dostawca w GLPI"
+
+msgid "An entity of GLPI"
+msgstr "Jednostka GLPI"
+
+msgid "Give the name of the questionnaire."
+msgstr "Podaj nazwę kwestionariusza."
+
+msgid "Choose the supplier who is the customer."
+msgstr "Wybierz dostawcę, który jest klientem."
+
+msgid "Our answer"
+msgstr "Nasza odpowiedź"
+
+msgid "The file is too large (2 MB at most)."
+msgstr "Plik jest za duży (najwyżej 2 MB)."
+
+msgid "This is not a CSV file. Save the questionnaire as CSV (UTF-8) from your spreadsheet, then try again."
+msgstr "To nie jest plik CSV. Zapisz kwestionariusz jako CSV (UTF-8) w arkuszu kalkulacyjnym i spróbuj ponownie."
+
+msgid "No question was found in the chosen column."
+msgstr "W wybranej kolumnie nie znaleziono żadnego pytania."
+
+msgid "More than %s questions: the following lines were not read."
+msgstr "Ponad %s pytań: kolejne wiersze nie zostały odczytane."
+
+msgid "Line %1$d: question already in the file (%2$s), ignored."
+msgstr "Wiersz %1$d: pytanie już jest w pliku (%2$s), pominięte."
+
+msgid "Column %1$d: %2$s"
+msgstr "Kolumna %1$d: %2$s"
+
+msgid "Validated answers to the security questionnaires sent by your customers, linked to controls, policies and evidence; import a customer questionnaire and export it filled in."
+msgstr "Zatwierdzone odpowiedzi na kwestionariusze bezpieczeństwa od klientów, powiązane z zabezpieczeniami, politykami i dowodami; zaimportuj kwestionariusz klienta i wyeksportuj go wypełniony."
+
+msgid "ISO/IEC 27001, controls A.5.31 and A.5.37; ISO/IEC 27001, clause 7.5"
+msgstr "ISO/IEC 27001, zabezpieczenia A.5.31 i A.5.37; ISO/IEC 27001, rozdział 7.5"
+
+msgid "Keeps the answers you give to the security questionnaires of your customers: one validated text per subject, with its owner, its version and its next review, linked to the controls of the SoA, the policies and the evidence that support it. An answer whose evidence has expired is flagged."
+msgstr "Przechowuje odpowiedzi udzielane na kwestionariusze bezpieczeństwa klientów: jeden zatwierdzony tekst na temat, z właścicielem, wersją i datą następnego przeglądu, powiązany z zabezpieczeniami z SoA, politykami i dowodami, które go potwierdzają. Odpowiedź z wygasłym dowodem jest oznaczana."
+
+msgid "Write each answer once, add keywords (for example \"encryption, TLS, at rest\"), link the controls, policies and evidence, then validate it. Changing the text creates a new version that must be validated again. To answer a customer, open \"Customer questionnaires\"."
+msgstr "Napisz każdą odpowiedź raz, dodaj słowa kluczowe (na przykład „szyfrowanie, TLS, w spoczynku”), powiąż zabezpieczenia, polityki i dowody, a następnie ją zatwierdź. Zmiana tekstu tworzy nową wersję, którą trzeba ponownie zatwierdzić. Aby odpowiedzieć klientowi, otwórz „Kwestionariusze klientów”."
+
+msgid "Lists the security questionnaires received from your customers (a supplier or an entity of GLPI), with their status and dates. The questionnaires you send to your own suppliers are in \"Supplier security\"."
+msgstr "Wyświetla kwestionariusze bezpieczeństwa otrzymane od klientów (dostawcy lub jednostki GLPI) wraz ze statusem i datami. Kwestionariusze wysyłane do własnych dostawców znajdują się w „Bezpieczeństwo dostawców”."
+
+msgid "Create a questionnaire for the customer, import its CSV file in the Questions tab, answer each question (the plugin suggests answers from the library), then export the file filled in and send it. The history of a customer is shown on its supplier or entity sheet."
+msgstr "Utwórz kwestionariusz dla klienta, zaimportuj jego plik CSV w zakładce Pytania, odpowiedz na każde pytanie (wtyczka proponuje odpowiedzi z biblioteki), a następnie wyeksportuj wypełniony plik i wyślij go. Historia klienta jest widoczna na jego karcie dostawcy lub jednostki."
+
+msgid "Shows each question of the customer with the validated answers of the library that match its words, best first, and the state of their evidence."
+msgstr "Pokazuje każde pytanie klienta z zatwierdzonymi odpowiedziami z biblioteki pasującymi do jego słów, najlepszą jako pierwszą, oraz stan ich dowodów."
+
+msgid "Choose an answer of the library (its text is copied, then you can complete it) or write your own, save each page, then export the questionnaire filled in. Nothing is sent to the customer by the plugin."
+msgstr "Wybierz odpowiedź z biblioteki (jej tekst zostanie skopiowany, potem możesz go uzupełnić) lub napisz własną, zapisz każdą stronę, a następnie wyeksportuj wypełniony kwestionariusz. Wtyczka niczego nie wysyła klientowi."
+
+msgid "Shows what was found in the file of the customer: the columns used and the first questions."
+msgstr "Pokazuje, co znaleziono w pliku klienta: użyte kolumny i pierwsze pytania."
+
+msgid "Check the column of the questions (and of the codes, sections and answers if any), then import. Importing the same file again updates the questions without duplicates and keeps the answers already given."
+msgstr "Sprawdź kolumnę pytań (oraz kolumny kodów, sekcji i odpowiedzi, jeśli są), a następnie zaimportuj. Ponowny import tego samego pliku aktualizuje pytania bez duplikatów i zachowuje udzielone już odpowiedzi."
+
+msgid "Questionnaire answer"
+msgid_plural "Questionnaire answers"
+msgstr[0] "Odpowiedź na kwestionariusze"
+msgstr[1] "Odpowiedzi na kwestionariusze"
+msgstr[2] "Odpowiedzi na kwestionariusze"
+
+msgctxt "answer status"
+msgid "Draft"
+msgstr "Wersja robocza"
+
+msgctxt "answer status"
+msgid "Validated"
+msgstr "Zatwierdzona"
+
+msgctxt "answer status"
+msgid "Retired"
+msgstr "Wycofana"
+
+msgid "Evidence to renew soon"
+msgstr "Dowód wkrótce do odnowienia"
+
+msgid "Evidence valid"
+msgstr "Dowód ważny"
+
+msgid "No dated evidence"
+msgstr "Brak datowanego dowodu"
+
+msgid "The text changed: version %d is a draft and must be validated again."
+msgstr "Tekst się zmienił: wersja %d jest wersją roboczą i musi zostać ponownie zatwierdzona."
+
+msgid "Give the subject of the answer."
+msgstr "Podaj temat odpowiedzi."
+
+msgid "Write the text of the answer."
+msgstr "Napisz treść odpowiedzi."
+
+msgid "%1$s (valid until %2$s)"
+msgstr "%1$s (ważny do %2$s)"
+
+msgid "Customer questionnaires"
+msgstr "Kwestionariusze klientów"
+
+msgid "Validation date"
+msgstr "Data zatwierdzenia"
