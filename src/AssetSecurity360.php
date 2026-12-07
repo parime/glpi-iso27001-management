@@ -225,6 +225,6 @@ class AssetSecurity360 extends CommonGLPI
      */
     public static function tabUrl(CommonDBTM $item, string $tabClass): string
     {
-        return $item::getFormURLWithID((int) $item->getID()) . '&forcetab=' . rawurlencode($tabClass . '$1');
+        return TabLink::forItem($item::class, (int) $item->getID(), $tabClass);
     }
 }
