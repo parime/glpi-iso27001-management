@@ -86,7 +86,14 @@
                <a class="small" href="{{ example_url }}"><i class="ti ti-download me-1"></i>{{ __('Download an example file', 'grcmanager') }} (OpenSCAP)</a>
                <a class="small" href="{{ example_lynis_url }}"><i class="ti ti-download me-1"></i>{{ __('Download an example file', 'grcmanager') }} (Lynis)</a>
             </form>
-            {% if can_settings %}
+            {% if watch_folder %}
+               <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2 mt-2" id="grc-config-watch-run">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <span class="small text-muted"><i class="ti ti-folder-search me-1"></i>{{ __('Watched folder', 'grcmanager') }} <code>{{ watch_folder }}</code></span>
+                  <button type="submit" name="run_configscan_watch" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-folder-down me-1"></i>{{ __('Import the folder now', 'grcmanager') }}</button>
+                  {% if can_settings %}<a class="small" href="{{ settings_url }}">{{ __('Settings') }}</a>{% endif %}
+               </form>
+            {% elseif can_settings %}
                <p class="small text-muted mt-2 mb-0"><i class="ti ti-folder-search me-1"></i>{{ __('To import the files automatically, set a watched folder in the plugin configuration.', 'grcmanager') }} <a href="{{ settings_url }}">{{ __('Watched folder', 'grcmanager') }}</a></p>
             {% endif %}
          </div>

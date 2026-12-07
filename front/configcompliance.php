@@ -93,6 +93,34 @@ if (isset($_POST['upload'])) {
     Html::redirect($page);
 }
 
+if (isset($_POST['run_configscan_watch'])) {
+    // Issue #933 : passage immédiat sur le dossier surveillé (réglé dans la configuration du plugin).
+    Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
+    $run = ConfigurationCompliance::importFolder();
+    if ($run['error'] !== '' && $run['files'] === 0) {
+        Session::addMessageAfterRedirect(
+            htmlescape(ConfigurationCompliance::folderErrorMessage($run['error'])),
+            false,
+            ERROR
+        );
+        Html::redirect($page);
+    }
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('%1$d file(s) read: %2$d scan result(s) imported, %3$d file(s) rejected.', 'grcmanager'),
+        $run['files'],
+        $run['reports'],
+        $run['rejected']
+    )), false, $run['rejected'] > 0 || $run['error'] !== '' ? WARNING : INFO);
+    if ($run['error'] !== '') {
+        Session::addMessageAfterRedirect(
+            htmlescape(ConfigurationCompliance::folderErrorMessage($run['error'])),
+            false,
+            WARNING
+        );
+    }
+    Html::redirect($page);
+}
+
 if (isset($_POST['link_computer'])) {
     Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
     if (!ConfigurationCompliance::linkComputer((int) ($_POST['report'] ?? 0), (int) ($_POST['computers_id'] ?? 0))) {

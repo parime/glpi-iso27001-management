@@ -12,8 +12,8 @@ if [ "$ROLE" = reader ]; then
   contains "liste gravite haute : rien de B" "PC securite B" non "$high"
   expect "front/config.php : dossier surveille en lecture seule" 403 \
     "$(code -d "save_configscan_watch=1&configscan_watch_dir=scans&configscan_watch_enabled=1&_glpi_csrf_token=$(csrf)" "$P/config.php")"
-  expect "front/config.php : importer le dossier en lecture seule" 403 \
-    "$(code -d "run_configscan_watch=1&_glpi_csrf_token=$(csrf)" "$P/config.php")"
+  expect "front/configcompliance.php : importer le dossier en lecture seule" 403 \
+    "$(code -d "run_configscan_watch=1&_glpi_csrf_token=$(csrf)" "$P/configcompliance.php")"
   contains "carte gravite haute : lien vers la liste filtree" "high=1" oui \
     "$(body "$BASE/ajax/dashboard.php?action=get_card&dashboard=grcmanager-isms-overview&card_id=grcmanager_config_high_failures&args%5Bwidgettype%5D=bigNumber&args%5Bgridstack_id%5D=matrice933&args%5Bforce%5D=1")"
 fi

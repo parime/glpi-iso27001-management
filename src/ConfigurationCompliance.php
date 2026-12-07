@@ -398,8 +398,8 @@ class ConfigurationCompliance extends CommonGLPI
 
     /**
      * Issue #933 : importe les fichiers en attente du dossier surveillé, puis les range dans
-     * « imported » ou « rejected ». Appelé par la tâche automatique, ou par le bouton « Importer
-     * maintenant » des réglages (droit de modification vérifié par l'appelant).
+     * « imported » ou « rejected ». Appelé par la tâche automatique, ou par le bouton « Importer le
+     * dossier maintenant » de la page (droit de modification vérifié par l'appelant).
      *
      * @return array{error: string, files: int, reports: int, rejected: int}
      */
@@ -807,6 +807,7 @@ class ConfigurationCompliance extends CommonGLPI
                 \GlpiPlugin\Grcmanager\Config\Block\ConfigScanImportBlock::ANCHOR
             ),
             'can_settings' => \GlpiPlugin\Grcmanager\Config\Block\ConfigScanImportBlock::canView(),
+            'watch_folder' => ConfigScanWatchSettings::relativeDir(),
         ];
     }
 

@@ -35,8 +35,8 @@ use Session;
  * Issue #933 : import automatique des résultats de conformité de configuration (OpenSCAP, Lynis)
  * depuis un dossier surveillé sous le dossier des fichiers de GLPI, par la tâche automatique
  * « configscanimport », désactivée par défaut. Voir : droit du plugin et lecture des ordinateurs ;
- * enregistrer le dossier : en plus, modification de la configuration de GLPI (chemin sur le serveur) ;
- * importer maintenant : modification du plugin.
+ * enregistrer le dossier : en plus, modification de la configuration de GLPI (chemin sur le serveur).
+ * Le bouton « Importer le dossier maintenant » est sur la page d'exploitation (réglages seulement ici).
  */
 final class ConfigScanImportBlock extends ConfigBlock
 {
@@ -90,36 +90,25 @@ final class ConfigScanImportBlock extends ConfigBlock
                 )),
                 'max_files'    => ConfigScanFolder::MAX_FILES,
                 'can_edit'     => self::canEdit(),
-                'can_run'      => ConfigurationCompliance::canManage() && $relative !== '',
                 'last_date'    => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
                 'last'         => $last,
                 'last_error'   => ConfigurationCompliance::folderErrorMessage($last['error']),
-                'page_url'     => ConfigurationCompliance::getSearchURL(),
             ],
         ];
     }
 
     public static function handle(): bool
     {
-        if (isset($_POST['save_configscan_watch'])) {
-            Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
-            Session::checkRight(Computer::$rightname, READ);
-            Session::checkRight(Config::$rightname, UPDATE);
-            self::save();
-            MovedSettings::redirect(self::ANCHOR);
-
-            return true;
+        if (!isset($_POST['save_configscan_watch'])) {
+            return false;
         }
-        if (isset($_POST['run_configscan_watch'])) {
-            Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
-            Session::checkRight(Computer::$rightname, READ);
-            self::run();
-            MovedSettings::redirect(self::ANCHOR);
+        Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
+        Session::checkRight(Computer::$rightname, READ);
+        Session::checkRight(Config::$rightname, UPDATE);
+        self::save();
+        MovedSettings::redirect(self::ANCHOR);
 
-            return true;
-        }
-
-        return false;
+        return true;
     }
 
     private static function save(): void
@@ -150,32 +139,5 @@ final class ConfigScanImportBlock extends ConfigBlock
         }
         ConfigurationCompliance::syncCronState(ConfigScanWatchSettings::isEnabled());
         Session::addMessageAfterRedirect(htmlescape(__('Watched folder settings saved.', 'grcmanager')));
-    }
-
-    private static function run(): void
-    {
-        $run = ConfigurationCompliance::importFolder();
-        if ($run['error'] !== '' && $run['files'] === 0) {
-            Session::addMessageAfterRedirect(
-                htmlescape(ConfigurationCompliance::folderErrorMessage($run['error'])),
-                false,
-                ERROR
-            );
-
-            return;
-        }
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('%1$d file(s) read: %2$d scan result(s) imported, %3$d file(s) rejected.', 'grcmanager'),
-            $run['files'],
-            $run['reports'],
-            $run['rejected']
-        )), false, $run['rejected'] > 0 || $run['error'] !== '' ? WARNING : INFO);
-        if ($run['error'] !== '') {
-            Session::addMessageAfterRedirect(
-                htmlescape(ConfigurationCompliance::folderErrorMessage($run['error'])),
-                false,
-                WARNING
-            );
-        }
     }
 }

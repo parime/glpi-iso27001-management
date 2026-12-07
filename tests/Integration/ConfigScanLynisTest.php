@@ -182,7 +182,7 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
             )['error']);
             $this->assertFalse(ConfigScanImportBlock::canEdit());
             $this->assertTrue(ConfigScanImportBlock::canView());
-            $this->assertFalse(ConfigScanImportBlock::data()['config_scan_watch']['can_run']);
+            $this->assertFalse(ConfigScanImportBlock::data()['config_scan_watch']['can_edit']);
         } finally {
             $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $plugin;
         }
