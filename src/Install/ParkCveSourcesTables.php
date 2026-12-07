@@ -30,7 +30,8 @@ use Migration;
  *   version corrigée) affichée à l'écran ;
  * - cverecords : produits des enregistrements CVE (CNA, CISA-ADP) des logiciels de la liste fixe,
  *   pour les CVE sans plage de versions dans NVD ;
- * - colonne `origin` de la table des CVE du parc (créée par Installer::install()) : « nvd » ou
+ * - colonne `origin` de la table des CVE du parc (créée par Installer::install(), qui la porte
+ *   déjà pour une installation neuve ; ajoutée ici à une installation plus ancienne) : « nvd » ou
  *   « cna ». Ajoutée ici (rejouable), elle part avec la table à la désinstallation.
  */
 final class ParkCveSourcesTables implements FeatureTables
