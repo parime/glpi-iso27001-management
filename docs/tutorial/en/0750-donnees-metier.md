@@ -4,8 +4,8 @@ A business process needs applications and servers, but above all **data**: the c
 payroll, manufacturing drawings. GRC Manager describes them separately, so that you find them in
 the BIA, in the IT system map and in the risk analysis without mixing them up with a server.
 
-1. Open **Assistance > Crisis and continuity > Business data** then **Add**. Give a name (for
-   example "Customer file"), an owner, the confidentiality, integrity and availability, and the
+1. Open **Assistance > Crisis and continuity**, **Business impact analysis** tab, then
+   **Business data** and **Add**. Give a name (for example "Customer file"), an owner, the confidentiality, integrity and availability, and the
    **RPO**: the maximum acceptable data loss. State whether the data contains personal data.
 2. **Business processes** tab of the data: choose each process that uses it and its usage
    (**Creates it**, **Updates it** or **Reads it**). You can do the same from the process,

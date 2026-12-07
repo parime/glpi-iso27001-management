@@ -36,8 +36,11 @@ final class BusinessDataFeature implements MenuPagesProvider, PageHelpProvider, 
         return [
             CrisisContinuity::class => [
                 BusinessData::class => [
-                    'group' => __('Prepare', 'grcmanager'),
-                    'after' => BusinessProcess::class,
+                    'group'          => __('Prepare', 'grcmanager'),
+                    'after'          => BusinessProcess::class,
+                    // Même onglet replié que les processus métier (CrisisContinuitySection).
+                    'tab_group'      => __('Business impact analysis', 'grcmanager'),
+                    'tab_group_icon' => 'ti ti-building',
                 ],
             ],
         ];

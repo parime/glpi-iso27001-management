@@ -4,8 +4,8 @@ Un processus métier a besoin d'applications et de serveurs, mais surtout de **d
 clients, la paie, les plans de fabrication. GRC Manager les décrit à part, pour les retrouver dans
 le BIA, dans la cartographie et dans l'analyse de risques sans les confondre avec un serveur.
 
-1. Ouvrez **Assistance > Crise et continuité > Données métier** puis **Ajouter**. Donnez un nom
-   (par exemple « Fichier clients »), un responsable, la confidentialité, l'intégrité et la
+1. Ouvrez **Assistance > Crise et continuité**, onglet **Analyse d'impact sur l'activité (BIA)**,
+   puis **Données métier** et **Ajouter**. Donnez un nom (par exemple « Fichier clients »), un responsable, la confidentialité, l'intégrité et la
    disponibilité, et le **RPO** : la perte de données maximale admissible. Indiquez si la donnée
    contient des données personnelles.
 2. Onglet **Processus métier** de la donnée : choisissez chaque processus qui l'utilise et son
