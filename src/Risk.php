@@ -69,6 +69,12 @@ class Risk extends RiskBase
     public const RIGHTNAME = 'plugin_grcmanager_sensitive';
 
     /**
+     * Issue #1198 : option de recherche « Nombre d'actions de traitement » (0 : aucun plan), ouverte
+     * par le chiffre « Risques à atténuer/transférer sans plan de traitement » du tableau de bord.
+     */
+    public const TREATMENT_ACTIONS_SEARCH_OPTION = 29;
+
+    /**
      * GLPI notification event name (see inc/notificationtargetrisk.class.php and
      * src/Services/Risk/ReviewReminderService.php), shared here as a single source of truth so
      * the event string never drifts between the NotificationTarget, the reminder service, and the
@@ -755,6 +761,21 @@ class Risk extends RiskBase
 
         // Issue #541 : pertes annuelles estimées avant et après traitement (si l'estimation est activée).
         array_push($tab, ...RiskFinancialEstimate::searchOptions($this->getTable()));
+
+        // Issue #1198 : nombre d'actions de traitement du risque, calculé par la base (TABLE est
+        // remplacé par la table de la recherche, option « computation »). Ce sont les actions que
+        // montre déjà la fiche du risque (RiskTreatmentAction::getActionsForRisk(), même droit,
+        // rangées dans l'entité du risque) : la colonne n'en dit pas plus que la fiche.
+        $tab[] = [
+            'id'            => self::TREATMENT_ACTIONS_SEARCH_OPTION,
+            'table'         => $this->getTable(),
+            'field'         => 'id',
+            'name'          => __('Number of treatment actions', 'grcmanager'),
+            'datatype'      => 'integer',
+            'massiveaction' => false,
+            'computation'   => '(SELECT COUNT(*) FROM `' . RiskTreatmentAction::getTable() . '` AS `rta`'
+                . ' WHERE `rta`.`plugin_grcmanager_risks_id` = TABLE.`id`)',
+        ];
 
         // Issue #602 : référence du risque dans le registre tenu en tableur (clé de l'import CSV).
         $tab[] = [
