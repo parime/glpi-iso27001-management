@@ -41,6 +41,8 @@ use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules as Rules;
  *   code : ces trois familles restent « non disponibles », rien n'est déduit des fichiers du dépôt.
  *   Jeton dans l'en-tête « Authorization: token … » (securityDefinitions AuthorizationHeaderToken du
  *   Swagger), jamais dans l'adresse. « Tester la connexion » lit seulement « /api/v1/version ».
+ *   Portées suffisantes : read:repository et read:issue (https://forgejo.org/docs/latest/user/token-scope/).
+ *   Gitea : même API v1 (https://docs.gitea.com/development/api-usage).
  * - La valeur d'un secret exposé n'est jamais demandée, lue ni gardée : seuls son type, sa date et sa
  *   validité le sont.
  * - Jeton jamais dans l'adresse, un message d'erreur ni un journal. Appels par Http::send() (#658 :

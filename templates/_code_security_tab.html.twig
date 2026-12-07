@@ -42,7 +42,7 @@
          <div class="row g-2 mb-3">
             {% for key, info in categories %}
                <div class="col-md-6 col-xl-3"><div class="card card-sm h-100"><div class="card-body">
-                  <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-1">
                      <span><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
                      {{ cs.scan(repository, key, severities) }}
                   </div>
