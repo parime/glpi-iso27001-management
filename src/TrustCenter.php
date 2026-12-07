@@ -139,7 +139,10 @@ class TrustCenter extends CommonGLPI
     {
         $address = Rules::normalizePublicAddress($input[self::PUBLIC_URL_KEY] ?? '');
         if ($address === null) {
-            return __('The public address must start with https:// or http://, without spaces or parameters.', 'grcmanager');
+            return __(
+                'The public address must start with https:// or http://, without spaces or parameters.',
+                'grcmanager'
+            );
         }
         $values = [
             self::ENABLED_KEY    => empty($input[self::ENABLED_KEY]) ? 0 : 1,

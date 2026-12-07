@@ -148,7 +148,8 @@ final class TrustCenterTest extends GrcmanagerIntegrationTestCase
             static fn (array $entry): bool => $entry['name'] === 'PHPUNIT-TC soa'
         ))[0];
         $this->assertArrayHasKey('totals', $soa);
-        $this->assertNotContains('PHPUNIT-TC soa', self::shownNames(TrustCenter::publicData([999999])), 'Autre entité.');
+        $other = self::shownNames(TrustCenter::publicData([999999]));
+        $this->assertNotContains('PHPUNIT-TC soa', $other, 'Autre entité.');
 
         $this->assertTrue($item->update(['id' => $public, 'is_published' => 0]));
         $this->assertNotContains('PHPUNIT-TC public', self::shownNames(TrustCenter::publicData(null)));
