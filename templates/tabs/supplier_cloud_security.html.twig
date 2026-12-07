@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #857 : comptes cloud liés à ce fournisseur et leurs constats ouverts (CloudSecurity::
+   supplierTabData()). Inclus par l'onglet Sécurité de la fiche Fournisseur ; « cloud » vaut null
+   sans droit ou sans compte lié. #}
+{% import '@grcmanager/_cloud_security_macros.html.twig' as cs %}
+{% if cloud %}
+<div class="card mt-3" id="grc-supplier-cloud">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center gap-2"><i class="ti ti-cloud-lock" aria-hidden="true"></i>{{ __('Cloud accounts at this supplier', 'grcmanager') }}</h4>
+    <p class="small text-muted">{{ __('Configuration gaps found by Prowler or ScoutSuite in your accounts at this supplier (A.5.23). Read from the imported reports only.', 'grcmanager') }}</p>
+    <div class="table-responsive">
+      <table class="table table-sm table-vcenter">
+        <thead><tr>
+          <th>{{ __('Account', 'grcmanager') }}</th>
+          <th>{{ __('Last report', 'grcmanager') }}</th>
+          <th>{{ __('Open findings', 'grcmanager') }}</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+        {% for account in cloud.accounts %}
+          <tr>
+            <td>{{ cs.account(account) }}</td>
+            <td class="small text-nowrap">{{ account.last_scan_label }}</td>
+            <td class="text-nowrap">{{ cs.counts(account.counts, cloud.levels) }}</td>
+            <td><a href="{{ account.url }}#grc-cloud-findings"><i class="ti ti-list-details me-1" aria-hidden="true"></i>{{ __('Findings', 'grcmanager') }}</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
