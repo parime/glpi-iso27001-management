@@ -311,7 +311,7 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
         $columns = array_keys($DB->listFields(LogCoverageTables::HOSTS));
         sort($columns);
         $this->assertSame(
-            ['date_import', 'entities_id', 'host', 'id', 'ip', 'last_event', 'platform', 'users_id_import'],
+            ['date_import', 'entities_id', 'host', 'id', 'ip', 'last_event', 'origin', 'platform', 'users_id_import'],
             $columns,
             'Aucune colonne pour le contenu d\'un journal.'
         );

@@ -28,6 +28,9 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\LogCoverageTables;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
+use GlpiPlugin\Grcmanager\Services\Logging\LogApiClient;
+use GlpiPlugin\Grcmanager\Services\Logging\LogApiConfig;
+use GlpiPlugin\Grcmanager\Services\Logging\LogApiRules;
 use GlpiPlugin\Grcmanager\Services\Logging\LogCoverageRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Reconciliation\HostReconciliation;
 use Html;
@@ -65,6 +68,9 @@ class LogCoverage extends CommonGLPI
     private const WAZUH_NAME_COLUMNS = ['name'];
     private const WAZUH_IP_COLUMNS = ['ip', 'ip_address'];
     private const WAZUH_LAST_COLUMNS = ['last_keepalive', 'lastkeepalive', 'date_last_keepalive', 'last_contact'];
+
+    /** Issue #924 : le plugin Wazuh donne-t-il le dernier contact des agents (null : pas lu) ? */
+    private static ?bool $wazuhLastContact = null;
 
     /** @var array<string, mixed>|null calcul de la requête (session) */
     private static ?array $memo = null;
@@ -264,6 +270,7 @@ class LogCoverage extends CommonGLPI
         $nameColumn = $optional(self::WAZUH_NAME_COLUMNS);
         $ipColumn = $optional(self::WAZUH_IP_COLUMNS);
         $lastColumn = $optional(self::WAZUH_LAST_COLUMNS);
+        self::$wazuhLastContact = $lastColumn !== null;
         $select = array_values(array_filter(
             ['id', 'status', 'itemtype', 'item_id', $nameColumn, $ipColumn, $lastColumn]
         ));
@@ -350,7 +357,7 @@ class LogCoverage extends CommonGLPI
         // Hôtes émetteurs : Wazuh lu en direct, puis les imports des entités.
         $hosts = [];
         foreach (self::wazuhHosts() as $host) {
-            $hosts[] = $host + ['platform' => 'wazuh', 'live' => true, 'date_import' => ''];
+            $hosts[] = $host + ['platform' => 'wazuh', 'live' => true, 'date_import' => '', 'origin' => 'live'];
         }
         $hostWhere = $entities === null
             ? getEntitiesRestrictCriteria(LogCoverageTables::HOSTS)
@@ -364,6 +371,8 @@ class LogCoverage extends CommonGLPI
                 'platform'    => Rules::normalizePlatform($row['platform']),
                 'live'        => false,
                 'date_import' => (string) $row['date_import'],
+                // Issue #924 : import CSV ou lecture par API.
+                'origin'      => (string) ($row['origin'] ?? 'csv'),
             ];
         }
 
@@ -375,10 +384,14 @@ class LogCoverage extends CommonGLPI
             $platform = $host['platform'];
             $platforms[$platform] ??= [
                 'platform' => $platform, 'label' => $labels[$platform], 'hosts' => 0, 'matched' => 0,
-                'last_event' => null, 'date_import' => '', 'live' => false,
+                'last_event' => null, 'date_import' => '', 'live' => false, 'api' => false, 'undated' => 0,
             ];
             $platforms[$platform]['hosts']++;
             $platforms[$platform]['live'] = $platforms[$platform]['live'] || $host['live'];
+            $platforms[$platform]['api'] = $platforms[$platform]['api'] || $host['origin'] === 'api';
+            if ($host['last_event'] === null) {
+                $platforms[$platform]['undated']++;
+            }
             $platforms[$platform]['last_event'] = Rules::latest(
                 $platforms[$platform]['last_event'],
                 $host['last_event']
@@ -409,7 +422,12 @@ class LogCoverage extends CommonGLPI
             }
             $info = $received[$key] ?? null;
             $last = $info['last_event'] ?? null;
+            // Issue #924 : émetteur connu sans aucune date (agent Wazuh actif quand le plugin Wazuh ne
+            // donne pas le dernier contact, export sans colonne de date) : compté comme émetteur,
+            // mais signalé « date inconnue » sur la page.
+            $undated = $info !== null && $last === null;
             $rows[] = $asset + [
+                'undated'    => $undated,
                 'status'     => Rules::status(
                     $info !== null,
                     ($info['undated'] ?? false) ? null : $last,
@@ -605,6 +623,67 @@ class LogCoverage extends CommonGLPI
     }
 
     /**
+     * Issue #924 : carte du tableau de bord « actifs critiques sans journalisation » (aucun journal
+     * reçu, ou plus rien depuis le seuil). Rien sans les droits.
+     *
+     * @param array<string, mixed> $params
+     * @return array{number: int, url: string, label: string, icon: string}
+     */
+    public static function criticalWithoutLogsCard(array $params = []): array
+    {
+        $number = self::canView() ? (int) self::summary()['critical']['uncovered'] : 0;
+
+        return [
+            'number' => $number,
+            'url'    => self::canView() ? self::getSearchURL() : '',
+            'label'  => (string) ($params['label'] ?? __('Critical assets without logging', 'grcmanager')),
+            'icon'   => 'ti ti-file-off',
+        ];
+    }
+
+    /**
+     * Issue #924 : constat de la préparation à la certification (A.8.15) : actifs critiques qui
+     * n'envoient pas leurs journaux, plateformes dont la conservation déclarée est plus courte que
+     * la politique. Null sans les droits, sans aucune source de journaux ou sans écart.
+     */
+    public static function readinessFact(): ?string
+    {
+        if (!self::canView()) {
+            return null;
+        }
+        $data = self::data();
+        if ($data['platforms'] === []) {
+            return null;
+        }
+        $critical = self::summary()['critical'];
+        $short = count(array_filter(
+            self::declarations($data['platforms']),
+            static fn (array $row): bool => $row['retention'] === Rules::RETENTION_SHORT
+        ));
+        $parts = [];
+        if ($critical['uncovered'] > 0) {
+            $parts[] = sprintf(
+                __('Logging: %1$d of %2$d critical asset(s) do not send their logs', 'grcmanager'),
+                $critical['uncovered'],
+                $critical['total']
+            );
+        }
+        if ($short > 0) {
+            $parts[] = sprintf(
+                _n(
+                    'Logging: retention shorter than the policy on %d platform',
+                    'Logging: retention shorter than the policy on %d platforms',
+                    $short,
+                    'grcmanager'
+                ),
+                $short
+            );
+        }
+
+        return $parts === [] ? null : implode('; ', $parts);
+    }
+
+    /**
      * KRI « actifs critiques sans journalisation » (%) sur un périmètre d'entités, sans session.
      *
      * @param list<int> $perimeter
@@ -636,8 +715,6 @@ class LogCoverage extends CommonGLPI
      */
     public static function import(string $platform, string $raw): array
     {
-        global $DB;
-
         $result = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'errors' => [], 'truncated' => false];
         if (!self::canManage()) {
             $result['errors'][] = 'rights';
@@ -651,14 +728,131 @@ class LogCoverage extends CommonGLPI
 
             return $result;
         }
+
+        return self::store($platform, $parsed['rows'], 'csv') + ['errors' => [], 'truncated' => $parsed['truncated']];
+    }
+
+    /**
+     * Issue #924 : lit une plateforme de journaux par son API (sur clic, en lecture seule) et range
+     * le résultat comme un import de cette plateforme dans l'entité active. Une lecture refusée,
+     * en échec ou partielle ne remplace rien : l'import précédent reste.
+     *
+     * @return array{imported: int, matched: int, unmatched: int, error: string}
+     */
+    public static function importFromApi(string $platform, ?LogApiClient $client = null): array
+    {
+        $empty = ['imported' => 0, 'matched' => 0, 'unmatched' => 0];
+        if (!self::canManage()) {
+            return ['error' => 'rights'] + $empty;
+        }
+        if (!in_array($platform, LogApiRules::PLATFORMS, true)) {
+            return ['error' => LogApiClient::ERROR_CONFIG] + $empty;
+        }
+        $client ??= LogApiConfig::client($platform);
+        $fetch = $client->fetch(LogApiConfig::lookbackDays(), date_default_timezone_get());
+        $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
+        $entity = (int) Session::getActiveEntity();
+        if ($fetch['error'] !== '' || !$fetch['complete']) {
+            $error = $fetch['error'] !== '' ? $fetch['error'] : LogApiClient::ERROR_INCOMPLETE;
+            LogApiConfig::saveLastRead($platform, ['date' => $now, 'error' => $error, 'hosts' => 0, 'entity' => $entity]);
+            AuditLog::record('import', self::class, 0, 0, 'failure', ['platform' => $platform, 'error' => $error]);
+
+            return ['error' => $error] + $empty;
+        }
+        $result = self::store($platform, $fetch['hosts'], 'api');
+        LogApiConfig::saveLastRead($platform, [
+            'date' => $now, 'error' => '', 'hosts' => $result['imported'], 'entity' => $entity,
+        ]);
+
+        return $result + ['error' => ''];
+    }
+
+    /**
+     * Issue #924 : essai de la connexion enregistrée (configuration) : lecture complète, rien n'est
+     * enregistré. Nombre d'hôtes lus, ou code d'erreur.
+     *
+     * @return array{hosts: int, error: string}
+     */
+    public static function testApi(string $platform, ?LogApiClient $client = null): array
+    {
+        if (!in_array($platform, LogApiRules::PLATFORMS, true)) {
+            return ['hosts' => 0, 'error' => LogApiClient::ERROR_CONFIG];
+        }
+        $client ??= LogApiConfig::client($platform);
+        $fetch = $client->fetch(LogApiConfig::lookbackDays(), date_default_timezone_get());
+
+        return ['hosts' => count($fetch['hosts']), 'error' => $fetch['error']];
+    }
+
+    /**
+     * Message d'une erreur de lecture par API (jamais le secret).
+     */
+    public static function apiErrorMessage(string $code, string $platform): string
+    {
+        $name = self::platformLabels()[$platform] ?? $platform;
+
+        return match ($code) {
+            LogApiClient::ERROR_CONFIG       => sprintf(
+                __('%s is not configured: enter the address of the server and the secret in the configuration.', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_UNAUTHORIZED => sprintf(
+                __('%s refused the secret: check the token, the API key or the password.', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_FORBIDDEN    => sprintf(
+                __('Access refused by %s: give the account the right to search the logs (read only).', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_NOT_FOUND    => sprintf(
+                __('%s answered "not found": check the address, the index or the field names.', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_INTERNAL     => sprintf(
+                __('The %s server has an internal address: an administrator must allow internal addresses in the configuration of the plugin.', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_UNREACHABLE  => sprintf(
+                __('The %s server could not be reached: check the address, the port, the network and the certificate.', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_INCOMPLETE   => sprintf(
+                __('%s returned a partial answer: nothing was replaced. Try again later.', 'grcmanager'),
+                $name
+            ),
+            LogApiClient::ERROR_TOO_MANY     => sprintf(
+                __('%1$s returned more than %2$d hosts: nothing was replaced. Import a CSV file instead.', 'grcmanager'),
+                $name,
+                LogApiRules::MAX_HOSTS
+            ),
+            'rights'                         => __('You do not have the right to import.', 'grcmanager'),
+            default                          => sprintf(
+                __('%s returned an unexpected answer: nothing was replaced.', 'grcmanager'),
+                $name
+            ),
+        };
+    }
+
+    /**
+     * Remplace les hôtes d'une plateforme dans l'entité active (import CSV ou lecture par API).
+     *
+     * @param list<array{host: string, ip: string, last_event: ?string}> $rows
+     * @return array{imported: int, matched: int, unmatched: int}
+     */
+    private static function store(string $platform, array $rows, string $origin): array
+    {
+        global $DB;
+
+        $result = ['imported' => 0, 'matched' => 0, 'unmatched' => 0];
         $entity = (int) Session::getActiveEntity();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $lookup = HostReconciliation::lookup(HostReconciliation::assets(null));
         $DB->delete(LogCoverageTables::HOSTS, ['platform' => $platform, 'entities_id' => $entity]);
-        foreach ($parsed['rows'] as $row) {
+        foreach ($rows as $row) {
             $DB->insert(LogCoverageTables::HOSTS, [
                 'entities_id'     => $entity,
                 'platform'        => $platform,
+                'origin'          => $origin,
                 'host'            => $row['host'],
                 'ip'              => $row['ip'],
                 'last_event'      => $row['last_event'],
@@ -669,9 +863,9 @@ class LogCoverage extends CommonGLPI
             $matched = Rules::match($row['host'], $row['ip'], $lookup['names'], $lookup['ips']) !== null;
             $result[$matched ? 'matched' : 'unmatched']++;
         }
-        $result['truncated'] = $parsed['truncated'];
         AuditLog::record('import', self::class, 0, 0, 'success', [
             'platform' => $platform,
+            'origin'   => $origin,
             'imported' => $result['imported'],
             'matched'  => $result['matched'],
         ]);
@@ -793,9 +987,30 @@ class LogCoverage extends CommonGLPI
         }
         unset($host);
         $settings = self::getSettings();
+        // Issue #924 : lecture par API des plateformes configurées (bouton « Lire maintenant »).
+        $apiSources = [];
+        foreach (LogApiRules::PLATFORMS as $platform) {
+            $lastRead = LogApiConfig::lastRead($platform);
+            $apiSources[] = [
+                'platform'   => $platform,
+                'label'      => $labels[$platform],
+                'configured' => LogApiConfig::isConfigured($platform),
+                'last_read'  => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
+                'last_error' => $lastRead['error'] !== '' ? self::apiErrorMessage($lastRead['error'], $platform) : '',
+            ];
+        }
 
         return [
             'summary'          => self::summary(),
+            'api_sources'      => $apiSources,
+            'undated'          => count(array_filter($listed, static fn (array $row): bool => !empty($row['undated']))),
+            'api_configured'   => LogApiConfig::configured() !== [],
+            'api_lookback'     => LogApiConfig::lookbackDays(),
+            'api_settings_url' => \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl(
+                \GlpiPlugin\Grcmanager\Config\Block\LogApiConnectorBlock::ANCHOR
+            ),
+            // Issue #924 : false quand le plugin Wazuh ne donne pas le dernier contact des agents.
+            'wazuh_last_contact' => self::$wazuhLastContact,
             'infos'            => self::statusInfos(),
             'retention_infos'  => self::retentionInfos(),
             'rows'             => $shown,

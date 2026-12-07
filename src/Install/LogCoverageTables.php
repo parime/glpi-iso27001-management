@@ -27,7 +27,8 @@ use Migration;
  * - HOSTS : hôtes émetteurs importés d'une plateforme de journaux (export CSV de Graylog,
  *   Elastic/OpenSearch, Splunk, Wazuh ou d'un serveur syslog) : nom, adresse, dernier événement
  *   reçu. Un import remplace les lignes de la même plateforme dans la même entité (photographie).
- *   Aucun contenu de journal n'est stocké. Le rapprochement avec les actifs GLPI se fait à la lecture.
+ *   Aucun contenu de journal n'est stocké. Issue #924 : colonne origin (csv, ou api pour une
+ *   lecture par l'API de Graylog, d'Elastic ou d'OpenSearch, de Splunk). Le rapprochement avec les actifs GLPI se fait à la lecture.
  * - PLATFORMS : déclaration, par plateforme et par entité, de la durée de conservation, de
  *   l'obligation qui l'impose et de la synchronisation des horloges (NTP).
  *
@@ -48,6 +49,7 @@ final class LogCoverageTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Entite active lors de l import',
                 `platform` varchar(32) NOT NULL DEFAULT 'other',
+                `origin` varchar(16) NOT NULL DEFAULT 'csv' COMMENT 'csv ou api (lecture par API)',
                 `host` varchar(255) NOT NULL DEFAULT '' COMMENT 'Nom de l hote emetteur',
                 `ip` varchar(64) NOT NULL DEFAULT '',
                 `last_event` timestamp NULL DEFAULT NULL COMMENT 'Dernier evenement recu, NULL si inconnu',
@@ -91,6 +93,17 @@ final class LogCoverageTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #924 : origine des hôtes (import CSV ou lecture par API de la plateforme).
+        if (!$DB->tableExists(self::HOSTS) || $DB->fieldExists(self::HOSTS, 'origin')) {
+            return;
+        }
+        $migration->addField(self::HOSTS, 'origin', "varchar(16) NOT NULL DEFAULT 'csv'", [
+            'comment' => 'csv ou api (lecture par API)',
+            'after'   => 'platform',
+        ]);
+        $migration->migrationOneTable(self::HOSTS);
     }
 
     public static function pluginClasses(): array
