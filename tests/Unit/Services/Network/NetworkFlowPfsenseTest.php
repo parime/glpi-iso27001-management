@@ -314,7 +314,8 @@ XML;
         $this->assertSame(0, $mobile['vpn']['has_mfa'], 'MFA absente de la sauvegarde : à déclarer.');
         $this->assertSame('', $mobile['vpn']['pfs'], 'Groupe PFS absent : inconnu.');
 
-        $this->assertStringNotContainsString('fictitious-old-psk', (string) json_encode($result), 'Clé jamais reprise.');
+        $dump = (string) json_encode($result);
+        $this->assertStringNotContainsString('fictitious-old-psk', $dump, 'Clé jamais reprise.');
     }
 
     public function testRejectsAFileThatIsNotAPfsenseBackup(): void
