@@ -93,7 +93,8 @@ final class InsightVmReportTest extends TestCase
 
     public function testFormulaIsKeptAsPlainText(): void
     {
-        $csv = self::HEADER . "\n192.0.2.1,a.example.test,v1,VE,03/04/2026,\"=HYPERLINK(\"\"https://example.test\"\")\"\n";
+        $csv = self::HEADER . "\n192.0.2.1,a.example.test,v1,VE,03/04/2026,"
+            . "\"=HYPERLINK(\"\"https://example.test\"\")\"\n";
         $finding = InsightVmReport::parseString($csv)['findings'][0];
 
         // Gardé comme texte, jamais évalué ; affiché échappé par Twig, jamais réexporté en CSV.
