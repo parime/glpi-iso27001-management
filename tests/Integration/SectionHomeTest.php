@@ -163,13 +163,15 @@ final class SectionHomeTest extends GrcmanagerIntegrationTestCase
             Sections::sectionOf(\GlpiPlugin\Grcmanager\ContextItem::class)
         );
 
-        foreach (['nis2', 'recyf', 'acn_it'] as $framework) {
+        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt'] as $framework) {
             FrameworkConfig::setEnabled($framework, true);
         }
         FrameworkConfig::reset();
         $options = \GlpiPlugin\Grcmanager\Referentials::getMenuContent()['options'] ?? [];
         $this->assertArrayHasKey(RegulationSection::RECYF, $options);
         $this->assertArrayHasKey(RegulationSection::ACN, $options);
+        // Issue #1255 : registre NIS2 Portugal.
+        $this->assertArrayHasKey(RegulationSection::DL125, $options);
 
         FrameworkConfig::setEnabled('recyf', false);
         FrameworkConfig::reset();

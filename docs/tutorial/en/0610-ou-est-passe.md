@@ -23,7 +23,7 @@ work, and the breadcrumb at the top of each page shows the new location.
 | Approved applications | GRC > Risks | GRC > Policies and procedures |
 | SoA scoping, blocked controls, effectiveness tests | GRC > Compliance | GRC > Security controls (SoA) |
 | Frameworks | GRC > Compliance | GRC > Regulations (enabling them: Setup, Frameworks tab) |
-| ReCyF measures, NIS2 Italy requirements (ACN) | outside the menu (link of the configuration) | GRC > Regulations, when the framework is enabled |
+| ReCyF measures, NIS2 Italy (ACN) and NIS2 Portugal requirements | outside the menu (link of the configuration) | GRC > Regulations, when the framework is enabled |
 | ISMS requirements, issues and interested parties, responsibility matrix, official contacts, obligations | GRC > Compliance | GRC > ISMS organisation |
 | Delegated decisions | Tools | GRC > ISMS organisation |
 | Record of processing activities, data subject requests, breach register | GRC > Compliance | GRC > Privacy (GDPR) |

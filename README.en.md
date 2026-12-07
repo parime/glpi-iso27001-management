@@ -427,6 +427,15 @@ and documentation only identifies the framework the plugin helps you track.
   summarised. © European Union, https://eur-lex.europa.eu/ - reuse authorised (Commission
   Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
   authentic. The mapping to ISO 27001 Annex A is indicative and made by this project.
+- **NIS2 Portugal** (optional national implementation): Decree-Law 125/2025 of 4 December 2025
+  ([Diário da República](https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401),
+  1st series, no. 234), which approves the Regime Jurídico da Cibersegurança, and CNCS Regulation
+  756/2026 ([Diário da República](https://diariodarepublica.pt/dr/detalhe/regulamento/756-2026-1134399056),
+  2nd series, no. 118). Catalogue of 34 requirements proposed by
+  [spyki77](https://github.com/spyki77) (issue #1255): Portuguese texts, source articles, QNRCS
+  references and indicative mapping to ISO 27001 Annex A. English and French translations and the
+  mapping to NIS2 are made by this project. Only the text published in the Diário da República is
+  authentic.
 - **Regulation (EU) 2022/2554 "DORA"**: titles of 19 key articles (5 to 45) from the official French and
   English language versions published on
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj); the requirements are summarised by this
