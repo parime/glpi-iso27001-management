@@ -1,4 +1,0 @@
-### Fixed
-
-- **Pages de calcul plus rapides** (issue #1149). Les mesures bloquées, le calendrier de conformité, la préparation à la certification, les contrôles de cohérence et la couverture des politiques relisaient chaque mesure, risque ou politique en base pour vérifier le droit de lecture (une requête par ligne), relançaient le même contrôle technique du parc pour plusieurs mesures (avec une lecture du nom de lieu par ordinateur) et la même règle de cohérence plusieurs fois dans une même page. Le droit se vérifie désormais sur la ligne déjà lue, les lieux sont lus en une requête, et contrôles et règles sont calculés une fois par page : par exemple 615 requêtes SQL ramenées à 119 sur les mesures bloquées.
-- **Couleurs lisibles quelle que soit la palette de GLPI** (issue #1149). Les étapes de l'import EDR et le détail d'une échéance en retard dans « Mon espace » ne sont plus en gris pâle.

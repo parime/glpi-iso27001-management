@@ -12,14 +12,14 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1043 : connexion à GitHub et GitLab (déplacée de front/codesecurity.php). Les jetons ne sont
+{# Issue #1043 : connexion à GitHub, GitLab et (#1106) Forgejo / Gitea (déplacée de front/codesecurity.php). Les jetons ne sont
    jamais renvoyés au navigateur : les champs restent vides, un badge indique s'ils sont enregistrés. #}
 {% set c = code_hosting %}
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-codesecurity-config">
   <div class="card-body">
     <h4 class="d-flex align-items-center flex-wrap gap-2">
-      <i class="ti ti-code"></i>{{ __('Connection to GitHub and GitLab (read only)', 'grcmanager') }}
+      <i class="ti ti-code"></i>{{ __('Connection to GitHub, GitLab and Forgejo / Gitea (read only)', 'grcmanager') }}
       {% if c.configured %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
       {% else %}
@@ -33,10 +33,11 @@
         {{ __('No reading yet.', 'grcmanager') }}
       {% endif %}
     </p>
-    <p class="small text-muted mb-1">{{ __('How to prepare the tokens (one of the two, or both):', 'grcmanager') }}</p>
+    <p class="small text-muted mb-1">{{ __('How to prepare the tokens (one or several):', 'grcmanager') }}</p>
     <ol class="small text-muted">
       <li>{{ __('GitHub: create a fine-grained personal access token limited to the repositories concerned, with the read-only permissions "Dependabot alerts", "Secret scanning alerts" and "Code scanning alerts".', 'grcmanager') }}</li>
       <li>{{ __('GitLab: create a project or group access token with the "read_api" scope and at least the Developer role (the vulnerability report requires GitLab Ultimate).', 'grcmanager') }}</li>
+      <li>{{ __('Forgejo or Gitea: create an access token (Settings, Applications) with the read-only scopes "read:repository" and "read:issue". These forges have no dependency, secret or code analysis alerts in their API: only the open issues bearing a security label are read.', 'grcmanager') }}</li>
     </ol>
     {% if not c.allow_private %}
       <div class="alert alert-info small py-2">
@@ -83,6 +84,30 @@
         <label class="form-label" for="grc-cs-gitlab-url">{{ __('GitLab server address (optional)', 'grcmanager') }}</label>
         {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'codesecurity_gitlab_url', id: 'grc-cs-gitlab-url', parts: c.gitlab_url_parts, placeholder: 'gitlab.example.test', allow_http: c.allow_private, disabled: disabled} only %}
         <div class="form-hint">{{ __('Leave empty for gitlab.com.', 'grcmanager') }}</div>
+      </div>
+      <div class="col-12"><h5 class="mb-0 mt-2"><i class="ti ti-brand-git me-1"></i>Forgejo / Gitea</h5></div>
+      <div class="col-md-6">
+        <label class="form-label" for="grc-cs-forgejo-token">{{ __('Read-only token', 'grcmanager') }}</label>
+        <input type="password" class="form-control" id="grc-cs-forgejo-token" name="codesecurity_forgejo_token" value="" autocomplete="new-password" placeholder="{{ c.has_forgejo ? __('Token saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
+        {% if c.has_forgejo %}
+          <span class="badge bg-success-subtle text-success-emphasis mt-1"><i class="ti ti-lock me-1"></i>{{ __('Token saved', 'grcmanager') }}</span>
+          {% if can_edit_config %}
+            <span class="form-check form-check-inline ms-2">
+              <input type="checkbox" class="form-check-input" id="grc-cs-forgejo-clear" name="codesecurity_forgejo_clear" value="1">
+              <label class="form-check-label" for="grc-cs-forgejo-clear">{{ __('Delete the saved token', 'grcmanager') }}</label>
+            </span>
+          {% endif %}
+        {% endif %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="grc-cs-forgejo-url">{{ __('Forgejo or Gitea server address', 'grcmanager') }}</label>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'codesecurity_forgejo_url', id: 'grc-cs-forgejo-url', parts: c.forgejo_url_parts, placeholder: 'forgejo.example.test', allow_http: c.allow_private, disabled: disabled} only %}
+        <div class="form-hint">{{ __('Required for Forgejo or Gitea: there is no default server.', 'grcmanager') }}</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="grc-cs-forgejo-labels">{{ __('Security labels', 'grcmanager') }}</label>
+        <input type="text" class="form-control" id="grc-cs-forgejo-labels" name="codesecurity_forgejo_labels" value="{{ c.forgejo_labels }}" maxlength="1000" autocomplete="off" {{ disabled }}>
+        <div class="form-hint">{{ __('The open issues bearing one of these labels are read (separate them with commas). "Kind/Security" comes from the "Advanced" label set of Forgejo and Gitea. A label such as "Priority/High" or "critical" gives the severity; otherwise the issue counts as medium.', 'grcmanager') }}</div>
       </div>
       <div class="col-12 form-hint">{{ __('The tokens are encrypted with the GLPI key, never displayed again nor logged. Only the security alerts are read; the value of an exposed secret is never requested.', 'grcmanager') }}</div>
       <div class="col-12">
