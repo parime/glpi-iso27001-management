@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$s read: %2$d host(s), %3$d VM(s)."
+msgstr "%1$s lido: %2$d host(s), %3$d VM(s)."
+
+msgid "Virtualization readings deleted."
+msgstr "Leituras da virtualização excluídas."
+
+msgid "Not saved: the address must start with https:// (or http:// when internal addresses are allowed), and the token ID must look like user@realm!name."
+msgstr "Não salvo: o endereço deve começar com https:// (ou http:// quando endereços internos são permitidos), e o ID do token deve ter a forma usuario@realm!nome."
+
+msgid "%s settings saved."
+msgstr "Configurações de %s salvas."
+
+msgid "Reads your Proxmox VE and vCenter servers, in read only: hosts, clusters and virtual machines (VMs) with their state and guest system. Each VM is matched with a GLPI computer, the VMs missing from GLPI are listed, the old snapshots are reported, and the critical VMs without high availability or all running on the same host are shown. The native ESX inventory of GLPI is not replaced."
+msgstr "Lê os seus servidores Proxmox VE e vCenter, somente leitura: hosts, clusters e máquinas virtuais (VMs) com seu estado e sistema convidado. Cada VM é associada a um computador do GLPI, as VMs ausentes do GLPI são listadas, os snapshots antigos são sinalizados e as VMs críticas sem alta disponibilidade ou todas no mesmo host são mostradas. O inventário ESX nativo do GLPI não é substituído."
+
+msgid "Set up the connections in the configuration (Connectors tab), read now, then declare the missing VMs in GLPI, delete or justify the old snapshots, and spread the critical VMs over several hosts with high availability. Nothing is started or changed in the hypervisors."
+msgstr "Configure as conexões na configuração (aba Conectores), leia agora, depois declare no GLPI as VMs ausentes, exclua ou justifique os snapshots antigos e distribua as VMs críticas em vários hosts com alta disponibilidade. Nada é iniciado ou alterado nos hipervisores."
+
+msgid "ISO/IEC 27001, controls A.5.9 and A.8.14"
+msgstr "ISO/IEC 27001, controles A.5.9 e A.8.14"
+
+msgid "VMs missing from the GLPI inventory (virtualization)"
+msgstr "VMs ausentes do inventário do GLPI (virtualização)"
+
+msgid "VMs with an old snapshot (virtualization)"
+msgstr "VMs com um snapshot antigo (virtualização)"
+
+msgid "Critical VMs without high availability (virtualization)"
+msgstr "VMs críticas sem alta disponibilidade (virtualização)"
+
+msgid "Virtualization (Proxmox VE, vCenter)"
+msgstr "Virtualização (Proxmox VE, vCenter)"
+
+msgid "Virtualization"
+msgstr "Virtualização"
+
+msgid "%1$s: VM on host %2$s"
+msgstr "%1$s: VM no host %2$s"
+
+msgid "%1$d VM(s), %2$d critical without high availability, %3$d with an old snapshot."
+msgstr "%1$d VM(s), %2$d crítica(s) sem alta disponibilidade, %3$d com um snapshot antigo."
+
+msgid "No high availability"
+msgstr "Sem alta disponibilidade"
+
+msgid "High availability unknown"
+msgstr "Alta disponibilidade desconhecida"
+
+msgid "Running"
+msgstr "Em execução"
+
+msgid "Stopped"
+msgstr "Parada"
+
+msgid "Suspended"
+msgstr "Suspensa"
+
+msgid "Enter the address of vCenter, a read-only user and its password first."
+msgstr "Informe primeiro o endereço do vCenter, um usuário somente leitura e sua senha."
+
+msgid "Enter the address of Proxmox VE, the API token ID and its secret first."
+msgstr "Informe primeiro o endereço do Proxmox VE, o ID do token de API e seu segredo."
+
+msgid "vCenter refused the user name or the password."
+msgstr "O vCenter recusou o nome de usuário ou a senha."
+
+msgid "Proxmox VE refused the API token: check its ID, its secret and its expiry date."
+msgstr "O Proxmox VE recusou o token de API: verifique o ID, o segredo e a data de expiração."
+
+msgid "vCenter refused access: give the user the \"Read-only\" role on the inventory."
+msgstr "O vCenter negou o acesso: atribua ao usuário a função \"Somente leitura\" no inventário."
+
+msgid "Proxmox VE refused access: give the token the PVEAuditor role on \"/\"."
+msgstr "O Proxmox VE negou o acesso: atribua ao token a função PVEAuditor em \"/\"."
+
+msgid "%s has an internal address, refused by default: allow internal addresses in the plugin configuration (Outgoing connections)."
+msgstr "%s tem um endereço interno, recusado por padrão: permita endereços internos na configuração do plugin (Conexões de saída)."
+
+msgid "%s could not be reached: check the address, the network access, the GLPI proxy or the certificate of the server."
+msgstr "Não foi possível contatar %s: verifique o endereço, o acesso à rede, o proxy do GLPI ou o certificado do servidor."
+
+msgid "Refused: the connector only reads from %s."
+msgstr "Recusado: o conector apenas lê de %s."
+
+msgid "%s returned an unexpected answer."
+msgstr "%s retornou uma resposta inesperada."
+
+msgid "Virtualization: reads the hosts and VMs of Proxmox VE and vCenter (read only)"
+msgstr "Virtualização: lê os hosts e VMs do Proxmox VE e vCenter (somente leitura)"
+
+msgid "Virtual machines: %d"
+msgstr "Máquinas virtuais: %d"
+
+msgid "VMs missing from GLPI: %d"
+msgstr "VMs ausentes do GLPI: %d"
+
+msgid "VMs with an old snapshot: %d"
+msgstr "VMs com um snapshot antigo: %d"
+
+msgid "Critical VMs without high availability: %1$d of %2$d"
+msgstr "VMs críticas sem alta disponibilidade: %1$d de %2$d"
+
+msgid "Groups of VMs on a single host: %d"
+msgstr "Grupos de VMs em um único host: %d"
+
+msgid "Nothing has been read from Proxmox VE or vCenter yet."
+msgstr "Nada foi lido ainda do Proxmox VE ou do vCenter."
+
+msgid "This computer as a virtual machine"
+msgstr "Este computador como máquina virtual"
+
+msgid "No VM read in Proxmox VE or vCenter matches this computer."
+msgstr "Nenhuma VM lida no Proxmox VE ou vCenter corresponde a este computador."
+
+msgid "Virtual machine"
+msgstr "Máquina virtual"
+
+msgid "Snapshots"
+msgstr "Snapshots"
+
+msgid "Not available"
+msgstr "Não disponível"
+
+msgid "Older than %d days"
+msgstr "Mais antigo que %d dias"
+
+msgid "Virtual machines running on this host"
+msgstr "Máquinas virtuais em execução neste host"
+
+msgid "No VM read on this host."
+msgstr "Nenhuma VM lida neste host."
+
+msgid "GLPI computer"
+msgstr "Computador do GLPI"
+
+msgid "Missing from GLPI"
+msgstr "Ausente do GLPI"
+
+msgid "Virtualization: Proxmox VE and vCenter (read only)"
+msgstr "Virtualização: Proxmox VE e vCenter (somente leitura)"
+
+msgid "The hosts, clusters and virtual machines are read to compare them with the GLPI inventory, report the old snapshots and check the high availability of the critical VMs. Nothing is started or changed in the hypervisors. The native ESX inventory of the GLPI agent is not replaced."
+msgstr "Os hosts, clusters e máquinas virtuais são lidos para compará-los com o inventário do GLPI, sinalizar os snapshots antigos e verificar a alta disponibilidade das VMs críticas. Nada é iniciado ou alterado nos hipervisores. O inventário ESX nativo do agente GLPI não é substituído."
+
+msgid "A hypervisor on an internal address (private network) is refused by default: an administrator can allow internal addresses in the plugin configuration."
+msgstr "Um hipervisor em um endereço interno (rede privada) é recusado por padrão: um administrador pode permitir endereços internos na configuração do plugin."
+
+msgid "Datacenter > Permissions > API Tokens: add a token to a user, with \"Privilege Separation\" checked."
+msgstr "Datacenter > Permissions > API Tokens: adicione um token a um usuário, com \"Privilege Separation\" marcado."
+
+msgid "Datacenter > Permissions: give this token the PVEAuditor role on the path \"/\" (read only)."
+msgstr "Datacenter > Permissions: atribua a este token a função PVEAuditor no caminho \"/\" (somente leitura)."
+
+msgid "Copy the token ID (user@realm!name) and its secret here."
+msgstr "Copie aqui o ID do token (usuario@realm!nome) e seu segredo."
+
+msgid "Address of Proxmox VE"
+msgstr "Endereço do Proxmox VE"
+
+msgid "API token ID"
+msgstr "ID do token de API"
+
+msgid "Token secret"
+msgstr "Segredo do token"
+
+msgid "The secret is encrypted with the GLPI key, never displayed again nor logged. Only this server is called, and only to read."
+msgstr "O segredo é criptografado com a chave do GLPI, nunca mais exibido nem registrado. Somente este servidor é chamado, e apenas para leitura."
+
+msgid "Check the certificate of the server (uncheck only for a self-signed certificate on a trusted network)"
+msgstr "Verificar o certificado do servidor (desmarque apenas para um certificado autoassinado em uma rede confiável)"
+
+msgid "Create a vCenter user with the \"Read-only\" role on the inventory (vSphere 7.0 Update 2 or later). The snapshots are not available through the REST API of vCenter: only Proxmox VE snapshots are checked."
+msgstr "Crie um usuário do vCenter com a função \"Somente leitura\" no inventário (vSphere 7.0 Update 2 ou posterior). Os snapshots não estão disponíveis pela API REST do vCenter: apenas os do Proxmox VE são verificados."
+
+msgid "Address of vCenter"
+msgstr "Endereço do vCenter"
+
+msgid "Read-only user"
+msgstr "Usuário somente leitura"
+
+msgid "The password is encrypted with the GLPI key, never displayed again nor logged. Each reading opens a session, reads, then closes the session."
+msgstr "A senha é criptografada com a chave do GLPI, nunca mais exibida nem registrada. Cada leitura abre uma sessão, lê e depois fecha a sessão."
+
+msgid "Readings"
+msgstr "Leituras"
+
+msgid "The readings are visible in this entity and its sub-entities; VMs not matched with a computer are only listed in this entity."
+msgstr "As leituras são visíveis nesta entidade e em suas subentidades; as VMs não associadas a um computador só são listadas nesta entidade."
+
+msgid "Read automatically every day (automatic action \"virtualization\")"
+msgstr "Ler automaticamente todos os dias (ação automática \"virtualization\")"
+
+msgid "Snapshots of the virtual machines"
+msgstr "Snapshots das máquinas virtuais"
+
+msgid "A snapshot is not a backup: kept too long, it grows, slows down the VM and keeps data that should have gone. Snapshots older than this limit are reported (read from Proxmox VE)."
+msgstr "Um snapshot não é um backup: mantido por muito tempo, ele cresce, deixa a VM mais lenta e guarda dados que já deveriam ter sumido. Os snapshots mais antigos que este limite são sinalizados (lidos no Proxmox VE)."
+
+msgid "Maximum age of a snapshot (days)"
+msgstr "Idade máxima de um snapshot (dias)"
+
+msgid "Virtual machines"
+msgstr "Máquinas virtuais"
+
+msgid "%d host(s) read"
+msgstr "%d host(s) lido(s)"
+
+msgid "VMs missing from GLPI"
+msgstr "VMs ausentes do GLPI"
+
+msgid "No computer matches them in the inventory"
+msgstr "Nenhum computador corresponde a elas no inventário"
+
+msgid "VMs with an old snapshot"
+msgstr "VMs com um snapshot antigo"
+
+msgid "Critical VMs without high availability"
+msgstr "VMs críticas sem alta disponibilidade"
+
+msgid "%d critical VM(s) in all"
+msgstr "%d VM(s) crítica(s) no total"
+
+msgid "Groups of VMs on a single host"
+msgstr "Grupos de VMs em um único host"
+
+msgid "Same business process, or critical VMs of a cluster"
+msgstr "Mesmo processo de negócio, ou VMs críticas de um cluster"
+
+msgid "Nothing has been read from Proxmox VE or vCenter yet: set up the connection in the configuration, then click \"Read now\"."
+msgstr "Nada foi lido ainda do Proxmox VE ou do vCenter: configure a conexão na configuração e clique em \"Ler agora\"."
+
+msgid "VMs that should be spread over several hosts"
+msgstr "VMs que deveriam ser distribuídas em vários hosts"
+
+msgid "These VMs all run on the same host: if the host stops, they all stop together, even with high availability while they restart elsewhere. Spread them over several hosts (anti-affinity rules)."
+msgstr "Todas estas VMs rodam no mesmo host: se o host parar, todas param juntas, mesmo com alta disponibilidade enquanto reiniciam em outro lugar. Distribua-as em vários hosts (regras de antiafinidade)."
+
+msgid "Critical VMs of %s"
+msgstr "VMs críticas de %s"
+
+msgid "A VM is matched with a GLPI computer by its SMBIOS identifier (UUID), then by its name, the host name or the IP address seen by the guest tools. A VM without a computer is not in the asset inventory: install the GLPI agent in it, or declare it."
+msgstr "Uma VM é associada a um computador do GLPI pelo seu identificador SMBIOS (UUID), depois pelo nome, pelo nome do host ou pelo endereço IP vistos pelas ferramentas do convidado. Uma VM sem computador não está no inventário de ativos: instale nela o agente GLPI ou declare-a."
+
+msgid "Every VM read matches a GLPI computer."
+msgstr "Cada VM lida corresponde a um computador do GLPI."
+
+msgid "No VM read yet."
+msgstr "Nenhuma VM lida ainda."
+
+msgid "Guest system"
+msgstr "Sistema convidado"
+
+msgid "Declare a computer"
+msgstr "Declarar um computador"
+
+msgid "Old snapshots"
+msgstr "Snapshots antigos"
+
+msgid "A snapshot is not a backup: delete it once the change is validated, or note why it is kept."
+msgstr "Um snapshot não é um backup: exclua-o assim que a alteração for validada, ou anote por que ele é mantido."
+
+msgid "Oldest snapshot"
+msgstr "Snapshot mais antigo"
+
+msgid "A VM is critical when its GLPI computer has a high classification on one axis, or is published on the Internet. The high availability is read from the HA manager of Proxmox VE and from vSphere HA on the cluster of the host."
+msgstr "Uma VM é crítica quando seu computador do GLPI tem uma classificação alta em um eixo ou é publicado na Internet. A alta disponibilidade é lida no gerenciador de HA do Proxmox VE e no vSphere HA do cluster do host."
+
+msgid "No VM read in your entities."
+msgstr "Nenhuma VM lida em suas entidades."
+
+msgid "%1$d VMs: the first %2$d are shown, gaps first."
+msgstr "%1$d VMs: as primeiras %2$d são mostradas, desvios primeiro."
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid "%1$d host(s), %2$d VM(s)."
+msgstr "%1$d host(s), %2$d VM(s)."
+
+msgid "Only the first VMs were read"
+msgstr "Apenas as primeiras VMs foram lidas"
+
+msgid "Read only: nothing is ever started or changed in Proxmox VE or vCenter from GLPI."
+msgstr "Somente leitura: nada é iniciado ou alterado no Proxmox VE ou no vCenter a partir do GLPI."
