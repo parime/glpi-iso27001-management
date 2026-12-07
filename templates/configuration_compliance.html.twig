@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #781 : conformité de configuration (A.8.9) d'après les résultats OpenSCAP importés, dans les
-   entités de la personne. Rien n'est modifié dans GLPI ni sur les machines. #}
+   entités de la personne. Rien n'est modifié dans GLPI ni sur les machines. Issue #933 : résultats de
+   Lynis, dossier surveillé, liste filtrée par la carte du tableau de bord (gravité haute). #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_configuration_compliance_macros.html.twig' as cc %}
 
@@ -55,7 +56,7 @@
             <span class="badge bg-{{ high_color }}-subtle text-{{ high_color }}-emphasis me-2 fs-3"><i class="ti ti-alert-triangle"></i></span>
             <div>
                <div class="fw-bold fs-3">{{ summary.with_high }}</div>
-               <div class="small">{{ __('With a high severity rule failed', 'grcmanager') }}</div>
+               <div class="small"><a href="{{ high_url }}">{{ __('With a high severity rule failed', 'grcmanager') }}</a></div>
             </div>
          </div>
       </div></div></div>
@@ -64,17 +65,30 @@
    {# Import d'un fichier de résultats. #}
    {% if can_manage %}
       <div class="card mb-3" id="grc-config-import">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2"></i>{{ __('Import OpenSCAP results', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2"></i>{{ __('Import scan results (OpenSCAP, Lynis)', 'grcmanager') }}</h3></div>
          <div class="card-body">
-            <p class="small mb-2">{{ __('Run the scan on the machine, then import the results file (XCCDF or ARF). One file can hold several machines. Each result is matched to the GLPI computer of the same name.', 'grcmanager') }}</p>
-            <pre class="small bg-light p-2 mb-2"><code>oscap xccdf eval --profile &lt;profile&gt; --results-arf results-arf.xml &lt;ssg-datastream.xml&gt;</code></pre>
+            <p class="small mb-2">{{ __('Run the scan on the machine, then import the results file: XCCDF or ARF file of OpenSCAP (one file can hold several machines), or the lynis-report.dat or lynis.log file of Lynis. Each result is matched to the GLPI computer of the same name.', 'grcmanager') }}</p>
+            <div class="row g-2 mb-2">
+               <div class="col-lg-6">
+                  <div class="small fw-bold"><i class="ti ti-shield-check me-1"></i>OpenSCAP</div>
+                  <pre class="small bg-light p-2 mb-0"><code>oscap xccdf eval --profile &lt;profile&gt; --results-arf results-arf.xml &lt;ssg-datastream.xml&gt;</code></pre>
+               </div>
+               <div class="col-lg-6">
+                  <div class="small fw-bold"><i class="ti ti-terminal-2 me-1"></i>Lynis</div>
+                  <pre class="small bg-light p-2 mb-0"><code>lynis audit system --quiet --report-file /var/log/lynis-report.dat</code></pre>
+               </div>
+            </div>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-               <input type="file" name="scan_file" accept=".xml" class="form-control w-auto" required aria-label="{{ __('Results file', 'grcmanager') }}">
+               <input type="file" name="scan_file" accept=".xml,.dat,.log" class="form-control w-auto" required aria-label="{{ __('Results file', 'grcmanager') }}">
                <button type="submit" name="upload" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button>
-               <span class="small text-muted">{{ __('XML file, %d MB at most. The file itself is not kept: only the counts and the failed rules.', 'grcmanager')|format(max_mb) }}</span>
-               <a class="small" href="{{ example_url }}"><i class="ti ti-download me-1"></i>{{ __('Download an example file', 'grcmanager') }}</a>
+               <span class="small text-muted">{{ __('%d MB at most. The file itself is not kept: only the counts and the failed rules.', 'grcmanager')|format(max_mb) }}</span>
+               <a class="small" href="{{ example_url }}"><i class="ti ti-download me-1"></i>{{ __('Download an example file', 'grcmanager') }} (OpenSCAP)</a>
+               <a class="small" href="{{ example_lynis_url }}"><i class="ti ti-download me-1"></i>{{ __('Download an example file', 'grcmanager') }} (Lynis)</a>
             </form>
+            {% if can_settings %}
+               <p class="small text-muted mt-2 mb-0"><i class="ti ti-folder-search me-1"></i>{{ __('To import the files automatically, set a watched folder in the plugin configuration.', 'grcmanager') }} <a href="{{ settings_url }}">{{ __('Watched folder', 'grcmanager') }}</a></p>
+            {% endif %}
          </div>
       </div>
    {% endif %}
@@ -82,9 +96,15 @@
    {# Dernière analyse de chaque ordinateur, les plus faibles d'abord. #}
    <div class="card mb-3" id="grc-config-list">
       <div class="card-header"><h3 class="card-title"><i class="ti ti-device-desktop me-2"></i>{{ __('Last scan of each computer', 'grcmanager') }}</h3></div>
+      {% if high_only %}
+         <div class="alert alert-info m-2 mb-0 d-flex flex-wrap align-items-center gap-2" id="grc-config-high-filter">
+            <i class="ti ti-filter"></i>{{ __('Only the computers with a high severity rule failed are shown.', 'grcmanager') }}
+            <a href="{{ all_url }}#grc-config-list">{{ __('Show all the computers', 'grcmanager') }}</a>
+         </div>
+      {% endif %}
       {% if rows is empty %}
          <div class="card-body text-muted">
-            <i class="ti ti-info-circle me-1"></i>{{ report_count == 0 ? __('No scan imported yet. Import an OpenSCAP results file to measure the configuration compliance.', 'grcmanager') : __('No scan result is matched to a computer yet: match them below.', 'grcmanager') }}
+            <i class="ti ti-info-circle me-1"></i>{{ report_count == 0 ? __('No scan imported yet. Import an OpenSCAP or Lynis results file to measure the configuration compliance.', 'grcmanager') : (high_only ? __('No computer has a high severity rule failed in its last scan.', 'grcmanager') : __('No scan result is matched to a computer yet: match them below.', 'grcmanager')) }}
          </div>
       {% else %}
          <div class="table-responsive">

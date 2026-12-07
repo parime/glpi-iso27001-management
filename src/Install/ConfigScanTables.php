@@ -19,12 +19,17 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use CronTask;
+use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use Migration;
 
 /**
  * Issue #781 : rapports de conformité de configuration importés (résultats XCCDF/ARF d'OpenSCAP) et
  * règles en échec de chaque rapport. Seuls des compteurs et les règles en échec ou en erreur sont
  * gardés, jamais le fichier. Créées si absentes (rejouable), supprimées à la désinstallation.
+ *
+ * Issue #933 : colonne « source » (xccdf, lynis) et tâche automatique d'import depuis le dossier
+ * surveillé, désactivée par défaut.
  */
 final class ConfigScanTables implements FeatureTables
 {
@@ -51,6 +56,7 @@ final class ConfigScanTables implements FeatureTables
                 `profile_id` varchar(255) NOT NULL DEFAULT '',
                 `profile_title` varchar(255) NOT NULL DEFAULT '',
                 `scanner` varchar(255) NOT NULL DEFAULT '',
+                `source` varchar(20) NOT NULL DEFAULT 'xccdf' COMMENT 'xccdf (OpenSCAP...), lynis',
                 `scan_date` timestamp NULL DEFAULT NULL,
                 `pass_count` int NOT NULL DEFAULT 0,
                 `fail_count` int NOT NULL DEFAULT 0,
@@ -87,6 +93,17 @@ final class ConfigScanTables implements FeatureTables
                 KEY `rule_id` (`rule_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
+
+        CronTask::Register(
+            ConfigurationCompliance::class,
+            ConfigurationCompliance::CRON_NAME,
+            HOUR_TIMESTAMP,
+            [
+                'comment' => 'Importe les resultats de conformite de configuration du dossier surveille',
+                'mode'    => CronTask::MODE_EXTERNAL,
+                'state'   => CronTask::STATE_DISABLE,
+            ]
+        );
     }
 
     public static function uninstall(Migration $migration): void
@@ -97,6 +114,15 @@ final class ConfigScanTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #933 : source du rapport, pour les tables créées avant la colonne.
+        if ($DB->tableExists(self::REPORTS) && !$DB->fieldExists(self::REPORTS, 'source')) {
+            $migration->addField(self::REPORTS, 'source', "varchar(20) NOT NULL DEFAULT 'xccdf'", [
+                'after' => 'scanner',
+            ]);
+            $migration->migrationOneTable(self::REPORTS);
+        }
     }
 
     public static function pluginClasses(): array

@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #933 : import automatique des résultats de conformité de configuration depuis un dossier
+   surveillé sous le dossier des fichiers de GLPI (tâche automatique désactivée par défaut). #}
+{% set w = config_scan_watch %}
+{% set disabled = w.can_edit ? '' : 'disabled' %}
+<div class="card mb-3" id="grc-configscan-watch">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-folder-search"></i>{{ __('Configuration compliance: watched folder', 'grcmanager') }}
+      {% if w.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Automatic import enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Automatic import disabled', 'grcmanager') }}</span>
+      {% endif %}
+      {% if w.relative and not w.found %}
+        <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-folder-x me-1"></i>{{ __('Folder not found', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="small mb-2">{{ __('Drop the results files of your scans in this folder (OpenSCAP XCCDF or ARF results, lynis-report.dat or lynis.log of Lynis), for example with a scheduled copy from the machines. The automatic action imports them, then moves each file into the "imported" or "rejected" sub-folder.', 'grcmanager') }}</p>
+    <p class="small mb-2">
+      {% if w.last_date %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last run: %s', 'grcmanager')|format(w.last_date) }}</span>
+        <span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-files me-1"></i>{{ __('%d file(s) read', 'grcmanager')|format(w.last.files) }}</span>
+        <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-check me-1"></i>{{ __('%d scan result(s) imported', 'grcmanager')|format(w.last.reports) }}</span>
+        {% if w.last.rejected > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis me-1"><i class="ti ti-file-x me-1"></i>{{ __('%d file(s) rejected', 'grcmanager')|format(w.last.rejected) }}</span>{% endif %}
+        {% if w.last_error %}<span class="d-block text-warning-emphasis mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ w.last_error }}</span>{% endif %}
+      {% else %}
+        {{ __('No run yet.', 'grcmanager') }}
+      {% endif %}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-8">
+        <label class="form-label" for="grc-configscan-dir">{{ __('Folder, relative to the GLPI files folder', 'grcmanager') }}</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="ti ti-folder me-1"></i>GLPI_VAR_DIR/</span>
+          <input type="text" class="form-control" id="grc-configscan-dir" name="configscan_watch_dir" value="{{ w.relative }}" placeholder="{{ w.default }}" maxlength="200" {{ disabled }}>
+        </div>
+        <div class="form-hint">{{ __('Simple names separated by /, without "..": the folder always stays inside the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at most per run; the file itself is not kept in GLPI.', 'grcmanager')|format(w.extensions, w.max_files) }}</div>
+      </div>
+      <div class="col-12">
+        <div class="form-check form-switch">
+          <input type="checkbox" class="form-check-input" role="switch" id="grc-configscan-enabled" name="configscan_watch_enabled" value="1" {{ w.enabled ? 'checked' }} {{ disabled }}>
+          <label class="form-check-label" for="grc-configscan-enabled">{{ __('Import automatically every hour (automatic action "configscanimport")', 'grcmanager') }}</label>
+        </div>
+        <div class="form-hint">{{ __('Results not matched to a computer are kept in the root entity: match them on the configuration compliance page.', 'grcmanager') }}</div>
+      </div>
+      <div class="col-12 d-flex flex-wrap gap-2">
+        {% if w.can_edit %}
+          <button type="submit" class="btn btn-primary" name="save_configscan_watch" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+        {% endif %}
+        {% if w.can_run %}
+          <button type="submit" class="btn btn-outline-secondary" name="run_configscan_watch" value="1"><i class="ti ti-folder-down me-1"></i>{{ __('Import the folder now', 'grcmanager') }}</button>
+        {% endif %}
+        <a class="btn btn-link" href="{{ w.page_url }}"><i class="ti ti-list-check me-1"></i>{{ __('Configuration compliance', 'grcmanager') }}</a>
+      </div>
+    </form>
+  </div>
+</div>
