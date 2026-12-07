@@ -28,7 +28,7 @@ use PHPUnit\Framework\TestCase;
  * Issue #933 : lecture des résultats de Lynis. Les deux fichiers de tests/fixtures/lynis/ viennent
  * d'une vraie analyse (`lynis audit system`, Lynis 3.1.8 du dépôt officiel CISOfy/lynis, dans un
  * conteneur Debian 12 jetable), rendus anonymes : nom example.test, adresses 192.0.2.x, identifiants
- * de machine remplacés par des zéros.
+ * de machine remplacés par des zéros. Le journal lynis.log y est nommé lynis-log.txt (*.log ignoré par git).
  */
 final class LynisParserTest extends TestCase
 {
@@ -80,7 +80,7 @@ final class LynisParserTest extends TestCase
 
     public function testRealLogFileGivesTheSameCounts(): void
     {
-        $result = P::parseFile(self::FIXTURES . 'lynis.log');
+        $result = P::parseFile(self::FIXTURES . 'lynis-log.txt');
 
         $this->assertSame(XccdfParser::ERROR_NONE, $result['error']);
         $report = $result['reports'][0];

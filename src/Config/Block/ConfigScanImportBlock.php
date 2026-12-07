@@ -25,7 +25,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
-use GlpiPlugin\Grcmanager\ConfigurationCompliance;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 use Html;
@@ -64,13 +64,12 @@ final class ConfigScanImportBlock extends ConfigBlock
 
     public static function canView(): bool
     {
-        return ConfigurationCompliance::canView();
+        return ConfigScanWatchSettings::canView();
     }
 
-    /** Régler un dossier du serveur : modification du plugin et de la configuration de GLPI. */
     public static function canEdit(): bool
     {
-        return ConfigurationCompliance::canManage() && (bool) Session::haveRight(Config::$rightname, UPDATE);
+        return ConfigScanWatchSettings::canEdit();
     }
 
     public static function data(): array
@@ -92,7 +91,7 @@ final class ConfigScanImportBlock extends ConfigBlock
                 'can_edit'     => self::canEdit(),
                 'last_date'    => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
                 'last'         => $last,
-                'last_error'   => ConfigurationCompliance::folderErrorMessage($last['error']),
+                'last_error'   => ConfigScanWatchSettings::folderErrorMessage($last['error']),
             ],
         ];
     }
@@ -102,7 +101,7 @@ final class ConfigScanImportBlock extends ConfigBlock
         if (!isset($_POST['save_configscan_watch'])) {
             return false;
         }
-        Session::checkRight(ConfigurationCompliance::RIGHTNAME, UPDATE);
+        Session::checkRight(Installer::RIGHT_NAME, UPDATE);
         Session::checkRight(Computer::$rightname, READ);
         Session::checkRight(Config::$rightname, UPDATE);
         self::save();
@@ -137,7 +136,7 @@ final class ConfigScanImportBlock extends ConfigBlock
         if ($saved['changes'] !== []) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);
         }
-        ConfigurationCompliance::syncCronState(ConfigScanWatchSettings::isEnabled());
+        ConfigScanWatchSettings::syncCronState(ConfigScanWatchSettings::isEnabled());
         Session::addMessageAfterRedirect(htmlescape(__('Watched folder settings saved.', 'grcmanager')));
     }
 }

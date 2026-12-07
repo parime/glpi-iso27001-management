@@ -163,7 +163,7 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
         $log = str_replace(
             'Hostname:                  db02',
             'Hostname:                  ' . $this->host('web'),
-            (string) file_get_contents(self::FIXTURES . 'lynis.log')
+            (string) file_get_contents(self::FIXTURES . 'lynis-log.txt')
         );
         $fromLog = ConfigurationCompliance::importFile($this->file($log), 'lynis.log');
         $this->assertSame(0, $fromLog['reports']);
@@ -254,7 +254,7 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
             ConfigurationCompliance::class,
             ConfigurationCompliance::CRON_NAME
         ));
-        ConfigurationCompliance::syncCronState(false);
+        ConfigScanWatchSettings::syncCronState(false);
         $task->getFromDB($task->getID());
         $this->assertSame(\CronTask::STATE_DISABLE, (int) $task->fields['state']);
         $this->assertSame(0, ConfigurationCompliance::cronConfigscanimport($task), 'Nothing runs while disabled.');

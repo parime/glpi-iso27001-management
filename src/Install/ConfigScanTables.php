@@ -56,7 +56,7 @@ final class ConfigScanTables implements FeatureTables
                 `profile_id` varchar(255) NOT NULL DEFAULT '',
                 `profile_title` varchar(255) NOT NULL DEFAULT '',
                 `scanner` varchar(255) NOT NULL DEFAULT '',
-                `source` varchar(20) NOT NULL DEFAULT 'xccdf' COMMENT 'xccdf (OpenSCAP...), lynis',
+                `source` varchar(20) NOT NULL DEFAULT 'xccdf',
                 `scan_date` timestamp NULL DEFAULT NULL,
                 `pass_count` int NOT NULL DEFAULT 0,
                 `fail_count` int NOT NULL DEFAULT 0,

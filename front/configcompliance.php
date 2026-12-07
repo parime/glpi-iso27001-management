@@ -99,7 +99,7 @@ if (isset($_POST['run_configscan_watch'])) {
     $run = ConfigurationCompliance::importFolder();
     if ($run['error'] !== '' && $run['files'] === 0) {
         Session::addMessageAfterRedirect(
-            htmlescape(ConfigurationCompliance::folderErrorMessage($run['error'])),
+            htmlescape(\GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings::folderErrorMessage($run['error'])),
             false,
             ERROR
         );
@@ -113,7 +113,7 @@ if (isset($_POST['run_configscan_watch'])) {
     )), false, $run['rejected'] > 0 || $run['error'] !== '' ? WARNING : INFO);
     if ($run['error'] !== '') {
         Session::addMessageAfterRedirect(
-            htmlescape(ConfigurationCompliance::folderErrorMessage($run['error'])),
+            htmlescape(\GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings::folderErrorMessage($run['error'])),
             false,
             WARNING
         );

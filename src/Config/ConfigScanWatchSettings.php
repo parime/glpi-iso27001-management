@@ -19,12 +19,18 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Config;
 
+use Computer;
 use Config;
+use CronTask;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
+use Session;
 
 /**
  * Issue #933 : réglages de l'import automatique depuis un dossier surveillé (contexte
- * plugin:grcmanager, supprimés à la désinstallation avec les autres réglages du plugin).
+ * plugin:grcmanager, supprimés à la désinstallation avec les autres réglages du plugin), droits du
+ * réglage, messages d'un passage et état de l'action automatique « configscanimport ». La page de
+ * configuration n'utilise que cette classe, jamais l'écran d'exploitation.
  */
 final class ConfigScanWatchSettings
 {
@@ -35,6 +41,22 @@ final class ConfigScanWatchSettings
     public const ENABLED_KEY = 'configscan_watch_enabled';
     /** Bilan du dernier passage (JSON : date, fichiers, résultats, erreur). */
     public const LAST_RUN_KEY = 'configscan_watch_last';
+    /** Action automatique d'import (déclarée par la conformité de configuration). */
+    public const CRON_NAME = 'configscanimport';
+
+    /** Voir le réglage : mêmes droits que la conformité de configuration. */
+    public static function canView(): bool
+    {
+        return (bool) Session::haveRight(Installer::RIGHT_NAME, READ) && (bool) Computer::canView();
+    }
+
+    /** Régler un dossier du serveur : modification du plugin et de la configuration de GLPI. */
+    public static function canEdit(): bool
+    {
+        return self::canView() && (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE)
+            && (bool) Session::haveRight(Config::$rightname, UPDATE);
+    }
+
 
     public static function base(): string
     {
@@ -106,6 +128,39 @@ final class ConfigScanWatchSettings
     public static function saveLastRun(array $run): void
     {
         Config::setConfigurationValues(self::CONTEXT, [self::LAST_RUN_KEY => json_encode($run)]);
+    }
+
+    /**
+     * Message d'un passage de l'import automatique ('' sans erreur).
+     */
+    public static function folderErrorMessage(string $error): string
+    {
+        return match ($error) {
+            'not_configured' => __('No watched folder is set.', 'grcmanager'),
+            'folder'         => __(
+                'The watched folder cannot be found or created under the GLPI files folder.',
+                'grcmanager'
+            ),
+            'move'           => __(
+                'A file could not be moved to the imported or rejected folder: check the rights of the web server '
+                    . 'on the watched folder.',
+                'grcmanager'
+            ),
+            default          => '',
+        };
+    }
+
+    /** L'action automatique suit l'interrupteur (désactivée par défaut). */
+    public static function syncCronState(bool $enabled): void
+    {
+        $task = new CronTask();
+        if ($task->getFromDBByCrit(['name' => self::CRON_NAME])) {
+            $state = $enabled ? CronTask::STATE_WAITING : CronTask::STATE_DISABLE;
+            $current = (int) $task->fields['state'];
+            if ($current !== $state && !($enabled && $current === CronTask::STATE_RUNNING)) {
+                $task->update(['id' => $task->getID(), 'state' => $state]);
+            }
+        }
     }
 
     /**

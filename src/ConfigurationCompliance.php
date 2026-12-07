@@ -69,7 +69,7 @@ class ConfigurationCompliance extends CommonGLPI
     public const EVIDENCE_CONTROLS = ['A.8.9'];
 
     /** Issue #933 : tâche automatique d'import depuis le dossier surveillé. */
-    public const CRON_NAME = 'configscanimport';
+    public const CRON_NAME = ConfigScanWatchSettings::CRON_NAME;
 
     public static function getTypeName($nb = 0)
     {
@@ -450,26 +450,6 @@ class ConfigurationCompliance extends CommonGLPI
     }
 
     /**
-     * Message d'un passage de l'import automatique.
-     */
-    public static function folderErrorMessage(string $error): string
-    {
-        return match ($error) {
-            'not_configured' => __('No watched folder is set.', 'grcmanager'),
-            'folder'         => __(
-                'The watched folder cannot be found or created under the GLPI files folder.',
-                'grcmanager'
-            ),
-            'move'           => __(
-                'A file could not be moved to the imported or rejected folder: check the rights of the web server '
-                    . 'on the watched folder.',
-                'grcmanager'
-            ),
-            default          => '',
-        };
-    }
-
-    /**
      * @return array<string, string>
      */
     public static function cronInfo(string $name): array
@@ -495,19 +475,6 @@ class ConfigurationCompliance extends CommonGLPI
         $task->addVolume($run['reports']);
 
         return $run['files'] > 0 ? 1 : 0;
-    }
-
-    /** La tâche automatique suit l'interrupteur des réglages (désactivée par défaut). */
-    public static function syncCronState(bool $enabled): void
-    {
-        $task = new CronTask();
-        if ($task->getFromDBbyName(self::class, self::CRON_NAME)) {
-            $state = $enabled ? CronTask::STATE_WAITING : CronTask::STATE_DISABLE;
-            $current = (int) $task->fields['state'];
-            if ($current !== $state && !($enabled && $current === CronTask::STATE_RUNNING)) {
-                $task->update(['id' => $task->getID(), 'state' => $state]);
-            }
-        }
     }
 
     // ------------------------------------------------------------------ Lecture.
