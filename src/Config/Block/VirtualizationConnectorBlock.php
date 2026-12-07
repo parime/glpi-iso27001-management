@@ -95,7 +95,7 @@ final class VirtualizationConnectorBlock extends ConfigBlock
         }
 
         return [
-            'virtualization' => [
+            'virtualization_connector' => [
                 'sources'       => $sources,
                 'entity'        => VirtualizationConfig::entity(),
                 'enabled'       => VirtualizationConfig::isEnabled(),

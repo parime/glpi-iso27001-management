@@ -5,6 +5,10 @@
  * (jeu de données) : un hyperviseur Proxmox VE fictif configuré (le module n'est actif qu'ainsi ; aucune
  * lecture n'est lancée, la lecture automatique reste désactivée) et, par entité, un hôte et une VM absente
  * de GLPI avec un instantané ancien. Rejouable sans doublon.
+ *
+ * Nommé « 0840 » pour passer avant 1037-menu-sections.php : le menu relevé par ce fragment doit
+ * déjà compter l'onglet Virtualisation (visible seulement avec un hyperviseur configuré), sinon la
+ * première et la deuxième exécution du script ne relèvent pas les mêmes pages.
  */
 
 use GlpiPlugin\Grcmanager\Install\VirtualizationTables;

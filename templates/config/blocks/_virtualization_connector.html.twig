@@ -15,7 +15,7 @@
 {# Issue #840 : connexions en lecture seule à Proxmox VE et vCenter. Le secret du jeton et le mot de passe ne
    sont jamais renvoyés au navigateur : le champ reste vide, un badge indique s'ils sont enregistrés. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
-{% set v = virtualization %}
+{% set v = virtualization_connector %}
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 {% macro status(src) %}
   {% if src.configured %}
