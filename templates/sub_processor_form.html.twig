@@ -1,0 +1,59 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : formulaire d'un événement de perte (perte, quasi-accident, gain) #}
+{# Issue #615 : fiche d'un sous-traitant ultérieur (RGPD, article 28.2 et 28.4). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.textField('name', item.fields['name'], _n('Sub-processor', 'Sub-processors', 1, 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('The company the supplier relies on, e.g. a hosting provider or a support centre.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Processor (supplier)', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Your supplier that processes the data on your behalf and uses this sub-processor.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('plugin_grcmanager_subprocessors_id', item.fields['plugin_grcmanager_subprocessors_id'], parents, __('Engaged by', 'grcmanager'), {
+      'add_field_html': hints.hint(__('For a chain: the sub-processor that itself uses this one. Save the supplier first to see its other sub-processors.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('service', item.fields['service'], __('Service provided', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('processing_country', item.fields['processing_country'], countries, __('Processing country', 'grcmanager'), {
+      'add_field_html': zone.processing.label ? hints.hint(zone.processing.label ~ (zone.processing.scope ? ' - ' ~ zone.processing.scope : '')) : '',
+   }) }}
+   {{ fields.dropdownArrayField('storage_country', item.fields['storage_country'], countries, __('Storage country', 'grcmanager'), {
+      'add_field_html': hints.hint((zone.storage.label ? zone.storage.label ~ (zone.storage.scope ? ' - ' ~ zone.storage.scope : '') ~ '. ' : '') ~ __('List of adequacy decisions checked on %s', 'grcmanager')|format(adequacy_as_of|formatted_date)),
+   }) }}
+   {{ fields.textareaField('data_concerned', item.fields['data_concerned'], __('Data concerned', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Categories of personal data the sub-processor can access, e.g. contact details of customers, support tickets.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-file-check me-1" aria-hidden="true"></i>{{ __('Authorisation and changes', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('authorization_type', item.fields['authorization_type'], authorizations, __('Authorisation', 'grcmanager'), {
+      'add_field_html': hints.hint(__('As written in the contract with the supplier: a general authorisation lets it add sub-processors after informing you, so you can object; a specific one needs your approval each time.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('notification_date', item.fields['notification_date'], __('Informed on', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Date the supplier informed you of this sub-processor (or of the change).', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('decision', item.fields['decision'], decisions, __('Decision', 'grcmanager')) }}
+   {{ fields.dateField('decision_date', item.fields['decision_date'], __('Decision date', 'grcmanager')) }}
+   {{ fields.dateField('next_review_date', item.fields['next_review_date'], __('Next review', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Attach the list of sub-processors sent by the supplier or your objection in the Documents tab.', 'grcmanager')),
+   }) }}
+{% endblock %}

@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "External posture"
+msgstr "Postawa zewnętrzna"
+
+msgid "E-mails pretending to come from this supplier can be used against your staff (fake invoices, changed bank details). Ask the supplier to fix it, and warn the people who pay its invoices."
+msgstr "Wiadomości podszywające się pod tego dostawcę mogą zostać użyte przeciwko Państwa pracownikom (fałszywe faktury, zmienione dane bankowe). Poproś dostawcę o poprawkę i ostrzeż osoby płacące jego faktury."
+
+msgid "Check the domain of the supplier: it may be misspelt or no longer used."
+msgstr "Sprawdź domenę dostawcy: może być błędnie zapisana lub już nieużywana."
+
+msgid "The certificate of the website is not trusted (unknown authority or wrong name)."
+msgstr "Certyfikat strony internetowej nie jest zaufany (nieznany urząd lub błędna nazwa)."
+
+msgid "Ask the supplier to install a certificate issued by a recognised authority for this name."
+msgstr "Poproś dostawcę o zainstalowanie certyfikatu wydanego przez uznany urząd dla tej nazwy."
+
+msgid "The certificate of the website has expired."
+msgstr "Certyfikat strony internetowej wygasł."
+
+msgid "Tell the supplier: an expired certificate often shows that its services are poorly maintained."
+msgstr "Poinformuj dostawcę: wygasły certyfikat często świadczy o źle utrzymanych usługach."
+
+msgid "The website negotiates an outdated protocol (TLS 1.1 or older)."
+msgstr "Strona internetowa negocjuje przestarzały protokół (TLS 1.1 lub starszy)."
+
+msgid "Ask the supplier to accept only TLS 1.2 and TLS 1.3 (RFC 8996 retires the older versions)."
+msgstr "Poproś dostawcę, aby akceptował tylko TLS 1.2 i TLS 1.3 (RFC 8996 wycofuje starsze wersje)."
+
+msgid "The certificate of the website expires within 30 days."
+msgstr "Certyfikat strony internetowej wygasa w ciągu 30 dni."
+
+msgid "Check again after its renewal date."
+msgstr "Sprawdź ponownie po dacie jego odnowienia."
+
+msgid "No secure website answered on port 443 (domain or www)."
+msgstr "Żadna zabezpieczona strona nie odpowiedziała na porcie 443 (domena lub www)."
+
+msgid "Normal if the supplier publishes no website under this domain; otherwise ask it why."
+msgstr "Normalne, jeśli dostawca nie publikuje strony w tej domenie; w przeciwnym razie zapytaj go dlaczego."
+
+msgid "The website points to an internal address: not checked (outgoing connection policy)."
+msgstr "Strona internetowa wskazuje na adres wewnętrzny: nie sprawdzono (polityka połączeń wychodzących)."
+
+msgid "Check the domain entered; internal addresses are refused by the outgoing connection policy."
+msgstr "Sprawdź wprowadzoną domenę; adresy wewnętrzne są odrzucane przez politykę połączeń wychodzących."
+
+msgid "Warn the supplier at once: an expired domain can be bought by someone else, who would then receive its e-mails."
+msgstr "Natychmiast ostrzeż dostawcę: wygasłą domenę może kupić ktoś inny, kto będzie wtedy otrzymywał jego wiadomości."
+
+msgid "Remind the supplier to renew it, or to enable automatic renewal."
+msgstr "Przypomnij dostawcy o jej odnowieniu lub włączeniu automatycznego odnawiania."
+
+msgid "Expiry date of the domain not published by the registry (RDAP)."
+msgstr "Data wygaśnięcia domeny nie jest publikowana przez rejestr (RDAP)."
+
+msgid "Some registries do not publish it: ask the supplier in its questionnaire if needed."
+msgstr "Niektóre rejestry jej nie publikują: w razie potrzeby zapytaj dostawcę w kwestionariuszu."
+
+msgid "No CAA record: any certification authority may issue certificates for the domain."
+msgstr "Brak rekordu CAA: każdy urząd certyfikacji może wystawiać certyfikaty dla domeny."
+
+msgid "A good practice to suggest to the supplier, not a requirement."
+msgstr "Dobra praktyka do zasugerowania dostawcy, nie wymóg."
+
+msgid "The external posture of suppliers is disabled: enable it in Setup > Plugins > GRC Manager, Connectors tab."
+msgstr "Postawa zewnętrzna dostawców jest wyłączona: włącz ją w Ustawienia > Wtyczki > GRC Manager, karta Konektory."
+
+msgid "Enter the domain of the supplier first."
+msgstr "Najpierw wprowadź domenę dostawcy."
+
+msgid "Supplier not found."
+msgstr "Nie znaleziono dostawcy."
+
+msgid "You do not have the right to change the supplier risks."
+msgstr "Nie masz uprawnień do zmiany ryzyk dostawców."
+
+msgid "External posture of suppliers: periodic passive check of their domains (DNS, certificate, RDAP)"
+msgstr "Postawa zewnętrzna dostawców: okresowe pasywne sprawdzanie ich domen (DNS, certyfikat, RDAP)"
+
+msgid "Senders allowed (SPF)"
+msgstr "Dozwoleni nadawcy (SPF)"
+
+msgid "Policy against fake e-mails (DMARC)"
+msgstr "Polityka przeciw fałszywym wiadomościom (DMARC)"
+
+msgid "Certificate of the website (port 443)"
+msgstr "Certyfikat strony internetowej (port 443)"
+
+msgid "Expiry of the domain (RDAP)"
+msgstr "Wygaśnięcie domeny (RDAP)"
+
+msgid "Authorised certification authorities (CAA)"
+msgstr "Dozwolone urzędy certyfikacji (CAA)"
+
+msgid "Internal address, not checked"
+msgstr "Adres wewnętrzny, nie sprawdzono"
+
+msgid "No answer"
+msgstr "Brak odpowiedzi"
+
+msgid "Not trusted"
+msgstr "Niezaufany"
+
+msgid "Outdated protocol"
+msgstr "Przestarzały protokół"
+
+msgid "External posture of suppliers"
+msgstr "Postawa zewnętrzna dostawców"
+
+msgid "No supplier domain entered yet"
+msgstr "Nie wprowadzono jeszcze żadnej domeny dostawcy"
+
+msgid "%1$d of %2$d supplier domain(s) checked"
+msgstr "Sprawdzono domeny dostawców: %1$d z %2$d"
+
+msgid "%d supplier(s) with a gap to fix"
+msgstr "Dostawcy z odchyleniem do poprawy: %d"
+
+msgid "External posture settings saved."
+msgstr "Zapisano ustawienia postawy zewnętrznej."
+
+msgid "Domain of the supplier saved."
+msgstr "Zapisano domenę dostawcy."
+
+msgid "External posture of the supplier checked."
+msgstr "Sprawdzono postawę zewnętrzną dostawcy."
+
+msgid "A quick look at what anyone can see from outside about the domain of this supplier: protection of its e-mails against spoofing (SPF, DMARC), certificate of its website, expiry of its domain. Only public information is read (DNS, certificate shown on port 443, public RDAP registry): no port scan, no page read, nothing sent to the supplier. Use it to complete the questionnaire, not to replace it."
+msgstr "Szybki rzut oka na to, co każdy może zobaczyć z zewnątrz o domenie tego dostawcy: ochrona jego wiadomości przed podszywaniem się (SPF, DMARC), certyfikat jego strony, wygaśnięcie jego domeny. Odczytywane są tylko informacje publiczne (DNS, certyfikat przedstawiony na porcie 443, publiczny rejestr RDAP): bez skanowania portów, bez czytania stron, nic nie jest wysyłane do dostawcy. Używaj tego jako uzupełnienia kwestionariusza, nie zamiast niego."
+
+msgid "Domain of the supplier"
+msgstr "Domena dostawcy"
+
+msgid "Domain name only, for example example.org. Leave empty and save to stop following it."
+msgstr "Tylko nazwa domeny, na przykład example.org. Zostaw puste i zapisz, aby przestać ją śledzić."
+
+msgid "No domain entered for this supplier."
+msgstr "Nie wprowadzono domeny dla tego dostawcy."
+
+msgid "Last check: %s"
+msgstr "Ostatnie sprawdzenie: %s"
+
+msgid "Checked again automatically every %d days."
+msgstr "Sprawdzane ponownie automatycznie co %d dni."
+
+msgid "Reads public information about the domain of each supplier: DNS records (SPF, DMARC, MX, CAA), certificate shown on port 443 and expiry of the domain in the public RDAP registry. No port scan and no page read. Disabled by default because it makes outgoing DNS, TLS and HTTPS requests; internal addresses follow the outgoing connection policy below."
+msgstr "Odczytuje publiczne informacje o domenie każdego dostawcy: rekordy DNS (SPF, DMARC, MX, CAA), certyfikat przedstawiony na porcie 443 i wygaśnięcie domeny w publicznym rejestrze RDAP. Bez skanowania portów, bez czytania stron. Domyślnie wyłączone, ponieważ wysyła wychodzące zapytania DNS, TLS i HTTPS; adresy wewnętrzne podlegają poniższej polityce połączeń wychodzących."
+
+msgid "Results: Security tab of each supplier, and External posture tab of its evaluations."
+msgstr "Wyniki: karta Bezpieczeństwo każdego dostawcy i karta Postawa zewnętrzna jego ocen."
+
+msgid "Enable the passive checks"
+msgstr "Włącz sprawdzanie pasywne"
+
+msgid "Domains checked per run of the automatic task"
+msgstr "Domeny sprawdzane w jednym uruchomieniu zadania automatycznego"
+
+msgid "The automatic task checks again the domains not checked for %d days, oldest first."
+msgstr "Zadanie automatyczne ponownie sprawdza domeny niesprawdzane od %d dni, najstarsze najpierw."
+
+msgid "Point checked"
+msgstr "Sprawdzany element"

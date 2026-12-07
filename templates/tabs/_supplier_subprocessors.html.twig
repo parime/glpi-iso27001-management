@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #615 : section « Sous-traitants ultérieurs » de l'onglet Sécurité de la fiche Fournisseur.
+   Reçoit « sub » (SubProcessor::supplierTabData()). #}
+<h3 class="mt-4 mb-2" id="grc-supplier-subprocessors"><i class="ti ti-hierarchy-2 me-1" aria-hidden="true"></i>{{ _n('Sub-processor', 'Sub-processors', 2, 'grcmanager') }}</h3>
+<p class="text-muted small">{{ __('The companies this supplier uses to process your personal data (GDPR article 28): where they process and store the data, and whether you accepted them. A country outside the EEA without an adequacy decision calls for a transfer impact assessment.', 'grcmanager') }}</p>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+  <span class="small text-muted">{{ __('List of adequacy decisions checked on %s', 'grcmanager')|format(sub.as_of|formatted_date) }}</span>
+  <span class="ms-auto"></span>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ sub.list_url }}"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('All sub-processors', 'grcmanager') }}</a>
+  {% if sub.create_url %}
+    <a class="btn btn-sm btn-primary" href="{{ sub.create_url }}" id="grc-supplier-subprocessor-create"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a sub-processor', 'grcmanager') }}</a>
+  {% endif %}
+</div>
+{% if sub.rows is empty %}
+  <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No sub-processor is recorded for this supplier in your entities.', 'grcmanager') }}</p>
+{% else %}
+  {% include '@grcmanager/tabs/_subprocessor_rows.html.twig' with {'rows': sub.rows, 'show_supplier': false} only %}
+{% endif %}

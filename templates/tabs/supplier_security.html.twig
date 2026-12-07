@@ -24,6 +24,7 @@
       </div>
     </div>
 
+    {% if show_risks|default(true) %}
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       {% if next_review %}
         <span class="badge {{ review_overdue ? 'bg-red-subtle text-red-emphasis' : 'bg-blue-subtle text-blue-emphasis' }}">
@@ -126,5 +127,13 @@
         </table>
       </div>
     {% endif %}
+    {% endif %}
+
+    {# Issue #615 : sous-traitants ultérieurs (droit du registre des traitements). #}
+    {% if subprocessors|default(null) is not null %}
+      {% include '@grcmanager/tabs/_supplier_subprocessors.html.twig' with {'sub': subprocessors} only %}
+    {% endif %}
   </div>
 </div>
+{# Issue #875 : posture externe passive du fournisseur. #}
+{% include '@grcmanager/tabs/supplier_posture.html.twig' with {'posture': posture ?? null} only %}
