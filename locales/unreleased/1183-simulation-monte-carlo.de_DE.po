@@ -5,20 +5,11 @@ msgstr ""
 msgid "\"After treatment\" uses the values after treatment of the financial estimates; a risk without them keeps its loss. The risks are simulated independently and the portfolio adds them up year by year."
 msgstr "„Nach der Behandlung“ verwendet die Werte nach der Behandlung der finanziellen Schätzungen; ein Risiko ohne diese behält seinen Verlust. Die Risiken werden unabhängig simuliert, und das Portfolio addiert sie Jahr für Jahr."
 
-msgid "%1$d risks simulated: %2$d from their financial estimate, %3$d from their loss history."
-msgstr "%1$d Risiken simuliert: %2$d nach ihrer finanziellen Schätzung, %3$d nach ihrer Verlusthistorie."
-
 msgid "%1$s simulated years, seed %2$d."
 msgstr "%1$s simulierte Jahre, Startwert %2$d."
 
 msgid "%1$s simulated years, seed %2$d. It takes a few seconds."
 msgstr "%1$s simulierte Jahre, Startwert %2$d. Die Berechnung dauert einige Sekunden."
-
-msgid "%d open risks have neither a financial estimate nor a real loss over the period and are left out."
-msgstr "%d offene Risiken haben weder eine finanzielle Schätzung noch einen realen Verlust im Zeitraum und werden nicht simuliert."
-
-msgid "%d risks have values after treatment; the others keep their loss."
-msgstr "%d Risiken haben Werte nach der Behandlung; die anderen behalten ihren Verlust."
 
 msgid "A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %."
 msgstr "Ein Punkt (X, Y) bedeutet: Der Verlust des Jahres übersteigt X mit einer Wahrscheinlichkeit von Y %."
@@ -71,6 +62,9 @@ msgstr "Wie funktioniert die Simulation?"
 msgid "ISO/IEC 27001, clauses 6.1.2 and 6.1.3"
 msgstr "ISO/IEC 27001, Abschnitte 6.1.2 und 6.1.3"
 
+msgid "It takes a few seconds."
+msgstr "Die Berechnung dauert einige Sekunden."
+
 msgid "Last simulation: %1$s by %2$s"
 msgstr "Letzte Simulation: %1$s von %2$s"
 
@@ -113,6 +107,9 @@ msgstr "Jedes zweite Jahr (P50, Median)"
 msgid "Only a person who can modify the risk register can run the simulation."
 msgstr "Nur eine Person, die das Risikoregister ändern darf, kann die Simulation starten."
 
+msgid "Open risks left out, with neither a financial estimate nor a real loss over the period: %d."
+msgstr "Nicht simulierte offene Risiken, ohne finanzielle Schätzung und ohne realen Verlust im Zeitraum: %d."
+
 msgid "P95 after treatment"
 msgstr "P95 nach der Behandlung"
 
@@ -140,6 +137,12 @@ msgstr "Tausendfach wiederholt ergibt dies die Bandbreite möglicher Jahre: P90 
 msgid "Risks or loss events have changed since this simulation: run it again to update the figures."
 msgstr "Risiken oder Verlustereignisse haben sich seit dieser Simulation geändert: Starten Sie sie erneut, um die Zahlen zu aktualisieren."
 
+msgid "Risks simulated: %1$d (from their financial estimate: %2$d, from their loss history: %3$d)."
+msgstr "Simulierte Risiken: %1$d (nach ihrer finanziellen Schätzung: %2$d, nach ihrer Verlusthistorie: %3$d)."
+
+msgid "Risks with values after treatment: %d; the others keep their loss."
+msgstr "Risiken mit Werten nach der Behandlung: %d; die anderen behalten ihren Verlust."
+
 msgid "Run the simulation"
 msgstr "Simulation starten"
 
@@ -158,8 +161,8 @@ msgstr "Simulierte Jahre"
 msgid "Simulation"
 msgstr "Simulation"
 
-msgid "Simulation done: %1$d risks, %2$s simulated years."
-msgstr "Simulation abgeschlossen: %1$d Risiken, %2$s simulierte Jahre."
+msgid "Simulation done (risks: %1$d, simulated years: %2$s)."
+msgstr "Simulation abgeschlossen (Risiken: %1$d, simulierte Jahre: %2$s)."
 
 msgid "The cost of a loss comes from the financial estimate of the risk (minimum, most likely and maximum loss, PERT distribution). Without an estimate, it comes from the real losses of the last %d years (lognormal distribution fitted on their amounts): the average simulated year then matches the annual loss expectancy of the history."
 msgstr "Die Kosten eines Verlusts stammen aus der finanziellen Schätzung des Risikos (minimaler, wahrscheinlichster und maximaler Verlust, PERT-Verteilung). Ohne Schätzung stammen sie aus den realen Verlusten der letzten %d Jahre (an ihre Beträge angepasste Lognormalverteilung): Das simulierte Durchschnittsjahr entspricht dann dem erwarteten jährlichen Verlust der Historie."

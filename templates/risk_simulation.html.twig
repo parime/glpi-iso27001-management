@@ -67,7 +67,12 @@
                <form method="post" action="{{ run_url }}">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                   <button type="submit" name="run_simulation" value="1" class="btn btn-primary"><i class="ti ti-player-play me-1"></i>{{ __('Run the simulation', 'grcmanager') }}</button>
-                  <div class="form-hint mt-1">{{ __('%1$s simulated years, seed %2$d. It takes a few seconds.', 'grcmanager')|format(iterations, seed) }}</div>
+                  {# Réglages déjà rappelés avec le dernier résultat, sauf s'ils ont changé depuis. #}
+                  {% if result and not result.other_settings %}
+                     <div class="form-hint mt-1">{{ __('It takes a few seconds.', 'grcmanager') }}</div>
+                  {% else %}
+                     <div class="form-hint mt-1">{{ __('%1$s simulated years, seed %2$d. It takes a few seconds.', 'grcmanager')|format(iterations, seed) }}</div>
+                  {% endif %}
                </form>
             {% else %}
                <p class="small text-secondary mb-0"><i class="ti ti-lock me-1"></i>{{ __('Only a person who can modify the risk register can run the simulation.', 'grcmanager') }}</p>
@@ -90,9 +95,9 @@
          </div>
          <div class="card-body">
             <p class="small text-secondary">
-               {{ __('%1$d risks simulated: %2$d from their financial estimate, %3$d from their loss history.', 'grcmanager')|format(result.simulated, result.estimate, result.history) }}
+               {{ __('Risks simulated: %1$d (from their financial estimate: %2$d, from their loss history: %3$d).', 'grcmanager')|format(result.simulated, result.estimate, result.history) }}
                {% if result.without > 0 %}
-                  {{ __('%d open risks have neither a financial estimate nor a real loss over the period and are left out.', 'grcmanager')|format(result.without) }}
+                  {{ __('Open risks left out, with neither a financial estimate nor a real loss over the period: %d.', 'grcmanager')|format(result.without) }}
                {% endif %}
             </p>
             <div class="row g-3">
@@ -126,7 +131,7 @@
                   {% if result.treated == 0 %}
                      <p class="small text-secondary mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No risk has values after treatment yet: both columns are equal. Fill in the "After treatment" column of the financial estimate of the risks.', 'grcmanager') }}</p>
                   {% else %}
-                     <p class="small text-secondary mb-0">{{ __('%d risks have values after treatment; the others keep their loss.', 'grcmanager')|format(result.treated) }}</p>
+                     <p class="small text-secondary mb-0">{{ __('Risks with values after treatment: %d; the others keep their loss.', 'grcmanager')|format(result.treated) }}</p>
                   {% endif %}
                </div>
                <div class="col-xl-7">

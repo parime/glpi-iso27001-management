@@ -5,20 +5,11 @@ msgstr ""
 msgid "\"After treatment\" uses the values after treatment of the financial estimates; a risk without them keeps its loss. The risks are simulated independently and the portfolio adds them up year by year."
 msgstr "«Dopo il trattamento» usa i valori dopo il trattamento delle stime finanziarie; un rischio senza tali valori mantiene la sua perdita. I rischi sono simulati in modo indipendente e il portafoglio li somma anno per anno."
 
-msgid "%1$d risks simulated: %2$d from their financial estimate, %3$d from their loss history."
-msgstr "%1$d rischi simulati: %2$d in base alla stima finanziaria, %3$d in base allo storico delle perdite."
-
 msgid "%1$s simulated years, seed %2$d."
 msgstr "%1$s anni simulati, seme %2$d."
 
 msgid "%1$s simulated years, seed %2$d. It takes a few seconds."
 msgstr "%1$s anni simulati, seme %2$d. Il calcolo richiede alcuni secondi."
-
-msgid "%d open risks have neither a financial estimate nor a real loss over the period and are left out."
-msgstr "%d rischi aperti non hanno né stima finanziaria né perdite reali nel periodo e non sono simulati."
-
-msgid "%d risks have values after treatment; the others keep their loss."
-msgstr "%d rischi hanno valori dopo il trattamento; gli altri mantengono la loro perdita."
 
 msgid "A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %."
 msgstr "Un punto (X, Y) si legge: la perdita dell'anno supera X con una probabilità di Y %."
@@ -71,6 +62,9 @@ msgstr "Come funziona la simulazione?"
 msgid "ISO/IEC 27001, clauses 6.1.2 and 6.1.3"
 msgstr "ISO/IEC 27001, punti 6.1.2 e 6.1.3"
 
+msgid "It takes a few seconds."
+msgstr "Il calcolo richiede alcuni secondi."
+
 msgid "Last simulation: %1$s by %2$s"
 msgstr "Ultima simulazione: %1$s da %2$s"
 
@@ -113,6 +107,9 @@ msgstr "Un anno su due (P50, mediana)"
 msgid "Only a person who can modify the risk register can run the simulation."
 msgstr "Solo chi può modificare il registro dei rischi può avviare la simulazione."
 
+msgid "Open risks left out, with neither a financial estimate nor a real loss over the period: %d."
+msgstr "Rischi aperti non simulati, senza stima finanziaria né perdite reali nel periodo: %d."
+
 msgid "P95 after treatment"
 msgstr "P95 dopo il trattamento"
 
@@ -140,6 +137,12 @@ msgstr "Ripetuto migliaia di volte, fornisce la gamma degli anni possibili: P90 
 msgid "Risks or loss events have changed since this simulation: run it again to update the figures."
 msgstr "Rischi o eventi di perdita sono cambiati da questa simulazione: riavviarla per aggiornare i valori."
 
+msgid "Risks simulated: %1$d (from their financial estimate: %2$d, from their loss history: %3$d)."
+msgstr "Rischi simulati: %1$d (in base alla stima finanziaria: %2$d, in base allo storico delle perdite: %3$d)."
+
+msgid "Risks with values after treatment: %d; the others keep their loss."
+msgstr "Rischi con valori dopo il trattamento: %d; gli altri mantengono la loro perdita."
+
 msgid "Run the simulation"
 msgstr "Avvia la simulazione"
 
@@ -158,8 +161,8 @@ msgstr "Anni simulati"
 msgid "Simulation"
 msgstr "Simulazione"
 
-msgid "Simulation done: %1$d risks, %2$s simulated years."
-msgstr "Simulazione completata: %1$d rischi, %2$s anni simulati."
+msgid "Simulation done (risks: %1$d, simulated years: %2$s)."
+msgstr "Simulazione completata (rischi: %1$d, anni simulati: %2$s)."
 
 msgid "The cost of a loss comes from the financial estimate of the risk (minimum, most likely and maximum loss, PERT distribution). Without an estimate, it comes from the real losses of the last %d years (lognormal distribution fitted on their amounts): the average simulated year then matches the annual loss expectancy of the history."
 msgstr "Il costo di una perdita deriva dalla stima finanziaria del rischio (perdita minima, più probabile e massima, distribuzione PERT). Senza stima, deriva dalle perdite reali degli ultimi %d anni (distribuzione lognormale adattata ai loro importi): l'anno simulato medio coincide allora con la perdita annua attesa dello storico."
