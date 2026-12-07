@@ -85,7 +85,7 @@ final class ScoutSuiteReportTest extends TestCase
             ],
             $mfa['frameworks']
         );
-        $this->assertStringContainsString('Enable MFA for the root account', $mfa['remediation']);
+        $this->assertSame(1, preg_match('/^Enable MFA for the root/', $mfa['remediation']));
         $this->assertStringContainsString('securityhub-cis-controls-1.13', $mfa['remediation']);
 
         $sg = $findings['ec2-security-group-opens-all-ports-to-all'];
