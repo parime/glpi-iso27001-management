@@ -62,12 +62,12 @@ final class ZabbixMonitoringFeature implements
     public static function dashboardCards(): array
     {
         return [
-            // Issue #945 : actifs critiques non supervisés, après la couverture MFA des administrateurs.
+            // Issue #945 : actifs critiques non supervisés, après la conformité des correctifs.
             'grcmanager_nms_unmonitored_critical' => [
                 'widgettype' => ['bigNumber'],
                 'label'      => __('Critical assets not monitored (NMS)', 'grcmanager'),
                 'provider'   => ZabbixMonitoring::class . '::unmonitoredCriticalCard',
-                'after'      => 'grcmanager_mfa_admin_rate',
+                'after'      => 'grcmanager_patch_compliance_rate',
             ],
         ];
     }
