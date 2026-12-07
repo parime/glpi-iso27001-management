@@ -754,7 +754,9 @@ class LogCoverage extends CommonGLPI
         $entity = (int) Session::getActiveEntity();
         if ($fetch['error'] !== '' || !$fetch['complete']) {
             $error = $fetch['error'] !== '' ? $fetch['error'] : LogApiClient::ERROR_INCOMPLETE;
-            LogApiConfig::saveLastRead($platform, ['date' => $now, 'error' => $error, 'hosts' => 0, 'entity' => $entity]);
+            LogApiConfig::saveLastRead($platform, [
+                'date' => $now, 'error' => $error, 'hosts' => 0, 'entity' => $entity,
+            ]);
             AuditLog::record('import', self::class, 0, 0, 'failure', ['platform' => $platform, 'error' => $error]);
 
             return ['error' => $error] + $empty;
@@ -793,7 +795,10 @@ class LogCoverage extends CommonGLPI
 
         return match ($code) {
             LogApiClient::ERROR_CONFIG       => sprintf(
-                __('%s is not configured: enter the address of the server and the secret in the configuration.', 'grcmanager'),
+                __(
+                    '%s is not configured: enter the address of the server and the secret in the configuration.',
+                    'grcmanager'
+                ),
                 $name
             ),
             LogApiClient::ERROR_UNAUTHORIZED => sprintf(
@@ -809,11 +814,18 @@ class LogCoverage extends CommonGLPI
                 $name
             ),
             LogApiClient::ERROR_INTERNAL     => sprintf(
-                __('The %s server has an internal address: an administrator must allow internal addresses in the configuration of the plugin.', 'grcmanager'),
+                __(
+                    'The %s server has an internal address: an administrator must allow internal addresses in the '
+                        . 'configuration of the plugin.',
+                    'grcmanager'
+                ),
                 $name
             ),
             LogApiClient::ERROR_UNREACHABLE  => sprintf(
-                __('The %s server could not be reached: check the address, the port, the network and the certificate.', 'grcmanager'),
+                __(
+                    'The %s server could not be reached: check the address, the port, the network and the certificate.',
+                    'grcmanager'
+                ),
                 $name
             ),
             LogApiClient::ERROR_INCOMPLETE   => sprintf(
@@ -821,7 +833,10 @@ class LogCoverage extends CommonGLPI
                 $name
             ),
             LogApiClient::ERROR_TOO_MANY     => sprintf(
-                __('%1$s returned more than %2$d hosts: nothing was replaced. Import a CSV file instead.', 'grcmanager'),
+                __(
+                    '%1$s returned more than %2$d hosts: nothing was replaced. Import a CSV file instead.',
+                    'grcmanager'
+                ),
                 $name,
                 LogApiRules::MAX_HOSTS
             ),

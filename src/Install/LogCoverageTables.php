@@ -28,7 +28,8 @@ use Migration;
  *   Elastic/OpenSearch, Splunk, Wazuh ou d'un serveur syslog) : nom, adresse, dernier événement
  *   reçu. Un import remplace les lignes de la même plateforme dans la même entité (photographie).
  *   Aucun contenu de journal n'est stocké. Issue #924 : colonne origin (csv, ou api pour une
- *   lecture par l'API de Graylog, d'Elastic ou d'OpenSearch, de Splunk). Le rapprochement avec les actifs GLPI se fait à la lecture.
+ *   lecture par l'API de Graylog, d'Elastic ou d'OpenSearch, de Splunk). Le rapprochement avec les
+ *   actifs GLPI se fait à la lecture.
  * - PLATFORMS : déclaration, par plateforme et par entité, de la durée de conservation, de
  *   l'obligation qui l'impose et de la synchronisation des horloges (NTP).
  *

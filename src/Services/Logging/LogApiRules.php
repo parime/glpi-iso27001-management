@@ -51,7 +51,8 @@ namespace GlpiPlugin\Grcmanager\Services\Logging;
  *   (POST search/jobs : search, exec_mode=blocking, earliest_time, latest_time, max_count, timeout ;
  *   réponse <response><sid>…</sid></response> ; GET search/v2/jobs/{search_id}/results :
  *   output_mode=json, count=0 = tous les résultats ; réponse { results: [...] }).
- *   Commande metadata : https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.0/search-commands/metadata
+ *   Commande metadata :
+ *   https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.0/search-commands/metadata
  *   (« | metadata type=hosts index=* » : host, lastTime = dernier événement, recentTime = dernière
  *   indexation). Le format JSON de lastTime n'est pas documenté (« timestamp ») : époque en secondes
  *   (nombre ou texte) et date ISO 8601 sont acceptées.
@@ -234,7 +235,10 @@ final class LogApiRules
         foreach ($hosts as $host) {
             $key = mb_strtolower($host['host']);
             if (isset($merged[$key])) {
-                $merged[$key]['last_event'] = LogCoverageRules::latest($merged[$key]['last_event'], $host['last_event']);
+                $merged[$key]['last_event'] = LogCoverageRules::latest(
+                    $merged[$key]['last_event'],
+                    $host['last_event']
+                );
                 continue;
             }
             $merged[$key] = $host;

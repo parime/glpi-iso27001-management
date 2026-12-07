@@ -40,8 +40,12 @@ final class LogApiClientTest extends TestCase
      * @param \Closure(string, string, ?string): array{0: int, 1: string} $server méthode, chemin, corps => réponse
      * @param array<string, string> $options
      */
-    private function client(string $platform, \Closure $server, array $options = [], string $secret = self::SECRET): LogApiClient
-    {
+    private function client(
+        string $platform,
+        \Closure $server,
+        array $options = [],
+        string $secret = self::SECRET
+    ): LogApiClient {
         $this->calls = [];
 
         return new LogApiClient(
@@ -115,7 +119,12 @@ final class LogApiClientTest extends TestCase
 
     public function testGraylogErrorsReplaceNothing(): void
     {
-        foreach ([[401, LogApiClient::ERROR_UNAUTHORIZED], [403, LogApiClient::ERROR_FORBIDDEN], [500, LogApiClient::ERROR_STATUS]] as [$status, $error]) {
+        $cases = [
+            [401, LogApiClient::ERROR_UNAUTHORIZED],
+            [403, LogApiClient::ERROR_FORBIDDEN],
+            [500, LogApiClient::ERROR_STATUS],
+        ];
+        foreach ($cases as [$status, $error]) {
             $result = $this->client(Rules::GRAYLOG, static fn (): array => [$status, '{}'])->fetch(30);
             $this->assertSame($error, $result['error']);
             $this->assertFalse($result['complete']);
@@ -139,7 +148,10 @@ final class LogApiClientTest extends TestCase
             $buckets[] = [
                 'key'       => ['host' => $host],
                 'doc_count' => 3,
-                'last'      => ['value' => 1764583200000.0 + $i * 1000, 'value_as_string' => '2025-12-01T10:00:00.000Z'],
+                'last'      => [
+                    'value'           => 1764583200000.0 + $i * 1000,
+                    'value_as_string' => '2025-12-01T10:00:00.000Z',
+                ],
             ];
         }
         $aggregation = ['buckets' => $buckets];
@@ -150,7 +162,9 @@ final class LogApiClientTest extends TestCase
         return (string) json_encode([
             'took'         => 5,
             'timed_out'    => false,
-            '_shards'      => ['total' => 2, 'successful' => $failedShard ? 1 : 2, 'skipped' => 0, 'failed' => $failedShard ? 1 : 0],
+            '_shards'      => [
+                'total' => 2, 'successful' => $failedShard ? 1 : 2, 'skipped' => 0, 'failed' => $failedShard ? 1 : 0,
+            ],
             'hits'         => ['total' => ['value' => 10, 'relation' => 'gte'], 'max_score' => null, 'hits' => []],
             'aggregations' => ['hosts' => $aggregation],
         ]);
@@ -206,7 +220,8 @@ final class LogApiClientTest extends TestCase
         );
         $this->assertStringEndsWith('/' . Rules::DEFAULT_INDEX . '/_search', $this->calls[0]['url']);
 
-        $missing = $this->client(Rules::ELASTIC, static fn (): array => [404, '{"error":{"type":"index_not_found_exception"}}']);
+        $notFound = '{"error":{"type":"index_not_found_exception"}}';
+        $missing = $this->client(Rules::ELASTIC, static fn (): array => [404, $notFound]);
         $this->assertSame(LogApiClient::ERROR_NOT_FOUND, $missing->fetch(30)['error']);
     }
 
@@ -219,16 +234,21 @@ final class LogApiClientTest extends TestCase
             static function (string $method, string $path): array {
                 if ($method === 'POST' && $path === '/services/search/jobs') {
                     // Réponse de POST search/jobs (exemple de la référence de l'API REST).
-                    return [201, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n  <sid>1764583200.924</sid>\n</response>\n"];
+                    return [201, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n"
+                        . "  <sid>1764583200.924</sid>\n</response>\n"];
                 }
-                if ($method === 'GET' && $path === '/services/search/v2/jobs/1764583200.924/results?output_mode=json&count=0') {
+                $results = '/services/search/v2/jobs/1764583200.924/results?output_mode=json&count=0';
+                if ($method === 'GET' && $path === $results) {
                     // Forme de GET search/v2/jobs/{search_id}/results avec output_mode=json.
                     return [200, (string) json_encode([
                         'init_offset' => 0,
                         'messages'    => [],
                         'preview'     => false,
                         'results'     => [
-                            ['firstTime' => '1764000000', 'host' => 'srv-app01', 'lastTime' => '1764583200', 'recentTime' => '1764583260', 'totalCount' => '42', 'type' => 'hosts'],
+                            [
+                                'firstTime' => '1764000000', 'host' => 'srv-app01', 'lastTime' => '1764583200',
+                                'recentTime' => '1764583260', 'totalCount' => '42', 'type' => 'hosts',
+                            ],
                             ['host' => '192.0.2.20', 'lastTime' => '1764496800', 'type' => 'hosts'],
                         ],
                     ])];
@@ -276,7 +296,9 @@ final class LogApiClientTest extends TestCase
             self::BASE,
             self::SECRET,
             [],
-            static fn (): array => ['status' => 0, 'body' => '', 'retry_after' => 0, 'error' => 'internal_address: 192.0.2.1']
+            static fn (): array => [
+                'status' => 0, 'body' => '', 'retry_after' => 0, 'error' => 'internal_address: 192.0.2.1',
+            ]
         );
         $this->assertSame(LogApiClient::ERROR_INTERNAL, $internal->fetch(30)['error']);
         $down = new LogApiClient(
@@ -284,7 +306,9 @@ final class LogApiClientTest extends TestCase
             self::BASE,
             self::SECRET,
             [],
-            static fn (): array => ['status' => 0, 'body' => '', 'retry_after' => 0, 'error' => 'transport_error: timeout']
+            static fn (): array => [
+                'status' => 0, 'body' => '', 'retry_after' => 0, 'error' => 'transport_error: timeout',
+            ]
         );
         $this->assertSame(LogApiClient::ERROR_UNREACHABLE, $down->fetch(30)['error']);
     }

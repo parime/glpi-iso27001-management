@@ -327,7 +327,8 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
      */
     private function graylog(array $hosts, int $status = 200): LogApiClient
     {
-        $rows = array_map(static fn (string $host): array => [$host, gmdate('Y-m-d\\TH:i:s.000\\Z', time() - 600)], $hosts);
+        $date = gmdate('Y-m-d\\TH:i:s.000\\Z', time() - 600);
+        $rows = array_map(static fn (string $host): array => [$host, $date], $hosts);
 
         return new LogApiClient(
             'graylog',
@@ -357,11 +358,16 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
 
         $failed = LogCoverage::importFromApi('graylog', $this->graylog([], 401));
         $this->assertSame(LogApiClient::ERROR_UNAUTHORIZED, $failed['error']);
-        $this->assertSame(1, countElementsInTable(LogCoverageTables::HOSTS, $where + ['origin' => 'csv']), 'Import gardé.');
+        $this->assertSame(
+            1,
+            countElementsInTable(LogCoverageTables::HOSTS, $where + ['origin' => 'csv']),
+            'Import gardé.'
+        );
         $this->assertSame(LogApiClient::ERROR_UNAUTHORIZED, LogApiConfig::lastRead('graylog')['error']);
         $this->assertNotSame('', LogCoverage::apiErrorMessage($failed['error'], 'graylog'));
 
-        $read = LogCoverage::importFromApi('graylog', $this->graylog([$this->host('srv-stale'), 'inconnu-api.example.test']));
+        $hosts = [$this->host('srv-stale'), 'inconnu-api.example.test'];
+        $read = LogCoverage::importFromApi('graylog', $this->graylog($hosts));
         $this->assertSame('', $read['error']);
         $this->assertSame(2, $read['imported']);
         $this->assertSame(1, $read['matched']);
@@ -370,12 +376,16 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', LogApiConfig::lastRead('graylog')['error']);
         $this->assertSame(Rules::STATUS_OK, $this->row($this->pc['server_stale'])['status']);
         $this->assertFalse($this->row($this->pc['server_stale'])['undated']);
-        $this->assertSame(Rules::STATUS_SILENT, $this->row($this->pc['server_ok'])['status'], 'Lecture complète : remplacée.');
+        $this->assertSame(
+            Rules::STATUS_SILENT,
+            $this->row($this->pc['server_ok'])['status'],
+            'Lecture complète : remplacée.'
+        );
         $platforms = LogCoverage::pageData()['platforms'];
         $this->assertTrue($platforms[0]['api']);
 
         // Relancer la lecture ne crée aucun doublon.
-        LogCoverage::importFromApi('graylog', $this->graylog([$this->host('srv-stale'), 'inconnu-api.example.test']));
+        LogCoverage::importFromApi('graylog', $this->graylog($hosts));
         $this->assertSame(2, countElementsInTable(LogCoverageTables::HOSTS, $where));
 
         // Carte du tableau de bord et constat : l'actif critique n'envoie rien, conservation trop courte.
@@ -404,7 +414,8 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
         $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
         try {
-            $this->assertSame('rights', LogCoverage::importFromApi('graylog', $this->graylog(['x.example.test']))['error']);
+            $denied = LogCoverage::importFromApi('graylog', $this->graylog(['x.example.test']));
+            $this->assertSame('rights', $denied['error']);
             LogCoverage::pageData();
             LogCoverage::criticalWithoutLogsCard();
             LogCoverage::readinessFact();

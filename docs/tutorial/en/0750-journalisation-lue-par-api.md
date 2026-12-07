@@ -1,6 +1,6 @@
 ### Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
 
-Follow-up of {{step:0410-check-assets-send-logs.md}}: instead of exporting the list of hosts of each
+Follow-up of {{step:0410-check-assets-send-logs}}: instead of exporting the list of hosts of each
 log platform, GLPI can read it itself, read-only and only when you click.
 
 1. In Setup > Plugins > GRC Manager, **Connectors** tab, block **Read the log platforms directly**,

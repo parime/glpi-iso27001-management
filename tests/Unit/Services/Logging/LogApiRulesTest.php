@@ -29,8 +29,14 @@ final class LogApiRulesTest extends TestCase
 {
     public function testBaseUrl(): void
     {
-        $this->assertSame('https://graylog.example.test:9000', Rules::normalizeBaseUrl('https://graylog.example.test:9000/api/'));
-        $this->assertSame('https://splunk.example.test:8089', Rules::normalizeBaseUrl('https://splunk.example.test:8089/services'));
+        $this->assertSame(
+            'https://graylog.example.test:9000',
+            Rules::normalizeBaseUrl('https://graylog.example.test:9000/api/')
+        );
+        $this->assertSame(
+            'https://splunk.example.test:8089',
+            Rules::normalizeBaseUrl('https://splunk.example.test:8089/services')
+        );
         $this->assertSame('https://192.0.2.5/logs', Rules::normalizeBaseUrl('https://192.0.2.5/logs/'));
         $this->assertNull(Rules::normalizeBaseUrl('http://graylog.example.test'), 'http seulement si autorisé.');
         $this->assertSame('http://graylog.example.test', Rules::normalizeBaseUrl('http://graylog.example.test', true));

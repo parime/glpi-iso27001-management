@@ -1,6 +1,6 @@
 ### Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
 
-Suite de {{step:0410-check-assets-send-logs.md}} : au lieu d'exporter la liste des hôtes de chaque
+Suite de {{step:0410-check-assets-send-logs}} : au lieu d'exporter la liste des hôtes de chaque
 plateforme de journaux, GLPI peut la lire lui-même, en lecture seule et seulement quand vous
 cliquez.
 
