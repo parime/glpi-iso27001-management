@@ -196,3 +196,7 @@ msgstr "O que a ferramenta encontrou"
 
 msgid "fixed on %s"
 msgstr "corrigida em %s"
+
+msgctxt "masculine"
+msgid "Open"
+msgstr "Aberto"
