@@ -1,0 +1,286 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d exposed service(s) imported, %2$d without a known asset"
+msgstr "%1$d exponierte(r) Dienst(e) importiert, %2$d ohne bekanntes Asset"
+
+msgid "%d CVE"
+msgid_plural "%d CVE"
+msgstr[0] "%d CVE"
+msgstr[1] "%d CVE"
+
+msgid "%d certificate"
+msgid_plural "%d certificates"
+msgstr[0] "%d Zertifikat"
+msgstr[1] "%d Zertifikate"
+
+msgid "%d domain watched"
+msgid_plural "%d domains watched"
+msgstr[0] "%d überwachte Domain"
+msgstr[1] "%d überwachte Domains"
+
+msgid "%d imported service removed."
+msgid_plural "%d imported services removed."
+msgstr[0] "%d importierter Dienst entfernt."
+msgstr[1] "%d importierte Dienste entfernt."
+
+msgid "%d publication not declared"
+msgid_plural "%d publications not declared"
+msgstr[0] "%d Veröffentlichung nicht erfasst"
+msgstr[1] "%d Veröffentlichungen nicht erfasst"
+
+msgid "%d published name(s) found"
+msgstr "%d veröffentlichte(r) Name(n) gefunden"
+
+msgid "%d unknown to the inventory"
+msgstr "%d im Inventar unbekannt"
+
+msgid "%d without a known asset"
+msgid_plural "%d without a known asset"
+msgstr[0] "%d ohne bekanntes Asset"
+msgstr[1] "%d ohne bekanntes Asset"
+
+msgid "A certificate covers every name under this one"
+msgstr "Ein Zertifikat deckt alle Namen unterhalb dieses Namens ab"
+
+msgid "Added in the current entity, disabled: nothing is searched until you enable it."
+msgstr "Wird in der aktuellen Einheit deaktiviert hinzugefügt: Es wird nichts gesucht, bis Sie sie aktivieren."
+
+msgid "Address refused by the outgoing connection policy"
+msgstr "Adresse durch die Richtlinie für ausgehende Verbindungen abgelehnt"
+
+msgid "Answer too large"
+msgstr "Antwort zu groß"
+
+msgid "Ask an administrator to enable it."
+msgstr "Bitten Sie einen Administrator, sie zu aktivieren."
+
+msgid "At most %d domains per entity."
+msgstr "Höchstens %d Domains pro Einheit."
+
+msgid "At most %s."
+msgstr "Höchstens %s."
+
+msgid "Can take up to a minute: the public service is sometimes slow."
+msgstr "Kann bis zu einer Minute dauern: Der öffentliche Dienst ist manchmal langsam."
+
+msgid "Certificate %s"
+msgstr "Zertifikat %s"
+
+msgid "Certificate logs"
+msgstr "Zertifikatsprotokolle"
+
+msgid "Certificate logs and imported exports"
+msgstr "Zertifikatsprotokolle und importierte Exporte"
+
+msgid "Choose the source of the export."
+msgstr "Wählen Sie die Quelle des Exports."
+
+msgid "DNS record of %s"
+msgstr "DNS-Eintrag von %s"
+
+msgid "Declare the application"
+msgstr "Anwendung erfassen"
+
+msgid "Declare the publication"
+msgstr "Veröffentlichung erfassen"
+
+msgid "Domain added, not enabled yet: enable it to allow the search."
+msgstr "Domain hinzugefügt, noch nicht aktiviert: Aktivieren Sie sie, um die Suche zu erlauben."
+
+msgid "Domain removed from the watch list."
+msgstr "Domain aus der Überwachungsliste entfernt."
+
+msgid "Domain to watch"
+msgstr "Zu überwachende Domain"
+
+msgid "Domains searched"
+msgstr "Gesuchte Domains"
+
+msgid "Domains searched per run of the automatic task"
+msgstr "Pro Lauf der automatischen Aktion gesuchte Domains"
+
+msgid "Enable it in the Connectors tab of the configuration"
+msgstr "Im Reiter Konnektoren der Konfiguration aktivieren"
+
+msgid "Enable the search in the certificate transparency logs"
+msgstr "Suche in den Certificate-Transparency-Protokollen aktivieren"
+
+msgid "Enter a domain name only, for example example.org (no address, no https://)."
+msgstr "Geben Sie nur einen Domainnamen ein, zum Beispiel example.org (keine Adresse, kein https://)."
+
+msgid "Export file"
+msgstr "Exportdatei"
+
+msgid "Export imported: %1$d new service(s), %2$d updated, %3$d line(s) ignored, %4$d name(s) of the watched domains added."
+msgstr "Export importiert: %1$d neue(r) Dienst(e), %2$d aktualisiert, %3$d Zeile(n) ignoriert, %4$d Name(n) der überwachten Domains hinzugefügt."
+
+msgid "Exposed services (imported exports)"
+msgstr "Exponierte Dienste (importierte Exporte)"
+
+msgid "Exposed services imported"
+msgstr "Importierte exponierte Dienste"
+
+msgid "External attack surface"
+msgstr "Externe Angriffsfläche"
+
+msgid "External attack surface settings saved."
+msgstr "Einstellungen der externen Angriffsfläche gespeichert."
+
+msgid "External attack surface: periodic search of the subdomains in the certificate transparency logs"
+msgstr "Externe Angriffsfläche: regelmäßige Suche der Subdomains in den Certificate-Transparency-Protokollen"
+
+msgid "Have an administrator enable the search and the watched domains (Configuration, Connectors tab), click \"Search now\", then handle the names unknown to the inventory: declare the application, declare its publication in the network flows, or mark the name as reviewed. Nothing is launched and nothing is changed automatically; Shodan and Censys are never queried."
+msgstr "Lassen Sie einen Administrator die Suche und die überwachten Domains aktivieren (Konfiguration, Reiter Konnektoren), klicken Sie auf „Jetzt suchen“ und bearbeiten Sie dann die im Inventar unbekannten Namen: Anwendung erfassen, ihre Veröffentlichung in den Netzwerkflüssen erfassen oder den Namen als geprüft markieren. Nichts wird automatisch gestartet oder geändert; Shodan und Censys werden nie abgefragt."
+
+msgid "ISO/IEC 27001, controls A.5.9, A.8.20 and A.8.22"
+msgstr "ISO/IEC 27001, Maßnahmen A.5.9, A.8.20 und A.8.22"
+
+msgid "Import an export from Shodan or Censys"
+msgstr "Export aus Shodan oder Censys importieren"
+
+msgid "In the inventory"
+msgstr "Im Inventar"
+
+msgid "Item not found."
+msgstr "Element nicht gefunden."
+
+msgid "JSON host records of Censys Search (result list of the command line tool, or a single host)."
+msgstr "JSON-Hostdatensätze von Censys Search (Ergebnisliste des Kommandozeilenwerkzeugs oder ein einzelner Host)."
+
+msgid "Known and declared"
+msgstr "Bekannt und erfasst"
+
+msgid "Last search"
+msgstr "Letzte Suche"
+
+msgid "Looks for the subdomains of your domains in the public certificate transparency logs, through the free public search service %s. Only the domain name is sent; no server of yours is contacted and no port is scanned. Disabled by default because it makes outgoing HTTPS requests; each domain must also be enabled below."
+msgstr "Sucht die Subdomains Ihrer Domains in den öffentlichen Certificate-Transparency-Protokollen über den kostenlosen öffentlichen Suchdienst %s. Nur der Domainname wird gesendet; keiner Ihrer Server wird kontaktiert und kein Port wird gescannt. Standardmäßig deaktiviert, da ausgehende HTTPS-Anfragen gestellt werden; jede Domain muss zusätzlich unten aktiviert werden."
+
+msgid "Manage the domains"
+msgstr "Domains verwalten"
+
+msgid "Mark as reviewed"
+msgstr "Als geprüft markieren"
+
+msgid "Names"
+msgstr "Namen"
+
+msgid "Names found"
+msgstr "Gefundene Namen"
+
+msgid "Never searched"
+msgstr "Nie gesucht"
+
+msgid "No domain watched yet. Add the domains your organisation owns (for example example.org), then enable the ones to search."
+msgstr "Noch keine überwachte Domain. Fügen Sie die Domains Ihrer Organisation hinzu (zum Beispiel example.org) und aktivieren Sie dann die zu durchsuchenden."
+
+msgid "No domain watched yet: an administrator adds and enables them in the Connectors tab of the configuration."
+msgstr "Noch keine überwachte Domain: Ein Administrator fügt sie im Reiter Konnektoren der Konfiguration hinzu und aktiviert sie."
+
+msgid "No export imported yet."
+msgstr "Noch kein Export importiert."
+
+msgid "No name found yet: search an enabled domain, or import an export below."
+msgstr "Noch kein Name gefunden: Durchsuchen Sie eine aktivierte Domain oder importieren Sie unten einen Export."
+
+msgid "Nothing matches this name."
+msgstr "Nichts entspricht diesem Namen."
+
+msgid "Optional. GLPI never queries Shodan or Censys: choose a file your team has already downloaded. The file is read then forgotten; importing it again updates the same lines, without duplicates."
+msgstr "Optional. GLPI fragt Shodan oder Censys nie ab: Wählen Sie eine Datei, die Ihr Team bereits heruntergeladen hat. Die Datei wird gelesen und dann verworfen; ein erneuter Import aktualisiert dieselben Zeilen ohne Duplikate."
+
+msgid "Proposals"
+msgstr "Vorschläge"
+
+msgid "Publication not declared"
+msgstr "Veröffentlichung nicht erfasst"
+
+msgid "Published names"
+msgstr "Veröffentlichte Namen"
+
+msgid "Published names found"
+msgstr "Gefundene veröffentlichte Namen"
+
+msgid "Published on the Internet (network flows)"
+msgstr "Im Internet veröffentlicht (Netzwerkflüsse)"
+
+msgid "Remove the %s import"
+msgstr "Import %s entfernen"
+
+msgid "Remove the services imported from this source in the current entity?"
+msgstr "Die aus dieser Quelle importierten Dienste in der aktuellen Einheit entfernen?"
+
+msgid "Remove this domain and the names found for it? Nothing is changed outside GLPI."
+msgstr "Diese Domain und die dafür gefundenen Namen entfernen? Außerhalb von GLPI wird nichts geändert."
+
+msgid "Results: Assets > Asset security > External attack surface."
+msgstr "Ergebnisse: Inventar > Sicherheit des Inventars > Externe Angriffsfläche."
+
+msgid "Review again"
+msgstr "Erneut prüfen"
+
+msgid "Search done"
+msgstr "Suche durchgeführt"
+
+msgid "Search now"
+msgstr "Jetzt suchen"
+
+msgid "Seen in"
+msgstr "Gesehen in"
+
+msgid "Service slow or unavailable, try again later"
+msgstr "Dienst langsam oder nicht verfügbar, versuchen Sie es später erneut"
+
+msgid "Shows what your organisation publishes on the Internet, including what the team may have forgotten: the subdomains found in the public certificate transparency logs and the exposed services of an export already made with Shodan or Censys. Each name is compared with the GLPI inventory (computers, network devices, applications, domain records, certificates), the network flows published on the Internet, the Traefik routes of the Docker inventory and the Uptime Kuma monitors. A name unknown to the inventory is reported."
+msgstr "Zeigt, was Ihre Organisation im Internet veröffentlicht, auch was das Team vergessen haben könnte: die in den öffentlichen Certificate-Transparency-Protokollen gefundenen Subdomains und die exponierten Dienste eines bereits mit Shodan oder Censys erstellten Exports. Jeder Name wird mit dem GLPI-Inventar (Computer, Netzwerkgeräte, Anwendungen, Domaineinträge, Zertifikate), den im Internet veröffentlichten Netzwerkflüssen, den Traefik-Routen des Docker-Inventars und den Uptime-Kuma-Monitoren verglichen. Ein im Inventar unbekannter Name wird gemeldet."
+
+msgid "The automatic task searches again the enabled domains not searched for %d days, oldest first."
+msgstr "Die automatische Aktion durchsucht die aktivierten, seit %d Tagen nicht durchsuchten Domains erneut, die ältesten zuerst."
+
+msgid "The file holds more services than the import keeps: only the first ones were kept."
+msgstr "Die Datei enthält mehr Dienste, als der Import übernimmt: Nur die ersten wurden übernommen."
+
+msgid "The file is not an export of the chosen source (Shodan: one JSON banner per line; Censys: JSON host records)."
+msgstr "Die Datei ist kein Export der gewählten Quelle (Shodan: ein JSON-Banner pro Zeile; Censys: JSON-Hostdatensätze)."
+
+msgid "The search in the certificate transparency logs is disabled, or this domain is not enabled."
+msgstr "Die Suche in den Certificate-Transparency-Protokollen ist deaktiviert, oder diese Domain ist nicht aktiviert."
+
+msgid "The search in the certificate transparency logs is disabled: no request leaves GLPI. You can still import an export already made with Shodan or Censys."
+msgstr "Die Suche in den Certificate-Transparency-Protokollen ist deaktiviert: Keine Anfrage verlässt GLPI. Sie können weiterhin einen bereits mit Shodan oder Censys erstellten Export importieren."
+
+msgid "The search only sends the domain name to the public service %s, which lists the certificates published in the certificate transparency logs. No server of yours is contacted."
+msgstr "Die Suche sendet nur den Domainnamen an den öffentlichen Dienst %s, der die in den Certificate-Transparency-Protokollen veröffentlichten Zertifikate auflistet. Keiner Ihrer Server wird kontaktiert."
+
+msgid "This domain is already watched in this entity."
+msgstr "Diese Domain wird in dieser Einheit bereits überwacht."
+
+msgid "Too many requests, try again later"
+msgstr "Zu viele Anfragen, versuchen Sie es später erneut"
+
+msgid "Traefik route of %s"
+msgstr "Traefik-Route von %s"
+
+msgid "Unknown to the inventory"
+msgstr "Im Inventar unbekannt"
+
+msgid "Unreadable answer from the service"
+msgstr "Unlesbare Antwort des Dienstes"
+
+msgid "Uptime Kuma monitor %s"
+msgstr "Uptime-Kuma-Monitor %s"
+
+msgid "Watched domains"
+msgstr "Überwachte Domains"
+
+msgid "Why (decommissioned, test...)"
+msgstr "Warum (außer Betrieb, Test...)"
+
+msgid "Wildcard certificate"
+msgstr "Wildcard-Zertifikat"
+
+msgid "data file of the website or of the \"shodan download\" command (.json or .json.gz, one banner per line)."
+msgstr "Datendatei der Website oder des Befehls „shodan download“ (.json oder .json.gz, ein Banner pro Zeile)."
