@@ -154,8 +154,13 @@ final class VersionCurrencyRules
      * @return array{status: string, reason: string, until: string}
      *         until : fin du délai de déploiement (Y-m-d), vide sinon.
      */
-    public static function evaluate(string $version, ?array $reference, array $signals, int $delayDays, string $today): array
-    {
+    public static function evaluate(
+        string $version,
+        ?array $reference,
+        array $signals,
+        int $delayDays,
+        string $today
+    ): array {
         if ($reference === null) {
             return self::result(self::STATUS_UNKNOWN, self::REASON_NO_REFERENCE);
         }
@@ -165,7 +170,9 @@ final class VersionCurrencyRules
         }
         $vendor = $reference['strength'] === self::STRENGTH_VENDOR;
         if ($order >= 0) {
-            return self::result(self::STATUS_CURRENT, $vendor ? self::REASON_VENDOR_CURRENT : self::REASON_WEAK_CURRENT);
+            $reason = $vendor ? self::REASON_VENDOR_CURRENT : self::REASON_WEAK_CURRENT;
+
+            return self::result(self::STATUS_CURRENT, $reason);
         }
         if (!$vendor) {
             return self::result(self::STATUS_TO_UPDATE, self::REASON_WEAK_OLDER);

@@ -343,7 +343,7 @@
          <h3 class="card-title"><i class="ti ti-versions me-2" aria-hidden="true"></i>{{ __('Status of the installed versions', 'grcmanager') }}</h3>
          {% for status in ['action_required', 'to_update', 'unknown', 'current'] %}
             {% if version_status.counts[status] %}
-               <span class="badge {{ status_badges[status][0] }} ms-2" title="{{ status_badges[status][2] }}"><i class="ti {{ status_badges[status][1] }} me-1" aria-hidden="true"></i>{{ version_status.counts[status] }}</span>
+               <span class="badge {{ status_badges[status][0] }} ms-2"><i class="ti {{ status_badges[status][1] }} me-1" aria-hidden="true"></i>{{ __('%1$s: %2$d', 'grcmanager')|format(status_badges[status][2], version_status.counts[status]) }}</span>
             {% endif %}
          {% endfor %}
       </div>
@@ -379,9 +379,9 @@
                      {% elseif row.reason == 'weak_older' %}
                         {{ __('Older than %s, the most recent version found in GLPI. This reference alone never requires an action.', 'grcmanager')|format(row.reference) }}
                      {% elseif row.reason == 'within_delay' %}
-                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: deployment delay until %5$s.', 'grcmanager')|format(row.reference, vendor, row.released, platform, row.until) }}
+                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: deployment delay until %5$s.', 'grcmanager')|format(row.reference, vendor, row.released|formatted_date, platform, row.until|formatted_date) }}
                      {% elseif row.reason == 'delay_over' %}
-                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: the deployment delay of %5$d days is over.', 'grcmanager')|format(row.reference, vendor, row.released, platform, version_status.delay) }}
+                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: the deployment delay of %5$d days is over.', 'grcmanager')|format(row.reference, vendor, row.released|formatted_date, platform, version_status.delay) }}
                      {% elseif row.reason == 'kev' %}
                         {{ __('An exploited vulnerability (CISA KEV) affects this exact version: no deployment delay. Version published by %1$s: %2$s.', 'grcmanager')|format(vendor, row.reference) }}
                      {% elseif row.reason == 'high_cvss' %}

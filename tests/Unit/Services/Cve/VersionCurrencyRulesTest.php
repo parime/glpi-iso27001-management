@@ -45,7 +45,8 @@ final class VersionCurrencyRulesTest extends TestCase
             Rules::evaluate('900.0.1.0', $reference, self::NO_SIGNAL, 7, '2099-03-12')
         );
         // Délai nul : action requise dès la publication.
-        $this->assertSame(Rules::STATUS_ACTION, Rules::evaluate('900.0.1.0', $reference, self::NO_SIGNAL, 0, '2099-03-05')['status']);
+        $noDelay = Rules::evaluate('900.0.1.0', $reference, self::NO_SIGNAL, 0, '2099-03-05');
+        $this->assertSame(Rules::STATUS_ACTION, $noDelay['status']);
     }
 
     public function testNoDelayForAnExploitedOrHighScoreCveOnTheExactVersion(): void
@@ -57,7 +58,10 @@ final class VersionCurrencyRulesTest extends TestCase
             Rules::evaluate('900.0.1.0', $reference, ['kev' => true, 'max_cvss' => 5.0], 7, self::TODAY)['reason']
         );
         $highScore = Rules::evaluate('900.0.1.0', $reference, ['kev' => false, 'max_cvss' => 7.0], 7, self::TODAY);
-        $this->assertSame([Rules::STATUS_ACTION, Rules::REASON_HIGH_CVSS], [$highScore['status'], $highScore['reason']]);
+        $this->assertSame(
+            [Rules::STATUS_ACTION, Rules::REASON_HIGH_CVSS],
+            [$highScore['status'], $highScore['reason']]
+        );
         $this->assertSame(
             Rules::REASON_WITHIN_DELAY,
             Rules::evaluate('900.0.1.0', $reference, ['kev' => false, 'max_cvss' => 6.9], 7, self::TODAY)['reason']
@@ -66,14 +70,15 @@ final class VersionCurrencyRulesTest extends TestCase
 
     public function testCurrentVersions(): void
     {
+        $published = self::vendor('900.0.2.0', '2099-03-09');
         $this->assertSame(
             Rules::REASON_VENDOR_CURRENT,
-            Rules::evaluate('900.0.2.0', self::vendor('900.0.2.0', '2099-03-09'), self::NO_SIGNAL, 7, self::TODAY)['reason']
+            Rules::evaluate('900.0.2.0', $published, self::NO_SIGNAL, 7, self::TODAY)['reason']
         );
         // Plus récente que la référence (pilote d'une version suivante) : à jour.
         $this->assertSame(
             Rules::STATUS_CURRENT,
-            Rules::evaluate('901.0.0.1', self::vendor('900.0.2.0', '2099-03-09'), self::NO_SIGNAL, 7, self::TODAY)['status']
+            Rules::evaluate('901.0.0.1', $published, self::NO_SIGNAL, 7, self::TODAY)['status']
         );
         $this->assertSame(
             Rules::REASON_WEAK_CURRENT,
@@ -93,9 +98,13 @@ final class VersionCurrencyRulesTest extends TestCase
 
     public function testUnknownStatus(): void
     {
-        $this->assertSame(Rules::REASON_NO_REFERENCE, Rules::evaluate('5.1', null, self::NO_SIGNAL, 7, self::TODAY)['reason']);
+        $none = Rules::evaluate('5.1', null, self::NO_SIGNAL, 7, self::TODAY);
+        $this->assertSame(Rules::REASON_NO_REFERENCE, $none['reason']);
         $notComparable = Rules::evaluate('5.1-2~deb12u1', self::weak('5.2'), self::NO_SIGNAL, 7, self::TODAY);
-        $this->assertSame([Rules::STATUS_UNKNOWN, Rules::REASON_NOT_COMPARABLE], [$notComparable['status'], $notComparable['reason']]);
+        $this->assertSame(
+            [Rules::STATUS_UNKNOWN, Rules::REASON_NOT_COMPARABLE],
+            [$notComparable['status'], $notComparable['reason']]
+        );
     }
 
     public function testNewestVersionKeepsComparableVersionsOnly(): void

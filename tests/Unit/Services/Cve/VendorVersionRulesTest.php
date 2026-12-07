@@ -47,8 +47,10 @@ final class VendorVersionRulesTest extends TestCase
         parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
         $this->assertSame('fraction=1,starttime>2099-01-15T00:00:00Z', $query['filter']);
         $this->assertSame('starttime desc', $query['order_by']);
-        $this->assertStringContainsString('/platforms/mac/', (string) VendorVersionRules::chromeUrl('mac', self::TODAY));
-        $this->assertStringContainsString('/platforms/linux/', (string) VendorVersionRules::chromeUrl('linux', self::TODAY));
+        foreach (['mac', 'linux'] as $platform) {
+            $url = (string) VendorVersionRules::chromeUrl($platform, self::TODAY);
+            $this->assertStringContainsString('/platforms/' . $platform . '/', $url);
+        }
         $this->assertNull(VendorVersionRules::chromeUrl('android', self::TODAY));
         $this->assertNull(VendorVersionRules::chromeUrl('win', 'demain'));
     }
@@ -86,7 +88,8 @@ final class VendorVersionRulesTest extends TestCase
         yield 'pas un objet' => ['texte'];
         yield 'releases pas une liste' => [['releases' => ['a' => $good]]];
         yield 'version libre' => [['releases' => [['version' => 'latest'] + $good]]];
-        yield 'autre plateforme' => [['releases' => [self::chromeRelease('mac', '900.0.1000.20', '2099-02-20T19:00:00Z')]]];
+        $mac = self::chromeRelease('mac', '900.0.1000.20', '2099-02-20T19:00:00Z');
+        yield 'autre plateforme' => [['releases' => [$mac]]];
         yield 'déploiement partiel' => [['releases' => [['fraction' => 0.5] + $good]]];
         yield 'date illisible' => [['releases' => [['serving' => ['startTime' => '20/02/2099']] + $good]]];
         yield 'date impossible' => [['releases' => [['serving' => ['startTime' => '2099-02-30T00:00:00Z']] + $good]]];
@@ -151,8 +154,10 @@ final class VendorVersionRulesTest extends TestCase
         yield 'pas de canal stable' => [[['Product' => 'Beta', 'Releases' => [$good]]]];
         yield 'produit sans nom' => [[['Releases' => [$good]]]];
         yield 'version libre' => [[['Product' => 'Stable', 'Releases' => [['ProductVersion' => 'latest'] + $good]]]];
-        yield 'date avec fuseau' => [[['Product' => 'Stable', 'Releases' => [['PublishedTime' => '2099-02-25T10:21:00Z'] + $good]]]];
-        yield 'plateforme absente' => [[['Product' => 'Stable', 'Releases' => [array_diff_key($good, ['Platform' => true])]]]];
+        $zoned = ['PublishedTime' => '2099-02-25T10:21:00Z'] + $good;
+        yield 'date avec fuseau' => [[['Product' => 'Stable', 'Releases' => [$zoned]]]];
+        $withoutPlatform = array_diff_key($good, ['Platform' => true]);
+        yield 'plateforme absente' => [[['Product' => 'Stable', 'Releases' => [$withoutPlatform]]]];
     }
 
     #[DataProvider('unexpectedEdgeResponses')]

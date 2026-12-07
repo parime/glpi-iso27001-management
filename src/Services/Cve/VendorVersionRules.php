@@ -111,7 +111,11 @@ final class VendorVersionRules
     /** `PublishedTime` de la liste Edge (« 2026-12-05T10:18:00 », sans fuseau). */
     private const EDGE_TIME_PATTERN = '/^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}:\d{2}$/';
 
-    private const CHROME_URL = 'https://versionhistory.googleapis.com/v1/chrome/platforms/%s/channels/stable/versions/all/releases';
+    private const CHROME_URL = 'https://versionhistory.googleapis.com/v1/chrome/platforms/%s'
+        . '/channels/stable/versions/all/releases';
+
+    /** Début du nom d'une publication (`name`) : plateforme, canal stable et version demandés. */
+    private const CHROME_RELEASE_NAME = 'chrome/platforms/%s/channels/stable/versions/%s/releases/';
 
     private const EDGE_URL = 'https://edgeupdates.microsoft.com/api/products/stable';
 
@@ -247,7 +251,7 @@ final class VendorVersionRules
             $order = $current === null ? 1 : self::compare($version, $current['version']);
             if ($order > 0) {
                 $best[$platform] = ['version' => $version, 'released' => $time[1]];
-            } elseif ($order === 0 && $current !== null && strcmp($time[1], $current['released']) < 0) {
+            } elseif ($order === 0 && strcmp($time[1], $current['released']) < 0) {
                 $best[$platform]['released'] = $time[1];
             }
         }
@@ -298,7 +302,7 @@ final class VendorVersionRules
         if (
             !is_string($version) || !is_string($name) || !is_string($start)
             || preg_match(self::VERSION_PATTERN, $version) !== 1
-            || !str_starts_with($name, 'chrome/platforms/' . $code . '/channels/stable/versions/' . $version . '/releases/')
+            || !str_starts_with($name, sprintf(self::CHROME_RELEASE_NAME, $code, $version))
             || preg_match(self::RFC3339_PATTERN, $start, $time) !== 1
             || !self::isDate($time[1])
             // Le filtre demande fraction=1 : une autre valeur est une réponse inattendue.

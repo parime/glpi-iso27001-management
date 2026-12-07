@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
@@ -169,7 +170,10 @@ final class VersionCurrencyTest extends GrcmanagerIntegrationTestCase
         $browser = $this->browser();
         VersionCurrency::saveSettings(['vendor' => false, 'delay' => 7]);
         $rows = $this->rowsOf($browser);
-        $this->assertSame([Rules::REASON_WEAK_OLDER, '900.0.1.5'], [$rows['900.0.1.0']['reason'], $rows['900.0.1.0']['reference']]);
+        $this->assertSame(
+            [Rules::REASON_WEAK_OLDER, '900.0.1.5'],
+            [$rows['900.0.1.0']['reason'], $rows['900.0.1.0']['reference']]
+        );
         $this->assertSame(['vendor' => false, 'delay' => 7], VersionCurrency::settings());
     }
 

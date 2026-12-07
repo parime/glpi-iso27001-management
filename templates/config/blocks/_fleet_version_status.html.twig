@@ -48,7 +48,7 @@
       <div class="form-hint mb-2">{{ __('Reference for each platform (Windows, macOS, Linux) of the machines: the stable Chrome version rolled out to all users (Google VersionHistory API) and the stable Edge version (Microsoft Edge update list). An unexpected answer, or a list whose last release is more than 45 days old, is ignored. The same requests for every installation, read once a day: nothing from the inventory is sent.', 'grcmanager') }}</div>
       {% if park_version_status.last_check.checked_at %}
         <div class="small text-muted mb-3">
-          <i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Last reading: %s', 'grcmanager')|format(park_version_status.last_check.checked_at) }}
+          <i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Last reading: %s', 'grcmanager')|format(park_version_status.last_check.checked_at|formatted_datetime) }}
           {% for product, results in park_version_status.last_check.results %}
             {% for platform, result in results %}
               {% if result != 'ok' %}
