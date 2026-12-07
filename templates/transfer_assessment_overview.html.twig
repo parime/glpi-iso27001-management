@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : formulaire d'un événement de perte (perte, quasi-accident, gain) #}
+{# Issue #615 : en tête de la page des évaluations de transfert : points à traiter (évaluations en
+   alerte, sous-traitants ultérieurs hors EEE non évalués ou à examiner, traitements déclarant un
+   transfert sans évaluation) et liste datée des décisions d'adéquation. #}
+<div class="row g-3 mb-3">
+   <div class="col-lg-8">
+      <div class="card h-100" id="grc-transfer-issues">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger" aria-hidden="true"></i>{{ __('Points to handle', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            {% if activities is empty and subprocessors is empty and assessments is empty %}
+               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success" aria-hidden="true"></i>{{ __('Every transfer outside the EEA is assessed and up to date.', 'grcmanager') }}</p>
+            {% endif %}
+            {% if activities is not empty %}
+               <h4 class="mb-2"><i class="ti ti-user-shield me-1" aria-hidden="true"></i>{{ __('Processing activities declaring a transfer outside the EU without assessment', 'grcmanager') }}</h4>
+               <ul class="list-unstyled mb-3">
+               {% for activity in activities %}
+                  <li class="mb-1">
+                     <a href="{{ activity.url }}">{{ activity.name }}</a>
+                     {% if activity.countries %}<span class="small text-muted ms-1">{{ activity.countries }}</span>{% endif %}
+                     {% if activity.assess_url %}<a class="btn btn-sm btn-outline-primary ms-2" href="{{ activity.assess_url }}"><i class="ti ti-world-share me-1" aria-hidden="true"></i>{{ __('Assess the transfer', 'grcmanager') }}</a>{% endif %}
+                  </li>
+               {% endfor %}
+               </ul>
+            {% endif %}
+            {% if subprocessors is not empty %}
+               <h4 class="mb-2"><i class="ti ti-hierarchy-2 me-1" aria-hidden="true"></i>{{ _n('Sub-processor', 'Sub-processors', 2, 'grcmanager') }}</h4>
+               <div class="mb-3">
+                  {% include '@grcmanager/tabs/_subprocessor_rows.html.twig' with {'rows': subprocessors, 'show_supplier': true} only %}
+               </div>
+            {% endif %}
+            {% if assessments is not empty %}
+               <h4 class="mb-2"><i class="ti ti-world-share me-1" aria-hidden="true"></i>{{ __('Assessments', 'grcmanager') }}</h4>
+               {% include '@grcmanager/tabs/_transfer_assessment_rows.html.twig' with {'rows': assessments} only %}
+            {% endif %}
+         </div>
+      </div>
+   </div>
+   <div class="col-lg-4">
+      <div class="card h-100" id="grc-transfer-adequacy">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-world-check me-1" aria-hidden="true"></i>{{ __('Adequacy decisions', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            <p class="small text-muted">{{ __('Countries recognised by the European Commission as offering adequate protection. List checked on %s: always confirm on the official page before concluding.', 'grcmanager')|format(adequacy_as_of|formatted_date) }}</p>
+            <ul class="list-unstyled mb-2">
+            {% for country in adequate %}
+               <li><i class="ti ti-check me-1 text-success" aria-hidden="true"></i>{{ country.name }}{% if country.scope %}<span class="small text-muted"> ({{ country.scope }})</span>{% endif %}</li>
+            {% endfor %}
+               <li><i class="ti ti-check me-1 text-success" aria-hidden="true"></i>{{ __('European Patent Organisation', 'grcmanager') }}</li>
+            </ul>
+            <a href="{{ adequacy_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Official list of the European Commission', 'grcmanager') }}</a>
+            <br>
+            <a href="{{ edpb_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('EDPB recommendations on supplementary measures', 'grcmanager') }}</a>
+         </div>
+      </div>
+   </div>
+</div>

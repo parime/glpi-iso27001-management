@@ -41,6 +41,8 @@ use Session;
  *   (désactivée par défaut) ; une lecture en échec ne remplace pas la précédente.
  * - Alertes par gravité et ancienneté, échéance de la politique de correction des vulnérabilités
  *   (#601) ; un secret exposé que rien ne dit révoqué est signalé en priorité.
+ * - Issue #1106 : Forgejo et Gitea n'exposent pas d'alertes de ce type ; leurs tickets ouverts portant
+ *   une étiquette de sécurité sont lus à la place (quatrième famille « issue »).
  * - Résumé en onglet de l'application, deux KRI, cadre de preuve des mesures A.8.28 et A.8.29.
  *
  * Droits : droit du plugin et lecture native des applications, dans les entités de la session ;
@@ -138,6 +140,12 @@ class CodeSecurity extends CommonGLPI
                 'icon'  => 'ti ti-code',
                 'help'  => __('Weakness found in the code itself', 'grcmanager'),
             ],
+            Rules::CATEGORY_ISSUE      => [
+                'label' => __('Security issue', 'grcmanager'),
+                'color' => 'purple',
+                'icon'  => 'ti ti-tag',
+                'help'  => __('Open issue bearing a security label (Forgejo, Gitea)', 'grcmanager'),
+            ],
         ];
     }
 
@@ -174,6 +182,7 @@ class CodeSecurity extends CommonGLPI
         return [
             Rules::PROVIDER_GITHUB => ['label' => 'GitHub', 'color' => 'dark', 'icon' => 'ti ti-brand-github'],
             Rules::PROVIDER_GITLAB => ['label' => 'GitLab', 'color' => 'orange', 'icon' => 'ti ti-brand-gitlab'],
+            Rules::PROVIDER_FORGEJO => ['label' => 'Forgejo / Gitea', 'color' => 'teal', 'icon' => 'ti ti-brand-git'],
         ];
     }
 
@@ -181,7 +190,7 @@ class CodeSecurity extends CommonGLPI
     {
         return match ($code) {
             CodeSecurityClient::ERROR_CONFIG       => __(
-                'Enter a read-only token for GitHub or GitLab, then click "Read now".',
+                'Enter a read-only token for GitHub, GitLab or Forgejo / Gitea, then click "Read now".',
                 'grcmanager'
             ),
             CodeSecurityClient::ERROR_UNAUTHORIZED => __(
@@ -274,11 +283,12 @@ class CodeSecurity extends CommonGLPI
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $githubHost = CodeSecurityConfig::githubHost();
         $gitlabHost = CodeSecurityConfig::gitlabHost();
+        $forgejoUrl = CodeSecurityConfig::forgejoUrl();
         /** @var array<string, string> $blocked fournisseur => erreur qui arrête ses lectures */
         $blocked = [];
         $lastError = '';
         foreach (self::registeredRepositories($automatic) as $app) {
-            $repo = Rules::parseRepository($app['repository_url'], $githubHost, $gitlabHost);
+            $repo = Rules::parseRepository($app['repository_url'], $githubHost, $gitlabHost, $forgejoUrl);
             if ($repo === null) {
                 self::saveRepository($app['appliances_id'], '', '', Rules::REPO_UNSUPPORTED, '', null, $now);
                 continue;
@@ -384,12 +394,15 @@ class CodeSecurity extends CommonGLPI
                 'dependency_scan' => $fetch['scans'][Rules::CATEGORY_DEPENDENCY] ?? '',
                 'secret_scan'     => $fetch['scans'][Rules::CATEGORY_SECRET] ?? '',
                 'code_scan'       => $fetch['scans'][Rules::CATEGORY_CODE] ?? '',
+                'issue_scan'      => $fetch['scans'][Rules::CATEGORY_ISSUE] ?? '',
                 'truncated'       => $fetch['truncated'] ? 1 : 0,
                 'date_read'       => $now,
             ];
         } elseif ($status !== Rules::REPO_ERROR) {
             // Dépôt non reconnu ou fournisseur sans jeton : plus rien de lu pour cette application.
-            $fields += ['dependency_scan' => '', 'secret_scan' => '', 'code_scan' => '', 'truncated' => 0];
+            $fields += [
+                'dependency_scan' => '', 'secret_scan' => '', 'code_scan' => '', 'issue_scan' => '', 'truncated' => 0,
+            ];
             $DB->delete(CodeSecurityTables::ALERTS, ['appliances_id' => $appliancesId]);
         }
         $existing = $DB->request([
@@ -578,7 +591,7 @@ class CodeSecurity extends CommonGLPI
                 $data['repositories'],
                 static fn (array $repo): bool => $repo['date_read'] !== null && in_array(
                     Rules::SCAN_UNAVAILABLE,
-                    [$repo['dependency_scan'], $repo['secret_scan'], $repo['code_scan']],
+                    [$repo['dependency_scan'], $repo['secret_scan'], $repo['code_scan'], $repo['issue_scan'] ?? ''],
                     true
                 )
             )),
@@ -618,7 +631,8 @@ class CodeSecurity extends CommonGLPI
     {
         return $name === self::CRON_NAME
             ? ['description' => __(
-                'Code security: reads the security alerts of GitHub and GitLab (read only)',
+                'Code security: reads the security alerts of GitHub and GitLab and the security issues of '
+                    . 'Forgejo or Gitea (read only)',
                 'grcmanager'
             )]
             : [];
@@ -751,6 +765,7 @@ class CodeSecurity extends CommonGLPI
             'connection'     => [
                 'has_github'    => CodeSecurityConfig::hasGithubToken(),
                 'has_gitlab'    => CodeSecurityConfig::hasGitlabToken(),
+                'has_forgejo'   => CodeSecurityConfig::hasForgejoToken(),
                 'configured'    => CodeSecurityConfig::isConfigured(),
                 'enabled'       => CodeSecurityConfig::isEnabled(),
             ],

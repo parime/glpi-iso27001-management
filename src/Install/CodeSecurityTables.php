@@ -24,7 +24,10 @@ use GlpiPlugin\Grcmanager\CodeSecurity;
 use Migration;
 
 /**
- * Issue #858 : alertes de sécurité du code lues dans GitHub et GitLab (lecture seule).
+ * Issue #858 : alertes de sécurité du code lues dans GitHub et GitLab (lecture seule), et (#1106)
+ * tickets de sécurité lus dans Forgejo ou Gitea (colonne issue_scan, catégorie « issue »).
+ * Les commentaires des colonnes existantes ne changent pas (provider « forgejo », catégorie « issue ») :
+ * une mise à jour doit donner le même schéma qu'une installation neuve.
  * - REPOSITORIES : dernière lecture du dépôt de chaque application du registre (#777) : fournisseur,
  *   analyses activées ou non, erreur éventuelle ;
  * - ALERTS : alertes ouvertes du dépôt (remplacées à chaque lecture réussie du dépôt). Aucune valeur
@@ -52,6 +55,7 @@ final class CodeSecurityTables implements FeatureTables
                 `dependency_scan` varchar(16) NOT NULL DEFAULT '' COMMENT 'ok, unavailable ; vide : non lu',
                 `secret_scan` varchar(16) NOT NULL DEFAULT '',
                 `code_scan` varchar(16) NOT NULL DEFAULT '',
+                `issue_scan` varchar(16) NOT NULL DEFAULT '' COMMENT 'Tickets de securite (Forgejo, Gitea)',
                 `truncated` tinyint NOT NULL DEFAULT 0 COMMENT 'Premieres alertes seulement',
                 `date_read` timestamp NULL DEFAULT NULL COMMENT 'Derniere lecture reussie',
                 `date_attempt` timestamp NULL DEFAULT NULL COMMENT 'Derniere tentative',
@@ -88,7 +92,7 @@ final class CodeSecurityTables implements FeatureTables
             CodeSecurity::CRON_NAME,
             DAY_TIMESTAMP,
             [
-                'comment' => 'Lit les alertes de securite du code de GitHub et GitLab (lecture seule)',
+                'comment' => 'Lit les alertes de securite du code de GitHub, GitLab et Forgejo (lecture seule)',
                 'mode'    => CronTask::MODE_EXTERNAL,
                 'state'   => CronTask::STATE_DISABLE,
             ]
@@ -97,6 +101,17 @@ final class CodeSecurityTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #1106 : tickets de sécurité de Forgejo ou de Gitea.
+        if (!$DB->tableExists(self::REPOSITORIES) || $DB->fieldExists(self::REPOSITORIES, 'issue_scan')) {
+            return;
+        }
+        $migration->addField(self::REPOSITORIES, 'issue_scan', "varchar(16) NOT NULL DEFAULT ''", [
+            'comment' => 'Tickets de securite (Forgejo, Gitea)',
+            'after'   => 'code_scan',
+        ]);
+        $migration->migrationOneTable(self::REPOSITORIES);
     }
 
     public static function uninstall(Migration $migration): void

@@ -349,6 +349,10 @@
 {% if acn is not null %}
   {{ include('@grcmanager/referentiels_acn_card.html.twig', {acn: acn}) }}
 {% endif %}
+{# Issue #1255 : NIS2 Portugal (DL n.º 125/2025). #}
+{% if dl125 is not null %}
+  {{ include('@grcmanager/referentiels_dl125_card.html.twig', {dl125: dl125}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

@@ -41,7 +41,7 @@ final class FrameworkFamiliesTest extends TestCase
         ], $ids);
         $keys = array_map(static fn (string $block): string => $block::key(), ConfigTabs::blocksOf('frameworks'));
         $this->assertSame('Frameworks', $keys[0]);
-        $this->assertSame(['Recyf', 'Acn'], array_slice($keys, -2));
+        $this->assertSame(['Recyf', 'Acn', 'Dl125'], array_slice($keys, -3));
     }
 
     public function testEveryBuiltInFrameworkIsDeclaredInAFamily(): void
@@ -63,8 +63,9 @@ final class FrameworkFamiliesTest extends TestCase
     public function testNationalImplementationsBelongToNis2(): void
     {
         $this->assertSame([
-            FrameworkSelection::RECYF  => FrameworkSelection::NIS2,
-            FrameworkSelection::ACN_IT => FrameworkSelection::NIS2,
+            FrameworkSelection::RECYF    => FrameworkSelection::NIS2,
+            FrameworkSelection::ACN_IT   => FrameworkSelection::NIS2,
+            FrameworkSelection::DL125_PT => FrameworkSelection::NIS2,
         ], FrameworkFamilies::parents());
     }
 }

@@ -1,0 +1,82 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1183 : formulaire d'un événement de perte (perte, quasi-accident, gain) #}
+{# Issue #615 : évaluation d'un transfert hors EEE (RGPD, chapitre V, évaluation de l'impact du
+   transfert). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if alerts is not empty %}
+      <div class="col-12 mb-2">
+         {% for alert in alerts %}
+            <span class="badge {{ alert.blocking ? 'bg-red-subtle text-red-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ alert.label }}</span>
+         {% endfor %}
+         {% if report_url %}<a class="btn btn-sm btn-outline-secondary ms-2" href="{{ report_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF report', 'grcmanager') }}</a>{% endif %}
+      </div>
+   {% elseif report_url %}
+      <div class="col-12 mb-2">
+         <a class="btn btn-sm btn-outline-secondary" href="{{ report_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF report', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. Email hosting: support sub-processor outside the EEA.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('plugin_grcmanager_processingactivities_id', item.fields['plugin_grcmanager_processingactivities_id'], activities, __('Processing activity', 'grcmanager')) }}
+   {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Recipient (supplier)', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('plugin_grcmanager_subprocessors_id', item.fields['plugin_grcmanager_subprocessors_id'], subprocessors, __('Or sub-processor', 'grcmanager'), {
+      'add_field_html': hints.hint(__('When the data leave the EEA through a sub-processor; its supplier is then filled in automatically.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('destination_country', item.fields['destination_country'], countries, __('Destination country', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint((country.label ? country.label ~ (country.scope ? ' - ' ~ country.scope : '') ~ '. ' : '') ~ __('List of adequacy decisions checked on %s', 'grcmanager')|format(adequacy_as_of|formatted_date)),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Legal basis of the transfer', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('transfer_tool', item.fields['transfer_tool'], tools, __('Transfer tool', 'grcmanager'), {
+      'add_field_html': hints.hint(__('An adequacy decision needs no further assessment. Clauses, binding corporate rules, codes and certifications call for an assessment of the laws of the country. A derogation is for occasional transfers only.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('scc_module', item.fields['scc_module'], scc_modules, __('Module of the standard contractual clauses', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Only for the 2021 standard contractual clauses (Commission decision 2021/914).', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('tool_detail', item.fields['tool_detail'], __('Details of the tool', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Reference and date of the signed clauses, certification of the recipient, or reason for the derogation.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Transfer impact assessment', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('law_assessment', item.fields['law_assessment'], __('Laws and practices of the destination country', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Can public authorities of that country access the data, under which conditions, with which remedies for the people concerned? Cite your sources.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('access_risk', item.fields['access_risk'], access_risks, __('Risk of access by public authorities', 'grcmanager')) }}
+   {{ fields.textareaField('supplementary_measures', item.fields['supplementary_measures'], __('Supplementary measures', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Technical, contractual and organisational measures, e.g. encryption with keys kept in the EEA, pseudonymisation, commitment to challenge access requests.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('conclusion', item.fields['conclusion'], conclusions, __('Conclusion', 'grcmanager')) }}
+   {{ fields.dateField('assessment_date', item.fields['assessment_date'], __('Assessment date', 'grcmanager')) }}
+   {{ fields.dateField('next_review_date', item.fields['next_review_date'], __('Next review', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Left empty, set one year after the assessment date.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Attach the signed clauses, the legal analysis and the evidence of the measures in the Documents tab.', 'grcmanager')),
+   }) }}
+{% endblock %}

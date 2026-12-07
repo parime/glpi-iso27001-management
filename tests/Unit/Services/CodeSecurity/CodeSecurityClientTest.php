@@ -193,7 +193,10 @@ final class CodeSecurityClientTest extends TestCase
         $result = $client->fetch(Rules::PROVIDER_GITLAB, 'team/portal');
         $this->assertTrue($result['complete']);
         $this->assertSame([], $result['alerts']);
-        $this->assertSame(array_fill_keys(Rules::CATEGORIES, Rules::SCAN_UNAVAILABLE), $result['scans']);
+        $this->assertSame(array_fill_keys(
+            [Rules::CATEGORY_DEPENDENCY, Rules::CATEGORY_SECRET, Rules::CATEGORY_CODE],
+            Rules::SCAN_UNAVAILABLE
+        ), $result['scans']);
         // Chemin de projet refusé avant tout appel.
         $this->assertSame(CodeSecurityClient::ERROR_REFUSED, $client->fetch(Rules::PROVIDER_GITLAB, 'a/../b')['error']);
     }
