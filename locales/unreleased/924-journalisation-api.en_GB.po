@@ -97,8 +97,8 @@ msgstr "Date unknown"
 msgid "Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)"
 msgstr "Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)"
 
-msgid "When you click \"Read now\" on the logging coverage page, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
-msgstr "When you click \"Read now\" on the logging coverage page, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
+msgid "When the logging coverage page reads a platform, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
+msgstr "When the logging coverage page reads a platform, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
 
 msgid "Graylog: create an access token for a user who can only search the streams (Reader role), in System > Users and Teams > Edit tokens."
 msgstr "Graylog: create an access token for a user who can only search the streams (Reader role), in System > Users and Teams > Edit tokens."

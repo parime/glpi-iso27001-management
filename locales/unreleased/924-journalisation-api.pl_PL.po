@@ -100,7 +100,7 @@ msgstr "Data nieznana"
 msgid "Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)"
 msgstr "Bezpośredni odczyt platform logów (Graylog, Elastic / OpenSearch, Splunk)"
 
-msgid "When you click \"Read now\" on the logging coverage page, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
+msgid "When the logging coverage page reads a platform, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
 msgstr "Po kliknięciu „Odczytaj teraz” na stronie pokrycia rejestrowania GLPI pyta platformę, które hosty wysłały logi w ciągu ostatnich %d dni, oraz o datę ich ostatniego zdarzenia. Wynik zastępuje import tej platformy w bieżącej jednostce; nieudany odczyt niczego nie zastępuje. Żadna treść logów nie jest odczytywana ani przechowywana, nic nie jest zmieniane na platformie i nic nie uruchamia się automatycznie."
 
 msgid "Graylog: create an access token for a user who can only search the streams (Reader role), in System > Users and Teams > Edit tokens."

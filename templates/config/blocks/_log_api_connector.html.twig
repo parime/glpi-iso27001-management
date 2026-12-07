@@ -27,7 +27,7 @@
     <p class="small mb-2">
       <span class="text-secondary"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(l.page_path) }}</span>
     </p>
-    <p class="small">{{ __('When you click "Read now" on the logging coverage page, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically.', 'grcmanager')|format(l.lookback) }}</p>
+    <p class="small">{{ __('When the logging coverage page reads a platform, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically.', 'grcmanager')|format(l.lookback) }}</p>
     <ol class="small text-muted">
       <li>{{ __('Graylog: create an access token for a user who can only search the streams (Reader role), in System > Users and Teams > Edit tokens.', 'grcmanager') }}</li>
       <li>{{ __('Elastic: create an API key with only the "read" privilege on the log indices, and paste its encoded value. OpenSearch: create a user with read access to the indices and give its password.', 'grcmanager') }}</li>
