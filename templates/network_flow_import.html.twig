@@ -64,7 +64,7 @@
       {% if result.pfsense %}
          {% if result.pfsense.secrets %}
             <div class="alert alert-danger">
-               <i class="ti ti-key me-1"></i>{{ __('This backup contains secrets of the firewall (keys, passwords, certificates). Only interfaces, aliases, filter rules, port forwards and the networks of IPsec tunnels were read, and the file was not kept. Next time, export only the needed areas (Diagnostics > Backup & Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) and do not store or send the full backup.', 'grcmanager') }}
+               <i class="ti ti-key me-1"></i>{{ __('This backup contains secrets of the firewall (keys, passwords, certificates). Only interfaces, aliases, filter rules, port forwards and the networks and algorithm names of IPsec tunnels were read, and the file was not kept. Next time, export only the needed areas (Diagnostics > Backup & Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) and do not store or send the full backup.', 'grcmanager') }}
             </div>
          {% endif %}
          <div class="alert alert-secondary">

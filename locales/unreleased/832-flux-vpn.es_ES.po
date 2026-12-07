@@ -226,3 +226,6 @@ msgstr "WireGuard utiliza algoritmos fijados por el protocolo (ChaCha20-Poly1305
 
 msgid "adapted by the organisation"
 msgstr "adaptada por la organización"
+
+msgid "This backup contains secrets of the firewall (keys, passwords, certificates). Only interfaces, aliases, filter rules, port forwards and the networks and algorithm names of IPsec tunnels were read, and the file was not kept. Next time, export only the needed areas (Diagnostics > Backup & Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) and do not store or send the full backup."
+msgstr "Esta copia de seguridad contiene secretos del cortafuegos (claves, contraseñas, certificados). Solo se leyeron las interfaces, los alias, las reglas de filtrado, las redirecciones de puertos y las redes y los nombres de algoritmos de los túneles IPsec, y el archivo no se conservó. La próxima vez, exporte solo las áreas necesarias (Diagnostics > Backup & Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) y no almacene ni envíe la copia completa."
