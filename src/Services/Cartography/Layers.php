@@ -50,6 +50,7 @@ final class Layers
 
     public const DOCKER_SERVICE = 'GlpiPlugin\\Dockerinventory\\Service';
     public const BUSINESS_PROCESS = 'GlpiPlugin\\Grcmanager\\BusinessProcess';
+    public const BUSINESS_DATA = 'GlpiPlugin\\Grcmanager\\BusinessData';
 
     private const BY_ITEMTYPE = [
         'NetworkEquipment'     => self::NETWORK,

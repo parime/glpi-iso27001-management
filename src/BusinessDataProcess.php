@@ -66,9 +66,9 @@ class BusinessDataProcess extends BusinessDataProcessBase
     public static function getUsages(): array
     {
         return [
-            Rules::USAGE_CREATE => __('Creates', 'grcmanager'),
-            Rules::USAGE_UPDATE => __('Updates', 'grcmanager'),
-            Rules::USAGE_READ   => __('Reads', 'grcmanager'),
+            Rules::USAGE_CREATE => __('Creates it', 'grcmanager'),
+            Rules::USAGE_UPDATE => __('Updates it', 'grcmanager'),
+            Rules::USAGE_READ   => __('Reads it', 'grcmanager'),
         ];
     }
 
