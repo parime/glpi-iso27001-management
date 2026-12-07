@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Logging: %1$d of %2$d critical asset(s) do not send their logs"
+msgstr "Registrazione: %1$d asset critici su %2$d non inviano i loro log"
+
+msgid "Logging: retention shorter than the policy on %d platform"
+msgid_plural "Logging: retention shorter than the policy on %d platforms"
+msgstr[0] "Registrazione: conservazione più breve della politica su %d piattaforma"
+msgstr[1] "Registrazione: conservazione più breve della politica su %d piattaforme"
+
+msgid "%s is not configured: enter the address of the server and the secret in the configuration."
+msgstr "%s non è configurato: inserire l'indirizzo del server e il segreto nella configurazione."
+
+msgid "%s refused the secret: check the token, the API key or the password."
+msgstr "%s ha rifiutato il segreto: verificare il token, la chiave API o la password."
+
+msgid "Access refused by %s: give the account the right to search the logs (read only)."
+msgstr "Accesso negato da %s: dare all'account il diritto di cercare nei log (sola lettura)."
+
+msgid "%s answered \"not found\": check the address, the index or the field names."
+msgstr "%s ha risposto «non trovato»: verificare l'indirizzo, l'indice o i nomi dei campi."
+
+msgid "The %s server has an internal address: an administrator must allow internal addresses in the configuration of the plugin."
+msgstr "Il server %s ha un indirizzo interno: un amministratore deve consentire gli indirizzi interni nella configurazione del plugin."
+
+msgid "The %s server could not be reached: check the address, the port, the network and the certificate."
+msgstr "Il server %s non è raggiungibile: verificare l'indirizzo, la porta, la rete e il certificato."
+
+msgid "%s returned a partial answer: nothing was replaced. Try again later."
+msgstr "%s ha restituito una risposta parziale: nulla è stato sostituito. Riprovare più tardi."
+
+msgid "%1$s returned more than %2$d hosts: nothing was replaced. Import a CSV file instead."
+msgstr "%1$s ha restituito più di %2$d host: nulla è stato sostituito. Importare invece un file CSV."
+
+msgid "%s returned an unexpected answer: nothing was replaced."
+msgstr "%s ha restituito una risposta inattesa: nulla è stato sostituito."
+
+msgid "Unknown log platform."
+msgstr "Piattaforma di log sconosciuta."
+
+msgid "Not saved: check the address (https://, or http:// when internal addresses are allowed, without user name, password or parameters), the index and the field names."
+msgstr "Non salvato: verificare l'indirizzo (https://, o http:// quando gli indirizzi interni sono consentiti, senza nome utente, password né parametri), l'indice e i nomi dei campi."
+
+msgid "%s settings saved."
+msgstr "Impostazioni di %s salvate."
+
+msgid "Connection to %1$s succeeded: %2$d host(s) sent logs during the period read."
+msgstr "Connessione a %1$s riuscita: %2$d host hanno inviato log nel periodo letto."
+
+msgid "The previous import is kept."
+msgstr "L'importazione precedente è conservata."
+
+msgid "%1$d host(s) read: %2$d matched with a GLPI asset, %3$d not matched."
+msgstr "%1$d host letti: %2$d associati a un asset GLPI, %3$d non associati."
+
+msgid "The Wazuh plugin does not give the date of the last contact of the agents: an active agent is counted as sending its logs, with an unknown date. Import a Wazuh export with the lastKeepAlive column to know the date."
+msgstr "Il plugin Wazuh non fornisce la data dell'ultimo contatto degli agenti: un agente attivo è contato come mittente di log, con data sconosciuta. Importare un'esportazione Wazuh con la colonna lastKeepAlive per conoscere la data."
+
+msgid "Read directly by API"
+msgstr "Lettura diretta tramite API"
+
+msgid "GLPI asks the platform which hosts sent logs during the last %d days. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing."
+msgstr "GLPI chiede alla piattaforma quali host hanno inviato log negli ultimi %d giorni. Il risultato sostituisce l'importazione di questa piattaforma nell'entità corrente; una lettura non riuscita non sostituisce nulla."
+
+msgid "Read now from %s"
+msgstr "Leggi ora da %s"
+
+msgid "Last reading failed: %s"
+msgstr "Ultima lettura non riuscita: %s"
+
+msgid "Graylog, Elastic / OpenSearch and Splunk can be read directly, without a CSV file, once their connection is set in the configuration (Connectors tab)."
+msgstr "Graylog, Elastic / OpenSearch e Splunk possono essere letti direttamente, senza file CSV, una volta impostata la loro connessione nella configurazione (scheda Connettori)."
+
+msgid "Connection settings"
+msgstr "Impostazioni di connessione"
+
+msgid "Read by API"
+msgstr "Letto tramite API"
+
+msgid "Hosts known without the date of their last event"
+msgstr "Host noti senza la data del loro ultimo evento"
+
+msgid "%d host without date"
+msgid_plural "%d hosts without date"
+msgstr[0] "%d host senza data"
+msgstr[1] "%d host senza data"
+
+msgid "The platform knows this asset but does not give the date of its last event."
+msgstr "La piattaforma conosce questo asset ma non fornisce la data del suo ultimo evento."
+
+msgid "Date unknown"
+msgstr "Data sconosciuta"
+
+msgid "Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)"
+msgstr "Leggere direttamente le piattaforme di log (Graylog, Elastic / OpenSearch, Splunk)"
+
+msgid "When you click \"Read now\" on the logging coverage page, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically."
+msgstr "Quando si fa clic su «Leggi ora» nella pagina della copertura della registrazione, GLPI chiede alla piattaforma quali host hanno inviato log negli ultimi %d giorni e la data del loro ultimo evento. Il risultato sostituisce l'importazione di questa piattaforma nell'entità corrente; una lettura non riuscita non sostituisce nulla. Nessun contenuto di log viene letto o conservato, nulla viene modificato sulla piattaforma e nulla viene eseguito automaticamente."
+
+msgid "Graylog: create an access token for a user who can only search the streams (Reader role), in System > Users and Teams > Edit tokens."
+msgstr "Graylog: creare un token di accesso per un utente che può solo cercare negli stream (ruolo Reader), in System > Users and Teams > Edit tokens."
+
+msgid "Elastic: create an API key with only the \"read\" privilege on the log indices, and paste its encoded value. OpenSearch: create a user with read access to the indices and give its password."
+msgstr "Elastic: creare una chiave API con il solo privilegio «read» sugli indici dei log e incollarne il valore codificato. OpenSearch: creare un utente con accesso in lettura agli indici e indicarne la password."
+
+msgid "Splunk: create an authentication token for a user with a role that can search the indices (management port 8089 by default). Splunk keeps the search job for 5 minutes."
+msgstr "Splunk: creare un token di autenticazione per un utente con un ruolo che può cercare negli indici (porta di gestione 8089 per impostazione predefinita). Splunk conserva la ricerca per 5 minuti."
+
+msgid "Period read (days)"
+msgstr "Periodo letto (giorni)"
+
+msgid "A host whose last event is older than this period is not returned by the platform: it then appears without logs."
+msgstr "Un host il cui ultimo evento è più vecchio di questo periodo non viene restituito dalla piattaforma: appare quindi senza log."
+
+msgid "Address of the server"
+msgstr "Indirizzo del server"
+
+msgid "Authentication"
+msgstr "Autenticazione"
+
+msgid "Elastic API key"
+msgstr "Chiave API di Elastic"
+
+msgid "User name and password (OpenSearch, Elastic)"
+msgstr "Nome utente e password (OpenSearch, Elastic)"
+
+msgid "Only with a user name and password."
+msgstr "Solo con nome utente e password."
+
+msgid "Access token"
+msgstr "Token di accesso"
+
+msgid "Authentication token"
+msgstr "Token di autenticazione"
+
+msgid "API key or password"
+msgstr "Chiave API o password"
+
+msgid "Indices"
+msgstr "Indici"
+
+msgid "Host field"
+msgstr "Campo dell'host"
+
+msgid "Date field"
+msgstr "Campo della data"
+
+msgid "Indices separated by commas, wildcards allowed (for example logs-*,filebeat-*). The host field must be a keyword field (host.name in the ECS schema, or host.keyword)."
+msgstr "Indici separati da virgole, caratteri jolly consentiti (ad esempio logs-*,filebeat-*). Il campo dell'host deve essere di tipo keyword (host.name nello schema ECS, o host.keyword)."
+
+msgid "GLPI runs the search \"| metadata type=hosts index=...\" on these indices (separated by spaces, * for all the non-internal indices)."
+msgstr "GLPI esegue la ricerca «| metadata type=hosts index=...» su questi indici (separati da spazi, * per tutti gli indici non interni)."
+
+msgid "Graylog 5.0 or later (search scripting API). The messages are grouped by this field (source by default) with the date of the most recent one."
+msgstr "Graylog 5.0 o successivo (API di ricerca tramite script). I messaggi sono raggruppati per questo campo (source per impostazione predefinita) con la data del più recente."

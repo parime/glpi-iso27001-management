@@ -415,7 +415,8 @@ final class LogApiRules
             $sid = $m[1];
         }
 
-        return preg_match('/^[A-Za-z0-9_.\-]{1,200}$/', $sid) === 1 ? $sid : null;
+        // Jamais « . » en tête : « .. » remonterait d'un niveau dans le chemin.
+        return preg_match('/^[A-Za-z0-9_][A-Za-z0-9_.\-]{0,199}$/', $sid) === 1 ? $sid : null;
     }
 
     /**

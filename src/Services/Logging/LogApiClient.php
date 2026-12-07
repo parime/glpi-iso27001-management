@@ -62,7 +62,7 @@ final class LogApiClient
     private const READ_PATHS = [
         Rules::GRAYLOG => ['#^/api/search/aggregate$#'],
         Rules::ELASTIC => ['#^/[a-z0-9*][a-z0-9*_.,\-]*/_search$#'],
-        Rules::SPLUNK  => ['#^/services/search/jobs$#', '#^/services/search/v2/jobs/[A-Za-z0-9_.\-]+/results$#'],
+        Rules::SPLUNK  => ['#^/services/search/jobs$#', '#^/services/search/v2/jobs/[A-Za-z0-9_][A-Za-z0-9_.\-]*/results$#'],
     ];
 
     /** @var Transport */
