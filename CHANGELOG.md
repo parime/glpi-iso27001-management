@@ -7,6 +7,145 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.102.0] - 2026-12-07
+
+### Added
+
+- **Supervision (NMS) : pilote LibreNMS** (issue #1284, mesures A.8.16, A.8.6 et A.5.30). Nouveau
+  type de NMS « LibreNMS », en lecture seule : version, équipements, règles d'alerte et alertes
+  ouvertes, par l'API REST v0 et un jeton d'API envoyé dans l'en-tête `X-Auth-Token`, jamais dans
+  l'adresse. Les équipements sont rapprochés des actifs GLPI par leur nom, leur adresse IP ou leur
+  numéro de série ; un équipement désactivé ou ignoré n'est pas supervisé ; la gravité vient de la
+  règle (critical, warning) ; l'acquittement fait dans LibreNMS est affiché. Pas de SLA ni d'heure
+  de retour à la normale. Écrit d'après la documentation officielle avec un faux serveur
+  (`tests/mock-librenms/`), pas encore vérifié sur une instance réelle ; le fuseau horaire des
+  heures d'alerte est une hypothèse à vérifier (`LibreNmsDriver::TIMESTAMP_ZONE`). Code repris du
+  plugin « NMS Integration » (Teguh DHAMAR, GPL-3.0-or-later), voir `NOTICE`.
+
+- **Conformité de configuration : Lynis, dossier surveillé et carte du tableau de bord** (issue #933,
+  suite de #781, mesure A.8.9). La page Sécurité technique > **Conformité de configuration** importe
+  aussi les résultats de **Lynis** : rapport `lynis-report.dat` ou journal `lynis.log`, reconnus
+  d'après leur contenu. Un avertissement de Lynis compte comme une règle de gravité haute, une
+  suggestion comme une règle de gravité basse ; le taux est la part des tests exécutés sans constat
+  et l'indice de durcissement est gardé comme score de l'outil. Même rapprochement avec les
+  ordinateurs, même détection des doublons, mêmes tickets de remédiation qu'avec OpenSCAP. Un
+  fichier d'exemple Lynis (vraie analyse rendue anonyme) est téléchargeable. Nouveau bloc
+  **Conformité de configuration : dossier surveillé** dans Configuration > Plugins > GRC Manager,
+  onglet **Connecteurs** : dossier sous le dossier des fichiers de GLPI (sans remontée de chemin ni
+  lien symbolique qui en sortirait), action automatique `configscanimport` (toutes les heures,
+  **désactivée par défaut**) qui importe les fichiers déposés puis les range dans `imported` ou
+  `rejected`, bouton « Importer le dossier maintenant ». Nouvelle carte du tableau de bord
+  « Ordinateurs avec une règle de configuration de gravité haute en échec », qui ouvre la liste
+  filtrée de ces ordinateurs. CIS-CAT : ses rapports ARF suivent le format SCAP standard déjà lu,
+  mais aucun fichier CIS-CAT réel n'a pu être vérifié ; les formats CSV et JSON de CIS-CAT ne sont
+  pas lus (colonnes et champs non publiés par le CIS).
+
+- **Disponibilité des hôtes mesurée par la supervision** (issue #945, suite de #836). Avec Zabbix,
+  la disponibilité de chaque hôte est lue dans les tendances horaires de ses éléments de ping
+  (`icmpping`, sinon `agent.ping`) par `item.get`, `trend.get` et `history.get` (heures où l'hôte a
+  été tour à tour joignable et injoignable), toujours en lecture seule. La liste des actifs, les
+  hôtes non rapprochés et l'onglet de l'actif disent si le chiffre est mesuré (ping ICMP, ping de
+  l'agent) ou estimé d'après les problèmes de gravité haute. Capacité déclarée par chaque pilote
+  (`MonitoringDriver::CAPABILITY_HOST_AVAILABILITY`) : un pilote qui ne la fournit pas (OpManager)
+  garde l'estimation et la page l'indique. Une mesure refusée ou en échec n'empêche pas la lecture.
+- **Carte du tableau de bord « Actifs critiques non supervisés (NMS) »** et constat de la
+  préparation à la certification (étape de la déclaration d'applicabilité).
+
+### Changed
+
+- Supervision (NMS) : le badge d'acquittement d'un problème nomme l'outil lu (« Acquitté dans
+  LibreNMS »), et non plus toujours Zabbix.
+
+- **Rapprochement d'hôtes commun** (`Services/Reconciliation`) à la supervision, à la couverture de
+  la journalisation et aux sauvegardes : même inventaire des actifs, même criticité, même ordre de
+  rapprochement (numéro de série, nom, nom court, adresse IP), sans changement de comportement.
+- L'indicateur de risque « Problèmes ouverts de gravité haute (NMS) » ne compte plus les hôtes non
+  rapprochés d'un actif de l'entité des lectures.
+
+## [2.101.0] - 2026-12-07
+
+### Added
+
+- **Sécurité du code : connecteur Forgejo / Gitea** (issue #1106, mesures A.8.28 et A.8.29). Dans
+  Configuration > Plugins > GRC, onglet Connecteurs, le cadre de connexion aux forges a une partie
+  Forgejo / Gitea : adresse du serveur, jeton en lecture (portées `read:repository` et `read:issue`,
+  chiffré, jamais réaffiché) et étiquettes de sécurité (par défaut `Kind/Security` et `security`).
+  « Lire maintenant », sur la page Sécurité du code, lit en lecture seule le dépôt de chaque
+  application et ses tickets ouverts portant l'une de ces étiquettes, qui deviennent une nouvelle
+  famille « Ticket de sécurité » avec gravité (étiquette `Priority/High`, `critical`...), référence
+  CVE du titre et échéance de la politique. Forgejo et Gitea n'exposant ni alerte de dépendance, ni
+  détection de secret, ni analyse du code dans leur API, ces familles sont affichées « Non activée ».
+
+- **NIS2 Portugal : déclinaison nationale facultative du Decreto-Lei n.º 125/2025** (issue #1255,
+  catalogue proposé par spyki77, merci à lui). Troisième déclinaison nationale de NIS2, après la
+  France (ReCyF) et l'Italie (ACN) : Regime Jurídico da Cibersegurança (DL n.º 125/2025) et
+  Regulamento n.º 756/2026 du CNCS (QNRCS et mesures minimales des entités publiques pertinentes).
+  Désactivée par défaut ; à cocher sous NIS2 dans l'onglet Référentiels de la configuration
+  (« Portugal (DL 125/2025) »), active seulement avec NIS2.
+  - 34 exigences en cinq thèmes (qualification et gouvernance, gestion des risques, notification des
+    incidents, entités publiques pertinentes, supervision), chacune avec ses articles sources, ses
+    références QNRCS et sa correspondance indicative avec l'Annexe A d'ISO/IEC 27001. Textes
+    portugais du contributeur, traductions anglaise et française et renvois vers NIS2 (UE) faits
+    par le projet ; liens vers le Diário da República.
+  - Catégorie réglée par entité GLPI : entité essentielle, importante, ou entité publique
+    pertinente du groupe A ou B ; chaque catégorie ne voit que les exigences qui la concernent
+    d'après les articles cités (le groupe A applique aussi celles du groupe B). Une sous-entité suit
+    sa parente ; changer ou retirer la catégorie ne supprime rien.
+  - Registre (Réglementations > Exigences NIS2 Portugal) avec synthèse par thème, une fiche par
+    exigence (applicabilité justifiée, état, responsable, échéance, notes, documents et preuves),
+    exports CSV et PDF, carte sur la page Référentiels, et score propre dans l'évaluation par
+    référentiel. Droits d'entité standards ; désinstallation complète.
+
+- **Sous-traitants ultérieurs et évaluations des transferts hors EEE** (issue #615, RGPD articles 28 et 44 à 49, mesure A.5.34). Sur la fiche d'un fournisseur, l'onglet **Sécurité** liste ses sous-traitants ultérieurs (droit « Protection des données personnelles ») : prestation, pays de traitement et de stockage (EEE, décision d'adéquation ou pays tiers), données concernées, autorisation générale ou spécifique, date d'information du changement, décision (à examiner, accepté, refusé, plus utilisé), revue, et la chaîne (sous-traitant d'un sous-traitant, rang affiché). Nouvelle page **Transferts hors EEE** dans GRC > Vie privée (RGPD) : pour chaque transfert, le traitement et le destinataire, le pays, l'outil (décision d'adéquation, clauses contractuelles types de 2021 et leur module, règles d'entreprise contraignantes, code ou certification, clauses ad hoc, dérogation), la législation du pays et le risque d'accès par ses autorités, les mesures complémentaires, la conclusion, la date et la revue proposée un an après ; preuves dans l'onglet Documents, réservées au même droit ; rapport PDF. Alertes calculées, sans rien modifier : transfert sans base juridique, évaluation à faire ou échue, conclusion défavorable, adéquation déclarée pour un pays hors liste, sous-traitant ultérieur hors EEE non évalué, changement à examiner, traitement déclarant un transfert hors UE sans évaluation (aussi dans un nouvel onglet de la fiche du traitement, avec les sous-traitants ultérieurs de ses fournisseurs). La liste des pays adéquats est datée et renvoie à la page officielle de la Commission européenne ; un cadre de preuve s'affiche sur la mesure A.5.34.
+
+- **Registre des systèmes d'IA** (issue #621, règlement (UE) 2024/1689 et ISO/IEC 42001). Nouvelle
+  sous-page **Systèmes d'IA** de la rubrique Réglementations, présente quand le référentiel AI Act
+  ou ISO/IEC 42001 est activé : une fiche par système utilisé ou fourni (rôle de l'organisation,
+  catégorie de risque justifiée, finalité, services utilisateurs, responsable, données utilisées et
+  niveau maximal autorisé, contrôle humain, statut d'approbation, revue périodique), liée au
+  fournisseur, au logiciel et à l'application de GLPI, au traitement du registre RGPD (avec son
+  AIPD) et au risque du registre, preuves dans l'onglet Documents. Les obligations du catalogue
+  AI Act qui s'appliquent selon le rôle et la catégorie s'affichent sur la fiche, avec le lien vers
+  EUR-Lex ; une pratique interdite ne peut pas être approuvée. Onglet **Systèmes d'IA** sur les
+  logiciels, applications et fournisseurs, cartes « Systèmes d'IA par catégorie de risque » et
+  « Systèmes d'IA non approuvés », ticket de revue ouvert pour le responsable à l'échéance (tâche
+  automatique `aisystemreview`). Le menu est gardé en session : la sous-page apparaît à la
+  connexion suivante.
+
+- **Posture externe passive des fournisseurs** (issue #875, mesures A.5.19 à A.5.22). Sur la fiche
+  d'un fournisseur (onglet **Sécurité**) et sur chacune de ses évaluations (onglet **Posture
+  externe**), on saisit le domaine du fournisseur (proposé d'après son site web) puis on clique sur
+  **Vérifier maintenant** : protection de ses e-mails contre l'usurpation (SPF, DMARC), serveurs de
+  messagerie (MX), autorités de certification autorisées (CAA), certificat présenté par son site sur
+  le port 443 (émetteur, expiration, protocole négocié) et date d'expiration du domaine dans le
+  registre public RDAP. Lecture passive seulement : aucun balayage de ports, aucune page lue, rien
+  d'envoyé au fournisseur. Écarts signalés avec leur gravité et un conseil, preuve sur les mesures
+  A.5.19 à A.5.22. Désactivée par défaut : elle s'active dans **Configuration > Plugins > GRC
+  Manager**, onglet **Connecteurs**, avec le nombre de domaines relus par exécution de la tâche
+  automatique de revue périodique (tous les 30 jours). Les adresses internes suivent la politique
+  des connexions sortantes du plugin.
+
+### Changed
+
+- **Contrôles de sécurité communs v1.13.0 : pages de calcul sous le seuil de 3 s en CI** (issue #1149). Le
+  parcours des pages installait le plugin sans ses traductions compilées (les `.mo` ne sont pas
+  versionnés, #985) : chaque libellé traduit réécrivait alors le cache des traductions de GLPI, et
+  la préparation à la certification, le calendrier de conformité ou les mesures bloquées mettaient
+  5 à 9 s au lieu de 0,1 à 0,2 s. Les contrôles communs compilent désormais les traductions avant le
+  parcours, comme dans l'archive publiée ; les 18 exceptions de lenteur du parcours sont retirées.
+  Les utilisateurs n'étaient pas concernés : l'archive publiée contient les `.mo`.
+  Le contraste des liens est aussi contrôlé souris hors de la page : le pointeur laissé par un clic
+  faisait mesurer un lien survolé (échec intermittent sur la gestion des serveurs).
+
+### Fixed
+
+- **Pages de calcul plus rapides** (issue #1149). Les mesures bloquées, le calendrier de conformité, la préparation à la certification, les contrôles de cohérence et la couverture des politiques relisaient chaque mesure, risque ou politique en base pour vérifier le droit de lecture (une requête par ligne), relançaient le même contrôle technique du parc pour plusieurs mesures (avec une lecture du nom de lieu par ordinateur) et la même règle de cohérence plusieurs fois dans une même page. Le droit se vérifie désormais sur la ligne déjà lue, les lieux sont lus en une requête, et contrôles et règles sont calculés une fois par page : par exemple 615 requêtes SQL ramenées à 119 sur les mesures bloquées.
+- **Couleurs lisibles quelle que soit la palette de GLPI** (issue #1149). Les étapes de l'import EDR et le détail d'une échéance en retard dans « Mon espace » ne sont plus en gris pâle.
+
+- **Gestion des serveurs** : les liens « Vulnérabilités du parc » et « Fin de support » de l'aide
+  sur les micrologiciels des contrôleurs ne sont plus en texte atténué (contraste insuffisant sous
+  GLPI 11).
+
 ## [2.100.0] - 2026-12-06
 
 ### Added

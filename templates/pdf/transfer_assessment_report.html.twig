@@ -1,0 +1,51 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #615 : rapport d'une évaluation de transfert hors EEE (RGPD, chapitre V). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-table">
+  <tbody>
+    <tr><th>{{ __('Processing activity', 'grcmanager') }}</th><td>{{ activity ?: '-' }}</td></tr>
+    <tr><th>{{ __('Recipient (supplier)', 'grcmanager') }}</th><td>{{ supplier ?: '-' }}</td></tr>
+    <tr><th>{{ _n('Sub-processor', 'Sub-processors', 1, 'grcmanager') }}</th><td>{{ subprocessor ?: '-' }}</td></tr>
+    <tr><th>{{ __('Destination country', 'grcmanager') }}</th><td>{{ country.name }}{{ country.label ? ' (' ~ country.label ~ ')' : '' }}{{ country.scope ? ' - ' ~ country.scope : '' }}</td></tr>
+    <tr><th>{{ __('Transfer tool', 'grcmanager') }}</th><td>{{ tool ?: '-' }}{{ scc_module ? ' - ' ~ scc_module : '' }}</td></tr>
+    <tr><th>{{ __('Risk of access by public authorities', 'grcmanager') }}</th><td>{{ access_risk ?: '-' }}</td></tr>
+    <tr><th>{{ __('Conclusion', 'grcmanager') }}</th><td>{{ conclusion }}</td></tr>
+    <tr><th>{{ __('Assessment date', 'grcmanager') }}</th><td>{{ fields.assessment_date ? fields.assessment_date|formatted_date : '-' }}</td></tr>
+    <tr><th>{{ __('Next review', 'grcmanager') }}</th><td>{{ fields.next_review_date ? fields.next_review_date|formatted_date : '-' }}</td></tr>
+    <tr><th>{{ __('Assessed by', 'grcmanager') }}</th><td>{{ assessor ?: '-' }}</td></tr>
+  </tbody>
+</table>
+
+{% if alerts is not empty %}
+  <h2>{{ __('Points to handle', 'grcmanager') }}</h2>
+  <ul>
+    {% for alert in alerts %}<li>{{ alert.label }}</li>{% endfor %}
+  </ul>
+{% endif %}
+
+<h2>{{ __('Details of the tool', 'grcmanager') }}</h2>
+<p>{{ fields.tool_detail|default('')|nl2br }}</p>
+<h2>{{ __('Laws and practices of the destination country', 'grcmanager') }}</h2>
+<p>{{ fields.law_assessment|default('')|nl2br }}</p>
+<h2>{{ __('Supplementary measures', 'grcmanager') }}</h2>
+<p>{{ fields.supplementary_measures|default('')|nl2br }}</p>
+{% if fields.comment %}
+  <h2>{{ __('Comments') }}</h2>
+  <p>{{ fields.comment|nl2br }}</p>
+{% endif %}
+
+<p class="grcmanager-pdf-meta">{{ __('List of adequacy decisions checked on %s', 'grcmanager')|format(adequacy_as_of|formatted_date) }} - {{ adequacy_url }}</p>

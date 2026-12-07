@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\AcnRequirement;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Nonconformity;
@@ -29,7 +30,7 @@ use GlpiPlugin\Grcmanager\Referentials;
 
 /**
  * Issue #1038 : les référentiels autres que l'ISO 27001 (correspondances, évaluation, référentiels
- * importés) et les registres des déclinaisons nationales de NIS2 (ReCyF, ACN), seulement si leur
+ * importés) et les registres des déclinaisons nationales de NIS2 (ReCyF, ACN, DL 125/2025), seulement si leur
  * référentiel est activé : ils n'étaient plus joignables que depuis l'évaluation (#1046).
  * Issue #1047 : la création et l'import des référentiels personnalisés sont des réglages, dans la
  * configuration du plugin (CustomFrameworkImportBlock) ; leur évaluation reste ici.
@@ -38,10 +39,13 @@ final class RegulationSection extends AbstractSection
 {
     /**
      * Registres sans entrée de menu propre : clés de menu de leur page front/. Absents du menu tant que
-     * leur référentiel est désactivé (canView() de RecyfRequirement et AcnRequirement le vérifie).
+     * leur référentiel est désactivé (canView() de RecyfRequirement, AcnRequirement et Dl125Requirement
+     * le vérifie).
      */
     public const RECYF = 'recyfregister';
     public const ACN = 'acnregister';
+    /** Issue #1255 : registre NIS2 Portugal (DL n.º 125/2025). */
+    public const DL125 = 'dl125register';
 
     public static function parent(): string
     {
@@ -93,6 +97,12 @@ final class RegulationSection extends AbstractSection
                 'page'      => '/plugins/grcmanager/front/acnrequirement.php',
                 'icon'      => 'ti ti-flag',
                 'rights_of' => AcnRequirement::class,
+            ],
+            self::DL125 => [
+                'title'     => Dl125Requirement::getTypeName(2),
+                'page'      => '/plugins/grcmanager/front/dl125requirement.php',
+                'icon'      => 'ti ti-flag',
+                'rights_of' => Dl125Requirement::class,
             ],
         ];
     }

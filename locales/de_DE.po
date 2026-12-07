@@ -44202,3 +44202,1724 @@ msgid ""
 msgstr ""
 "Name oder IP-Adresse des Controllers und ein optionaler Port. Das Plugin "
 "verwendet immer HTTPS."
+
+msgid "Security issue"
+msgstr "Sicherheitsticket"
+
+msgid "Open issue bearing a security label (Forgejo, Gitea)"
+msgstr "Offenes Ticket mit einem Sicherheitslabel (Forgejo, Gitea)"
+
+msgid ""
+"Enter a read-only token for GitHub, GitLab or Forgejo / Gitea, then click "
+"\"Read now\"."
+msgstr ""
+"Geben Sie ein Token mit Lesezugriff für GitHub, GitLab oder Forgejo / Gitea "
+"ein und klicken Sie dann auf „Jetzt lesen“."
+
+msgid ""
+"Code security: reads the security alerts of GitHub and GitLab and the "
+"security issues of Forgejo or Gitea (read only)"
+msgstr ""
+"Codesicherheit: liest die Sicherheitswarnungen von GitHub und GitLab und die "
+"Sicherheitstickets von Forgejo oder Gitea (nur Lesezugriff)"
+
+msgid ""
+"Applications of the secure development register whose code repository is on "
+"GitHub, GitLab, Forgejo or Gitea. For each one: the open alerts by family, "
+"and the analyses that are not enabled (or not readable with the token), "
+"which is itself a gap for control A.8.29."
+msgstr ""
+"Anwendungen des Registers der sicheren Entwicklung, deren Code-Repository "
+"auf GitHub, GitLab, Forgejo oder Gitea liegt. Für jede: die offenen "
+"Warnungen nach Kategorie und die nicht aktivierten (oder mit dem Token nicht "
+"lesbaren) Analysen, was selbst eine Lücke für die Maßnahme A.8.29 ist."
+
+msgid "Connection to GitHub, GitLab and Forgejo / Gitea (read only)"
+msgstr "Verbindung zu GitHub, GitLab und Forgejo / Gitea (nur Lesezugriff)"
+
+msgid ""
+"The GitHub, GitLab and Forgejo / Gitea tokens are entered in the plugin "
+"configuration, Connectors tab."
+msgstr ""
+"Die Tokens für GitHub, GitLab und Forgejo / Gitea werden in der Plugin-"
+"Konfiguration auf der Registerkarte „Konnektoren“ eingegeben."
+
+msgid ""
+"Read only: nothing is ever changed in GitHub, GitLab, Forgejo or Gitea from "
+"GLPI, and no alert or issue is closed."
+msgstr ""
+"Nur Lesezugriff: Von GLPI aus wird in GitHub, GitLab, Forgejo oder Gitea nie "
+"etwas geändert, und keine Warnung und kein Ticket wird geschlossen."
+
+msgid ""
+"Security alerts of the code repository of this application, read only: "
+"vulnerable dependencies, exposed secrets and code analysis from GitHub or "
+"GitLab, issues bearing a security label from Forgejo or Gitea."
+msgstr ""
+"Sicherheitswarnungen des Code-Repositorys dieser Anwendung, nur gelesen: "
+"anfällige Abhängigkeiten, offengelegte Geheimnisse und Codeanalyse aus "
+"GitHub oder GitLab, Tickets mit einem Sicherheitslabel aus Forgejo oder "
+"Gitea."
+
+msgid ""
+"Only repositories hosted on GitHub, or on the GitLab, Forgejo or Gitea "
+"server of the connection, are read."
+msgstr ""
+"Es werden nur Repositorys gelesen, die auf GitHub oder auf dem GitLab-, "
+"Forgejo- oder Gitea-Server der Verbindung liegen."
+
+msgid ""
+"Forgejo and Gitea have no dependency, secret or code analysis alerts in "
+"their API: only the issues bearing a security label are read."
+msgstr ""
+"Forgejo und Gitea bieten in ihrer API keine Warnungen zu Abhängigkeiten, "
+"Geheimnissen oder Codeanalyse: Es werden nur die Tickets mit einem "
+"Sicherheitslabel gelesen."
+
+msgid "Open the alert at the code forge"
+msgstr "Warnung in der Code-Plattform öffnen"
+
+msgid "How to prepare the tokens (one or several):"
+msgstr "So bereiten Sie die Tokens vor (eines oder mehrere):"
+
+msgid ""
+"Forgejo or Gitea: create an access token (Settings, Applications) with the "
+"read-only scopes \"read:repository\" and \"read:issue\". These forges have "
+"no dependency, secret or code analysis alerts in their API: only the open "
+"issues bearing a security label are read."
+msgstr ""
+"Forgejo oder Gitea: Erstellen Sie ein Zugriffstoken (Einstellungen, "
+"Anwendungen) mit den Lese-Berechtigungen „read:repository“ und „read:issue“. "
+"Diese Plattformen bieten in ihrer API keine Warnungen zu Abhängigkeiten, "
+"Geheimnissen oder Codeanalyse: Es werden nur die offenen Tickets mit einem "
+"Sicherheitslabel gelesen."
+
+msgid "Forgejo or Gitea server address"
+msgstr "Adresse des Forgejo- oder Gitea-Servers"
+
+msgid "Required for Forgejo or Gitea: there is no default server."
+msgstr "Für Forgejo oder Gitea erforderlich: Es gibt keinen Standardserver."
+
+msgid "Security labels"
+msgstr "Sicherheitslabels"
+
+msgid ""
+"The open issues bearing one of these labels are read (separate them with "
+"commas). \"Kind/Security\" comes from the \"Advanced\" label set of Forgejo "
+"and Gitea. A label such as \"Priority/High\" or \"critical\" gives the "
+"severity; otherwise the issue counts as medium."
+msgstr ""
+"Die offenen Tickets mit einem dieser Labels werden gelesen (durch Kommas "
+"getrennt). „Kind/Security“ stammt aus dem Label-Satz „Advanced“ von Forgejo "
+"und Gitea. Ein Label wie „Priority/High“ oder „critical“ gibt den "
+"Schweregrad an; andernfalls zählt das Ticket als mittel."
+
+msgid "Open security issues: %d"
+msgstr "Offene Sicherheitstickets: %d"
+
+msgid "Read from the code forges on %s"
+msgstr "Aus den Code-Plattformen gelesen am %s"
+
+msgid ""
+"Shows the security alerts of the code of your applications, read only: "
+"vulnerable third-party libraries, passwords or keys written in the code and "
+"weaknesses found by the code analysis (GitHub, GitLab), and the open issues "
+"bearing a security label (Forgejo, Gitea). The open alerts are classed by "
+"severity and age and compared with the remediation deadlines of your policy; "
+"an exposed secret that has not been revoked comes first."
+msgstr ""
+"Zeigt die Sicherheitswarnungen des Codes Ihrer Anwendungen, nur gelesen: "
+"anfällige Drittanbieter-Bibliotheken, im Code geschriebene Passwörter oder "
+"Schlüssel und von der Codeanalyse gefundene Schwachstellen (GitHub, GitLab) "
+"sowie die offenen Tickets mit einem Sicherheitslabel (Forgejo, Gitea). Die "
+"offenen Warnungen werden nach Schweregrad und Alter eingeordnet und mit den "
+"Behebungsfristen Ihrer Richtlinie verglichen; ein offengelegtes, nicht "
+"widerrufenes Geheimnis steht an erster Stelle."
+
+msgid ""
+"Enter the code repository of each application in its \"Secure development\" "
+"tab, save a read-only token for GitHub, GitLab or Forgejo / Gitea, then "
+"click \"Read now\". Then revoke the exposed secrets, follow up the alerts "
+"past their deadline and enable the missing analyses. Nothing is changed in "
+"the code forges and nothing is created automatically."
+msgstr ""
+"Geben Sie das Code-Repository jeder Anwendung auf ihrer Registerkarte "
+"„Sichere Entwicklung“ ein, speichern Sie ein Token mit Lesezugriff für "
+"GitHub, GitLab oder Forgejo / Gitea und klicken Sie dann auf „Jetzt lesen“. "
+"Widerrufen Sie anschließend die offengelegten Geheimnisse, verfolgen Sie die "
+"überfälligen Warnungen und aktivieren Sie die fehlenden Analysen. In den "
+"Code-Plattformen wird nichts geändert, und nichts wird automatisch erstellt."
+
+msgid "Code security alerts past their deadline (GitHub, GitLab, Forgejo)"
+msgstr "Überfällige Codesicherheitswarnungen (GitHub, GitLab, Forgejo)"
+
+msgid "Code security (GitHub, GitLab, Forgejo)"
+msgstr "Codesicherheit (GitHub, GitLab, Forgejo)"
+
+msgid "Relevant public entity, group A"
+msgstr "Relevante öffentliche Einrichtung, Gruppe A"
+
+msgid "Relevant public entity, group B"
+msgstr "Relevante öffentliche Einrichtung, Gruppe B"
+
+msgid "NIS2 Portugal compliance (%s)"
+msgstr "NIS2-Konformität Portugal (%s)"
+
+msgid ""
+"For each GLPI entity subject to the Portuguese cybersecurity law, choose its "
+"category: essential or important entity, or relevant public entity of group "
+"A (250 workers or more) or group B (75 to 249 workers). Its register is "
+"created with the requirements of that category; sub-entities without a "
+"choice follow their parent. Changing or removing the choice never deletes "
+"what was entered."
+msgstr ""
+"Wählen Sie für jede GLPI-Einheit, die dem portugiesischen "
+"Cybersicherheitsgesetz unterliegt, ihre Kategorie: wesentliche oder wichtige "
+"Einrichtung oder relevante öffentliche Einrichtung der Gruppe A (250 "
+"Beschäftigte oder mehr) oder der Gruppe B (75 bis 249 Beschäftigte). Ihr "
+"Register wird mit den Anforderungen dieser Kategorie angelegt; "
+"Untereinheiten ohne Auswahl folgen ihrer übergeordneten Einheit. Das Ändern "
+"oder Entfernen der Auswahl löscht nie die erfassten Angaben."
+
+msgid "NIS2 Portugal register"
+msgstr "NIS2-Portugal-Register"
+
+msgid ""
+"Requirements of the Portuguese cybersecurity law (%1$s) and of the CNCS "
+"regulation (%2$s), the Portuguese way to meet NIS2: one record per "
+"requirement."
+msgstr ""
+"Anforderungen des portugiesischen Cybersicherheitsgesetzes (%1$s) und der "
+"CNCS-Verordnung (%2$s), der portugiesische Weg zur Umsetzung von NIS2: ein "
+"Datensatz pro Anforderung."
+
+msgid ""
+"No entity is classified yet. In the configuration of the plugin, choose for "
+"each GLPI entity its category under the Portuguese cybersecurity law "
+"(essential, important, or relevant public entity of group A or B): its "
+"register is then created with one record per requirement."
+msgstr ""
+"Noch keine Einheit ist eingestuft. Wählen Sie in der Konfiguration des "
+"Plugins für jede GLPI-Einheit ihre Kategorie nach dem portugiesischen "
+"Cybersicherheitsgesetz (wesentlich, wichtig oder relevante öffentliche "
+"Einrichtung der Gruppe A oder B): Ihr Register wird dann mit einem Datensatz "
+"pro Anforderung angelegt."
+
+msgid "%d requirements"
+msgstr "%d Anforderungen"
+
+msgid "By theme"
+msgstr "Nach Thema"
+
+msgid ""
+"Catalogue proposed by a contributor from the official texts; English and "
+"French translations are made by this project. Only the text published in the "
+"Diário da República is authentic:"
+msgstr ""
+"Katalog von einem Mitwirkenden auf Grundlage der amtlichen Texte "
+"vorgeschlagen; die englische und die französische Übersetzung stammen von "
+"diesem Projekt. Verbindlich ist nur der im Diário da República "
+"veröffentlichte Text:"
+
+msgid ""
+"Summary to help you find the requirement. Only the text published in the "
+"Diário da República is authentic: open the sources below."
+msgstr ""
+"Zusammenfassung, um die Anforderung zu finden. Verbindlich ist nur der im "
+"Diário da República veröffentlichte Text: Öffnen Sie die Quellen unten."
+
+msgid ""
+"This requirement does not apply to the category of this entity (%s): it is "
+"not part of its register. It is kept in case the classification changes."
+msgstr ""
+"Diese Anforderung gilt nicht für die Kategorie dieser Einheit (%s): Sie "
+"gehört nicht zu ihrem Register. Sie wird für den Fall aufbewahrt, dass sich "
+"die Einstufung ändert."
+
+msgid ""
+"Required when the requirement is not fully applicable: keep the reasons the "
+"CNCS may ask for during a supervision."
+msgstr ""
+"Pflichtfeld, wenn die Anforderung nicht vollständig anwendbar ist: Halten "
+"Sie die Gründe fest, nach denen das CNCS bei einer Aufsicht fragen kann."
+
+msgid ""
+"Indicative mapping proposed with the catalogue. You do not need the "
+"Statement of Applicability to follow this requirement."
+msgstr ""
+"Indikative Zuordnung, die mit dem Katalog vorgeschlagen wurde. Sie brauchen "
+"die Erklärung zur Anwendbarkeit nicht, um diese Anforderung zu verfolgen."
+
+msgid "Back to the NIS2 Portugal register"
+msgstr "Zurück zum NIS2-Portugal-Register"
+
+msgid ""
+"Only the text published in the Diário da República is authentic; English and "
+"French translations are made by this project."
+msgstr ""
+"Verbindlich ist nur der im Diário da República veröffentlichte Text; die "
+"englische und die französische Übersetzung stammen von diesem Projekt."
+
+msgid "NIS2 Portugal: %1$s and %2$s"
+msgstr "NIS2 Portugal: %1$s und %2$s"
+
+msgid "Open the NIS2 Portugal register"
+msgstr "NIS2-Portugal-Register öffnen"
+
+msgid ""
+"Portuguese transposition of NIS2 (Regime Jurídico da Cibersegurança) and its "
+"implementing regulation by the CNCS. Each requirement has its own record in "
+"the register of the entity, with its source articles, its QNRCS references "
+"and an indicative mapping to ISO 27001 Annex A; the assessment by framework "
+"uses these records."
+msgstr ""
+"Portugiesische Umsetzung von NIS2 (Regime Jurídico da Cibersegurança) und "
+"ihre Durchführungsverordnung des CNCS. Jede Anforderung hat einen eigenen "
+"Datensatz im Register der Einheit, mit ihren Quellartikeln, ihren QNRCS-"
+"Verweisen und einer indikativen Zuordnung zu Anhang A der ISO 27001; die "
+"Bewertung nach Rahmenwerk nutzt diese Datensätze."
+
+msgid "%1$s: %2$d requirements"
+msgstr "%1$s: %2$d Anforderungen"
+
+msgid ""
+"Source: Decree-Law 125/2025 of 4 December 2025 and CNCS Regulation 756/2026, "
+"Diário da República. Catalogue proposed by the contributor spyki77 "
+"(Portuguese texts, source articles, QNRCS references, mapping to ISO 27001 "
+"Annex A); English and French translations and the mapping to NIS2 are made "
+"by this project. Only the text published in the Diário da República is "
+"authentic."
+msgstr ""
+"Quelle: Gesetzesdekret 125/2025 vom 4. Dezember 2025 und CNCS-Verordnung "
+"756/2026, Diário da República. Katalog vorgeschlagen vom Mitwirkenden "
+"spyki77 (portugiesische Texte, Quellartikel, QNRCS-Verweise, Zuordnung zu "
+"Anhang A der ISO 27001); die englische und die französische Übersetzung "
+"sowie die Zuordnung zu NIS2 stammen von diesem Projekt. Verbindlich ist nur "
+"der im Diário da República veröffentlichte Text."
+
+msgid "Portugal (DL 125/2025)"
+msgstr "Portugal (DL 125/2025)"
+
+msgid ""
+"Portuguese NIS2 law (Decree-Law 125/2025 and CNCS Regulation 756/2026): a "
+"register with one record per requirement, per GLPI entity classified below. "
+"Requires NIS2."
+msgstr ""
+"Portugiesisches NIS2-Gesetz (Gesetzesdekret 125/2025 und CNCS-Verordnung "
+"756/2026): ein Register mit einem Datensatz pro Anforderung, je unten "
+"eingestufter GLPI-Einheit. Erfordert NIS2."
+
+msgid "NIS2 Portugal requirement"
+msgid_plural "NIS2 Portugal requirements"
+msgstr[0] "NIS2-Portugal-Anforderung"
+msgstr[1] "NIS2-Portugal-Anforderungen"
+
+msgid ""
+"A linked processing activity, supplier or sub-processor cannot be found."
+msgstr ""
+"Eine verknüpfte Verarbeitungstätigkeit, ein Lieferant oder ein "
+"Unterauftragsverarbeiter wurde nicht gefunden."
+
+msgid ""
+"A transfer of personal data outside the European Economic Area needs a legal "
+"basis and, unless the country has an adequacy decision, an assessment of the "
+"laws of that country and of the supplementary measures. Record that "
+"assessment here and review it every year."
+msgstr ""
+"Eine Übermittlung personenbezogener Daten außerhalb des Europäischen "
+"Wirtschaftsraums braucht eine Rechtsgrundlage und, sofern kein "
+"Angemessenheitsbeschluss für das Land besteht, eine Bewertung der dortigen "
+"Rechtslage und der ergänzenden Maßnahmen. Erfassen Sie diese Bewertung hier "
+"und überprüfen Sie sie jährlich."
+
+msgid "Acceptable with supplementary measures"
+msgstr "Zulässig mit ergänzenden Maßnahmen"
+
+msgid "Ad hoc clauses authorised by the authority (art. 46.3)"
+msgstr "Von der Behörde genehmigte Ad-hoc-Klauseln (Art. 46.3)"
+
+msgid "Add a sub-processor"
+msgstr "Unterauftragsverarbeiter hinzufügen"
+
+msgid "Adequacy decision (art. 45)"
+msgstr "Angemessenheitsbeschluss (Art. 45)"
+
+msgid "Adequacy decisions"
+msgstr "Angemessenheitsbeschlüsse"
+
+msgid "All sub-processors"
+msgstr "Alle Unterauftragsverarbeiter"
+
+msgid "All transfer assessments"
+msgstr "Alle Übermittlungsbewertungen"
+
+msgid ""
+"An adequacy decision needs no further assessment. Clauses, binding corporate "
+"rules, codes and certifications call for an assessment of the laws of the "
+"country. A derogation is for occasional transfers only."
+msgstr ""
+"Ein Angemessenheitsbeschluss erfordert keine weitere Bewertung. Klauseln, "
+"verbindliche interne Datenschutzvorschriften, Verhaltensregeln und "
+"Zertifizierungen erfordern eine Bewertung der Rechtslage des Landes. Eine "
+"Ausnahme gilt nur für gelegentliche Übermittlungen."
+
+msgid ""
+"As written in the contract with the supplier: a general authorisation lets "
+"it add sub-processors after informing you, so you can object; a specific one "
+"needs your approval each time."
+msgstr ""
+"Wie im Vertrag mit dem Lieferanten festgelegt: Eine allgemeine Genehmigung "
+"erlaubt ihm, Unterauftragsverarbeiter nach Ihrer Information hinzuzufügen, "
+"sodass Sie widersprechen können; eine gesonderte Genehmigung erfordert jedes "
+"Mal Ihre Zustimmung."
+
+msgid "Assess a transfer"
+msgstr "Übermittlung bewerten"
+
+msgid ""
+"Assess every transfer flagged below, attach the signed clauses and the legal "
+"analysis in the Documents tab, and review each assessment at least once a "
+"year. The list of adequacy decisions is dated: check it against the page of "
+"the European Commission."
+msgstr ""
+"Bewerten Sie jede unten gemeldete Übermittlung, hängen Sie die "
+"unterzeichneten Klauseln und die rechtliche Analyse im Reiter Dokumente an "
+"und überprüfen Sie jede Bewertung mindestens einmal jährlich. Die Liste der "
+"Angemessenheitsbeschlüsse ist datiert: Prüfen Sie sie auf der Seite der "
+"Europäischen Kommission."
+
+msgid "Assess the transfer"
+msgstr "Übermittlung bewerten"
+
+msgid "Assessed by"
+msgstr "Bewertet von"
+
+msgid "Assessment in progress"
+msgstr "Bewertung läuft"
+
+msgid "Assessments"
+msgstr "Bewertungen"
+
+msgid ""
+"Attach the list of sub-processors sent by the supplier or your objection in "
+"the Documents tab."
+msgstr ""
+"Hängen Sie die vom Lieferanten gesendete Liste der Unterauftragsverarbeiter "
+"oder Ihren Widerspruch im Reiter Dokumente an."
+
+msgid ""
+"Attach the signed clauses, the legal analysis and the evidence of the "
+"measures in the Documents tab."
+msgstr ""
+"Hängen Sie die unterzeichneten Klauseln, die rechtliche Analyse und die "
+"Nachweise der Maßnahmen im Reiter Dokumente an."
+
+msgid "Authorisation"
+msgstr "Genehmigung"
+
+msgid "Authorisation and changes"
+msgstr "Genehmigung und Änderungen"
+
+msgid "Binding corporate rules (art. 47)"
+msgstr "Verbindliche interne Datenschutzvorschriften (Art. 47)"
+
+msgid ""
+"Can public authorities of that country access the data, under which "
+"conditions, with which remedies for the people concerned? Cite your sources."
+msgstr ""
+"Können Behörden dieses Landes auf die Daten zugreifen, unter welchen "
+"Bedingungen und mit welchen Rechtsbehelfen für die Betroffenen? Nennen Sie "
+"Ihre Quellen."
+
+msgid ""
+"Categories of personal data the sub-processor can access, e.g. contact "
+"details of customers, support tickets."
+msgstr ""
+"Kategorien personenbezogener Daten, auf die der Unterauftragsverarbeiter "
+"zugreifen kann, z. B. Kontaktdaten von Kunden, Support-Tickets."
+
+msgid "Change of sub-processor to be examined"
+msgstr "Änderung eines Unterauftragsverarbeiters zu prüfen"
+
+msgid "Choose the country where the data are sent."
+msgstr "Wählen Sie das Land, in das die Daten übermittelt werden."
+
+msgid "Choose the supplier (processor) that uses this sub-processor."
+msgstr ""
+"Wählen Sie den Lieferanten (Auftragsverarbeiter), der diesen "
+"Unterauftragsverarbeiter einsetzt."
+
+msgid "Code of conduct or certification (art. 46.2.e and f)"
+msgstr "Verhaltensregeln oder Zertifizierung (Art. 46.2.e und f)"
+
+msgid "Commercial organisations only"
+msgstr "Nur kommerzielle Organisationen"
+
+msgid "Concluded: %d"
+msgstr "Abgeschlossen: %d"
+
+msgid ""
+"Countries recognised by the European Commission as offering adequate "
+"protection. List checked on %s: always confirm on the official page before "
+"concluding."
+msgstr ""
+"Länder, denen die Europäische Kommission ein angemessenes Schutzniveau "
+"bescheinigt. Liste geprüft am %s: Bestätigen Sie vor einer Schlussfolgerung "
+"immer auf der offiziellen Seite."
+
+msgid "Country not in the list of adequacy decisions"
+msgstr "Land nicht in der Liste der Angemessenheitsbeschlüsse"
+
+msgid "Data concerned"
+msgstr "Betroffene Daten"
+
+msgid ""
+"Date the supplier informed you of this sub-processor (or of the change)."
+msgstr ""
+"Datum, an dem der Lieferant Sie über diesen Unterauftragsverarbeiter (oder "
+"die Änderung) informiert hat."
+
+msgid "Destination country"
+msgstr "Zielland"
+
+msgid "Details of the tool"
+msgstr "Angaben zum Instrument"
+
+msgid "E.g. Email hosting: support sub-processor outside the EEA."
+msgstr ""
+"Z. B. E-Mail-Hosting: Support-Unterauftragsverarbeiter außerhalb des EWR."
+
+msgid "EDPB recommendations on supplementary measures"
+msgstr "EDSA-Empfehlungen zu ergänzenden Maßnahmen"
+
+msgid "EEA"
+msgstr "EWR"
+
+msgid "Engaged by"
+msgstr "Beauftragt von"
+
+msgid "European Patent Organisation"
+msgstr "Europäische Patentorganisation"
+
+msgid "Every transfer outside the EEA is assessed and up to date."
+msgstr "Jede Übermittlung außerhalb des EWR ist bewertet und aktuell."
+
+msgid ""
+"For a chain: the sub-processor that itself uses this one. Save the supplier "
+"first to see its other sub-processors."
+msgstr ""
+"Für eine Kette: der Unterauftragsverarbeiter, der seinerseits diesen "
+"einsetzt. Speichern Sie zuerst den Lieferanten, um seine anderen "
+"Unterauftragsverarbeiter zu sehen."
+
+msgid "GDPR, article 28.2 and 28.4"
+msgstr "DSGVO, Artikel 28 Abs. 2 und 4"
+
+msgid "GDPR, articles 28 and 44 to 49; ISO/IEC 27001, control A.5.34"
+msgstr "DSGVO, Artikel 28 und 44 bis 49; ISO/IEC 27001, Maßnahme A.5.34"
+
+msgid "General written authorisation (informed of changes)"
+msgstr "Allgemeine schriftliche Genehmigung (über Änderungen informiert)"
+
+msgid "Give the assessment a name, e.g. the transfer and its recipient."
+msgstr ""
+"Geben Sie der Bewertung einen Namen, z. B. die Übermittlung und ihren "
+"Empfänger."
+
+msgid "Give the name of the sub-processor."
+msgstr "Geben Sie den Namen des Unterauftragsverarbeiters an."
+
+msgid "High: access likely without effective remedy"
+msgstr "Hoch: Zugriff wahrscheinlich ohne wirksamen Rechtsbehelf"
+
+msgid "Laws and practices of the destination country"
+msgstr "Rechtslage und Praxis im Zielland"
+
+msgid "Left empty, set one year after the assessment date."
+msgstr "Leer gelassen, wird ein Jahr nach dem Bewertungsdatum gesetzt."
+
+msgid "Legal basis of the transfer"
+msgstr "Rechtsgrundlage der Übermittlung"
+
+msgid "List of adequacy decisions checked on %s"
+msgstr "Liste der Angemessenheitsbeschlüsse geprüft am %s"
+
+msgid ""
+"Lists the sub-processors used by your suppliers (the processors), with the "
+"service, the countries where the data are processed and stored, the "
+"authorisation given and the date you were informed of the change."
+msgstr ""
+"Listet die Unterauftragsverarbeiter Ihrer Lieferanten (der "
+"Auftragsverarbeiter) mit der Leistung, den Ländern der Verarbeitung und "
+"Speicherung, der erteilten Genehmigung und dem Datum, an dem Sie über die "
+"Änderung informiert wurden."
+
+msgid "Low: no problematic law or practice identified"
+msgstr "Niedrig: keine problematischen Gesetze oder Praktiken festgestellt"
+
+msgid "Medium: laws allow access, mitigated by the measures"
+msgstr "Mittel: Gesetze erlauben Zugriff, durch Maßnahmen gemindert"
+
+msgid "Module 1: controller to controller"
+msgstr "Modul 1: Verantwortlicher an Verantwortlichen"
+
+msgid "Module 2: controller to processor"
+msgstr "Modul 2: Verantwortlicher an Auftragsverarbeiter"
+
+msgid "Module 3: processor to processor"
+msgstr "Modul 3: Auftragsverarbeiter an Auftragsverarbeiter"
+
+msgid "Module 4: processor to controller"
+msgstr "Modul 4: Auftragsverarbeiter an Verantwortlichen"
+
+msgid "Module of the standard contractual clauses"
+msgstr "Modul der Standardvertragsklauseln"
+
+msgid "No longer used"
+msgstr "Nicht mehr genutzt"
+
+msgid ""
+"No sub-processor is recorded for the suppliers linked to this processing "
+"activity (Linked items section). Add them in the Security tab of each "
+"supplier."
+msgstr ""
+"Für die mit dieser Verarbeitungstätigkeit verknüpften Lieferanten (Abschnitt "
+"Verknüpfte Elemente) ist kein Unterauftragsverarbeiter erfasst. Fügen Sie "
+"sie im Reiter Sicherheit jedes Lieferanten hinzu."
+
+msgid "No sub-processor is recorded for this supplier in your entities."
+msgstr ""
+"Für diesen Lieferanten ist in Ihren Einheiten kein Unterauftragsverarbeiter "
+"erfasst."
+
+msgid "No transfer assessment is recorded here in your entities."
+msgstr "Hier ist in Ihren Einheiten keine Übermittlungsbewertung erfasst."
+
+msgid "None: engaged directly by the supplier"
+msgstr "Keiner: direkt vom Lieferanten beauftragt"
+
+msgid "Not acceptable: suspend or end the transfer"
+msgstr "Nicht zulässig: Übermittlung aussetzen oder beenden"
+
+msgid "Not visible"
+msgstr "Nicht sichtbar"
+
+msgid "Nothing to handle"
+msgstr "Nichts zu tun"
+
+msgid "Objected"
+msgstr "Widersprochen"
+
+msgid "Official list of the European Commission"
+msgstr "Offizielle Liste der Europäischen Kommission"
+
+msgid ""
+"Only for the 2021 standard contractual clauses (Commission decision "
+"2021/914)."
+msgstr ""
+"Nur für die Standardvertragsklauseln von 2021 (Beschluss 2021/914 der "
+"Kommission)."
+
+msgid "Only organisations certified under the EU-US Data Privacy Framework"
+msgstr "Nur nach dem EU-US-Datenschutzrahmen zertifizierte Organisationen"
+
+msgid "Or sub-processor"
+msgstr "Oder Unterauftragsverarbeiter"
+
+msgid "Points to handle"
+msgstr "Zu bearbeitende Punkte"
+
+msgid "Points to handle: %d"
+msgstr "Zu bearbeitende Punkte: %d"
+
+msgid ""
+"Processing activities declaring a transfer outside the EU without assessment"
+msgstr ""
+"Verarbeitungstätigkeiten mit Übermittlung außerhalb der EU ohne Bewertung"
+
+msgid "Processing country"
+msgstr "Land der Verarbeitung"
+
+msgid "Processor (supplier)"
+msgstr "Auftragsverarbeiter (Lieferant)"
+
+msgid "Recipient (supplier)"
+msgstr "Empfänger (Lieferant)"
+
+msgid ""
+"Record each sub-processor announced by a supplier, decide whether you accept "
+"it, and assess the transfer when it processes or stores data outside the EEA "
+"in a country without an adequacy decision."
+msgstr ""
+"Erfassen Sie jeden von einem Lieferanten angekündigten "
+"Unterauftragsverarbeiter, entscheiden Sie, ob Sie ihn akzeptieren, und "
+"bewerten Sie die Übermittlung, wenn er Daten außerhalb des EWR in einem Land "
+"ohne Angemessenheitsbeschluss verarbeitet oder speichert."
+
+msgid ""
+"Records the assessment of each transfer of personal data outside the "
+"European Economic Area: the processing activity and the recipient, the "
+"country, the transfer tool (adequacy decision, standard contractual clauses, "
+"binding corporate rules, derogation), the laws and practices of the country, "
+"the supplementary measures and the conclusion."
+msgstr ""
+"Erfasst die Bewertung jeder Übermittlung personenbezogener Daten außerhalb "
+"des Europäischen Wirtschaftsraums: Verarbeitungstätigkeit und Empfänger, "
+"Land, Übermittlungsinstrument (Angemessenheitsbeschluss, "
+"Standardvertragsklauseln, verbindliche interne Datenschutzvorschriften, "
+"Ausnahme), Rechtslage und Praxis des Landes, ergänzende Maßnahmen und "
+"Ergebnis."
+
+msgid ""
+"Reference and date of the signed clauses, certification of the recipient, or "
+"reason for the derogation."
+msgstr ""
+"Referenz und Datum der unterzeichneten Klauseln, Zertifizierung des "
+"Empfängers oder Grund der Ausnahme."
+
+msgid "Review of the assessment overdue"
+msgstr "Überprüfung der Bewertung überfällig"
+
+msgid "Risk of access by public authorities"
+msgstr "Risiko des Zugriffs durch Behörden"
+
+msgid "Service provided"
+msgstr "Erbrachte Leistung"
+
+msgid "Specific written authorisation (approved one by one)"
+msgstr "Gesonderte schriftliche Genehmigung (einzeln genehmigt)"
+
+msgid "Standard contractual clauses (art. 46.2.c)"
+msgstr "Standardvertragsklauseln (Art. 46.2.c)"
+
+msgid "Storage country"
+msgstr "Land der Speicherung"
+
+msgid "Sub-processor outside the EEA without assessment"
+msgstr "Unterauftragsverarbeiter außerhalb des EWR ohne Bewertung"
+
+msgid "Sub-processors of the linked suppliers"
+msgstr "Unterauftragsverarbeiter der verknüpften Lieferanten"
+
+msgid "Supplementary measures"
+msgstr "Ergänzende Maßnahmen"
+
+msgid ""
+"Technical, contractual and organisational measures, e.g. encryption with "
+"keys kept in the EEA, pseudonymisation, commitment to challenge access "
+"requests."
+msgstr ""
+"Technische, vertragliche und organisatorische Maßnahmen, z. B. "
+"Verschlüsselung mit im EWR verwahrten Schlüsseln, Pseudonymisierung, "
+"Verpflichtung, Zugriffsersuchen anzufechten."
+
+msgid ""
+"The companies this supplier uses to process your personal data (GDPR article "
+"28): where they process and store the data, and whether you accepted them. A "
+"country outside the EEA without an adequacy decision calls for a transfer "
+"impact assessment."
+msgstr ""
+"Die Unternehmen, die dieser Lieferant zur Verarbeitung Ihrer "
+"personenbezogenen Daten einsetzt (DSGVO Artikel 28): wo sie die Daten "
+"verarbeiten und speichern und ob Sie sie akzeptiert haben. Ein Land "
+"außerhalb des EWR ohne Angemessenheitsbeschluss erfordert eine Bewertung der "
+"Übermittlungsfolgen."
+
+msgid ""
+"The company the supplier relies on, e.g. a hosting provider or a support "
+"centre."
+msgstr ""
+"Das Unternehmen, auf das sich der Lieferant stützt, z. B. ein Hosting-"
+"Anbieter oder ein Support-Center."
+
+msgid ""
+"The sub-processors of each supplier, their countries and the changes to "
+"examine."
+msgstr ""
+"Die Unterauftragsverarbeiter jedes Lieferanten, ihre Länder und die zu "
+"prüfenden Änderungen."
+
+msgid "Third country without adequacy"
+msgstr "Drittland ohne Angemessenheit"
+
+msgid "Tier %d"
+msgstr "Stufe %d"
+
+msgid "Tier %d of the chain"
+msgstr "Stufe %d der Kette"
+
+msgid "To be examined"
+msgstr "Zu prüfen"
+
+msgid "Transfer acceptable"
+msgstr "Übermittlung zulässig"
+
+msgid "Transfer concluded not acceptable"
+msgstr "Übermittlung als unzulässig bewertet"
+
+msgid "Transfer impact assessment"
+msgstr "Bewertung der Übermittlungsfolgen"
+
+msgid "Transfer impact assessment to be completed"
+msgstr "Bewertung der Übermittlungsfolgen durchzuführen"
+
+msgid ""
+"Transfer impact assessments: country, transfer tool, supplementary measures, "
+"conclusion and review."
+msgstr ""
+"Bewertungen der Übermittlungsfolgen: Land, Übermittlungsinstrument, "
+"ergänzende Maßnahmen, Ergebnis und Überprüfung."
+
+msgid "Transfer outside the EEA without a legal basis"
+msgstr "Übermittlung außerhalb des EWR ohne Rechtsgrundlage"
+
+msgid "Transfer outside the EU declared without assessment"
+msgstr "Übermittlung außerhalb der EU ohne Bewertung angegeben"
+
+msgid "Transfer tool"
+msgstr "Übermittlungsinstrument"
+
+msgid "Transfers outside the EEA"
+msgstr "Übermittlungen außerhalb des EWR"
+
+msgid ""
+"When the data leave the EEA through a sub-processor; its supplier is then "
+"filled in automatically."
+msgstr ""
+"Wenn die Daten den EWR über einen Unterauftragsverarbeiter verlassen; sein "
+"Lieferant wird dann automatisch eingetragen."
+
+msgid ""
+"Your supplier that processes the data on your behalf and uses this sub-"
+"processor."
+msgstr ""
+"Ihr Lieferant, der die Daten in Ihrem Auftrag verarbeitet und diesen "
+"Unterauftragsverarbeiter einsetzt."
+
+msgid "Sub-processor"
+msgid_plural "Sub-processors"
+msgstr[0] "Unterauftragsverarbeiter"
+msgstr[1] "Unterauftragsverarbeiter"
+
+msgid "%d transfer assessment"
+msgid_plural "%d transfer assessments"
+msgstr[0] "%d Übermittlungsbewertung"
+msgstr[1] "%d Übermittlungsbewertungen"
+
+msgid "AI system"
+msgid_plural "AI systems"
+msgstr[0] "KI-System"
+msgstr[1] "KI-Systeme"
+
+msgid "%1$d AI system(s) to review, %2$d ticket(s) opened."
+msgstr "%1$d KI-System(e) zu überprüfen, %2$d Ticket(s) eröffnet."
+
+msgid ""
+"0: no periodic review. When due, a review ticket is opened for the owner."
+msgstr ""
+"0: keine regelmäßige Überprüfung. Bei Fälligkeit wird ein Überprüfungsticket "
+"für den Verantwortlichen eröffnet."
+
+msgid "A linked item cannot be found."
+msgstr "Ein verknüpftes Element wurde nicht gefunden."
+
+msgid "A prohibited AI practice cannot be approved."
+msgstr "Eine verbotene KI-Praktik kann nicht genehmigt werden."
+
+msgid ""
+"A prohibited practice must not be used or provided: stop it and record the "
+"decision."
+msgstr ""
+"Eine verbotene Praktik darf weder genutzt noch angeboten werden: beenden Sie "
+"sie und dokumentieren Sie die Entscheidung."
+
+msgid "AI Act obligations that apply"
+msgstr "Geltende Pflichten der KI-Verordnung"
+
+msgid "AI systems by risk category"
+msgstr "KI-Systeme nach Risikokategorie"
+
+msgid "AI systems in the register: %d"
+msgstr "KI-Systeme im Register: %d"
+
+msgid "AI systems linked to this item"
+msgstr "Mit diesem Element verknüpfte KI-Systeme"
+
+msgid "AI systems not approved"
+msgstr "Nicht genehmigte KI-Systeme"
+
+msgid "AI systems to review or complete"
+msgstr "Zu überprüfende oder zu vervollständigende KI-Systeme"
+
+msgid "Add an AI system"
+msgstr "KI-System hinzufügen"
+
+msgid "Applies from"
+msgstr "Gilt ab"
+
+msgid "Approval status"
+msgstr "Genehmigungsstatus"
+
+msgid "Category not justified"
+msgstr "Kategorie nicht begründet"
+
+msgid ""
+"Check that the role, the risk category, the data used and the human "
+"oversight are still right, then record the date of the review on the sheet "
+"of the system."
+msgstr ""
+"Prüfen Sie, ob Rolle, Risikokategorie, verwendete Daten und menschliche "
+"Aufsicht noch zutreffen, und tragen Sie dann das Datum der Überprüfung im "
+"Datenblatt des Systems ein."
+
+msgid "Choose the risk category to see the obligations of your role."
+msgstr "Wählen Sie die Risikokategorie, um die Pflichten Ihrer Rolle zu sehen."
+
+msgid "DPIA in progress"
+msgstr "DSFA in Bearbeitung"
+
+msgid "Data and oversight"
+msgstr "Daten und Aufsicht"
+
+msgid ""
+"Data given to the system or used to train it: personal data, customer files, "
+"source code..."
+msgstr ""
+"Daten, die dem System übergeben oder zu seinem Training verwendet werden: "
+"personenbezogene Daten, Kundendateien, Quellcode..."
+
+msgid "Data level not set"
+msgstr "Datenstufe nicht festgelegt"
+
+msgid "Data used"
+msgstr "Verwendete Daten"
+
+msgid "Deployer (uses the system)"
+msgstr "Betreiber (nutzt das System)"
+
+msgid ""
+"Deployer: you use the system under your authority. Provider: you develop it "
+"or have it developed and place it on the market or put it into service under "
+"your name."
+msgstr ""
+"Betreiber: Sie nutzen das System in eigener Verantwortung. Anbieter: Sie "
+"entwickeln es oder lassen es entwickeln und bringen es unter Ihrem Namen in "
+"Verkehr oder in Betrieb."
+
+msgid "Distributor"
+msgstr "Händler"
+
+msgid "E.g. online writing assistant, CV sorting tool, chatbot of the website."
+msgstr ""
+"Z. B. Online-Schreibassistent, Werkzeug zur Sortierung von Lebensläufen, "
+"Chatbot der Website."
+
+msgid "Every AI system is classified, complete and reviewed on time."
+msgstr ""
+"Jedes KI-System ist eingestuft, vollständig und fristgerecht überprüft."
+
+msgid "Give the name of the AI system."
+msgstr "Geben Sie den Namen des KI-Systems an."
+
+msgid ""
+"High: confidential data may be entered. Low: public or internal data only."
+msgstr ""
+"Hoch: vertrauliche Daten dürfen eingegeben werden. Niedrig: nur öffentliche "
+"oder interne Daten."
+
+msgid "Highest data level allowed"
+msgstr "Höchste zulässige Datenstufe"
+
+msgid "Human oversight"
+msgstr "Menschliche Aufsicht"
+
+msgid "Importer"
+msgstr "Einführer"
+
+msgid "Its DPIA, if any, is shown at the top of this sheet."
+msgstr ""
+"Die zugehörige DSFA wird, falls vorhanden, oben in diesem Datenblatt "
+"angezeigt."
+
+msgid "Its treatment plan lists the measures taken."
+msgstr "Sein Behandlungsplan führt die ergriffenen Maßnahmen auf."
+
+msgid "Justification of the category"
+msgstr "Begründung der Kategorie"
+
+msgid ""
+"Lists the AI systems the organisation uses or provides (chat assistants, AI "
+"features built into software, tools that sort applications...). For each "
+"one: the role of the organisation, the risk category under the European AI "
+"Act, the data used, the human oversight, the approval and the periodic "
+"review. The obligations that apply are shown on each sheet when the AI Act "
+"framework is enabled."
+msgstr ""
+"Listet die KI-Systeme auf, die die Organisation nutzt oder anbietet (Chat-"
+"Assistenten, in Software integrierte KI-Funktionen, Werkzeuge zur Sortierung "
+"von Bewerbungen...). Für jedes: Rolle der Organisation, Risikokategorie nach "
+"der europäischen KI-Verordnung, verwendete Daten, menschliche Aufsicht, "
+"Genehmigung und regelmäßige Überprüfung. Die geltenden Pflichten werden in "
+"jedem Datenblatt angezeigt, wenn das Rahmenwerk KI-Verordnung aktiviert ist."
+
+msgid "Minimal risk"
+msgstr "Minimales Risiko"
+
+msgid "No AI system of the register is linked to this item."
+msgstr "Kein KI-System des Registers ist mit diesem Element verknüpft."
+
+msgid "No DPIA"
+msgstr "Keine DSFA"
+
+msgid "No human oversight measure"
+msgstr "Keine Maßnahme der menschlichen Aufsicht"
+
+msgid "Not approved: %d"
+msgstr "Nicht genehmigt: %d"
+
+msgid "Not classified yet"
+msgstr "Noch nicht eingestuft"
+
+msgid "Obligation"
+msgstr "Pflicht"
+
+msgid "Open review ticket"
+msgstr "Offenes Überprüfungsticket"
+
+msgid "Open the AI system"
+msgstr "KI-System öffnen"
+
+msgid "Open the linked risk"
+msgstr "Verknüpftes Risiko öffnen"
+
+msgid "Opens a review ticket for each AI system whose review is due"
+msgstr ""
+"Eröffnet ein Überprüfungsticket für jedes KI-System, dessen Überprüfung "
+"fällig ist"
+
+msgid "Processing activity (GDPR)"
+msgstr "Verarbeitungstätigkeit (DSGVO)"
+
+msgid "Prohibited practice"
+msgstr "Verbotene Praktik"
+
+msgid ""
+"Prohibited: article 5. High risk: article 6 and Annex III (recruitment, "
+"credit, education...). Transparency: article 50 (chatbots, generated "
+"content). Otherwise minimal risk."
+msgstr ""
+"Verboten: Artikel 5. Hohes Risiko: Artikel 6 und Anhang III "
+"(Personalauswahl, Kredit, Bildung...). Transparenz: Artikel 50 (Chatbots, "
+"generierte Inhalte). Sonst minimales Risiko."
+
+msgid "Provider (develops or markets the system)"
+msgstr "Anbieter (entwickelt das System oder bringt es in Verkehr)"
+
+msgid "Purpose not described"
+msgstr "Zweck nicht beschrieben"
+
+msgid ""
+"Record each AI system, classify it and justify the category, link it to its "
+"supplier, software, processing activity and risk, attach the evidence in the "
+"Documents tab, then review it when due (a review ticket is opened for its "
+"owner). Nothing is changed automatically."
+msgstr ""
+"Erfassen Sie jedes KI-System, stufen Sie es ein und begründen Sie die "
+"Kategorie, verknüpfen Sie es mit Lieferant, Software, Verarbeitungstätigkeit "
+"und Risiko, hängen Sie die Nachweise im Reiter Dokumente an und überprüfen "
+"Sie es bei Fälligkeit (ein Überprüfungsticket wird für den Verantwortlichen "
+"eröffnet). Nichts wird automatisch geändert."
+
+msgid "Regulation (EU) 2024/1689 on EUR-Lex"
+msgstr "Verordnung (EU) 2024/1689 auf EUR-Lex"
+
+msgid "Regulation (EU) 2024/1689, articles 4, 5, 6, 26 and 50; ISO/IEC 42001"
+msgstr "Verordnung (EU) 2024/1689, Artikel 4, 5, 6, 26 und 50; ISO/IEC 42001"
+
+msgid "Review the AI system %s"
+msgstr "KI-System %s überprüfen"
+
+msgid "Risk category not set"
+msgstr "Risikokategorie nicht festgelegt"
+
+msgid "Risk of the register"
+msgstr "Risiko des Registers"
+
+msgid ""
+"Summaries written by this project; only the text published in the Official "
+"Journal of the EU is authentic."
+msgstr ""
+"Von diesem Projekt verfasste Zusammenfassungen; nur der im Amtsblatt der EU "
+"veröffentlichte Text ist verbindlich."
+
+msgid ""
+"The AI tools your teams use or that you provide: role, risk category, data, "
+"approval and review."
+msgstr ""
+"Die KI-Werkzeuge, die Ihre Teams nutzen oder die Sie anbieten: Rolle, "
+"Risikokategorie, Daten, Genehmigung und Überprüfung."
+
+msgid ""
+"The obligations of importers and distributors of high-risk systems (articles "
+"23 and 24) are not detailed here: check them in the regulation."
+msgstr ""
+"Die Pflichten der Einführer und Händler von Hochrisiko-Systemen (Artikel 23 "
+"und 24) sind hier nicht aufgeführt: Prüfen Sie sie in der Verordnung."
+
+msgid "The periodic review of the AI system \"%1$s\" was due on %2$s."
+msgstr "Die regelmäßige Überprüfung des KI-Systems „%1$s“ war am %2$s fällig."
+
+msgid "To complete:"
+msgstr "Zu vervollständigen:"
+
+msgid "Transparency obligations (limited risk)"
+msgstr "Transparenzpflichten (begrenztes Risiko)"
+
+msgid "Use and owner"
+msgstr "Nutzung und Verantwortlicher"
+
+msgid "User services"
+msgstr "Nutzende Abteilungen"
+
+msgid "What the system is used for and what it must not be used for."
+msgstr "Wofür das System genutzt wird und wofür es nicht genutzt werden darf."
+
+msgid "Who checks the results, who can stop or overrule the system, and how."
+msgstr ""
+"Wer die Ergebnisse prüft, wer das System anhalten oder übersteuern kann und "
+"wie."
+
+msgid ""
+"Why this category: what the system decides or produces, who is affected, "
+"which annex or article was checked."
+msgstr ""
+"Warum diese Kategorie: was das System entscheidet oder erzeugt, wer "
+"betroffen ist, welcher Anhang oder Artikel geprüft wurde."
+
+msgid "External posture"
+msgstr "Externe Sicherheitslage"
+
+msgid ""
+"E-mails pretending to come from this supplier can be used against your staff "
+"(fake invoices, changed bank details). Ask the supplier to fix it, and warn "
+"the people who pay its invoices."
+msgstr ""
+"E-Mails, die vorgeben, von diesem Lieferanten zu stammen, können gegen Ihre "
+"Mitarbeitenden eingesetzt werden (gefälschte Rechnungen, geänderte "
+"Bankverbindung). Bitten Sie den Lieferanten um Behebung und warnen Sie die "
+"Personen, die seine Rechnungen bezahlen."
+
+msgid "Check the domain of the supplier: it may be misspelt or no longer used."
+msgstr ""
+"Prüfen Sie die Domain des Lieferanten: Sie ist vielleicht falsch geschrieben "
+"oder wird nicht mehr verwendet."
+
+msgid ""
+"The certificate of the website is not trusted (unknown authority or wrong "
+"name)."
+msgstr ""
+"Das Zertifikat der Website ist nicht vertrauenswürdig (unbekannte Stelle "
+"oder falscher Name)."
+
+msgid ""
+"Ask the supplier to install a certificate issued by a recognised authority "
+"for this name."
+msgstr ""
+"Bitten Sie den Lieferanten, ein von einer anerkannten Stelle für diesen "
+"Namen ausgestelltes Zertifikat zu installieren."
+
+msgid "The certificate of the website has expired."
+msgstr "Das Zertifikat der Website ist abgelaufen."
+
+msgid ""
+"Tell the supplier: an expired certificate often shows that its services are "
+"poorly maintained."
+msgstr ""
+"Informieren Sie den Lieferanten: Ein abgelaufenes Zertifikat zeigt oft "
+"schlecht gewartete Dienste."
+
+msgid "The website negotiates an outdated protocol (TLS 1.1 or older)."
+msgstr "Die Website handelt ein veraltetes Protokoll aus (TLS 1.1 oder älter)."
+
+msgid ""
+"Ask the supplier to accept only TLS 1.2 and TLS 1.3 (RFC 8996 retires the "
+"older versions)."
+msgstr ""
+"Bitten Sie den Lieferanten, nur TLS 1.2 und TLS 1.3 zu akzeptieren (RFC 8996 "
+"zieht die älteren Versionen zurück)."
+
+msgid "The certificate of the website expires within 30 days."
+msgstr "Das Zertifikat der Website läuft innerhalb von 30 Tagen ab."
+
+msgid "Check again after its renewal date."
+msgstr "Prüfen Sie nach dem Erneuerungsdatum erneut."
+
+msgid "No secure website answered on port 443 (domain or www)."
+msgstr ""
+"Keine gesicherte Website hat auf Port 443 geantwortet (Domain oder www)."
+
+msgid ""
+"Normal if the supplier publishes no website under this domain; otherwise ask "
+"it why."
+msgstr ""
+"Normal, wenn der Lieferant unter dieser Domain keine Website betreibt; "
+"andernfalls fragen Sie nach dem Grund."
+
+msgid ""
+"The website points to an internal address: not checked (outgoing connection "
+"policy)."
+msgstr ""
+"Die Website verweist auf eine interne Adresse: nicht geprüft (Richtlinie für "
+"ausgehende Verbindungen)."
+
+msgid ""
+"Check the domain entered; internal addresses are refused by the outgoing "
+"connection policy."
+msgstr ""
+"Prüfen Sie die eingegebene Domain; interne Adressen werden von der "
+"Richtlinie für ausgehende Verbindungen abgelehnt."
+
+msgid ""
+"Warn the supplier at once: an expired domain can be bought by someone else, "
+"who would then receive its e-mails."
+msgstr ""
+"Warnen Sie den Lieferanten sofort: Eine abgelaufene Domain kann von jemand "
+"anderem gekauft werden, der dann seine E-Mails erhält."
+
+msgid "Remind the supplier to renew it, or to enable automatic renewal."
+msgstr ""
+"Erinnern Sie den Lieferanten daran, sie zu verlängern oder die automatische "
+"Verlängerung zu aktivieren."
+
+msgid "Expiry date of the domain not published by the registry (RDAP)."
+msgstr "Ablaufdatum der Domain von der Registry nicht veröffentlicht (RDAP)."
+
+msgid ""
+"Some registries do not publish it: ask the supplier in its questionnaire if "
+"needed."
+msgstr ""
+"Manche Registries veröffentlichen es nicht: Fragen Sie den Lieferanten bei "
+"Bedarf im Fragebogen."
+
+msgid ""
+"No CAA record: any certification authority may issue certificates for the "
+"domain."
+msgstr ""
+"Kein CAA-Eintrag: Jede Zertifizierungsstelle darf Zertifikate für die Domain "
+"ausstellen."
+
+msgid "A good practice to suggest to the supplier, not a requirement."
+msgstr ""
+"Eine gute Praxis, die man dem Lieferanten vorschlagen kann, keine "
+"Anforderung."
+
+msgid ""
+"The external posture of suppliers is disabled: enable it in Setup > Plugins "
+"> GRC Manager, Connectors tab."
+msgstr ""
+"Die externe Sicherheitslage der Lieferanten ist deaktiviert: Aktivieren Sie "
+"sie unter Einrichtung > Plugins > GRC Manager, Registerkarte Konnektoren."
+
+msgid "Enter the domain of the supplier first."
+msgstr "Geben Sie zuerst die Domain des Lieferanten ein."
+
+msgid "Supplier not found."
+msgstr "Lieferant nicht gefunden."
+
+msgid "You do not have the right to change the supplier risks."
+msgstr "Sie haben nicht das Recht, die Lieferantenrisiken zu ändern."
+
+msgid ""
+"External posture of suppliers: periodic passive check of their domains (DNS, "
+"certificate, RDAP)"
+msgstr ""
+"Externe Sicherheitslage der Lieferanten: regelmäßige passive Prüfung ihrer "
+"Domains (DNS, Zertifikat, RDAP)"
+
+msgid "Senders allowed (SPF)"
+msgstr "Zugelassene Absender (SPF)"
+
+msgid "Policy against fake e-mails (DMARC)"
+msgstr "Richtlinie gegen gefälschte E-Mails (DMARC)"
+
+msgid "Certificate of the website (port 443)"
+msgstr "Zertifikat der Website (Port 443)"
+
+msgid "Expiry of the domain (RDAP)"
+msgstr "Ablauf der Domain (RDAP)"
+
+msgid "Authorised certification authorities (CAA)"
+msgstr "Zugelassene Zertifizierungsstellen (CAA)"
+
+msgid "Internal address, not checked"
+msgstr "Interne Adresse, nicht geprüft"
+
+msgid "No answer"
+msgstr "Keine Antwort"
+
+msgid "Not trusted"
+msgstr "Nicht vertrauenswürdig"
+
+msgid "Outdated protocol"
+msgstr "Veraltetes Protokoll"
+
+msgid "External posture of suppliers"
+msgstr "Externe Sicherheitslage der Lieferanten"
+
+msgid "No supplier domain entered yet"
+msgstr "Noch keine Lieferanten-Domain eingegeben"
+
+msgid "%1$d of %2$d supplier domain(s) checked"
+msgstr "%1$d von %2$d Lieferanten-Domain(s) geprüft"
+
+msgid "%d supplier(s) with a gap to fix"
+msgstr "%d Lieferant(en) mit einer zu behebenden Abweichung"
+
+msgid "External posture settings saved."
+msgstr "Einstellungen der externen Sicherheitslage gespeichert."
+
+msgid "Domain of the supplier saved."
+msgstr "Domain des Lieferanten gespeichert."
+
+msgid "External posture of the supplier checked."
+msgstr "Externe Sicherheitslage des Lieferanten geprüft."
+
+msgid ""
+"A quick look at what anyone can see from outside about the domain of this "
+"supplier: protection of its e-mails against spoofing (SPF, DMARC), "
+"certificate of its website, expiry of its domain. Only public information is "
+"read (DNS, certificate shown on port 443, public RDAP registry): no port "
+"scan, no page read, nothing sent to the supplier. Use it to complete the "
+"questionnaire, not to replace it."
+msgstr ""
+"Ein kurzer Blick auf das, was jeder von außen über die Domain dieses "
+"Lieferanten sehen kann: Schutz seiner E-Mails vor Fälschung (SPF, DMARC), "
+"Zertifikat seiner Website, Ablauf seiner Domain. Es werden nur öffentliche "
+"Informationen gelesen (DNS, auf Port 443 vorgelegtes Zertifikat, öffentliche "
+"RDAP-Registry): kein Portscan, keine Seite gelesen, nichts an den "
+"Lieferanten gesendet. Nutzen Sie es zur Ergänzung des Fragebogens, nicht als "
+"Ersatz."
+
+msgid "Domain of the supplier"
+msgstr "Domain des Lieferanten"
+
+msgid ""
+"Domain name only, for example example.org. Leave empty and save to stop "
+"following it."
+msgstr ""
+"Nur der Domainname, zum Beispiel example.org. Leer lassen und speichern, um "
+"sie nicht mehr zu verfolgen."
+
+msgid "No domain entered for this supplier."
+msgstr "Keine Domain für diesen Lieferanten eingegeben."
+
+msgid "Last check: %s"
+msgstr "Letzte Prüfung: %s"
+
+msgid "Checked again automatically every %d days."
+msgstr "Alle %d Tage automatisch erneut geprüft."
+
+msgid ""
+"Reads public information about the domain of each supplier: DNS records "
+"(SPF, DMARC, MX, CAA), certificate shown on port 443 and expiry of the "
+"domain in the public RDAP registry. No port scan and no page read. Disabled "
+"by default because it makes outgoing DNS, TLS and HTTPS requests; internal "
+"addresses follow the outgoing connection policy below."
+msgstr ""
+"Liest öffentliche Informationen über die Domain jedes Lieferanten: DNS-"
+"Einträge (SPF, DMARC, MX, CAA), auf Port 443 vorgelegtes Zertifikat und "
+"Ablauf der Domain in der öffentlichen RDAP-Registry. Kein Portscan, keine "
+"Seite gelesen. Standardmäßig deaktiviert, da ausgehende DNS-, TLS- und HTTPS-"
+"Anfragen gestellt werden; interne Adressen folgen der unten stehenden "
+"Richtlinie für ausgehende Verbindungen."
+
+msgid ""
+"Results: Security tab of each supplier, and External posture tab of its "
+"evaluations."
+msgstr ""
+"Ergebnisse: Registerkarte Sicherheit jedes Lieferanten und Registerkarte "
+"Externe Sicherheitslage seiner Bewertungen."
+
+msgid "Enable the passive checks"
+msgstr "Passive Prüfungen aktivieren"
+
+msgid "Domains checked per run of the automatic task"
+msgstr "Pro Lauf der automatischen Aktion geprüfte Domains"
+
+msgid ""
+"The automatic task checks again the domains not checked for %d days, oldest "
+"first."
+msgstr ""
+"Die automatische Aktion prüft die seit %d Tagen nicht geprüften Domains "
+"erneut, die ältesten zuerst."
+
+msgid "Point checked"
+msgstr "Geprüfter Punkt"
+
+msgid "How to prepare LibreNMS:"
+msgstr "So bereiten Sie LibreNMS vor:"
+
+msgid ""
+"Gear menu > Manage Users: create a user with the Global Read level, which "
+"can read everything and change nothing."
+msgstr ""
+"Zahnradmenü > Manage Users: Erstellen Sie einen Benutzer mit der Stufe "
+"Global Read, der alles lesen und nichts ändern kann."
+
+msgid ""
+"Gear menu > API > API Tokens: create a token for this user, then copy it "
+"here with the address of the LibreNMS server."
+msgstr ""
+"Zahnradmenü > API > API Tokens: Erstellen Sie ein Token für diesen Benutzer "
+"und kopieren Sie es dann zusammen mit der Adresse des LibreNMS-Servers "
+"hierher."
+
+msgid ""
+"Only the version, the devices, the alert rules and the open alerts are read; "
+"LibreNMS provides no service level (SLA)."
+msgstr ""
+"Nur die Version, die Geräte, die Alarmregeln und die offenen Alarme werden "
+"gelesen; LibreNMS liefert keine Service-Level (SLA)."
+
+msgid "Address of the LibreNMS server"
+msgstr "Adresse des LibreNMS-Servers"
+
+msgid ""
+"The token is encrypted with the GLPI key, never displayed again nor logged. "
+"Only the address of this server is called, only to read, and its certificate "
+"is checked."
+msgstr ""
+"Das Token wird mit dem GLPI-Schlüssel verschlüsselt, nie wieder angezeigt "
+"und nie protokolliert. Nur die Adresse dieses Servers wird aufgerufen, nur "
+"zum Lesen, und sein Zertifikat wird geprüft."
+
+msgid "Enter the address of the LibreNMS server and an API token first."
+msgstr ""
+"Geben Sie zuerst die Adresse des LibreNMS-Servers und ein API-Token ein."
+
+msgid ""
+"LibreNMS refused the API token: check that it is valid and that its user "
+"still exists."
+msgstr ""
+"LibreNMS hat das API-Token abgelehnt: Prüfen Sie, ob es gültig ist und ob "
+"sein Benutzer noch existiert."
+
+msgid ""
+"LibreNMS refused access: give the user of the token the Global Read level."
+msgstr ""
+"LibreNMS hat den Zugriff verweigert: Geben Sie dem Benutzer des Tokens die "
+"Stufe Global Read."
+
+msgid ""
+"The LibreNMS server has an internal address, refused by default: allow "
+"internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr ""
+"Der LibreNMS-Server hat eine interne Adresse, die standardmäßig abgelehnt "
+"wird: Erlauben Sie interne Adressen auf der Konfigurationsseite des Plugins "
+"(Ausgehende Verbindungen)."
+
+msgid ""
+"The LibreNMS server could not be reached: check the address, the network "
+"access or the GLPI proxy."
+msgstr ""
+"Der LibreNMS-Server war nicht erreichbar: Prüfen Sie die Adresse, den "
+"Netzwerkzugang oder den GLPI-Proxy."
+
+msgid "Refused: the connector only reads from LibreNMS."
+msgstr "Abgelehnt: Der Konnektor liest nur aus LibreNMS."
+
+msgid "LibreNMS returned an unexpected answer."
+msgstr "LibreNMS hat eine unerwartete Antwort zurückgegeben."
+
+#, php-format
+msgid "Acknowledged in %s"
+msgstr "In %s bestätigt"
+
+msgid ""
+"Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager or "
+"LibreNMS), in read only: hosts, problems and, with Zabbix, availability of "
+"the services. Hosts are matched with the computers and network devices of "
+"GLPI to show the assets that nobody monitors, the measured availability "
+"compared with the recovery time objectives of the business processes, and "
+"the saturations of disk, memory or processor."
+msgstr ""
+"Liest Ihr Netzwerküberwachungssystem (NMS: Zabbix, ManageEngine OpManager "
+"oder LibreNMS) schreibgeschützt: Hosts, Probleme und, mit Zabbix, die "
+"Verfügbarkeit der Dienste. Die Hosts werden mit den Computern und "
+"Netzwerkgeräten von GLPI abgeglichen, um die Assets zu zeigen, die niemand "
+"überwacht, die gemessene Verfügbarkeit im Vergleich zu den "
+"Wiederanlaufzielen (RTO) der Geschäftsprozesse sowie Engpässe bei "
+"Festplatte, Speicher oder Prozessor."
+
+msgid "%1$d file(s) read: %2$d scan result(s) imported, %3$d file(s) rejected."
+msgstr ""
+"%1$d Datei(en) gelesen: %2$d Scanergebnis(se) importiert, %3$d Datei(en) "
+"abgelehnt."
+
+msgid ""
+"%d MB at most. The file itself is not kept: only the counts and the failed "
+"rules."
+msgstr ""
+"Höchstens %d MB. Die Datei selbst wird nicht aufbewahrt: nur die Zähler und "
+"die nicht erfüllten Regeln."
+
+msgid "%d file(s) read"
+msgstr "%d Datei(en) gelesen"
+
+msgid "%d file(s) rejected"
+msgstr "%d Datei(en) abgelehnt"
+
+msgid "%d scan result(s) imported"
+msgstr "%d Scanergebnis(se) importiert"
+
+msgid ""
+"A file could not be moved to the imported or rejected folder: check the "
+"rights of the web server on the watched folder."
+msgstr ""
+"Eine Datei konnte nicht in den Ordner der importierten oder abgelehnten "
+"Dateien verschoben werden: Prüfen Sie die Rechte des Webservers auf den "
+"überwachten Ordner."
+
+msgid "Automatic import disabled"
+msgstr "Automatischer Import deaktiviert"
+
+msgid "Automatic import enabled"
+msgstr "Automatischer Import aktiviert"
+
+msgid ""
+"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-"
+"report.dat or lynis.log of Lynis."
+msgstr ""
+"Wählen Sie eine Ergebnisdatei: XML-Datei von OpenSCAP (XCCDF oder ARF) oder "
+"lynis-report.dat bzw. lynis.log von Lynis."
+
+msgid "Computers with a high severity configuration rule failed"
+msgstr ""
+"Computer mit einer nicht erfüllten Konfigurationsregel hohen Schweregrads"
+
+msgid ""
+"Configuration compliance: imports the scan results dropped in the watched "
+"folder"
+msgstr ""
+"Konfigurationskonformität: importiert die im überwachten Ordner abgelegten "
+"Scanergebnisse"
+
+msgid "Configuration compliance: watched folder"
+msgstr "Konfigurationskonformität: überwachter Ordner"
+
+msgid "Configuration scans (OpenSCAP, Lynis)"
+msgstr "Konfigurationsscans (OpenSCAP, Lynis)"
+
+msgid ""
+"Drop the results files of your scans in this folder (OpenSCAP XCCDF or ARF "
+"results, lynis-report.dat or lynis.log of Lynis), for example with a "
+"scheduled copy from the machines. The automatic action imports them, then "
+"moves each file into the \"imported\" or \"rejected\" sub-folder."
+msgstr ""
+"Legen Sie die Ergebnisdateien Ihrer Scans in diesem Ordner ab (XCCDF- oder "
+"ARF-Ergebnisse von OpenSCAP, lynis-report.dat oder lynis.log von Lynis), zum "
+"Beispiel per geplanter Kopie von den Rechnern. Die automatische Aktion "
+"importiert sie und verschiebt jede Datei in den Unterordner „imported“ oder "
+"„rejected“."
+
+msgid "Folder not found"
+msgstr "Ordner nicht gefunden"
+
+msgid "Folder, relative to the GLPI files folder"
+msgstr "Ordner, relativ zum Dateiordner von GLPI"
+
+msgid "Import automatically every hour (automatic action \"configscanimport\")"
+msgstr ""
+"Stündlich automatisch importieren (automatische Aktion „configscanimport“)"
+
+msgid "Import scan results (OpenSCAP, Lynis)"
+msgstr "Scanergebnisse importieren (OpenSCAP, Lynis)"
+
+msgid "Import the folder now"
+msgstr "Ordner jetzt importieren"
+
+msgid "Last run: %s"
+msgstr "Letzter Lauf: %s"
+
+msgid "Lynis suggestion"
+msgstr "Lynis-Vorschlag"
+
+msgid "Lynis warning"
+msgstr "Lynis-Warnung"
+
+msgid ""
+"Measures how well the configuration of the computers follows a hardening "
+"guide (CIS, ANSSI, DISA STIG...), from the results files of OpenSCAP and "
+"Lynis: rate of rules passed per computer, change since the previous scan, "
+"most frequent failed rules and history."
+msgstr ""
+"Misst, wie gut die Konfiguration der Computer einem Härtungsleitfaden folgt "
+"(CIS, ANSSI, DISA STIG...), anhand der Ergebnisdateien von OpenSCAP und "
+"Lynis: Anteil erfüllter Regeln je Computer, Veränderung seit dem vorherigen "
+"Scan, häufigste nicht erfüllte Regeln und Verlauf."
+
+msgid "No computer has a high severity rule failed in its last scan."
+msgstr ""
+"Kein Computer hat in seinem letzten Scan eine nicht erfüllte Regel hohen "
+"Schweregrads."
+
+msgid "No run yet."
+msgstr "Noch kein Lauf."
+
+msgid ""
+"No scan imported yet. Import an OpenSCAP or Lynis results file to measure "
+"the configuration compliance."
+msgstr ""
+"Noch kein Scan importiert. Importieren Sie eine Ergebnisdatei von OpenSCAP "
+"oder Lynis, um die Konfigurationskonformität zu messen."
+
+msgid "No watched folder is set."
+msgstr "Es ist kein überwachter Ordner eingestellt."
+
+msgid ""
+"Not saved: give a folder relative to the GLPI files folder, made of simple "
+"names (letters, digits, dot, dash, underscore) separated by /, without \".."
+"\"."
+msgstr ""
+"Nicht gespeichert: Geben Sie einen Ordner relativ zum Dateiordner von GLPI "
+"an, aus einfachen Namen (Buchstaben, Ziffern, Punkt, Bindestrich, "
+"Unterstrich), getrennt durch /, ohne „..“."
+
+msgid ""
+"Not saved: the folder could not be created under the GLPI files folder. "
+"Check the rights of the web server."
+msgstr ""
+"Nicht gespeichert: Der Ordner konnte unter dem Dateiordner von GLPI nicht "
+"angelegt werden. Prüfen Sie die Rechte des Webservers."
+
+msgid "Only the computers with a high severity rule failed are shown."
+msgstr ""
+"Es werden nur die Computer mit einer nicht erfüllten Regel hohen "
+"Schweregrads angezeigt."
+
+msgid ""
+"Results not matched to a computer are kept in the root entity: match them on "
+"the configuration compliance page."
+msgstr ""
+"Nicht zugeordnete Ergebnisse werden in der Stammeinheit aufbewahrt: Ordnen "
+"Sie sie auf der Seite der Konfigurationskonformität zu."
+
+msgid ""
+"Run the scan on the machine, then import the results file: XCCDF or ARF file "
+"of OpenSCAP (one file can hold several machines), or the lynis-report.dat or "
+"lynis.log file of Lynis. Each result is matched to the GLPI computer of the "
+"same name."
+msgstr ""
+"Führen Sie den Scan auf dem Rechner aus und importieren Sie dann die "
+"Ergebnisdatei: XCCDF- oder ARF-Datei von OpenSCAP (eine Datei kann mehrere "
+"Rechner enthalten) oder die Datei lynis-report.dat bzw. lynis.log von Lynis. "
+"Jedes Ergebnis wird dem GLPI-Computer mit demselben Namen zugeordnet."
+
+msgid ""
+"Scan the machines with OpenSCAP or Lynis, import the results file here or "
+"drop it in the watched folder, match the results that are not matched to a "
+"computer, then fix the failed rules, starting with the high severity ones. A "
+"remediation ticket can be proposed for a computer: it is created only when "
+"you click. Nothing is changed on the machines."
+msgstr ""
+"Scannen Sie die Rechner mit OpenSCAP oder Lynis, importieren Sie die "
+"Ergebnisdatei hier oder legen Sie sie im überwachten Ordner ab, ordnen Sie "
+"die nicht zugeordneten Ergebnisse einem Computer zu und beheben Sie dann die "
+"nicht erfüllten Regeln, beginnend mit denen hohen Schweregrads. Für einen "
+"Computer kann ein Behebungsticket vorgeschlagen werden: Es wird nur auf "
+"Ihren Klick erstellt. Auf den Rechnern wird nichts geändert."
+
+msgid "Set the watched folder before enabling the automatic import."
+msgstr ""
+"Legen Sie den überwachten Ordner fest, bevor Sie den automatischen Import "
+"aktivieren."
+
+msgid "Show all the computers"
+msgstr "Alle Computer anzeigen"
+
+msgid ""
+"Simple names separated by /, without \"..\": the folder always stays inside "
+"the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at "
+"most per run; the file itself is not kept in GLPI."
+msgstr ""
+"Einfache Namen, getrennt durch /, ohne „..“: Der Ordner bleibt immer "
+"innerhalb des Dateiordners von GLPI. Er wird angelegt, falls er fehlt. "
+"Gelesene Dateien: %1$s, höchstens %2$d pro Lauf; die Datei selbst wird nicht "
+"in GLPI aufbewahrt."
+
+msgid ""
+"The file is not recognised. Choose an XCCDF or ARF results file (OpenSCAP), "
+"or the lynis-report.dat or lynis.log file written by Lynis."
+msgstr ""
+"Die Datei wird nicht erkannt. Wählen Sie eine XCCDF- oder ARF-Ergebnisdatei "
+"(OpenSCAP) oder die von Lynis geschriebene Datei lynis-report.dat bzw. "
+"lynis.log."
+
+msgid ""
+"The watched folder cannot be found or created under the GLPI files folder."
+msgstr ""
+"Der überwachte Ordner kann unter dem Dateiordner von GLPI nicht gefunden "
+"oder angelegt werden."
+
+msgid ""
+"To import the files automatically, set a watched folder in the plugin "
+"configuration."
+msgstr ""
+"Um die Dateien automatisch zu importieren, legen Sie in der Plugin-"
+"Konfiguration einen überwachten Ordner fest."
+
+msgid "Watched folder settings saved."
+msgstr "Einstellungen des überwachten Ordners gespeichert."
+
+msgid "Watched folder"
+msgstr "Überwachter Ordner"
+
+msgid "ICMP ping"
+msgstr "ICMP-Ping"
+
+msgid "Agent ping"
+msgstr "Agenten-Ping"
+
+msgid "Measured by %s"
+msgstr "Gemessen von %s"
+
+msgid "Estimated from problems"
+msgstr "Aus den Problemen geschätzt"
+
+msgid ""
+"Concerned assets: %1$s. A %2$s host is matched with an asset by its serial "
+"number, its name, its short name (without the domain) or its IP address."
+msgstr ""
+"Betroffene Assets: %1$s. Ein %2$s-Host wird einem Asset über seine "
+"Seriennummer, seinen Namen, seinen Kurznamen (ohne Domäne) oder seine IP-"
+"Adresse zugeordnet."
+
+msgid ""
+"The availability is measured by %s over the period (ICMP ping, or else agent "
+"ping, of each host); for a host without such a measure, it is estimated as "
+"the share of time without a high-severity problem."
+msgstr ""
+"Die Verfügbarkeit wird von %s über den Zeitraum gemessen (ICMP-Ping, sonst "
+"Agenten-Ping jedes Hosts); für einen Host ohne diese Messung wird sie als "
+"Anteil der Zeit ohne Problem hoher Schwere geschätzt."
+
+msgid ""
+"%s does not provide a measured availability of the hosts: the availability "
+"is estimated as the share of time without a high-severity problem over the "
+"period."
+msgstr ""
+"%s liefert keine gemessene Verfügbarkeit der Hosts: Die Verfügbarkeit wird "
+"als Anteil der Zeit ohne Problem hoher Schwere im Zeitraum geschätzt."
+
+msgid "Availability measured for %d host(s)"
+msgstr "Verfügbarkeit für %d Host(s) gemessen"
+
+msgid ""
+"The availability of the hosts could not be measured, it is estimated from "
+"the problems:"
+msgstr ""
+"Die Verfügbarkeit der Hosts konnte nicht gemessen werden, sie wird aus den "
+"Problemen geschätzt:"
+
+msgid "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
+msgstr "Überwachung (NMS): %1$d von %2$d kritischen Assets nicht überwacht"

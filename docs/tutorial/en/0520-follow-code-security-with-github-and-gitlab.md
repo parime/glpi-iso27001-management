@@ -14,7 +14,7 @@ secret is never requested.
    - GitLab: a project or group access token with the `read_api` scope (the vulnerability report
      requires GitLab Ultimate).
 3. Open Setup > Plugins > GRC Manager, tab **Connectors** (or the **Set up the connection** button
-   of **Code security**), box **Connection to GitHub and GitLab**: paste the token (and, if
+   of **Code security**), box **Connection to GitHub, GitLab and Forgejo / Gitea**: paste the token (and, if
    needed, the address of your GitHub Enterprise or GitLab server), then **Save**; **Test the
    connection** checks the token without reading any alert. Then click **Read now** on the
    **Code security** page.
