@@ -57,7 +57,7 @@
           <input type="number" class="form-control" id="park_ticket_epss_percent" name="park_ticket_epss_percent" min="0" max="100" step="1" value="{{ (park_thresholds.epss * 100)|round }}">
         </div>
       </div>
-      <div class="form-hint mb-2">{{ __('A single open ticket per software, detailing its vulnerabilities and linked to the affected machines. At most %d tickets are created per run, most severe first. A followup is added when more machines are affected, when a vulnerability becomes actively exploited, or when no machine is vulnerable anymore. The ticket is never closed and its priority never changed automatically.', 'grcmanager')|format(max_tickets) }}</div>
+      <div class="form-hint mb-2">{{ __('A single open ticket per software, detailing its vulnerabilities and linked to the affected machines. At most %d tickets are created per run, most severe first. A followup is added when a new vulnerability exceeds the thresholds, when more machines are affected, when a vulnerability becomes actively exploited, or when no machine is vulnerable anymore. The ticket is never closed and its priority never changed automatically.', 'grcmanager')|format(max_tickets) }}</div>
 
       {# Issue #601 : délais de correction des vulnérabilités du parc, par niveau. #}
       <h5 class="mt-4" id="grc-remediation-settings"><i class="ti ti-calendar-time me-1"></i>{{ __('Vulnerability remediation deadlines', 'grcmanager') }}</h5>

@@ -88,7 +88,12 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
 
     public static function siteName(int $locationId): string
     {
-        return $locationId > 0 ? (string) Dropdown::getDropdownName(Location::getTable(), $locationId) : '';
+        // Issue #1149 : un même site revient pour chaque mesure A.7.x d'une page.
+        static $names = [];
+
+        return $locationId > 0
+            ? $names[$locationId] ??= (string) Dropdown::getDropdownName(Location::getTable(), $locationId)
+            : '';
     }
 
     public function defineTabs($options = [])

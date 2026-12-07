@@ -54,7 +54,7 @@
       </div>
       <div class="col-md-8">
         <label class="form-label" for="grc-mantra-url">{{ __('API address', 'grcmanager') }}</label>
-        <input type="url" class="form-control" id="grc-mantra-url" name="mantra_url" value="{{ mt.url }}" maxlength="255" placeholder="{{ mt.default_url }}" autocomplete="off" {{ disabled }}>
+        {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'mantra_url', id: 'grc-mantra-url', parts: mt.url_parts, placeholder: mt.default_url_parts.host, port_placeholder: mt.default_url_parts.port ?: '443', allow_http: mt.allow_private, disabled: disabled} only %}
         <div class="form-hint">{{ __('Leave empty to use the official address of the Mantra API.', 'grcmanager') }}</div>
       </div>
       <div class="col-md-4">

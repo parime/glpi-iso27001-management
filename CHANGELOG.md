@@ -7,6 +7,44 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.100.0] - 2026-12-06
+
+### Added
+
+- **Vulnérabilités du parc : suivi « nouvelle vulnérabilité » sur le ticket ouvert d'un logiciel**
+  (issue #1266, étape 1, mesure A.8.8). Une CVE au-delà des seuils des tickets (KEV, CVSS ou EPSS)
+  apparue sur un logiciel qui a déjà un ticket ouvert passait inaperçue tant que le nombre de
+  machines ne changeait pas. Elle donne maintenant un suivi qui la nomme, avec son CVSS et le badge
+  KEV (20 CVE au plus, les autres comptées), une seule fois par ticket. Les seuils réglés servent
+  aussi aux tickets ouverts à la main, même si la création automatique est coupée. Aucun
+  changement de statut, de priorité ni d'affectation. Les tickets ouverts avant la mise à jour ne
+  reçoivent pas de rafale de suivis : la liste de leurs CVE est posée au passage suivant.
+- Colonne `reported_cves` sur la table des tickets des vulnérabilités du parc (CVE déjà signalées),
+  ajoutée par une migration rejouable.
+
+### Fixed
+
+- **Connecteurs : adresse saisie en hôte, port et protocole, sans adresse complète dans la requête**
+  (issue #1288). Un pare-feu applicatif (FortiGate, signature 20000008) bloquait l'enregistrement
+  d'un connecteur, car le champ d'adresse envoyait `https://…` ; sans protocole, le navigateur
+  refusait l'envoi (champ de type `url`). Les dix champs d'adresse (OpManager, Zabbix, Uptime Kuma,
+  SentinelOne, Bitwarden, Mantra, GitHub Enterprise, GitLab, Veeam et le contrôleur BMC de la
+  gestion des serveurs) envoient désormais l'hôte (avec un chemin éventuel), le port et la case
+  « Utiliser HTTP », proposée seulement quand les adresses internes sont autorisées. Le serveur
+  reconstruit l'adresse et la contrôle (nom, IPv4, IPv6, port, chemin), puis les règles propres à
+  chaque connecteur s'appliquent comme avant. Le champ complet reste accepté pour les appels
+  directs. Aucune migration : l'adresse enregistrée ne change pas.
+
+### Security
+
+- **Indicateurs de risque : droits natifs des sources globales** (issue #1273). La liste des KRI,
+  son export, les cartes du tableau de bord et la fiche d'un risque montraient le nom et la dernière
+  valeur d'un KRI de source globale (tests d'efficacité ou actions correctives en retard) à un profil
+  qui n'avait pas le droit de lire ces données, alors que la fiche du KRI le lui refusait déjà. Tous
+  ces écrans suivent désormais la même règle : droits natifs de la source, et pour une source par
+  entité, tout le périmètre. Les KRI saisis à la main et ceux du registre des risques restent
+  visibles avec le seul droit des registres sensibles. Règle décrite dans docs/ROLES.md.
+
 ## [2.99.0] - 2026-12-05
 
 ### Changed

@@ -53,6 +53,13 @@ use User;
  */
 class ComplianceAudit extends CommonGLPI
 {
+    /**
+     * Issue #1149 : contrôles déjà calculés dans la requête en cours (voir runCheck()).
+     *
+     * @var array<string, array{evaluated: bool, total: int, gaps: list<array<string, mixed>>}>
+     */
+    private static array $checkCache = [];
+
     public const RIGHTNAME = 'plugin_grcmanager';
 
     public const TICKETS_TABLE = 'glpi_plugin_grcmanager_complianceaudittickets';
@@ -263,6 +270,30 @@ class ComplianceAudit extends CommonGLPI
     public static function runCheck(string $check, int $approvals = 1, ?string $now = null): array
     {
         $now ??= Session::getCurrentTime();
+        // Issue #1149 : la page des mesures bloquées, le calendrier et la préparation à la
+        // certification relancent le même contrôle pour plusieurs mesures dans une même requête
+        // (parc entier relu, nom du lieu de chaque ordinateur). Résultat gardé pour la requête,
+        // par personne et entités de la session. Pas en ligne de commande (tâches automatiques,
+        // tests) : un processus long y voit les données changer entre deux appels.
+        if (PHP_SAPI === 'cli') {
+            return self::computeCheck($check, $approvals, $now);
+        }
+        $key = implode('|', [
+            $check,
+            $approvals,
+            (string) $now,
+            (int) Session::getLoginUserID(),
+            implode(',', (array) ($_SESSION['glpiactiveentities'] ?? [])),
+        ]);
+
+        return self::$checkCache[$key] ??= self::computeCheck($check, $approvals, $now);
+    }
+
+    /**
+     * @return array{evaluated: bool, total: int, gaps: list<array<string, mixed>>}
+     */
+    private static function computeCheck(string $check, int $approvals, ?string $now): array
+    {
         if (in_array($check, self::COMPUTER_CHECKS, true)) {
             if (!Computer::canView()) {
                 return self::notEvaluated();
@@ -587,8 +618,29 @@ class ComplianceAudit extends CommonGLPI
             $confidentiality[(int) $row['items_id']] = (string) $row['confidentiality'];
         }
         $rule = self::getEncryptionRule();
-        $entities = [];
-        $locations = [];
+        // Issue #1149 : noms d'entité et de lieu gardés pour la requête (chiffrement, chiffrement des
+        // portables et page du chiffrement relisent les mêmes ordinateurs).
+        static $entities = [];
+        static $locations = [];
+        // Un lieu par ordinateur : noms lus en une requête plutôt qu'un par lieu.
+        $missing = array_values(array_diff(
+            array_unique(array_filter(array_map(
+                static fn (array $computer): int => (int) ($computer['locations_id'] ?? 0),
+                $computers
+            ))),
+            array_keys($locations)
+        ));
+        if ($missing !== []) {
+            foreach (
+                $DB->request([
+                    'SELECT' => ['id', 'completename'],
+                    'FROM'   => Location::getTable(),
+                    'WHERE'  => ['id' => $missing],
+                ]) as $row
+            ) {
+                $locations[(int) $row['id']] = (string) $row['completename'];
+            }
+        }
         $rows = [];
         foreach ($computers as $id => $computer) {
             $volumes = $disks[$id] ?? [];

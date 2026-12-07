@@ -812,6 +812,9 @@ class SentinelOneAlert extends SentinelOneAlertBase
             'enabled'      => SentinelOneConfig::isEnabled(),
             'configured'   => SentinelOneConfig::isConfigured(),
             'url'          => SentinelOneConfig::rawUrl(),
+            // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
+            'url_parts'    => \GlpiPlugin\Grcmanager\Config\ConnectorAddress::parts(SentinelOneConfig::rawUrl()),
+            'allow_private' => \GlpiPlugin\Grcmanager\Compat\Http::allowsPrivateNetworks(),
             'has_token'    => SentinelOneConfig::hasToken(),
             'entities_id'  => SentinelOneConfig::entityId(),
             'min_severity' => SentinelOneConfig::minSeverity(),

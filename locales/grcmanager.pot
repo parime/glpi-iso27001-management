@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:31+0000\n"
+"POT-Creation-Date: 2026-12-06 18:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -365,7 +365,7 @@ msgstr ""
 msgid "Compliance calendar"
 msgstr ""
 
-#: front/config.php:91 front/config.php:439
+#: front/config.php:91 front/config.php:440
 msgid "The level labels have been saved."
 msgstr ""
 
@@ -394,52 +394,52 @@ msgstr ""
 msgid "%1$s could not be reached (code %2$d)."
 msgstr ""
 
-#: front/config.php:217
+#: front/config.php:218
 msgid ""
 "The console address was not saved: it must start with https:// and contain "
 "no user name or password."
 msgstr ""
 
-#: front/config.php:245 src/SentinelOneAlert.php:569
+#: front/config.php:246 src/SentinelOneAlert.php:569
 msgid "Enter the console address and the API token first."
 msgstr ""
 
-#: front/config.php:254
+#: front/config.php:255
 msgid ""
 "Connection accepted, but the token sees no agent and no threat: check that "
 "its user has the Viewer role on the right accounts or sites."
 msgstr ""
 
-#: front/config.php:260
+#: front/config.php:261
 #, php-format
 msgid ""
 "Connection to SentinelOne succeeded: %1$d agent(s) and %2$s threat(s) "
 "visible."
 msgstr ""
 
-#: front/config.php:275
+#: front/config.php:276
 msgid ""
 "Reading SentinelOne now and reviewing its alerts is done in Assistance > "
 "Security incidents > EDR alerts import."
 msgstr ""
 
-#: front/config.php:325
+#: front/config.php:326
 #, php-format
 msgid "Classification saved; %d requirement record(s) created."
 msgstr ""
 
-#: front/config.php:355
+#: front/config.php:356
 #, php-format
 msgid "Classification saved; %d measure record(s) created."
 msgstr ""
 
-#: front/config.php:602 front/softwarewatch.php:76
+#: front/config.php:603 front/softwarewatch.php:76
 #: src/Navigation/Section/AssetSecuritySection.php:153
 #: templates/software_watch.html.twig
 msgid "Software to watch"
 msgstr ""
 
-#: front/config.php:666 templates/supplier_security_watch.html.twig
+#: front/config.php:667 templates/supplier_security_watch.html.twig
 msgid "Configuration"
 msgstr ""
 
@@ -1669,25 +1669,25 @@ msgstr ""
 msgid "Ticket qualified as security incident no. %d."
 msgstr ""
 
-#: front/servermanagement.php:58
+#: front/servermanagement.php:59
 msgid "Controller saved. Click \"Read now\" to read it."
 msgstr ""
 
-#: front/servermanagement.php:71
+#: front/servermanagement.php:72
 #, php-format
 msgid "Controller read: %d local account(s)."
 msgstr ""
 
-#: front/servermanagement.php:72
+#: front/servermanagement.php:73
 msgid ""
 "Controller read. Its local accounts could not be read with this account."
 msgstr ""
 
-#: front/servermanagement.php:82
+#: front/servermanagement.php:83
 msgid "Controller deleted."
 msgstr ""
 
-#: front/servermanagement.php:113
+#: front/servermanagement.php:114
 #, php-format
 msgid ""
 "%1$d controller(s) imported, %2$d updated, %3$d ignored (read by Redfish)."
@@ -2546,7 +2546,7 @@ msgstr ""
 
 #: inc/securityincident.class.php:933 src/NetworkFlow.php:275
 #: src/NetworkFlow.php:459 src/NotificationTargetRiskIndicator.php:157
-#: src/RiskIndicator.php:967 templates/_cartography_map.html.twig
+#: src/RiskIndicator.php:975 templates/_cartography_map.html.twig
 #: templates/asset_security_360_tab.html.twig
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/custom_framework_form.html.twig
@@ -2743,7 +2743,7 @@ msgstr ""
 #: src/NotificationTargetRiskIndicator.php:150 src/Objective.php:177
 #: src/PersonnelCompliance.php:757 src/PhysicalSecurityAssessment.php:436
 #: src/Policy.php:195 src/ProcessingActivity.php:551
-#: src/ProcessingActivity.php:984 src/Risk.php:603 src/RiskIndicator.php:947
+#: src/ProcessingActivity.php:984 src/Risk.php:603 src/RiskIndicator.php:955
 #: src/RiskRegisterImport.php:614 src/SupplierRisk.php:252
 #: templates/_personnel_compliance.html.twig
 #: templates/access_review_form.html.twig
@@ -2948,7 +2948,7 @@ msgid "Server controller accounts"
 msgstr ""
 
 #: src/AccessReviewBmcAccount.php:209 src/AccessReviewContainerAccount.php:183
-#: src/CodeSecurity.php:209 src/ServerManagement.php:339
+#: src/CodeSecurity.php:209 src/ServerManagement.php:340
 #: src/UptimeKumaMonitoring.php:212 src/ZabbixMonitoring.php:239
 #: src/ZabbixMonitoring.php:279
 msgid "You are not allowed to do this."
@@ -3382,7 +3382,7 @@ msgstr ""
 
 #: src/AdAttackPath.php:75 src/AdSecurityAudit.php:231 src/ControlTest.php:652
 #: src/CustomFramework.php:316 src/ProductSbom.php:224
-#: src/RiskRegisterImport.php:497 src/ServerManagement.php:340
+#: src/RiskRegisterImport.php:497 src/ServerManagement.php:341
 #: src/SupplierEvaluationFile.php:322
 msgid "The file is empty."
 msgstr ""
@@ -4197,7 +4197,7 @@ msgid "Auditor comment"
 msgstr ""
 
 #: src/AuditChecklist.php:691
-#: src/Config/Block/CodeHostingConnectorBlock.php:155
+#: src/Config/Block/CodeHostingConnectorBlock.php:159
 #: src/ControlBlocker.php:267 src/ParkRemediation.php:338
 #: src/PhysicalSecurity.php:359 src/PhysicalSecurityCheck.php:270
 #: src/RiskProfiles.php:142 templates/physical_security_page.html.twig
@@ -4768,7 +4768,7 @@ msgstr ""
 #: src/BackupCoverage.php:189 src/ConfigurationCompliance.php:158
 #: src/DiskEncryption.php:143 src/MailDomainSecurity.php:661
 #: src/PatchCompliance.php:155 src/ServerHealth.php:112
-#: src/ServerManagement.php:1070 src/UptimeKumaMonitoring.php:149
+#: src/ServerManagement.php:1071 src/UptimeKumaMonitoring.php:149
 #: templates/disk_encryption.html.twig
 msgid "Unknown"
 msgstr ""
@@ -6814,7 +6814,7 @@ msgstr ""
 #: src/ComplianceObligation.php:241 src/ContextItem.php:866
 #: src/ContextItem.php:942 src/NetworkFlow.php:286 src/Objective.php:209
 #: src/Policy.php:219 src/ProcessingActivity.php:572
-#: src/ProcessingActivity.php:987 src/Risk.php:594 src/RiskIndicator.php:974
+#: src/ProcessingActivity.php:987 src/Risk.php:594 src/RiskIndicator.php:982
 #: src/RiskRegisterImport.php:611 src/RiskRegisterImport.php:612
 #: src/SupplierRisk.php:243 templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -6865,7 +6865,7 @@ msgstr ""
 msgid "Backup settings saved."
 msgstr ""
 
-#: src/Config/Block/BitwardenConnectorBlock.php:120
+#: src/Config/Block/BitwardenConnectorBlock.php:123
 msgid ""
 "Not saved: the client ID must start with organization. followed by an "
 "identifier, and the address of a self-hosted server must start with https:// "
@@ -6873,23 +6873,23 @@ msgid ""
 "password or parameters."
 msgstr ""
 
-#: src/Config/Block/BitwardenConnectorBlock.php:131
+#: src/Config/Block/BitwardenConnectorBlock.php:134
 msgid "Bitwarden settings saved."
 msgstr ""
 
-#: src/Config/Block/BitwardenConnectorBlock.php:143
+#: src/Config/Block/BitwardenConnectorBlock.php:146
 msgid "Connection to Bitwarden succeeded."
 msgstr ""
 
-#: src/Config/Block/BitwardenConnectorBlock.php:150
+#: src/Config/Block/BitwardenConnectorBlock.php:153
 msgid "Bitwarden cloud (United States)"
 msgstr ""
 
-#: src/Config/Block/BitwardenConnectorBlock.php:151
+#: src/Config/Block/BitwardenConnectorBlock.php:154
 msgid "Bitwarden cloud (European Union)"
 msgstr ""
 
-#: src/Config/Block/BitwardenConnectorBlock.php:152
+#: src/Config/Block/BitwardenConnectorBlock.php:155
 msgid "Self-hosted Bitwarden server"
 msgstr ""
 
@@ -6897,20 +6897,20 @@ msgstr ""
 msgid "Certification readiness settings saved."
 msgstr ""
 
-#: src/Config/Block/CodeHostingConnectorBlock.php:127
-#: src/Config/Block/UptimeKumaConnectorBlock.php:143
-#: src/Config/Block/ZabbixConnectorBlock.php:152
+#: src/Config/Block/CodeHostingConnectorBlock.php:131
+#: src/Config/Block/UptimeKumaConnectorBlock.php:146
+#: src/Config/Block/ZabbixConnectorBlock.php:156
 msgid ""
 "Not saved: the address must start with https:// (or http:// when internal "
 "addresses are allowed), without user name, password or parameters."
 msgstr ""
 
-#: src/Config/Block/CodeHostingConnectorBlock.php:138
+#: src/Config/Block/CodeHostingConnectorBlock.php:142
 msgid "Code security settings saved."
 msgstr ""
 
-#: src/Config/Block/CodeHostingConnectorBlock.php:162
-#: src/Config/Block/ZabbixConnectorBlock.php:195
+#: src/Config/Block/CodeHostingConnectorBlock.php:166
+#: src/Config/Block/ZabbixConnectorBlock.php:199
 #, php-format
 msgid "Connection to %s succeeded."
 msgstr ""
@@ -6985,8 +6985,8 @@ msgstr ""
 #: src/Config/Block/IsmsRolesBlock.php:83
 #: src/Config/Block/PrivilegedVaultPolicyBlock.php:90
 #: src/Config/Block/SupplierPortalBlock.php:75
-#: src/Config/Block/UptimeKumaConnectorBlock.php:171
-#: src/Config/Block/ZabbixConnectorBlock.php:177
+#: src/Config/Block/UptimeKumaConnectorBlock.php:174
+#: src/Config/Block/ZabbixConnectorBlock.php:181
 msgid "Settings saved."
 msgstr ""
 
@@ -7112,44 +7112,44 @@ msgid ""
 "\"Unknown\". Enter another DNS server."
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:74
+#: src/Config/Block/MantraConnectorBlock.php:75
 msgid "Every hour"
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:75
+#: src/Config/Block/MantraConnectorBlock.php:76
 msgid "Every 6 hours"
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:76
+#: src/Config/Block/MantraConnectorBlock.php:77
 msgid "Every 12 hours"
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:77 src/PersonalDigest.php:75
+#: src/Config/Block/MantraConnectorBlock.php:78 src/PersonalDigest.php:75
 #: src/VulnerabilityDigest.php:96
 msgid "Every day"
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:78 src/PersonalDigest.php:76
+#: src/Config/Block/MantraConnectorBlock.php:79 src/PersonalDigest.php:76
 #: src/VulnerabilityDigest.php:97
 msgid "Every week"
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:146
+#: src/Config/Block/MantraConnectorBlock.php:150
 msgid ""
 "Not saved: the address of the API must start with https:// (or http:// when "
 "internal addresses are allowed), without user name, password or parameters."
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:158
+#: src/Config/Block/MantraConnectorBlock.php:162
 msgid "Mantra settings saved."
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:169
+#: src/Config/Block/MantraConnectorBlock.php:173
 #, php-format
 msgid "Companies available: %s"
 msgstr ""
 
-#: src/Config/Block/MantraConnectorBlock.php:179
+#: src/Config/Block/MantraConnectorBlock.php:183
 #, php-format
 msgid ""
 "Connection to Mantra succeeded (company %1$d): %2$s person(s) and %3$s "
@@ -7176,33 +7176,33 @@ msgstr ""
 msgid "New family (top level)"
 msgstr ""
 
-#: src/Config/Block/UptimeKumaConnectorBlock.php:154
+#: src/Config/Block/UptimeKumaConnectorBlock.php:157
 msgid "Uptime Kuma settings saved."
 msgstr ""
 
-#: src/Config/Block/UptimeKumaConnectorBlock.php:187
+#: src/Config/Block/UptimeKumaConnectorBlock.php:190
 msgid "Connection to Uptime Kuma succeeded."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:127
+#: src/Config/Block/VeeamConnectorBlock.php:132
 msgid ""
 "Not saved: the address must start with https:// (for example https://"
 "veeam.example.test:9419) and contain no user name or password."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:137
+#: src/Config/Block/VeeamConnectorBlock.php:142
 msgid "Veeam settings saved."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:149
+#: src/Config/Block/VeeamConnectorBlock.php:154
 msgid "Connection to Veeam succeeded."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:163
+#: src/Config/Block/ZabbixConnectorBlock.php:167
 msgid "Monitoring (NMS) settings saved."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:196
+#: src/Config/Block/ZabbixConnectorBlock.php:200
 #, php-format
 msgid "Connection to Zabbix %s succeeded."
 msgstr ""
@@ -8060,7 +8060,7 @@ msgstr ""
 #: src/NotificationTargetRisk.php:177
 #: src/NotificationTargetRiskIndicator.php:158
 #: src/NotificationTargetSupplierRisk.php:119 src/Playbook.php:214
-#: src/Policy.php:248 src/Risk.php:554 src/RiskIndicator.php:971
+#: src/Policy.php:248 src/Risk.php:554 src/RiskIndicator.php:979
 #: src/RiskRegisterImport.php:604 src/SupplierRisk.php:203
 #: templates/ad_security_audit.html.twig
 #: templates/config/blocks/_risk_taxonomy.html.twig
@@ -12673,7 +12673,7 @@ msgid "Known vulnerabilities"
 msgstr ""
 
 #: src/Feature/Security360CoreSourcesFeature.php:77
-#: src/ServerManagement.php:1206
+#: src/ServerManagement.php:1209
 msgid "Management controller"
 msgstr ""
 
@@ -12945,7 +12945,7 @@ msgstr ""
 msgid "Server management controllers with a serious gap"
 msgstr ""
 
-#: src/Feature/ServerManagementFeature.php:76 src/ServerManagement.php:87
+#: src/Feature/ServerManagementFeature.php:76 src/ServerManagement.php:88
 #: templates/server_management_item_tab.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
 msgid "Server management controllers"
@@ -14772,7 +14772,7 @@ msgstr ""
 
 #: src/Navigation/Section/AssetSecuritySection.php:82
 #: src/NotificationTargetVulnerabilityDigest.php:253
-#: src/ParkVulnerability.php:1019 templates/park_machines.html.twig
+#: src/ParkVulnerability.php:1098 templates/park_machines.html.twig
 msgid "Vulnerabilities"
 msgstr ""
 
@@ -16202,24 +16202,24 @@ msgstr ""
 msgid "Previous status"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:152 src/RiskIndicator.php:951
+#: src/NotificationTargetRiskIndicator.php:152 src/RiskIndicator.php:959
 #: templates/risk_indicator_form.html.twig
 #: templates/ticket/risk_indicator.html.twig
 msgid "Last value"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:153 src/RiskIndicator.php:955
+#: src/NotificationTargetRiskIndicator.php:153 src/RiskIndicator.php:963
 msgid "Last measured on"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:154 src/RiskIndicator.php:959
-#: src/RiskIndicator.php:1133 templates/risk_indicator_form.html.twig
+#: src/NotificationTargetRiskIndicator.php:154 src/RiskIndicator.php:967
+#: src/RiskIndicator.php:1141 templates/risk_indicator_form.html.twig
 #: templates/ticket/risk_indicator.html.twig
 msgid "Orange threshold"
 msgstr ""
 
-#: src/NotificationTargetRiskIndicator.php:155 src/RiskIndicator.php:963
-#: src/RiskIndicator.php:1134 templates/risk_indicator_form.html.twig
+#: src/NotificationTargetRiskIndicator.php:155 src/RiskIndicator.php:971
+#: src/RiskIndicator.php:1142 templates/risk_indicator_form.html.twig
 #: templates/ticket/risk_indicator.html.twig
 msgid "Red threshold"
 msgstr ""
@@ -18182,17 +18182,17 @@ msgstr ""
 msgid "Versions checked per run"
 msgstr ""
 
-#: src/ParkVulnerability.php:631
+#: src/ParkVulnerability.php:636
 #, php-format
 msgid "Update %1$s: %2$d vulnerability(ies), %3$d machine(s)"
 msgstr ""
 
-#: src/ParkVulnerability.php:840
+#: src/ParkVulnerability.php:881
 #, php-format
 msgid "More machines affected: %d now."
 msgstr ""
 
-#: src/ParkVulnerability.php:843
+#: src/ParkVulnerability.php:884
 #, php-format
 msgid ""
 "%d new machine linked to the ticket. Machines that are no longer vulnerable "
@@ -18203,22 +18203,38 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ParkVulnerability.php:852
+#: src/ParkVulnerability.php:893
 #, php-format
 msgid ""
 "The ticket has reached the limit of %d linked items: the other machines are "
 "not linked, see the Fleet vulnerabilities page."
 msgstr ""
 
-#: src/ParkVulnerability.php:859
+#: src/ParkVulnerability.php:900
 msgid ""
 "A vulnerability of this software is now in the CISA KEV catalog: it is "
 "actively exploited."
 msgstr ""
 
-#: src/ParkVulnerability.php:863
+#: src/ParkVulnerability.php:904
 msgid ""
 "No vulnerable machine is inventoried anymore: check, then close the ticket."
+msgstr ""
+
+#: src/ParkVulnerability.php:930
+#, php-format
+msgid "%d new vulnerability above the ticket thresholds:"
+msgid_plural "%d new vulnerabilities above the ticket thresholds:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ParkVulnerability.php:943 templates/park_machines.html.twig
+msgid "Exploited (KEV)"
+msgstr ""
+
+#: src/ParkVulnerability.php:949 templates/park_cve_ticket.html.twig
+#, php-format
+msgid "And %d other vulnerabilities."
 msgstr ""
 
 #: src/PatchCompliance.php:65 templates/control_form.html.twig
@@ -19383,7 +19399,7 @@ msgid_plural "Record of processing activities"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ProcessingActivity.php:104 src/ServerManagement.php:1122
+#: src/ProcessingActivity.php:104 src/ServerManagement.php:1123
 #: templates/privileged_vault.html.twig templates/server_management.html.twig
 #: templates/server_management_item_tab.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
@@ -21092,43 +21108,43 @@ msgstr ""
 msgid "Not measured"
 msgstr ""
 
-#: src/RiskIndicator.php:519
+#: src/RiskIndicator.php:527
 msgid ""
 "You cannot use this saved search: choose one of your own searches or a "
 "public search, on a type of item you can read in full in this entity and its "
 "sub-entities."
 msgstr ""
 
-#: src/RiskIndicator.php:524
+#: src/RiskIndicator.php:532
 msgid ""
 "You cannot use this automatic source: it measures data you cannot read in "
 "this entity and its sub-entities."
 msgstr ""
 
-#: src/RiskIndicator.php:567
+#: src/RiskIndicator.php:575
 msgid ""
 "The red threshold must be beyond the orange threshold, in the direction of "
 "the indicator."
 msgstr ""
 
-#: src/RiskIndicator.php:577
+#: src/RiskIndicator.php:585
 msgid "The indicator needs a name."
 msgstr ""
 
-#: src/RiskIndicator.php:819
+#: src/RiskIndicator.php:827
 msgid "Measure automatic risk indicators (KRI)"
 msgstr ""
 
-#: src/RiskIndicator.php:894
+#: src/RiskIndicator.php:902
 #, php-format
 msgid "Risk indicator in the red: %s"
 msgstr ""
 
-#: src/RiskIndicator.php:983 templates/risk_indicator_form.html.twig
+#: src/RiskIndicator.php:991 templates/risk_indicator_form.html.twig
 msgid "Unit"
 msgstr ""
 
-#: src/RiskIndicator.php:1132 templates/maturity.html.twig
+#: src/RiskIndicator.php:1140 templates/maturity.html.twig
 #: templates/objective_measurements.html.twig
 #: templates/pdf/soa_report.html.twig templates/risk_indicator_values.html.twig
 #: templates/tabs/ioc.html.twig
@@ -22081,50 +22097,50 @@ msgstr ""
 msgid "The SentinelOne console returned an error."
 msgstr ""
 
-#: src/SentinelOneAlert.php:838 templates/edr_import.html.twig
+#: src/SentinelOneAlert.php:841 templates/edr_import.html.twig
 msgid "Agents"
 msgstr ""
 
-#: src/SentinelOneAlert.php:839
+#: src/SentinelOneAlert.php:842
 msgid "Threats"
 msgstr ""
 
-#: src/SentinelOneAlert.php:840 templates/_wazuh_alert_review.html.twig
+#: src/SentinelOneAlert.php:843 templates/_wazuh_alert_review.html.twig
 #: templates/pdf/responsibility_matrix.html.twig
 #: templates/responsibility_matrix.html.twig
 msgid "Alerts"
 msgstr ""
 
-#: src/SentinelOneAlert.php:841
+#: src/SentinelOneAlert.php:844
 msgid "Application vulnerabilities"
 msgstr ""
 
-#: src/SentinelOneAlert.php:853
+#: src/SentinelOneAlert.php:856
 msgid "All (no filter)"
 msgstr ""
 
-#: src/SentinelOneAlert.php:854
+#: src/SentinelOneAlert.php:857
 msgid "Low and above"
 msgstr ""
 
-#: src/SentinelOneAlert.php:855
+#: src/SentinelOneAlert.php:858
 msgid "Medium and above"
 msgstr ""
 
-#: src/SentinelOneAlert.php:856
+#: src/SentinelOneAlert.php:859
 msgid "High and critical"
 msgstr ""
 
-#: src/SentinelOneAlert.php:857
+#: src/SentinelOneAlert.php:860
 msgid "Critical only"
 msgstr ""
 
-#: src/SentinelOneAlert.php:869 templates/pdf/ebios_study_report.html.twig
+#: src/SentinelOneAlert.php:872 templates/pdf/ebios_study_report.html.twig
 #: templates/tabs/ebios_workshop3.html.twig
 msgid "Threat"
 msgstr ""
 
-#: src/SentinelOneAlert.php:870 templates/_code_security_macros.html.twig
+#: src/SentinelOneAlert.php:873 templates/_code_security_macros.html.twig
 #: templates/supplier_security_watch.html.twig
 msgid "Alert"
 msgstr ""
@@ -22153,266 +22169,266 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: src/ServerManagement.php:142
+#: src/ServerManagement.php:143
 msgid "Last reading failed"
 msgstr ""
 
-#: src/ServerManagement.php:143
+#: src/ServerManagement.php:144
 msgid "The values shown come from the previous successful reading."
 msgstr ""
 
-#: src/ServerManagement.php:147 templates/server_management_item_tab.html.twig
+#: src/ServerManagement.php:148 templates/server_management_item_tab.html.twig
 msgid "Never read"
 msgstr ""
 
-#: src/ServerManagement.php:148
+#: src/ServerManagement.php:149
 msgid "Click \"Read now\" to read the controller."
 msgstr ""
 
-#: src/ServerManagement.php:152
+#: src/ServerManagement.php:153
 msgid "IPMI over the network enabled"
 msgstr ""
 
-#: src/ServerManagement.php:154
+#: src/ServerManagement.php:155
 msgid ""
 "IPMI over LAN has known weaknesses (password hashes can be retrieved): "
 "disable it if it is not used."
 msgstr ""
 
-#: src/ServerManagement.php:161 templates/server_management.html.twig
+#: src/ServerManagement.php:162 templates/server_management.html.twig
 msgid "Default account still enabled"
 msgstr ""
 
-#: src/ServerManagement.php:163
+#: src/ServerManagement.php:164
 msgid ""
 "A factory account (root, Administrator, ADMIN, USERID) is enabled: check "
 "that its password was changed, or disable it."
 msgstr ""
 
-#: src/ServerManagement.php:170 templates/server_management.html.twig
+#: src/ServerManagement.php:171 templates/server_management.html.twig
 msgid "Outside the administration networks"
 msgstr ""
 
-#: src/ServerManagement.php:172
+#: src/ServerManagement.php:173
 msgid ""
 "The address of the controller is not in an administration network declared "
 "in the network flow matrix: segregation gap."
 msgstr ""
 
-#: src/ServerManagement.php:179
+#: src/ServerManagement.php:180
 msgid "Telnet enabled"
 msgstr ""
 
-#: src/ServerManagement.php:180
+#: src/ServerManagement.php:181
 msgid "Telnet sends the password in clear text: disable it."
 msgstr ""
 
-#: src/ServerManagement.php:184
+#: src/ServerManagement.php:185
 msgid "Old protocols (SSLv3, TLS 1.0 or 1.1)"
 msgstr ""
 
-#: src/ServerManagement.php:185
+#: src/ServerManagement.php:186
 msgid ""
 "Read from the controller (Redfish) or the import: keep only TLS 1.2 and "
 "later."
 msgstr ""
 
-#: src/ServerManagement.php:189
+#: src/ServerManagement.php:190
 msgid "Certificate expired"
 msgstr ""
 
-#: src/ServerManagement.php:190
+#: src/ServerManagement.php:191
 msgid "The HTTPS certificate of the controller has expired."
 msgstr ""
 
-#: src/ServerManagement.php:194
+#: src/ServerManagement.php:195
 msgid "Hardware health critical"
 msgstr ""
 
-#: src/ServerManagement.php:195
+#: src/ServerManagement.php:196
 msgid "The controller reports a critical hardware state."
 msgstr ""
 
-#: src/ServerManagement.php:199
+#: src/ServerManagement.php:200
 msgid "Firmware with a priority vulnerability"
 msgstr ""
 
-#: src/ServerManagement.php:201
+#: src/ServerManagement.php:202
 msgid ""
 "The firmware of the controller or the BIOS has a known vulnerability that is "
 "exploited, critical or likely to be exploited (page \"Fleet "
 "vulnerabilities\"): update it first."
 msgstr ""
 
-#: src/ServerManagement.php:208
+#: src/ServerManagement.php:209
 msgid "Firmware no longer supported"
 msgstr ""
 
-#: src/ServerManagement.php:210
+#: src/ServerManagement.php:211
 msgid ""
 "The firmware of the controller or the BIOS has reached its end of support "
 "(endoflife.date): no more security fixes."
 msgstr ""
 
-#: src/ServerManagement.php:217
+#: src/ServerManagement.php:218
 msgid "Firmware with known vulnerabilities"
 msgstr ""
 
-#: src/ServerManagement.php:219
+#: src/ServerManagement.php:220
 msgid ""
 "The firmware of the controller or the BIOS has known vulnerabilities (page "
 "\"Fleet vulnerabilities\")."
 msgstr ""
 
-#: src/ServerManagement.php:226
+#: src/ServerManagement.php:227
 msgid "Firmware support ending soon"
 msgstr ""
 
-#: src/ServerManagement.php:227
+#: src/ServerManagement.php:228
 msgid ""
 "The end of support of the firmware or the BIOS is near (endoflife.date)."
 msgstr ""
 
-#: src/ServerManagement.php:231
+#: src/ServerManagement.php:232
 msgid "SNMP v1 or v2c enabled"
 msgstr ""
 
-#: src/ServerManagement.php:232
+#: src/ServerManagement.php:233
 msgid "SNMP v1 and v2c use a community sent in clear text: prefer SNMPv3."
 msgstr ""
 
-#: src/ServerManagement.php:236
+#: src/ServerManagement.php:237
 msgid "Secure Boot disabled"
 msgstr ""
 
-#: src/ServerManagement.php:237
+#: src/ServerManagement.php:238
 msgid "Secure Boot of the server is disabled."
 msgstr ""
 
-#: src/ServerManagement.php:241
+#: src/ServerManagement.php:242
 msgid "Self-signed certificate"
 msgstr ""
 
-#: src/ServerManagement.php:242
+#: src/ServerManagement.php:243
 msgid "Replace it with a certificate of your certification authority."
 msgstr ""
 
-#: src/ServerManagement.php:246
+#: src/ServerManagement.php:247
 msgid "Certificate not verified"
 msgstr ""
 
-#: src/ServerManagement.php:248
+#: src/ServerManagement.php:249
 msgid ""
 "The controller is read with the option accepting a self-signed certificate: "
 "its identity is not verified."
 msgstr ""
 
-#: src/ServerManagement.php:255
+#: src/ServerManagement.php:256
 msgid "Hardware health degraded"
 msgstr ""
 
-#: src/ServerManagement.php:256
+#: src/ServerManagement.php:257
 msgid "The controller reports a warning on the hardware."
 msgstr ""
 
-#: src/ServerManagement.php:260
+#: src/ServerManagement.php:261
 msgid "Certificate expiring soon"
 msgstr ""
 
-#: src/ServerManagement.php:261
+#: src/ServerManagement.php:262
 #, php-format
 msgid "The HTTPS certificate expires within %d days."
 msgstr ""
 
-#: src/ServerManagement.php:265
+#: src/ServerManagement.php:266
 msgid "No matching server in GLPI"
 msgstr ""
 
-#: src/ServerManagement.php:267
+#: src/ServerManagement.php:268
 msgid ""
 "No computer of GLPI has this serial number: choose the server by hand on the "
 "controller."
 msgstr ""
 
-#: src/ServerManagement.php:297
+#: src/ServerManagement.php:298
 msgid ""
 "Enter the address, the account and the password of the controller first."
 msgstr ""
 
-#: src/ServerManagement.php:301
+#: src/ServerManagement.php:302
 msgid "The controller refused the account or the password."
 msgstr ""
 
-#: src/ServerManagement.php:305
+#: src/ServerManagement.php:306
 msgid "The controller refused access: give the account the read-only role."
 msgstr ""
 
-#: src/ServerManagement.php:309
+#: src/ServerManagement.php:310
 msgid ""
 "The controller has an internal address, refused by default: allow internal "
 "addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ServerManagement.php:314
+#: src/ServerManagement.php:315
 msgid ""
 "The certificate of the controller is not trusted (self-signed or expired): "
 "install a certificate of your certification authority, or tick \"Accept a "
 "self-signed certificate\" for this controller."
 msgstr ""
 
-#: src/ServerManagement.php:320
+#: src/ServerManagement.php:321
 msgid ""
 "The controller could not be reached: check the address, the network access "
 "or the GLPI proxy."
 msgstr ""
 
-#: src/ServerManagement.php:324
+#: src/ServerManagement.php:325
 msgid ""
 "No Redfish service at this address: for a controller with IPMI only, use the "
 "CSV import."
 msgstr ""
 
-#: src/ServerManagement.php:328
+#: src/ServerManagement.php:329
 msgid ""
 "The address must be a https:// address of the controller, without path or "
 "parameters."
 msgstr ""
 
-#: src/ServerManagement.php:331
+#: src/ServerManagement.php:332
 msgid "Enter a name."
 msgstr ""
 
-#: src/ServerManagement.php:332
+#: src/ServerManagement.php:333
 msgid "Enter the password again: the address or the account changed."
 msgstr ""
 
-#: src/ServerManagement.php:333
+#: src/ServerManagement.php:334
 msgid "The server chosen cannot be used."
 msgstr ""
 
-#: src/ServerManagement.php:335
+#: src/ServerManagement.php:336
 msgid ""
 "This controller comes from the CSV import: import the file again to update "
 "it."
 msgstr ""
 
-#: src/ServerManagement.php:338
+#: src/ServerManagement.php:339
 msgid "Controller not found."
 msgstr ""
 
-#: src/ServerManagement.php:341
+#: src/ServerManagement.php:342
 msgid "The file has no \"name\" column."
 msgstr ""
 
-#: src/ServerManagement.php:342
+#: src/ServerManagement.php:343
 msgid "The controller returned an unexpected answer."
 msgstr ""
 
-#: src/ServerManagement.php:1122 templates/server_management_item_tab.html.twig
+#: src/ServerManagement.php:1123 templates/server_management_item_tab.html.twig
 msgid "BIOS"
 msgstr ""
 
-#: src/ServerManagement.php:1257
+#: src/ServerManagement.php:1260
 msgid ""
 "Server management controllers: reads inventory, gaps, accounts and health by "
 "Redfish (read only)"
@@ -30729,6 +30745,16 @@ msgid ""
 "identified in the risk register."
 msgstr ""
 
+#: templates/config/_connector_address.html.twig
+msgid ""
+"Name or IP address of the server, with a path if needed, and the port. The "
+"plugin adds the protocol itself."
+msgstr ""
+
+#: templates/config/_connector_address.html.twig
+msgid "Use HTTP (not encrypted)"
+msgstr ""
+
 #: templates/config/_framework_family.html.twig
 #, php-format
 msgid "%1$d of %2$d active"
@@ -31694,10 +31720,10 @@ msgstr ""
 msgid ""
 "A single open ticket per software, detailing its vulnerabilities and linked "
 "to the affected machines. At most %d tickets are created per run, most "
-"severe first. A followup is added when more machines are affected, when a "
-"vulnerability becomes actively exploited, or when no machine is vulnerable "
-"anymore. The ticket is never closed and its priority never changed "
-"automatically."
+"severe first. A followup is added when a new vulnerability exceeds the "
+"thresholds, when more machines are affected, when a vulnerability becomes "
+"actively exploited, or when no machine is vulnerable anymore. The ticket is "
+"never closed and its priority never changed automatically."
 msgstr ""
 
 #: templates/config/blocks/_fleet_vulnerabilities.html.twig
@@ -39926,11 +39952,6 @@ msgstr ""
 msgid "Affected machines"
 msgstr ""
 
-#: templates/park_cve_ticket.html.twig
-#, php-format
-msgid "And %d other vulnerabilities."
-msgstr ""
-
 #: templates/park_cve_ticket.html.twig templates/tabs/cve.html.twig
 msgid "CISA due date"
 msgstr ""
@@ -40108,10 +40129,6 @@ msgstr ""
 #: templates/park_machines.html.twig
 #, php-format
 msgid "%1$d machines shown out of %2$d exposed machines."
-msgstr ""
-
-#: templates/park_machines.html.twig
-msgid "Exploited (KEV)"
 msgstr ""
 
 #: templates/park_machines.html.twig
@@ -45596,6 +45613,12 @@ msgid "Locked"
 msgstr ""
 
 #: templates/server_management.html.twig
+msgid ""
+"Name or IP address of the controller and an optional port. The plugin always "
+"uses HTTPS."
+msgstr ""
+
+#: templates/server_management.html.twig
 msgid "No account read yet."
 msgstr ""
 
@@ -45706,12 +45729,6 @@ msgid ""
 "The firmware of each controller and its BIOS are compared with the known "
 "vulnerabilities of the fleet and with the end of support dates, like the "
 "other firmwares: link their name to a product once, on the same pages."
-msgstr ""
-
-#: templates/server_management.html.twig
-msgid ""
-"https:// only, with the name or the IP address of the controller and an "
-"optional port."
 msgstr ""
 
 #: templates/server_management_item_tab.html.twig

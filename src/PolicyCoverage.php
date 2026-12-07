@@ -194,7 +194,7 @@ class PolicyCoverage extends CommonGLPI
         $item = new Control();
         $controls = [];
         foreach ($DB->request(['FROM' => Control::getTable(), 'WHERE' => $where]) as $row) {
-            if ($item->can((int) $row['id'], READ)) {
+            if (EntityPerimeter::canRow($item, $row)) {
                 $controls[(int) $row['id']] = [
                     'control' => $row, 'texts' => [], 'applicable' => false, 'status' => null,
                 ];
@@ -261,7 +261,7 @@ class PolicyCoverage extends CommonGLPI
         $item = new Policy();
         $policies = [];
         foreach ($DB->request(['FROM' => Policy::getTable(), 'WHERE' => ['id' => $ids]]) as $row) {
-            if ($item->can((int) $row['id'], READ)) {
+            if (EntityPerimeter::canRow($item, $row)) {
                 $policies[(int) $row['id']] = $row;
             }
         }
@@ -380,7 +380,7 @@ class PolicyCoverage extends CommonGLPI
         if ($controlIds !== []) {
             $item = new Control();
             foreach ($DB->request(['FROM' => Control::getTable(), 'WHERE' => ['id' => $controlIds]]) as $row) {
-                if ($item->can((int) $row['id'], READ)) {
+                if (EntityPerimeter::canRow($item, $row)) {
                     $controls[(int) $row['id']] = $row;
                 }
             }
@@ -436,12 +436,11 @@ class PolicyCoverage extends CommonGLPI
         $codes = [];
         foreach (
             $DB->request([
-                'SELECT' => ['id', 'code'],
                 'FROM'   => Control::getTable(),
                 'WHERE'  => EntityPerimeter::controlCriteria(),
             ]) as $row
         ) {
-            if ($item->can((int) $row['id'], READ)) {
+            if (EntityPerimeter::canRow($item, $row)) {
                 $codes[(string) $row['code']] = (int) $row['id'];
             }
         }
@@ -461,9 +460,9 @@ class PolicyCoverage extends CommonGLPI
 
         $item = new Policy();
         $choices = [];
-        $query = ['SELECT' => ['id', 'title'], 'FROM' => Policy::getTable(), 'ORDER' => 'title'];
+        $query = ['FROM' => Policy::getTable(), 'ORDER' => 'title'];
         foreach ($DB->request($query) as $row) {
-            if ($item->can((int) $row['id'], UPDATE)) {
+            if (EntityPerimeter::canRow($item, $row, UPDATE)) {
                 $choices[(int) $row['id']] = (string) $row['title'];
             }
         }

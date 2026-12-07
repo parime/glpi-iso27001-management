@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.99.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.100.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -138,6 +138,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AcnRequirement::class;
     // Issue #599 : documents et preuves d'une mesure du ReCyF (procédures, plans, comptes rendus).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
+    // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Waiver::class;
     // Issue #139 : feuille d'émargement, support et quiz d'une session de formation.
@@ -430,6 +432,10 @@ function plugin_init_grcmanager(): void
     // Issue #871 : trajectoire projetée du risque, d'après les échéances de son plan de traitement.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
+    // Issue #621 : onglet « Systèmes d'IA » des logiciels, applications et fournisseurs.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\AiSystem::class, [
+        'addtabon' => array_values(\GlpiPlugin\Grcmanager\AiSystem::ASSET_FIELDS),
     ]);
     // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
     // l'incident de sécurité (report dans la base sans double saisie).

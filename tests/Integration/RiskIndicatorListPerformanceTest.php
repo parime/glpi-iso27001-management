@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Computer;
 use Glpi\Debug\Profile;
+use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\RiskIndicator;
 use GlpiPlugin\Grcmanager\RiskIndicatorSavedSearch;
 use SavedSearch;
@@ -88,10 +89,11 @@ final class RiskIndicatorListPerformanceTest extends GrcmanagerIntegrationTestCa
     }
 
     /**
-     * Le filtre de la liste suit canUseSource() pour chaque source automatique mesurée par entité,
-     * y compris quand une sous-entité n'est pas active (périmètre incomplet) ou qu'un droit natif
-     * manque. Les sources globales et la saisie manuelle restent visibles (droit des registres
-     * sensibles, déjà exigé par la page).
+     * Le filtre de la liste suit canUseSource() pour chaque source automatique, y compris quand une
+     * sous-entité n'est pas active (périmètre incomplet) ou qu'un droit natif manque. Issue #1273 :
+     * une source globale exige aussi ses droits natifs ; seules la saisie manuelle et les sources
+     * globales sans droit propre (registre des risques) restent visibles avec le seul droit des
+     * registres sensibles, déjà exigé par la page.
      */
     public function testListFilterFollowsCanUseSourceForEverySource(): void
     {
@@ -99,20 +101,19 @@ final class RiskIndicatorListPerformanceTest extends GrcmanagerIntegrationTestCa
         $child = $this->createTestEntity($parent, 'Enfant ' . $this->tag);
         self::assertContains($child, RiskIndicator::perimeter($parent));
 
-        $byId = [];
-        $open = [$this->kri(RiskIndicator::SOURCE_MANUAL, $parent)];
+        $byId = [$this->kri(RiskIndicator::SOURCE_MANUAL, $parent) => RiskIndicator::SOURCE_MANUAL];
+        $globalWithRights = [];
         foreach (RiskIndicator::sourceDefinitions() as $source => $definition) {
-            $id = $this->kri($source, $parent);
-            if ($definition['global']) {
-                $open[] = $id;
-            } else {
-                $byId[$id] = $source;
+            $byId[$this->kri($source, $parent)] = $source;
+            if ($definition['global'] && $definition['rights'] !== []) {
+                $globalWithRights[] = $source;
             }
         }
-        $all = array_merge($open, array_keys($byId));
+        self::assertContains('overdue_control_tests', $globalWithRights);
+        $all = array_keys($byId);
 
-        $expected = static function () use ($byId, $open, $parent): array {
-            $ids = $open;
+        $expected = static function () use ($byId, $parent): array {
+            $ids = [];
             foreach ($byId as $id => $source) {
                 if (RiskIndicator::canUseSource($source, $parent)) {
                     $ids[] = $id;
@@ -121,6 +122,12 @@ final class RiskIndicatorListPerformanceTest extends GrcmanagerIntegrationTestCa
             sort($ids);
 
             return $ids;
+        };
+        $sourcesOf = static function (array $ids) use ($byId): array {
+            $sources = array_map(static fn (int $id): string => $byId[$id], $ids);
+            sort($sources);
+
+            return $sources;
         };
 
         $complete = $expected();
@@ -134,13 +141,34 @@ final class RiskIndicatorListPerformanceTest extends GrcmanagerIntegrationTestCa
         self::assertSame($withoutRight, self::visible($all), 'droit natif retiré');
         $_SESSION['glpiactiveprofile']['computer'] = $this->savedSession['glpiactiveprofile']['computer'] ?? READ;
 
+        // Issue #1273 : sans le droit général du SMSI (mesures, non-conformités), les sources
+        // globales qui le demandent disparaissent aussi de la liste, comme de la fiche.
+        $general = $_SESSION['glpiactiveprofile'][Control::RIGHTNAME] ?? null;
+        $_SESSION['glpiactiveprofile'][Control::RIGHTNAME] = 0;
+        $withoutGeneral = $expected();
+        $hidden = $sourcesOf(array_values(array_diff($complete, $withoutGeneral)));
+        foreach ($globalWithRights as $source) {
+            if (isset(RiskIndicator::sourceDefinitions()[$source]['rights'][Control::RIGHTNAME])) {
+                self::assertContains($source, $hidden, 'source globale sans son droit natif : ' . $source);
+            }
+        }
+        self::assertContains(RiskIndicator::SOURCE_MANUAL, $sourcesOf($withoutGeneral));
+        self::assertContains('risks_above_tolerance', $sourcesOf($withoutGeneral));
+        self::assertSame($withoutGeneral, self::visible($all), 'droit général du SMSI retiré');
+        $_SESSION['glpiactiveprofile'][Control::RIGHTNAME] = $general;
+
         // Sous-entité retirée des entités actives : périmètre du parent incomplet, seules les
-        // sources globales et la saisie manuelle restent.
+        // sources globales (avec leurs droits) et la saisie manuelle restent.
         $_SESSION['glpiactiveentities'] = array_values(array_diff($_SESSION['glpiactiveentities'], [$child]));
         $_SESSION['glpiactiveentities_string'] = self::entitiesString($_SESSION['glpiactiveentities']);
         $partial = $expected();
-        sort($open);
-        self::assertSame($open, $partial);
+        $definitions = RiskIndicator::sourceDefinitions();
+        foreach ($sourcesOf($partial) as $source) {
+            self::assertTrue(
+                $source === RiskIndicator::SOURCE_MANUAL || ($definitions[$source]['global'] ?? false),
+                'périmètre incomplet : ' . $source
+            );
+        }
         self::assertSame($partial, self::visible($all), 'périmètre incomplet');
     }
 
