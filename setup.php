@@ -165,6 +165,10 @@ function plugin_init_grcmanager(): void
     // diplôme), réservée aux lecteurs de la déclaration (RestrictedDocument::onDocumentItemAdd()).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsFunction::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CompetenceDeclaration::class;
+    // Issue #615 : preuves d'une évaluation de transfert hors EEE et d'un sous-traitant ultérieur,
+    // réservées au droit du registre des traitements (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TransferAssessment::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SubProcessor::class;
     // Echeances de conformite dans le planning GLPI de chaque responsable (lecture seule).
     $CFG_GLPI['planning_types'][] = \GlpiPlugin\Grcmanager\ComplianceEvent::class;
 
@@ -369,6 +373,11 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+
+    // Issue #875 : onglet « Posture externe » de l'évaluation d'un fournisseur (lecture passive).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierPosture::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\SupplierEvaluation::class],
+    ]);
 
     // Issue #164 : onglet « Couverture des preuves » sur les mesures et les exigences du SMSI.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CoverageRule::class, [

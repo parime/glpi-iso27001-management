@@ -110,6 +110,15 @@ class RestrictedDocument
                 self::registerIfAbsent((int) $link->fields['documents_id'], $breach);
             }
         }
+        // Issue #615 : preuves d'une évaluation de transfert ou d'un sous-traitant ultérieur (clauses
+        // signées, avis juridique) : droit « Protection des données personnelles » et entité de la fiche.
+        $privacyType = (string) ($link->fields['itemtype'] ?? '');
+        if ($privacyType === TransferAssessment::class || $privacyType === SubProcessor::class) {
+            $privacy = $privacyType === TransferAssessment::class ? new TransferAssessment() : new SubProcessor();
+            if ($privacy->getFromDB((int) ($link->fields['items_id'] ?? 0))) {
+                self::registerIfAbsent((int) $link->fields['documents_id'], $privacy);
+            }
+        }
         // Issue #778 : photos d'un local technique, plan d'un site : lus avec l'évaluation de la sécurité
         // physique (droit du plugin, entité de l'évaluation), pas avec le seul droit Documents de GLPI.
         if (($link->fields['itemtype'] ?? '') === PhysicalSecurityAssessment::class) {
