@@ -37,7 +37,7 @@
     <ol class="small text-muted">
       <li>{{ __('GitHub: create a fine-grained personal access token limited to the repositories concerned, with the read-only permissions "Dependabot alerts", "Secret scanning alerts" and "Code scanning alerts".', 'grcmanager') }}</li>
       <li>{{ __('GitLab: create a project or group access token with the "read_api" scope and at least the Developer role (the vulnerability report requires GitLab Ultimate).', 'grcmanager') }}</li>
-      <li>{{ __('Forgejo or Gitea: create an access token (Settings > Applications) with the read-only scopes "read:repository" and "read:issue". These forges have no dependency, secret or code analysis alerts in their API: only the open issues bearing a security label are read.', 'grcmanager') }}</li>
+      <li>{{ __('Forgejo or Gitea: create an access token (Settings, Applications) with the read-only scopes "read:repository" and "read:issue". These forges have no dependency, secret or code analysis alerts in their API: only the open issues bearing a security label are read.', 'grcmanager') }}</li>
     </ol>
     {% if not c.allow_private %}
       <div class="alert alert-info small py-2">

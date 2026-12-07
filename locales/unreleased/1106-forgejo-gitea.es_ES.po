@@ -1,0 +1,75 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Security issue"
+msgstr "Incidencia de seguridad"
+
+msgid "Open issue bearing a security label (Forgejo, Gitea)"
+msgstr "Incidencia abierta con una etiqueta de seguridad (Forgejo, Gitea)"
+
+msgid "Enter a read-only token for GitHub, GitLab or Forgejo / Gitea, then click \"Read now\"."
+msgstr "Introduzca un token de solo lectura para GitHub, GitLab o Forgejo / Gitea y haga clic en «Leer ahora»."
+
+msgid "Code security: reads the security alerts of GitHub and GitLab and the security issues of Forgejo or Gitea (read only)"
+msgstr "Seguridad del código: lee las alertas de seguridad de GitHub y GitLab y las incidencias de seguridad de Forgejo o Gitea (solo lectura)"
+
+msgid "Applications of the secure development register whose code repository is on GitHub, GitLab, Forgejo or Gitea. For each one: the open alerts by family, and the analyses that are not enabled (or not readable with the token), which is itself a gap for control A.8.29."
+msgstr "Aplicaciones del registro de desarrollo seguro cuyo repositorio de código está en GitHub, GitLab, Forgejo o Gitea. Para cada una: las alertas abiertas por familia y los análisis no activados (o no legibles con el token), lo que ya es una brecha para el control A.8.29."
+
+msgid "Connection to GitHub, GitLab and Forgejo / Gitea (read only)"
+msgstr "Conexión con GitHub, GitLab y Forgejo / Gitea (solo lectura)"
+
+msgid "The GitHub, GitLab and Forgejo / Gitea tokens are entered in the plugin configuration, Connectors tab."
+msgstr "Los tokens de GitHub, GitLab y Forgejo / Gitea se introducen en la configuración del plugin, pestaña Conectores."
+
+msgid "Read only: nothing is ever changed in GitHub, GitLab, Forgejo or Gitea from GLPI, and no alert or issue is closed."
+msgstr "Solo lectura: desde GLPI nunca se modifica nada en GitHub, GitLab, Forgejo ni Gitea, y no se cierra ninguna alerta ni incidencia."
+
+msgid "Security alerts of the code repository of this application, read only: vulnerable dependencies, exposed secrets and code analysis from GitHub or GitLab, issues bearing a security label from Forgejo or Gitea."
+msgstr "Alertas de seguridad del repositorio de código de esta aplicación, en solo lectura: dependencias vulnerables, secretos expuestos y análisis del código de GitHub o GitLab, incidencias con una etiqueta de seguridad de Forgejo o Gitea."
+
+msgid "Only repositories hosted on GitHub, or on the GitLab, Forgejo or Gitea server of the connection, are read."
+msgstr "Solo se leen los repositorios alojados en GitHub o en el servidor GitLab, Forgejo o Gitea de la conexión."
+
+msgid "Forgejo and Gitea have no dependency, secret or code analysis alerts in their API: only the issues bearing a security label are read."
+msgstr "Forgejo y Gitea no ofrecen en su API alertas de dependencias, secretos ni análisis del código: solo se leen las incidencias con una etiqueta de seguridad."
+
+msgid "Open the alert at the code forge"
+msgstr "Abrir la alerta en la forja de código"
+
+msgid "How to prepare the tokens (one or several):"
+msgstr "Cómo preparar los tokens (uno o varios):"
+
+msgid "Forgejo or Gitea: create an access token (Settings, Applications) with the read-only scopes \"read:repository\" and \"read:issue\". These forges have no dependency, secret or code analysis alerts in their API: only the open issues bearing a security label are read."
+msgstr "Forgejo o Gitea: cree un token de acceso (Configuración, Aplicaciones) con los permisos de solo lectura «read:repository» y «read:issue». Estas forjas no ofrecen en su API alertas de dependencias, secretos ni análisis del código: solo se leen las incidencias abiertas con una etiqueta de seguridad."
+
+msgid "Forgejo or Gitea server address"
+msgstr "Dirección del servidor Forgejo o Gitea"
+
+msgid "Required for Forgejo or Gitea: there is no default server."
+msgstr "Obligatorio para Forgejo o Gitea: no hay servidor por defecto."
+
+msgid "Security labels"
+msgstr "Etiquetas de seguridad"
+
+msgid "The open issues bearing one of these labels are read (separate them with commas). \"Kind/Security\" comes from the \"Advanced\" label set of Forgejo and Gitea. A label such as \"Priority/High\" or \"critical\" gives the severity; otherwise the issue counts as medium."
+msgstr "Se leen las incidencias abiertas que llevan una de estas etiquetas (sepárelas con comas). «Kind/Security» procede del conjunto de etiquetas «Advanced» de Forgejo y Gitea. Una etiqueta como «Priority/High» o «critical» indica la gravedad; si no, la incidencia cuenta como media."
+
+msgid "Open security issues: %d"
+msgstr "Incidencias de seguridad abiertas: %d"
+
+msgid "Read from the code forges on %s"
+msgstr "Leído en las forjas de código el %s"
+
+msgid "Shows the security alerts of the code of your applications, read only: vulnerable third-party libraries, passwords or keys written in the code and weaknesses found by the code analysis (GitHub, GitLab), and the open issues bearing a security label (Forgejo, Gitea). The open alerts are classed by severity and age and compared with the remediation deadlines of your policy; an exposed secret that has not been revoked comes first."
+msgstr "Muestra las alertas de seguridad del código de sus aplicaciones, en solo lectura: bibliotecas de terceros vulnerables, contraseñas o claves escritas en el código y debilidades encontradas por el análisis del código (GitHub, GitLab), y las incidencias abiertas con una etiqueta de seguridad (Forgejo, Gitea). Las alertas abiertas se clasifican por gravedad y antigüedad y se comparan con los plazos de corrección de su política; un secreto expuesto que no ha sido revocado va primero."
+
+msgid "Enter the code repository of each application in its \"Secure development\" tab, save a read-only token for GitHub, GitLab or Forgejo / Gitea, then click \"Read now\". Then revoke the exposed secrets, follow up the alerts past their deadline and enable the missing analyses. Nothing is changed in the code forges and nothing is created automatically."
+msgstr "Introduzca el repositorio de código de cada aplicación en su pestaña «Desarrollo seguro», guarde un token de solo lectura para GitHub, GitLab o Forgejo / Gitea y haga clic en «Leer ahora». Después revoque los secretos expuestos, haga el seguimiento de las alertas fuera de plazo y active los análisis que faltan. No se modifica nada en las forjas de código y no se crea nada automáticamente."
+
+msgid "Code security alerts past their deadline (GitHub, GitLab, Forgejo)"
+msgstr "Alertas de seguridad del código fuera de plazo (GitHub, GitLab, Forgejo)"
+
+msgid "Code security (GitHub, GitLab, Forgejo)"
+msgstr "Seguridad del código (GitHub, GitLab, Forgejo)"

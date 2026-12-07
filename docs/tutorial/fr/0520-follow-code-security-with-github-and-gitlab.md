@@ -15,7 +15,7 @@ d'un secret exposé n'est jamais demandée.
    - GitLab : un jeton d'accès de projet ou de groupe avec la portée `read_api` (le rapport de
      vulnérabilités nécessite GitLab Ultimate).
 3. Ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs** (ou le bouton **Régler la
-   connexion** de **Sécurité du code**), cadre **Connexion à GitHub et GitLab** : collez le jeton
+   connexion** de **Sécurité du code**), cadre **Connexion à GitHub, GitLab et Forgejo / Gitea** : collez le jeton
    (et, si besoin, l'adresse de votre serveur GitHub Enterprise ou GitLab), puis **Enregistrer** ;
    **Tester la connexion** vérifie le jeton sans lire aucune alerte. Cliquez ensuite sur **Lire
    maintenant** sur la page **Sécurité du code**.
