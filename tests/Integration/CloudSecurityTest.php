@@ -159,7 +159,8 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
 
         $findings = self::findingsByCheck();
         $this->assertSame('fixed', $findings['accessanalyzer_enabled']['status']);
-        $this->assertSame('still', $findings['account_maintain_different_contact_details_to_security_billing_and_operations']['status']);
+        $contact = 'account_maintain_different_contact_details_to_security_billing_and_operations';
+        $this->assertSame('still', $findings[$contact]['status']);
         $this->assertSame('still', $findings['ecs_task_definitions_no_environment_secrets']['status']);
         $this->assertSame('new', $findings['account_security_contact_information_is_registered']['status']);
         $this->assertSame('A.8.3', $findings['accessanalyzer_enabled']['iso_controls']);
@@ -177,7 +178,10 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(2, $services['account']['total']);
 
         $data = CloudSecurity::pageData(['account' => $account['id'], 'status' => 'new']);
-        $this->assertSame(['account_security_contact_information_is_registered'], array_column($data['rows'], 'check_id'));
+        $this->assertSame(
+            ['account_security_contact_information_is_registered'],
+            array_column($data['rows'], 'check_id')
+        );
     }
 
     public function testScoutSuiteReportSharesTheAccount(): void
@@ -191,7 +195,10 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('scoutsuite', $stats['tool']);
         $this->assertSame(2, $stats['findings']);
         $this->assertCount(1, CloudSecurity::accounts(), 'Same provider and account: one cloud account.');
-        $this->assertSame(2, countElementsInTable(Tables::FINDINGS, ['entities_id' => $this->entity, 'tool' => 'scoutsuite']));
+        $this->assertSame(
+            2,
+            countElementsInTable(Tables::FINDINGS, ['entities_id' => $this->entity, 'tool' => 'scoutsuite'])
+        );
     }
 
     public function testSupplierLinkEvidenceKriAndProposal(): void
@@ -228,7 +235,10 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($created->getFromDB($nonconformity));
         $this->assertSame($this->entity, (int) $created->fields['entities_id']);
         $this->assertSame('critical', $created->fields['severity']);
-        $this->assertStringContainsString('ecs_task_definitions_no_environment_secrets', (string) $created->fields['description']);
+        $this->assertStringContainsString(
+            'ecs_task_definitions_no_environment_secrets',
+            (string) $created->fields['description']
+        );
         // Une seule proposition par constat.
         $this->assertSame(0, CloudSecurity::propose($ecs['id'], CloudSecurity::PROPOSE_NONCONFORMITY));
         $this->assertSame(Nonconformity::class, CloudSecurity::getFinding($ecs['id'])['itemtype']);
