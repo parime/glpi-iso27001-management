@@ -40,7 +40,8 @@ final class TrustCenterRulesTest extends TestCase
 
     public function testMalformedTokensAreRejectedBeforeAnyLookup(): void
     {
-        foreach (['', 'abc', str_repeat('g', 64), str_repeat('a', 63), str_repeat('a', 65), "a\n", null, 42, ['x']] as $bad) {
+        $bads = ['', 'abc', str_repeat('g', 64), str_repeat('a', 63), str_repeat('a', 65), "a\n", null, 42, ['x']];
+        foreach ($bads as $bad) {
             $this->assertFalse(Rules::isWellFormed($bad), var_export($bad, true));
         }
         $this->assertFalse(Rules::isWellFormed(str_repeat('a', 64) . "\n"), 'pas de fin de ligne acceptée');
@@ -69,7 +70,8 @@ final class TrustCenterRulesTest extends TestCase
     {
         $token = ['is_revoked' => 0, 'date_expiration' => '2026-03-11 12:00:00'];
         $this->assertSame(Rules::STATUS_ACTIVE, Rules::tokenStatus($token, self::NOW));
-        $this->assertSame(Rules::STATUS_EXPIRED, Rules::tokenStatus(['date_expiration' => self::NOW] + $token, self::NOW));
+        $expired = ['date_expiration' => self::NOW] + $token;
+        $this->assertSame(Rules::STATUS_EXPIRED, Rules::tokenStatus($expired, self::NOW));
         $this->assertSame(Rules::STATUS_EXPIRED, Rules::tokenStatus(['date_expiration' => ''] + $token, self::NOW));
         $this->assertSame(Rules::STATUS_REVOKED, Rules::tokenStatus(['is_revoked' => 1] + $token, self::NOW));
     }
@@ -98,7 +100,8 @@ final class TrustCenterRulesTest extends TestCase
     {
         $this->assertSame('', Rules::normalizePublicAddress(''));
         $this->assertSame('https://glpi.example.com', Rules::normalizePublicAddress(' https://glpi.example.com/ '));
-        $this->assertSame('http://glpi.example.com/glpi', Rules::normalizePublicAddress('http://glpi.example.com/glpi'));
+        $plain = 'http://glpi.example.com/glpi';
+        $this->assertSame($plain, Rules::normalizePublicAddress($plain));
         foreach (
             [
                 'ftp://glpi.example.com', 'javascript:alert(1)', 'https://user:pass@glpi.example.com',
