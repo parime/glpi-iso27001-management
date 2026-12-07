@@ -61,6 +61,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             true,
             \GlpiPlugin\Grcmanager\ExternalAttackSurface::DEFAULT_BUDGET
         );
+        // Issue #874 : page de confiance, sous-page de « Organisation du SMSI » une fois activée.
+        \GlpiPlugin\Grcmanager\TrustCenter::saveSettings([\GlpiPlugin\Grcmanager\TrustCenter::ENABLED_KEY => 1]);
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
         $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
