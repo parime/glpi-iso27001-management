@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<!--
+  Rapport Tenable Nessus d'exemple, fictif (adresses 192.0.2.0/24 de la RFC 5737, domaine
+  example.test). Structure du format .nessus v2 décrite par Tenable :
+  https://static.tenable.com/documentation/nessus_v2_file_format.pdf (ReportHost, HostProperties,
+  ReportItem et ses attributs, contrôle de conformité « cm: ») et
+  https://developer.tenable.com/docs/export-file-formats (tags host-ip, host-fqdn, élément
+  cvss3_base_score). Tests et références CVE d'exemple, textes raccourcis.
+-->
+<NessusClientData_v2 xmlns:cm="http://www.nessus.org/cm">
+<Policy><policyName>Basic Network Scan</policyName></Policy>
+<Report name="Serveurs example.test">
+<ReportHost name="192.0.2.20"><HostProperties>
+<tag name="HOST_END">Mon Mar 02 10:35:00 2026</tag>
+<tag name="operating-system">Microsoft Windows 10 Pro</tag>
+<tag name="host-ip">192.0.2.20</tag>
+<tag name="netbios-name">PC-COMPTA-02</tag>
+<tag name="HOST_START">Mon Mar 02 10:00:20 2026</tag>
+</HostProperties>
+<ReportItem port="443" svc_name="www" protocol="tcp" severity="2" pluginID="104743" pluginName="TLS Version 1.0 Protocol Detection" pluginFamily="Service detection">
+<cvss3_base_score>6.5</cvss3_base_score>
+<cvss_base_score>6.1</cvss_base_score>
+<risk_factor>Medium</risk_factor>
+<cve>CVE-2011-3389</cve>
+<solution>Enable support for TLS 1.2 and 1.3, and disable support for TLS 1.0.</solution>
+<synopsis>The remote service encrypts traffic using an older version of TLS.</synopsis>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
+<risk_factor>None</risk_factor>
+<plugin_output>Information about this scan.</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="srv-db01.example.test"><HostProperties>
+<tag name="HOST_END">Mon Mar 02 10:40:00 2026</tag>
+<tag name="host-fqdn">srv-db01.example.test</tag>
+<tag name="host-ip">192.0.2.30</tag>
+<tag name="HOST_START">Mon Mar 02 10:00:30 2026</tag>
+</HostProperties>
+<ReportItem port="445" svc_name="cifs" protocol="tcp" severity="4" pluginID="97833" pluginName="MS17-010: Security Update for Microsoft Windows SMB Server" pluginFamily="Windows">
+<cvss3_base_score>8.1</cvss3_base_score>
+<cvss_base_score>10.0</cvss_base_score>
+<risk_factor>Critical</risk_factor>
+<cve>CVE-2017-0143</cve>
+<cve>CVE-2017-0144</cve>
+<solution>Apply the security update published by the vendor.</solution>
+</ReportItem>
+<ReportItem port="22" svc_name="ssh" protocol="tcp" severity="1" pluginID="70658" pluginName="SSH Server CBC Mode Ciphers Enabled" pluginFamily="Misc.">
+<cvss_base_score>2.6</cvss_base_score>
+<risk_factor>Low</risk_factor>
+<solution>Disable CBC mode cipher encryption.</solution>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="21157" pluginName="Unix Compliance Checks" pluginFamily="Policy Compliance">
+<risk_factor>None</risk_factor>
+<cm:compliance-result>FAILED</cm:compliance-result>
+<cm:compliance-check-name>2.5 Syslog Logging.</cm:compliance-check-name>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

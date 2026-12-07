@@ -23,8 +23,9 @@ namespace GlpiPlugin\Grcmanager\Services\Scanner;
  * Issue #543 : formats de rapports de scanners reconnus à l'import et règles communes (gravité,
  * clé d'un constat, normalisation des hôtes). Fonctions pures, sans base ni session.
  *
- * Formats payants (Nessus, Qualys, Rapid7 InsightVM) : issue #841, priorité basse ; ils ne sont
- * ajoutés qu'avec un rapport d'exemple officiel publié par l'éditeur.
+ * Issue #841 : formats du commerce lus d'après la documentation officielle de l'éditeur, citée en
+ * tête de chaque lecteur (Nessus .nessus, Qualys XML, Rapid7 InsightVM CSV). Le CSV de Qualys n'est
+ * pas lu : ses en-têtes de colonnes ne sont pas publiés par Qualys.
  */
 final class ScannerReports
 {
@@ -49,6 +50,35 @@ final class ScannerReports
     public const SEVERITY_MEDIUM = 'medium';
     public const SEVERITY_LOW = 'low';
 
+    /** Origine du score d'un constat (issue #841). '' : score CVSS donné par l'outil (OpenVAS). */
+    public const SCORE_CVSS3 = 'cvss3';
+    public const SCORE_CVSS2 = 'cvss2';
+    /** Niveau de l'outil sans score CVSS cohérent : plus petit score du niveau. */
+    public const SCORE_TOOL = 'tool';
+    /** Aucun score : convention du plugin, gravité inconnue traitée comme moyenne (RemediationRules). */
+    public const SCORE_UNKNOWN = 'unknown';
+
+    /**
+     * Plus petit score CVSS de chaque niveau, seuils de la spécification CVSS v3.1
+     * (https://www.first.org/cvss/v3.1/specification-document, section 5).
+     */
+    public const LEVEL_FLOOR = [
+        self::SEVERITY_CRITICAL => 9.0,
+        self::SEVERITY_HIGH     => 7.0,
+        self::SEVERITY_MEDIUM   => 4.0,
+        self::SEVERITY_LOW      => 0.1,
+    ];
+
+    /**
+     * Seule déclaration de type de document admise : la DTD externe du rapport Qualys, que Qualys
+     * place en tête de ses exports XML (« <!DOCTYPE ASSET_DATA_REPORT SYSTEM
+     * "<qualys_base_url>/asset_data_report.dtd"> »,
+     * https://docs.qualys.com/en/vm/qweb-all-api/mergedProjects/qapi-rep/reports/download_saved_report.htm).
+     * Sans sous-ensemble interne ni entité ; la DTD n'est jamais chargée (LOADDTD désactivé, LIBXML_NONET).
+     */
+    private const ALLOWED_DOCTYPE = '~<!DOCTYPE\s+ASSET_DATA_REPORT\s+SYSTEM\s+'
+        . '"https://[a-z0-9.-]+/asset_data_report\.dtd"\s*>~i';
+
     /** Niveaux, du plus grave au moins grave. */
     public const SEVERITIES = [
         self::SEVERITY_CRITICAL, self::SEVERITY_HIGH, self::SEVERITY_MEDIUM, self::SEVERITY_LOW,
@@ -59,7 +89,7 @@ final class ScannerReports
      */
     public static function parsers(): array
     {
-        return [OpenVasReport::class];
+        return [OpenVasReport::class, NessusReport::class, QualysReport::class, InsightVmReport::class];
     }
 
     /**
@@ -100,7 +130,7 @@ final class ScannerReports
         if ($handle !== false) {
             fclose($handle);
         }
-        if (self::hasDoctype($head)) {
+        if (self::refusedDoctype($head)) {
             return ['error' => self::ERROR_DOCTYPE] + $empty;
         }
         foreach (self::parsers() as $parser) {
@@ -115,6 +145,115 @@ final class ScannerReports
     public static function hasDoctype(string $head): bool
     {
         return stripos($head, '<!DOCTYPE') !== false || stripos($head, '<!ENTITY') !== false;
+    }
+
+    /**
+     * Vrai si le début du fichier déclare une DTD ou des entités, hors la seule DTD externe du
+     * rapport Qualys (ALLOWED_DOCTYPE), admise une fois.
+     */
+    public static function refusedDoctype(string $head): bool
+    {
+        if (stripos($head, '<!ENTITY') !== false) {
+            return true;
+        }
+        $rest = (string) preg_replace(self::ALLOWED_DOCTYPE, '', $head, 1);
+
+        return stripos($rest, '<!DOCTYPE') !== false;
+    }
+
+    /**
+     * Ensemble vide d'un lecteur, avec son code d'erreur.
+     *
+     * @return array<string, mixed>
+     */
+    public static function failure(string $error): array
+    {
+        return [
+            'error'     => $error,
+            'report'    => ['uuid' => '', 'task' => '', 'scan_start' => '', 'scan_end' => ''],
+            'hosts'     => [],
+            'findings'  => [],
+            'skipped'   => 0,
+            'truncated' => false,
+        ];
+    }
+
+    /**
+     * Score CVSS lu dans un rapport (« 7.5 », « 7,5 », « 7.5 (AV:N/...) »), null s'il n'y en a pas
+     * ou s'il sort de 0 à 10.
+     */
+    public static function score(string $value): ?float
+    {
+        if (preg_match('/^\s*(\d{1,2}(?:[.,]\d+)?)/', $value, $match) !== 1) {
+            return null;
+        }
+        $score = (float) str_replace(',', '.', $match[1]);
+
+        return $score >= 0.0 && $score <= 10.0 ? round($score, 1) : null;
+    }
+
+    /**
+     * Score retenu pour un constat d'un outil du commerce (issue #841).
+     *
+     * - Avec le niveau propre à l'outil (Nessus) : le premier score CVSS de ce niveau, sinon le plus
+     *   petit score du niveau (l'outil peut classer d'après une autre version de CVSS que le score
+     *   exporté ; son niveau prime).
+     * - Sans niveau de l'outil : le premier score CVSS lu (v3 puis v2), sinon la convention du plugin
+     *   pour une gravité inconnue (moyenne, Services\Cve\RemediationRules::level).
+     *
+     * @param array<string, float|null> $candidates origine (SCORE_CVSS3, SCORE_CVSS2) => score, par
+     *     ordre de préférence
+     * @return array{score: float, source: string}
+     */
+    public static function resolveScore(array $candidates, ?string $toolLevel = null): array
+    {
+        foreach ($candidates as $source => $score) {
+            if ($score === null || $score <= 0.0) {
+                continue;
+            }
+            if ($toolLevel === null || self::severityLevel($score) === $toolLevel) {
+                return ['score' => $score, 'source' => (string) $source];
+            }
+        }
+        if ($toolLevel !== null && isset(self::LEVEL_FLOOR[$toolLevel])) {
+            return ['score' => self::LEVEL_FLOOR[$toolLevel], 'source' => self::SCORE_TOOL];
+        }
+
+        return ['score' => self::LEVEL_FLOOR[self::SEVERITY_MEDIUM], 'source' => self::SCORE_UNKNOWN];
+    }
+
+    /**
+     * Identifiants CVE valides d'une liste, en majuscules, sans doublon, au plus $max.
+     *
+     * @param iterable<string> $values
+     * @return list<string>
+     */
+    public static function cves(iterable $values, int $max = 50): array
+    {
+        $cves = [];
+        foreach ($values as $value) {
+            foreach (preg_split('/[\s,;]+/', strtoupper((string) $value)) ?: [] as $cve) {
+                if (preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) === 1) {
+                    $cves[$cve] = true;
+                }
+            }
+        }
+
+        return array_slice(array_keys($cves), 0, $max);
+    }
+
+    /**
+     * Port d'un constat au format « port/protocole » d'OpenVAS (« 443/tcp »), '' sans port.
+     */
+    public static function port(string $port, string $protocol): string
+    {
+        $port = trim($port);
+        $protocol = mb_strtolower(trim($protocol));
+        if ($port === '') {
+            return '';
+        }
+
+        return self::text($protocol === '' ? $port : $port . '/' . $protocol, 64);
     }
 
     /**

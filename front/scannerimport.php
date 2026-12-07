@@ -17,18 +17,20 @@
 
 use GlpiPlugin\Grcmanager\ScannerImport;
 
-// Issue #543 : rapports de scanners de vulnérabilités (Greenbone / OpenVAS), Parc > Sécurité du parc
-// > Vulnérabilités. Droit du plugin et lecture native des ordinateurs ; imports des entités de la
-// session seulement. Le jeton CSRF est contrôlé par GLPI sur tout POST. Le fichier reçu n'est jamais
-// conservé.
+// Issue #543 : rapports de scanners de vulnérabilités (Greenbone / OpenVAS ; Nessus, Qualys et
+// InsightVM, issue #841), Parc > Sécurité du parc > Vulnérabilités. Droit du plugin et lecture native
+// des ordinateurs ; imports des entités de la session seulement. Le jeton CSRF est contrôlé par GLPI
+// sur tout POST. Le fichier reçu n'est jamais conservé.
 Session::checkRight(ScannerImport::RIGHTNAME, READ);
 Session::checkRight(Computer::$rightname, READ);
 
 if (isset($_GET['example'])) {
-    // Un seul exemple pour l'instant ; le nom du fichier ne dépend jamais de la valeur reçue.
-    header('Content-Type: application/xml; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="report-openvas-exemple.test.xml"');
-    readfile(dirname(__DIR__) . '/resources/openvas-example.xml');
+    // Exemples fictifs connus seulement : le fichier lu et son nom ne viennent jamais de la valeur reçue.
+    $example = ScannerImport::example(is_string($_GET['example']) ? $_GET['example'] : '')
+        ?? ScannerImport::example('openvas');
+    header('Content-Type: ' . $example['mime'] . '; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="' . $example['name'] . '"');
+    readfile(dirname(__DIR__) . '/resources/' . $example['file']);
 
     return;
 }
@@ -45,9 +47,11 @@ if (isset($_POST['import_scanner'])) {
             : __('The file could not be received.', 'grcmanager')), false, ERROR);
         Html::redirect($page);
     }
-    if (strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION)) !== 'xml') {
+    $extension = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
+    if (!in_array($extension, ScannerImport::extensions(), true)) {
         Session::addMessageAfterRedirect(htmlescape(__(
-            'Choose the XML report downloaded from Greenbone (OpenVAS).',
+            'Choose a report exported from the scanner: XML (Greenbone, Qualys), .nessus (Nessus) '
+                . 'or CSV (InsightVM).',
             'grcmanager'
         )), false, ERROR);
         Html::redirect($page);
@@ -73,6 +77,11 @@ if (isset($_POST['import_scanner'])) {
         $result['unmatched'],
         $result['resolved']
     )), false, $result['unmatched'] > 0 ? WARNING : INFO);
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('Follow-up: %1$d finding(s) new or reappeared, %2$d still present since the previous scan.', 'grcmanager'),
+        $result['new'],
+        $result['persistent']
+    )));
     if ($result['replayed']) {
         Session::addMessageAfterRedirect(htmlescape(__(
             'This report had already been imported: its findings were updated, without duplicates.',

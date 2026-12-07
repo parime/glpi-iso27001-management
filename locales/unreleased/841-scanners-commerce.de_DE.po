@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) into the ISMS: each finding is matched to a GLPI computer, kept from one scan to the next and marked fixed when a later scan of the same host no longer reports it."
+msgstr "Überführt die Ergebnisse Ihres Netzwerk-Schwachstellenscanners (Greenbone / OpenVAS, Tenable Nessus, Qualys VM oder Rapid7 InsightVM) in das ISMS: Jeder Befund wird einem GLPI-Computer zugeordnet, von einem Scan zum nächsten fortgeführt und als behoben markiert, wenn ein späterer Scan desselben Hosts ihn nicht mehr meldet."
+
+msgid "Import the exported report after each scan, match the hosts that were not recognised, then handle the critical and high findings first, within the remediation deadlines of the plugin (ticket proposed on click only). Only files are read: nothing is changed automatically, neither in GLPI nor on the scanner."
+msgstr "Importieren Sie nach jedem Scan den exportierten Bericht, ordnen Sie die nicht erkannten Hosts zu und behandeln Sie zuerst die kritischen und hohen Befunde innerhalb der Behebungsfristen des Plugins (Ticket nur auf Klick vorgeschlagen). Es werden nur Dateien gelesen: Nichts wird automatisch geändert, weder in GLPI noch im Scanner."
+
+msgid "Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV export."
+msgstr "Format nicht erkannt: Importieren Sie einen XML-Bericht von Greenbone (OpenVAS), eine Nessus-.nessus-Datei, einen Qualys-XML-Scanbericht oder einen CSV-Export von Rapid7 InsightVM."
+
+msgid "Export the report of a finished scan from your scanner, then import the file here. Each finding is matched to the GLPI computer of the same name or IP address. Importing the same report again updates it without creating duplicates; a finding missing from a later scan of the same host is marked fixed."
+msgstr "Exportieren Sie den Bericht eines abgeschlossenen Scans aus Ihrem Scanner und importieren Sie die Datei hier. Jeder Befund wird dem GLPI-Computer mit demselben Namen oder derselben IP-Adresse zugeordnet. Ein erneuter Import desselben Berichts aktualisiert ihn ohne Duplikate; ein Befund, der in einem späteren Scan desselben Hosts fehlt, wird als behoben markiert."
+
+msgid "open the report, choose Download and the XML format."
+msgstr "Bericht öffnen, Herunterladen und das XML-Format wählen."
+
+msgid "in the scan, choose Report, then the Nessus format (.nessus file)."
+msgstr "im Scan Report und dann das Nessus-Format (.nessus-Datei) wählen."
+
+msgid "generate a host-based scan report in the XML format, then download it."
+msgstr "einen hostbasierten Scanbericht im XML-Format erzeugen und herunterladen."
+
+msgid "create a report in the CSV Export format with at least the columns Asset IP Address, Vulnerability ID and Vulnerability Test Result Code."
+msgstr "einen Bericht im Format CSV Export mit mindestens den Spalten Asset IP Address, Vulnerability ID und Vulnerability Test Result Code erstellen."
+
+#, php-format
+msgid "%d MB at most. The file itself is not kept: only the findings."
+msgstr "Höchstens %d MB. Die Datei selbst wird nicht aufbewahrt, nur die Befunde."
+
+msgid "Download an example file:"
+msgstr "Beispieldatei herunterladen:"
+
+msgid "No report imported yet. Import a report from your vulnerability scanner to list the vulnerabilities found on the network."
+msgstr "Noch kein Bericht importiert. Importieren Sie einen Bericht Ihres Schwachstellenscanners, um die im Netzwerk gefundenen Schwachstellen aufzulisten."
+
+msgid "These CVEs are already listed in the fleet vulnerabilities for this computer (software watch or EDR): the finding is not counted twice in the 360° security view."
+msgstr "Diese CVEs sind für diesen Computer bereits in den Schwachstellen des Bestands aufgeführt (Software-Überwachung oder EDR): Der Befund wird in der 360°-Sicherheitsansicht nicht doppelt gezählt."
+
+#, php-format
+msgid "Already known in the fleet: %s"
+msgstr "Bereits im Bestand bekannt: %s"
+
+msgid "Another scanner reports the same CVEs on this computer: the finding is counted once in the 360° security view."
+msgstr "Ein anderer Scanner meldet dieselben CVEs auf diesem Computer: Der Befund wird in der 360°-Sicherheitsansicht einmal gezählt."
+
+#, php-format
+msgid "Also seen by: %s"
+msgstr "Auch gesehen von: %s"
+
+msgid "Appeared"
+msgstr "Neu aufgetreten"
+
+#, php-format
+msgid "Present for %d day(s)"
+msgstr "Seit %d Tag(en) vorhanden"
+
+#, php-format
+msgid "Fixed after %d day(s)"
+msgstr "Nach %d Tag(en) behoben"
+
+msgid "Remediation deadlines are shown once the deadline policy is enabled."
+msgstr "Behebungsfristen werden angezeigt, sobald die Fristenrichtlinie aktiviert ist."
+
+msgid "Configure the remediation deadlines"
+msgstr "Behebungsfristen konfigurieren"
+
+msgid "New or reappeared"
+msgstr "Neu oder wieder aufgetreten"
+
+msgid "Still present"
+msgstr "Weiterhin vorhanden"
+
+msgid "No CVSS score in the report: severity treated as medium, like any unknown severity in the plugin."
+msgstr "Kein CVSS-Wert im Bericht: Schweregrad als mittel behandelt, wie jeder unbekannte Schweregrad im Plugin."
+
+msgid "Level given by the scanner, without a CVSS score of the same level in the report."
+msgstr "Vom Scanner angegebene Stufe, ohne CVSS-Wert derselben Stufe im Bericht."
+
+msgid "Choose a report exported from the scanner: XML (Greenbone, Qualys), .nessus (Nessus) or CSV (InsightVM)."
+msgstr "Wählen Sie einen aus dem Scanner exportierten Bericht: XML (Greenbone, Qualys), .nessus (Nessus) oder CSV (InsightVM)."
+
+#, php-format
+msgid "Follow-up: %1$d finding(s) new or reappeared, %2$d still present since the previous scan."
+msgstr "Verlauf: %1$d Befund(e) neu oder wieder aufgetreten, %2$d seit dem vorherigen Scan weiterhin vorhanden."
+
+#, php-format
+msgid "%d more already counted (fleet vulnerabilities or another scanner)."
+msgstr "%d weitere bereits gezählt (Schwachstellen des Bestands oder anderer Scanner)."
