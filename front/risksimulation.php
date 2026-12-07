@@ -28,7 +28,7 @@ if (isset($_POST['run_simulation'])) {
     Session::checkRight(RiskSimulation::RIGHTNAME, UPDATE);
     $result = RiskSimulation::run();
     Session::addMessageAfterRedirect(htmlescape(sprintf(
-        __('Simulation done: %1$d risks, %2$s simulated years.', 'grcmanager'),
+        __('Simulation done (risks: %1$d, simulated years: %2$s).', 'grcmanager'),
         count($result['risks']),
         Html::formatNumber($result['iterations'], false, 0)
     )));
