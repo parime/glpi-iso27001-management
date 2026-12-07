@@ -161,7 +161,7 @@
                {{ fields.textField('reference', '', __('Reference', 'grcmanager'), v|merge({'field_class': 'col-md-4', 'add_field_html': '<div class="form-hint">' ~ __('Number or title in the auditor\'s list', 'grcmanager')|e ~ '</div>'})) }}
                {{ fields.dropdownArrayField('plugin_grcmanager_controls_id', 0, linked_controls is not empty ? linked_controls : all_controls, __('Control', 'grcmanager'), v|merge({'field_class': 'col-md-8', 'display_emptychoice': true, 'rand': 'grcevreqctl'})) }}
                {{ fields.textareaField('description', '', __('Evidence requested', 'grcmanager'), v|merge({'field_class': 'col-12', 'rows': 2})) }}
-               {{ fields.dropdownField('User', 'users_id', 0, __('Assignee', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'right': 'all', 'rand': 'grcevrequser', 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
+               {{ fields.dropdownField('User', 'users_id', 0, __('Assignee', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'right': 'all', 'rand': 'grcevrequser', 'comments': false, 'aria_label': __('Assignee', 'grcmanager'), 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
                {{ fields.dateField('due_date', '', __('Due date', 'grcmanager'), v|merge({'field_class': 'col-md-6'})) }}
                {% if linked_controls is not empty %}
                   <div class="col-12 form-hint">{{ __('Only the controls in the scope of this audit are offered. Edit the request afterwards to choose another control.', 'grcmanager') }}</div>
@@ -179,7 +179,7 @@
          <div class="card-header"><h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the auditor\'s list (CSV)', 'grcmanager') }}</h3></div>
          <div class="card-body">
             <p class="text-muted small">{{ __('One line per requested evidence, with a header line. Recognised columns: Reference, Control (code such as A.5.15), Description, Due date (YYYY-MM-DD or DD/MM/YYYY), Assignee (login). Separator ";" or ",". At most %d lines; invalid lines are listed and not imported.', 'grcmanager')|format(csv_max_rows) }}</p>
-            <pre class="small bg-light p-2 mb-3">Reference;Control;Description;Due date;Assignee
+            <pre class="small bg-light p-2 mb-3" tabindex="0">Reference;Control;Description;Due date;Assignee
 REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/2026;jdupont</pre>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2" id="grc-evreq-import">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -188,7 +188,7 @@ REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/
                   <label class="form-label" for="grc-evreq-csv">{{ __('CSV file', 'grcmanager') }}</label>
                   <input type="file" class="form-control" id="grc-evreq-csv" name="csv_file" accept=".csv,text/csv,text/plain" required>
                </div>
-               {{ fields.dropdownField('User', 'users_id', 0, __('Default assignee', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'right': 'all', 'rand': 'grcevreqimpuser', 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
+               {{ fields.dropdownField('User', 'users_id', 0, __('Default assignee', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'right': 'all', 'rand': 'grcevreqimpuser', 'comments': false, 'aria_label': __('Default assignee', 'grcmanager'), 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
                {{ fields.dateField('due_date', '', __('Default due date', 'grcmanager'), v|merge({'field_class': 'col-md-6'})) }}
                <div class="col-12">
                   <button type="submit" name="import_csv" value="1" class="btn btn-outline-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button>
@@ -262,7 +262,7 @@ REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/
             <form method="post" action="{{ action }}" class="row g-2 align-items-end" id="grc-auditor-grant">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
-               {{ fields.dropdownField('User', 'users_id', 0, __('Auditor account', 'grcmanager'), v|merge({'field_class': 'col-md-5', 'right': 'all', 'rand': 'grcauditoruser', 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
+               {{ fields.dropdownField('User', 'users_id', 0, __('Auditor account', 'grcmanager'), v|merge({'field_class': 'col-md-5', 'right': 'all', 'rand': 'grcauditoruser', 'comments': false, 'aria_label': __('Auditor account', 'grcmanager'), 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
                {{ fields.dateField('date_end', access_default_end, __('Access until', 'grcmanager'), v|merge({'field_class': 'col-md-3', 'add_field_html': '<div class="form-hint">' ~ __('At most %d days', 'grcmanager')|format(access_max_days)|e ~ '</div>'})) }}
                <div class="col-md-4">
                   <button type="submit" name="grant_access" value="1" class="btn btn-outline-primary"><i class="ti ti-key me-1"></i>{{ __('Give read access to this audit', 'grcmanager') }}</button>
