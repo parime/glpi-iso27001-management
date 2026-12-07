@@ -3063,6 +3063,38 @@ Il faut le droit « Protection des données personnelles » du profil.
    vérifiée à la date indiquée, avec le lien vers la page officielle de la Commission européenne :
    confirmez-y toujours avant de conclure.
 
+### Étape 109 : Voir sa surface d'attaque externe sans rien balayer
+
+Ce que l'organisation publie sur Internet n'est pas toujours dans l'inventaire : un site de test
+oublié, une ancienne application, un service ouvert par un prestataire. Les certificats TLS sont
+inscrits dans des journaux publics (transparence des certificats) : on y retrouve les noms publiés,
+sans contacter aucun de vos serveurs.
+
+1. Un administrateur ouvre **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc
+   **Surface d'attaque externe**. Il active le module (désactivé par défaut ; l'onglet n'apparaît
+   qu'ensuite), puis ajoute les
+   domaines de l'organisation, par exemple `example.org`, et active ceux à rechercher. Seul le nom de
+   domaine est envoyé au service public crt.sh.
+2. Dans **Parc > Sécurité du parc**, groupe **Sauvegardes et réseau**, onglet **Surface d'attaque
+   externe**, cliquez sur **Rechercher maintenant** à côté d'un domaine. Le service public est parfois
+   lent ou indisponible : le message le dit, réessayez plus tard. La tâche automatique refait la
+   recherche chaque semaine, dans la limite du nombre de domaines réglé.
+3. Chaque nom trouvé porte un badge : **Inconnu de l'inventaire** (rien dans GLPI ne lui correspond),
+   **Publication non déclarée** (l'actif existe, mais aucun flux « publié sur Internet » de la matrice
+   des flux), **Connu et déclaré**, ou **Revu**. La colonne **Dans l'inventaire** montre ce qui a été
+   rapproché : ordinateur, application, enregistrement de domaine, certificat, route Traefik de
+   l'Inventaire Docker, sonde Uptime Kuma.
+4. Pour un nom inconnu, cliquez sur **Déclarer l'application** ou **Déclarer la publication**, ou
+   marquez-le **comme revu** avec une raison (site retiré, environnement de test). Rien n'est créé ni
+   modifié automatiquement.
+5. Facultatif : si l'équipe a déjà un export **Shodan** (fichier `.json` ou `.json.gz` du site web ou
+   de la commande `shodan download`) ou **Censys** (enregistrements d'hôtes JSON), importez-le en bas
+   de la page. GLPI n'interroge jamais ces services. Les services exposés sont rapprochés des
+   adresses IP de l'inventaire ; une adresse inconnue est signalée. Réimporter le même fichier met à
+   jour les mêmes lignes.
+6. Sur la fiche des mesures A.5.9, A.8.20 et A.8.22, le cadre de preuve résume les noms publiés et
+   ceux qui restent inconnus de l'inventaire.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -5966,3 +5998,35 @@ Personal data often leave the Union through the sub-processors of your suppliers
    without a legal basis, concluded not acceptable or due for review. The **Adequacy decisions**
    frame gives the list checked on the date shown, with a link to the official page of the European
    Commission: always confirm there before concluding.
+
+### Step 109: See your external attack surface without scanning anything
+
+What the organisation publishes on the Internet is not always in the inventory: a forgotten test
+site, an old application, a service opened by a contractor. TLS certificates are written in public
+logs (certificate transparency): the published names can be found there, without contacting any of
+your servers.
+
+1. An administrator opens **Setup > Plugins > GRC Manager**, **Connectors** tab, **External attack
+   surface** block. They enable the module (disabled by default; the tab only appears afterwards),
+   then add the domains of the
+   organisation, for example `example.org`, and enable the ones to search. Only the domain name is
+   sent to the public service crt.sh.
+2. In **Assets > Asset security**, **Backups and network** group, **External attack surface** tab,
+   click **Search now** next to a domain. The public service is sometimes slow or unavailable: the
+   message says so, try again later. The automatic task searches again every week, within the number
+   of domains set.
+3. Each name found has a badge: **Unknown to the inventory** (nothing in GLPI matches it),
+   **Publication not declared** (the asset exists, but no "published on the Internet" flow in the
+   network flow matrix), **Known and declared**, or **Reviewed**. The **In the inventory** column shows
+   what was matched: computer, application, domain record, certificate, Traefik route of the Docker
+   inventory, Uptime Kuma monitor.
+4. For an unknown name, click **Declare the application** or **Declare the publication**, or mark it
+   **as reviewed** with a reason (decommissioned site, test environment). Nothing is created or changed
+   automatically.
+5. Optional: if the team already has a **Shodan** export (`.json` or `.json.gz` file of the website
+   or of the `shodan download` command) or a **Censys** export (JSON host records), import it at the
+   bottom of the page. GLPI never queries these services. The exposed services are matched with the IP
+   addresses of the inventory; an unknown address is reported. Importing the same file again updates
+   the same lines.
+6. On the record of controls A.5.9, A.8.20 and A.8.22, the evidence frame sums up the published names
+   and those still unknown to the inventory.
