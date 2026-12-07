@@ -566,7 +566,10 @@ final class ParkCveSources
                 continue;
             }
             $key = $row['cve_id'] . "\0" . $row['canonical_id'];
-            $label = trim((string) $row['manufacturer'] . ' ' . (string) $row['product']);
+            $label = \GlpiPlugin\Grcmanager\ParkVulnerability::productLabel(
+                (string) $row['manufacturer'],
+                (string) $row['product']
+            );
             $rows[$key] ??= [
                 'cve_id'   => (string) $row['cve_id'],
                 'product'  => $label,
