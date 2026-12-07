@@ -84,7 +84,7 @@ final class TrustCenterTables implements FeatureTables
         if (!$DB->tableExists(self::TOKENS)) {
             $DB->doQuery("CREATE TABLE `" . self::TOKENS . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-                `entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Entite des elements reserves (et sous-entites)',
+                `entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Entite des elements reserves',
                 `name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Destinataire',
                 `nda_reference` varchar(255) NOT NULL DEFAULT '' COMMENT 'Reference de l accord de confidentialite',
                 `token_hash` char(64) NOT NULL DEFAULT '' COMMENT 'SHA-256 du jeton, jamais le jeton',
