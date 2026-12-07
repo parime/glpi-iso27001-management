@@ -1247,13 +1247,30 @@ jamais de secret. Il faut le droit du plugin et la lecture native des utilisateu
    enregistrez ; **Tester la connexion** les vérifie sans rien lire. De retour sur la page,
    **Lire maintenant dans Microsoft Graph** remplace l'import Entra ID de l'entité ; rien n'est
    écrit dans Entra ID.
-4. Choisissez les groupes GLPI des utilisateurs du VPN ou du bureau à distance dans Configuration >
+4. Pour **Okta** et **Google Workspace**, la lecture directe remplace aussi l'export CSV, toujours
+   en lecture seule. Dans l'onglet **Connecteurs** de la configuration : bloc **Okta : facteurs
+   MFA**, saisissez le domaine de l'organisation (par exemple `exemple.okta.com`) et un jeton d'API
+   créé par un administrateur en lecture seule (Security > API > Tokens) ; bloc **Google
+   Workspace : validation en deux étapes**, collez la clé JSON d'un compte de service dont l'ID
+   client a reçu, dans la console d'administration Google, la délégation au niveau du domaine
+   pour le seul champ d'application `admin.directory.user.readonly`, et l'adresse d'un
+   administrateur qui peut lire les utilisateurs. Le jeton et la clé sont chiffrés et jamais
+   réaffichés. Sur la page, le cadre **Lire directement Okta et Google Workspace** propose
+   **Lire maintenant** pour chacun. Google indique seulement si le compte est inscrit à la
+   validation en deux étapes, pas la méthode : un SMS n'y est donc pas signalé comme méthode
+   faible.
+5. Pour que la couverture reste à jour sans clic, cochez dans chaque bloc **Lire les méthodes MFA
+   automatiquement** et choisissez l'entité où ranger le résultat. L'action automatique
+   « mfasync » est désactivée par défaut ; elle tourne une fois par jour dès qu'un fournisseur est
+   coché (fréquence modifiable depuis le lien **Ouvrir l'action automatique**). Une lecture en
+   erreur ou incomplète ne remplace rien.
+6. Choisissez les groupes GLPI des utilisateurs du VPN ou du bureau à distance dans Configuration >
    Plugins > GRC Manager, onglet **Personnes et politiques**, cadre **Quels comptes ont un accès
    distant ?** (le bouton **Modifier les réglages** de la page y mène).
-5. La liste commence par les **écarts** : administrateur sans MFA, accès distant sans MFA, SMS,
+7. La liste commence par les **écarts** : administrateur sans MFA, accès distant sans MFA, SMS,
    appel ou e-mail seul, compte exclu sans justification. Traitez-les dans votre fournisseur
    d'identité, puis importez un nouvel export.
-6. Sur la fiche des mesures A.8.5 et A.5.17, le cadre « Couverture MFA » montre les taux, le nombre
+8. Sur la fiche des mesures A.8.5 et A.5.17, le cadre « Couverture MFA » montre les taux, le nombre
    d'administrateurs sans MFA et la date du calcul. Le tableau de bord propose la carte
    « Administrateurs protégés par MFA (%) », les indicateurs de risque la source « Administrateurs
    sans MFA », et la page Hygiène des comptes rappelle leur nombre.
@@ -4223,13 +4240,28 @@ secret. You need the plugin right and the native right to read users.
    **Microsoft Entra ID and Microsoft Graph** and save; **Test the connection** checks them without
    reading anything. Back on the page, **Read now from Microsoft Graph** replaces the Entra ID
    import of the entity; nothing is written in Entra ID.
-4. Choose the GLPI groups of the VPN or remote desktop users in Setup > Plugins > GRC Manager, tab
+4. For **Okta** and **Google Workspace**, a direct reading also replaces the CSV export, still read
+   only. In the **Connectors** tab of the configuration: in the **Okta: MFA factors** box, enter the
+   domain of the organization (for example `example.okta.com`) and an API token created by a
+   read-only administrator (Security > API > Tokens); in the **Google Workspace: 2-step
+   verification** box, paste the JSON key of a service account whose client ID was granted, in the
+   Google Admin console, domain-wide delegation for the `admin.directory.user.readonly` scope only,
+   and the address of an administrator who can read the users. The token and the key are encrypted
+   and never displayed again. On the page, the **Read Okta and Google Workspace directly** box
+   offers **Read now** for each of them. Google only tells whether the account is enrolled in
+   2-step verification, not the method: an SMS is therefore not reported there as a weak method.
+5. To keep the coverage up to date without clicking, tick **Read the MFA methods automatically**
+   in each box and choose the entity where the result is stored. The automatic action "mfasync" is
+   disabled by default; it runs once a day as soon as a provider is ticked (frequency can be
+   changed from the **Open the automatic action** link). A reading that fails or stops early
+   replaces nothing.
+6. Choose the GLPI groups of the VPN or remote desktop users in Setup > Plugins > GRC Manager, tab
    **People and policies**, box **Which accounts have remote access?** (the **Change the
    settings** button of the page leads there).
-5. The list starts with the **gaps**: administrator without MFA, remote access without MFA, SMS,
+7. The list starts with the **gaps**: administrator without MFA, remote access without MFA, SMS,
    call or email only, account excluded without justification. Fix them in your identity provider,
    then import a new export.
-6. On controls A.8.5 and A.5.17, the "MFA coverage" box shows the rates, the number of
+8. On controls A.8.5 and A.5.17, the "MFA coverage" box shows the rates, the number of
    administrators without MFA and the date of the computation. The dashboard offers the card
    "Administrators protected by MFA (%)", risk indicators the source "Administrators without MFA",
    and the Account hygiene page recalls their number.
