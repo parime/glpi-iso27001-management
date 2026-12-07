@@ -541,8 +541,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
             }
             $result['rows'][] = $programme + [
                 'name'  => (string) $process->fields['name'],
-                'url'   => BusinessProcess::getFormURLWithID((int) $process->getID())
-                    . '&forcetab=' . rawurlencode(self::class . '$1'),
+                'url'   => TabLink::forItem(BusinessProcess::class, (int) $process->getID(), self::class),
                 'last'  => $tests[0] ?? null,
                 'count' => count($tests),
             ];

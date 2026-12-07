@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #917 : lecture planifiée d'un fournisseur d'identité (Microsoft Graph, Okta, Google Workspace),
+   incluse dans le formulaire du bloc du connecteur. Désactivée par défaut. Variables : s (données de
+   MfaScheduleConfig::blockData()), disabled. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="col-12 mt-2">
+  <div class="form-check form-switch mb-1">
+    <input type="hidden" name="mfa_auto_{{ s.provider }}" value="0">
+    <input type="checkbox" class="form-check-input" role="switch" id="grc-mfa-auto-{{ s.provider }}" name="mfa_auto_{{ s.provider }}" value="1" {{ s.enabled ? 'checked' }} {{ disabled }}>
+    <label class="form-check-label" for="grc-mfa-auto-{{ s.provider }}"><i class="ti ti-clock me-1"></i>{{ __('Read the MFA methods automatically (automatic action, once a day by default)', 'grcmanager') }}</label>
+  </div>
+  <div class="form-hint">{{ __('Disabled by default. When enabled, the result replaces the import of this identity provider in the entity below; a reading that fails or stops early replaces nothing.', 'grcmanager') }}</div>
+</div>
+<div class="col-md-6">
+  {{ fields.dropdownField('Entity', 'mfa_auto_entities_id_' ~ s.provider, s.entities_id, __('Entity of the scheduled reading', 'grcmanager'), {
+    'field_class': 'col-12',
+    'label_class': 'col-12',
+    'input_class': 'col-12',
+  }) }}
+  <div class="form-hint">{{ __('Only the users of this entity (and its sub-entities) are matched.', 'grcmanager') }}</div>
+</div>
+{% if s.cron_url %}
+  <div class="col-md-6 form-hint">
+    <i class="ti ti-clock me-1"></i>{{ __('Automatic action', 'grcmanager') }} :
+    {% if s.cron_active %}
+      <span class="badge bg-success-subtle text-success-emphasis">{{ __('active', 'grcmanager') }}</span>
+    {% else %}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('disabled', 'grcmanager') }}</span>
+    {% endif %}
+    <a href="{{ s.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+  </div>
+{% endif %}

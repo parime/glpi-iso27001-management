@@ -132,7 +132,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
     /** Onglet « Demandes de preuves » de l'audit. */
     public static function getAuditTabURL(int $auditId): string
     {
-        return Audit::getFormURLWithID($auditId) . '&forcetab=' . rawurlencode(self::class . '$1');
+        return TabLink::forItem(Audit::class, $auditId, self::class);
     }
 
     /**

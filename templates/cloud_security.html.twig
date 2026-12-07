@@ -1,0 +1,306 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #857 : sécurité du cloud public d'après les rapports importés de Prowler et ScoutSuite,
+   dans les entités de la personne. Le contenu des rapports est non fiable : il n'est affiché
+   qu'échappé par Twig. Rien n'est modifié dans les comptes cloud. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_cloud_security_macros.html.twig' as cs %}
+
+<div id="grc-cloud-security">
+   {# Synthèse des constats ouverts. #}
+   <div class="row row-cards mb-3">
+      <div class="col-sm-6 col-lg"><div class="card card-sm"><div class="card-body">
+         <div class="d-flex align-items-center">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis me-2 fs-3"><i class="ti ti-cloud" aria-hidden="true"></i></span>
+            <div>
+               <div class="fw-bold fs-3" id="grc-cloud-count-accounts">{{ accounts|length }}</div>
+               <div class="small">{{ __('Cloud accounts analysed', 'grcmanager') }}</div>
+            </div>
+         </div>
+      </div></div></div>
+      {% for key in ['critical', 'high', 'medium'] %}
+         {% set info = levels[key] %}
+         {% set n = summary[key] %}
+         <div class="col-sm-6 col-lg"><div class="card card-sm"><div class="card-body">
+            <div class="d-flex align-items-center">
+               <span class="badge bg-{{ n > 0 ? info.color : 'success' }}-subtle text-{{ n > 0 ? info.color : 'success' }}-emphasis me-2 fs-3"><i class="{{ n > 0 ? info.icon : 'ti ti-circle-check' }}" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold fs-3" id="grc-cloud-count-{{ key }}">{{ n }}</div>
+                  <div class="small">{{ __('Open findings: %s', 'grcmanager')|format(info.label) }}</div>
+               </div>
+            </div>
+         </div></div></div>
+      {% endfor %}
+      {% set new_color = summary.new > 0 ? 'danger' : 'success' %}
+      <div class="col-sm-6 col-lg"><div class="card card-sm"><div class="card-body">
+         <div class="d-flex align-items-center">
+            <span class="badge bg-{{ new_color }}-subtle text-{{ new_color }}-emphasis me-2 fs-3"><i class="ti ti-sparkles" aria-hidden="true"></i></span>
+            <div>
+               <div class="fw-bold fs-3" id="grc-cloud-count-new"><a href="{{ action }}?status=new" class="text-reset">{{ summary.new }}</a></div>
+               <div class="small">{{ __('New in the last report', 'grcmanager') }}</div>
+            </div>
+         </div>
+      </div></div></div>
+   </div>
+
+   {# Import d'un rapport. #}
+   {% if can_manage %}
+      <div class="card mb-3" id="grc-cloud-import">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2" aria-hidden="true"></i>{{ __('Import a cloud report', 'grcmanager') }}</h3></div>
+         <div class="card-body">
+            <p class="small mb-2">{{ __('Run Prowler or ScoutSuite yourself, with a read-only account, then import the file it produced. The plugin never connects to your cloud accounts. Importing the same report again updates it without duplicates; a finding missing from a later report of the same account is marked fixed.', 'grcmanager') }}</p>
+            <div class="row g-2 mb-2">
+               <div class="col-lg-6">
+                  <div class="small fw-bold"><i class="ti ti-shield-search me-1" aria-hidden="true"></i>Prowler <span class="badge bg-secondary-subtle text-secondary-emphasis">JSON-OCSF</span></div>
+                  <pre class="small bg-light p-2 mb-1"><code>prowler aws -M json-ocsf</code></pre>
+                  <div class="small text-muted">{{ __('Also azure, gcp or m365 instead of aws. Import the file ending in .ocsf.json from the output folder.', 'grcmanager') }}</div>
+               </div>
+               <div class="col-lg-6">
+                  <div class="small fw-bold"><i class="ti ti-binoculars me-1" aria-hidden="true"></i>ScoutSuite</div>
+                  <pre class="small bg-light p-2 mb-1"><code>scout aws</code></pre>
+                  <div class="small text-muted">{{ __('Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js. It is read as data only: nothing in it is run.', 'grcmanager') }}</div>
+               </div>
+            </div>
+            <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="file" name="cloud_file" accept=".json,.js" class="form-control w-auto" required aria-label="{{ __('Report file', 'grcmanager') }}">
+               <button type="submit" name="import_cloud" value="1" class="btn btn-primary"><i class="ti ti-upload me-1" aria-hidden="true"></i>{{ __('Import', 'grcmanager') }}</button>
+               <span class="small text-muted">{{ __('JSON or JS file, %d MB at most. The file itself is not kept: only the failed checks.', 'grcmanager')|format(max_mb) }}</span>
+            </form>
+            <div class="small mt-2">
+               <i class="ti ti-download me-1" aria-hidden="true"></i>{{ __('Download an example file', 'grcmanager') }}
+               <a href="{{ example_prowler }}" class="badge bg-blue-lt ms-1">Prowler</a>
+               <a href="{{ example_scoutsuite }}" class="badge bg-blue-lt ms-1">ScoutSuite</a>
+            </div>
+         </div>
+      </div>
+   {% endif %}
+
+   {# Comptes cloud. #}
+   <div class="card mb-3" id="grc-cloud-accounts">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-cloud me-2" aria-hidden="true"></i>{{ __('Cloud accounts', 'grcmanager') }}</h3></div>
+      {% if accounts is empty %}
+         <div class="card-body text-muted">
+            <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No report imported yet. Import a Prowler or ScoutSuite report to see the configuration gaps of your cloud accounts.', 'grcmanager') }}
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Account', 'grcmanager') }}</th>
+                  <th>{{ __('Supplier', 'grcmanager') }}</th>
+                  <th>{{ __('Last report', 'grcmanager') }}</th>
+                  <th>{{ __('Open findings', 'grcmanager') }}</th>
+                  <th>{{ __('Since the previous report', 'grcmanager') }}</th>
+                  <th></th>
+               </tr></thead>
+               <tbody>
+               {% for account in accounts %}
+                  <tr data-account="{{ account.id }}">
+                     <td>{{ cs.account(account) }}</td>
+                     <td>
+                        {% if account.supplier_url %}
+                           <a href="{{ account.supplier_url }}"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ account.supplier_name }}</a>
+                        {% elseif can_manage %}
+                           <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="account" value="{{ account.id }}">
+                              {{ fields.dropdownField('Supplier', 'suppliers_id', account.suggestion, '', {'no_label': true, 'rand': account.id, 'aria_label': __('Supplier', 'grcmanager'), 'entity': account.entities_id, 'entity_sons': true}) }}
+                              <button type="submit" name="link_cloud_supplier" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Link', 'grcmanager') }}</button>
+                           </form>
+                           {% if account.suggestion > 0 %}<div class="small text-muted">{{ __('Proposed from the name of the supplier: check it, then click Link.', 'grcmanager') }}</div>{% endif %}
+                        {% else %}
+                           <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-link-off me-1" aria-hidden="true"></i>{{ __('Not linked to a supplier', 'grcmanager') }}</span>
+                        {% endif %}
+                     </td>
+                     <td class="text-nowrap small">{{ account.last_scan_label }}</td>
+                     <td class="text-nowrap">{{ cs.counts(account.counts, levels) }}</td>
+                     <td class="small">
+                        {% for import in account.latest %}
+                           <div class="text-nowrap">
+                              <span class="text-muted">{{ import.tool_label }} :</span>
+                              <span class="badge bg-danger-subtle text-danger-emphasis" title="{{ tracking.new.label }}"><i class="{{ tracking.new.icon }} me-1" aria-hidden="true"></i>{{ import.new_count }}</span>
+                              <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ tracking.still.label }}"><i class="{{ tracking.still.icon }} me-1" aria-hidden="true"></i>{{ import.still_count }}</span>
+                              <span class="badge bg-success-subtle text-success-emphasis" title="{{ tracking.fixed.label }}"><i class="{{ tracking.fixed.icon }} me-1" aria-hidden="true"></i>{{ import.resolved_count }}</span>
+                           </div>
+                        {% endfor %}
+                     </td>
+                     <td><a href="{{ account.url }}#grc-cloud-findings"><i class="ti ti-list-details me-1" aria-hidden="true"></i>{{ __('Findings', 'grcmanager') }}</a></td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         <div class="card-footer small text-muted">
+            {% for key, info in tracking %}<span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis me-1"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>{% endfor %}
+            {{ __('New: appeared in the last report. Still present: already in a previous report. Fixed: missing from a later report of the same account.', 'grcmanager') }}
+         </div>
+      {% endif %}
+   </div>
+
+   {# Constats ouverts par compte et par service. #}
+   {% set shown_accounts = account ? [account] : accounts %}
+   {% set has_services = false %}
+   {% for a in shown_accounts %}{% if a.services is not empty %}{% set has_services = true %}{% endif %}{% endfor %}
+   {% if has_services %}
+      <div class="card mb-3" id="grc-cloud-services">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-stack-2 me-2" aria-hidden="true"></i>{{ __('Open findings by account and service', 'grcmanager') }}</h3></div>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Account', 'grcmanager') }}</th>
+                  <th>{{ __('Service', 'grcmanager') }}</th>
+                  <th>{{ __('Open findings', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for a in shown_accounts %}
+                  {% for service, counts in a.services %}
+                     <tr>
+                        <td class="small"><i class="{{ a.provider_icon }} me-1" aria-hidden="true"></i>{{ a.account_uid }}</td>
+                        <td><a href="{{ action }}?account={{ a.id }}&amp;service={{ service|url_encode }}#grc-cloud-findings"><span class="badge bg-azure-lt"><i class="ti ti-box me-1" aria-hidden="true"></i>{{ service is empty ? '-' : service }}</span></a></td>
+                        <td class="text-nowrap">{{ cs.counts(counts, levels) }}</td>
+                     </tr>
+                  {% endfor %}
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+
+   {# Constats. #}
+   <div class="card mb-3" id="grc-cloud-findings">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h3 class="card-title me-auto"><i class="ti ti-list-check me-2" aria-hidden="true"></i>{{ __('Findings', 'grcmanager') }}{% if filters.service %} <span class="badge bg-azure-lt ms-1"><i class="ti ti-box me-1" aria-hidden="true"></i>{{ filters.service }}</span>{% endif %}</h3>
+         <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
+            {% if filters.service %}<input type="hidden" name="service" value="{{ filters.service }}">{% endif %}
+            <select name="account" class="form-select form-select-sm w-auto" aria-label="{{ __('Account', 'grcmanager') }}">
+               <option value="0">{{ __('All accounts', 'grcmanager') }}</option>
+               {% for a in accounts %}<option value="{{ a.id }}" {{ filters.account == a.id ? 'selected' }}>{{ a.provider_label }} {{ a.account_uid }}</option>{% endfor %}
+            </select>
+            <select name="status" class="form-select form-select-sm w-auto" aria-label="{{ __('Status', 'grcmanager') }}">
+               <option value="open" {{ filters.status == 'open' ? 'selected' }}>{{ _x('masculine', 'Open', 'grcmanager') }}</option>
+               <option value="new" {{ filters.status == 'new' ? 'selected' }}>{{ tracking.new.label }}</option>
+               <option value="fixed" {{ filters.status == 'fixed' ? 'selected' }}>{{ tracking.fixed.label }}</option>
+               <option value="all" {{ filters.status == 'all' ? 'selected' }}>{{ __('All', 'grcmanager') }}</option>
+            </select>
+            <select name="severity" class="form-select form-select-sm w-auto" aria-label="{{ __('Severity', 'grcmanager') }}">
+               <option value="">{{ __('All severities', 'grcmanager') }}</option>
+               {% for key, info in levels %}<option value="{{ key }}" {{ filters.severity == key ? 'selected' }}>{{ info.label }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filter', 'grcmanager') }}</button>
+            {% if filters.service or filters.account %}<a class="small" href="{{ action }}">{{ __('Clear the filters', 'grcmanager') }}</a>{% endif %}
+         </form>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body text-muted">
+            <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ imports is empty ? __('No report imported yet. Import a Prowler or ScoutSuite report to see the configuration gaps of your cloud accounts.', 'grcmanager') : __('No finding matches these filters.', 'grcmanager') }}
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Severity', 'grcmanager') }}</th>
+                  <th>{{ __('Check', 'grcmanager') }}</th>
+                  <th>{{ __('Account', 'grcmanager') }}</th>
+                  <th>{{ __('Service and resource', 'grcmanager') }}</th>
+                  <th>{{ __('Frameworks', 'grcmanager') }}</th>
+                  <th>{{ __('Last seen', 'grcmanager') }}</th>
+                  <th></th>
+               </tr></thead>
+               <tbody>
+               {% for row in rows %}
+                  <tr data-finding="{{ row.id }}">
+                     <td class="text-nowrap">{{ cs.severity(row.severity, levels) }}<div class="mt-1">{{ cs.tracking(row.status, tracking) }}</div></td>
+                     <td>
+                        <div class="fw-bold">{{ row.title is empty ? row.check_id : row.title }}</div>
+                        <div class="small text-muted text-break">{{ row.tool_label }} · {{ row.check_id }}</div>
+                     </td>
+                     <td class="small"><i class="{{ row.account_icon }} me-1" aria-hidden="true"></i>{{ row.account_uid }}</td>
+                     <td class="small">
+                        {% if row.service %}<span class="badge bg-azure-lt me-1"><i class="ti ti-box me-1" aria-hidden="true"></i>{{ row.service }}</span>{% endif %}{% if row.region %}<span class="text-muted">{{ row.region }}</span>{% endif %}
+                        <div class="text-break">{% if row.resource_name %}{{ row.resource_name }}{% elseif row.resource_count > 1 %}{{ __('%d resource(s)', 'grcmanager')|format(row.resource_count) }}{% endif %}</div>
+                     </td>
+                     <td class="small">{{ cs.frameworks(row) }}</td>
+                     <td class="text-nowrap small">{{ row.last_seen_label }}</td>
+                     <td class="text-nowrap">
+                        <a href="{{ row.url }}"><i class="ti ti-list-details me-1" aria-hidden="true"></i>{{ __('Details', 'grcmanager') }}</a>
+                        {% if row.item_url %}<div><a href="{{ row.item_url }}" class="small"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ row.item_label }}</a></div>{% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if rows|length >= max_rows %}
+            <div class="card-footer small text-muted">{{ __('Only the first %d findings are shown, the most severe first: use the filters.', 'grcmanager')|format(max_rows) }}</div>
+         {% endif %}
+      {% endif %}
+   </div>
+
+   {# Journal des imports. #}
+   <div class="card mb-3" id="grc-cloud-history">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Import history', 'grcmanager') }}</h3></div>
+      {% if imports is empty %}
+         <div class="card-body text-muted small">{{ __('No report imported yet.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Scan date', 'grcmanager') }}</th>
+                  <th>{{ __('Tool', 'grcmanager') }}</th>
+                  <th>{{ __('Account', 'grcmanager') }}</th>
+                  <th>{{ __('Findings by severity', 'grcmanager') }}</th>
+                  <th>{{ __('Checks', 'grcmanager') }}</th>
+                  <th>{{ __('Since the previous report', 'grcmanager') }}</th>
+                  {% if can_manage %}<th></th>{% endif %}
+               </tr></thead>
+               <tbody>
+               {% for import in imports %}
+                  <tr>
+                     <td class="text-nowrap">{{ import.scan_label }}<div class="small text-muted text-break">{{ import.file_name }}</div></td>
+                     <td>{{ import.tool_label }}{% if import.is_truncated %} <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ __('The file holds more findings than the import keeps: only the first ones were kept.', 'grcmanager') }}"><i class="ti ti-cut" aria-hidden="true"></i></span>{% endif %}</td>
+                     <td class="small">{{ import.account_label }}</td>
+                     <td class="text-nowrap">
+                        {% for key, info in levels %}<span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis me-1" title="{{ info.label }}">{{ import[key ~ '_count'] }}</span>{% endfor %}
+                     </td>
+                     <td class="text-nowrap small">
+                        <span class="badge bg-success-subtle text-success-emphasis" title="{{ __('Passed', 'grcmanager') }}"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ import.pass_count }}</span>
+                        <span class="badge bg-danger-subtle text-danger-emphasis" title="{{ __('Failed', 'grcmanager') }}"><i class="ti ti-x me-1" aria-hidden="true"></i>{{ import.fail_count }}</span>
+                        {% if import.manual_count > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('To check by hand', 'grcmanager') }}"><i class="ti ti-hand-finger me-1" aria-hidden="true"></i>{{ import.manual_count }}</span>{% endif %}
+                        {% if import.muted_count > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Muted in the tool', 'grcmanager') }}"><i class="ti ti-volume-off me-1" aria-hidden="true"></i>{{ import.muted_count }}</span>{% endif %}
+                     </td>
+                     <td class="text-nowrap">
+                        <span class="badge bg-danger-subtle text-danger-emphasis" title="{{ tracking.new.label }}"><i class="{{ tracking.new.icon }} me-1" aria-hidden="true"></i>{{ import.new_count }}</span>
+                        <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ tracking.still.label }}"><i class="{{ tracking.still.icon }} me-1" aria-hidden="true"></i>{{ import.still_count }}</span>
+                        <span class="badge bg-success-subtle text-success-emphasis" title="{{ tracking.fixed.label }}"><i class="{{ tracking.fixed.icon }} me-1" aria-hidden="true"></i>{{ import.resolved_count }}</span>
+                     </td>
+                     {% if can_manage %}
+                        <td>
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="import" value="{{ import.id }}">
+                              <button type="submit" name="delete_cloud_import" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Deletes this import and the findings it was the last to see.', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                           </form>
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

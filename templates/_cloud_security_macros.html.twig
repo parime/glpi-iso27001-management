@@ -1,0 +1,49 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #857 : badges communs de la sécurité du cloud public (page, détail d'un constat, onglet
+   Sécurité de la fiche Fournisseur). Tout contenu venu d'un rapport est échappé par Twig. #}
+
+{% macro severity(key, levels) %}
+   {% set info = levels[key] ?? {'label': key, 'color': 'secondary', 'icon': 'ti ti-info-circle'} %}
+   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis text-nowrap" data-severity="{{ key }}"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>
+{% endmacro %}
+
+{% macro tracking(status, tracking) %}
+   {% set info = tracking[status] ?? tracking['still'] %}
+   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis text-nowrap" data-tracking="{{ status }}"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>
+{% endmacro %}
+
+{% macro counts(counts, levels) %}
+   {% set shown = false %}
+   {% for key, info in levels %}
+      {% if (counts[key] ?? 0) > 0 %}
+         {% set shown = true %}
+         <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis me-1" title="{{ info.label }}"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ counts[key] }}</span>
+      {% endif %}
+   {% endfor %}
+   {% if not shown %}<span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('No open finding', 'grcmanager') }}</span>{% endif %}
+{% endmacro %}
+
+{% macro account(account) %}
+   <div class="text-nowrap"><i class="{{ account.provider_icon }} me-1" aria-hidden="true"></i><span class="fw-bold">{{ account.provider_label }}</span></div>
+   <div class="small text-break">{{ account.account_uid }}{% if account.name %} <span class="text-muted">({{ account.name }})</span>{% endif %}</div>
+{% endmacro %}
+
+{% macro frameworks(row) %}
+   {% for control in row.iso_list %}<span class="badge bg-indigo-lt me-1" title="ISO/IEC 27001"><i class="ti ti-certificate me-1" aria-hidden="true"></i>{{ control }}</span>{% endfor %}
+   {% for framework in row.framework_list %}
+      {% if not framework.iso %}<div class="text-muted text-break"><span class="fw-bold">{{ framework.name }}</span> {{ framework.requirements|join(', ') }}</div>{% endif %}
+   {% endfor %}
+{% endmacro %}

@@ -1,0 +1,202 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d open cloud findings, %2$d of them critical or high."
+msgstr "%1$d open cloud findings, %2$d of them critical or high."
+
+msgid "%1$s report imported: %2$d account(s), %3$d open finding(s) of which %4$d new, %5$d finding(s) fixed since the previous report."
+msgstr "%1$s report imported: %2$d account(s), %3$d open finding(s) of which %4$d new, %5$d finding(s) fixed since the previous report."
+
+msgid "%d resource(s)"
+msgstr "%d resource(s)"
+
+msgid "All accounts"
+msgstr "All accounts"
+
+msgid "Also azure, gcp or m365 instead of aws. Import the file ending in .ocsf.json from the output folder."
+msgstr "Also azure, gcp or m365 instead of aws. Import the file ending in .ocsf.json from the output folder."
+
+msgid "Back to the cloud findings"
+msgstr "Back to the cloud findings"
+
+msgid "Brings the results of the cloud configuration scanners Prowler and ScoutSuite into the ISMS: findings by cloud account and by service, with their severity and their CIS and ISO/IEC 27001 references, followed from one report to the next (new, still present, fixed)."
+msgstr "Brings the results of the cloud configuration scanners Prowler and ScoutSuite into the ISMS: findings by cloud account and by service, with their severity and their CIS and ISO/IEC 27001 references, followed from one report to the next (new, still present, fixed)."
+
+msgid "Check: %s"
+msgstr "Check: %s"
+
+msgid "Choose a supplier you can see."
+msgstr "Choose a supplier you can see."
+
+msgid "Choose the JSON-OCSF report of Prowler (.json) or the results file of ScoutSuite (.js)."
+msgstr "Choose the JSON-OCSF report of Prowler (.json) or the results file of ScoutSuite (.js)."
+
+msgid "Choose the risk to treat"
+msgstr "Choose the risk to treat"
+
+msgid "Clear the filters"
+msgstr "Clear the filters"
+
+msgid "Cloud account linked to the supplier."
+msgstr "Cloud account linked to the supplier."
+
+msgid "Cloud account: %s"
+msgstr "Cloud account: %s"
+
+msgid "Cloud accounts"
+msgstr "Cloud accounts"
+
+msgid "Cloud accounts analysed"
+msgstr "Cloud accounts analysed"
+
+msgid "Cloud accounts at this supplier"
+msgstr "Cloud accounts at this supplier"
+
+msgid "Cloud configuration findings"
+msgstr "Cloud configuration findings"
+
+msgid "Cloud: %1$s (%2$s)"
+msgstr "Cloud: %1$s (%2$s)"
+
+msgid "Configuration gaps found by Prowler or ScoutSuite in your accounts at this supplier (A.5.23). Read from the imported reports only."
+msgstr "Configuration gaps found by Prowler or ScoutSuite in your accounts at this supplier (A.5.23). Read from the imported reports only."
+
+msgid "Deletes this import and the findings it was the last to see."
+msgstr "Deletes this import and the findings it was the last to see."
+
+msgid "Finding of the %1$s report of %2$s."
+msgstr "Finding of the %1$s report of %2$s."
+
+msgid "Format not recognised: import the JSON-OCSF report of Prowler (file ending in .ocsf.json) or the scoutsuite_results_*.js file of ScoutSuite."
+msgstr "Format not recognised: import the JSON-OCSF report of Prowler (file ending in .ocsf.json) or the scoutsuite_results_*.js file of ScoutSuite."
+
+msgid "Frameworks: %s"
+msgstr "Frameworks: %s"
+
+msgid "ISO/IEC 27001, controls A.5.23 and A.8.9"
+msgstr "ISO/IEC 27001, controls A.5.23 and A.8.9"
+
+msgid "Import a cloud report"
+msgstr "Import a cloud report"
+
+msgid "Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js. It is read as data only: nothing in it is run."
+msgstr "Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*.js. It is read as data only: nothing in it is run."
+
+msgid "JSON or JS file, %d MB at most. The file itself is not kept: only the failed checks."
+msgstr "JSON or JS file, %d MB at most. The file itself is not kept: only the failed checks."
+
+msgid "Last report imported: %s"
+msgstr "Last report imported: %s"
+
+msgid "Linked to their supplier"
+msgstr "Linked to their supplier"
+
+msgid "Muted in the tool"
+msgstr "Muted in the tool"
+
+msgid "New in the last report"
+msgstr "New in the last report"
+
+msgid "New: appeared in the last report. Still present: already in a previous report. Fixed: missing from a later report of the same account."
+msgstr "New: appeared in the last report. Still present: already in a previous report. Fixed: missing from a later report of the same account."
+
+msgid "No open finding"
+msgstr "No open finding"
+
+msgid "No open finding in the last cloud reports for this resource."
+msgstr "No open finding in the last cloud reports for this resource."
+
+msgid "No report imported yet. Import a Prowler or ScoutSuite report to see the configuration gaps of your cloud accounts."
+msgstr "No report imported yet. Import a Prowler or ScoutSuite report to see the configuration gaps of your cloud accounts."
+
+msgid "No risk you can modify: create the risk first to add a treatment action."
+msgstr "No risk you can modify: create the risk first to add a treatment action."
+
+msgid "None given by the tool"
+msgstr "None given by the tool"
+
+msgid "Not linked to a supplier"
+msgstr "Not linked to a supplier"
+
+msgid "Nothing has been proposed for this finding yet."
+msgstr "Nothing has been proposed for this finding yet."
+
+msgid "Nothing is created without your click. The new record holds the finding, its account, its resource and the remediation advised by the tool; complete it with an owner and a due date."
+msgstr "Nothing is created without your click. The new record holds the finding, its account, its resource and the remediation advised by the tool; complete it with an owner and a due date."
+
+msgid "Nothing was created: check your rights, and choose a risk you can modify for a treatment action."
+msgstr "Nothing was created: check your rights, and choose a risk you can modify for a treatment action."
+
+msgid "Only the first %d are shown: see the report of the tool for the others."
+msgstr "Only the first %d are shown: see the report of the tool for the others."
+
+msgid "Open critical or high cloud findings"
+msgstr "Open critical or high cloud findings"
+
+msgid "Open findings by account and service"
+msgstr "Open findings by account and service"
+
+msgid "Propose a non-conformity"
+msgstr "Propose a non-conformity"
+
+msgid "Propose a treatment action"
+msgstr "Propose a treatment action"
+
+msgid "Proposed from the name of the supplier: check it, then click Link."
+msgstr "Proposed from the name of the supplier: check it, then click Link."
+
+msgid "Public cloud security"
+msgstr "Public cloud security"
+
+msgid "Remediation advised by the tool"
+msgstr "Remediation advised by the tool"
+
+msgid "Resource"
+msgstr "Resource"
+
+msgid "Resource: %s"
+msgstr "Resource: %s"
+
+msgid "Run Prowler or ScoutSuite on your accounts yourself, import the report after each run, link each account to its supplier, then handle the critical and high findings first. A non-conformity or a treatment action is proposed on click only. The plugin never connects to your cloud accounts and changes nothing there."
+msgstr "Run Prowler or ScoutSuite on your accounts yourself, import the report after each run, link each account to its supplier, then handle the critical and high findings first. A non-conformity or a treatment action is proposed on click only. The plugin never connects to your cloud accounts and changes nothing there."
+
+msgid "Run Prowler or ScoutSuite yourself, with a read-only account, then import the file it produced. The plugin never connects to your cloud accounts. Importing the same report again updates it without duplicates; a finding missing from a later report of the same account is marked fixed."
+msgstr "Run Prowler or ScoutSuite yourself, with a read-only account, then import the file it produced. The plugin never connects to your cloud accounts. Importing the same report again updates it without duplicates; a finding missing from a later report of the same account is marked fixed."
+
+msgid "Service and resource"
+msgstr "Service and resource"
+
+msgid "Service: %s"
+msgstr "Service: %s"
+
+msgid "Since the previous report"
+msgstr "Since the previous report"
+
+msgid "Still present"
+msgstr "Still present"
+
+msgid "The file is not valid JSON, or it is truncated. It is read as data only: nothing in it is run."
+msgstr "The file is not valid JSON, or it is truncated. It is read as data only: nothing in it is run."
+
+msgid "The report holds no finding of a cloud account."
+msgstr "The report holds no finding of a cloud account."
+
+msgid "This finding is fixed: nothing to propose."
+msgstr "This finding is fixed: nothing to propose."
+
+msgid "To check by hand"
+msgstr "To check by hand"
+
+msgid "Tool and check"
+msgstr "Tool and check"
+
+msgid "What the tool found"
+msgstr "What the tool found"
+
+msgid "fixed on %s"
+msgstr "fixed on %s"
+
+msgctxt "masculine"
+msgid "Open"
+msgstr "Open"

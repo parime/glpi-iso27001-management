@@ -81,6 +81,8 @@ class SupplierSecurityTab extends CommonGLPI
                 + [
                     'subprocessors' => (bool) SubProcessor::canView()
                         ? SubProcessor::supplierTabData($item->getID()) : null,
+                    // Issue #857 : comptes cloud liés au fournisseur et leurs constats ouverts.
+                    'cloud'         => CloudSecurity::supplierTabData($item->getID()),
                 ]
         );
 
@@ -110,7 +112,7 @@ class SupplierSecurityTab extends CommonGLPI
                 'id'              => (int) $row['id'],
                 'title'           => (string) $row['title'],
                 'url'             => $riskUrl,
-                'questionnaires'  => $riskUrl . '&forcetab=' . rawurlencode(SupplierAssessment::class . '$1'),
+                'questionnaires'  => TabLink::url($riskUrl, SupplierAssessment::class),
                 'risk_level'      => (string) $row['risk_level'],
                 'status'          => (string) $row['status'],
                 'review_date'     => $review,

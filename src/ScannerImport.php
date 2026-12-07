@@ -23,8 +23,12 @@ use CommonDBTM;
 use CommonGLPI;
 use Computer;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\ScannerImportTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
+use GlpiPlugin\Grcmanager\Services\Cve\RemediationRules;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerReports as Reports;
+use GlpiPlugin\Grcmanager\Services\Scanner\ScannerTracking as Tracking;
 use Html;
 use Item_Ticket;
 use Session;
@@ -32,17 +36,22 @@ use Ticket;
 
 /**
  * Issue #543 : import des rapports de scanners de vulnérabilités réseau (mesure A.8.8), page de
- * Parc > Sécurité du parc, groupe Vulnérabilités. Premier format : Greenbone / OpenVAS (XML,
- * voir Services\Scanner\OpenVasReport pour les sources officielles) ; les formats du commerce
- * (Nessus, Qualys, Rapid7) relèvent de l'issue #841.
+ * Parc > Sécurité du parc, groupe Vulnérabilités. Formats : Greenbone / OpenVAS (XML, #543) ;
+ * Tenable Nessus (.nessus), Qualys VM (XML) et Rapid7 InsightVM (CSV) (#841). Sources officielles
+ * en tête de chaque lecteur de Services\Scanner.
  *
  * - Chaque constat est rattaché à un ordinateur GLPI visible : rattachement déjà choisi pour cet
  *   hôte, sinon nom d'hôte exact ou nom court, sinon adresse IP portée par un seul ordinateur. Les
  *   hôtes non rapprochés sont listés et se rattachent à la main.
  * - Un constat est unique par outil, hôte, port et test dans l'entité : rejouer un rapport ne crée
  *   aucun doublon, et un constat absent d'une analyse plus récente du même hôte passe « corrigé ».
- * - Historique par import (nombre de constats par gravité), KRI, preuve de la mesure A.8.8, source
- *   de l'onglet Sécurité 360° de l'ordinateur. Ticket proposé, créé seulement sur un clic.
+ * - Historique par import (nombre de constats par gravité, apparus, persistants, corrigés), KRI,
+ *   preuve de la mesure A.8.8, source de l'onglet Sécurité 360° de l'ordinateur. Ticket proposé,
+ *   créé seulement sur un clic.
+ * - Issue #841 : délai de correction de chaque constat comparé à la politique de délais du plugin
+ *   (Configuration > Parc) ; constats dont les CVE sont déjà connues du parc pour le même ordinateur
+ *   (veille des logiciels, EDR) ou vues par un autre scanner signalés, et non recomptés dans la
+ *   Sécurité 360°.
  *
  * Contenu des rapports non fiable : il n'est affiché que par Twig (échappement automatique) et le
  * fichier lui-même n'est pas conservé. Droits : droit du plugin et lecture native des ordinateurs,
@@ -57,6 +66,23 @@ class ScannerImport extends CommonGLPI
 
     /** Constats lus au plus pour la page. */
     public const MAX_ROWS = 500;
+
+    /** Fichiers d'exemple fictifs, par format (resources/). */
+    private const EXAMPLES = [
+        'openvas'   => [
+            'file' => 'openvas-example.xml', 'mime' => 'application/xml', 'name' => 'report-openvas-exemple.test.xml',
+        ],
+        'nessus'    => [
+            'file' => 'nessus-example.nessus', 'mime' => 'application/xml',
+            'name' => 'report-nessus-example.test.nessus',
+        ],
+        'qualys'    => [
+            'file' => 'qualys-example.xml', 'mime' => 'application/xml', 'name' => 'report-qualys-example.test.xml',
+        ],
+        'insightvm' => [
+            'file' => 'insightvm-example.csv', 'mime' => 'text/csv', 'name' => 'report-insightvm-example.test.csv',
+        ],
+    ];
 
     /** Mesures dont la page est une preuve. */
     public const EVIDENCE_CONTROLS = ['A.8.8'];
@@ -131,7 +157,8 @@ class ScannerImport extends CommonGLPI
                 'grcmanager'
             ),
             Reports::ERROR_UNKNOWN_FORMAT => __(
-                'Format not recognised: export the report from Greenbone in the XML format.',
+                'Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus .nessus file, '
+                    . 'a Qualys XML scan report or a Rapid7 InsightVM CSV export.',
                 'grcmanager'
             ),
             'rights'                      => __('You do not have the right to import.', 'grcmanager'),
@@ -145,7 +172,7 @@ class ScannerImport extends CommonGLPI
      * Importe un rapport déjà reçu par le serveur, dans l'entité active.
      *
      * @return array{error: string, scanner: string, findings: int, hosts: int, unmatched: int,
-     *     resolved: int, replayed: bool, truncated: bool, skipped: int, id: int}
+     *     resolved: int, new: int, persistent: int, replayed: bool, truncated: bool, skipped: int, id: int}
      */
     public static function importFile(string $path, string $fileName): array
     {
@@ -153,7 +180,7 @@ class ScannerImport extends CommonGLPI
 
         $stats = [
             'error' => '', 'scanner' => '', 'findings' => 0, 'hosts' => 0, 'unmatched' => 0, 'resolved' => 0,
-            'replayed' => false, 'truncated' => false, 'skipped' => 0, 'id' => 0,
+            'new' => 0, 'persistent' => 0, 'replayed' => false, 'truncated' => false, 'skipped' => 0, 'id' => 0,
         ];
         if (!self::canManage()) {
             return ['error' => 'rights'] + $stats;
@@ -204,11 +231,12 @@ class ScannerImport extends CommonGLPI
             $computers[(string) $host] = self::matchHost((string) $host, (string) $hostname, $entity);
         }
         $seenKeys = [];
+        $stored = [Tracking::STORE_NEW => 0, Tracking::STORE_PERSISTENT => 0, Tracking::STORE_OLDER => 0];
         foreach ($parsed['findings'] as $finding) {
             $key = Reports::findingKey($scanner, $finding['host'], $finding['port'], $finding['test_id']);
             $seenKeys[$finding['host']][] = $key;
             $computerId = $computers[$finding['host']] ?? 0;
-            self::storeFinding($finding, $key, $scanner, $entity, $importId, $scanDate, $computerId);
+            $stored[self::storeFinding($finding, $key, $scanner, $entity, $importId, $scanDate, $computerId)]++;
         }
 
         // Constat absent d'une analyse plus récente du même hôte : corrigé.
@@ -244,6 +272,8 @@ class ScannerImport extends CommonGLPI
             'medium_count'    => $counts[Reports::SEVERITY_MEDIUM],
             'low_count'       => $counts[Reports::SEVERITY_LOW],
             'resolved_count'  => $resolved,
+            'new_count'       => $stored[Tracking::STORE_NEW],
+            'persistent_count' => $stored[Tracking::STORE_PERSISTENT],
         ], ['id' => $importId]);
         AuditLog::record('import', self::class, $importId, 0, 'success', [
             'scanner'  => $scanner,
@@ -258,6 +288,8 @@ class ScannerImport extends CommonGLPI
             'hosts'     => count($parsed['hosts']),
             'unmatched' => $unmatched,
             'resolved'  => $resolved,
+            'new'       => $stored[Tracking::STORE_NEW],
+            'persistent' => $stored[Tracking::STORE_PERSISTENT],
             'truncated' => (bool) $parsed['truncated'],
             'skipped'   => (int) $parsed['skipped'],
             'id'        => $importId,
@@ -265,6 +297,9 @@ class ScannerImport extends CommonGLPI
     }
 
     /**
+     * Écrit un constat ; rend Tracking::STORE_NEW (apparu, ou réapparu après correction),
+     * STORE_PERSISTENT (déjà ouvert) ou STORE_OLDER (rapport plus ancien que le dernier vu).
+     *
      * @param array<string, mixed> $finding
      */
     private static function storeFinding(
@@ -275,7 +310,7 @@ class ScannerImport extends CommonGLPI
         int $importId,
         string $scanDate,
         int $computerId
-    ): void {
+    ): string {
         global $DB;
 
         $fields = [
@@ -285,6 +320,7 @@ class ScannerImport extends CommonGLPI
             'name'          => (string) $finding['name'],
             'family'        => (string) $finding['family'],
             'severity'      => (float) $finding['severity'],
+            'score_source'  => (string) ($finding['score_source'] ?? ''),
             'qod'           => $finding['qod'],
             'cves'          => implode(',', $finding['cves']),
             'solution_type' => (string) $finding['solution_type'],
@@ -306,8 +342,9 @@ class ScannerImport extends CommonGLPI
                 Tables::FK     => $importId,
             ]);
 
-            return;
+            return Tracking::STORE_NEW;
         }
+        $status = Tracking::STORE_OLDER;
         $update = [];
         if ((int) $current['computers_id'] === 0 && $computerId > 0) {
             $update['computers_id'] = $computerId;
@@ -317,6 +354,13 @@ class ScannerImport extends CommonGLPI
         }
         // Rapport plus ancien rejoué : le constat garde l'état de l'analyse la plus récente.
         if ($scanDate >= (string) $current['last_seen']) {
+            $status = match (true) {
+                // Même analyse rejouée : le constat garde l'état qu'elle lui a donné.
+                $scanDate === (string) $current['last_seen'] => (string) $current['first_seen'] === $scanDate
+                    ? Tracking::STORE_NEW : Tracking::STORE_PERSISTENT,
+                (int) $current['is_resolved'] === 1          => Tracking::STORE_NEW,
+                default                                      => Tracking::STORE_PERSISTENT,
+            };
             $update = $fields + $update + [
                 'last_seen'     => $scanDate,
                 'is_resolved'   => 0,
@@ -327,6 +371,8 @@ class ScannerImport extends CommonGLPI
         if ($update !== []) {
             $DB->update(Tables::FINDINGS, $update, ['id' => (int) $current['id']]);
         }
+
+        return $status;
     }
 
     /**
@@ -564,6 +610,127 @@ class ScannerImport extends CommonGLPI
         return self::findings(['computers_id' => (int) $item->getID(), 'is_resolved' => 0]);
     }
 
+    /**
+     * Issue #841 : constats ouverts d'un ordinateur à compter dans la Sécurité 360°, sans ceux dont
+     * les CVE sont déjà connues du parc (comptées par la source « vulnérabilités ») ni les doublons
+     * d'un autre scanner.
+     *
+     * @return array{findings: list<array<string, mixed>>, known: int, duplicates: int}
+     */
+    public static function uniqueForItem(CommonDBTM $item): array
+    {
+        $rows = self::getForItem($item);
+        if ($rows === []) {
+            return ['findings' => [], 'known' => 0, 'duplicates' => 0];
+        }
+
+        return Tracking::uniqueOpen($rows, self::knownCves([(int) $item->getID()]));
+    }
+
+    /**
+     * Issue #841 : CVE déjà connues du parc, par ordinateur : veille des logiciels installés
+     * (vulnérabilités du parc, #160) et vulnérabilités ouvertes remontées par l'EDR (#1206).
+     *
+     * @param list<int> $computerIds
+     * @return array<int, array<string, true>>
+     */
+    public static function knownCves(array $computerIds): array
+    {
+        $known = [];
+        $computerIds = array_values(array_unique(array_filter($computerIds, static fn (int $id): bool => $id > 0)));
+        if ($computerIds === []) {
+            return $known;
+        }
+        foreach (array_keys(EndpointVulnerability::openKeys($computerIds)) as $key) {
+            [$computerId, $cve] = explode("\0", (string) $key, 2) + [1 => ''];
+            if ($cve !== '') {
+                $known[(int) $computerId][$cve] = true;
+            }
+        }
+        foreach ($computerIds as $computerId) {
+            $computer = new Computer();
+            if (!$computer->getFromDB($computerId)) {
+                continue;
+            }
+            foreach (ParkVulnerability::getForItem($computer) as $row) {
+                $known[$computerId][strtoupper((string) $row['cve_id'])] = true;
+            }
+        }
+
+        return $known;
+    }
+
+    /**
+     * CVE du catalogue CISA KEV parmi celles données, d'après les signaux déjà collectés par la veille.
+     *
+     * @param list<string> $cves
+     * @return array<string, true>
+     */
+    private static function kevCves(array $cves): array
+    {
+        global $DB;
+
+        $kev = [];
+        if ($cves === [] || !$DB->tableExists(ParkVulnerabilitySync::SIGNALS_TABLE)) {
+            return $kev;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['cve_id'],
+                'FROM'   => ParkVulnerabilitySync::SIGNALS_TABLE,
+                'WHERE'  => ['cve_id' => $cves, 'is_kev' => 1],
+            ]) as $row
+        ) {
+            $kev[(string) $row['cve_id']] = true;
+        }
+
+        return $kev;
+    }
+
+    /**
+     * Issue #841 : suivi (apparu, persistant, corrigé), délai de correction de la politique du plugin
+     * et doublons de chaque constat affiché.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    public static function annotate(array $rows, ?string $today = null): array
+    {
+        if ($rows === []) {
+            return $rows;
+        }
+        $today ??= date('Y-m-d');
+        $settings = ParkRemediation::getSettings();
+        $kev = $settings['enabled']
+            ? self::kevCves(array_values(array_unique(array_merge(...array_column($rows, 'cve_list')))))
+            : [];
+        $open = array_values(array_filter($rows, static fn (array $row): bool => (int) $row['is_resolved'] === 0));
+        $flags = Tracking::duplicates($open, self::knownCves(array_column($open, 'computers_id')));
+        foreach ($rows as &$row) {
+            $row['tracking'] = Tracking::status($row, $today);
+            $row['remediation'] = null;
+            if ($settings['enabled']) {
+                $isKev = array_intersect_key($kev, array_flip($row['cve_list'])) !== [];
+                $state = RemediationRules::state(
+                    Tracking::remediationRecord($row, $isKev),
+                    null,
+                    $today,
+                    $settings
+                );
+                $row['remediation'] = $state + ['badge' => ParkRemediation::badge($state)];
+            }
+            $flag = $flags[$row['id']] ?? null;
+            $row['park_cves'] = $flag['park'] ?? [];
+            $row['other_scanners'] = array_map(
+                static fn (string $scanner): string => Reports::label($scanner),
+                $flag['scanners'] ?? []
+            );
+        }
+        unset($row);
+
+        return $rows;
+    }
+
     // ------------------------------------------------------------------ Actions.
 
     /**
@@ -702,9 +869,17 @@ class ScannerImport extends CommonGLPI
             $row['scanner_label'] = Reports::label((string) $row['scanner']);
         }
         unset($row);
+        $rows = self::annotate($rows);
         $imports = self::imports();
         foreach ($imports as $index => &$import) {
-            $older = $imports[$index + 1] ?? null;
+            // Issue #841 : évolution comparée à l'import précédent du même outil.
+            $older = null;
+            foreach (array_slice($imports, $index + 1) as $candidate) {
+                if ($candidate['scanner'] === $import['scanner']) {
+                    $older = $candidate;
+                    break;
+                }
+            }
             $import['trend'] = $older === null ? null : (int) $import['finding_count'] - (int) $older['finding_count'];
             $import['scan_label'] = (string) Html::convDateTime((string) $import['scan_start']);
             $import['scanner_label'] = Reports::label((string) $import['scanner']);
@@ -722,11 +897,63 @@ class ScannerImport extends CommonGLPI
             'can_manage'    => self::canManage(),
             'can_ticket'    => self::canManage() && (bool) Session::haveRight(Ticket::$rightname, CREATE),
             'action'        => self::getSearchURL(),
-            'example_url'   => self::getSearchURL() . '?example=openvas',
             'max_mb'        => max(1, (int) floor(self::maxUploadBytes() / 1048576)),
             'max_rows'      => self::MAX_ROWS,
-            'formats'       => array_map(static fn (string $parser): string => $parser::label(), Reports::parsers()),
+            'formats'       => self::formats(),
+            'accept'        => '.' . implode(',.', self::extensions()),
+            'policy'        => ParkRemediation::isEnabled(),
+            'policy_url'    => ConfigTabs::anchorUrl('grc-remediation-settings'),
+            'can_policy'    => (bool) Session::haveRight('config', UPDATE),
         ];
+    }
+
+    /**
+     * Formats lus, avec leur fichier d'exemple fictif (issue #841).
+     *
+     * @return list<array{scanner: string, label: string, extensions: list<string>, example_url: string}>
+     */
+    public static function formats(): array
+    {
+        $formats = [];
+        foreach (Reports::parsers() as $parser) {
+            $formats[] = [
+                'scanner'     => $parser::scanner(),
+                'label'       => $parser::label(),
+                'extensions'  => array_map(static fn (string $ext): string => '.' . $ext, $parser::extensions()),
+                'example_url' => isset(self::EXAMPLES[$parser::scanner()])
+                    ? self::getSearchURL() . '?example=' . $parser::scanner()
+                    : '',
+            ];
+        }
+
+        return $formats;
+    }
+
+    /**
+     * Extensions de fichier acceptées à l'envoi, tous formats confondus.
+     *
+     * @return list<string>
+     */
+    public static function extensions(): array
+    {
+        $extensions = [];
+        foreach (Reports::parsers() as $parser) {
+            foreach ($parser::extensions() as $extension) {
+                $extensions[$extension] = true;
+            }
+        }
+
+        return array_keys($extensions);
+    }
+
+    /**
+     * Fichier d'exemple d'un format (chemin dans resources/, type MIME, nom proposé), null si inconnu.
+     *
+     * @return array{file: string, mime: string, name: string}|null
+     */
+    public static function example(string $scanner): ?array
+    {
+        return self::EXAMPLES[$scanner] ?? null;
     }
 
     /**

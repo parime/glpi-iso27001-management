@@ -275,8 +275,7 @@ class PatchCompliance extends CommonGLPI
                 'id'              => $id,
                 'name'            => $name !== '' ? $name : sprintf('%s %d', Computer::getTypeName(1), $id),
                 'url'             => Computer::getFormURLWithID($id),
-                'vuln_url'        => Computer::getFormURLWithID($id) . '&forcetab='
-                    . rawurlencode(ParkVulnerability::class . '$1'),
+                'vuln_url'        => TabLink::forItem(Computer::class, $id, ParkVulnerability::class),
                 'entities_id'     => $entityId,
                 'entity'          => $entities[$entityId],
                 'type'            => $typeName,

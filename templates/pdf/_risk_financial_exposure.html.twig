@@ -1,0 +1,51 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #541 : exposition financière estimée par catégorie de risque (risques non clos qui ont une
+   estimation), avant et après traitement, avec la méthode de calcul. #}
+<h2 class="grcmanager-pdf-section">{{ __('Estimated annual financial exposure by risk category', 'grcmanager') }}</h2>
+{% if financial_exposure.rows is empty %}
+  <p class="grcmanager-pdf-muted">{{ __('No open risk has a financial estimate yet.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th>{{ __('Category', 'grcmanager') }}</th>
+        <th>{{ __('Estimated risks', 'grcmanager') }}</th>
+        <th>{{ __('Estimated annual loss before treatment', 'grcmanager') }}</th>
+        <th>{{ __('Estimated annual loss after treatment', 'grcmanager') }}</th>
+        <th>{{ __('Loss avoided by the treatment', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in financial_exposure.rows %}
+        <tr>
+          <td>{{ row.category }}</td>
+          <td class="grcmanager-pdf-summary-number">{{ row.count }}</td>
+          <td class="grcmanager-pdf-summary-number">{{ row.before }}</td>
+          <td class="grcmanager-pdf-summary-number">{{ row.after }}</td>
+          <td class="grcmanager-pdf-summary-number">{{ row.avoided }}</td>
+        </tr>
+      {% endfor %}
+      <tr>
+        <td><strong>{{ __('Total', 'grcmanager') }}</strong></td>
+        <td class="grcmanager-pdf-summary-number"><strong>{{ financial_exposure.total.count }}</strong></td>
+        <td class="grcmanager-pdf-summary-number"><strong>{{ financial_exposure.total.before }}</strong></td>
+        <td class="grcmanager-pdf-summary-number"><strong>{{ financial_exposure.total.after }}</strong></td>
+        <td class="grcmanager-pdf-summary-number"><strong>{{ financial_exposure.total.avoided }}</strong></td>
+      </tr>
+    </tbody>
+  </table>
+{% endif %}
+<p class="grcmanager-pdf-muted">{{ __('Estimated annual loss: loss events per year x loss per event, the loss per event being (minimum + 4 x most likely + maximum) / 6 (three-point PERT estimate, as in the FAIR method of The Open Group). A risk without an estimate after treatment counts for its value before treatment. Estimates entered on each risk, to support decisions; not accounting figures.', 'grcmanager') }}</p>

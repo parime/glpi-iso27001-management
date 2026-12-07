@@ -53,6 +53,15 @@ function plugin_init_grcmanager(): void
         return;
     }
 
+    // Issue #1317 : un lien direct vers un onglet d'une fiche du plugin (`forcetab`) ouvrait
+    // l'onglet principal ; le cœur range l'onglet demandé sous un autre type (voir TabLink).
+    if (isset($_GET['forcetab'], $_SERVER['REQUEST_URI'])) {
+        \GlpiPlugin\Grcmanager\TabLink::restoreForcedTab(
+            (string) parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH),
+            $_GET['forcetab']
+        );
+    }
+
     // Issue #142, phase 2 : le flux iCal d'abonnement est lu par un agenda externe, sans session.
     // Seule page du plugin ainsi ouverte : elle s'authentifie elle-même par le jeton dédié au
     // calendrier (issue #664, CalendarToken ; voir front/compliancecalendar.ics.php).
@@ -266,6 +275,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
+        \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
+        \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig::SECURED,
         // Issue #838 : mot de passe du compte de lecture de Veeam Backup & Replication.
         \GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig::SECURED,
@@ -454,6 +465,10 @@ function plugin_init_grcmanager(): void
     // l'incident de sécurité (report dans la base sans double saisie).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, PluginGrcmanagerSecurityIncident::class],
+    ]);
+    // Issue #541 : onglet « Estimation financière » du risque (affiché si l'estimation est activée).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);

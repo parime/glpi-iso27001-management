@@ -19,13 +19,16 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use CronTask;
+use GlpiPlugin\Grcmanager\MfaCoverage;
 use Migration;
 
 /**
  * Issue #852 : méthodes d'authentification importées par compte (export CSV d'Entra ID, Okta,
  * Google Workspace ou d'une solution MFA sur site). Un import remplace les lignes du même fournisseur
  * dans la même entité (photographie). Aucun secret n'est stocké : seulement le nom des méthodes.
- * Créée si absente (rejouable), supprimée à la désinstallation.
+ * Créée si absente (rejouable), supprimée à la désinstallation. #917 : tâche automatique de lecture
+ * des fournisseurs (Microsoft Graph, Okta, Google Workspace), enregistrée désactivée.
  */
 final class MfaCoverageTables implements FeatureTables
 {
@@ -58,6 +61,18 @@ final class MfaCoverageTables implements FeatureTables
                 KEY `users_id_import` (`users_id_import`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
+
+        // Rejouable : CronTask::Register() ne recrée pas une tâche existante (ni son état).
+        CronTask::Register(
+            MfaCoverage::class,
+            MfaCoverage::CRON_NAME,
+            DAY_TIMESTAMP,
+            [
+                'comment' => 'Lit les methodes MFA de Microsoft Graph, Okta et Google Workspace (lecture seule)',
+                'mode'    => CronTask::MODE_EXTERNAL,
+                'state'   => CronTask::STATE_DISABLE,
+            ]
+        );
     }
 
     public static function uninstall(Migration $migration): void
