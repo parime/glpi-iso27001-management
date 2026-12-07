@@ -182,6 +182,8 @@ final class OpManagerDriver implements MonitoringDriver
             self::CAPABILITY_ACKNOWLEDGEMENT => false,
             self::CAPABILITY_SERIAL          => false,
             self::CAPABILITY_RECOVERY        => false,
+            // Issue #945 : la disponibilité reste déduite des alarmes de gravité haute.
+            self::CAPABILITY_HOST_AVAILABILITY => false,
         ];
     }
 

@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig;
 use GlpiPlugin\Grcmanager\Services\Continuity\RecoveryExerciseRules;
 use GlpiPlugin\Grcmanager\Services\Continuity\RecoveryStrategyRules;
 use GlpiPlugin\Grcmanager\Services\Logging\LogCoverageRules;
+use GlpiPlugin\Grcmanager\Services\Reconciliation\HostReconciliation;
 use Html;
 use NetworkEquipment;
 use Session;
@@ -455,7 +456,8 @@ class BackupCoverage extends CommonGLPI
 
         $settings = self::getSettings();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
-        $inventory = LogCoverage::inventory($entities);
+        // Issue #945 : inventaire et rapprochement communs (HostReconciliation).
+        $inventory = HostReconciliation::inventory($entities);
         $assets = $inventory['assets'];
         $labels = self::sourceLabels();
 

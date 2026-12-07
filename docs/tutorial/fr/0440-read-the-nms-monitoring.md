@@ -8,7 +8,8 @@ du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
    - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
-     limitée à host.get, problem.get, event.get, service.get, sla.get et sla.getsli ;
+     limitée à host.get, problem.get, event.get, service.get, sla.get, sla.getsli, item.get,
+     trend.get et history.get (les trois dernières pour la disponibilité mesurée des hôtes) ;
      Utilisateurs > Utilisateurs, un utilisateur de ce rôle dans un groupe qui a la lecture des
      groupes d'hôtes à superviser ; Utilisateurs > Jetons d'API, un jeton pour lui.
    - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
