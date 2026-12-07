@@ -422,6 +422,27 @@ class TrustCenter extends CommonGLPI
     }
 
     /**
+     * Envoie un fichier rendu par download(), en pièce jointe : jamais affiché ni interprété par le
+     * navigateur. Le chemin vient de la fiche Document de GLPI, jamais de la requête.
+     *
+     * @param array{row: array<string, mixed>, path: string, name: string, mime: string} $download
+     */
+    public static function send(array $download): void
+    {
+        $path = TrustCenterItem::documentPath((int) $download['row']['documents_id']);
+        if ($path === null) {
+            http_response_code(404);
+
+            return;
+        }
+        header("Content-Security-Policy: default-src 'none'; sandbox");
+        header('Content-Type: application/octet-stream');
+        header('Content-Disposition: attachment; filename="' . $download['name'] . '"');
+        header('Content-Length: ' . (string) filesize($path));
+        readfile($path);
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     private static function publishedRows(): array

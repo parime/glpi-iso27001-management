@@ -111,12 +111,7 @@ if (isset($_GET['d'])) {
     if ($token !== null && Rules::normalizeAudience($download['row']['audience']) === Rules::AUDIENCE_NDA) {
         TrustCenterToken::recordAccess($token, TrustCenterToken::EVENT_DOWNLOAD, (int) $download['row']['id']);
     }
-    // Le fichier est servi en pièce jointe : jamais affiché ni interprété par le navigateur.
-    header('Content-Security-Policy: default-src \'none\'; sandbox');
-    header('Content-Type: application/octet-stream');
-    header('Content-Disposition: attachment; filename="' . $download['name'] . '"');
-    header('Content-Length: ' . (string) filesize($download['path']));
-    readfile($download['path']);
+    TrustCenter::send($download);
     exit;
 }
 
