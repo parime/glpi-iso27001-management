@@ -43,7 +43,8 @@ final class NetworkFlowVpnTest extends GrcmanagerIntegrationTestCase
             ],
         ]);
         $this->assertGreaterThan(0, $id);
-        $this->assertSame(1, countElementsInTable(NetworkFlowVpnTables::VPNS, ['plugin_grcmanager_networkflows_id' => $id]));
+        $vpnRow = ['plugin_grcmanager_networkflows_id' => $id];
+        $this->assertSame(1, countElementsInTable(NetworkFlowVpnTables::VPNS, $vpnRow));
         $flow->getFromDB($id);
         $checks = $flow->getChecks();
         foreach (
@@ -74,7 +75,7 @@ final class NetworkFlowVpnTest extends GrcmanagerIntegrationTestCase
         $this->assertNull(NetworkFlowVpn::evidence('A.5.1'));
 
         $this->assertTrue($flow->delete(['id' => $id], true));
-        $this->assertSame(0, countElementsInTable(NetworkFlowVpnTables::VPNS, ['plugin_grcmanager_networkflows_id' => $id]));
+        $this->assertSame(0, countElementsInTable(NetworkFlowVpnTables::VPNS, $vpnRow));
     }
 
     public function testPolicyIsSavedAndRestoredToTheAnssiValues(): void

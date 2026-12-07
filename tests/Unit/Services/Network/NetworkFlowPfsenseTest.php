@@ -275,6 +275,10 @@ XML;
       <encryption-algorithm-option><name>aes</name><keylen>256</keylen></encryption-algorithm-option>
       <hash-algorithm-option>hmac_sha256</hash-algorithm-option><descr>NOMADES_LAN</descr></phase2>
   </ipsec>
+  <filter>
+    <rule><type>pass</type><interface>lan</interface><protocol>tcp</protocol>
+      <source><network>lan</network></source><destination><any/></destination></rule>
+  </filter>
 </pfsense>
 XML;
 
@@ -304,10 +308,10 @@ XML;
         $this->assertSame('no', $old['pfs'], 'Groupe PFS 0 : PFS désactivée.');
 
         $mobile = $rows['NOMADES_LAN'];
-        $this->assertSame('remote_access', $mobile['flow_type'], 'Phase 1 mobile : VPN d'accès à distance.');
+        $this->assertSame('remote_access', $mobile['flow_type'], 'Phase 1 mobile : VPN d\'accès à distance.');
         $this->assertSame(NetworkFlowPfsense::MOBILE_CLIENTS, $mobile['source_label']);
         $this->assertSame('login', $mobile['vpn']['auth_method']);
-        $this->assertSame(0, $mobile['vpn']['has_mfa'], 'La MFA n'est pas dans la sauvegarde : à déclarer.');
+        $this->assertSame(0, $mobile['vpn']['has_mfa'], 'MFA absente de la sauvegarde : à déclarer.');
         $this->assertSame('', $mobile['vpn']['pfs'], 'Groupe PFS absent : inconnu.');
 
         $this->assertStringNotContainsString('fictitious-old-psk', (string) json_encode($result), 'Clé jamais reprise.');

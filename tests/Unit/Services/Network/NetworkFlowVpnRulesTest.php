@@ -152,8 +152,9 @@ final class NetworkFlowVpnRulesTest extends TestCase
         $this->assertSame([Rules::CHECK_NO_MFA], $checks, 'MFA non déclarée : signalée.');
 
         $vpn = ['auth_method' => 'psk', 'has_mfa' => 1] + self::GOOD_IPSEC;
-        $this->assertSame([Rules::CHECK_PSK_REMOTE], Rules::checks('remote_access', 'any', $vpn, Rules::DEFAULT_POLICY));
-        $this->assertSame([], Rules::checks('site_tunnel', 'any', $vpn, Rules::DEFAULT_POLICY), 'Accès distant seulement.');
+        $policy = Rules::DEFAULT_POLICY;
+        $this->assertSame([Rules::CHECK_PSK_REMOTE], Rules::checks('remote_access', 'any', $vpn, $policy));
+        $this->assertSame([], Rules::checks('site_tunnel', 'any', $vpn, $policy), 'Accès distant seulement.');
     }
 
     public function testWireguardAndGreHaveNoCryptographicCheck(): void

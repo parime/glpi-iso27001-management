@@ -39,6 +39,9 @@ final class NetworkFlowCryptoPolicyBlock extends ConfigBlock
 {
     public const ANCHOR = 'grc-network-crypto-policy';
 
+    /** Guides de l'ANSSI cités comme source des valeurs par défaut (voir NetworkFlowVpnRules). */
+    private const ANSSI_GUIDES = 'https://messervices.cyber.gouv.fr/guides/';
+
     public static function tab(): string
     {
         return 'assets';
@@ -81,8 +84,8 @@ final class NetworkFlowCryptoPolicyBlock extends ConfigBlock
                 'ike_versions'  => NetworkFlowVpn::ikeVersions(),
                 'tls_versions'  => NetworkFlowVpn::tlsChoices(),
                 'max_lifetime'  => Rules::MAX_LIFETIME,
-                'ipsec_url'     => 'https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-relatives-ipsec',
-                'tls_url'       => 'https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-relatives-tls',
+                'ipsec_url'     => self::ANSSI_GUIDES . 'recommandations-de-securite-relatives-ipsec',
+                'tls_url'       => self::ANSSI_GUIDES . 'recommandations-de-securite-relatives-tls',
             ],
         ];
     }
