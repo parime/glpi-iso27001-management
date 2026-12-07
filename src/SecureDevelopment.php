@@ -251,7 +251,11 @@ class SecureDevelopment extends CommonGLPI
             $owner = (int) $app['users_id_owner'] ?: (int) $app['users_id_tech'];
 
             return [
-                'url'           => TabLink::forItem(Appliance::class, (int) $app['appliances_id'], ApplicationSecurity::class),
+                'url'           => TabLink::forItem(
+                    Appliance::class,
+                    (int) $app['appliances_id'],
+                    ApplicationSecurity::class
+                ),
                 'name'          => (string) $app['appliance_name'],
                 'entity'        => (string) Dropdown::getDropdownName('glpi_entities', (int) $app['entities_id']),
                 'owner'         => $owner > 0 ? getUserName($owner) : '',

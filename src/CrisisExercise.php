@@ -323,7 +323,11 @@ class CrisisExercise extends CrisisExerciseBase
 
         return [
             'contacts' => $contacts,
-            'url'      => TabLink::forItem(PluginGrcmanagerSecurityIncident::class, (int) $incident->getID(), OfficialContact::class),
+            'url'      => TabLink::forItem(
+                PluginGrcmanagerSecurityIncident::class,
+                (int) $incident->getID(),
+                OfficialContact::class
+            ),
         ];
     }
 

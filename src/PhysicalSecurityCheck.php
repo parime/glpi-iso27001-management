@@ -329,7 +329,11 @@ class PhysicalSecurityCheck
                 'state'       => $state[0],
                 'state_class' => $state[1],
                 'site'        => $assessment->getName(),
-                'url'         => TabLink::forItem(PhysicalSecurityAssessment::class, (int) $assessment->getID(), PhysicalSecurityAssessment::class),
+                'url'         => TabLink::forItem(
+                    PhysicalSecurityAssessment::class,
+                    (int) $assessment->getID(),
+                    PhysicalSecurityAssessment::class
+                ),
             ];
         }
 

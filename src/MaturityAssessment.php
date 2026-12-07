@@ -331,7 +331,12 @@ class MaturityAssessment
             $lines[] = [
                 'title'    => self::lineTitle((string) $line['code']),
                 'campaign' => $campaign->getName(),
-                'url'      => TabLink::forItem(MaturityCampaign::class, (int) $campaign->getID(), MaturityCampaign::class, 2),
+                'url'      => TabLink::forItem(
+                    MaturityCampaign::class,
+                    (int) $campaign->getID(),
+                    MaturityCampaign::class,
+                    2
+                ),
             ];
         }
 

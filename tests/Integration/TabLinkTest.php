@@ -122,7 +122,9 @@ final class TabLinkTest extends GrcmanagerIntegrationTestCase
         // Mesures de l'annexe A, installées avec le plugin.
         global $DB;
         $control = new Control();
-        $row = $DB->request(['SELECT' => ['id'], 'FROM' => Control::getTable(), 'ORDER' => 'id', 'LIMIT' => 1])->current();
+        $row = $DB->request([
+            'SELECT' => ['id'], 'FROM' => Control::getTable(), 'ORDER' => 'id', 'LIMIT' => 1,
+        ])->current();
         $this->assertIsArray($row);
         $this->assertTrue($control->getFromDB((int) $row['id']));
         $this->assertTabExists($control, ControlTest::getControlTabURL($control->getID()));
@@ -148,7 +150,11 @@ final class TabLinkTest extends GrcmanagerIntegrationTestCase
 
         // Fiches du cœur : onglets ajoutés par le plugin, et onglet « Impact » du cœur.
         $computer = $this->item(new Computer(), ['name' => 'PHPUnit ordinateur onglets', 'entities_id' => 0]);
-        $this->assertTabExists($computer, TabLink::forItem(Computer::class, $computer->getID(), ParkVulnerability::class));
+        $this->assertTabExists($computer, TabLink::forItem(
+            Computer::class,
+            $computer->getID(),
+            ParkVulnerability::class
+        ));
         $this->assertTabExists($computer, TabLink::forItem(Computer::class, $computer->getID(), ImpactAnalysis::class));
         $this->assertTabExists($computer, TabLink::forItem(Computer::class, $computer->getID(), Impact::class));
 

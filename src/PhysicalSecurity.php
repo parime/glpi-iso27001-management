@@ -324,7 +324,11 @@ class PhysicalSecurity extends CommonGLPI
                 'state_class' => $badges[$state][1],
                 'state_icon'  => $badges[$state][2],
                 'finding'     => (string) ($line['finding'] ?? ''),
-                'url'         => TabLink::forItem(PhysicalSecurityAssessment::class, (int) $row['id'], PhysicalSecurityAssessment::class),
+                'url'         => TabLink::forItem(
+                    PhysicalSecurityAssessment::class,
+                    (int) $row['id'],
+                    PhysicalSecurityAssessment::class
+                ),
             ];
         }
         usort($sites, static fn (array $a, array $b): int => strnatcasecmp($a['site'], $b['site']));

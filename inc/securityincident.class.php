@@ -198,7 +198,11 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     {
         $id = (int) $this->getID();
         $where = ['plugin_grcmanager_securityincidents_id' => $id];
-        $tab = static fn (string $tabItemtype): string => \GlpiPlugin\Grcmanager\TabLink::forItem(self::class, $id, $tabItemtype);
+        $tab = static fn (string $tabItemtype): string => \GlpiPlugin\Grcmanager\TabLink::forItem(
+            self::class,
+            $id,
+            $tabItemtype
+        );
 
         return [
             [
