@@ -53,6 +53,15 @@ function plugin_init_grcmanager(): void
         return;
     }
 
+    // Issue #1317 : un lien direct vers un onglet d'une fiche du plugin (`forcetab`) ouvrait
+    // l'onglet principal ; le cœur range l'onglet demandé sous un autre type (voir TabLink).
+    if (isset($_GET['forcetab'], $_SERVER['REQUEST_URI'])) {
+        \GlpiPlugin\Grcmanager\TabLink::restoreForcedTab(
+            (string) parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH),
+            $_GET['forcetab']
+        );
+    }
+
     // Issue #142, phase 2 : le flux iCal d'abonnement est lu par un agenda externe, sans session.
     // Seule page du plugin ainsi ouverte : elle s'authentifie elle-même par le jeton dédié au
     // calendrier (issue #664, CalendarToken ; voir front/compliancecalendar.ics.php).
