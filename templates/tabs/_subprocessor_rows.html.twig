@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #615 : tableau des sous-traitants ultérieurs (chaîne, pays, décision, alertes). Reçoit
+   « rows » (SubProcessor::viewRow()) et « show_supplier » (colonne du fournisseur). #}
+<div class="table-responsive">
+  <table class="table table-sm table-vcenter mb-0">
+    <thead>
+      <tr>
+        <th>{{ _n('Sub-processor', 'Sub-processors', 1, 'grcmanager') }}</th>
+        {% if show_supplier %}<th>{{ __('Processor (supplier)', 'grcmanager') }}</th>{% endif %}
+        <th>{{ __('Service provided', 'grcmanager') }}</th>
+        <th>{{ __('Processing country', 'grcmanager') }}</th>
+        <th>{{ __('Storage country', 'grcmanager') }}</th>
+        <th>{{ __('Decision', 'grcmanager') }}</th>
+        <th>{{ __('Points to handle', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>
+            {% if row.tier > 1 %}<span class="text-muted me-1" title="{{ __('Tier %d of the chain', 'grcmanager')|format(row.tier) }}"><i class="ti ti-corner-down-right" aria-hidden="true"></i> {{ __('Tier %d', 'grcmanager')|format(row.tier) }}</span>{% endif %}
+            <a href="{{ row.url }}"><i class="ti ti-hierarchy-2 me-1" aria-hidden="true"></i>{{ row.name }}</a>
+          </td>
+          {% if show_supplier %}<td>{{ row.supplier|default('') }}</td>{% endif %}
+          <td>{{ row.service }}</td>
+          {% for c in [row.processing, row.storage] %}
+            <td>
+              {% if c.code %}
+                {{ c.name }}
+                <span class="badge {{ c.class }} ms-1">{{ c.label }}</span>
+                {% if c.scope %}<div class="small text-muted">{{ c.scope }}</div>{% endif %}
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+          {% endfor %}
+          <td><span class="badge {{ row.decision[1] }}"><i class="ti {{ row.decision[2] }} me-1" aria-hidden="true"></i>{{ row.decision[0] }}</span></td>
+          <td>
+            {% for alert in row.alerts %}
+              <span class="badge {{ alert.blocking ? 'bg-red-subtle text-red-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ alert.label }}</span>
+            {% else %}
+              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Nothing to handle', 'grcmanager') }}</span>
+            {% endfor %}
+            {% if row.assess_url %}<a class="btn btn-sm btn-outline-primary ms-1" href="{{ row.assess_url }}"><i class="ti ti-world-share me-1" aria-hidden="true"></i>{{ __('Assess the transfer', 'grcmanager') }}</a>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
