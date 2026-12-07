@@ -26,7 +26,8 @@ use PHPUnit\Framework\TestCase;
 /**
  * Issue #857 : lecture des résultats de ScoutSuite, sans exécuter de JavaScript.
  *
- * Jeu de test (tests/fixtures/cloud/scoutsuite_results_aws-123456789012.js) : fichier écrit comme
+ * Jeu de test (tests/fixtures/cloud/scoutsuite_results_aws-123456789012.txt, rangé en .txt car ce sont des
+ * données et non du code du plugin) : fichier écrit comme
  * JavaScriptEncoder.save_to_file() (ScoutSuite/output/result_encoder.py, commit 7909f2f) : ligne
  * « scoutsuite_results = » puis le JSON de l'objet du fournisseur (ScoutSuite/providers/base/
  * provider.py) ; règles officielles iam-root-account-no-mfa, iam-password-policy-minimum-length,
@@ -51,7 +52,7 @@ final class ScoutSuiteReportTest extends TestCase
 
     private static function fixture(): string
     {
-        return dirname(__DIR__, 3) . '/fixtures/cloud/scoutsuite_results_aws-123456789012.js';
+        return dirname(__DIR__, 3) . '/fixtures/cloud/scoutsuite_results_aws-123456789012.txt';
     }
 
     public function testResultsFileIsReadAsData(): void

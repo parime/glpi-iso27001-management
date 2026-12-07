@@ -186,7 +186,7 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
 
     public function testScoutSuiteReportSharesTheAccount(): void
     {
-        $content = (string) file_get_contents(self::fixture('scoutsuite_results_aws-123456789012.js'));
+        $content = (string) file_get_contents(self::fixture('scoutsuite_results_aws-123456789012.txt'));
         $content = str_replace('"account_id": "123456789012"', '"account_id": "' . $this->account() . '"', $content);
         CloudSecurity::importFile($this->prowlerFile(1764500000), 'prowler.ocsf.json');
         $stats = CloudSecurity::importFile($this->write($content), 'scoutsuite_results_aws.js');

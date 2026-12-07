@@ -24,12 +24,13 @@ use GlpiPlugin\Grcmanager\CloudSecurity;
 Session::checkRight(CloudSecurity::RIGHTNAME, READ);
 
 if (isset($_GET['example'])) {
-    // Fichiers d'exemple fictifs ; le nom envoyé ne dépend jamais de la valeur reçue.
+    // Fichiers d'exemple fictifs ; le nom envoyé ne dépend jamais de la valeur reçue. L'exemple ScoutSuite
+    // est rangé en .txt : ce sont des données, pas du code du plugin (CodeQL ne l'analyse pas comme du JS).
     $scout = $_GET['example'] === 'scoutsuite';
     header('Content-Type: ' . ($scout ? 'text/javascript' : 'application/json') . '; charset=UTF-8');
     header('Content-Disposition: attachment; filename="'
         . ($scout ? 'scoutsuite_results_aws-example.js' : 'prowler-output-example.ocsf.json') . '"');
-    $example = $scout ? 'scoutsuite-results-example.js' : 'prowler-example.ocsf.json';
+    $example = $scout ? 'scoutsuite-results-example.txt' : 'prowler-example.ocsf.json';
     readfile(dirname(__DIR__) . '/resources/' . $example);
 
     return;
