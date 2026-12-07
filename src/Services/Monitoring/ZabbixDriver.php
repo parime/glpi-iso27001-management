@@ -23,6 +23,7 @@ namespace GlpiPlugin\Grcmanager\Services\Monitoring;
  * Issue #1254 : pilote Zabbix du module « Supervision (NMS) ». Enveloppe ZabbixClient SANS changer
  * son comportement (mêmes appels JSON-RPC en lecture seule, mêmes contrôles des identifiants
  * numériques dans hostRows() et problemRows()) ; seule la mise au format commun est faite ici.
+ * Issue #945 : ajoute la disponibilité mesurée des hôtes (ZabbixClient::hostAvailability()).
  *
  * @phpstan-import-type FetchResult from MonitoringDriver
  */
@@ -72,6 +73,19 @@ final class ZabbixDriver implements MonitoringDriver
         $out['problems'] = ZabbixClient::problemRows($fetch['events'], $fetch['open'], $fetch['recoveries']);
         $out['services'] = ZabbixClient::serviceRows($fetch['slas']);
 
+        // Issue #945 : disponibilité mesurée des hôtes supervisés, sur les heures complètes de la période.
+        $to = AvailabilityRules::lastFullHour($now);
+        $from = $to - $periodDays * 86400;
+        $monitored = array_column(
+            array_filter($out['hosts'], static fn (array $host): bool => $host['monitored']),
+            'hostid'
+        );
+        $availability = $this->client->hostAvailability($monitored, $from, $to);
+        $out['availability'] = $availability['error'] === ''
+            ? ZabbixClient::availabilityRows($availability, $from, $to) : [];
+        $out['availability_error'] = $availability['error'];
+        $out['truncated'] = $out['truncated'] || $availability['truncated'];
+
         return $out;
     }
 
@@ -82,6 +96,7 @@ final class ZabbixDriver implements MonitoringDriver
             self::CAPABILITY_ACKNOWLEDGEMENT => true,
             self::CAPABILITY_SERIAL          => true,
             self::CAPABILITY_RECOVERY        => true,
+            self::CAPABILITY_HOST_AVAILABILITY => true,
         ];
     }
 }

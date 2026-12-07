@@ -21,8 +21,12 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Computer;
+use CronTask;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Install\ConfigScanTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
+use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Compliance\XccdfParser;
 use GlpiPlugin\Grcmanager\Services\Control\DockerHardeningEvidence;
@@ -35,6 +39,8 @@ use Ticket;
 /**
  * Issue #781 : conformité de configuration (mesure A.8.9) d'après les résultats XCCDF/ARF
  * d'OpenSCAP (guides CIS, ANSSI, DISA STIG… exécutés par l'outil), importés par fichier.
+ * Issue #933 : aussi les rapports et journaux de Lynis, et l'import automatique depuis un dossier
+ * surveillé sous GLPI_VAR_DIR (tâche automatique configscanimport, désactivée par défaut).
  *
  * - Chaque résultat est rapproché d'un ordinateur GLPI visible par son nom (nom d'hôte, cible, nom
  *   complet ou nom court) ; sinon il est listé « non rapproché » et peut être rattaché à la main.
@@ -62,6 +68,9 @@ class ConfigurationCompliance extends CommonGLPI
     /** Mesures dont la page est une preuve. */
     public const EVIDENCE_CONTROLS = ['A.8.9'];
 
+    /** Issue #933 : tâche automatique d'import depuis le dossier surveillé. */
+    public const CRON_NAME = ConfigScanWatchSettings::CRON_NAME;
+
     public static function getTypeName($nb = 0)
     {
         return __('Configuration compliance', 'grcmanager');
@@ -77,6 +86,12 @@ class ConfigurationCompliance extends CommonGLPI
         global $CFG_GLPI;
 
         return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/configcompliance.php';
+    }
+
+    /** Issue #933 : liste réduite aux ordinateurs avec une règle de gravité haute en échec. */
+    public static function getHighURL(): string
+    {
+        return self::getSearchURL() . '?high=1#grc-config-list';
     }
 
     public static function getReportURL(int $reportId): string
@@ -116,7 +131,7 @@ class ConfigurationCompliance extends CommonGLPI
      */
     public static function maxUploadBytes(): int
     {
-        $limit = XccdfParser::MAX_BYTES;
+        $limit = ConfigScanParser::maxBytes();
         foreach (['upload_max_filesize', 'post_max_size'] as $key) {
             $bytes = self::iniBytes((string) ini_get($key));
             if ($bytes > 0) {
@@ -165,8 +180,11 @@ class ConfigurationCompliance extends CommonGLPI
     public static function resultLabels(): array
     {
         return [
-            'fail'  => __('Failed', 'grcmanager'),
-            'error' => __('Error during the check', 'grcmanager'),
+            'fail'       => __('Failed', 'grcmanager'),
+            'error'      => __('Error during the check', 'grcmanager'),
+            // Issue #933 : constats de Lynis.
+            'warning'    => __('Lynis warning', 'grcmanager'),
+            'suggestion' => __('Lynis suggestion', 'grcmanager'),
         ];
     }
 
@@ -188,6 +206,11 @@ class ConfigurationCompliance extends CommonGLPI
                 'grcmanager'
             ),
             XccdfParser::ERROR_INVALID   => __('The file is not valid XML, or it is truncated.', 'grcmanager'),
+            ConfigScanParser::ERROR_FORMAT => __(
+                'The file is not recognised. Choose an XCCDF or ARF results file (OpenSCAP), or the '
+                    . 'lynis-report.dat or lynis.log file written by Lynis.',
+                'grcmanager'
+            ),
             default                      => __('The file could not be received.', 'grcmanager'),
         };
     }
@@ -195,27 +218,48 @@ class ConfigurationCompliance extends CommonGLPI
     // ------------------------------------------------------------------ Import.
 
     /**
-     * Importe un fichier XCCDF ou ARF déjà reçu par le serveur.
+     * Importe un fichier de résultats déjà reçu par le serveur : XCCDF ou ARF (OpenSCAP), rapport ou
+     * journal de Lynis (issue #933). Le format est reconnu d'après le contenu.
      *
      * @return array{error: string, reports: int, matched: int, unmatched: int, duplicates: int,
      *     truncated: bool}
      */
     public static function importFile(string $path, string $fileName): array
     {
-        $stats = [
+        if (!self::canManage()) {
+            return ['error' => 'rights'] + self::emptyStats();
+        }
+
+        return self::importParsed(ConfigScanParser::parseFile($path), $fileName, false);
+    }
+
+    /**
+     * @return array{error: string, reports: int, matched: int, unmatched: int, duplicates: int,
+     *     truncated: bool}
+     */
+    private static function emptyStats(): array
+    {
+        return [
             'error' => '', 'reports' => 0, 'matched' => 0, 'unmatched' => 0, 'duplicates' => 0, 'truncated' => false,
         ];
-        if (!self::canManage()) {
-            return ['error' => 'rights'] + $stats;
-        }
-        $parsed = XccdfParser::parseFile($path);
+    }
+
+    /**
+     * @param array{error: string, reports: list<array<string, mixed>>, truncated: bool} $parsed
+     * @param bool $automatic import du dossier surveillé, sans session (tâche automatique)
+     * @return array{error: string, reports: int, matched: int, unmatched: int, duplicates: int,
+     *     truncated: bool}
+     */
+    private static function importParsed(array $parsed, string $fileName, bool $automatic): array
+    {
+        $stats = self::emptyStats();
         if ($parsed['error'] !== XccdfParser::ERROR_NONE) {
             return ['error' => $parsed['error']] + $stats;
         }
         $stats['truncated'] = $parsed['truncated'];
         $fileName = mb_substr(basename($fileName), 0, 255);
         foreach ($parsed['reports'] as $report) {
-            $result = self::storeReport($report, $fileName);
+            $result = self::storeReport($report, $fileName, $automatic);
             if ($result === 'duplicate') {
                 $stats['duplicates']++;
                 continue;
@@ -225,6 +269,7 @@ class ConfigurationCompliance extends CommonGLPI
         }
         AuditLog::record('import', self::class, 0, 0, 'success', [
             'file'       => $fileName,
+            'automatic'  => $automatic,
             'reports'    => $stats['reports'],
             'matched'    => $stats['matched'],
             'duplicates' => $stats['duplicates'],
@@ -237,11 +282,11 @@ class ConfigurationCompliance extends CommonGLPI
      * @param array<string, mixed> $report
      * @return string 'matched', 'unmatched' ou 'duplicate'
      */
-    private static function storeReport(array $report, string $fileName): string
+    private static function storeReport(array $report, string $fileName, bool $automatic = false): string
     {
         global $DB;
 
-        $computer = self::matchVisibleComputer($report);
+        $computer = $automatic ? self::matchAnyComputer($report) : self::matchVisibleComputer($report);
         $hostname = Rules::normalizeHost(
             (string) ($report['hostname'] !== '' ? $report['hostname'] : $report['target'])
         );
@@ -252,15 +297,16 @@ class ConfigurationCompliance extends CommonGLPI
                 'profile_id'   => (string) $report['profile_id'],
                 'benchmark_id' => (string) $report['benchmark_id'],
                 'scan_date'    => $scanDate,
-            ] + getEntitiesRestrictCriteria(Tables::REPORTS, '', '', false));
+            ] + ($automatic ? [] : getEntitiesRestrictCriteria(Tables::REPORTS, '', '', false)));
             if ($duplicate > 0) {
                 return 'duplicate';
             }
         }
         $counts = $report['counts'];
         $DB->insert(Tables::REPORTS, [
+            // Import automatique non rapproché : entité racine, visible des responsables du parc entier.
             'entities_id'     => $computer === null
-                ? Session::getActiveEntity()
+                ? ($automatic ? 0 : Session::getActiveEntity())
                 : (int) $computer->fields['entities_id'],
             'computers_id'    => $computer === null ? 0 : (int) $computer->getID(),
             'hostname'        => $hostname,
@@ -271,6 +317,7 @@ class ConfigurationCompliance extends CommonGLPI
             'profile_id'      => (string) $report['profile_id'],
             'profile_title'   => (string) $report['profile_title'],
             'scanner'         => (string) $report['scanner'],
+            'source'          => (string) ($report['source'] ?? ConfigScanParser::SOURCE_XCCDF),
             'scan_date'       => $scanDate !== '' ? $scanDate : (Session::getCurrentTime() ?? date('Y-m-d H:i:s')),
             'pass_count'      => (int) $counts['pass'],
             'fail_count'      => (int) $counts['fail'],
@@ -283,7 +330,7 @@ class ConfigurationCompliance extends CommonGLPI
             'score_max'       => $report['score_max'],
             'file_name'       => $fileName,
             'is_truncated'    => $report['failed_truncated'] ? 1 : 0,
-            'users_id'        => (int) Session::getLoginUserID(),
+            'users_id'        => $automatic ? 0 : (int) Session::getLoginUserID(),
             'date_creation'   => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
         $reportId = (int) $DB->insertId();
@@ -324,6 +371,110 @@ class ConfigurationCompliance extends CommonGLPI
         }
 
         return null;
+    }
+
+    /**
+     * Issue #933 : ordinateur d'un rapport du dossier surveillé, sans session : même règle de nom,
+     * parmi tous les ordinateurs (aucun rapprochement si plusieurs portent le nom).
+     *
+     * @param array<string, mixed> $report
+     */
+    private static function matchAnyComputer(array $report): ?Computer
+    {
+        foreach (Rules::candidateNames($report) as $name) {
+            $id = SentinelOneAlert::matchComputer($name, '');
+            if ($id <= 0) {
+                continue;
+            }
+            $computer = new Computer();
+
+            return $computer->getFromDB($id) ? $computer : null;
+        }
+
+        return null;
+    }
+
+    // ------------------------------------------------------------------ Dossier surveillé.
+
+    /**
+     * Issue #933 : importe les fichiers en attente du dossier surveillé, puis les range dans
+     * « imported » ou « rejected ». Appelé par la tâche automatique, ou par le bouton « Importer le
+     * dossier maintenant » de la page (droit de modification vérifié par l'appelant).
+     *
+     * @return array{error: string, files: int, reports: int, rejected: int}
+     */
+    public static function importFolder(): array
+    {
+        $run = ['error' => '', 'files' => 0, 'reports' => 0, 'rejected' => 0];
+        $relative = ConfigScanWatchSettings::relativeDir();
+        $dir = $relative === '' ? null : ConfigScanFolder::ensure(ConfigScanWatchSettings::base(), $relative);
+        if ($dir === null) {
+            $run['error'] = $relative === '' ? 'not_configured' : 'folder';
+            self::saveRun($run);
+
+            return $run;
+        }
+        $date = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
+        foreach (ConfigScanFolder::pending($dir) as $name) {
+            $path = $dir . DIRECTORY_SEPARATOR . $name;
+            $run['files']++;
+            $size = @filesize($path);
+            $parsed = $size === false || $size > ConfigScanParser::maxBytes()
+                ? ['error' => XccdfParser::ERROR_TOO_LARGE, 'reports' => [], 'truncated' => false]
+                : ConfigScanParser::parseFile($path);
+            $stats = self::importParsed($parsed, $name, true);
+            $rejected = $stats['error'] !== '';
+            if ($rejected) {
+                $run['rejected']++;
+            }
+            $run['reports'] += $stats['reports'];
+            $target = $dir . DIRECTORY_SEPARATOR
+                . ($rejected ? ConfigScanFolder::REJECTED : ConfigScanFolder::IMPORTED);
+            $archive = $target . DIRECTORY_SEPARATOR . ConfigScanFolder::archiveName($name, $date);
+            if (!is_dir($target) || is_link($target) || !@rename($path, $archive)) {
+                // Fichier laissé en place : il sera compté comme déjà importé au prochain passage.
+                $run['error'] = 'move';
+            }
+        }
+        self::saveRun($run);
+
+        return $run;
+    }
+
+    /**
+     * @param array{error: string, files: int, reports: int, rejected: int} $run
+     */
+    private static function saveRun(array $run): void
+    {
+        ConfigScanWatchSettings::saveLastRun(['date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s')] + $run);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function cronInfo(string $name): array
+    {
+        return $name === self::CRON_NAME
+            ? ['description' => __(
+                'Configuration compliance: imports the scan results dropped in the watched folder',
+                'grcmanager'
+            )]
+            : [];
+    }
+
+    public static function cronConfigscanimport(CronTask $task): int
+    {
+        if (!ConfigScanWatchSettings::isEnabled()) {
+            return 0;
+        }
+        $run = self::importFolder();
+        if ($run['error'] !== '') {
+            // Code d'erreur seulement : jamais un chemin.
+            $task->log('Configuration compliance: ' . $run['error']);
+        }
+        $task->addVolume($run['reports']);
+
+        return $run['files'] > 0 ? 1 : 0;
     }
 
     // ------------------------------------------------------------------ Lecture.
@@ -574,7 +725,7 @@ class ConfigurationCompliance extends CommonGLPI
     /**
      * @return array<string, mixed>
      */
-    public static function pageData(): array
+    public static function pageData(bool $highOnly = false): array
     {
         $reports = self::reports();
         $latest = Rules::latestPerTarget($reports);
@@ -582,7 +733,9 @@ class ConfigurationCompliance extends CommonGLPI
         // Les plus faibles d'abord.
         usort($latest, static fn (array $a, array $b): int => [$a['rate'] ?? 101, (string) $a['hostname']]
             <=> [$b['rate'] ?? 101, (string) $b['hostname']]);
-        $matched = array_values(array_filter($latest, static fn (array $row): bool => $row['computers_id'] > 0));
+        $matched = array_values(array_filter($latest, static fn (array $row): bool => $row['computers_id'] > 0
+            // Issue #933 : filtre de la carte du tableau de bord (gravité haute en échec).
+            && (!$highOnly || (int) $row['high_fail_count'] > 0)));
         $unmatched = array_values(array_filter($latest, static fn (array $row): bool => $row['computers_id'] === 0));
         $targets = [];
         foreach ($latest as $row) {
@@ -610,8 +763,18 @@ class ConfigurationCompliance extends CommonGLPI
             'can_ticket'   => self::canManage() && (bool) Session::haveRight(Ticket::$rightname, CREATE),
             'action'       => self::getSearchURL(),
             'example_url'  => self::getSearchURL() . '?example=1',
+            'example_lynis_url' => self::getSearchURL() . '?example=lynis',
             'max_mb'       => max(1, (int) floor(self::maxUploadBytes() / 1048576)),
             'report_count' => count($reports),
+            'high_only'    => $highOnly,
+            'all_url'      => self::getSearchURL(),
+            'high_url'     => self::getHighURL(),
+            'settings_url' => \GlpiPlugin\Grcmanager\Config\ConfigTabs::url(
+                'connectors',
+                \GlpiPlugin\Grcmanager\Config\Block\ConfigScanImportBlock::ANCHOR
+            ),
+            'can_settings' => \GlpiPlugin\Grcmanager\Config\Block\ConfigScanImportBlock::canView(),
+            'watch_folder' => ConfigScanWatchSettings::relativeDir(),
         ];
     }
 
@@ -700,7 +863,7 @@ class ConfigurationCompliance extends CommonGLPI
         $source = [
             'key'    => 'openscap',
             'icon'   => self::getIcon(),
-            'label'  => __('OpenSCAP scans (XCCDF/ARF)', 'grcmanager'),
+            'label'  => __('Configuration scans (OpenSCAP, Lynis)', 'grcmanager'),
             'badges' => [],
             'note'   => '',
             'url'    => self::getSearchURL(),
@@ -850,9 +1013,53 @@ class ConfigurationCompliance extends CommonGLPI
         return $source;
     }
 
-    public static function showPage(): void
+    public static function showPage(bool $highOnly = false): void
     {
-        TemplateRenderer::getInstance()->display('@grcmanager/configuration_compliance.html.twig', self::pageData());
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/configuration_compliance.html.twig',
+            self::pageData($highOnly)
+        );
+    }
+
+    // ------------------------------------------------------------------ Tableau de bord.
+
+    /**
+     * Issue #933 : ordinateurs visibles dont la dernière analyse a une règle de gravité haute en
+     * échec (nombre de la carte), null sans droit.
+     */
+    public static function highFailComputers(): ?int
+    {
+        if (!self::canView()) {
+            return null;
+        }
+        $computers = [];
+        foreach (Rules::latestPerTarget(self::reports(['computers_id' => ['>', 0]])) as $row) {
+            if ((int) $row['high_fail_count'] > 0) {
+                $computers[$row['computers_id']] = true;
+            }
+        }
+
+        return count($computers);
+    }
+
+    /**
+     * Carte du tableau de bord : nombre d'ordinateurs, lien vers la liste filtrée. Aucune donnée sans
+     * le droit du plugin et la lecture des ordinateurs.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function highFailComputersCard(array $params = []): array
+    {
+        $count = self::highFailComputers();
+
+        return [
+            'number' => $count ?? 0,
+            'url'    => $count === null ? '' : self::getHighURL(),
+            'label'  => (string) ($params['label']
+                ?? __('Computers with a high severity configuration rule failed', 'grcmanager')),
+            'icon'   => 'ti ti-list-check',
+        ];
     }
 
     public static function showReport(int $reportId): bool
