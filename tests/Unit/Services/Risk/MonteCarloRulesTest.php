@@ -108,7 +108,8 @@ final class MonteCarloRulesTest extends TestCase
         $this->assertSame(0.0, $single['severity']['sigma']);
         $this->assertEqualsWithDelta(800.0, Rules::severityMean($single['severity']), 0.01);
 
-        $this->assertNull(Rules::historyModel([['type' => 'near_miss', 'date' => '2026-01-10', 'amount' => '0']], self::TODAY));
+        $nearMiss = [['type' => 'near_miss', 'date' => '2026-01-10', 'amount' => '0']];
+        $this->assertNull(Rules::historyModel($nearMiss, self::TODAY));
         $this->assertNull(Rules::historyModel([], self::TODAY));
     }
 

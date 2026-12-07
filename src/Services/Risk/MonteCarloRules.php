@@ -392,7 +392,8 @@ final class MonteCarloRules
     /**
      * Simulation des risques et du portefeuille.
      *
-     * @param list<array{id: int, source: string, before: array{frequency: float, severity: array<string, float|string>},
+     * @param list<array{id: int, source: string,
+     *     before: array{frequency: float, severity: array<string, float|string>},
      *     after: array{frequency: float, severity: array<string, float|string>}|null}> $risks
      *
      * @return array{iterations: int, requested_iterations: int, seed: int,
