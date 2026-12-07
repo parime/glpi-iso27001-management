@@ -17,7 +17,6 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\TrustCenter;
 use GlpiPlugin\Grcmanager\TrustCenterItem;
 use GlpiPlugin\Grcmanager\TrustCenterToken;
@@ -87,6 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 Menu::header(TrustCenter::class, TrustCenter::getTypeName(), $back);
 Menu::showSection(TrustCenter::class);
-PageHelp::show('trustcenter');
+\GlpiPlugin\Grcmanager\PageHelp::show('trustcenter');
 TemplateRenderer::getInstance()->display('@grcmanager/trust_center.html.twig', TrustCenter::managementData());
 Html::footer();
