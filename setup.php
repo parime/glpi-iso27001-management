@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.100.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.101.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -138,6 +138,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AcnRequirement::class;
     // Issue #599 : documents et preuves d'une mesure du ReCyF (procédures, plans, comptes rendus).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
+    // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.

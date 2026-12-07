@@ -25,10 +25,11 @@ use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules as Rules;
 
 /**
- * Issue #858 : réglages de la lecture des alertes de GitHub et de GitLab (contexte plugin:grcmanager,
- * supprimés à la désinstallation avec les autres réglages du plugin).
+ * Issue #858 : réglages de la lecture des alertes de GitHub et de GitLab, et (#1106) des tickets de
+ * sécurité de Forgejo ou de Gitea (contexte plugin:grcmanager, supprimés à la désinstallation avec
+ * les autres réglages du plugin).
  *
- * Les deux jetons sont déclarés « configuration sécurisée » (Hooks::SECURED_CONFIGS, setup.php) :
+ * Les trois jetons sont déclarés « configuration sécurisée » (Hooks::SECURED_CONFIGS, setup.php) :
  * GLPI les chiffre avec sa clé à l'enregistrement et les masque dans l'historique ; ils ne sont
  * déchiffrés qu'au moment de l'appel et ne sont jamais renvoyés au navigateur ni journalisés.
  */
@@ -41,6 +42,11 @@ final class CodeSecurityConfig
     public const GITLAB_TOKEN_KEY = 'codesecurity_gitlab_token';
     /** Serveur GitLab (vide : gitlab.com). */
     public const GITLAB_URL_KEY = 'codesecurity_gitlab_url';
+    /** Issue #1106 : serveur Forgejo ou Gitea (pas de valeur par défaut), jeton et étiquettes. */
+    public const FORGEJO_URL_KEY = 'codesecurity_forgejo_url';
+    public const FORGEJO_TOKEN_KEY = 'codesecurity_forgejo_token';
+    /** Étiquettes de sécurité des tickets lus, séparées par des virgules (vide : proposées). */
+    public const FORGEJO_LABELS_KEY = 'codesecurity_forgejo_labels';
     /** Tâche automatique de lecture (désactivée par défaut). */
     public const ENABLED_KEY = 'codesecurity_enabled';
     /** Bilan de la dernière lecture (JSON : date, nombres, erreur). */
@@ -49,7 +55,7 @@ final class CodeSecurityConfig
     public const DEFAULT_GITLAB = 'https://gitlab.com';
 
     /** Clés à déclarer en configuration sécurisée. */
-    public const SECURED = [self::GITHUB_TOKEN_KEY, self::GITLAB_TOKEN_KEY];
+    public const SECURED = [self::GITHUB_TOKEN_KEY, self::GITLAB_TOKEN_KEY, self::FORGEJO_TOKEN_KEY];
 
     public static function rawGithubUrl(): string
     {
@@ -95,6 +101,34 @@ final class CodeSecurityConfig
         return Rules::hostOf(self::gitlabUrl());
     }
 
+    public static function rawForgejoUrl(): string
+    {
+        return (string) (self::values()[self::FORGEJO_URL_KEY] ?? '');
+    }
+
+    /** Adresse du serveur Forgejo ou Gitea, normalisée ; '' si absente ou refusée. */
+    public static function forgejoUrl(): string
+    {
+        $raw = self::rawForgejoUrl();
+
+        return $raw === '' ? '' : (Rules::normalizeServerUrl($raw, Http::allowsPrivateNetworks()) ?? '');
+    }
+
+    /**
+     * Étiquettes de sécurité des tickets lus dans Forgejo ou Gitea.
+     *
+     * @return list<string>
+     */
+    public static function forgejoLabels(): array
+    {
+        return Rules::parseLabels((string) (self::values()[self::FORGEJO_LABELS_KEY] ?? ''));
+    }
+
+    public static function hasForgejoToken(): bool
+    {
+        return (string) (self::values()[self::FORGEJO_TOKEN_KEY] ?? '') !== '';
+    }
+
     public static function hasGithubToken(): bool
     {
         return (string) (self::values()[self::GITHUB_TOKEN_KEY] ?? '') !== '';
@@ -114,7 +148,8 @@ final class CodeSecurityConfig
     public static function isConfigured(): bool
     {
         return (self::hasGithubToken() && self::githubApi() !== '')
-            || (self::hasGitlabToken() && self::gitlabUrl() !== '');
+            || (self::hasGitlabToken() && self::gitlabUrl() !== '')
+            || (self::hasForgejoToken() && self::forgejoUrl() !== '');
     }
 
     public static function client(): CodeSecurityClient
@@ -128,13 +163,18 @@ final class CodeSecurityConfig
             self::githubApi(),
             $decrypt((string) ($values[self::GITHUB_TOKEN_KEY] ?? '')),
             self::gitlabUrl(),
-            $decrypt((string) ($values[self::GITLAB_TOKEN_KEY] ?? ''))
+            $decrypt((string) ($values[self::GITLAB_TOKEN_KEY] ?? '')),
+            null,
+            self::forgejoUrl(),
+            $decrypt((string) ($values[self::FORGEJO_TOKEN_KEY] ?? '')),
+            self::forgejoLabels()
         );
     }
 
     /**
      * Enregistre la connexion. Un jeton vide garde celui déjà enregistré (il n'est jamais réaffiché) ;
-     * $clear… l'efface. Une adresse refusée n'est pas enregistrée : saved = false.
+     * $clear… l'efface. Une adresse refusée n'est pas enregistrée : saved = false. Forgejo / Gitea
+     * (#1106) : null garde la valeur enregistrée (appel sans ces champs).
      *
      * @return array{saved: bool, changes: array<string, string>}
      */
@@ -145,12 +185,17 @@ final class CodeSecurityConfig
         string $gitlabUrl,
         #[\SensitiveParameter] string $gitlabToken,
         bool $clearGitlab,
-        bool $enabled
+        bool $enabled,
+        ?string $forgejoUrl = null,
+        #[\SensitiveParameter] string $forgejoToken = '',
+        bool $clearForgejo = false,
+        ?string $forgejoLabels = null
     ): array {
         $allowHttp = Http::allowsPrivateNetworks();
         $githubUrl = rtrim(trim($githubUrl), '/');
         $gitlabUrl = rtrim(trim($gitlabUrl), '/');
-        foreach ([$githubUrl, $gitlabUrl] as $url) {
+        $forgejoUrl = $forgejoUrl === null ? self::rawForgejoUrl() : rtrim(trim($forgejoUrl), '/');
+        foreach ([$githubUrl, $gitlabUrl, $forgejoUrl] as $url) {
             if ($url !== '' && Rules::normalizeServerUrl($url, $allowHttp) === null) {
                 return ['saved' => false, 'changes' => []];
             }
@@ -172,9 +217,23 @@ final class CodeSecurityConfig
             $values[self::GITLAB_URL_KEY] = $gitlabUrl;
             $changes[self::GITLAB_URL_KEY] = $gitlabUrl;
         }
+        if ($forgejoUrl !== self::rawForgejoUrl()) {
+            $values[self::FORGEJO_URL_KEY] = $forgejoUrl;
+            $changes[self::FORGEJO_URL_KEY] = $forgejoUrl;
+        }
+        if ($forgejoLabels !== null) {
+            $labels = Rules::parseLabels($forgejoLabels);
+            // Les étiquettes proposées ne sont pas enregistrées : elles suivent le plugin.
+            $labels = $labels === Rules::DEFAULT_SECURITY_LABELS ? '' : implode(', ', $labels);
+            if ($labels !== (string) (self::values()[self::FORGEJO_LABELS_KEY] ?? '')) {
+                $values[self::FORGEJO_LABELS_KEY] = $labels;
+                $changes[self::FORGEJO_LABELS_KEY] = $labels;
+            }
+        }
         $tokens = [
-            self::GITHUB_TOKEN_KEY => [trim($githubToken), $clearGithub, self::hasGithubToken()],
-            self::GITLAB_TOKEN_KEY => [trim($gitlabToken), $clearGitlab, self::hasGitlabToken()],
+            self::GITHUB_TOKEN_KEY  => [trim($githubToken), $clearGithub, self::hasGithubToken()],
+            self::GITLAB_TOKEN_KEY  => [trim($gitlabToken), $clearGitlab, self::hasGitlabToken()],
+            self::FORGEJO_TOKEN_KEY => [trim($forgejoToken), $clearForgejo, self::hasForgejoToken()],
         ];
         foreach ($tokens as $key => [$token, $clear, $has]) {
             if ($clear && $has) {
@@ -229,6 +288,7 @@ final class CodeSecurityConfig
     {
         return Config::getConfigurationValues(self::CONTEXT, [
             self::GITHUB_TOKEN_KEY, self::GITHUB_URL_KEY, self::GITLAB_TOKEN_KEY, self::GITLAB_URL_KEY,
+            self::FORGEJO_TOKEN_KEY, self::FORGEJO_URL_KEY, self::FORGEJO_LABELS_KEY,
             self::ENABLED_KEY, self::LAST_READ_KEY,
         ]);
     }

@@ -1,0 +1,61 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1255 : carte NIS2 Portugal (DL n.º 125/2025) de la page Référentiels, avec l'accès au registre. #}
+<div class="card mb-3" id="grcmanager-ref-dl125">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h3 class="card-title mb-0"><i class="ti ti-flag me-1"></i>{{ __('NIS2 Portugal: %1$s and %2$s', 'grcmanager')|format(dl125.law, dl125.regulation) }}</h3>
+    <div class="d-flex flex-wrap gap-2">
+      {% if dl125.has_register %}
+        <a class="btn btn-primary btn-sm" href="{{ dl125.register_url }}"><i class="ti ti-list-check me-1"></i>{{ __('Open the NIS2 Portugal register', 'grcmanager') }}</a>
+      {% elseif dl125.can_configure %}
+        <a class="btn btn-primary btn-sm" href="{{ dl125.config_url }}"><i class="ti ti-settings me-1"></i>{{ __('Classify the entities', 'grcmanager') }}</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-2">
+      {{ __('Portuguese transposition of NIS2 (Regime Jurídico da Cibersegurança) and its implementing regulation by the CNCS. Each requirement has its own record in the register of the entity, with its source articles, its QNRCS references and an indicative mapping to ISO 27001 Annex A; the assessment by framework uses these records.', 'grcmanager') }}
+    </p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% for count in dl125.counts %}
+        <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-building me-1"></i>{{ __('%1$s: %2$d requirements', 'grcmanager')|format(count.label, count.count) }}</span>
+      {% endfor %}
+      {% if dl125.own_category %}
+        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-building me-1"></i>{{ __('Your entity: %s', 'grcmanager')|format(dl125.own_category) }}</span>
+      {% endif %}
+    </div>
+    {% for theme in dl125.themes %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ theme.number }}. {{ theme.name }} <span class="text-muted fw-normal">({{ theme.measures|length }})</span></summary>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter mb-0">
+            <tbody>
+              {% for measure in theme.measures %}
+                <tr>
+                  <td class="text-nowrap"><span class="badge bg-blue-subtle text-blue-emphasis">{{ measure.code }}</span></td>
+                  <td>{{ measure.title }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">
+    {{ __('Source: Decree-Law 125/2025 of 4 December 2025 and CNCS Regulation 756/2026, Diário da República. Catalogue proposed by the contributor spyki77 (Portuguese texts, source articles, QNRCS references, mapping to ISO 27001 Annex A); English and French translations and the mapping to NIS2 are made by this project. Only the text published in the Diário da República is authentic.', 'grcmanager') }}
+    <a href="{{ dl125.source_law }}" target="_blank" rel="noopener noreferrer">{{ dl125.law }}</a>,
+    <a href="{{ dl125.source_regulation }}" target="_blank" rel="noopener noreferrer">{{ dl125.regulation }}</a>
+  </div>
+</div>
