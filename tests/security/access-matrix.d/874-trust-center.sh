@@ -34,10 +34,12 @@ expect "retirer de la page un element de A" $publish_a \
 expect "retirer de la page un element de B" $publish_b \
   "$(code -d "unpublish=1&id=$(id trust_reserved_B)&_glpi_csrf_token=$(csrf)" "$T")"
 [ $publish_b = 302 ] && code -d "publish=1&id=$(id trust_reserved_B)&_glpi_csrf_token=$(csrf)" "$T" > /dev/null
-expect "ajouter un element" $grant \
-  "$(code -d "add_item=1&kind=certificate&name=Ajout+matrice+securite&_glpi_csrf_token=$(csrf)" "$T")"
-expect "accorder un lien d'acces" $grant \
-  "$(code -d "grant_token=1&name=Client+matrice+securite&days=2&_glpi_csrf_token=$(csrf)" "$T")"
+if [ -n "$grant" ]; then
+  expect "ajouter un element" "$grant" \
+    "$(code -d "add_item=1&kind=certificate&name=Ajout+matrice+securite&_glpi_csrf_token=$(csrf)" "$T")"
+  expect "accorder un lien d'acces" "$grant" \
+    "$(code -d "grant_token=1&name=Client+matrice+securite&days=2&_glpi_csrf_token=$(csrf)" "$T")"
+fi
 case $ROLE in
   limited|reader|none|general)
     expect "revoquer le lien de B" 403 \
