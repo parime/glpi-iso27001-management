@@ -71,7 +71,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             true
         );
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
-        $entries =array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
+        $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
         foreach (\GlpiPlugin\Grcmanager\Menu::sections() as $parent => $children) {
             // Issues #1039 et #1041 : une rubrique d'un secteur du cœur (Parc, Assistance...) a son entrée
