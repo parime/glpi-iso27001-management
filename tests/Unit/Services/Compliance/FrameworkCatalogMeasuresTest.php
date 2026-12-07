@@ -77,5 +77,6 @@ final class FrameworkCatalogMeasuresTest extends TestCase
     {
         $this->assertSame([], FrameworkCatalogMeasures::measures('custom_3'));
         $this->assertSame([], FrameworkCatalogMeasures::measures(FrameworkSelection::ACN_IT));
+        $this->assertSame([], FrameworkCatalogMeasures::measures(FrameworkSelection::DL125_PT));
     }
 }
