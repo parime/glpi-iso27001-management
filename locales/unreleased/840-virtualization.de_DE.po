@@ -9,7 +9,7 @@ msgid "Virtualization readings deleted."
 msgstr "Lesungen der Virtualisierung gelöscht."
 
 msgid "Not saved: the address must start with https:// (or http:// when internal addresses are allowed), and the token ID must look like user@realm!name."
-msgstr "Nicht gespeichert: Die Adresse muss mit https:// beginnen (oder http://, wenn interne Adressen erlaubt sind), und die Token-ID muss die Form benutzer@realm!name haben."
+msgstr "Nicht gespeichert: Die Adresse muss mit https:// beginnen (oder mit http:// bei erlaubten internen Adressen), und die Token-ID muss die Form benutzer@realm!name haben."
 
 msgid "%s settings saved."
 msgstr "Einstellungen für %s gespeichert."

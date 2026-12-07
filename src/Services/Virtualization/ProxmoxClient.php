@@ -70,7 +70,8 @@ final class ProxmoxClient
         '#^/version$#',
         '#^/cluster/status$#',
         '#^/cluster/resources$#',
-        '#^/nodes/[A-Za-z0-9.\-]+/(qemu|lxc)/\d+/(config|snapshot)$#',
+        // Nom de nœud au format « pve-node » de l'API (lettres, chiffres, tirets internes) : ni « .. » ni « / ».
+        '#^/nodes/[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?/(qemu|lxc)/\d+/(config|snapshot)$#',
     ];
 
     /** @var Transport */

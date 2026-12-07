@@ -131,7 +131,16 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
             'audit@pve!grc',
             'secret-fictif',
             true,
-            static function (string $method, string $url, array $headers, bool $verify) use ($answers, $base, $versionStatus): array {
+            static function (
+                string $method,
+                string $url,
+                array $headers,
+                bool $verify
+            ) use (
+                $answers,
+                $base,
+                $versionStatus
+            ): array {
                 $path = substr($url, strlen($base . '/api2/json'));
                 if ($path === '/version' && $versionStatus !== 200) {
                     return ['status' => $versionStatus, 'body' => '', 'retry_after' => 0];
@@ -161,7 +170,11 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
                 }
                 [$status, $body] = $answers[$key];
 
-                return ['status' => (int) $status, 'body' => $body === null ? '' : (string) json_encode($body), 'retry_after' => 0];
+                return [
+                    'status'      => (int) $status,
+                    'body'        => $body === null ? '' : (string) json_encode($body),
+                    'retry_after' => 0,
+                ];
             }
         );
     }
@@ -204,7 +217,10 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
     {
         $result = Virtualization::read([Rules::SOURCE_PROXMOX => self::proxmox()]);
         $this->assertSame('', $result['error']);
-        $this->assertSame(['error' => '', 'hosts' => 2, 'vms' => 4, 'truncated' => false], $result['sources']['proxmox']);
+        $this->assertSame(
+            ['error' => '', 'hosts' => 2, 'vms' => 4, 'truncated' => false],
+            $result['sources']['proxmox']
+        );
         $this->assertSame(4, countElementsInTable(VirtualizationTables::VMS, ['entities_id' => $this->entity]));
 
         $summary = Virtualization::summary();

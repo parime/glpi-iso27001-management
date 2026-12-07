@@ -156,9 +156,15 @@ class Virtualization extends CommonGLPI
     public static function powerInfos(): array
     {
         return [
-            'running'   => ['label' => __('Running', 'grcmanager'), 'color' => 'success', 'icon' => 'ti ti-player-play'],
-            'stopped'   => ['label' => __('Stopped', 'grcmanager'), 'color' => 'secondary', 'icon' => 'ti ti-player-stop'],
-            'suspended' => ['label' => __('Suspended', 'grcmanager'), 'color' => 'warning', 'icon' => 'ti ti-player-pause'],
+            'running'   => [
+                'label' => __('Running', 'grcmanager'), 'color' => 'success', 'icon' => 'ti ti-player-play',
+            ],
+            'stopped'   => [
+                'label' => __('Stopped', 'grcmanager'), 'color' => 'secondary', 'icon' => 'ti ti-player-stop',
+            ],
+            'suspended' => [
+                'label' => __('Suspended', 'grcmanager'), 'color' => 'warning', 'icon' => 'ti ti-player-pause',
+            ],
         ];
     }
 
@@ -189,7 +195,10 @@ class Virtualization extends CommonGLPI
                     . 'certificate of the server.',
                 'grcmanager'
             ), $name),
-            ProxmoxClient::ERROR_REFUSED      => sprintf(__('Refused: the connector only reads from %s.', 'grcmanager'), $name),
+            ProxmoxClient::ERROR_REFUSED      => sprintf(
+                __('Refused: the connector only reads from %s.', 'grcmanager'),
+                $name
+            ),
             'rights'                          => __('You are not allowed to do this.', 'grcmanager'),
             default                           => sprintf(__('%s returned an unexpected answer.', 'grcmanager'), $name),
         };
@@ -630,7 +639,8 @@ class Virtualization extends CommonGLPI
             if ($key === null && !$visible((int) $row['entities_id'])) {
                 continue;
             }
-            $oldest = $row['date_snapshot_oldest'] !== null ? (int) strtotime((string) $row['date_snapshot_oldest']) : null;
+            $oldest = $row['date_snapshot_oldest'] !== null
+                ? (int) strtotime((string) $row['date_snapshot_oldest']) : null;
             $vms[] = [
                 'id'              => (int) $row['id'],
                 'source'          => (string) $row['source'],
@@ -813,7 +823,10 @@ class Virtualization extends CommonGLPI
     public static function cronInfo(string $name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Virtualization: reads the hosts and VMs of Proxmox VE and vCenter (read only)', 'grcmanager')]
+            ? ['description' => __(
+                'Virtualization: reads the hosts and VMs of Proxmox VE and vCenter (read only)',
+                'grcmanager'
+            )]
             : [];
     }
 
@@ -962,7 +975,10 @@ class Virtualization extends CommonGLPI
         ) {
             return false;
         }
-        TemplateRenderer::getInstance()->display('@grcmanager/_virtualization_item_tab.html.twig', self::tabData($item));
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/_virtualization_item_tab.html.twig',
+            self::tabData($item)
+        );
 
         return true;
     }
@@ -1011,7 +1027,10 @@ class Virtualization extends CommonGLPI
     {
         $key = $item::class . ':' . (int) $item->getID();
 
-        return array_values(array_filter(self::data()['vms'], static fn (array $vm): bool => $vm['asset_key'] === $key));
+        return array_values(array_filter(
+            self::data()['vms'],
+            static fn (array $vm): bool => $vm['asset_key'] === $key
+        ));
     }
 
     /**

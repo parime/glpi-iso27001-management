@@ -31,7 +31,10 @@ final class VirtualizationRulesTest extends TestCase
     public function testBaseUrlIsNormalized(): void
     {
         $this->assertSame('https://pve.example.test:8006', Rules::normalizeBaseUrl('https://pve.example.test:8006/'));
-        $this->assertSame('https://pve.example.test:8006', Rules::normalizeBaseUrl('https://pve.example.test:8006/api2/json'));
+        $this->assertSame(
+            'https://pve.example.test:8006',
+            Rules::normalizeBaseUrl('https://pve.example.test:8006/api2/json')
+        );
         $this->assertSame('https://vcenter.example.test', Rules::normalizeBaseUrl('https://vcenter.example.test/ui'));
         $this->assertSame('https://vcenter.example.test', Rules::normalizeBaseUrl('https://vcenter.example.test/api/'));
         $this->assertNull(Rules::normalizeBaseUrl('http://pve.example.test'));

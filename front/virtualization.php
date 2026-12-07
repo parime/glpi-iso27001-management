@@ -64,7 +64,11 @@ if (isset($_POST['clear_virtualization'])) {
     $back('grc-virtualization-connection');
 }
 
-\GlpiPlugin\Grcmanager\Menu::header(Virtualization::class, Virtualization::getTypeName(), Virtualization::getSearchURL());
+\GlpiPlugin\Grcmanager\Menu::header(
+    Virtualization::class,
+    Virtualization::getTypeName(),
+    Virtualization::getSearchURL()
+);
 // Rubrique Parc > Sécurité du parc : barre d'onglets commune.
 \GlpiPlugin\Grcmanager\Menu::showSection(Virtualization::class);
 // Encadré « À quoi sert cette page ? ».

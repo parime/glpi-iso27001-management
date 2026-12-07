@@ -120,7 +120,10 @@ final class VCenterClientTest extends TestCase
         $first = $this->calls[0];
         $last = $this->calls[count($this->calls) - 1];
         $this->assertSame('POST', $first['method']);
-        $this->assertSame('Basic ' . base64_encode(self::USER . ':' . self::PASSWORD), $first['headers']['Authorization']);
+        $this->assertSame(
+            'Basic ' . base64_encode(self::USER . ':' . self::PASSWORD),
+            $first['headers']['Authorization']
+        );
         $this->assertSame('DELETE', $last['method']);
         foreach (array_slice($this->calls, 1) as $call) {
             $this->assertSame('fictive-session-0001', $call['headers']['vmware-api-session-id']);
