@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 17:08+0000\n"
+"POT-Creation-Date: 2026-12-07 20:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,7 +91,7 @@ msgstr ""
 
 #: front/adsecurityaudit.php:117 front/adsecurityaudit.php:201
 #: front/backupcoverage.php:68 front/cloudsecurity.php:111
-#: front/logcoverage.php:68 front/mfacoverage.php:68
+#: front/logcoverage.php:92 front/mfacoverage.php:68
 #: front/privilegedvault.php:71 front/scannerimport.php:123
 #: front/shareaccess.php:121
 msgid "Import deleted."
@@ -165,7 +165,7 @@ msgid "Export PDF"
 msgstr ""
 
 #: front/audit.php:51 front/auditcoverage.php:33
-#: src/CertificationReadiness.php:1031 templates/audit_checklist_tab.html.twig
+#: src/CertificationReadiness.php:1037 templates/audit_checklist_tab.html.twig
 #: templates/audit_coverage.html.twig templates/audit_programme.html.twig
 msgid "Audit programme coverage"
 msgstr ""
@@ -178,7 +178,7 @@ msgstr ""
 #: front/networkflow.report.php:31 front/processingactivity.export.php:64
 #: front/risk.report.php:46 src/AccessReview.php:858 src/AcnRequirement.php:805
 #: src/Audit.php:650 src/CertificationFinding.php:423
-#: src/CertificationReadiness.php:1569 src/CertificationResponse.php:433
+#: src/CertificationReadiness.php:1575 src/CertificationResponse.php:433
 #: src/CompetenceMatrix.php:899 src/ConsistencyCheck.php:1570
 #: src/ContextItem.php:904 src/ControlTest.php:995 src/CrisisExercise.php:680
 #: src/CrisisScenario.php:942 src/Dl125Requirement.php:609 src/Dpia.php:443
@@ -952,7 +952,16 @@ msgid ""
 "%1$d host(s) imported: %2$d matched with a GLPI asset, %3$d not matched."
 msgstr ""
 
-#: front/logcoverage.php:84
+#: front/logcoverage.php:74
+msgid "The previous import is kept."
+msgstr ""
+
+#: front/logcoverage.php:80
+#, php-format
+msgid "%1$d host(s) read: %2$d matched with a GLPI asset, %3$d not matched."
+msgstr ""
+
+#: front/logcoverage.php:108
 msgid "Log platform declaration saved."
 msgstr ""
 
@@ -3577,7 +3586,7 @@ msgid "You do not have the right to import a report."
 msgstr ""
 
 #: src/AdAttackPath.php:91 src/AdSecurityAudit.php:262
-#: src/BackupCoverage.php:256 src/LogCoverage.php:210 src/MfaCoverage.php:206
+#: src/BackupCoverage.php:256 src/LogCoverage.php:216 src/MfaCoverage.php:206
 #: src/PrivilegedVault.php:212 src/ProductSbom.php:253 src/ShareAccess.php:293
 msgid "The file could not be read."
 msgstr ""
@@ -5140,12 +5149,12 @@ msgstr ""
 msgid "Critical assets and servers"
 msgstr ""
 
-#: src/BackupCoverage.php:237 src/LogCoverage.php:172
+#: src/BackupCoverage.php:237 src/LogCoverage.php:178
 #: src/ZabbixMonitoring.php:181
 msgid "Critical assets only"
 msgstr ""
 
-#: src/BackupCoverage.php:238 src/LogCoverage.php:173
+#: src/BackupCoverage.php:238 src/LogCoverage.php:179
 #: src/ZabbixMonitoring.php:182
 msgid "All computers and network devices"
 msgstr ""
@@ -5162,8 +5171,8 @@ msgid ""
 "last backup, backup-time, end time or date)."
 msgstr ""
 
-#: src/BackupCoverage.php:255 src/CloudSecurity.php:244 src/LogCoverage.php:209
-#: src/ScannerImport.php:164
+#: src/BackupCoverage.php:255 src/CloudSecurity.php:244 src/LogCoverage.php:215
+#: src/LogCoverage.php:843 src/ScannerImport.php:164
 msgid "You do not have the right to import."
 msgstr ""
 
@@ -6259,165 +6268,165 @@ msgstr ""
 msgid "Statement of Applicability"
 msgstr ""
 
-#: src/CertificationReadiness.php:885
+#: src/CertificationReadiness.php:891
 #, php-format
 msgid "Objectives: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:886
+#: src/CertificationReadiness.php:892
 #, php-format
 msgid "With at least one measurement: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:904
+#: src/CertificationReadiness.php:910
 #, php-format
 msgid "ISMS functions: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:905
+#: src/CertificationReadiness.php:911
 #, php-format
 msgid "Functions without required competences: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:908
+#: src/CertificationReadiness.php:914
 #, php-format
 msgid "Functions that nobody holds: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:912
+#: src/CertificationReadiness.php:918
 #, php-format
 msgid "Competence gaps: %1$d, of which %2$d without a planned training"
 msgstr ""
 
-#: src/CertificationReadiness.php:917
+#: src/CertificationReadiness.php:923
 #, php-format
 msgid "Archived competence files: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:947
+#: src/CertificationReadiness.php:953
 #, php-format
 msgid "Trainings and sessions: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:949
+#: src/CertificationReadiness.php:955
 #, php-format
 msgid "Delivered in the last %1$d months: %2$d"
 msgstr ""
 
-#: src/CertificationReadiness.php:956
+#: src/CertificationReadiness.php:962
 #, php-format
 msgid "Participants who completed their training: %1$d %% (target: %2$d %%)"
 msgstr ""
 
-#: src/CertificationReadiness.php:988
+#: src/CertificationReadiness.php:994
 #, php-format
 msgid "Exercises in the last %1$d months: %2$d"
 msgstr ""
 
-#: src/CertificationReadiness.php:992
+#: src/CertificationReadiness.php:998
 #, php-format
 msgid "With a validated review: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1018
+#: src/CertificationReadiness.php:1024
 #, php-format
 msgid "Last internal audit completed on %s"
 msgstr ""
 
-#: src/CertificationReadiness.php:1019
+#: src/CertificationReadiness.php:1025
 msgid "No internal audit completed yet"
 msgstr ""
 
-#: src/CertificationReadiness.php:1021
+#: src/CertificationReadiness.php:1027
 #, php-format
 msgid ""
 "Audit programme coverage: %1$d %% (%2$d of %3$d requirements and controls)"
 msgstr ""
 
-#: src/CertificationReadiness.php:1026
+#: src/CertificationReadiness.php:1032
 #, php-format
 msgid "Coverage target: %d %%"
 msgstr ""
 
-#: src/CertificationReadiness.php:1069
+#: src/CertificationReadiness.php:1075
 msgid "Open the last management review"
 msgstr ""
 
-#: src/CertificationReadiness.php:1079
+#: src/CertificationReadiness.php:1085
 #, php-format
 msgid "Last management review completed on %s"
 msgstr ""
 
-#: src/CertificationReadiness.php:1080
+#: src/CertificationReadiness.php:1086
 msgid "No management review completed yet"
 msgstr ""
 
-#: src/CertificationReadiness.php:1082
+#: src/CertificationReadiness.php:1088
 msgid "Input file prepared for the last review"
 msgstr ""
 
-#: src/CertificationReadiness.php:1083
+#: src/CertificationReadiness.php:1089
 msgid "No input file prepared for the last review"
 msgstr ""
 
-#: src/CertificationReadiness.php:1113
+#: src/CertificationReadiness.php:1119
 #, php-format
 msgid "Open nonconformities: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1114 templates/_gap_stock_evidence.html.twig
+#: src/CertificationReadiness.php:1120 templates/_gap_stock_evidence.html.twig
 #, php-format
 msgid "Overdue: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1115
+#: src/CertificationReadiness.php:1121
 #, php-format
 msgid "Closed without a corrective action: %d"
 msgstr ""
 
-#: src/CertificationReadiness.php:1124
+#: src/CertificationReadiness.php:1130
 #, php-format
 msgid ""
 "Findings of previous certification audits not lifted: %1$d (including %2$d "
 "nonconformities)"
 msgstr ""
 
-#: src/CertificationReadiness.php:1140
+#: src/CertificationReadiness.php:1146
 #, php-format
 msgid ""
 "To send to the certification body: %1$d action plans and %2$d evidence "
 "(overdue: %3$d)"
 msgstr ""
 
-#: src/CertificationReadiness.php:1289
+#: src/CertificationReadiness.php:1295
 #, php-format
 msgid ""
 "\"%1$s\" is advised after \"%2$s\", which relies on it: check the advised "
 "deadlines."
 msgstr ""
 
-#: src/CertificationReadiness.php:1307 src/MantraAwareness.php:604
+#: src/CertificationReadiness.php:1313 src/MantraAwareness.php:604
 #: src/Objective.php:91 src/Objective.php:281
 msgid "On track"
 msgstr ""
 
-#: src/CertificationReadiness.php:1312
+#: src/CertificationReadiness.php:1318
 #: templates/certification_readiness.html.twig
 #: templates/pdf/certification_readiness_report.html.twig
 msgid "At risk of being late"
 msgstr ""
 
-#: src/CertificationReadiness.php:1317
+#: src/CertificationReadiness.php:1323
 #: templates/certification_readiness.html.twig
 #: templates/pdf/certification_readiness_report.html.twig
 msgid "Advised deadline passed"
 msgstr ""
 
-#: src/CertificationReadiness.php:1502
+#: src/CertificationReadiness.php:1508
 msgid "Advised deadline for the certification"
 msgstr ""
 
-#: src/CertificationReadiness.php:1508
+#: src/CertificationReadiness.php:1514
 #: src/NotificationTargetReadinessAlert.php:94
 #: templates/certification_readiness.html.twig
 #: templates/config/blocks/_certification_readiness.html.twig
@@ -6425,7 +6434,7 @@ msgstr ""
 msgid "Target date of the certification audit"
 msgstr ""
 
-#: src/CertificationReadiness.php:1567
+#: src/CertificationReadiness.php:1573
 msgid "Certification readiness report"
 msgstr ""
 
@@ -7458,6 +7467,7 @@ msgstr ""
 
 #: src/Config/Block/DelegationBlock.php:72
 #: src/Config/Block/IsmsRolesBlock.php:83
+#: src/Config/Block/LogApiConnectorBlock.php:124
 #: src/Config/Block/PrivilegedVaultPolicyBlock.php:90
 #: src/Config/Block/SupplierPortalBlock.php:75
 #: src/Config/Block/UptimeKumaConnectorBlock.php:174
@@ -7584,6 +7594,28 @@ msgstr ""
 
 #: src/Config/Block/LicenseWatchBlock.php:112
 msgid "Watched publishers saved."
+msgstr ""
+
+#: src/Config/Block/LogApiConnectorBlock.php:126
+msgid "Unknown log platform."
+msgstr ""
+
+#: src/Config/Block/LogApiConnectorBlock.php:156
+msgid ""
+"Not saved: check the address (https://, or http:// when internal addresses "
+"are allowed, without user name, password or parameters), the index and the "
+"field names."
+msgstr ""
+
+#: src/Config/Block/LogApiConnectorBlock.php:167
+#, php-format
+msgid "%s settings saved."
+msgstr ""
+
+#: src/Config/Block/LogApiConnectorBlock.php:186
+#, php-format
+msgid ""
+"Connection to %1$s succeeded: %2$d host(s) sent logs during the period read."
 msgstr ""
 
 #: src/Config/Block/LogCoverageBlock.php:98
@@ -13371,6 +13403,11 @@ msgstr ""
 msgid "Mean time to close gaps (days, 12 months)"
 msgstr ""
 
+#: src/Feature/LogCoverageFeature.php:36 src/LogCoverage.php:639
+#: templates/log_coverage.html.twig
+msgid "Critical assets without logging"
+msgstr ""
+
 #: src/Feature/LossEventFeature.php:42
 msgid "Loss events"
 msgstr ""
@@ -14809,63 +14846,131 @@ msgstr ""
 msgid "From orange"
 msgstr ""
 
-#: src/LogCoverage.php:74 templates/backup_coverage.html.twig
+#: src/LogCoverage.php:80 templates/backup_coverage.html.twig
 #: templates/control_form.html.twig
 msgid "Logging coverage"
 msgstr ""
 
-#: src/LogCoverage.php:133
+#: src/LogCoverage.php:139
 msgid "Syslog server"
 msgstr ""
 
-#: src/LogCoverage.php:134
+#: src/LogCoverage.php:140
 msgid "Other log platform"
 msgstr ""
 
-#: src/LogCoverage.php:145
+#: src/LogCoverage.php:151
 msgid "No logs received"
 msgstr ""
 
-#: src/LogCoverage.php:148
+#: src/LogCoverage.php:154
 msgid "No log platform knows this asset (name or IP address)."
 msgstr ""
 
-#: src/LogCoverage.php:151
+#: src/LogCoverage.php:157
 msgid "Logs stopped"
 msgstr ""
 
-#: src/LogCoverage.php:154
+#: src/LogCoverage.php:160
 msgid "The last event received is older than the threshold."
 msgstr ""
 
-#: src/LogCoverage.php:157
+#: src/LogCoverage.php:163
 msgid "Logs received"
 msgstr ""
 
-#: src/LogCoverage.php:160
+#: src/LogCoverage.php:166
 msgid "A log platform received an event from this asset recently."
 msgstr ""
 
-#: src/LogCoverage.php:171 src/ZabbixMonitoring.php:180
+#: src/LogCoverage.php:177 src/ZabbixMonitoring.php:180
 msgid "Critical assets, servers and network devices"
 msgstr ""
 
-#: src/LogCoverage.php:184
+#: src/LogCoverage.php:190
 msgid "Long enough"
 msgstr ""
 
-#: src/LogCoverage.php:189
+#: src/LogCoverage.php:195
 msgid "Too short"
 msgstr ""
 
-#: src/LogCoverage.php:194 templates/disk_encryption.html.twig
+#: src/LogCoverage.php:200 templates/disk_encryption.html.twig
 msgid "Not declared"
 msgstr ""
 
-#: src/LogCoverage.php:205
+#: src/LogCoverage.php:211
 msgid ""
 "The file has no column for the host name or IP address (for example host, "
 "hostname, source, agent.name or ip)."
+msgstr ""
+
+#: src/LogCoverage.php:666
+#, php-format
+msgid "Logging: %1$d of %2$d critical asset(s) do not send their logs"
+msgstr ""
+
+#: src/LogCoverage.php:674
+#, php-format
+msgid "Logging: retention shorter than the policy on %d platform"
+msgid_plural "Logging: retention shorter than the policy on %d platforms"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/LogCoverage.php:799
+#, php-format
+msgid ""
+"%s is not configured: enter the address of the server and the secret in the "
+"configuration."
+msgstr ""
+
+#: src/LogCoverage.php:805
+#, php-format
+msgid "%s refused the secret: check the token, the API key or the password."
+msgstr ""
+
+#: src/LogCoverage.php:809
+#, php-format
+msgid ""
+"Access refused by %s: give the account the right to search the logs (read "
+"only)."
+msgstr ""
+
+#: src/LogCoverage.php:813
+#, php-format
+msgid ""
+"%s answered \"not found\": check the address, the index or the field names."
+msgstr ""
+
+#: src/LogCoverage.php:818
+#, php-format
+msgid ""
+"The %s server has an internal address: an administrator must allow internal "
+"addresses in the configuration of the plugin."
+msgstr ""
+
+#: src/LogCoverage.php:826
+#, php-format
+msgid ""
+"The %s server could not be reached: check the address, the port, the network "
+"and the certificate."
+msgstr ""
+
+#: src/LogCoverage.php:832
+#, php-format
+msgid "%s returned a partial answer: nothing was replaced. Try again later."
+msgstr ""
+
+#: src/LogCoverage.php:837
+#, php-format
+msgid ""
+"%1$s returned more than %2$d hosts: nothing was replaced. Import a CSV file "
+"instead."
+msgstr ""
+
+#: src/LogCoverage.php:845
+#, php-format
+msgid "%s returned an unexpected answer: nothing was replaced."
 msgstr ""
 
 #: src/LossEvent.php:93
@@ -26510,12 +26615,13 @@ msgstr ""
 #: templates/backup_coverage.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_okta_mfa_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
-#: templates/mfa_coverage.html.twig templates/privileged_vault.html.twig
-#: templates/share_access.html.twig
+#: templates/log_coverage.html.twig templates/mfa_coverage.html.twig
+#: templates/privileged_vault.html.twig templates/share_access.html.twig
 msgid "Read only"
 msgstr ""
 
@@ -26923,11 +27029,13 @@ msgstr ""
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_okta_mfa_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
-#: templates/uptime_kuma.html.twig templates/zabbix_monitoring.html.twig
+#: templates/log_coverage.html.twig templates/uptime_kuma.html.twig
+#: templates/zabbix_monitoring.html.twig
 #, php-format
 msgid "Last reading: %s"
 msgstr ""
@@ -31673,6 +31781,7 @@ msgstr ""
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_okta_mfa_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
@@ -31777,6 +31886,7 @@ msgstr ""
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_okta_mfa_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
@@ -32827,7 +32937,8 @@ msgstr ""
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
-#: templates/uptime_kuma.html.twig templates/zabbix_monitoring.html.twig
+#: templates/log_coverage.html.twig templates/uptime_kuma.html.twig
+#: templates/zabbix_monitoring.html.twig
 msgid "No reading yet."
 msgstr ""
 
@@ -33673,6 +33784,7 @@ msgstr ""
 
 #: templates/config/blocks/_backup_settings.html.twig
 #: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
@@ -33716,6 +33828,7 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 msgid "Delete the saved secret"
 msgstr ""
@@ -33737,6 +33850,7 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_code_hosting_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_outgoing_http.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
@@ -33747,12 +33861,14 @@ msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 msgid "Secret saved"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 msgid "Secret saved (leave empty to keep it)"
 msgstr ""
@@ -33768,6 +33884,7 @@ msgstr ""
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
 #: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_okta_mfa_connector.html.twig
@@ -34604,6 +34721,7 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mantra_connector.html.twig
 msgid ""
 "The secret is encrypted with the GLPI key, never displayed again nor logged."
@@ -34989,6 +35107,131 @@ msgstr ""
 
 #: templates/config/blocks/_license_watch.html.twig
 msgid "Watched publishers (one per line)"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"A host whose last event is older than this period is not returned by the "
+"platform: it then appears without logs."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/config/blocks/_veeam_connector.html.twig
+msgid ""
+"A server with an internal address requires an administrator to allow "
+"internal addresses in the configuration page of the plugin."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "API key or password"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Access token"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Address of the server"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Authentication"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Authentication token"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Date field"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Elastic API key"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"Elastic: create an API key with only the \"read\" privilege on the log "
+"indices, and paste its encoded value. OpenSearch: create a user with read "
+"access to the indices and give its password."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"GLPI runs the search \"| metadata type=hosts index=...\" on these indices "
+"(separated by spaces, * for all the non-internal indices)."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"Graylog 5.0 or later (search scripting API). The messages are grouped by "
+"this field (source by default) with the date of the most recent one."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"Graylog: create an access token for a user who can only search the streams "
+"(Reader role), in System > Users and Teams > Edit tokens."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Host field"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Indices"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"Indices separated by commas, wildcards allowed (for example logs-*,filebeat-"
+"*). The host field must be a keyword field (host.name in the ECS schema, or "
+"host.keyword)."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/log_coverage.html.twig
+#, php-format
+msgid "Last reading failed: %s"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Only with a user name and password."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Period read (days)"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/config/blocks/_veeam_connector.html.twig
+msgid "Read-only account"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid ""
+"Splunk: create an authentication token for a user with a role that can "
+"search the indices (management port 8089 by default). Splunk keeps the "
+"search job for 5 minutes."
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+msgid "User name and password (OpenSearch, Elastic)"
+msgstr ""
+
+#: templates/config/blocks/_log_api_connector.html.twig
+#, php-format
+msgid ""
+"When the logging coverage page reads a platform, GLPI asks the platform "
+"which hosts sent logs during the last %d days, and the date of their last "
+"event. The result replaces the import of this platform in the current "
+"entity; a reading that fails replaces nothing. No log content is read or "
+"kept, nothing is changed on the platform and nothing runs automatically."
 msgstr ""
 
 #: templates/config/blocks/_log_coverage.html.twig
@@ -36009,12 +36252,6 @@ msgid "Warn before a certificate expires (days)"
 msgstr ""
 
 #: templates/config/blocks/_veeam_connector.html.twig
-msgid ""
-"A server with an internal address requires an administrator to allow "
-"internal addresses in the configuration page of the plugin."
-msgstr ""
-
-#: templates/config/blocks/_veeam_connector.html.twig
 msgid "Address of the Veeam server"
 msgstr ""
 
@@ -36045,10 +36282,6 @@ msgstr ""
 
 #: templates/config/blocks/_veeam_connector.html.twig
 msgid "REST API revision"
-msgstr ""
-
-#: templates/config/blocks/_veeam_connector.html.twig
-msgid "Read-only account"
 msgstr ""
 
 #: templates/config/blocks/_veeam_connector.html.twig
@@ -41359,6 +41592,13 @@ msgstr ""
 
 #: templates/log_coverage.html.twig
 #, php-format
+msgid "%d host without date"
+msgid_plural "%d hosts without date"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/log_coverage.html.twig
+#, php-format
 msgid "%d log platform"
 msgid_plural "%d log platforms"
 msgstr[0] ""
@@ -41391,7 +41631,11 @@ msgid "Comment (where the setting can be checked)"
 msgstr ""
 
 #: templates/log_coverage.html.twig
-msgid "Critical assets without logging"
+msgid "Connection settings"
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid "Date unknown"
 msgstr ""
 
 #: templates/log_coverage.html.twig
@@ -41421,6 +41665,20 @@ msgid ""
 msgstr ""
 
 #: templates/log_coverage.html.twig
+#, php-format
+msgid ""
+"GLPI asks the platform which hosts sent logs during the last %d days. The "
+"result replaces the import of this platform in the current entity; a reading "
+"that fails replaces nothing."
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid ""
+"Graylog, Elastic / OpenSearch and Splunk can be read directly, without a CSV "
+"file, once their connection is set in the configuration (Connectors tab)."
+msgstr ""
+
+#: templates/log_coverage.html.twig
 msgid ""
 "Graylog, Elastic or OpenSearch: a table of the sources with the most recent "
 "timestamp (columns source or host.name, and last timestamp), exported as CSV."
@@ -41428,6 +41686,10 @@ msgstr ""
 
 #: templates/log_coverage.html.twig templates/scanner_import.html.twig
 msgid "Hosts"
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid "Hosts known without the date of their last event"
 msgstr ""
 
 #: templates/log_coverage.html.twig
@@ -41466,6 +41728,19 @@ msgstr ""
 
 #: templates/log_coverage.html.twig
 msgid "Platforms without declared clock synchronization"
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid "Read by API"
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid "Read directly by API"
+msgstr ""
+
+#: templates/log_coverage.html.twig
+#, php-format
+msgid "Read now from %s"
 msgstr ""
 
 #: templates/log_coverage.html.twig
@@ -41508,11 +41783,23 @@ msgstr ""
 
 #: templates/log_coverage.html.twig
 msgid ""
+"The Wazuh plugin does not give the date of the last contact of the agents: "
+"an active agent is counted as sending its logs, with an unknown date. Import "
+"a Wazuh export with the lastKeepAlive column to know the date."
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid ""
 "The Wazuh plugin is active: its active agents are read directly, read-only."
 msgstr ""
 
 #: templates/log_coverage.html.twig
 msgid "The clocks of the sources and of the platform are synchronized"
+msgstr ""
+
+#: templates/log_coverage.html.twig
+msgid ""
+"The platform knows this asset but does not give the date of its last event."
 msgstr ""
 
 #: templates/log_coverage.html.twig
