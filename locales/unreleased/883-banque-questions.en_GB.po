@@ -1,0 +1,246 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d cycle(s) opened, %2$d reminder(s) sent."
+msgstr "%1$d cycle(s) opened, %2$d reminder(s) sent."
+
+msgid "%1$s - cycle %2$d"
+msgstr "%1$s - cycle %2$d"
+
+msgid "%d participant(s) called at each cycle"
+msgstr "%d participant(s) called at each cycle"
+
+msgid "0: single programme. 12: once a year."
+msgstr "0: single programme. 12: once a year."
+
+msgid "1 for the first line, 2 for the second... The answers are shown to each participant in a different order."
+msgstr "1 for the first line, 2 for the second... The answers are shown to each participant in a different order."
+
+msgid "Active (can be drawn)"
+msgstr "Active (can be drawn)"
+
+msgid "Active questions"
+msgstr "Active questions"
+
+msgid "Add a question"
+msgstr "Add a question"
+
+msgid "Add participants to this training to open a cycle."
+msgstr "Add participants to this training to open a cycle."
+
+msgid "Between 0 (no reminder) and %d. Default: 3."
+msgstr "Between 0 (no reminder) and %d. Default: 3."
+
+msgid "Between 1 and %d. Default: 7."
+msgstr "Between 1 and %d. Default: 7."
+
+msgid "Cycle opened: its session has been created."
+msgstr "Cycle opened: its session has been created."
+
+msgid "Days between two reminders"
+msgstr "Days between two reminders"
+
+msgid "Delete this question?"
+msgstr "Delete this question?"
+
+msgid "Draw of the questions"
+msgstr "Draw of the questions"
+
+msgid "Due date of each cycle, counted from its opening."
+msgstr "Due date of each cycle, counted from its opening."
+
+msgid "Each theme is drawn in turn, so that every participant gets questions on every theme."
+msgstr "Each theme is drawn in turn, so that every participant gets questions on every theme."
+
+msgid "Empty: default value of the plugin settings (%d)."
+msgstr "Empty: default value of the plugin settings (%d)."
+
+msgid "Empty: default value of the plugin settings (%d). 0: no reminder."
+msgstr "Empty: default value of the plugin settings (%d). 0: no reminder."
+
+msgid "Give at least two answers, one per line."
+msgstr "Give at least two answers, one per line."
+
+msgid "Give the number of the right answer, as shown in the list."
+msgstr "Give the number of the right answer, as shown in the list."
+
+msgid "History of the cycles"
+msgstr "History of the cycles"
+
+msgid "If the bank has fewer active questions, each participant gets all of them, in a different order."
+msgstr "If the bank has fewer active questions, each participant gets all of them, in a different order."
+
+msgid "Next cycle: %s"
+msgstr "Next cycle: %s"
+
+msgid "No cycle opened yet."
+msgstr "No cycle opened yet."
+
+msgid "Not passed"
+msgstr "Not passed"
+
+msgid "Number of reminders"
+msgstr "Number of reminders"
+
+msgid "Number of the right answer"
+msgstr "Number of the right answer"
+
+msgid "Online quiz"
+msgstr "Online quiz"
+
+msgid "Open a new cycle now? A session is created with the participants of this programme."
+msgstr "Open a new cycle now? A session is created with the participants of this programme."
+
+msgid "Open the first cycle"
+msgstr "Open the first cycle"
+
+msgid "Open the next cycle now"
+msgstr "Open the next cycle now"
+
+msgid "Opened by the automatic task"
+msgstr "Opened by the automatic task"
+
+msgid "Opening a cycle creates a new session of this training with the participants of this form, to be done before the due date: it is the new obligation of each of them. The sessions of the previous cycles stay, with their results, as evidence of the training over time."
+msgstr "Opening a cycle creates a new session of this training with the participants of this form, to be done before the due date: it is the new obligation of each of them. The sessions of the previous cycles stay, with their results, as evidence of the training over time."
+
+msgid "Optional, for example \"Passwords\" or \"Phishing\"."
+msgstr "Optional, for example \"Passwords\" or \"Phishing\"."
+
+msgid "Participants who have not done the training yet"
+msgstr "Participants who have not done the training yet"
+
+msgid "Pass mark: %d %% of right answers (pass threshold of the training)."
+msgstr "Pass mark: %d %% of right answers (pass threshold of the training)."
+
+msgid "Pass mark: %d %% of right answers. Set a pass threshold on the training form to change it."
+msgstr "Pass mark: %d %% of right answers. Set a pass threshold on the training form to change it."
+
+msgid "Programme and cycles"
+msgstr "Programme and cycles"
+
+msgid "Programme settings saved."
+msgstr "Programme settings saved."
+
+msgid "Proposed answers, one per line"
+msgstr "Proposed answers, one per line"
+
+msgid "Question bank"
+msgstr "Question bank"
+
+msgid "Question deleted."
+msgstr "Question deleted."
+
+msgid "Question saved."
+msgstr "Question saved."
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "Questions per participant"
+msgstr "Questions per participant"
+
+msgid "Quiz not passed: %1$d right answers out of %2$d. You can take it again: new questions will be drawn."
+msgstr "Quiz not passed: %1$d right answers out of %2$d. You can take it again: new questions will be drawn."
+
+msgid "Quiz passed: %1$d right answers out of %2$d."
+msgstr "Quiz passed: %1$d right answers out of %2$d."
+
+msgid "Quiz settings saved."
+msgstr "Quiz settings saved."
+
+msgid "Quiz: %s"
+msgstr "Quiz: %s"
+
+msgid "Quizzes sent"
+msgstr "Quizzes sent"
+
+msgid "Reminders sent"
+msgstr "Reminders sent"
+
+msgid "Reminders: %1$d, every %2$d days"
+msgstr "Reminders: %1$d, every %2$d days"
+
+msgid "Repeat every (months)"
+msgstr "Repeat every (months)"
+
+msgid "Repeated every %d months"
+msgstr "Repeated every %d months"
+
+msgid "Right answer"
+msgstr "Right answer"
+
+msgid "Send your answers? You cannot change them afterwards."
+msgstr "Send your answers? You cannot change them afterwards."
+
+msgid "Session deleted"
+msgstr "Session deleted"
+
+msgid "Single programme"
+msgstr "Single programme"
+
+msgid "Some trainings have an online quiz: start it here, answer every question, then send your answers. Your questions are drawn for you; reloading the page keeps them."
+msgstr "Some trainings have an online quiz: start it here, answer every question, then send your answers. Your questions are drawn for you; reloading the page keeps them."
+
+msgid "Spread the questions across the themes"
+msgstr "Spread the questions across the themes"
+
+msgid "Start the quiz"
+msgstr "Start the quiz"
+
+msgid "Take the quiz again"
+msgstr "Take the quiz again"
+
+msgid "The automatic task \"trainingcycle\" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task."
+msgstr "The automatic task \"trainingcycle\" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task."
+
+msgid "The bank is empty: this training has no online quiz yet."
+msgstr "The bank is empty: this training has no online quiz yet."
+
+msgid "The question could not be saved."
+msgstr "The question could not be saved."
+
+msgid "Themes:"
+msgstr "Themes:"
+
+msgid "These answers have already been sent."
+msgstr "These answers have already been sent."
+
+msgid "This programme is single: its cycle has already been opened."
+msgstr "This programme is single: its cycle has already been opened."
+
+msgid "This quiz is not yours."
+msgstr "This quiz is not yours."
+
+msgid "This training has no quiz to take."
+msgstr "This training has no quiz to take."
+
+msgid "Time to do it (days)"
+msgstr "Time to do it (days)"
+
+msgid "To do before %s"
+msgstr "To do before %s"
+
+msgid "Training cycle"
+msgstr "Training cycle"
+
+msgid "Training programmes: default reminders"
+msgstr "Training programmes: default reminders"
+
+msgid "Training programmes: opens the next cycles and reminds the participants who have not done them"
+msgstr "Training programmes: opens the next cycles and reminds the participants who have not done them"
+
+msgid "Training to do (cycle reminder)"
+msgstr "Training to do (cycle reminder)"
+
+msgid "Values used by the training programmes that do not set their own. The participants who have not done the current cycle of a programme are reminded at this interval, counted from the opening of the cycle, at most this number of times. The reminders are sent by the automatic task \"trainingcycle\", disabled at installation."
+msgstr "Values used by the training programmes that do not set their own. The participants who have not done the current cycle of a programme are reminded at this interval, counted from the opening of the cycle, at most this number of times. The reminders are sent by the automatic task \"trainingcycle\", disabled at installation."
+
+msgid "Write the question."
+msgstr "Write the question."
+
+msgid "Write the questions of this training here. Each participant answers an online quiz from the \"My trainings\" tab of their preferences, with their own draw of questions from this bank: two participants rarely get the same quiz. The score is computed on their own questions and recorded on their participation, as if you had typed it. A training with no question keeps working as before (score typed by the trainer, quiz copy attached)."
+msgstr "Write the questions of this training here. Each participant answers an online quiz from the \"My trainings\" tab of their preferences, with their own draw of questions from this bank: two participants rarely get the same quiz. The score is computed on their own questions and recorded on their participation, as if you had typed it. A training with no question keeps working as before (score typed by the trainer, quiz copy attached)."
+
+msgid "You have already passed this quiz."
+msgstr "You have already passed this quiz."

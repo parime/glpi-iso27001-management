@@ -46,12 +46,15 @@ class NotificationTargetTraining extends NotificationTarget
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
 
     public const TARGET_OVERDUE_PARTICIPANTS = 1170;
+    /** Issue #883 : participants d'un cycle qui n'ont pas encore fait leur formation. */
+    public const TARGET_PENDING_PARTICIPANTS = 1171;
 
     #[Override]
     public function getEvents()
     {
         return [
             Training::RENEWAL_DUE_EVENT => __('Training renewal overdue', 'grcmanager'),
+            TrainingCycle::REMINDER_EVENT => __('Training to do (cycle reminder)', 'grcmanager'),
         ];
     }
 
@@ -62,16 +65,28 @@ class NotificationTargetTraining extends NotificationTarget
             self::TARGET_OVERDUE_PARTICIPANTS,
             __('Participants overdue for renewal', 'grcmanager')
         );
+        $this->addTarget(
+            self::TARGET_PENDING_PARTICIPANTS,
+            __('Participants who have not done the training yet', 'grcmanager')
+        );
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
         $trainingId = (int) ($this->obj->fields['id'] ?? 0);
-        if ((int) ($data['items_id'] ?? 0) !== self::TARGET_OVERDUE_PARTICIPANTS || $trainingId <= 0) {
+        $target = (int) ($data['items_id'] ?? 0);
+        if ($trainingId <= 0) {
             return;
         }
-        foreach (array_keys(Training::getOverdueParticipants($trainingId)) as $usersId) {
+        if ($target === self::TARGET_OVERDUE_PARTICIPANTS) {
+            $userIds = array_keys(Training::getOverdueParticipants($trainingId));
+        } elseif ($target === self::TARGET_PENDING_PARTICIPANTS) {
+            $userIds = TrainingCycle::pendingUserIds($trainingId);
+        } else {
+            return;
+        }
+        foreach ($userIds as $usersId) {
             $user = new User();
             $email = UserEmail::getDefaultForUser((int) $usersId);
             if (!$user->getFromDB((int) $usersId) || empty($email)) {
@@ -110,6 +125,11 @@ class NotificationTargetTraining extends NotificationTarget
             $options['additionnaloption']['usertype'] ?? self::GLPI_USER,
             Training::class . '_' . $training->getID()
         );
+        // Issue #883 : échéance du cycle et lien vers « Mes formations » (préférences), que la
+        // personne formée ouvre sans droit sur le plugin.
+        $cycle = TrainingCycle::forSession((int) $training->getID());
+        $this->data['##training.duedate##'] = $cycle !== null ? \Html::convDate($cycle['date_due']) : '';
+        $this->data['##training.mytrainingsurl##'] = TrainingQuiz::getMyTrainingsURL();
 
         $this->getTags();
         foreach ($this->tag_descriptions[NotificationTarget::TAG_LANGUAGE] as $tag => $values) {
@@ -128,6 +148,8 @@ class NotificationTargetTraining extends NotificationTarget
             'training.format'        => __('Format', 'grcmanager'),
             'training.renewalmonths' => __('Renewal (months)', 'grcmanager'),
             'training.url'           => __('URL'),
+            'training.duedate'       => __('Due date', 'grcmanager'),
+            'training.mytrainingsurl' => __('My trainings', 'grcmanager'),
         ];
 
         foreach ($tags as $tag => $label) {

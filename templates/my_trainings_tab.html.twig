@@ -13,9 +13,13 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #139 : « Mes formations », dans les préférences de l'utilisateur connecté. #}
+{# Issue #883 : quiz en ligne tiré de la banque de la formation, et échéance du cycle. #}
 {% if rows is empty %}
   <div class="alert alert-info">{{ __('You are not enrolled in any training.', 'grcmanager') }}</div>
 {% else %}
+  {% if has_quiz %}
+    <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Some trainings have an online quiz: start it here, answer every question, then send your answers. Your questions are drawn for you; reloading the page keeps them.', 'grcmanager') }}</p>
+  {% endif %}
   <table class="table table-hover card-table">
     <thead>
       <tr>
@@ -24,20 +28,78 @@
         <th>{{ __('Completion status', 'grcmanager') }}</th>
         <th>{{ __('Score', 'grcmanager') }}</th>
         <th>{{ __('Assessment', 'grcmanager') }}</th>
+        {% if has_quiz %}<th>{{ __('Online quiz', 'grcmanager') }}</th>{% endif %}
         <th>{{ __('Quiz copy', 'grcmanager') }}</th>
       </tr>
     </thead>
     <tbody>
       {% for row in rows %}
         <tr>
-          <td>{{ row.title }}</td>
+          <td>
+            {{ row.title }}
+            {% if row.due %}<div class="small text-muted"><i class="ti ti-calendar-due me-1"></i>{{ __('To do before %s', 'grcmanager')|format(row.due) }}</div>{% endif %}
+          </td>
           <td>{{ row.date }}</td>
           <td>{{ row.status }}</td>
           <td>{{ row.score }}</td>
           <td>{{ row.result }}</td>
+          {% if has_quiz %}
+            <td>
+              {% set quiz = row.quiz %}
+              {% if quiz.state == 'to_start' or quiz.state == 'failed' %}
+                {% if quiz.state == 'failed' %}
+                  <div class="mb-1"><span class="badge bg-red-lt"><i class="ti ti-x me-1"></i>{{ __('Not passed', 'grcmanager') }} {{ quiz.label }}</span></div>
+                {% endif %}
+                <form method="post" action="{{ quiz_action }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="participations_id" value="{{ quiz.participation_id }}">
+                  <button type="submit" name="start" value="1" class="btn btn-sm btn-primary">
+                    <i class="ti ti-player-play me-1"></i>{{ quiz.state == 'failed' ? __('Take the quiz again', 'grcmanager') : __('Start the quiz', 'grcmanager') }}
+                  </button>
+                </form>
+              {% elseif quiz.state == 'in_progress' %}
+                <a href="#grc-quiz-{{ quiz.attempt_id }}" class="btn btn-sm btn-secondary"><i class="ti ti-pencil me-1"></i>{{ __('Answer the questions', 'grcmanager') }}</a>
+              {% elseif quiz.state == 'passed' %}
+                <span class="badge bg-green-lt"><i class="ti ti-check me-1"></i>{{ __('Passed', 'grcmanager') }} {{ quiz.label }}</span>
+              {% endif %}
+            </td>
+          {% endif %}
           <td>{% if row.url %}<a href="{{ row.url }}"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>{% endif %}</td>
         </tr>
       {% endfor %}
     </tbody>
   </table>
+
+  {% for row in rows|filter(r => r.quiz.state == 'in_progress') %}
+    {% set quiz = row.quiz %}
+    <div class="card mt-3" id="grc-quiz-{{ quiz.attempt_id }}">
+      <div class="card-header">
+        <h4 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Quiz: %s', 'grcmanager')|format(row.title) }}</h4>
+      </div>
+      <div class="card-body">
+        <form method="post" action="{{ quiz_action }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="attempts_id" value="{{ quiz.attempt_id }}">
+          {% for q in quiz.questions %}
+            <fieldset class="mb-3">
+              <legend class="fs-4 fw-bold">
+                {{ loop.index }}. {{ q.question }}
+                {% if q.theme %}<span class="badge bg-azure-lt ms-1">{{ q.theme }}</span>{% endif %}
+              </legend>
+              {% for choice in q.choices %}
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" required name="answers[{{ q.id }}]" value="{{ choice.index }}" id="grc-answer-{{ quiz.attempt_id }}-{{ q.id }}-{{ choice.index }}">
+                  <label class="form-check-label" for="grc-answer-{{ quiz.attempt_id }}-{{ q.id }}-{{ choice.index }}">{{ choice.text }}</label>
+                </div>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+          <button type="submit" name="submit_answers" value="1" class="btn btn-primary"
+                  onclick="return confirm('{{ __('Send your answers? You cannot change them afterwards.', 'grcmanager')|e('js') }}');">
+            <i class="ti ti-send me-1"></i>{{ __('Send my answers', 'grcmanager') }}
+          </button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
 {% endif %}
