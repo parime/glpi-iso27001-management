@@ -167,8 +167,10 @@ final class DependencyWalkerTest extends TestCase
         ]);
 
         $this->assertSame(Layers::BUSINESS, $layout['bands'][0]['layer']);
-        $this->assertSame(Layers::NETWORK, $layout['bands'][4]['layer']);
-        $this->assertSame(15 - LayeredLayout::MAX_DRAWN, $layout['bands'][2]['hidden']);
+        // Issue #1329 : couche des données métier sous les processus (six bandes).
+        $this->assertSame(Layers::DATA, $layout['bands'][1]['layer']);
+        $this->assertSame(Layers::NETWORK, $layout['bands'][5]['layer']);
+        $this->assertSame(15 - LayeredLayout::MAX_DRAWN, $layout['bands'][3]['hidden']);
         $this->assertArrayNotHasKey('Computer:15', $layout['nodes']);
         $this->assertLessThan(
             $layout['nodes']['NetworkEquipment:1']['y'],

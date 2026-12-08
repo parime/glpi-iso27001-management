@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A certificate"
+msgstr "Ein Zertifikat"
+
+msgid "A certificate whose validity date has passed disappears from the page."
+msgstr "Ein Zertifikat, dessen Gültigkeitsdatum überschritten ist, verschwindet von der Seite."
+
+msgid "A document"
+msgstr "Ein Dokument"
+
+msgid "A personal link opens the elements reserved under NDA of the entity in which it was created and of its sub-entities. It expires and can be revoked at any time; each opening and each download is recorded."
+msgstr "Ein persönlicher Link öffnet die unter Vertraulichkeitsvereinbarung (NDA) reservierten Elemente der Einheit, in der er erstellt wurde, und ihrer Untereinheiten. Er läuft ab und kann jederzeit widerrufen werden; jedes Öffnen und jeder Download wird protokolliert."
+
+msgid "A public page served by GLPI where your customers and prospects find the security information you choose to share: certificates, summary of the statement of applicability, policies, answers of the questionnaire library. Documents under a non-disclosure agreement are only opened with a personal access link, which expires and can be revoked. When this setting is off, the page answers \"not found\" and nothing is shown, even for elements marked as published."
+msgstr "Eine von GLPI bereitgestellte öffentliche Seite, auf der Ihre Kunden und Interessenten die Sicherheitsinformationen finden, die Sie teilen möchten: Zertifikate, Zusammenfassung der Erklärung zur Anwendbarkeit, Richtlinien, Antworten der Fragebogen-Bibliothek. Dokumente unter Vertraulichkeitsvereinbarung werden nur mit einem persönlichen Zugriffslink geöffnet, der abläuft und widerrufen werden kann. Ist diese Einstellung deaktiviert, antwortet die Seite mit „nicht gefunden“ und zeigt nichts an, auch keine als veröffentlicht markierten Elemente."
+
+msgid "A validated answer of the questionnaire library"
+msgstr "Eine freigegebene Antwort der Fragebogen-Bibliothek"
+
+msgid "Access link"
+msgid_plural "Access links"
+msgstr[0] "Zugriffslink"
+msgstr[1] "Zugriffslinks"
+
+msgid "Access link created: copy it now, it will not be shown again."
+msgstr "Zugriffslink erstellt: Kopieren Sie ihn jetzt, er wird nicht mehr angezeigt."
+
+msgid "Access link of %1$s, valid until %2$s: the reserved documents are open. Do not share this link."
+msgstr "Zugriffslink von %1$s, gültig bis %2$s: Die reservierten Dokumente sind geöffnet. Teilen Sie diesen Link nicht."
+
+msgid "Access link revoked."
+msgstr "Zugriffslink widerrufen."
+
+msgid "Access link to send"
+msgstr "Zu sendender Zugriffslink"
+
+msgid "Access links (non-disclosure agreement)"
+msgstr "Zugriffslinks (Vertraulichkeitsvereinbarung)"
+
+msgid "Add an element"
+msgstr "Element hinzufügen"
+
+msgid "Add the elements, check that each one is marked \"Public\" or \"Under NDA\", then publish them: a new element is never published. Give an access link to each customer who signed a non-disclosure agreement, revoke it when it is no longer needed and check the consultations."
+msgstr "Fügen Sie die Elemente hinzu, prüfen Sie, dass jedes als „Öffentlich“ oder „Unter NDA“ markiert ist, und veröffentlichen Sie sie dann: Ein neues Element wird nie veröffentlicht. Geben Sie jedem Kunden, der eine Vertraulichkeitsvereinbarung unterzeichnet hat, einen Zugriffslink, widerrufen Sie ihn, wenn er nicht mehr benötigt wird, und prüfen Sie die Zugriffe."
+
+msgid "Address of GLPI as your customers reach it, used to build the links you share. Empty: the address of GLPI set in the general configuration."
+msgstr "Adresse von GLPI, wie Ihre Kunden sie erreichen, zum Erstellen der geteilten Links. Leer: die in der allgemeinen Konfiguration eingestellte Adresse von GLPI."
+
+msgid "Address of the trust center page"
+msgstr "Adresse der Trust-Center-Seite"
+
+msgid "An approved policy"
+msgstr "Eine genehmigte Richtlinie"
+
+msgid "Available under a non-disclosure agreement"
+msgstr "Verfügbar unter Vertraulichkeitsvereinbarung"
+
+msgid "Between 1 and %d days; it can be changed for each link."
+msgstr "Zwischen 1 und %d Tagen; sie kann für jeden Link geändert werden."
+
+msgid "Certificate to download (optional)"
+msgstr "Zertifikat zum Herunterladen (optional)"
+
+msgid "Certification body: %s"
+msgstr "Zertifizierungsstelle: %s"
+
+msgid "Changing these settings also requires the right to update the general configuration of GLPI."
+msgstr "Das Ändern dieser Einstellungen erfordert auch das Recht, die allgemeine Konfiguration von GLPI zu ändern."
+
+msgid "Choose a validated answer of the library."
+msgstr "Wählen Sie eine freigegebene Antwort der Bibliothek."
+
+msgid "Choose an approved policy."
+msgstr "Wählen Sie eine genehmigte Richtlinie."
+
+msgid "Choose the document to offer."
+msgstr "Wählen Sie das anzubietende Dokument."
+
+msgid "Choose the kind of element."
+msgstr "Wählen Sie die Art des Elements."
+
+msgid "Chooses, one by one, what your customers and prospects can read on the public trust center page: certificates, summary of the statement of applicability, approved policies, validated answers of the questionnaire library and documents. Elements reserved for a non-disclosure agreement are only opened with a personal access link."
+msgstr "Wählt einzeln aus, was Ihre Kunden und Interessenten auf der öffentlichen Trust-Center-Seite lesen können: Zertifikate, Zusammenfassung der Erklärung zur Anwendbarkeit, genehmigte Richtlinien, freigegebene Antworten der Fragebogen-Bibliothek und Dokumente. Für eine Vertraulichkeitsvereinbarung reservierte Elemente werden nur mit einem persönlichen Zugriffslink geöffnet."
+
+msgid "Consultations with an access link"
+msgstr "Zugriffe mit einem Zugriffslink"
+
+msgid "Create the link"
+msgstr "Link erstellen"
+
+msgid "Default validity of access links (days)"
+msgstr "Standardgültigkeit der Zugriffslinks (Tage)"
+
+msgid "Document to download"
+msgstr "Dokument zum Herunterladen"
+
+msgid "Document to download (optional)"
+msgstr "Dokument zum Herunterladen (optional)"
+
+msgid "Download: %s"
+msgstr "Download: %s"
+
+msgid "Each element added, published or removed, each link created or revoked and each consultation is also recorded in the security audit log, with the IP address."
+msgstr "Jedes hinzugefügte, veröffentlichte oder entfernte Element, jeder erstellte oder widerrufene Link und jeder Zugriff wird auch im Sicherheits-Audit-Protokoll mit der IP-Adresse aufgezeichnet."
+
+msgid "Each element is added to the entity %s, not published and reserved for the holders of an access link. Choose \"Everyone (public)\" only for what anyone may read."
+msgstr "Jedes Element wird der Einheit %s hinzugefügt, nicht veröffentlicht und den Inhabern eines Zugriffslinks vorbehalten. Wählen Sie „Alle (öffentlich)“ nur für das, was jeder lesen darf."
+
+msgid "Element"
+msgstr "Element"
+
+msgid "Element added. It is not published yet: check it, then publish it."
+msgstr "Element hinzugefügt. Es ist noch nicht veröffentlicht: Prüfen Sie es und veröffentlichen Sie es dann."
+
+msgid "Elements of the page"
+msgstr "Elemente der Seite"
+
+msgid "Everyone (public)"
+msgstr "Alle (öffentlich)"
+
+msgid "For example a penetration test summary or a business continuity overview. Without an access link, a reserved document is only named on the page."
+msgstr "Zum Beispiel eine Zusammenfassung eines Penetrationstests oder ein Überblick über die Geschäftskontinuität. Ohne Zugriffslink wird ein reserviertes Dokument auf der Seite nur genannt."
+
+msgid "For example the name of your organisation. Empty: \"Trust center\". The names of the GLPI entities are never shown."
+msgstr "Zum Beispiel der Name Ihrer Organisation. Leer: „Trust Center“. Die Namen der GLPI-Einheiten werden nie angezeigt."
+
+msgid "Give the name of the person or company that receives the link."
+msgstr "Geben Sie den Namen der Person oder des Unternehmens an, das den Link erhält."
+
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+msgid "ISO/IEC 27001, clause 4.2 and control A.5.14"
+msgstr "ISO/IEC 27001, Abschnitt 4.2 und Maßnahme A.5.14"
+
+msgid "Make public"
+msgstr "Öffentlich machen"
+
+msgid "NDA"
+msgstr "NDA"
+
+msgid "Name shown on the page"
+msgstr "Auf der Seite angezeigter Name"
+
+msgid "No access link yet."
+msgstr "Noch kein Zugriffslink."
+
+msgid "No approved policy yet."
+msgstr "Noch keine genehmigte Richtlinie."
+
+msgid "No consultation yet."
+msgstr "Noch kein Zugriff."
+
+msgid "No element yet. Add below what you want to share; nothing is published until you choose it."
+msgstr "Noch kein Element. Fügen Sie unten hinzu, was Sie teilen möchten; nichts wird veröffentlicht, bevor Sie es auswählen."
+
+msgid "No validated answer in the library yet."
+msgstr "Noch keine freigegebene Antwort in der Bibliothek."
+
+msgid "Nothing is published yet."
+msgstr "Noch nichts veröffentlicht."
+
+msgid "Nothing is visible from outside, even the published elements. You can prepare the elements; an administrator opens the page in the plugin settings."
+msgstr "Von außen ist nichts sichtbar, auch nicht die veröffentlichten Elemente. Sie können die Elemente vorbereiten; ein Administrator öffnet die Seite in den Plugin-Einstellungen."
+
+msgid "On the page"
+msgstr "Auf der Seite"
+
+msgid "Only the holders of an access link (under NDA)"
+msgstr "Nur Inhaber eines Zugriffslinks (unter NDA)"
+
+msgid "Only the published elements are shown. Address to share with your customers and prospects:"
+msgstr "Nur die veröffentlichten Elemente werden angezeigt. Adresse zum Teilen mit Ihren Kunden und Interessenten:"
+
+msgid "Open the public page"
+msgstr "Öffentliche Seite öffnen"
+
+msgid "Opening of the page"
+msgstr "Öffnen der Seite"
+
+msgid "Public"
+msgstr "Öffentlich"
+
+msgid "Public address of GLPI"
+msgstr "Öffentliche Adresse von GLPI"
+
+msgid "Public text"
+msgstr "Öffentlicher Text"
+
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+msgid "Recipient (person or company)"
+msgstr "Empfänger (Person oder Unternehmen)"
+
+msgid "Reference of the signed NDA"
+msgstr "Referenz der unterzeichneten NDA"
+
+msgid "Remove from the page"
+msgstr "Von der Seite entfernen"
+
+msgid "Reserve under NDA"
+msgstr "Unter NDA reservieren"
+
+msgid "Serve the trust center page"
+msgstr "Trust-Center-Seite bereitstellen"
+
+msgid "Shows, for each theme of Annex A, the number of applicable, excluded and implemented controls of the SoA of the entity, kept up to date. Neither the controls nor the justifications are shown."
+msgstr "Zeigt für jedes Thema von Anhang A die Anzahl der anwendbaren, ausgeschlossenen und umgesetzten Maßnahmen der SoA der Einheit, stets aktuell. Weder die Maßnahmen noch die Begründungen werden angezeigt."
+
+msgid "Summary of the statement of applicability"
+msgstr "Zusammenfassung der Erklärung zur Anwendbarkeit"
+
+msgid "The certificate has expired."
+msgstr "Das Zertifikat ist abgelaufen."
+
+msgid "The document cannot be found or you cannot read it."
+msgstr "Das Dokument wurde nicht gefunden oder Sie dürfen es nicht lesen."
+
+msgid "The name is mandatory."
+msgstr "Der Name ist erforderlich."
+
+msgid "The page shows the question and the current validated text of the answer, as a frequently asked question; it disappears from the page when the answer is no longer validated."
+msgstr "Die Seite zeigt die Frage und den aktuellen freigegebenen Text der Antwort als häufig gestellte Frage; sie verschwindet von der Seite, wenn die Antwort nicht mehr freigegeben ist."
+
+msgid "The page shows the title, the version and the approval date of the policy; it disappears from the page when the policy is no longer approved."
+msgstr "Die Seite zeigt Titel, Version und Genehmigungsdatum der Richtlinie; sie verschwindet von der Seite, wenn die Richtlinie nicht mehr genehmigt ist."
+
+msgid "The policy is no longer approved, the answer is no longer validated or the document was deleted."
+msgstr "Die Richtlinie ist nicht mehr genehmigt, die Antwort nicht mehr freigegeben oder das Dokument wurde gelöscht."
+
+msgid "The public address must start with https:// or http://, without spaces or parameters."
+msgstr "Die öffentliche Adresse muss mit https:// oder http:// beginnen, ohne Leerzeichen oder Parameter."
+
+msgid "The summary of the statement of applicability"
+msgstr "Die Zusammenfassung der Erklärung zur Anwendbarkeit"
+
+msgid "The trust center page is disabled"
+msgstr "Die Trust-Center-Seite ist deaktiviert"
+
+msgid "The trust center page is open"
+msgstr "Die Trust-Center-Seite ist geöffnet"
+
+msgid "These elements are reserved. Ask your contact in the organisation for a personal access link."
+msgstr "Diese Elemente sind reserviert. Bitten Sie Ihren Ansprechpartner in der Organisation um einen persönlichen Zugriffslink."
+
+msgid "This access link can no longer be used: it has expired or was revoked. Ask your contact for a new link."
+msgstr "Dieser Zugriffslink kann nicht mehr verwendet werden: Er ist abgelaufen oder wurde widerrufen. Bitten Sie Ihren Ansprechpartner um einen neuen Link."
+
+msgid "This page cannot be found. Check that you copied the address in full."
+msgstr "Diese Seite wurde nicht gefunden. Prüfen Sie, ob Sie die Adresse vollständig kopiert haben."
+
+msgid "This page presents the security information that the organisation chose to share with its customers and partners. Some documents are reserved for the holders of a personal access link, given after the signature of a non-disclosure agreement."
+msgstr "Diese Seite stellt die Sicherheitsinformationen vor, die die Organisation mit ihren Kunden und Partnern teilen möchte. Einige Dokumente sind Inhabern eines persönlichen Zugriffslinks vorbehalten, der nach Unterzeichnung einer Vertraulichkeitsvereinbarung ausgegeben wird."
+
+msgid "Title on the page (optional)"
+msgstr "Titel auf der Seite (optional)"
+
+msgid "Trust center"
+msgstr "Trust Center"
+
+msgid "Trust center element"
+msgid_plural "Trust center elements"
+msgstr[0] "Trust-Center-Element"
+msgstr[1] "Trust-Center-Elemente"
+
+msgid "Under NDA"
+msgstr "Unter NDA"
+
+msgid "Unpublish"
+msgstr "Veröffentlichung zurückziehen"
+
+msgid "Who can read it?"
+msgstr "Wer kann es lesen?"
