@@ -45,14 +45,15 @@ namespace GlpiPlugin\Grcmanager\Services\Network;
  * https://docs.netgate.com/pfsense/en/latest/backup/index.html), noms des balises et valeurs tels
  * que pfSense les écrit dans config.xml (sources officielles : src/usr/local/www/vpn_ipsec_phase1.php,
  * vpn_ipsec_phase2.php et src/etc/inc/ipsec.inc de https://github.com/pfsense/pfsense). Ancienne
- * forme (un seul algorithme directement sous phase1) comprise. Les serveurs OpenVPN de la
- * sauvegarde ne sont pas lus : leurs paramètres se saisissent sur la fiche du flux.
+ * forme (un seul algorithme directement sous phase1) comprise. Issue #832, lot 2 : chaque serveur
+ * OpenVPN actif donne un tunnel ou un VPN d'accès à distance (voir openVpnFlow()).
  *
  * Sécurité : une sauvegarde complète contient tous les secrets du pare-feu. Seules les sections
  * interfaces, gateways (nom et interface), aliases (nom, type, adresses), filter, nat (port
  * forward), ipsec/phase2 (réseaux, mode, description, algorithmes, groupe PFS, durée de vie) et
  * ipsec/phase1 (identifiant, état, version d'IKE, mode, algorithmes, durée de vie et nom de la
- * méthode d'authentification ; jamais la clé ni les certificats) sont lues ; la présence de secrets
+ * méthode d'authentification ; jamais la clé ni les certificats) et openvpn/openvpn-server (mode,
+ * port, réseaux, description, algorithmes ; jamais shared_key ni tls) sont lues ; la présence de secrets
  * est seulement signalée, aucune valeur n'en est reprise.
  */
 final class NetworkFlowPfsense
@@ -64,6 +65,12 @@ final class NetworkFlowPfsense
     /** Issue #832 : source d'un VPN d'accès à distance IPsec (phase 1 « mobile »). */
     public const MOBILE_CLIENTS = 'Clients VPN IPsec (nomades)';
 
+    /** Issue #832 : source d'un VPN d'accès à distance OpenVPN (serveur en mode d'accès à distance). */
+    public const OPENVPN_CLIENTS = 'Clients OpenVPN (nomades)';
+
+    /** Destination « tout » (passerelle par défaut redirigée dans le tunnel), comme dans la matrice. */
+    public const ALL_NETWORKS = 'Tous';
+
     /** Plages privées (RFC 1918) : « tout sauf elles » désigne Internet. */
     private const PRIVATE_RANGES = [['10.0.0.0', 8], ['172.16.0.0', 12], ['192.168.0.0', 16]];
 
@@ -74,13 +81,13 @@ final class NetworkFlowPfsense
      *     destination_label: string, protocol: string, ports: string, justification: string, owner: string,
      *     date_end: ?string, vpn?: array<string, mixed>}>, errors: list<array{line: int, message: string}>,
      *     interfaces: array<string, string>, outside: string, secrets: bool, merged: int, nat: int,
-     *     tunnels: int, overlaps: list<array{tunnel: string, remote: string, interface: string}>}
+     *     tunnels: int, openvpn: int, overlaps: list<array{tunnel: string, remote: string, interface: string}>}
      */
     public static function parse(string $content, string $outside = ''): array
     {
         $empty = [
             'rows' => [], 'errors' => [], 'interfaces' => [], 'outside' => 'wan', 'secrets' => false, 'merged' => 0,
-            'nat' => 0, 'tunnels' => 0, 'overlaps' => [],
+            'nat' => 0, 'tunnels' => 0, 'openvpn' => 0, 'overlaps' => [],
         ];
         $previous = libxml_use_internal_errors(true);
         $xml = simplexml_load_string($content, \SimpleXMLElement::class, LIBXML_NONET);
@@ -305,6 +312,34 @@ final class NetworkFlowPfsense
             }
         }
 
+        // Issue #832 : serveurs OpenVPN actifs (openvpn/openvpn-server), numérotés après les tunnels IPsec.
+        $openvpn = 0;
+        foreach ($xml->openvpn->{'openvpn-server'} ?? [] as $server) {
+            $number++;
+            if (isset($server->disable)) {
+                continue;
+            }
+            $flow = self::openVpnFlow($server, $zones);
+            if ($flow === null) {
+                $errors[] = ['line' => $number, 'message' => 'missing_endpoint'];
+                continue;
+            }
+            $openvpn++;
+            $count = count($rows);
+            $add(
+                $number,
+                $flow['name'],
+                $flow['type'],
+                $flow['source'],
+                $flow['destination'],
+                'openvpn',
+                $flow['port']
+            );
+            if (count($rows) > $count) {
+                $rows[count($rows) - 1]['vpn'] = $flow['vpn'];
+            }
+        }
+
         return [
             'rows'       => $rows,
             'errors'     => $errors,
@@ -314,6 +349,7 @@ final class NetworkFlowPfsense
             'merged'     => $merged,
             'nat'        => count($natRules) + count($natPass),
             'tunnels'    => $tunnels,
+            'openvpn'    => $openvpn,
             'overlaps'   => array_values(array_unique($overlaps, SORT_REGULAR)),
         ];
     }
@@ -395,6 +431,105 @@ final class NetworkFlowPfsense
         $vpn['lifetime_phase2'] = (int) trim((string) $phase2->lifetime);
 
         return NetworkFlowVpnRules::normalize($vpn);
+    }
+
+    /**
+     * Issue #832 : flux d'un serveur OpenVPN de la sauvegarde. Modes « peer to peer » (p2p_tls,
+     * p2p_shared_key) : tunnel entre sites, du réseau local vers le réseau distant. Modes d'accès à
+     * distance (server_tls, server_user, server_tls_user) : VPN d'accès à distance, des clients
+     * (réseau du tunnel) vers le réseau local, ou vers tout si la passerelle par défaut est
+     * redirigée. Balises et valeurs de src/usr/local/www/vpn_openvpn_server.php et
+     * src/etc/inc/openvpn.inc (https://github.com/pfsense/pfsense), réglages documentés par Netgate
+     * (https://docs.netgate.com/pfsense/en/latest/vpn/openvpn/configure-server.html,
+     * configure-server-tunnel.html et configure-server-crypto.html). La clé partagée et la clé TLS
+     * (balises shared_key et tls) ne sont jamais lues ; pfSense n'enregistre pas de version minimale
+     * de TLS dans cette section : elle reste à saisir sur la fiche.
+     *
+     * @param array<string, array{name: string, ip: string, network: string}> $zones
+     * @return array{name: string, type: string, source: string, destination: string, port: string,
+     *     vpn: array<string, mixed>}|null null si une extrémité manque
+     */
+    private static function openVpnFlow(\SimpleXMLElement $server, array $zones): ?array
+    {
+        $mode = strtolower(trim((string) $server->mode));
+        $local = self::networkList((string) $server->local_network);
+        $tunnel = self::networkList((string) $server->tunnel_network);
+        if (str_starts_with($mode, 'p2p_')) {
+            $type = 'site_tunnel';
+            $source = $local;
+            $destination = self::networkList((string) $server->remote_network);
+        } else {
+            $type = 'remote_access';
+            $source = self::OPENVPN_CLIENTS . ($tunnel !== '' ? ' (' . $tunnel . ')' : '');
+            $destination = isset($server->gwredir) ? self::ALL_NETWORKS : $local;
+        }
+        if ($source === '' || $destination === '') {
+            return null;
+        }
+        $port = trim((string) $server->local_port);
+        $description = trim((string) $server->description);
+        $name = $description !== '' ? $description : sprintf('OpenVPN : %s → %s', $source, $destination);
+        $ciphers = array_filter(array_map('trim', explode(',', (string) $server->data_ciphers)));
+        $ciphers[] = trim((string) $server->data_ciphers_fallback);
+        $encryption = [];
+        foreach ($ciphers as $cipher) {
+            $key = self::openVpnCipher($cipher);
+            if ($key !== '' && !in_array($key, $encryption, true)) {
+                $encryption[] = $key;
+            }
+        }
+        $digest = (string) preg_replace('/[^a-z0-9]/', '', strtolower(trim((string) $server->digest)));
+
+        return [
+            'name'        => $name,
+            'type'        => $type,
+            'source'      => $source,
+            'destination' => $destination,
+            'port'        => ctype_digit($port) && (int) $port > 0 && (int) $port <= 65535 ? $port : '1194',
+            'vpn'         => NetworkFlowVpnRules::normalize([
+                'technology'  => 'openvpn',
+                'auth_method' => match ($mode) {
+                    'p2p_shared_key'          => 'psk',
+                    'p2p_tls', 'server_tls'   => 'certificate',
+                    'server_user'             => 'login',
+                    'server_tls_user'         => 'certificate_login',
+                    default                   => '',
+                },
+                'encryption'  => $encryption,
+                'integrity'   => $digest !== '' && $digest !== 'none' ? [$digest] : [],
+            ]),
+        ];
+    }
+
+    /** Liste de réseaux OpenVPN (« 10.0.0.0/24, 10.0.1.0/24 ») : CIDR valides, séparés par « , ». */
+    private static function networkList(string $value): string
+    {
+        $networks = [];
+        foreach (explode(',', $value) as $network) {
+            $network = trim($network);
+            if ($network !== '' && NetworkFlowRules::extractNetworks($network) !== []) {
+                $networks[] = $network;
+            }
+        }
+
+        return implode(', ', $networks);
+    }
+
+    /** Algorithme de chiffrement OpenVPN (nom OpenSSL) vers une clé de NetworkFlowVpnRules. */
+    private static function openVpnCipher(string $cipher): string
+    {
+        $cipher = strtoupper(trim($cipher));
+        if (preg_match('/^AES-(128|192|256)-(GCM|CBC)$/', $cipher, $m) === 1) {
+            return 'aes' . $m[1] . strtolower($m[2]);
+        }
+
+        return match ($cipher) {
+            'CHACHA20-POLY1305' => 'chacha20poly1305',
+            'BF-CBC'            => 'blowfish',
+            'DES-EDE3-CBC'      => '3des',
+            'DES-CBC'           => 'des',
+            default             => '',
+        };
     }
 
     /** Algorithme de chiffrement pfSense (nom et longueur de clé) vers une clé de NetworkFlowVpnRules. */
