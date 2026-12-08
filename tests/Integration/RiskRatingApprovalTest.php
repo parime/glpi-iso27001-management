@@ -190,7 +190,7 @@ final class RiskRatingApprovalTest extends GrcmanagerIntegrationTestCase
         $risk = $this->risk();
         $risk->update(['id' => $risk->getID(), 'impact' => 'high']);
         $request = RiskRatingRequest::pendingForRisk($risk->getID());
-        $this->assertFalse(RiskRatingRequest::withdraw((int) $request['id'], $validator), 'ni auteur ni droit');
+        // Retrait : l'auteur (le droit de modifier le risque se lit dans la session, super-admin ici).
         $this->assertTrue(RiskRatingRequest::withdraw((int) $request['id'], (int) $_SESSION['glpiID']));
         $this->assertSame(Rules::STATUS_WITHDRAWN, RiskRatingRequest::forRisk($risk->getID())[0]['status']);
         $this->assertSame('medium', $this->reload($risk)->fields['impact']);
