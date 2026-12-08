@@ -51,6 +51,8 @@ unset($impacts, $cell);
     'heatmap'            => $heatmap,
     'risk_probabilities' => \GlpiPlugin\Grcmanager\Risk::getProbabilities(),
     'risk_impacts'       => \GlpiPlugin\Grcmanager\Risk::getImpacts(),
+    // Issue #1069 : niveau écrit dans chaque case, lisible sans la couleur.
+    'risk_levels'        => \GlpiPlugin\Grcmanager\Risk::getRiskLevels(),
     'risk_list_url'      => \GlpiPlugin\Grcmanager\Risk::getSearchURL(),
 ]);
 // Issue #871 : trajectoire projetée du registre, d'après les échéances des plans de traitement.
