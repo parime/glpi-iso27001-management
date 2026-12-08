@@ -210,6 +210,7 @@ final class PrtgDriverTest extends TestCase
         $this->assertTrue($capabilities[MonitoringDriver::CAPABILITY_ACKNOWLEDGEMENT]);
         $this->assertFalse($capabilities[MonitoringDriver::CAPABILITY_SERIAL]);
         $this->assertFalse($capabilities[MonitoringDriver::CAPABILITY_RECOVERY]);
+        $this->assertFalse($capabilities[MonitoringDriver::CAPABILITY_HOST_AVAILABILITY]);
     }
 
     public function testTransportAndApiErrors(): void

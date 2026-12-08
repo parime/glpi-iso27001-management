@@ -170,6 +170,8 @@ final class PrtgDriver implements MonitoringDriver
             self::CAPABILITY_ACKNOWLEDGEMENT => true,
             self::CAPABILITY_SERIAL          => false,
             self::CAPABILITY_RECOVERY        => false,
+            // Issue #945 : la disponibilité reste déduite des capteurs Down.
+            self::CAPABILITY_HOST_AVAILABILITY => false,
         ];
     }
 
@@ -407,6 +409,15 @@ final class PrtgDriver implements MonitoringDriver
     }
 
     /**
+     * Fuseau des dates brutes (RAW_DATE_ZONE), vide = fuseau de GLPI. Passé par une méthode : la
+     * constante reste 'UTC' tant que le fuseau n'est pas vérifié sur une vraie instance.
+     */
+    private static function rawDateZone(): string
+    {
+        return self::RAW_DATE_ZONE;
+    }
+
+    /**
      * Date brute PRTG (jours depuis le 30/12/1899, fraction = part du jour) lue dans RAW_DATE_ZONE ;
      * null si ce n'est pas un nombre.
      */
@@ -416,11 +427,12 @@ final class PrtgDriver implements MonitoringDriver
             return null;
         }
         $seconds = (int) round(((float) $value - self::RAW_DATE_EPOCH_DAYS) * 86400);
-        if (self::RAW_DATE_ZONE === 'UTC') {
+        $configured = self::rawDateZone();
+        if ($configured === 'UTC') {
             return $seconds;
         }
         // Heure locale du serveur : mêmes composantes, lues dans le fuseau choisi.
-        $zone = new DateTimeZone(self::RAW_DATE_ZONE !== '' ? self::RAW_DATE_ZONE : date_default_timezone_get());
+        $zone = new DateTimeZone($configured !== '' ? $configured : date_default_timezone_get());
         $date = new DateTimeImmutable(gmdate('Y-m-d H:i:s', $seconds), $zone);
 
         return $date->getTimestamp();
