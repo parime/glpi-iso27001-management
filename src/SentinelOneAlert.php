@@ -17,14 +17,13 @@
 
 namespace GlpiPlugin\Grcmanager;
 
-use Computer;
 use CronTask;
 use GlpiPlugin\Grcmanager\Compat\Base\SentinelOneAlertBase;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrProposalWorkflow;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneClient;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneParser;
-use PluginGrcmanagerSecurityIncident_Item;
 use Session;
 
 /**
@@ -42,6 +41,9 @@ use Session;
  */
 class SentinelOneAlert extends SentinelOneAlertBase
 {
+    // Issue #850 : revue, import et écart des propositions, rapprochement des postes, communs aux EDR.
+    use EdrProposalWorkflow;
+
     public const RIGHTNAME = 'plugin_grcmanager_securityincident';
 
     public const STATUS_PENDING = 'pending';
@@ -86,6 +88,21 @@ class SentinelOneAlert extends SentinelOneAlertBase
     public static function getIcon()
     {
         return 'ti ti-shield-search';
+    }
+
+    public static function defaultEntityId(): int
+    {
+        return SentinelOneConfig::entityId();
+    }
+
+    public static function importSource(): string
+    {
+        return 'SentinelOne API';
+    }
+
+    public static function cronName(): string
+    {
+        return 'sentinelone';
     }
 
     /** Les propositions ne se modifient pas à la main. */
@@ -391,56 +408,6 @@ class SentinelOneAlert extends SentinelOneAlertBase
         ];
     }
 
-    /**
-     * Ordinateur GLPI d'un agent : numéro de série d'abord, puis nom exact (ou nom court d'un nom
-     * complet). Un nom ou un numéro partagé par plusieurs ordinateurs ne rapproche rien : jamais
-     * de rapprochement par ressemblance.
-     */
-    public static function matchComputer(string $name, string $serial): int
-    {
-        $base = ['is_deleted' => 0, 'is_template' => 0];
-        $serial = trim($serial);
-        if ($serial !== '') {
-            $ids = self::computerIds($base + ['serial' => $serial]);
-            if (count($ids) === 1) {
-                return $ids[0];
-            }
-        }
-        $name = trim($name);
-        if ($name === '') {
-            return 0;
-        }
-        $short = strtok($name, '.') ?: $name;
-        foreach (array_unique([$name, $short]) as $candidate) {
-            $ids = self::computerIds($base + ['name' => $candidate]);
-            if (count($ids) === 1) {
-                return $ids[0];
-            }
-            if (count($ids) > 1) {
-                return 0;
-            }
-        }
-
-        return 0;
-    }
-
-    /**
-     * @param array<string, mixed> $criteria
-     * @return list<int>
-     */
-    private static function computerIds(array $criteria): array
-    {
-        global $DB;
-
-        $ids = [];
-        $request = ['SELECT' => ['id'], 'FROM' => Computer::getTable(), 'WHERE' => $criteria, 'LIMIT' => 2];
-        foreach ($DB->request($request) as $row) {
-            $ids[] = (int) $row['id'];
-        }
-
-        return $ids;
-    }
-
     private static function computerOfAgent(string $agentId): int
     {
         global $DB;
@@ -475,46 +442,6 @@ class SentinelOneAlert extends SentinelOneAlertBase
         return (int) ($row['computers_id'] ?? 0);
     }
 
-    /** Entité d'un ordinateur reconnu, sinon l'entité choisie dans la configuration. */
-    private static function entityFor(int $computerId): int
-    {
-        return $computerId > 0 ? self::entityOfComputer($computerId) : SentinelOneConfig::entityId();
-    }
-
-    private static function entityOfComputer(int $computerId): int
-    {
-        $computer = new Computer();
-
-        return $computer->getFromDB($computerId)
-            ? (int) $computer->fields['entities_id']
-            : SentinelOneConfig::entityId();
-    }
-
-    /**
-     * Propositions en attente des entités actives de l'utilisateur, les plus récentes d'abord.
-     *
-     * @return array{rows: list<array<string, mixed>>, total: int}
-     */
-    public static function pendingForCurrentUser(): array
-    {
-        global $DB;
-
-        $where = ['status' => self::STATUS_PENDING] + getEntitiesRestrictCriteria(self::getTable(), '', '', false);
-        $rows = [];
-        foreach (
-            $DB->request([
-                'FROM'  => self::getTable(),
-                'WHERE' => $where,
-                'ORDER' => ['detected_at DESC', 'id DESC'],
-                'LIMIT' => self::MAX_SHOWN,
-            ]) as $row
-        ) {
-            $rows[] = $row;
-        }
-
-        return ['rows' => $rows, 'total' => countElementsInTable(self::getTable(), $where)];
-    }
-
     /**
      * Données de l'écran de vérification (import EDR) : null si le connecteur n'est pas configuré
      * et que rien n'attend.
@@ -532,26 +459,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
         if (!SentinelOneConfig::isConfigured() && $pending['total'] === 0) {
             return null;
         }
-        $rows = [];
-        foreach ($pending['rows'] as $row) {
-            $computerId = (int) $row['computers_id'];
-            $data = json_decode((string) $row['data'], true);
-            $consoleUrl = is_array($data) ? (string) ($data['console_url'] ?? '') : '';
-            $rows[] = [
-                'id'           => (int) $row['id'],
-                'kind'         => (string) $row['kind'],
-                'name'         => (string) $row['name'],
-                'detected_at'  => (string) $row['detected_at'],
-                'severity'     => (string) $row['severity'],
-                'hostname'     => (string) $row['hostname'],
-                'username'     => (string) $row['username'],
-                'computer'     => $computerId > 0 ? \Dropdown::getDropdownName(Computer::getTable(), $computerId) : '',
-                'computer_url' => $computerId > 0 ? Computer::getFormURLWithID($computerId) : '',
-                'entity'       => \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
-                // Lien vers la console seulement s'il est bien en HTTP(S).
-                'console_url'  => preg_match('#^https?://#i', $consoleUrl) === 1 ? $consoleUrl : '',
-            ];
-        }
+        $rows = self::reviewRows($pending['rows']);
         $run = SentinelOneConfig::lastRun();
         $canEditConfig = (bool) Session::haveRight(
             \GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME,
@@ -615,150 +523,6 @@ class SentinelOneAlert extends SentinelOneAlertBase
     }
 
     /**
-     * @return array<string, string>
-     */
-    private static function errorLabels(): array
-    {
-        return array_combine(self::ERROR_CODES, array_map([self::class, 'errorLabel'], self::ERROR_CODES));
-    }
-
-    /**
-     * Crée un incident par proposition choisie (une alerte = une ligne de l'import EDR), dans
-     * l'entité de la proposition, et y rattache l'ordinateur reconnu. Une proposition hors des
-     * entités de l'utilisateur, déjà traitée ou déjà importée est ignorée.
-     *
-     * @param list<int> $ids
-     * @return array{created: list<int>, updated: list<int>, skipped: int}
-     */
-    public static function importProposals(array $ids): array
-    {
-        $result = ['created' => [], 'updated' => [], 'skipped' => 0];
-        if (!SecurityIncidentEdrImport::canImport()) {
-            return $result;
-        }
-        foreach (array_unique($ids) as $id) {
-            $proposal = new self();
-            if (!self::canDecide($proposal, $id)) {
-                $result['skipped']++;
-                continue;
-            }
-            $data = json_decode((string) $proposal->fields['data'], true);
-            $data = is_array($data) ? array_map('strval', array_filter($data, 'is_scalar')) : [];
-            $import = SentinelOneParser::toImportRow($data);
-            $outcome = SecurityIncidentEdrImport::import(
-                ['headers' => $import['headers'], 'rows' => [$import['row']]],
-                $import['mapping'],
-                'detection',
-                'UTC',
-                0,
-                'SentinelOne API',
-                hash('sha256', (string) $proposal->fields['data']),
-                (int) $proposal->fields['entities_id']
-            );
-            $incidentId = (int) ($outcome['created'][0] ?? 0);
-            if ($incidentId > 0) {
-                $result['created'][] = $incidentId;
-                $computerId = (int) $proposal->fields['computers_id'];
-                if ($computerId > 0) {
-                    self::linkComputer($incidentId, $computerId);
-                }
-            } else {
-                $result['skipped']++;
-            }
-            self::decide((int) $id, self::STATUS_IMPORTED, $incidentId);
-        }
-
-        return $result;
-    }
-
-    /**
-     * Écarte les propositions choisies (fausse alerte, déjà traitée ailleurs).
-     *
-     * @param list<int> $ids
-     */
-    public static function ignoreProposals(array $ids): int
-    {
-        $count = 0;
-        if (!SecurityIncidentEdrImport::canImport()) {
-            return 0;
-        }
-        foreach (array_unique($ids) as $id) {
-            $proposal = new self();
-            if (self::canDecide($proposal, $id)) {
-                self::decide((int) $id, self::STATUS_IGNORED, 0);
-                $count++;
-            }
-        }
-
-        return $count;
-    }
-
-    private static function canDecide(self $proposal, int $id): bool
-    {
-        return $proposal->getFromDB($id)
-            && $proposal->fields['status'] === self::STATUS_PENDING
-            && Session::haveAccessToEntity((int) $proposal->fields['entities_id']);
-    }
-
-    private static function decide(int $id, string $status, int $incidentId): void
-    {
-        global $DB;
-
-        $DB->update(self::getTable(), [
-            'status'                                 => $status,
-            'plugin_grcmanager_securityincidents_id' => $incidentId,
-            'users_id'                               => (int) Session::getLoginUserID(),
-            'date_mod'                               => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-        ], ['id' => $id, 'status' => self::STATUS_PENDING]);
-    }
-
-    private static function linkComputer(int $incidentId, int $computerId): void
-    {
-        $criteria = [
-            'plugin_grcmanager_securityincidents_id' => $incidentId,
-            'itemtype' => Computer::class,
-            'items_id' => $computerId,
-        ];
-        if (countElementsInTable(PluginGrcmanagerSecurityIncident_Item::getTable(), $criteria) === 0) {
-            (new PluginGrcmanagerSecurityIncident_Item())->add($criteria);
-        }
-    }
-
-    /**
-     * Agents de la console sans ordinateur GLPI reconnu (nom et numéro de série), pour les rapprocher
-     * à la main dans l'inventaire.
-     *
-     * @return array{rows: list<array{computer_name: string, serial: string, os: string}>, total: int, agents: int}
-     */
-    public static function unmatchedAgents(int $limit = 20): array
-    {
-        global $DB;
-
-        $rows = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['computer_name', 'serial', 'os'],
-                'FROM'   => self::AGENTS_TABLE,
-                'WHERE'  => ['computers_id' => 0],
-                'ORDER'  => ['computer_name'],
-                'LIMIT'  => $limit,
-            ]) as $row
-        ) {
-            $rows[] = [
-                'computer_name' => (string) $row['computer_name'],
-                'serial'        => (string) $row['serial'],
-                'os'            => (string) $row['os'],
-            ];
-        }
-
-        return [
-            'rows'   => $rows,
-            'total'  => countElementsInTable(self::AGENTS_TABLE, ['computers_id' => 0]),
-            'agents' => countElementsInTable(self::AGENTS_TABLE),
-        ];
-    }
-
-    /**
      * Message lisible d'un code d'erreur (jamais le jeton ni l'adresse complète).
      */
     public static function errorLabel(string $error): string
@@ -803,21 +567,6 @@ class SentinelOneAlert extends SentinelOneAlertBase
             ''                       => '',
             default                  => __('The SentinelOne console returned an error.', 'grcmanager'),
         };
-    }
-
-    /**
-     * La tâche automatique suit l'interrupteur du connecteur (désactivée par défaut).
-     */
-    public static function syncCronState(bool $enabled): void
-    {
-        $task = new CronTask();
-        if ($task->getFromDBbyName(self::class, 'sentinelone')) {
-            $state = $enabled ? CronTask::STATE_WAITING : CronTask::STATE_DISABLE;
-            $current = (int) $task->fields['state'];
-            if ($current !== $state && !($enabled && $current === CronTask::STATE_RUNNING)) {
-                $task->update(['id' => $task->getID(), 'state' => $state]);
-            }
-        }
     }
 
     /**

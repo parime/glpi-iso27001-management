@@ -344,11 +344,8 @@ final class SentinelOneParser
      */
     public static function toImportRow(array $proposal): array
     {
-        $headers = array_keys(EdrCsvImport::FIELDS);
-        $row = [];
-        foreach ($headers as $field) {
-            $row[] = (string) ($proposal[$field] ?? '');
-        }
+        return EdrCsvImport::toImportRow($proposal);
+    }
 
         return ['headers' => $headers, 'row' => $row, 'mapping' => array_flip($headers)];
     }
