@@ -29,7 +29,8 @@ namespace GlpiPlugin\Grcmanager\Services\Mcp;
  *   (messages JSON-RPC 2.0, codes d'erreur, champs `_meta` par requête) ;
  * - versions et compatibilité (versions « modernes » sans poignée de main, versions « anciennes »
  *   avec `initialize`) : https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning ;
- * - schéma de référence : https://github.com/modelcontextprotocol/specification/blob/main/schema/2026-07-28/schema.ts
+ * - schéma de référence :
+ *   https://github.com/modelcontextprotocol/specification/blob/main/schema/2026-07-28/schema.ts
  *   (LATEST_PROTOCOL_VERSION, HEADER_MISMATCH, MISSING_REQUIRED_CLIENT_CAPABILITY,
  *   UNSUPPORTED_PROTOCOL_VERSION, DiscoverResult, CacheableResult, ToolAnnotations) ;
  * - versions anciennes servies par compatibilité :
@@ -38,6 +39,9 @@ namespace GlpiPlugin\Grcmanager\Services\Mcp;
 final class McpProtocol
 {
     /** Version moderne : métadonnées dans chaque requête (`_meta`), pas de poignée de main. */
+    /** Encodage JSON des réponses : UTF-8 lisible, octets invalides remplacés plutôt qu'une erreur. */
+    public const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
+
     public const MODERN_VERSIONS = ['2026-07-28'];
 
     /**

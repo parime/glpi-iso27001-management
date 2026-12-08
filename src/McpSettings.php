@@ -42,8 +42,16 @@ final class McpSettings
         return [
             'enabled'    => (bool) ($values[Tables::ENABLED_KEY] ?? false),
             'scopes'     => Rules::decodeScopes($values[Tables::SCOPE_KEY] ?? null),
-            'rate_limit' => Rules::bounded($values[Tables::RATE_KEY] ?? null, Rules::DEFAULT_RATE_LIMIT, 1, Rules::MAX_RATE_LIMIT),
-            'token_days' => Rules::bounded($values[Tables::DAYS_KEY] ?? null, Rules::DEFAULT_TOKEN_DAYS, 1, Rules::MAX_TOKEN_DAYS),
+            'rate_limit' => self::bounded(
+                $values[Tables::RATE_KEY] ?? null,
+                Rules::DEFAULT_RATE_LIMIT,
+                Rules::MAX_RATE_LIMIT
+            ),
+            'token_days' => self::bounded(
+                $values[Tables::DAYS_KEY] ?? null,
+                Rules::DEFAULT_TOKEN_DAYS,
+                Rules::MAX_TOKEN_DAYS
+            ),
         ];
     }
 
@@ -66,8 +74,16 @@ final class McpSettings
         $after = [
             'enabled'    => !empty($input[Tables::ENABLED_KEY]),
             'scopes'     => $scopes,
-            'rate_limit' => Rules::bounded($input[Tables::RATE_KEY] ?? null, $before['rate_limit'], 1, Rules::MAX_RATE_LIMIT),
-            'token_days' => Rules::bounded($input[Tables::DAYS_KEY] ?? null, $before['token_days'], 1, Rules::MAX_TOKEN_DAYS),
+            'rate_limit' => self::bounded(
+                $input[Tables::RATE_KEY] ?? null,
+                $before['rate_limit'],
+                Rules::MAX_RATE_LIMIT
+            ),
+            'token_days' => self::bounded(
+                $input[Tables::DAYS_KEY] ?? null,
+                $before['token_days'],
+                Rules::MAX_TOKEN_DAYS
+            ),
         ];
         Config::setConfigurationValues(self::CONTEXT, [
             Tables::ENABLED_KEY => $after['enabled'] ? 1 : 0,
@@ -108,5 +124,10 @@ final class McpSettings
         $origin = Rules::origin((string) ($CFG_GLPI['url_base'] ?? ''));
 
         return $origin === null ? [] : [$origin];
+    }
+
+    private static function bounded(mixed $value, int $default, int $max): int
+    {
+        return Rules::bounded($value, $default, 1, $max);
     }
 }

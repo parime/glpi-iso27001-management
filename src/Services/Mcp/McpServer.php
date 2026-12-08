@@ -95,14 +95,23 @@ final class McpServer
         $hasId = property_exists($object, 'id');
         if ($hasId && !is_string($id) && !is_int($id)) {
             // L'identifiant d'une requête MCP est une chaîne ou un entier, jamais null.
-            return McpResponse::error(400, McpProtocol::INVALID_REQUEST, 'Invalid Request: id must be a string or an integer');
+            return McpResponse::error(
+                400,
+                McpProtocol::INVALID_REQUEST,
+                'Invalid Request: id must be a string or an integer'
+            );
         }
         $method = $message['method'] ?? null;
         if (($message['jsonrpc'] ?? null) !== McpProtocol::JSONRPC || !is_string($method) || $method === '') {
             return McpResponse::error(400, McpProtocol::INVALID_REQUEST, 'Invalid Request', $hasId ? $id : null);
         }
         if (property_exists($object, 'params') && !$object->params instanceof stdClass) {
-            return McpResponse::error(400, McpProtocol::INVALID_REQUEST, 'Invalid Request: params must be an object', $hasId ? $id : null);
+            return McpResponse::error(
+                400,
+                McpProtocol::INVALID_REQUEST,
+                'Invalid Request: params must be an object',
+                $hasId ? $id : null
+            );
         }
         /** @var array<string, mixed> $params */
         $params = is_array($message['params'] ?? null) ? $message['params'] : [];
@@ -152,7 +161,9 @@ final class McpServer
             ), $id, null, [], $method);
         }
         if (!is_string($version) || !in_array($version, McpProtocol::MODERN_VERSIONS, true)) {
-            return McpResponse::error(400, McpProtocol::UNSUPPORTED_PROTOCOL_VERSION, 'Unsupported protocol version', $id, [
+            $code = McpProtocol::UNSUPPORTED_PROTOCOL_VERSION;
+
+            return McpResponse::error(400, $code, 'Unsupported protocol version', $id, [
                 'supported' => McpProtocol::supportedVersions(),
                 'requested' => is_string($version) ? $version : '',
             ], [], $method);
@@ -202,7 +213,7 @@ final class McpServer
             ], true),
             'tools/list' => $this->listTools($id, $method, $params, true),
             'tools/call' => $this->callTool($id, $method, $params, $paramsObject, true),
-            default => McpResponse::error(404, McpProtocol::METHOD_NOT_FOUND, 'Method not found', $id, null, [], $method),
+            default => self::methodNotFound(404, $id, $method),
         };
     }
 
@@ -240,7 +251,9 @@ final class McpServer
             // « If the server receives a request with an invalid or unsupported MCP-Protocol-Version,
             // it MUST respond with 400 Bad Request » (2025-11-25, transports). Une version moderne
             // sans `_meta` est aussi refusée : il manque les champs obligatoires.
-            return McpResponse::error(400, McpProtocol::INVALID_REQUEST, 'Bad Request: unsupported or incomplete protocol version', $id, [
+            $reason = 'Bad Request: unsupported or incomplete protocol version';
+
+            return McpResponse::error(400, McpProtocol::INVALID_REQUEST, $reason, $id, [
                 'supported' => McpProtocol::supportedVersions(),
                 'requested' => McpRules::validHeaderValue($headerVersion) ? $headerVersion : '',
             ], [], $method);
@@ -250,7 +263,7 @@ final class McpServer
             'ping'       => $this->result($id, $method, [], false),
             'tools/list' => $this->listTools($id, $method, $params, false),
             'tools/call' => $this->callTool($id, $method, $params, $paramsObject, false),
-            default      => McpResponse::error(200, McpProtocol::METHOD_NOT_FOUND, 'Method not found', $id, null, [], $method),
+            default      => self::methodNotFound(200, $id, $method),
         };
     }
 
@@ -275,20 +288,26 @@ final class McpServer
     /**
      * @param array<string, mixed> $params
      */
-    private function callTool(string|int $id, string $method, array $params, stdClass $paramsObject, bool $modern): McpResponse
+    private function callTool(
+        string|int $id,
+        string $method,
+        array $params,
+        stdClass $paramsObject,
+        bool $modern
+    ): McpResponse
     {
         $name = $params['name'] ?? null;
         if (!is_string($name) || $name === '') {
-            return McpResponse::error(200, McpProtocol::INVALID_PARAMS, "Invalid params for tools/call: 'name' must be a string", $id, null, [], $method);
+            return self::invalidParams("Invalid params for tools/call: 'name' must be a string", $id, $method);
         }
         if (property_exists($paramsObject, 'arguments') && !$paramsObject->arguments instanceof stdClass) {
-            return McpResponse::error(200, McpProtocol::INVALID_PARAMS, "Invalid params for tools/call: 'arguments' must be an object", $id, null, [], $method);
+            return self::invalidParams("Invalid params for tools/call: 'arguments' must be an object", $id, $method);
         }
         $known = array_map(static fn (array $tool): string => (string) $tool['name'], $this->tools->tools());
         if (!in_array($name, $known, true)) {
             // Outil inconnu, hors du périmètre réglé ou hors des droits : même réponse, rien ne
             // permet de distinguer un outil masqué d'un outil qui n'existe pas.
-            return McpResponse::error(200, McpProtocol::INVALID_PARAMS, 'Unknown tool: ' . $name, $id, null, [], $method)
+            return self::invalidParams('Unknown tool: ' . $name, $id, $method)
                 ->withCall($name, null, true);
         }
         /** @var array<string, mixed> $arguments */
@@ -301,7 +320,7 @@ final class McpServer
                 'isError' => true,
             ], $modern)->withCall($name, 0, true);
         }
-        $text = (string) json_encode($output->data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        $text = (string) json_encode($output->data, McpProtocol::JSON_FLAGS);
 
         return $this->result($id, $method, [
             // « a tool that returns structured content SHOULD also return the serialized JSON in a
@@ -338,5 +357,18 @@ final class McpServer
         $clean = preg_replace('/[^\x20-\x7E]/', '?', mb_substr($value, 0, 100));
 
         return "'" . (is_string($clean) ? $clean : '') . "'";
+    }
+
+    private static function methodNotFound(int $status, string|int $id, string $method): McpResponse
+    {
+        return McpResponse::error($status, McpProtocol::METHOD_NOT_FOUND, 'Method not found', $id, null, [], $method);
+    }
+
+    /**
+     * Paramètres invalides d'un appel : réponse JSON-RPC en HTTP 200 (erreur du message, pas du transport).
+     */
+    private static function invalidParams(string $message, string|int $id, string $method): McpResponse
+    {
+        return McpResponse::error(200, McpProtocol::INVALID_PARAMS, $message, $id, null, [], $method);
     }
 }

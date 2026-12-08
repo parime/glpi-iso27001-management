@@ -11,8 +11,8 @@ msgstr "Assistente de IA (MCP)"
 msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", %4$d result(s)"
 msgstr "Assistente de IA (MCP): %1$s chamou %2$s com o token \"%3$s\", %4$d resultado(s)"
 
-msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", call refused (unknown tool or invalid arguments)"
-msgstr "Assistente de IA (MCP): %1$s chamou %2$s com o token \"%3$s\", chamada recusada (ferramenta desconhecida ou argumentos inválidos)"
+msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", refused (invalid call)"
+msgstr "Assistente de IA (MCP): %1$s chamou %2$s com o token \"%3$s\", recusado (chamada inválida)"
 
 msgid "AI assistant (MCP): missing, invalid, expired or revoked token from %s"
 msgstr "Assistente de IA (MCP): token ausente, inválido, expirado ou revogado a partir de %s"

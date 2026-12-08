@@ -174,7 +174,8 @@ final class McpServerTest extends TestCase
         $this->assertFalse($body['result']['isError']);
         $this->assertSame('New York', $body['result']['structuredContent']['items'][0]['city']);
         $this->assertSame('text', $body['result']['content'][0]['type']);
-        $this->assertSame($body['result']['structuredContent'], json_decode($body['result']['content'][0]['text'], true));
+        $text = json_decode($body['result']['content'][0]['text'], true);
+        $this->assertSame($body['result']['structuredContent'], $text);
         $this->assertSame([['get_weather', ['location' => 'New York']]], $this->calls);
         $this->assertSame('get_weather', $response->tool);
         $this->assertSame(1, $response->resultCount);
@@ -349,20 +350,23 @@ final class McpServerTest extends TestCase
         $call = self::decode($server->handle(
             'POST',
             $headers,
-            '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_weather","arguments":{"location":"Lyon"}}}'
+            '{"jsonrpc":"2.0","id":3,"method":"tools/call",'
+            . '"params":{"name":"get_weather","arguments":{"location":"Lyon"}}}'
         )->body);
         $this->assertSame('Lyon', $call['result']['structuredContent']['items'][0]['city']);
         // Sans en-tête : version 2025-03-26 présumée, servie.
         $this->assertSame(200, $server->handle('POST', [], '{"jsonrpc":"2.0","id":4,"method":"ping"}')->status);
         // Version inconnue dans l'en-tête : 400.
-        $bad = $server->handle('POST', ['mcp-protocol-version' => '2099-01-01'], '{"jsonrpc":"2.0","id":5,"method":"ping"}');
+        $ping = '{"jsonrpc":"2.0","id":5,"method":"ping"}';
+        $bad = $server->handle('POST', ['mcp-protocol-version' => '2099-01-01'], $ping);
         $this->assertSame(400, $bad->status);
         // Version moderne sans `_meta` : champs obligatoires absents, refusée.
-        $modern = $server->handle('POST', ['mcp-protocol-version' => '2026-07-28'], '{"jsonrpc":"2.0","id":6,"method":"ping"}');
+        $modern = $server->handle('POST', ['mcp-protocol-version' => '2026-07-28'], $ping);
         $this->assertSame(400, $modern->status);
         $unknown = $server->handle('POST', $headers, '{"jsonrpc":"2.0","id":7,"method":"resources/list"}');
         $this->assertSame(-32601, self::decode($unknown->body)['error']['code']);
-        $cursor = $server->handle('POST', $headers, '{"jsonrpc":"2.0","id":8,"method":"tools/list","params":{"cursor":"x"}}');
+        $list = '{"jsonrpc":"2.0","id":8,"method":"tools/list","params":{"cursor":"x"}}';
+        $cursor = $server->handle('POST', $headers, $list);
         $this->assertSame('Invalid cursor', self::decode($cursor->body)['error']['message']);
     }
 
@@ -370,7 +374,8 @@ final class McpServerTest extends TestCase
     {
         $server = $this->server();
         foreach (['resources/write', 'tools/create', 'prompts/get', 'sampling/createMessage'] as $method) {
-            $response = $server->handle('POST', [], json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method]) ?: '');
+            $json = json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method]) ?: '';
+            $response = $server->handle('POST', [], $json);
             $this->assertSame(-32601, self::decode($response->body)['error']['code'], $method);
         }
     }

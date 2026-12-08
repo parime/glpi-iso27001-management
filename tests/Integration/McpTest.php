@@ -89,7 +89,8 @@ final class McpTest extends GrcmanagerIntegrationTestCase
         $body = '{"jsonrpc":"2.0","id":1,"method":"tools/list"}';
 
         $this->assertSame(401, McpEndpoint::process('POST', [], $body, '192.0.2.11')->status);
-        $invalid = McpEndpoint::process('POST', ['authorization' => 'Bearer glpigrc_1_' . str_repeat('0', 64)], $body, '192.0.2.11');
+        $forged = ['authorization' => 'Bearer glpigrc_1_' . str_repeat('0', 64)];
+        $invalid = McpEndpoint::process('POST', $forged, $body, '192.0.2.11');
         $this->assertSame(401, $invalid->status);
         $this->assertStringContainsString('invalid_token', $invalid->headers['WWW-Authenticate'] ?? '');
         $this->assertSame(405, McpEndpoint::process('GET', [], '', '192.0.2.11')->status);
@@ -124,7 +125,10 @@ final class McpTest extends GrcmanagerIntegrationTestCase
         $this->assertNull(McpToken::find(substr($token, 0, -1) . 'x'), 'A tampered token is refused.');
 
         $other = $this->createTestUser('Mcp', 'Other');
-        $this->assertFalse(McpToken::revoke($found['id'], $other, false), 'Nobody revokes the token of another user without the right.');
+        $this->assertFalse(
+            McpToken::revoke($found['id'], $other, false),
+            'Nobody revokes the token of another user without the right.'
+        );
         $this->assertTrue(McpToken::revoke($found['id'], $owner, false));
         $this->assertNull(McpToken::find($token), 'A revoked token is refused.');
 
@@ -142,8 +146,9 @@ final class McpTest extends GrcmanagerIntegrationTestCase
         $marker = 'MCP876-' . random_int(100000, 999999);
         $entityA = $this->createTestEntity(0, 'MCP entity A ' . $marker);
         $entityB = $this->createTestEntity(0, 'MCP entity B ' . $marker);
-        $riskA = (int) (new Risk())->add(['title' => $marker . ' A', 'entities_id' => $entityA, 'category' => 'technical', 'status' => 'identified']);
-        $riskB = (int) (new Risk())->add(['title' => $marker . ' B', 'entities_id' => $entityB, 'category' => 'technical', 'status' => 'identified']);
+        $common = ['category' => 'technical', 'status' => 'identified'];
+        $riskA = (int) (new Risk())->add(['title' => $marker . ' A', 'entities_id' => $entityA] + $common);
+        $riskB = (int) (new Risk())->add(['title' => $marker . ' B', 'entities_id' => $entityB] + $common);
         $this->assertGreaterThan(0, $riskA);
         $this->assertGreaterThan(0, $riskB);
 
@@ -197,7 +202,8 @@ final class McpTest extends GrcmanagerIntegrationTestCase
         $reader = $this->createTestUser('Mcp', 'Reader');
         $_SESSION['glpiID'] = $reader;
         $_SESSION['glpigroups'] = [];
-        $_SESSION['glpiactiveprofile'][PluginGrcmanagerSecurityIncident::$rightname] = PluginGrcmanagerSecurityIncident::READMY;
+        $right = PluginGrcmanagerSecurityIncident::$rightname;
+        $_SESSION['glpiactiveprofile'][$right] = PluginGrcmanagerSecurityIncident::READMY;
 
         $tools = self::tools();
         $this->assertSame([], $tools->call('grc_list_security_incidents', ['search' => $marker])->data['items']);
@@ -208,7 +214,8 @@ final class McpTest extends GrcmanagerIntegrationTestCase
     public function testInvalidArgumentsAreRefusedBeforeAnyRead(): void
     {
         $tools = self::tools();
-        foreach ([['limit' => 1000], ['unknown' => 1], ['status' => 'not-a-status'], ['cursor' => 'garbage']] as $arguments) {
+        $invalid = [['limit' => 1000], ['unknown' => 1], ['status' => 'not-a-status'], ['cursor' => 'garbage']];
+        foreach ($invalid as $arguments) {
             try {
                 $tools->call('grc_list_risks', $arguments);
                 $this->fail('Refused: ' . json_encode($arguments));

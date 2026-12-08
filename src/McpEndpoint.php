@@ -47,7 +47,8 @@ use Throwable;
  * RFC 9728) est facultative (« Authorization is OPTIONAL ») et la spécification permet une autre
  * stratégie (« clients and servers MAY negotiate their own custom authentication and authorization
  * strategies ») : ce serveur accepte un jeton personnel statique, créé dans GLPI, envoyé en en-tête
- * Bearer. Il ne publie pas de document /.well-known/oauth-protected-resource.
+ * Bearer. Il ne publie pas de document /.well-known/oauth-protected-resource
+ * (https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
  */
 final class McpEndpoint
 {
@@ -91,7 +92,10 @@ final class McpEndpoint
         }
         $ipBucket = 'ip|' . $ip;
         if (!self::underLimit($ipBucket, Rules::AUTH_FAILURES_LIMIT, Rules::AUTH_FAILURES_WINDOW)) {
-            self::log(3, sprintf(__('AI assistant (MCP): too many failed attempts from %s, access refused', 'grcmanager'), $ip));
+            self::log(3, sprintf(
+                __('AI assistant (MCP): too many failed attempts from %s, access refused', 'grcmanager'),
+                $ip
+            ));
 
             return McpResponse::error(429, McpProtocol::APP_RATE_LIMITED, 'Too many failed attempts', null, null, [
                 'Retry-After' => (string) Rules::AUTH_FAILURES_WINDOW,
@@ -101,7 +105,10 @@ final class McpEndpoint
         $token = $presented === null ? null : McpToken::find($presented);
         if ($token === null) {
             self::hit($ipBucket, Rules::AUTH_FAILURES_LIMIT, Rules::AUTH_FAILURES_WINDOW);
-            self::log(3, sprintf(__('AI assistant (MCP): missing, invalid, expired or revoked token from %s', 'grcmanager'), $ip));
+            self::log(3, sprintf(
+                __('AI assistant (MCP): missing, invalid, expired or revoked token from %s', 'grcmanager'),
+                $ip
+            ));
             $challenge = 'Bearer realm="' . self::REALM . '"' . ($presented !== null ? ', error="invalid_token"' : '');
 
             return McpResponse::error(401, McpProtocol::APP_UNAUTHORIZED, 'Unauthorized', null, null, [
@@ -123,30 +130,36 @@ final class McpEndpoint
         try {
             if (!McpSession::open($token['users_id'])) {
                 self::log(3, sprintf(
-                    __('AI assistant (MCP): the account of the token "%1$s" is disabled or has no profile', 'grcmanager'),
+                    __(
+                        'AI assistant (MCP): the account of the token "%1$s" is disabled or has no profile',
+                        'grcmanager'
+                    ),
                     $token['name']
                 ));
 
-                return McpResponse::error(403, McpProtocol::APP_FORBIDDEN, 'Forbidden: account disabled or without profile');
+                return McpResponse::error(
+                    403,
+                    McpProtocol::APP_FORBIDDEN,
+                    'Forbidden: account disabled or without profile'
+                );
             }
             McpToken::touch($token);
             $response = self::server($settings['scopes'])->handle($method, $headers, $body);
             if ($response->method === 'tools/call' && $response->tool !== '') {
-                $who = (string) ($_SESSION['glpiname'] ?? '');
-                self::log(4, $response->toolError
-                    ? sprintf(
-                        __('AI assistant (MCP): %1$s called %2$s with the token "%3$s", call refused (unknown tool or invalid arguments)', 'grcmanager'),
-                        $who,
-                        $response->tool,
-                        $token['name']
+                // Arguments en surplus ignorés par sprintf : un seul appel pour les deux messages.
+                $message = $response->toolError
+                    ? __(
+                        'AI assistant (MCP): %1$s called %2$s with the token "%3$s", refused (invalid call)',
+                        'grcmanager'
                     )
-                    : sprintf(
-                        __('AI assistant (MCP): %1$s called %2$s with the token "%3$s", %4$d result(s)', 'grcmanager'),
-                        $who,
-                        $response->tool,
-                        $token['name'],
-                        (int) $response->resultCount
-                    ));
+                    : __('AI assistant (MCP): %1$s called %2$s with the token "%3$s", %4$d result(s)', 'grcmanager');
+                self::log(4, sprintf(
+                    $message,
+                    (string) ($_SESSION['glpiname'] ?? ''),
+                    $response->tool,
+                    $token['name'],
+                    (int) $response->resultCount
+                ));
             }
 
             return $response;
@@ -185,14 +198,22 @@ final class McpEndpoint
         $version = McpProtocol::MODERN_VERSIONS[0];
         $meta = [
             McpProtocol::META_PROTOCOL_VERSION    => $version,
-            McpProtocol::META_CLIENT_INFO         => ['name' => 'grcmanager-self-test', 'version' => PLUGIN_GRCMANAGER_VERSION],
+            McpProtocol::META_CLIENT_INFO         => [
+                'name'    => 'grcmanager-self-test',
+                'version' => PLUGIN_GRCMANAGER_VERSION,
+            ],
             McpProtocol::META_CLIENT_CAPABILITIES => new \stdClass(),
         ];
         $send = static function (string $method) use ($server, $version, $meta): ?array {
             $response = $server->handle('POST', [
                 McpProtocol::HEADER_PROTOCOL_VERSION => $version,
                 McpProtocol::HEADER_METHOD           => $method,
-            ], (string) json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method, 'params' => ['_meta' => $meta]]));
+            ], (string) json_encode([
+                'jsonrpc' => '2.0',
+                'id'      => 1,
+                'method'  => $method,
+                'params'  => ['_meta' => $meta],
+            ]));
 
             return $response->status === 200 ? $response->decoded() : null;
         };
@@ -204,7 +225,9 @@ final class McpEndpoint
         return [
             'ok'       => is_array($versions) && is_array($tools),
             'versions' => is_array($versions) ? array_values(array_map('strval', $versions)) : [],
-            'tools'    => is_array($tools) ? array_values(array_map(static fn ($t): string => (string) ($t['name'] ?? ''), $tools)) : [],
+            'tools'    => is_array($tools)
+                ? array_values(array_map(static fn ($t): string => (string) ($t['name'] ?? ''), $tools))
+                : [],
         ];
     }
 

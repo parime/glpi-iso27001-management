@@ -49,7 +49,7 @@ final class McpResponse
         return new self(
             $status,
             ['Content-Type' => 'application/json'] + $headers,
-            (string) json_encode($message, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+            (string) json_encode($message, McpProtocol::JSON_FLAGS),
             $method
         );
     }

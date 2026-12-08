@@ -78,7 +78,10 @@ final class McpServerBlock extends ConfigBlock
         $scopeLabels = [
             McpRules::SCOPE_RISKS     => __('Risks (register and risk records)', 'grcmanager'),
             McpRules::SCOPE_SOA       => __('Statement of applicability and compliance by framework', 'grcmanager'),
-            McpRules::SCOPE_EVIDENCE  => __('Evidence (document names and validity dates, never the files)', 'grcmanager'),
+            McpRules::SCOPE_EVIDENCE  => __(
+                'Evidence (document names and validity dates, never the files)',
+                'grcmanager'
+            ),
             McpRules::SCOPE_INCIDENTS => __('Security incidents', 'grcmanager'),
         ];
         $endpoint = McpSettings::endpointURL();
@@ -163,7 +166,9 @@ final class McpServerBlock extends ConfigBlock
                 AuditLog::record('config_change', McpToken::class, $tokenId, 0, 'success', ['mcp_token' => 'revoked']);
             }
             Session::addMessageAfterRedirect(
-                htmlescape($revoked ? __('Token revoked.', 'grcmanager') : __('This token cannot be revoked.', 'grcmanager')),
+                htmlescape($revoked
+                    ? __('Token revoked.', 'grcmanager')
+                    : __('This token cannot be revoked.', 'grcmanager')),
                 false,
                 $revoked ? INFO : ERROR
             );
@@ -195,14 +200,24 @@ final class McpServerBlock extends ConfigBlock
         }
         $result = McpEndpoint::selfTest();
         if (!$result['ok']) {
-            Session::addMessageAfterRedirect(htmlescape(__('The MCP server did not answer as expected.', 'grcmanager')), false, ERROR);
+            Session::addMessageAfterRedirect(
+                htmlescape(__('The MCP server did not answer as expected.', 'grcmanager')),
+                false,
+                ERROR
+            );
 
             return;
         }
         $message = $result['tools'] === []
-            ? __('The MCP server answers, but no data is exposed to you: check the data exposed and your rights.', 'grcmanager')
+            ? __(
+                'The MCP server answers, but no data is exposed to you: check the data exposed and your rights.',
+                'grcmanager'
+            )
             : sprintf(
-                __('The MCP server answers (protocol versions %1$s). Tools available with your rights: %2$s.', 'grcmanager'),
+                __(
+                    'The MCP server answers (protocol versions %1$s). Tools available with your rights: %2$s.',
+                    'grcmanager'
+                ),
                 implode(', ', $result['versions']),
                 implode(', ', $result['tools'])
             );
