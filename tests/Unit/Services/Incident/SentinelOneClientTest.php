@@ -115,7 +115,8 @@ final class SentinelOneClientTest extends TestCase
         $client = $this->client(MockSentinelOne::VIEWER_TOKEN);
         $noop = static function (): void {
         };
-        $ok = $client->fetchAll('alerts', ['sortBy' => SentinelOneClient::SORT_BY_CREATED['alerts'], 'sortOrder' => 'asc'], $noop);
+        $sorted = ['sortBy' => SentinelOneClient::SORT_BY_CREATED['alerts'], 'sortOrder' => 'asc'];
+        $ok = $client->fetchAll('alerts', $sorted, $noop);
         self::assertTrue($ok['complete']);
         self::assertSame(2, $ok['items']);
         $refused = $client->fetchAll('alerts', ['sortBy' => 'createdAt'], $noop);

@@ -108,7 +108,9 @@ final class SentinelOneParserTest extends TestCase
     {
         $alert = SentinelOneParser::alert([
             'id'                 => 'racine',
-            'alertInfo'          => ['alertId' => '42', 'severity' => 'Critical', 'eventTime' => '2026-01-01T00:00:00Z'],
+            'alertInfo'          => [
+                'alertId' => '42', 'severity' => 'Critical', 'eventTime' => '2026-01-01T00:00:00Z',
+            ],
             'ruleInfo'           => ['name' => 'Règle fictive'],
             'agentDetectionInfo' => ['id' => '7', 'name' => 'PC-01'],
             'targetProcessInfo'  => ['filePath' => 'C:\\x.exe'],
@@ -128,7 +130,9 @@ final class SentinelOneParserTest extends TestCase
         // Sans alertInfo.alertId, l'alerte est ignorée même avec un « id » à la racine.
         self::assertNull(SentinelOneParser::alert(['id' => '1', 'ruleInfo' => ['name' => 'x']]));
         // Date de création dans STAR quand l'envoi pour détection manque.
-        $reported = SentinelOneParser::alert(['alertInfo' => ['alertId' => '1', 'reportedAt' => '2026-02-01T10:00:00.000000Z']]);
+        $reported = SentinelOneParser::alert([
+            'alertInfo' => ['alertId' => '1', 'reportedAt' => '2026-02-01T10:00:00.000000Z'],
+        ]);
         self::assertSame('2026-02-01T10:00:00.000000Z', $reported['detected_at'] ?? null);
     }
 
