@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "What it is used for"
+msgstr "Para que serve"
+
+msgid "Prerequisites checked on %s."
+msgstr "Pré-requisitos verificados em %s."
+
+msgid "Prerequisites not checked yet: click \"Test the connection\"."
+msgstr "Pré-requisitos ainda não verificados: clique em \"Testar a conexão\"."
+
+msgid "Could not be checked"
+msgstr "Não foi possível verificar"
+
+msgid "Before you start"
+msgstr "Antes de começar"
+
+msgid "In the SentinelOne console, create a service user with a read-only role (Viewer) on the accounts or sites to follow, and generate its API token."
+msgstr "No console do SentinelOne, crie um usuário de serviço com uma função somente leitura (Viewer) nas contas ou sites a acompanhar e gere o token de API dele."
+
+msgid "Its role must include the rights of the list below. Alerts and vulnerabilities also depend on your SentinelOne contract: without them, the other readings still work."
+msgstr "A função dele deve incluir os direitos da lista abaixo. Alertas e vulnerabilidades também dependem do seu contrato SentinelOne: sem eles, as outras leituras continuam funcionando."
+
+msgid "Save, then click \"Test the connection\": each reading below is tried once and its status shown."
+msgstr "Salve e clique em \"Testar a ligação\": cada leitura abaixo é tentada uma vez e o seu estado é exibido."
+
+msgid "Match the protected computers with GLPI"
+msgstr "Associar os computadores protegidos ao GLPI"
+
+msgid "Propose the threats as security incidents"
+msgstr "Propor as ameaças como incidentes de segurança"
+
+msgid "Propose the alerts of the detection rules (STAR) as security incidents"
+msgstr "Propor os alertas das regras de detecção (STAR) como incidentes de segurança"
+
+msgid "Follow the vulnerabilities of the installed applications"
+msgstr "Acompanhar as vulnerabilidades dos aplicativos instalados"
+
+msgid "Right of the SentinelOne role"
+msgstr "Direito da função SentinelOne"
+
+msgid "Readable"
+msgstr "Legível"
+
+msgid "Right missing: add it to the role of the service user"
+msgstr "Direito ausente: adicione-o à função do usuário de serviço"
+
+msgid "Not offered by this console: check your SentinelOne contract"
+msgstr "Não oferecido por este console: verifique o seu contrato SentinelOne"
+
+msgid "Not checked yet"
+msgstr "Ainda não verificado"
+
+msgid "The alerts read this way do not carry any MITRE ATT&CK tactic or technique (SentinelOne does not provide them in this list): add them on the incident if needed. The threats do carry them."
+msgstr "Os alertas lidos assim não trazem nenhuma tática nem técnica MITRE ATT&CK (o SentinelOne não as fornece nesta lista): adicione-as ao incidente se necessário. As ameaças, sim, as trazem."
