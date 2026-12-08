@@ -57,7 +57,7 @@ final class RiskSearchCriteria
             return [['field' => $idField, 'searchtype' => 'equals', 'value' => 0]];
         }
 
-        return [['criteria' => self::anyOf($idField, array_map('strval', array_values($ids)))]];
+        return [['criteria' => self::anyOf($idField, array_map('strval', $ids))]];
     }
 
     /**

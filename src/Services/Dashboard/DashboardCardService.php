@@ -925,11 +925,14 @@ final class DashboardCardService
             'number' => $count,
             // Issue #1198 : le chiffre ouvre la liste des actions en retard (même définition),
             // sous les droits et les entités de cette liste.
-            'url' => self::searchUrl(\GlpiPlugin\Grcmanager\RiskTreatmentAction::class, RiskSearchCriteria::overdueActions(
-                \GlpiPlugin\Grcmanager\RiskTreatmentAction::SEARCH_STATUS,
-                \GlpiPlugin\Grcmanager\RiskTreatmentAction::SEARCH_DUE_DATE,
-                $today
-            )),
+            'url' => self::searchUrl(
+                \GlpiPlugin\Grcmanager\RiskTreatmentAction::class,
+                RiskSearchCriteria::overdueActions(
+                    \GlpiPlugin\Grcmanager\RiskTreatmentAction::SEARCH_STATUS,
+                    \GlpiPlugin\Grcmanager\RiskTreatmentAction::SEARCH_DUE_DATE,
+                    $today
+                )
+            ),
             'label' => $params['label'] ?? __('Overdue risk treatment actions', 'grcmanager'),
             'icon' => 'ti ti-calendar-due',
         ];

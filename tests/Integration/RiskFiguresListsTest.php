@@ -94,7 +94,9 @@ final class RiskFiguresListsTest extends GrcmanagerIntegrationTestCase
 
         // À atténuer, sans plan : « sans plan de traitement ».
         $this->risk(['treatment' => 'mitigate', 'probability' => 'certain', 'impact' => 'critical']);
-        $this->risk(['treatment' => 'transfer', 'probability' => 'rare', 'impact' => 'low', 'status' => 'in_treatment']);
+        $this->risk([
+            'treatment' => 'transfer', 'probability' => 'rare', 'impact' => 'low', 'status' => 'in_treatment',
+        ]);
         // Avec un plan : une action en retard, une terminée en retard (pas comptée), une à venir,
         // une sans échéance.
         $planned = $this->risk(['treatment' => 'mitigate', 'probability' => 'possible', 'impact' => 'high']);
@@ -267,14 +269,19 @@ final class RiskFiguresListsTest extends GrcmanagerIntegrationTestCase
     {
         $this->createRegister();
         $options = \Search::getOptions(RiskTreatmentAction::class);
-        foreach ([RiskTreatmentAction::SEARCH_RISK, RiskTreatmentAction::SEARCH_DUE_DATE, RiskTreatmentAction::SEARCH_STATUS, 80] as $id) {
+        $expected = [
+            RiskTreatmentAction::SEARCH_RISK, RiskTreatmentAction::SEARCH_DUE_DATE,
+            RiskTreatmentAction::SEARCH_STATUS, 80,
+        ];
+        foreach ($expected as $id) {
             $this->assertArrayHasKey($id, $options);
         }
         foreach (RiskTreatmentAction::DEFAULT_COLUMNS as $id) {
             $this->assertArrayHasKey($id, $options);
         }
-        $this->assertArrayHasKey('notequals', \Search::getActionsFor(RiskTreatmentAction::class, RiskTreatmentAction::SEARCH_STATUS));
-        $this->assertArrayHasKey('lessthan', \Search::getActionsFor(RiskTreatmentAction::class, RiskTreatmentAction::SEARCH_DUE_DATE));
+        $actions = static fn (int $id): array => \Search::getActionsFor(RiskTreatmentAction::class, $id);
+        $this->assertArrayHasKey('notequals', $actions(RiskTreatmentAction::SEARCH_STATUS));
+        $this->assertArrayHasKey('lessthan', $actions(RiskTreatmentAction::SEARCH_DUE_DATE));
         $menu = RiskTreatmentAction::getMenuContent();
         $this->assertIsArray($menu);
         $this->assertArrayNotHasKey('links', $menu, 'Les actions se créent depuis la fiche de leur risque.');
