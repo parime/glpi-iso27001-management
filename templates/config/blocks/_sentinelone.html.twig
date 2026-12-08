@@ -45,43 +45,15 @@
       'vulnerabilities': __('Follow the vulnerabilities of the installed applications', 'grcmanager'),
     } %}
     <div class="table-responsive mb-3">
-      <table class="table table-sm table-vcenter mb-1" aria-describedby="grc-s1-checks-hint">
-        <caption class="small text-muted" id="grc-s1-checks-hint">
-          {% if s1.checks.date %}
-            {{ __('Prerequisites checked on %s.', 'grcmanager')|format(s1.checks.date) }}
-          {% else %}
-            {{ __('Prerequisites not checked yet: click "Test the connection".', 'grcmanager') }}
-          {% endif %}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">{{ __('What it is used for', 'grcmanager') }}</th>
-            <th scope="col">{{ __('Right of the SentinelOne role', 'grcmanager') }}</th>
-            <th scope="col">{{ __('Status', 'grcmanager') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in s1.checks.rows %}
-            <tr>
-              <td>{{ check_labels[row.key] ?? row.key }}</td>
-              <td><code>{{ row.permission }}</code></td>
-              <td>
-                {% if row.status == 'ok' %}
-                  <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Readable', 'grcmanager') }}</span>
-                {% elseif row.status == 'missing_permission' %}
-                  <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-lock-off me-1"></i>{{ __('Right missing: add it to the role of the service user', 'grcmanager') }}</span>
-                {% elseif row.status == 'unavailable' %}
-                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate-off me-1"></i>{{ __('Not offered by this console: check your SentinelOne contract', 'grcmanager') }}</span>
-                {% elseif row.status == 'error' %}
-                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Could not be checked', 'grcmanager') }}</span>
-                {% else %}
-                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Not checked yet', 'grcmanager') }}</span>
-                {% endif %}
-              </td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      {# Issue #850 : tableau des prérequis commun aux connecteurs EDR. #}
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: s1.checks,
+        check_labels: check_labels,
+        hint_id: 'grc-s1-checks-hint',
+        permission_header: __('Right of the SentinelOne role', 'grcmanager'),
+        missing_label: __('Right missing: add it to the role of the service user', 'grcmanager'),
+        unavailable_label: __('Not offered by this console: check your SentinelOne contract', 'grcmanager'),
+      }, with_context = false) }}
       <p class="form-hint mb-0">{{ __('The alerts read this way do not carry any MITRE ATT&CK tactic or technique (SentinelOne does not provide them in this list): add them on the incident if needed. The threats do carry them.', 'grcmanager') }}</p>
     </div>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
