@@ -186,6 +186,10 @@
                      <td class="text-nowrap">
                         {% if row.priority %}<i class="ti ti-alert-triangle text-red me-1" title="{{ _x('singular', 'Priority', 'grcmanager') }}"></i>{% endif %}
                         <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id }}" target="_blank" rel="noopener">{{ row.cve_id }}</a>
+                        {# Issue #1339 : versions touchées lues dans l'enregistrement CVE, NVD ne les décrit pas encore. #}
+                        {% if row.cna %}
+                           <div><a href="https://www.cve.org/CVERecord?id={{ row.cve_id|url_encode }}" target="_blank" rel="noopener" class="badge bg-indigo-subtle text-indigo-emphasis" title="{{ __('NVD does not describe the affected versions yet: they come from the CVE record (CNA or CISA ADP).', 'grcmanager') }}"><i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('CVE record', 'grcmanager') }}</a></div>
+                        {% endif %}
                         {% if wazuh and wazuh.also[row.cve_id] is defined %}
                            <div><span class="badge bg-blue-lt" title="{{ __('Also detected by the Wazuh agents', 'grcmanager') }}"><i class="ti ti-heartbeat me-1"></i>{{ __('Wazuh: %d computer(s)', 'grcmanager')|format(wazuh.also[row.cve_id]) }}</span></div>
                         {% endif %}
@@ -279,6 +283,50 @@
          </div>
       {% endif %}
    </div>
+
+   {# Issue #1338 : CVE écartées parce que la distribution a corrigé le paquet installé. #}
+   {% if dismissed is not empty %}
+   <div class="card mt-3" id="grc-distro-dismissed">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-package-import me-2" aria-hidden="true"></i>{{ __('Set aside: fixed by the Linux distribution', 'grcmanager') }}</h3>
+         <span class="badge bg-green-subtle text-green-emphasis ms-2">{{ dismissed|length }}</span>
+      </div>
+      <div class="card-body border-bottom py-2">
+         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('NVD only knows the original version number of the software. Debian and Ubuntu fix vulnerabilities in their own packages without changing that number: according to the Debian security tracker and the Ubuntu CVE tracker, these vulnerabilities are already fixed by the package installed on every machine concerned. They are not counted above.', 'grcmanager') }}</p>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('CVE', 'grcmanager') }}</th>
+                  <th>{{ __('Software', 'grcmanager') }}</th>
+                  <th>{{ __('Installed versions', 'grcmanager') }}</th>
+                  <th class="text-end">{{ __('Machines', 'grcmanager') }}</th>
+                  <th>{{ __('Why it is set aside', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for row in dismissed %}
+               <tr>
+                  <td class="text-nowrap"><a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id }}" target="_blank" rel="noopener">{{ row.cve_id }}</a></td>
+                  <td>{{ row.product }}</td>
+                  <td>{% for version in row.versions %}<span class="badge bg-azure-lt me-1 mb-1">{{ version }}</span>{% endfor %}</td>
+                  <td class="text-end">{{ row.machines }}</td>
+                  <td>
+                     {% for reason in row.reasons %}
+                        <div>
+                           <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Fixed by %1$s in %2$s', 'grcmanager')|format(reason.label, reason.fixed) }}</span>
+                           {% if reason.package %}<span class="text-muted small ms-1">{{ __('package %s', 'grcmanager')|format(reason.package) }}</span>{% endif %}
+                        </div>
+                     {% endfor %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+   {% endif %}
 
    {# Issue #368 : CVE vues par les agents Wazuh et absentes de la veille ci-dessus (sans doublon). #}
    {% if wazuh %}
