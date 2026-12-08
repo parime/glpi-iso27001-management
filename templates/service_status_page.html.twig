@@ -44,7 +44,13 @@
       {% endif %}
 
       <div class="card mb-3">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h3></div>
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h3>
+            {# Issue #1398 : page de ses abonnements (aussi onglet des préférences et lien du bandeau). #}
+            {% if subscriptions %}
+               <div class="card-actions"><a href="{{ subscribe_url }}" class="btn btn-sm btn-outline-secondary" id="grc-service-subscriptions-link"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('My service subscriptions', 'grcmanager') }}</a></div>
+            {% endif %}
+         </div>
          <div class="table-responsive">
             <table class="table table-vcenter card-table" id="grc-service-status-table">
                <thead><tr>
