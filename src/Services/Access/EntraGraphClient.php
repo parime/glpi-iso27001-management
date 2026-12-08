@@ -260,6 +260,17 @@ final class EntraGraphClient implements MfaDirectoryReader
         return $client;
     }
 
+    /**
+     * #839 : lecture par la tâche automatique : attente permise sur les réponses 429 (Retry-After),
+     * dans la limite de SCHEDULED_WAIT secondes au total.
+     */
+    public function allowWaiting(): self
+    {
+        $this->budget = new RetryBudget(self::SCHEDULED_WAIT, $this->sleep);
+
+        return $this;
+    }
+
     /** Adresse de la ressource interrogée par ce client. */
     public function base(): string
     {

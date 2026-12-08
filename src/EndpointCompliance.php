@@ -251,12 +251,13 @@ class EndpointCompliance extends CommonGLPI
      *
      * @return array<string, IntuneDeviceReader|DefenderEndpointReader>
      */
-    private static function configuredReaders(): array
+    private static function configuredReaders(bool $automatic): array
     {
         $readers = [];
         $client = null;
         foreach (Settings::enabledSources() as $source) {
-            $client ??= EntraGraphConfig::client();
+            // Tâche automatique : attente permise sur les réponses 429 (Retry-After).
+            $client ??= $automatic ? EntraGraphConfig::client()->allowWaiting() : EntraGraphConfig::client();
             $readers[$source] = $source === Settings::SOURCE_DEFENDER
                 ? new DefenderEndpointReader($client->forDefender())
                 : new IntuneDeviceReader($client);
@@ -279,7 +280,7 @@ class EndpointCompliance extends CommonGLPI
         if (!$automatic && !self::canManage()) {
             return ['error' => 'rights'] + $result;
         }
-        $readers ??= self::configuredReaders();
+        $readers ??= self::configuredReaders($automatic);
         if ($readers === []) {
             return ['error' => EntraGraphClient::ERROR_CONFIG] + $result;
         }
