@@ -1,0 +1,78 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1183 : courbe de dépassement de la perte annuelle (probabilité de perdre plus que chaque
+   montant), avant et après traitement, avec echarts fourni par GLPI, comme la trajectoire des
+   risques. La liste choisit le portefeuille ou un risque.
+   Variables : chart (voir RiskSimulation::resultView()), choices. #}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+   <label class="form-label mb-0" for="grc-risk-simulation-choice">{{ __('Curve of', 'grcmanager') }}</label>
+   <select class="form-select form-select-sm w-auto" id="grc-risk-simulation-choice">
+      {% for choice in choices %}
+         <option value="{{ choice.value }}">{{ choice.label }}</option>
+      {% endfor %}
+   </select>
+</div>
+<div id="grc-risk-simulation-chart" class="grc-risk-simulation-chart" style="height: 320px;"
+     role="img" aria-label="{{ __('Loss exceedance curve, before and after treatment', 'grcmanager') }}"
+     data-chart="{{ chart|json_encode }}"></div>
+<script>
+   (function () {
+      const node = document.getElementById('grc-risk-simulation-chart');
+      const select = document.getElementById('grc-risk-simulation-choice');
+      if (!node || !select) {
+         return;
+      }
+      const data = JSON.parse(node.dataset.chart);
+      const numbers = new Intl.NumberFormat(document.documentElement.lang || undefined, {maximumFractionDigits: 0});
+      let chart = null;
+      const draw = function () {
+         const curves = data.curves[select.value] || data.curves.portfolio;
+         chart = chart || window.echarts.init(node);
+         chart.setOption({
+            grid: {left: 60, right: 30, top: 40, bottom: 70},
+            legend: {bottom: 0, data: [data.before_label, data.after_label]},
+            tooltip: {
+               trigger: 'item',
+               formatter: function (point) {
+                  return point.seriesName + '<br>' + numbers.format(point.value[0]) + ' : '
+                     + numbers.format(point.value[1]) + ' %';
+               }
+            },
+            xAxis: {type: 'value', min: 0, name: data.x_label, nameLocation: 'middle', nameGap: 30,
+               axisLabel: {formatter: function (value) { return numbers.format(value); }}},
+            yAxis: {type: 'value', min: 0, max: 100, name: data.y_label, nameLocation: 'end', nameTextStyle: {align: 'left'}},
+            series: [
+               {
+                  name: data.before_label, type: 'line', symbolSize: 6, lineStyle: {width: 3},
+                  itemStyle: {color: '#d63939'}, areaStyle: {opacity: 0.08}, data: curves.before
+               },
+               {
+                  name: data.after_label, type: 'line', symbolSize: 6, lineStyle: {width: 2, type: 'dashed'},
+                  itemStyle: {color: '#2fb344'}, data: curves.after
+               }
+            ]
+         }, true);
+      };
+      select.addEventListener('change', draw);
+      if (typeof window.echarts === 'undefined') {
+         const script = document.createElement('script');
+         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
+         script.onload = draw;
+         document.head.appendChild(script);
+      } else {
+         draw();
+      }
+   })();
+</script>

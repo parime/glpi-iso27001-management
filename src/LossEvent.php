@@ -540,11 +540,12 @@ class LossEvent extends LossEventBase
     }
 
     /**
-     * Événements des trois dernières années par risque (entités de la session).
+     * Événements des trois dernières années par risque (entités de la session). Repris par la
+     * simulation de Monte-Carlo (RiskSimulation).
      *
      * @return array<int, list<array{type: string, date: string, amount: string}>>
      */
-    private static function recentEventsByRisk(string $today): array
+    public static function recentEventsByRisk(string $today): array
     {
         global $DB;
 

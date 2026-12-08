@@ -77,6 +77,13 @@ function plugin_init_grcmanager(): void
         '#^/front/supplierportal\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
+    // Issue #874 : page de confiance publique, sans session ; désactivée par défaut, elle ne montre que
+    // les éléments publiés et s'autorise par le jeton d'accès pour les éléments réservés (TrustCenterToken).
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/trustcenter\.public\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
 
     // GLPI's own legacy `inc/{name}.class.php` autoloader (src/autoload/legacy-autoloader.php,
     // glpi_autoload()) only fires for a classname that itself STARTS WITH "Plugin" (or the PSR-4
