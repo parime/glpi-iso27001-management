@@ -7,6 +7,229 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.106.0] - 2026-12-08
+
+### Added
+
+- **Supervision (NMS) : pilote Paessler PRTG** (issue #1284, mesures A.8.16, A.8.6 et A.5.30).
+  Nouveau type de NMS « Paessler PRTG », en lecture seule : équipements et capteurs en état
+  d'alarme, par l'API HTTP classique (`/api/table.json`, seul chemin appelé) et une clé d'API
+  envoyée dans l'en-tête `Authorization: Bearer`, jamais dans l'adresse. Les équipements sont
+  rapprochés des actifs GLPI par leur nom ou leur adresse IP ; un équipement en pause n'est pas
+  supervisé ; un capteur Down (5, 13, 14) donne un problème de gravité 5, Warning ou Unusual (4,
+  10) de gravité 3 ; « Down (acquitté) » est affiché comme acquitté. L'état d'un équipement
+  résume ses capteurs : il n'est pas lu comme une indisponibilité. Pas de SLA, de numéro de série
+  ni d'heure de retour à la normale. Écrit d'après la documentation officielle avec un faux
+  serveur (`tests/mock-prtg/`), pas vérifié sur une instance réelle (l'édition gratuite ne
+  fonctionne que sous Windows) ; l'enveloppe JSON, l'orthographe des colonnes brutes et le fuseau
+  horaire des dates brutes ne sont pas documentés et restent à vérifier
+  (`PrtgDriver::RAW_DATE_ZONE`). Code repris du plugin « NMS Integration » (Teguh DHAMAR,
+  GPL-3.0-or-later), voir `NOTICE`.
+
+- **Vulnérabilités du parc : inventaire Ansible des postes à mettre à jour** (issue #1359, dernier
+  point de #1292, mesure A.8.8). Le bouton « Inventaire Ansible » du cadre « Statut des versions
+  installées » télécharge un inventaire au format INI de la documentation d'Ansible : un groupe par
+  logiciel (`grc_update_<logiciel>_<n>`, nom valide selon les règles des noms de variables), avec
+  les ordinateurs qui portent une version « à mettre à jour » ou « action requise », et le groupe
+  parent `grc_updates`. Seul le nom GLPI de l'ordinateur est écrit ; un nom qui n'est pas un nom
+  d'hôte valide est laissé de côté. L'export respecte la lecture des ordinateurs et les entités de
+  la personne, et il est journalisé.
+
+- **Vulnérabilités du parc : correctifs Debian et Ubuntu** (issue #1338, partie de #1292, mesure
+  A.8.8). Un paquet Debian ou Ubuntu dont la version de distribution est corrigée (par exemple
+  `openssl 3.0.15-1~deb12u1` sur Debian 12) n'est plus signalé, même si NVD juge vulnérable son
+  numéro amont. Les versions corrigées viennent du suivi de sécurité de Debian et du suivi des CVE
+  d'Ubuntu, au format OSV (OSV.dev) ; les versions sont comparées comme dpkg (époque, `~`,
+  révision). Une CVE n'est écartée que si toutes les machines qui portent la version ont une
+  distribution qui la corrige. La page des vulnérabilités du parc liste à part les CVE écartées,
+  avec la raison (« Corrigée par Debian 12 dans 3.0.15-1~deb12u1 »). Les versions de paquets avec
+  une époque ou un `~`, jusqu'ici « à vérifier à la main », sont interrogées par leur version amont.
+- **Vulnérabilités du parc : enregistrements CVE du CNA** (issue #1339, partie de #1292). Pour
+  7-Zip, Notepad++, VLC, PuTTY, WinSCP, FileZilla, Wireshark, OpenVPN, TeamViewer, AnyDesk et curl,
+  les CVE que NVD n'a pas encore décrites par des plages de versions sont lues dans le dépôt public
+  cvelistV5 (versions touchées du CNA, puis de CISA ADP, schéma CVE JSON 5) et comparées aux
+  versions installées. Elles portent le badge « Enregistrement CVE ». Une version en texte libre
+  n'est jamais interprétée.
+- Réglages dans Configuration > Plugins > GRC Manager, onglet Parc, bloc « Sources qui affinent
+  les vulnérabilités du parc » (activés par défaut, lus seulement si l'enrichissement NVD l'est).
+  Rien de l'inventaire n'est envoyé : seuls l'identifiant public d'une CVE ou le nom d'un logiciel
+  de la liste fixe figurent dans les requêtes.
+
+- **Vulnérabilités du parc : statut de chaque version installée** (issues #1350, #1351 et #1352,
+  partie de #1292, mesure A.8.8). La page des vulnérabilités du parc ajoute le cadre « Statut des
+  versions installées » : à jour, à mettre à jour, action requise ou inconnu, avec la raison sur
+  chaque ligne (référence utilisée, sa source, sa date, fin du délai).
+  - Chrome et Edge sont comparés à la version publiée par l'éditeur pour la plateforme des machines
+    (Windows, macOS, Linux) : API VersionHistory de Google (version stable déployée pour tous les
+    utilisateurs, pas l'Early Stable) et liste de mises à jour de Microsoft Edge. Une réponse
+    inattendue, ou une liste dont la dernière publication date de plus de 45 jours, est ignorée.
+    Les mêmes requêtes pour toutes les installations, une fois par jour : rien de l'inventaire
+    n'est envoyé.
+  - Délai de déploiement : une version dépassée reste « à mettre à jour » pendant 7 jours (réglable)
+    après la publication de la version plus récente, puis passe « action requise ». Pas de délai
+    quand une CVE exploitée (CISA KEV) ou une CVE de score CVSS 7 ou plus touche la version exacte.
+  - Les autres logiciels sont comparés à la version la plus récente trouvée dans GLPI. Cette
+    référence faible peut rendre une version « à mettre à jour », jamais « action requise ».
+- Réglages dans Configuration > Plugins > GRC Manager, onglet Parc, bloc « Statut des versions
+  installées » (versions des éditeurs activées par défaut, lues seulement si l'enrichissement NVD
+  l'est ; délai de déploiement de 0 à 90 jours).
+
+- **Validation des cotations pendant l'absence d'un valideur** (issue #1361, suite de #885). Le
+  suppléant déclaré dans GLPI (préférences, onglet **Suppléants autorisés**, dates de début et de
+  fin) tranche l'étape pour le compte du valideur absent, une fois **Validation de la cotation des
+  risques** cochée dans Configuration > Plugins > GRC Manager, onglet **Personnes**, encadré
+  **Délégation pendant une absence**. Il est prévenu par la notification « Modification de cotation
+  à valider », retrouve la demande dans **GRC > Mon espace** (« Pour le compte de ... ») et décide
+  depuis l'onglet **Validation de la cotation** du risque ; l'historique de la demande indique
+  « X pour le compte de Y », la décision figure dans **Décisions déléguées** et dans le journal
+  d'audit. Jamais l'auteur de la demande, même par délégation, ni deux étapes par la même personne.
+
+- **Import d'un catalogue OSCAL en référentiel personnalisé** (issue #1369, suite de l'export de #884) :
+  le bloc d'import des référentiels personnalisés (Configuration > Plugins > GRC Manager, onglet
+  Référentiels) accepte un catalogue OSCAL 1.2.3 du NIST en JSON, à côté du CSV. Le fichier est
+  validé contre le schéma officiel avant toute lecture (un catalogue non conforme est refusé sans
+  rien enregistrer) ; groupes en thèmes, mesures en exigences (libellé ou identifiant, intitulé,
+  énoncé, liens vers l'Annexe A). Même aperçu et même confirmation que le CSV, réimport rapproché par
+  code sans doublon, taille, profondeur et nombre de mesures bornés, texte importé toujours échappé,
+  import tracé dans le journal d'audit. Un export OSCAL du plugin se réimporte à l'identique.
+
+- **Données métier : liens vers EBIOS RM et le registre RGPD** (issue #1372, suite de #1329).
+  Dans l'atelier 1 d'une étude EBIOS RM, chaque valeur métier choisit les données métier qu'elle
+  recouvre ; l'onglet « EBIOS RM » de la donnée liste les études et les valeurs qui la citent. Une
+  donnée métier se relie aussi aux traitements du registre RGPD, des deux côtés : onglet
+  « Registre des activités de traitement » de la donnée, liste « Données métier » de la fiche du
+  traitement. Si un traitement cite une donnée qui n'est pas marquée « Contient des données
+  personnelles », l'onglet et la fiche le signalent et proposent de la marquer. Droits de l'objet
+  lié et entités respectés (une étude, un traitement ou une donnée invisible est seulement
+  compté), liens retirés à la suppression de l'un ou l'autre, historique des deux fiches.
+
+- **Matrice des flux : protocole applicatif, chiffrement, sites et serveurs OpenVPN de pfSense**
+  (issue #832, mesures A.8.20, A.8.21 et A.8.24). La fiche d'un flux a un bloc **Protocole
+  applicatif et sites** : protocole applicatif (proposé d'après le port, numéros du registre de
+  l'IANA, modifiable), flux chiffré ou non (déduit du protocole quand il chiffre toujours ou jamais,
+  inconnu quand le chiffrement est une option), site source et site de destination (lieux GLPI ;
+  vides, ce sont les lieux des actifs liés). Deux nouveaux contrôles, en signalement : **Protocole
+  non chiffré exposé sur Internet** et **Protocole d'administration non chiffré** (Telnet, VNC,
+  WinRM en HTTP, SNMP v1 et v2c, ou tout protocole non chiffré sur un flux d'administration). La
+  vue par zones de la matrice se regroupe aussi par **lieu GLPI**, avec un filtre de site (sous-lieux
+  compris), et la liste des flux d'une case signale les **flux inter-sites**. L'import CSV accepte
+  les colonnes facultatives protocole_applicatif, chiffre, site_source et site_destination. L'import
+  d'une sauvegarde pfSense reprend aussi chaque serveur OpenVPN actif : tunnel entre sites (mode
+  peer to peer) ou VPN d'accès à distance, avec son port, ses algorithmes de chiffrement des données,
+  son condensat et son mode d'authentification (jamais la clé partagée ni la clé TLS ; la version
+  minimale de TLS, absente de la sauvegarde, se saisit sur la fiche). Les écarts VPN et applicatifs
+  colorent désormais aussi les cases de la vue par zones.
+
+- **Matrice des flux : VPN d'accès à distance, paramètres cryptographiques des VPN et protocoles
+  VPN** (issue #832, mesures A.8.20, A.8.21 et A.8.24). Nouveau type de flux **VPN d'accès à
+  distance** (nomades, télétravail) avec le groupe GLPI des utilisateurs concernés, la méthode
+  d'authentification et la MFA ; nouveaux protocoles GRE, ESP, WireGuard, OpenVPN et VPN SSL. La
+  fiche d'un tunnel ou d'un VPN d'accès à distance a un bloc **VPN** : technologie, version d'IKE,
+  chiffrement, intégrité, groupes Diffie-Hellman, PFS, durées de vie des phases 1 et 2, versions et
+  suites TLS (WireGuard : paramètres fixés par le protocole). Nouveaux contrôles, en signalement
+  seulement : VPN utilisateur sans MFA, clé partagée sur un VPN d'accès à distance, algorithme
+  faible ou obsolète (DES, 3DES, MD5, SHA-1, groupes DH 1 et 2, SSLv3, TLS 1.0 et 1.1), paramètre
+  hors de la politique de cryptographie, IKEv1 en mode agressif, absence de PFS, durée de vie trop
+  longue. La **politique de cryptographie des VPN** (algorithmes, versions d'IKE et de TLS, durées de
+  vie maximales) se règle dans Configuration > Plugins > GRC Manager, onglet **Parc** ; ses valeurs
+  par défaut reprennent les recommandations de l'ANSSI pour IPsec (DAT-NT-003, version 1.1 du
+  3 août 2015) et pour TLS (SDE-NT-35, version 1.2 du 26 mars 2020), et le bouton **Revenir aux
+  valeurs de l'ANSSI** les remet. La fiche des mesures A.8.24 et A.8.21 affiche le cadre
+  **Cryptographie des VPN** (VPN décrits, paramètres renseignés, écarts, VPN d'accès à distance sans
+  MFA). L'import d'une sauvegarde pfSense (config.xml) reprend les paramètres de chaque tunnel IPsec
+  (jamais la clé) et crée un VPN d'accès à distance pour les clients nomades (phase 1 « mobile ») ;
+  un tunnel déjà importé reçoit ses paramètres à l'import suivant. L'export Stormshield ne contient
+  pas la configuration des tunnels : les paramètres s'y saisissent sur la fiche.
+
+- **Catalogue MITRE ATLAS des menaces sur les systèmes d'IA** (issue #880, ISO/IEC 42001 et
+  ISO/IEC 27001 A.5.7) : vue **Menaces sur l'IA (MITRE ATLAS)** du catalogue de risques (GRC >
+  Risques > Catalogue de risques types) avec les tactiques dans l'ordre de la matrice, les techniques
+  et sous-techniques (description, plateformes, maturité, nombre de risques reliés), un filtre, et
+  les mesures d'atténuation. Données officielles de MITRE ATLAS 2026.11 (27/11/2026), extraites du
+  dépôt `mitre-atlas/atlas-data` par `tools/atlas_compact.py`, embarquées sans accès réseau.
+- **Onglet MITRE ATLAS sur la fiche du risque** : rattachement d'une technique depuis la liste ou par
+  identifiant (`AML.T0051`, `AML.T0051.000`) ou nom, commentaire, retrait ; pour chaque technique,
+  les atténuations publiées par MITRE et, en bas, les mesures de l'Annexe A qu'elles suggèrent, avec
+  un lien vers leur fiche (Mesures de sécurité (SoA)) et la marque de celles déjà reliées au risque. Mêmes
+  droits que le risque.
+- **Correspondance indicative atténuations ATLAS / Annexe A**, proposée par le projet (et non par
+  MITRE) avec sa justification pour chacune des 44 atténuations, affichée comme telle.
+- **Réglage** dans Configuration > Plugins > GRC Manager, onglet **Référentiels**, famille
+  **Catalogues de mesures** : MITRE ATLAS, désactivé par défaut ; désactivé, rien n'en paraît et
+  aucun rattachement n'est supprimé.
+- **Licence** : MITRE ATLAS(TM), Copyright 2021-2026 MITRE, Apache License 2.0 ; texte de la licence
+  et modifications apportées dans `resources/mitre-atlas-LICENSE.txt`, mention dans `NOTICE` et sous
+  chaque écran qui montre ces données.
+
+- **Formations : banque de questions tirées au hasard et programmes par cycles** (issue #883,
+  clauses 7.2 et 7.3, mesure A.6.3). Sur chaque formation principale, un onglet « Banque de
+  questions » reçoit des questions à choix multiple (thème facultatif, réponses proposées, bonne
+  réponse). Chaque participant passe un quiz en ligne depuis l'onglet « Mes formations » de ses
+  préférences, sans droit sur le plugin : il reçoit son propre tirage de N questions (N réglable par
+  formation, réparti entre les thèmes si demandé, réponses dans un ordre propre à chacun), mémorisé
+  pour la tentative ; la note est calculée sur ses questions et reportée sur sa participation
+  (réalisée, note, réussie ou échouée selon le seuil de la formation, 80 % sinon). Une tentative
+  échouée se repasse avec un nouveau tirage. Une formation sans question garde son fonctionnement
+  (note saisie par le formateur, copie de quiz jointe). Sur l'onglet « Sessions » de la formation,
+  le bloc « Programme et cycles » rend le programme unique ou répété (par exemple tous les 12 mois) :
+  chaque cycle crée une session avec les participants du programme et une échéance, et l'historique
+  des cycles (avancement, taux de réussite, relances envoyées) reste comme preuve. Relances
+  réglables par programme (délai, nombre), valeurs par défaut dans Configuration > onglet Personnes
+  et politiques ; la tâche automatique « trainingcycle » (cycles suivants et relances, notification
+  « Formation à faire (relance du cycle) ») est désactivée à l'installation.
+
+- **Export OSCAL du catalogue, de la SoA et des résultats des tests** (issue #884, clause 7.5) : bouton
+  **Exporter en OSCAL** sur GRC > Mesures de sécurité (SoA) (liste des mesures et cadrage de la SoA) et sur les
+  tests d'efficacité. Fichiers JSON au format OSCAL 1.2.3 du NIST, lus par d'autres outils de GRC :
+  catalogue des mesures (Annexe A et référentiels activés, intégrés ou personnalisés, avec leurs
+  correspondances vers l'Annexe A), profil (mesures retenues dans la SoA), plan de sécurité du système
+  (applicabilité, justification, état de mise en œuvre, motifs de sélection et détail des exclusions de
+  chaque mesure) et résultats d'évaluation (une observation par test d'efficacité, un constat par mesure
+  testée). Seulement les codes et intitulés affichés par le plugin, jamais le texte des normes ; SoA de
+  l'entité active, droit de lecture de la SoA, chaque export tracé dans le journal d'audit. Chaque
+  document est validé dans les tests contre les schémas JSON officiels du NIST.
+
+- **Validation en plusieurs étapes des modifications de cotation des risques** (issue #885,
+  exigences 6.1.2 et 8.2). Facultative, désactivée par défaut : Configuration > Plugins > GRC
+  Manager, onglet **Risques**, cadre **Validation des modifications de cotation** (nombre d'étapes,
+  de 1 à 5, et groupe valideur de chaque étape). Active, une modification de la probabilité ou de
+  l'impact d'un risque existant, initial ou résiduel, n'est plus appliquée directement, qu'elle
+  vienne de la fiche du risque, d'une modification en masse, de l'import CSV du registre ou de
+  l'API : elle devient une demande, validée étape par étape par un membre du groupe de chaque étape
+  (jamais son auteur, jamais deux étapes par la même personne) ou refusée avec un motif ; la
+  cotation est appliquée à la dernière validation. Nouvel onglet **Validation de la cotation** sur
+  la fiche du risque (demande en cours, avant/après, niveaux, étapes, historique complet), file des
+  valideurs dans **GRC > Mon espace**, notifications GLPI (« Modification de cotation à valider »,
+  « Modification de cotation tranchée ») et journal d'audit du plugin.
+
+### Changed
+
+- **Cartographie du SI** : l'aide de la page cite la couche « Données métier » (issue #1372).
+
+### Fixed
+
+- **Écran des réponses aux questionnaires clients plus rapide** (issue #1149). Les réponses de la
+  bibliothèque sont découpées en mots une seule fois par page, au lieu d'une fois par question :
+  avec 150 réponses validées, une page de 25 questions se prépare en 35 ms au lieu de 670 ms. Les
+  réponses proposées et leur ordre ne changent pas.
+
+- Import d'un référentiel personnalisé : un fichier sans aucune ligne valide ne propose plus, pour une
+  nouvelle version, de retirer toutes les exigences existantes.
+
+- **Menu « GRC & Conformité » masqué pour un profil sans droit sur le plugin** (issue #1377). Le
+  secteur restait affiché, vide, dans la barre latérale, et son lien menait à une erreur d'accès. Il
+  n'apparaît plus que si au moins une de ses rubriques est visible pour le profil (dont « Mon espace
+  GRC » quand quelque chose attend l'utilisateur).
+
+### Documentation
+
+- **Tutoriel « Lire la supervision NMS »** (issue #1284, étape 3) : préparation d'un compte de
+  lecture LibreNMS (niveau Global Read et jeton d'API) et PRTG (utilisateur en lecture seule et clé
+  d'API), ce que lit chaque outil (rapprochement, gravité, acquittement, limites), et saisie de
+  l'adresse en champs séparés (nom ou adresse IP, port, case HTTP) depuis #1288, en français et en
+  anglais. Les étapes qui citaient Zabbix et OpManager (Sécurité à 360°, liste de démarrage,
+  Sécurité du parc, disponibilité mesurée) citent aussi LibreNMS et PRTG.
+
 ## [2.105.0] - 2026-12-08
 
 ### Added
