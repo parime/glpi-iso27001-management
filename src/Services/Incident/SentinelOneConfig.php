@@ -53,6 +53,18 @@ final class SentinelOneConfig
      * SentinelOneClient::TIMEOUT ; borné entre MIN_TIMEOUT et MAX_TIMEOUT).
      */
     public const TIMEOUT_KEY = 'sentinelone_timeout';
+    /**
+     * Issue #1084 : résultat de la dernière vérification des prérequis (JSON : date et code
+     * d'erreur de chaque liste, sans secret), effacé quand la console ou le jeton change.
+     */
+    public const CHECKS_KEY = 'sentinelone_checks';
+
+    /** États d'un prérequis affichés à l'écran de réglage. */
+    public const CHECK_OK = 'ok';
+    public const CHECK_PERMISSION = 'missing_permission';
+    public const CHECK_UNAVAILABLE = 'unavailable';
+    public const CHECK_ERROR = 'error';
+    public const CHECK_UNCHECKED = 'unchecked';
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY];
@@ -179,6 +191,58 @@ final class SentinelOneConfig
     }
 
     /**
+     * Issue #1084 : enregistre le résultat d'un test de connexion (code d'erreur de chaque liste,
+     * SentinelOneClient::testConnection()).
+     *
+     * @param array<string, string> $results
+     */
+    public static function saveChecks(array $results, string $date): void
+    {
+        $codes = [];
+        foreach (array_keys(SentinelOneClient::PREREQUISITES) as $list) {
+            $codes[$list] = (string) ($results[$list] ?? '');
+        }
+        Config::setConfigurationValues(self::CONTEXT, [
+            self::CHECKS_KEY => (string) json_encode(['date' => $date, 'results' => $codes]),
+        ]);
+    }
+
+    /**
+     * Issue #1084 : prérequis de chaque liste pour l'écran de réglage (droit SentinelOne et état de
+     * la dernière vérification, CHECK_*). Sans vérification, tout est « non vérifié ».
+     *
+     * @return array{date: string, rows: list<array{key: string, permission: string, status: string}>}
+     */
+    public static function checks(): array
+    {
+        $stored = json_decode((string) (self::values()[self::CHECKS_KEY] ?? ''), true);
+        $stored = is_array($stored) ? $stored : [];
+        $results = is_array($stored['results'] ?? null) ? $stored['results'] : [];
+        $rows = [];
+        foreach (SentinelOneClient::PREREQUISITES as $list => $permission) {
+            $code = $results[$list] ?? null;
+            $rows[] = [
+                'key'        => $list,
+                'permission' => $permission,
+                'status'     => is_string($code) ? self::status($code) : self::CHECK_UNCHECKED,
+            ];
+        }
+
+        return ['date' => is_string($stored['date'] ?? null) ? $stored['date'] : '', 'rows' => $rows];
+    }
+
+    /** État affiché d'un code d'erreur de vérification. */
+    public static function status(string $code): string
+    {
+        return match ($code) {
+            ''                                   => self::CHECK_OK,
+            SentinelOneClient::ERROR_FORBIDDEN   => self::CHECK_PERMISSION,
+            SentinelOneClient::ERROR_NOT_FOUND   => self::CHECK_UNAVAILABLE,
+            default                              => self::CHECK_ERROR,
+        };
+    }
+
+    /**
      * Enregistre les réglages du formulaire. Un jeton vide garde le jeton déjà enregistré (il n'est
      * jamais réaffiché) ; $clearToken l'efface. Une adresse refusée (pas HTTPS, identifiants dans
      * l'adresse) n'est pas enregistrée : renvoie false.
@@ -209,6 +273,10 @@ final class SentinelOneConfig
         } elseif ($token !== '') {
             $values[self::TOKEN_KEY] = $token;
         }
+        if (isset($values[self::TOKEN_KEY]) || ($normalized !== null && $normalized !== self::url())) {
+            // Autre jeton ou autre console : l'ancienne vérification des prérequis ne vaut plus.
+            $values[self::CHECKS_KEY] = '';
+        }
         $values[self::ENABLED_KEY] = $enabled && $normalized !== null ? '1' : '0';
         Config::setConfigurationValues(self::CONTEXT, $values);
 
@@ -223,7 +291,7 @@ final class SentinelOneConfig
         return Config::getConfigurationValues(self::CONTEXT, [
             self::ENABLED_KEY, self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY,
             self::THREATS_SINCE_KEY, self::ALERTS_SINCE_KEY, self::LAST_RUN_KEY, self::MIN_SEVERITY_KEY,
-            self::TIMEOUT_KEY,
+            self::TIMEOUT_KEY, self::CHECKS_KEY,
         ]);
     }
 }

@@ -243,4 +243,76 @@ final class EntraGraphClientTest extends TestCase
         self::assertSame([], $read['rows']);
         self::assertSame('entra', $this->client([])->provider());
     }
+
+    /**
+     * #1086 : sans licence Microsoft Entra ID P1/P2, Graph répond par l'erreur documentée
+     * « Authentication_RequestFromNonPremiumTenantOrB2CTenant », corps repris de
+     * https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/users-groups-entra-apis/b2c-or-tenant-premium-license-sign-in-activities
+     * (le statut n'y est pas donné : 403 et 400 ici, le code du corps fait foi).
+     */
+    public function testMissingPremiumLicenceIsReportedAsSuch(): void
+    {
+        $body = (string) json_encode(['error' => [
+            'code'       => EntraGraphClient::NON_PREMIUM_CODE,
+            'message'    => "Neither tenant is B2C or tenant doesn't have premium license",
+            'innerError' => [
+                'date' => '2021-03-04T07:53:51', 'request-id' => 'a0a074e6', 'client-request-id' => 'a0a074e6',
+            ],
+        ]]);
+        foreach ([403, 400] as $status) {
+            $read = $this->client([['status' => $status, 'body' => $body]])->readAccounts();
+            self::assertSame(EntraGraphClient::ERROR_LICENSE, $read['error']);
+            self::assertSame([], $read['rows']);
+            self::assertFalse($read['complete']);
+        }
+        // Un autre refus reste un refus de permission.
+        $denied = (string) json_encode(['error' => ['code' => 'Authorization_RequestDenied', 'message' => 'x']]);
+        self::assertSame(
+            EntraGraphClient::ERROR_FORBIDDEN,
+            $this->client([['status' => 403, 'body' => $denied]])->readAccounts()['error']
+        );
+        self::assertSame('', EntraGraphClient::graphErrorCode('not json'));
+    }
+
+    public function testPrerequisitesAreCheckedOnePagePerRequest(): void
+    {
+        $licence = (string) json_encode(['error' => ['code' => EntraGraphClient::NON_PREMIUM_CODE]]);
+        $client = $this->client([
+            ['status' => 403, 'body' => $licence],
+            self::page([['verifiedDomains' => [['name' => 'exemple.test']]]]),
+            ['status' => 403, 'body' => ''],
+            self::page([['id' => 'u1']], EntraGraphClient::V1 . 'users?$skiptoken=x'),
+            self::page([]),
+        ]);
+        $checks = $client->checkPrerequisites();
+        self::assertSame(
+            [
+                'mfa_report' => 'license_required', 'organization' => '', 'sites' => 'forbidden', 'users' => '',
+                'groups' => '',
+            ],
+            $checks
+        );
+        $gets = array_values(array_filter($this->calls, static fn (array $c): bool => $c['method'] === 'GET'));
+        self::assertCount(5, $gets, 'Une seule page par prérequis.');
+        self::assertSame(EntraGraphClient::V1 . 'sites/getAllSites', $gets[2]['url']);
+
+        $this->calls = [];
+        $refused = $this->client([], 401)->checkPrerequisites();
+        self::assertSame([EntraGraphClient::ERROR_UNAUTHORIZED], array_values(array_unique($refused)));
+        self::assertCount(1, $this->calls, 'Jeton refusé : aucune autre requête.');
+    }
+
+    public function testFetchEntityReadsOneObject(): void
+    {
+        $client = $this->client([
+            ['status' => 200, 'body' => '{"id":"u1","userPrincipalName":"a@exemple.test","userType":"Member"}'],
+            ['status' => 404, 'body' => ''],
+        ]);
+        $found = $client->fetchEntity(EntraGraphClient::V1 . 'users/u1?$select=id,userPrincipalName,mail,userType');
+        self::assertSame(['', 'a@exemple.test'], [$found['error'], $found['item']['userPrincipalName'] ?? '']);
+        $missing = $client->fetchEntity(EntraGraphClient::V1 . 'users/u2');
+        self::assertSame(EntraGraphClient::ERROR_NOT_FOUND, $missing['error']);
+        $elsewhere = $client->fetchEntity('https://ailleurs.test/v1.0/users/u3');
+        self::assertSame(EntraGraphClient::ERROR_INVALID, $elsewhere['error']);
+    }
 }

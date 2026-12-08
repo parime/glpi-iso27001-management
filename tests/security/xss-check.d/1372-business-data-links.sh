@@ -3,7 +3,7 @@
 # Issue #1372 : etude et valeur metier piegees citant la donnee piegee, traitement piege citant la
 # donnee piegee : onglet EBIOS RM et onglet du registre des traitements de la donnee, atelier 1 de
 # l'etude, fiche du traitement.
-check "onglet EBIOS RM (donnee piegee)" \
+check "onglet Usages, EBIOS RM et traitements (donnee piegee)" \
   "$(tab GlpiPlugin%5CGrcmanager%5CBusinessData 'GlpiPlugin%5CGrcmanager%5CBusinessDataEbiosValue$1' "$(xid businessdata)")"
 check "onglet Registre des traitements (donnee piegee)" \
   "$(tab GlpiPlugin%5CGrcmanager%5CBusinessData 'GlpiPlugin%5CGrcmanager%5CProcessingActivity$1' "$(xid businessdata)")"
