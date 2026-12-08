@@ -19,9 +19,9 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use CommonDBTM;
 use Config;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Compat\Base\ServiceStatusBase;
 use GlpiPlugin\Grcmanager\Config\Block\ServiceStatusBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -49,11 +49,9 @@ use Session;
  *
  * Un service sans ligne est opérationnel : une page ouverte en lecture n'écrit rien.
  */
-class ServiceStatus extends CommonDBTM
+class ServiceStatus extends ServiceStatusBase
 {
-    public static $rightname = Installer::CONTINUITY_RIGHT;
-
-    public $dohistory = false;
+    public const RIGHTNAME = Installer::CONTINUITY_RIGHT;
 
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'service_status_enabled';
@@ -87,12 +85,12 @@ class ServiceStatus extends CommonDBTM
 
     public static function canView(): bool
     {
-        return (bool) Session::haveRight(self::$rightname, READ);
+        return (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
     public static function canManage(): bool
     {
-        return (bool) Session::haveRight(self::$rightname, UPDATE);
+        return (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
     }
 
     /**
@@ -168,7 +166,7 @@ class ServiceStatus extends CommonDBTM
             'enabled'            => $settings['enabled'],
             'count'              => count($settings['processes']),
             'processes_dropdown' => BusinessProcess::dropdown([
-                'name'     => 'processes',
+                'name'     => 'processes[]',
                 'multiple' => true,
                 'values'   => $settings['processes'],
                 'entity'   => $_SESSION['glpiactiveentities'] ?? [],

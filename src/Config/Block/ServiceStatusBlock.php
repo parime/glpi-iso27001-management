@@ -39,9 +39,10 @@ final class ServiceStatusBlock extends ConfigBlock
         return 'risks';
     }
 
-    public static function order(): int
+    /** Juste après les plans de continuité, avec les autres réglages des incidents et de la continuité. */
+    public static function after(): string
     {
-        return 70;
+        return 'ContinuityPlan';
     }
 
     public static function template(): string

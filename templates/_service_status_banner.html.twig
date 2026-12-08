@@ -15,7 +15,7 @@
 {# Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée. GLPI l'insère
    dans un tableau (hook display_central), d'où la ligne et la cellule. #}
 <tr><td>
-   <section class="alert alert-warning bg-white mb-3" id="grc-service-status-banner" role="status" aria-labelledby="grc-service-status-banner-title">
+   <section class="alert alert-warning bg-white d-block mb-3" id="grc-service-status-banner" role="status" aria-labelledby="grc-service-status-banner-title">
       <h2 class="alert-title h3" id="grc-service-status-banner-title"><i class="ti ti-traffic-lights me-1" aria-hidden="true"></i>{{ __('Service status', 'grcmanager') }}</h2>
       <p class="mb-2">{{ __('Our teams know about the following issues and are working on them: there is no need to open a ticket for them.', 'grcmanager') }}</p>
       <ul class="list-unstyled mb-0">

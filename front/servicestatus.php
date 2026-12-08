@@ -27,11 +27,11 @@ use GlpiPlugin\Grcmanager\ServiceStatus;
 // Lecture avec le droit de la continuité, services des entités de la session ; chaque changement
 // exige le droit de modifier la continuité et un service affiché de ces entités. Jeton CSRF
 // contrôlé par GLPI.
-Session::checkRight(ServiceStatus::$rightname, READ);
+Session::checkRight(ServiceStatus::RIGHTNAME, READ);
 
 $back = ServiceStatus::getSearchURL();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    Session::checkRight(ServiceStatus::$rightname, UPDATE);
+    Session::checkRight(ServiceStatus::RIGHTNAME, UPDATE);
     $processId = (int) ($_POST['processes_id'] ?? 0);
     $process = new BusinessProcess();
     if (!$process->getFromDB($processId) || !$process->canViewItem()) {
