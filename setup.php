@@ -285,6 +285,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
         // Issue #850 : secret du client d'API de Sophos Central.
         \GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig::SECURED,
+        // Issue #850 : mot de passe du compte API d'ESET PROTECT (ESET Connect).
+        \GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
