@@ -84,6 +84,17 @@ function plugin_init_grcmanager(): void
         '#^/front/trustcenter\.public\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
+    // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut). Ressource
+    // sans état, comme l'API de GLPI : ni cookie ni jeton CSRF (un client MCP n'est pas un navigateur) ;
+    // la page s'authentifie par le jeton personnel MCP (McpToken) et vérifie l'en-tête Origin.
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/mcp\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+    if (method_exists(\Glpi\Http\SessionManager::class, 'registerPluginStatelessPath')) {
+        \Glpi\Http\SessionManager::registerPluginStatelessPath('grcmanager', '#^/front/mcp\.php$#');
+    }
 
     // GLPI's own legacy `inc/{name}.class.php` autoloader (src/autoload/legacy-autoloader.php,
     // glpi_autoload()) only fires for a classname that itself STARTS WITH "Plugin" (or the PSR-4
