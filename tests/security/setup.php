@@ -1474,6 +1474,9 @@ foreach ($lot3 as $key => [$item, $input]) {
 // Issue #617 : règlement d'exécution NIS2 (UE) 2024/2690 activé ici, avant les fragments : sa carte,
 // ses badges et ses critères d'incident important sont parcourus par les tests de sécurité.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('nis2_2690', true);
+// Issue #880 : catalogue MITRE ATLAS activé ici, avant les fragments : la vue du catalogue de risques
+// et l'onglet du risque sont parcourus par les tests de sécurité.
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('mitre_atlas', true);
 // Issue #703 : registre NIS2 Italia - ACN, entité A importante et entité B essentielle.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('acn_it', true);
 foreach (['A' => [$a, 'important'], 'B' => [$b, 'essential']] as $suffix => [$entity, $category]) {

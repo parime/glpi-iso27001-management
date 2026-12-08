@@ -47,6 +47,8 @@
       <a href="{{ report_url }}" class="btn btn-outline-secondary btn-sm" target="_blank"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export PDF', 'grcmanager') }}</a>
       {# ROADMAP « Version 1.5 » : CSV réimportable après modification dans un tableur. #}
       <a href="{{ csv_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('CSV import/export', 'grcmanager') }}</a>
+      {# Issue #884 : export OSCAL (catalogue, profil, plan de sécurité du système). #}
+      {% include '@grcmanager/_oscal_export.html.twig' %}
       {# Issue #112 : approbation de la SoA par la direction (versions figées). #}
       <a href="{{ approval_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-signature me-1"></i>{{ __('Management approval', 'grcmanager') }}</a>
    </div>

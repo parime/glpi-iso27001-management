@@ -1,0 +1,246 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d cycle(s) opened, %2$d reminder(s) sent."
+msgstr "%1$d ciclo(s) aberto(s), %2$d lembrete(s) enviado(s)."
+
+msgid "%1$s - cycle %2$d"
+msgstr "%1$s - ciclo %2$d"
+
+msgid "%d participant(s) called at each cycle"
+msgstr "%d participante(s) convocado(s) a cada ciclo"
+
+msgid "0: single programme. 12: once a year."
+msgstr "0: programa único. 12: uma vez por ano."
+
+msgid "1 for the first line, 2 for the second... The answers are shown to each participant in a different order."
+msgstr "1 para a primeira linha, 2 para a segunda... As respostas são mostradas a cada participante em uma ordem diferente."
+
+msgid "Active (can be drawn)"
+msgstr "Ativa (pode ser sorteada)"
+
+msgid "Active questions"
+msgstr "Perguntas ativas"
+
+msgid "Add a question"
+msgstr "Adicionar uma pergunta"
+
+msgid "Add participants to this training to open a cycle."
+msgstr "Adicione participantes a este treinamento para abrir um ciclo."
+
+msgid "Between 0 (no reminder) and %d. Default: 3."
+msgstr "Entre 0 (nenhum lembrete) e %d. Padrão: 3."
+
+msgid "Between 1 and %d. Default: 7."
+msgstr "Entre 1 e %d. Padrão: 7."
+
+msgid "Cycle opened: its session has been created."
+msgstr "Ciclo aberto: sua sessão foi criada."
+
+msgid "Days between two reminders"
+msgstr "Dias entre dois lembretes"
+
+msgid "Delete this question?"
+msgstr "Excluir esta pergunta?"
+
+msgid "Draw of the questions"
+msgstr "Sorteio das perguntas"
+
+msgid "Due date of each cycle, counted from its opening."
+msgstr "Prazo de cada ciclo, contado a partir de sua abertura."
+
+msgid "Each theme is drawn in turn, so that every participant gets questions on every theme."
+msgstr "Cada tema é sorteado por vez, para que cada participante receba perguntas de todos os temas."
+
+msgid "Empty: default value of the plugin settings (%d)."
+msgstr "Vazio: valor padrão das configurações do plugin (%d)."
+
+msgid "Empty: default value of the plugin settings (%d). 0: no reminder."
+msgstr "Vazio: valor padrão das configurações do plugin (%d). 0: nenhum lembrete."
+
+msgid "Give at least two answers, one per line."
+msgstr "Informe pelo menos duas respostas, uma por linha."
+
+msgid "Give the number of the right answer, as shown in the list."
+msgstr "Informe o número da resposta correta, como aparece na lista."
+
+msgid "History of the cycles"
+msgstr "Histórico dos ciclos"
+
+msgid "If the bank has fewer active questions, each participant gets all of them, in a different order."
+msgstr "Se o banco tiver menos perguntas ativas, cada participante recebe todas, em uma ordem diferente."
+
+msgid "Next cycle: %s"
+msgstr "Próximo ciclo: %s"
+
+msgid "No cycle opened yet."
+msgstr "Nenhum ciclo aberto ainda."
+
+msgid "Not passed"
+msgstr "Não aprovado"
+
+msgid "Number of reminders"
+msgstr "Número de lembretes"
+
+msgid "Number of the right answer"
+msgstr "Número da resposta correta"
+
+msgid "Online quiz"
+msgstr "Questionário online"
+
+msgid "Open a new cycle now? A session is created with the participants of this programme."
+msgstr "Abrir um novo ciclo agora? Uma sessão é criada com os participantes deste programa."
+
+msgid "Open the first cycle"
+msgstr "Abrir o primeiro ciclo"
+
+msgid "Open the next cycle now"
+msgstr "Abrir agora o próximo ciclo"
+
+msgid "Opened by the automatic task"
+msgstr "Aberto pela ação automática"
+
+msgid "Opening a cycle creates a new session of this training with the participants of this form, to be done before the due date: it is the new obligation of each of them. The sessions of the previous cycles stay, with their results, as evidence of the training over time."
+msgstr "Abrir um ciclo cria uma nova sessão deste treinamento com os participantes desta ficha, a ser feita antes do prazo: é a nova obrigação de cada um. As sessões dos ciclos anteriores permanecem, com seus resultados, como evidência do treinamento ao longo do tempo."
+
+msgid "Optional, for example \"Passwords\" or \"Phishing\"."
+msgstr "Opcional, por exemplo \"Senhas\" ou \"Phishing\"."
+
+msgid "Participants who have not done the training yet"
+msgstr "Participantes que ainda não fizeram o treinamento"
+
+msgid "Pass mark: %d %% of right answers (pass threshold of the training)."
+msgstr "Aprovação: %d %% de respostas corretas (limite de aprovação do treinamento)."
+
+msgid "Pass mark: %d %% of right answers. Set a pass threshold on the training form to change it."
+msgstr "Aprovação: %d %% de respostas corretas. Defina um limite de aprovação na ficha do treinamento para alterá-lo."
+
+msgid "Programme and cycles"
+msgstr "Programa e ciclos"
+
+msgid "Programme settings saved."
+msgstr "Configurações do programa salvas."
+
+msgid "Proposed answers, one per line"
+msgstr "Respostas propostas, uma por linha"
+
+msgid "Question bank"
+msgstr "Banco de perguntas"
+
+msgid "Question deleted."
+msgstr "Pergunta excluída."
+
+msgid "Question saved."
+msgstr "Pergunta salva."
+
+msgid "Questions"
+msgstr "Perguntas"
+
+msgid "Questions per participant"
+msgstr "Perguntas por participante"
+
+msgid "Quiz not passed: %1$d right answers out of %2$d. You can take it again: new questions will be drawn."
+msgstr "Questionário não aprovado: %1$d respostas corretas de %2$d. Você pode refazê-lo: novas perguntas serão sorteadas."
+
+msgid "Quiz passed: %1$d right answers out of %2$d."
+msgstr "Questionário aprovado: %1$d respostas corretas de %2$d."
+
+msgid "Quiz settings saved."
+msgstr "Configurações do questionário salvas."
+
+msgid "Quiz: %s"
+msgstr "Questionário: %s"
+
+msgid "Quizzes sent"
+msgstr "Questionários enviados"
+
+msgid "Reminders sent"
+msgstr "Lembretes enviados"
+
+msgid "Reminders: %1$d, every %2$d days"
+msgstr "Lembretes: %1$d, a cada %2$d dias"
+
+msgid "Repeat every (months)"
+msgstr "Repetir a cada (meses)"
+
+msgid "Repeated every %d months"
+msgstr "Repetido a cada %d meses"
+
+msgid "Right answer"
+msgstr "Resposta correta"
+
+msgid "Send your answers? You cannot change them afterwards."
+msgstr "Enviar suas respostas? Você não poderá alterá-las depois."
+
+msgid "Session deleted"
+msgstr "Sessão excluída"
+
+msgid "Single programme"
+msgstr "Programa único"
+
+msgid "Some trainings have an online quiz: start it here, answer every question, then send your answers. Your questions are drawn for you; reloading the page keeps them."
+msgstr "Alguns treinamentos têm um questionário online: comece-o aqui, responda a cada pergunta e depois envie suas respostas. Suas perguntas são sorteadas para você; recarregar a página as mantém."
+
+msgid "Spread the questions across the themes"
+msgstr "Distribuir as perguntas entre os temas"
+
+msgid "Start the quiz"
+msgstr "Iniciar o questionário"
+
+msgid "Take the quiz again"
+msgstr "Refazer o questionário"
+
+msgid "The automatic task \"trainingcycle\" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task."
+msgstr "A ação automática \"trainingcycle\" está desativada: os próximos ciclos não são abertos e os lembretes não são enviados sozinhos. Abra cada ciclo com o botão abaixo ou peça ao seu administrador do GLPI para ativar a ação."
+
+msgid "The bank is empty: this training has no online quiz yet."
+msgstr "O banco está vazio: este treinamento ainda não tem questionário online."
+
+msgid "The question could not be saved."
+msgstr "Não foi possível salvar a pergunta."
+
+msgid "Themes:"
+msgstr "Temas:"
+
+msgid "These answers have already been sent."
+msgstr "Estas respostas já foram enviadas."
+
+msgid "This programme is single: its cycle has already been opened."
+msgstr "Este programa é único: seu ciclo já foi aberto."
+
+msgid "This quiz is not yours."
+msgstr "Este questionário não é seu."
+
+msgid "This training has no quiz to take."
+msgstr "Este treinamento não tem questionário a fazer."
+
+msgid "Time to do it (days)"
+msgstr "Prazo para fazê-lo (dias)"
+
+msgid "To do before %s"
+msgstr "A fazer antes de %s"
+
+msgid "Training cycle"
+msgstr "Ciclo de treinamento"
+
+msgid "Training programmes: default reminders"
+msgstr "Programas de treinamento: lembretes padrão"
+
+msgid "Training programmes: opens the next cycles and reminds the participants who have not done them"
+msgstr "Programas de treinamento: abre os próximos ciclos e lembra os participantes que não os fizeram"
+
+msgid "Training to do (cycle reminder)"
+msgstr "Treinamento a fazer (lembrete do ciclo)"
+
+msgid "Values used by the training programmes that do not set their own. The participants who have not done the current cycle of a programme are reminded at this interval, counted from the opening of the cycle, at most this number of times. The reminders are sent by the automatic task \"trainingcycle\", disabled at installation."
+msgstr "Valores usados pelos programas de treinamento que não definem os seus. Os participantes que não fizeram o ciclo em andamento de um programa são lembrados neste intervalo, contado a partir da abertura do ciclo, no máximo este número de vezes. Os lembretes são enviados pela ação automática \"trainingcycle\", desativada na instalação."
+
+msgid "Write the question."
+msgstr "Escreva a pergunta."
+
+msgid "Write the questions of this training here. Each participant answers an online quiz from the \"My trainings\" tab of their preferences, with their own draw of questions from this bank: two participants rarely get the same quiz. The score is computed on their own questions and recorded on their participation, as if you had typed it. A training with no question keeps working as before (score typed by the trainer, quiz copy attached)."
+msgstr "Escreva aqui as perguntas deste treinamento. Cada participante responde a um questionário online na aba \"Meus treinamentos\" das suas preferências, com seu próprio sorteio de perguntas deste banco: dois participantes raramente recebem o mesmo questionário. A nota é calculada sobre as suas perguntas e registrada na sua participação, como se você a tivesse digitado. Um treinamento sem perguntas funciona como antes (nota digitada pelo instrutor, cópia do questionário anexada)."
+
+msgid "You have already passed this quiz."
+msgstr "Você já foi aprovado neste questionário."
