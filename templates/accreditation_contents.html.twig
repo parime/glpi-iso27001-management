@@ -1,0 +1,146 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #547 : onglet « Contenu du dossier » d'une homologation : ce que le dossier assemble à partir
+   des objets existants (application, processus, étude EBIOS RM, risques et leurs mesures, risques
+   résiduels acceptés, dérogations), et le téléchargement du dossier en PDF. #}
+{% set d = dossier %}
+<div class="card mb-3" id="grc-accreditation-contents">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-files me-1" aria-hidden="true"></i>{{ __('Contents of the dossier', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         <a class="btn btn-sm btn-primary" href="{{ pdf_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Download the dossier (PDF)', 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">{{ __('The dossier gathers what already exists in GLPI and in this plugin. To change it, edit the linked items or the choices on the main tab.', 'grcmanager') }}</p>
+      {% if d.hidden > 0 %}
+         <div class="alert alert-warning" role="status"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ _n('%d item of the dossier is not shown to you (rights or entity).', '%d items of the dossier are not shown to you (rights or entity).', d.hidden, 'grcmanager')|format(d.hidden) }}</div>
+      {% endif %}
+
+      <h4><i class="ti ti-apps me-1" aria-hidden="true"></i>{{ __('System to accredit', 'grcmanager') }}</h4>
+      <ul class="mb-3">
+         <li>{{ _n('Appliance', 'Appliances', 1) }} :
+            {% if d.appliance %}<a href="{{ d.appliance.url }}">{{ d.appliance.name }}</a>{% if d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</li>
+         <li>{{ __('Business process', 'grcmanager') }} :
+            {% if d.process %}<a href="{{ d.process.url }}">{{ d.process.name }}</a>{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</li>
+      </ul>
+
+      <h4><i class="ti ti-sitemap me-1" aria-hidden="true"></i>{{ __('EBIOS RM study', 'grcmanager') }}</h4>
+      {% if d.study %}
+         <p><a href="{{ d.study.url }}">{{ d.study.name }}</a>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ d.study.status }}</span>
+            <a class="ms-2 small" href="{{ d.study.report_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Report of the study (PDF)', 'grcmanager') }}</a></p>
+         {% if d.study.scenarios is empty %}
+            <p class="text-muted">{{ __('No operational scenario in this study yet.', 'grcmanager') }}</p>
+         {% else %}
+            <table class="table table-sm table-vcenter mb-3">
+               <thead><tr>
+                  <th scope="col">{{ __('Operational scenario', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Risk level', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Treatment', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Risk of the register', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+                  {% for s in d.study.scenarios %}
+                     <tr>
+                        <td>{{ s.name }}</td>
+                        <td>{{ d.study.levels[s.level]|default(s.level) }}</td>
+                        <td>{{ d.study.treatments[s.treatment]|default(s.treatment) }}</td>
+                        <td>{% if s.risk %}<a href="{{ s.risk.url }}">{{ s.risk.title }}</a>{% else %}<span class="text-muted">{{ __('Not in the register', 'grcmanager') }}</span>{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         {% endif %}
+      {% else %}
+         <p class="text-muted">{{ __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
+      {% endif %}
+
+      <h4><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Risks of the system', 'grcmanager') }}</h4>
+      {% if not risk_readable %}
+         <p class="text-muted">{{ __('You cannot read the risk register: the risks of the dossier are not shown.', 'grcmanager') }}</p>
+      {% elseif d.risks is empty %}
+         <p class="text-muted">{{ __('No risk in the dossier yet.', 'grcmanager') }}</p>
+      {% else %}
+         <table class="table table-sm table-vcenter mb-3">
+            <thead><tr>
+               <th scope="col">{{ __('Risk', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Initial level', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Treatment', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Residual level', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Origin', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+               {% for r in d.risks %}
+                  <tr>
+                     <td><a href="{{ r.url }}">{{ r.title }}</a></td>
+                     <td>{{ r.level }}</td>
+                     <td>{{ r.treatment }}</td>
+                     <td>{{ r.residual }}</td>
+                     <td class="small">{{ r.sources|join(', ') }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      {% endif %}
+
+      <h4><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Security measures', 'grcmanager') }}</h4>
+      {% if d.measures is empty %}
+         <p class="text-muted">{{ __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
+      {% else %}
+         <table class="table table-sm table-vcenter mb-3">
+            <thead><tr>
+               <th scope="col">{{ __('Control', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Implementation', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Risks treated', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+               {% for m in d.measures %}
+                  <tr>
+                     <td><a href="{{ m.url }}">{{ m.code }}</a> {{ m.title }}</td>
+                     <td><span class="badge {{ m.done ? 'bg-green-subtle text-green-emphasis' : 'bg-orange-subtle text-orange-emphasis' }}">{{ m.status }}</span></td>
+                     <td class="small">{{ m.risks|join(', ') }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      {% endif %}
+
+      <h4><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Accepted residual risks', 'grcmanager') }}</h4>
+      {% if d.accepted is empty %}
+         <p class="text-muted">{{ __('No accepted risk in the dossier.', 'grcmanager') }}</p>
+      {% else %}
+         <ul class="mb-3">
+            {% for r in d.accepted %}
+               <li><a href="{{ r.url }}">{{ r.title }}</a> ({{ r.residual ?: r.level }}){% if r.owner %}, {{ __('owner: %s', 'grcmanager')|format(r.owner) }}{% endif %}{% if r.justification %} : {{ r.justification }}{% endif %}</li>
+            {% endfor %}
+         </ul>
+      {% endif %}
+
+      <h4><i class="ti ti-file-alert me-1" aria-hidden="true"></i>{{ __('Waivers', 'grcmanager') }}</h4>
+      {% if d.waivers is empty %}
+         <p class="text-muted mb-0">{{ __('No waiver in the dossier.', 'grcmanager') }}</p>
+      {% else %}
+         <ul class="mb-0">
+            {% for w in d.waivers %}
+               <li><a href="{{ w.url }}">{{ w.name }}</a>
+                  <span class="badge {{ w.state.class }} ms-1">{{ w.state.label }}</span>
+                  {% if w.date_end %}<span class="small text-muted ms-1">{{ __('until %s', 'grcmanager')|format(w.date_end) }}</span>{% endif %}
+               </li>
+            {% endfor %}
+         </ul>
+      {% endif %}
+   </div>
+</div>
