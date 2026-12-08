@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #617 : critères d'incident important du règlement d'exécution (UE) 2024/2690, articles 3 à 14
+   (Nis2SignificantIncidentCriteria::describe()), sur la qualification d'un incident de sécurité.
+   Variables : criteria {general, exclusion, recurring, entities}, source (adresse EUR-Lex). #}
+<div class="col-12 mb-2">
+   <details class="border rounded p-2" id="grcmanager-nis2-2690-criteria">
+      <summary class="fw-bold">
+         <i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Is it a significant incident? Criteria of Implementing Regulation (EU) 2024/2690', 'grcmanager') }}
+      </summary>
+      <p class="text-muted small mt-2 mb-2">{{ __('For digital service providers (cloud, data centres, managed services, DNS, trust services...). The incident is significant when one or more of these criteria are met: then tick "Subject to NIS2" above. Nothing is computed automatically.', 'grcmanager') }}</p>
+
+      <h4 class="fs-5 mt-2">{{ __('All entities (Article 3)', 'grcmanager') }}</h4>
+      <ul class="small mb-2">
+         {% for c in criteria.general %}
+            <li><span class="badge bg-purple-lt me-1">{{ __('Art. %s', 'grcmanager')|format('3(1)(' ~ c.point ~ ')') }}</span>{{ c.text }}</li>
+         {% endfor %}
+      </ul>
+      <p class="small text-muted mb-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ criteria.exclusion }}</p>
+
+      <h4 class="fs-5 mt-2">{{ __('Recurring incidents (Article 4): all these criteria together', 'grcmanager') }}</h4>
+      <ul class="small mb-2">
+         {% for c in criteria.recurring %}
+            <li><span class="badge bg-purple-lt me-1">{{ __('Art. %s', 'grcmanager')|format('4(' ~ c.point ~ ')') }}</span>{{ c.text }}</li>
+         {% endfor %}
+      </ul>
+
+      <h4 class="fs-5 mt-2">{{ __('By type of entity (Articles 5 to 14)', 'grcmanager') }}</h4>
+      {% for entity in criteria.entities %}
+         <details class="ms-2 mb-1">
+            <summary>{{ __('Art. %s', 'grcmanager')|format(entity.article) }} - {{ entity.title }}</summary>
+            <ul class="small mt-1 mb-2">
+               {% for c in entity.criteria %}
+                  <li><span class="badge bg-purple-lt me-1">{{ c.point }})</span>{{ c.text }}</li>
+               {% endfor %}
+            </ul>
+         </details>
+      {% endfor %}
+
+      <p class="small text-muted mt-2 mb-0">
+         <i class="ti ti-license me-1" aria-hidden="true"></i>{{ __('Source: Commission Implementing Regulation (EU) 2024/2690, © European Union, EUR-Lex. Only the version published in the Official Journal of the EU is authentic.', 'grcmanager') }}
+         <a href="{{ source }}" target="_blank" rel="noopener noreferrer">eur-lex.europa.eu</a>
+      </p>
+   </details>
+</div>

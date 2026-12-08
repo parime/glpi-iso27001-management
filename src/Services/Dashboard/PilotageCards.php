@@ -39,6 +39,7 @@ use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
@@ -134,6 +135,9 @@ final class PilotageCards
                 => Etsi319401CatalogDefaults::requirementsForControl($code) !== []],
             'SCF'          => [FrameworkSelection::SCF, static fn (string $code): bool
                 => ScfCatalogDefaults::domainsForControl($code) !== []],
+            // Issue #617 : règlement d'exécution (UE) 2024/2690, correspondance indicative de ce projet.
+            'NIS2 2024/2690' => [FrameworkSelection::NIS2_2690, static fn (string $code): bool
+                => Nis2ImplementingCatalogDefaults::requirementsForControl($code) !== []],
         ];
     }
 
