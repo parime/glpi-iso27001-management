@@ -25,4 +25,6 @@ case $ROLE in
     expect "statistiques par question : formation de B" 403 \
       "$(code "$P/trainingquestion.stats.php?trainings_id=$(id training_B)")" ;;
 esac
-expect "statistiques par question : ouverte sans formation" 400 "$(code "$P/trainingquestion.stats.php")"
+# Sans droit de lecture : 403 avant tout ; avec le droit, sans formation : requete invalide.
+no_bank=400; [ "$ROLE" = none ] && no_bank=403
+expect "statistiques par question : ouverte sans formation" $no_bank "$(code "$P/trainingquestion.stats.php")"
