@@ -57,9 +57,6 @@ msgstr "No closed request yet."
 msgid "No rating change awaiting validation"
 msgstr "No rating change awaiting validation"
 
-msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
-msgstr "Only a member of the group of the current step can validate it, and never the person who made the request."
-
 msgid "Only the groups of the first steps, up to this number, are used."
 msgstr "Only the groups of the first steps, up to this number, are used."
 

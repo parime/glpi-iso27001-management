@@ -745,6 +745,18 @@ final class MySpaceProvider
                 $onBehalf($row)
             );
         }
+        // Issue #1361 : étapes de validation d'une modification de cotation du valideur absent.
+        foreach (RiskRatingRequest::pendingOnBehalf($usersId) as $row) {
+            $list[] = self::candidate(
+                'rating_approval',
+                (int) $row['id'],
+                (string) $row['risk_title'],
+                null,
+                RiskRatingRequest::tabURL((int) $row['plugin_grcmanager_risks_id']),
+                true,
+                $onBehalf($row)
+            );
+        }
 
         return $list;
     }

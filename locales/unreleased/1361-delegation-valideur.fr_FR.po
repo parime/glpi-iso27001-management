@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Decide on behalf of"
+msgstr "Trancher pour le compte de"
+
+msgid "Only a member of the group of the current step, or the substitute of an absent member, can validate it, and never the person who made the request."
+msgstr "Seul un membre du groupe de l'étape en cours, ou le suppléant d'un membre absent, peut la valider, et jamais la personne qui a fait la demande."
+
+msgid "Risk rating validation"
+msgstr "Validation de la cotation des risques"
+
+msgid "The substitute validates or rejects the step for the absent member of the validating group, never a request he made himself, nor a step after another step he already decided."
+msgstr "Le suppléant valide ou refuse l'étape pour le membre absent du groupe valideur, jamais une demande qu'il a faite lui-même, ni une étape après une autre étape qu'il a déjà tranchée."
