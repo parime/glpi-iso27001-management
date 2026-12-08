@@ -51,6 +51,12 @@ foreach (ControlTest::getSchedule() as $entry) {
             : '',
     ];
 }
+// Issue #884 : export OSCAL des résultats des tests (assessment-results).
+TemplateRenderer::getInstance()->display('@grcmanager/control_test_oscal.html.twig', [
+    'oscal_menu' => \GlpiPlugin\Grcmanager\OscalExport::menu([
+        \GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder::MODEL_ASSESSMENT_RESULTS,
+    ]),
+]);
 TemplateRenderer::getInstance()->display('@grcmanager/control_test_due.html.twig', ['upcoming' => $upcoming]);
 
 if (!isset($_GET['sort'])) {

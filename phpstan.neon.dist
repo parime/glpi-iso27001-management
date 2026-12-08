@@ -28,6 +28,8 @@ parameters:
         - src/Services/Consistency
         - src/Services/Perimeter
         - src/Services/Acn
+        # Issue #884 : documents OSCAL (catalogue, profil, SSP, résultats d'évaluation), PHP pur.
+        - src/Services/Oscal
         # Issue #1255 : catalogue et règles NIS2 Portugal (DL n.º 125/2025), PHP pur.
         - src/Services/Dl125
         - src/Services/Lifecycle
