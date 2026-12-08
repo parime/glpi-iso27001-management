@@ -1,0 +1,61 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #547 : en tête de la liste des homologations : nombre de systèmes homologués, dont l'échéance
+   approche, expirés, en attente de décision et en préparation, puis ceux qui demandent une action. #}
+<div class="row g-3 mb-3">
+   <div class="col-lg-6">
+      <div class="card h-100" id="grc-accreditation-states">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ __('Accredited systems', 'grcmanager') }}</h3>
+            {% if can_create %}
+               <div class="card-actions">
+                  <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('New accreditation dossier', 'grcmanager') }}</a>
+               </div>
+            {% endif %}
+         </div>
+         <div class="card-body">
+            <div class="mb-2">
+               {% for card in cards %}
+                  <span class="badge {{ card.class }} me-1 mb-1"><i class="ti {{ card.icon }} me-1" aria-hidden="true"></i>{{ card.label }}<span class="ms-1 fw-bold">{{ card.count }}</span></span>
+               {% endfor %}
+            </div>
+            <p class="small text-muted mb-0">{{ __('"Expires soon": less than %d days before the end of the decision. A renewal ticket is then opened for the dossier owner.', 'grcmanager')|format(reminder_days) }}</p>
+         </div>
+      </div>
+   </div>
+   <div class="col-lg-6">
+      <div class="card h-100" id="grc-accreditation-attention">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('Accreditations to renew or decide', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            {% if attention is empty %}
+               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success" aria-hidden="true"></i>{{ __('No accreditation expires soon and no dossier awaits a decision.', 'grcmanager') }}</p>
+            {% else %}
+               <ul class="list-unstyled mb-0">
+                  {% for row in attention %}
+                     <li class="mb-2">
+                        <a href="{{ row.url }}"><strong>{{ row.name }}</strong></a>
+                        {% if row.appliance %}<span class="text-muted small ms-1">{{ row.appliance }}</span>{% endif %}
+                        <span class="badge {{ row.state.class }} ms-1"><i class="ti {{ row.state.icon }} me-1" aria-hidden="true"></i>{{ row.state.label }}</span>
+                        {% if row.expiry %}<span class="small text-muted ms-1">{{ __('Valid until %s', 'grcmanager')|format(row.expiry) }}</span>{% endif %}
+                     </li>
+                  {% endfor %}
+               </ul>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+</div>
