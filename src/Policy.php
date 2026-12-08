@@ -519,7 +519,6 @@ class Policy extends PolicyBase
         if (
             ($row['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED
             && isset($row['approved_text'])
-            && $row['approved_text'] !== null
         ) {
             return (string) $row['approved_text'];
         }
@@ -536,7 +535,6 @@ class Policy extends PolicyBase
         if (
             ($this->fields['status'] ?? '') !== PolicyLifecycle::STATUS_APPROVED
             || !isset($this->fields['approved_text'])
-            || $this->fields['approved_text'] === null
             || !PolicyConditionalText::hasMarkers((string) ($this->fields['description'] ?? ''))
         ) {
             return false;
