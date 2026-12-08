@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "API permissions > Add a permission > Microsoft Graph > Application permissions: add the permissions of the list below, then Grant admin consent."
+msgstr "Permisos de API > Agregar un permiso > Microsoft Graph > Permisos de aplicación: añada los permisos de la lista siguiente y luego conceda el consentimiento de administrador."
+
+msgid "Access refused by Microsoft Graph: grant the Sites.Read.All, Files.Read.All, User.Read.All, GroupMember.Read.All and Organization.Read.All application permissions with admin consent."
+msgstr "Acceso denegado por Microsoft Graph: conceda los permisos de aplicación Sites.Read.All, Files.Read.All, User.Read.All, GroupMember.Read.All y Organization.Read.All con el consentimiento del administrador."
+
+msgid "Checked at the first reading of the sharing rights"
+msgstr "Se comprueba en la primera lectura de los derechos de uso compartido"
+
+msgid "Connection to Microsoft Graph succeeded, but some prerequisites are missing: see the list below."
+msgstr "Conexión con Microsoft Graph correcta, pero faltan algunos requisitos previos: consulte la lista siguiente."
+
+msgid "Could not be checked"
+msgstr "No se pudo comprobar"
+
+msgid "Entra ID P1 or P2 required"
+msgstr "Se requiere Entra ID P1 o P2"
+
+msgid "Granted"
+msgstr "Concedido"
+
+msgid "Licence missing: import the CSV export instead"
+msgstr "Falta la licencia: importe en su lugar la exportación CSV"
+
+msgid "List the SharePoint sites"
+msgstr "Listar los sitios de SharePoint"
+
+msgid "List the Teams teams and their members"
+msgstr "Listar los equipos de Teams y sus miembros"
+
+msgid "List the accounts and their OneDrive"
+msgstr "Listar las cuentas y su OneDrive"
+
+msgid "Microsoft licence"
+msgstr "Licencia de Microsoft"
+
+msgid "Not checked"
+msgstr "No comprobado"
+
+msgid "Permission missing: grant it, with admin consent"
+msgstr "Falta el permiso: concédalo con el consentimiento del administrador"
+
+msgid "Permission to grant"
+msgstr "Permiso que conceder"
+
+#, php-format
+msgid "Prerequisites checked on %s."
+msgstr "Requisitos previos comprobados el %s."
+
+msgid "Prerequisites not checked yet: click \"Test the connection\"."
+msgstr "Requisitos previos aún no comprobados: haga clic en «Probar la conexión»."
+
+msgid "Read the MFA methods of the accounts (MFA coverage)"
+msgstr "Leer los métodos MFA de las cuentas (cobertura MFA)"
+
+msgid "Recognise the accounts from outside the organisation"
+msgstr "Reconocer las cuentas ajenas a la organización"
+
+msgid "Save, then click \"Test the connection\": each prerequisite below is checked and its status shown."
+msgstr "Guarde y luego haga clic en «Probar la conexión»: se comprueba cada requisito previo siguiente y se muestra su estado."
+
+msgid "See who can open the SharePoint and OneDrive files"
+msgstr "Ver quién puede abrir los archivos de SharePoint y OneDrive"
+
+msgid "What it is used for"
+msgstr "Para qué sirve"
+
+msgid "Without the Entra ID P1 or P2 licence, the MFA coverage stays available by importing the CSV export of the MFA methods; the sharing rights do not need this licence."
+msgstr "Sin la licencia Entra ID P1 o P2, la cobertura MFA sigue disponible importando la exportación CSV de los métodos MFA; los derechos de uso compartido no necesitan esta licencia."
+
+msgid "Your Microsoft subscription does not include the MFA report: it requires a Microsoft Entra ID P1 or P2 licence. Meanwhile, import the CSV export of the MFA methods. If you have this licence, Microsoft also advises granting the Directory.Read.All permission."
+msgstr "Su suscripción de Microsoft no incluye el informe MFA: requiere una licencia Microsoft Entra ID P1 o P2. Mientras tanto, importe la exportación CSV de los métodos MFA. Si tiene esta licencia, Microsoft también aconseja conceder el permiso Directory.Read.All."

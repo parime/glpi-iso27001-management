@@ -23,17 +23,48 @@ namespace GlpiPlugin\Grcmanager\Services\Access;
  * Issue #846, lot 2 : lecture SEULE, sur clic, des droits de SharePoint, OneDrive et Teams par
  * Microsoft Graph, avec le client et la configuration de la couverture MFA (#852).
  *
- * - SharePoint : sites (sites?search=*, sauf les OneDrive), droits de la bibliothèque de documents
- *   et des éléments de premier niveau partagés à part.
+ * - SharePoint : sites du locataire (sauf les sites personnels), droits de la bibliothèque de
+ *   documents et des éléments de premier niveau partagés.
  * - OneDrive : éléments de premier niveau partagés de chaque compte membre (un OneDrive sans
  *   partage n'est pas listé ; les droits du titulaire sont ignorés).
  * - Teams : équipes, propriétaires, membres et invités, visibilité publique.
  *
  * Permissions d'application à accorder (lecture seule) : Sites.Read.All, Files.Read.All,
- * User.Read.All, GroupMember.Read.All. Seulement des GET ; au plus MAX_REQUESTS requêtes par
- * lecture, au-delà la lecture est incomplète et rien n'est remplacé (import CSV à la place).
+ * User.Read.All, GroupMember.Read.All et Organization.Read.All. Seulement des GET ; au plus
+ * MAX_REQUESTS requêtes par lecture, au-delà la lecture est incomplète et rien n'est remplacé
+ * (import CSV à la place).
+ *
+ * #1086 : requêtes et champs repris de la documentation officielle de Microsoft Graph v1.0 :
+ * - domaines vérifiés (Organization.Read.All) :
+ *   https://learn.microsoft.com/en-us/graph/api/organization-get?view=graph-rest-1.0
+ * - liste des sites : GET /sites/getAllSites, permission d'application Sites.Read.All, propriété
+ *   isPersonalSite ; « sites?search=* » n'est pas documenté (la recherche prend des mots-clés) :
+ *   https://learn.microsoft.com/en-us/graph/api/site-getallsites?view=graph-rest-1.0
+ *   https://learn.microsoft.com/en-us/graph/api/resources/site?view=graph-rest-1.0
+ *   https://learn.microsoft.com/en-us/graph/api/site-search?view=graph-rest-1.0
+ * - éléments d'un dossier ($select et $top acceptés, 200 par page) et droits d'un élément
+ *   (Files.Read.All) ; les droits listés sont les droits EFFECTIFS, hérités compris :
+ *   https://learn.microsoft.com/en-us/graph/api/driveitem-list-children?view=graph-rest-1.0
+ *   https://learn.microsoft.com/en-us/graph/api/driveitem-list-permissions?view=graph-rest-1.0
+ * - « OneDrive for Business and SharePoint document libraries don't return the inheritedFrom
+ *   property » : un droit hérité de la racine se reconnaît donc à ce qu'il figure déjà dans les
+ *   droits de la racine (seuls les éléments de premier niveau sont lus, la racine est leur seul
+ *   ancêtre) : https://learn.microsoft.com/en-us/graph/api/resources/permission?view=graph-rest-1.0
+ * - les identités (identitySet, sharePointIdentitySet) n'ont pas d'adresse électronique : seulement
+ *   id, displayName et, côté SharePoint, loginName. L'adresse et le type (membre ou invité) d'un
+ *   compte sont lus dans l'annuaire par son id (User.Read.All) :
+ *   https://learn.microsoft.com/en-us/graph/api/resources/identity?view=graph-rest-1.0
+ *   https://learn.microsoft.com/en-us/graph/api/resources/sharepointidentity?view=graph-rest-1.0
+ *   https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0
+ * - comptes : https://learn.microsoft.com/en-us/graph/api/user-list?view=graph-rest-1.0
+ * - équipes : GET /groups?$filter=resourceProvisioningOptions/Any(x:x eq 'Team') ; propriétaires et
+ *   membres : $select et $top seulement en requête avancée (ConsistencyLevel: eventual et $count) :
+ *   https://learn.microsoft.com/en-us/graph/teams-list-all-teams
+ *   https://learn.microsoft.com/en-us/graph/api/group-list-owners?view=graph-rest-1.0
+ *   https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0
  *
  * @phpstan-import-type Row from M365ShareRules
+ * @phpstan-import-type Person from M365ShareRules
  */
 final class M365ShareReader
 {
@@ -42,12 +73,31 @@ final class M365ShareReader
     /** Éléments partagés lus au plus par bibliothèque. */
     public const MAX_SHARED_ITEMS = 25;
 
-    private const V1 = EntraGraphClient::GRAPH_BASE . 'v1.0/';
+    private const V1 = EntraGraphClient::V1;
 
     private const ITEM_SELECT = '?$select=id,name,webUrl,shared,parentReference&$top=200';
 
+    private const USER_SELECT = '?$select=id,userPrincipalName,mail,userType';
+
+    private const TEAM_QUERY = '?$filter=' . EntraGraphClient::TEAM_FILTER . '&$select=id,displayName,visibility,mail'
+        . '&$top=100';
+
+    private const MEMBER_QUERY = '?$select=id,displayName,userPrincipalName,mail,userType&$top=100&$count=true';
+
+    private const GUID = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
+
+    /** Requête avancée exigée par $select et $top sur les propriétaires et les membres d'un groupe. */
+    private const ADVANCED = ['ConsistencyLevel' => 'eventual'];
+
     /** @var list<string> */
     private array $domains = [];
+
+    /**
+     * Comptes de l'annuaire déjà lus, par id (null : absent de l'annuaire).
+     *
+     * @var array<string, Person|null>
+     */
+    private array $people = [];
 
     private string $error = '';
 
@@ -102,12 +152,13 @@ final class M365ShareReader
     {
         $rows = [];
         $names = [];
-        foreach ($this->collection(self::V1 . 'sites?search=*&$select=id,displayName,name,webUrl', 20) ?? [] as $site) {
+        foreach ($this->collection(self::V1 . 'sites/getAllSites', 20) ?? [] as $site) {
             $id = self::text($site['id'] ?? '');
-            $url = self::text($site['webUrl'] ?? '');
-            if ($id === '' || str_contains(mb_strtolower($url), '/personal/')) {
+            // Sites personnels (OneDrive) : lus par la source OneDrive.
+            if ($id === '' || ($site['isPersonalSite'] ?? false) === true) {
                 continue;
             }
+            $url = self::text($site['webUrl'] ?? '');
             $name = self::text($site['displayName'] ?? '') ?: self::text($site['name'] ?? '') ?: $url;
             // Deux sites du même nom : l'adresse les distingue.
             $name = isset($names[mb_strtolower($name)]) ? $name . ' (' . $url . ')' : $name;
@@ -173,22 +224,17 @@ final class M365ShareReader
      */
     private function teams(): array
     {
-        $filter = rawurlencode("resourceProvisioningOptions/Any(x:x eq 'Team')");
-        $teams = $this->collection(
-            self::V1 . 'groups?$filter=' . $filter . '&$select=id,displayName,visibility,mail&$count=true&$top=200',
-            20,
-            ['ConsistencyLevel' => 'eventual']
-        );
         $rows = [];
-        $select = '?$select=id,displayName,userPrincipalName,mail,userType&$top=200';
-        foreach ($teams ?? [] as $team) {
+        foreach ($this->collection(self::V1 . 'groups' . self::TEAM_QUERY, 20) ?? [] as $team) {
             $id = self::text($team['id'] ?? '');
             if ($id === '') {
                 continue;
             }
             $base = self::V1 . 'groups/' . rawurlencode($id);
-            $owners = $this->collection($base . '/owners' . $select, 5);
-            $members = $owners === null ? null : $this->collection($base . '/members' . $select, 20);
+            $owners = $this->collection($base . '/owners' . self::MEMBER_QUERY, 5, self::ADVANCED);
+            $members = $owners === null
+                ? null
+                : $this->collection($base . '/members' . self::MEMBER_QUERY, 20, self::ADVANCED);
             if ($owners === null || $members === null) {
                 break;
             }
@@ -203,7 +249,8 @@ final class M365ShareReader
 
     /**
      * Droits d'une bibliothèque : ceux de la racine ($withRoot), puis ceux des éléments de premier
-     * niveau partagés à part. Null si la lecture doit s'arrêter ; bibliothèque absente : liste vide.
+     * niveau partagés, moins ceux déjà présents sur la racine (droits hérités, cf. en-tête). Null si
+     * la lecture doit s'arrêter ; bibliothèque absente : liste vide.
      *
      * @param array{source: string, server: string, share: string, share_path: string, folder: string,
      *     depth: int, is_protected: bool, owner: string} $context
@@ -212,14 +259,13 @@ final class M365ShareReader
     private function driveRows(string $root, array $context, string $driveOwner, bool $withRoot = true): ?array
     {
         $rows = [];
+        $rootRows = null;
         if ($withRoot) {
-            $permissions = $this->collection($root . '/permissions', 5);
-            if ($permissions === null) {
+            $rootRows = $this->permissionRows($root . '/permissions', $context);
+            if ($rootRows === null) {
                 return $this->error === EntraGraphClient::ERROR_NOT_FOUND ? $this->skip() : null;
             }
-            foreach ($permissions as $permission) {
-                $rows = array_merge($rows, M365ShareRules::permissionRows($permission, $context, $this->domains));
-            }
+            $rows = $rootRows;
         }
         $children = $this->collection($root . '/children' . self::ITEM_SELECT, 1);
         if ($children === null) {
@@ -233,12 +279,28 @@ final class M365ShareReader
             if (!isset($item['shared']) || $itemId === '' || $driveId === '' || ++$shared > self::MAX_SHARED_ITEMS) {
                 continue;
             }
+            if ($rootRows === null) {
+                // OneDrive : droits de la racine lus seulement pour reconnaître les droits hérités.
+                $rootRows = $this->permissionRows($root . '/permissions', $context);
+                if ($rootRows === null) {
+                    if ($this->error !== EntraGraphClient::ERROR_NOT_FOUND) {
+                        return null;
+                    }
+                    $this->error = '';
+                    $rootRows = [];
+                }
+            }
+            $inherited = [];
+            foreach ($rootRows as $row) {
+                $inherited[self::rowKey($row)] = true;
+            }
             $itemUrl = self::text($item['webUrl'] ?? '') ?: self::text($item['name'] ?? '');
-            $permissions = $this->collection(
+            $itemContext = ['folder' => mb_substr($itemUrl, 0, 1000), 'depth' => 1, 'is_protected' => true] + $context;
+            $itemRows = $this->permissionRows(
                 self::V1 . 'drives/' . rawurlencode($driveId) . '/items/' . rawurlencode($itemId) . '/permissions',
-                5
+                $itemContext
             );
-            if ($permissions === null) {
+            if ($itemRows === null) {
                 if ($this->error === EntraGraphClient::ERROR_NOT_FOUND) {
                     $this->error = '';
                     continue;
@@ -246,23 +308,92 @@ final class M365ShareReader
 
                 return null;
             }
-            $itemContext = ['folder' => mb_substr($itemUrl, 0, 1000), 'depth' => 1, 'is_protected' => true] + $context;
-            foreach ($permissions as $permission) {
-                // Droits hérités de la bibliothèque : déjà lus sur la racine.
-                if (is_array($permission['inheritedFrom'] ?? null) && $permission['inheritedFrom'] !== []) {
+            foreach ($itemRows as $row) {
+                // Droit déjà présent sur la racine : hérité, déjà compté.
+                if (isset($inherited[self::rowKey($row)])) {
                     continue;
                 }
-                foreach (M365ShareRules::permissionRows($permission, $itemContext, $this->domains) as $row) {
-                    // OneDrive : le titulaire est propriétaire de tous ses fichiers, ce n'est pas un écart.
-                    if ($driveOwner !== '' && mb_strtolower($row['identity']) === mb_strtolower($driveOwner)) {
-                        continue;
-                    }
-                    $rows[] = $row;
+                // OneDrive : le titulaire est propriétaire de tous ses fichiers, ce n'est pas un écart.
+                if ($driveOwner !== '' && mb_strtolower($row['identity']) === mb_strtolower($driveOwner)) {
+                    continue;
                 }
+                $rows[] = $row;
             }
         }
 
         return $rows;
+    }
+
+    /**
+     * Lignes de droits d'une collection de permissions Graph, null en cas d'erreur.
+     *
+     * @param array{source: string, server: string, share: string, share_path: string, folder: string,
+     *     depth: int, is_protected: bool, owner: string} $context
+     * @return list<Row>|null
+     */
+    private function permissionRows(string $url, array $context): ?array
+    {
+        $permissions = $this->collection($url, 5);
+        if ($permissions === null) {
+            return null;
+        }
+        $rows = [];
+        foreach ($permissions as $permission) {
+            $rows = array_merge(
+                $rows,
+                M365ShareRules::permissionRows($permission, $context, $this->domains, $this->directory(...))
+            );
+        }
+
+        return $this->error !== '' ? null : $rows;
+    }
+
+    /**
+     * Compte de l'annuaire par son id Entra ID (GET /users/{id}?$select=…), lu une fois par lecture.
+     * Null si l'id n'est pas un id Entra ID (un id SharePoint, par exemple), si le compte est absent
+     * de l'annuaire, ou en cas d'erreur (posée dans $this->error).
+     *
+     * @return Person|null
+     */
+    private function directory(string $id): ?array
+    {
+        if (preg_match(self::GUID, $id) !== 1 || $this->error !== '') {
+            return null;
+        }
+        if (array_key_exists($id, $this->people)) {
+            return $this->people[$id];
+        }
+        if ($this->client->requests() >= self::MAX_REQUESTS) {
+            $this->error = EntraGraphClient::ERROR_TOO_LARGE;
+
+            return null;
+        }
+        $result = $this->client->fetchEntity(self::V1 . 'users/' . rawurlencode($id) . self::USER_SELECT);
+        if ($result['error'] !== '' && $result['error'] !== EntraGraphClient::ERROR_NOT_FOUND) {
+            $this->error = $result['error'];
+
+            return null;
+        }
+        $user = $result['item'];
+        $this->people[$id] = $result['error'] === '' ? [
+            'upn'   => self::text($user['userPrincipalName'] ?? ''),
+            'mail'  => self::text($user['mail'] ?? ''),
+            'guest' => mb_strtolower(self::text($user['userType'] ?? '')) === 'guest',
+        ] : null;
+
+        return $this->people[$id];
+    }
+
+    /**
+     * Clé d'un droit pour reconnaître un droit hérité : même principal, mêmes droits, même portée.
+     *
+     * @param Row $row
+     */
+    private static function rowKey(array $row): string
+    {
+        return implode("\n", [
+            mb_strtolower($row['identity']), $row['sid'], $row['type'], $row['scope'], $row['rights'],
+        ]);
     }
 
     /**
