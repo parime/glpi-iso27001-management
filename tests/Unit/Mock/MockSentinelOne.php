@@ -27,6 +27,17 @@ namespace GlpiPlugin\Grcmanager\Tests\Mock;
  * l'API : { data: [...], pagination: { nextCursor, totalItems } }, pagination par curseur, filtre
  * createdAt__gt, tri par date de création.
  *
+ * Issue #1084 : objets, valeurs et paramètres repris de la spécification « S1 MGMT API » 2.1
+ * publiée par SentinelOne (dépôt GitHub Sentinel-One/ai-siem, commit 52a8f04, fichier
+ * plugins/s1-secops-skills/skills/mgmt-console-api/spec/swagger_2_1.json) ; elle ne donne pas de
+ * réponse d'exemple pour ces listes, les valeurs sont donc fictives mais chaque champ, son type
+ * (chaînes pour les scores) et ses valeurs possibles sont ceux du schéma :
+ * - alertes : alertInfo, ruleInfo, agentDetectionInfo (sans identifiant d'agent), sourceProcessInfo,
+ *   targetProcessInfo (champs « tgt* ») ; aucun champ MITRE ATT&CK ;
+ * - tri : « sortBy » refusé (400) s'il n'est pas dans la liste de la requête (createdAt pour les
+ *   menaces, alertInfoCreatedAt pour les alertes) ; « limit » hors de 1 à 1000 refusé (400) ;
+ * - vulnérabilités : status Detected ou Removed, baseScore en chaîne, ou nvdBaseScore seul.
+ *
  * Jetons reconnus (en-tête « Authorization: ApiToken <jeton> ») :
  * - mock-viewer-token    : tout est visible ;
  * - mock-empty-token     : jeton accepté qui ne voit rien (aucun site) ;
@@ -84,11 +95,18 @@ final class MockSentinelOne
         }
         $items = $token === self::EMPTY_TOKEN ? [] : $this->items($list);
 
+        $sortable = ['agents' => 'createdAt', 'threats' => 'createdAt', 'alerts' => 'alertInfoCreatedAt', 'vulnerabilities' => 'detectionDate'];
+        if (isset($query['sortBy']) && $query['sortBy'] !== $sortable[$list] && $query['sortBy'] !== 'id') {
+            return $this->json(400, ['errors' => [['code' => 4000010, 'title' => 'Validation Error']]]);
+        }
+        if (isset($query['limit']) && ((int) $query['limit'] < 1 || (int) $query['limit'] > 1000)) {
+            return $this->json(400, ['errors' => [['code' => 4000010, 'title' => 'Validation Error']]]);
+        }
         $since = (string) ($query['createdAt__gt'] ?? '');
         if ($since !== '' && in_array($list, ['threats', 'alerts'], true)) {
             $items = array_values(array_filter($items, fn (array $item): bool => strcmp($this->createdAt($list, $item), $since) > 0));
         }
-        if (($query['sortBy'] ?? '') === 'createdAt') {
+        if (in_array($query['sortBy'] ?? '', ['createdAt', 'alertInfoCreatedAt'], true) && in_array($list, ['threats', 'alerts'], true)) {
             usort($items, fn (array $a, array $b): int => strcmp($this->createdAt($list, $a), $this->createdAt($list, $b)));
             if (strtolower((string) ($query['sortOrder'] ?? 'asc')) === 'desc') {
                 $items = array_reverse($items);
@@ -205,33 +223,51 @@ final class MockSentinelOne
     /** @return list<array<string, mixed>> */
     private function alerts(): array
     {
-        $alert = fn (string $id, int $hoursAgo, string $rule, string $severity, string $agentId, string $host, string $command): array => [
-            'alertInfo'          => ['alertId' => $id, 'createdAt' => $this->date($hoursAgo), 'incidentStatus' => 'Unresolved', 'analystVerdict' => 'Undefined', 'srcIp' => '192.0.2.50'],
-            'ruleInfo'           => ['id' => 'rule-' . $id, 'name' => $rule, 'severity' => $severity],
-            'agentDetectionInfo' => ['id' => $agentId, 'name' => $host, 'uuid' => md5('agent-' . $agentId)],
-            'sourceProcessInfo'  => ['commandline' => $command, 'user' => 'ENTREPRISE-FICTIVE\\demo.dsi', 'fileHashSha256' => str_repeat('f6', 32), 'filePath' => 'C:\\Windows\\System32\\cmd.exe'],
-            'mitreTechniques'    => [['name' => 'T1003.001']],
-            'mitreTactics'       => [['name' => 'Credential Access']],
+        // Schéma v2_1.alerts.schemas_AlertInformationSchema : aucun identifiant d'agent ni champ MITRE.
+        $alert = fn (string $id, int $hoursAgo, string $rule, string $severity, string $agentId, string $host, string $command, string $target): array => [
+            'alertInfo'          => [
+                'alertId' => $id, 'createdAt' => $this->date($hoursAgo), 'reportedAt' => $this->date($hoursAgo),
+                'incidentStatus' => 'Unresolved', 'analystVerdict' => 'Undefined', 'srcIp' => '192.0.2.50',
+                'hitType' => 'Events', 'isEdr' => true,
+            ],
+            'ruleInfo'           => [
+                'id' => 'rule-' . $id, 'name' => $rule, 'severity' => $severity, 'queryType' => 'events',
+                'scopeLevel' => 'site', 'treatAsThreat' => 'UNDEFINED',
+            ],
+            'agentDetectionInfo' => ['uuid' => md5('agent-' . $agentId), 'name' => $host, 'osFamily' => 'windows', 'machineType' => 'laptop'],
+            'sourceProcessInfo'  => [
+                'commandline' => $command, 'user' => 'ENTREPRISE-FICTIVE\\demo.dsi',
+                'fileHashSha256' => str_repeat('f6', 32), 'filePath' => '', 'name' => 'rundll32.exe',
+                'integrityLevel' => 'high',
+            ],
+            'targetProcessInfo'  => ['tgtFilePath' => $target, 'tgtProcName' => 'lsass.exe'],
         ];
 
         return [
-            $alert('1960000000000000201', 20, 'Accès à la mémoire de LSASS (règle STAR fictive)', 'Critical', '1900000000000000001', 'PC-COMPTA-01', 'rundll32.exe comsvcs.dll MiniDump 624 lsass.dmp full'),
-            $alert('1960000000000000202', 5, 'Création de compte administrateur local (règle STAR fictive)', 'Medium', '1900000000000000003', 'SRV-WEB-01.entreprise-fictive.local', 'net user support Fictif#2026 /add'),
+            $alert('1960000000000000201', 20, 'Accès à la mémoire de LSASS (règle STAR fictive)', 'Critical', '1900000000000000001', 'PC-COMPTA-01', 'rundll32.exe comsvcs.dll MiniDump 624 lsass.dmp full', 'C:\\Windows\\Temp\\lsass.dmp'),
+            $alert('1960000000000000202', 5, 'Création de compte administrateur local (règle STAR fictive)', 'Medium', '1900000000000000003', 'SRV-WEB-01.entreprise-fictive.local', 'net user support Fictif#2026 /add', ''),
         ];
     }
 
     /** @return list<array<string, mixed>> */
     private function vulnerabilities(): array
     {
-        $vuln = static fn (string $cve, string $endpointId, string $endpoint, string $app, string $version, float $score, string $severity): array => [
+        // Schéma BaseRisksCveSchema : scores en chaînes, statut Detected ou Removed.
+        $vuln = static fn (string $cve, string $endpointId, string $endpoint, string $app, string $version, float $score, string $severity, string $status = 'Detected'): array => [
+            'id'                 => sha1($cve . $endpointId . $app),
             'cveId'              => $cve,
             'endpointId'         => $endpointId,
             'endpointName'       => $endpoint,
+            'endpointType'       => 'laptop',
             'applicationName'    => $app,
+            'applicationVendor'  => 'Éditeur fictif',
+            'application'        => $app . ' ' . $version,
             'applicationVersion' => $version,
-            'baseScore'          => $score,
+            'baseScore'          => (string) $score,
             'severity'           => $severity,
-            'status'             => 'NEW',
+            'status'             => $status,
+            'osType'             => 'windows',
+            'detectionDate'      => '2026-01-15T08:00:00.000000Z',
         ];
 
         return [
@@ -244,6 +280,8 @@ final class MockSentinelOne
             $vuln('CVE-2000-90001', '1900000000000000003', 'SRV-WEB-01.entreprise-fictive.local', 'Outil fictif A', '1.0', 5.3, 'MEDIUM'),
             $vuln('CVE-2000-90002', '1900000000000000001', 'PC-COMPTA-01', 'Outil fictif B', '2.0', 3.1, 'LOW'),
             $vuln('not-a-cve', '1900000000000000001', 'PC-COMPTA-01', 'Exemple', '1.0', 1.0, 'LOW'),
+            // Issue #1084 : vulnérabilité disparue du poste (status Removed), à ne pas importer.
+            $vuln('CVE-2000-90003', '1900000000000000002', 'LAPTOP-7F3K2', 'Outil fictif C', '3.0', 7.5, 'HIGH', 'Removed'),
         ];
     }
 
