@@ -1,9 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Ansible inventory"
-msgstr "Ansible inventory"
-
-msgid "One group per software with the computers to update or with an action required, in the INI inventory format of Ansible. Computers whose GLPI name is not a valid host name are left out."
-msgstr "One group per software with the computers to update or with an action required, in the INI inventory format of Ansible. Computers whose GLPI name is not a valid host name are left out."

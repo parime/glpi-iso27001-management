@@ -1530,9 +1530,9 @@ ni le score de maturité.
 
 L'auditeur demande comment les serveurs et services sont surveillés, s'ils sont disponibles comme
 prévu et si leur capacité est suivie. Le module **Supervision (NMS)** lit votre outil de supervision
-réseau **en lecture seule**, Zabbix ou ManageEngine OpManager, et rapproche ses hôtes des
-ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans l'outil. Il faut le droit
-du plugin et la lecture native des ordinateurs.
+réseau **en lecture seule** (Zabbix, ManageEngine OpManager, LibreNMS ou Paessler PRTG) et
+rapproche ses hôtes des ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans
+l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
    - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
@@ -1543,18 +1543,24 @@ du plugin et la lecture native des ordinateurs.
    - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
      équipements à superviser, avec l'accès à l'API REST activé (désactivé par défaut) ; connecté
      avec lui, icône d'engrenage > Quick Links > REST API Key pour copier sa clé.
+   - **LibreNMS** : menu engrenage > Manage Users, un utilisateur de niveau **Global Read**, qui
+     peut tout lire et ne rien modifier ; menu engrenage > API > API Tokens, un jeton pour lui.
+   - **PRTG** : Setup > System Administration > User Accounts, un utilisateur en lecture seule,
+     dans un groupe d'utilisateurs qui a l'accès en lecture aux groupes à superviser ; connecté
+     avec lui, Setup > Account Settings > API Keys, une clé avec l'accès en lecture.
 2. Ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs** (ou le bouton **Régler la
    connexion** de Sécurité technique > **Supervision (NMS)**). Choisissez le **Type de NMS**
-   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux de l'autre type sont gardés.
-   Saisissez l'adresse (par exemple `https://zabbix.exemple.test/zabbix` ou
-   `https://opmanager.exemple.test:8061`) et le jeton ou la clé, choisissez l'entité des lectures
-   puis enregistrez ; **Tester la connexion** vérifie l'adresse et le secret sans rien enregistrer.
-   Le jeton ou la clé est chiffré par GLPI et n'est jamais réaffiché. Un serveur sur une adresse
-   interne demande d'autoriser les adresses internes (Configuration du plugin > Connexions
-   sortantes).
+   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux des autres types sont
+   gardés. Saisissez le nom ou l'adresse IP du serveur, avec un chemin si besoin (par exemple
+   `zabbix.exemple.test/zabbix`), et son port dans le champ voisin : le plugin ajoute lui-même le
+   protocole. La case **Utiliser HTTP (non chiffré)** n'apparaît que si les adresses internes sont
+   autorisées (Configuration du plugin > Connexions sortantes). Saisissez le jeton ou la clé,
+   choisissez l'entité des lectures puis enregistrez ; **Tester la connexion** vérifie l'adresse et
+   le secret sans rien enregistrer. Le jeton ou la clé est chiffré par GLPI et n'est jamais
+   réaffiché.
 3. Sur la page **Supervision (NMS)**, cliquez sur **Lire maintenant**. Une lecture en échec ne
    remplace pas la précédente ; la case « Lire automatiquement chaque jour » active la tâche
-   automatique « zabbix » (nom gardé pour les deux outils), désactivée par défaut.
+   automatique « zabbix » (nom gardé pour tous les outils), désactivée par défaut.
 4. Dans **Quels actifs doivent être supervisés ?**, choisissez les actifs concernés (actifs
    critiques, serveurs et matériels réseau, par défaut) et la période des problèmes.
 5. Les compteurs donnent le taux d'actifs supervisés, les **actifs critiques non supervisés**, les
@@ -1563,13 +1569,25 @@ du plugin et la lecture native des ordinateurs.
    sa supervision, sa disponibilité mesurée, ses problèmes ouverts et son plus long arrêt comparé au
    RTO des processus métier qui en dépendent.
 6. Dans **Problèmes des N derniers jours**, un problème de gravité haute peut être **proposé comme
-   incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic.
+   incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic. Un problème
+   acquitté dans l'outil porte le badge « Acquitté dans » suivi du nom de l'outil.
 7. Avec Zabbix, dans **Disponibilité des services (SLA Zabbix)**, rattachez chaque service au
-   processus métier qu'il porte. OpManager ne fournit pas de SLA par les appels lus : ce cadre est
-   alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
-8. Avec OpManager, un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
-   série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue, sans
-   durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+   processus métier qu'il porte. OpManager, LibreNMS et PRTG ne fournissent pas de SLA par les
+   appels lus : ce cadre est alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
+8. Ce que chaque autre outil fournit :
+   - **OpManager** : un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
+     série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue,
+     sans durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+   - **LibreNMS** : un équipement est rapproché par son nom, son adresse IP ou son **numéro de
+     série** ; un équipement désactivé ou ignoré n'est pas supervisé, un équipement injoignable est
+     indisponible. La gravité vient de la règle d'alerte (critical ou warning). Seules les alertes
+     ouvertes sont lues : une alerte revenue à la normale disparaît à la lecture suivante.
+   - **PRTG** : seuls les équipements et les capteurs en état d'alarme sont lus. Un équipement est
+     rapproché par son nom ou son adresse IP ; en pause, il n'est pas supervisé. Un capteur Down
+     donne un problème de gravité haute, un capteur Warning ou Unusual un problème moyen ; « Down
+     (acquitté) » apparaît comme acquitté. L'état d'un équipement résume ses capteurs : un capteur
+     de disque en alarme ne rend pas l'équipement indisponible. L'heure affichée est celle du
+     dernier contrôle du capteur, pas forcément le début du problème.
 9. Sur la fiche des mesures A.8.16, A.8.6 et A.5.30, le cadre « Supervision (NMS) » montre la
    couverture, les saturations ou la disponibilité, avec la date de la lecture et l'outil lu. Les
    ordinateurs, matériels réseau et processus métier ont un onglet « Supervision (NMS) », et les
@@ -1919,7 +1937,7 @@ sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
    de fin de support déjà rempli ; une fin de vie constructeur atteinte est critique.
 3. **EDR** : avec le connecteur SentinelOne, l'onglet montre si un agent actif protège l'ordinateur
    et si des alertes attendent une vérification.
-4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix ou OpManager) ou un import des
+4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix, OpManager, LibreNMS ou PRTG) ou un import des
    outils de sauvegarde et de collecte, l'actif affiche son état et le lien vers la page du module.
 
 Le score global tient compte de toutes les sources évaluées ; aucune n'est modifiée depuis l'onglet.
@@ -2364,7 +2382,7 @@ avec un pourcentage d'avancement :
 3. **Donner les droits à un profil** : seul Super-Admin utilise le plugin après l'installation ;
    ouvrez un profil, puis son onglet GRC Manager.
 4. **Choisir le groupe RSSI** : ses membres voient tous les audits et leurs documents.
-5. **Tester au moins un connecteur** (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub ou GitLab,
+5. **Tester au moins un connecteur** (SentinelOne, un NMS comme Zabbix, OpManager, LibreNMS ou PRTG, Uptime Kuma, GitHub ou GitLab,
    endoflife.date) : l'étape est faite après une première lecture réussie.
 6. **Cadrer la SoA** : répondez à toutes les questions de l'écran **Cadrage de la SoA**, dans le
    menu GRC.
@@ -2450,7 +2468,7 @@ ordinateurs et des matériels réseau.
      fin de vie des matériels, retard des correctifs, licences ;
    - **Durcissement** : contrôles techniques automatiques, conformité de configuration, chiffrement
      des disques (l'audit de l'Active Directory est dans **GRC & Conformité > Accès et comptes**) ;
-   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager), Uptime Kuma, contrôleurs de serveurs ;
+   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, contrôleurs de serveurs ;
    - **Sauvegardes et réseau** : sauvegardes, messagerie et domaines, matrice des flux ;
    - **Sites et développement** : sécurité physique, développement sécurisé, sécurité du code.
 2. La barre d'onglets en haut de chaque page montre un onglet par thème ; la seconde barre montre les
@@ -3174,7 +3192,7 @@ votre outil de supervision au lieu de la déduire des seuls problèmes graves.
    d'après les problèmes** (part du temps sans problème de gravité haute) pour un hôte sans ces
    éléments. Un actif suivi par plusieurs hôtes prend la plus basse. Les hôtes non rapprochés
    d'un actif affichent aussi leur disponibilité mesurée.
-4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager aujourd'hui), la page
+4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager, LibreNMS ou Paessler PRTG aujourd'hui), la page
    l'indique et garde la disponibilité estimée d'après les problèmes.
 5. Ajoutez la carte **Actifs critiques non supervisés (NMS)** au tableau de bord : elle mène à la page
    de la supervision. Dans GRC > Tableau de bord > **Préparation à la certification**, l'étape de la
@@ -3348,6 +3366,16 @@ le BIA, dans la cartographie et dans l'analyse de risques sans les confondre ave
 5. Dans le **registre des risques**, ouvrez un risque (par exemple « Vol du fichier clients ») et
    choisissez la donnée dans **Données métier liées**. Le risque apparaît dans l'onglet **Risques**
    de la donnée.
+6. Une donnée qui contient des données personnelles est utilisée par un traitement du **registre
+   des traitements** (RGPD) : ouvrez l'onglet **Registre des activités de traitement** de la donnée
+   et choisissez le traitement, puis **Relier**. Le lien se voit aussi sur la fiche du traitement,
+   dans la liste **Données métier**, où vous pouvez le choisir de la même façon. Si la donnée
+   n'est pas encore marquée **Contient des données personnelles**, l'onglet le signale et propose
+   de la marquer d'un clic.
+7. Dans une **étude EBIOS RM** (**Analyses de risques > Études EBIOS RM**), onglet **Atelier 1 :
+   socle de sécurité**, chaque valeur métier a une partie **Données métier** : choisissez les
+   données qu'elle recouvre, puis **Relier**. L'onglet **EBIOS RM** de la donnée liste alors les
+   études et les valeurs métier qui la citent.
 
 ### Étape 118 : Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
 
@@ -5157,9 +5185,9 @@ optional: they change neither the implementation status of the controls nor the 
 
 The auditor asks how servers and services are monitored, whether they are as available as planned
 and whether their capacity is followed up. The **Monitoring (NMS)** module reads your network
-monitoring system **in read only**, Zabbix or ManageEngine OpManager, and matches its hosts with
-the computers and network devices of GLPI; it never changes anything in the tool. It needs the
-plugin right and the native read right on computers.
+monitoring system **in read only** (Zabbix, ManageEngine OpManager, LibreNMS or Paessler PRTG) and
+matches its hosts with the computers and network devices of GLPI; it never changes anything in the
+tool. It needs the plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
    - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
@@ -5169,17 +5197,23 @@ plugin right and the native read right on computers.
    - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
      REST API access enabled (disabled by default); logged in as this user, gear icon > Quick
      Links > REST API Key to copy its key.
+   - **LibreNMS**: gear menu > Manage Users, a user with the **Global Read** level, which can read
+     everything and change nothing; gear menu > API > API Tokens, a token for it.
+   - **PRTG**: Setup > System Administration > User Accounts, a read-only user, in a user group
+     with read access to the groups to monitor; logged in as this user, Setup > Account Settings >
+     API Keys, a key with read access.
 2. Open Setup > Plugins > GRC Manager, **Connectors** tab (or the **Set up the connection** button
    of Technical security > **Monitoring (NMS)**). Choose the **NMS type** (Zabbix by default): only
-   the fields of this type are shown, those of the other type are kept. Enter the address (for
-   example `https://zabbix.example.test/zabbix` or `https://opmanager.example.test:8061`) and the
-   token or key, choose the entity of the readings, then save; **Test the connection** checks the
-   address and the secret without saving anything. The token or key is encrypted by GLPI and never
-   displayed again. A server on an internal address requires allowing internal addresses (plugin
-   configuration > Outgoing connections).
+   the fields of this type are shown, those of the other types are kept. Enter the name or IP
+   address of the server, with a path if needed (for example `zabbix.example.test/zabbix`), and its
+   port in the next field: the plugin adds the protocol itself. The **Use HTTP (not encrypted)** box
+   only appears when internal addresses are allowed (plugin configuration > Outgoing connections).
+   Enter the token or key, choose the entity of the readings, then save; **Test the connection**
+   checks the address and the secret without saving anything. The token or key is encrypted by
+   GLPI and never displayed again.
 3. On the **Monitoring (NMS)** page, click **Read now**. A failed reading does not replace the
    previous one; the "Read automatically every day" box enables the "zabbix" automatic action (name
-   kept for both tools), disabled by default.
+   kept for all tools), disabled by default.
 4. In **Which assets must be monitored?**, choose the assets concerned (critical assets, servers and
    network devices, by default) and the period of the problems.
 5. The counters give the rate of monitored assets, the **critical assets not monitored**, the open
@@ -5188,13 +5222,25 @@ plugin right and the native read right on computers.
    availability, its open problems and its longest outage compared with the RTO of the business
    processes that depend on it.
 6. In **Problems of the last N days**, a high-severity problem can be **proposed as a security
-   incident** or turned into a **ticket**: it is only created on your click.
+   incident** or turned into a **ticket**: it is only created on your click. A problem acknowledged
+   in the tool has the badge "Acknowledged in" followed by the name of the tool.
 7. With Zabbix, in **Availability of the services (Zabbix SLA)**, link each service to the business
-   process it supports. OpManager provides no SLA through the calls read: this frame is then
-   hidden. Hosts not matched with an asset are listed apart.
-8. With OpManager, a device is matched by its name or its IP address (no serial number in the
-   device list); an alarm back to "Clear" shows as resolved, with no known duration, because
-   OpManager only gives the time of its last change.
+   process it supports. OpManager, LibreNMS and PRTG provide no SLA through the calls read: this
+   frame is then hidden. Hosts not matched with an asset are listed apart.
+8. What each other tool provides:
+   - **OpManager**: a device is matched by its name or its IP address (no serial number in the
+     device list); an alarm back to "Clear" shows as resolved, with no known duration, because
+     OpManager only gives the time of its last change.
+   - **LibreNMS**: a device is matched by its name, its IP address or its **serial number**; a
+     disabled or ignored device is not monitored, an unreachable device is unavailable. The
+     severity comes from the alert rule (critical or warning). Only open alerts are read: an alert
+     back to normal disappears at the next reading.
+   - **PRTG**: only the devices and the sensors in an alarm state are read. A device is matched by
+     its name or its IP address; when paused, it is not monitored. A Down sensor gives a
+     high-severity problem, a Warning or Unusual sensor an average one; "Down (acknowledged)" shows
+     as acknowledged. A device's status sums up its sensors: a disk sensor in alarm does not make
+     the device unavailable. The time shown is the sensor's last check, not necessarily the start
+     of the problem.
 9. On the record of controls A.8.16, A.8.6 and A.5.30, the "Monitoring (NMS)" frame shows the
    coverage, the saturations or the availability, with the date of the reading and the tool read.
    Computers, network devices and business processes have a "Monitoring (NMS)" tab, and risk
@@ -5530,7 +5576,7 @@ source only appears once its data has been imported.
    support cache already filled; a manufacturer end of life reached is critical.
 3. **EDR**: with the SentinelOne connector, the tab shows whether an active agent protects the
    computer and whether alerts are waiting to be reviewed.
-4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix or OpManager) or an import from the backup and
+4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix, OpManager, LibreNMS or PRTG) or an import from the backup and
    log collection tools, the asset shows its status and the link to the module page.
 
 The overall score takes every evaluated source into account; nothing is changed from the tab.
@@ -5957,7 +6003,7 @@ completion percentage:
 3. **Give the rights to a profile**: after installation, only Super-Admin can use the plugin;
    open a profile, then its GRC Manager tab.
 4. **Choose the CISO group**: its members can see every audit and its documents.
-5. **Test at least one connector** (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub or GitLab,
+5. **Test at least one connector** (SentinelOne, an NMS such as Zabbix, OpManager, LibreNMS or PRTG, Uptime Kuma, GitHub or GitLab,
    endoflife.date): the step is done after a first successful read.
 6. **Scope the Statement of Applicability**: answer every question of the **SoA scoping** screen,
    in the GRC menu.
@@ -6040,7 +6086,7 @@ devices.
      end of life, late patches, licences;
    - **Hardening**: automated technical checks, configuration compliance, disk encryption (the Active
      Directory audit is in **GRC & Compliance > Access and accounts**);
-   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager), Uptime Kuma, server management controllers;
+   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, server management controllers;
    - **Backups and network**: backups, mail and domains, network flow matrix;
    - **Sites and development**: physical security, secure development, code security.
 2. The tab bar at the top of each page shows one tab per theme; the second bar shows the pages of the
@@ -6740,7 +6786,7 @@ monitoring tool instead of deducing it from serious problems only.
    **Estimated from problems** (share of time without a high-severity problem) for a host without
    these items. An asset followed by several hosts takes the lowest one. The hosts not matched with
    an asset also show their measured availability.
-4. With a tool that does not provide this measure (ManageEngine OpManager today), the page says so
+4. With a tool that does not provide this measure (ManageEngine OpManager, LibreNMS or Paessler PRTG today), the page says so
    and keeps the availability estimated from the problems.
 5. Add the **Critical assets not monitored (NMS)** card to the dashboard: it leads to the
    monitoring page. In GRC > Dashboard > **Certification readiness**, the step of the statement of
@@ -6908,6 +6954,15 @@ the BIA, in the IT system map and in the risk analysis without mixing them up wi
    processes that use it, or from what stores it.
 5. In the **risk register**, open a risk (for example "Theft of the customer file") and choose the
    data in **Linked business data**. The risk appears in the **Risks** tab of the data.
+6. A data that contains personal data is used by a processing activity of the **record of
+   processing activities** (GDPR): open the **Record of processing activities** tab of the data and
+   choose the processing activity, then **Link**. The link also shows on the processing activity,
+   in its **Business data** list, where you can choose it the same way. If the data is not marked
+   **Contains personal data** yet, the tab says so and offers to mark it in one click.
+7. In an **EBIOS RM study** (**Risk analyses > EBIOS RM studies**), **Workshop 1: security
+   baseline** tab, each business value has a **Business data** part: choose the data it covers,
+   then **Link**. The **EBIOS RM** tab of the data then lists the studies and business values that
+   cite it.
 
 ### Step 118: Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
 
