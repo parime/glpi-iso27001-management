@@ -26,6 +26,12 @@ exemple les tickets de sécurité ouverts depuis plus de 30 jours, ou les ordina
 6. Choisissez le trimestre puis **Télécharger le rapport (PDF)** pour le comité de direction. Le
    trimestre en cours montre les chiffres du jour ; un trimestre passé, la situation enregistrée à
    son dernier jour par l'action automatique quotidienne.
-7. Dans le tableau de bord, les chiffres des risques (risques ouverts, par niveau, par catégorie, à
-   revoir, risques fournisseurs par niveau, KRI par statut) sont cliquables : ils ouvrent la liste
-   correspondante, avec vos droits habituels.
+7. Dans le tableau de bord, chaque chiffre des risques (risques ouverts, par niveau, par catégorie, à
+   revoir, sans plan de traitement, actions de traitement en retard, au-dessus de l'appétence ou de
+   la tolérance, fournisseurs à risque élevé, KRI) ouvre la liste exacte qu'il compte, avec vos
+   droits habituels. Les actions de traitement ont leur liste dans GRC > Risques > **Actions de
+   traitement des risques** ; une action s'ouvre sur la fiche de son risque.
+8. Dans le rapport au comité, les chiffres du trimestre en cours (risques ouverts, par niveau,
+   identifiés pendant le trimestre, actions en retard, cases de la carte) ouvrent eux aussi leur
+   liste, limitée à l'entité du rapport. Affichez pour cela l'entité active avec ses sous-entités
+   (sélecteur d'entité de GLPI) : le rapport vous le rappelle sinon.
