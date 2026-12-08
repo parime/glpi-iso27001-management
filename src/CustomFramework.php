@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalProfileImport;
 use Session;
 
 /**
@@ -208,7 +209,8 @@ class CustomFramework extends CustomFrameworkBase
      * Exigences enregistrées, au format attendu par CustomFrameworkSync::plan().
      *
      * @return array<int, array{code: string, theme: string, title: string, description: string,
-     *     annex_a: string, rank: int, is_removed: int}>
+     *     annex_a: string, rank: int, is_removed: int, oscal_id: string, oscal_parent: string,
+     *     oscal_params: string}>
      */
     public static function getExistingForSync(int $id): array
     {
@@ -222,6 +224,10 @@ class CustomFramework extends CustomFrameworkBase
                 'annex_a'     => (string) $row['annex_a'],
                 'rank'        => (int) $row['rank'],
                 'is_removed'  => (int) $row['is_removed'],
+                // Issue #1382 : identifiants OSCAL (vides pour un référentiel importé en CSV).
+                'oscal_id'     => (string) ($row['oscal_id'] ?? ''),
+                'oscal_parent' => (string) ($row['oscal_parent'] ?? ''),
+                'oscal_params' => (string) ($row['oscal_params'] ?? ''),
             ];
         }
 
@@ -259,6 +265,82 @@ class CustomFramework extends CustomFrameworkBase
             }
         }
         FrameworkConfig::reset();
+    }
+
+    /**
+     * Exigences actives du référentiel, au format de OscalProfileImport::plan().
+     *
+     * @return list<array{id: int, code: string, title: string, oscal_id: string, oscal_parent: string,
+     *     oscal_params: string, status: string, comment: string, profile_selection: string,
+     *     profile_values: string}>
+     */
+    public static function profileRequirements(int $frameworkId): array
+    {
+        $rows = [];
+        foreach (self::getRequirements($frameworkId) as $row) {
+            if ((int) $row['is_removed'] === 1) {
+                continue;
+            }
+            $rows[] = [
+                'id'                => (int) $row['id'],
+                'code'              => (string) $row['code'],
+                'title'             => (string) $row['title'],
+                'oscal_id'          => (string) ($row['oscal_id'] ?? ''),
+                'oscal_parent'      => (string) ($row['oscal_parent'] ?? ''),
+                'oscal_params'      => (string) ($row['oscal_params'] ?? ''),
+                'status'            => (string) $row['status'],
+                'comment'           => (string) ($row['comment'] ?? ''),
+                'profile_selection' => (string) ($row['profile_selection'] ?? ''),
+                'profile_values'    => (string) ($row['profile_values'] ?? ''),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Issue #1382 : application d'un profil OSCAL lu par OscalProfileImport::parse(), recalculée sur
+     * l'état présent des exigences. Seuls la sélection, les paramètres et, selon les règles du plan,
+     * le statut changent : le commentaire (la justification) n'est jamais envoyé. Aucune mesure du
+     * profil dans le référentiel : rien n'est fait (null).
+     *
+     * @param array{title: string, imports: list<array<string, mixed>>,
+     *     parameters: array<string, array{label: string, value: string}>} $profile
+     * @return array<string, mixed>|null plan appliqué (OscalProfileImport::plan())
+     */
+    public static function applyProfile(int $frameworkId, array $profile): ?array
+    {
+        $framework = new self();
+        if (!$framework->getFromDB($frameworkId)) {
+            return null;
+        }
+        $plan = OscalProfileImport::plan(self::profileRequirements($frameworkId), $profile);
+        if ($plan['summary']['selected'] === 0) {
+            return null;
+        }
+        $requirement = new CustomRequirement();
+        foreach ($plan['steps'] as $step) {
+            if (!$step['changed']) {
+                continue;
+            }
+            $input = [
+                'id'                => $step['id'],
+                'profile_selection' => $step['selection'],
+                'profile_values'    => $step['values_json'],
+            ];
+            if ($step['status'] !== $step['status_before']) {
+                $input['status'] = $step['status'];
+            }
+            $requirement->update($input);
+        }
+        $framework->update([
+            'id'            => $frameworkId,
+            'profile_title' => mb_substr($profile['title'], 0, 255),
+            'date_profile'  => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+        ]);
+        FrameworkConfig::reset();
+
+        return $plan;
     }
 
     /**
@@ -349,6 +431,20 @@ class CustomFramework extends CustomFrameworkBase
                 $detail
             ),
             OscalCatalogImport::ERROR_TOO_DEEP        => __('The file is nested too deeply.', 'grcmanager'),
+            // Issue #1382 : profil OSCAL.
+            OscalCatalogImport::ERROR_IS_PROFILE      => __(
+                'This is an OSCAL profile: import its catalog first, then use "Apply an OSCAL profile" below.',
+                'grcmanager'
+            ),
+            OscalProfileImport::ERROR_NOT_PROFILE     => __(
+                'The file is not an OSCAL profile: the "profile" object is missing.',
+                'grcmanager'
+            ),
+            OscalProfileImport::ERROR_SCHEMA          => sprintf(
+                __('Not compliant with the OSCAL %1$s profile schema: %2$s', 'grcmanager'),
+                OscalBuilder::OSCAL_VERSION,
+                $detail
+            ),
             default                                   => $reason,
         };
     }

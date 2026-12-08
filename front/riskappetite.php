@@ -65,8 +65,11 @@ foreach (\GlpiPlugin\Grcmanager\RiskAppetite::treeRows() as $row) {
     $row['field'] = $row['id'] > 0 ? 'node_appetite[' . $row['id'] . ']' : 'appetite[' . $row['family'] . ']';
     $categories[] = $row;
 }
+// Issue #1198 : le chiffre « au-delà de la tolérance » du tableau de bord ouvre la même liste,
+// réduite à ces risques (?position=above_tolerance).
+$toleranceOnly = ($_GET['position'] ?? '') === \GlpiPlugin\Grcmanager\RiskAppetite::TOLERANCE_FILTER;
 $risks = [];
-foreach (\GlpiPlugin\Grcmanager\RiskAppetite::risksAboveAppetite() as $risk) {
+foreach (\GlpiPlugin\Grcmanager\RiskAppetite::risksAbove($toleranceOnly) as $risk) {
     $acceptedBy = (int) ($risk['users_id_acceptance'] ?? 0);
     $risks[] = [
         'title'           => (string) $risk['title'],
@@ -95,6 +98,9 @@ TemplateRenderer::getInstance()->display('@grcmanager/risk_appetite.html.twig', 
     'can_update' => \GlpiPlugin\Grcmanager\RiskAppetite::canUpdate(),
     'action'     => \GlpiPlugin\Grcmanager\RiskAppetite::getSearchURL(),
     'risks'      => $risks,
+    'tolerance_only'  => $toleranceOnly,
+    'above_list_id'   => \GlpiPlugin\Grcmanager\RiskAppetite::ABOVE_LIST_ANCHOR,
+    'all_above_url'   => \GlpiPlugin\Grcmanager\RiskAppetite::aboveListUrl(false),
     // Issue #1181 : lien vers la gestion de la taxonomie (configuration, onglet Risques).
     'can_edit_taxonomy' => \GlpiPlugin\Grcmanager\RiskAppetite::canUpdate()
         && Session::haveRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, READ),

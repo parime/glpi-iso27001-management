@@ -128,6 +128,12 @@ parameters:
         - src/Services/Incident/CraReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
+        # Issue #850 : réglages du connecteur Sophos Central (Config, GLPIKey), même raison.
+        - src/Services/Incident/SophosCentralConfig.php
+        # Issue #850 : rapprochement des postes EDR (classe Computer du cœur) et circuit commun des
+        # propositions (trait utilisé par les classes CommonDBTM des connecteurs), même raison.
+        - src/Services/Incident/Edr/EdrComputerMatcher.php
+        - src/Services/Incident/Edr/EdrProposalWorkflow.php
         # Issue #1225 : réglages du connecteur Mantra (Config, GLPIKey), même raison.
         - src/Services/Training/MantraConfig.php
         # Security-incident module absorbed from glpi-security-incidents (ROADMAP.md "Version
