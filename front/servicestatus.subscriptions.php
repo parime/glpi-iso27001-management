@@ -18,7 +18,6 @@
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\AuditorAccess;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\ServiceStatusSubscription;
 
 // Issue #1398 : « Mes abonnements aux services ». Toute personne connectée, interface simplifiée
@@ -49,6 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 AuditorAccess::header(__('My service subscriptions', 'grcmanager'), ServiceStatusSubscription::getPageURL());
-PageHelp::show('servicestatus.subscriptions');
+\GlpiPlugin\Grcmanager\PageHelp::show('servicestatus.subscriptions');
 ServiceStatusSubscription::showMine($usersId);
 AuditorAccess::footer();
