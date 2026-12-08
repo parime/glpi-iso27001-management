@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Ansible inventory"
+msgstr "Inventário Ansible"
+
+msgid "One group per software with the computers to update or with an action required, in the INI inventory format of Ansible. Computers whose GLPI name is not a valid host name are left out."
+msgstr "Um grupo por software com os computadores a atualizar ou com ação necessária, no formato de inventário INI do Ansible. Os computadores cujo nome no GLPI não é um nome de host válido são deixados de fora."

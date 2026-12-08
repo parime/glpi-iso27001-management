@@ -57,9 +57,6 @@ msgstr "Brak zamkniętych wniosków."
 msgid "No rating change awaiting validation"
 msgstr "Brak zmian oceny oczekujących na zatwierdzenie"
 
-msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
-msgstr "Zatwierdzić może tylko członek grupy bieżącego etapu, nigdy osoba, która złożyła wniosek."
-
 msgid "Only the groups of the first steps, up to this number, are used."
 msgstr "Używane są tylko grupy pierwszych etapów, do tej liczby."
 

@@ -37,9 +37,16 @@ final class DelegationRules
     public const TYPE_ACCESS_REVIEW = 'access_review';
     public const TYPE_SOA_APPROVAL = 'soa_approval';
     public const TYPE_POLICY_APPROVAL = 'policy_approval';
+    // Issue #1361 : validation d'une étape d'une modification de cotation de risque (#885).
+    public const TYPE_RATING_APPROVAL = 'rating_approval';
 
     /** Types de décisions délégables, dans l'ordre d'affichage. */
-    public const TYPES = [self::TYPE_ACCESS_REVIEW, self::TYPE_SOA_APPROVAL, self::TYPE_POLICY_APPROVAL];
+    public const TYPES = [
+        self::TYPE_ACCESS_REVIEW,
+        self::TYPE_SOA_APPROVAL,
+        self::TYPE_POLICY_APPROVAL,
+        self::TYPE_RATING_APPROVAL,
+    ];
 
     /**
      * Types choisis dans la configuration : seules les valeurs connues, sans doublon, dans l'ordre
@@ -139,5 +146,31 @@ final class DelegationRules
             && $substituteId !== $holderId
             && in_array($holderId, $pendingIds, true)
             && !in_array($substituteId, $approverIds, true);
+    }
+
+    /**
+     * Issue #1361 : le suppléant peut-il trancher l'étape en cours d'une demande de modification de
+     * cotation pour le compte du titulaire absent ? Le titulaire doit être membre du groupe de
+     * l'étape. Ni le titulaire ni le suppléant ne peuvent être l'auteur de la demande (jamais de
+     * validation par l'auteur, même par délégation), ni avoir déjà tranché une étape de la demande,
+     * en leur nom ou pour le compte d'un autre (quatre yeux).
+     *
+     * @param list<int> $previousDeciders personnes qui ont déjà tranché une étape (titulaires et suppléants)
+     */
+    public static function canDecideRatingOnBehalf(
+        int $substituteId,
+        int $holderId,
+        int $requesterId,
+        bool $holderIsMemberOfStepGroup,
+        array $previousDeciders
+    ): bool {
+        return $substituteId > 0
+            && $holderId > 0
+            && $substituteId !== $holderId
+            && $holderIsMemberOfStepGroup
+            && $substituteId !== $requesterId
+            && $holderId !== $requesterId
+            && !in_array($substituteId, $previousDeciders, true)
+            && !in_array($holderId, $previousDeciders, true);
     }
 }

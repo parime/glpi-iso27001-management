@@ -57,9 +57,6 @@ msgstr "Noch keine abgeschlossene Anfrage."
 msgid "No rating change awaiting validation"
 msgstr "Keine Bewertungsänderung wartet auf Freigabe"
 
-msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
-msgstr "Nur ein Mitglied der Gruppe der aktuellen Stufe kann sie freigeben, niemals die Person, die die Anfrage gestellt hat."
-
 msgid "Only the groups of the first steps, up to this number, are used."
 msgstr "Nur die Gruppen der ersten Stufen bis zu dieser Anzahl werden verwendet."
 

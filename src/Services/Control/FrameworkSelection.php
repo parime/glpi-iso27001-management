@@ -65,6 +65,11 @@ final class FrameworkSelection
      * services gérés, DNS, services de confiance...).
      */
     public const NIS2_2690 = 'nis2_2690';
+    /**
+     * Issue #880 : catalogue MITRE ATLAS (menaces sur les systèmes d'IA), consultable dans le catalogue
+     * de risques et rattachable aux risques ; pas de score.
+     */
+    public const MITRE_ATLAS = 'mitre_atlas';
 
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
@@ -73,7 +78,7 @@ final class FrameworkSelection
     public const OPTIONAL = [
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
-        self::NIS2_2690,
+        self::NIS2_2690, self::MITRE_ATLAS,
     ];
 
     /**
@@ -103,6 +108,7 @@ final class FrameworkSelection
         self::RECYF        => 'ReCyF (NIS2 France)',
         self::DL125_PT     => 'NIS2 Portugal – DL 125/2025',
         self::NIS2_2690    => 'NIS2 – règlement d’exécution (UE) 2024/2690',
+        self::MITRE_ATLAS  => 'MITRE ATLAS',
     ];
 
     /**

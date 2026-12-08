@@ -92,6 +92,16 @@ final class DelegationConfig
                 'help'  => $approvalHelp,
                 'icon'  => 'ti-file-text',
             ],
+            // Issue #1361 : étapes de la validation des modifications de cotation (#885).
+            DelegationRules::TYPE_RATING_APPROVAL => [
+                'label' => __('Risk rating validation', 'grcmanager'),
+                'help'  => __(
+                    'The substitute validates or rejects the step for the absent member of the validating group, '
+                        . 'never a request he made himself, nor a step after another step he already decided.',
+                    'grcmanager'
+                ),
+                'icon'  => 'ti-scale',
+            ],
         ];
     }
 }

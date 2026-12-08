@@ -497,6 +497,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #880 : onglet « MITRE ATLAS » du risque (affiché si le catalogue est activé).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskAtlasTechnique::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
     // Issue #885 : onglet « Validation de la cotation » du risque (validation active ou historique).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskRatingRequest::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
@@ -610,6 +614,12 @@ function plugin_init_grcmanager(): void
 function plugin_grcmanager_redefine_menus(array $menu): array
 {
     unset($menu['grcmanager']['content'][strtolower(\GlpiPlugin\Grcmanager\Menu::class)]);
+    // Issue #1377 : l'ancre est toujours ajoutée (titre et icône du secteur). Sans aucune rubrique
+    // visible pour ce profil, le secteur restait affiché, vide, et son lien menait à une erreur de
+    // droits : il est alors retiré du menu.
+    if (isset($menu['grcmanager']) && ($menu['grcmanager']['content'] ?? []) === []) {
+        unset($menu['grcmanager']);
+    }
 
     // Issue #539 : le menu est gardé en session ; le nombre d'éléments en attente de « Mon espace
     // GRC » est donc ajouté ici, à chaque page (MySpace::menuTitle() le recalcule au plus toutes
