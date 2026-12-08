@@ -92,7 +92,6 @@ final class OscalProfileImportBlock extends ConfigBlock
                 'version'  => (string) $row['version'],
                 'profile'  => (string) ($row['profile_title'] ?? ''),
                 'applied'  => !empty($row['date_profile']) ? Html::convDateTime((string) $row['date_profile']) : '',
-                'form_url' => CustomFramework::getFormURL() . '?id=' . (int) $row['id'],
             ];
         }
 
@@ -192,7 +191,6 @@ final class OscalProfileImportBlock extends ConfigBlock
         $framework = new CustomFramework();
         if (!$framework->getFromDB($frameworkId)) {
             Html::redirect(self::url());
-            return;
         }
         $plan = CustomFramework::applyProfile($frameworkId, $pending['profile']);
         if ($plan === null) {

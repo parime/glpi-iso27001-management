@@ -156,7 +156,7 @@
       <h4 class="mt-4"><i class="ti ti-history me-1"></i>{{ __('Profiles applied', 'grcmanager') }}</h4>
       <ul class="list-unstyled mb-0">
         {% for fw in applied %}
-          <li class="mb-1"><a href="{{ fw.form_url }}" class="fw-bold">{{ fw.name }}</a> : <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-filter-check me-1"></i>{{ fw.profile }}</span> <span class="text-secondary small">{{ fw.applied }}</span></li>
+          <li class="mb-1"><span class="fw-bold">{{ fw.name }}</span> : <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-filter-check me-1"></i>{{ fw.profile }}</span> <span class="text-secondary small">{{ fw.applied }}</span></li>
         {% endfor %}
       </ul>
     {% endif %}
