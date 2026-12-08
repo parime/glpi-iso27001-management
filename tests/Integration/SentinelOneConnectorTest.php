@@ -394,7 +394,8 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         $rows = static fn (): array => array_column(SentinelOneConfig::checks()['rows'], 'status', 'key');
         try {
             \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::CHECKS_KEY => '']);
-            $unchecked = array_fill_keys(array_keys(SentinelOneClient::PREREQUISITES), SentinelOneConfig::CHECK_UNCHECKED);
+            $lists = array_keys(SentinelOneClient::PREREQUISITES);
+            $unchecked = array_fill_keys($lists, SentinelOneConfig::CHECK_UNCHECKED);
             self::assertSame($unchecked, $rows());
             self::assertSame('', SentinelOneConfig::checks()['date']);
 
