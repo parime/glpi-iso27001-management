@@ -1,0 +1,102 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #874 : page de confiance publique (front/trustcenter.public.php), sans session GLPI ni
+   script. Elle ne montre que les éléments publiés : ni entité, ni utilisateur, ni identifiant. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex, nofollow">
+   <title>{{ title }}</title>
+   <link rel="stylesheet" href="{{ css_path('lib/base.css') }}">
+   <link rel="stylesheet" href="{{ css_path('lib/tabler.css') }}">
+</head>
+<body class="bg-light">
+<main class="container py-4" style="max-width: 960px;" id="grc-trust-center-public">
+   <h1 class="h2 mb-3"><i class="ti ti-shield-check me-2"></i>{{ title }}</h1>
+   {% if state == 'page' %}
+      <p class="text-secondary">{{ __('This page presents the security information that the organisation chose to share with its customers and partners. Some documents are reserved for the holders of a personal access link, given after the signature of a non-disclosure agreement.', 'grcmanager') }}</p>
+      {% if has_token %}
+         <div class="alert alert-info" id="grc-trust-public-token">
+            <i class="ti ti-key me-1"></i>{{ __('Access link of %1$s, valid until %2$s: the reserved documents are open. Do not share this link.', 'grcmanager')|format(recipient, expires) }}
+         </div>
+      {% endif %}
+      {% if sections is empty and reserved is empty %}
+         <div class="alert alert-secondary" id="grc-trust-public-empty"><i class="ti ti-info-circle me-1"></i>{{ __('Nothing is published yet.', 'grcmanager') }}</div>
+      {% endif %}
+      {% for kind, entries in sections %}
+         <section class="mb-4" id="grc-trust-public-{{ kind }}">
+            <h2 class="h3"><i class="ti {{ kind_icons[kind] }} me-2"></i>{{ kinds[kind] }}</h2>
+            {% for entry in entries %}
+               <div class="card mb-2">
+                  <div class="card-body">
+                     <h3 class="h4 mb-1">{{ entry.name }}
+                        {% if entry.restricted %}<span class="badge bg-orange-subtle text-orange-emphasis ms-1"><i class="ti ti-lock me-1"></i>{{ __('Under NDA', 'grcmanager') }}</span>{% endif %}
+                     </h3>
+                     {% if kind == 'certificate' %}
+                        <div class="small text-secondary">
+                           {% if entry.issuer %}<span class="me-3"><i class="ti ti-building me-1"></i>{{ __('Certification body: %s', 'grcmanager')|format(entry.issuer) }}</span>{% endif %}
+                           {% if entry.valid_until %}<span><i class="ti ti-calendar me-1"></i>{{ __('Valid until %s', 'grcmanager')|format(entry.valid_until) }}</span>{% endif %}
+                        </div>
+                     {% elseif kind == 'policy' %}
+                        <div class="small text-secondary">
+                           {% if entry.version %}<span class="me-3"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(entry.version) }}</span>{% endif %}
+                           {% if entry.approved_on %}<span><i class="ti ti-circle-check me-1"></i>{{ __('Approved on %s', 'grcmanager')|format(entry.approved_on) }}</span>{% endif %}
+                        </div>
+                     {% elseif kind == 'answer' %}
+                        {% if entry.question %}<div class="fw-bold mt-1">{{ entry.question|nl2br }}</div>{% endif %}
+                        <div class="mt-1">{{ entry.answer|nl2br }}</div>
+                     {% elseif kind == 'soa_summary' %}
+                        <div class="table-responsive mt-2">
+                           <table class="table table-sm table-vcenter mb-0">
+                              <thead><tr><th scope="col">{{ __('Theme', 'grcmanager') }}</th><th scope="col">{{ __('Applicable controls', 'grcmanager') }}</th><th scope="col">{{ __('Implemented', 'grcmanager') }}</th><th scope="col">{{ __('Excluded', 'grcmanager') }}</th></tr></thead>
+                              <tbody>
+                              {% for line in entry.lines %}
+                                 <tr><td>{{ line.label }}</td><td>{{ line.applicable }}</td><td>{{ line.implemented }}</td><td>{{ line.excluded }}</td></tr>
+                              {% endfor %}
+                              </tbody>
+                              <tfoot><tr class="fw-bold"><td>{{ __('Total', 'grcmanager') }}</td><td>{{ entry.totals.applicable }}</td><td>{{ entry.totals.implemented }}</td><td>{{ entry.totals.excluded }}</td></tr></tfoot>
+                           </table>
+                        </div>
+                     {% endif %}
+                     {% if entry.description %}<div class="mt-2">{{ entry.description|nl2br }}</div>{% endif %}
+                     {% if entry.download %}<a class="btn btn-sm btn-outline-primary mt-2" href="{{ entry.download }}"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>{% endif %}
+                  </div>
+               </div>
+            {% endfor %}
+         </section>
+      {% endfor %}
+      {% if reserved is not empty %}
+         <section class="mb-4" id="grc-trust-public-reserved">
+            <h2 class="h3"><i class="ti ti-lock me-2"></i>{{ __('Available under a non-disclosure agreement', 'grcmanager') }}</h2>
+            <p class="text-secondary">{{ __('These elements are reserved. Ask your contact in the organisation for a personal access link.', 'grcmanager') }}</p>
+            <ul class="list-unstyled">
+               {% for entry in reserved %}
+                  <li class="mb-1"><span class="badge bg-orange-subtle text-orange-emphasis me-2"><i class="ti {{ kind_icons[entry.kind] }} me-1"></i>{{ kinds[entry.kind] }}</span>{{ entry.name }}</li>
+               {% endfor %}
+            </ul>
+         </section>
+      {% endif %}
+   {% elseif state == 'limit' %}
+      <div class="alert alert-warning" id="grc-trust-public-limit"><i class="ti ti-hourglass me-2"></i>{{ __('Too many requests: wait a few minutes, then try again.', 'grcmanager') }}</div>
+   {% elseif state == 'closed' %}
+      <div class="alert alert-warning" id="grc-trust-public-closed"><i class="ti ti-link-off me-2"></i>{{ __('This access link can no longer be used: it has expired or was revoked. Ask your contact for a new link.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="alert alert-danger" id="grc-trust-public-invalid"><i class="ti ti-link-off me-2"></i>{{ __('This page cannot be found. Check that you copied the address in full.', 'grcmanager') }}</div>
+   {% endif %}
+</main>
+</body>
+</html>
