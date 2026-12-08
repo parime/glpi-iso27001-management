@@ -318,6 +318,73 @@ XML;
         $this->assertStringNotContainsString('fictitious-old-psk', $dump, 'Clé jamais reprise.');
     }
 
+    /** Issue #832, lot 2 : serveurs OpenVPN (tunnel entre sites et accès à distance). */
+    private const OPENVPN_CONFIG = <<<'XML'
+<?xml version="1.0"?>
+<pfsense>
+  <interfaces>
+    <wan><if>em0</if><ipaddr>dhcp</ipaddr></wan>
+    <lan><if>em1</if><descr>SITE_A</descr><ipaddr>192.168.10.1</ipaddr><subnet>24</subnet></lan>
+  </interfaces>
+  <openvpn>
+    <openvpn-server><vpnid>1</vpnid><mode>server_tls_user</mode><protocol>UDP4</protocol>
+      <local_port>1194</local_port><description>NOMADES_OVPN</description>
+      <tls>fictitious-tls-key</tls><data_ciphers>AES-256-GCM,AES-128-GCM,CHACHA20-POLY1305</data_ciphers>
+      <data_ciphers_fallback>AES-256-CBC</data_ciphers_fallback><digest>SHA256</digest>
+      <tunnel_network>10.8.0.0/24</tunnel_network><local_network>192.168.10.0/24</local_network></openvpn-server>
+    <openvpn-server><vpnid>2</vpnid><mode>p2p_shared_key</mode><protocol>UDP4</protocol>
+      <local_port>1195</local_port><shared_key>fictitious-shared-key</shared_key>
+      <data_ciphers_fallback>BF-CBC</data_ciphers_fallback><digest>SHA1</digest>
+      <tunnel_network>10.9.0.0/30</tunnel_network><local_network>192.168.10.0/24</local_network>
+      <remote_network>192.168.30.0/24, 192.168.31.0/24</remote_network></openvpn-server>
+    <openvpn-server><vpnid>3</vpnid><disable/><mode>server_user</mode><local_port>1196</local_port>
+      <description>DISABLED_OVPN</description><local_network>192.168.10.0/24</local_network></openvpn-server>
+    <openvpn-server><vpnid>4</vpnid><mode>server_user</mode><local_port>1197</local_port>
+      <description>FULL_TUNNEL</description><gwredir>yes</gwredir><tunnel_network>10.7.0.0/24</tunnel_network>
+      <data_ciphers>AES-128-GCM</data_ciphers><digest>none</digest></openvpn-server>
+  </openvpn>
+  <filter>
+    <rule><type>pass</type><interface>lan</interface><protocol>tcp</protocol>
+      <source><network>lan</network></source><destination><any/></destination></rule>
+  </filter>
+</pfsense>
+XML;
+
+    public function testOpenVpnServersBecomeFlows(): void
+    {
+        $result = NetworkFlowPfsense::parse(self::OPENVPN_CONFIG);
+        $this->assertSame([], $result['errors']);
+        $this->assertSame(3, $result['openvpn'], 'Serveur désactivé ignoré.');
+        $rows = array_column($result['rows'], null, 'name');
+        $this->assertArrayNotHasKey('DISABLED_OVPN', $rows);
+
+        $remote = $rows['NOMADES_OVPN'];
+        $this->assertSame('remote_access', $remote['flow_type']);
+        $this->assertSame(NetworkFlowPfsense::OPENVPN_CLIENTS . ' (10.8.0.0/24)', $remote['source_label']);
+        $this->assertSame('192.168.10.0/24', $remote['destination_label']);
+        $this->assertSame(['openvpn', '1194'], [$remote['protocol'], $remote['ports']]);
+        $this->assertSame('openvpn', $remote['vpn']['technology']);
+        $this->assertSame('certificate_login', $remote['vpn']['auth_method']);
+        $this->assertSame(['aes128gcm', 'aes256gcm', 'aes256cbc', 'chacha20poly1305'], $remote['vpn']['encryption']);
+        $this->assertSame(['sha256'], $remote['vpn']['integrity']);
+
+        $tunnel = $result['rows'][array_search('site_tunnel', array_column($result['rows'], 'flow_type'), true)];
+        $this->assertSame('192.168.10.0/24', $tunnel['source_label']);
+        $this->assertSame('192.168.30.0/24, 192.168.31.0/24', $tunnel['destination_label']);
+        $this->assertSame('1195', $tunnel['ports']);
+        $this->assertSame('psk', $tunnel['vpn']['auth_method']);
+        $this->assertSame(['blowfish'], $tunnel['vpn']['encryption']);
+        $this->assertSame(['sha1'], $tunnel['vpn']['integrity']);
+
+        $full = $rows['FULL_TUNNEL'];
+        $this->assertSame('Tous', $full['destination_label'], 'Passerelle redirigée : tout le trafic.');
+        $this->assertSame([], $full['vpn']['integrity'], 'Digest « none » : aucun.');
+
+        $dump = (string) json_encode($result);
+        $this->assertStringNotContainsString('fictitious-tls-key', $dump, 'Clé TLS jamais reprise.');
+        $this->assertStringNotContainsString('fictitious-shared-key', $dump, 'Clé partagée jamais reprise.');
+    }
+
     public function testRejectsAFileThatIsNotAPfsenseBackup(): void
     {
         $this->assertSame('not_pfsense', NetworkFlowPfsense::parse('nom;source')['errors'][0]['message']);
