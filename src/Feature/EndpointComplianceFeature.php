@@ -65,7 +65,7 @@ final class EndpointComplianceFeature implements
     public static function pageHelp(): array
     {
         return [
-            'endpoint_compliance' => [
+            'endpointcompliance' => [
                 'purpose'   => __(
                     'Reads, in read only, the workstations managed by Microsoft Intune (compliance with your '
                         . 'policies, disk encryption, last synchronisation) and the machines of Microsoft Defender '

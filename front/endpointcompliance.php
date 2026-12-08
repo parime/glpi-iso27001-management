@@ -75,7 +75,7 @@ if (isset($_POST['clear_endpoints'])) {
 // Rubrique Parc > Sécurité du parc : barre d'onglets commune.
 \GlpiPlugin\Grcmanager\Menu::showSection(EndpointCompliance::class);
 // Encadré « À quoi sert cette page ? ».
-\GlpiPlugin\Grcmanager\PageHelp::show('endpoint_compliance');
+\GlpiPlugin\Grcmanager\PageHelp::show('endpointcompliance');
 
 EndpointCompliance::showPage();
 
