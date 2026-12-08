@@ -7,6 +7,10 @@
     d'apparence.
   - Thème clair : sur une ligne en retard (fond rouge pâle), la date d'échéance est écrite en rouge
     foncé, lisible (au moins 4,5:1), au lieu du rouge vif de Tabler qui passait sous ce seuil.
+  - Thème sombre : les lignes de tableau « en retard » gardaient le texte foncé du thème clair sur
+    un fond rouge sombre (1,3:1) ; texte clair et date en rouge pâle (au moins 7:1).
+  - Focus clavier net (contour de 2 px) sur les boutons, liens et champs de ces pages, en clair
+    comme en sombre.
   - Interface simplifiée : ces pages ont elles aussi leur titre `h1` (lu par les lecteurs d'écran).
   - Bouton « Retirer » d'une pièce (icône seule) : nom lu par les lecteurs d'écran, avec le nom
     du document.
