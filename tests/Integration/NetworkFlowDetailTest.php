@@ -33,6 +33,13 @@ use Location;
  */
 final class NetworkFlowDetailTest extends GrcmanagerIntegrationTestCase
 {
+    protected function tearDown(): void
+    {
+        // Les contrôles lisent les réseaux IP de GLPI une fois : les tests suivants en ajoutent.
+        NetworkFlow::resetInternalNetworks();
+        parent::tearDown();
+    }
+
     public function testDetailIsSavedCheckedAndPurgedWithTheFlow(): void
     {
         $flow = new NetworkFlow();

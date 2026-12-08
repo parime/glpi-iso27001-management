@@ -613,6 +613,9 @@ class NetworkFlow extends NetworkFlowBase
         ]);
     }
 
+    /** @var list<string>|null réseaux IPv4 déclarés dans GLPI, lus une fois par requête */
+    private static ?array $internalNetworks = null;
+
     /**
      * Issue #144 : réseaux IP déclarés dans GLPI (IPv4), pour repérer un réseau partenaire qui
      * chevaucherait un réseau interne. Lus une seule fois par requête.
@@ -622,8 +625,8 @@ class NetworkFlow extends NetworkFlowBase
     public static function internalNetworks(): array
     {
         global $DB;
-        static $networks = null;
 
+        $networks = self::$internalNetworks;
         if ($networks === null) {
             $networks = [];
             foreach (
@@ -639,9 +642,16 @@ class NetworkFlow extends NetworkFlowBase
                 }
                 $networks[] = $row['address'] . '/' . substr_count(decbin($mask), '1');
             }
+            self::$internalNetworks = $networks;
         }
 
         return $networks;
+    }
+
+    /** Oublie les réseaux internes lus (un réseau IP vient d'être ajouté dans GLPI, tests). */
+    public static function resetInternalNetworks(): void
+    {
+        self::$internalNetworks = null;
     }
 
     public static function getReportURL(): string

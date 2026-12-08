@@ -53,6 +53,9 @@ TemplateRenderer::getInstance()->display('@grcmanager/network_flow_matrix.html.t
         'width'      => '260px',
         'aria_label' => __('Site', 'grcmanager'),
         'emptylabel' => __('All sites', 'grcmanager'),
+        // Filtre de lecture : ni création de lieu ni infobulle.
+        'addicon'    => false,
+        'comments'   => false,
         'display'    => false,
     ]),
     'max_zones'      => NetworkFlowMatrix::MAX_ZONES,
