@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "\"%s\" is not a known MITRE ATLAS technique (AML.T0051, AML.T0051.000 or its name)."
+msgstr "“%s” não é uma técnica MITRE ATLAS conhecida (AML.T0051, AML.T0051.000 ou seu nome)."
+
+msgid "AI threats (MITRE ATLAS)"
+msgstr "Ameaças à IA (MITRE ATLAS)"
+
+msgid "Already linked to this risk"
+msgstr "Já vinculada a este risco"
+
+msgid "Annex A controls (indicative)"
+msgstr "Controles do Anexo A (indicativo)"
+
+msgid "Annex A controls suggested by these mitigations"
+msgstr "Controles do Anexo A sugeridos por estas mitigações"
+
+msgid "Browse the MITRE ATLAS catalog"
+msgstr "Consultar o catálogo MITRE ATLAS"
+
+msgid "Catalog views"
+msgstr "Visões do catálogo"
+
+msgid "Filter the techniques"
+msgstr "Filtrar as técnicas"
+
+msgid "Indicative correspondence proposed by GRC Manager, not published by MITRE: check it against your context. Hover over a control to read why it is suggested."
+msgstr "Correspondência indicativa proposta pelo GRC Manager, não publicada pela MITRE: verifique-a no seu contexto. Passe o mouse sobre um controle para ler por que é sugerido."
+
+msgid "Link the MITRE ATLAS techniques an attacker could use against the AI system concerned by this risk. For each one, you see the mitigations published by MITRE and the Annex A controls they suggest in your Statement of Applicability."
+msgstr "Vincule as técnicas MITRE ATLAS que um atacante poderia usar contra o sistema de IA afetado por este risco. Para cada uma, você vê as mitigações publicadas pela MITRE e os controles do Anexo A que elas sugerem na sua Declaração de Aplicabilidade."
+
+msgid "MITRE ATLAS lists the tactics and techniques used by attackers against AI systems, as observed or demonstrated, with the mitigations that counter them. Browse it to identify the threats against your AI systems, then link them to a risk from the \"MITRE ATLAS\" tab of the risk: the mitigations and the Annex A controls they suggest are shown there."
+msgstr "O MITRE ATLAS lista as táticas e técnicas usadas por atacantes contra sistemas de IA, observadas ou demonstradas, com as mitigações que as combatem. Consulte-o para identificar as ameaças aos seus sistemas de IA e depois vincule-as a um risco pela aba “MITRE ATLAS” do risco: ali são exibidas as mitigações e os controles do Anexo A que elas sugerem."
+
+msgid "MITRE ATLAS threats against AI systems: tactics, techniques and mitigations published by MITRE, browsable in the catalog of typical risks and linkable to risks, with indicative Annex A controls. Disabled by default."
+msgstr "Ameaças MITRE ATLAS contra sistemas de IA: táticas, técnicas e mitigações publicadas pela MITRE, consultáveis no catálogo de riscos típicos e vinculáveis aos riscos, com controles indicativos do Anexo A. Desativado por padrão."
+
+msgid "MITRE publishes no mitigation for this technique."
+msgstr "A MITRE não publica nenhuma mitigação para esta técnica."
+
+msgid "Maturity (MITRE)"
+msgstr "Maturidade (MITRE)"
+
+msgid "Mitigation"
+msgstr "Mitigação"
+
+msgid "Mitigations (MITRE ATLAS)"
+msgstr "Mitigações (MITRE ATLAS)"
+
+msgid "Mitigations and indicative Annex A controls"
+msgstr "Mitigações e controles indicativos do Anexo A"
+
+msgid "No Annex A control suggested for these mitigations."
+msgstr "Nenhum controle do Anexo A sugerido para estas mitigações."
+
+msgid "No MITRE ATLAS technique linked yet"
+msgstr "Nenhuma técnica MITRE ATLAS vinculada ainda"
+
+msgid "No longer in this version of the catalog"
+msgstr "Não consta mais nesta versão do catálogo"
+
+msgid "Search the list by identifier or keyword, or type an identifier (AML.T0051, AML.T0051.000) or an exact name."
+msgstr "Pesquise na lista por identificador ou palavra-chave, ou digite um identificador (AML.T0051, AML.T0051.000) ou um nome exato."
+
+msgid "Sub-techniques"
+msgstr "Subtécnicas"
+
+msgid "Tactics and techniques"
+msgstr "Táticas e técnicas"
+
+msgid "Technique"
+msgstr "Técnica"
+
+msgid "Techniques"
+msgstr "Técnicas"
+
+msgid "The mitigations and their links to techniques come from MITRE. The Annex A column is an indicative correspondence proposed by GRC Manager, not published by MITRE, with its reason: check it against your context."
+msgstr "As mitigações e seus vínculos com as técnicas vêm da MITRE. A coluna Anexo A é uma correspondência indicativa proposta pelo GRC Manager, não publicada pela MITRE, com sua justificativa: verifique-a no seu contexto."
+
+msgid "Threats against AI systems"
+msgstr "Ameaças contra sistemas de IA"
+
+msgid "Typical risks"
+msgstr "Riscos típicos"
+
+msgid "Unlink this technique?"
+msgstr "Desvincular esta técnica?"
+
+msgid "Useful when the risk concerns an AI system: prompt injection, data poisoning, model theft..."
+msgstr "Útil quando o risco envolve um sistema de IA: injeção de prompt, envenenamento de dados, roubo de modelo..."
+
+msgid "e.g. internal assistant fed with the document base"
+msgstr "ex.: assistente interno alimentado pela base documental"
+
+msgid "%d technique"
+msgid_plural "%d techniques"
+msgstr[0] "%d técnica"
+msgstr[1] "%d técnicas"
+
+msgid "Linked to %d risk"
+msgid_plural "Linked to %d risks"
+msgstr[0] "Vinculada a %d risco"
+msgstr[1] "Vinculada a %d riscos"
+
+msgid "MITRE ATLAS technique"
+msgid_plural "MITRE ATLAS techniques"
+msgstr[0] "Técnica MITRE ATLAS"
+msgstr[1] "Técnicas MITRE ATLAS"
