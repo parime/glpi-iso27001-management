@@ -79,7 +79,7 @@ final class OscalCatalogImportTest extends TestCase
     public function testExportedCatalogIsImportedBack(): void
     {
         $document = OscalBuilder::catalog(
-            OscalBuilder::metadata('Fictitious group requirements', '2026', '2026-12-08T09:30:00Z'),
+            OscalBuilder::metadata('Fictitious Zeta catalogue', '2026', '2026-12-08T09:30:00Z'),
             [
                 ['key' => OscalBuilder::ANNEX_A, 'title' => 'ISO/IEC 27001:2022', 'controls' => [
                     ['code' => 'A.5.1', 'title' => 'Policies'],
@@ -96,7 +96,7 @@ final class OscalCatalogImportTest extends TestCase
         $parsed = OscalCatalogImport::parse(OscalBuilder::encode($document), self::annexA());
 
         self::assertSame([], $parsed['errors']);
-        self::assertSame('Fictitious group requirements', $parsed['title']);
+        self::assertSame('Fictitious Zeta catalogue', $parsed['title']);
         self::assertSame('2026', $parsed['version']);
         $byCode = array_column($parsed['rows'], null, 'code');
         self::assertSame(['A.5.1', 'A.8.5', 'GRP-01', 'GRP-02'], array_keys($byCode));
@@ -115,7 +115,7 @@ final class OscalCatalogImportTest extends TestCase
             'groups' => [
                 [
                     'id'       => 'ac',
-                    'title'    => 'Access control',
+                    'title'    => 'Zeta family one',
                     'controls' => [self::control('ac-1', 'Policy and procedures', [
                         'parts'    => [
                             ['id' => 'ac-1_smt', 'name' => 'statement', 'prose' => 'Develop a policy:', 'parts' => [
@@ -128,7 +128,7 @@ final class OscalCatalogImportTest extends TestCase
                 ],
                 [
                     'id'       => 'ac-sub',
-                    'title'    => 'Remote access',
+                    'title'    => 'Zeta family two',
                     'controls' => [self::control('ac-17', 'Remote access', [
                         'props' => [['name' => 'label', 'value' => 'AC-17']],
                     ])],
@@ -141,8 +141,8 @@ final class OscalCatalogImportTest extends TestCase
         $byCode = array_column($parsed['rows'], null, 'code');
         self::assertSame(['ac-1', 'ac-1.1', 'AC-17'], array_keys($byCode));
         self::assertSame("Develop a policy:\n\nfor the organisation.", $byCode['ac-1']['description']);
-        self::assertSame('Access control', $byCode['ac-1.1']['theme']);
-        self::assertSame('Remote access', $byCode['AC-17']['theme']);
+        self::assertSame('Zeta family one', $byCode['ac-1.1']['theme']);
+        self::assertSame('Zeta family two', $byCode['AC-17']['theme']);
         self::assertSame([1, 2, 3], array_column($parsed['rows'], 'line'));
     }
 
