@@ -377,7 +377,7 @@ XML;
         $this->assertSame(['sha1'], $tunnel['vpn']['integrity']);
 
         $full = $rows['FULL_TUNNEL'];
-        $this->assertSame('Tous', $full['destination_label'], 'Passerelle redirigée : tout le trafic.');
+        $this->assertSame(NetworkFlowPfsense::ALL_NETWORKS, $full['destination_label'], 'Passerelle redirigée : tout le trafic.');
         $this->assertSame([], $full['vpn']['integrity'], 'Digest « none » : aucun.');
 
         $dump = (string) json_encode($result);

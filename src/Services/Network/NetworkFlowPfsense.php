@@ -68,6 +68,9 @@ final class NetworkFlowPfsense
     /** Issue #832 : source d'un VPN d'accès à distance OpenVPN (serveur en mode d'accès à distance). */
     public const OPENVPN_CLIENTS = 'Clients OpenVPN (nomades)';
 
+    /** Destination « tout » (passerelle par défaut redirigée dans le tunnel), comme dans la matrice. */
+    public const ALL_NETWORKS = 'Tous';
+
     /** Plages privées (RFC 1918) : « tout sauf elles » désigne Internet. */
     private const PRIVATE_RANGES = [['10.0.0.0', 8], ['172.16.0.0', 12], ['192.168.0.0', 16]];
 
@@ -458,7 +461,7 @@ final class NetworkFlowPfsense
         } else {
             $type = 'remote_access';
             $source = self::OPENVPN_CLIENTS . ($tunnel !== '' ? ' (' . $tunnel . ')' : '');
-            $destination = isset($server->gwredir) ? 'Tous' : $local;
+            $destination = isset($server->gwredir) ? self::ALL_NETWORKS : $local;
         }
         if ($source === '' || $destination === '') {
             return null;
