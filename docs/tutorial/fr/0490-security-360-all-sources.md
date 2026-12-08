@@ -9,7 +9,7 @@ sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
    de fin de support déjà rempli ; une fin de vie constructeur atteinte est critique.
 3. **EDR** : avec le connecteur SentinelOne, l'onglet montre si un agent actif protège l'ordinateur
    et si des alertes attendent une vérification.
-4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix ou OpManager) ou un import des
+4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix, OpManager, LibreNMS ou PRTG) ou un import des
    outils de sauvegarde et de collecte, l'actif affiche son état et le lien vers la page du module.
 
 Le score global tient compte de toutes les sources évaluées ; aucune n'est modifiée depuis l'onglet.

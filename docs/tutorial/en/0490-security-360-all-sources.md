@@ -9,7 +9,7 @@ source only appears once its data has been imported.
    support cache already filled; a manufacturer end of life reached is critical.
 3. **EDR**: with the SentinelOne connector, the tab shows whether an active agent protects the
    computer and whether alerts are waiting to be reviewed.
-4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix or OpManager) or an import from the backup and
+4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix, OpManager, LibreNMS or PRTG) or an import from the backup and
    log collection tools, the asset shows its status and the link to the module page.
 
 The overall score takes every evaluated source into account; nothing is changed from the tab.
