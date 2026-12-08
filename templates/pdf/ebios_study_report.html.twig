@@ -42,6 +42,23 @@
     <p><strong>{{ __('Supporting assets', 'grcmanager') }} :</strong>
       {% for support in value.supports %}{{ support.name }}{{ not loop.last ? ', ' : '' }}{% else %}{{ __('No supporting asset yet.', 'grcmanager') }}{% endfor %}
     </p>
+    {# Issue #1383 : données métier de la valeur, selon les droits du lecteur (les autres sont comptées). #}
+    {% set rd = value.report_data %}
+    {% if rd.data is not empty %}
+      <table class="grcmanager-pdf-table">
+        <thead><tr><th>{{ _n('Business data', 'Business data', 1, 'grcmanager') }}</th><th>{{ __('Confidentiality', 'grcmanager') }}</th><th>{{ __('Integrity', 'grcmanager') }}</th><th>{{ __('Availability', 'grcmanager') }}</th><th>{{ __('Contains personal data', 'grcmanager') }}</th></tr></thead>
+        <tbody>
+          {% for data in rd.data %}
+            <tr><td>{{ data.name }}</td><td>{{ data.confidentiality }}</td><td>{{ data.integrity }}</td><td>{{ data.availability }}</td><td>{{ data.personal ? __('Yes') : __('No') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% elseif rd.hidden == 0 %}
+      <p><strong>{{ _n('Business data', 'Business data', 2, 'grcmanager') }} :</strong> {{ __('No business data linked to this value.', 'grcmanager') }}</p>
+    {% endif %}
+    {% if rd.hidden > 0 %}
+      <p>{{ _n('%d business data you cannot see is linked to this value.', '%d business data you cannot see are linked to this value.', rd.hidden, 'grcmanager')|format(rd.hidden) }}</p>
+    {% endif %}
   {% else %}
     <p>{{ __('No business value yet', 'grcmanager') }}</p>
   {% endfor %}
