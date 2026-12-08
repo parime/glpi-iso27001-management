@@ -87,7 +87,13 @@ final class CrisisContinuitySection extends AbstractSection
                 'group'     => $train,
             ],
             // Issue #616 : modèles de messages de crise et leurs listes de diffusion.
-            CrisisMessageTemplate::class => ['group' => __('Communicate', 'grcmanager')],
+            // Issue #862 : modèles de messages et état des services repliés sous un onglet « Communication
+            // de crise » (la barre, onglet « Vue d'ensemble » compris, garde 7 onglets au plus).
+            CrisisMessageTemplate::class => [
+                'group'          => __('Communicate', 'grcmanager'),
+                'tab_group'      => __('Crisis communication', 'grcmanager'),
+                'tab_group_icon' => 'ti ti-speakerphone',
+            ],
         ];
     }
 }

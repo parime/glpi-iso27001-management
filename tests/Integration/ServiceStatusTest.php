@@ -104,7 +104,8 @@ final class ServiceStatusTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(Sections::allowed(Sections::pages(CrisisContinuity::class)[ServiceStatus::class]));
         $this->assertNotFalse(ServiceStatus::getMenuContent());
         $this->assertNotNull(ServiceStatus::hubCard());
-        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(CrisisContinuity::class));
+        // Barre réelle : l'onglet « Vue d'ensemble » de la page parente compte aussi (parcours des pages).
+        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(CrisisContinuity::class) + 1);
     }
 
     public function testReadingThePageWritesNothingAndAServiceWithoutRowIsOperational(): void
