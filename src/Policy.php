@@ -27,6 +27,8 @@ use GlpiPlugin\Grcmanager\Services\Policy\CharterSignature;
 use GlpiPlugin\Grcmanager\Services\Policy\OperatingProcedureRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditionalText;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
@@ -434,6 +436,7 @@ class Policy extends PolicyBase
         }
 
         $input['status'] = $status;
+        $input = $this->freezeApprovedText($input, $status);
         if (array_key_exists('acknowledgement_days', $input)) {
             $input['acknowledgement_days'] = AcknowledgementRules::sanitizeDays($input['acknowledgement_days']);
         }
@@ -460,6 +463,87 @@ class Policy extends PolicyBase
         }
 
         return $input;
+    }
+
+    /**
+     * Issue #882 : texte rendu figé à l'approbation. Il est pris quand la politique passe
+     * « Approuvée » (texte de la version soumise avec le circuit, texte rendu à cet instant sinon) et
+     * quand l'auteur modifie le texte d'une politique déjà approuvée (sans circuit). Jamais saisi.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
+    private function freezeApprovedText(array $input, string $status): array
+    {
+        $frozen = $input['_approved_text'] ?? null;
+        unset($input['approved_text'], $input['_approved_text']);
+        // Hors approbation, le texte figé n'est jamais lu (publishedTextOf()) : il est remplacé au
+        // prochain passage à « Approuvée ».
+        if ($status !== PolicyLifecycle::STATUS_APPROVED) {
+            return $input;
+        }
+        $wasApproved = !$this->isNewItem()
+            && ($this->fields['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED;
+        $description = (string) ($input['description'] ?? ($this->fields['description'] ?? ''));
+        $textChanged = array_key_exists('description', $input)
+            && PolicyApprovalRules::changedContentFields($this->fields, ['description' => $description]) !== [];
+        if ($wasApproved && !$textChanged && $frozen === null) {
+            return $input;
+        }
+        $input['approved_text'] = is_string($frozen) ? $frozen : PolicyConditions::renderText($description);
+
+        return $input;
+    }
+
+    /** Issue #882 : texte de la politique rendu selon les référentiels et connecteurs actuels. */
+    public function renderedText(): string
+    {
+        return PolicyConditions::renderText((string) ($this->fields['description'] ?? ''));
+    }
+
+    /**
+     * Issue #882 : texte remis aux lecteurs. Celui figé à l'approbation tant que la politique est
+     * approuvée, pour qu'un réglage changé ensuite ne modifie pas en silence une politique approuvée ;
+     * le texte rendu actuel sinon.
+     */
+    public function publishedText(): string
+    {
+        return self::publishedTextOf($this->fields);
+    }
+
+    /**
+     * @param array<string, mixed> $row ligne de la politique (description, status, approved_text)
+     */
+    public static function publishedTextOf(array $row): string
+    {
+        if (
+            ($row['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED
+            && isset($row['approved_text'])
+            && $row['approved_text'] !== null
+        ) {
+            return (string) $row['approved_text'];
+        }
+
+        return PolicyConditions::renderText((string) ($row['description'] ?? ''));
+    }
+
+    /**
+     * Issue #882 : le texte rendu aujourd'hui diffère-t-il de celui figé à l'approbation (un
+     * référentiel ou un connecteur a changé depuis) ?
+     */
+    public function renderedChangedSinceApproval(): bool
+    {
+        if (
+            ($this->fields['status'] ?? '') !== PolicyLifecycle::STATUS_APPROVED
+            || !isset($this->fields['approved_text'])
+            || $this->fields['approved_text'] === null
+            || !PolicyConditionalText::hasMarkers((string) ($this->fields['description'] ?? ''))
+        ) {
+            return false;
+        }
+
+        return trim(str_replace("\r\n", "\n", (string) $this->fields['approved_text']))
+            !== trim(str_replace("\r\n", "\n", $this->renderedText()));
     }
 
     /**
@@ -601,6 +685,17 @@ class Policy extends PolicyBase
                     (string) ($this->fields['status'] ?? ''),
                     PolicyVersion::hasPending($this->getID())
                 ),
+            // Issue #882 : blocs conditionnels (insertion sans syntaxe, aperçu des blocs masqués).
+            'condition_editable' => (bool) ($this->isNewItem() ? self::canCreate() : $this->can($this->getID(), UPDATE)),
+            'condition_choices'  => PolicyConditions::choices(),
+            'condition_state'    => PolicyConditions::state(),
+            'condition_open'     => PolicyConditionalText::openMarker('TYPE', 'KEY'),
+            'condition_open_not' => PolicyConditionalText::openMarker('TYPE', 'KEY', true),
+            'condition_close'    => PolicyConditionalText::closeMarker(),
+            'condition_preview'  => PolicyConditionalText::hasMarkers((string) ($this->fields['description'] ?? ''))
+                ? PolicyConditions::preview((string) $this->fields['description'])
+                : null,
+            'rendered_changed'   => !$this->isNewItem() && $this->renderedChangedSinceApproval(),
         ]);
         if (!$this->isNewItem() && !empty($this->fields['is_it_charter'])) {
             $this->showCharterSignatures();

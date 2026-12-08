@@ -184,7 +184,8 @@ final class PolicyTemplateCatalog
      *
      * @param array<string, mixed> $data contenu chargé par load()
      * @return array<string, array{title: string, summary: string, controls: list<string>,
-     *     sections: list<array{key: string, title: string, body: string, controls: list<string>}>}>
+     *     sections: list<array{key: string, title: string, body: string, controls: list<string>}>,
+     *     conditions: list<string>}>
      */
     public static function templates(array $data): array
     {
@@ -212,10 +213,12 @@ final class PolicyTemplateCatalog
             $all = array_values(array_unique(array_merge(...array_column($list, 'controls'))));
             usort($all, 'strnatcmp');
             $templates[$key] = [
-                'title'    => (string) ($text['title'] ?? $key),
-                'summary'  => (string) ($text['summary'] ?? ''),
-                'controls' => $all,
-                'sections' => $list,
+                'title'      => (string) ($text['title'] ?? $key),
+                'summary'    => (string) ($text['summary'] ?? ''),
+                'controls'   => $all,
+                'sections'   => $list,
+                // Issue #882 : conditions des blocs conditionnels du modèle (« framework:nis2 »).
+                'conditions' => PolicyConditionalText::conditions(implode("\n", array_column($list, 'body'))),
             ];
         }
 
