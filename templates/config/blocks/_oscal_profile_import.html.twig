@@ -1,0 +1,164 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1382 : application d'un profil OSCAL à un référentiel personnalisé (OscalProfileImportBlock).
+   Analyse, aperçu (retenues, exclues, statuts proposés, paramètres, identifiants ignorés), puis
+   application confirmée. #}
+{% set pi = profile_import %}
+<div class="card mb-3" id="grc-oscal-profile-import">
+  <div class="card-header">
+    <h3 class="card-title mb-0"><i class="ti ti-filter-check me-1"></i>{{ __('Apply an OSCAL profile', 'grcmanager') }}</h3>
+  </div>
+  <div class="card-body">
+    <div class="alert alert-info d-block">
+      <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this block for?', 'grcmanager') }}</h4>
+      <div class="text-secondary">{{ __('An OSCAL profile (a baseline, such as the NIST SP 800-53 LOW, MODERATE or HIGH baselines) says which controls of a catalog you keep and how their parameters are set. Import the catalog above first, then apply the profile to it: the controls kept are marked as selected, the others are proposed as not applicable, with a justification to write.', 'grcmanager') }}</div>
+      <div class="text-secondary mt-1"><i class="ti ti-shield-check me-1"></i>{{ __('An existing justification or an already assessed status is never replaced.', 'grcmanager') }}</div>
+    </div>
+
+    {% if pi.analysis %}
+      {% set analysis = pi.analysis %}
+      <div class="card mb-3 border-primary">
+        <div class="card-header">
+          <h4 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Profile "%1$s" applied to "%2$s"', 'grcmanager')|format(analysis.title, analysis.framework_name) }}{% if analysis.version %} <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ analysis.version }}</span>{% endif %}</h4>
+        </div>
+        <div class="card-body">
+          {% if analysis.errors is not empty %}
+            <div class="alert alert-danger d-block">
+              <h4 class="alert-title"><i class="ti ti-file-off me-1"></i>{{ __('The profile cannot be applied', 'grcmanager') }}</h4>
+              <ul class="mb-0">
+                {% for error in analysis.errors %}<li>{{ error.message }}</li>{% endfor %}
+              </ul>
+            </div>
+          {% elseif not analysis.applicable %}
+            <div class="alert alert-danger"><i class="ti ti-file-off me-1"></i>{{ __('No control of this profile belongs to the chosen framework: check that you chose the framework imported from the catalog the profile refers to.', 'grcmanager') }}</div>
+          {% else %}
+            {% set s = analysis.summary %}
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge bg-green-subtle text-green-emphasis fs-5"><i class="ti ti-circle-check me-1"></i>{{ __('%d selected', 'grcmanager')|format(s.selected) }}</span>
+              <span class="badge bg-orange-subtle text-orange-emphasis fs-5"><i class="ti ti-circle-minus me-1"></i>{{ __('%d excluded', 'grcmanager')|format(s.excluded) }}</span>
+              <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-arrow-right me-1"></i>{{ __('%d proposed as not applicable', 'grcmanager')|format(s.not_applicable) }}</span>
+              {% if s.back_to_none > 0 %}<span class="badge bg-teal-subtle text-teal-emphasis"><i class="ti ti-arrow-back-up me-1"></i>{{ __('%d back to not assessed', 'grcmanager')|format(s.back_to_none) }}</span>{% endif %}
+              {% if s.kept > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-lock me-1"></i>{{ __('%d excluded but already assessed: status kept', 'grcmanager')|format(s.kept) }}</span>{% endif %}
+              <span class="badge {{ s.justify > 0 ? 'bg-red-subtle text-red-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-writing me-1"></i>{{ __('%d justifications to write', 'grcmanager')|format(s.justify) }}</span>
+              <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-adjustments me-1"></i>{{ __('%d parameters set', 'grcmanager')|format(s.parameters) }}</span>
+            </div>
+
+            {% if analysis.hrefs is not empty %}
+              <div class="text-secondary small mb-2"><i class="ti ti-link me-1"></i>{{ __('Catalog cited by the profile (not opened, the profile is applied to the chosen framework):', 'grcmanager') }} {% for href in analysis.hrefs %}<code class="me-1">{{ href }}</code>{% endfor %}</div>
+            {% endif %}
+            {% if analysis.unknown_count > 0 or analysis.unknown_params is not empty or analysis.alters > 0 %}
+              <div class="alert alert-warning d-block">
+                <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Ignored', 'grcmanager') }}</h4>
+                {% if analysis.unknown_count > 0 %}
+                  <div class="mb-1">{{ __('%d controls of the profile are not in the framework:', 'grcmanager')|format(analysis.unknown_count) }} {% for id in analysis.unknown_ids %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
+                {% endif %}
+                {% if analysis.unknown_params is not empty %}
+                  <div class="mb-1">{{ __('Parameters without a control in the framework:', 'grcmanager') }} {% for id in analysis.unknown_params %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
+                {% endif %}
+                {% if analysis.alters > 0 %}
+                  <div>{{ __('%d text changes of controls (alters) are not imported: the requirement texts stay those of the catalog.', 'grcmanager')|format(analysis.alters) }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <div class="table-responsive" style="max-height: 32rem">
+              <table class="table table-sm table-vcenter">
+                <thead><tr><th>{{ __('Code') }}</th><th>{{ _x('label', 'Title', 'grcmanager') }}</th><th>{{ __('Profile', 'grcmanager') }}</th><th>{{ __('Status') }}</th><th>{{ __('Parameters', 'grcmanager') }}</th></tr></thead>
+                <tbody>
+                  {% for step in analysis.steps %}
+                    <tr class="{{ step.changed ? '' : 'text-secondary' }}">
+                      <td class="text-nowrap"><code>{{ step.code }}</code></td>
+                      <td>{{ step.title }}</td>
+                      <td class="text-nowrap">
+                        {% if step.selected %}
+                          <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Selected', 'grcmanager') }}</span>
+                        {% else %}
+                          <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-circle-minus me-1"></i>{{ __('Excluded', 'grcmanager') }}</span>
+                        {% endif %}
+                      </td>
+                      <td class="text-nowrap">
+                        {% set after = pi.statuses[step.status] ?? pi.statuses[''] %}
+                        {% if step.status != step.status_before %}
+                          {% set before = pi.statuses[step.status_before] ?? pi.statuses[''] %}
+                          <span class="text-secondary small">{{ before.label }}</span> <i class="ti ti-arrow-right"></i>
+                        {% endif %}
+                        <span class="badge {{ after.class }}"><i class="{{ after.icon }} me-1"></i>{{ after.label }}</span>
+                        {% if step.justify %}<span class="badge bg-red-subtle text-red-emphasis ms-1"><i class="ti ti-writing me-1"></i>{{ __('Justification to write', 'grcmanager') }}</span>{% endif %}
+                      </td>
+                      <td class="small">
+                        {% for value in step.values %}
+                          <div>{% if value.label %}{{ value.label }}{% if value.value %} : {% endif %}{% endif %}{% if value.value %}<strong>{{ value.value }}</strong>{% endif %}</div>
+                        {% endfor %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% if analysis.hidden > 0 %}<div class="text-secondary small mt-1">{{ __('%d more unchanged requirements are not listed.', 'grcmanager')|format(analysis.hidden) }}</div>{% endif %}
+          {% endif %}
+
+          <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="mt-3">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="import_token" value="{{ analysis.token }}">
+            <div class="d-flex gap-2">
+              {% if analysis.errors is empty and analysis.applicable %}
+                <button type="submit" name="confirm_oscal_profile" value="1" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Apply the profile', 'grcmanager') }}</button>
+                <button type="submit" name="cancel_oscal_profile" value="1" class="btn btn-outline-secondary">{{ __('Cancel', 'grcmanager') }}</button>
+              {% else %}
+                <button type="submit" name="cancel_oscal_profile" value="1" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Choose another file', 'grcmanager') }}</button>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </div>
+    {% elseif pi.can_update and pi.frameworks is not empty %}
+      <form method="post" enctype="multipart/form-data" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label required" for="grc-oscal-profile-framework">{{ __('Framework the profile applies to', 'grcmanager') }}</label>
+            <select class="form-select" id="grc-oscal-profile-framework" name="framework" required>
+              <option value="">{{ __('Choose…', 'grcmanager') }}</option>
+              {% for fw in pi.frameworks %}
+                <option value="{{ fw.id }}" {{ fw.id == pi.selected ? 'selected' }}>{{ fw.name }}{% if fw.version %} ({{ fw.version }}){% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label required" for="grc-oscal-profile-file">{{ __('OSCAL profile (JSON)', 'grcmanager') }}</label>
+            <input type="file" class="form-control" id="grc-oscal-profile-file" name="profile_file" accept=".json,application/json" required>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" name="analyse_oscal_profile" value="1" class="btn btn-primary"><i class="ti ti-report-search me-1"></i>{{ __('Analyse the profile', 'grcmanager') }}</button>
+        </div>
+        <div class="form-hint mt-2"><i class="ti ti-shield-check me-1"></i>{{ __('The profile is checked against the official NIST OSCAL %s schema. Nothing is saved before you confirm: the analysis first shows what will be selected, excluded and changed.', 'grcmanager')|format(pi.oscal_version) }}</div>
+      </form>
+    {% elseif pi.frameworks is empty %}
+      <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('No custom framework yet: import the catalog the profile refers to first.', 'grcmanager') }}</div>
+    {% endif %}
+
+    {% set applied = pi.frameworks|filter(fw => fw.profile) %}
+    {% if applied is not empty %}
+      <h4 class="mt-4"><i class="ti ti-history me-1"></i>{{ __('Profiles applied', 'grcmanager') }}</h4>
+      <ul class="list-unstyled mb-0">
+        {% for fw in applied %}
+          <li class="mb-1"><a href="{{ fw.form_url }}" class="fw-bold">{{ fw.name }}</a> : <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-filter-check me-1"></i>{{ fw.profile }}</span> <span class="text-secondary small">{{ fw.applied }}</span></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>

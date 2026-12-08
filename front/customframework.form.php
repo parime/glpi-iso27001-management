@@ -125,6 +125,11 @@ foreach (CustomFramework::getRequirements($id) as $row) {
         'status'      => $status,
         'comment'     => (string) ($row['comment'] ?? ''),
         'removed_on'  => $row['date_removed'] !== null ? Html::convDate((string) $row['date_removed']) : '',
+        // Issue #1382 : sélection et paramètres du dernier profil OSCAL appliqué.
+        'profile'     => (string) ($row['profile_selection'] ?? ''),
+        'parameters'  => array_values(
+            \GlpiPlugin\Grcmanager\Services\Oscal\OscalProfileImport::decode((string) ($row['profile_values'] ?? ''))
+        ),
     ];
     if ((int) $row['is_removed'] === 1) {
         $removed[] = $requirement;
@@ -177,6 +182,9 @@ TemplateRenderer::getInstance()->display('@grcmanager/custom_framework_form.html
     'form_url'        => CustomFramework::getFormURL(),
     'list_url'        => \GlpiPlugin\Grcmanager\Config\Block\CustomFrameworkImportBlock::url(),
     'new_version_url' => \GlpiPlugin\Grcmanager\Config\Block\CustomFrameworkImportBlock::url($id),
+    'profile_url'     => \GlpiPlugin\Grcmanager\Config\Block\OscalProfileImportBlock::url($id),
+    'profile_applied' => !empty($framework->fields['date_profile'])
+        ? Html::convDateTime((string) $framework->fields['date_profile']) : '',
     'control_url'     => Control::getFormURL(),
     'assessment_url'  => FrameworkAssessment::getSearchURL() . '?framework=' . $key,
     'referentials_url' => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/referentiels.php#grcmanager-'
