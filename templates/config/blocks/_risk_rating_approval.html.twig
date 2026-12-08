@@ -42,7 +42,8 @@
         {% for step in risk_rating_approval.groups %}
           <div class="col-md-3">
             <label class="form-label" for="{{ step.id }}">{{ step.label }}</label>
-            {{ step.group_dropdown|raw }}
+            {% set step_group_dropdown = step.group_dropdown %}
+            {{ step_group_dropdown|raw }}
           </div>
         {% endfor %}
       </div>
