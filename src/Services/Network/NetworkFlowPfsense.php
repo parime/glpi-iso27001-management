@@ -35,17 +35,34 @@ namespace GlpiPlugin\Grcmanager\Services\Network;
  * (réseau local → réseau distant) et un réseau distant qui chevauche une interface du pare-feu est
  * signalé. Les règles de l'interface IPsec (enc0) sont des flux inter-sites.
  *
+ * Issue #832 : paramètres cryptographiques de chaque tunnel IPsec, repris dans la fiche du flux
+ * (contrôles de la politique de cryptographie) : version d'IKE et mode de la phase 1, chiffrement,
+ * intégrité et groupes Diffie-Hellman des phases 1 et 2, PFS (groupe de la phase 2), durées de vie,
+ * méthode d'authentification. Une phase 1 « mobile » (clients nomades) donne un VPN d'accès à
+ * distance au lieu d'un tunnel. Champs documentés par Netgate (réglages des phases 1 et 2 :
+ * https://docs.netgate.com/pfsense/en/latest/vpn/ipsec/configure-p1.html et
+ * https://docs.netgate.com/pfsense/en/latest/vpn/ipsec/configure-p2.html ; sauvegarde config.xml :
+ * https://docs.netgate.com/pfsense/en/latest/backup/index.html), noms des balises et valeurs tels
+ * que pfSense les écrit dans config.xml (sources officielles : src/usr/local/www/vpn_ipsec_phase1.php,
+ * vpn_ipsec_phase2.php et src/etc/inc/ipsec.inc de https://github.com/pfsense/pfsense). Ancienne
+ * forme (un seul algorithme directement sous phase1) comprise. Les serveurs OpenVPN de la
+ * sauvegarde ne sont pas lus : leurs paramètres se saisissent sur la fiche du flux.
+ *
  * Sécurité : une sauvegarde complète contient tous les secrets du pare-feu. Seules les sections
  * interfaces, gateways (nom et interface), aliases (nom, type, adresses), filter, nat (port
- * forward), ipsec/phase2 (réseaux, mode, description) et ipsec/phase1 (identifiant et état, jamais
- * la clé ni les certificats) sont lues ; la présence de secrets est seulement signalée, aucune
- * valeur n'en est reprise.
+ * forward), ipsec/phase2 (réseaux, mode, description, algorithmes, groupe PFS, durée de vie) et
+ * ipsec/phase1 (identifiant, état, version d'IKE, mode, algorithmes, durée de vie et nom de la
+ * méthode d'authentification ; jamais la clé ni les certificats) sont lues ; la présence de secrets
+ * est seulement signalée, aucune valeur n'en est reprise.
  */
 final class NetworkFlowPfsense
 {
     /** Balises de secrets d'une sauvegarde complète : leur présence (non vide) est signalée. */
     private const SECRET_TAGS = 'pre-shared-key|prv|bcrypt-hash|radius_secret|varusersmotpinitsecret'
         . '|varuserspassword|accountkey|encryption_password|privatekey|password|ipsecpsk|tls|authorizedkeys';
+
+    /** Issue #832 : source d'un VPN d'accès à distance IPsec (phase 1 « mobile »). */
+    public const MOBILE_CLIENTS = 'Clients VPN IPsec (nomades)';
 
     /** Plages privées (RFC 1918) : « tout sauf elles » désigne Internet. */
     private const PRIVATE_RANGES = [['10.0.0.0', 8], ['172.16.0.0', 12], ['192.168.0.0', 16]];
@@ -55,7 +72,7 @@ final class NetworkFlowPfsense
      *     de la passerelle par défaut, sinon « wan »
      * @return array{rows: list<array{line: int, name: string, flow_type: string, source_label: string,
      *     destination_label: string, protocol: string, ports: string, justification: string, owner: string,
-     *     date_end: ?string}>, errors: list<array{line: int, message: string}>,
+     *     date_end: ?string, vpn?: array<string, mixed>}>, errors: list<array{line: int, message: string}>,
      *     interfaces: array<string, string>, outside: string, secrets: bool, merged: int, nat: int,
      *     tunnels: int, overlaps: list<array{tunnel: string, remote: string, interface: string}>}
      */
@@ -227,9 +244,16 @@ final class NetworkFlowPfsense
 
         // Tunnels IPsec : phase 2 active d'une phase 1 active, mode tunnel (réseaux des deux côtés).
         $disabledPhase1 = [];
+        $phase1Vpn = [];
+        $mobilePhase1 = [];
         foreach ($xml->ipsec->phase1 ?? [] as $phase1) {
             if (isset($phase1->disabled)) {
                 $disabledPhase1[(string) $phase1->ikeid] = true;
+            }
+            // Issue #832 : paramètres de la phase 1 (jamais la clé) ; phase 1 des clients nomades.
+            $phase1Vpn[(string) $phase1->ikeid] = self::phase1Vpn($phase1);
+            if (isset($phase1->mobile)) {
+                $mobilePhase1[(string) $phase1->ikeid] = true;
             }
         }
         $tunnels = 0;
@@ -237,22 +261,38 @@ final class NetworkFlowPfsense
         foreach ($xml->ipsec->phase2 ?? [] as $phase2) {
             $number++;
             $mode = (string) $phase2->mode;
+            $ikeid = (string) $phase2->ikeid;
             if (
-                isset($phase2->disabled) || isset($disabledPhase1[(string) $phase2->ikeid])
+                isset($phase2->disabled) || isset($disabledPhase1[$ikeid])
                 || !in_array($mode, ['tunnel', 'tunnel6'], true)
             ) {
                 continue;
             }
+            $vpn = self::phase2Vpn($phase2, $phase1Vpn[$ikeid] ?? []);
             $local = self::tunnelNetwork($phase2->localid, $zones);
-            $remote = self::tunnelNetwork($phase2->remoteid, $zones);
+            // Issue #832 : clients nomades (phase 1 « mobile ») : VPN d'accès à distance vers le réseau local.
+            $mobile = isset($mobilePhase1[$ikeid]) || isset($phase2->mobile);
+            $remote = $mobile ? self::MOBILE_CLIENTS : self::tunnelNetwork($phase2->remoteid, $zones);
             if ($local === '' || $remote === '') {
                 $errors[] = ['line' => $number, 'message' => 'missing_endpoint'];
                 continue;
             }
             $tunnels++;
             $description = trim((string) $phase2->descr);
-            $name = $description !== '' ? $description : sprintf('IPsec : %s → %s', $local, $remote);
-            $add($number, $name, 'site_tunnel', $local, $remote, 'any', 'any');
+            $count = count($rows);
+            if ($mobile) {
+                $name = $description !== '' ? $description : sprintf('IPsec : %s → %s', $remote, $local);
+                $add($number, $name, 'remote_access', $remote, $local, 'any', 'any');
+            } else {
+                $name = $description !== '' ? $description : sprintf('IPsec : %s → %s', $local, $remote);
+                $add($number, $name, 'site_tunnel', $local, $remote, 'any', 'any');
+            }
+            if (count($rows) > $count) {
+                $rows[count($rows) - 1]['vpn'] = $vpn;
+            }
+            if ($mobile) {
+                continue;
+            }
             // Réseau distant qui chevauche un réseau du pare-feu : injoignable sans NAT.
             foreach (NetworkFlowRules::extractNetworks($remote) as $remoteNetwork) {
                 foreach ($zones as $zone) {
@@ -276,6 +316,107 @@ final class NetworkFlowPfsense
             'tunnels'    => $tunnels,
             'overlaps'   => array_values(array_unique($overlaps, SORT_REGULAR)),
         ];
+    }
+
+    /**
+     * Issue #832 : paramètres d'une phase 1 (forme de NetworkFlowVpnRules::normalize()), sans la
+     * clé ni les certificats. Algorithmes de la forme actuelle (encryption/item) et de l'ancienne
+     * (un seul algorithme directement sous phase1).
+     *
+     * @return array<string, mixed>
+     */
+    private static function phase1Vpn(\SimpleXMLElement $phase1): array
+    {
+        $items = [];
+        foreach ($phase1->encryption->item ?? [] as $item) {
+            $items[] = $item;
+        }
+        if ($items === [] && isset($phase1->{'encryption-algorithm'})) {
+            $items[] = $phase1;
+        }
+        $encryption = [];
+        $integrity = [];
+        $groups = [];
+        foreach ($items as $item) {
+            $encryption[] = self::encryptionKey($item->{'encryption-algorithm'} ?? null);
+            $integrity[] = self::integrityKey((string) ($item->{'hash-algorithm'} ?? ''));
+            $groups[] = (int) ($item->dhgroup ?? 0);
+        }
+        $ikeType = strtolower(trim((string) $phase1->iketype));
+        $ike = match (true) {
+            $ikeType === 'ikev2' => 'ikev2',
+            // Valeur absente : IKEv1, comme l'interface de pfSense (vpn_ipsec_phase1.php) ; « auto » : inconnue.
+            $ikeType === 'ikev1' || $ikeType === '' => strtolower(trim((string) $phase1->mode)) === 'aggressive'
+                ? 'ikev1_aggressive' : 'ikev1_main',
+            default => '',
+        };
+        $auth = match (strtolower(trim((string) $phase1->authentication_method))) {
+            'pre_shared_key', 'xauth_psk_server'      => 'psk',
+            'cert', 'pkcs11', 'eap-tls'               => 'certificate',
+            'hybrid_cert_server', 'xauth_cert_server' => 'certificate_login',
+            'eap-radius', 'eap-mschapv2'              => 'login',
+            default                                   => '',
+        };
+
+        return [
+            'technology'      => 'ipsec',
+            'ike_version'     => $ike,
+            'auth_method'     => $auth,
+            'encryption'      => $encryption,
+            'integrity'       => $integrity,
+            'dh_groups'       => $groups,
+            'lifetime_phase1' => (int) trim((string) $phase1->lifetime),
+        ];
+    }
+
+    /**
+     * Issue #832 : paramètres d'une phase 2 ajoutés à ceux de sa phase 1. Groupe PFS « 0 » : PFS
+     * désactivée ; absent : inconnu.
+     *
+     * @param array<string, mixed> $phase1
+     * @return array<string, mixed>
+     */
+    private static function phase2Vpn(\SimpleXMLElement $phase2, array $phase1): array
+    {
+        $vpn = $phase1 + ['technology' => 'ipsec', 'encryption' => [], 'integrity' => [], 'dh_groups' => []];
+        foreach ($phase2->{'encryption-algorithm-option'} ?? [] as $option) {
+            $vpn['encryption'][] = self::encryptionKey($option);
+        }
+        foreach ($phase2->{'hash-algorithm-option'} ?? [] as $hash) {
+            $vpn['integrity'][] = self::integrityKey((string) $hash);
+        }
+        if (isset($phase2->pfsgroup)) {
+            $pfs = (int) trim((string) $phase2->pfsgroup);
+            $vpn['pfs'] = $pfs > 0 ? 'yes' : 'no';
+            if ($pfs > 0) {
+                $vpn['dh_groups'][] = $pfs;
+            }
+        }
+        $vpn['lifetime_phase2'] = (int) trim((string) $phase2->lifetime);
+
+        return NetworkFlowVpnRules::normalize($vpn);
+    }
+
+    /** Algorithme de chiffrement pfSense (nom et longueur de clé) vers une clé de NetworkFlowVpnRules. */
+    private static function encryptionKey(?\SimpleXMLElement $algorithm): string
+    {
+        if ($algorithm === null) {
+            return '';
+        }
+        $name = strtolower(trim((string) $algorithm->name));
+        $keylen = trim((string) $algorithm->keylen);
+        if ($name === 'aes') {
+            return in_array($keylen, ['128', '192', '256'], true) ? 'aes' . $keylen . 'cbc' : '';
+        }
+
+        // aes128gcm, aes192gcm, aes256gcm, chacha20poly1305 ; anciennes versions : 3des, blowfish, des.
+        return $name;
+    }
+
+    /** Intégrité pfSense (« sha256 » en phase 1, « hmac_sha256 » en phase 2) vers une clé connue. */
+    private static function integrityKey(string $hash): string
+    {
+        return (string) preg_replace('/^hmac_/', '', strtolower(trim($hash)));
     }
 
     /**

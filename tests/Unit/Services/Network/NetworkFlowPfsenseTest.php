@@ -241,6 +241,83 @@ XML;
         $this->assertStringNotContainsString('10.9.0.0', $dump, 'Tunnel d\'une phase 1 désactivée non importé.');
     }
 
+    /** Issue #832 : paramètres cryptographiques des tunnels et clients nomades (phase 1 « mobile »). */
+    private const VPN_CONFIG = <<<'XML'
+<?xml version="1.0"?>
+<pfsense>
+  <interfaces>
+    <wan><if>em0</if><ipaddr>dhcp</ipaddr></wan>
+    <lan><if>em1</if><descr>SITE_A</descr><ipaddr>192.168.10.1</ipaddr><subnet>24</subnet></lan>
+  </interfaces>
+  <ipsec>
+    <phase1><ikeid>1</ikeid><iketype>ikev2</iketype><authentication_method>cert</authentication_method>
+      <encryption><item><encryption-algorithm><name>aes256gcm</name><keylen>128</keylen></encryption-algorithm>
+        <hash-algorithm>sha256</hash-algorithm><dhgroup>19</dhgroup></item></encryption>
+      <lifetime>28800</lifetime><descr>SITE_B</descr></phase1>
+    <phase1><ikeid>2</ikeid><iketype>ikev1</iketype><mode>aggressive</mode>
+      <authentication_method>pre_shared_key</authentication_method><pre-shared-key>fictitious-old-psk</pre-shared-key>
+      <encryption-algorithm><name>3des</name></encryption-algorithm><hash-algorithm>md5</hash-algorithm>
+      <dhgroup>2</dhgroup><lifetime>86400</lifetime><descr>PARTNER_OLD</descr></phase1>
+    <phase1><ikeid>3</ikeid><mobile/><iketype>ikev2</iketype><authentication_method>eap-radius</authentication_method>
+      <encryption><item><encryption-algorithm><name>aes</name><keylen>256</keylen></encryption-algorithm>
+        <hash-algorithm>sha256</hash-algorithm><dhgroup>14</dhgroup></item></encryption>
+      <descr>NOMADES</descr></phase1>
+    <phase2><ikeid>1</ikeid><mode>tunnel</mode><localid><type>lan</type></localid>
+      <remoteid><type>network</type><address>192.168.20.0</address><netbits>24</netbits></remoteid>
+      <encryption-algorithm-option><name>aes256gcm</name><keylen>128</keylen></encryption-algorithm-option>
+      <pfsgroup>19</pfsgroup><lifetime>3600</lifetime><descr>SITE_B_SRV</descr></phase2>
+    <phase2><ikeid>2</ikeid><mode>tunnel</mode><localid><type>lan</type></localid>
+      <remoteid><type>network</type><address>10.50.0.0</address><netbits>16</netbits></remoteid>
+      <encryption-algorithm-option><name>aes</name><keylen>128</keylen></encryption-algorithm-option>
+      <hash-algorithm-option>hmac_sha1</hash-algorithm-option>
+      <pfsgroup>0</pfsgroup><lifetime>28800</lifetime><descr>PARTNER_OLD_NET</descr></phase2>
+    <phase2><ikeid>3</ikeid><mode>tunnel</mode><localid><type>lan</type></localid>
+      <encryption-algorithm-option><name>aes</name><keylen>256</keylen></encryption-algorithm-option>
+      <hash-algorithm-option>hmac_sha256</hash-algorithm-option><descr>NOMADES_LAN</descr></phase2>
+  </ipsec>
+  <filter>
+    <rule><type>pass</type><interface>lan</interface><protocol>tcp</protocol>
+      <source><network>lan</network></source><destination><any/></destination></rule>
+  </filter>
+</pfsense>
+XML;
+
+    public function testIpsecCryptographicParametersAreRead(): void
+    {
+        $result = NetworkFlowPfsense::parse(self::VPN_CONFIG);
+        $this->assertSame([], $result['errors']);
+        $this->assertSame(3, $result['tunnels']);
+        $rows = array_column($result['rows'], null, 'name');
+
+        $site = $rows['SITE_B_SRV']['vpn'];
+        $this->assertSame('ipsec', $site['technology']);
+        $this->assertSame('ikev2', $site['ike_version']);
+        $this->assertSame('certificate', $site['auth_method']);
+        $this->assertSame(['aes256gcm'], $site['encryption']);
+        $this->assertSame(['sha256'], $site['integrity']);
+        $this->assertSame([19], $site['dh_groups'], 'Groupe de la phase 1 et groupe PFS, dédoublonnés.');
+        $this->assertSame('yes', $site['pfs']);
+        $this->assertSame([28800, 3600], [$site['lifetime_phase1'], $site['lifetime_phase2']]);
+
+        $old = $rows['PARTNER_OLD_NET']['vpn'];
+        $this->assertSame('ikev1_aggressive', $old['ike_version'], 'Ancienne forme de la phase 1 comprise.');
+        $this->assertSame('psk', $old['auth_method']);
+        $this->assertSame(['aes128cbc', '3des'], $old['encryption']);
+        $this->assertSame(['sha1', 'md5'], $old['integrity']);
+        $this->assertSame([2], $old['dh_groups']);
+        $this->assertSame('no', $old['pfs'], 'Groupe PFS 0 : PFS désactivée.');
+
+        $mobile = $rows['NOMADES_LAN'];
+        $this->assertSame('remote_access', $mobile['flow_type'], 'Phase 1 mobile : VPN d\'accès à distance.');
+        $this->assertSame(NetworkFlowPfsense::MOBILE_CLIENTS, $mobile['source_label']);
+        $this->assertSame('login', $mobile['vpn']['auth_method']);
+        $this->assertSame(0, $mobile['vpn']['has_mfa'], 'MFA absente de la sauvegarde : à déclarer.');
+        $this->assertSame('', $mobile['vpn']['pfs'], 'Groupe PFS absent : inconnu.');
+
+        $dump = (string) json_encode($result);
+        $this->assertStringNotContainsString('fictitious-old-psk', $dump, 'Clé jamais reprise.');
+    }
+
     public function testRejectsAFileThatIsNotAPfsenseBackup(): void
     {
         $this->assertSame('not_pfsense', NetworkFlowPfsense::parse('nom;source')['errors'][0]['message']);
