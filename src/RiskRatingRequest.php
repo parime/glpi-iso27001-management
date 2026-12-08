@@ -385,11 +385,10 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $ids = [];
-        foreach (
-            $DB->request(['SELECT' => ['id'], 'FROM' => Tables::REQUESTS, 'WHERE' => [
+        $iterator = $DB->request(['SELECT' => ['id'], 'FROM' => Tables::REQUESTS, 'WHERE' => [
             'plugin_grcmanager_risks_id' => $riskId,
-            ]]) as $row
-        ) {
+        ]]);
+        foreach ($iterator as $row) {
             $ids[] = (int) $row['id'];
         }
         if ($ids !== []) {
@@ -423,13 +422,12 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $rows = [];
-        foreach (
-            $DB->request([
+        $iterator = $DB->request([
             'FROM'  => Tables::REQUESTS,
             'WHERE' => ['plugin_grcmanager_risks_id' => $riskId],
             'ORDER' => 'id DESC',
-            ]) as $row
-        ) {
+        ]);
+        foreach ($iterator as $row) {
             $rows[] = $row;
         }
 
@@ -442,13 +440,12 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $rows = [];
-        foreach (
-            $DB->request([
+        $iterator = $DB->request([
             'FROM'  => Tables::DECISIONS,
             'WHERE' => ['plugin_grcmanager_riskratingrequests_id' => $requestId],
             'ORDER' => ['step ASC', 'id ASC'],
-            ]) as $row
-        ) {
+        ]);
+        foreach ($iterator as $row) {
             $rows[] = $row;
         }
 
@@ -504,11 +501,10 @@ class RiskRatingRequest extends CommonDBTM
             return [];
         }
         $users = [];
-        foreach (
-            $DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
+        $iterator = $DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
             'groups_id' => $group,
-            ]]) as $row
-        ) {
+        ]]);
+        foreach ($iterator as $row) {
             $usersId = (int) $row['users_id'];
             if (self::canDecide($request, $usersId, [$group])) {
                 $users[] = $usersId;
@@ -547,11 +543,10 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $groups = [];
-        foreach (
-            $DB->request(['SELECT' => ['groups_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
+        $iterator = $DB->request(['SELECT' => ['groups_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
             'users_id' => $usersId,
-            ]]) as $row
-        ) {
+        ]]);
+        foreach ($iterator as $row) {
             $groups[] = (int) $row['groups_id'];
         }
 
