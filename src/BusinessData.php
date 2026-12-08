@@ -39,6 +39,9 @@ use Session;
  *   « Données métier ») : on part du processus comme de la donnée ;
  * - onglet « Stockage et traitement » : les applications, bases, serveurs ou fournisseurs qui la
  *   stockent ou la traitent (BusinessDataItem), avec leur RPO ;
+ * - issue #1372 : traitements du registre RGPD qui la citent (onglet du registre des traitements,
+ *   lien géré des deux côtés) et valeurs métier des études EBIOS RM qui la recouvrent (onglet
+ *   « EBIOS RM », lien choisi dans l'atelier 1 de l'étude) ;
  * - actif support d'un risque du registre (onglet « Risques ») ;
  * - couche « Données métier » de la cartographie du SI, entre les applications et les processus.
  *
@@ -91,6 +94,10 @@ class BusinessData extends BusinessDataBase
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(BusinessDataProcess::class, $tabs, $options)
             ->addStandardTab(BusinessDataItem::class, $tabs, $options)
+            // Issue #1372 : traitements du registre RGPD qui la citent (droit RGPD) et études EBIOS RM
+            // dont une valeur métier la recouvre (droit des registres sensibles).
+            ->addStandardTab(ProcessingActivity::class, $tabs, $options)
+            ->addStandardTab(BusinessDataEbiosValue::class, $tabs, $options)
             // Actif support des risques du registre (droit des registres sensibles).
             ->addStandardTab(Risk::class, $tabs, $options)
             ->addStandardTab(Cartography::class, $tabs, $options)
@@ -118,6 +125,9 @@ class BusinessData extends BusinessDataBase
             'levels'     => self::levelChoices(),
             'durations'  => [0 => Dropdown::EMPTY_VALUE] + BusinessProcess::getDurationOptions(),
             'gdpr_url'   => ProcessingActivity::canView() ? ProcessingActivity::getSearchURL() : '',
+            // Issue #1372 : traitements qui la citent, pour garder l'indicateur cohérent.
+            'gdpr_count' => !$this->isNewItem() && ProcessingActivity::canView()
+                ? count(ProcessingActivity::getForItem($this)) : 0,
         ]);
 
         return true;
@@ -174,6 +184,9 @@ class BusinessData extends BusinessDataBase
         $criteria = ['plugin_grcmanager_businessdatas_id' => $this->getID()];
         (new BusinessDataProcess())->deleteByCriteria($criteria);
         (new BusinessDataItem())->deleteByCriteria($criteria);
+        // Issue #1372 : ni citée par une valeur métier EBIOS RM, ni par le registre des traitements.
+        (new BusinessDataEbiosValue())->deleteByCriteria($criteria);
+        ProcessingActivity::forgetItem($this);
         // La donnée n'est plus l'actif support d'aucun risque.
         Risk::forgetLinkedItem($this);
     }

@@ -45,7 +45,11 @@
    {% set personal_hint %}
       {{ __('Customer, employee or supplier contact details, health data...', 'grcmanager') }}
       {% if gdpr_url %}
-         <a href="{{ gdpr_url }}">{{ __('Describe the processing in the record of processing activities', 'grcmanager') }}</a>
+         <a href="{{ gdpr_url }}" class="text-decoration-underline">{{ __('Describe the processing in the record of processing activities', 'grcmanager') }}</a>
+      {% endif %}
+      {# Issue #1372 : citée par un traitement du registre RGPD, la donnée en contient forcément. #}
+      {% if gdpr_count > 0 and not item.fields['is_personal_data'] %}
+         <span class="d-block text-warning-emphasis mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%d processing activity of the GDPR record cites this data: choose "Yes".', '%d processing activities of the GDPR record cite this data: choose "Yes".', gdpr_count, 'grcmanager')|format(gdpr_count) }}</span>
       {% endif %}
    {% endset %}
    {{ fields.dropdownYesNo('is_personal_data', item.fields['is_personal_data'], __('Contains personal data', 'grcmanager'), {

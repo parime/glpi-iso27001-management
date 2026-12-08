@@ -13,21 +13,39 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #375 : traitements de données personnelles qui citent cet élément (registre RGPD) ; sur un
-   incident de sécurité, traitements concernés par la violation, reliés depuis cet onglet. #}
+   incident de sécurité, traitements concernés par la violation, reliés depuis cet onglet ; issue
+   #1372 : de même sur une donnée métier, avec l'indicateur « données personnelles » à cocher. #}
 <div class="container-fluid">
    {% if is_incident %}
       <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Processing activities whose personal data are affected by this incident: they help assess the GDPR notification.', 'grcmanager') }}</p>
+   {% elseif is_data %}
+      <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Processing activities of the GDPR record that use this business data. The link also shows on the processing activity, in its list of business data.', 'grcmanager') }}</p>
+   {% endif %}
+   {% if suggest_personal %}
+      <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2" role="status">
+         <i class="ti ti-user-shield"></i>
+         <span class="flex-fill">{{ __('A processing activity of the GDPR record cites this data, but it is not marked as containing personal data.', 'grcmanager') }}</span>
+         {% if can_update_item %}
+            <form method="post" action="{{ item_form_url }}" class="d-inline">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="id" value="{{ items_id }}">
+               <input type="hidden" name="is_personal_data" value="1">
+               <button type="submit" name="update" value="1" class="btn btn-sm btn-warning"><i class="ti ti-check me-1"></i>{{ __('Mark as containing personal data', 'grcmanager') }}</button>
+            </form>
+         {% endif %}
+      </div>
    {% endif %}
    {% if can_link and choices is not empty %}
       <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 align-items-center mb-3">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-         <input type="hidden" name="incidents_id" value="{{ incident_id }}">
+         <input type="hidden" name="itemtype" value="{{ itemtype }}">
+         <input type="hidden" name="items_id" value="{{ items_id }}">
          <select name="plugin_grcmanager_processingactivities_id" class="form-select" style="max-width: 420px;" aria-label="{{ __('Processing activity', 'grcmanager') }}">
             {% for id, name in choices %}
                <option value="{{ id }}">{{ name }}</option>
             {% endfor %}
          </select>
-         <button type="submit" name="link_incident" value="1" class="btn btn-primary"><i class="ti ti-link me-1"></i>{{ __('Link', 'grcmanager') }}</button>
+         <button type="submit" name="link_item" value="1" class="btn btn-primary"><i class="ti ti-link me-1"></i>{{ __('Link', 'grcmanager') }}</button>
       </form>
    {% endif %}
    {% if activities is empty %}
@@ -54,9 +72,10 @@
                   <td class="text-end">
                      <form method="post" action="{{ action }}" class="d-inline">
                         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-                        <input type="hidden" name="incidents_id" value="{{ incident_id }}">
+                        <input type="hidden" name="itemtype" value="{{ itemtype }}">
+                        <input type="hidden" name="items_id" value="{{ items_id }}">
                         <input type="hidden" name="plugin_grcmanager_processingactivities_id" value="{{ a.id }}">
-                        <button type="submit" name="unlink_incident" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Unlink', 'grcmanager') }}" aria-label="{{ __('Unlink', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
+                        <button type="submit" name="unlink_item" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Unlink', 'grcmanager') }}" aria-label="{{ __('Unlink', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                      </form>
                   </td>
                {% endif %}
