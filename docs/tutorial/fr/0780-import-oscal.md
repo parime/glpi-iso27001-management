@@ -17,5 +17,5 @@ par une autre instance du plugin.
 
 Pour une nouvelle version du catalogue, cliquez sur **Nouvelle version** en face du référentiel :
 les exigences sont rapprochées par code, mises à jour sans doublon, et celles qui ont disparu sont
-marquées comme retirées avec leur statut conservé. Seul le catalogue est importé, pas le profil OSCAL
-(mesures retenues).
+marquées comme retirées avec leur statut conservé. Pour retenir une partie des mesures (profil OSCAL,
+ligne de base), voir {{step:0790-profil-oscal}}.

@@ -20,6 +20,17 @@
 // \GlpiPlugin\Grcmanager\Risk::showTreatmentPlan() (même esprit que front/objectivemeasurement.form.php,
 // qui redirige lui aussi vers la fiche de l'item porteur plutôt que vers un getSearchURL() qui
 // n'aurait pas de sens ici).
+// Issue #1198 : la liste des actions (front/risktreatmentaction.php) ouvre une action par cette
+// adresse (?id=) : elle mène à la fiche de son risque, où est le plan de traitement, si l'action
+// est visible (droit et entité).
+if ($_POST === [] && isset($_GET['id'])) {
+    $action = new \GlpiPlugin\Grcmanager\RiskTreatmentAction();
+    $action->check((int) $_GET['id'], READ);
+    Html::redirect(\GlpiPlugin\Grcmanager\Risk::getFormURLWithID(
+        (int) $action->fields['plugin_grcmanager_risks_id']
+    ));
+}
+
 $riskId      = (int) ($_POST['plugin_grcmanager_risks_id'] ?? 0);
 $redirectUrl = \GlpiPlugin\Grcmanager\Risk::getFormURLWithID($riskId);
 

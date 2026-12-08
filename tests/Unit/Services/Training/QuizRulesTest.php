@@ -132,4 +132,33 @@ final class QuizRulesTest extends TestCase
         $this->assertSame(16.0, QuizRules::scaledScore(8, 10, 20));
         $this->assertNull(QuizRules::scaledScore(8, 10, 0));
     }
+
+    /** Issue #1384 : plusieurs bonnes réponses, toutes les bonnes et aucune mauvaise. */
+    public function testSeveralRightAnswers(): void
+    {
+        $this->assertSame([2], QuizRules::parseCorrectNumbers('2'));
+        $this->assertSame([1, 3], QuizRules::parseCorrectNumbers(' 3, 1 ;3 '));
+        $this->assertSame([1, 4], QuizRules::parseCorrectNumbers('1 4'));
+        $this->assertSame([], QuizRules::parseCorrectNumbers('1 et 3'));
+        $this->assertSame([], QuizRules::parseCorrectNumbers(''));
+        $this->assertSame([2], QuizRules::parseCorrectNumbers(2));
+
+        $this->assertNull(QuizRules::validate('Q', ['A', 'B', 'C'], [1, 3]));
+        $this->assertSame(QuizRules::ERROR_CORRECT_CHOICE, QuizRules::validate('Q', ['A', 'B'], [1, 3]));
+        $this->assertSame(QuizRules::ERROR_CORRECT_CHOICE, QuizRules::validate('Q', ['A', 'B'], []));
+
+        // Questions écrites avant : leur unique bonne réponse.
+        $this->assertSame([2], QuizRules::correctIndexes(null, 2));
+        $this->assertSame([2], QuizRules::correctIndexes('', 2));
+        $this->assertSame([0, 2], QuizRules::correctIndexes('[2,0]', 0));
+
+        $this->assertTrue(QuizRules::isRight([0, 2], ['2', '0']));
+        $this->assertFalse(QuizRules::isRight([0, 2], ['0']));
+        $this->assertFalse(QuizRules::isRight([0, 2], [0, 1, 2]));
+        $this->assertFalse(QuizRules::isRight([0, 2], null));
+        $this->assertTrue(QuizRules::isRight(1, '1'));
+        $this->assertFalse(QuizRules::isRight([1], [0, 1]));
+
+        $this->assertSame(1, QuizRules::grade([1 => [0, 2], 2 => [1]], [1 => [0, 2], 2 => [1, 2]]));
+    }
 }

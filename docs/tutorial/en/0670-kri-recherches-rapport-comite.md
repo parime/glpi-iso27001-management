@@ -24,6 +24,11 @@ tickets open for more than 30 days, or the computers without an antivirus.
 6. Choose the quarter then **Download the report (PDF)** for the management committee. The current
    quarter shows the figures of today; a past quarter, the situation recorded on its last day by the
    daily automatic action.
-7. In the dashboard, the risk figures (open risks, by level, by category, pending review, supplier
-   risks by level, KRI by status) can be clicked: they open the matching list, with your usual
-   rights.
+7. In the dashboard, each risk figure (open risks, by level, by category, pending review, without a
+   treatment plan, overdue treatment actions, above appetite or tolerance, suppliers with a high
+   risk, KRI) opens the exact list it counts, with your usual rights. Treatment actions have their
+   own list in GRC > Risks > **Risk treatment actions**; an action opens the form of its risk.
+8. In the committee report, the figures of the current quarter (open risks, by level, identified
+   during the quarter, overdue actions, heatmap cells) also open their list, limited to the entity
+   of the report. To do so, display the active entity with its sub-entities (GLPI entity selector):
+   otherwise the report reminds you.
