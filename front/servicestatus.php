@@ -60,5 +60,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 Menu::header(ServiceStatus::class, ServiceStatus::getTypeName(), $back);
 Menu::showSection(ServiceStatus::class);
 \GlpiPlugin\Grcmanager\PageHelp::show('servicestatus');
-TemplateRenderer::getInstance()->display('@grcmanager/service_status.html.twig', ServiceStatus::pageData());
+TemplateRenderer::getInstance()->display('@grcmanager/service_status_page.html.twig', ServiceStatus::pageData());
 Html::footer();
