@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
    {{ fields.htmlField('', '<strong>' ~ code|e ~ '</strong> - ' ~ code_title|e, __('Requirement', 'grcmanager')) }}
    {{ fields.htmlField('', '<span class="badge bg-azure-lt">' ~ (clause ~ ' ' ~ clause_title)|e ~ '</span>', __('Article', 'grcmanager')) }}
    {{ fields.dropdownArrayField('status', item.fields['status'] ?: default_status, statuses, __('Status')) }}
