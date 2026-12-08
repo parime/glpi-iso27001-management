@@ -173,8 +173,10 @@ final class CustomerQuestionnaireQuestion
         $today = date('Y-m-d');
         $rows = [];
         $needed = $chosenIds;
+        // Bibliothèque découpée en mots une seule fois pour toute la page (issue #1149).
+        $index = Rules::index($library);
         foreach ($questions as $question) {
-            $suggested = Rules::suggest((string) $question['question'], $library);
+            $suggested = Rules::suggestIndexed((string) $question['question'], $index);
             $needed = array_merge($needed, array_column($suggested, 'id'));
             $rows[] = ['question' => $question, 'suggested' => $suggested];
         }
