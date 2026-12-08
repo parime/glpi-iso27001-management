@@ -123,7 +123,10 @@ final class MitreAtlasTest extends TestCase
         }
         self::assertSame(['A.5.7'], AtlasAnnexA::controls('AML.M0042'));
         self::assertSame([], AtlasAnnexA::controls('AML.M9999'));
-        self::assertSame(['A.5.7', 'A.8.8', 'A.8.16', 'A.8.29'], AtlasAnnexA::controlsFor(['AML.M0042', 'AML.M0035', 'AML.M0039']));
+        self::assertSame(
+            ['A.5.7', 'A.8.8', 'A.8.16', 'A.8.29'],
+            AtlasAnnexA::controlsFor(['AML.M0042', 'AML.M0035', 'AML.M0039'])
+        );
     }
 
     public function testCatalogIsAnOptionalFrameworkDisabledByDefault(): void
