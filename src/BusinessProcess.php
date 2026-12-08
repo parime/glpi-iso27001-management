@@ -192,6 +192,8 @@ class BusinessProcess extends BusinessProcessBase
         CrisisScenario::forgetProcess((int) $this->getID());
         // Issue #1083 : le processus quitte les plans de continuité et de reprise.
         ContinuityPlan::forgetItem(self::class, (int) $this->getID());
+        // Issue #1329 : il n'utilise plus aucune donnée métier.
+        BusinessDataProcess::forgetProcess((int) $this->getID());
     }
 
     /**

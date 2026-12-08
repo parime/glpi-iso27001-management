@@ -151,7 +151,49 @@
       <div class="card-body">
          {% if wazuh_available %}
             <p class="small"><span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-plug-connected me-1"></i>Wazuh</span>{{ __('The Wazuh plugin is active: its active agents are read directly, read-only.', 'grcmanager') }}</p>
+            {% if wazuh_last_contact is same as(false) %}
+               <p class="small text-warning-emphasis" id="grc-log-wazuh-undated"><i class="ti ti-clock-question me-1"></i>{{ __('The Wazuh plugin does not give the date of the last contact of the agents: an active agent is counted as sending its logs, with an unknown date. Import a Wazuh export with the lastKeepAlive column to know the date.', 'grcmanager') }}</p>
+            {% endif %}
          {% endif %}
+         {# Issue #924 : lecture par API, sur clic et en lecture seule. #}
+         <div class="border rounded p-2 mb-3" id="grc-log-api">
+            <div class="fw-bold mb-1"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly by API', 'grcmanager') }} <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span></div>
+            {% if api_configured %}
+               <p class="small mb-2">{{ __('GLPI asks the platform which hosts sent logs during the last %d days. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing.', 'grcmanager')|format(api_lookback) }}</p>
+               <div class="d-flex flex-wrap gap-2 align-items-start">
+                  {% for src in api_sources %}
+                     {% if src.configured %}
+                        <div>
+                           {% if can_manage %}
+                              <form method="post" action="{{ action }}" class="d-inline">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="platform" value="{{ src.platform }}">
+                                 <button type="submit" class="btn btn-sm btn-primary" name="fetch_log_api" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now from %s', 'grcmanager')|format(src.label) }}</button>
+                              </form>
+                           {% else %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ src.label }}</span>
+                           {% endif %}
+                           <div class="small mt-1">
+                              {% if src.last_error %}
+                                 <span class="text-danger"><i class="ti ti-alert-triangle me-1"></i>{{ __('Last reading failed: %s', 'grcmanager')|format(src.last_read) }}</span>
+                                 <div class="text-danger">{{ src.last_error }}</div>
+                              {% elseif src.last_read %}
+                                 <span class="text-success"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(src.last_read) }}</span>
+                              {% else %}
+                                 <span class="text-muted">{{ __('No reading yet.', 'grcmanager') }}</span>
+                              {% endif %}
+                           </div>
+                        </div>
+                     {% endif %}
+                  {% endfor %}
+               </div>
+            {% else %}
+               <p class="small text-muted mb-1">{{ __('Graylog, Elastic / OpenSearch and Splunk can be read directly, without a CSV file, once their connection is set in the configuration (Connectors tab).', 'grcmanager') }}</p>
+            {% endif %}
+            {% if can_manage %}
+               <a class="btn btn-sm btn-outline-secondary mt-2" href="{{ api_settings_url }}"><i class="ti ti-settings me-1"></i>{{ __('Connection settings', 'grcmanager') }}</a>
+            {% endif %}
+         </div>
          <p class="small">{{ __('Export the list of hosts that send logs from your log platform, then import the CSV file here. A new import of the same platform replaces the previous one in the current entity. Only host names, addresses and the date of the last event are kept, never the content of a log.', 'grcmanager') }}</p>
          <ul class="small text-muted">
             <li>{{ __('Splunk: run the search "| metadata type=hosts index=*" and export the result (columns host, lastTime).', 'grcmanager') }}</li>
@@ -173,7 +215,7 @@
                   <tbody>
                   {% for p in platforms %}
                      <tr>
-                        <td>{{ p.label }}{% if p.live %} <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly', 'grcmanager') }}</span>{% endif %}</td>
+                        <td>{{ p.label }}{% if p.live %} <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly', 'grcmanager') }}</span>{% endif %}{% if p.api %} <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-api me-1"></i>{{ __('Read by API', 'grcmanager') }}</span>{% endif %}{% if p.undated > 0 %} <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ __('Hosts known without the date of their last event', 'grcmanager') }}"><i class="ti ti-clock-question me-1"></i>{{ _n('%d host without date', '%d hosts without date', p.undated, 'grcmanager')|format(p.undated) }}</span>{% endif %}</td>
                         <td class="text-end">{{ p.hosts }}</td>
                         <td class="text-end">{{ p.matched }}</td>
                         <td>{{ p.last_event_label is empty ? '-' : p.last_event_label }}</td>
@@ -290,7 +332,11 @@
                      </td>
                      <td><span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis" title="{{ info.help }}"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span></td>
                      <td class="small">
-                        {{ row.last_event_label is empty ? '-' : row.last_event_label }}
+                        {% if row.undated %}
+                           <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ __('The platform knows this asset but does not give the date of its last event.', 'grcmanager') }}"><i class="ti ti-clock-question me-1"></i>{{ __('Date unknown', 'grcmanager') }}</span>
+                        {% else %}
+                           {{ row.last_event_label is empty ? '-' : row.last_event_label }}
+                        {% endif %}
                         {% if row.age is not null %}<div class="text-muted">{{ _n('%d day ago', '%d days ago', row.age, 'grcmanager')|format(row.age) }}</div>{% endif %}
                      </td>
                      <td class="small">{{ row.platforms|join(', ') }}</td>

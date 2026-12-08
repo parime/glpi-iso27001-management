@@ -1,0 +1,36 @@
+{
+    "_source": "Réponses fictives bâties sur le schéma officiel de l'API Proxmox VE (https://pve.proxmox.com/pve-docs/api-viewer/) ; enveloppe « data » : https://pve.proxmox.com/wiki/Proxmox_VE_API ; smbios1 : https://pve.proxmox.com/pve-docs/qm.conf.5.html",
+    "/version": {"data": {"release": "8.2", "repoid": "0a1b2c3d", "version": "8.2.4"}},
+    "/cluster/status": {"data": [
+        {"id": "cluster", "type": "cluster", "name": "pve-demo", "nodes": 2, "quorate": 1, "version": 4},
+        {"id": "node/pve1", "type": "node", "name": "pve1", "ip": "192.0.2.11", "local": 1, "nodeid": 1, "online": 1},
+        {"id": "node/pve2", "type": "node", "name": "pve2", "ip": "192.0.2.12", "local": 0, "nodeid": 2, "online": 1}
+    ]},
+    "/cluster/resources?type=node": {"data": [
+        {"id": "node/pve1", "type": "node", "node": "pve1", "status": "online", "maxcpu": 16, "uptime": 86400},
+        {"id": "node/pve2", "type": "node", "node": "pve2", "status": "online", "maxcpu": 16, "uptime": 86400}
+    ]},
+    "/cluster/resources?type=vm": {"data": [
+        {"id": "qemu/100", "type": "qemu", "vmid": 100, "name": "erp-app", "node": "pve1", "status": "running", "template": 0, "hastate": "started"},
+        {"id": "qemu/101", "type": "qemu", "vmid": 101, "name": "erp-db", "node": "pve1", "status": "running", "template": 0},
+        {"id": "lxc/200", "type": "lxc", "vmid": 200, "name": "web-01", "node": "pve2", "status": "stopped", "template": 0},
+        {"id": "qemu/9000", "type": "qemu", "vmid": 9000, "name": "tpl-debian", "node": "pve2", "status": "stopped", "template": 1}
+    ]},
+    "/nodes/pve1/qemu/100/config": {"data": {"name": "erp-app", "ostype": "l26", "smbios1": "uuid=6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b", "digest": "0000000000000000000000000000000000000001"}},
+    "/nodes/pve1/qemu/100/snapshot": {"data": [
+        {"name": "avant-mise-a-jour", "description": "Instantané fictif", "snaptime": 1577836800, "vmstate": 0},
+        {"name": "current", "description": "You are here!", "parent": "avant-mise-a-jour"}
+    ]},
+    "/nodes/pve1/qemu/101/config": {"data": {"name": "erp-db", "ostype": "win11", "smbios1": "base64=0,uuid=7a2b3c4d-5e6f-4a70-9b8c-0d1e2f3a4b5c", "digest": "0000000000000000000000000000000000000002"}},
+    "/nodes/pve1/qemu/101/snapshot": {"data": [
+        {"name": "current", "description": "You are here!"}
+    ]},
+    "/nodes/pve2/lxc/200/config": {"data": {"hostname": "web-01", "ostype": "debian", "digest": "0000000000000000000000000000000000000003"}},
+    "/nodes/pve2/lxc/200/snapshot": {"data": [
+        {"name": "current", "description": "You are here!"}
+    ]},
+    "/nodes/pve2/qemu/9000/config": {"data": {"name": "tpl-debian", "ostype": "l26", "digest": "0000000000000000000000000000000000000004"}},
+    "/nodes/pve2/qemu/9000/snapshot": {"data": [
+        {"name": "current", "description": "You are here!"}
+    ]}
+}

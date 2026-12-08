@@ -1,0 +1,148 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #924 : connexion en lecture seule à Graylog, Elastic ou OpenSearch et Splunk (couverture de la
+   journalisation). Les secrets ne sont jamais renvoyés au navigateur : le champ reste vide, un badge
+   indique s'ils sont enregistrés. La lecture sur clic est sur la page d'exploitation, seulement nommée. #}
+{% set l = logapi %}
+{% set disabled = can_edit_config ? '' : 'disabled' %}
+{% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
+<div class="card mb-3" id="grc-logapi-config">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-file-search"></i>{{ __('Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+    </h4>
+    <p class="small mb-2">
+      <span class="text-secondary"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(l.page_path) }}</span>
+    </p>
+    <p class="small">{{ __('When the logging coverage page reads a platform, GLPI asks the platform which hosts sent logs during the last %d days, and the date of their last event. The result replaces the import of this platform in the current entity; a reading that fails replaces nothing. No log content is read or kept, nothing is changed on the platform and nothing runs automatically.', 'grcmanager')|format(l.lookback) }}</p>
+    <ol class="small text-muted">
+      <li>{{ __('Graylog: create an access token for a user who can only search the streams (Reader role), in System > Users and Teams > Edit tokens.', 'grcmanager') }}</li>
+      <li>{{ __('Elastic: create an API key with only the "read" privilege on the log indices, and paste its encoded value. OpenSearch: create a user with read access to the indices and give its password.', 'grcmanager') }}</li>
+      <li>{{ __('Splunk: create an authentication token for a user with a role that can search the indices (management port 8089 by default). Splunk keeps the search job for 5 minutes.', 'grcmanager') }}</li>
+      <li>{{ __('A server with an internal address requires an administrator to allow internal addresses in the configuration page of the plugin.', 'grcmanager') }} <a href="#grc-outgoing-http">{{ __('Outgoing connections', 'grcmanager') }}</a></li>
+    </ol>
+
+    <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-3">
+        <label class="form-label" for="grc-logapi-lookback">{{ __('Period read (days)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-logapi-lookback" name="logapi_lookback_days" min="1" max="{{ l.max_lookback }}" value="{{ l.lookback }}" {{ disabled }}>
+      </div>
+      {% if can_edit_config %}
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-outline-primary" name="save_logapi_lookback" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+      <div class="col-12 form-hint">{{ __('A host whose last event is older than this period is not returned by the platform: it then appears without logs.', 'grcmanager') }}</div>
+    </form>
+
+    {% for p in l.platforms %}
+      {% set f = 'logapi_' ~ p.platform %}
+      <div class="border rounded p-3 mb-3" id="grc-logapi-{{ p.platform }}">
+        <h5 class="d-flex align-items-center flex-wrap gap-2">
+          {{ p.label }}
+          {% if p.configured %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
+          {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
+          {% endif %}
+          {% if p.last_read %}
+            {% if p.last_error %}
+              <span class="badge bg-danger-subtle text-danger-emphasis" title="{{ p.last_error }}"><i class="ti ti-alert-triangle me-1"></i>{{ __('Last reading failed: %s', 'grcmanager')|format(p.last_read) }}</span>
+            {% else %}
+              <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(p.last_read) }}</span>
+            {% endif %}
+          {% endif %}
+        </h5>
+        {% if p.last_error %}<p class="small text-danger mb-2"><i class="ti ti-alert-triangle me-1"></i>{{ p.last_error }}</p>{% endif %}
+        <form method="post" action="{{ action }}" class="row g-2 align-items-end">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="logapi_platform" value="{{ p.platform }}">
+          <div class="col-md-5">
+            <label class="form-label" for="grc-{{ f }}-url">{{ __('Address of the server', 'grcmanager') }}</label>
+            {% set port = p.platform == 'graylog' ? '9000' : (p.platform == 'splunk' ? '8089' : '9200') %}
+            {% include '@grcmanager/config/_connector_address.html.twig' with {field: f ~ '_url', id: 'grc-' ~ f ~ '-url', parts: p.url_parts, placeholder: p.platform ~ '.example.test', port_placeholder: port, allow_http: l.allow_private, disabled: disabled} only %}
+          </div>
+          {% if p.platform == 'elastic' %}
+            <div class="col-md-3">
+              <label class="form-label" for="grc-{{ f }}-auth">{{ __('Authentication', 'grcmanager') }}</label>
+              <select class="form-select" id="grc-{{ f }}-auth" name="{{ f }}_auth" {{ disabled }}>
+                <option value="apikey" {{ p.options.auth == 'apikey' ? 'selected' }}>{{ __('Elastic API key', 'grcmanager') }}</option>
+                <option value="basic" {{ p.options.auth == 'basic' ? 'selected' }}>{{ __('User name and password (OpenSearch, Elastic)', 'grcmanager') }}</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="grc-{{ f }}-username">{{ __('Read-only account', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-{{ f }}-username" name="{{ f }}_username" value="{{ p.options.username }}" maxlength="255" placeholder="glpi-reader" autocomplete="off" {{ disabled }}>
+              <div class="form-hint">{{ __('Only with a user name and password.', 'grcmanager') }}</div>
+            </div>
+          {% endif %}
+          <div class="col-md-4">
+            <label class="form-label" for="grc-{{ f }}-secret">
+              {{ p.platform == 'graylog' ? __('Access token', 'grcmanager') : (p.platform == 'splunk' ? __('Authentication token', 'grcmanager') : __('API key or password', 'grcmanager')) }}
+            </label>
+            <input type="password" class="form-control" id="grc-{{ f }}-secret" name="{{ f }}_secret" value="" autocomplete="new-password" placeholder="{{ p.has_secret ? __('Secret saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
+          </div>
+          {% if p.platform == 'elastic' %}
+            <div class="col-md-4">
+              <label class="form-label" for="grc-{{ f }}-index">{{ __('Indices', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-{{ f }}-index" name="{{ f }}_index" value="{{ p.options.index }}" maxlength="255" placeholder="{{ l.defaults.index }}" spellcheck="false" {{ disabled }}>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="grc-{{ f }}-host-field">{{ __('Host field', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-{{ f }}-host-field" name="{{ f }}_host_field" value="{{ p.options.host_field }}" maxlength="128" placeholder="{{ l.defaults.host_field }}" spellcheck="false" {{ disabled }}>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="grc-{{ f }}-time-field">{{ __('Date field', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-{{ f }}-time-field" name="{{ f }}_time_field" value="{{ p.options.time_field }}" maxlength="128" placeholder="{{ l.defaults.time_field }}" spellcheck="false" {{ disabled }}>
+            </div>
+            <div class="col-12 form-hint">{{ __('Indices separated by commas, wildcards allowed (for example logs-*,filebeat-*). The host field must be a keyword field (host.name in the ECS schema, or host.keyword).', 'grcmanager') }}</div>
+          {% elseif p.platform == 'splunk' %}
+            <div class="col-md-3">
+              <label class="form-label" for="grc-{{ f }}-index">{{ __('Indices', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-{{ f }}-index" name="{{ f }}_index" value="{{ p.options.index }}" maxlength="255" placeholder="{{ l.defaults.splunk_index }}" spellcheck="false" {{ disabled }}>
+            </div>
+            <div class="col-12 form-hint">{{ __('GLPI runs the search "| metadata type=hosts index=..." on these indices (separated by spaces, * for all the non-internal indices).', 'grcmanager') }}</div>
+          {% else %}
+            <div class="col-md-3">
+              <label class="form-label" for="grc-{{ f }}-field">{{ __('Host field', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-{{ f }}-field" name="{{ f }}_field" value="{{ p.options.field }}" maxlength="128" placeholder="{{ l.defaults.field }}" spellcheck="false" {{ disabled }}>
+            </div>
+            <div class="col-12 form-hint">{{ __('Graylog 5.0 or later (search scripting API). The messages are grouped by this field (source by default) with the date of the most recent one.', 'grcmanager') }}</div>
+          {% endif %}
+          <div class="col-12 form-hint">
+            {% if p.has_secret %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Secret saved', 'grcmanager') }}</span>{% endif %}
+            {{ __('The secret is encrypted with the GLPI key, never displayed again nor logged.', 'grcmanager') }}
+            {% if p.has_secret and can_edit_config %}
+              <span class="form-check form-check-inline ms-2">
+                <input type="checkbox" class="form-check-input" id="grc-{{ f }}-clear" name="{{ f }}_clear_secret" value="1">
+                <label class="form-check-label" for="grc-{{ f }}-clear">{{ __('Delete the saved secret', 'grcmanager') }}</label>
+              </span>
+            {% endif %}
+          </div>
+          {% if can_edit_config %}
+            <div class="col-12 d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-primary" name="save_logapi" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+              {% if p.configured %}
+                <button type="submit" class="btn btn-outline-secondary" name="test_logapi" value="1"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+              {% endif %}
+            </div>
+          {% endif %}
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</div>

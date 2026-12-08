@@ -1,0 +1,313 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #874 : page de confiance, côté GLPI (exploitation) : éléments choisis un par un et leur
+   publication, liens d'accès aux éléments réservés (accord de confidentialité), consultations. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set audiences = {
+   'public': ['bg-green-subtle text-green-emphasis', 'ti-world', __('Public', 'grcmanager')],
+   'nda':    ['bg-orange-subtle text-orange-emphasis', 'ti-lock', __('Under NDA', 'grcmanager')],
+} %}
+{% set token_badges = {
+   'active':  ['bg-green-subtle text-green-emphasis', 'ti-key', __('Active', 'grcmanager')],
+   'expired': ['bg-secondary-subtle text-secondary-emphasis', 'ti-clock-off', __('Expired', 'grcmanager')],
+   'revoked': ['bg-red-subtle text-red-emphasis', 'ti-key-off', __('Revoked', 'grcmanager')],
+} %}
+{% macro audience_choice(prefix) %}
+   <fieldset class="col-12">
+      <legend class="form-label">{{ __('Who can read it?', 'grcmanager') }}</legend>
+      <div class="form-check form-check-inline">
+         <input class="form-check-input" type="radio" name="audience" value="nda" id="{{ prefix }}-nda" checked>
+         <label class="form-check-label" for="{{ prefix }}-nda"><i class="ti ti-lock me-1"></i>{{ __('Only the holders of an access link (under NDA)', 'grcmanager') }}</label>
+      </div>
+      <div class="form-check form-check-inline">
+         <input class="form-check-input" type="radio" name="audience" value="public" id="{{ prefix }}-public">
+         <label class="form-check-label" for="{{ prefix }}-public"><i class="ti ti-world me-1"></i>{{ __('Everyone (public)', 'grcmanager') }}</label>
+      </div>
+   </fieldset>
+{% endmacro %}
+
+<div id="grc-trust-center">
+   {# ---------------------------------------------------------------- État de la page publique #}
+   {% if enabled %}
+      <div class="alert alert-success" id="grc-trust-center-on">
+         <h4 class="alert-title"><i class="ti ti-world-check me-1"></i>{{ __('The trust center page is open', 'grcmanager') }}</h4>
+         <div class="text-secondary mb-2">{{ __('Only the published elements are shown. Address to share with your customers and prospects:', 'grcmanager') }}</div>
+         <div class="input-group" style="max-width: 48rem;">
+            <input type="text" class="form-control font-monospace" readonly value="{{ public_url }}" id="grc-trust-center-url" aria-label="{{ __('Address of the trust center page', 'grcmanager') }}">
+            <a class="btn btn-outline-primary" href="{{ public_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1"></i>{{ __('Open the public page', 'grcmanager') }}</a>
+         </div>
+      </div>
+   {% else %}
+      <div class="alert alert-warning" id="grc-trust-center-off">
+         <h4 class="alert-title"><i class="ti ti-plug-off me-1"></i>{{ __('The trust center page is disabled', 'grcmanager') }}</h4>
+         <div class="text-secondary">{{ __('Nothing is visible from outside, even the published elements. You can prepare the elements; an administrator opens the page in the plugin settings.', 'grcmanager') }}
+            {% if config_url %}<a href="{{ config_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}</div>
+      </div>
+   {% endif %}
+
+   {% if new_link %}
+      <div class="alert alert-success" id="grc-trust-center-new-link">
+         <h4 class="alert-title"><i class="ti ti-copy me-1"></i>{{ __('Access link to send', 'grcmanager') }}</h4>
+         <input type="text" class="form-control font-monospace" readonly value="{{ new_link }}" id="grc-trust-center-link" aria-label="{{ __('Access link to send', 'grcmanager') }}">
+         <div class="form-hint">{{ __('Copy it now: it is shown only once (GLPI keeps only a fingerprint of it). Send it by the means of your choice.', 'grcmanager') }}</div>
+      </div>
+   {% endif %}
+
+   {# ---------------------------------------------------------------- Éléments #}
+   <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Elements of the page', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         {% if items is empty %}
+            <div class="alert alert-info mb-0" id="grc-trust-center-empty"><i class="ti ti-info-circle me-1"></i>{{ __('No element yet. Add below what you want to share; nothing is published until you choose it.', 'grcmanager') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table" id="grc-trust-center-items">
+                  <thead><tr>
+                     <th>{{ __('Element', 'grcmanager') }}</th><th>{{ __('Kind', 'grcmanager') }}</th><th>{{ __('Who can read it?', 'grcmanager') }}</th>
+                     <th>{{ __('On the page', 'grcmanager') }}</th><th>{{ __('Entity') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+                  </tr></thead>
+                  <tbody>
+                  {% for item in items %}
+                     {% set audience = audiences[item.audience] %}
+                     <tr>
+                        <td class="fw-bold">{{ item.name }}{% if item.has_document %} <i class="ti ti-paperclip text-muted" title="{{ __('Document to download', 'grcmanager') }}"></i>{% endif %}
+                           {% if item.description %}<div class="text-muted small">{{ item.description|u.truncate(160, '...') }}</div>{% endif %}</td>
+                        <td><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti {{ item.icon }} me-1"></i>{{ item.kind_label }}</span></td>
+                        <td><span class="badge {{ audience[0] }}"><i class="ti {{ audience[1] }} me-1"></i>{{ audience[2] }}</span></td>
+                        <td>
+                           {% if item.shown %}
+                              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Published', 'grcmanager') }}</span>
+                           {% elseif item.published %}
+                              <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Hidden', 'grcmanager') }}</span>
+                              <div class="text-muted small">
+                                 {% if not item.source_valid %}{{ __('The policy is no longer approved, the answer is no longer validated or the document was deleted.', 'grcmanager') }}{% else %}{{ __('The certificate has expired.', 'grcmanager') }}{% endif %}
+                              </div>
+                           {% else %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-pencil me-1"></i>{{ __('Not published', 'grcmanager') }}</span>
+                           {% endif %}
+                        </td>
+                        <td>{{ item.entity }}</td>
+                        <td class="text-end text-nowrap">
+                           {% if can_manage %}
+                              <form method="post" action="{{ action }}" class="d-inline">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="id" value="{{ item.id }}">
+                                 {% if item.published %}
+                                    <button type="submit" name="unpublish" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-eye-off me-1"></i>{{ __('Unpublish', 'grcmanager') }}</button>
+                                 {% else %}
+                                    <button type="submit" name="publish" value="1" class="btn btn-sm btn-primary"><i class="ti ti-eye me-1"></i>{{ __('Publish', 'grcmanager') }}</button>
+                                 {% endif %}
+                                 {% if item.audience == 'public' %}
+                                    <input type="hidden" name="audience" value="nda">
+                                    <button type="submit" name="set_audience" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-lock me-1"></i>{{ __('Reserve under NDA', 'grcmanager') }}</button>
+                                 {% else %}
+                                    <input type="hidden" name="audience" value="public">
+                                    <button type="submit" name="set_audience" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-world me-1"></i>{{ __('Make public', 'grcmanager') }}</button>
+                                 {% endif %}
+                                 <button type="submit" name="purge_item" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Remove from the page', 'grcmanager') }}"><i class="ti ti-trash"></i><span class="visually-hidden">{{ __('Remove from the page', 'grcmanager') }}</span></button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if can_manage %}
+      <div class="card mb-3" id="grc-trust-center-add">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Add an element', 'grcmanager') }}</h3></div>
+         <div class="card-body">
+            <p class="text-muted">{{ __('Each element is added to the entity %s, not published and reserved for the holders of an access link. Choose "Everyone (public)" only for what anyone may read.', 'grcmanager')|format(entity_label) }}</p>
+
+            <details class="mb-2" id="grc-trust-add-certificate">
+               <summary class="fw-bold"><i class="ti {{ kind_icons.certificate }} me-1"></i>{{ __('A certificate', 'grcmanager') }}</summary>
+               <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="kind" value="certificate">
+                  <div class="col-md-6"><label class="form-label" for="grc-tc-cert-name">{{ __('Certificate', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-tc-cert-name" name="name" maxlength="255" required placeholder="ISO/IEC 27001:2022"></div>
+                  <div class="col-md-3"><label class="form-label" for="grc-tc-cert-issuer">{{ __('Certification body', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-tc-cert-issuer" name="issuer" maxlength="255"></div>
+                  <div class="col-md-3"><label class="form-label" for="grc-tc-cert-date">{{ __('Valid until', 'grcmanager') }}</label>
+                     <input type="date" class="form-control" id="grc-tc-cert-date" name="date_expiration"></div>
+                  <div class="col-md-6">{{ fields.dropdownField('Document', 'documents_id', 0, __('Certificate to download (optional)', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grctccert', 'aria_label': __('Certificate to download (optional)', 'grcmanager')}) }}</div>
+                  <div class="col-md-6"><label class="form-label" for="grc-tc-cert-desc">{{ __('Public text', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-tc-cert-desc" name="description" rows="2" maxlength="4000"></textarea></div>
+                  {{ _self.audience_choice('grc-tc-cert') }}
+                  <div class="col-12"><button type="submit" name="add_item" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button></div>
+               </form>
+               <div class="form-hint">{{ __('A certificate whose validity date has passed disappears from the page.', 'grcmanager') }}</div>
+            </details>
+
+            <details class="mb-2" id="grc-trust-add-soa">
+               <summary class="fw-bold"><i class="ti {{ kind_icons.soa_summary }} me-1"></i>{{ __('The summary of the statement of applicability', 'grcmanager') }}</summary>
+               <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="kind" value="soa_summary">
+                  <div class="col-12 text-muted">{{ __('Shows, for each theme of Annex A, the number of applicable, excluded and implemented controls of the SoA of the entity, kept up to date. Neither the controls nor the justifications are shown.', 'grcmanager') }}</div>
+                  <div class="col-md-6"><label class="form-label" for="grc-tc-soa-desc">{{ __('Public text', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-tc-soa-desc" name="description" rows="2" maxlength="4000"></textarea></div>
+                  {{ _self.audience_choice('grc-tc-soa') }}
+                  <div class="col-12"><button type="submit" name="add_item" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button></div>
+               </form>
+            </details>
+
+            <details class="mb-2" id="grc-trust-add-policy">
+               <summary class="fw-bold"><i class="ti {{ kind_icons.policy }} me-1"></i>{{ __('An approved policy', 'grcmanager') }}</summary>
+               {% if policies is empty %}
+                  <p class="text-muted mt-2 mb-0">{{ __('No approved policy yet.', 'grcmanager') }}</p>
+               {% else %}
+                  <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="kind" value="policy">
+                     <div class="col-md-6"><label class="form-label" for="grc-tc-policy">{{ __('Policy', 'grcmanager') }}</label>
+                        <select class="form-select" id="grc-tc-policy" name="items_id" required>
+                           {% for id, label in policies %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
+                        </select></div>
+                     <div class="col-md-6">{{ fields.dropdownField('Document', 'documents_id', 0, __('Document to download (optional)', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grctcpolicy', 'aria_label': __('Document to download (optional)', 'grcmanager')}) }}</div>
+                     <div class="col-md-6"><label class="form-label" for="grc-tc-policy-desc">{{ __('Public text', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="grc-tc-policy-desc" name="description" rows="2" maxlength="4000"></textarea></div>
+                     {{ _self.audience_choice('grc-tc-policy') }}
+                     <div class="col-12"><button type="submit" name="add_item" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button></div>
+                  </form>
+                  <div class="form-hint">{{ __('The page shows the title, the version and the approval date of the policy; it disappears from the page when the policy is no longer approved.', 'grcmanager') }}</div>
+               {% endif %}
+            </details>
+
+            <details class="mb-2" id="grc-trust-add-answer">
+               <summary class="fw-bold"><i class="ti {{ kind_icons.answer }} me-1"></i>{{ __('A validated answer of the questionnaire library', 'grcmanager') }}</summary>
+               {% if answers is empty %}
+                  <p class="text-muted mt-2 mb-0">{{ __('No validated answer in the library yet.', 'grcmanager') }}</p>
+               {% else %}
+                  <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="kind" value="answer">
+                     <div class="col-md-6"><label class="form-label" for="grc-tc-answer">{{ __('Answer', 'grcmanager') }}</label>
+                        <select class="form-select" id="grc-tc-answer" name="items_id" required>
+                           {% for id, label in answers %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
+                        </select></div>
+                     {{ _self.audience_choice('grc-tc-answer') }}
+                     <div class="col-12"><button type="submit" name="add_item" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button></div>
+                  </form>
+                  <div class="form-hint">{{ __('The page shows the question and the current validated text of the answer, as a frequently asked question; it disappears from the page when the answer is no longer validated.', 'grcmanager') }}</div>
+               {% endif %}
+            </details>
+
+            <details class="mb-2" id="grc-trust-add-document">
+               <summary class="fw-bold"><i class="ti {{ kind_icons.document }} me-1"></i>{{ __('A document', 'grcmanager') }}</summary>
+               <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="kind" value="document">
+                  <div class="col-md-6">{{ fields.dropdownField('Document', 'documents_id', 0, __('Document', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grctcdoc', 'aria_label': __('Document', 'grcmanager')}) }}</div>
+                  <div class="col-md-6"><label class="form-label" for="grc-tc-doc-name">{{ __('Title on the page (optional)', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-tc-doc-name" name="name" maxlength="255"></div>
+                  <div class="col-md-6"><label class="form-label" for="grc-tc-doc-desc">{{ __('Public text', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-tc-doc-desc" name="description" rows="2" maxlength="4000"></textarea></div>
+                  {{ _self.audience_choice('grc-tc-doc') }}
+                  <div class="col-12"><button type="submit" name="add_item" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button></div>
+               </form>
+               <div class="form-hint">{{ __('For example a penetration test summary or a business continuity overview. Without an access link, a reserved document is only named on the page.', 'grcmanager') }}</div>
+            </details>
+         </div>
+      </div>
+   {% endif %}
+
+   {# ---------------------------------------------------------------- Liens d'accès #}
+   <div class="card mb-3" id="grc-trust-center-tokens">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-key me-2"></i>{{ __('Access links (non-disclosure agreement)', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         <p class="text-muted">{{ __('A personal link opens the elements reserved under NDA of the entity in which it was created and of its sub-entities. It expires and can be revoked at any time; each opening and each download is recorded.', 'grcmanager') }}</p>
+         {% if can_manage %}
+            <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3" id="grc-trust-center-grant">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <div class="col-md-4"><label class="form-label" for="grc-tc-token-name">{{ __('Recipient (person or company)', 'grcmanager') }}</label>
+                  <input type="text" class="form-control" id="grc-tc-token-name" name="name" maxlength="255" required></div>
+               <div class="col-md-4"><label class="form-label" for="grc-tc-token-nda">{{ __('Reference of the signed NDA', 'grcmanager') }}</label>
+                  <input type="text" class="form-control" id="grc-tc-token-nda" name="nda_reference" maxlength="255"></div>
+               <div class="col-md-2"><label class="form-label" for="grc-tc-token-days">{{ __('Valid for (days)', 'grcmanager') }}</label>
+                  <input type="number" class="form-control" id="grc-tc-token-days" name="days" min="1" max="{{ max_days }}" value="{{ token_days }}"></div>
+               <div class="col-md-2"><button type="submit" name="grant_token" value="1" class="btn btn-primary w-100"><i class="ti ti-key me-1"></i>{{ __('Create the link', 'grcmanager') }}</button></div>
+            </form>
+         {% endif %}
+         {% if tokens is empty %}
+            <p class="text-muted mb-0" id="grc-trust-center-no-token">{{ __('No access link yet.', 'grcmanager') }}</p>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table" id="grc-trust-center-token-list">
+                  <thead><tr>
+                     <th>{{ __('Recipient', 'grcmanager') }}</th><th>{{ __('NDA', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th>
+                     <th>{{ __('Created', 'grcmanager') }}</th><th>{{ __('Expires', 'grcmanager') }}</th><th>{{ __('Openings', 'grcmanager') }}</th>
+                     <th>{{ __('Created by', 'grcmanager') }}</th><th>{{ __('Entity') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+                  </tr></thead>
+                  <tbody>
+                  {% for token in tokens %}
+                     {% set badge = token_badges[token.status] %}
+                     <tr>
+                        <td class="fw-bold">{{ token.name }}</td>
+                        <td>{{ token.nda_reference }}</td>
+                        <td><span class="badge {{ badge[0] }}"><i class="ti {{ badge[1] }} me-1"></i>{{ badge[2] }}</span></td>
+                        <td>{{ token.date_creation|formatted_datetime }}</td>
+                        <td>{{ token.date_expiration|formatted_datetime }}</td>
+                        <td>{{ token.access_count }}{% if token.date_last_access %} <span class="text-muted small">({{ token.date_last_access|formatted_datetime }})</span>{% endif %}</td>
+                        <td>{{ token.author }}</td>
+                        <td>{{ token.entity }}</td>
+                        <td class="text-end">
+                           {% if can_manage and token.status == 'active' %}
+                              <form method="post" action="{{ action }}" class="d-inline">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="id" value="{{ token.id }}">
+                                 <button type="submit" name="revoke_token" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-key-off me-1"></i>{{ __('Revoke', 'grcmanager') }}</button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   </div>
+
+   {# ---------------------------------------------------------------- Consultations #}
+   <div class="card mb-3" id="grc-trust-center-accesses">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Consultations with an access link', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         {% if accesses is empty %}
+            <p class="text-muted mb-0">{{ __('No consultation yet.', 'grcmanager') }}</p>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table" id="grc-trust-center-access-list">
+                  <thead><tr><th>{{ __('Date') }}</th><th>{{ __('Recipient', 'grcmanager') }}</th><th>{{ __('Consultation', 'grcmanager') }}</th></tr></thead>
+                  <tbody>
+                  {% for access in accesses %}
+                     <tr>
+                        <td>{{ access.date|formatted_datetime }}</td>
+                        <td>{{ access.recipient }}</td>
+                        <td>{% if access.event == 'download' %}<i class="ti ti-download me-1"></i>{{ __('Download: %s', 'grcmanager')|format(access.item) }}{% else %}<i class="ti ti-eye me-1"></i>{{ __('Opening of the page', 'grcmanager') }}{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+         <p class="text-muted small mt-3 mb-0"><i class="ti ti-shield-lock me-1"></i>{{ __('Each element added, published or removed, each link created or revoked and each consultation is also recorded in the security audit log, with the IP address.', 'grcmanager') }}</p>
+      </div>
+   </div>
+</div>
