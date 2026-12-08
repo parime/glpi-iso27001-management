@@ -19,10 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use CommonDBTM;
 use CommonGLPI;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Compat\Base\RiskRatingRequestBase;
 use GlpiPlugin\Grcmanager\Install\RiskRatingApprovalTables as Tables;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalSettings;
@@ -50,9 +50,10 @@ use Session;
  * approval_decision) et même mécanisme de notification que l'approbation des politiques
  * (PolicyVersion), sur l'objet Risk (NotificationTargetRisk).
  */
-class RiskRatingRequest extends CommonDBTM
+class RiskRatingRequest extends RiskRatingRequestBase
 {
-    public static $rightname = Risk::RIGHTNAME;
+    // Même droit que le registre des risques (registre sensible).
+    public const RIGHTNAME = Risk::RIGHTNAME;
 
     public const REQUEST_EVENT = 'rating_approval_request';
     public const DECISION_EVENT = 'rating_approval_decision';
