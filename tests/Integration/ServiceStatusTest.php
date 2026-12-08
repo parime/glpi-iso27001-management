@@ -224,7 +224,8 @@ final class ServiceStatusTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($settings['enabled']);
         $expected = [$mine, $theirs];
         sort($expected);
-        $this->assertSame($expected, $settings['processes'], 'Service inexistant écarté, service d\'une autre entité gardé.');
+        // Service inexistant écarté, service d'une autre entité gardé.
+        $this->assertSame($expected, $settings['processes']);
 
         ServiceStatus::saveSettings([]);
         $this->assertFalse(ServiceStatus::isEnabled());

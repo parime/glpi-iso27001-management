@@ -47,7 +47,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     Session::addMessageAfterRedirect(
         htmlescape($done
             ? __('State of the service saved.', 'grcmanager')
-            : __('The state of this service cannot be changed: check that the service status is enabled and that the service is shown.', 'grcmanager')),
+            : __(
+                'The state of this service cannot be changed: check that the service status is enabled and '
+                    . 'that the service is shown.',
+                'grcmanager'
+            )),
         false,
         $done ? INFO : ERROR
     );

@@ -418,7 +418,11 @@ class ServiceStatus extends ServiceStatusBase
     {
         global $DB;
 
-        if ($ids === [] || !$DB->tableExists(UptimeKumaTables::LINKS) || !$DB->tableExists(UptimeKumaTables::MONITORS)) {
+        if (
+            $ids === []
+            || !$DB->tableExists(UptimeKumaTables::LINKS)
+            || !$DB->tableExists(UptimeKumaTables::MONITORS)
+        ) {
             return [];
         }
         $links = [];
