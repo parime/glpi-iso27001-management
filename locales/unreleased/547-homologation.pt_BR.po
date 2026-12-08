@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "\"Expires soon\": less than %d days before the end of the decision. A renewal ticket is then opened for the dossier owner."
+msgstr "“Vence em breve”: menos de %d dias antes do fim da decisão. Um chamado de renovação é então aberto para o responsável pelo dossiê."
+
+msgid "%1$d accreditation(s) to renew, %2$d ticket(s) opened."
+msgstr "%1$d homologação(ões) a renovar, %2$d chamado(s) aberto(s)."
+
+msgid "%d item of the dossier is not shown to you (rights or entity)."
+msgid_plural "%d items of the dossier are not shown to you (rights or entity)."
+msgstr[0] "%d item do dossiê não é mostrado a você (direitos ou entidade)."
+msgstr[1] "%d itens do dossiê não são mostrados a você (direitos ou entidade)."
+
+msgid "A renewal ticket is opened for the dossier owner from this many days before the expiry date. 0: on the expiry date."
+msgstr "Um chamado de renovação é aberto para o responsável pelo dossiê este número de dias antes do vencimento. 0: no dia do vencimento."
+
+msgid "Accepted exceptions to a policy or a measure that concern this system."
+msgstr "Exceções aceitas a uma política ou a uma medida que dizem respeito a este sistema."
+
+msgid "Accepted residual risks"
+msgstr "Riscos residuais aceitos"
+
+msgid "Accredit the system"
+msgstr "Homologar o sistema"
+
+msgid "Accreditation"
+msgstr "Homologação"
+
+msgid "Accreditation authority"
+msgstr "Autoridade de homologação"
+
+msgid "Accreditation decision"
+msgstr "Decisão de homologação"
+
+msgid "Accreditation dossier submitted on %s"
+msgstr "Dossiê de homologação submetido em %s"
+
+msgid "Accreditation of %s"
+msgstr "Homologação de %s"
+
+msgid "Accreditation refused"
+msgstr "Homologação recusada"
+
+msgid "Accreditation request"
+msgstr "Pedido de homologação"
+
+msgid "Accreditation settings saved."
+msgstr "Configurações das homologações salvas."
+
+msgid "Accreditations to renew or decide"
+msgstr "Homologações a renovar ou a decidir"
+
+msgid "Accredited"
+msgstr "Homologado"
+
+msgid "Accredited systems"
+msgstr "Sistemas homologados"
+
+msgid "All accreditations"
+msgstr "Todas as homologações"
+
+msgid "At most %1$d months, %2$d for a provisional authorisation. Not used for a refusal."
+msgstr "No máximo %1$d meses, %2$d para uma autorização provisória. Não usado em caso de recusa."
+
+msgid "Attach the decision signed by the authority in the Documents tab first."
+msgstr "Anexe primeiro a decisão assinada pela autoridade na aba Documentos."
+
+msgid "Awaiting decision"
+msgstr "Aguardando decisão"
+
+msgid "Before the end of the decision, a renewal ticket is opened for the dossier owner."
+msgstr "Antes do fim da decisão, um chamado de renovação é aberto para o responsável pelo dossiê."
+
+msgid "Being prepared"
+msgstr "Em preparação"
+
+msgid "Check the Contents of the dossier tab first. Once submitted, the PDF of the dossier is kept as it is, with its SHA-256 fingerprint."
+msgstr "Verifique primeiro a aba Conteúdo do dossiê. Depois de submetido, o PDF do dossiê é guardado tal como está, com sua impressão digital SHA-256."
+
+msgid "Choose the decision."
+msgstr "Escolha a decisão."
+
+msgid "Chosen in the dossier"
+msgstr "Escolhido no dossiê"
+
+msgid "Complete the dossier first: %s"
+msgstr "Complete primeiro o dossiê: %s"
+
+msgid "Conditions and reservations"
+msgstr "Condições e ressalvas"
+
+msgid "Contents of the dossier"
+msgstr "Conteúdo do dossiê"
+
+msgid "Decision taken"
+msgstr "Decisão tomada"
+
+msgid "Default accreditation authority"
+msgstr "Autoridade de homologação padrão"
+
+msgid "Default validity (months)"
+msgstr "Validade padrão (meses)"
+
+msgid "Dossier owner"
+msgstr "Responsável pelo dossiê"
+
+msgid "Download the dossier (PDF)"
+msgstr "Baixar o dossiê (PDF)"
+
+msgid "E.g. Director general, Secretary general."
+msgstr "Por exemplo: diretor-geral, secretário-geral."
+
+msgid "E.g. accreditation of the online services portal."
+msgstr "Por exemplo: homologação do portal de serviços online."
+
+msgid "E.g. measures to finish before a date, uses that are not allowed."
+msgstr "Por exemplo: medidas a concluir antes de uma data, usos não permitidos."
+
+msgctxt "accreditation"
+msgid "Expired"
+msgstr "Expirada"
+
+msgid "Expiry date"
+msgstr "Data de vencimento"
+
+msgid "Frozen dossier (PDF)"
+msgstr "Dossiê congelado (PDF)"
+
+msgid "Give how many months the decision is valid."
+msgstr "Indique por quantos meses a decisão é válida."
+
+msgid "Give the date of the decision."
+msgstr "Indique a data da decisão."
+
+msgid "Give the name of the system to accredit."
+msgstr "Indique o nome do sistema a homologar."
+
+msgid "Grant a provisional authorisation"
+msgstr "Conceder uma autorização provisória"
+
+msgid "Having read this dossier, the accreditation authority decides to accredit the system, to grant a provisional authorisation, or to refuse the accreditation, for a stated duration and with any conditions. The decision is signed in GLPI (Decision tab of the dossier) or on paper, then attached to the dossier."
+msgstr "Após a leitura deste dossiê, a autoridade de homologação decide homologar o sistema, conceder uma autorização provisória ou recusar a homologação, por uma duração definida e com eventuais condições. A decisão é assinada no GLPI (aba Decisão do dossiê) ou em papel, e depois anexada ao dossiê."
+
+msgid "Initial level"
+msgstr "Nível inicial"
+
+msgid "Its scenarios and the risks they put in the register are added to the dossier."
+msgstr "Seus cenários e os riscos que eles levaram ao registro são adicionados ao dossiê."
+
+msgid "Lists the security accreditations of your information systems: accredited, awaiting a decision, expiring soon or expired. An accreditation is the decision, by a manager, to put a system into service after reading its risk analysis, its security measures, its accepted residual risks and its waivers."
+msgstr "Lista as homologações de segurança dos seus sistemas de informação: homologados, aguardando decisão, a vencer em breve ou expirados. Uma homologação é a decisão, por um responsável, de colocar um sistema em serviço após ler sua análise de riscos, suas medidas de segurança, seus riscos residuais aceitos e suas exceções."
+
+msgid "New accreditation dossier"
+msgstr "Novo dossiê de homologação"
+
+msgid "No Annex A control is linked to the risks of the dossier."
+msgstr "Nenhum controle do Anexo A está vinculado aos riscos do dossiê."
+
+msgid "No EBIOS RM study and no risk"
+msgstr "Nenhum estudo EBIOS RM e nenhum risco"
+
+msgid "No EBIOS RM study chosen."
+msgstr "Nenhum estudo EBIOS RM escolhido."
+
+msgid "No accepted risk in the dossier."
+msgstr "Nenhum risco aceito no dossiê."
+
+msgid "No accreditation authority"
+msgstr "Sem autoridade de homologação"
+
+msgid "No accreditation expires soon and no dossier awaits a decision."
+msgstr "Nenhuma homologação vence em breve e nenhum dossiê aguarda decisão."
+
+msgid "No appliance chosen"
+msgstr "Nenhuma aplicação escolhida"
+
+msgid "No operational scenario in this study yet."
+msgstr "Ainda nenhum cenário operacional neste estudo."
+
+msgid "No risk in the dossier yet."
+msgstr "Ainda nenhum risco no dossiê."
+
+msgid "No waiver in the dossier."
+msgstr "Nenhuma exceção no dossiê."
+
+msgid "Only the accreditation authority can sign the decision."
+msgstr "Somente a autoridade de homologação pode assinar a decisão."
+
+msgid "Open a dossier from the Accreditation tab of the appliance (Management > Appliances), choose the EBIOS RM study or the risks, check the contents and the PDF, then submit it to the authority, who signs the decision. A renewal ticket is opened before the expiry date."
+msgstr "Abra um dossiê pela aba Homologação da aplicação (Gestão > Aplicações), escolha o estudo EBIOS RM ou os riscos, verifique o conteúdo e o PDF e, em seguida, submeta-o à autoridade, que assina a decisão. Um chamado de renovação é aberto antes do vencimento."
+
+msgid "Open the accreditation dossier"
+msgstr "Abrir o dossiê de homologação"
+
+msgid "Open the renewal ticket"
+msgstr "Abrir o chamado de renovação"
+
+msgid "Opens a renewal ticket before a security accreditation expires"
+msgstr "Abre um chamado de renovação antes do vencimento de uma homologação de segurança"
+
+msgid "Optional: the risks linked to this process are added to the dossier."
+msgstr "Opcional: os riscos vinculados a este processo são adicionados ao dossiê."
+
+msgid "Other framework or internal policy"
+msgstr "Outro referencial ou política interna"
+
+msgid "Other risks of the register"
+msgstr "Outros riscos do registro"
+
+msgid "PSSIE (State information systems security policy)"
+msgstr "PSSIE (política de segurança dos sistemas de informação do Estado francês)"
+
+msgid "Position of the authority"
+msgstr "Cargo da autoridade"
+
+msgid "Prepares the dossier and receives the renewal ticket."
+msgstr "Prepara o dossiê e recebe o chamado de renovação."
+
+msgid "Proposed to the authority when it signs; an accreditation is usually granted for three years at most."
+msgstr "Proposta à autoridade quando ela assina; uma homologação costuma ser concedida por no máximo três anos."
+
+msgid "Provisional authorisation"
+msgstr "Autorização provisória"
+
+msgid "RGS (decree 2010-112), PSSIE (circular 5725/SG), ANSSI accreditation guide; ISO/IEC 27001 clauses 6.1.3 and 8.3"
+msgstr "RGS (decreto 2010-112), PSSIE (circular 5725/SG), guia de homologação da ANSSI; ISO/IEC 27001 cláusulas 6.1.3 e 8.3"
+
+msgid "RGS (general security framework, public bodies)"
+msgstr "RGS (referencial geral de segurança, órgãos públicos)"
+
+msgid "RGS: services offered online by public bodies. PSSIE: information systems of the French State."
+msgstr "RGS: serviços online dos órgãos públicos. PSSIE: sistemas de informação do Estado francês."
+
+msgid "Record the decision"
+msgstr "Registrar a decisão"
+
+msgid "Record the signed decision"
+msgstr "Registrar a decisão assinada"
+
+msgid "Refuse the accreditation"
+msgstr "Recusar a homologação"
+
+msgid "Renew the security accreditation %s"
+msgstr "Renovar a homologação de segurança %s"
+
+msgid "Renewal reminder (days before the expiry date)"
+msgstr "Lembrete de renovação (dias antes do vencimento)"
+
+msgid "Report of the study (PDF)"
+msgstr "Relatório do estudo (PDF)"
+
+msgid "Risk analysis"
+msgstr "Análise de riscos"
+
+msgid "Risks of the system"
+msgstr "Riscos do sistema"
+
+msgid "Risks of the system that are neither in the study nor linked to the process. Their measures and their residual risk are shown in the dossier."
+msgstr "Riscos do sistema que não estão no estudo nem vinculados ao processo. Suas medidas e seu risco residual são mostrados no dossiê."
+
+msgid "SHA-256 fingerprint of the frozen dossier"
+msgstr "Impressão digital SHA-256 do dossiê congelado"
+
+msgid "Scope of the system"
+msgstr "Escopo do sistema"
+
+msgid "Scope of the system not described"
+msgstr "Escopo do sistema não descrito"
+
+msgid "Security accreditation"
+msgid_plural "Security accreditations"
+msgstr[0] "Homologação de segurança"
+msgstr[1] "Homologações de segurança"
+
+msgid "Security accreditation of this appliance"
+msgstr "Homologação de segurança desta aplicação"
+
+msgid "Sign the decision"
+msgstr "Assinar a decisão"
+
+msgid "Signed in GLPI by %1$s on %2$s"
+msgstr "Assinada no GLPI por %1$s em %2$s"
+
+msgid "Signed on paper by the authority, recorded by %1$s on %2$s (see the Documents tab)"
+msgstr "Assinada em papel pela autoridade, registrada por %1$s em %2$s (ver a aba Documentos)"
+
+msgid "Submit the dossier"
+msgstr "Submeter o dossiê"
+
+msgid "Submit the dossier before recording the decision."
+msgstr "Submeta o dossiê antes de registrar a decisão."
+
+msgid "Submit the dossier to the authority"
+msgstr "Submeter o dossiê à autoridade"
+
+msgid "Submitted dossier"
+msgstr "Dossiê submetido"
+
+msgid "Submitted on %1$s by %2$s"
+msgstr "Submetido em %1$s por %2$s"
+
+msgid "System to accredit"
+msgstr "Sistema a homologar"
+
+msgid "The accreditation authority reads it and signs the decision here, with their own GLPI account."
+msgstr "A autoridade de homologação o lê e assina a decisão aqui, com sua própria conta do GLPI."
+
+msgid "The appliance of GLPI (Management > Appliances) that the accreditation covers."
+msgstr "A aplicação do GLPI (Gestão > Aplicações) coberta pela homologação."
+
+msgid "The decision has been recorded."
+msgstr "A decisão foi registrada."
+
+msgid "The dossier awaits the decision of %s."
+msgstr "O dossiê aguarda a decisão de %s."
+
+msgid "The dossier could not be saved as a document."
+msgstr "Não foi possível salvar o dossiê como documento."
+
+msgid "The dossier gathers what already exists in GLPI and in this plugin. To change it, edit the linked items or the choices on the main tab."
+msgstr "O dossiê reúne o que já existe no GLPI e neste plugin. Para alterá-lo, edite os itens vinculados ou as escolhas da aba principal."
+
+msgid "The dossier has been submitted to the accreditation authority."
+msgstr "O dossiê foi submetido à autoridade de homologação."
+
+msgid "The dossier owner completes the dossier, then submits it: the dossier is frozen as a PDF document."
+msgstr "O responsável completa o dossiê e depois o submete: o dossiê é congelado em um documento PDF."
+
+msgid "The formal decision to put an information system into service knowing its residual risks (RGS, PSSIE): dossier, signature and renewal."
+msgstr "A decisão formal de colocar um sistema de informação em serviço conhecendo seus riscos residuais (RGS, PSSIE): dossiê, assinatura e renovação."
+
+msgid "The manager who takes the decision and accepts the residual risks. They sign in the Decision tab."
+msgstr "O gestor que toma a decisão e aceita os riscos residuais. Ele assina na aba Decisão."
+
+msgid "The security accreditation \"%1$s\" expires on %2$s."
+msgstr "A homologação de segurança “%1$s” vence em %2$s."
+
+msgid "This appliance has no accreditation dossier yet. An accreditation is the formal decision of a manager to put the system into service knowing its residual risks."
+msgstr "Esta aplicação ainda não tem dossiê de homologação. Uma homologação é a decisão formal de um gestor de colocar o sistema em serviço conhecendo seus riscos residuais."
+
+msgid "This dossier has already been submitted."
+msgstr "Este dossiê já foi submetido."
+
+msgid "To complete before submitting the dossier:"
+msgstr "A completar antes de submeter o dossiê:"
+
+msgid "Update the risk analysis, the measures and the waivers, then create a new accreditation dossier from the Accreditation tab of the appliance and submit it to the authority before this date."
+msgstr "Atualize a análise de riscos, as medidas e as exceções; depois crie um novo dossiê de homologação pela aba Homologação da aplicação e submeta-o à autoridade antes desta data."
+
+msgid "Valid for (months)"
+msgstr "Válida por (meses)"
+
+msgid "Values proposed for a new accreditation dossier and delay of the renewal reminder. Each dossier keeps its own authority and the duration chosen at the decision."
+msgstr "Valores propostos para um novo dossiê de homologação e antecedência do lembrete de renovação. Cada dossiê mantém sua própria autoridade e a duração escolhida na decisão."
+
+msgid "Waivers"
+msgstr "Exceções"
+
+msgid "What the system does, its users, its interconnections and its hosting."
+msgstr "O que o sistema faz, seus usuários, suas interconexões e sua hospedagem."
+
+msgid "You are not the accreditation authority: you can only record a decision the authority signed on paper. Attach the signed decision in the Documents tab first."
+msgstr "Você não é a autoridade de homologação: só pode registrar uma decisão que a autoridade assinou em papel. Anexe primeiro a decisão assinada na aba Documentos."
+
+msgid "You are the accreditation authority: your decision is signed with your GLPI account, with the date and the fingerprint of the frozen dossier."
+msgstr "Você é a autoridade de homologação: sua decisão é assinada com sua conta do GLPI, com a data e a impressão digital do dossiê congelado."
+
+msgid "You cannot read the risk register: the risks of the dossier are not shown."
+msgstr "Você não pode ler o registro de riscos: os riscos do dossiê não são mostrados."
+
+msgid "You need the right to read the risk register to submit this dossier."
+msgstr "Você precisa do direito de ler o registro de riscos para submeter este dossiê."
+
+msgid "You submitted this dossier: another person must sign the decision."
+msgstr "Você submeteu este dossiê: outra pessoa deve assinar a decisão."
+
+msgid "on %s"
+msgstr "em %s"
+
+msgid "owner: %s"
+msgstr "responsável: %s"
+
+msgid "technical owner: %s"
+msgstr "responsável técnico: %s"
+
+msgid "until %s"
+msgstr "até %s"

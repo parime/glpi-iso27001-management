@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "All entities (Article 3)"
+msgstr "Wszystkie podmioty (art. 3)"
+
+msgid "By type of entity (Articles 5 to 14)"
+msgstr "Według rodzaju podmiotu (art. 5-14)"
+
+msgid "Digital service providers under NIS2 (cloud, data centres, managed services, DNS, trust services...): the points of Implementing Regulation (EU) 2024/2690, their references on the controls, its score and the significant incident criteria on security incidents. Disabled by default."
+msgstr "Dostawcy usług cyfrowych objęci NIS2 (chmura, centra danych, usługi zarządzane, DNS, usługi zaufania...): punkty rozporządzenia wykonawczego (UE) 2024/2690, ich odniesienia przy zabezpieczeniach, jego wynik i kryteria poważnego incydentu przy incydentach bezpieczeństwa. Domyślnie wyłączone."
+
+msgid "For digital service providers (cloud, data centres, managed services, DNS, trust services...). The incident is significant when one or more of these criteria are met: then tick \"Subject to NIS2\" above. Nothing is computed automatically."
+msgstr "Dla dostawców usług cyfrowych (chmura, centra danych, usługi zarządzane, DNS, usługi zaufania...). Incydent jest poważny, gdy spełnione jest co najmniej jedno z tych kryteriów: zaznacz wtedy powyżej „Podlega NIS2”. Nic nie jest obliczane automatycznie."
+
+msgid "Is it a significant incident? Criteria of Implementing Regulation (EU) 2024/2690"
+msgstr "Poważny incydent? Kryteria rozporządzenia wykonawczego (UE) 2024/2690"
+
+msgid "NIS2 implementing regulation points"
+msgstr "Punkty rozporządzenia wykonawczego NIS2"
+
+msgid "NIS2: %s."
+msgstr "NIS2: %s."
+
+msgid "NIS2: Implementing Regulation (EU) 2024/2690 for digital service providers"
+msgstr "NIS2: rozporządzenie wykonawcze (UE) 2024/2690 dla dostawców usług cyfrowych"
+
+msgid "Point %s of the text"
+msgstr "Punkt %s tekstu"
+
+msgid "Recurring incidents (Article 4): all these criteria together"
+msgstr "Incydenty powtarzające się (art. 4): wszystkie te kryteria łącznie"
+
+msgid "Source: Commission Implementing Regulation (EU) 2024/2690 of 17 October 2024, © European Union, EUR-Lex, version published in the Official Journal on %s. Titles of the themes and points are the official ones; summaries and the mapping to ISO 27001 Annex A are indicative, both made by this project. Only the version published in the Official Journal of the EU is authentic."
+msgstr "Źródło: rozporządzenie wykonawcze Komisji (UE) 2024/2690 z dnia 17 października 2024 r., © Unia Europejska, EUR-Lex, wersja opublikowana w Dzienniku Urzędowym %s. Tytuły tematów i punktów są oficjalne; streszczenia i powiązanie z załącznikiem A normy ISO 27001 mają charakter orientacyjny i zostały opracowane przez ten projekt. Moc prawną ma wyłącznie wersja opublikowana w Dzienniku Urzędowym UE."
+
+msgid "Source: Commission Implementing Regulation (EU) 2024/2690, © European Union, EUR-Lex. Only the version published in the Official Journal of the EU is authentic."
+msgstr "Źródło: rozporządzenie wykonawcze Komisji (UE) 2024/2690, © Unia Europejska, EUR-Lex. Moc prawną ma wyłącznie wersja opublikowana w Dzienniku Urzędowym UE."
+
+msgid "Technical and methodological requirements of the NIS2 risk-management measures for DNS service providers, TLD name registries, cloud computing, data centre, content delivery network, managed and managed security service providers, online marketplaces, search engines, social networks and trust service providers: the %d points of the annex, grouped by its 13 themes, with the matching NIS2 articles. Each ISO 27001 Annex A control is followed, in brackets, by the point of the annex that justifies it. The last column links to the modules of this plugin that already help meet them."
+msgstr "Wymogi techniczne i metodyczne środków zarządzania ryzykiem NIS2 dla dostawców usług DNS, rejestrów nazw domen najwyższego poziomu, dostawców usług przetwarzania w chmurze, usług ośrodków danych, sieci dostarczania treści, usług zarządzanych i usług zarządzanych w zakresie bezpieczeństwa, internetowych platform handlowych, wyszukiwarek, serwisów społecznościowych i dostawców usług zaufania: %d punktów załącznika, pogrupowanych według jego 13 tematów, z odpowiadającymi im artykułami NIS2. Po każdym zabezpieczeniu z załącznika A normy ISO 27001 podano w nawiasie punkt załącznika, który je uzasadnia. Ostatnia kolumna prowadzi do modułów wtyczki, które już pomagają je spełnić."

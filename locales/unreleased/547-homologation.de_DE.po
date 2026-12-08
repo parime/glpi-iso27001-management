@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"Expires soon\": less than %d days before the end of the decision. A renewal ticket is then opened for the dossier owner."
+msgstr "„Läuft bald ab“: weniger als %d Tage vor dem Ende der Entscheidung. Dann wird ein Erneuerungsticket für die verantwortliche Person der Akte eröffnet."
+
+msgid "%1$d accreditation(s) to renew, %2$d ticket(s) opened."
+msgstr "%1$d Akkreditierung(en) zu erneuern, %2$d Ticket(s) eröffnet."
+
+msgid "%d item of the dossier is not shown to you (rights or entity)."
+msgid_plural "%d items of the dossier are not shown to you (rights or entity)."
+msgstr[0] "%d Element der Akte wird Ihnen nicht angezeigt (Rechte oder Einheit)."
+msgstr[1] "%d Elemente der Akte werden Ihnen nicht angezeigt (Rechte oder Einheit)."
+
+msgid "A renewal ticket is opened for the dossier owner from this many days before the expiry date. 0: on the expiry date."
+msgstr "So viele Tage vor dem Ablaufdatum wird ein Erneuerungsticket für die verantwortliche Person der Akte eröffnet. 0: am Ablaufdatum."
+
+msgid "Accepted exceptions to a policy or a measure that concern this system."
+msgstr "Akzeptierte Ausnahmen von einer Richtlinie oder Maßnahme, die dieses System betreffen."
+
+msgid "Accepted residual risks"
+msgstr "Akzeptierte Restrisiken"
+
+msgid "Accredit the system"
+msgstr "System akkreditieren"
+
+msgid "Accreditation"
+msgstr "Akkreditierung"
+
+msgid "Accreditation authority"
+msgstr "Akkreditierungsinstanz"
+
+msgid "Accreditation decision"
+msgstr "Akkreditierungsentscheidung"
+
+msgid "Accreditation dossier submitted on %s"
+msgstr "Akkreditierungsakte eingereicht am %s"
+
+msgid "Accreditation of %s"
+msgstr "Akkreditierung von %s"
+
+msgid "Accreditation refused"
+msgstr "Akkreditierung abgelehnt"
+
+msgid "Accreditation request"
+msgstr "Akkreditierungsantrag"
+
+msgid "Accreditation settings saved."
+msgstr "Einstellungen der Akkreditierungen gespeichert."
+
+msgid "Accreditations to renew or decide"
+msgstr "Zu erneuernde oder zu entscheidende Akkreditierungen"
+
+msgid "Accredited"
+msgstr "Akkreditiert"
+
+msgid "Accredited systems"
+msgstr "Akkreditierte Systeme"
+
+msgid "All accreditations"
+msgstr "Alle Akkreditierungen"
+
+msgid "At most %1$d months, %2$d for a provisional authorisation. Not used for a refusal."
+msgstr "Höchstens %1$d Monate, %2$d für eine vorläufige Genehmigung. Bei einer Ablehnung nicht verwendet."
+
+msgid "Attach the decision signed by the authority in the Documents tab first."
+msgstr "Fügen Sie zuerst die von der Instanz unterschriebene Entscheidung im Reiter Dokumente hinzu."
+
+msgid "Awaiting decision"
+msgstr "Entscheidung ausstehend"
+
+msgid "Before the end of the decision, a renewal ticket is opened for the dossier owner."
+msgstr "Vor dem Ende der Entscheidung wird ein Erneuerungsticket für die verantwortliche Person der Akte eröffnet."
+
+msgid "Being prepared"
+msgstr "In Vorbereitung"
+
+msgid "Check the Contents of the dossier tab first. Once submitted, the PDF of the dossier is kept as it is, with its SHA-256 fingerprint."
+msgstr "Prüfen Sie zuerst den Reiter Inhalt der Akte. Nach dem Einreichen wird das PDF der Akte unverändert aufbewahrt, mit seinem SHA-256-Fingerabdruck."
+
+msgid "Choose the decision."
+msgstr "Wählen Sie die Entscheidung."
+
+msgid "Chosen in the dossier"
+msgstr "In der Akte ausgewählt"
+
+msgid "Complete the dossier first: %s"
+msgstr "Vervollständigen Sie zuerst die Akte: %s"
+
+msgid "Conditions and reservations"
+msgstr "Bedingungen und Vorbehalte"
+
+msgid "Contents of the dossier"
+msgstr "Inhalt der Akte"
+
+msgid "Decision taken"
+msgstr "Getroffene Entscheidung"
+
+msgid "Default accreditation authority"
+msgstr "Standard-Akkreditierungsinstanz"
+
+msgid "Default validity (months)"
+msgstr "Standard-Gültigkeitsdauer (Monate)"
+
+msgid "Dossier owner"
+msgstr "Verantwortliche Person der Akte"
+
+msgid "Download the dossier (PDF)"
+msgstr "Akte herunterladen (PDF)"
+
+msgid "E.g. Director general, Secretary general."
+msgstr "Z. B. Geschäftsführung, Generalsekretariat."
+
+msgid "E.g. accreditation of the online services portal."
+msgstr "Z. B. Akkreditierung des Online-Dienstportals."
+
+msgid "E.g. measures to finish before a date, uses that are not allowed."
+msgstr "Z. B. bis zu einem Datum abzuschließende Maßnahmen, nicht erlaubte Nutzungen."
+
+msgctxt "accreditation"
+msgid "Expired"
+msgstr "Abgelaufen"
+
+msgid "Expiry date"
+msgstr "Ablaufdatum"
+
+msgid "Frozen dossier (PDF)"
+msgstr "Eingefrorene Akte (PDF)"
+
+msgid "Give how many months the decision is valid."
+msgstr "Geben Sie an, wie viele Monate die Entscheidung gilt."
+
+msgid "Give the date of the decision."
+msgstr "Geben Sie das Datum der Entscheidung an."
+
+msgid "Give the name of the system to accredit."
+msgstr "Geben Sie den Namen des zu akkreditierenden Systems an."
+
+msgid "Grant a provisional authorisation"
+msgstr "Vorläufige Genehmigung erteilen"
+
+msgid "Having read this dossier, the accreditation authority decides to accredit the system, to grant a provisional authorisation, or to refuse the accreditation, for a stated duration and with any conditions. The decision is signed in GLPI (Decision tab of the dossier) or on paper, then attached to the dossier."
+msgstr "Nach Lektüre dieser Akte entscheidet die Akkreditierungsinstanz, das System zu akkreditieren, eine vorläufige Genehmigung zu erteilen oder die Akkreditierung abzulehnen, für eine bestimmte Dauer und mit etwaigen Bedingungen. Die Entscheidung wird in GLPI (Reiter Entscheidung der Akte) oder auf Papier unterschrieben und dann der Akte beigefügt."
+
+msgid "Initial level"
+msgstr "Anfangsniveau"
+
+msgid "Its scenarios and the risks they put in the register are added to the dossier."
+msgstr "Ihre Szenarien und die Risiken, die sie in das Register eingetragen haben, werden der Akte hinzugefügt."
+
+msgid "Lists the security accreditations of your information systems: accredited, awaiting a decision, expiring soon or expired. An accreditation is the decision, by a manager, to put a system into service after reading its risk analysis, its security measures, its accepted residual risks and its waivers."
+msgstr "Listet die Sicherheitsakkreditierungen Ihrer Informationssysteme auf: akkreditiert, Entscheidung ausstehend, bald ablaufend oder abgelaufen. Eine Akkreditierung ist die Entscheidung einer Führungskraft, ein System in Betrieb zu nehmen, nachdem sie seine Risikoanalyse, seine Sicherheitsmaßnahmen, seine akzeptierten Restrisiken und seine Ausnahmen gelesen hat."
+
+msgid "New accreditation dossier"
+msgstr "Neue Akkreditierungsakte"
+
+msgid "No Annex A control is linked to the risks of the dossier."
+msgstr "Keine Anhang-A-Maßnahme ist mit den Risiken der Akte verknüpft."
+
+msgid "No EBIOS RM study and no risk"
+msgstr "Weder EBIOS-RM-Studie noch Risiko"
+
+msgid "No EBIOS RM study chosen."
+msgstr "Keine EBIOS-RM-Studie ausgewählt."
+
+msgid "No accepted risk in the dossier."
+msgstr "Kein akzeptiertes Risiko in der Akte."
+
+msgid "No accreditation authority"
+msgstr "Keine Akkreditierungsinstanz"
+
+msgid "No accreditation expires soon and no dossier awaits a decision."
+msgstr "Keine Akkreditierung läuft bald ab und keine Akte wartet auf eine Entscheidung."
+
+msgid "No appliance chosen"
+msgstr "Keine Anwendung ausgewählt"
+
+msgid "No operational scenario in this study yet."
+msgstr "Noch kein operatives Szenario in dieser Studie."
+
+msgid "No risk in the dossier yet."
+msgstr "Noch kein Risiko in der Akte."
+
+msgid "No waiver in the dossier."
+msgstr "Keine Ausnahme in der Akte."
+
+msgid "Only the accreditation authority can sign the decision."
+msgstr "Nur die Akkreditierungsinstanz kann die Entscheidung unterschreiben."
+
+msgid "Open a dossier from the Accreditation tab of the appliance (Management > Appliances), choose the EBIOS RM study or the risks, check the contents and the PDF, then submit it to the authority, who signs the decision. A renewal ticket is opened before the expiry date."
+msgstr "Öffnen Sie eine Akte über den Reiter Akkreditierung der Anwendung (Verwaltung > Anwendungen), wählen Sie die EBIOS-RM-Studie oder die Risiken, prüfen Sie den Inhalt und das PDF und reichen Sie sie dann bei der Instanz ein, die die Entscheidung unterschreibt. Vor dem Ablaufdatum wird ein Erneuerungsticket eröffnet."
+
+msgid "Open the accreditation dossier"
+msgstr "Akkreditierungsakte öffnen"
+
+msgid "Open the renewal ticket"
+msgstr "Erneuerungsticket öffnen"
+
+msgid "Opens a renewal ticket before a security accreditation expires"
+msgstr "Eröffnet ein Erneuerungsticket, bevor eine Sicherheitsakkreditierung abläuft"
+
+msgid "Optional: the risks linked to this process are added to the dossier."
+msgstr "Optional: Die mit diesem Prozess verknüpften Risiken werden der Akte hinzugefügt."
+
+msgid "Other framework or internal policy"
+msgstr "Anderes Rahmenwerk oder interne Richtlinie"
+
+msgid "Other risks of the register"
+msgstr "Weitere Risiken des Registers"
+
+msgid "PSSIE (State information systems security policy)"
+msgstr "PSSIE (Sicherheitsrichtlinie für die Informationssysteme des französischen Staates)"
+
+msgid "Position of the authority"
+msgstr "Funktion der Instanz"
+
+msgid "Prepares the dossier and receives the renewal ticket."
+msgstr "Bereitet die Akte vor und erhält das Erneuerungsticket."
+
+msgid "Proposed to the authority when it signs; an accreditation is usually granted for three years at most."
+msgstr "Wird der Instanz beim Unterschreiben vorgeschlagen; eine Akkreditierung wird in der Regel für höchstens drei Jahre erteilt."
+
+msgid "Provisional authorisation"
+msgstr "Vorläufige Genehmigung"
+
+msgid "RGS (decree 2010-112), PSSIE (circular 5725/SG), ANSSI accreditation guide; ISO/IEC 27001 clauses 6.1.3 and 8.3"
+msgstr "RGS (Dekret 2010-112), PSSIE (Rundschreiben 5725/SG), Akkreditierungsleitfaden der ANSSI; ISO/IEC 27001 Abschnitte 6.1.3 und 8.3"
+
+msgid "RGS (general security framework, public bodies)"
+msgstr "RGS (allgemeiner Sicherheitsrahmen, öffentliche Stellen)"
+
+msgid "RGS: services offered online by public bodies. PSSIE: information systems of the French State."
+msgstr "RGS: Online-Dienste öffentlicher Stellen. PSSIE: Informationssysteme des französischen Staates."
+
+msgid "Record the decision"
+msgstr "Entscheidung erfassen"
+
+msgid "Record the signed decision"
+msgstr "Unterschriebene Entscheidung erfassen"
+
+msgid "Refuse the accreditation"
+msgstr "Akkreditierung ablehnen"
+
+msgid "Renew the security accreditation %s"
+msgstr "Sicherheitsakkreditierung %s erneuern"
+
+msgid "Renewal reminder (days before the expiry date)"
+msgstr "Erinnerung zur Erneuerung (Tage vor dem Ablaufdatum)"
+
+msgid "Report of the study (PDF)"
+msgstr "Bericht der Studie (PDF)"
+
+msgid "Risk analysis"
+msgstr "Risikoanalyse"
+
+msgid "Risks of the system"
+msgstr "Risiken des Systems"
+
+msgid "Risks of the system that are neither in the study nor linked to the process. Their measures and their residual risk are shown in the dossier."
+msgstr "Risiken des Systems, die weder in der Studie stehen noch mit dem Prozess verknüpft sind. Ihre Maßnahmen und ihr Restrisiko werden in der Akte angezeigt."
+
+msgid "SHA-256 fingerprint of the frozen dossier"
+msgstr "SHA-256-Fingerabdruck der eingefrorenen Akte"
+
+msgid "Scope of the system"
+msgstr "Umfang des Systems"
+
+msgid "Scope of the system not described"
+msgstr "Umfang des Systems nicht beschrieben"
+
+msgid "Security accreditation"
+msgid_plural "Security accreditations"
+msgstr[0] "Sicherheitsakkreditierung"
+msgstr[1] "Sicherheitsakkreditierungen"
+
+msgid "Security accreditation of this appliance"
+msgstr "Sicherheitsakkreditierung dieser Anwendung"
+
+msgid "Sign the decision"
+msgstr "Entscheidung unterschreiben"
+
+msgid "Signed in GLPI by %1$s on %2$s"
+msgstr "In GLPI unterschrieben von %1$s am %2$s"
+
+msgid "Signed on paper by the authority, recorded by %1$s on %2$s (see the Documents tab)"
+msgstr "Von der Instanz auf Papier unterschrieben, erfasst von %1$s am %2$s (siehe Reiter Dokumente)"
+
+msgid "Submit the dossier"
+msgstr "Akte einreichen"
+
+msgid "Submit the dossier before recording the decision."
+msgstr "Reichen Sie die Akte ein, bevor Sie die Entscheidung erfassen."
+
+msgid "Submit the dossier to the authority"
+msgstr "Akte bei der Instanz einreichen"
+
+msgid "Submitted dossier"
+msgstr "Eingereichte Akte"
+
+msgid "Submitted on %1$s by %2$s"
+msgstr "Eingereicht am %1$s von %2$s"
+
+msgid "System to accredit"
+msgstr "Zu akkreditierendes System"
+
+msgid "The accreditation authority reads it and signs the decision here, with their own GLPI account."
+msgstr "Die Akkreditierungsinstanz liest sie und unterschreibt die Entscheidung hier mit ihrem eigenen GLPI-Konto."
+
+msgid "The appliance of GLPI (Management > Appliances) that the accreditation covers."
+msgstr "Die Anwendung in GLPI (Verwaltung > Anwendungen), die die Akkreditierung abdeckt."
+
+msgid "The decision has been recorded."
+msgstr "Die Entscheidung wurde erfasst."
+
+msgid "The dossier awaits the decision of %s."
+msgstr "Die Akte wartet auf die Entscheidung von %s."
+
+msgid "The dossier could not be saved as a document."
+msgstr "Die Akte konnte nicht als Dokument gespeichert werden."
+
+msgid "The dossier gathers what already exists in GLPI and in this plugin. To change it, edit the linked items or the choices on the main tab."
+msgstr "Die Akte fasst zusammen, was bereits in GLPI und in diesem Plugin vorhanden ist. Um sie zu ändern, bearbeiten Sie die verknüpften Elemente oder die Auswahl im Hauptreiter."
+
+msgid "The dossier has been submitted to the accreditation authority."
+msgstr "Die Akte wurde bei der Akkreditierungsinstanz eingereicht."
+
+msgid "The dossier owner completes the dossier, then submits it: the dossier is frozen as a PDF document."
+msgstr "Die verantwortliche Person vervollständigt die Akte und reicht sie dann ein: Die Akte wird als PDF-Dokument eingefroren."
+
+msgid "The formal decision to put an information system into service knowing its residual risks (RGS, PSSIE): dossier, signature and renewal."
+msgstr "Die formelle Entscheidung, ein Informationssystem in Kenntnis seiner Restrisiken in Betrieb zu nehmen (RGS, PSSIE): Akte, Unterschrift und Erneuerung."
+
+msgid "The manager who takes the decision and accepts the residual risks. They sign in the Decision tab."
+msgstr "Die Führungskraft, die die Entscheidung trifft und die Restrisiken akzeptiert. Sie unterschreibt im Reiter Entscheidung."
+
+msgid "The security accreditation \"%1$s\" expires on %2$s."
+msgstr "Die Sicherheitsakkreditierung „%1$s“ läuft am %2$s ab."
+
+msgid "This appliance has no accreditation dossier yet. An accreditation is the formal decision of a manager to put the system into service knowing its residual risks."
+msgstr "Diese Anwendung hat noch keine Akkreditierungsakte. Eine Akkreditierung ist die formelle Entscheidung einer Führungskraft, das System in Kenntnis seiner Restrisiken in Betrieb zu nehmen."
+
+msgid "This dossier has already been submitted."
+msgstr "Diese Akte wurde bereits eingereicht."
+
+msgid "To complete before submitting the dossier:"
+msgstr "Vor dem Einreichen der Akte zu ergänzen:"
+
+msgid "Update the risk analysis, the measures and the waivers, then create a new accreditation dossier from the Accreditation tab of the appliance and submit it to the authority before this date."
+msgstr "Aktualisieren Sie die Risikoanalyse, die Maßnahmen und die Ausnahmen, legen Sie dann im Reiter Akkreditierung der Anwendung eine neue Akkreditierungsakte an und reichen Sie sie vor diesem Datum bei der Instanz ein."
+
+msgid "Valid for (months)"
+msgstr "Gültig für (Monate)"
+
+msgid "Values proposed for a new accreditation dossier and delay of the renewal reminder. Each dossier keeps its own authority and the duration chosen at the decision."
+msgstr "Vorgeschlagene Werte für eine neue Akkreditierungsakte und Vorlauf der Erneuerungserinnerung. Jede Akte behält ihre eigene Instanz und die bei der Entscheidung gewählte Dauer."
+
+msgid "Waivers"
+msgstr "Ausnahmen"
+
+msgid "What the system does, its users, its interconnections and its hosting."
+msgstr "Was das System tut, seine Nutzer, seine Verbindungen und sein Hosting."
+
+msgid "You are not the accreditation authority: you can only record a decision the authority signed on paper. Attach the signed decision in the Documents tab first."
+msgstr "Sie sind nicht die Akkreditierungsinstanz: Sie können nur eine Entscheidung erfassen, die die Instanz auf Papier unterschrieben hat. Fügen Sie zuerst die unterschriebene Entscheidung im Reiter Dokumente hinzu."
+
+msgid "You are the accreditation authority: your decision is signed with your GLPI account, with the date and the fingerprint of the frozen dossier."
+msgstr "Sie sind die Akkreditierungsinstanz: Ihre Entscheidung wird mit Ihrem GLPI-Konto unterschrieben, mit Datum und Fingerabdruck der eingefrorenen Akte."
+
+msgid "You cannot read the risk register: the risks of the dossier are not shown."
+msgstr "Sie können das Risikoregister nicht lesen: Die Risiken der Akte werden nicht angezeigt."
+
+msgid "You need the right to read the risk register to submit this dossier."
+msgstr "Sie benötigen das Recht, das Risikoregister zu lesen, um diese Akte einzureichen."
+
+msgid "You submitted this dossier: another person must sign the decision."
+msgstr "Sie haben diese Akte eingereicht: Eine andere Person muss die Entscheidung unterschreiben."
+
+msgid "on %s"
+msgstr "am %s"
+
+msgid "owner: %s"
+msgstr "verantwortlich: %s"
+
+msgid "technical owner: %s"
+msgstr "technisch verantwortlich: %s"
+
+msgid "until %s"
+msgstr "bis %s"

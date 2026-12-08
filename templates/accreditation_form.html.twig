@@ -1,0 +1,101 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #547 : fiche d'un dossier d'homologation de sécurité (RGS, PSSIE) : état, système homologué,
+   analyse de risque, risques et dérogations retenus, personnes. Le contenu assemblé et la décision
+   sont dans les onglets « Contenu du dossier » et « Décision ». #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   <input type="hidden" name="{{ links_marker }}" value="1">
+   {% if summary %}
+      <div class="col-12 mb-3" id="grc-accreditation-summary">
+         <span class="badge {{ summary.state.class }} me-1"><i class="ti {{ summary.state.icon }} me-1" aria-hidden="true"></i>{{ summary.state.label }}</span>
+         {% if summary.expiry %}
+            <span class="small text-muted me-2">{{ __('Valid until %s', 'grcmanager')|format(summary.expiry) }}</span>
+         {% endif %}
+         {% if summary.ticket_url %}
+            <a class="small me-2" href="{{ summary.ticket_url }}"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Open the renewal ticket', 'grcmanager') }}</a>
+         {% endif %}
+         {% if summary.gaps is not empty %}
+            <div class="small mt-1">
+               <i class="ti ti-alert-circle text-warning me-1" aria-hidden="true"></i>{{ __('To complete before submitting the dossier:', 'grcmanager') }}
+               {% for gap in summary.gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. accreditation of the online services portal.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('framework', item.fields['framework'], frameworks, __('Framework', 'grcmanager'), {
+      'add_field_html': hints.hint(__('RGS: services offered online by public bodies. PSSIE: information systems of the French State.', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('System to accredit', 'grcmanager'), 'ti ti-apps') }}
+   {% if show_appliances %}
+      {{ fields.dropdownField('Appliance', 'appliances_id', item.fields['appliances_id'], _n('Appliance', 'Appliances', 1), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('The appliance of GLPI (Management > Appliances) that the accreditation covers.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.dropdownArrayField('plugin_grcmanager_businessprocesses_id', item.fields['plugin_grcmanager_businessprocesses_id'], processes, __('Business process', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Optional: the risks linked to this process are added to the dossier.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('scope', item.fields['scope'], __('Scope of the system', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What the system does, its users, its interconnections and its hosting.', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('Risk analysis', 'grcmanager'), 'ti ti-alert-triangle') }}
+   {{ fields.dropdownArrayField('plugin_grcmanager_ebiosstudies_id', item.fields['plugin_grcmanager_ebiosstudies_id'], studies, __('EBIOS RM study', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Its scenarios and the risks they put in the register are added to the dossier.', 'grcmanager')),
+   }) }}
+   {% if show_risks %}
+      {{ fields.dropdownArrayField('_risks', '', risks, __('Other risks of the register', 'grcmanager'), {
+         'multiple': true, 'values': risk_values, 'full_width': true,
+         'add_field_html': risk_hidden > 0
+            ? hints.hint(_n('%d other linked item is not shown to you.', '%d other linked items are not shown to you.', risk_hidden, 'grcmanager')|format(risk_hidden))
+            : hints.hint(__('Risks of the system that are neither in the study nor linked to the process. Their measures and their residual risk are shown in the dossier.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if show_waivers %}
+      {{ fields.dropdownArrayField('_waivers', '', waivers, __('Waivers', 'grcmanager'), {
+         'multiple': true, 'values': waiver_values, 'full_width': true,
+         'add_field_html': waiver_hidden > 0
+            ? hints.hint(_n('%d other linked item is not shown to you.', '%d other linked items are not shown to you.', waiver_hidden, 'grcmanager')|format(waiver_hidden))
+            : hints.hint(__('Accepted exceptions to a policy or a measure that concern this system.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {{ fields.smallTitle(__('People', 'grcmanager'), 'ti ti-users') }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Dossier owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('Prepares the dossier and receives the renewal ticket.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_authority', item.fields['users_id_authority'], __('Accreditation authority', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('The manager who takes the decision and accepts the residual risks. They sign in the Decision tab.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('authority_title', item.fields['authority_title'], __('Position of the authority', 'grcmanager'), {
+      'add_field_html': hints.hint(__('E.g. Director general, Secretary general.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+{% endblock %}
