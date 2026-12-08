@@ -39,6 +39,9 @@ final class LossEventFeature implements MenuPagesProvider, PageHelpProvider, Das
             ImpactAnalysis::class => [
                 LossEvent::class => [
                     'after'            => RiskCommitteeReport::class,
+                    // Issue #1183, dernier lot : onglet replié partagé avec la simulation des pertes.
+                    'tab_group'        => RiskSimulationFeature::lossGroup()['label'],
+                    'tab_group_icon'   => RiskSimulationFeature::lossGroup()['icon'],
                     'card_title'       => __('Loss events', 'grcmanager'),
                     'card_description' => __(
                         'Losses, near misses and gains, linked to the risks: the facts behind each assessment.',

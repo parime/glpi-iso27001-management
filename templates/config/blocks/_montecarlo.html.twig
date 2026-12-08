@@ -1,0 +1,43 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1183 : réglages de la simulation de Monte-Carlo de la perte annuelle. #}
+<div class="card mb-3" id="grc-montecarlo-config">
+  <div class="card-body">
+    <h4><i class="ti ti-chart-area-line me-1"></i>{{ __('Monte Carlo simulation of the losses', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('The simulation draws many possible years from the loss history and the financial estimates of the risks. More simulated years give steadier figures but take longer. The same seed always gives the same figures for the same data.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-3 align-items-start">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-montecarlo-iterations">{{ __('Simulated years', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-montecarlo-iterations" name="montecarlo_iterations" value="{{ montecarlo_iterations }}" min="{{ montecarlo_iterations_min }}" max="{{ montecarlo_iterations_max }}" step="1000" required {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Between %1$d and %2$d. With many risks, fewer years are simulated to keep the computation short.', 'grcmanager')|format(montecarlo_iterations_min, montecarlo_iterations_max) }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-montecarlo-seed">{{ __('Seed of the random draws', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-montecarlo-seed" name="montecarlo_seed" value="{{ montecarlo_seed }}" min="0" max="{{ montecarlo_seed_max }}" step="1" required {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Any whole number. Keep it unchanged to compare two simulations.', 'grcmanager') }}</div>
+        </div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" name="update_montecarlo" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
