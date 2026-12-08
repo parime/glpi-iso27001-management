@@ -1,0 +1,52 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1372 : études EBIOS RM dont une valeur métier (atelier 1) cite la donnée, voir
+   GlpiPlugin\Grcmanager\BusinessDataEbiosValue::displayTabContentForItem(). Lecture seule : le lien
+   se choisit sur la valeur métier, dans l'atelier 1 de l'étude. #}
+<p class="text-muted">
+  <i class="ti ti-info-circle me-1"></i>{{ __('The risk studies whose business values (workshop 1) rely on this data. To add one, open the study, workshop 1, and choose this data on the business value.', 'grcmanager') }}
+  <a href="{{ studies_url }}" class="text-decoration-underline">{{ __('Open the EBIOS RM studies', 'grcmanager') }}</a>
+</p>
+
+{% if analysis.values is empty %}
+  <div class="empty">
+    <div class="empty-icon"><i class="ti ti-diamond fs-1"></i></div>
+    <p class="empty-title">{{ __('No EBIOS RM study you can see cites this data yet.', 'grcmanager') }}</p>
+  </div>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">{{ _n('EBIOS RM study', 'EBIOS RM studies', 1, 'grcmanager') }}</th>
+          <th scope="col">{{ _n('Business value', 'Business values', 1, 'grcmanager') }}</th>
+          <th scope="col">{{ __('Status') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in analysis.values %}
+          <tr>
+            <td><a href="{{ row.url }}"><i class="ti ti-sitemap me-1"></i>{{ row.study }}</a></td>
+            <td><span class="badge bg-blue-lt"><i class="ti ti-diamond me-1"></i>{{ row.value }}</span></td>
+            <td>{{ row.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if analysis.hidden > 0 %}
+  <p class="text-muted small">{{ _n('%d other business value you cannot see is not listed.', '%d other business values you cannot see are not listed.', analysis.hidden, 'grcmanager')|format(analysis.hidden) }}</p>
+{% endif %}

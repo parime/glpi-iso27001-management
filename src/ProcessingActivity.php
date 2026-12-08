@@ -238,7 +238,8 @@ class ProcessingActivity extends ProcessingActivityBase
 
     /**
      * Éléments GLPI qu'une fiche peut citer : applications, logiciels, bases de données,
-     * fournisseurs (sous-traitants, destinataires), puis les actifs du registre des risques.
+     * fournisseurs (sous-traitants, destinataires), puis les actifs du registre des risques et les
+     * données métier (issue #1372).
      *
      * @return list<string>
      */
@@ -246,7 +247,9 @@ class ProcessingActivity extends ProcessingActivityBase
     {
         $types = array_values(array_unique(array_merge(
             ['Appliance', 'Software', 'DatabaseInstance', 'Supplier'],
-            Risk::getLinkableItemtypes()
+            Risk::getLinkableItemtypes(),
+            // Issue #1372 : données métier traitées (registre des données métier).
+            [BusinessData::class]
         )));
 
         return array_values(array_filter($types, static fn (string $type): bool => class_exists($type)));
@@ -801,14 +804,24 @@ class ProcessingActivity extends ProcessingActivityBase
             return false;
         }
         $isIncident = $item::class === self::INCIDENT_ITEMTYPE;
-        $canLink = $isIncident && $item->can((int) $item->getID(), UPDATE);
+        $canLink = in_array($item::class, self::getPickerItemtypes(), true)
+            && $item->can((int) $item->getID(), UPDATE);
+        $activities = self::getForItem($item);
+        // Issue #1372 : une donnée métier citée par un traitement contient des données personnelles.
+        $isData = $item instanceof BusinessData;
         TemplateRenderer::getInstance()->display('@grcmanager/processing_activity_tab.html.twig', [
-            'activities'   => self::getForItem($item),
+            'activities'   => $activities,
             'is_incident'  => $isIncident,
+            'is_data'      => $isData,
             'can_link'     => $canLink,
-            'incident_id'  => (int) $item->getID(),
+            'itemtype'     => $item::class,
+            'items_id'     => (int) $item->getID(),
             'action'       => self::getFormURL(),
             'choices'      => $canLink ? self::linkChoices($item) : [],
+            'suggest_personal' => $isData && $activities !== []
+                && (int) $item->fields['is_personal_data'] === 0,
+            'can_update_item'  => $isData && $item->canUpdateItem(),
+            'item_form_url'    => $isData ? BusinessData::getFormURL() : '',
         ]);
 
         return true;
@@ -825,16 +838,27 @@ class ProcessingActivity extends ProcessingActivityBase
     }
 
     /**
-     * Fiches que la personne peut lire, pas encore reliées à l'incident.
+     * Types reliés aussi depuis leur propre onglet : l'incident de sécurité (violation de données) et,
+     * issue #1372, la donnée métier, pour que le lien se gère des deux côtés.
+     *
+     * @return list<string>
+     */
+    public static function getPickerItemtypes(): array
+    {
+        return [self::INCIDENT_ITEMTYPE, BusinessData::class];
+    }
+
+    /**
+     * Fiches que la personne peut lire, pas encore reliées à l'élément.
      *
      * @return array<int, string>
      */
-    private static function linkChoices(CommonDBTM $incident): array
+    private static function linkChoices(CommonDBTM $item): array
     {
         global $DB;
 
         $table = self::getTable();
-        $linked = array_column(self::getForItem($incident), 'id');
+        $linked = array_column(self::getForItem($item), 'id');
         $choices = [];
         foreach (
             $DB->request([
@@ -858,20 +882,33 @@ class ProcessingActivity extends ProcessingActivityBase
      */
     public static function setIncidentLink(int $activityId, int $incidentId, bool $linked): bool
     {
+        return self::setItemLink($activityId, self::INCIDENT_ITEMTYPE, $incidentId, $linked);
+    }
+
+    /**
+     * Relie (ou délie) une fiche du registre et un élément relié depuis son propre onglet (incident,
+     * donnée métier) : il faut pouvoir modifier l'élément et lire la fiche (droit RGPD et entité).
+     * Rien d'autre n'est modifié sur la fiche ; l'action est journalisée.
+     */
+    public static function setItemLink(int $activityId, string $itemtype, int $itemsId, bool $linked): bool
+    {
         global $DB;
 
-        $incident = getItemForItemtype(self::INCIDENT_ITEMTYPE);
+        if (!in_array($itemtype, self::getPickerItemtypes(), true)) {
+            return false;
+        }
+        $item = getItemForItemtype($itemtype);
         $activity = new self();
         if (
-            !$incident instanceof CommonDBTM || !$incident->can($incidentId, UPDATE)
+            !$item instanceof CommonDBTM || !$item->can($itemsId, UPDATE)
             || !$activity->can($activityId, READ) || (int) $activity->fields['is_deleted'] === 1
         ) {
             return false;
         }
         $row = [
             'plugin_grcmanager_processingactivities_id' => $activityId,
-            'itemtype'                                  => self::INCIDENT_ITEMTYPE,
-            'items_id'                                  => $incidentId,
+            'itemtype'                                  => $itemtype,
+            'items_id'                                  => $itemsId,
         ];
         $exists = countElementsInTable(self::ITEMS_TABLE, $row) > 0;
         if ($linked && !$exists) {
@@ -879,7 +916,25 @@ class ProcessingActivity extends ProcessingActivityBase
         } elseif (!$linked && $exists) {
             $DB->delete(self::ITEMS_TABLE, $row);
         }
-        AuditLog::record($linked ? 'link' : 'unlink', self::class, $activityId, $incidentId);
+        if ($itemtype === self::INCIDENT_ITEMTYPE) {
+            AuditLog::record($linked ? 'link' : 'unlink', self::class, $activityId, $itemsId);
+        } else {
+            AuditLog::record($linked ? 'link' : 'unlink', self::class, $activityId, 0, 'success', [
+                'itemtype' => $itemtype,
+                'items_id' => $itemsId,
+            ]);
+            // Historique de l'élément : quel traitement l'a cité ou ne le cite plus.
+            if ($linked !== $exists) {
+                $label = sprintf('%s #%d', self::getTypeName(1), $activityId);
+                Log::history(
+                    $itemsId,
+                    $itemtype,
+                    $linked ? [0, '', $label] : [0, $label, ''],
+                    self::class,
+                    $linked ? Log::HISTORY_ADD_SUBITEM : Log::HISTORY_DELETE_SUBITEM
+                );
+            }
+        }
 
         return true;
     }

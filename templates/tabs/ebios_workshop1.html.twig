@@ -12,7 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #376, atelier 1 : valeurs métier, événements redoutés, biens supports. #}
+{# Issue #376, atelier 1 : valeurs métier, événements redoutés, biens supports ; issue #1372 : données
+   métier de chaque valeur. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set fk = 'plugin_grcmanager_ebiosstudies_id' %}
 {% set severity_classes = {1: 'bg-green-lt', 2: 'bg-yellow-lt', 3: 'bg-orange-lt', 4: 'bg-red-lt'} %}
@@ -151,6 +152,49 @@
           {% endif %}
         </div>
       </div>
+      {% if show_data %}
+        {# Issue #1372 : données métier que recouvre la valeur (registre de la continuité). #}
+        {% set bd = value.business_data %}
+        <div class="border-top pt-3 mt-3">
+          <h4><i class="ti ti-file-database me-1"></i>{{ _n('Business data', 'Business data', 2, 'grcmanager') }}</h4>
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            {% for data in bd.data %}
+              <span class="badge bg-azure-lt d-inline-flex align-items-center gap-1 py-1">
+                <i class="ti ti-file-database"></i>
+                <a href="{{ data.url }}" class="text-reset">{{ data.name }}</a>
+                {% if data.personal %}<span class="badge bg-purple-lt" title="{{ __('Contains personal data', 'grcmanager') }}"><i class="ti ti-user-shield"></i><span class="visually-hidden">{{ __('Contains personal data', 'grcmanager') }}</span></span>{% endif %}
+                {% if can_edit %}
+                  <form method="post" action="{{ data_form_url }}" class="d-inline">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value="{{ data.link_id }}">
+                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger p-0 ms-1" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-x"></i></button>
+                  </form>
+                {% endif %}
+              </span>
+            {% else %}
+              <p class="text-muted small mb-0">{{ __('No business data yet: choose the data this value relies on (customer file, payroll...).', 'grcmanager') }}</p>
+            {% endfor %}
+          </div>
+          {% if bd.hidden > 0 %}
+            <p class="text-muted small">{{ _n('%d other business data you cannot see is not listed.', '%d other business data you cannot see are not listed.', bd.hidden, 'grcmanager')|format(bd.hidden) }}</p>
+          {% endif %}
+          {% if can_edit %}
+            {% set available = data_choices|filter((name, id) => id not in bd.used) %}
+            {% if available is not empty %}
+              <form method="post" action="{{ data_form_url }}" class="d-flex flex-wrap gap-1 align-items-center">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="plugin_grcmanager_ebiosvalues_id" value="{{ value.id }}">
+                <select name="plugin_grcmanager_businessdatas_id" class="form-select form-select-sm" style="max-width: 360px;" aria-label="{{ __('Business data to link', 'grcmanager') }}">
+                  {% for id, name in available %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+                </select>
+                <button type="submit" name="add" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1"></i>{{ __('Link', 'grcmanager') }}</button>
+              </form>
+            {% elseif data_choices is empty and data_new_url %}
+              <p class="small mb-0"><a href="{{ data_new_url }}" class="text-decoration-underline">{{ __('Describe a business data first', 'grcmanager') }}</a></p>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endif %}
     </div>
   </div>
 {% endfor %}

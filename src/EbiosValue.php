@@ -19,7 +19,8 @@ namespace GlpiPlugin\Grcmanager;
 
 /**
  * Issue #376, atelier 1 : valeur métier (ce que l'organisation doit protéger), éventuellement
- * reliée à un processus métier du registre (issue #377).
+ * reliée à un processus métier du registre (issue #377) et aux données métier qu'elle recouvre
+ * (issue #1372, BusinessDataEbiosValue).
  */
 class EbiosValue extends EbiosElement
 {
@@ -49,12 +50,15 @@ class EbiosValue extends EbiosElement
     }
 
     /**
-     * Retirer une valeur métier retire aussi ses événements redoutés et ses biens supports.
+     * Retirer une valeur métier retire aussi ses événements redoutés, ses biens supports et ses liens
+     * vers les données métier.
      */
     public function cleanDBonPurge()
     {
         $criteria = ['plugin_grcmanager_ebiosvalues_id' => $this->getID()];
         (new EbiosFearedEvent())->deleteByCriteria($criteria);
         (new EbiosSupport())->deleteByCriteria($criteria);
+        // Issue #1372 : ni ses liens vers les données métier (les données restent).
+        BusinessDataEbiosValue::forgetValue((int) $this->getID());
     }
 }
