@@ -1,8 +1,9 @@
 # Schémas JSON officiels OSCAL 1.2.3 (NIST)
 
-Copie non modifiée des schémas JSON publiés par le NIST avec la version OSCAL v1.2.3, utilisée par
-les tests de l'issue #884 pour valider chaque export OSCAL du plugin
-(`tests/Unit/Services/Oscal/OscalSchema.php`).
+Copie non modifiée des schémas JSON publiés par le NIST avec la version OSCAL v1.2.3. Le plugin
+s'en sert pour valider un catalogue OSCAL avant de l'importer (issue #1369,
+`src/Services/Oscal/OscalSchemaValidator.php`) ; les tests valident aussi chaque export OSCAL
+(issue #884) contre ces schémas.
 
 | Fichier | Modèle |
 |---|---|

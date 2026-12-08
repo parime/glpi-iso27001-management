@@ -31,7 +31,7 @@ namespace GlpiPlugin\Grcmanager\Services\Oscal;
  *   https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/system-security-plan/json-reference/
  * - résultats d'évaluation : https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/assessment-results/json-reference/
  * - schémas JSON officiels : https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3 (copie dans
- *   tests/fixtures/oscal/v1.2.3, contre laquelle les tests valident chaque document).
+ *   resources/oscal/v1.2.3, contre laquelle les tests valident chaque document).
  *
  * Contraintes des schémas respectées ici :
  * - identifiants (`id`, `control-id`, `target-id`) : jetons NCName, `^(\p{L}|_)(\p{L}|\p{N}|[.\-_])*$` ;

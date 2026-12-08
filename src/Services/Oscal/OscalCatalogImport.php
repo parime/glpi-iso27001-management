@@ -1,0 +1,258 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Grcmanager\Services\Oscal;
+
+use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
+
+/**
+ * Issue #1369 : lecture d'un catalogue OSCAL 1.2.3 (JSON) pour en faire un référentiel personnalisé,
+ * sans dépendance à GLPI (testée unitairement). Le document est validé contre le schéma officiel du
+ * NIST avant d'être lu ; un document invalide ne donne aucune ligne.
+ *
+ * Correspondance (modèle catalogue, https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/catalog/) :
+ * - code : propriété « label » de la mesure si elle existe (libellé affiché), sinon son « id » ;
+ * - thème : intitulé du groupe le plus proche ; intitulé : « title » de la mesure ;
+ * - description : texte (« prose ») des parties « statement » de la mesure ;
+ * - Annexe A : liens « #<id> » vers une mesure de l'Annexe A, au format des identifiants de l'export
+ *   (OscalBuilder::controlId, issue #884). Un export du plugin se réimporte donc à l'identique.
+ * Les mesures imbriquées (améliorations) deviennent des exigences à part entière, avec le thème de
+ * leur groupe. Le contenu n'est jamais interprété : du texte, échappé à l'affichage.
+ */
+final class OscalCatalogImport
+{
+    /** Profondeur maximale du JSON (json_decode) : bien au-delà d'un catalogue réel. */
+    public const MAX_JSON_DEPTH = 64;
+
+    /** Imbrication maximale des groupes et mesures. */
+    public const MAX_NESTING = 16;
+
+    /** Longueur maximale de la description d'une exigence. */
+    public const MAX_DESCRIPTION_LENGTH = 20000;
+
+    // Raisons de rejet propres à OSCAL (traduites par l'écran d'import).
+    public const ERROR_INVALID_JSON = 'oscal_invalid_json';
+    public const ERROR_NOT_CATALOG = 'oscal_not_catalog';
+    public const ERROR_SCHEMA = 'oscal_schema';
+    public const ERROR_TOO_DEEP = 'oscal_too_deep';
+
+    /** Le contenu ressemble-t-il à un document JSON (et non à un CSV) ? */
+    public static function looksLikeJson(string $content): bool
+    {
+        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
+
+        return str_starts_with(ltrim($content), '{');
+    }
+
+    /**
+     * @param list<string> $annexACodes codes connus de l'Annexe A (« A.5.1 »)
+     * @return array{title: string, version: string,
+     *     rows: list<array{line: int, code: string, theme: string, title: string,
+     *     description: string, annex_a: list<string>}>,
+     *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
+     */
+    public static function parse(string $content, array $annexACodes): array
+    {
+        $result = ['title' => '', 'version' => '', 'rows' => [], 'errors' => []];
+        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
+        try {
+            $document = json_decode($content, false, self::MAX_JSON_DEPTH, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $exception) {
+            $reason = $exception->getCode() === JSON_ERROR_DEPTH ? self::ERROR_TOO_DEEP : self::ERROR_INVALID_JSON;
+            $result['errors'][] = self::error(0, '', $reason);
+
+            return $result;
+        }
+        if (!$document instanceof \stdClass || !($document->catalog ?? null) instanceof \stdClass) {
+            $result['errors'][] = self::error(0, '', self::ERROR_NOT_CATALOG);
+
+            return $result;
+        }
+        // Validation complète avant toute lecture : rien n'est retenu d'un document invalide.
+        $schemaErrors = OscalSchemaValidator::errors(OscalBuilder::MODEL_CATALOG, $document);
+        if ($schemaErrors !== []) {
+            foreach ($schemaErrors as $message) {
+                $result['errors'][] = self::error(0, '', self::ERROR_SCHEMA, mb_substr($message, 0, 500));
+            }
+
+            return $result;
+        }
+        $catalog = $document->catalog;
+        $result['title'] = mb_substr(OscalBuilder::line((string) ($catalog->metadata->title ?? ''), ''), 0, 255);
+        $result['version'] = mb_substr(OscalBuilder::line((string) ($catalog->metadata->version ?? ''), ''), 0, 255);
+
+        $annexA = [];
+        foreach ($annexACodes as $annexCode) {
+            $annexA[OscalBuilder::controlId(OscalBuilder::ANNEX_A, $annexCode)] = $annexCode;
+        }
+        $state = ['rows' => [], 'errors' => [], 'seen' => [], 'position' => 0, 'stop' => false];
+        self::walk($catalog, '', 0, $annexA, $state);
+        $result['rows'] = $state['rows'];
+        $result['errors'] = $state['errors'];
+
+        return $result;
+    }
+
+    /**
+     * Parcours d'un nœud (catalogue, groupe ou mesure) : ses mesures, puis ses groupes.
+     *
+     * @param array<string, string> $annexA identifiant OSCAL de l'Annexe A => code
+     * @param array{rows: list<array<string, mixed>>, errors: list<array<string, mixed>>,
+     *     seen: array<string, int>, position: int, stop: bool} $state
+     */
+    private static function walk(\stdClass $node, string $theme, int $depth, array $annexA, array &$state): void
+    {
+        if ($state['stop']) {
+            return;
+        }
+        if ($depth > self::MAX_NESTING) {
+            $state['errors'][] = self::error($state['position'], '', self::ERROR_TOO_DEEP);
+            $state['stop'] = true;
+
+            return;
+        }
+        foreach ((array) ($node->controls ?? []) as $control) {
+            if (!$control instanceof \stdClass || $state['stop']) {
+                continue;
+            }
+            self::control($control, $theme, $annexA, $state);
+            self::walk($control, $theme, $depth + 1, $annexA, $state);
+        }
+        foreach ((array) ($node->groups ?? []) as $group) {
+            if ($group instanceof \stdClass) {
+                $title = mb_substr(OscalBuilder::line((string) ($group->title ?? ''), ''), 0, 255);
+                self::walk($group, $title, $depth + 1, $annexA, $state);
+            }
+        }
+    }
+
+    /**
+     * Une mesure : ligne retenue ou rejet motivé (même format que l'import CSV).
+     *
+     * @param array<string, string> $annexA
+     * @param array{rows: list<array<string, mixed>>, errors: list<array<string, mixed>>,
+     *     seen: array<string, int>, position: int, stop: bool} $state
+     */
+    private static function control(\stdClass $control, string $theme, array $annexA, array &$state): void
+    {
+        $position = ++$state['position'];
+        if (count($state['rows']) >= CustomFrameworkCsv::MAX_ROWS) {
+            $state['errors'][] = self::error(
+                $position,
+                '',
+                CustomFrameworkCsv::ERROR_TOO_MANY_ROWS,
+                (string) CustomFrameworkCsv::MAX_ROWS
+            );
+            $state['stop'] = true;
+
+            return;
+        }
+        $code = OscalBuilder::line(self::label($control), '');
+        if (mb_strlen($code) > CustomFrameworkCsv::MAX_CODE_LENGTH) {
+            $state['errors'][] = self::error(
+                $position,
+                mb_substr($code, 0, CustomFrameworkCsv::MAX_CODE_LENGTH),
+                CustomFrameworkCsv::ERROR_CODE_TOO_LONG
+            );
+
+            return;
+        }
+        $key = mb_strtolower($code);
+        if (isset($state['seen'][$key])) {
+            $state['errors'][] = self::error(
+                $position,
+                $code,
+                CustomFrameworkCsv::ERROR_DUPLICATE_CODE,
+                (string) $state['seen'][$key]
+            );
+
+            return;
+        }
+        $mapped = [];
+        foreach ((array) ($control->links ?? []) as $link) {
+            $href = $link instanceof \stdClass ? (string) ($link->href ?? '') : '';
+            if (str_starts_with($href, '#') && isset($annexA[substr($href, 1)])) {
+                $mapped[$annexA[substr($href, 1)]] = true;
+            }
+        }
+        $state['seen'][$key] = $position;
+        $state['rows'][] = [
+            'line'        => $position,
+            'code'        => $code,
+            'theme'       => $theme,
+            'title'       => mb_substr(OscalBuilder::line((string) ($control->title ?? ''), $code), 0, 255),
+            'description' => mb_substr(
+                trim(implode("\n\n", self::statements((array) ($control->parts ?? []), 0))),
+                0,
+                self::MAX_DESCRIPTION_LENGTH
+            ),
+            'annex_a'     => array_keys($mapped),
+        ];
+    }
+
+    /** Libellé affiché de la mesure (propriété « label »), sinon son identifiant. */
+    private static function label(\stdClass $control): string
+    {
+        foreach ((array) ($control->props ?? []) as $prop) {
+            if (
+                $prop instanceof \stdClass && ($prop->name ?? '') === 'label'
+                && (!isset($prop->ns) || $prop->ns === 'http://csrc.nist.gov/ns/oscal')
+                && trim((string) ($prop->value ?? '')) !== ''
+            ) {
+                return (string) $prop->value;
+            }
+        }
+
+        return (string) ($control->id ?? '');
+    }
+
+    /**
+     * Texte des parties « statement » (et de leurs sous-parties), dans l'ordre du document.
+     *
+     * @param array<mixed> $parts
+     * @return list<string>
+     */
+    private static function statements(array $parts, int $depth, bool $inStatement = false): array
+    {
+        if ($depth > self::MAX_NESTING) {
+            return [];
+        }
+        $texts = [];
+        foreach ($parts as $part) {
+            if (!$part instanceof \stdClass) {
+                continue;
+            }
+            $statement = $inStatement || ($part->name ?? '') === 'statement';
+            if ($statement && trim((string) ($part->prose ?? '')) !== '') {
+                $texts[] = trim((string) $part->prose);
+            }
+            array_push($texts, ...self::statements((array) ($part->parts ?? []), $depth + 1, $statement));
+        }
+
+        return $texts;
+    }
+
+    /**
+     * @return array{line: int, code: string, reason: string, detail: string}
+     */
+    private static function error(int $line, string $code, string $reason, string $detail = ''): array
+    {
+        return ['line' => $line, 'code' => $code, 'reason' => $reason, 'detail' => $detail];
+    }
+}
