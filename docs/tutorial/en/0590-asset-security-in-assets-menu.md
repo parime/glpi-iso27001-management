@@ -9,7 +9,7 @@ devices.
      end of life, late patches, licences;
    - **Hardening**: automated technical checks, configuration compliance, disk encryption (the Active
      Directory audit is in **GRC & Compliance > Access and accounts**);
-   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager), Uptime Kuma, server management controllers;
+   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, server management controllers;
    - **Backups and network**: backups, mail and domains, network flow matrix;
    - **Sites and development**: physical security, secure development, code security.
 2. The tab bar at the top of each page shows one tab per theme; the second bar shows the pages of the
