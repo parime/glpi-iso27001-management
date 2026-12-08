@@ -568,8 +568,7 @@ final class McpTools implements McpToolProvider
         array $args,
         callable $format,
         bool $readItem = true
-    ): McpToolResult
-    {
+    ): McpToolResult {
         global $DB;
 
         $limit = (int) ($args['limit'] ?? self::DEFAULT_LIMIT);

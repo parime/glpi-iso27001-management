@@ -65,7 +65,8 @@ final class McpServer
         private readonly McpToolProvider $tools,
         private readonly array $serverInfo,
         private readonly string $instructions = '',
-    ) {}
+    ) {
+    }
 
     /**
      * Traite un message reçu sur le point d'entrée MCP.
@@ -294,8 +295,7 @@ final class McpServer
         array $params,
         stdClass $paramsObject,
         bool $modern
-    ): McpResponse
-    {
+    ): McpResponse {
         $name = $params['name'] ?? null;
         if (!is_string($name) || $name === '') {
             return self::invalidParams("Invalid params for tools/call: 'name' must be a string", $id, $method);

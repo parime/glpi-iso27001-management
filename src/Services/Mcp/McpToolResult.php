@@ -31,5 +31,6 @@ final class McpToolResult
     public function __construct(
         public readonly array $data,
         public readonly int $count,
-    ) {}
+    ) {
+    }
 }

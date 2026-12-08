@@ -64,7 +64,9 @@ final class McpServerTest extends TestCase
     {
         $test = $this;
         $provider = new class ($test) implements McpToolProvider {
-            public function __construct(private readonly McpServerTest $test) {}
+            public function __construct(private readonly McpServerTest $test)
+            {
+            }
 
             public function tools(): array
             {

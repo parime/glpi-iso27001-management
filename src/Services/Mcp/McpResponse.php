@@ -36,7 +36,8 @@ final class McpResponse
         public readonly string $tool = '',
         public readonly ?int $resultCount = null,
         public readonly bool $toolError = false,
-    ) {}
+    ) {
+    }
 
     /**
      * Réponse JSON (Content-Type exigé par le transport : application/json).
