@@ -102,7 +102,8 @@ class Cartography extends CommonGLPI
      */
     public static function tabItemtypes(): array
     {
-        return ['Computer', 'NetworkEquipment', 'Appliance', BusinessProcess::class];
+        // Issue #1329 : et les données métier (les processus qui les utilisent, ce qui les stocke).
+        return ['Computer', 'NetworkEquipment', 'Appliance', BusinessProcess::class, BusinessData::class];
     }
 
     /**
@@ -168,7 +169,7 @@ class Cartography extends CommonGLPI
     {
         $types = [
             'NetworkEquipment', 'Vlan', 'IPNetwork', 'Network', 'Computer', 'Software', 'Appliance',
-            'DatabaseInstance', BusinessProcess::class,
+            'DatabaseInstance', BusinessData::class, BusinessProcess::class,
         ];
         if (DockerSource::available()) {
             $types[] = Layers::DOCKER_SERVICE;
@@ -528,15 +529,22 @@ class Cartography extends CommonGLPI
     /**
      * Points de départ proposés quand aucun élément n'est choisi : processus métier (« de quoi
      * dépend-il ? »), applications avec leur environnement (lot 3 : « sur quoi tourne-t-elle ? ») et
-     * matériels réseau (« que touche leur panne ? »), dans les entités actives.
+     * matériels réseau (« que touche leur panne ? »), dans les entités actives. Issue #1329 : données
+     * métier (« quels processus l'utilisent ? »).
      *
      * @return array{processes: list<array<string, mixed>>, applications: list<array<string, mixed>>,
-     *     network: list<array<string, mixed>>}
+     *     network: list<array<string, mixed>>, data: list<array<string, mixed>>}
      */
     public static function entryPoints(int $limit = 30): array
     {
         $dbu = new DbUtils();
-        $out = ['processes' => [], 'applications' => [], 'network' => []];
+        $out = ['processes' => [], 'applications' => [], 'network' => [], 'data' => []];
+        if ((bool) BusinessData::canView()) {
+            $where = $dbu->getEntitiesRestrictCriteria(BusinessData::getTable(), '', '', true);
+            foreach ((new BusinessData())->find($where, ['name'], $limit) as $row) {
+                $out['data'][] = self::describe(ImpactGraph::key(BusinessData::class, (int) $row['id']));
+            }
+        }
         if ((bool) BusinessProcess::canView()) {
             $where = $dbu->getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
             foreach ((new BusinessProcess())->find($where, ['name'], $limit) as $row) {
