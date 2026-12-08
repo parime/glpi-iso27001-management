@@ -1,0 +1,121 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #883 : programme unique ou répété par cycle, relances et historique des cycles. #}
+<div class="card mt-4" id="grc-training-programme">
+  <div class="card-body">
+    <h4><i class="ti ti-repeat me-1"></i>{{ __('Programme and cycles', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Opening a cycle creates a new session of this training with the participants of this form, to be done before the due date: it is the new obligation of each of them. The sessions of the previous cycles stay, with their results, as evidence of the training over time.', 'grcmanager') }}
+    </p>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% if p.settings.cycle_months > 0 %}
+        <span class="badge bg-blue-lt fs-5"><i class="ti ti-repeat me-1"></i>{{ __('Repeated every %d months', 'grcmanager')|format(p.settings.cycle_months) }}</span>
+      {% else %}
+        <span class="badge bg-secondary-lt fs-5"><i class="ti ti-number-1 me-1"></i>{{ __('Single programme', 'grcmanager') }}</span>
+      {% endif %}
+      <span class="badge bg-azure-lt fs-5"><i class="ti ti-users me-1"></i>{{ __('%d participant(s) called at each cycle', 'grcmanager')|format(p.roster_count) }}</span>
+      <span class="badge bg-azure-lt fs-5"><i class="ti ti-bell me-1"></i>{{ __('Reminders: %1$d, every %2$d days', 'grcmanager')|format(p.reminders.count, p.reminders.delay) }}</span>
+      {% if p.next_start %}
+        <span class="badge bg-green-lt fs-5"><i class="ti ti-calendar-event me-1"></i>{{ __('Next cycle: %s', 'grcmanager')|format(p.next_start) }}</span>
+      {% endif %}
+    </div>
+
+    {% if p.settings.cycle_months > 0 and not p.cron_active %}
+      <div class="alert alert-warning">
+        <i class="ti ti-alert-triangle me-1"></i>{{ __('The automatic task "trainingcycle" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task.', 'grcmanager') }}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{{ p.action }}" class="row g-3 align-items-end mb-3">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="trainings_id" value="{{ p.training_id }}">
+      <fieldset class="row g-3 m-0 p-0" {{ p.can_edit ? '' : 'disabled' }}>
+        <div class="col-md-3">
+          <label class="form-label" for="grc-cycle-months">{{ __('Repeat every (months)', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-cycle-months" name="cycle_months" min="0" max="{{ p.max_cycle_months }}" value="{{ p.settings.cycle_months }}">
+          <div class="form-hint">{{ __('0: single programme. 12: once a year.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="grc-cycle-due">{{ __('Time to do it (days)', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-cycle-due" name="cycle_due_days" min="1" max="{{ p.max_due_days }}" value="{{ p.settings.cycle_due_days }}">
+          <div class="form-hint">{{ __('Due date of each cycle, counted from its opening.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="grc-cycle-delay">{{ __('Days between two reminders', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-cycle-delay" name="reminder_delay_days" min="1" max="{{ p.max_delay }}"
+                 value="{{ p.settings.reminder_delay_days >= 0 ? p.settings.reminder_delay_days : '' }}" placeholder="{{ p.defaults.delay }}">
+          <div class="form-hint">{{ __('Empty: default value of the plugin settings (%d).', 'grcmanager')|format(p.defaults.delay) }}</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="grc-cycle-count">{{ __('Number of reminders', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-cycle-count" name="reminder_count" min="0" max="{{ p.max_count }}"
+                 value="{{ p.settings.reminder_count >= 0 ? p.settings.reminder_count : '' }}" placeholder="{{ p.defaults.count }}">
+          <div class="form-hint">{{ __('Empty: default value of the plugin settings (%d). 0: no reminder.', 'grcmanager')|format(p.defaults.count) }}</div>
+        </div>
+      </fieldset>
+      {% if p.can_edit %}
+        <div class="col-12 d-flex flex-wrap gap-2">
+          <button type="submit" name="save_programme" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+          {% if p.next_start %}
+            {% if p.roster_count > 0 %}
+              <button type="submit" name="open_cycle" value="1" class="btn btn-secondary"
+                      onclick="return confirm('{{ __('Open a new cycle now? A session is created with the participants of this programme.', 'grcmanager')|e('js') }}');">
+                <i class="ti ti-player-play me-1"></i>{{ p.history is empty ? __('Open the first cycle', 'grcmanager') : __('Open the next cycle now', 'grcmanager') }}
+              </button>
+            {% else %}
+              <span class="text-muted align-self-center"><i class="ti ti-info-circle me-1"></i>{{ __('Add participants to this training to open a cycle.', 'grcmanager') }}</span>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+
+    <h5><i class="ti ti-history me-1"></i>{{ __('History of the cycles', 'grcmanager') }}</h5>
+    {% if p.history is empty %}
+      <div class="alert alert-secondary mb-0">{{ __('No cycle opened yet.', 'grcmanager') }}</div>
+    {% else %}
+      <table class="table table-hover card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Cycle', 'grcmanager') }}</th>
+            <th>{{ __('Session', 'grcmanager') }}</th>
+            <th>{{ __('Opened on', 'grcmanager') }}</th>
+            <th>{{ __('Due date', 'grcmanager') }}</th>
+            <th>{{ __('Done', 'grcmanager') }}</th>
+            <th>{{ __('Pass rate', 'grcmanager') }}</th>
+            <th>{{ __('Reminders sent', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in p.history %}
+            <tr>
+              <td>{{ c.number }}{% if c.by_task %} <span class="badge bg-secondary-lt" title="{{ __('Opened by the automatic task', 'grcmanager') }}"><i class="ti ti-robot"></i><span class="visually-hidden">{{ __('Opened by the automatic task', 'grcmanager') }}</span></span>{% endif %}</td>
+              <td>{% if c.url %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}<span class="text-muted">{{ __('Session deleted', 'grcmanager') }}</span>{% endif %}</td>
+              <td>{{ c.start }}</td>
+              <td>
+                {{ c.due }}
+                {% if c.is_late %}<span class="badge bg-red-lt"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Late', 'grcmanager') }}</span>{% endif %}
+              </td>
+              <td>{{ c.done }} / {{ c.total }}</td>
+              <td>{% if c.rate.rate is not null %}{{ c.rate.passed }} / {{ c.rate.assessed }} ({{ c.rate.rate }} %){% endif %}</td>
+              <td>{{ c.reminders }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+</div>

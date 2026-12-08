@@ -23,12 +23,14 @@ namespace GlpiPlugin\Grcmanager\Services\Network;
  * Issue #144, phase 3 : vue zone × zone de la matrice des flux. Chaque flux actif est compté dans
  * la case (zone source, zone destination) ; la case prend la couleur du pire contrôle de ses flux.
  * Regroupé par préfixe (« SITE_A_SRV_BDD » → « SITE_A »… au premier séparateur), la même vue donne
- * la matrice entre sites.
+ * la matrice entre sites. Issue #832 : regroupé par lieu GLPI, chaque extrémité est rangée dans son
+ * site (saisi sur le flux ou lieu de l'actif lié), fourni déjà résolu par l'appelant.
  */
 final class NetworkFlowMatrix
 {
     public const GROUP_ZONE = 'zone';
     public const GROUP_PREFIX = 'prefix';
+    public const GROUP_SITE = 'site';
 
     /** Au-delà, la vue n'est plus lisible : elle est tronquée et le signale. */
     public const MAX_ZONES = 60;
@@ -38,23 +40,33 @@ final class NetworkFlowMatrix
     public const LEVEL_BLOCKING = 2;
 
     /**
-     * @param list<array{id: int, source: string, destination: string, checks: list<string>}> $flows
-     *     zones déjà résolues (libellé lisible de chaque extrémité) et contrôles déjà calculés
+     * @param list<array{id: int, source: string, destination: string, checks: list<string>,
+     *     source_site?: string, destination_site?: string}> $flows
+     *     zones déjà résolues (libellé lisible de chaque extrémité, et nom de son site pour le
+     *     regroupement par lieu GLPI) et contrôles déjà calculés
+     * @param (callable(string): bool)|null $isBlocking contrôle bloquant ; par défaut ceux de la
+     *     matrice des flux
      * @return array{sources: list<string>, destinations: list<string>,
      *     cells: array<string, array<string, array{count: int, level: int, ids: list<int>}>>,
      *     truncated: bool, total: int}
      */
-    public static function build(array $flows, string $group = self::GROUP_ZONE): array
+    public static function build(array $flows, string $group = self::GROUP_ZONE, ?callable $isBlocking = null): array
     {
+        $isBlocking ??= NetworkFlowRules::isBlocking(...);
         $cells = [];
         $sources = [];
         $destinations = [];
         foreach ($flows as $flow) {
-            $source = self::zone($flow['source'], $group);
-            $destination = self::zone($flow['destination'], $group);
+            if ($group === self::GROUP_SITE) {
+                $source = ($flow['source_site'] ?? '') !== '' ? (string) $flow['source_site'] : '?';
+                $destination = ($flow['destination_site'] ?? '') !== '' ? (string) $flow['destination_site'] : '?';
+            } else {
+                $source = self::zone($flow['source'], $group);
+                $destination = self::zone($flow['destination'], $group);
+            }
             $level = self::LEVEL_OK;
             foreach ($flow['checks'] as $check) {
-                $level = max($level, NetworkFlowRules::isBlocking($check) ? self::LEVEL_BLOCKING : self::LEVEL_WARNING);
+                $level = max($level, $isBlocking($check) ? self::LEVEL_BLOCKING : self::LEVEL_WARNING);
             }
             $cell = $cells[$source][$destination] ?? ['count' => 0, 'level' => self::LEVEL_OK, 'ids' => []];
             $cell['count']++;

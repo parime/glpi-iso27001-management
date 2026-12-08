@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #884 : bouton « Exporter en OSCAL » (format d'échange du NIST entre outils de GRC). Reçoit
+   oscal_menu (OscalExport::menu()) : une entrée par document, vide sans droit de lecture. #}
+{% if oscal_menu is not empty %}
+   <div class="dropdown">
+      <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+              title="{{ __('OSCAL is the open exchange format of the NIST, read by other GRC tools.', 'grcmanager') }}">
+         <i class="ti ti-file-export me-1"></i>{{ __('Export to OSCAL', 'grcmanager') }}
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+         <li><h6 class="dropdown-header">{{ __('JSON file for another GRC tool', 'grcmanager') }}</h6></li>
+         {% for entry in oscal_menu %}
+            <li>
+               <a class="dropdown-item d-flex align-items-start" href="{{ entry.url }}">
+                  <i class="ti {{ entry.icon }} me-2 mt-1"></i>
+                  <span>{{ entry.label }}<br><small class="text-secondary">{{ entry.hint }}</small></span>
+               </a>
+            </li>
+         {% endfor %}
+      </ul>
+   </div>
+{% endif %}

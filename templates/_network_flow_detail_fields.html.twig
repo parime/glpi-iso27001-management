@@ -1,0 +1,53 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #832 : protocole applicatif, chiffrement et sites d'un flux (NetworkFlowDetail::formData()).
+   Champs envoyés dans « _detail[...] » et enregistrés par NetworkFlow::post_addItem() /
+   post_updateItem(). Vide = déduit (protocole d'après le port, site d'après le lieu de l'actif). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+{% set d = detail.values %}
+{{ fields.smallTitle(__('Application protocol and sites', 'grcmanager'), 'ti ti-world-share') }}
+{% set protocol_hint = detail.suggested_label != ''
+   ? __('Empty: deduced from the port (%s).', 'grcmanager')|format(detail.suggested_label)
+   : __('Empty: deduced from the port when it is a well-known port (IANA registry).', 'grcmanager') %}
+{{ fields.dropdownArrayField('_detail[app_protocol]', d.app_protocol, detail.protocols, __('Application protocol', 'grcmanager'), {
+   'display_emptychoice': true,
+   'add_field_html': hints.hint(protocol_hint),
+}) }}
+{% set encryption_hint = detail.effective_encrypted == 'yes'
+   ? __('Empty: deduced from the protocol (encrypted).', 'grcmanager')
+   : (detail.effective_encrypted == 'no'
+      ? __('Empty: deduced from the protocol (not encrypted).', 'grcmanager')
+      : __('Empty: unknown, no check.', 'grcmanager')) %}
+{{ fields.dropdownArrayField('_detail[is_encrypted]', d.is_encrypted, detail.encryption_choices, __('Encryption', 'grcmanager'), {
+   'display_emptychoice': true,
+   'add_field_html': hints.hint(encryption_hint),
+}) }}
+{% for side in ['source', 'destination'] %}
+   {% set site_hint = detail.deduced[side] != ''
+      ? __('Empty: location of the linked asset (%s).', 'grcmanager')|format(detail.deduced[side])
+      : __('Empty: location of the linked asset, if it has one.', 'grcmanager') %}
+   {{ fields.dropdownField('Location', '_detail[' ~ side ~ '_locations_id]', d[side ~ '_locations_id'],
+      side == 'source' ? __('Source site', 'grcmanager') : __('Destination site', 'grcmanager'), {
+      'entity': -1,
+      'add_field_html': hints.hint(site_hint),
+   }) }}
+{% endfor %}
+{% if detail.inter_site %}
+   <div class="col-12 mb-3" id="grc-networkflow-intersite">
+      <span class="badge bg-purple-lt"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Inter-site flow', 'grcmanager') }}</span>
+      {{ detail.site_names.source }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ detail.site_names.destination }}
+   </div>
+{% endif %}

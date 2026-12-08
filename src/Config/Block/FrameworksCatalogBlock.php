@@ -51,6 +51,8 @@ final class FrameworksCatalogBlock extends FrameworkFamilyBlock
             FrameworkSelection::NIST_CSF,
             FrameworkSelection::CIS_CONTROLS,
             FrameworkSelection::SCF,
+            // Issue #880 : menaces sur l'IA, mesures d'atténuation reliées à l'Annexe A (indicatif).
+            FrameworkSelection::MITRE_ATLAS,
         ];
     }
 }
