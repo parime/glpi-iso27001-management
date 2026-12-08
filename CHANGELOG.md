@@ -7,6 +7,108 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.105.0] - 2026-12-08
+
+### Added
+
+- **Simulation de Monte-Carlo des pertes** (issue #1183, dernier lot, après le registre des événements
+  de perte et l'estimation financière #541) : GRC & Conformité > Analyses de risques > Pertes financières >
+  Simulation des pertes (onglet replié partagé avec les événements de perte).
+  Chaque année simulée tire le nombre de pertes de chaque risque (loi de Poisson sur sa fréquence
+  annuelle) et leur montant : loi bêta-PERT sur la fourchette minimum, probable, maximum de
+  l'estimation financière, ou, sans estimation, loi lognormale ajustée sur les pertes réelles des trois
+  dernières années (la moyenne simulée retrouve alors la perte annuelle attendue). Perte annuelle par
+  risque et pour le portefeuille avant et après traitement : année moyenne, P50, P90, P95, P99,
+  probabilité d'une perte dans l'année, courbe de dépassement de perte (probabilité de dépasser chaque
+  montant), méthode expliquée à l'écran. Calcul à la demande (droit de modifier le registre des
+  risques), résultat gardé par périmètre d'entités : l'ouverture de la page ne calcule rien et signale
+  un résultat antérieur à une modification des risques ou des pertes. Graine reproductible et nombre
+  d'années simulées (1 000 à 50 000, réduit automatiquement avec beaucoup de risques) réglables dans
+  Configuration > onglet Risques.
+
+- **Données métier, distinctes des actifs informatiques** (issue #1329, mesures A.5.9, A.5.12 et
+  A.5.30). Nouvelle page **Assistance > Crise et continuité > Données métier** : chaque donnée
+  (fichier clients, paie, plans de fabrication...) a un responsable, une classification C/I/D, un
+  RPO (perte de données maximale admissible) et l'indication des données personnelles. L'onglet
+  **Processus métier** de la donnée et le nouvel onglet **Données métier** du processus lient les
+  deux, avec l'usage (crée, modifie, lit) : on part du processus comme de la donnée. Un processus
+  qui crée ou modifie la donnée lui impose son RPO, et un écart est signalé. L'onglet **Stockage et
+  traitement** liste les applications, bases, serveurs ou fournisseurs qui la stockent ou la
+  traitent, et signale ceux qui ne tiennent pas son RPO ; l'élément montre à son tour un onglet
+  **Données métier**. La **cartographie du SI** a une couche **Données métier** entre les
+  applications et les processus (une donnée n'apparaît plus parmi les serveurs) et propose de
+  partir d'une donnée. Dans le **registre des risques**, une donnée métier se lie comme actif
+  support (champ **Données métier liées**, onglet **Risques** de la donnée), avec sa propre
+  classification C/I/D.
+
+- **Dossier d'homologation de sécurité d'un système d'information** (issue #547, RGS et PSSIE) :
+  onglet **Homologation** sur la fiche de l'application (Gestion > Applications) et liste des
+  systèmes homologués, en attente de décision, bientôt échus et expirés dans GRC >
+  **Réglementations** > **Homologations de sécurité**. Le dossier est rattaché à l'application, au
+  besoin au processus métier, et assemble sans rien recopier l'étude EBIOS RM, les risques du
+  registre (retenus, issus de l'étude ou liés au processus) avec leurs mesures de l'Annexe A, les
+  risques résiduels acceptés et les dérogations. Entité et visibilité dans les sous-entités comme
+  les autres registres ; un objet lié n'est montré qu'à qui peut le lire.
+- **Soumission et décision** : la soumission fige le dossier PDF dans un document de GLPI (lisible
+  avec les seuls droits du dossier) avec son empreinte SHA-256 ; l'autorité d'homologation signe la
+  décision (homologation, autorisation provisoire ou refus, date, durée, réserves) dans sa session
+  GLPI, ou une décision signée sur papier est enregistrée avec le document joint. Celui qui soumet
+  le dossier ne le signe pas comme autorité. Échéance calculée, jamais de statut changé
+  automatiquement.
+- **Rappel avant l'échéance** : tâche automatique `accreditationreminder` (mode externe) qui ouvre
+  un ticket de renouvellement pour le responsable du dossier, lié à l'application, une fois par
+  dossier.
+- **Réglages** dans Configuration > Plugins > GRC Manager, onglet **Mesures, audits et preuves** :
+  délai du rappel, durée de validité et autorité d'homologation proposées.
+
+- **Règlement d'exécution NIS2 (UE) 2024/2690** (issue #617) : référentiel facultatif, désactivé par
+  défaut (Configuration > onglet Référentiels, famille « Réglementations européennes »), pour les
+  fournisseurs de services DNS, registres de noms de domaine, fournisseurs d'informatique en nuage, de
+  centres de données, de réseaux de diffusion de contenu, de services gérés et de sécurité gérés,
+  places de marché, moteurs de recherche, réseaux sociaux et prestataires de services de confiance.
+  Les 49 points de l'annexe, regroupés selon ses 13 thèmes avec leur intitulé officiel et un résumé,
+  sur une carte de la page Référentiels (source EUR-Lex et version du Journal officiel du
+  18 octobre 2024) ; correspondance vers les articles NIS2 (article 21 §2) et vers l'Annexe A
+  d'ISO 27001, chaque mesure justifiée par un point précis de l'annexe ; badges sur les mesures, taux
+  dans l'évaluation par référentiel et au tableau de bord. Les critères d'incident important des
+  articles 3 à 14, texte officiel par type d'entité, sont rappelés dans les notifications
+  réglementaires d'un incident de sécurité.
+
+- **Virtualisation : Proxmox VE et vCenter en lecture seule** (issue #840, mesures A.5.9 et A.8.14).
+  Parc > Sécurité du parc, groupe Supervision, onglet « Virtualisation » : hôtes, clusters et VM lus
+  par l'API REST de Proxmox VE (jeton d'API, rôle PVEAuditor) et de vCenter (compte en lecture seule),
+  rapprochés des ordinateurs GLPI (identifiant SMBIOS, nom, adresse) ; VM absentes de GLPI, instantanés
+  Proxmox VE plus anciens que l'âge maximal (onglet Parc de la configuration), VM critiques sans haute
+  disponibilité et VM critiques ou d'un même processus métier concentrées sur un seul hôte. Onglet
+  « Virtualisation » sur la fiche Ordinateur (VM ou hôte), source de la vue sécurité 360°, preuve des
+  mesures et trois indicateurs de risque. Connexions dans Configuration > Connecteurs avec « Tester la
+  connexion » ; secrets chiffrés ; lecture automatique quotidienne désactivée par défaut. Rien n'est
+  jamais lancé ni modifié dans les hyperviseurs ; les instantanés vCenter ne sont pas exposés par son
+  API REST.
+
+- **Page de confiance (Trust Center) servie par GLPI, désactivée par défaut** (issue #874) : une page
+  publique où les clients et prospects lisent ce que l'organisation choisit de partager, élément par
+  élément : certificats (organisme, date de validité, fichier), résumé de la SoA par thème (mesures
+  applicables, mises en œuvre, exclues), politiques approuvées (titre, version, date d'approbation),
+  réponses validées de la bibliothèque des questionnaires clients (#544) en questions fréquentes, et
+  documents. Chaque élément est créé non publié et réservé ; un élément « réservé » n'est que nommé
+  sur la page, son contenu s'ouvre avec un lien d'accès personnel accordé après un accord de
+  confidentialité (expirant, révocable, limité à l'entité qui l'accorde et à ses sous-entités).
+  Une politique qui n'est plus approuvée, une réponse retirée ou un certificat expiré disparaît seul
+  de la page. Exploitation : GRC > Organisation du SMSI, onglet « Page de confiance » (éléments,
+  liens d'accès, consultations) ; réglages : Configuration > onglet Général (activation, adresse
+  publique, nom affiché, durée par défaut des liens).
+
+### Security
+
+- Page publique sans session GLPI sur le modèle du lien sécurisé des fournisseurs (#865) : jeton de
+  32 octets dont seule l'empreinte SHA-256 est gardée, recherche par index puis comparaison en temps
+  constant, téléchargements par clé aléatoire (aucun identifiant à énumérer), lecture seule,
+  en-têtes de sécurité (CSP sans script, pas de cadre ni de référent, pas d'indexation), débit
+  limité par adresse IP et par lien, aucune entité ni utilisateur affiché, chaque consultation faite
+  avec un lien journalisée (table dédiée et journal d'audit sécurité, avec l'adresse IP). Ouvrir la
+  page exige le droit de configuration de GLPI en plus du droit du plugin.
+
 ## [2.104.0] - 2026-12-07
 
 ### Added
