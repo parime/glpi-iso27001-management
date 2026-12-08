@@ -165,7 +165,11 @@ class Delegation extends DelegationBase
         ])->current();
         if (
             !is_array($user)
-            || !DelegationRules::isWithinPeriod($user['substitution_start_date'], $user['substitution_end_date'], self::now())
+            || !DelegationRules::isWithinPeriod(
+                $user['substitution_start_date'],
+                $user['substitution_end_date'],
+                self::now()
+            )
         ) {
             return [];
         }

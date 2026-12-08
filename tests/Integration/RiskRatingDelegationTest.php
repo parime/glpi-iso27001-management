@@ -41,7 +41,10 @@ final class RiskRatingDelegationTest extends GrcmanagerIntegrationTestCase
             'users_id_substitute' => $this->substitute,
         ]);
         DelegationConfig::save([DelegationRules::TYPE_RATING_APPROVAL]);
-        $this->group = (int) (new Group())->add(['name' => 'Comite des risques ' . random_int(1000, 9999), 'entities_id' => 0]);
+        $this->group = (int) (new Group())->add([
+            'name'        => 'Comite des risques ' . random_int(1000, 9999),
+            'entities_id' => 0,
+        ]);
         (new Group_User())->add(['groups_id' => $this->group, 'users_id' => $this->holder]);
         Config::setConfigurationValues('plugin:grcmanager', [
             RatingApprovalSettings::ENABLED_KEY => '1',
@@ -94,11 +97,15 @@ final class RiskRatingDelegationTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(RiskRatingRequest::canDecide($request, $this->substitute));
         $this->assertTrue(RiskRatingRequest::canDecideOnBehalf($request, $this->holder, $this->substitute));
         // Il est prévenu avec le titulaire et voit la demande dans sa file de Mon espace.
-        $this->assertEqualsCanonicalizing([$this->holder, $this->substitute], RiskRatingRequest::stepDeciders($request));
+        $this->assertEqualsCanonicalizing(
+            [$this->holder, $this->substitute],
+            RiskRatingRequest::stepDeciders($request)
+        );
         $onBehalf = RiskRatingRequest::pendingOnBehalf($this->substitute);
         $this->assertSame([$requestId], array_map('intval', array_column($onBehalf, 'id')));
         $this->assertSame($this->holder, (int) $onBehalf[0]['on_behalf_of']);
-        $this->assertContains('rating_approval', array_column(MySpaceProvider::items($this->substitute, date('Y-m-d')), 'source'));
+        $items = MySpaceProvider::items($this->substitute, date('Y-m-d'));
+        $this->assertContains('rating_approval', array_column($items, 'source'));
         $view = RiskRatingRequest::present($request, $this->substitute);
         $this->assertSame([$this->holder], array_column($view['on_behalf'], 'id'));
 
