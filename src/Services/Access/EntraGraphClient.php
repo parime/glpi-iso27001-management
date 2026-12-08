@@ -83,7 +83,8 @@ final class EntraGraphClient implements MfaDirectoryReader
      * d'application la moins privilégiée qui l'autorise d'après la page de la requête, et le besoin
      * d'une licence Entra ID P1/P2. « feature » : mfa (couverture MFA) ou shares (droits Microsoft 365).
      * - rapport : https://learn.microsoft.com/en-us/graph/api/authenticationmethodsroot-list-userregistrationdetails?view=graph-rest-1.0
-     * - organisation (domaines vérifiés) : https://learn.microsoft.com/en-us/graph/api/organization-get?view=graph-rest-1.0
+     * - organisation (domaines vérifiés) :
+     *   https://learn.microsoft.com/en-us/graph/api/organization-get?view=graph-rest-1.0
      * - sites : https://learn.microsoft.com/en-us/graph/api/site-getallsites?view=graph-rest-1.0
      * - comptes : https://learn.microsoft.com/en-us/graph/api/user-list?view=graph-rest-1.0
      * - équipes : https://learn.microsoft.com/en-us/graph/teams-list-all-teams et

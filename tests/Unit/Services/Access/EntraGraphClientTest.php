@@ -246,9 +246,9 @@ final class EntraGraphClientTest extends TestCase
 
     /**
      * #1086 : sans licence Microsoft Entra ID P1/P2, Graph répond par l'erreur documentée
-     * « Authentication_RequestFromNonPremiumTenantOrB2CTenant » (corps repris de
-     * https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/users-groups-entra-apis/b2c-or-tenant-premium-license-sign-in-activities ;
-     * le statut n'y est pas donné : 403 ici, le code du corps fait foi).
+     * « Authentication_RequestFromNonPremiumTenantOrB2CTenant », corps repris de
+     * https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/users-groups-entra-apis/b2c-or-tenant-premium-license-sign-in-activities
+     * (le statut n'y est pas donné : 403 et 400 ici, le code du corps fait foi).
      */
     public function testMissingPremiumLicenceIsReportedAsSuch(): void
     {
