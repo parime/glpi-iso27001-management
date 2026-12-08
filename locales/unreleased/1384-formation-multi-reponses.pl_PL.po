@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$d right out of %2$d"
+msgstr "%1$d poprawnych z %2$d"
+
+#, php-format
+msgid "%1$d times (%2$d %%)"
+msgstr "%1$d razy (%2$d %%)"
+
+msgid "1 for the first line, 2 for the second... Several right answers: separate them with commas, for example \"1, 3\". The answers are shown to each participant in a different order."
+msgstr "1 dla pierwszego wiersza, 2 dla drugiego... Kilka poprawnych odpowiedzi: oddziel je przecinkami, na przykład \"1, 3\". Odpowiedzi są pokazywane każdemu uczestnikowi w innej kolejności."
+
+#, php-format
+msgid "A question counts as right only with all the right answers and no wrong one. Success rate: well understood from %1$d %%, to reinforce from %2$d %%, misunderstood below."
+msgstr "Pytanie jest zaliczone tylko przy wszystkich poprawnych odpowiedziach i żadnej błędnej. Wskaźnik poprawnych odpowiedzi: dobrze zrozumiane od %1$d %%, do utrwalenia od %2$d %%, poniżej źle zrozumiane."
+
+msgid "All entities"
+msgstr "Wszystkie jednostki"
+
+msgid "All sessions"
+msgstr "Wszystkie sesje"
+
+msgid "Answered right"
+msgstr "Poprawne odpowiedzi udzielone"
+
+#, php-format
+msgid "Back to the training: %s"
+msgstr "Powrót do szkolenia: %s"
+
+msgid "Give the numbers of the right answers, as shown in the list, separated by commas."
+msgstr "Podaj numery poprawnych odpowiedzi, tak jak na liście, oddzielone przecinkami."
+
+#, php-format
+msgid "Misunderstood questions (under %d %%)"
+msgstr "Źle zrozumiane pytania (poniżej %d %%)"
+
+msgid "Misunderstood"
+msgstr "Źle zrozumiane"
+
+msgid "Most chosen wrong answers"
+msgstr "Najczęściej wybierane błędne odpowiedzi"
+
+msgid "Never asked"
+msgstr "Nigdy nie zadane"
+
+msgid "Numbers of the right answers"
+msgstr "Numery poprawnych odpowiedzi"
+
+msgid "Only totals are shown: no name and no individual answer. The results of each person stay on the participants tab of the sessions."
+msgstr "Pokazywane są tylko sumy: bez nazwisk i bez indywidualnych odpowiedzi. Wyniki każdej osoby pozostają na karcie uczestników sesji."
+
+msgid "Questions never asked"
+msgstr "Pytania nigdy nie zadane"
+
+msgid "Right answers"
+msgstr "Poprawne odpowiedzi"
+
+msgid "Scoring rule: with several right answers, the participant ticks boxes and the question counts as right only with all the right answers and no wrong one (no partial points)."
+msgstr "Zasada oceniania: przy kilku poprawnych odpowiedziach uczestnik zaznacza pola, a pytanie jest zaliczone tylko przy wszystkich poprawnych odpowiedziach i żadnej błędnej (bez punktów częściowych)."
+
+msgid "See which questions of this training are well understood and which ones are not, from the quizzes sent by the participants. A question often failed shows a point of the awareness programme to explain again; the most chosen wrong answers show the usual misunderstandings. This is evidence of the effectiveness of awareness for an auditor (ISO 27001, A.6.3)."
+msgstr "Zobacz, które pytania tego szkolenia są dobrze zrozumiane, a które nie, na podstawie quizów wysłanych przez uczestników. Pytanie często błędnie rozwiązywane wskazuje punkt programu świadomości do ponownego wyjaśnienia; najczęściej wybierane błędne odpowiedzi pokazują typowe nieporozumienia. To dowód skuteczności działań uświadamiających dla audytora (ISO 27001, A.6.3)."
+
+msgid "Sent from"
+msgstr "Wysłane od"
+
+msgid "Sent until"
+msgstr "Wysłane do"
+
+msgid "Session or cycle"
+msgstr "Sesja lub cykl"
+
+msgid "Several right answers"
+msgstr "Kilka poprawnych odpowiedzi"
+
+msgid "Statistics of this question"
+msgstr "Statystyki tego pytania"
+
+msgid "Statistics per question"
+msgstr "Statystyki według pytań"
+
+msgid "Success rate (percent)"
+msgstr "Wskaźnik poprawnych odpowiedzi (procent)"
+
+msgid "Success rate"
+msgstr "Wskaźnik poprawnych odpowiedzi"
+
+msgid "Tick every right answer: the question counts as right only with all the right answers and no wrong one."
+msgstr "Zaznacz każdą poprawną odpowiedź: pytanie jest zaliczone tylko przy wszystkich poprawnych odpowiedziach i żadnej błędnej."
+
+msgid "Times asked"
+msgstr "Liczba zadań"
+
+msgid "To reinforce"
+msgstr "Do utrwalenia"
+
+msgid "Well understood"
+msgstr "Dobrze zrozumiane"
+
+#, php-format
+msgid "including %d without answer"
+msgstr "w tym %d bez odpowiedzi"

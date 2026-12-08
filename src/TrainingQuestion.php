@@ -278,6 +278,9 @@ class TrainingQuestion extends CommonGLPI
             'attempts'      => TrainingAttempt::countSubmitted($bankId),
             'can_edit'      => $bank->can($bankId, UPDATE),
             'action'        => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingquestion.form.php',
+            // Issue #1384 : statistiques par question (taux agrégés), droit de lecture.
+            'stats_url'     => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingquestion.stats.php?trainings_id='
+                . $bankId,
         ]);
 
         return true;

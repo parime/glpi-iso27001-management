@@ -85,7 +85,13 @@
   </div>
 </div>
 
-<h4><i class="ti ti-help-circle me-1"></i>{{ __('Questions', 'grcmanager') }}</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h4 class="mb-0"><i class="ti ti-help-circle me-1"></i>{{ __('Questions', 'grcmanager') }}</h4>
+  {% if questions is not empty %}
+    {# Issue #1384 : taux de réussite par question, réponses fausses les plus choisies. #}
+    <a href="{{ stats_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Statistics per question', 'grcmanager') }}</a>
+  {% endif %}
+</div>
 {% if questions is empty %}
   <div class="alert alert-secondary">{{ __('The bank is empty: this training has no online quiz yet.', 'grcmanager') }}</div>
 {% else %}
@@ -108,6 +114,7 @@
             {% if q.multiple %}
               <div><span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-checks me-1" aria-hidden="true"></i>{{ __('Several right answers', 'grcmanager') }}</span></div>
             {% endif %}
+            <div class="mt-1"><a href="{{ stats_url }}#grc-qstat-{{ q.id }}" class="text-decoration-underline small"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Statistics of this question', 'grcmanager') }}</a></div>
           </td>
           <td>
             <ol class="mb-0 ps-3">
