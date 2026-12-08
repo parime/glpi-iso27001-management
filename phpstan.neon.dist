@@ -74,6 +74,8 @@ parameters:
         - src/Services/Risk/LossCriteriaConfig.php
         # Issue #541 : réglages de l'estimation financière (Config et Html de GLPI).
         - src/Services/Risk/FinancialEstimateSettings.php
+        # Issue #885 : réglages de la validation des modifications de cotation (Config de GLPI).
+        - src/Services/Risk/RatingApprovalSettings.php
         # Issue #109 : lit la table d'assetsign via le global $DB, Plugin et Session, même raison.
         - src/Services/Control/AssetsignEvidenceProvider.php
         # Issue #368 : lit les tables du plugin Wazuh via le global $DB, Plugin et Computer, même raison.

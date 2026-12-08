@@ -41,7 +41,8 @@ $usersId = (int) Session::getLoginUserID();
 
 if (isset($_POST['withdraw'])) {
     if (RiskRatingRequest::withdraw($requestId, $usersId)) {
-        Session::addMessageAfterRedirect(htmlescape(__('Request withdrawn: the current rating is unchanged.', 'grcmanager')));
+        $message = __('Request withdrawn: the current rating is unchanged.', 'grcmanager');
+        Session::addMessageAfterRedirect(htmlescape($message));
     } else {
         Session::addMessageAfterRedirect(
             htmlescape(__('This request cannot be withdrawn.', 'grcmanager')),

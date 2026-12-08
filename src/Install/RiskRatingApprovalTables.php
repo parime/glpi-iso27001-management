@@ -47,7 +47,7 @@ final class RiskRatingApprovalTables implements FeatureTables
                 `plugin_grcmanager_risks_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Risque concerne',
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Entite du risque a la demande',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Auteur de la demande',
-                `status` varchar(16) NOT NULL DEFAULT 'pending' COMMENT 'pending, approved, rejected, withdrawn, cancelled',
+                `status` varchar(16) NOT NULL DEFAULT 'pending' COMMENT 'pending approved rejected withdrawn cancelled',
                 `current_step` tinyint NOT NULL DEFAULT 1 COMMENT 'Etape en attente, a partir de 1',
                 `total_steps` tinyint NOT NULL DEFAULT 1 COMMENT 'Nombre d etapes a la demande',
                 `step_groups` text COMMENT 'Groupes valideurs des etapes (JSON), figes a la demande',

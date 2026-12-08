@@ -385,9 +385,11 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $ids = [];
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => Tables::REQUESTS, 'WHERE' => [
+        foreach (
+            $DB->request(['SELECT' => ['id'], 'FROM' => Tables::REQUESTS, 'WHERE' => [
             'plugin_grcmanager_risks_id' => $riskId,
-        ]]) as $row) {
+            ]]) as $row
+        ) {
             $ids[] = (int) $row['id'];
         }
         if ($ids !== []) {
@@ -421,11 +423,13 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $rows = [];
-        foreach ($DB->request([
+        foreach (
+            $DB->request([
             'FROM'  => Tables::REQUESTS,
             'WHERE' => ['plugin_grcmanager_risks_id' => $riskId],
             'ORDER' => 'id DESC',
-        ]) as $row) {
+            ]) as $row
+        ) {
             $rows[] = $row;
         }
 
@@ -438,11 +442,13 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $rows = [];
-        foreach ($DB->request([
+        foreach (
+            $DB->request([
             'FROM'  => Tables::DECISIONS,
             'WHERE' => ['plugin_grcmanager_riskratingrequests_id' => $requestId],
             'ORDER' => ['step ASC', 'id ASC'],
-        ]) as $row) {
+            ]) as $row
+        ) {
             $rows[] = $row;
         }
 
@@ -498,9 +504,11 @@ class RiskRatingRequest extends CommonDBTM
             return [];
         }
         $users = [];
-        foreach ($DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
+        foreach (
+            $DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
             'groups_id' => $group,
-        ]]) as $row) {
+            ]]) as $row
+        ) {
             $usersId = (int) $row['users_id'];
             if (self::canDecide($request, $usersId, [$group])) {
                 $users[] = $usersId;
@@ -539,9 +547,11 @@ class RiskRatingRequest extends CommonDBTM
         global $DB;
 
         $groups = [];
-        foreach ($DB->request(['SELECT' => ['groups_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
+        foreach (
+            $DB->request(['SELECT' => ['groups_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => [
             'users_id' => $usersId,
-        ]]) as $row) {
+            ]]) as $row
+        ) {
             $groups[] = (int) $row['groups_id'];
         }
 
@@ -586,12 +596,16 @@ class RiskRatingRequest extends CommonDBTM
     /** @return array<string, array{0: string, 1: string}> libellé et classe de badge des statuts */
     public static function statusStyles(): array
     {
+        $grey = 'bg-secondary-subtle text-secondary-emphasis';
+        $orange = 'bg-warning-subtle text-warning-emphasis';
+        $green = 'bg-success-subtle text-success-emphasis';
+
         return [
-            Rules::STATUS_PENDING   => [__('Awaiting validation', 'grcmanager'), 'bg-warning-subtle text-warning-emphasis'],
-            Rules::STATUS_APPROVED  => [__('Approved and applied', 'grcmanager'), 'bg-success-subtle text-success-emphasis'],
+            Rules::STATUS_PENDING   => [__('Awaiting validation', 'grcmanager'), $orange],
+            Rules::STATUS_APPROVED  => [__('Approved and applied', 'grcmanager'), $green],
             Rules::STATUS_REJECTED  => [__('Rejected', 'grcmanager'), 'bg-danger-subtle text-danger-emphasis'],
-            Rules::STATUS_WITHDRAWN => [__('Withdrawn', 'grcmanager'), 'bg-secondary-subtle text-secondary-emphasis'],
-            Rules::STATUS_CANCELLED => [__('Cancelled', 'grcmanager'), 'bg-secondary-subtle text-secondary-emphasis'],
+            Rules::STATUS_WITHDRAWN => [__('Withdrawn', 'grcmanager'), $grey],
+            Rules::STATUS_CANCELLED => [__('Cancelled', 'grcmanager'), $grey],
         ];
     }
 

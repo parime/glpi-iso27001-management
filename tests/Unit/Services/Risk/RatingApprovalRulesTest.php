@@ -12,8 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class RatingApprovalRulesTest extends TestCase
 {
-    private const PROBABILITIES = ['rare' => 'R', 'possible' => 'P', 'likely' => 'L'];
-    private const IMPACTS = ['low' => 'L', 'medium' => 'M', 'high' => 'H'];
+    private const P = ['rare' => 'R', 'possible' => 'P', 'likely' => 'L'];
+    private const I = ['low' => 'L', 'medium' => 'M', 'high' => 'H'];
 
     public function testOnlyRealChangesOfKnownValuesAreRetained(): void
     {
@@ -32,7 +32,7 @@ final class RatingApprovalRulesTest extends TestCase
         $this->assertSame([
             'impact'               => ['before' => 'medium', 'after' => 'high'],
             'residual_probability' => ['before' => '', 'after' => 'rare'],
-        ], Rules::changes($current, $input, self::PROBABILITIES, self::IMPACTS));
+        ], Rules::changes($current, $input, self::P, self::I));
     }
 
     public function testClearingTheResidualRatingIsAChangeButNotClearingTheInitialOne(): void
@@ -41,8 +41,8 @@ final class RatingApprovalRulesTest extends TestCase
         $changes = Rules::changes(
             $current,
             ['probability' => '', 'residual_probability' => ''],
-            self::PROBABILITIES,
-            self::IMPACTS
+            self::P,
+            self::I
         );
 
         $this->assertSame(['residual_probability' => ['before' => 'rare', 'after' => '']], $changes);
@@ -50,8 +50,8 @@ final class RatingApprovalRulesTest extends TestCase
 
     public function testNoChangeWhenTheRatingIsNotInTheInput(): void
     {
-        $this->assertSame([], Rules::changes(['probability' => 'rare'], ['title' => 'x'], self::PROBABILITIES, self::IMPACTS));
-        $this->assertSame([], Rules::changes(['probability' => 'rare'], ['probability' => ['rare']], self::PROBABILITIES, self::IMPACTS));
+        $this->assertSame([], Rules::changes(['probability' => 'rare'], ['title' => 'x'], self::P, self::I));
+        $this->assertSame([], Rules::changes(['probability' => 'rare'], ['probability' => ['rare']], self::P, self::I));
     }
 
     public function testStepGroupsRequireAGroupForEachUsedStep(): void
@@ -102,9 +102,9 @@ final class RatingApprovalRulesTest extends TestCase
 
     public function testRequestedValuesMustFitTheCurrentScale(): void
     {
-        $this->assertTrue(Rules::fitsScale(['probability' => 'rare', 'residual_impact' => ''], self::PROBABILITIES, self::IMPACTS));
-        $this->assertFalse(Rules::fitsScale(['impact' => 'very_high'], self::PROBABILITIES, self::IMPACTS));
-        $this->assertFalse(Rules::fitsScale(['probability' => ''], self::PROBABILITIES, self::IMPACTS));
+        $this->assertTrue(Rules::fitsScale(['probability' => 'rare', 'residual_impact' => ''], self::P, self::I));
+        $this->assertFalse(Rules::fitsScale(['impact' => 'very_high'], self::P, self::I));
+        $this->assertFalse(Rules::fitsScale(['probability' => ''], self::P, self::I));
     }
 
     public function testSanitizeSteps(): void

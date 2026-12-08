@@ -106,7 +106,7 @@ final class RiskRatingApprovalTest extends GrcmanagerIntegrationTestCase
             'title'                 => 'Perte de la salle serveurs principale (fictif)',
             'probability'           => 'probable',
             'impact'                => 'medium',
-            '_rating_change_reason' => 'Deux coupures en un mois',
+            '_rating_change_reason' => 'Motif-phpunit-885',
         ]));
         $this->reload($risk);
         $this->assertSame('Perte de la salle serveurs principale (fictif)', $risk->fields['title']);
@@ -121,7 +121,7 @@ final class RiskRatingApprovalTest extends GrcmanagerIntegrationTestCase
             ['probability' => ['before' => 'possible', 'after' => 'probable']],
             json_decode((string) $request['changes'], true)
         );
-        $this->assertSame('Deux coupures en un mois', $request['comment']);
+        $this->assertSame('Motif-phpunit-885', $request['comment']);
 
         // Une seconde modification pendant l'attente est refusée.
         $risk->update(['id' => $risk->getID(), 'impact' => 'high']);
