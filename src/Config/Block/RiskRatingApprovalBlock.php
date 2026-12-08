@@ -74,7 +74,7 @@ final class RiskRatingApprovalBlock extends ConfigBlock
                 'number'   => $step,
                 'label'    => $label,
                 'id'       => 'dropdown_risk_rating_approval_group_' . $step . $rand,
-                'dropdown' => \Group::dropdown([
+                'group_dropdown' => \Group::dropdown([
                     'name'        => 'risk_rating_approval_group_' . $step,
                     'value'       => $groups[$step - 1] ?? 0,
                     'entity'      => 0,
