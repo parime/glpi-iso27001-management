@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
 
 /**
  * Issue #707 : réglages du connecteur SentinelOne (contexte plugin:grcmanager).
@@ -60,11 +61,11 @@ final class SentinelOneConfig
     public const CHECKS_KEY = 'sentinelone_checks';
 
     /** États d'un prérequis affichés à l'écran de réglage. */
-    public const CHECK_OK = 'ok';
-    public const CHECK_PERMISSION = 'missing_permission';
-    public const CHECK_UNAVAILABLE = 'unavailable';
-    public const CHECK_ERROR = 'error';
-    public const CHECK_UNCHECKED = 'unchecked';
+    public const CHECK_OK = EdrPrerequisites::CHECK_OK;
+    public const CHECK_PERMISSION = EdrPrerequisites::CHECK_PERMISSION;
+    public const CHECK_UNAVAILABLE = EdrPrerequisites::CHECK_UNAVAILABLE;
+    public const CHECK_ERROR = EdrPrerequisites::CHECK_ERROR;
+    public const CHECK_UNCHECKED = EdrPrerequisites::CHECK_UNCHECKED;
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY];
@@ -198,12 +199,8 @@ final class SentinelOneConfig
      */
     public static function saveChecks(array $results, string $date): void
     {
-        $codes = [];
-        foreach (array_keys(SentinelOneClient::PREREQUISITES) as $list) {
-            $codes[$list] = (string) ($results[$list] ?? '');
-        }
         Config::setConfigurationValues(self::CONTEXT, [
-            self::CHECKS_KEY => (string) json_encode(['date' => $date, 'results' => $codes]),
+            self::CHECKS_KEY => EdrPrerequisites::encode(array_keys(SentinelOneClient::PREREQUISITES), $results, $date),
         ]);
     }
 
@@ -215,31 +212,13 @@ final class SentinelOneConfig
      */
     public static function checks(): array
     {
-        $stored = json_decode((string) (self::values()[self::CHECKS_KEY] ?? ''), true);
-        $stored = is_array($stored) ? $stored : [];
-        $results = is_array($stored['results'] ?? null) ? $stored['results'] : [];
-        $rows = [];
-        foreach (SentinelOneClient::PREREQUISITES as $list => $permission) {
-            $code = $results[$list] ?? null;
-            $rows[] = [
-                'key'        => $list,
-                'permission' => $permission,
-                'status'     => is_string($code) ? self::status($code) : self::CHECK_UNCHECKED,
-            ];
-        }
-
-        return ['date' => is_string($stored['date'] ?? null) ? $stored['date'] : '', 'rows' => $rows];
+        return EdrPrerequisites::decode((string) (self::values()[self::CHECKS_KEY] ?? ''), SentinelOneClient::PREREQUISITES);
     }
 
     /** État affiché d'un code d'erreur de vérification. */
     public static function status(string $code): string
     {
-        return match ($code) {
-            ''                                   => self::CHECK_OK,
-            SentinelOneClient::ERROR_FORBIDDEN   => self::CHECK_PERMISSION,
-            SentinelOneClient::ERROR_NOT_FOUND   => self::CHECK_UNAVAILABLE,
-            default                              => self::CHECK_ERROR,
-        };
+        return EdrPrerequisites::status($code);
     }
 
     /**

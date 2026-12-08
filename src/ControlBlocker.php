@@ -501,7 +501,7 @@ class ControlBlocker extends CommonGLPI
     }
 
     /**
-     * Couverture Wazuh et SentinelOne du parc (A.8.16, A.8.7) : ordinateurs sans agent actif.
+     * Couverture Wazuh, SentinelOne et Sophos Central du parc (A.8.16, A.8.7) : ordinateurs sans agent actif.
      *
      * @param array<string, list<int>> $byCode
      */
@@ -517,6 +517,8 @@ class ControlBlocker extends CommonGLPI
         $sources = [
             'Wazuh'       => [WazuhEvidenceProvider::fetchCoverage(), WazuhEvidenceProvider::agentsUrl()],
             'SentinelOne' => [SentinelOneEvidenceProvider::fetchCoverage(), null],
+            // Issue #850 : postes vus récemment par Sophos Central.
+            'Sophos Central' => [\GlpiPlugin\Grcmanager\SophosCentralAlert::coverage(), null],
         ];
         foreach ($sources as $tool => [$coverage, $url]) {
             if ($coverage === null || (int) $coverage['computers'] <= 0) {

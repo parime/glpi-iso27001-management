@@ -467,6 +467,21 @@ class SentinelOneAlert extends SentinelOneAlertBase
         );
 
         return [
+            // Issue #850 : carte commune aux EDR (_edr_vendor_review.html.twig), noms des champs gardés.
+            'prefix'     => 's1',
+            'anchor'     => 'grc-sentinelone-review',
+            'vendor'     => 'SentinelOne',
+            'labels'     => [
+                'title'      => __('SentinelOne alerts to review', 'grcmanager'),
+                'empty'      => __('No SentinelOne alert waiting for review.', 'grcmanager'),
+                'intro'      => __(
+                    'Tick the alerts that deserve a security incident: each one becomes an incident with its '
+                        . 'indicators, MITRE ATT&CK techniques and computer. The others can be set aside. Nothing '
+                        . 'is changed in SentinelOne.',
+                    'grcmanager'
+                ),
+                'agent_name' => __('Computer name in SentinelOne', 'grcmanager'),
+            ],
             'rows'       => $rows,
             'total'      => $pending['total'],
             'enabled'    => SentinelOneConfig::isEnabled(),
