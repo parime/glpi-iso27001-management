@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #547 : onglet « Homologation » d'une application de GLPI : ses dossiers d'homologation (état,
+   décision, échéance) et l'ouverture d'un nouveau dossier pour cette application. #}
+<div class="card" id="grc-accreditation-tab">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ __('Security accreditation of this appliance', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         {% if can_create %}
+            <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('New accreditation dossier', 'grcmanager') }}</a>
+         {% endif %}
+         <a class="btn btn-sm btn-outline-secondary" href="{{ list_url }}"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('All accreditations', 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      {% if rows is empty %}
+         <p class="text-muted mb-0">{{ __('This appliance has no accreditation dossier yet. An accreditation is the formal decision of a manager to put the system into service knowing its residual risks.', 'grcmanager') }}</p>
+      {% else %}
+         <table class="table table-sm table-vcenter mb-0">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Name') }}</th>
+                  <th scope="col">{{ __('Framework', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Status') }}</th>
+                  <th scope="col">{{ __('Decision date', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Expiry date', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                     <td>{{ row.framework }}</td>
+                     <td><span class="badge {{ row.state.class }}"><i class="ti {{ row.state.icon }} me-1" aria-hidden="true"></i>{{ row.state.label }}</span></td>
+                     <td>{{ row.decision }}</td>
+                     <td>{{ row.expiry }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      {% endif %}
+   </div>
+</div>
