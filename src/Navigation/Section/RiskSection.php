@@ -65,7 +65,8 @@ final class RiskSection extends AbstractSection
 
     public static function todoSources(): array
     {
-        return ['risk_review', 'treatment_action'];
+        // Issue #885 : modifications de cotation à valider.
+        return ['risk_review', 'treatment_action', 'rating_approval'];
     }
 
     /** Carte du registre : « Risques » seul se confondait avec « Risques signalés ». */

@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s by %2$s on %3$s"
+msgstr "%1$s by %2$s on %3$s"
+
+msgid "%1$s, changed to %2$s"
+msgstr "%1$s, changed to %2$s"
+
+msgid "%1$s, on %2$s"
+msgstr "%1$s, on %2$s"
+
+msgid "A change to the probability or the impact (initial or residual) is sent for validation before being applied. Explain it here for the validators."
+msgstr "A change to the probability or the impact (initial or residual) is sent for validation before being applied. Explain it here for the validators."
+
+msgid "A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force."
+msgstr "A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force."
+
+msgid "A rating change is awaiting validation: the values above are the current rating, still in force. Another change can be requested once this one is closed."
+msgstr "A rating change is awaiting validation: the values above are the current rating, still in force. Another change can be requested once this one is closed."
+
+msgid "After"
+msgstr "After"
+
+msgid "Approve this step"
+msgstr "Approve this step"
+
+msgid "Approved and applied"
+msgstr "Approved and applied"
+
+msgid "Awaiting validation"
+msgstr "Awaiting validation"
+
+msgid "Before"
+msgstr "Before"
+
+msgid "Change the probability or the impact on the risk form: the change will be sent for validation."
+msgstr "Change the probability or the impact on the risk form: the change will be sent for validation."
+
+msgid "Choose a validating group for each step."
+msgstr "Choose a validating group for each step."
+
+msgid "Decisions of the validators"
+msgstr "Decisions of the validators"
+
+msgid "Enable the validation of rating changes"
+msgstr "Enable the validation of rating changes"
+
+msgid "History of the rating changes"
+msgstr "History of the rating changes"
+
+msgid "No closed request yet."
+msgstr "No closed request yet."
+
+msgid "No rating change awaiting validation"
+msgstr "No rating change awaiting validation"
+
+msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
+msgstr "Only a member of the group of the current step can validate it, and never the person who made the request."
+
+msgid "Only the groups of the first steps, up to this number, are used."
+msgstr "Only the groups of the first steps, up to this number, are used."
+
+msgid "Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned."
+msgstr "Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned."
+
+msgid "Person who requested the rating change"
+msgstr "Person who requested the rating change"
+
+msgid "Rating change decided"
+msgstr "Rating change decided"
+
+msgid "Rating change in progress"
+msgstr "Rating change in progress"
+
+msgid "Rating change to validate"
+msgstr "Rating change to validate"
+
+msgid "Rating validation"
+msgstr "Rating validation"
+
+msgid "Rating validation settings saved."
+msgstr "Rating validation settings saved."
+
+msgid "Reason for the change"
+msgstr "Reason for the change"
+
+msgid "Reason for the rating change"
+msgstr "Reason for the rating change"
+
+msgid "Reject the change"
+msgstr "Reject the change"
+
+msgid "Rejection recorded: the current rating is unchanged."
+msgstr "Rejection recorded: the current rating is unchanged."
+
+msgid "Request withdrawn: the current rating is unchanged."
+msgstr "Request withdrawn: the current rating is unchanged."
+
+msgid "Requested by %1$s on %2$s"
+msgstr "Requested by %1$s on %2$s"
+
+msgid "Requested rating change"
+msgstr "Requested rating change"
+
+msgid "Risk rating change to validate"
+msgstr "Risk rating change to validate"
+
+msgid "See the request"
+msgstr "See the request"
+
+msgid "Step %1$d of %2$d"
+msgstr "Step %1$d of %2$d"
+
+msgid "Step %1$d: %2$s"
+msgstr "Step %1$d: %2$s"
+
+msgid "The members of the validating groups need the read right on the risk register. Disabling the validation cancels the changes still awaiting it."
+msgstr "The members of the validating groups need the read right on the risk register. Disabling the validation cancels the changes still awaiting it."
+
+msgid "The rating could not be applied: the request stays at this step."
+msgstr "The rating could not be applied: the request stays at this step."
+
+msgid "The rating of the risk \"%s\" was not changed: a rating change is already awaiting validation. It must be approved, rejected or withdrawn first (tab \"Rating validation\")."
+msgstr "The rating of the risk \"%s\" was not changed: a rating change is already awaiting validation. It must be approved, rejected or withdrawn first (tab \"Rating validation\")."
+
+msgid "The size of the risk matrix has changed since the request: it was cancelled. Change the rating again on the risk."
+msgstr "The size of the risk matrix has changed since the request: it was cancelled. Change the rating again on the risk."
+
+msgid "The validation of rating changes is not enabled: the rating is changed directly on the risk form."
+msgstr "The validation of rating changes is not enabled: the rating is changed directly on the risk form."
+
+msgid "This request cannot be withdrawn."
+msgstr "This request cannot be withdrawn."
+
+msgid "This request is not awaiting your validation."
+msgstr "This request is not awaiting your validation."
+
+msgid "Validating group of step %d"
+msgstr "Validating group of step %d"
+
+msgid "Validation of rating changes"
+msgstr "Validation of rating changes"
+
+msgid "Validation recorded."
+msgstr "Validation recorded."
+
+msgid "Validation step"
+msgstr "Validation step"
+
+msgid "Validators of the current step"
+msgstr "Validators of the current step"
+
+msgid "You made this request: another person, member of the group of the step, must validate it."
+msgstr "You made this request: another person, member of the group of the step, must validate it."
+
+msgid "Your comment (required to reject)"
+msgstr "Your comment (required to reject)"
+
+msgid "%d rating change awaiting validation was cancelled."
+msgid_plural "%d rating changes awaiting validation were cancelled."
+msgstr[0] "%d rating change awaiting validation was cancelled."
+msgstr[1] "%d rating changes awaiting validation were cancelled."
+
+msgid "The rating change of the risk \"%1$s\" was sent for validation (%2$d step). The current rating stays in force until it is approved."
+msgid_plural "The rating change of the risk \"%1$s\" was sent for validation (%2$d steps). The current rating stays in force until it is approved."
+msgstr[0] "The rating change of the risk \"%1$s\" was sent for validation (%2$d step). The current rating stays in force until it is approved."
+msgstr[1] "The rating change of the risk \"%1$s\" was sent for validation (%2$d steps). The current rating stays in force until it is approved."
