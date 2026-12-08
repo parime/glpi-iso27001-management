@@ -229,7 +229,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
         $console = SentinelOneConfig::url();
         $fetch = $client->fetchAll(
             $list,
-            ['createdAt__gt' => $since, 'sortBy' => 'createdAt', 'sortOrder' => 'asc'],
+            ['createdAt__gt' => $since, 'sortBy' => SentinelOneClient::SORT_BY_CREATED[$list], 'sortOrder' => 'asc'],
             static function (array $items) use ($list, $console, &$latest, &$ordered, &$new): void {
                 foreach ($items as $item) {
                     $proposal = $list === 'alerts'
@@ -280,6 +280,10 @@ class SentinelOneAlert extends SentinelOneAlertBase
             return false;
         }
         $computerId = self::computerOfAgent($proposal['agent_id']);
+        if ($computerId === 0) {
+            // #1084 : une alerte ne donne pas l'identifiant de l'agent, seulement son UUID.
+            $computerId = self::computerOfAgentUuid((string) ($proposal['agent_uuid'] ?? ''));
+        }
         if ($computerId === 0) {
             $computerId = self::matchComputer($proposal['hostname'], '');
         }
@@ -448,6 +452,24 @@ class SentinelOneAlert extends SentinelOneAlertBase
             'SELECT' => ['computers_id'],
             'FROM'   => self::AGENTS_TABLE,
             'WHERE'  => ['agent_id' => $agentId],
+        ])->current();
+
+        return (int) ($row['computers_id'] ?? 0);
+    }
+
+    /** Issue #1084 : ordinateur d'un agent retrouvé par son UUID (champ « uuid » des agents). */
+    private static function computerOfAgentUuid(string $uuid): int
+    {
+        global $DB;
+
+        if ($uuid === '') {
+            return 0;
+        }
+        $row = $DB->request([
+            'SELECT' => ['computers_id'],
+            'FROM'   => self::AGENTS_TABLE,
+            'WHERE'  => ['uuid' => $uuid],
+            'LIMIT'  => 1,
         ])->current();
 
         return (int) ($row['computers_id'] ?? 0);
@@ -825,6 +847,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
             'timeout_max'  => SentinelOneClient::MAX_TIMEOUT,
             'timeout_default' => SentinelOneClient::TIMEOUT,
             'last_run'     => SentinelOneConfig::lastRun(),
+            // Issue #1084 : droits à donner au jeton et état de la dernière vérification.
+            'checks'       => SentinelOneConfig::checks(),
             'cron_url'     => $hasTask ? CronTask::getFormURLWithID($task->getID()) : '',
             'cron_active'  => $hasTask && (int) $task->fields['state'] !== CronTask::STATE_DISABLE,
             'step_labels'  => self::getStepLabels(),

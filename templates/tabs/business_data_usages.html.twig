@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1383 : onglet « Usages » de la donnée métier, qui regroupe les études EBIOS RM qui la citent
+   et les traitements du registre RGPD qui l'utilisent (une fiche à 7 onglets au plus). Chaque section
+   n'apparaît qu'avec son droit, voir
+   GlpiPlugin\Grcmanager\BusinessDataEbiosValue::displayTabContentForItem(). #}
+<div class="alert alert-info d-flex gap-2" role="note">
+  <i class="ti ti-help-circle fs-2"></i>
+  <div>
+    <strong>{{ __('What is this page for?', 'grcmanager') }}</strong>
+    <div>{{ __('Where this business data is used: in the risk studies (EBIOS RM) and in the GDPR record of processing activities. Each section only shows what your profile can read.', 'grcmanager') }}</div>
+  </div>
+</div>
+
+{% if show_ebios %}
+  <section class="mb-4" aria-labelledby="grc-usages-ebios">
+    <h3 id="grc-usages-ebios" class="d-flex align-items-center gap-2">
+      <i class="ti ti-sitemap"></i>{{ _n('EBIOS RM study', 'EBIOS RM studies', 2, 'grcmanager') }}
+      <span class="badge bg-blue-subtle text-blue-emphasis">{{ analysis.values|length }}</span>
+    </h3>
+    {% include '@grcmanager/tabs/business_data_ebios.html.twig' with {analysis: analysis, studies_url: studies_url} only %}
+  </section>
+{% endif %}
+
+{% if show_gdpr %}
+  <section class="mb-2" aria-labelledby="grc-usages-gdpr">
+    <h3 id="grc-usages-gdpr" class="d-flex align-items-center gap-2">
+      <i class="ti ti-user-shield"></i>{{ __('Record of processing activities', 'grcmanager') }}
+      <span class="badge bg-purple-subtle text-purple-emphasis">{{ gdpr.activities|length }}</span>
+    </h3>
+    {% include '@grcmanager/processing_activity_tab.html.twig' with gdpr only %}
+  </section>
+{% endif %}

@@ -31,7 +31,9 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
  * - thème : intitulé du groupe le plus proche ; intitulé : « title » de la mesure ;
  * - description : texte (« prose ») des parties « statement » de la mesure ;
  * - Annexe A : liens « #<id> » vers une mesure de l'Annexe A, au format des identifiants de l'export
- *   (OscalBuilder::controlId, issue #884). Un export du plugin se réimporte donc à l'identique.
+" *   (OscalBuilder::controlId, issue #884). Un export du plugin se réimporte donc à l'identique.
+ * - issue #1382 : identifiant OSCAL de la mesure, de sa mesure parente et de ses paramètres (« params »,
+ *   identifiant et libellé), gardés pour appliquer ensuite un profil OSCAL (OscalProfileImport).
  * Les mesures imbriquées (améliorations) deviennent des exigences à part entière, avec le thème de
  * leur groupe. Le contenu n'est jamais interprété : du texte, échappé à l'affichage.
  */
@@ -51,6 +53,8 @@ final class OscalCatalogImport
     public const ERROR_NOT_CATALOG = 'oscal_not_catalog';
     public const ERROR_SCHEMA = 'oscal_schema';
     public const ERROR_TOO_DEEP = 'oscal_too_deep';
+    /** Issue #1382 : un profil envoyé à la place d'un catalogue. */
+    public const ERROR_IS_PROFILE = 'oscal_is_profile';
 
     /** Le contenu ressemble-t-il à un document JSON (et non à un CSV) ? */
     public static function looksLikeJson(string $content): bool
@@ -64,7 +68,8 @@ final class OscalCatalogImport
      * @param list<string> $annexACodes codes connus de l'Annexe A (« A.5.1 »)
      * @return array{title: string, version: string,
      *     rows: list<array{line: int, code: string, theme: string, title: string,
-     *     description: string, annex_a: list<string>}>,
+     *     description: string, annex_a: list<string>, oscal_id: string, oscal_parent: string,
+     *     oscal_params: string}>,
      *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
      */
     public static function parse(string $content, array $annexACodes): array
@@ -80,7 +85,8 @@ final class OscalCatalogImport
             return $result;
         }
         if (!$document instanceof \stdClass || !($document->catalog ?? null) instanceof \stdClass) {
-            $result['errors'][] = self::error(0, '', self::ERROR_NOT_CATALOG);
+            $isProfile = $document instanceof \stdClass && ($document->profile ?? null) instanceof \stdClass;
+            $result['errors'][] = self::error(0, '', $isProfile ? self::ERROR_IS_PROFILE : self::ERROR_NOT_CATALOG);
 
             return $result;
         }
@@ -102,7 +108,7 @@ final class OscalCatalogImport
             $annexA[OscalBuilder::controlId(OscalBuilder::ANNEX_A, $annexCode)] = $annexCode;
         }
         $state = ['rows' => [], 'errors' => [], 'seen' => [], 'position' => 0, 'stop' => false];
-        self::walk($catalog, '', 0, $annexA, $state);
+        self::walk($catalog, '', '', 0, $annexA, $state);
         $result['rows'] = $state['rows'];
         $result['errors'] = $state['errors'];
 
@@ -116,8 +122,14 @@ final class OscalCatalogImport
      * @param array{rows: list<array<string, mixed>>, errors: list<array<string, mixed>>,
      *     seen: array<string, int>, position: int, stop: bool} $state
      */
-    private static function walk(\stdClass $node, string $theme, int $depth, array $annexA, array &$state): void
-    {
+    private static function walk(
+        \stdClass $node,
+        string $theme,
+        string $parent,
+        int $depth,
+        array $annexA,
+        array &$state
+    ): void {
         if ($state['stop']) {
             return;
         }
@@ -131,13 +143,13 @@ final class OscalCatalogImport
             if (!$control instanceof \stdClass || $state['stop']) {
                 continue;
             }
-            self::control($control, $theme, $annexA, $state);
-            self::walk($control, $theme, $depth + 1, $annexA, $state);
+            self::control($control, $theme, $parent, $annexA, $state);
+            self::walk($control, $theme, (string) ($control->id ?? ''), $depth + 1, $annexA, $state);
         }
         foreach ((array) ($node->groups ?? []) as $group) {
             if ($group instanceof \stdClass) {
                 $title = mb_substr(OscalBuilder::line((string) ($group->title ?? ''), ''), 0, 255);
-                self::walk($group, $title, $depth + 1, $annexA, $state);
+                self::walk($group, $title, '', $depth + 1, $annexA, $state);
             }
         }
     }
@@ -149,8 +161,13 @@ final class OscalCatalogImport
      * @param array{rows: list<array<string, mixed>>, errors: list<array<string, mixed>>,
      *     seen: array<string, int>, position: int, stop: bool} $state
      */
-    private static function control(\stdClass $control, string $theme, array $annexA, array &$state): void
-    {
+    private static function control(
+        \stdClass $control,
+        string $theme,
+        string $parent,
+        array $annexA,
+        array &$state
+    ): void {
         $position = ++$state['position'];
         if (count($state['rows']) >= CustomFrameworkCsv::MAX_ROWS) {
             $state['errors'][] = self::error(
@@ -203,7 +220,26 @@ final class OscalCatalogImport
                 self::MAX_DESCRIPTION_LENGTH
             ),
             'annex_a'     => array_keys($mapped),
+            'oscal_id'     => mb_substr((string) ($control->id ?? ''), 0, 255),
+            'oscal_parent' => mb_substr($parent, 0, 255),
+            'oscal_params' => self::params($control),
         ];
+    }
+
+    /**
+     * Paramètres de la mesure (identifiant => libellé), en JSON ; vide sans paramètre.
+     */
+    private static function params(\stdClass $control): string
+    {
+        $params = [];
+        foreach ((array) ($control->params ?? []) as $param) {
+            if (!$param instanceof \stdClass || trim((string) ($param->id ?? '')) === '') {
+                continue;
+            }
+            $params[(string) $param->id] = mb_substr(OscalBuilder::line((string) ($param->label ?? ''), ''), 0, 255);
+        }
+
+        return $params === [] ? '' : (string) json_encode($params, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     /** Libellé affiché de la mesure (propriété « label »), sinon son identifiant. */

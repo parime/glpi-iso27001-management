@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$d right out of %2$d"
+msgstr "%1$d juste(s) sur %2$d"
+
+#, php-format
+msgid "%1$d times (%2$d %%)"
+msgstr "%1$d fois (%2$d %%)"
+
+msgid "1 for the first line, 2 for the second... Several right answers: separate them with commas, for example \"1, 3\". The answers are shown to each participant in a different order."
+msgstr "1 pour la première ligne, 2 pour la deuxième... Plusieurs bonnes réponses : séparez-les par des virgules, par exemple « 1, 3 ». Les réponses sont présentées à chaque participant dans un ordre différent."
+
+#, php-format
+msgid "A question counts as right only with all the right answers and no wrong one. Success rate: well understood from %1$d %%, to reinforce from %2$d %%, misunderstood below."
+msgstr "Une question n'est réussie qu'avec toutes les bonnes réponses et aucune mauvaise. Taux de réussite : bien comprise à partir de %1$d %%, à renforcer à partir de %2$d %%, mal comprise en dessous."
+
+msgid "All entities"
+msgstr "Toutes les entités"
+
+msgid "All sessions"
+msgstr "Toutes les sessions"
+
+msgid "Answered right"
+msgstr "Réussie"
+
+#, php-format
+msgid "Back to the training: %s"
+msgstr "Retour à la formation : %s"
+
+msgid "Give the numbers of the right answers, as shown in the list, separated by commas."
+msgstr "Indiquez les numéros des bonnes réponses, tels qu'affichés dans la liste, séparés par des virgules."
+
+#, php-format
+msgid "Misunderstood questions (under %d %%)"
+msgstr "Questions mal comprises (moins de %d %%)"
+
+msgid "Misunderstood"
+msgstr "Mal comprise"
+
+msgid "Most chosen wrong answers"
+msgstr "Réponses fausses les plus choisies"
+
+msgid "Never asked"
+msgstr "Jamais posée"
+
+msgid "Numbers of the right answers"
+msgstr "Numéros des bonnes réponses"
+
+msgid "Only totals are shown: no name and no individual answer. The results of each person stay on the participants tab of the sessions."
+msgstr "Seuls des totaux sont affichés : ni nom, ni réponse d'une personne. Les résultats de chacun restent sur l'onglet des participants des sessions."
+
+msgid "Questions never asked"
+msgstr "Questions jamais posées"
+
+msgid "Right answers"
+msgstr "Bonnes réponses"
+
+msgid "Scoring rule: with several right answers, the participant ticks boxes and the question counts as right only with all the right answers and no wrong one (no partial points)."
+msgstr "Règle de notation : avec plusieurs bonnes réponses, le participant coche des cases et la question n'est réussie qu'avec toutes les bonnes réponses et aucune mauvaise (pas de point partiel)."
+
+msgid "See which questions of this training are well understood and which ones are not, from the quizzes sent by the participants. A question often failed shows a point of the awareness programme to explain again; the most chosen wrong answers show the usual misunderstandings. This is evidence of the effectiveness of awareness for an auditor (ISO 27001, A.6.3)."
+msgstr "Voyez quelles questions de cette formation sont bien comprises et lesquelles ne le sont pas, d'après les quiz envoyés par les participants. Une question souvent ratée signale un point du programme de sensibilisation à réexpliquer ; les réponses fausses les plus choisies montrent les confusions fréquentes. C'est une preuve de l'efficacité de la sensibilisation pour un auditeur (ISO 27001, A.6.3)."
+
+msgid "Sent from"
+msgstr "Envoyés à partir du"
+
+msgid "Sent until"
+msgstr "Envoyés jusqu'au"
+
+msgid "Session or cycle"
+msgstr "Session ou cycle"
+
+msgid "Several right answers"
+msgstr "Plusieurs bonnes réponses"
+
+msgid "Statistics of this question"
+msgstr "Statistiques de cette question"
+
+msgid "Statistics per question"
+msgstr "Statistiques par question"
+
+msgid "Success rate (percent)"
+msgstr "Taux de réussite (pourcentage)"
+
+msgid "Success rate"
+msgstr "Taux de réussite"
+
+msgid "Tick every right answer: the question counts as right only with all the right answers and no wrong one."
+msgstr "Cochez toutes les bonnes réponses : la question n'est réussie qu'avec toutes les bonnes réponses et aucune mauvaise."
+
+msgid "Times asked"
+msgstr "Fois posée"
+
+msgid "To reinforce"
+msgstr "À renforcer"
+
+msgid "Well understood"
+msgstr "Bien comprise"
+
+#, php-format
+msgid "including %d without answer"
+msgstr "dont %d sans réponse"
