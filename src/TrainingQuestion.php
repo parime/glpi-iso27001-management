@@ -151,7 +151,9 @@ class TrainingQuestion extends CommonGLPI
 
         $row = $DB->request(['FROM' => self::TABLE, 'WHERE' => ['id' => $questionId], 'LIMIT' => 1])->current();
 
-        return $row === null ? null : ['id' => (int) $row['id'], 'bank_id' => (int) $row['plugin_grcmanager_trainings_id']];
+        return $row === null
+            ? null
+            : ['id' => (int) $row['id'], 'bank_id' => (int) $row['plugin_grcmanager_trainings_id']];
     }
 
     /**
@@ -206,7 +208,10 @@ class TrainingQuestion extends CommonGLPI
         return match ($code) {
             QuizRules::ERROR_QUESTION_REQUIRED => __('Write the question.', 'grcmanager'),
             QuizRules::ERROR_TWO_CHOICES => __('Give at least two answers, one per line.', 'grcmanager'),
-            QuizRules::ERROR_CORRECT_CHOICE => __('Give the number of the right answer, as shown in the list.', 'grcmanager'),
+            QuizRules::ERROR_CORRECT_CHOICE => __(
+                'Give the number of the right answer, as shown in the list.',
+                'grcmanager'
+            ),
             default => __('The question could not be saved.', 'grcmanager'),
         };
     }

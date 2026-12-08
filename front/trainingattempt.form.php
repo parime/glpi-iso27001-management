@@ -60,7 +60,10 @@ if (isset($_POST['submit_answers'])) {
         )));
     } else {
         Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('Quiz not passed: %1$d right answers out of %2$d. You can take it again: new questions will be drawn.', 'grcmanager'),
+            __(
+                'Quiz not passed: %1$d right answers out of %2$d. You can take it again: new questions will be drawn.',
+                'grcmanager'
+            ),
             $result['correct'],
             $result['total']
         )), false, WARNING);

@@ -130,7 +130,10 @@ class TrainingCycle extends CommonGLPI
      */
     public static function defaultReminders(): array
     {
-        $values = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::DEFAULT_DELAY_KEY, self::DEFAULT_COUNT_KEY]);
+        $values = Config::getConfigurationValues(
+            self::CONFIG_CONTEXT,
+            [self::DEFAULT_DELAY_KEY, self::DEFAULT_COUNT_KEY]
+        );
 
         return [
             'delay' => CycleRules::reminderDelay($values[self::DEFAULT_DELAY_KEY] ?? null),

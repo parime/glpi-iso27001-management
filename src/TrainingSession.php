@@ -52,6 +52,7 @@ class TrainingSession extends CommonGLPI
             return false;
         }
         $mainId = (int) ($item->fields['plugin_grcmanager_trainings_id'] ?? 0) ?: $item->getID();
+        $programme = new Training();
 
         TemplateRenderer::getInstance()->display('@grcmanager/training_sessions_tab.html.twig', [
             'sessions'     => Training::getSessions($mainId),
@@ -60,7 +61,7 @@ class TrainingSession extends CommonGLPI
                 ? Training::getFormURL() . '?session_of=' . $mainId
                 : '',
             // Issue #883 : programme unique ou répété par cycle, relances et historique des cycles.
-            'programme'    => ($programme = new Training())->getFromDB($mainId) ? TrainingCycle::tabData($programme) : null,
+            'programme'    => $programme->getFromDB($mainId) ? TrainingCycle::tabData($programme) : null,
         ]);
 
         return true;

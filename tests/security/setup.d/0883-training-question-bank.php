@@ -42,4 +42,5 @@ $ids['training_attempt'] = \GlpiPlugin\Grcmanager\TrainingAttempt::start($ids['t
 if (\GlpiPlugin\Grcmanager\TrainingCycle::cycles($ids['training_bank']) === []) {
     \GlpiPlugin\Grcmanager\TrainingCycle::open($ids['training_bank'], 2);
 }
-$ids['training_cycle_session'] = (int) (\GlpiPlugin\Grcmanager\TrainingCycle::cycles($ids['training_bank'])[0]['sessions_id'] ?? 0);
+$bankCycles = \GlpiPlugin\Grcmanager\TrainingCycle::cycles($ids['training_bank']);
+$ids['training_cycle_session'] = (int) ($bankCycles[0]['sessions_id'] ?? 0);

@@ -83,7 +83,7 @@ final class TrainingProgrammeTables implements FeatureTables
         if (!$DB->tableExists(self::ATTEMPTS)) {
             $DB->doQuery("CREATE TABLE `" . self::ATTEMPTS . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-                `participations_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ligne de glpi_plugin_grcmanager_trainings_users',
+                `participations_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ligne de participation',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0,
                 `seed` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Graine du tirage',
                 `questions` text COMMENT 'Questions tirees, liste JSON',

@@ -168,7 +168,10 @@ final class TrainingQuestionBankTest extends GrcmanagerIntegrationTestCase
         $row = $DB->request(['FROM' => TrainingQuiz::TABLE, 'WHERE' => ['id' => $participation]])->current();
         $this->assertSame('passed', $row['assessment_result']);
         $this->assertSame(20.0, (float) $row['score']);
-        $this->assertSame(TrainingAttempt::ERROR_ALREADY_PASSED, TrainingAttempt::start($participation, $alice)['error']);
+        $this->assertSame(
+            TrainingAttempt::ERROR_ALREADY_PASSED,
+            TrainingAttempt::start($participation, $alice)['error']
+        );
         $this->assertSame('passed', TrainingAttempt::myQuizState($participation, $trainingId)['state']);
     }
 
@@ -224,7 +227,8 @@ final class TrainingQuestionBankTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(2, $cycles);
         $this->assertSame(2, (int) $cycles[0]['cycle_number']);
         $this->assertSame('2027-01-05', $cycles[0]['date_start']);
-        $this->assertEqualsCanonicalizing([$alice, $bob], TrainingCycle::pendingUserIds((int) $cycles[0]['sessions_id']));
+        $newSession = (int) $cycles[0]['sessions_id'];
+        $this->assertEqualsCanonicalizing([$alice, $bob], TrainingCycle::pendingUserIds($newSession));
         $history = TrainingCycle::history($programme);
         $this->assertSame([2, 1], array_column($history, 'number'));
         $this->assertSame(1, $history[1]['done']);

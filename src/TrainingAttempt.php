@@ -257,7 +257,10 @@ final class TrainingAttempt
             'INNER JOIN' => [
                 TrainingQuiz::TABLE . ' AS links' => ['FKEY' => ['a' => 'participations_id', 'links' => 'id']],
             ],
-            'WHERE'      => ['a.status' => self::STATUS_SUBMITTED, 'links.plugin_grcmanager_trainings_id' => $trainingIds],
+            'WHERE'      => [
+                'a.status'                             => self::STATUS_SUBMITTED,
+                'links.plugin_grcmanager_trainings_id' => $trainingIds,
+            ],
         ])->current()['cpt'];
     }
 
