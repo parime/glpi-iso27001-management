@@ -52,7 +52,7 @@ class TrainingCycle extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Training cycle', 'Training cycles', $nb, 'grcmanager');
+        return __('Training cycle', 'grcmanager');
     }
 
     /**
@@ -397,9 +397,10 @@ class TrainingCycle extends CommonGLPI
     }
 
     /**
+     * @param list<int>|null $only programmes à traiter (tous si null)
      * @return array{opened: int, reminded: int}
      */
-    public static function runDaily(string $today): array
+    public static function runDaily(string $today, ?array $only = null): array
     {
         global $DB;
 
@@ -413,7 +414,9 @@ class TrainingCycle extends CommonGLPI
                 'WHERE'  => ['cycle_months' => ['>', 0]],
             ]) as $row
         ) {
-            $programmes[] = (int) $row['plugin_grcmanager_trainings_id'];
+            if ($only === null || in_array((int) $row['plugin_grcmanager_trainings_id'], $only, true)) {
+                $programmes[] = (int) $row['plugin_grcmanager_trainings_id'];
+            }
         }
         foreach ($programmes as $programmeId) {
             $cycles = self::cycles($programmeId);
@@ -430,7 +433,9 @@ class TrainingCycle extends CommonGLPI
         // Relances : dernier cycle de chaque programme qui en a un.
         $latest = [];
         foreach ($DB->request(['FROM' => self::TABLE, 'ORDER' => 'cycle_number ASC']) as $row) {
-            $latest[(int) $row['plugin_grcmanager_trainings_id']] = $row;
+            if ($only === null || in_array((int) $row['plugin_grcmanager_trainings_id'], $only, true)) {
+                $latest[(int) $row['plugin_grcmanager_trainings_id']] = $row;
+            }
         }
         foreach ($latest as $programmeId => $cycle) {
             $reminders = self::effectiveReminders($programmeId);
