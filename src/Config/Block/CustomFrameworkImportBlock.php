@@ -190,7 +190,8 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             $parsed = CustomFrameworkCsv::parse($content, CustomFramework::annexACodes());
         }
         unset($content);
-        if ($target === 0 && $name === '') {
+        // Sans nom, un fichier lisible est refusé ; un fichier illisible montre quand même ses rejets.
+        if ($target === 0 && $name === '' && $parsed['rows'] !== []) {
             Session::addMessageAfterRedirect(htmlescape(__('Give the framework a name.', 'grcmanager')), false, ERROR);
             Html::redirect(self::url());
         }
@@ -216,7 +217,8 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'rejected' => count($parsed['errors']),
             'view'     => [
                 'token'   => $token,
-                'name'    => $target > 0 ? (string) $targetItem->fields['name'] : $name,
+                'name'    => $target > 0 ? (string) $targetItem->fields['name']
+                    : ($name !== '' ? $name : basename((string) ($file['name'] ?? ''))),
                 'target'  => $target,
                 'valid'   => count($parsed['rows']),
                 'errors'  => $errors,
