@@ -39,6 +39,12 @@ class NotificationTargetRisk extends NotificationTarget
     // Issue #1196 : hors de la plage des cibles du cœur, sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_TREATMENT_OWNERS = 1893;
     public const TARGET_RISK_MANAGERS = 1894;
+    // Issue #885 : valideurs de l'étape en cours et auteur d'une demande de modification de cotation.
+    public const TARGET_RATING_VALIDATORS = 1895;
+    public const TARGET_RATING_REQUESTER = 1896;
+
+    /** Événements de la validation des modifications de cotation (issue #885). */
+    private const RATING_EVENTS = [RiskRatingRequest::REQUEST_EVENT, RiskRatingRequest::DECISION_EVENT];
 
     #[Override]
     public function getEvents()
@@ -46,6 +52,8 @@ class NotificationTargetRisk extends NotificationTarget
         return [
             Risk::REVIEW_DUE_EVENT => __('Risk review due', 'grcmanager'),
             RiskTargetAlert::EVENT => __('Plan completed, target not reached', 'grcmanager'),
+            RiskRatingRequest::REQUEST_EVENT  => __('Rating change to validate', 'grcmanager'),
+            RiskRatingRequest::DECISION_EVENT => __('Rating change decided', 'grcmanager'),
         ];
     }
 
@@ -67,6 +75,10 @@ class NotificationTargetRisk extends NotificationTarget
                     RiskProfiles::definitions()['risk_manager']['name']
                 )
             );
+        }
+        if ($event === '' || in_array($event, self::RATING_EVENTS, true)) {
+            $this->addTarget(self::TARGET_RATING_VALIDATORS, __('Validators of the current step', 'grcmanager'));
+            $this->addTarget(self::TARGET_RATING_REQUESTER, __('Person who requested the rating change', 'grcmanager'));
         }
     }
 
@@ -98,6 +110,23 @@ class NotificationTargetRisk extends NotificationTarget
                     $this->addForProfile($profileId);
                 }
                 break;
+
+            // Issue #885 : la demande vient des options de l'événement (RiskRatingRequest).
+            case self::TARGET_RATING_VALIDATORS:
+            case self::TARGET_RATING_REQUESTER:
+                $request = $this->ratingRequest();
+                if ($request === null) {
+                    break;
+                }
+                $users = (int) $data['items_id'] === self::TARGET_RATING_VALIDATORS
+                    ? RiskRatingRequest::stepDeciders($request)
+                    : [(int) $request['users_id']];
+                foreach ($users as $usersId) {
+                    if ($usersId > 0) {
+                        $this->addToRecipientsList(['users_id' => $usersId] + NotificationSupport::userInfo($usersId));
+                    }
+                }
+                break;
         }
     }
 
@@ -109,7 +138,7 @@ class NotificationTargetRisk extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
-        if ($event === RiskTargetAlert::EVENT) {
+        if ($event === RiskTargetAlert::EVENT || in_array($event, self::RATING_EVENTS, true)) {
             $fields = $this->obj->fields ?? [];
             if (
                 !NotificationSupport::canReceive(
@@ -153,11 +182,15 @@ class NotificationTargetRisk extends NotificationTarget
             $options['additionnaloption']['usertype'] ?? self::GLPI_USER,
             Risk::class . '_' . $risk->getID()
         );
+        $this->addRatingData($options);
         // Registre sensible : e-mail sans détail par défaut (SensitiveNotification).
         if (\GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification::isMinimal()) {
             $this->data = \GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification::reduce($this->data, [
                 '##risk.title##' => sprintf(__('Risk no. %d', 'grcmanager'), (int) ($risk->fields['id'] ?? 0)),
-            ], ['##risk.category##', '##risk.risklevel##', '##risk.targetlevel##', '##risk.residuallevel##']);
+            ], [
+                '##risk.category##', '##risk.risklevel##', '##risk.targetlevel##', '##risk.residuallevel##',
+                '##risk.ratingchange##', '##risk.ratingcomment##', '##risk.ratingdecisions##',
+            ]);
         }
 
         $this->getTags();
@@ -182,6 +215,14 @@ class NotificationTargetRisk extends NotificationTarget
             'risk.targetlevel'       => __('Target risk level', 'grcmanager'),
             'risk.residuallevel'     => __('Residual risk level', 'grcmanager'),
             'risk.actionsdone'       => __('Actions completed', 'grcmanager'),
+            // Issue #885 : demande de modification de cotation.
+            'risk.ratingrequester'   => __('Requested by', 'grcmanager'),
+            'risk.ratingchange'      => __('Requested rating change', 'grcmanager'),
+            'risk.ratingcomment'     => __('Reason for the change', 'grcmanager'),
+            'risk.ratingstep'        => __('Validation step', 'grcmanager'),
+            'risk.ratingdecision'    => __('Decision', 'grcmanager'),
+            'risk.ratingdecisions'   => __('Decisions of the validators', 'grcmanager'),
+            'risk.ratingurl'         => __('Rating validation', 'grcmanager'),
             'risk.url'        => __('URL'),
         ];
 
@@ -190,5 +231,69 @@ class NotificationTargetRisk extends NotificationTarget
         }
 
         asort($this->tag_descriptions);
+    }
+
+    /**
+     * Issue #885 : demande de modification de cotation de l'événement (options de raiseEvent()).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function ratingRequest(): ?array
+    {
+        $requestId = (int) ($this->options['rating_request_id'] ?? 0);
+        $request = new RiskRatingRequest();
+        if (
+            $requestId <= 0 || !$request->getFromDB($requestId)
+            || (int) $request->fields['plugin_grcmanager_risks_id'] !== (int) ($this->obj->fields['id'] ?? 0)
+        ) {
+            return null;
+        }
+
+        return $request->fields;
+    }
+
+    /**
+     * Issue #885 : balises de la demande de modification de cotation (vides hors de ses événements).
+     *
+     * @param array<string, mixed> $options
+     */
+    private function addRatingData(array $options): void
+    {
+        $request = $this->ratingRequest();
+        $view = $request === null ? null : RiskRatingRequest::present($request, 0);
+        $changes = [];
+        $decisions = [];
+        foreach ($view['changes'] ?? [] as $change) {
+            $changes[] = sprintf(__('%1$s: %2$s'), $change['label'], sprintf(
+                __('%1$s, changed to %2$s', 'grcmanager'),
+                $change['before'],
+                $change['after']
+            ));
+        }
+        foreach ($view['steps'] ?? [] as $step) {
+            if ($step['user'] === '') {
+                continue;
+            }
+            $label = $step['state'] === 'approved' ? __('Approved', 'grcmanager') : __('Rejected', 'grcmanager');
+            $line = sprintf(__('Step %1$d: %2$s', 'grcmanager'), $step['number'], $step['group']);
+            $line = sprintf(__('%1$s: %2$s'), $line, sprintf(
+                __('%1$s by %2$s on %3$s', 'grcmanager'),
+                $label,
+                $step['user'],
+                $step['date']
+            ));
+            $decisions[] = $step['comment'] !== '' ? sprintf(__('%1$s: %2$s'), $line, $step['comment']) : $line;
+        }
+        $this->data['##risk.ratingrequester##'] = (string) ($view['requester'] ?? '');
+        $this->data['##risk.ratingchange##']    = implode("\n", $changes);
+        $this->data['##risk.ratingcomment##']   = (string) ($view['comment'] ?? '');
+        $this->data['##risk.ratingstep##']      = $view === null
+            ? '' : sprintf(__('Step %1$d of %2$d', 'grcmanager'), $view['current_step'], $view['total_steps']);
+        $this->data['##risk.ratingdecision##']  = (string) ($view['status_label'] ?? '');
+        $this->data['##risk.ratingdecisions##'] = implode("\n", $decisions);
+        $this->data['##risk.ratingurl##']       = $this->formatURL(
+            $options['additionnaloption']['usertype'] ?? self::GLPI_USER,
+            Risk::class . '_' . (int) ($this->obj->fields['id'] ?? 0) . '_' . RiskRatingRequest::class . '$1'
+        );
     }
 }

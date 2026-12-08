@@ -311,6 +311,9 @@ class Training extends TrainingBase
         foreach (self::getParticipantIds($this->getID()) as $usersId) {
             TrainingQuiz::deleteCopyOf($this->getID(), $usersId);
         }
+        // Issue #883 : banque de questions, réglages et historique des cycles du programme.
+        TrainingQuestion::purgeBank($this->getID());
+        TrainingCycle::purgeProgramme($this->getID());
     }
 
     public function defineTabs($options = [])
@@ -319,6 +322,8 @@ class Training extends TrainingBase
         // Issue #139 : feuille d'émargement, support et quiz de la session.
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(TrainingSession::class, $tabs, $options)
+            // Issue #883 : banque de questions tirées au hasard pour chaque participant.
+            ->addStandardTab(TrainingQuestion::class, $tabs, $options)
             ->addStandardTab(TrainingQuiz::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);

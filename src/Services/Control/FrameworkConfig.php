@@ -263,6 +263,13 @@ final class FrameworkConfig
                     . 'default.',
                 'grcmanager'
             ),
+            // Issue #880 : catalogue de menaces sur l'IA, relié aux risques (pas de score).
+            FrameworkSelection::MITRE_ATLAS  => __(
+                'MITRE ATLAS threats against AI systems: tactics, techniques and mitigations published by MITRE, '
+                    . 'browsable in the catalog of typical risks and linkable to risks, with indicative Annex A '
+                    . 'controls. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

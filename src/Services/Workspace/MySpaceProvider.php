@@ -38,6 +38,7 @@ use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
@@ -92,6 +93,7 @@ final class MySpaceProvider
             self::obligations($usersId),
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
+            self::ratingApprovals($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
@@ -655,6 +657,34 @@ final class MySpaceProvider
     }
 
     /**
+     * Issue #885 : modifications de cotation de risque dont l'étape en cours attend la personne
+     * (membre du groupe de l'étape, ni l'auteur ni un valideur d'une étape précédente).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function ratingApprovals(int $usersId): array
+    {
+        $list = [];
+        foreach (RiskRatingRequest::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'rating_approval',
+                (int) $row['id'],
+                (string) $row['risk_title'],
+                null,
+                RiskRatingRequest::tabURL((int) $row['plugin_grcmanager_risks_id']),
+                true,
+                sprintf(
+                    __('Step %1$d of %2$d', 'grcmanager'),
+                    (int) $row['current_step'],
+                    (int) $row['total_steps']
+                )
+            );
+        }
+
+        return $list;
+    }
+
+    /**
      * Issue #618 : décisions qui attendent un titulaire absent que la personne remplace (période
      * déclarée dans GLPI, types délégables de la configuration), avec le nom du titulaire.
      *
@@ -711,6 +741,18 @@ final class MySpaceProvider
                 sprintf(__('%1$s, version %2$s', 'grcmanager'), (string) $row['title'], (string) $row['version']),
                 null,
                 PolicyVersion::getPageURL(),
+                true,
+                $onBehalf($row)
+            );
+        }
+        // Issue #1361 : étapes de validation d'une modification de cotation du valideur absent.
+        foreach (RiskRatingRequest::pendingOnBehalf($usersId) as $row) {
+            $list[] = self::candidate(
+                'rating_approval',
+                (int) $row['id'],
+                (string) $row['risk_title'],
+                null,
+                RiskRatingRequest::tabURL((int) $row['plugin_grcmanager_risks_id']),
                 true,
                 $onBehalf($row)
             );

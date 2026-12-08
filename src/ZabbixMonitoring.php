@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerAlarmMemory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\PrtgDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixDriver;
@@ -220,6 +221,9 @@ class ZabbixMonitoring extends CommonGLPI
         if (($source ?? ZabbixConfig::type()) === LibreNmsDriver::SOURCE) {
             return self::libreNmsErrorMessage($code);
         }
+        if (($source ?? ZabbixConfig::type()) === PrtgDriver::SOURCE) {
+            return self::prtgErrorMessage($code);
+        }
 
         return match ($code) {
             ZabbixClient::ERROR_CONFIG       => __(
@@ -324,6 +328,39 @@ class ZabbixMonitoring extends CommonGLPI
             ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from LibreNMS.', 'grcmanager'),
             'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
             default                          => __('LibreNMS returned an unexpected answer.', 'grcmanager'),
+        };
+    }
+
+    /**
+     * Issue #1284 : messages propres à PRTG (clé d'API, droits de son utilisateur).
+     */
+    private static function prtgErrorMessage(string $code): string
+    {
+        return match ($code) {
+            ZabbixClient::ERROR_CONFIG       => __(
+                'Enter the address of the PRTG server and an API key first.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNAUTHORIZED => __(
+                'PRTG refused the API key: check that it is valid, not expired, and that its user is active.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_FORBIDDEN    => __(
+                'PRTG refused access: give the user of the API key read access to the groups to monitor.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_INTERNAL     => __(
+                'The PRTG server has an internal address, refused by default: allow internal addresses in the '
+                    . 'plugin configuration page (Outgoing connections).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNREACHABLE  => __(
+                'The PRTG server could not be reached: check the address, the network access or the GLPI proxy.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from PRTG.', 'grcmanager'),
+            'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
+            default                          => __('PRTG returned an unexpected answer.', 'grcmanager'),
         };
     }
 

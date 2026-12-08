@@ -28,6 +28,8 @@ parameters:
         - src/Services/Consistency
         - src/Services/Perimeter
         - src/Services/Acn
+        # Issue #884 : documents OSCAL (catalogue, profil, SSP, résultats d'évaluation), PHP pur.
+        - src/Services/Oscal
         # Issue #1255 : catalogue et règles NIS2 Portugal (DL n.º 125/2025), PHP pur.
         - src/Services/Dl125
         - src/Services/Lifecycle
@@ -76,6 +78,8 @@ parameters:
         - src/Services/Risk/LossCriteriaConfig.php
         # Issue #541 : réglages de l'estimation financière (Config et Html de GLPI).
         - src/Services/Risk/FinancialEstimateSettings.php
+        # Issue #885 : réglages de la validation des modifications de cotation (Config de GLPI).
+        - src/Services/Risk/RatingApprovalSettings.php
         # Issue #1183 : réglages de la simulation de Monte-Carlo (Config de GLPI). MonteCarloRules.php et
         # SeededRandom.php, dans le même dossier, restent dans le périmètre : PHP pur.
         - src/Services/Risk/MonteCarloSettings.php
