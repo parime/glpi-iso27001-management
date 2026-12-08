@@ -107,7 +107,7 @@ class NotificationTargetServiceStatus extends NotificationTarget
         $this->data['##servicestatus.message##']      = (string) ($fields['message'] ?? '');
         $this->data['##servicestatus.date##']         = empty($fields['date_status'])
             ? '' : (string) Html::convDateTime((string) $fields['date_status']);
-        $this->data['##servicestatus.operational##']  = $status === Rules::OPERATIONAL ? 1 : 0;
+        $this->data['##servicestatus.operational##']  = $status === Rules::OPERATIONAL ? '1' : '';
         $this->data['##servicestatus.url##']          = ServiceStatusSubscription::getPageAbsoluteURL();
         $this->data['##servicestatus.unsubscribe##']  = __(
             'You receive this message because you subscribed to this service. You can unsubscribe at any time '
