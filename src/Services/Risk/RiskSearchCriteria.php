@@ -28,6 +28,17 @@ namespace GlpiPlugin\Grcmanager\Services\Risk;
 final class RiskSearchCriteria
 {
     /**
+     * Paramètres d'adresse d'une liste filtrée sur ces critères (à ajouter après `?` à l'adresse de
+     * la liste) ; `reset` remplace la recherche gardée en session.
+     *
+     * @param list<array<string, mixed>> $criteria
+     */
+    public static function query(array $criteria): string
+    {
+        return http_build_query(['criteria' => $criteria, 'reset' => 'reset']);
+    }
+
+    /**
      * Groupe « l'une de ces valeurs » sur une option de recherche.
      *
      * @param array<int, string> $values

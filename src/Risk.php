@@ -86,8 +86,7 @@ class Risk extends RiskBase
      */
     public static function listUrlForIds(array $ids): string
     {
-        return \GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService::searchUrl(
-            self::class,
+        return self::getSearchURL() . '?' . \GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria::query(
             \GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria::ids(self::ID_SEARCH_OPTION, $ids)
         );
     }

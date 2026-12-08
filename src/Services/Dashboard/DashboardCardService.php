@@ -114,9 +114,9 @@ final class DashboardCardService
      * @param class-string $itemtype
      * @param list<array<string, mixed>> $criteria
      */
-    public static function searchUrl(string $itemtype, array $criteria): string
+    private static function searchUrl(string $itemtype, array $criteria): string
     {
-        return $itemtype::getSearchURL() . '?' . http_build_query(['criteria' => $criteria, 'reset' => 'reset']);
+        return $itemtype::getSearchURL() . '?' . RiskSearchCriteria::query($criteria);
     }
 
     public static function openRisksCount(array $params = []): array

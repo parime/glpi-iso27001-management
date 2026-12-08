@@ -25,7 +25,6 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\RiskCommitteeTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
-use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskCommitteeRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskHeatmapGrid;
@@ -422,7 +421,7 @@ class RiskCommitteeReport extends CommonGLPI
             ) + ['value' => (int) ($now['overdue_actions'] ?? 0)];
             if ($report['links']) {
                 $report['risks']['urls'] = self::registerUrls(Risk::class, $entitiesId, $quarter);
-                $report['risks']['overdue_actions']['url'] = DashboardCardService::searchUrl(
+                $report['risks']['overdue_actions']['url'] = self::listUrl(
                     RiskTreatmentAction::class,
                     RiskSearchCriteria::allOf(
                         RiskSearchCriteria::overdueActions(
@@ -464,6 +463,17 @@ class RiskCommitteeReport extends CommonGLPI
     }
 
     /**
+     * Issue #1198 : adresse de la liste $itemtype filtrée sur ces critères.
+     *
+     * @param class-string $itemtype
+     * @param list<array<string, mixed>> $criteria
+     */
+    private static function listUrl(string $itemtype, array $criteria): string
+    {
+        return $itemtype::getSearchURL() . '?' . RiskSearchCriteria::query($criteria);
+    }
+
+    /**
      * Issue #1198 : entités du rapport (l'entité et ses sous-entités), sans les éléments d'une entité
      * parente visibles des sous-entités, que le rapport ne compte pas.
      *
@@ -488,7 +498,7 @@ class RiskCommitteeReport extends CommonGLPI
         $entity = self::entityCriteria($entitiesId);
         $open = RiskSearchCriteria::anyOf($fields['status'], self::OPEN_STATUSES);
         $url = static fn (array ...$groups): string
-            => DashboardCardService::searchUrl($itemtype, RiskSearchCriteria::allOf($open, $entity, ...$groups));
+            => self::listUrl($itemtype, RiskSearchCriteria::allOf($open, $entity, ...$groups));
 
         $levels = [];
         foreach (array_keys(Risk::getRiskLevels()) as $level) {
@@ -509,7 +519,7 @@ class RiskCommitteeReport extends CommonGLPI
             'open'       => $url(),
             'levels'     => $levels,
             // Tous les risques créés pendant le trimestre, ouverts ou non, comme le chiffre.
-            'identified' => DashboardCardService::searchUrl($itemtype, RiskSearchCriteria::allOf(
+            'identified' => self::listUrl($itemtype, RiskSearchCriteria::allOf(
                 RiskSearchCriteria::createdBetween($fields['creation'], $bounds['start'], $bounds['end']),
                 $entity
             )),
