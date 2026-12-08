@@ -72,7 +72,8 @@ final class RiskSearchCriteriaTest extends TestCase
 
     public function testQueryReplacesTheSearchKeptInSession(): void
     {
-        parse_str(RiskSearchCriteria::query([['field' => 8, 'searchtype' => 'equals', 'value' => 'identified']]), $params);
+        $criteria = [['field' => 8, 'searchtype' => 'equals', 'value' => 'identified']];
+        parse_str(RiskSearchCriteria::query($criteria), $params);
 
         self::assertSame('reset', $params['reset']);
         self::assertSame('identified', $params['criteria'][0]['value']);
