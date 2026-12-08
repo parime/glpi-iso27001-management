@@ -83,7 +83,7 @@
       {% include '@grcmanager/_cartography_map.html.twig' with {'map': map, 'max_nodes': max_nodes} only %}
    {% elseif entry %}
       <div class="row g-3">
-         <div class="col-lg-4">
+         <div class="col-lg-6 col-xxl-3">
             <div class="card h-100">
                <div class="card-header"><h3 class="card-title"><i class="ti ti-building me-1"></i>{{ __('What does this process depend on?', 'grcmanager') }}</h3></div>
                {% if entry.processes is empty %}
@@ -100,7 +100,7 @@
                {% endif %}
             </div>
          </div>
-         <div class="col-lg-4">
+         <div class="col-lg-6 col-xxl-3">
             <div class="card h-100">
                <div class="card-header"><h3 class="card-title"><i class="ti ti-apps me-1"></i>{{ __('What does this application run on?', 'grcmanager') }}</h3></div>
                {% if entry.applications is empty %}
@@ -117,7 +117,7 @@
                {% endif %}
             </div>
          </div>
-         <div class="col-lg-4">
+         <div class="col-lg-6 col-xxl-3">
             <div class="card h-100">
                <div class="card-header"><h3 class="card-title"><i class="ti ti-network me-1"></i>{{ __('What does the failure of this equipment affect?', 'grcmanager') }}</h3></div>
                {% if entry.network is empty %}
@@ -126,6 +126,21 @@
                   <ul class="list-group list-group-flush">
                      {% for n in entry.network %}
                         <li class="list-group-item"><a href="{{ action }}?itemtype=NetworkEquipment&amp;items_id={{ n.key|split(':')|last }}&amp;direction=up&amp;flows=1">{{ n.name }}</a></li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+            </div>
+         </div>
+         {# Issue #1329 : partir d'une donnée métier, vers les processus qui l'utilisent. #}
+         <div class="col-lg-6 col-xxl-3">
+            <div class="card h-100">
+               <div class="card-header"><h3 class="card-title"><i class="ti ti-file-database me-1"></i>{{ __('Which processes use this data?', 'grcmanager') }}</h3></div>
+               {% if entry.data is empty %}
+                  <div class="card-body text-muted">{{ __('No business data yet: describe them in Assistance > Crisis and continuity > Business data.', 'grcmanager') }}</div>
+               {% else %}
+                  <ul class="list-group list-group-flush">
+                     {% for d in entry.data %}
+                        <li class="list-group-item"><a href="{{ action }}?itemtype={{ data_type|url_encode }}&amp;items_id={{ d.key|split(':')|last }}&amp;direction=up&amp;flows=1">{{ d.name }}</a></li>
                      {% endfor %}
                   </ul>
                {% endif %}
