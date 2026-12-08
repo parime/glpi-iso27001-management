@@ -614,6 +614,12 @@ function plugin_init_grcmanager(): void
 function plugin_grcmanager_redefine_menus(array $menu): array
 {
     unset($menu['grcmanager']['content'][strtolower(\GlpiPlugin\Grcmanager\Menu::class)]);
+    // Issue #1377 : l'ancre est toujours ajoutée (titre et icône du secteur). Sans aucune rubrique
+    // visible pour ce profil, le secteur restait affiché, vide, et son lien menait à une erreur de
+    // droits : il est alors retiré du menu.
+    if (isset($menu['grcmanager']) && ($menu['grcmanager']['content'] ?? []) === []) {
+        unset($menu['grcmanager']);
+    }
 
     // Issue #539 : le menu est gardé en session ; le nombre d'éléments en attente de « Mon espace
     // GRC » est donc ajouté ici, à chaque page (MySpace::menuTitle() le recalcule au plus toutes

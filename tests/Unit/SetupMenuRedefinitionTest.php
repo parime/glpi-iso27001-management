@@ -90,6 +90,35 @@ final class SetupMenuRedefinitionTest extends TestCase
         );
     }
 
+    /**
+     * Issue #1377 : profil sans aucun droit sur le plugin, seule l'ancre reste dans le secteur.
+     */
+    public function testRemovesTheSectorWhenOnlyTheAnchorIsLeft(): void
+    {
+        $menu = [
+            'tools' => [
+                'title' => 'Outils',
+                'content' => [
+                    'pluginothersomething' => ['title' => 'Autre plugin', 'page' => '/front/other.php'],
+                ],
+            ],
+            'grcmanager' => [
+                'title' => 'Secteur fictif PHPUnit',
+                'content' => [
+                    strtolower(\GlpiPlugin\Grcmanager\Menu::class) => [
+                        'title' => 'Secteur fictif PHPUnit',
+                        'page' => '/front/dashboard.php',
+                    ],
+                ],
+            ],
+        ];
+
+        $result = plugin_grcmanager_redefine_menus($menu);
+
+        $this->assertArrayNotHasKey('grcmanager', $result);
+        $this->assertSame($menu['tools'], $result['tools']);
+    }
+
     public function testLeavesOtherSectorsCompletelyUntouched(): void
     {
         $menu = [
