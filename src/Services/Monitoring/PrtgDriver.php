@@ -294,7 +294,7 @@ final class PrtgDriver implements MonitoringDriver
         $version = '';
         $failed = static fn (string $error): array
             => ['rows' => [], 'version' => '', 'truncated' => false, 'error' => $error];
-        for ($start = 0; ; $start += self::PAGE_SIZE) {
+        for ($start = 0;; $start += self::PAGE_SIZE) {
             $answer = $this->get(self::PATH_TABLE, array_merge([
                 ['content', $content], ['columns', $columns],
                 ['count', (string) self::PAGE_SIZE], ['start', (string) $start],
