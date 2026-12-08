@@ -70,7 +70,8 @@ class RiskAtlasTechnique extends RiskAtlasTechniqueBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof Risk || $item->isNewItem() || !self::canView()) {
+        // Catalogue désactivé : aucun onglet.
+        if (!self::isEnabled() || !$item instanceof Risk || $item->isNewItem() || !self::canView()) {
             return '';
         }
         $count = countElementsInTable(self::getTable(), ['plugin_grcmanager_risks_id' => $item->getID()]);
