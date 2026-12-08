@@ -32,7 +32,9 @@ use Migration;
  *   pour les CVE sans plage de versions dans NVD ;
  * - colonne `origin` de la table des CVE du parc (créée par Installer::install(), qui la porte
  *   déjà pour une installation neuve ; ajoutée ici à une installation plus ancienne) : « nvd » ou
- *   « cna ». Ajoutée ici (rejouable), elle part avec la table à la désinstallation.
+ *   « cna ». Ajoutée ici (rejouable), elle part avec la table à la désinstallation ;
+ * - vendorversions (issue #1350) : version de référence publiée par l'éditeur (Chrome, Edge), par
+ *   plateforme, avec sa date de publication (début du délai de déploiement, issue #1351).
  */
 final class ParkCveSourcesTables implements FeatureTables
 {
@@ -45,6 +47,8 @@ final class ParkCveSourcesTables implements FeatureTables
     public const DISMISSALS = 'glpi_plugin_grcmanager_parkcvedismissals';
 
     public const CVE_RECORDS = 'glpi_plugin_grcmanager_cverecords';
+
+    public const VENDOR_VERSIONS = 'glpi_plugin_grcmanager_vendorversions';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -104,6 +108,19 @@ final class ParkCveSourcesTables implements FeatureTables
                 KEY `product_key` (`product_key`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
+
+        if (!$DB->tableExists(self::VENDOR_VERSIONS)) {
+            $DB->doQuery("CREATE TABLE `" . self::VENDOR_VERSIONS . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `product` varchar(16) NOT NULL DEFAULT '' COMMENT 'chrome ou edge',
+                `platform` varchar(16) NOT NULL DEFAULT '' COMMENT 'windows, mac ou linux',
+                `version` varchar(40) NOT NULL DEFAULT '',
+                `released_at` date DEFAULT NULL COMMENT 'Publication de la version par l editeur',
+                `fetched_at` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`product`, `platform`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        }
     }
 
     public static function migrate(Migration $migration): void
@@ -127,6 +144,7 @@ final class ParkCveSourcesTables implements FeatureTables
         $migration->dropTable(self::DISTRO_CHECKS);
         $migration->dropTable(self::DISMISSALS);
         $migration->dropTable(self::CVE_RECORDS);
+        $migration->dropTable(self::VENDOR_VERSIONS);
     }
 
     public static function pluginClasses(): array

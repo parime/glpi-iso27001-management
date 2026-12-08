@@ -166,6 +166,9 @@ parameters:
         # Issues #1338 et #1339 : correctifs des distributions et enregistrements CVE (base, Config
         # de GLPI), même rationale. DpkgVersion, DistroFixRules et CveRecordRules restent analysés.
         - src/Services/Cve/ParkCveSources.php
+        # Issues #1350 à #1352 : statut des versions installées (base, Config de GLPI), même
+        # rationale. VendorVersionRules et VersionCurrencyRules restent analysés.
+        - src/Services/Cve/VersionCurrency.php
         # Issue #704 : réglages, cache et inventaire de la fin de support (base, Config de GLPI),
         # même rationale. Client, rapprochement et mise à jour du cache restent analysés : pur PHP.
         - src/Services/Lifecycle/EndOfLifeStore.php
