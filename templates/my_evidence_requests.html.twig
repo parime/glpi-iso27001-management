@@ -92,7 +92,7 @@
                      <label class="form-label" for="grc-evreq-file-{{ row.id }}"><i class="ti ti-upload me-1"></i>{{ __('Add a file', 'grcmanager') }}</label>
                      <div class="d-flex gap-2">
                         <input type="file" class="form-control" id="grc-evreq-file-{{ row.id }}" name="evidence_file" required>
-                        <button type="submit" name="add_file" value="1" class="btn btn-outline-primary text-nowrap"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
+                        <button type="submit" name="add_file" value="1" class="btn btn-outline-secondary text-nowrap"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
                      </div>
                      <div class="form-hint">{{ __('PDF, image, office document... The file types allowed by GLPI are accepted.', 'grcmanager') }}</div>
                   </form>
@@ -109,7 +109,7 @@
                               <option value="{{ doc.documents_id }}">{{ doc.name }}{% if validity[doc.validity] is defined %} ({{ validity[doc.validity][1] }}){% endif %}</option>
                            {% endfor %}
                         </select>
-                        <button type="submit" name="add_existing" value="1" class="btn btn-outline-primary text-nowrap"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
+                        <button type="submit" name="add_existing" value="1" class="btn btn-outline-secondary text-nowrap"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
                      </div>
                   </form>
                </div>

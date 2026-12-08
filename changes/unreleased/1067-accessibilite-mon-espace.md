@@ -11,6 +11,8 @@
     un fond rouge sombre (1,3:1) ; texte clair et date en rouge pâle (au moins 7:1).
   - Focus clavier net (contour de 2 px) sur les boutons, liens et champs de ces pages, en clair
     comme en sombre.
+  - « Mes demandes de preuves » : boutons « Ajouter » en contour gris (texte lisible), au lieu du
+    contour de la couleur principale, trop pâle avec certaines palettes claires (jaune d'auror).
   - Interface simplifiée : ces pages ont elles aussi leur titre `h1` (lu par les lecteurs d'écran).
   - Bouton « Retirer » d'une pièce (icône seule) : nom lu par les lecteurs d'écran, avec le nom
     du document.
