@@ -294,6 +294,11 @@ main#page:has(.grcmanager-risks) .btn-info {
     color: #b3d4f5 !important;
 }
 
+/* Palette auror_dark : noms de colonnes en <code> de l'import (#535f71 sur #232e3c, 2,1:1), éclaircis. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) code:not(.badge *) {
+    color: color-mix(in srgb, var(--tblr-pink, #d6336c) 40%, #fff);
+}
+
 /* Focus clavier net sur les boutons, liens, champs et cases de la matrice (WCAG 2.4.7, RGAA 10.7). */
 main#page:has(.grcmanager-risks) :is(.grcmanager-risks, .grcmanager-heatmap-table)
     :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
