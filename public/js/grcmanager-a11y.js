@@ -24,6 +24,11 @@
  *   d-none, attribut hidden), devient visible ou change de texte alors qu'il était caché ;
  * - seul, après la saisie dans un filtre de liste (champ .grcmanager-ref-filter ou data-grc-filter)
  *   : nombre de lignes encore affichées dans la liste visée (data-target ou data-grc-filter).
+ *
+ * Titre h1 unique des pages du plugin (WCAG 1.3.1 et 2.4.6, RGAA 9.1) : le h1 masqué posé par
+ * Menu::header() s'efface quand l'en-tête de fiche de GLPI, chargé en AJAX, apporte le sien ; une
+ * page du plugin restée sans h1 (fiche d'un nouvel élément sans en-tête GLPI) en reçoit un, masqué,
+ * au nom de la page (titre de l'onglet du navigateur).
  */
 (function () {
     'use strict';
@@ -140,8 +145,10 @@
                 const shown = Array.prototype.filter.call(items, function (item) {
                     return !filteredOut(item, list);
                 }).length;
-                if (typeof window._n === 'function') {
-                    announce(window._n('%d line shown', '%d lines shown', shown, domain).replace('%d', String(shown)));
+                // Sans pluriel : GLPI sert aux scripts des formes plurielles (CLDR) qui ne correspondent
+                // pas à celles des catalogues .po (le français y a trois formes).
+                if (typeof window.__ === 'function') {
+                    announce(window.__('Lines shown: %d', domain).replace('%d', String(shown)));
                 }
             }, 600);
         });
@@ -149,11 +156,45 @@
 
     window.GrcManagerA11y = {announce: announce};
 
+    const pluginPage = window.location.pathname.indexOf('/plugins/grcmanager/') !== -1;
+    let headingTimer = null;
+    const checkHeading = function () {
+        const main = document.querySelector('main#page');
+        if (!pluginPage || main === null) {
+            return;
+        }
+        const ours = document.querySelector('h1.grcmanager-page-title');
+        const count = document.querySelectorAll('h1').length;
+        if (ours !== null && count > 1) {
+            ours.remove();
+        } else if (count === 0) {
+            const heading = document.createElement('h1');
+            heading.className = 'visually-hidden grcmanager-page-title';
+            heading.textContent = document.title.replace(/ - GLPI$/, '');
+            main.insertBefore(heading, main.firstChild);
+        }
+    };
+    const watchHeading = function () {
+        if (!pluginPage) {
+            return;
+        }
+        checkHeading();
+        new MutationObserver(function () {
+            // Doublon retiré aussitôt ; titre ajouté seulement une fois les onglets chargés.
+            if (document.querySelectorAll('h1').length > 1) {
+                checkHeading();
+            }
+            window.clearTimeout(headingTimer);
+            headingTimer = window.setTimeout(checkHeading, 1500);
+        }).observe(document.body, {subtree: true, childList: true});
+    };
+
     const start = function () {
         polite = region('status');
         assertive = region('alert');
         watchMessages();
         watchFilters();
+        watchHeading();
     };
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);

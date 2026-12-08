@@ -1,9 +1,6 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%d line shown"
-msgid_plural "%d lines shown"
-msgstr[0] "%d Zeile angezeigt"
-msgstr[1] "%d Zeilen angezeigt"
+msgid "Lines shown: %d"
+msgstr "Angezeigte Zeilen: %d"

@@ -31,8 +31,10 @@ PAGES = ['front/central.php'] + [
 ]
 
 
-# Issue #1076 : titres h1 de la page, s'il s'agit d'une page HTML servie dans la mise en page de GLPI.
-H1_COUNT = """() => document.querySelector('main#page') === null ? -1
+# Issue #1076 : titres h1 de la page, s'il s'agit d'une page HTML du plugin servie dans la mise en page
+# de GLPI (pas après une redirection vers une page du cœur).
+H1_COUNT = """() => document.querySelector('main#page') === null
+  || window.location.pathname.indexOf('/plugins/grcmanager/') === -1 ? -1
   : document.querySelectorAll('h1').length"""
 
 
@@ -60,14 +62,13 @@ def visit(page, url, found, headings=None):
     html = resp is not None and resp.status == 200 and 'text/html' in (resp.headers.get('content-type') or '')
     if headings is not None and html:
         count = h1_count(page)
-        if count == 0:  # fiche d'un nouvel élément : h1 de GLPI dans l'onglet chargé en AJAX
-            try:
-                page.wait_for_selector('h1', state='attached', timeout=5000)
-            except Exception:
-                pass
+        if count not in (-1, 1):
+            # Onglets chargés en AJAX : le script commun retire le h1 en double ou pose celui qui
+            # manque (grcmanager-a11y.js), 1,5 s après la dernière modification de la page.
+            page.wait_for_timeout(2500)
             count = h1_count(page)
         if count not in (-1, 1):
-            headings.append("%s : %d titre(s) h1 au lieu d'un seul (Menu::header() ou Menu::pageTitle())"
+            headings.append("%s : %d titre(s) h1 au lieu d'un seul (Menu::header(), Menu::pageTitle(), grcmanager-a11y.js)"
                             % (url, count))
     return list(found)
 
