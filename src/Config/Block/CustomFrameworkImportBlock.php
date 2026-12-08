@@ -27,6 +27,8 @@ use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
 use Html;
 use Session;
 
@@ -35,8 +37,10 @@ use Session;
  * front/customframework.php : définir un référentiel est un réglage. Liste des référentiels
  * importés, modèle de fichier, analyse d'un fichier (lignes rejetées et aperçu des changements),
  * puis import confirmé. Rien n'est enregistré avant la confirmation ; l'analyse est gardée dans la
- * session le temps de confirmer. Droits d'origine : lecture du plugin pour voir, création pour un
- * nouveau référentiel, modification pour une nouvelle version.
+ * session le temps de confirmer. Issue #1369 : un catalogue OSCAL 1.2.3 (JSON) est accepté comme
+ * second format, validé contre le schéma du NIST avant toute lecture (OscalCatalogImport). Droits
+ * d'origine : lecture du plugin pour voir, création pour un nouveau référentiel, modification pour
+ * une nouvelle version.
  *
  * L'auto-évaluation des exigences (front/customframework.form.php) et l'évaluation par référentiel
  * restent dans la rubrique « Réglementations ».
@@ -114,6 +118,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'can_create'   => (bool) Session::haveRight(CustomFramework::RIGHTNAME, CREATE),
             'can_update'   => (bool) Session::haveRight(CustomFramework::RIGHTNAME, UPDATE),
             'max_rows'     => CustomFrameworkCsv::MAX_ROWS,
+            'oscal_version' => OscalBuilder::OSCAL_VERSION,
         ]];
     }
 
@@ -164,22 +169,34 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
         $name = trim((string) ($_POST['name'] ?? ''));
         if (!$uploaded) {
-            $message = __('Choose a CSV file of 2 MB at most.', 'grcmanager');
+            $message = __('Choose a CSV or OSCAL (JSON) file of 2 MB at most.', 'grcmanager');
             Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
             Html::redirect(self::url($target));
         }
+        $content = (string) file_get_contents((string) $file['tmp_name']);
+        $oscal = str_ends_with(mb_strtolower((string) ($file['name'] ?? '')), '.json')
+            || OscalCatalogImport::looksLikeJson($content);
+        $version = trim((string) ($_POST['version'] ?? ''));
+        if ($oscal) {
+            // Catalogue OSCAL : validé contre le schéma du NIST, puis lu ; invalide = aucune ligne.
+            $parsed = OscalCatalogImport::parse($content, CustomFramework::annexACodes());
+            $name = $name !== '' ? $name : $parsed['title'];
+            $version = $version !== '' ? $version : $parsed['version'];
+        } else {
+            if (!mb_check_encoding($content, 'UTF-8')) {
+                // Fichier enregistré par un tableur en Windows-1252 (Excel en français).
+                $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+            }
+            $parsed = CustomFrameworkCsv::parse($content, CustomFramework::annexACodes());
+        }
+        unset($content);
         if ($target === 0 && $name === '') {
             Session::addMessageAfterRedirect(htmlescape(__('Give the framework a name.', 'grcmanager')), false, ERROR);
             Html::redirect(self::url());
         }
-        $content = (string) file_get_contents((string) $file['tmp_name']);
-        if (!mb_check_encoding($content, 'UTF-8')) {
-            // Fichier enregistré par un tableur en Windows-1252 (Excel en français).
-            $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
-        }
-        $parsed = CustomFrameworkCsv::parse($content, CustomFramework::annexACodes());
-        unset($content);
-        $plan = CustomFrameworkSync::plan(
+        // Fichier illisible (aucune ligne valide) : pas de plan, sinon une nouvelle version vide
+        // proposerait de retirer toutes les exigences existantes.
+        $plan = $parsed['rows'] === [] ? [] : CustomFrameworkSync::plan(
             $target > 0 ? CustomFramework::getExistingForSync($target) : [],
             $parsed['rows']
         );
@@ -192,7 +209,8 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'token'    => $token,
             'target'   => $target,
             'name'     => mb_substr($name, 0, 255),
-            'version'  => mb_substr(trim((string) ($_POST['version'] ?? '')), 0, 255),
+            'version'  => mb_substr($version, 0, 255),
+            'format'   => $oscal ? 'oscal' : 'csv',
             'source'   => mb_substr(trim((string) ($_POST['source'] ?? '')), 0, 255),
             'rows'     => $parsed['rows'],
             'rejected' => count($parsed['errors']),
@@ -258,7 +276,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             $frameworkId,
             0,
             'success',
-            ['summary' => $summary, 'rejected' => (int) $pending['rejected']]
+            [
+                'summary'  => $summary,
+                'rejected' => (int) $pending['rejected'],
+                'format'   => (string) ($pending['format'] ?? 'csv'),
+            ]
         );
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             __(
