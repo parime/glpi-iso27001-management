@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d back to not assessed"
+msgstr "%d ponownie nieocenione"
+
+msgid "%d controls of the profile are not in the framework:"
+msgstr "%d zabezpieczeń profilu nie ma w ramach:"
+
+msgid "%d excluded but already assessed: status kept"
+msgstr "%d wykluczonych, ale już ocenionych: status zachowany"
+
+msgid "%d justifications to write"
+msgstr "%d uzasadnień do napisania"
+
+msgid "%d more unchanged requirements are not listed."
+msgstr "%d kolejnych niezmienionych wymagań nie wymieniono."
+
+msgid "%d parameters set"
+msgstr "%d ustalonych parametrów"
+
+msgid "%d proposed as not applicable"
+msgstr "%d zaproponowanych jako niemające zastosowania"
+
+msgid "%d selected"
+msgstr "%d wybranych"
+
+msgid "%d text changes of controls (alters) are not imported: the requirement texts stay those of the catalog."
+msgstr "%d zmian tekstu zabezpieczeń (alters) nie zaimportowano: teksty wymagań pozostają takie jak w katalogu."
+
+msgid "An OSCAL profile (a baseline, such as the NIST SP 800-53 LOW, MODERATE or HIGH baselines) says which controls of a catalog you keep and how their parameters are set. Import the catalog above first, then apply the profile to it: the controls kept are marked as selected, the others are proposed as not applicable, with a justification to write."
+msgstr "Profil OSCAL (linia bazowa, np. linie bazowe LOW, MODERATE lub HIGH z NIST SP 800-53) określa, które zabezpieczenia katalogu zachowujesz i jak ustawione są ich parametry. Najpierw zaimportuj katalog powyżej, a następnie zastosuj do niego profil: zachowane zabezpieczenia zostaną oznaczone jako wybrane, pozostałe zaproponowane jako niemające zastosowania, z uzasadnieniem do napisania."
+
+msgid "An existing justification or an already assessed status is never replaced."
+msgstr "Istniejące uzasadnienie ani już oceniony status nigdy nie są zastępowane."
+
+msgid "Analyse the profile"
+msgstr "Analizuj profil"
+
+msgid "Apply an OSCAL profile"
+msgstr "Zastosuj profil OSCAL"
+
+msgid "Apply the profile"
+msgstr "Zastosuj profil"
+
+msgid "Catalog cited by the profile (not opened, the profile is applied to the chosen framework):"
+msgstr "Katalog wskazany przez profil (nie jest otwierany, profil stosuje się do wybranych ram):"
+
+msgid "Choose an OSCAL profile (JSON) file of 2 MB at most."
+msgstr "Wybierz plik profilu OSCAL (JSON) o rozmiarze maksymalnie 2 MB."
+
+msgid "Choose the framework the profile applies to."
+msgstr "Wybierz ramy, do których stosuje się profil."
+
+msgid "Choose…"
+msgstr "Wybierz…"
+
+msgid "Excluded by the profile"
+msgstr "Wykluczone przez profil"
+
+msgid "Framework the profile applies to"
+msgstr "Ramy, do których stosuje się profil"
+
+msgid "Justification to write"
+msgstr "Uzasadnienie do napisania"
+
+msgid "No control of this profile belongs to the chosen framework: check that you chose the framework imported from the catalog the profile refers to."
+msgstr "Żadne zabezpieczenie tego profilu nie należy do wybranych ram: sprawdź, czy wybrano ramy zaimportowane z katalogu, do którego odnosi się profil."
+
+msgid "No control of this profile belongs to the chosen framework: nothing was changed."
+msgstr "Żadne zabezpieczenie tego profilu nie należy do wybranych ram: nic nie zmieniono."
+
+msgid "No custom framework yet: import the catalog the profile refers to first."
+msgstr "Brak jeszcze własnych ram: najpierw zaimportuj katalog, do którego odnosi się profil."
+
+msgid "Not compliant with the OSCAL %1$s profile schema: %2$s"
+msgstr "Niezgodny ze schematem profilu OSCAL %1$s: %2$s"
+
+msgid "OSCAL identifier"
+msgstr "Identyfikator OSCAL"
+
+msgid "OSCAL parameters"
+msgstr "Parametry OSCAL"
+
+msgid "OSCAL profile (JSON)"
+msgstr "Profil OSCAL (JSON)"
+
+msgid "OSCAL profile applied: %s"
+msgstr "Zastosowany profil OSCAL: %s"
+
+msgid "Parameters"
+msgstr "Parametry"
+
+msgid "Parameters without a control in the framework:"
+msgstr "Parametry bez zabezpieczenia w ramach:"
+
+msgid "Profile \"%1$s\" applied to \"%2$s\""
+msgstr "Profil „%1$s” zastosowany do „%2$s”"
+
+msgid "Profile applied: %1$d selected, %2$d excluded, %3$d not applicable, %4$d justifications to write."
+msgstr "Profil zastosowany: %1$d wybranych, %2$d wykluczonych, %3$d niemających zastosowania, %4$d uzasadnień do napisania."
+
+msgid "Profiles applied"
+msgstr "Zastosowane profile"
+
+msgid "Selected by the profile"
+msgstr "Wybrane przez profil"
+
+msgid "The file is not an OSCAL profile: the \"profile\" object is missing."
+msgstr "Plik nie jest profilem OSCAL: brak obiektu „profile”."
+
+msgid "The profile cannot be applied"
+msgstr "Nie można zastosować profilu"
+
+msgid "The profile is checked against the official NIST OSCAL %s schema. Nothing is saved before you confirm: the analysis first shows what will be selected, excluded and changed."
+msgstr "Profil jest sprawdzany względem oficjalnego schematu NIST OSCAL %s. Nic nie jest zapisywane przed potwierdzeniem: analiza najpierw pokazuje, co zostanie wybrane, wykluczone i zmienione."
+
+msgid "This is an OSCAL profile: import its catalog first, then use \"Apply an OSCAL profile\" below."
+msgstr "To jest profil OSCAL: najpierw zaimportuj jego katalog, a następnie użyj poniżej „Zastosuj profil OSCAL”."
