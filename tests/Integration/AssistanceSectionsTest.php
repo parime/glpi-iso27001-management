@@ -178,7 +178,11 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('fetch_sentinelone_now', $template);
         $this->assertStringNotContainsString('review_url', $template);
         $this->assertStringContainsString('test_sentinelone_config', $template);
-        $import = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/edr_import.html.twig');
-        $this->assertStringContainsString('s1_fetch_now', $import);
+        // Issue #850 : la carte de revue est commune aux EDR ; le préfixe s1 vient de reviewData().
+        $import = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/_edr_vendor_review.html.twig');
+        $this->assertStringContainsString('{{ review.prefix }}_fetch_now', $import);
+        $this->assertStringContainsString('_edr_vendor_review.html.twig', (string) file_get_contents(
+            dirname(__DIR__, 2) . '/templates/edr_import.html.twig'
+        ));
     }
 }

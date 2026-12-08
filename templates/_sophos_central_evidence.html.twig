@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : couverture et état de protection du parc d'après la dernière lecture de Sophos Central
+   (mesures A.8.7 et A.8.16), voir SophosCentralFeature. Reçoit « evidence » (SophosCentralAlert::coverage()). #}
+{% set sc = evidence %}
+<div class="mb-1" id="grc-sophos-coverage">
+  <span class="badge bg-purple-subtle text-purple-emphasis me-1"><i class="ti ti-shield-search me-1"></i>{{ __('%1$d active agent(s) out of %2$d', 'grcmanager')|format(sc.active, sc.agents) }}</span>
+  {% if sc.rate is null %}
+    <span class="text-muted">{{ __('no computer in your entities', 'grcmanager') }}</span>
+  {% else %}
+    <span class="badge {{ sc.rate >= 90 ? 'bg-green-subtle text-green-emphasis' : (sc.rate >= 60 ? 'bg-yellow-subtle text-yellow-emphasis' : 'bg-red-subtle text-red-emphasis') }} me-1"><i class="ti ti-device-desktop me-1"></i>{{ __('%1$d of %2$d computers covered (%3$s %%)', 'grcmanager')|format(sc.covered, sc.computers, sc.rate|number_format(1, ',')) }}</span>
+  {% endif %}
+  {% if sc.unhealthy > 0 %}
+    <span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-heart-broken me-1"></i>{{ __('%d computer(s) in bad or suspicious health', 'grcmanager')|format(sc.unhealthy) }}</span>
+  {% endif %}
+  {% if sc.tamper_off > 0 %}
+    <span class="badge bg-orange-subtle text-orange-emphasis me-1"><i class="ti ti-lock-open me-1"></i>{{ __('%d computer(s) without tamper protection', 'grcmanager')|format(sc.tamper_off) }}</span>
+  {% endif %}
+</div>
+<small class="form-hint d-block">{{ __('From the last reading of Sophos Central: a computer is covered when a computer seen recently by Sophos Central is matched with it (serial number or exact name).', 'grcmanager') }}</small>
