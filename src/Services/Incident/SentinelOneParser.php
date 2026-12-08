@@ -24,6 +24,20 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
  * agents, vulnérabilités applicatives). Fonctions pures, sans base ni réseau : chaque objet est
  * ramené à un tableau de chaînes bornées ; un objet sans identifiant est ignoré (null). Aucune
  * valeur n'est interprétée comme du HTML : l'échappement reste celui de Twig à l'affichage.
+ *
+ * Issue #1084 : seuls les champs décrits par la spécification publique de l'API sont lus. Source :
+ * « S1 MGMT API », Swagger 2.0, version 2.1, publiée par SentinelOne dans son dépôt GitHub
+ * (organisation Sentinel-One, dépôt ai-siem, fichier figé au commit 52a8f04) :
+ * https://github.com/Sentinel-One/ai-siem/blob/52a8f049408efd085e9a50eb616bb6c3b63b22d0/plugins/s1-secops-skills/skills/mgmt-console-api/spec/swagger_2_1.json
+ * avec sa lecture par ressource dans le même dossier (references/tags/alerts.md, Threats.md,
+ * Agents.md, Application_Management.md). Réponses 200 utilisées :
+ * - GET /threats : threats.schemas_ThreatSchema_many_200 ;
+ * - GET /cloud-detection/alerts : v2_1.alerts.schemas_AlertInformationSchema_many_200 ;
+ * - GET /agents : agents.schemas_AgentViewSchema_many_200 ;
+ * - GET /application-management/risks : BaseRisksCveSchema_many_200 (non dépréciée ; la
+ *   ressource dépréciée est GET /installed-applications, que le connecteur ne lit pas).
+ * La référence complète de chaque console (https://<console>/api-doc/) est réservée aux clients :
+ * rien n'a été vérifié contre une vraie console (produit payant).
  */
 final class SentinelOneParser
 {
@@ -79,6 +93,14 @@ final class SentinelOneParser
     /**
      * Menace (GET /web/api/v2.1/threats) ramenée aux champs de l'import EDR.
      *
+     * Issue #1084 : champs du schéma threats.schemas_ThreatSchema (voir l'en-tête de la classe) :
+     * id, threatInfo (threatId, threatName, classification, confidenceLevel : malicious,
+     * suspicious, n/a ; createdAt, identifiedAt, sha256, md5, filePath, originatorProcess,
+     * maliciousProcessArguments, incidentStatus), agentRealtimeInfo (agentId, agentUuid,
+     * agentComputerName), agentDetectionInfo (agentUuid, agentIpV4, agentLastLoggedInUserName) et
+     * indicators[].tactics[] (name, techniques[].name) pour MITRE ATT&CK. Le format de ces noms
+     * n'est pas décrit (« Name ») : ils sont repris tels quels.
+     *
      * @param array<string, mixed> $item
      * @return array<string, string>|null
      */
@@ -121,9 +143,9 @@ final class SentinelOneParser
             'ip'           => self::str($detection, 'agentIpV4'),
             'domain'       => '',
             'url'          => '',
-            'console_url'  => $consoleUrl !== ''
-                ? $consoleUrl . '/incidents/threats/' . rawurlencode($id) . '/overview'
-                : '',
+            // #1084 : l'adresse d'une page de la console n'est pas décrite par l'API : lien vers
+            // la console elle-même, l'identifiant de la menace se recherche dans sa liste.
+            'console_url'  => $consoleUrl,
             'status'       => self::str($info, 'incidentStatus'),
         ]);
     }
@@ -131,6 +153,20 @@ final class SentinelOneParser
     /**
      * Alerte (GET /web/api/v2.1/cloud-detection/alerts, règles STAR et détections personnalisées)
      * ramenée aux champs de l'import EDR.
+     *
+     * Issue #1084 : champs du schéma v2_1.alerts.schemas_AlertInformationSchema (voir l'en-tête de
+     * la classe). Ce schéma ne contient :
+     * - aucune tactique ni technique MITRE ATT&CK (ni « mitreTactics » ni « mitreTechniques ») : les
+     *   deux restent vides, à compléter sur l'incident ;
+     * - aucune criticité dans alertInfo : seule celle de la règle, ruleInfo.severity (Low, Medium,
+     *   High, Critical, Info) ;
+     * - aucun « eventTime » : alertInfo.createdAt (« Timestamp alert sent for detection »), sinon
+     *   alertInfo.reportedAt (« Timestamp of alert creation in STAR ») ;
+     * - aucun identifiant d'agent (agentDetectionInfo n'a que uuid, name, siteId, accountId...) :
+     *   l'ordinateur se retrouve par l'UUID de l'agent, sinon par son nom ;
+     * - pas de « filePath » dans targetProcessInfo, dont les champs sont préfixés « tgt » : le
+     *   fichier visé est targetProcessInfo.tgtFilePath ;
+     * - pas d'identifiant à la racine de l'objet : alertInfo.alertId.
      *
      * @param array<string, mixed> $item
      * @return array<string, string>|null
@@ -142,40 +178,33 @@ final class SentinelOneParser
         $agent = self::arr($item, 'agentDetectionInfo');
         $process = self::arr($item, 'sourceProcessInfo');
         $target = self::arr($item, 'targetProcessInfo');
-        $id = self::str($alert, 'alertId') ?: self::str($item, 'id');
+        $id = self::str($alert, 'alertId');
         if ($id === '') {
             return null;
-        }
-        $techniques = [];
-        $tactics = [];
-        foreach (self::list($item, 'mitreTechniques') as $technique) {
-            $techniques[] = self::nameOf($technique);
-        }
-        foreach (self::list($item, 'mitreTactics') as $tactic) {
-            $tactics[] = self::nameOf($tactic);
         }
 
         return self::bounded([
             'kind'         => 'alert',
             'alert_id'     => $id,
-            'detected_at'  => self::str($alert, 'createdAt') ?: self::str($alert, 'eventTime'),
-            'title'        => self::str($rule, 'name') ?: self::str($alert, 'analystVerdict'),
+            'detected_at'  => self::str($alert, 'createdAt') ?: self::str($alert, 'reportedAt'),
+            'title'        => self::str($rule, 'name'),
             'classification' => '',
             'hostname'     => self::str($agent, 'name'),
-            'agent_id'     => self::str($agent, 'id'),
+            'agent_id'     => '',
             'agent_uuid'   => self::str($agent, 'uuid'),
             'username'     => self::str($process, 'user'),
-            'severity'     => self::str($rule, 'severity') ?: self::str($alert, 'severity'),
-            'tactic'       => implode(', ', array_filter($tactics)),
-            'technique'    => implode(', ', array_filter($techniques)),
+            'severity'     => self::str($rule, 'severity'),
+            'tactic'       => '',
+            'technique'    => '',
             'command_line' => self::str($process, 'commandline'),
             'sha256'       => self::hash(self::str($process, 'fileHashSha256'), 64),
             'md5'          => self::hash(self::str($process, 'fileHashMd5'), 32),
-            'file_name'    => self::str($process, 'filePath') ?: self::str($target, 'filePath'),
+            'file_name'    => self::str($process, 'filePath') ?: self::str($target, 'tgtFilePath'),
             'ip'           => self::str($alert, 'srcIp') ?: self::str($alert, 'dstIp'),
             'domain'       => self::str($alert, 'dnsRequest'),
             'url'          => '',
-            'console_url'  => $consoleUrl !== '' ? $consoleUrl . '/alerts/' . rawurlencode($id) : '',
+            // Adresse d'une page de la console non décrite par l'API : lien vers la console.
+            'console_url'  => $consoleUrl,
             'status'       => self::str($alert, 'incidentStatus'),
         ]);
     }
@@ -208,7 +237,16 @@ final class SentinelOneParser
 
     /**
      * Vulnérabilité applicative (GET /web/api/v2.1/application-management/risks) : une CVE, une
-     * application et un poste. Une CVE mal formée est ignorée.
+     * application et un poste. Une CVE mal formée est ignorée, de même qu'une ligne au statut
+     * « Removed » (vulnérabilité disparue du poste).
+     *
+     * Issue #1084 : champs du schéma BaseRisksCveSchema (voir l'en-tête de la classe) : cveId,
+     * endpointId, endpointName, applicationName, application (« Composed application name »),
+     * applicationVersion, severity, status (Detected, Removed) ; score : baseScore (« Not available
+     * with Singularity Vulnerability Management SKU »), sinon nvdBaseScore (« Available for
+     * Singularity Vulnerability Management SKU »). Les deux scores sont des chaînes. Les anciens
+     * noms de repli (cve, agentId, computerName, version, cvssScore) ne figurent pas dans le schéma
+     * et ne sont plus lus.
      *
      * @param array<string, mixed> $item
      * @return array{cve: string, endpoint_id: string, endpoint_name: string, application: string,
@@ -216,23 +254,24 @@ final class SentinelOneParser
      */
     public static function vulnerability(array $item): ?array
     {
-        $cve = strtoupper(self::str($item, 'cveId') ?: self::str($item, 'cve'));
-        if (preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) !== 1) {
+        $cve = strtoupper(self::str($item, 'cveId'));
+        if (preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) !== 1 || strcasecmp(self::str($item, 'status'), 'Removed') === 0) {
             return null;
         }
-        $score = $item['baseScore'] ?? ($item['cvssScore'] ?? null);
+        $score = self::str($item, 'baseScore');
+        $score = $score !== '' ? $score : self::str($item, 'nvdBaseScore');
         $score = is_numeric($score) && (float) $score >= 0 && (float) $score <= 10 ? (float) $score : null;
 
         return [
             'cve'           => $cve,
-            'endpoint_id'   => mb_substr(self::str($item, 'endpointId') ?: self::str($item, 'agentId'), 0, 64),
-            'endpoint_name' => mb_substr(self::str($item, 'endpointName') ?: self::str($item, 'computerName'), 0, 255),
+            'endpoint_id'   => mb_substr(self::str($item, 'endpointId'), 0, 64),
+            'endpoint_name' => mb_substr(self::str($item, 'endpointName'), 0, 255),
             'application'   => mb_substr(
                 self::str($item, 'applicationName') ?: self::str($item, 'application'),
                 0,
                 255
             ),
-            'version'       => mb_substr(self::str($item, 'applicationVersion') ?: self::str($item, 'version'), 0, 100),
+            'version'       => mb_substr(self::str($item, 'applicationVersion'), 0, 100),
             'score'         => $score,
             'severity'      => mb_substr(strtolower(self::str($item, 'severity')), 0, 20),
         ];
@@ -240,11 +279,11 @@ final class SentinelOneParser
 
     /**
      * Issue #1160 : niveaux de criticité des vulnérabilités applicatives, du plus faible au plus
-     * grave. Champ « severity » des objets de GET /web/api/v2.1/application-management/risks
-     * (chaîne en majuscules : CRITICAL, HIGH, MEDIUM, LOW), d'après la référence de la Management
-     * API v2.1 publiée dans chaque console (https://<console>/api-doc/, Application Management >
-     * Risks ; accès réservé aux clients). Sans criticité reconnue, le niveau se déduit du score
-     * CVSS (« baseScore ») selon l'échelle qualitative du FIRST :
+     * grave. Champ « severity » des objets de GET /web/api/v2.1/application-management/risks :
+     * chaîne sans liste de valeurs dans le schéma ; le filtre « severities » de la même requête a
+     * pour exemple « CRITICAL,HIGH » (spécification citée en tête de la classe). La casse est donc
+     * ignorée. Sans criticité reconnue, le niveau se déduit du score CVSS (« baseScore », sinon
+     * « nvdBaseScore ») selon l'échelle qualitative du FIRST :
      * https://www.first.org/cvss/v3.1/specification-document#qualitative-severity-rating-scale
      */
     public const SEVERITY_LEVELS = ['low', 'medium', 'high', 'critical'];
@@ -357,16 +396,6 @@ final class SentinelOneParser
         $clean = static fn (array $values): array => array_values(array_unique(array_filter($values)));
 
         return [$clean($tactics), $clean($techniques)];
-    }
-
-    /** Nom d'une technique ou tactique (objet avec « name », ou simple chaîne). */
-    private static function nameOf(mixed $value): string
-    {
-        if (is_array($value)) {
-            return self::str($value, 'name');
-        }
-
-        return is_scalar($value) ? trim((string) $value) : '';
     }
 
     /**

@@ -74,6 +74,23 @@ class Risk extends RiskBase
      */
     public const TREATMENT_ACTIONS_SEARCH_OPTION = 29;
 
+    /** Issue #1198 : options de recherche citées par les liens des chiffres (identifiant, création). */
+    public const ID_SEARCH_OPTION = 10;
+    public const CREATION_SEARCH_OPTION = 121;
+
+    /**
+     * Issue #1198 : liste des risques d'une liste d'identifiants calculée en PHP (chiffre dont la
+     * règle ne s'exprime pas en critères de recherche), sous les droits et les entités de la liste.
+     *
+     * @param list<int> $ids
+     */
+    public static function listUrlForIds(array $ids): string
+    {
+        return self::getSearchURL() . '?' . \GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria::query(
+            \GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria::ids(self::ID_SEARCH_OPTION, $ids)
+        );
+    }
+
     /**
      * GLPI notification event name (see inc/notificationtargetrisk.class.php and
      * src/Services/Risk/ReviewReminderService.php), shared here as a single source of truth so
@@ -789,6 +806,17 @@ class Risk extends RiskBase
             'massiveaction' => false,
             'computation'   => '(SELECT COUNT(*) FROM `' . RiskTreatmentAction::getTable() . '` AS `rta`'
                 . ' WHERE `rta`.`plugin_grcmanager_risks_id` = TABLE.`id`)',
+        ];
+
+        // Issue #1198 : date de création, pour la liste des risques identifiés pendant un trimestre
+        // (rapport au comité).
+        $tab[] = [
+            'id'            => self::CREATION_SEARCH_OPTION,
+            'table'         => $this->getTable(),
+            'field'         => 'date_creation',
+            'name'          => __('Creation date'),
+            'datatype'      => 'datetime',
+            'massiveaction' => false,
         ];
 
         // Issue #602 : référence du risque dans le registre tenu en tableur (clé de l'import CSV).

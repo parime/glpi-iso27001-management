@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Click a figure to open the list of what it counts."
+msgstr "Kliknij liczbę, aby otworzyć listę tego, co zlicza."
+
+msgid "Every action of the treatment plans, with its owner, due date and status."
+msgstr "Wszystkie działania planów postępowania z ryzykiem, z właścicielem, terminem i statusem."
+
+msgid "Filter the list (status, due date, owner), then open the risk of an action to update it: actions are added and changed in the treatment plan of their risk."
+msgstr "Przefiltruj listę (status, termin, właściciel), a następnie otwórz ryzyko działania, aby je zaktualizować: działania dodaje się i zmienia w planie postępowania z ich ryzykiem."
+
+msgid "ISO/IEC 27001, clauses 6.1.3 and 8.3"
+msgstr "ISO/IEC 27001, rozdziały 6.1.3 i 8.3"
+
+msgid "Lists the actions of every risk treatment plan of your entities, with their owner, due date and status, for example the overdue actions counted by the dashboard."
+msgstr "Wyświetla działania wszystkich planów postępowania z ryzykiem w Twoich jednostkach, z właścicielem, terminem i statusem, na przykład działania po terminie liczone przez pulpit."
+
+msgid "No open risk exceeds the tolerance of its category."
+msgstr "Żadne otwarte ryzyko nie przekracza tolerancji swojej kategorii."
+
+msgid "Open the list of these items"
+msgstr "Otwórz listę tych elementów"
+
+msgid "Show all the open risks above appetite"
+msgstr "Pokaż wszystkie otwarte ryzyka powyżej apetytu na ryzyko"
+
+msgid "To open the list behind each figure, display the active entity with its sub-entities."
+msgstr "Aby otworzyć listę za każdą liczbą, wyświetl aktywną jednostkę wraz z jej jednostkami podrzędnymi."
