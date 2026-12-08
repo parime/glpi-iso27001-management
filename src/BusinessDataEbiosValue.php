@@ -35,8 +35,8 @@ use Session;
  * Le lien se choisit sur la valeur métier, dans l'atelier 1 de l'étude : il faut pouvoir modifier
  * l'étude (droit des registres sensibles et entité) et lire la donnée (droit de la continuité et
  * entité). L'onglet « Usages » de la donnée (issue #1383) liste, en lecture, les études et valeurs qui
- * la citent, puis les traitements du registre RGPD qui l'utilisent. Une étude ou une donnée que la personne ne peut pas lire n'est jamais nommée : elle est
- * seulement comptée.
+ * la citent, puis les traitements du registre RGPD qui l'utilisent. Une étude ou une donnée que la
+ * personne ne peut pas lire n'est jamais nommée : elle est seulement comptée.
  */
 class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
 {
