@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Annex A and enabled frameworks (OSCAL catalog)"
+msgstr "Allegato A e framework attivati (catalogo OSCAL)"
+
+msgid "Applicability, justification and implementation status (OSCAL system security plan)"
+msgstr "Applicabilità, giustificazione e stato di attuazione (piano di sicurezza del sistema OSCAL)"
+
+msgid "Applicable controls of the SoA (OSCAL profile)"
+msgstr "Controlli applicabili della SoA (profilo OSCAL)"
+
+msgid "Control catalogue"
+msgstr "Catalogo dei controlli"
+
+msgid "Controls selected in the Statement of Applicability of: %s"
+msgstr "Controlli selezionati nella Dichiarazione di Applicabilità di: %s"
+
+msgid "Effectiveness test of %1$s on %2$s: %3$s."
+msgstr "Test di efficacia di %1$s del %2$s: %3$s."
+
+msgid "Effectiveness test results"
+msgstr "Risultati dei test di efficacia"
+
+msgid "Effectiveness test results of: %s"
+msgstr "Risultati dei test di efficacia di: %s"
+
+msgid "Effectiveness tests of the controls"
+msgstr "Test di efficacia dei controlli"
+
+msgid "Effectiveness tests recorded for the Annex A controls of the Statement of Applicability."
+msgstr "Test di efficacia registrati per i controlli dell'Allegato A della Dichiarazione di Applicabilità."
+
+msgid "Export to OSCAL"
+msgstr "Esporta in OSCAL"
+
+msgid "Exported from GRC Manager for GLPI. Only the identifiers and titles shown by the plugin are included, never the text of the standards."
+msgstr "Esportato da GRC Manager per GLPI. Sono inclusi solo gli identificativi e i titoli mostrati dal plugin, mai il testo delle norme."
+
+msgid "GRC Manager does not categorize information types: see the inventory of information assets."
+msgstr "GRC Manager non classifica i tipi di informazione: vedere l'inventario degli asset informativi."
+
+msgid "Information security management system (ISMS) of the entity: %s"
+msgstr "Sistema di gestione per la sicurezza delle informazioni (SGSI) dell'entità: %s"
+
+msgid "Information within the ISMS scope"
+msgstr "Informazioni nel perimetro del SGSI"
+
+msgid "JSON file for another GRC tool"
+msgstr "File JSON per un altro strumento GRC"
+
+msgid "No justification recorded."
+msgstr "Nessuna giustificazione registrata."
+
+msgid "OSCAL catalogue exported from the same page on the same day."
+msgstr "Catalogo OSCAL esportato dalla stessa pagina lo stesso giorno."
+
+msgid "OSCAL is the open exchange format of the NIST, read by other GRC tools."
+msgstr "OSCAL è il formato di scambio aperto del NIST, letto da altri strumenti GRC."
+
+msgid "OSCAL profile exported from the same page on the same day."
+msgstr "Profilo OSCAL esportato dalla stessa pagina lo stesso giorno."
+
+msgid "One observation per test, one finding per tested control (OSCAL assessment results)"
+msgstr "Un'osservazione per test, un rilievo per controllo testato (risultati di valutazione OSCAL)"
+
+msgid "Scope of the ISMS (ISO/IEC 27001 clause 4.3) as documented in GRC Manager."
+msgstr "Perimetro del SGSI (ISO/IEC 27001, punto 4.3) come documentato in GRC Manager."
+
+msgid "Selected controls"
+msgstr "Controlli selezionati"
+
+msgid "Statement of Applicability: applicability, justification and implementation status of each Annex A control."
+msgstr "Dichiarazione di Applicabilità: applicabilità, giustificazione e stato di attuazione di ogni controllo dell'Allegato A."
+
+msgid "The Statement of Applicability of this entity has no control to export."
+msgstr "La Dichiarazione di Applicabilità di questa entità non ha alcun controllo da esportare."
+
+msgid "The frequency, method and owner of the tests are planned on each control in GRC Manager; this plan is not exported as an OSCAL assessment plan."
+msgstr "Frequenza, metodo e responsabile dei test sono pianificati su ogni controllo in GRC Manager; questo piano non è esportato come piano di valutazione OSCAL."
+
+msgid "Users of the ISMS"
+msgstr "Utenti del SGSI"
