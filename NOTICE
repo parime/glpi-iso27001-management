@@ -38,3 +38,22 @@ faux serveur et ses tests) est adapté du pilote LibreNMS du plugin GLPI « NMS 
 Portions Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 ou ultérieure.
 Modifications (décembre 2026, issue #1284) : lectures seulement, client et analyse réunis en une
 classe qui implémente MonitoringDriver, appels par Http::send(), sans filtre de groupes d'équipements.
+
+The MITRE ATLAS(TM) catalog (resources/mitre-atlas.json, issue #880) is extracted from the official
+data published by MITRE at https://github.com/mitre-atlas/atlas-data (dist/v6/ATLAS-2026.11.yaml),
+Copyright 2021-2026 MITRE, licensed under the Apache License, Version 2.0 (full text and changes in
+resources/mitre-atlas-LICENSE.txt). Changes (December 2026, tools/atlas_compact.py): tactics,
+techniques, sub-techniques and mitigations only, converted to JSON, Markdown links turned into plain
+text. MITRE ATLAS is a trademark of The MITRE Corporation; this project is not affiliated with MITRE.
+The mapping of ATLAS mitigations to ISO/IEC 27001 Annex A (src/Services/Risk/AtlasAnnexA.php) is
+written by this project, not by MITRE.
+
+Le catalogue MITRE ATLAS(TM) (resources/mitre-atlas.json, issue #880) est extrait des données
+officielles publiées par MITRE sur https://github.com/mitre-atlas/atlas-data
+(dist/v6/ATLAS-2026.11.yaml), Copyright 2021-2026 MITRE, sous licence Apache, version 2.0 (texte
+complet et modifications dans resources/mitre-atlas-LICENSE.txt). Modifications (décembre 2026,
+tools/atlas_compact.py) : tactiques, techniques, sous-techniques et mesures d'atténuation seulement,
+converties en JSON, liens Markdown ramenés à leur texte. MITRE ATLAS est une marque de The MITRE
+Corporation ; ce projet n'est pas affilié à MITRE. La correspondance des atténuations ATLAS avec
+l'Annexe A d'ISO/IEC 27001 (src/Services/Risk/AtlasAnnexA.php) est rédigée par ce projet, non par
+MITRE.

@@ -77,7 +77,9 @@ $views = $atlasEnabled ? [
 if ($atlasEnabled && ($_GET['view'] ?? '') === 'atlas') {
     TemplateRenderer::getInstance()->display(
         '@grcmanager/risk_catalog_atlas.html.twig',
-        \GlpiPlugin\Grcmanager\RiskAtlasTechnique::catalogData($controlIds) + [
+        \GlpiPlugin\Grcmanager\RiskAtlasTechnique::catalogData(
+            \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode()
+        ) + [
             'views'     => $views,
             'view'      => 'atlas',
             'risks_url' => \GlpiPlugin\Grcmanager\Risk::getSearchURL(),

@@ -220,7 +220,8 @@ class RiskAtlasTechnique extends RiskAtlasTechniqueBase
                 'description' => $mitigation['description'],
                 'techniques'  => count($mitigation['techniques']),
                 'controls'    => $controls,
-                'why'         => isset(AtlasAnnexA::MAPPING[$id]) ? CatalogLanguage::pick(AtlasAnnexA::MAPPING[$id]) : '',
+                'why'         => isset(AtlasAnnexA::MAPPING[$id])
+                    ? CatalogLanguage::pick(AtlasAnnexA::MAPPING[$id]) : '',
             ];
         }
 
