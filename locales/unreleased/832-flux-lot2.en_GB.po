@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "All sites"
+msgstr "All sites"
+
+msgid "Application protocol"
+msgstr "Application protocol"
+
+msgid "Application protocol and sites"
+msgstr "Application protocol and sites"
+
+msgid "Application protocol, encryption or sites updated"
+msgstr "Application protocol, encryption or sites updated"
+
+msgid "Destination site"
+msgstr "Destination site"
+
+msgid "Empty: deduced from the port (%s)."
+msgstr "Empty: deduced from the port (%s)."
+
+msgid "Empty: deduced from the port when it is a well-known port (IANA registry)."
+msgstr "Empty: deduced from the port when it is a well-known port (IANA registry)."
+
+msgid "Empty: deduced from the protocol (encrypted)."
+msgstr "Empty: deduced from the protocol (encrypted)."
+
+msgid "Empty: deduced from the protocol (not encrypted)."
+msgstr "Empty: deduced from the protocol (not encrypted)."
+
+msgid "Empty: location of the linked asset (%s)."
+msgstr "Empty: location of the linked asset (%s)."
+
+msgid "Empty: location of the linked asset, if it has one."
+msgstr "Empty: location of the linked asset, if it has one."
+
+msgid "Empty: unknown, no check."
+msgstr "Empty: unknown, no check."
+
+msgid "Encrypted"
+msgstr "Encrypted"
+
+msgid "For OpenVPN servers, only the mode, port, networks, description and algorithm names were read (backup area: OpenVPN), never the shared key nor the TLS key."
+msgstr "For OpenVPN servers, only the mode, port, networks, description and algorithm names were read (backup area: OpenVPN), never the shared key nor the TLS key."
+
+msgid "Grouped by GLPI location, each end is placed in the site entered on the flow, or else in the location of its linked asset. A site filter keeps only the flows that start or end in this site or one of its sub-locations."
+msgstr "Grouped by GLPI location, each end is placed in the site entered on the flow, or else in the location of its linked asset. A site filter keeps only the flows that start or end in this site or one of its sub-locations."
+
+msgid "In a pfSense backup, each enabled OpenVPN server also becomes a flow: a site-to-site tunnel (peer to peer mode) or a remote access VPN (remote access modes), with its port, its data encryption algorithms, its digest and its authentication mode. Keys and certificates are never read."
+msgstr "In a pfSense backup, each enabled OpenVPN server also becomes a flow: a site-to-site tunnel (peer to peer mode) or a remote access VPN (remote access modes), with its port, its data encryption algorithms, its digest and its authentication mode. Keys and certificates are never read."
+
+msgid "Inter-site flow"
+msgstr "Inter-site flow"
+
+msgid "No site"
+msgstr "No site"
+
+msgid "OpenVPN servers: %d, imported as site-to-site tunnels (peer to peer mode) or remote access VPNs. The minimum TLS version is not in the backup: fill it in on the flow."
+msgstr "OpenVPN servers: %d, imported as site-to-site tunnels (peer to peer mode) or remote access VPNs. The minimum TLS version is not in the backup: fill it in on the flow."
+
+msgid "Optional columns: app_protocol (for example https or \"SSH / SFTP\"; empty: deduced from the port), encrypted (yes or no; empty: deduced from the protocol), source_site and destination_site (name of a GLPI location). French column names also accepted."
+msgstr "Optional columns: app_protocol (for example https or \"SSH / SFTP\"; empty: deduced from the port), encrypted (yes or no; empty: deduced from the protocol), source_site and destination_site (name of a GLPI location). French column names also accepted."
+
+msgid "Site \"%s\" not found among the GLPI locations: flow imported without this site."
+msgstr "Site \"%s\" not found among the GLPI locations: flow imported without this site."
+
+msgid "Site × site (GLPI location)"
+msgstr "Site × site (GLPI location)"
+
+msgid "Sites"
+msgstr "Sites"
+
+msgid "Source site"
+msgstr "Source site"
+
+msgid "Unencrypted administration protocol"
+msgstr "Unencrypted administration protocol"
+
+msgid "Unencrypted protocol exposed on the Internet"
+msgstr "Unencrypted protocol exposed on the Internet"

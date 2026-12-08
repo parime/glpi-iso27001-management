@@ -18,7 +18,7 @@
       <h2 class="mb-0"><i class="ti ti-books me-1"></i>{{ __('Catalog of typical risks', 'grcmanager') }}</h2>
       <a class="btn btn-outline-secondary ms-auto" href="{{ risks_url }}"><i class="ti ti-list me-1"></i>{{ __('Risk register', 'grcmanager') }}</a>
    </div>
-
+   {% include '@grcmanager/_risk_catalog_views.html.twig' %}
 
    <form method="post" action="{{ action }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">

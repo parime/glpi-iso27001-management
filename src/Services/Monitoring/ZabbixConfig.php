@@ -35,7 +35,7 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * ManageEngine OpManager) donne le pilote. Les clés zabbix_* sont gardées (pas de migration) ; la
  * clé d'API d'OpManager suit la même règle que le jeton de Zabbix.
  *
- * Issue #1284 : LibreNMS, troisième outil ; son jeton d'API suit la même règle.
+ * Issue #1284 : LibreNMS et PRTG ; leur jeton ou clé d'API suit la même règle.
  */
 final class ZabbixConfig
 {
@@ -59,16 +59,20 @@ final class ZabbixConfig
     /** Issue #1284 : adresse du serveur LibreNMS et jeton d'API (chiffré, jamais réaffiché). */
     public const LIBRENMS_URL_KEY = 'librenms_url';
     public const LIBRENMS_TOKEN_KEY = 'librenms_api_token';
+    /** Issue #1284 : adresse du serveur PRTG et clé d'API (chiffrée, jamais réaffichée). */
+    public const PRTG_URL_KEY = 'prtg_url';
+    public const PRTG_KEY_KEY = 'prtg_api_key';
 
     /** Outils pris en charge : clé => nom de produit (non traduit). */
     public const TYPES = [
         ZabbixDriver::SOURCE    => 'Zabbix',
         OpManagerDriver::SOURCE => 'ManageEngine OpManager',
         LibreNmsDriver::SOURCE  => 'LibreNMS',
+        PrtgDriver::SOURCE      => 'Paessler PRTG',
     ];
 
     /** Clés à déclarer en configuration sécurisée. */
-    public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY, self::LIBRENMS_TOKEN_KEY];
+    public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY, self::LIBRENMS_TOKEN_KEY, self::PRTG_KEY_KEY];
 
     public static function rawUrl(): string
     {
@@ -104,6 +108,9 @@ final class ZabbixConfig
         }
         if (self::type() === LibreNmsDriver::SOURCE) {
             return self::libreNmsUrl() !== '' && self::hasLibreNmsToken();
+        }
+        if (self::type() === PrtgDriver::SOURCE) {
+            return self::prtgUrl() !== '' && self::hasPrtgKey();
         }
 
         return self::apiUrl() !== '' && self::hasToken();
@@ -155,6 +162,22 @@ final class ZabbixConfig
         return (string) (self::values()[self::LIBRENMS_TOKEN_KEY] ?? '') !== '';
     }
 
+    public static function prtgRawUrl(): string
+    {
+        return (string) (self::values()[self::PRTG_URL_KEY] ?? '');
+    }
+
+    /** Issue #1284 : adresse du serveur PRTG, normalisée (vide si absente ou refusée). */
+    public static function prtgUrl(): string
+    {
+        return PrtgDriver::normalizeBaseUrl(self::prtgRawUrl(), Http::allowsPrivateNetworks()) ?? '';
+    }
+
+    public static function hasPrtgKey(): bool
+    {
+        return (string) (self::values()[self::PRTG_KEY_KEY] ?? '') !== '';
+    }
+
     /**
      * @return array{scope: string, period_days: int}
      */
@@ -196,6 +219,14 @@ final class ZabbixConfig
 
             return new LibreNmsDriver(
                 self::libreNmsUrl(),
+                $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
+            );
+        }
+        if (self::type() === PrtgDriver::SOURCE) {
+            $stored = (string) (self::values()[self::PRTG_KEY_KEY] ?? '');
+
+            return new PrtgDriver(
+                self::prtgUrl(),
                 $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
             );
         }
@@ -242,11 +273,12 @@ final class ZabbixConfig
         [$urlKey, $tokenKey] = match ($type) {
             OpManagerDriver::SOURCE => [self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY],
             LibreNmsDriver::SOURCE  => [self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY],
+            PrtgDriver::SOURCE      => [self::PRTG_URL_KEY, self::PRTG_KEY_KEY],
             default                 => [self::URL_KEY, self::TOKEN_KEY],
         };
         $url = trim($url);
         $allowHttp = Http::allowsPrivateNetworks();
-        $valid = $type === OpManagerDriver::SOURCE || $type === LibreNmsDriver::SOURCE
+        $valid = in_array($type, [OpManagerDriver::SOURCE, LibreNmsDriver::SOURCE, PrtgDriver::SOURCE], true)
             ? OpManagerDriver::normalizeBaseUrl($url, $allowHttp) !== null
             : ZabbixRules::normalizeApiUrl($url, $allowHttp) !== null;
         if ($url !== '' && !$valid) {
@@ -332,7 +364,7 @@ final class ZabbixConfig
         return Config::getConfigurationValues(self::CONTEXT, [
             self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY, self::ENABLED_KEY, self::SETTINGS_KEY,
             self::LAST_READ_KEY, self::TYPE_KEY, self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY,
-            self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY,
+            self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY, self::PRTG_URL_KEY, self::PRTG_KEY_KEY,
         ]);
     }
 }

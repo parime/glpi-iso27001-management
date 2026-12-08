@@ -1,0 +1,173 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #880 : catalogue MITRE ATLAS (menaces sur les systèmes d'IA), vue du catalogue de risques,
+   voir GlpiPlugin\\Grcmanager\\RiskAtlasTechnique::catalogData(). Données officielles de MITRE
+   (Apache 2.0), mention de licence en pied de page. #}
+{% macro technique(t, small) %}
+   <details class="mb-1 grc-atlas-item">
+      <summary>
+         <code>{{ t.id }}</code> <span class="{{ small ? '' : 'fw-bold' }}">{{ t.name }}</span>
+         <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1" title="{{ __('Maturity (MITRE)', 'grcmanager') }}">{{ t.maturity }}</span>
+         {% if t.risks > 0 %}
+            <span class="badge bg-green-subtle text-green-emphasis ms-1"><i class="ti ti-link me-1"></i>{{ _n('Linked to %d risk', 'Linked to %d risks', t.risks, 'grcmanager')|format(t.risks) }}</span>
+         {% endif %}
+      </summary>
+      <div class="ms-3 mt-2 mb-2">
+         <div class="mb-1">
+            {% for platform in t.platforms %}
+               <span class="badge bg-purple-subtle text-purple-emphasis me-1">{{ platform }}</span>
+            {% endfor %}
+            <a href="{{ t.url }}" target="_blank" rel="noopener noreferrer" class="small ms-1"><i class="ti ti-external-link me-1"></i>atlas.mitre.org</a>
+         </div>
+         <p class="small mb-2" style="white-space: pre-line">{{ t.description }}</p>
+         <div class="small fw-bold"><i class="ti ti-shield-check me-1"></i>{{ __('Mitigations (MITRE ATLAS)', 'grcmanager') }}</div>
+         {% if t.mitigations is empty %}
+            <p class="text-muted small mb-0">{{ __('MITRE publishes no mitigation for this technique.', 'grcmanager') }}</p>
+         {% else %}
+            <ul class="small mb-0 ps-3">
+               {% for id, name in t.mitigations %}
+                  <li><a class="text-decoration-underline" href="#grc-atlas-{{ id|replace({'.': '-'}) }}">{{ id }}</a> {{ name }}</li>
+               {% endfor %}
+            </ul>
+         {% endif %}
+         {% if t.children is defined and t.children is not empty %}
+            <div class="small fw-bold mt-2">{{ __('Sub-techniques', 'grcmanager') }}</div>
+            <div class="ms-2">
+               {% for child in t.children %}
+                  {{ _self.technique(child, true) }}
+               {% endfor %}
+            </div>
+         {% endif %}
+      </div>
+   </details>
+{% endmacro %}
+
+<div class="container-fluid">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h2 class="mb-0"><i class="ti ti-books me-1"></i>{{ __('Catalog of typical risks', 'grcmanager') }}</h2>
+      <a class="btn btn-outline-secondary ms-auto" href="{{ risks_url }}"><i class="ti ti-list me-1"></i>{{ __('Risk register', 'grcmanager') }}</a>
+   </div>
+   {% include '@grcmanager/_risk_catalog_views.html.twig' %}
+
+   <div class="alert alert-info">
+      <i class="ti ti-robot me-1"></i>{{ __('MITRE ATLAS lists the tactics and techniques used by attackers against AI systems, as observed or demonstrated, with the mitigations that counter them. Browse it to identify the threats against your AI systems, then link them to a risk from the "MITRE ATLAS" tab of the risk: the mitigations and the Annex A controls they suggest are shown there.', 'grcmanager') }}
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+         <h3 class="card-title mb-0">{{ __('Tactics and techniques', 'grcmanager') }} <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ count }}</span></h3>
+         <input type="search" class="form-control form-control-sm w-auto" id="grc-atlas-filter"
+                aria-label="{{ __('Filter the techniques', 'grcmanager') }}" placeholder="{{ __('Filter…', 'grcmanager') }}">
+      </div>
+      <div class="card-body" id="grc-atlas-tactics">
+         {% for tactic in tactics %}
+            <details class="mb-2 grc-atlas-tactic">
+               <summary>
+                  <span class="badge bg-red-subtle text-red-emphasis me-1">{{ tactic.id }}</span>
+                  <span class="fw-bold">{{ tactic.name }}</span>
+                  <span class="text-muted small ms-1">{{ _n('%d technique', '%d techniques', tactic.techniques|length, 'grcmanager')|format(tactic.techniques|length) }}</span>
+               </summary>
+               <div class="ms-3 mt-2">
+                  <p class="text-muted small" style="white-space: pre-line">{{ tactic.description }}</p>
+                  {% for technique in tactic.techniques %}
+                     {{ _self.technique(technique, false) }}
+                  {% endfor %}
+               </div>
+            </details>
+         {% endfor %}
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('Mitigations and indicative Annex A controls', 'grcmanager') }}</h3>
+      </div>
+      <div class="card-body">
+         <p class="text-muted small">{{ __('The mitigations and their links to techniques come from MITRE. The Annex A column is an indicative correspondence proposed by GRC Manager, not published by MITRE, with its reason: check it against your context.', 'grcmanager') }}</p>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter">
+               <thead>
+                  <tr>
+                     <th>{{ __('Mitigation', 'grcmanager') }}</th>
+                     <th>{{ __('Category', 'grcmanager') }}</th>
+                     <th>{{ __('Techniques', 'grcmanager') }}</th>
+                     <th>{{ __('Annex A controls (indicative)', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for mitigation in mitigations %}
+                     <tr id="grc-atlas-{{ mitigation.id|replace({'.': '-'}) }}">
+                        <td>
+                           <a href="{{ mitigation.url }}" target="_blank" rel="noopener noreferrer"><code>{{ mitigation.id }}</code></a>
+                           <details class="d-inline-block">
+                              <summary class="fw-bold">{{ mitigation.name }}</summary>
+                              <p class="small mb-0" style="white-space: pre-line">{{ mitigation.description }}</p>
+                           </details>
+                        </td>
+                        <td>
+                           {% for category in mitigation.categories %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ category }}</span>
+                           {% endfor %}
+                        </td>
+                        <td>{{ mitigation.techniques }}</td>
+                        <td>
+                           {% for control in mitigation.controls %}
+                              {% if control.id %}
+                                 <a class="badge bg-azure-subtle text-azure-emphasis me-1" href="{{ control_url ~ '?id=' ~ control.id }}" title="{{ titles[control.code] ?? '' }}">{{ control.code }}</a>
+                              {% else %}
+                                 <span class="badge bg-azure-subtle text-azure-emphasis me-1" title="{{ titles[control.code] ?? '' }}">{{ control.code }}</span>
+                              {% endif %}
+                           {% endfor %}
+                           {% if mitigation.why %}<div class="text-muted small">{{ mitigation.why }}</div>{% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   </div>
+
+   <p class="text-muted small">
+      <i class="ti ti-info-circle me-1"></i>{{ source }} ({{ date }}), <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ source_url }}</a>. {{ notice }}
+      <a href="{{ site }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">atlas.mitre.org</a>
+   </p>
+</div>
+
+<script>
+   (function () {
+      var input = document.getElementById('grc-atlas-filter');
+      var root = document.getElementById('grc-atlas-tactics');
+      if (!input || !root) {
+         return;
+      }
+      input.addEventListener('input', function () {
+         var query = input.value.trim().toLowerCase();
+         // Le texte d'une technique comprend celui de ses sous-techniques : une technique reste
+         // visible dès qu'elle ou l'une d'elles correspond.
+         root.querySelectorAll('.grc-atlas-item').forEach(function (item) {
+            item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query);
+         });
+         root.querySelectorAll('.grc-atlas-tactic').forEach(function (tactic) {
+            var visible = Array.prototype.some.call(
+               tactic.querySelectorAll(':scope > div > .grc-atlas-item'),
+               function (item) { return !item.hidden; }
+            );
+            tactic.hidden = query !== '' && !visible;
+            tactic.open = query !== '' && visible;
+         });
+      });
+   })();
+</script>

@@ -41,6 +41,8 @@
       'add_field_html': hints.hint(__('After the treatment. Leave "To be assessed" until the treatment is defined: the initial risk is then compared to the appetite.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('residual_impact', item.fields['residual_impact']|default(''), residual_impacts, __('Residual impact', 'grcmanager')) }}
+   {# Issue #885 : modification de cotation soumise à validation. #}
+   {{ include('@grcmanager/_risk_rating_approval_fields.html.twig') }}
    {# Issue #1182 : risque cible et efficacité du traitement. #}
    {{ include('@grcmanager/_risk_target_fields.html.twig') }}
    {% if not is_new %}
