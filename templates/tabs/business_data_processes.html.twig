@@ -1,0 +1,103 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1329 : processus métier qui utilisent une donnée, voir
+   GlpiPlugin\\Grcmanager\\BusinessDataProcess::displayTabContentForItem(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% if can_edit %}
+<form method="post" action="{{ form_url }}" class="card card-body mb-3">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="plugin_grcmanager_businessdatas_id" value="{{ item.getID() }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-5">
+      {{ fields.dropdownField('GlpiPlugin\\Grcmanager\\BusinessProcess', 'plugin_grcmanager_businessprocesses_id', 0, __('Business process that uses this data', 'grcmanager'), {
+         'used': used,
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-2">
+      {{ fields.dropdownArrayField('data_usage', 'read', usages, __('Usage', 'grcmanager'), {
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="grc-data-process-comment">{{ __('Comment') }}</label>
+      <input type="text" id="grc-data-process-comment" name="comment" class="form-control" maxlength="255"
+             placeholder="{{ __('E.g. "Monthly payslips"', 'grcmanager') }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+
+<p class="text-muted">{{ __('The processes that create, update or read this data. A process that creates or updates it sets the maximum data loss (RPO) the data can tolerate.', 'grcmanager') }}</p>
+
+{% if analysis.required.rpo > 0 %}
+  <div class="alert {{ too_loose ? 'alert-warning' : 'alert-info' }}" role="status">
+    <i class="ti {{ too_loose ? 'ti-alert-triangle' : 'ti-info-circle' }} me-1"></i>
+    {{ __('Required RPO: %1$s (process %2$s)', 'grcmanager')|format(durations[analysis.required.rpo] ?? '', analysis.required.from) }}
+    {% if too_loose %}
+      <div>{{ __('The RPO of this data tolerates more loss than this process: shorten it on the main tab.', 'grcmanager') }}</div>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if analysis.processes is empty %}
+  <p class="text-muted">{{ __('No business process you can see uses this data yet.', 'grcmanager') }}</p>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">{{ _n('Business process', 'Business processes', 1, 'grcmanager') }}</th>
+          <th scope="col">{{ __('Usage', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Comment') }}</th>
+          <th scope="col">RTO</th>
+          <th scope="col">RPO</th>
+          {% if can_edit %}<th scope="col"><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for process in analysis.processes %}
+          <tr>
+            <td><a href="{{ process.url }}">{{ process.name }}</a></td>
+            <td><span class="badge {{ process.style.class }}"><i class="ti {{ process.style.icon }} me-1"></i>{{ process.style.label }}</span></td>
+            <td>{{ process.comment }}</td>
+            <td>{{ process.rto_label }}</td>
+            <td>{{ process.rpo_label }}</td>
+            {% if can_edit %}
+              <td>
+                <form method="post" action="{{ form_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="id" value="{{ process.link_id }}">
+                  <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger"
+                          title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"
+                          onclick="return confirm('{{ __('Remove this link?', 'grcmanager')|e('js') }}');"><i class="ti ti-trash"></i></button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if analysis.hidden > 0 %}
+  <p class="text-muted small">{{ _n('%d other process you cannot see is not listed.', '%d other processes you cannot see are not listed.', analysis.hidden, 'grcmanager')|format(analysis.hidden) }}</p>
+{% endif %}

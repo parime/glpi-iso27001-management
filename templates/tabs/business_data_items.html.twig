@@ -1,0 +1,113 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1329 : éléments GLPI qui stockent ou traitent une donnée métier, voir
+   GlpiPlugin\\Grcmanager\\BusinessDataItem::displayTabContentForItem(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% if can_edit %}
+<form method="post" action="{{ form_url }}" class="card card-body mb-3">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="plugin_grcmanager_businessdatas_id" value="{{ item.getID() }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-5">
+      {{ fields.dropdownItemsFromItemtypes('items_id', __('Item', 'grcmanager'), {
+         'itemtypes': itemtypes,
+         'itemtype_name': 'itemtype',
+         'items_id_name': 'items_id',
+         'entity_restrict': -1,
+         'checkright': true,
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-2">
+      {{ fields.dropdownArrayField('role', 'storage', roles, __('Role', 'grcmanager'), {
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="grc-data-item-comment">{{ __('Comment') }}</label>
+      <input type="text" id="grc-data-item-comment" name="comment" class="form-control" maxlength="255"
+             placeholder="{{ __('E.g. "Main database", "Nightly export"', 'grcmanager') }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+
+<p class="text-muted">{{ __('The applications, databases, servers or suppliers that store or process this data. Their RPO comes from the C/I/A classification tab of each item.', 'grcmanager') }}</p>
+
+{% if analysis.effective_rpo > 0 %}
+  <p><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-history me-1"></i>{{ __('RPO to meet: %s', 'grcmanager')|format(durations[analysis.effective_rpo] ?? '') }}</span></p>
+{% endif %}
+
+{% if analysis.items is empty %}
+  <p class="text-muted">{{ __('No item yet: add where this data is stored and which applications process it.', 'grcmanager') }}</p>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">{{ __('Item', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Role', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Comment') }}</th>
+          <th scope="col">RPO</th>
+          <th scope="col">{{ __('Consistency checks', 'grcmanager') }}</th>
+          {% if can_edit %}<th scope="col"><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in analysis.items %}
+          <tr>
+            <td><a href="{{ row.url }}">{{ row.label }}</a></td>
+            <td>
+              {% if row.role == 'storage' %}
+                <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-database me-1"></i>{{ roles[row.role] }}</span>
+              {% else %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-cpu me-1"></i>{{ roles[row.role] }}</span>
+              {% endif %}
+            </td>
+            <td>{{ row.comment }}</td>
+            <td>{{ row.rpo_label }}</td>
+            <td>
+              {% if row.late %}
+                <span class="badge bg-orange-subtle text-orange-emphasis text-wrap">{{ __('Cannot restore the data recently enough (RPO)', 'grcmanager') }}</span>
+              {% else %}
+                <span class="badge bg-green-subtle text-green-emphasis">{{ __('OK', 'grcmanager') }}</span>
+              {% endif %}
+            </td>
+            {% if can_edit %}
+              <td>
+                <form method="post" action="{{ form_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="id" value="{{ row.link_id }}">
+                  <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger"
+                          title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"
+                          onclick="return confirm('{{ __('Remove this link?', 'grcmanager')|e('js') }}');"><i class="ti ti-trash"></i></button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if analysis.hidden > 0 %}
+  <p class="text-muted small">{{ _n('%d other item you cannot see is not listed.', '%d other items you cannot see are not listed.', analysis.hidden, 'grcmanager')|format(analysis.hidden) }}</p>
+{% endif %}
