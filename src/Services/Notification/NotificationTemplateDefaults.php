@@ -560,16 +560,13 @@ final class NotificationTemplateDefaults
             ],
             // Issue #885 : validation en plusieurs étapes d'une modification de cotation.
             'risk_rating_request' => [
-                Risk::class, RiskRatingRequest::REQUEST_EVENT, 'Rating change to validate',
-                'Sent to the members of the validating group of the current step when a change to the rating of '
-                    . 'a risk awaits their validation.',
+                // Textes repris du code (événement, balises, onglet), déjà extraits pour la traduction.
+                Risk::class, RiskRatingRequest::REQUEST_EVENT, 'Rating change to validate', '',
                 [NotificationTargetRisk::TARGET_RATING_VALIDATORS],
                 'Modification de cotation à valider', '',
             ],
             'risk_rating_decision' => [
-                Risk::class, RiskRatingRequest::DECISION_EVENT, 'Rating change decided',
-                'Sent to the person who requested a change to the rating of a risk and to the risk owner when the '
-                    . 'change is approved and applied, or rejected.',
+                Risk::class, RiskRatingRequest::DECISION_EVENT, 'Rating change decided', '',
                 [NotificationTargetRisk::TARGET_RATING_REQUESTER, Notification::ITEM_USER],
                 'Modification de cotation tranchée', '',
             ],
@@ -1163,9 +1160,9 @@ final class NotificationTemplateDefaults
                     $line('Reason for the change', '##risk.ratingcomment##'),
                     $line('Validation step', '##risk.ratingstep##'),
                 ], [
-                    $t('Approve this step or reject the change, with its reason, in the "Rating validation" tab of the '
-                        . 'risk. Until then, the current rating stays in force.'),
-                ], '##risk.ratingurl##', $t('Validate the rating change'), $head);
+                    $t('A change to the probability or the impact of this risk (initial or residual) is applied only '
+                        . 'once each validation step has approved it. Until then, the current rating stays in force.'),
+                ], '##risk.ratingurl##', $t('See the request'), $head);
 
             case 'risk_rating_decision':
                 $title = $head('##risk.action##', '##risk.title##');
