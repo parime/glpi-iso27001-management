@@ -25,10 +25,12 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\RiskCommitteeTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskCommitteeRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskHeatmapGrid;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
+use GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria;
 use Html;
 use Session;
 
@@ -57,6 +59,20 @@ class RiskCommitteeReport extends CommonGLPI
 
     /** Statuts d'un risque encore ouvert (même définition que le tableau de bord). */
     public const OPEN_STATUSES = ['identified', 'in_treatment'];
+
+    /**
+     * Issue #1198 : options de recherche de chaque registre (statut, niveau, probabilité, impact,
+     * création), pour que chaque chiffre du rapport ouvre la liste exacte qu'il compte.
+     */
+    private const REGISTER_FIELDS = [
+        Risk::class         => ['status' => 8, 'level' => 5, 'probability' => 3, 'impact' => 4,
+            'creation' => Risk::CREATION_SEARCH_OPTION],
+        SupplierRisk::class => ['status' => 9, 'level' => 6, 'probability' => 4, 'impact' => 5,
+            'creation' => SupplierRisk::CREATION_SEARCH_OPTION],
+    ];
+
+    /** Option de recherche de l'entité (EntityPerimeter::searchOptions()). */
+    private const ENTITY_FIELD = 80;
 
     public static function getTypeName($nb = 0)
     {
@@ -390,6 +406,10 @@ class RiskCommitteeReport extends CommonGLPI
             'supplier_risks'   => null,
             'kris'             => null,
         ];
+        // Issue #1198 : chaque chiffre ouvre la liste qu'il compte, seulement pour le trimestre en
+        // cours (un trimestre passé est un instantané, les listes montrent aujourd'hui) et quand les
+        // listes voient tout le périmètre du rapport (entité active avec ses sous-entités).
+        $report['links'] = $report['is_live'] && self::listsCoverPerimeter($entitiesId);
         if (Risk::canView()) {
             $report['risks'] = self::registerReport(
                 (array) ($now['risks'] ?? []),
@@ -400,6 +420,20 @@ class RiskCommitteeReport extends CommonGLPI
                 isset($now['overdue_actions']) ? (float) $now['overdue_actions'] : null,
                 $previous !== null && isset($before['overdue_actions']) ? (float) $before['overdue_actions'] : null
             ) + ['value' => (int) ($now['overdue_actions'] ?? 0)];
+            if ($report['links']) {
+                $report['risks']['urls'] = self::registerUrls(Risk::class, $entitiesId, $quarter);
+                $report['risks']['overdue_actions']['url'] = DashboardCardService::searchUrl(
+                    RiskTreatmentAction::class,
+                    RiskSearchCriteria::allOf(
+                        RiskSearchCriteria::overdueActions(
+                            RiskTreatmentAction::SEARCH_STATUS,
+                            RiskTreatmentAction::SEARCH_DUE_DATE,
+                            $today
+                        ),
+                        self::entityCriteria($entitiesId)
+                    )
+                );
+            }
         }
         if (SupplierRisk::canView()) {
             $report['supplier_risks'] = self::registerReport(
@@ -407,12 +441,80 @@ class RiskCommitteeReport extends CommonGLPI
                 (array) ($before['supplier_risks'] ?? []),
                 $previous !== null
             );
+            if ($report['links']) {
+                $report['supplier_risks']['urls'] = self::registerUrls(SupplierRisk::class, $entitiesId, $quarter);
+            }
         }
         if (RiskIndicator::canView()) {
             $report['kris'] = self::kriReport((array) ($now['kris'] ?? []), (array) ($before['kris'] ?? []));
         }
 
         return $report;
+    }
+
+    /**
+     * Issue #1198 : les listes de GLPI voient-elles toutes les entités du rapport ? Oui quand
+     * l'entité active est affichée avec ses sous-entités.
+     */
+    public static function listsCoverPerimeter(int $entitiesId): bool
+    {
+        $active = array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []));
+
+        return array_diff(RiskIndicator::perimeter($entitiesId), $active) === [];
+    }
+
+    /**
+     * Issue #1198 : entités du rapport (l'entité et ses sous-entités), sans les éléments d'une entité
+     * parente visibles des sous-entités, que le rapport ne compte pas.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function entityCriteria(int $entitiesId): array
+    {
+        return [['field' => self::ENTITY_FIELD, 'searchtype' => 'under', 'value' => $entitiesId]];
+    }
+
+    /**
+     * Issue #1198 : adresses des listes d'un registre (ouverts, par niveau, par case de la carte,
+     * identifiés pendant le trimestre), mêmes définitions que collect().
+     *
+     * @param class-string $itemtype Risk ou SupplierRisk
+     * @return array{open: string, levels: array<string, string>, identified: string,
+     *     cells: array<string, array<string, string>>}
+     */
+    public static function registerUrls(string $itemtype, int $entitiesId, string $quarter): array
+    {
+        $fields = self::REGISTER_FIELDS[$itemtype];
+        $entity = self::entityCriteria($entitiesId);
+        $open = RiskSearchCriteria::anyOf($fields['status'], self::OPEN_STATUSES);
+        $url = static fn (array ...$groups): string
+            => DashboardCardService::searchUrl($itemtype, RiskSearchCriteria::allOf($open, $entity, ...$groups));
+
+        $levels = [];
+        foreach (array_keys(Risk::getRiskLevels()) as $level) {
+            $levels[(string) $level] = $url(RiskSearchCriteria::anyOf($fields['level'], [(string) $level]));
+        }
+        $cells = [];
+        foreach (array_keys(Risk::getProbabilities()) as $probability) {
+            foreach (array_keys(Risk::getImpacts()) as $impact) {
+                $cells[(string) $probability][(string) $impact] = $url(
+                    RiskSearchCriteria::anyOf($fields['probability'], [(string) $probability]),
+                    RiskSearchCriteria::anyOf($fields['impact'], [(string) $impact])
+                );
+            }
+        }
+        $bounds = Rules::bounds($quarter) ?? ['start' => '', 'end' => ''];
+
+        return [
+            'open'       => $url(),
+            'levels'     => $levels,
+            // Tous les risques créés pendant le trimestre, ouverts ou non, comme le chiffre.
+            'identified' => DashboardCardService::searchUrl($itemtype, RiskSearchCriteria::allOf(
+                RiskSearchCriteria::createdBetween($fields['creation'], $bounds['start'], $bounds['end']),
+                $entity
+            )),
+            'cells'      => $cells,
+        ];
     }
 
     /**
@@ -496,6 +598,8 @@ class RiskCommitteeReport extends CommonGLPI
             $comparison = Rules::compare($value, $oldValue);
             $rows[] = [
                 'name'            => (string) ($row['name'] ?? ''),
+                // Issue #1198 : la fiche du KRI (valeurs et historique).
+                'url'             => RiskIndicator::getFormURLWithID((int) $row['id']),
                 'unit'            => (string) ($row['unit'] ?? ''),
                 'value'           => $value,
                 'status'          => RiskIndicator::statusBadgeData((string) ($row['status'] ?? '')),
