@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$s by %2$s on %3$s"
+msgstr "%1$s par %2$s le %3$s"
+
+msgid "%1$s, changed to %2$s"
+msgstr "%1$s, remplacé par %2$s"
+
+msgid "%1$s, on %2$s"
+msgstr "%1$s, le %2$s"
+
+msgid "A change to the probability or the impact (initial or residual) is sent for validation before being applied. Explain it here for the validators."
+msgstr "Une modification de la probabilité ou de l'impact (initial ou résiduel) est soumise à validation avant d'être appliquée. Expliquez-la ici pour les valideurs."
+
+msgid "A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force."
+msgstr "Une modification de la probabilité ou de l'impact de ce risque (initial ou résiduel) n'est appliquée qu'une fois validée par chaque étape. D'ici là, la cotation actuelle reste en vigueur."
+
+msgid "A rating change is awaiting validation: the values above are the current rating, still in force. Another change can be requested once this one is closed."
+msgstr "Une modification de cotation attend validation : les valeurs ci-dessus sont la cotation actuelle, toujours en vigueur. Une autre modification pourra être demandée une fois celle-ci close."
+
+msgid "After"
+msgstr "Après"
+
+msgid "Approve this step"
+msgstr "Valider cette étape"
+
+msgid "Approved and applied"
+msgstr "Validée et appliquée"
+
+msgid "Awaiting validation"
+msgstr "En attente de validation"
+
+msgid "Before"
+msgstr "Avant"
+
+msgid "Change the probability or the impact on the risk form: the change will be sent for validation."
+msgstr "Modifiez la probabilité ou l'impact sur la fiche du risque : la modification sera soumise à validation."
+
+msgid "Choose a validating group for each step."
+msgstr "Choisissez un groupe valideur pour chaque étape."
+
+msgid "Decisions of the validators"
+msgstr "Décisions des valideurs"
+
+msgid "Enable the validation of rating changes"
+msgstr "Activer la validation des modifications de cotation"
+
+msgid "History of the rating changes"
+msgstr "Historique des modifications de cotation"
+
+msgid "No closed request yet."
+msgstr "Aucune demande close pour l'instant."
+
+msgid "No rating change awaiting validation"
+msgstr "Aucune modification de cotation en attente"
+
+msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
+msgstr "Seul un membre du groupe de l'étape en cours peut la valider, et jamais la personne qui a fait la demande."
+
+msgid "Only the groups of the first steps, up to this number, are used."
+msgstr "Seuls les groupes des premières étapes, jusqu'à ce nombre, sont utilisés."
+
+msgid "Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned."
+msgstr "Facultatif. Une fois activée, une modification de la probabilité ou de l'impact d'un risque existant (initial ou résiduel), depuis la fiche du risque, une modification en masse, l'import CSV ou l'API, n'est pas appliquée directement : elle attend qu'un membre du groupe de chaque étape, dans l'ordre, l'ait validée, et jamais la personne qui l'a faite. Un refus, avec son motif, garde la cotation actuelle. La cotation d'un nouveau risque n'est pas concernée."
+
+msgid "Person who requested the rating change"
+msgstr "Personne qui a demandé la modification de cotation"
+
+msgid "Rating change decided"
+msgstr "Modification de cotation tranchée"
+
+msgid "Rating change in progress"
+msgstr "Modification de cotation en cours"
+
+msgid "Rating change to validate"
+msgstr "Modification de cotation à valider"
+
+msgid "Rating validation"
+msgstr "Validation de la cotation"
+
+msgid "Rating validation settings saved."
+msgstr "Réglages de la validation de la cotation enregistrés."
+
+msgid "Reason for the change"
+msgstr "Motif de la modification"
+
+msgid "Reason for the rating change"
+msgstr "Motif de la modification de cotation"
+
+msgid "Reject the change"
+msgstr "Refuser la modification"
+
+msgid "Rejection recorded: the current rating is unchanged."
+msgstr "Refus enregistré : la cotation actuelle est inchangée."
+
+msgid "Request withdrawn: the current rating is unchanged."
+msgstr "Demande retirée : la cotation actuelle est inchangée."
+
+msgid "Requested by %1$s on %2$s"
+msgstr "Demandée par %1$s le %2$s"
+
+msgid "Requested rating change"
+msgstr "Modification de cotation demandée"
+
+msgid "Risk rating change to validate"
+msgstr "Modification de cotation de risque à valider"
+
+msgid "See the request"
+msgstr "Voir la demande"
+
+msgid "Step %1$d of %2$d"
+msgstr "Étape %1$d sur %2$d"
+
+msgid "Step %1$d: %2$s"
+msgstr "Étape %1$d : %2$s"
+
+msgid "The members of the validating groups need the read right on the risk register. Disabling the validation cancels the changes still awaiting it."
+msgstr "Les membres des groupes valideurs ont besoin du droit de lecture sur le registre des risques. Désactiver la validation annule les modifications qui l'attendent encore."
+
+msgid "The rating could not be applied: the request stays at this step."
+msgstr "La cotation n'a pas pu être appliquée : la demande reste à cette étape."
+
+msgid "The rating of the risk \"%s\" was not changed: a rating change is already awaiting validation. It must be approved, rejected or withdrawn first (tab \"Rating validation\")."
+msgstr "La cotation du risque « %s » n'a pas été modifiée : une modification de cotation attend déjà validation. Elle doit d'abord être validée, refusée ou retirée (onglet « Validation de la cotation »)."
+
+msgid "The size of the risk matrix has changed since the request: it was cancelled. Change the rating again on the risk."
+msgstr "La taille de la matrice des risques a changé depuis la demande : elle a été annulée. Modifiez de nouveau la cotation sur le risque."
+
+msgid "The validation of rating changes is not enabled: the rating is changed directly on the risk form."
+msgstr "La validation des modifications de cotation n'est pas activée : la cotation se modifie directement sur la fiche du risque."
+
+msgid "This request cannot be withdrawn."
+msgstr "Cette demande ne peut pas être retirée."
+
+msgid "This request is not awaiting your validation."
+msgstr "Cette demande n'attend pas votre validation."
+
+msgid "Validating group of step %d"
+msgstr "Groupe valideur de l'étape %d"
+
+msgid "Validation of rating changes"
+msgstr "Validation des modifications de cotation"
+
+msgid "Validation recorded."
+msgstr "Validation enregistrée."
+
+msgid "Validation step"
+msgstr "Étape de validation"
+
+msgid "Validators of the current step"
+msgstr "Valideurs de l'étape en cours"
+
+msgid "You made this request: another person, member of the group of the step, must validate it."
+msgstr "Vous avez fait cette demande : une autre personne, membre du groupe de l'étape, doit la valider."
+
+msgid "Your comment (required to reject)"
+msgstr "Votre commentaire (obligatoire pour refuser)"
+
+msgid "%d rating change awaiting validation was cancelled."
+msgid_plural "%d rating changes awaiting validation were cancelled."
+msgstr[0] "%d modification de cotation en attente a été annulée."
+msgstr[1] "%d modifications de cotation en attente ont été annulées."
+
+msgid "The rating change of the risk \"%1$s\" was sent for validation (%2$d step). The current rating stays in force until it is approved."
+msgid_plural "The rating change of the risk \"%1$s\" was sent for validation (%2$d steps). The current rating stays in force until it is approved."
+msgstr[0] "La modification de cotation du risque « %1$s » a été soumise à validation (%2$d étape). La cotation actuelle reste en vigueur jusqu'à sa validation."
+msgstr[1] "La modification de cotation du risque « %1$s » a été soumise à validation (%2$d étapes). La cotation actuelle reste en vigueur jusqu'à sa validation."

@@ -305,10 +305,17 @@ class Risk extends RiskBase
         if ($input === false) {
             return false;
         }
+        // Issue #885 : validation active, une modification de cotation d'un risque existant est
+        // retirée de la saisie et devient une demande, créée si le reste de la saisie est accepté.
+        [$input, $ratingRequest] = RiskRatingRequest::intercept($this, $input);
         $input = $this->computeRiskLevel($input);
         $input = $this->computeResidualLevel($input);
+        $input = $this->applyAppetite($input);
+        if ($input !== false && $ratingRequest !== null) {
+            RiskRatingRequest::submit($this, $ratingRequest);
+        }
 
-        return $this->applyAppetite($input);
+        return $input;
     }
 
     /**
@@ -998,7 +1005,9 @@ class Risk extends RiskBase
                 (int) ($this->fields['is_direction_acceptance'] ?? 0) === 1
             ),
             'indicators'          => $isNew ? [] : RiskIndicator::forRisk((int) $ID),
-        ] + $this->effectivenessFormData($isNew) + $this->taxonomyFormData($isNew));
+        ] + $this->effectivenessFormData($isNew) + $this->taxonomyFormData($isNew)
+            // Issue #885 : modification de cotation soumise à validation.
+            + RiskRatingRequest::formData($this, $isNew));
 
         // Issue #31 : le plan de traitement est un vrai enfant (ajout, statut, suppression par
         // ligne) qui poste vers front/risktreatmentaction.form.php, donc hors du formulaire du risque.
@@ -1610,6 +1619,8 @@ class Risk extends RiskBase
         $DB->delete(BusinessProcessRisk::getTable(), ['plugin_grcmanager_risks_id' => $this->fields['id']]);
         // Issue #1182 : ni ses revues.
         RiskReview::forgetRisk((int) $this->fields['id']);
+        // Issue #885 : ni ses demandes de modification de cotation.
+        RiskRatingRequest::forgetRisk((int) $this->fields['id']);
         // Issue #608 : ni cité par le contexte de l'organisation.
         ContextItem::forgetLinkedItem($this);
     }

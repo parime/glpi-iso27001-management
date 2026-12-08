@@ -174,4 +174,74 @@ final class AnswerLibraryRulesTest extends TestCase
         $this->assertSame([], Rules::suggest('', $answers));
         $this->assertCount(1, Rules::suggest('backups encryption at rest', $answers, 1));
     }
+
+    /**
+     * Issue #1149 : l'écran des réponses découpe la bibliothèque une fois (index()) au lieu de le
+     * faire pour chaque question ; les propositions et les points restent les mêmes.
+     */
+    public function testIndexedSuggestionsMatchTheDirectComputation(): void
+    {
+        $answers = [
+            ['id' => 7, 'status' => Rules::STATUS_VALIDATED, 'name' => 'Backups and restores',
+                'question' => 'Are backups tested?', 'answer' => 'Restore tests every month, encrypted copies.',
+                'keywords' => 'backup, restore test, 2FA'],
+            ['id' => 3, 'status' => Rules::STATUS_VALIDATED, 'name' => 'Encryption at rest',
+                'question' => '', 'answer' => 'AES-256 for databases and backups.',
+                'keywords' => 'encryption, at rest, , 123'],
+            ['id' => 5, 'status' => Rules::STATUS_RETIRED, 'name' => 'Old backups',
+                'question' => '', 'answer' => 'Tapes.', 'keywords' => 'backup'],
+            ['id' => 9, 'status' => Rules::STATUS_VALIDATED, 'name' => 'Access reviews',
+                'question' => 'How often are accesses reviewed?', 'answer' => 'Quarterly reviews, 123 accounts.',
+                'keywords' => ''],
+        ];
+        $questions = [
+            'Are backups tested with a restore test?',
+            'Is encryption applied at rest on databases (123)?',
+            'How often are privileged accesses reviewed?',
+            'Unrelated question about the weather',
+            '',
+        ];
+        $index = Rules::index($answers);
+        $this->assertSame([7, 3, 9], array_column($index, 'id'), 'Réponses retirées hors index.');
+        foreach ($questions as $question) {
+            $tokens = Rules::tokens($question);
+            foreach ($answers as $answer) {
+                $this->assertSame(
+                    self::directScore($tokens, $answer),
+                    Rules::scoreIndexed($tokens, Rules::indexAnswer($answer)),
+                    $question . ' / ' . $answer['id']
+                );
+            }
+            $this->assertSame(Rules::suggest($question, $answers), Rules::suggestIndexed($question, $index), $question);
+            $this->assertSame(Rules::suggest($question, $answers, 1), Rules::suggestIndexed($question, $index, 1));
+        }
+        $this->assertNotSame([], Rules::suggestIndexed($questions[0], $index));
+        $this->assertSame(7, Rules::suggestIndexed($questions[0], $index)[0]['id']);
+    }
+
+    /**
+     * Calcul d'origine, sans index (texte de la réponse redécoupé à chaque appel) : référence du test.
+     *
+     * @param list<string>         $questionTokens
+     * @param array<string, mixed> $answer
+     */
+    private static function directScore(array $questionTokens, array $answer): int
+    {
+        if ($questionTokens === []) {
+            return 0;
+        }
+        $inQuestion = array_flip($questionTokens);
+        $score = 0;
+        foreach (preg_split('/\s*,\s*/u', (string) ($answer['keywords'] ?? '')) ?: [] as $keyword) {
+            $words = Rules::tokens($keyword);
+            if ($words !== [] && array_diff($words, $questionTokens) === []) {
+                $score += Rules::KEYWORD_POINTS;
+            }
+        }
+        $title = Rules::tokens(((string) ($answer['name'] ?? '')) . ' ' . ((string) ($answer['question'] ?? '')));
+        $score += Rules::TITLE_POINTS * count(array_intersect_key(array_flip($title), $inQuestion));
+        $text = Rules::tokens((string) ($answer['answer'] ?? ''));
+
+        return $score + min(Rules::TEXT_POINTS_MAX, count(array_intersect_key(array_flip($text), $inQuestion)));
+    }
 }

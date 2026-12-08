@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "All sites"
+msgstr "Alle Standorte"
+
+msgid "Application protocol"
+msgstr "Anwendungsprotokoll"
+
+msgid "Application protocol and sites"
+msgstr "Anwendungsprotokoll und Standorte"
+
+msgid "Application protocol, encryption or sites updated"
+msgstr "Anwendungsprotokoll, Verschlüsselung oder Standorte geändert"
+
+msgid "Destination site"
+msgstr "Zielstandort"
+
+msgid "Empty: deduced from the port (%s)."
+msgstr "Leer: aus dem Port abgeleitet (%s)."
+
+msgid "Empty: deduced from the port when it is a well-known port (IANA registry)."
+msgstr "Leer: aus dem Port abgeleitet, wenn es ein bekannter Port ist (IANA-Register)."
+
+msgid "Empty: deduced from the protocol (encrypted)."
+msgstr "Leer: aus dem Protokoll abgeleitet (verschlüsselt)."
+
+msgid "Empty: deduced from the protocol (not encrypted)."
+msgstr "Leer: aus dem Protokoll abgeleitet (unverschlüsselt)."
+
+msgid "Empty: location of the linked asset (%s)."
+msgstr "Leer: Standort des verknüpften Assets (%s)."
+
+msgid "Empty: location of the linked asset, if it has one."
+msgstr "Leer: Standort des verknüpften Assets, falls vorhanden."
+
+msgid "Empty: unknown, no check."
+msgstr "Leer: unbekannt, keine Prüfung."
+
+msgid "Encrypted"
+msgstr "Verschlüsselt"
+
+msgid "For OpenVPN servers, only the mode, port, networks, description and algorithm names were read (backup area: OpenVPN), never the shared key nor the TLS key."
+msgstr "Bei OpenVPN-Servern wurden nur Modus, Port, Netze, Beschreibung und Algorithmennamen gelesen (Sicherungsbereich: OpenVPN), niemals der gemeinsame Schlüssel oder der TLS-Schlüssel."
+
+msgid "Grouped by GLPI location, each end is placed in the site entered on the flow, or else in the location of its linked asset. A site filter keeps only the flows that start or end in this site or one of its sub-locations."
+msgstr "Nach GLPI-Standort gruppiert, wird jedes Ende dem am Fluss erfassten Standort zugeordnet, sonst dem Standort seines verknüpften Assets. Ein Standortfilter behält nur die Flüsse, die an diesem Standort oder einem seiner Unterstandorte beginnen oder enden."
+
+msgid "In a pfSense backup, each enabled OpenVPN server also becomes a flow: a site-to-site tunnel (peer to peer mode) or a remote access VPN (remote access modes), with its port, its data encryption algorithms, its digest and its authentication mode. Keys and certificates are never read."
+msgstr "In einer pfSense-Sicherung wird jeder aktive OpenVPN-Server ebenfalls zu einem Fluss: ein Standort-zu-Standort-Tunnel (Peer-to-Peer-Modus) oder ein Fernzugriffs-VPN (Fernzugriffsmodi), mit seinem Port, seinen Algorithmen zur Datenverschlüsselung, seinem Digest und seinem Authentifizierungsmodus. Schlüssel und Zertifikate werden nie gelesen."
+
+msgid "Inter-site flow"
+msgstr "Standortübergreifender Fluss"
+
+msgid "No site"
+msgstr "Kein Standort"
+
+msgid "OpenVPN servers: %d, imported as site-to-site tunnels (peer to peer mode) or remote access VPNs. The minimum TLS version is not in the backup: fill it in on the flow."
+msgstr "OpenVPN-Server: %d, importiert als Standort-zu-Standort-Tunnel (Peer-to-Peer-Modus) oder Fernzugriffs-VPNs. Die minimale TLS-Version ist nicht in der Sicherung: am Fluss erfassen."
+
+msgid "Optional columns: app_protocol (for example https or \"SSH / SFTP\"; empty: deduced from the port), encrypted (yes or no; empty: deduced from the protocol), source_site and destination_site (name of a GLPI location). French column names also accepted."
+msgstr "Optionale Spalten: app_protocol (zum Beispiel https oder „SSH / SFTP“; leer: aus dem Port abgeleitet), encrypted (yes oder no; leer: aus dem Protokoll abgeleitet), source_site und destination_site (Name eines GLPI-Standorts). Französische Spaltennamen werden ebenfalls akzeptiert."
+
+msgid "Site \"%s\" not found among the GLPI locations: flow imported without this site."
+msgstr "Standort „%s“ nicht unter den GLPI-Standorten gefunden: Fluss ohne diesen Standort importiert."
+
+msgid "Site × site (GLPI location)"
+msgstr "Standort × Standort (GLPI-Standort)"
+
+msgid "Sites"
+msgstr "Standorte"
+
+msgid "Source site"
+msgstr "Quellstandort"
+
+msgid "Unencrypted administration protocol"
+msgstr "Unverschlüsseltes Administrationsprotokoll"
+
+msgid "Unencrypted protocol exposed on the Internet"
+msgstr "Unverschlüsseltes Protokoll im Internet exponiert"

@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #885 : validation des modifications de cotation, incluse par risk_form.html.twig sous la
+   cotation. Demande en attente : la cotation affichée reste celle en vigueur ; sinon, motif
+   facultatif joint à la prochaine demande. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% if rating_approval.enabled %}
+   {% if rating_approval.pending %}
+      {% set rating_pending_html %}
+         <span class="badge bg-warning-subtle text-warning-emphasis" id="grc-risk-rating-pending-badge"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Step %1$d of %2$d', 'grcmanager')|format(rating_approval.pending.step, rating_approval.pending.total) }}</span>
+         <div class="form-hint">{{ __('A rating change is awaiting validation: the values above are the current rating, still in force. Another change can be requested once this one is closed.', 'grcmanager') }} <a href="{{ rating_approval.tab_url }}">{{ __('See the request', 'grcmanager') }}</a></div>
+      {% endset %}
+      {{ fields.htmlField('', rating_pending_html, __('Rating validation', 'grcmanager')) }}
+   {% else %}
+      {{ fields.textareaField('_rating_change_reason', '', __('Reason for the rating change', 'grcmanager'), {
+         'rows': 2,
+         'helper': __('A change to the probability or the impact (initial or residual) is sent for validation before being applied. Explain it here for the validators.', 'grcmanager'),
+      }) }}
+   {% endif %}
+{% endif %}

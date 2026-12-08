@@ -1,0 +1,231 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d VPN described, %2$d with their cryptographic parameters"
+msgstr "%1$d VPN described, %2$d with their cryptographic parameters"
+
+msgid "%1$d remote access VPN, %2$d without MFA"
+msgstr "%1$d remote access VPN, %2$d without MFA"
+
+msgid "%d outside the cryptography policy"
+msgstr "%d outside the cryptography policy"
+
+msgid "%s, aggressive mode"
+msgstr "%s, aggressive mode"
+
+msgid "%s, main mode"
+msgstr "%s, main mode"
+
+msgid "0: no limit. The ANSSI note gives no value for phase 1."
+msgstr "0: no limit. The ANSSI note gives no value for phase 1."
+
+msgid "ANSSI default values"
+msgstr "ANSSI default values"
+
+msgid "ANSSI recommendations (default values)"
+msgstr "ANSSI recommendations (default values)"
+
+msgid "ANSSI suggests renewing the keys every hour (3600 seconds). 0: no limit."
+msgstr "ANSSI suggests renewing the keys every hour (3600 seconds). 0: no limit."
+
+msgid "Algorithms and lifetimes accepted for the VPN described in the network flow matrix. A tunnel or a remote access VPN that uses another value is reported on its flow, and the result is shown as evidence on control A.8.24. DES, 3DES, MD5, SHA-1, Diffie-Hellman groups 1 and 2, SSLv3, TLS 1.0 and TLS 1.1 are always reported as weak."
+msgstr "Algorithms and lifetimes accepted for the VPN described in the network flow matrix. A tunnel or a remote access VPN that uses another value is reported on its flow, and the result is shown as evidence on control A.8.24. DES, 3DES, MD5, SHA-1, Diffie-Hellman groups 1 and 2, SSLv3, TLS 1.0 and TLS 1.1 are always reported as weak."
+
+msgid "Allowed Diffie-Hellman groups"
+msgstr "Allowed Diffie-Hellman groups"
+
+msgid "Allowed IKE versions"
+msgstr "Allowed IKE versions"
+
+msgid "Allowed TLS versions"
+msgstr "Allowed TLS versions"
+
+msgid "Allowed encryption"
+msgstr "Allowed encryption"
+
+msgid "Allowed integrity"
+msgstr "Allowed integrity"
+
+msgid "As shown by the equipment, for the record."
+msgstr "As shown by the equipment, for the record."
+
+msgid "Certificate and login"
+msgstr "Certificate and login"
+
+msgid "Cryptography policy saved."
+msgstr "Cryptography policy saved."
+
+msgid "Cryptography policy: %1$s, checked on %2$s."
+msgstr "Cryptography policy: %1$s, checked on %2$s."
+
+msgid "Default values: ANSSI recommendations."
+msgstr "Default values: ANSSI recommendations."
+
+msgid "Diffie-Hellman groups"
+msgstr "Diffie-Hellman groups"
+
+msgid "Empty or 0: unknown."
+msgstr "Empty or 0: unknown."
+
+msgid "Empty with AES-GCM or ChaCha20-Poly1305, which include it."
+msgstr "Empty with AES-GCM or ChaCha20-Poly1305, which include it."
+
+msgid "Encryption"
+msgstr "Encryption"
+
+msgid "Every algorithm accepted by the tunnel: the weakest one sets its level."
+msgstr "Every algorithm accepted by the tunnel: the weakest one sets its level."
+
+msgid "Fixed parameters"
+msgstr "Fixed parameters"
+
+msgid "GRE (no encryption)"
+msgstr "GRE (no encryption)"
+
+msgid "GRE carries the traffic without encrypting it: protect it with IPsec if it crosses an untrusted network."
+msgstr "GRE carries the traffic without encrypting it: protect it with IPsec if it crosses an untrusted network."
+
+msgid "IKE version"
+msgstr "IKE version"
+
+msgid "IKEv1 aggressive mode"
+msgstr "IKEv1 aggressive mode"
+
+msgid "IPsec (DAT-NT-003, version 1.1, 2015)"
+msgstr "IPsec (DAT-NT-003, version 1.1, 2015)"
+
+msgid "IPsec only."
+msgstr "IPsec only."
+
+msgid "Login and password (EAP, XAuth, RADIUS, LDAP)"
+msgstr "Login and password (EAP, XAuth, RADIUS, LDAP)"
+
+msgid "Maximum phase 1 lifetime (seconds)"
+msgstr "Maximum phase 1 lifetime (seconds)"
+
+msgid "Maximum phase 2 lifetime (seconds)"
+msgstr "Maximum phase 2 lifetime (seconds)"
+
+msgid "Multi-factor authentication (MFA)"
+msgstr "Multi-factor authentication (MFA)"
+
+msgid "NULL (no encryption)"
+msgstr "NULL (no encryption)"
+
+msgid "New Diffie-Hellman exchange in phase 2."
+msgstr "New Diffie-Hellman exchange in phase 2."
+
+msgid "No encryption"
+msgstr "No encryption"
+
+msgid "No perfect forward secrecy (PFS)"
+msgstr "No perfect forward secrecy (PFS)"
+
+msgid "OpenVPN and SSL VPN only."
+msgstr "OpenVPN and SSL VPN only."
+
+msgid "Outside the cryptography policy"
+msgstr "Outside the cryptography policy"
+
+msgid "Perfect forward secrecy (PFS)"
+msgstr "Perfect forward secrecy (PFS)"
+
+msgid "Phase 1 groups, and the phase 2 group when PFS is enabled."
+msgstr "Phase 1 groups, and the phase 2 group when PFS is enabled."
+
+msgid "Phase 1 lifetime (seconds)"
+msgstr "Phase 1 lifetime (seconds)"
+
+msgid "Phase 2 lifetime (seconds)"
+msgstr "Phase 2 lifetime (seconds)"
+
+msgid "Remote access VPN"
+msgstr "Remote access VPN"
+
+msgid "Remote access VPN: GLPI group of the users allowed to connect."
+msgstr "Remote access VPN: GLPI group of the users allowed to connect."
+
+msgid "Remote access VPN: a second factor is required from every user."
+msgstr "Remote access VPN: a second factor is required from every user."
+
+msgid "Restore the ANSSI values"
+msgstr "Restore the ANSSI values"
+
+msgid "SSL VPN"
+msgstr "SSL VPN"
+
+msgid "Shared key (PSK)"
+msgstr "Shared key (PSK)"
+
+msgid "Shared key on a remote access VPN"
+msgstr "Shared key on a remote access VPN"
+
+msgid "Suggested from the protocol of the flow."
+msgstr "Suggested from the protocol of the flow."
+
+msgid "TLS (SDE-NT-35, version 1.2, 2020)"
+msgstr "TLS (SDE-NT-35, version 1.2, 2020)"
+
+msgid "TLS cipher suites"
+msgstr "TLS cipher suites"
+
+msgid "TLS versions"
+msgstr "TLS versions"
+
+msgid "The algorithms are compared with the cryptography policy of the plugin (by default, the ANSSI recommendations for IPsec and TLS). Nothing is changed on the equipment."
+msgstr "The algorithms are compared with the cryptography policy of the plugin (by default, the ANSSI recommendations for IPsec and TLS). Nothing is changed on the equipment."
+
+msgid "To fill in only for a tunnel or a remote access VPN. Leave empty for another flow."
+msgstr "To fill in only for a tunnel or a remote access VPN. Leave empty for another flow."
+
+msgid "User VPN without MFA"
+msgstr "User VPN without MFA"
+
+msgid "Users concerned (group)"
+msgstr "Users concerned (group)"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "VPN cryptography"
+msgstr "VPN cryptography"
+
+msgid "VPN cryptography policy"
+msgstr "VPN cryptography policy"
+
+msgid "VPN key lifetime too long"
+msgstr "VPN key lifetime too long"
+
+msgid "VPN of the network flow matrix"
+msgstr "VPN of the network flow matrix"
+
+msgid "VPN parameter outside the cryptography policy"
+msgstr "VPN parameter outside the cryptography policy"
+
+msgid "VPN parameters updated"
+msgstr "VPN parameters updated"
+
+msgid "VPN technology"
+msgstr "VPN technology"
+
+msgid "Values adapted by the organisation"
+msgstr "Values adapted by the organisation"
+
+msgid "View the network flows"
+msgstr "View the network flows"
+
+msgid "Weak or obsolete"
+msgstr "Weak or obsolete"
+
+msgid "Weak or obsolete VPN algorithm"
+msgstr "Weak or obsolete VPN algorithm"
+
+msgid "WireGuard uses algorithms fixed by the protocol (ChaCha20-Poly1305, Curve25519, BLAKE2s): there is no cryptographic parameter to choose."
+msgstr "WireGuard uses algorithms fixed by the protocol (ChaCha20-Poly1305, Curve25519, BLAKE2s): there is no cryptographic parameter to choose."
+
+msgid "adapted by the organisation"
+msgstr "adapted by the organisation"
+
+msgid "This backup contains secrets of the firewall (keys, passwords, certificates). Only interfaces, aliases, filter rules, port forwards and the networks and algorithm names of IPsec tunnels were read, and the file was not kept. Next time, export only the needed areas (Diagnostics > Backup & Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) and do not store or send the full backup."
+msgstr "This backup contains secrets of the firewall (keys, passwords, certificates). Only interfaces, aliases, filter rules, port forwards and the networks and algorithm names of IPsec tunnels were read, and the file was not kept. Next time, export only the needed areas (Diagnostics > Backup & Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) and do not store or send the full backup."
