@@ -62,6 +62,16 @@ DARK_SCOPE = [
     '.grcmanager-section-subnav',
 ]
 
+# Issue #1070 : rubrique « Mesures et SoA ». Pages de la rubrique en plus, contraste vérifié sur tout
+# le contenu marqué grcmanager-controls (boutons compris, en clair comme en sombre) et taille des
+# cibles (WCAG 2.5.8) dans ce même contenu.
+PAGES += [
+    'doraregister.php', 'controltest.php', 'evidence.php', 'controlblocker.php', 'coveragerule.php',
+    'soaapproval.php', 'customframework.php',
+]
+CONTRAST_SCOPE += ['.grcmanager-controls']
+SCOPED_RULES = {'target-size': ['.grcmanager-controls']}
+
 
 def axe_source():
     with urllib.request.urlopen(AXE_URL, timeout=60) as resp:
@@ -71,14 +81,22 @@ def axe_source():
     return data.decode('utf-8')
 
 
-RUN = """async ([core, rules, scope]) => {
+RUN = """async ([core, rules, scope, scoped]) => {
   const headings = document.querySelectorAll('h1').length;
   const structural = await axe.run({exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: rules}, resultTypes: ['violations']});
   const present = scope.filter(s => document.querySelector(s));
   const contrast = present.length ? await axe.run({include: present.map(s => [s]), exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: ['color-contrast']}, resultTypes: ['violations']}) : {violations: []};
-  const found = structural.violations.concat(contrast.violations)
+  let extra = [];
+  for (const [rule, sels] of Object.entries(scoped)) {
+    const where = sels.filter(s => document.querySelector(s));
+    if (where.length) {
+      extra = extra.concat((await axe.run({include: where.map(s => [s]), exclude: core.map(s => [s])}, {
+        runOnly: {type: 'rule', values: [rule]}, resultTypes: ['violations']})).violations);
+    }
+  }
+  const found = structural.violations.concat(contrast.violations, extra)
     .filter(v => v.impact === 'serious' || v.impact === 'critical')
     .map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
   if (headings !== 1) {
@@ -115,7 +133,7 @@ def main():
                 continue
             page.add_script_tag(content=axe)
             scope = CONTRAST_SCOPE + (DARK_SCOPE if THEME != 'default' else [])
-            for v in page.evaluate(RUN, [CORE, RULES, scope]):
+            for v in page.evaluate(RUN, [CORE, RULES, scope, SCOPED_RULES]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
         browser.close()

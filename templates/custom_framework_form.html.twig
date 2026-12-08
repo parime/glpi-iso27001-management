@@ -26,10 +26,10 @@
   </div>
 {% endmacro %}
 
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-controls">
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
-      <h3 class="card-title mb-0"><i class="ti ti-file-spreadsheet me-1"></i>{{ framework.name }}{% if framework.version %} <span class="badge bg-blue-lt ms-1">{{ framework.version }}</span>{% endif %}</h3>
+      <h2 class="card-title mb-0"><i class="ti ti-file-spreadsheet me-1"></i>{{ framework.name }}{% if framework.version %} <span class="badge bg-blue-lt ms-1">{{ framework.version }}</span>{% endif %}</h2>
       <div class="text-secondary small mt-1">
         {% if framework.source %}<i class="ti ti-building me-1"></i>{{ framework.source }} · {% endif %}
         {% if imported %}<i class="ti ti-clock me-1"></i>{{ imported_by ? __('Last import on %1$s by %2$s', 'grcmanager')|format(imported, imported_by) : __('Last import on %s', 'grcmanager')|format(imported) }}{% endif %}
@@ -86,17 +86,17 @@
 <form method="post" action="{{ form_url }}">
   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="id" value="{{ framework.id }}">
-  <div class="card mb-3">
+  <div class="card mb-3 grcmanager-controls">
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h3 class="card-title mb-0"><i class="ti ti-list-details me-1"></i>{{ __('Requirements', 'grcmanager') }}</h3>
-      <input type="search" class="form-control form-control-sm w-auto grcmanager-ref-filter" data-target="grcmanager-cf-requirements" placeholder="{{ __('Filter…', 'grcmanager') }}">
+      <h2 class="card-title mb-0"><i class="ti ti-list-details me-1"></i>{{ __('Requirements', 'grcmanager') }}</h2>
+      <input type="search" class="form-control form-control-sm w-auto grcmanager-ref-filter" data-target="grcmanager-cf-requirements" placeholder="{{ __('Filter…', 'grcmanager') }}" aria-label="{{ __('Filter: %s', 'grcmanager')|format(__('Requirements', 'grcmanager')) }}">
     </div>
     <div class="card-body" id="grcmanager-cf-requirements">
       {% if groups is empty %}
         <div class="text-secondary">{{ __('No requirement: import a file.', 'grcmanager') }}</div>
       {% endif %}
       {% for theme, requirements in groups %}
-        <h4 class="mt-2"><i class="ti ti-folder me-1"></i>{{ theme }} <span class="badge bg-secondary-lt">{{ requirements|length }}</span></h4>
+        <h3 class="h4 mt-2"><i class="ti ti-folder me-1"></i>{{ theme }} <span class="badge bg-secondary-lt">{{ requirements|length }}</span></h3>
         <div class="table-responsive">
           <table class="table table-sm table-vcenter">
             <thead><tr><th style="width: 9rem">{{ __('Code') }}</th><th>{{ __('Requirement', 'grcmanager') }}</th><th style="width: 12rem">{{ __('Annex A', 'grcmanager') }}</th><th style="width: 13rem">{{ __('Status') }}</th><th style="width: 18rem">{{ __('Comment', 'grcmanager') }}</th></tr></thead>
@@ -145,8 +145,8 @@
 </form>
 
 {% if removed is not empty %}
-  <div class="card mb-3">
-    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-archive me-1"></i>{{ __('Requirements removed by a later version', 'grcmanager') }} <span class="badge bg-orange-lt">{{ removed|length }}</span></h3></div>
+  <div class="card mb-3 grcmanager-controls">
+    <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-archive me-1"></i>{{ __('Requirements removed by a later version', 'grcmanager') }} <span class="badge bg-orange-lt">{{ removed|length }}</span></h2></div>
     <div class="card-body">
       <p class="text-secondary small">{{ __('They are no longer counted. Their status and comment are kept, and come back if the code reappears in a later version.', 'grcmanager') }}</p>
       <table class="table table-sm table-vcenter">
@@ -167,8 +167,8 @@
 {% endif %}
 
 {% if can_update %}
-  <div class="card mb-3">
-    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-pencil me-1"></i>{{ __('Description of the framework', 'grcmanager') }}</h3></div>
+  <div class="card mb-3 grcmanager-controls">
+    <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-pencil me-1"></i>{{ __('Description of the framework', 'grcmanager') }}</h2></div>
     <div class="card-body">
       <form method="post" action="{{ form_url }}">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">

@@ -233,3 +233,52 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 [data-glpi-theme="auror_dark"] .grcmanager-section-subnav .nav-link.active {
     color: #fff;
 }
+
+/*
+ * 9. Issue #1070 : rubrique « Mesures et SoA » (pages qui portent la classe grcmanager-controls :
+ *    référentiels, SoA, cadrage, approbation, import CSV, couverture, mesures bloquées, registres
+ *    ReCyF, ACN, DL 125 et DORA, référentiels personnalisés, fiches des mesures et des exigences).
+ */
+
+/* Thème clair : texte des boutons « contour » et « fantôme » primaires assombri. Plusieurs palettes
+   de GLPI ont une couleur primaire pâle (jaune #fec95c de la palette par défaut, 1,5:1 sur blanc ;
+   bleu, beige ou orange pâles d'autres palettes) : même teinte, assombrie, au moins 4,5:1. Le
+   survol garde le fond plein de la palette. */
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-controls) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, rgb(var(--tblr-primary-rgb, 32, 107, 196)) 45%, #000);
+}
+
+/* Thème clair : « Supprimer » en contour rouge, 4,3:1 sur le fond gris clair de la page. */
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-controls) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: #b02a2a;
+}
+
+/* Bouton plein « succès » (« Activer » un référentiel) : texte blanc sur vert moyen, 2,6:1 en clair
+   et texte gris en palette darker (1,2:1) ; vert assombri et texte blanc (5:1) dans tous les thèmes. */
+main#page:has(.grcmanager-controls) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #237f33;
+    --tblr-btn-border-color: #237f33;
+    --tblr-btn-hover-color: #fff;
+    --tblr-btn-hover-bg: #1c6a2a;
+    --tblr-btn-hover-border-color: #1c6a2a;
+    color: #fff;
+}
+
+/* Thème sombre : libellés de champs obligatoires et messages d'erreur en rouge (#d63939 sur fond
+   sombre, 3,4:1), par exemple dans l'entité qui tient le registre DORA ; rouge éclairci (au moins
+   4,5:1). Les badges gardent leurs propres couleurs. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-controls)
+    :is(.text-danger, .invalid-feedback, .form-label.text-danger):not(.badge, .badge *, .bg-light, .bg-light *) {
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 50%, #fff) !important;
+}
+
+/* Cibles d'au moins 24 px (WCAG 2.5.8, RGAA 13.x) : codes de mesures affichés en badges cliquables
+   dans les tableaux de correspondance des référentiels (20 px de haut). */
+main#page:has(.grcmanager-controls) a.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+}
