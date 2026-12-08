@@ -1,0 +1,141 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : connecteur Sophos Central en lecture seule (voir SophosCentralBlock, SophosCentralAlert).
+   Le secret n'est jamais renvoyé au navigateur : le champ reste vide, un badge indique s'il est enregistré. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set sc = sophos %}
+<div class="card mb-3" id="grc-sophos-central">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-shield-search"></i>{{ __('Sophos Central connector', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if sc.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="text-muted">
+      {{ __('Every hour, the detection alerts of Sophos Central (malware, unwanted applications, suspicious behaviour...) are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The protected computers are matched with the GLPI computers (serial number, then exact name), with their health and tamper protection. Nothing is ever sent to Sophos Central (no isolation, no scan, no acknowledgement).', 'grcmanager') }}
+    </p>
+    <p class="small mb-1"><strong>{{ __('Before you start', 'grcmanager') }}</strong></p>
+    <ol class="small text-muted">
+      <li>{{ __('In Sophos Central (account of the company, not a partner one), open Global Settings > API Credentials and add credentials with the role shown below: it sees everything and cannot change anything.', 'grcmanager') }}</li>
+      <li>{{ __('Copy the client ID and the client secret: Sophos shows the secret only once. Credentials have an expiry date and Sophos sends no warning: note it.', 'grcmanager') }}</li>
+      <li>{{ __('Save, then click "Test the connection": each reading below is tried once and its status shown.', 'grcmanager') }}</li>
+    </ol>
+    {% set check_labels = {
+      'tenant': __('Sign in to Sophos Central and find the data region of the account', 'grcmanager'),
+      'endpoints': __('Match the protected computers with GLPI and follow their protection', 'grcmanager'),
+      'alerts': __('Propose the detection alerts as security incidents', 'grcmanager'),
+    } %}
+    <div class="table-responsive mb-3">
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: sc.checks,
+        check_labels: check_labels,
+        hint_id: 'grc-sophos-checks-hint',
+        permission_header: __('Role of the API credentials', 'grcmanager'),
+        missing_label: __('Right missing: give this role to the API credentials', 'grcmanager'),
+        unavailable_label: __('Not available for this Sophos Central account', 'grcmanager'),
+      }, with_context = false) }}
+      <p class="form-hint mb-0">{{ __('A computer counts as covered when Sophos Central has heard from it in the last %d days. The alerts read this way do not carry any MITRE ATT&CK technique (Sophos does not provide them in this list): add them on the incident if needed.', 'grcmanager')|format(sc.active_days) }}</p>
+    </div>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-2">
+        <input type="hidden" name="sophos_enabled" value="0">
+        <input type="checkbox" class="form-check-input" role="switch" id="grc-sophos-enabled" name="sophos_enabled" value="1" {{ sc.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-sophos-enabled">{{ __('Fetch automatically from Sophos Central', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Turns on the automatic action that reads Sophos Central every hour. Off by default.', 'grcmanager') }}</div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label" for="grc-sophos-client-id">{{ __('Client ID', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-sophos-client-id" name="sophos_client_id" value="{{ sc.client_id }}" autocomplete="off" maxlength="255" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Shown by Sophos Central when the API credentials are created.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="grc-sophos-secret">{{ __('Client secret', 'grcmanager') }}</label>
+          <input type="password" class="form-control" id="grc-sophos-secret" name="sophos_client_secret" value="" autocomplete="new-password" placeholder="{{ sc.has_secret ? __('Secret saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">
+            {% if sc.has_secret %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Secret saved', 'grcmanager') }}</span>{% endif %}
+            {{ __('Encrypted with the GLPI key, sent only to Sophos ID to get a one-hour token, never displayed again nor logged.', 'grcmanager') }}
+          </div>
+          {% if sc.has_secret %}
+            <div class="form-check mt-1">
+              <input type="checkbox" class="form-check-input" id="grc-sophos-clear" name="sophos_clear_secret" value="1" {{ can_edit_config ? '' : 'disabled' }}>
+              <label class="form-check-label" for="grc-sophos-clear">{{ __('Delete the saved secret', 'grcmanager') }}</label>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        {{ fields.dropdownField('Entity', 'sophos_entities_id', sc.entities_id, __('Entity of the alerts whose computer is not found in GLPI', 'grcmanager'), {
+          'field_class': 'col-12',
+          'label_class': 'col-12',
+          'input_class': 'col-12',
+        }) }}
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        <label class="form-label" for="grc-sophos-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-sophos-timeout" name="sophos_timeout" value="{{ sc.timeout }}" min="{{ sc.timeout_min }}" max="{{ sc.timeout_max }}" step="1" required {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="form-hint">{{ __('How long to wait for each answer before giving up (%1$d seconds by default, from %2$d to %3$d).', 'grcmanager')|format(sc.timeout_default, sc.timeout_min, sc.timeout_max) }}</div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button type="submit" name="save_sophos" class="btn btn-primary">{{ __('Save') }}</button>
+          {% if sc.configured %}
+            <button type="submit" name="test_sophos" class="btn btn-outline-secondary"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+
+    {% if sc.cron_url %}
+      <div class="form-hint mt-2">
+        <i class="ti ti-clock me-1"></i>{{ __('Automatic action', 'grcmanager') }} :
+        {% if sc.cron_active %}
+          <span class="badge bg-success-subtle text-success-emphasis">{{ __('active', 'grcmanager') }}</span>
+        {% else %}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('disabled', 'grcmanager') }}</span>
+        {% endif %}
+        <a href="{{ sc.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+      </div>
+    {% endif %}
+
+    {% if sc.last_run %}
+      {% set sc_errors = sc.last_run.steps|filter(step => step.error is not empty) %}
+      <p class="mt-3 mb-1">
+        <i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(sc.last_run.date) }}
+        {% if sc_errors is empty %}
+          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
+        {% endif %}
+      </p>
+      {% if sc_errors is not empty %}
+        <ul class="list-unstyled mb-2">
+          {% for key, step in sc_errors %}
+            <li class="mb-1">
+              <strong>{{ sc.step_labels[key] ?? key }}</strong> :
+              <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ sc.error_labels[step.error] ?? step.error }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+    <p class="form-hint mt-2 mb-0">
+      <i class="ti ti-info-circle me-1"></i>{{ __('The alerts read from Sophos Central are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import.', 'grcmanager') }}
+    </p>
+  </div>
+</div>

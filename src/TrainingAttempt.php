@@ -158,7 +158,8 @@ final class TrainingAttempt
      * tentative (la bonne réponse n'est jamais transmise à l'écran).
      *
      * @param array<string, mixed> $attempt
-     * @return list<array{id: int, theme: string, question: string, choices: list<array{index: int, text: string}>}>
+     * @return list<array{id: int, theme: string, question: string, multiple: bool,
+     *     choices: list<array{index: int, text: string}>}>
      */
     public static function questionsFor(array $attempt): array
     {
@@ -176,6 +177,8 @@ final class TrainingAttempt
                 'id'       => $id,
                 'theme'    => $questions[$id]['theme'],
                 'question' => $questions[$id]['question'],
+                // Issue #1384 : plusieurs bonnes réponses = cases à cocher (le nombre n'est pas dit).
+                'multiple' => $questions[$id]['multiple'],
                 'choices'  => $choices,
             ];
         }
@@ -188,6 +191,7 @@ final class TrainingAttempt
      * participation.
      *
      * @param array<int|string, mixed> $answers identifiant de question => index de la réponse choisie
+     *     (liste d'index pour une question à plusieurs bonnes réponses, issue #1384)
      * @return array{error: ?string, correct: int, total: int, result: string}
      */
     public static function submit(int $attemptId, int $usersId, array $answers): array
@@ -211,9 +215,13 @@ final class TrainingAttempt
         $kept = [];
         foreach (self::drawnIds($attempt) as $id) {
             if (isset($questions[$id])) {
-                $correct[$id] = $questions[$id]['correct_choice'];
-                $given = $answers[$id] ?? ($answers[(string) $id] ?? null);
-                $kept[$id] = is_numeric($given) ? (int) $given : null;
+                $correct[$id] = $questions[$id]['correct_choices'];
+                $given = QuizRules::givenIndexes($answers[$id] ?? ($answers[(string) $id] ?? null));
+                if ($questions[$id]['multiple']) {
+                    $kept[$id] = $given;
+                } else {
+                    $kept[$id] = count($given) === 1 ? $given[0] : null;
+                }
             }
         }
         $total = count($correct);

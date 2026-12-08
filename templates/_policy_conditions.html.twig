@@ -1,0 +1,183 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #882 : blocs conditionnels d'une politique. Insertion d'un bloc sans connaître la syntaxe,
+   aperçu des blocs affichés ou masqués et de leur raison, texte rendu remis aux lecteurs. #}
+{% set type_labels = {
+   'framework': __('Framework', 'grcmanager'),
+   'connector': __('Connector', 'grcmanager'),
+} %}
+<div class="col-12 mb-3" id="grc-policy-conditions">
+   {% if rendered_changed %}
+      <div class="alert alert-warning d-flex align-items-start gap-2" role="status" id="grc-policy-rendered-changed-alert">
+         <i class="ti ti-alert-triangle mt-1"></i>
+         <div>
+            <strong>{{ __('Rendered text changed since approval', 'grcmanager') }}</strong><br>
+            {{ __('A framework or a connector used by a conditional block has changed since the approval: readers still receive the approved text. Prepare a new version and have it approved to publish the current text.', 'grcmanager') }}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if condition_editable and not content_locked %}
+      <div class="card card-sm mb-2" id="grc-policy-condition-insert">
+         <div class="card-body">
+            <div class="d-flex flex-wrap align-items-end gap-2">
+               <div>
+                  <label class="form-label mb-1" for="grc-policy-condition">
+                     <i class="ti ti-filter me-1"></i>{{ __('Conditional block', 'grcmanager') }}
+                  </label>
+                  <select class="form-select form-select-sm" id="grc-policy-condition">
+                     {% for type, choices in condition_choices %}
+                        <optgroup label="{{ type == 'framework' ? __('Frameworks (Configuration > Frameworks tab)', 'grcmanager') : __('Connectors (Configuration > Connectors tab)', 'grcmanager') }}">
+                           {% for id, label in choices %}
+                              {% set active = condition_state[id] ?? false %}
+                              <option value="{{ id }}">{{ label }} ({{ type == 'framework'
+                                 ? (active ? __('enabled', 'grcmanager') : __('disabled', 'grcmanager'))
+                                 : (active ? __('configured', 'grcmanager') : __('not configured', 'grcmanager')) }})</option>
+                           {% endfor %}
+                        </optgroup>
+                     {% endfor %}
+                  </select>
+               </div>
+               <div>
+                  <select class="form-select form-select-sm" id="grc-policy-condition-mode" aria-label="{{ __('When is the block shown?', 'grcmanager') }}">
+                     <option value="if">{{ __('Show the block when it is enabled or configured', 'grcmanager') }}</option>
+                     <option value="not">{{ __('Show the block when it is NOT enabled or configured', 'grcmanager') }}</option>
+                  </select>
+               </div>
+               <button type="button" class="btn btn-sm btn-outline-primary" id="grc-policy-condition-button"
+                  data-open="{{ condition_open }}" data-open-not="{{ condition_open_not }}" data-close="{{ condition_close }}"
+                  data-placeholder="{{ __('Text of the paragraph shown only when the condition is met.', 'grcmanager') }}">
+                  <i class="ti ti-row-insert-bottom me-1"></i>{{ __('Insert a conditional block', 'grcmanager') }}
+               </button>
+            </div>
+            <p class="text-muted small mb-0 mt-2">
+               <i class="ti ti-info-circle me-1"></i>{{ __('Select a paragraph in the text above, then click the button: the paragraph is shown only when the condition is met. Without a selection, an empty block is added at the cursor. The markers in double square brackets must stay alone on their line; readers never see them.', 'grcmanager') }}
+            </p>
+         </div>
+      </div>
+      <script>
+         $(function () {
+            var button = document.getElementById('grc-policy-condition-button');
+            var area = button.closest('form').querySelector('textarea[name="description"]');
+            var openIf = button.dataset.open;
+            var openNot = button.dataset.openNot;
+            var close = button.dataset.close;
+            var placeholder = button.dataset.placeholder;
+            button.addEventListener('click', function () {
+               if (!area) {
+                  return;
+               }
+               var id = document.getElementById('grc-policy-condition').value;
+               var negated = document.getElementById('grc-policy-condition-mode').value === 'not';
+               var open = (negated ? openNot : openIf).replace('TYPE:KEY', id);
+               var start = area.selectionStart;
+               var end = area.selectionEnd;
+               var value = area.value;
+               var inner = value.substring(start, end).replace(/^\n+|\n+$/g, '') || placeholder;
+               var before = value.substring(0, start);
+               var after = value.substring(end);
+               // Le bloc forme un paragraphe : une ligne vide avant et après, sans en doubler.
+               var lead = before === '' || before.endsWith('\n\n') ? '' : (before.endsWith('\n') ? '\n' : '\n\n');
+               var trail = after === '' || after.startsWith('\n\n') ? '' : (after.startsWith('\n') ? '\n' : '\n\n');
+               var block = lead + open + '\n' + inner + '\n' + close + trail;
+               area.value = before + block + after;
+               area.focus();
+               area.selectionStart = before.length + block.indexOf(inner);
+               area.selectionEnd = area.selectionStart + inner.length;
+               area.dispatchEvent(new Event('input', {bubbles: true}));
+            });
+         });
+      </script>
+   {% endif %}
+
+   {% if condition_preview is not null %}
+      <div class="card card-sm" id="grc-policy-condition-preview">
+         <div class="card-header">
+            <h4 class="card-title mb-0">
+               <i class="ti ti-eye me-1"></i>{{ __('Preview of the conditional blocks', 'grcmanager') }}
+               <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ condition_preview.blocks|length }}</span>
+            </h4>
+         </div>
+         <div class="card-body">
+            <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Saved text, with the current frameworks and connectors. Save the policy to refresh this preview.', 'grcmanager') }}</p>
+            {% if condition_preview.errors is not empty %}
+               <div class="alert alert-danger" role="alert">
+                  <ul class="mb-0">
+                     {% for error in condition_preview.errors %}
+                        <li>
+                           {% if error.error == 'unclosed' %}
+                              {{ __('Line %d: this block is never closed by [[endif]]; it runs to the end of the text.', 'grcmanager')|format(error.line) }}
+                           {% else %}
+                              {{ __('Line %d: [[endif]] without a matching opening marker; it is ignored.', 'grcmanager')|format(error.line) }}
+                           {% endif %}
+                        </li>
+                     {% endfor %}
+                  </ul>
+               </div>
+            {% endif %}
+            <table class="table table-sm table-vcenter mb-3">
+               <thead>
+                  <tr>
+                     <th>{{ __('Line', 'grcmanager') }}</th>
+                     <th>{{ __('Condition', 'grcmanager') }}</th>
+                     <th>{{ __('Result', 'grcmanager') }}</th>
+                     <th>{{ __('Beginning of the block', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for block in condition_preview.blocks %}
+                     <tr class="grc-policy-condition-block" data-shown="{{ block.shown ? 1 : 0 }}" data-reason="{{ block.reason }}">
+                        <td>{{ block.line }}</td>
+                        <td>
+                           {% if block.depth > 0 %}<i class="ti ti-corner-down-right text-muted me-1"></i>{% endif %}
+                           <span class="badge bg-azure-subtle text-azure-emphasis me-1">
+                              <i class="ti {{ block.type == 'framework' ? 'ti-books' : 'ti-plug-connected' }} me-1"></i>{{ type_labels[block.type] }}
+                           </span>
+                           {{ block.negated ? __('if NOT %s', 'grcmanager')|format(block.label) : __('if %s', 'grcmanager')|format(block.label) }}
+                        </td>
+                        <td>
+                           {% if block.reason == 'shown' %}
+                              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Shown', 'grcmanager') }}</span>
+                           {% elseif block.reason == 'unknown' %}
+                              <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Hidden: unknown condition', 'grcmanager') }}</span>
+                           {% elseif block.reason == 'parent_hidden' %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Hidden: the enclosing block is hidden', 'grcmanager') }}</span>
+                           {% else %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Hidden', 'grcmanager') }}</span>
+                           {% endif %}
+                           {% if block.reason in ['shown', 'hidden'] %}
+                              {% set active = condition_state[block.type ~ ':' ~ block.key] ?? false %}
+                              <div class="small text-muted">
+                                 {% if block.type == 'framework' %}
+                                    {{ active ? __('The framework is enabled.', 'grcmanager') : __('The framework is disabled.', 'grcmanager') }}
+                                 {% else %}
+                                    {{ active ? __('The connector is configured.', 'grcmanager') : __('The connector is not configured.', 'grcmanager') }}
+                                 {% endif %}
+                              </div>
+                           {% endif %}
+                        </td>
+                        <td class="small text-muted">{{ block.excerpt ?: '-' }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+            <details>
+               <summary><i class="ti ti-file-text me-1"></i>{{ __('Text as readers will see it', 'grcmanager') }}</summary>
+               <div class="border rounded p-2 mt-2" style="white-space: pre-wrap;" id="grc-policy-rendered-text">{{ condition_preview.text|default('-') }}</div>
+            </details>
+         </div>
+      </div>
+   {% endif %}
+</div>

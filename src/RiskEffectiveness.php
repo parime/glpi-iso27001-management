@@ -227,24 +227,41 @@ final class RiskEffectiveness
      */
     public static function acceptancesToRenewCount(?string $today = null): int
     {
+        return count(self::acceptancesToRenewIds($today));
+    }
+
+    /**
+     * Issue #1198 : les risques que compte acceptancesToRenewCount(), pour en ouvrir la liste.
+     *
+     * @return list<int>
+     */
+    public static function acceptancesToRenewIds(?string $today = null): array
+    {
         global $DB;
 
         if (!Session::haveRight(Risk::$rightname, READ)) {
-            return 0;
+            return [];
         }
         $today ??= date('Y-m-d');
         $limit = date('Y-m-d', (int) strtotime($today . ' +' . Rules::EXPIRY_WARNING_DAYS . ' days'));
 
-        return (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => Risk::getTable(),
-            'WHERE' => array_merge([
-                'treatment' => 'accept',
-                ['users_id_acceptance' => ['>', 0]],
-                ['NOT' => ['date_acceptance_expiry' => null]],
-                ['date_acceptance_expiry' => ['<=', $limit]],
-            ], EntityPerimeter::criteria(Risk::getTable())),
-        ])->current()['c'];
+        $ids = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => Risk::getTable(),
+                'WHERE'  => array_merge([
+                    'treatment' => 'accept',
+                    ['users_id_acceptance' => ['>', 0]],
+                    ['NOT' => ['date_acceptance_expiry' => null]],
+                    ['date_acceptance_expiry' => ['<=', $limit]],
+                ], EntityPerimeter::criteria(Risk::getTable())),
+            ]) as $row
+        ) {
+            $ids[] = (int) $row['id'];
+        }
+
+        return $ids;
     }
 
     /**
@@ -255,9 +272,12 @@ final class RiskEffectiveness
      */
     public static function targetNotReachedCard(array $params = []): array
     {
+        $ids = self::alertingRiskIds();
+
         return [
-            'number' => count(self::alertingRiskIds()),
-            'url'    => Risk::getSearchURL(),
+            'number' => count($ids),
+            // Issue #1198 : la liste exacte des risques comptés (règle calculée en PHP).
+            'url'    => Risk::listUrlForIds($ids),
             'label'  => $params['label'] ?? __('Treatment plans completed without reaching the target', 'grcmanager'),
             'icon'   => 'ti ti-target-off',
         ];
@@ -271,9 +291,12 @@ final class RiskEffectiveness
      */
     public static function acceptancesToRenewCard(array $params = []): array
     {
+        $ids = self::acceptancesToRenewIds();
+
         return [
-            'number' => self::acceptancesToRenewCount(),
-            'url'    => Risk::getSearchURL(),
+            'number' => count($ids),
+            // Issue #1198 : la liste exacte des risques comptés.
+            'url'    => Risk::listUrlForIds($ids),
             'label'  => $params['label'] ?? __('Risk acceptances to renew', 'grcmanager'),
             'icon'   => 'ti ti-calendar-repeat',
         ];

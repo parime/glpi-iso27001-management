@@ -74,12 +74,39 @@ final class QuizRules
     }
 
     /**
-     * Erreur d'une question saisie, null si elle est valable. La bonne réponse est numérotée à
-     * partir de 1, comme l'affiche l'écran.
+     * Numéros des bonnes réponses saisis par l'auteur (issue #1384) : « 2 », « 1, 3 » ou « 1 3 ».
+     * Numérotés à partir de 1 comme à l'écran ; doublons retirés, ordre croissant. Un texte qui
+     * contient autre chose que des nombres et des séparateurs donne une liste vide (refusée).
+     *
+     * @return list<int>
+     */
+    public static function parseCorrectNumbers(mixed $value): array
+    {
+        if (is_int($value)) {
+            return [$value];
+        }
+        if (is_array($value)) {
+            $value = implode(',', array_map(static fn ($v): string => is_scalar($v) ? (string) $v : '', $value));
+        }
+        $text = trim(is_scalar($value) ? (string) $value : '');
+        if ($text === '' || preg_match('/^[0-9]+(?:\s*[,;\s]\s*[0-9]+)*$/', $text) !== 1) {
+            return [];
+        }
+        $numbers = array_values(array_unique(array_map('intval', preg_split('/[\s,;]+/', $text) ?: [])));
+        sort($numbers);
+
+        return $numbers;
+    }
+
+    /**
+     * Erreur d'une question saisie, null si elle est valable. Les bonnes réponses sont numérotées à
+     * partir de 1, comme l'affiche l'écran ; il en faut au moins une (issue #1384 : plusieurs
+     * possibles).
      *
      * @param list<string> $choices
+     * @param int|list<int> $correctNumbers
      */
-    public static function validate(string $question, array $choices, int $correctNumber): ?string
+    public static function validate(string $question, array $choices, int|array $correctNumbers): ?string
     {
         if (trim($question) === '') {
             return self::ERROR_QUESTION_REQUIRED;
@@ -87,11 +114,68 @@ final class QuizRules
         if (count($choices) < 2) {
             return self::ERROR_TWO_CHOICES;
         }
-        if ($correctNumber < 1 || $correctNumber > count($choices)) {
+        $correctNumbers = is_int($correctNumbers) ? [$correctNumbers] : $correctNumbers;
+        if ($correctNumbers === []) {
             return self::ERROR_CORRECT_CHOICE;
+        }
+        foreach ($correctNumbers as $number) {
+            if ($number < 1 || $number > count($choices)) {
+                return self::ERROR_CORRECT_CHOICE;
+            }
         }
 
         return null;
+    }
+
+    /**
+     * Index des bonnes réponses d'une question enregistrée (issue #1384) : la liste JSON si elle
+     * existe, sinon l'unique bonne réponse des questions écrites avant (aucune migration de données).
+     *
+     * @return list<int>
+     */
+    public static function correctIndexes(mixed $json, int $legacyIndex): array
+    {
+        $list = is_string($json) && $json !== '' ? json_decode($json, true) : null;
+        if (is_array($list)) {
+            $indexes = array_values(array_unique(array_map('intval', array_filter($list, 'is_numeric'))));
+            sort($indexes);
+            if ($indexes !== []) {
+                return $indexes;
+            }
+        }
+
+        return [$legacyIndex];
+    }
+
+    /**
+     * Réponse d'un participant ramenée à une liste d'index : un bouton radio envoie un nombre, des
+     * cases à cocher une liste ; rien de coché donne une liste vide.
+     *
+     * @return list<int>
+     */
+    public static function givenIndexes(mixed $given): array
+    {
+        if (is_array($given)) {
+            $indexes = array_values(array_unique(array_map('intval', array_filter($given, 'is_numeric'))));
+            sort($indexes);
+
+            return $indexes;
+        }
+
+        return is_numeric($given) ? [(int) $given] : [];
+    }
+
+    /**
+     * Règle de notation (issue #1384) : une question est réussie si la personne a coché toutes les
+     * bonnes réponses et aucune mauvaise. Pas de point partiel.
+     *
+     * @param int|list<int> $correct
+     */
+    public static function isRight(int|array $correct, mixed $given): bool
+    {
+        $expected = is_int($correct) ? [$correct] : self::givenIndexes($correct);
+
+        return $expected !== [] && self::givenIndexes($given) === $expected;
     }
 
     /** Thème normalisé pour le regroupement : « Mots de passe » et « mots de passe » se rejoignent. */
@@ -171,17 +255,16 @@ final class QuizRules
     }
 
     /**
-     * Nombre de bonnes réponses.
+     * Nombre de questions réussies (voir isRight()).
      *
-     * @param array<int, int> $correct identifiant de question => index de la bonne réponse
-     * @param array<int|string, mixed> $answers identifiant de question => index choisi
+     * @param array<int, int|list<int>> $correct identifiant de question => index de la (des) bonne(s) réponse(s)
+     * @param array<int|string, mixed> $answers identifiant de question => index choisi(s)
      */
     public static function grade(array $correct, array $answers): int
     {
         $good = 0;
-        foreach ($correct as $questionId => $index) {
-            $given = $answers[$questionId] ?? null;
-            if (is_numeric($given) && (int) $given === $index) {
+        foreach ($correct as $questionId => $indexes) {
+            if (self::isRight($indexes, $answers[$questionId] ?? null)) {
                 $good++;
             }
         }

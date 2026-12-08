@@ -283,6 +283,8 @@ function plugin_init_grcmanager(): void
     $PLUGIN_HOOKS[Hooks::SECURED_CONFIGS]['grcmanager'] = array_merge(
         \GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
+        // Issue #850 : secret du client d'API de Sophos Central.
+        \GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
