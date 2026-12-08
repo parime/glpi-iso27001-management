@@ -41,6 +41,20 @@ define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
 define('PLUGIN_GRCMANAGER_MIN_PHP', '8.2.0');
 
 /**
+ * Issue #876 : appelé par GLPI au démarrage, AVANT l'ouverture de la session (BootPlugins passe avant
+ * SessionStart) ; plugin_init_grcmanager() vient trop tard pour déclarer une ressource sans état. Le
+ * point d'entrée MCP est sans état, comme l'API de GLPI : aucun cookie de session lu ni envoyé, pas
+ * de jeton CSRF (un client MCP n'est pas un navigateur) ; la page vérifie elle-même l'en-tête Origin
+ * et s'authentifie par le jeton personnel MCP (McpToken).
+ */
+function plugin_grcmanager_boot(): void
+{
+    if (method_exists(\Glpi\Http\SessionManager::class, 'registerPluginStatelessPath')) {
+        \Glpi\Http\SessionManager::registerPluginStatelessPath('grcmanager', '#^/front/mcp\.php$#');
+    }
+}
+
+/**
  * Called by GLPI on every page load once the plugin is active. Registers hooks.
  */
 function plugin_init_grcmanager(): void
@@ -84,17 +98,13 @@ function plugin_init_grcmanager(): void
         '#^/front/trustcenter\.public\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
-    // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut). Ressource
-    // sans état, comme l'API de GLPI : ni cookie ni jeton CSRF (un client MCP n'est pas un navigateur) ;
-    // la page s'authentifie par le jeton personnel MCP (McpToken) et vérifie l'en-tête Origin.
+    // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut), déclaré sans
+    // état dans plugin_grcmanager_boot() ; la page s'authentifie par le jeton personnel MCP (McpToken).
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
         'grcmanager',
         '#^/front/mcp\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
-    if (method_exists(\Glpi\Http\SessionManager::class, 'registerPluginStatelessPath')) {
-        \Glpi\Http\SessionManager::registerPluginStatelessPath('grcmanager', '#^/front/mcp\.php$#');
-    }
 
     // GLPI's own legacy `inc/{name}.class.php` autoloader (src/autoload/legacy-autoloader.php,
     // glpi_autoload()) only fires for a classname that itself STARTS WITH "Plugin" (or the PSR-4

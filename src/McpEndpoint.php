@@ -132,13 +132,21 @@ final class McpEndpoint
             McpToken::touch($token);
             $response = self::server($settings['scopes'])->handle($method, $headers, $body);
             if ($response->method === 'tools/call' && $response->tool !== '') {
-                self::log(4, sprintf(
-                    __('AI assistant (MCP): %1$s called %2$s with the token "%3$s", %4$s result(s)', 'grcmanager'),
-                    (string) ($_SESSION['glpiname'] ?? ''),
-                    $response->tool,
-                    $token['name'],
-                    $response->toolError ? __('error', 'grcmanager') : (string) (int) $response->resultCount
-                ));
+                $who = (string) ($_SESSION['glpiname'] ?? '');
+                self::log(4, $response->toolError
+                    ? sprintf(
+                        __('AI assistant (MCP): %1$s called %2$s with the token "%3$s", call refused (unknown tool or invalid arguments)', 'grcmanager'),
+                        $who,
+                        $response->tool,
+                        $token['name']
+                    )
+                    : sprintf(
+                        __('AI assistant (MCP): %1$s called %2$s with the token "%3$s", %4$d result(s)', 'grcmanager'),
+                        $who,
+                        $response->tool,
+                        $token['name'],
+                        (int) $response->resultCount
+                    ));
             }
 
             return $response;
