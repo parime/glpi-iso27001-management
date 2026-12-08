@@ -1,0 +1,157 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #885 : onglet « Validation de la cotation » du risque : demande en cours (avant/après,
+   étapes, décision du valideur ou retrait) puis historique complet des demandes. #}
+{% macro level_badge(data) %}
+  {% if data %}{{ include('@grcmanager/_badge.html.twig', data, with_context = false) }}{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('To be assessed', 'grcmanager') }}</span>{% endif %}
+{% endmacro %}
+{% macro request_detail(request) %}
+  {% import _self as m %}
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <table class="table table-sm table-borderless mb-2" aria-label="{{ __('Requested rating change', 'grcmanager') }}">
+        <thead>
+          <tr>
+            <th scope="col">{{ __('Field', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Before', 'grcmanager') }}</th>
+            <th scope="col">{{ __('After', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for change in request.changes %}
+            <tr>
+              <td>{{ change.label }}</td>
+              <td>{{ change.before }}</td>
+              <td><strong>{{ change.after }}</strong></td>
+            </tr>
+          {% endfor %}
+          <tr>
+            <td>{{ __('Risk level', 'grcmanager') }}</td>
+            <td>{{ m.level_badge(request.initial_before) }}</td>
+            <td>{{ m.level_badge(request.initial_after) }}</td>
+          </tr>
+          <tr>
+            <td>{{ __('Residual risk level', 'grcmanager') }}</td>
+            <td>{{ m.level_badge(request.residual_before) }}</td>
+            <td>{{ m.level_badge(request.residual_after) }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="small text-muted">
+        <i class="ti ti-user me-1" aria-hidden="true"></i>{{ __('Requested by %1$s on %2$s', 'grcmanager')|format(request.requester, request.requested_at) }}
+      </div>
+      {% if request.comment %}
+        <div class="small mt-1"><i class="ti ti-message me-1" aria-hidden="true"></i>{{ __('%1$s: %2$s')|format(__('Reason for the change', 'grcmanager'), request.comment) }}</div>
+      {% endif %}
+    </div>
+    <div class="col-lg-6">
+      <ol class="list-unstyled mb-0">
+        {% for step in request.steps %}
+          <li class="mb-2">
+            {% if step.state == 'approved' %}
+              <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approved', 'grcmanager') }}</span>
+            {% elseif step.state == 'rejected' %}
+              <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-circle-x me-1" aria-hidden="true"></i>{{ __('Rejected', 'grcmanager') }}</span>
+            {% elseif step.state == 'current' %}
+              <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Awaiting validation', 'grcmanager') }}</span>
+            {% elseif step.state == 'waiting' %}
+              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Next', 'grcmanager') }}</span>
+            {% else %}
+              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-minus me-1" aria-hidden="true"></i>{{ __('Not reached', 'grcmanager') }}</span>
+            {% endif %}
+            <strong class="ms-1">{{ __('Step %1$d: %2$s', 'grcmanager')|format(step.number, step.group) }}</strong>
+            {% if step.user %}
+              <div class="small text-muted">{{ __('%1$s, on %2$s', 'grcmanager')|format(step.user, step.date) }}</div>
+            {% endif %}
+            {% if step.comment %}
+              <div class="small"><i class="ti ti-message me-1" aria-hidden="true"></i>{{ step.comment }}</div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+{% endmacro %}
+{% import _self as m %}
+
+<div class="card mb-3" id="grc-risk-rating-approval">
+  <div class="card-body">
+    <p class="text-muted small">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force.', 'grcmanager') }}
+    </p>
+
+    <h5 class="mb-2"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Rating change in progress', 'grcmanager') }}</h5>
+    {% if pending %}
+      <div class="border rounded p-3 mb-3" id="grc-risk-rating-pending">
+        <div class="mb-2">
+          <span class="badge {{ pending.status_class }}">{{ pending.status_label }}</span>
+          <span class="ms-1">{{ __('Step %1$d of %2$d', 'grcmanager')|format(pending.current_step, pending.total_steps) }}</span>
+        </div>
+        {{ m.request_detail(pending) }}
+
+        {% if pending.can_decide %}
+          <form method="post" action="{{ action }}" class="mt-3 border-top pt-3">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="requests_id" value="{{ pending.id }}">
+            <input type="hidden" name="risks_id" value="{{ risk_id }}">
+            <label class="form-label" for="grc-risk-rating-comment">{{ __('Your comment (required to reject)', 'grcmanager') }}</label>
+            <textarea class="form-control mb-2" id="grc-risk-rating-comment" name="comment" rows="2" maxlength="2000"></textarea>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" name="decide" value="approve" class="btn btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Approve this step', 'grcmanager') }}</button>
+              <button type="submit" name="decide" value="reject" class="btn btn-outline-danger"><i class="ti ti-x me-1" aria-hidden="true"></i>{{ __('Reject the change', 'grcmanager') }}</button>
+            </div>
+          </form>
+        {% elseif pending.is_author %}
+          <div class="small text-muted mt-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('You made this request: another person, member of the group of the step, must validate it.', 'grcmanager') }}</div>
+        {% else %}
+          <div class="small text-muted mt-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Only a member of the group of the current step can validate it, and never the person who made the request.', 'grcmanager') }}</div>
+        {% endif %}
+
+        {% if can_withdraw %}
+          <form method="post" action="{{ action }}" class="mt-2">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="requests_id" value="{{ pending.id }}">
+            <input type="hidden" name="risks_id" value="{{ risk_id }}">
+            <button type="submit" name="withdraw" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Withdraw the request', 'grcmanager') }}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="mb-3">
+        {% if enabled %}
+          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('No rating change awaiting validation', 'grcmanager') }}</span>
+          <span class="small text-muted ms-1">{{ __('Change the probability or the impact on the risk form: the change will be sent for validation.', 'grcmanager') }}</span>
+        {% else %}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-circle-off me-1" aria-hidden="true"></i>{{ __('The validation of rating changes is not enabled: the rating is changed directly on the risk form.', 'grcmanager') }}</span>
+        {% endif %}
+      </p>
+    {% endif %}
+
+    <h5 class="mb-2"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('History of the rating changes', 'grcmanager') }}</h5>
+    {% if history is empty %}
+      <p class="text-muted mb-0">{{ __('No closed request yet.', 'grcmanager') }}</p>
+    {% else %}
+      {% for request in history %}
+        <div class="border rounded p-3 mb-2">
+          <div class="mb-2">
+            <span class="badge {{ request.status_class }}">{{ request.status_label }}</span>
+            {% if request.closed_at %}<span class="small text-muted ms-1">{{ request.closed_at }}</span>{% endif %}
+          </div>
+          {{ m.request_detail(request) }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>

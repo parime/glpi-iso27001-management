@@ -39,8 +39,8 @@ final class ZabbixMonitoringFeature implements
         return [
             'zabbixmonitoring' => [
                 'purpose'   => __(
-                    'Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager or '
-                        . 'LibreNMS), in read only: '
+                    'Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager, '
+                        . 'LibreNMS or Paessler PRTG), in read only: '
                         . 'hosts, problems and, with Zabbix, availability of the services. Hosts are matched with the '
                         . 'computers and network devices of GLPI to show the assets that nobody monitors, the measured '
                         . 'availability compared with the recovery time objectives of the business processes, and the '
