@@ -45,7 +45,8 @@
         <div class="col-md-8">
           <label class="form-label" for="dropdown_processes__862">{{ __('Services shown', 'grcmanager') }}</label>
           {% if can_edit_config %}
-            {{ service_status.processes_dropdown|raw }}
+            {% set processes_dropdown = service_status.processes_dropdown %}
+            {{ processes_dropdown|raw }}
           {% else %}
             <div class="form-control-plaintext">{{ service_status.count }}</div>
           {% endif %}
