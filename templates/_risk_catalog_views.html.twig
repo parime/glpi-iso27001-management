@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #880 : vues du catalogue de risques (risques types, MITRE ATLAS), seulement quand le
+   catalogue MITRE ATLAS est activé (views vide sinon). #}
+{% if views is not empty %}
+<ul class="nav nav-pills mb-3" aria-label="{{ __('Catalog views', 'grcmanager') }}">
+   <li class="nav-item">
+      <a class="nav-link {{ view == 'risks' ? 'active' : '' }}" href="{{ views.risks }}"{% if view == 'risks' %} aria-current="page"{% endif %}>
+         <i class="ti ti-books me-1"></i>{{ __('Typical risks', 'grcmanager') }}
+      </a>
+   </li>
+   <li class="nav-item">
+      <a class="nav-link {{ view == 'atlas' ? 'active' : '' }}" href="{{ views.atlas }}"{% if view == 'atlas' %} aria-current="page"{% endif %}>
+         <i class="ti ti-robot me-1"></i>{{ __('AI threats (MITRE ATLAS)', 'grcmanager') }}
+      </a>
+   </li>
+</ul>
+{% endif %}

@@ -1,0 +1,162 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #880 : techniques MITRE ATLAS du risque, voir
+   GlpiPlugin\\Grcmanager\\RiskAtlasTechnique::displayTabContentForItem(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="alert alert-info d-flex align-items-start gap-2" role="note">
+  <i class="ti ti-robot fs-2"></i>
+  <div>
+    <div class="fw-bold">{{ __('Threats against AI systems', 'grcmanager') }}</div>
+    {{ __('Link the MITRE ATLAS techniques an attacker could use against the AI system concerned by this risk. For each one, you see the mitigations published by MITRE and the Annex A controls they suggest in your Statement of Applicability.', 'grcmanager') }}
+    <a href="{{ catalog }}">{{ __('Browse the MITRE ATLAS catalog', 'grcmanager') }}</a>
+  </div>
+</div>
+
+{% if can_edit %}
+<form method="post" action="{{ form_url }}" class="card card-body mb-3">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="plugin_grcmanager_risks_id" value="{{ risk_id }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-lg-5">
+      {{ fields.dropdownArrayField('technique', '', options, __('Technique', 'grcmanager'), {
+        'display_emptychoice': true,
+        'full_width': true,
+        'is_horizontal': false,
+        'width': '100%',
+      }) }}
+    </div>
+    <div class="col-lg-2">
+      <label class="form-label" for="grc-atlas-free">{{ __('or identifier / name', 'grcmanager') }}</label>
+      <input type="text" id="grc-atlas-free" name="free_input" class="form-control" placeholder="AML.T0051">
+    </div>
+    <div class="col-lg-3">
+      <label class="form-label" for="grc-atlas-comment">{{ __('Comment', 'grcmanager') }}</label>
+      <input type="text" id="grc-atlas-comment" name="comment" class="form-control" maxlength="1000"
+             placeholder="{{ __('e.g. internal assistant fed with the document base', 'grcmanager') }}">
+    </div>
+    <div class="col-lg-2">
+      <button type="submit" name="add" class="btn btn-primary w-100"><i class="ti ti-link me-1"></i>{{ __('Link', 'grcmanager') }}</button>
+    </div>
+  </div>
+  <div class="form-hint mt-2">
+    {{ __('Search the list by identifier or keyword, or type an identifier (AML.T0051, AML.T0051.000) or an exact name.', 'grcmanager') }}
+  </div>
+</form>
+{% endif %}
+
+{% if rows is empty %}
+  <div class="empty">
+    <div class="empty-icon"><i class="ti ti-robot fs-1"></i></div>
+    <p class="empty-title">{{ __('No MITRE ATLAS technique linked yet', 'grcmanager') }}</p>
+    <p class="empty-subtitle text-muted">
+      {{ __('Useful when the risk concerns an AI system: prompt injection, data poisoning, model theft...', 'grcmanager') }}
+    </p>
+  </div>
+{% else %}
+<div class="row row-cards mb-3">
+  {% for row in rows %}
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-header py-2 d-flex align-items-start gap-2">
+          <div class="flex-fill">
+            <a href="{{ row.url }}" target="_blank" rel="noopener noreferrer" class="fw-bold">{{ row.id }}</a>
+            <span>{{ row.name }}</span>
+            <div class="mt-1">
+              {% for tactic in row.tactics %}
+                <span class="badge bg-red-subtle text-red-emphasis me-1">{{ tactic }}</span>
+              {% endfor %}
+              {% if row.maturity %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Maturity (MITRE)', 'grcmanager') }}">{{ row.maturity }}</span>
+              {% endif %}
+              {% if not row.known %}
+                <span class="badge bg-warning-subtle text-warning-emphasis">{{ __('No longer in this version of the catalog', 'grcmanager') }}</span>
+              {% endif %}
+            </div>
+          </div>
+          {% if can_edit %}
+            <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Unlink this technique?', 'grcmanager')|e('js') }}');">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="id" value="{{ row.row_id }}">
+              <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Unlink', 'grcmanager') }}" aria-label="{{ __('Unlink', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
+            </form>
+          {% endif %}
+        </div>
+        <div class="card-body py-2">
+          {% if can_edit %}
+            <form method="post" action="{{ form_url }}" class="mb-2">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="id" value="{{ row.row_id }}">
+              <input type="hidden" name="update" value="1">
+              <input type="text" name="comment" value="{{ row.comment }}" maxlength="1000"
+                     class="form-control form-control-sm" placeholder="{{ __('Comment', 'grcmanager') }}"
+                     aria-label="{{ __('Comment', 'grcmanager') }}" onchange="this.form.submit()">
+            </form>
+          {% elseif row.comment %}
+            <p class="text-muted small">{{ row.comment }}</p>
+          {% endif %}
+          <div class="small fw-bold mb-1"><i class="ti ti-shield-check me-1"></i>{{ __('Mitigations (MITRE ATLAS)', 'grcmanager') }}</div>
+          {% if row.mitigations is empty %}
+            <p class="text-muted small mb-0">{{ __('MITRE publishes no mitigation for this technique.', 'grcmanager') }}</p>
+          {% else %}
+            <ul class="small mb-0 ps-3">
+              {% for mitigation in row.mitigations %}
+                <li>
+                  <a href="{{ mitigation.url }}" target="_blank" rel="noopener noreferrer">{{ mitigation.id }}</a>
+                  {{ mitigation.name }}
+                  {% if mitigation.how %}<div class="text-muted">{{ mitigation.how }}</div>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-list-check me-1"></i>{{ __('Annex A controls suggested by these mitigations', 'grcmanager') }}</h3>
+  </div>
+  <div class="card-body">
+    <p class="text-muted small">{{ __('Indicative correspondence proposed by GRC Manager, not published by MITRE: check it against your context. Hover over a control to read why it is suggested.', 'grcmanager') }}</p>
+    {% if suggested is empty %}
+      <p class="text-muted mb-0">{{ __('No Annex A control suggested for these mitigations.', 'grcmanager') }}</p>
+    {% else %}
+      <div class="d-flex flex-wrap gap-2">
+        {% for control in suggested %}
+          {% set label = control.code ~ ' ' ~ (titles[control.code] ?? '') %}
+          {% set why = control.mitigations|join(', ') ~ ': ' ~ control.why|join(' ') %}
+          {% if control.id %}
+            <a class="badge {{ control.linked ? 'bg-green-subtle text-green-emphasis' : 'bg-azure-subtle text-azure-emphasis' }} text-decoration-none"
+               href="{{ control_url ~ '?id=' ~ control.id }}" title="{{ why }}">
+              {% if control.linked %}<i class="ti ti-check me-1"></i>{% endif %}{{ label }}
+            </a>
+          {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ why }}">{{ label }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="text-muted small mt-2 mb-0"><i class="ti ti-check me-1"></i>{{ __('Already linked to this risk', 'grcmanager') }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<p class="text-muted small mt-3 mb-0">
+  <i class="ti ti-info-circle me-1"></i>{{ source }} ({{ date }}). {{ notice }}
+  <a href="{{ site }}" target="_blank" rel="noopener noreferrer">atlas.mitre.org</a>
+</p>
