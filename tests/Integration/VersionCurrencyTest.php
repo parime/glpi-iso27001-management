@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\ParkVulnerability;
+use GlpiPlugin\Grcmanager\Services\Cve\AnsibleInventoryRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Cve\VersionCurrency;
 use GlpiPlugin\Grcmanager\Services\Cve\VersionCurrencyRules as Rules;
@@ -48,8 +49,13 @@ final class VersionCurrencyTest extends GrcmanagerIntegrationTestCase
         return $item->getFromDBByCrit(['name' => $name]) ? (int) $item->getID() : (int) $item->add(['name' => $name]);
     }
 
-    private function machine(string $softwareName, string $version, string $osName, string $osVersion): void
-    {
+    private function machine(
+        string $softwareName,
+        string $version,
+        string $osName,
+        string $osVersion,
+        string $computerName = ''
+    ): void {
         $software = new \Software();
         $softwareId = $software->getFromDBByCrit(['name' => $softwareName, 'entities_id' => 0])
             ? (int) $software->getID()
@@ -58,7 +64,10 @@ final class VersionCurrencyTest extends GrcmanagerIntegrationTestCase
         $versionId = $softwareVersion->getFromDBByCrit(['name' => $version, 'softwares_id' => $softwareId])
             ? (int) $softwareVersion->getID()
             : (int) $softwareVersion->add(['name' => $version, 'softwares_id' => $softwareId, 'entities_id' => 0]);
-        $computerId = (int) (new \Computer())->add(['name' => 'PC demo ' . random_int(1, 999999), 'entities_id' => 0]);
+        $computerId = (int) (new \Computer())->add([
+            'name'        => $computerName !== '' ? $computerName : 'PC demo ' . random_int(1, 999999),
+            'entities_id' => 0,
+        ]);
         (new \Item_SoftwareVersion())->add([
             'items_id'            => $computerId,
             'itemtype'            => \Computer::class,
@@ -175,6 +184,29 @@ final class VersionCurrencyTest extends GrcmanagerIntegrationTestCase
             [$rows['900.0.1.0']['reason'], $rows['900.0.1.0']['reference']]
         );
         $this->assertSame(['vendor' => false, 'delay' => 7], VersionCurrency::settings());
+    }
+
+    public function testAnsibleInventoryListsTheComputersToUpdateBySoftware(): void
+    {
+        $name = 'phpunitdemoapp' . $this->suffix;
+        $old = 'pc-old-' . $this->suffix;
+        $this->machine($name, '5.1', 'Debian GNU/Linux', '12', $old);
+        // Nom GLPI qui n'est pas un nom d'hôte : écarté et compté.
+        $this->machine($name, '5.1', 'Debian GNU/Linux', '12', 'poste ' . $this->suffix);
+        $this->machine($name, '5.2', 'Debian GNU/Linux', '12', 'pc-new-' . $this->suffix);
+        $id = (int) ParkVulnerability::confirm($name, 'cpe:2.3:a:phpunitdemo:' . $name);
+
+        $inventory = VersionCurrency::ansibleGroups([]);
+        $group = 'grc_update_phpunitdemo_phpunitdemoapp' . $this->suffix . '_' . $id;
+        $groups = array_column($inventory['groups'], 'hosts', 'name');
+        $this->assertArrayHasKey($group, $groups);
+        $this->assertSame([$old], $groups[$group]);
+        $this->assertGreaterThanOrEqual(1, $inventory['skipped']);
+
+        $ini = AnsibleInventoryRules::render($inventory['groups']);
+        $this->assertStringContainsString("[$group]\n$old\n", $ini);
+        $this->assertStringContainsString("[grc_updates:children]\n", $ini);
+        $this->assertStringNotContainsString('pc-new-' . $this->suffix, $ini);
     }
 
     public function testDelaySettingIsBounded(): void

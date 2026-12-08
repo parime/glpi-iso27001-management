@@ -50,6 +50,9 @@ final class VersionCurrency
     /** État de la dernière lecture des éditeurs (JSON : date et résultat par produit et plateforme). */
     private const CONFIG_STATUS = 'park_vendor_versions_status';
 
+    /** Statuts des postes repris dans l'inventaire Ansible (issue #1359). */
+    public const UPDATE_STATUSES = [VersionCurrencyRules::STATUS_TO_UPDATE, VersionCurrencyRules::STATUS_ACTION];
+
     /** Les listes des éditeurs sont relues une fois par jour au plus. */
     private const REFRESH_HOURS = 24;
 
@@ -280,6 +283,100 @@ final class VersionCurrency
         }
 
         return VersionCurrencyRules::sort($rows);
+    }
+
+    /**
+     * Issue #1359 : ordinateurs qui portent une version « à mettre à jour » ou « action requise »,
+     * un groupe Ansible par logiciel, dans les entités actives (logiciels installés et ordinateurs).
+     *
+     * @param array<string, mixed>|null $entityCriteria Null : entités actives de la session.
+     * @return array{groups: list<array{name: string, hosts: list<string>}>, skipped: int}
+     *         skipped : ordinateurs écartés parce que leur nom n'est pas un nom d'hôte.
+     */
+    public static function ansibleGroups(?array $entityCriteria = null): array
+    {
+        global $DB;
+
+        $versions = [];
+        $labels = [];
+        foreach (self::rows($entityCriteria) as $row) {
+            if (in_array($row['status'], self::UPDATE_STATUSES, true)) {
+                $versions[$row['canonical_id']][] = $row['version'];
+                $labels[$row['canonical_id']] = $row['product'];
+            }
+        }
+        // Entités : celles de l'installation et celles de l'ordinateur.
+        $entityWhere = array_values(array_filter(
+            $entityCriteria !== null ? [$entityCriteria] : [
+                getEntitiesRestrictCriteria('glpi_items_softwareversions'),
+                getEntitiesRestrictCriteria('glpi_computers'),
+            ],
+            static fn (array $criteria): bool => $criteria !== []
+        ));
+        $groups = [];
+        $skipped = [];
+        foreach ($versions as $canonicalId => $names) {
+            $aliases = [];
+            foreach (
+                $DB->request([
+                    'FROM'  => \GlpiPlugin\Grcmanager\ProductAlias::getTable(),
+                    'WHERE' => ['plugin_grcmanager_canonicalproducts_id' => $canonicalId],
+                ]) as $alias
+            ) {
+                $aliases[] = (string) $alias['alias'];
+            }
+            if ($aliases === []) {
+                continue;
+            }
+            $hosts = [];
+            foreach (
+                $DB->request([
+                    'SELECT'     => ['glpi_computers.id', 'glpi_computers.name'],
+                    'DISTINCT'   => true,
+                    'FROM'       => 'glpi_items_softwareversions',
+                    'INNER JOIN' => [
+                        'glpi_softwareversions' => ['FKEY' => [
+                            'glpi_items_softwareversions' => 'softwareversions_id',
+                            'glpi_softwareversions'       => 'id',
+                        ]],
+                        'glpi_softwares' => ['FKEY' => [
+                            'glpi_softwareversions' => 'softwares_id',
+                            'glpi_softwares'        => 'id',
+                        ]],
+                        'glpi_computers' => ['FKEY' => [
+                            'glpi_items_softwareversions' => 'items_id',
+                            'glpi_computers'              => 'id',
+                            ['AND' => ['glpi_items_softwareversions.itemtype' => \Computer::class]],
+                        ]],
+                    ],
+                    'WHERE'      => array_merge([
+                        'glpi_softwares.name'                          => $aliases,
+                        'glpi_softwareversions.name'                   => $names,
+                        'glpi_softwares.is_deleted'                    => 0,
+                        'glpi_items_softwareversions.is_deleted'       => 0,
+                        'glpi_items_softwareversions.is_deleted_item'  => 0,
+                        'glpi_items_softwareversions.is_template_item' => 0,
+                        'glpi_computers.is_deleted'                    => 0,
+                        'glpi_computers.is_template'                   => 0,
+                    ], $entityWhere),
+                ]) as $computer
+            ) {
+                $name = trim((string) $computer['name']);
+                if (AnsibleInventoryRules::isValidHost($name)) {
+                    $hosts[$name] = $name;
+                } else {
+                    $skipped[(int) $computer['id']] = true;
+                }
+            }
+            if ($hosts !== []) {
+                $groups[] = [
+                    'name'  => AnsibleInventoryRules::groupName($labels[$canonicalId] ?? '', (int) $canonicalId),
+                    'hosts' => array_values($hosts),
+                ];
+            }
+        }
+
+        return ['groups' => $groups, 'skipped' => count($skipped)];
     }
 
     /**

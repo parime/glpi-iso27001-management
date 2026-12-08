@@ -346,6 +346,13 @@
                <span class="badge {{ status_badges[status][0] }} ms-2"><i class="ti {{ status_badges[status][1] }} me-1" aria-hidden="true"></i>{{ __('%1$s: %2$d', 'grcmanager')|format(status_badges[status][2], version_status.counts[status]) }}</span>
             {% endif %}
          {% endfor %}
+         {# Issue #1359 : inventaire Ansible des ordinateurs à mettre à jour (lecture seulement). #}
+         {% if can_export_ansible and (version_status.counts['action_required'] or version_status.counts['to_update']) %}
+         <form method="post" action="{{ action }}" class="d-inline ms-auto">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" name="export_ansible" value="1" class="btn btn-outline-secondary btn-sm" title="{{ __('One group per software with the computers to update or with an action required, in the INI inventory format of Ansible. Computers whose GLPI name is not a valid host name are left out.', 'grcmanager') }}"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Ansible inventory', 'grcmanager') }}</button>
+         </form>
+         {% endif %}
       </div>
       <div class="card-body border-bottom py-2">
          <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Each installed version of a watched software compared with a reference version. Chrome and Edge: version published by Google or Microsoft for the platform of the machines. Other software: most recent version found in GLPI, which never requires an action on its own. Deployment delay: %d days.', 'grcmanager')|format(version_status.delay) }}</p>
