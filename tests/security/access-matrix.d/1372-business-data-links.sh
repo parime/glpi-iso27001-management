@@ -3,7 +3,8 @@
 # du registre RGPD. Lier une donnee a une valeur metier exige de modifier l'etude et de lire la
 # donnee ; lier une donnee a un traitement exige de modifier la donnee et de lire le traitement.
 # Une etude, un traitement ou une donnee d'une autre entite n'est jamais nomme.
-# Pages : front/businessdataebiosvalue.form.php, front/processingactivity.form.php.
+# Issue #1383 : sections EBIOS RM et traitements regroupees dans l'onglet Usages (BusinessDataEbiosValue$1).
+# Pages : front/ebiosstudy.report.php, front/businessdataebiosvalue.form.php, front/processingactivity.form.php.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
 bdl_ebios() { # parametres
   code -d "$1&_glpi_csrf_token=$(csrf)" "$P/businessdataebiosvalue.form.php"
@@ -33,7 +34,13 @@ case $ROLE in
       "$(bdl_tab 'BusinessDataEbiosValue$1' "$(id businessdata_B)")"
     contains "atelier 1 de l'etude de A : donnee de A" "Donnee metier securite A" oui \
       "$(tab GlpiPlugin%5CGrcmanager%5CEbiosStudy 'GlpiPlugin%5CGrcmanager%5CEbiosStudy$1' "$(id bd_study_A)")"
-    contains "onglet Registre des traitements de la donnee de A" "Traitement securite A" oui \
+    expect "front/ebiosstudy.report.php : rapport PDF de l'etude de A, avec ses donnees metier (#1383)" 200 \
+      "$(code "$P/ebiosstudy.report.php?id=$(id bd_study_A)")"
+    expect "front/ebiosstudy.report.php : rapport PDF de l'etude de B" 404 \
+      "$(code "$P/ebiosstudy.report.php?id=$(id bd_study_B)")"
+    contains "onglet Usages de la donnee de A : traitement (#1383)" "Traitement securite A" oui \
+      "$(bdl_tab 'BusinessDataEbiosValue$1' "$(id businessdata_A)")"
+    contains "ancien onglet Registre des traitements de la donnee de A (liens enregistres)" "Traitement securite A" oui \
       "$(bdl_tab 'ProcessingActivity$1' "$(id businessdata_A)")"
     expect "front/businessdataebiosvalue.form.php : lier a la valeur de l'etude de B" 403 \
       "$(bdl_ebios "add=1&plugin_grcmanager_businessdatas_id=$(id businessdata_A)&plugin_grcmanager_ebiosvalues_id=$(id bd_value_B)")"
@@ -52,11 +59,11 @@ case $ROLE in
         "$(bdl_ebios "purge=1&id=$(id bd_ebios_A)")"
       expect "front/processingactivity.form.php : delier la donnee en lecture seule" 403 \
         "$(bdl_gdpr "unlink_item=1&plugin_grcmanager_processingactivities_id=$(id processing_A)&itemtype=$BDL_DATA&items_id=$(id businessdata_A)")"
-      contains "onglet Registre des traitements en lecture : pas de bouton pour marquer" 'name="is_personal_data"' non \
-        "$(bdl_tab 'ProcessingActivity$1' "$(id businessdata_A)")"
+      contains "onglet Usages en lecture : pas de bouton pour marquer" 'name="is_personal_data"' non \
+        "$(bdl_tab 'BusinessDataEbiosValue$1' "$(id businessdata_A)")"
     else
-      contains "onglet Registre des traitements : proposition de marquer les donnees personnelles" 'name="is_personal_data"' oui \
-        "$(bdl_tab 'ProcessingActivity$1' "$(id businessdata_A)")"
+      contains "onglet Usages : proposition de marquer les donnees personnelles" 'name="is_personal_data"' oui \
+        "$(bdl_tab 'BusinessDataEbiosValue$1' "$(id businessdata_A)")"
     fi
     ;;
   admin)

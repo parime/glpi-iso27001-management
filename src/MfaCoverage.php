@@ -226,6 +226,13 @@ class MfaCoverage extends CommonGLPI
                     . 'admin consent (the report requires an Entra ID P1 or P2 licence).',
                 'grcmanager'
             ),
+            // #1086 : « Authentication_RequestFromNonPremiumTenantOrB2CTenant ».
+            EntraGraphClient::ERROR_LICENSE      => __(
+                'Your Microsoft subscription does not include the MFA report: it requires a Microsoft Entra ID '
+                    . 'P1 or P2 licence. Meanwhile, import the CSV export of the MFA methods. If you have this '
+                    . 'licence, Microsoft also advises granting the Directory.Read.All permission.',
+                'grcmanager'
+            ),
             EntraGraphClient::ERROR_RATE_LIMITED => __(
                 'Microsoft Graph asks to slow down: try again in a few minutes.',
                 'grcmanager'

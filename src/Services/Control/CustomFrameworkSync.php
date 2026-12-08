@@ -26,6 +26,10 @@ namespace GlpiPlugin\Grcmanager\Services\Control;
  * est mis à jour (thème, intitulé, description, correspondance, rang), un code absent du fichier est
  * marqué « retiré », jamais supprimé, et un code retiré qui revient est rétabli. Le statut et le
  * commentaire saisis sur chaque exigence ne font pas partie du fichier : ils ne sont jamais touchés.
+ *
+ * Issue #1382 : un catalogue OSCAL fournit en plus les identifiants OSCAL de la mesure, de sa parente et
+ * de ses paramètres (OSCAL_FIELDS), comparés et enregistrés seulement quand le fichier les donne (un CSV
+ * ne les efface pas).
  */
 final class CustomFrameworkSync
 {
@@ -38,11 +42,16 @@ final class CustomFrameworkSync
     /** Champs que le fichier fournit (les autres appartiennent à l'utilisateur). */
     public const FILE_FIELDS = ['code', 'theme', 'title', 'description', 'annex_a', 'rank'];
 
+    /** Champs donnés par un catalogue OSCAL seulement (issue #1382). */
+    public const OSCAL_FIELDS = ['oscal_id', 'oscal_parent', 'oscal_params'];
+
     /**
      * @param array<int, array{code: string, theme: string, title: string, description: string,
-     *     annex_a: string, rank: int, is_removed: int}> $existing id => exigence enregistrée
+     *     annex_a: string, rank: int, is_removed: int, oscal_id?: string, oscal_parent?: string,
+     *     oscal_params?: string}> $existing id => exigence enregistrée
      * @param list<array{line: int, code: string, theme: string, title: string, description: string,
-     *     annex_a: list<string>}> $rows lignes valides du fichier
+     *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string}> $rows
+     *     lignes valides du fichier
      * @return list<array{action: string, id: int, code: string, title: string, line: int,
      *     fields: array<string, string|int>, changed: list<string>}>
      */
@@ -63,6 +72,11 @@ final class CustomFrameworkSync
                 'annex_a'     => self::encodeAnnexA($row['annex_a']),
                 'rank'        => $rank + 1,
             ];
+            foreach (self::OSCAL_FIELDS as $field) {
+                if (array_key_exists($field, $row)) {
+                    $fields[$field] = (string) $row[$field];
+                }
+            }
             $id = $byCode[mb_strtolower($row['code'])] ?? null;
             if ($id === null) {
                 $plan[] = self::step(self::CREATE, 0, $row, $fields, []);
@@ -71,8 +85,8 @@ final class CustomFrameworkSync
             $matched[$id] = true;
             $current = $existing[$id];
             $changed = [];
-            foreach (self::FILE_FIELDS as $field) {
-                if ((string) $current[$field] !== (string) $fields[$field]) {
+            foreach (array_keys($fields) as $field) {
+                if ((string) ($current[$field] ?? '') !== (string) $fields[$field]) {
                     $changed[] = $field;
                 }
             }

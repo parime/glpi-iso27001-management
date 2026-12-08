@@ -21,11 +21,14 @@ the BIA, in the IT system map and in the risk analysis without mixing them up wi
 5. In the **risk register**, open a risk (for example "Theft of the customer file") and choose the
    data in **Linked business data**. The risk appears in the **Risks** tab of the data.
 6. A data that contains personal data is used by a processing activity of the **record of
-   processing activities** (GDPR): open the **Record of processing activities** tab of the data and
-   choose the processing activity, then **Link**. The link also shows on the processing activity,
+   processing activities** (GDPR): open the **Uses (EBIOS RM, processing activities)** tab of the data,
+   **Record of processing activities** section, and choose the processing activity, then **Link**. The link also shows on the processing activity,
    in its **Business data** list, where you can choose it the same way. If the data is not marked
    **Contains personal data** yet, the tab says so and offers to mark it in one click.
 7. In an **EBIOS RM study** (**Risk analyses > EBIOS RM studies**), **Workshop 1: security
    baseline** tab, each business value has a **Business data** part: choose the data it covers,
-   then **Link**. The **EBIOS RM** tab of the data then lists the studies and business values that
-   cite it.
+   then **Link**. The **Uses (EBIOS RM, processing activities)** tab of the data then lists,
+   in its **EBIOS RM studies** section, the studies and business values that cite it. The PDF
+   report of the study (button of workshop 1) cites, for each business value, its business data
+   with their C/I/A classification and whether they hold personal data; data the reader cannot
+   open is only counted.
