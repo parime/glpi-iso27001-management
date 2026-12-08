@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$d right out of %2$d"
+msgstr "%1$d right out of %2$d"
+
+#, php-format
+msgid "%1$d times (%2$d %%)"
+msgstr "%1$d times (%2$d %%)"
+
+msgid "1 for the first line, 2 for the second... Several right answers: separate them with commas, for example \"1, 3\". The answers are shown to each participant in a different order."
+msgstr "1 for the first line, 2 for the second... Several right answers: separate them with commas, for example \"1, 3\". The answers are shown to each participant in a different order."
+
+#, php-format
+msgid "A question counts as right only with all the right answers and no wrong one. Success rate: well understood from %1$d %%, to reinforce from %2$d %%, misunderstood below."
+msgstr "A question counts as right only with all the right answers and no wrong one. Success rate: well understood from %1$d %%, to reinforce from %2$d %%, misunderstood below."
+
+msgid "All entities"
+msgstr "All entities"
+
+msgid "All sessions"
+msgstr "All sessions"
+
+msgid "Answered right"
+msgstr "Answered right"
+
+#, php-format
+msgid "Back to the training: %s"
+msgstr "Back to the training: %s"
+
+msgid "Give the numbers of the right answers, as shown in the list, separated by commas."
+msgstr "Give the numbers of the right answers, as shown in the list, separated by commas."
+
+#, php-format
+msgid "Misunderstood questions (under %d %%)"
+msgstr "Misunderstood questions (under %d %%)"
+
+msgid "Misunderstood"
+msgstr "Misunderstood"
+
+msgid "Most chosen wrong answers"
+msgstr "Most chosen wrong answers"
+
+msgid "Never asked"
+msgstr "Never asked"
+
+msgid "Numbers of the right answers"
+msgstr "Numbers of the right answers"
+
+msgid "Only totals are shown: no name and no individual answer. The results of each person stay on the participants tab of the sessions."
+msgstr "Only totals are shown: no name and no individual answer. The results of each person stay on the participants tab of the sessions."
+
+msgid "Questions never asked"
+msgstr "Questions never asked"
+
+msgid "Right answers"
+msgstr "Right answers"
+
+msgid "Scoring rule: with several right answers, the participant ticks boxes and the question counts as right only with all the right answers and no wrong one (no partial points)."
+msgstr "Scoring rule: with several right answers, the participant ticks boxes and the question counts as right only with all the right answers and no wrong one (no partial points)."
+
+msgid "See which questions of this training are well understood and which ones are not, from the quizzes sent by the participants. A question often failed shows a point of the awareness programme to explain again; the most chosen wrong answers show the usual misunderstandings. This is evidence of the effectiveness of awareness for an auditor (ISO 27001, A.6.3)."
+msgstr "See which questions of this training are well understood and which ones are not, from the quizzes sent by the participants. A question often failed shows a point of the awareness programme to explain again; the most chosen wrong answers show the usual misunderstandings. This is evidence of the effectiveness of awareness for an auditor (ISO 27001, A.6.3)."
+
+msgid "Sent from"
+msgstr "Sent from"
+
+msgid "Sent until"
+msgstr "Sent until"
+
+msgid "Session or cycle"
+msgstr "Session or cycle"
+
+msgid "Several right answers"
+msgstr "Several right answers"
+
+msgid "Statistics of this question"
+msgstr "Statistics of this question"
+
+msgid "Statistics per question"
+msgstr "Statistics per question"
+
+msgid "Success rate (percent)"
+msgstr "Success rate (percent)"
+
+msgid "Success rate"
+msgstr "Success rate"
+
+msgid "Tick every right answer: the question counts as right only with all the right answers and no wrong one."
+msgstr "Tick every right answer: the question counts as right only with all the right answers and no wrong one."
+
+msgid "Times asked"
+msgstr "Times asked"
+
+msgid "To reinforce"
+msgstr "To reinforce"
+
+msgid "Well understood"
+msgstr "Well understood"
+
+#, php-format
+msgid "including %d without answer"
+msgstr "including %d without answer"

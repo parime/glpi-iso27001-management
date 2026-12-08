@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d Sophos Central alerts waiting to be reviewed for this computer."
+msgstr "%d avvisi di Sophos Central in attesa di verifica per questo computer."
+
+msgid "%d computer(s) in bad or suspicious health"
+msgstr "%d computer in stato di salute cattivo o sospetto"
+
+msgid "%d computer(s) without tamper protection"
+msgstr "%d computer senza protezione dalle manomissioni"
+
+msgid "A computer counts as covered when Sophos Central has heard from it in the last %d days. The alerts read this way do not carry any MITRE ATT&CK technique (Sophos does not provide them in this list): add them on the incident if needed."
+msgstr "Un computer è considerato coperto quando Sophos Central ha avuto sue notizie negli ultimi %d giorni. Gli avvisi letti così non riportano alcuna tecnica MITRE ATT&CK (Sophos non le fornisce in questo elenco): aggiungetela sull'incidente se necessario."
+
+msgid "Agent version: %s"
+msgstr "Versione dell'agente: %s"
+
+msgid "Computer name in Sophos Central"
+msgstr "Nome del computer in Sophos Central"
+
+msgid "Connection to Sophos Central succeeded: %1$s protected computer(s) and %2$s alert(s) visible."
+msgstr "Connessione a Sophos Central riuscita: %1$s computer protetto/i e %2$s avviso/i visibili."
+
+msgid "Copy the client ID and the client secret: Sophos shows the secret only once. Credentials have an expiry date and Sophos sends no warning: note it."
+msgstr "Copiate l'ID client e il segreto client: Sophos mostra il segreto una sola volta. Le credenziali hanno una data di scadenza e Sophos non invia alcun avviso: annotatela."
+
+msgid "Encrypted with the GLPI key, sent only to Sophos ID to get a one-hour token, never displayed again nor logged."
+msgstr "Cifrato con la chiave di GLPI, inviato solo a Sophos ID per ottenere un token valido un'ora, mai più mostrato né registrato."
+
+msgid "Endpoint protection (Sophos Central)"
+msgstr "Protezione della postazione (Sophos Central)"
+
+msgid "Enter the client ID and the client secret of the Sophos Central API first."
+msgstr "Inserite prima l'ID client e il segreto client dell'API di Sophos Central."
+
+msgid "Every hour, the detection alerts of Sophos Central (malware, unwanted applications, suspicious behaviour...) are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The protected computers are matched with the GLPI computers (serial number, then exact name), with their health and tamper protection. Nothing is ever sent to Sophos Central (no isolation, no scan, no acknowledgement)."
+msgstr "Ogni ora gli avvisi di rilevamento di Sophos Central (malware, applicazioni indesiderate, comportamento sospetto...) vengono letti e proposti come incidenti di sicurezza nella schermata di importazione EDR: nulla viene creato senza la vostra conferma. I computer protetti vengono abbinati ai computer di GLPI (numero di serie, poi nome esatto), con il loro stato di salute e la protezione dalle manomissioni. Nulla viene mai inviato a Sophos Central (nessun isolamento, nessuna scansione, nessuna presa in carico)."
+
+msgid "Fetch automatically from Sophos Central"
+msgstr "Leggi automaticamente da Sophos Central"
+
+msgid "From the last reading of Sophos Central: a computer is covered when a computer seen recently by Sophos Central is matched with it (serial number or exact name)."
+msgstr "Dall'ultima lettura di Sophos Central: un computer è coperto quando gli è abbinata una postazione vista di recente da Sophos Central (numero di serie o nome esatto)."
+
+msgid "How long to wait for each answer before giving up (%1$d seconds by default, from %2$d to %3$d)."
+msgstr "Quanto attendere ogni risposta prima di rinunciare (%1$d secondi per impostazione predefinita, da %2$d a %3$d)."
+
+msgid "In Sophos Central (account of the company, not a partner one), open Global Settings > API Credentials and add credentials with the role shown below: it sees everything and cannot change anything."
+msgstr "In Sophos Central (account dell'azienda, non quello di un partner), aprite Impostazioni globali > Credenziali API e aggiungete delle credenziali con il ruolo indicato sotto: vede tutto e non può modificare nulla."
+
+msgid "Match the protected computers with GLPI and follow their protection"
+msgstr "Abbinare i computer protetti a GLPI e seguirne la protezione"
+
+msgid "No Sophos Central alert waiting for review."
+msgstr "Nessun avviso di Sophos Central in attesa di verifica."
+
+msgid "No Sophos Central computer matched this computer."
+msgstr "Nessuna postazione di Sophos Central abbinata a questo computer."
+
+msgid "Not available for this Sophos Central account"
+msgstr "Non disponibile per questo account Sophos Central"
+
+msgid "Propose the detection alerts as security incidents"
+msgstr "Proporre gli avvisi di rilevamento come incidenti di sicurezza"
+
+msgid "Protected by Sophos Central, in good health, no alert waiting."
+msgstr "Protetto da Sophos Central, in buono stato, nessun avviso in attesa."
+
+msgid "Protected computers"
+msgstr "Computer protetti"
+
+msgid "Right missing: give this role to the API credentials"
+msgstr "Diritto mancante: assegnate questo ruolo alle credenziali API"
+
+msgid "Role of the API credentials"
+msgstr "Ruolo delle credenziali API"
+
+msgid "Shown by Sophos Central when the API credentials are created."
+msgstr "Mostrato da Sophos Central alla creazione delle credenziali API."
+
+msgid "Sign in to Sophos Central and find the data region of the account"
+msgstr "Accedere a Sophos Central e trovare la regione dei dati dell'account"
+
+msgid "Sophos Central alerts to review"
+msgstr "Avvisi di Sophos Central da verificare"
+
+msgid "Sophos Central alerts"
+msgstr "Avvisi di Sophos Central"
+
+msgid "Sophos Central connector"
+msgstr "Connettore Sophos Central"
+
+msgid "Sophos Central could not be reached: check the outgoing connections of the GLPI server and its proxy."
+msgstr "Sophos Central non è raggiungibile: verificate le connessioni in uscita del server GLPI e il suo proxy."
+
+msgid "Sophos Central coverage"
+msgstr "Copertura Sophos Central"
+
+msgid "Sophos Central did not give a known data region address: nothing was read."
+msgstr "Sophos Central non ha fornito un indirizzo di regione dei dati noto: non è stato letto nulla."
+
+msgid "Sophos Central has not heard from this computer recently: it may no longer be protected."
+msgstr "Sophos Central non ha avuto notizie di questo computer di recente: potrebbe non essere più protetto."
+
+msgid "Sophos Central limits the number of requests (429): the next run resumes where this one stopped."
+msgstr "Sophos Central limita il numero di richieste (429): il passaggio successivo riprende da dove questo si è fermato."
+
+msgid "Sophos Central read: %1$d new alert(s) to review, %2$d protected computer(s)."
+msgstr "Lettura di Sophos Central: %1$d nuovo/i avviso/i da verificare, %2$d computer protetto/i."
+
+msgid "Sophos Central refused the API credentials (401): check the client ID and secret, and that the credentials have not expired."
+msgstr "Sophos Central ha rifiutato le credenziali API (401): verificate l'ID e il segreto client e che le credenziali non siano scadute."
+
+msgid "Sophos Central reports a health problem on this computer."
+msgstr "Sophos Central segnala un problema di salute su questo computer."
+
+msgid "Sophos Central returned an error."
+msgstr "Sophos Central ha restituito un errore."
+
+msgid "Sophos Central sent an unexpected answer."
+msgstr "Sophos Central ha inviato una risposta inattesa."
+
+msgid "Sophos Central settings saved."
+msgstr "Impostazioni di Sophos Central salvate."
+
+msgid "Sophos Central: reads the protected computers and new alerts (read only)"
+msgstr "Sophos Central: legge i computer protetti e i nuovi avvisi (sola lettura)"
+
+msgid "Sophos Central: tamper protection is turned off on this computer."
+msgstr "Sophos Central: la protezione dalle manomissioni è disattivata su questo computer."
+
+msgid "The API credentials are not allowed to read this information (403): give them the Service Principal Read-Only role."
+msgstr "Le credenziali API non sono autorizzate a leggere questa informazione (403): assegnate loro il ruolo Service Principal Read-Only."
+
+msgid "The address of Sophos Central was refused as an internal address: check the DNS of the GLPI server."
+msgstr "L'indirizzo di Sophos Central è stato rifiutato come indirizzo interno: verificate il DNS del server GLPI."
+
+msgid "The alerts read from Sophos Central are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr "Gli avvisi letti da Sophos Central si verificano, e una lettura può essere avviata in qualsiasi momento, in Assistenza > Incidenti di sicurezza > Importazione avvisi EDR."
+
+msgid "These API credentials belong to a partner or an organization: create them in the Sophos Central account of the company itself (tenant)."
+msgstr "Queste credenziali API appartengono a un partner o a un'organizzazione: createle nell'account Sophos Central dell'azienda stessa (tenant)."
+
+msgid "This information is not available for this Sophos Central account (404)."
+msgstr "Questa informazione non è disponibile per questo account Sophos Central (404)."
+
+msgid "Tick the alerts that deserve a security incident: each one becomes an incident with its computer and its category. Sophos does not give any MITRE ATT&CK technique in this list: add it on the incident if needed. The others can be set aside. Nothing is changed in Sophos Central."
+msgstr "Spuntate gli avvisi che meritano un incidente di sicurezza: ognuno diventa un incidente con il suo computer e la sua categoria. Sophos non fornisce alcuna tecnica MITRE ATT&CK in questo elenco: aggiungetela sull'incidente se necessario. Gli altri possono essere messi da parte. Nulla viene modificato in Sophos Central."
+
+msgid "Turns on the automatic action that reads Sophos Central every hour. Off by default."
+msgstr "Attiva l'azione automatica che legge Sophos Central ogni ora. Disattivata per impostazione predefinita."

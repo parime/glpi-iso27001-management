@@ -316,7 +316,7 @@ class EbiosStudy extends EbiosStudyBase
             'workshop'              => $workshop,
             'study'                 => $this->fields,
             'labels'                => self::getWorkshopLabels(),
-            'values'                => self::workshopOneData($studyId)['values'],
+            'values'                => self::reportValues($studyId),
             'sources'               => self::workshopTwoSources($studyId),
             'stakeholders'          => $three['stakeholders'],
             'categories'            => $three['categories'],
@@ -331,6 +331,26 @@ class EbiosStudy extends EbiosStudyBase
             'likelihoods'           => $four['likelihoods'],
             'risk_labels'           => $four['risk_labels'],
         ]);
+    }
+
+    /**
+     * Valeurs métier de l'atelier 1 pour le rapport, avec, issue #1383, leurs données métier lisibles
+     * (nom, classification, données personnelles) ; les autres sont seulement comptées.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function reportValues(int $studyId): array
+    {
+        $values = self::workshopOneData($studyId)['values'];
+        $data = BusinessDataEbiosValue::reportDataForValues(array_map(
+            static fn (array $value): int => (int) $value['id'],
+            $values
+        ));
+        foreach ($values as &$value) {
+            $value['report_data'] = $data[(int) $value['id']] ?? ['data' => [], 'hidden' => 0];
+        }
+
+        return $values;
     }
 
     public static function getReportURL(int $studyId, int $workshop = 0): string

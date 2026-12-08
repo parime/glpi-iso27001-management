@@ -23,12 +23,15 @@ le BIA, dans la cartographie et dans l'analyse de risques sans les confondre ave
    choisissez la donnée dans **Données métier liées**. Le risque apparaît dans l'onglet **Risques**
    de la donnée.
 6. Une donnée qui contient des données personnelles est utilisée par un traitement du **registre
-   des traitements** (RGPD) : ouvrez l'onglet **Registre des activités de traitement** de la donnée
-   et choisissez le traitement, puis **Relier**. Le lien se voit aussi sur la fiche du traitement,
+   des traitements** (RGPD) : ouvrez l'onglet **Usages (EBIOS RM, traitements)** de la donnée,
+   section **Registre des activités de traitement**, et choisissez le traitement, puis **Relier**. Le lien se voit aussi sur la fiche du traitement,
    dans la liste **Données métier**, où vous pouvez le choisir de la même façon. Si la donnée
    n'est pas encore marquée **Contient des données personnelles**, l'onglet le signale et propose
    de la marquer d'un clic.
 7. Dans une **étude EBIOS RM** (**Analyses de risques > Études EBIOS RM**), onglet **Atelier 1 :
    socle de sécurité**, chaque valeur métier a une partie **Données métier** : choisissez les
-   données qu'elle recouvre, puis **Relier**. L'onglet **EBIOS RM** de la donnée liste alors les
-   études et les valeurs métier qui la citent.
+   données qu'elle recouvre, puis **Relier**. L'onglet **Usages (EBIOS RM, traitements)** de la donnée
+   liste alors, dans sa section **Études EBIOS RM**, les études et les valeurs métier qui la citent.
+   Le rapport PDF de l'étude (bouton de l'atelier 1) cite, pour chaque valeur métier, ses données
+   métier avec leur classification C/I/D et l'indication « données personnelles » ; une donnée que
+   le lecteur ne peut pas consulter y est seulement comptée.

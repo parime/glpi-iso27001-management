@@ -338,6 +338,10 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'description' => __('Description'),
             'annex_a'     => __('Annex A', 'grcmanager'),
             'code'        => __('Code'),
+            // Issue #1382 : identifiants gardés pour appliquer un profil OSCAL.
+            'oscal_id'     => __('OSCAL identifier', 'grcmanager'),
+            'oscal_parent' => __('OSCAL identifier', 'grcmanager'),
+            'oscal_params' => __('OSCAL parameters', 'grcmanager'),
         ];
         $steps = [];
         foreach ($plan as $step) {
@@ -350,10 +354,10 @@ final class CustomFrameworkImportBlock extends ConfigBlock
                 'class'   => $actions[$step['action']][0],
                 'icon'    => $actions[$step['action']][1],
                 'label'   => $actions[$step['action']][2],
-                'changed' => implode(', ', array_map(
+                'changed' => implode(', ', array_unique(array_map(
                     static fn (string $field): string => $fieldLabels[$field] ?? $field,
                     $step['changed']
-                )),
+                ))),
             ];
         }
 

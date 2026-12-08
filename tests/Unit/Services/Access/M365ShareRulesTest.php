@@ -33,6 +33,10 @@ final class M365ShareRulesTest extends TestCase
 {
     private const DOMAINS = ['exemple.test', 'exemple.onmicrosoft.com'];
 
+    private const U1 = '11111111-aaaa-4aaa-8aaa-000000000001';
+    private const U2 = '11111111-aaaa-4aaa-8aaa-000000000002';
+    private const U3 = '11111111-aaaa-4aaa-8aaa-000000000003';
+
     private const CONTEXT = [
         'source' => 'sharepoint', 'server' => 'exemple.onmicrosoft.com', 'share' => 'Finance',
         'share_path' => 'https://exemple.sharepoint.com/sites/finance',
@@ -81,18 +85,43 @@ final class M365ShareRulesTest extends TestCase
 
     public function testSpecificPeopleLinkGivesOneRowPerPersonAndFlagsGuests(): void
     {
+        // #1086 : une identité Graph n'a que id, displayName (et loginName côté SharePoint) ; l'adresse
+        // et le type invité viennent de l'annuaire (GET /users/{id}).
+        $directory = static fn (string $id): ?array => match ($id) {
+            self::U1 => ['upn' => 'interne@exemple.test', 'mail' => '', 'guest' => false],
+            self::U2 => ['upn' => 'p_partenaire.test#EXT#@exemple.onmicrosoft.com', 'mail' => '', 'guest' => true],
+            self::U3 => ['upn' => '', 'mail' => 'q@ailleurs.test', 'guest' => false],
+            default  => null,
+        };
         $rows = M365ShareRules::permissionRows([
             'roles'                 => ['write'],
             'link'                  => ['scope' => 'users', 'type' => 'edit'],
             'grantedToIdentitiesV2' => [
-                ['user' => ['id' => 'u1', 'displayName' => 'Interne', 'email' => 'interne@exemple.test']],
-                ['user' => ['id' => 'u2', 'displayName' => 'Partenaire', 'email' => 'p@partenaire.test']],
+                ['user' => ['id' => self::U1, 'displayName' => 'Interne'], 'siteUser' => ['id' => '7']],
+                ['user' => ['id' => self::U2, 'displayName' => 'Partenaire']],
+                ['user' => ['id' => self::U3, 'displayName' => 'Autre domaine']],
                 ['siteUser' => [
                     'displayName' => 'Invite', 'loginName' => 'i:0#.f|membership|x_autre.test#ext#@exemple',
                 ]],
+                ['user' => ['id' => 'inconnu', 'displayName' => 'Sans annuaire']],
             ],
-        ], self::CONTEXT, self::DOMAINS);
-        $this->assertSame(['user', Rules::KIND_EXTERNAL, Rules::KIND_EXTERNAL], array_column($rows, 'type'));
+        ], self::CONTEXT, self::DOMAINS, $directory);
+        $this->assertSame(
+            ['user', Rules::KIND_EXTERNAL, Rules::KIND_EXTERNAL, Rules::KIND_EXTERNAL, 'user'],
+            array_column($rows, 'type')
+        );
+        $this->assertSame('interne@exemple.test', $rows[0]['identity']);
+        $this->assertSame('q@ailleurs.test', $rows[2]['identity']);
+        $this->assertSame('Sans annuaire', $rows[4]['identity'], 'Sans annuaire : le nom affiché.');
+        // Un champ « email » non documenté dans une identité n'est pas lu.
+        $undocumented = M365ShareRules::permissionRows(
+            ['roles' => ['read'], 'grantedToV2' => ['user' => [
+                'id' => 'x', 'displayName' => 'Nom', 'email' => 'e@b.test',
+            ]]],
+            self::CONTEXT,
+            self::DOMAINS
+        );
+        $this->assertSame(['Nom', 'user'], [$undocumented[0]['identity'], $undocumented[0]['type']]);
         $gaps = Rules::aceGaps(['kind' => Rules::KIND_EXTERNAL, 'level' => 'modify']);
         $this->assertSame([Rules::GAP_EXTERNAL_GUEST], $gaps);
     }
@@ -178,28 +207,45 @@ final class M365ShareRulesTest extends TestCase
     }
 
     /**
-     * @param array<string, list<array<string, mixed>>|int> $routes fin d'adresse => éléments, ou statut HTTP
+     * Faux Microsoft Graph : réponses reprises des exemples de la documentation (collections dans
+     * « value », un objet seul pour GET /users/{id}). Le suffixe le plus long l'emporte.
+     *
+     * @param array<string, list<array<string, mixed>>|array{'@entity': array<string, mixed>}|int> $routes
+     *     fin d'adresse => éléments, objet seul (« @entity ») ou statut HTTP
+     * @param list<array{url: string, headers: array<string, string>}> $seen requêtes GET reçues
      */
-    private static function client(array $routes, int &$gets = 0): EntraGraphClient
+    private static function client(array $routes, int &$gets = 0, array &$seen = []): EntraGraphClient
     {
+        uksort($routes, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+
         return new EntraGraphClient(
             'exemple.onmicrosoft.com',
             '11111111-2222-3333-4444-555555555555',
             'secret-fictif',
-            static function (string $method, string $url, array $headers, ?string $body) use ($routes, &$gets): array {
+            static function (
+                string $method,
+                string $url,
+                array $headers,
+                ?string $body
+            ) use (
+                $routes,
+                &$gets,
+                &$seen
+            ): array {
                 if ($method === 'POST') {
                     return ['status' => 200, 'body' => '{"access_token":"jeton-fictif"}', 'retry_after' => 0];
                 }
                 $gets++;
-                $path = (string) parse_url($url, PHP_URL_PATH);
+                $seen[] = ['url' => $url, 'headers' => $headers];
+                $path = rawurldecode((string) parse_url($url, PHP_URL_PATH));
                 foreach ($routes as $suffix => $answer) {
-                    if (str_ends_with($path, $suffix)) {
-                        return is_int($answer)
-                            ? ['status' => $answer, 'body' => '', 'retry_after' => 0]
-                            : [
-                                'status' => 200, 'retry_after' => 0,
-                                'body' => (string) json_encode(['value' => $answer]),
-                            ];
+                    if (str_ends_with($path, (string) $suffix)) {
+                        if (is_int($answer)) {
+                            return ['status' => $answer, 'body' => '', 'retry_after' => 0];
+                        }
+                        $json = isset($answer['@entity']) ? $answer['@entity'] : ['value' => $answer];
+
+                        return ['status' => 200, 'retry_after' => 0, 'body' => (string) json_encode($json)];
                     }
                 }
 
@@ -211,54 +257,108 @@ final class M365ShareRulesTest extends TestCase
     public function testReaderSharePoint(): void
     {
         $gets = 0;
+        $members = ['roles' => ['write'], 'grantedToV2' => ['siteGroup' => ['id' => '5', 'displayName' => 'Members']]];
         $client = self::client([
-            '/organization' => [['verifiedDomains' => [['name' => 'exemple.test']]]],
-            '/sites'        => [
-                ['id' => 's1', 'displayName' => 'Finance', 'webUrl' => 'https://exemple.sharepoint.com/sites/finance'],
-                ['id' => 's2', 'displayName' => 'Paul', 'webUrl' => 'https://exemple-my.sharepoint.com/personal/paul'],
-                ['id' => 's3', 'displayName' => 'Vide', 'webUrl' => 'https://exemple.sharepoint.com/sites/vide'],
+            '/organization'       => [['verifiedDomains' => [['name' => 'exemple.test']]]],
+            // #1086 : GET /sites/getAllSites (et non sites?search=*), sites personnels par isPersonalSite.
+            '/sites/getAllSites'  => [
+                [
+                    'id' => 's1', 'name' => 'Finance', 'isPersonalSite' => false,
+                    'webUrl' => 'https://exemple.sharepoint.com/sites/finance',
+                ],
+                [
+                    'id' => 's2', 'name' => 'Paul', 'isPersonalSite' => true,
+                    'webUrl' => 'https://exemple-my.sharepoint.com/personal/paul',
+                ],
+                ['id' => 's3', 'name' => 'Vide', 'webUrl' => 'https://exemple.sharepoint.com/sites/vide'],
             ],
-            '/sites/s1/drive/root/permissions' => [
-                ['roles' => ['write'], 'grantedToV2' => ['siteGroup' => ['id' => '5', 'displayName' => 'Members']]],
-            ],
+            '/sites/s1/drive/root/permissions' => [$members],
             '/sites/s1/drive/root/children' => [
                 [
                     'id' => 'i1', 'name' => 'Budget', 'webUrl' => 'https://exemple.sharepoint.com/sites/finance/Budget',
-                    'shared' => [], 'parentReference' => ['driveId' => 'd1'],
+                    'shared' => ['scope' => 'anonymous'], 'parentReference' => ['driveId' => 'd1'],
                 ],
                 ['id' => 'i2', 'name' => 'Prive', 'parentReference' => ['driveId' => 'd1']],
             ],
+            // Droits effectifs : celui de la racine revient, sans inheritedFrom (SharePoint ne le renvoie pas).
             '/drives/d1/items/i1/permissions' => [
                 ['roles' => ['read'], 'link' => ['scope' => 'anonymous', 'type' => 'view']],
-                [
-                    'roles' => ['write'], 'inheritedFrom' => ['id' => 'root'],
-                    'grantedToV2' => ['siteGroup' => ['displayName' => 'Members']],
-                ],
+                $members,
+                ['roles' => ['read'], 'grantedToV2' => ['user' => ['id' => self::U2, 'displayName' => 'Partenaire']]],
             ],
+            '/users/' . self::U2 => ['@entity' => [
+                'id' => self::U2, 'userPrincipalName' => 'p_partenaire.test#EXT#@exemple.onmicrosoft.com',
+                'mail' => 'p@partenaire.test', 'userType' => 'Guest',
+            ]],
             '/sites/s3/drive/root/permissions' => 404,
         ], $gets);
         $read = (new M365ShareReader($client, 'exemple.onmicrosoft.com'))->read(M365ShareRules::SOURCE_SHAREPOINT);
         $this->assertSame('', $read['error']);
-        $this->assertCount(2, $read['rows']);
-        $this->assertSame(['group', Rules::KIND_ANONYMOUS], array_column($read['rows'], 'type'));
-        $this->assertSame([0, 1], array_column($read['rows'], 'depth'));
+        $this->assertSame(
+            ['group', Rules::KIND_ANONYMOUS, Rules::KIND_EXTERNAL],
+            array_column($read['rows'], 'type'),
+            'Le droit hérité de la racine n\'est compté qu\'une fois.'
+        );
+        $this->assertSame([0, 1, 1], array_column($read['rows'], 'depth'));
         $this->assertTrue($read['rows'][1]['is_protected']);
-        $this->assertSame(6, $gets, 'Le site personnel est ignoré, le site sans bibliothèque passé.');
+        $this->assertFalse($read['rows'][1]['is_inherited']);
+        $this->assertSame('p_partenaire.test#EXT#@exemple.onmicrosoft.com', $read['rows'][2]['identity']);
+        $this->assertSame(7, $gets, 'Le site personnel est ignoré, le site sans bibliothèque passé.');
+    }
+
+    public function testReaderOneDriveIgnoresTheOwnerAndInheritedRights(): void
+    {
+        $owner = ['roles' => ['owner'], 'grantedToV2' => ['user' => ['id' => self::U1, 'displayName' => 'Alice']]];
+        $client = self::client([
+            '/organization' => [['verifiedDomains' => [['name' => 'exemple.test']]]],
+            '/users'        => [
+                ['id' => self::U1, 'displayName' => 'Alice', 'userPrincipalName' => 'alice@exemple.test'],
+                ['id' => self::U2, 'userPrincipalName' => 'x#EXT#@exemple.onmicrosoft.com', 'userType' => 'Guest'],
+            ],
+            '/users/' . self::U1 => ['@entity' => [
+                'id' => self::U1, 'userPrincipalName' => 'alice@exemple.test', 'userType' => 'Member',
+            ]],
+            '/users/' . self::U1 . '/drive/root/children' => [
+                ['id' => 'f1', 'name' => 'Notes', 'shared' => [], 'parentReference' => ['driveId' => 'od1']],
+            ],
+            '/users/' . self::U1 . '/drive/root/permissions' => [$owner],
+            '/drives/od1/items/f1/permissions' => [
+                $owner,
+                ['roles' => ['write'], 'link' => ['scope' => 'organization', 'type' => 'edit']],
+            ],
+        ]);
+        $read = (new M365ShareReader($client, 'exemple.onmicrosoft.com'))->read(M365ShareRules::SOURCE_ONEDRIVE);
+        $this->assertSame('', $read['error']);
+        $this->assertSame([Rules::KIND_BROAD], array_column($read['rows'], 'type'));
+        $this->assertSame('alice@exemple.test', $read['rows'][0]['owner']);
     }
 
     public function testReaderTeamsAndErrors(): void
     {
+        $gets = 0;
+        $seen = [];
         $client = self::client([
             '/groups'          => [['id' => 't1', 'displayName' => 'Atlas', 'visibility' => 'Private']],
             '/groups/t1/owners' => [['id' => 'o1', 'userPrincipalName' => 'chef@exemple.test']],
             '/groups/t1/members' => [
                 ['id' => 'g1', 'userPrincipalName' => 'x#EXT#@exemple.onmicrosoft.com', 'userType' => 'Guest'],
             ],
-        ]);
+        ], $gets, $seen);
         $read = (new M365ShareReader($client, 'exemple.onmicrosoft.com'))->read(M365ShareRules::SOURCE_TEAMS);
         $this->assertSame(['user', Rules::KIND_EXTERNAL], array_column($read['rows'], 'type'));
+        // #1086 : liste des équipes telle que documentée ; propriétaires et membres en requête avancée.
+        $groups = $seen[1];
+        $this->assertStringContainsString(
+            "resourceProvisioningOptions/Any(x:x eq 'Team')",
+            rawurldecode($groups['url'])
+        );
+        $this->assertArrayNotHasKey('ConsistencyLevel', $groups['headers']);
+        foreach ([$seen[2], $seen[3]] as $relation) {
+            $this->assertSame('eventual', $relation['headers']['ConsistencyLevel'] ?? '');
+            $this->assertStringContainsString('$count=true', $relation['url']);
+        }
 
-        $forbidden = self::client(['/sites' => 403]);
+        $forbidden = self::client(['/sites/getAllSites' => 403]);
         $read = (new M365ShareReader($forbidden, 'exemple.onmicrosoft.com'))->read(M365ShareRules::SOURCE_SHAREPOINT);
         $this->assertSame(EntraGraphClient::ERROR_FORBIDDEN, $read['error']);
         $this->assertSame([], $read['rows']);

@@ -25,6 +25,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\BusinessDataEbiosValueBase;
 use GlpiPlugin\Grcmanager\Install\BusinessDataTables;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Classification\ClassificationLevels;
 use Log;
 use Session;
 
@@ -33,9 +34,9 @@ use Session;
  *
  * Le lien se choisit sur la valeur métier, dans l'atelier 1 de l'étude : il faut pouvoir modifier
  * l'étude (droit des registres sensibles et entité) et lire la donnée (droit de la continuité et
- * entité). L'onglet « EBIOS RM » de la donnée liste, en lecture, les études et valeurs qui la
- * citent. Une étude ou une donnée que la personne ne peut pas lire n'est jamais nommée : elle est
- * seulement comptée.
+ * entité). L'onglet « Usages » de la donnée (issue #1383) liste, en lecture, les études et valeurs qui
+ * la citent, puis les traitements du registre RGPD qui l'utilisent. Une étude ou une donnée que la
+ * personne ne peut pas lire n'est jamais nommée : elle est seulement comptée.
  */
 class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
 {
@@ -140,6 +141,49 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
     }
 
     /**
+     * Issue #1383 : données métier citées par chaque valeur métier, pour le rapport PDF de l'étude :
+     * nom, classification C/I/D, données personnelles. Une donnée que le lecteur ne peut pas lire
+     * (droit de la continuité ou entité) n'est jamais nommée : elle est seulement comptée.
+     *
+     * @param list<int> $valueIds
+     * @return array<int, array{data: list<array<string, mixed>>, hidden: int}>
+     */
+    public static function reportDataForValues(array $valueIds): array
+    {
+        $result = [];
+        foreach ($valueIds as $valueId) {
+            $result[$valueId] = ['data' => [], 'hidden' => 0];
+        }
+        if ($valueIds === []) {
+            return $result;
+        }
+        $canView = BusinessData::canView();
+        $levels = AssetClassification::getLevels();
+        $notClassified = __('Not classified', 'grcmanager');
+        $data = new BusinessData();
+        foreach ((new self())->find([self::VALUE_FIELD => $valueIds]) as $link) {
+            $valueId = (int) $link[self::VALUE_FIELD];
+            if (!$canView || !$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->canViewItem()) {
+                $result[$valueId]['hidden']++;
+                continue;
+            }
+            $row = [
+                'name'     => (string) $data->fields['name'],
+                'personal' => (int) $data->fields['is_personal_data'] === 1,
+            ];
+            foreach (ClassificationLevels::AXES as $axis) {
+                $row[$axis] = $levels[(string) ($data->fields[$axis] ?? '')] ?? $notClassified;
+            }
+            $result[$valueId]['data'][] = $row;
+        }
+        foreach ($result as &$entry) {
+            usort($entry['data'], static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        }
+
+        return $result;
+    }
+
+    /**
      * Données métier que la personne peut lire, à proposer sur une valeur métier.
      *
      * @return array<int, string>
@@ -160,32 +204,59 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
         return $choices;
     }
 
+    /**
+     * Issue #1383 : l'onglet « Usages » de la donnée regroupe deux sections, chacune selon son droit :
+     * les études EBIOS RM qui la citent (continuité et registres sensibles) et les traitements du
+     * registre RGPD (droit RGPD). Il s'affiche dès qu'une des deux est lisible.
+     */
+    public static function canSeeEbiosSection(): bool
+    {
+        return self::canSeeBothSides();
+    }
+
+    public static function canSeeGdprSection(): bool
+    {
+        return BusinessData::canView() && ProcessingActivity::canView();
+    }
+
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof BusinessData || $item->isNewItem() || !self::canSeeBothSides()) {
+        if (!$item instanceof BusinessData || $item->isNewItem()) {
             return '';
         }
+        $ebios = self::canSeeEbiosSection();
+        $gdpr = self::canSeeGdprSection();
+        if (!$ebios && !$gdpr) {
+            return '';
+        }
+        $count = ($ebios ? countElementsInTable(self::getTable(), [self::DATA_FIELD => $item->getID()]) : 0)
+            + ($gdpr ? count(ProcessingActivity::getForItem($item)) : 0);
 
         return self::createTabEntry(
-            'EBIOS RM',
-            countElementsInTable(self::getTable(), [self::DATA_FIELD => $item->getID()]),
+            __('Uses (EBIOS RM, processing activities)', 'grcmanager'),
+            $count,
             $item::class,
-            self::getIcon()
+            'ti ti-route'
         );
     }
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (
-            !$item instanceof BusinessData || $item->isNewItem() || !self::canSeeBothSides()
-            || !$item->canViewItem()
-        ) {
+        if (!$item instanceof BusinessData || $item->isNewItem() || !$item->canViewItem()) {
             return false;
         }
-        TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_data_ebios.html.twig', [
-            'analysis'   => self::valuesForData($item),
+        $ebios = self::canSeeEbiosSection();
+        $gdpr = self::canSeeGdprSection() && $item->can((int) $item->getID(), READ);
+        if (!$ebios && !$gdpr) {
+            return false;
+        }
+        TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_data_usages.html.twig', [
+            'show_ebios'  => $ebios,
+            'analysis'    => $ebios ? self::valuesForData($item) : ['values' => [], 'hidden' => 0],
             'studies_url' => EbiosStudy::getSearchURL(),
+            'show_gdpr'   => $gdpr,
+            'gdpr'        => $gdpr ? ProcessingActivity::tabParameters($item) : [],
         ]);
 
         return true;
