@@ -101,6 +101,10 @@ final class TrainingAttempt
         if ($latest !== null && $latest['result'] === QuizRules::RESULT_PASSED) {
             return ['id' => 0, 'error' => self::ERROR_ALREADY_PASSED];
         }
+        // Programme par cycles : le quiz se passe sur la session du cycle.
+        if (TrainingCycle::hasCycles($participation['trainings_id'])) {
+            return ['id' => 0, 'error' => self::ERROR_NO_QUIZ];
+        }
         $settings = TrainingCycle::settings($participation['bank_id']);
         $seed ??= QuizRules::newSeed();
         $drawn = QuizRules::draw(
@@ -296,7 +300,7 @@ final class TrainingAttempt
             'questions' => [],
         ];
         $bankId = TrainingQuestion::bankTrainingId($trainingId);
-        if (TrainingQuestion::countActive($bankId) === 0) {
+        if (TrainingQuestion::countActive($bankId) === 0 || TrainingCycle::hasCycles($trainingId)) {
             return $state;
         }
         $latest = self::latest($participationId);

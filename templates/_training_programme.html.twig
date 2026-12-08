@@ -71,7 +71,7 @@
           <button type="submit" name="save_programme" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
           {% if p.next_start %}
             {% if p.roster_count > 0 %}
-              <button type="submit" name="open_cycle" value="1" class="btn btn-outline-primary"
+              <button type="submit" name="open_cycle" value="1" class="btn btn-secondary"
                       onclick="return confirm('{{ __('Open a new cycle now? A session is created with the participants of this programme.', 'grcmanager')|e('js') }}');">
                 <i class="ti ti-player-play me-1"></i>{{ p.history is empty ? __('Open the first cycle', 'grcmanager') : __('Open the next cycle now', 'grcmanager') }}
               </button>

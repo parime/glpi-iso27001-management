@@ -189,6 +189,16 @@ class TrainingCycle extends CommonGLPI
         return $cycles;
     }
 
+    /**
+     * Le programme a-t-il des cycles ? Ses participants passent alors le quiz sur la session de
+     * chaque cycle, pas sur la fiche du programme.
+     */
+    public static function hasCycles(int $programmeId): bool
+    {
+        return $programmeId > 0
+            && countElementsInTable(self::TABLE, ['plugin_grcmanager_trainings_id' => $programmeId]) > 0;
+    }
+
     /** @return array<string, mixed>|null */
     public static function forSession(int $sessionId): ?array
     {

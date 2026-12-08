@@ -36,11 +36,14 @@ foreach ($bankQuestions as [$theme, $question, $choices]) {
 \GlpiPlugin\Grcmanager\TrainingCycle::saveSettings($ids['training_bank'], [
     'questions_per_attempt' => 2, 'draw_by_theme' => 1, 'cycle_months' => 12, 'cycle_due_days' => 30,
 ]);
-$ids['training_quiz'] = \GlpiPlugin\Grcmanager\TrainingQuiz::getParticipationId($ids['training_bank'], $quizUserId);
-// Graine fixe : le même tirage à chaque exécution.
-$ids['training_attempt'] = \GlpiPlugin\Grcmanager\TrainingAttempt::start($ids['training_quiz'], $quizUserId, 883)['id'];
 if (\GlpiPlugin\Grcmanager\TrainingCycle::cycles($ids['training_bank']) === []) {
     \GlpiPlugin\Grcmanager\TrainingCycle::open($ids['training_bank'], 2);
 }
 $bankCycles = \GlpiPlugin\Grcmanager\TrainingCycle::cycles($ids['training_bank']);
 $ids['training_cycle_session'] = (int) ($bankCycles[0]['sessions_id'] ?? 0);
+// Le quiz se passe sur la session du cycle ; graine fixe : le même tirage à chaque exécution.
+$ids['training_quiz'] = \GlpiPlugin\Grcmanager\TrainingQuiz::getParticipationId(
+    $ids['training_cycle_session'],
+    $quizUserId
+);
+$ids['training_attempt'] = \GlpiPlugin\Grcmanager\TrainingAttempt::start($ids['training_quiz'], $quizUserId, 883)['id'];
