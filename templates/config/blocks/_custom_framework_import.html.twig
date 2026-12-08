@@ -14,7 +14,8 @@
  #}
 {# Issue #1047 : création et import des référentiels personnalisés (issue #537), venus de
    front/customframework.php (CustomFrameworkImportBlock). Modèle de fichier, analyse, puis import
-   confirmé ; l'auto-évaluation des exigences reste dans la rubrique Réglementations. #}
+   confirmé ; l'auto-évaluation des exigences reste dans la rubrique Réglementations.
+   Issue #1369 : un catalogue OSCAL 1.2.3 (JSON) est accepté comme second format. #}
 {% set ci = custom_import %}
 <div class="card mb-3" id="grc-custom-framework-import">
   <div class="card-header">
@@ -54,7 +55,7 @@
                 <thead><tr><th>{{ __('Line', 'grcmanager') }}</th><th>{{ __('Code') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
                 <tbody>
                   {% for error in analysis.errors %}
-                    <tr><td>{{ error.line }}</td><td>{% if error.code %}<code>{{ error.code }}</code>{% endif %}</td><td>{{ error.message }}</td></tr>
+                    <tr><td>{{ error.line ?: '' }}</td><td>{% if error.code %}<code>{{ error.code }}</code>{% endif %}</td><td>{{ error.message }}</td></tr>
                   {% endfor %}
                 </tbody>
               </table>
@@ -110,6 +111,10 @@
             </ul>
             {{ __('Semicolon or comma separator, UTF-8 encoding (a file saved by Excel is also accepted). %d requirements at most. French column names are accepted too.', 'grcmanager')|format(ci.max_rows) }}
           </div>
+          <div class="text-secondary small mt-2">
+            <strong><i class="ti ti-braces me-1"></i>{{ __('OSCAL catalog (JSON)', 'grcmanager') }}</strong>
+            <div>{{ __('A catalog in the NIST OSCAL %s format is also accepted: it is checked against the official schema before anything is read. Each group gives the theme, each control a requirement (its label or identifier as code, its title, its statement as description); links to ISO 27001 Annex A controls are kept. The framework name and version are taken from the catalog if you leave them empty. Importing the same catalog again updates the requirements by code, without duplicates.', 'grcmanager')|format(ci.oscal_version) }}</div>
+          </div>
         </div>
         <div class="col-md-5 d-flex align-items-start">
           <a href="{{ ci.template_url }}" class="btn btn-outline-primary"><i class="ti ti-download me-1"></i>{{ __('Download the template', 'grcmanager') }}</a>
@@ -121,8 +126,8 @@
         <div class="row g-3">
           {% if not ci.target %}
             <div class="col-md-4">
-              <label class="form-label required" for="grc-cf-name">{{ __('Framework name', 'grcmanager') }}</label>
-              <input type="text" class="form-control" id="grc-cf-name" name="name" maxlength="255" required placeholder="{{ __('For example: Group security requirements', 'grcmanager') }}">
+              <label class="form-label" for="grc-cf-name">{{ __('Framework name', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-cf-name" name="name" maxlength="255" placeholder="{{ __('For example: Group security requirements', 'grcmanager') }}">
             </div>
           {% endif %}
           <div class="col-md-2">
@@ -134,8 +139,8 @@
             <input type="text" class="form-control" id="grc-cf-source" name="source" maxlength="255" placeholder="{{ __('Issuer or document', 'grcmanager') }}">
           </div>
           <div class="col-md-3">
-            <label class="form-label required" for="grc-cf-file">{{ __('CSV file', 'grcmanager') }}</label>
-            <input type="file" class="form-control" id="grc-cf-file" name="csv_file" accept=".csv,text/csv,.txt" required>
+            <label class="form-label required" for="grc-cf-file">{{ __('CSV or OSCAL file', 'grcmanager') }}</label>
+            <input type="file" class="form-control" id="grc-cf-file" name="csv_file" accept=".csv,text/csv,.txt,.json,application/json" required>
           </div>
         </div>
         <div class="d-flex gap-2 mt-3">

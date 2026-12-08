@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #885 : onglet « Validation de la cotation » du risque : demande en cours (avant/après,
-   étapes, décision du valideur ou retrait) puis historique complet des demandes. #}
+   étapes, décision du valideur ou retrait) puis historique complet des demandes. Issue #1361 : le
+   suppléant d'un valideur absent tranche pour son compte (pending.on_behalf). #}
 {% macro level_badge(data) %}
   {% if data %}{{ include('@grcmanager/_badge.html.twig', data, with_context = false) }}{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('To be assessed', 'grcmanager') }}</span>{% endif %}
 {% endmacro %}
@@ -73,7 +74,7 @@
             {% endif %}
             <strong class="ms-1">{{ __('Step %1$d: %2$s', 'grcmanager')|format(step.number, step.group) }}</strong>
             {% if step.user %}
-              <div class="small text-muted">{{ __('%1$s, on %2$s', 'grcmanager')|format(step.user, step.date) }}</div>
+              <div class="small text-muted">{% if step.delegated %}<i class="ti ti-user-share me-1" aria-hidden="true"></i>{% endif %}{{ __('%1$s, on %2$s', 'grcmanager')|format(step.user, step.date) }}</div>
             {% endif %}
             {% if step.comment %}
               <div class="small"><i class="ti ti-message me-1" aria-hidden="true"></i>{{ step.comment }}</div>
@@ -101,11 +102,26 @@
         </div>
         {{ m.request_detail(pending) }}
 
-        {% if pending.can_decide %}
+        {% if pending.can_decide or pending.on_behalf is not empty %}
           <form method="post" action="{{ action }}" class="mt-3 border-top pt-3">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="requests_id" value="{{ pending.id }}">
             <input type="hidden" name="risks_id" value="{{ risk_id }}">
+            {% if not pending.can_decide %}
+              {# Issue #1361 : décision pour le compte d'un valideur absent. #}
+              {% if pending.on_behalf|length == 1 %}
+                {% set holder = pending.on_behalf|first %}
+                <input type="hidden" name="holders_id" value="{{ holder.id }}">
+                <div class="mb-2">{{ include('@grcmanager/_delegation_on_behalf.html.twig', {name: holder.name, until: holder.until}) }}</div>
+              {% else %}
+                <label class="form-label" for="grc-risk-rating-holder">{{ __('Decide on behalf of', 'grcmanager') }}</label>
+                <select class="form-select mb-2" id="grc-risk-rating-holder" name="holders_id">
+                  {% for holder in pending.on_behalf %}
+                    <option value="{{ holder.id }}">{{ __('On behalf of %1$s, absent until %2$s', 'grcmanager')|format(holder.name, holder.until) }}</option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+            {% endif %}
             <label class="form-label" for="grc-risk-rating-comment">{{ __('Your comment (required to reject)', 'grcmanager') }}</label>
             <textarea class="form-control mb-2" id="grc-risk-rating-comment" name="comment" rows="2" maxlength="2000"></textarea>
             <div class="d-flex flex-wrap gap-2">
@@ -116,7 +132,7 @@
         {% elseif pending.is_author %}
           <div class="small text-muted mt-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('You made this request: another person, member of the group of the step, must validate it.', 'grcmanager') }}</div>
         {% else %}
-          <div class="small text-muted mt-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Only a member of the group of the current step can validate it, and never the person who made the request.', 'grcmanager') }}</div>
+          <div class="small text-muted mt-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Only a member of the group of the current step, or the substitute of an absent member, can validate it, and never the person who made the request.', 'grcmanager') }}</div>
         {% endif %}
 
         {% if can_withdraw %}

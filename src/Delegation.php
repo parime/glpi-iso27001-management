@@ -144,6 +144,52 @@ class Delegation extends DelegationBase
         return $holders;
     }
 
+    /**
+     * Issue #1361 : suppléants de $holderId en ce moment pour ce type de décision (titulaire actif,
+     * période d'absence en cours). Vide si le type n'est pas délégable. Sert à prévenir le suppléant
+     * d'une décision qui attend le titulaire absent.
+     *
+     * @return list<int>
+     */
+    public static function substitutesOf(int $holderId, string $type): array
+    {
+        global $DB;
+
+        if ($holderId <= 0 || !DelegationConfig::isDelegable($type) || !$DB->tableExists(self::SUBSTITUTES_TABLE)) {
+            return [];
+        }
+        $user = $DB->request([
+            'SELECT' => ['substitution_start_date', 'substitution_end_date'],
+            'FROM'   => 'glpi_users',
+            'WHERE'  => ['id' => $holderId, 'is_active' => 1, 'is_deleted' => 0],
+        ])->current();
+        if (
+            !is_array($user)
+            || !DelegationRules::isWithinPeriod(
+                $user['substitution_start_date'],
+                $user['substitution_end_date'],
+                self::now()
+            )
+        ) {
+            return [];
+        }
+        $substitutes = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['users_id_substitute'],
+                'FROM'   => self::SUBSTITUTES_TABLE,
+                'WHERE'  => ['users_id' => $holderId],
+            ]) as $row
+        ) {
+            $substituteId = (int) $row['users_id_substitute'];
+            if ($substituteId > 0 && $substituteId !== $holderId) {
+                $substitutes[] = $substituteId;
+            }
+        }
+
+        return array_values(array_unique($substitutes));
+    }
+
     /** $substituteId remplace-t-il $holderId en ce moment pour ce type de décision ? */
     public static function isSubstituteOf(int $substituteId, int $holderId, string $type): bool
     {

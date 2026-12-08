@@ -57,9 +57,6 @@ msgstr "Ainda não há pedidos encerrados."
 msgid "No rating change awaiting validation"
 msgstr "Nenhuma alteração de classificação pendente"
 
-msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
-msgstr "Apenas um membro do grupo da etapa atual pode validá-la, e nunca a pessoa que fez o pedido."
-
 msgid "Only the groups of the first steps, up to this number, are used."
 msgstr "Apenas são usados os grupos das primeiras etapas, até este número."
 

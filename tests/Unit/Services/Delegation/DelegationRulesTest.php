@@ -79,4 +79,24 @@ final class DelegationRulesTest extends TestCase
         $this->assertFalse(Rules::canAnswerApproval(7, 3, [4], [4]), 'titulaire non désigné');
         $this->assertFalse(Rules::canAnswerApproval(3, 3, [3], [3]));
     }
+
+    /** Issue #1361 : étape d'une modification de cotation tranchée pour un valideur absent. */
+    public function testARatingStepIsNeverDecidedByTheRequesterEvenByDelegation(): void
+    {
+        $this->assertTrue(Rules::canDecideRatingOnBehalf(7, 3, 9, true, []));
+        $this->assertTrue(Rules::canDecideRatingOnBehalf(7, 3, 9, true, [5]));
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(7, 3, 9, false, []), 'titulaire hors du groupe de l\'étape');
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(9, 3, 9, true, []), 'le suppléant est l\'auteur');
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(7, 9, 9, true, []), 'le titulaire est l\'auteur');
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(7, 3, 9, true, [7]), 'le suppléant a déjà tranché');
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(7, 3, 9, true, [3]), 'le titulaire a déjà tranché');
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(3, 3, 9, true, []), 'pas de suppléance de soi-même');
+        $this->assertFalse(Rules::canDecideRatingOnBehalf(0, 3, 9, true, []));
+    }
+
+    public function testTheRatingValidationIsADelegableType(): void
+    {
+        $this->assertContains(Rules::TYPE_RATING_APPROVAL, Rules::TYPES);
+        $this->assertSame([Rules::TYPE_RATING_APPROVAL], Rules::sanitizeTypes('["rating_approval"]'));
+    }
 }

@@ -3374,7 +3374,51 @@ cliquez.
    la certification signale les actifs critiques qui n'envoient pas leurs journaux ainsi que les
    plateformes dont la conservation est plus courte que la politique.
 
-### Étape 119 : Homologuer un système d'information (RGS, PSSIE)
+### Étape 119 : Statut des versions installées : à jour, à mettre à jour, action requise (mesure A.8.8)
+
+Chaque version installée d'un logiciel surveillé est comparée à une version de référence, avec la
+raison du statut sur chaque ligne. Il faut le droit « Registres sensibles » du plugin.
+
+1. Ouvrez Configuration > Plugins > GRC Manager, onglet **Parc**, bloc **Statut des versions
+   installées**. L'interrupteur des versions des éditeurs est activé par défaut ; il sert si
+   l'enrichissement NVD est activé. Le **délai de déploiement** vaut 7 jours (de 0 à 90).
+2. Une fois par jour, la tâche automatique « parkvulnerabilitysync » lit la version stable de Chrome
+   déployée pour tous les utilisateurs (API VersionHistory de Google) et la version stable d'Edge
+   (liste de mises à jour de Microsoft), pour Windows, macOS et Linux. Une réponse inattendue, ou
+   une liste dont la dernière publication date de plus de 45 jours, est ignorée : le bloc l'indique
+   à côté de la date de la dernière lecture. Rien de l'inventaire n'est envoyé.
+3. Ouvrez Parc > Sécurité du parc > **Vulnérabilités du parc**, cadre **Statut des versions
+   installées**. La colonne **Pourquoi** explique chaque statut :
+   - Chrome ou Edge plus ancien que la version publiée pour la plateforme des machines : « à mettre
+     à jour » jusqu'à la fin du délai, puis « action requise » ;
+   - pas de délai si une CVE exploitée (CISA KEV) ou une CVE de score CVSS 7 ou plus touche cette
+     version exacte : « action requise » tout de suite ;
+   - autres logiciels : comparés à la version la plus récente trouvée dans GLPI. Une version plus
+     ancienne est « à mettre à jour », jamais « action requise », car cette référence ne dit pas si
+     l'éditeur a publié un correctif ;
+   - « inconnu » quand il n'y a pas de référence, ou quand le numéro de version ne se compare pas
+     (par exemple un paquet Debian `1:2.3-1~deb12u1`).
+
+### Étape 120 : Inventaire Ansible des postes à mettre à jour (mesure A.8.8)
+
+Pour enchaîner sur le correctif, la page des vulnérabilités du parc fournit la liste des
+ordinateurs à mettre à jour sous la forme d'un inventaire Ansible. Il faut le droit de lecture des
+ordinateurs.
+
+1. Ouvrez Parc > Sécurité du parc > **Vulnérabilités du parc**, cadre **Statut des versions
+   installées**. Le bouton **Inventaire Ansible** apparaît quand au moins une version est « à mettre
+   à jour » ou en « action requise ».
+2. Le fichier téléchargé suit le format INI de la documentation d'Ansible : une section par
+   logiciel, par exemple `[grc_update_google_chrome_12]`, avec un ordinateur par ligne, puis le
+   groupe parent `[grc_updates:children]`.
+3. Seul le nom GLPI de l'ordinateur est écrit, sans adresse ni variable. Un ordinateur dont le nom
+   n'est pas un nom d'hôte valide (espace, accent, souligné) est laissé de côté : corrigez son nom
+   dans GLPI pour qu'il apparaisse.
+4. L'export tient compte de vos entités et il est inscrit au journal d'audit du plugin.
+5. Exemple : `ansible-playbook -i inventaire-ansible-mises-a-jour.ini -l grc_update_google_chrome_12
+   mise-a-jour.yml`.
+
+### Étape 121 : Homologuer un système d'information (RGS, PSSIE)
 
 L'homologation est la décision, prise par un responsable (l'autorité d'homologation), de mettre un
 système en service en connaissance de ses risques résiduels. Le dossier réutilise ce que vous avez
@@ -3398,7 +3442,7 @@ déjà saisi : étude EBIOS RM, risques, mesures et dérogations.
    l'échéance (délai réglable dans Configuration > Plugins > GRC Manager, onglet **Mesures, audits
    et preuves**).
 
-### Étape 120 : Partager une page de confiance avec vos clients (clause 4.2, A.5.14)
+### Étape 122 : Partager une page de confiance avec vos clients (clause 4.2, A.5.14)
 
 Vos clients posent souvent les mêmes questions : êtes-vous certifiés, quelles mesures appliquez-vous,
 pouvons-nous lire votre politique ? La page de confiance leur répond sur une page servie par GLPI,
@@ -3427,7 +3471,7 @@ l'a pas ouverte.
 Une politique qui n'est plus approuvée, une réponse retirée de la bibliothèque ou un certificat
 expiré disparaît seul de la page : vous n'avez rien à retirer à la main.
 
-### Étape 121 : Suivre le règlement d'exécution NIS2 (UE) 2024/2690
+### Étape 123 : Suivre le règlement d'exécution NIS2 (UE) 2024/2690
 
 Un hébergeur, un infogéreur, un fournisseur de nuage, de centre de données, de DNS ou de services de
 confiance relève, en plus de la directive NIS2, du règlement d'exécution (UE) 2024/2690 : il détaille
@@ -3454,7 +3498,7 @@ Pour masquer le référentiel, décochez-le au même endroit : sa carte, ses bad
 critères d'incident disparaissent. La correspondance avec l'Annexe A est indicative, établie par le
 projet : relisez-la avec votre auditeur. Seule la version publiée au Journal officiel fait foi.
 
-### Étape 122 : Simuler les pertes annuelles (méthode de Monte-Carlo, exigences 6.1.2 et 6.1.3)
+### Étape 124 : Simuler les pertes annuelles (méthode de Monte-Carlo, exigences 6.1.2 et 6.1.3)
 
 La perte annuelle attendue est une moyenne : elle ne dit pas ce que coûterait une mauvaise année. La
 simulation tire au sort des milliers d'années possibles à partir de l'estimation financière des
@@ -3481,7 +3525,7 @@ trois dernières années (étape 104).
    valeurs après traitement garde sa perte : complétez la colonne **Après traitement** de son
    estimation financière.
 
-### Étape 123 : Décrire les VPN et leur cryptographie dans la matrice des flux
+### Étape 125 : Décrire les VPN et leur cryptographie dans la matrice des flux
 
 Suite de 16 : la matrice des flux décrit aussi les VPN
 (tunnels site à site, tunnels vers un partenaire, accès à distance des nomades) et compare leurs
@@ -3510,7 +3554,7 @@ algorithmes à une politique de cryptographie.
 6. La fiche des mesures A.8.24 et A.8.21 (GRC > Mesures de sécurité (SoA)) affiche le cadre **Cryptographie des
    VPN**, preuve à présenter à l'auditeur.
 
-### Étape 124 : Faire passer un quiz tiré au hasard et répéter une formation chaque année (clauses 7.2, 7.3, A.6.3)
+### Étape 126 : Faire passer un quiz tiré au hasard et répéter une formation chaque année (clauses 7.2, 7.3, A.6.3)
 
 La sensibilisation à la sécurité doit être suivie et renouvelée. Une banque de questions donne à
 chaque participant son propre quiz, et un programme par cycles recrée l'obligation chaque année en
@@ -3539,9 +3583,31 @@ gardant la trace des années précédentes.
 L'**historique des cycles** montre pour chaque année l'avancement, le taux de réussite et les
 relances envoyées : c'est la preuve attendue par l'auditeur.
 
-### Étape 125 : Protocoles applicatifs, chiffrement et sites des flux
+### Étape 127 : Échanger la SoA avec un autre outil de GRC (export OSCAL, clause 7.5)
 
-Suite de 123 : chaque flux indique son protocole applicatif, s'il
+OSCAL est le format d'échange ouvert publié par le NIST : d'autres outils de GRC, d'audit ou de
+certification savent le lire. Le plugin exporte en OSCAL son catalogue de mesures, votre déclaration
+d'applicabilité et les résultats de vos tests d'efficacité.
+
+1. Ouvrez **GRC > Mesures de sécurité (SoA)**. En haut de la liste des mesures, cliquez sur **Exporter en
+   OSCAL** et choisissez le fichier voulu :
+   - **Catalogue des mesures** : les mesures de l'Annexe A et celles des référentiels activés, avec
+     leurs codes et intitulés (jamais le texte des normes) ;
+   - **Mesures retenues** : la liste des mesures applicables de votre SoA (profil OSCAL) ;
+   - **Déclaration d'Applicabilité** : pour chaque mesure, l'applicabilité, la justification, l'état
+     de mise en œuvre, les motifs de sélection et le détail des exclusions (plan de sécurité du
+     système OSCAL).
+2. Le même bouton est sur l'onglet **Cadrage de la SoA**.
+3. Ouvrez l'onglet **Tests d'efficacité** et cliquez sur **Exporter en OSCAL** > **Résultats des tests
+   d'efficacité** : une observation par test et un constat par mesure testée, d'après son dernier test.
+
+Les fichiers concernent la SoA de l'entité active. Pour qu'un autre outil relie les trois fichiers de
+la SoA, gardez-les ensemble dans le même dossier, sans les renommer. Chaque export est tracé dans le
+journal d'audit.
+
+### Étape 128 : Protocoles applicatifs, chiffrement et sites des flux
+
+Suite de 125 : chaque flux indique son protocole applicatif, s'il
 est chiffré et entre quels sites il circule.
 
 1. Ouvrez Parc > Sécurité du parc > **Matrice des flux**, puis un flux. Le bloc **Protocole
@@ -3562,7 +3628,7 @@ est chiffré et entre quels sites il circule.
    site_destination ; une sauvegarde pfSense crée aussi un flux par serveur OpenVPN actif, avec ses
    algorithmes (la version minimale de TLS reste à saisir sur la fiche).
 
-### Étape 126 : Relier les menaces sur l'IA (MITRE ATLAS) à vos risques
+### Étape 129 : Relier les menaces sur l'IA (MITRE ATLAS) à vos risques
 
 MITRE ATLAS recense les tactiques et techniques employées contre les systèmes d'intelligence
 artificielle (injection d'instructions, empoisonnement des données d'entraînement, vol de modèle...)
@@ -3586,7 +3652,7 @@ Apache 2.0, version et date en bas de page). La correspondance avec l'Annexe A e
 proposée par le projet : relisez-la selon votre contexte. Décocher le catalogue le masque partout
 sans supprimer les rattachements.
 
-### Étape 127 : Faire valider les modifications de cotation des risques (exigences 6.1.2 et 8.2)
+### Étape 130 : Faire valider les modifications de cotation des risques (exigences 6.1.2 et 8.2)
 
 Une cotation modifiée sans contrôle fausse le registre et l'appétence. Facultative, la validation de
 la cotation fait passer chaque modification de probabilité ou d'impact d'un risque existant (initial
@@ -3616,6 +3682,52 @@ ou résiduel) par un ou plusieurs valideurs avant de l'appliquer, et garde l'his
    après, le motif et la décision de chaque étape (qui, quand, commentaire). Le journal d'audit du
    plugin trace aussi les demandes et les décisions. Désactiver la validation annule les demandes
    encore en attente.
+
+### Étape 131 : Faire valider une cotation pendant l'absence d'un valideur
+
+Quand le seul valideur d'une étape est en congé, les modifications de cotation ne restent pas
+bloquées : son suppléant tranche pour son compte, avec le même mécanisme que les autres décisions
+délégables.
+
+1. L'administrateur ouvre **Configuration** de GRC Manager, onglet **Personnes**, et dans l'encadré
+   **Délégation pendant une absence** coche **Validation de la cotation des risques**, puis clique
+   sur **Sauvegarder**.
+2. Avant de partir, le valideur ouvre ses **Préférences** dans GLPI, onglet **Suppléants
+   autorisés**, choisit son suppléant et indique la **Date de début de substitution** et la **Date
+   de fin de substitution**.
+3. Pendant l'absence, le suppléant est prévenu comme les valideurs de l'étape et retrouve la demande
+   dans **GRC > Mon espace**, marquée **Pour le compte de ...**. Dans l'onglet **Validation de la
+   cotation** du risque, il valide l'étape ou la refuse avec un motif.
+
+Exemple fictif : Vera Valideuse, seule membre du comité des risques, est absente du 1er au 15 août ;
+Simon Suppleant valide à sa place la hausse de probabilité de la panne de climatisation.
+L'historique de la demande indique « Simon Suppleant pour le compte de Vera Valideuse ».
+
+L'auteur de la demande ne la valide jamais, même comme suppléant ou pour le compte d'un absent, et
+une même personne ne tranche pas deux étapes, en son nom ou par délégation. Chaque décision du
+suppléant figure aussi dans la page **Décisions déléguées** et dans le journal d'audit du plugin.
+
+### Étape 132 : Importer un catalogue OSCAL comme référentiel personnalisé
+
+Un référentiel publié au format OSCAL (catalogue JSON du NIST, version 1.2.3) s'importe directement,
+sans passer par un tableur : exigences d'un groupe, d'un client ou d'un secteur, ou catalogue exporté
+par une autre instance du plugin.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, bloc **Créer ou importer
+   un référentiel personnalisé**.
+2. Choisissez le fichier `.json` dans **Fichier CSV ou OSCAL**. Le nom et la version peuvent rester
+   vides : ils sont repris du catalogue. Cliquez sur **Analyser le fichier**.
+3. Le fichier est d'abord contrôlé par rapport au schéma officiel du NIST : un catalogue non conforme
+   est refusé, avec les écarts trouvés, et rien n'est enregistré. Sinon, l'aperçu liste les exigences :
+   chaque groupe donne le thème, chaque mesure une exigence (son libellé ou son identifiant comme code,
+   son intitulé, son énoncé comme description, ses liens vers les mesures de l'Annexe A).
+4. Cliquez sur **Confirmer l'import**. Le référentiel s'utilise ensuite comme un référentiel importé
+   depuis un CSV ; l'import est tracé dans le journal d'audit.
+
+Pour une nouvelle version du catalogue, cliquez sur **Nouvelle version** en face du référentiel :
+les exigences sont rapprochées par code, mises à jour sans doublon, et celles qui ont disparu sont
+marquées comme retirées avec leur statut conservé. Seul le catalogue est importé, pas le profil OSCAL
+(mesures retenues).
 
 ## 🇬🇧 English
 
@@ -6821,7 +6933,50 @@ log platform, GLPI can read it itself, read-only and only when you click.
    readiness flags the critical assets that do not send their logs and the platforms whose retention
    is shorter than the policy.
 
-### Step 119: Accredit an information system (RGS, PSSIE)
+### Step 119: Status of the installed versions: up to date, to update, action required (control A.8.8)
+
+Each installed version of a watched software is compared with a reference version, with the reason
+for its status on each line. You need the plugin's "Sensitive registers" right.
+
+1. Open Setup > Plugins > GRC Manager, **Fleet** tab, **Status of the installed versions** block.
+   The vendor versions switch is on by default; it is used when NVD enrichment is enabled. The
+   **deployment delay** is 7 days (from 0 to 90).
+2. Once a day, the "parkvulnerabilitysync" automatic action reads the stable Chrome version rolled
+   out to all users (Google VersionHistory API) and the stable Edge version (Microsoft update list),
+   for Windows, macOS and Linux. An unexpected answer, or a list whose last release is more than
+   45 days old, is ignored: the block says so next to the date of the last reading. Nothing from the
+   inventory is sent.
+3. Open Assets > Asset security > **Fleet vulnerabilities**, **Status of the installed versions**
+   frame. The **Why** column explains each status:
+   - Chrome or Edge older than the version published for the platform of the machines: "to update"
+     until the end of the delay, then "action required";
+   - no delay when an exploited vulnerability (CISA KEV) or a vulnerability scored 7 or more (CVSS)
+     affects this exact version: "action required" at once;
+   - other software: compared with the most recent version found in GLPI. An older version is "to
+     update", never "action required", because this reference does not tell whether the vendor
+     published a fix;
+   - "unknown" when there is no reference, or when the version number cannot be compared (for
+     instance a Debian package `1:2.3-1~deb12u1`).
+
+### Step 120: Ansible inventory of the computers to update (control A.8.8)
+
+To move on to the fix, the fleet vulnerabilities page gives the list of the computers to update as
+an Ansible inventory. You need the right to read computers.
+
+1. Open Assets > Asset security > **Fleet vulnerabilities**, **Status of the installed versions**
+   frame. The **Ansible inventory** button appears when at least one version is "to update" or has
+   an "action required".
+2. The downloaded file follows the INI format of the Ansible documentation: one section per
+   software, for instance `[grc_update_google_chrome_12]`, with one computer per line, then the
+   `[grc_updates:children]` parent group.
+3. Only the GLPI name of the computer is written, without address or variable. A computer whose
+   name is not a valid host name (space, accent, underscore) is left out: fix its name in GLPI so
+   that it appears.
+4. The export follows your entities and is written to the plugin audit log.
+5. Example: `ansible-playbook -i inventaire-ansible-mises-a-jour.ini -l grc_update_google_chrome_12
+   update.yml`.
+
+### Step 121: Accredit an information system (RGS, PSSIE)
 
 Security accreditation is the decision, taken by a manager (the accreditation authority), to put a
 system into service knowing its residual risks. The dossier reuses what you have already entered:
@@ -6844,7 +6999,7 @@ EBIOS RM study, risks, controls and waivers.
    awaiting a decision, expiring soon and expired; a renewal ticket is opened before the expiry date
    (delay set in Setup > Plugins > GRC Manager, **Controls, audits and evidence** tab).
 
-### Step 120: Share a trust center page with your customers (clause 4.2, A.5.14)
+### Step 122: Share a trust center page with your customers (clause 4.2, A.5.14)
 
 Your customers often ask the same questions: are you certified, which controls do you apply, can we
 read your policy? The trust center answers them on a page served by GLPI, with only what you choose
@@ -6870,7 +7025,7 @@ to show. It stays disabled until an administrator opens it.
 A policy that is no longer approved, an answer retired from the library or an expired certificate
 disappears from the page by itself: there is nothing to remove by hand.
 
-### Step 121: Follow the NIS2 Implementing Regulation (EU) 2024/2690
+### Step 123: Follow the NIS2 Implementing Regulation (EU) 2024/2690
 
 A hosting provider, a managed service provider, a cloud, data centre, DNS or trust service provider
 is subject, in addition to the NIS2 directive, to Implementing Regulation (EU) 2024/2690: it details
@@ -6895,7 +7050,7 @@ To hide the framework, untick it in the same place: its card, badges, rate and i
 disappear. The mapping to Annex A is indicative and made by the project: review it with your
 auditor. Only the version published in the Official Journal is authentic.
 
-### Step 122: Simulate the annual losses (Monte Carlo method, clauses 6.1.2 and 6.1.3)
+### Step 124: Simulate the annual losses (Monte Carlo method, clauses 6.1.2 and 6.1.3)
 
 The annual loss expectancy is an average: it does not tell what a bad year would cost. The simulation
 draws thousands of possible years from the financial estimate of the risks (step
@@ -6919,7 +7074,7 @@ years (step 104).
    history), its frequency, and its losses before and after treatment. A risk without values after
    treatment keeps its loss: fill in the **After treatment** column of its financial estimate.
 
-### Step 123: Describe the VPN and their cryptography in the network flow matrix
+### Step 125: Describe the VPN and their cryptography in the network flow matrix
 
 Follow-up of 16: the network flow matrix also describes the
 VPN (site-to-site tunnels, tunnels to a partner, remote access of mobile users) and compares their
@@ -6945,7 +7100,7 @@ algorithms with a cryptography policy.
 6. The form of controls A.8.24 and A.8.21 (GRC > Security controls (SoA)) shows the **VPN cryptography**
    frame, evidence to show the auditor.
 
-### Step 124: Give a randomly drawn quiz and repeat a training every year (clauses 7.2, 7.3, A.6.3)
+### Step 126: Give a randomly drawn quiz and repeat a training every year (clauses 7.2, 7.3, A.6.3)
 
 Security awareness must be followed and renewed. A question bank gives each participant their own
 quiz, and a programme by cycles creates the obligation again every year while keeping the record of
@@ -6974,9 +7129,29 @@ the previous years.
 The **history of the cycles** shows for each year the progress, the pass rate and the reminders
 sent: it is the evidence the auditor expects.
 
-### Step 125: Application protocols, encryption and sites of the flows
+### Step 127: Share the SoA with another GRC tool (OSCAL export, clause 7.5)
 
-Follow-up of 123: each flow states its application protocol, whether
+OSCAL is the open exchange format published by NIST: other GRC, audit or certification tools can
+read it. The plugin exports its control catalogue, your Statement of Applicability and the results of
+your effectiveness tests in OSCAL.
+
+1. Open **GRC > Security controls (SoA)**. At the top of the list of controls, click **Export to
+   OSCAL** and choose the file you need:
+   - **Control catalogue**: the Annex A controls and those of the enabled frameworks, with their codes
+     and titles (never the text of the standards);
+   - **Selected controls**: the applicable controls of your SoA (OSCAL profile);
+   - **Statement of Applicability**: for each control, its applicability, justification,
+     implementation status, reasons for selection and exclusion details (OSCAL system security plan).
+2. The same button is on the **SoA scoping** tab.
+3. Open the **Effectiveness tests** tab and click **Export to OSCAL** > **Effectiveness test
+   results**: one observation per test and one finding per tested control, based on its latest test.
+
+The files cover the SoA of the active entity. For another tool to link the three SoA files, keep them
+together in the same folder without renaming them. Each export is recorded in the audit log.
+
+### Step 128: Application protocols, encryption and sites of the flows
+
+Follow-up of 125: each flow states its application protocol, whether
 it is encrypted and between which sites it travels.
 
 1. Open Assets > Asset security > **Network flow matrix**, then a flow. The **Application protocol
@@ -6997,7 +7172,7 @@ it is encrypted and between which sites it travels.
    pfSense backup also creates a flow for each enabled OpenVPN server, with its algorithms (the
    minimum TLS version remains to be filled in on the flow).
 
-### Step 126: Link AI threats (MITRE ATLAS) to your risks
+### Step 129: Link AI threats (MITRE ATLAS) to your risks
 
 MITRE ATLAS lists the tactics and techniques used against artificial intelligence systems (prompt
 injection, training data poisoning, model theft...) and the mitigations that counter them. The
@@ -7020,7 +7195,7 @@ and date at the bottom of the page). The correspondence with Annex A is indicati
 project: review it against your context. Unticking the catalog hides it everywhere without deleting
 the links.
 
-### Step 127: Have the rating changes of the risks validated (requirements 6.1.2 and 8.2)
+### Step 130: Have the rating changes of the risks validated (requirements 6.1.2 and 8.2)
 
 A rating changed without control distorts the register and the appetite. The optional validation of
 the rating sends every change to the probability or the impact of an existing risk (initial or
@@ -7048,3 +7223,47 @@ residual) to one or more validators before it is applied, and keeps the full his
    after, the reason and the decision of each step (who, when, comment). The audit log of the plugin
    also records the requests and the decisions. Disabling the validation cancels the requests still
    pending.
+
+### Step 131: Have a rating validated while a validator is absent
+
+When the only validator of a step is on leave, rating changes are not blocked: his substitute
+decides on his behalf, with the same mechanism as the other delegable decisions.
+
+1. The administrator opens the GRC Manager **Setup**, **People** tab, and in the **Delegation during
+   an absence** box ticks **Risk rating validation**, then clicks **Save**.
+2. Before leaving, the validator opens his **Preferences** in GLPI, **Authorized substitutes** tab,
+   chooses his substitute and fills in the **Substitution start date** and the **Substitution end
+   date**.
+3. During the absence, the substitute is notified like the validators of the step and finds the
+   request in **GRC > My space**, marked **On behalf of ...**. In the **Rating validation** tab of
+   the risk, he approves the step or rejects it with a reason.
+
+Fictitious example: Vera Valideuse, the only member of the risk committee, is away from 1 to
+15 August; Simon Suppleant approves in her place the higher probability of the air conditioning
+failure. The history of the request shows "Simon Suppleant on behalf of Vera Valideuse".
+
+The person who made the request never validates it, not even as a substitute or on behalf of an
+absent person, and the same person never decides two steps, in his own name or by delegation. Each
+decision of the substitute also appears in the **Delegated decisions** page and in the audit log of
+the plugin.
+
+### Step 132: Importing an OSCAL catalog as a custom framework
+
+A framework published in the OSCAL format (NIST JSON catalog, version 1.2.3) is imported directly,
+without going through a spreadsheet: group, customer or sector requirements, or a catalog exported by
+another instance of the plugin.
+
+1. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Create or import a custom framework**
+   block.
+2. Choose the `.json` file in **CSV or OSCAL file**. The name and version can stay empty: they are
+   taken from the catalog. Click **Analyse the file**.
+3. The file is first checked against the official NIST schema: a non-compliant catalog is refused,
+   with the deviations found, and nothing is saved. Otherwise the preview lists the requirements: each
+   group gives the theme, each control a requirement (its label or identifier as code, its title, its
+   statement as description, its links to Annex A controls).
+4. Click **Confirm the import**. The framework is then used like one imported from a CSV file; the
+   import is recorded in the audit log.
+
+For a new version of the catalog, click **New version** next to the framework: requirements are
+matched by code and updated without duplicates, and those that disappeared are marked as removed with
+their status kept. Only the catalog is imported, not the OSCAL profile (selected controls).

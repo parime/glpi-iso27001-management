@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A vulnerability scored %1$s (CVSS) affects this exact version: no deployment delay. Version published by %2$s: %3$s."
+msgstr "Una vulnerabilità con punteggio %1$s (CVSS) colpisce esattamente questa versione: nessun termine di distribuzione. Versione pubblicata da %2$s: %3$s."
+
+msgid "Action required"
+msgstr "Azione richiesta"
+
+msgid "An exploited vulnerability (CISA KEV) affects this exact version: no deployment delay. Version published by %1$s: %2$s."
+msgstr "Una vulnerabilità sfruttata (CISA KEV) colpisce esattamente questa versione: nessun termine di distribuzione. Versione pubblicata da %1$s: %2$s."
+
+msgid "An outdated version stays \"to update\" during this delay after the vendor publishes the newer version, then becomes \"action required\". The delay never applies when an exploited vulnerability (CISA KEV) or a vulnerability scored 7 or more (CVSS) affects the exact installed version."
+msgstr "Una versione obsoleta resta \"da aggiornare\" durante questo termine dopo la pubblicazione della versione più recente da parte del fornitore, poi diventa \"azione richiesta\". Il termine non si applica mai quando una vulnerabilità sfruttata (CISA KEV) o una vulnerabilità con punteggio 7 o superiore (CVSS) colpisce esattamente la versione installata."
+
+msgid "Compare Chrome and Edge with the versions published by Google and Microsoft"
+msgstr "Confrontare Chrome ed Edge con le versioni pubblicate da Google e Microsoft"
+
+msgid "Deployment delay (days)"
+msgstr "Termine di distribuzione (giorni)"
+
+msgid "Each installed version of a watched software compared with a reference version. Chrome and Edge: version published by Google or Microsoft for the platform of the machines. Other software: most recent version found in GLPI, which never requires an action on its own. Deployment delay: %d days."
+msgstr "Ogni versione installata di un software monitorato confrontata con una versione di riferimento. Chrome ed Edge: versione pubblicata da Google o Microsoft per la piattaforma delle macchine. Altri software: versione più recente trovata in GLPI, che da sola non richiede mai un'azione. Termine di distribuzione: %d giorni."
+
+msgid "Each installed version of a watched software is compared with a reference version: up to date, to update, action required or unknown, with the reason. Without a version published by the vendor, the reference is the most recent version found in GLPI: it can make a version \"to update\", never \"action required\"."
+msgstr "Ogni versione installata di un software monitorato è confrontata con una versione di riferimento: aggiornata, da aggiornare, azione richiesta o sconosciuta, con il motivo. Senza una versione pubblicata dal fornitore, il riferimento è la versione più recente trovata in GLPI: può rendere una versione \"da aggiornare\", mai \"azione richiesta\"."
+
+msgid "Most recent version found in GLPI; no version published by the vendor is read for this software."
+msgstr "Versione più recente trovata in GLPI; per questo software non viene letta alcuna versione pubblicata dal fornitore."
+
+msgid "No reference: no version published by the vendor, and no other comparable version in GLPI."
+msgstr "Nessun riferimento: nessuna versione pubblicata dal fornitore e nessun'altra versione confrontabile in GLPI."
+
+msgid "Older than %s, the most recent version found in GLPI. This reference alone never requires an action."
+msgstr "Più vecchia di %s, la versione più recente trovata in GLPI. Questo riferimento da solo non richiede mai un'azione."
+
+msgid "Reference for each platform (Windows, macOS, Linux) of the machines: the stable Chrome version rolled out to all users (Google VersionHistory API) and the stable Edge version (Microsoft Edge update list). An unexpected answer, or a list whose last release is more than 45 days old, is ignored. The same requests for every installation, read once a day: nothing from the inventory is sent."
+msgstr "Riferimento per ogni piattaforma (Windows, macOS, Linux) delle macchine: la versione stabile di Chrome distribuita a tutti gli utenti (API VersionHistory di Google) e la versione stabile di Edge (elenco aggiornamenti di Microsoft Edge). Una risposta inattesa, o un elenco la cui ultima pubblicazione risale a più di 45 giorni fa, viene ignorata. Le stesse richieste per ogni installazione, lette una volta al giorno: nulla dell'inventario viene inviato."
+
+msgid "Same as or newer than version %1$s, published by %2$s for %3$s."
+msgstr "Uguale o più recente della versione %1$s, pubblicata da %2$s per %3$s."
+
+msgid "Status of the installed versions"
+msgstr "Stato delle versioni installate"
+
+msgid "The vendor versions are only read when NVD enrichment is enabled (section above)."
+msgstr "Le versioni dei fornitori vengono lette solo quando l'arricchimento NVD è attivo (sezione sopra)."
+
+msgid "This version number cannot be compared with the reference %s."
+msgstr "Questo numero di versione non può essere confrontato con il riferimento %s."
+
+msgid "Version %1$s published by %2$s on %3$s for %4$s: deployment delay until %5$s."
+msgstr "Versione %1$s pubblicata da %2$s il %3$s per %4$s: termine di distribuzione fino al %5$s."
+
+msgid "Version %1$s published by %2$s on %3$s for %4$s: the deployment delay of %5$d days is over."
+msgstr "Versione %1$s pubblicata da %2$s il %3$s per %4$s: il termine di distribuzione di %5$d giorni è scaduto."
+
+msgid "Version status settings saved."
+msgstr "Impostazioni dello stato delle versioni salvate."
+
+msgid "no release in the last 45 days, ignored"
+msgstr "nessuna pubblicazione negli ultimi 45 giorni, ignorata"
+
+msgid "not reachable"
+msgstr "non raggiungibile"
+
+msgid "unexpected answer, ignored"
+msgstr "risposta inattesa, ignorata"

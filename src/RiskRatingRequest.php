@@ -24,6 +24,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskRatingRequestBase;
 use GlpiPlugin\Grcmanager\Install\RiskRatingApprovalTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalSettings;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
@@ -49,6 +50,13 @@ use Session;
  * historique), file des valideurs dans « Mon espace GRC ». Même journal d'audit (approval_request,
  * approval_decision) et même mécanisme de notification que l'approbation des politiques
  * (PolicyVersion), sur l'objet Risk (NotificationTargetRisk).
+ *
+ * Issue #1361 : pendant l'absence d'un valideur, son suppléant tranche l'étape pour son compte. Même
+ * mécanisme que les autres décisions délégables (#618, Delegation) : suppléants et période
+ * d'absence déclarés dans GLPI, type « Validation de la cotation des risques » coché dans l'onglet
+ * « Personnes » de la configuration. La décision garde le titulaire (users_id) et le suppléant
+ * (users_id_substitute) : historique « X pour le compte de Y », journal des décisions déléguées et
+ * journal d'audit. Jamais l'auteur de la demande, ni comme suppléant ni comme titulaire.
  */
 class RiskRatingRequest extends RiskRatingRequestBase
 {
@@ -247,16 +255,27 @@ class RiskRatingRequest extends RiskRatingRequestBase
      * Validation ou refus de l'étape en cours par $usersId. À la dernière validation, la cotation
      * est appliquée ; si Risk::update() la refuse (règles d'appétence, par exemple), rien n'est
      * enregistré et la demande reste à cette étape.
+     *
+     * Issue #1361 : $substituteId > 0, la décision est prise par ce suppléant pour le compte du
+     * titulaire absent $usersId (canDecideOnBehalf()).
      */
-    public static function decide(int $requestId, int $usersId, bool $approve, string $comment): bool
-    {
+    public static function decide(
+        int $requestId,
+        int $usersId,
+        bool $approve,
+        string $comment,
+        int $substituteId = 0
+    ): bool {
         global $DB;
 
         $request = new self();
         if (!$request->getFromDB($requestId) || !Rules::isOpen((string) $request->fields['status'])) {
             return false;
         }
-        if (!Rules::isCommentValid($approve, $comment) || !self::canDecide($request->fields, $usersId)) {
+        $allowed = $substituteId > 0
+            ? self::canDecideOnBehalf($request->fields, $usersId, $substituteId)
+            : self::canDecide($request->fields, $usersId);
+        if (!Rules::isCommentValid($approve, $comment) || !$allowed) {
             return false;
         }
         $risk = new Risk();
@@ -304,6 +323,7 @@ class RiskRatingRequest extends RiskRatingRequestBase
             'step'          => $step,
             'groups_id'     => $groups[$step - 1] ?? 0,
             'users_id'      => $usersId,
+            'users_id_substitute' => max(0, $substituteId),
             'decision'      => $approve ? Rules::DECISION_APPROVED : Rules::DECISION_REJECTED,
             'comment'       => mb_substr(trim($comment), 0, 2000),
             'date_creation' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
@@ -316,7 +336,24 @@ class RiskRatingRequest extends RiskRatingRequestBase
         AuditLog::record('approval_decision', Risk::class, $risk->getID(), 0, 'success', [
             'request' => $requestId, 'step' => $step, 'decision' => $approve ? 'approved' : 'rejected',
             'status'  => $next['status'],
-        ]);
+        ] + ($substituteId > 0 ? ['substitute' => $substituteId] : []));
+        if ($substituteId > 0) {
+            // Issue #1361 : journal des décisions déléguées (#618), comme les approbations de politique.
+            Delegation::record(
+                DelegationRules::TYPE_RATING_APPROVAL,
+                Risk::class,
+                $risk->getID(),
+                (int) ($risk->fields['entities_id'] ?? 0),
+                sprintf(
+                    __('%1$s: %2$s'),
+                    (string) ($risk->fields['title'] ?? ''),
+                    sprintf(__('Step %1$d of %2$d', 'grcmanager'), $step, (int) $request->fields['total_steps'])
+                ),
+                $approve ? Rules::DECISION_APPROVED : Rules::DECISION_REJECTED,
+                $usersId,
+                $substituteId
+            );
+        }
         $risk->getFromDB($risk->getID());
         $options = ['entities_id' => (int) ($risk->fields['entities_id'] ?? 0), 'rating_request_id' => $requestId];
         NotificationEvent::raiseEvent(
@@ -487,8 +524,55 @@ class RiskRatingRequest extends RiskRatingRequestBase
     }
 
     /**
+     * Issue #1361 : demandes en attente d'un valideur absent que $substituteId remplace en ce moment
+     * (type « Validation de la cotation des risques »), que le suppléant peut trancher pour son
+     * compte et dont il peut lire le risque. Chaque ligne porte le titre du risque (risk_title) et le
+     * titulaire (on_behalf_of, on_behalf_name, absent_until).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function pendingOnBehalf(int $substituteId): array
+    {
+        global $DB;
+
+        if ($substituteId <= 0 || !Risk::canView()) {
+            return [];
+        }
+        $holders = Delegation::holdersFor($substituteId, DelegationRules::TYPE_RATING_APPROVAL);
+        if ($holders === []) {
+            return [];
+        }
+        $list = [];
+        foreach ($DB->request(['FROM' => Tables::REQUESTS, 'WHERE' => ['status' => Rules::STATUS_PENDING]]) as $row) {
+            // Déjà dans sa propre file (pendingForUser()) : il la tranche en son nom.
+            if (self::canDecide($row, $substituteId)) {
+                continue;
+            }
+            foreach ($holders as $holderId => $period) {
+                if (!self::canDecideOnBehalf($row, $holderId, $substituteId)) {
+                    continue;
+                }
+                $risk = new Risk();
+                if (!$risk->can((int) $row['plugin_grcmanager_risks_id'], READ)) {
+                    break;
+                }
+                $list[] = $row + [
+                    'risk_title'     => (string) $risk->fields['title'],
+                    'on_behalf_of'   => $holderId,
+                    'on_behalf_name' => getUserName($holderId),
+                    'absent_until'   => (string) Html::convDateTime($period['end']),
+                ];
+                // Une ligne par demande : le premier titulaire suffit pour la trancher.
+                break;
+            }
+        }
+
+        return $list;
+    }
+
+    /**
      * Personnes du groupe de l'étape en cours qui peuvent trancher (destinataires de la
-     * notification de demande).
+     * notification de demande), et suppléants en cours de ses membres absents (issue #1361).
      *
      * @param array<string, mixed> $request
      * @return list<int>
@@ -510,6 +594,12 @@ class RiskRatingRequest extends RiskRatingRequestBase
             if (self::canDecide($request, $usersId, [$group])) {
                 $users[] = $usersId;
             }
+            // Issue #1361 : le suppléant d'un membre absent est prévenu comme lui.
+            foreach (Delegation::substitutesOf($usersId, DelegationRules::TYPE_RATING_APPROVAL) as $substituteId) {
+                if (self::canDecideOnBehalf($request, $usersId, $substituteId)) {
+                    $users[] = $substituteId;
+                }
+            }
         }
 
         return array_values(array_unique($users));
@@ -525,17 +615,89 @@ class RiskRatingRequest extends RiskRatingRequestBase
             return false;
         }
         $stepGroup = self::decodeGroups($request)[(int) ($request['current_step'] ?? 1) - 1] ?? 0;
-        $previous = array_map(
-            static fn (array $decision): int => (int) $decision['users_id'],
-            self::decisions((int) ($request['id'] ?? 0))
-        );
 
         return Rules::canDecide(
             $usersId,
             (int) ($request['users_id'] ?? 0),
             $stepGroup > 0 && in_array($stepGroup, $userGroups ?? self::userGroups($usersId), true),
-            $previous
+            self::previousDeciders($request)
         );
+    }
+
+    /**
+     * Issue #1361 : $substituteId peut-il trancher l'étape en cours pour le compte du titulaire
+     * absent $holderId ? Délégation en cours pour ce type (Delegation), titulaire membre du groupe
+     * de l'étape, ni l'un ni l'autre auteur de la demande ni déjà décideur d'une étape.
+     *
+     * @param array<string, mixed> $request
+     */
+    public static function canDecideOnBehalf(array $request, int $holderId, int $substituteId): bool
+    {
+        if (
+            !Rules::isOpen((string) ($request['status'] ?? ''))
+            || !Delegation::isSubstituteOf($substituteId, $holderId, DelegationRules::TYPE_RATING_APPROVAL)
+        ) {
+            return false;
+        }
+        $stepGroup = self::decodeGroups($request)[(int) ($request['current_step'] ?? 1) - 1] ?? 0;
+
+        return DelegationRules::canDecideRatingOnBehalf(
+            $substituteId,
+            $holderId,
+            (int) ($request['users_id'] ?? 0),
+            $stepGroup > 0 && in_array($stepGroup, self::userGroups($holderId), true),
+            self::previousDeciders($request)
+        );
+    }
+
+    /**
+     * Personnes qui ont déjà tranché une étape de la demande : titulaires et suppléants (issue #1361 :
+     * un suppléant qui a tranché une étape ne tranche pas la suivante, même en son nom).
+     *
+     * @param array<string, mixed> $request
+     * @return list<int>
+     */
+    private static function previousDeciders(array $request): array
+    {
+        $users = [];
+        foreach (self::decisions((int) ($request['id'] ?? 0)) as $decision) {
+            $users[] = (int) $decision['users_id'];
+            if ((int) ($decision['users_id_substitute'] ?? 0) > 0) {
+                $users[] = (int) $decision['users_id_substitute'];
+            }
+        }
+
+        return array_values(array_unique($users));
+    }
+
+    /**
+     * Issue #1361 : titulaires absents pour le compte desquels $substituteId peut trancher l'étape en
+     * cours de la demande (vide s'il la tranche en son nom ou ne peut pas la trancher).
+     *
+     * @param array<string, mixed> $request
+     * @return list<array{id: int, name: string, until: string}>
+     */
+    public static function onBehalfChoices(array $request, int $substituteId): array
+    {
+        if (
+            $substituteId <= 0
+            || !Rules::isOpen((string) ($request['status'] ?? ''))
+            || self::canDecide($request, $substituteId)
+        ) {
+            return [];
+        }
+        $choices = [];
+        foreach (Delegation::holdersFor($substituteId, DelegationRules::TYPE_RATING_APPROVAL) as $holderId => $period) {
+            if (self::canDecideOnBehalf($request, $holderId, $substituteId)) {
+                $choices[] = [
+                    'id'    => $holderId,
+                    'name'  => getUserName($holderId),
+                    'until' => (string) Html::convDateTime($period['end']),
+                ];
+            }
+        }
+
+        return $choices;
     }
 
     /** @return list<int> groupes dont la personne est membre */
@@ -663,7 +825,16 @@ class RiskRatingRequest extends RiskRatingRequestBase
                 'number'  => $number,
                 'group'   => Dropdown::getDropdownName('glpi_groups', $groupId),
                 'state'   => $state,
-                'user'    => $decision !== null ? getUserName((int) $decision['users_id']) : '',
+                // Issue #1361 : « X pour le compte de Y » quand un suppléant a tranché.
+                'user'    => match (true) {
+                    $decision === null => '',
+                    (int) ($decision['users_id_substitute'] ?? 0) > 0 => Delegation::onBehalfLabel(
+                        (int) $decision['users_id_substitute'],
+                        (int) $decision['users_id']
+                    ),
+                    default => getUserName((int) $decision['users_id']),
+                },
+                'delegated' => $decision !== null && (int) ($decision['users_id_substitute'] ?? 0) > 0,
                 'date'    => $decision !== null ? (string) Html::convDateTime($decision['date_creation']) : '',
                 'comment' => $decision !== null ? (string) $decision['comment'] : '',
             ];
@@ -688,6 +859,8 @@ class RiskRatingRequest extends RiskRatingRequestBase
             'total_steps'     => (int) $request['total_steps'],
             'steps'           => $steps,
             'can_decide'      => self::canDecide($request, $usersId),
+            // Issue #1361 : titulaires absents pour le compte desquels la personne peut trancher.
+            'on_behalf'       => self::onBehalfChoices($request, $usersId),
             'is_author'       => (int) $request['users_id'] === $usersId,
         ];
     }

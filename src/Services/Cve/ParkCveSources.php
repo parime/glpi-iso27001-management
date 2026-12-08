@@ -709,6 +709,39 @@ final class ParkCveSources
      */
     private static function machineReleases(int $canonicalId, string $version): array
     {
+        $machines = self::machineSystems($canonicalId, $version);
+        $result = ['releases' => [], 'all_known' => false, 'packages' => $machines['packages']];
+        if ($machines['systems'] === []) {
+            return $result;
+        }
+        $releases = [];
+        $allKnown = true;
+        foreach ($machines['systems'] as [$name, $osVersion]) {
+            $release = DistroFixRules::machineRelease(
+                OperatingSystemVersion::family($name),
+                OperatingSystemVersion::release($name, $osVersion, '')
+            );
+            if ($release === null) {
+                $allKnown = false;
+                continue;
+            }
+            $releases[$release['distro'] . "\0" . $release['release']] = $release;
+        }
+        $result['releases'] = array_values($releases);
+        $result['all_known'] = $allKnown;
+
+        return $result;
+    }
+
+    /**
+     * Système (nom, version) de chaque machine qui porte cette version d'un produit du catalogue
+     * (logiciels installés ; chaînes vides si la machine n'a pas de système), et noms des
+     * logiciels concernés. Issue #1350 : sert aussi aux plateformes de Chrome et d'Edge.
+     *
+     * @return array{systems: list<array{0: string, 1: string}>, packages: list<string>}
+     */
+    public static function machineSystems(int $canonicalId, string $version): array
+    {
         global $DB;
 
         $aliases = [];
@@ -720,7 +753,7 @@ final class ParkCveSources
         ) {
             $aliases[] = (string) $row['alias'];
         }
-        $result = ['releases' => [], 'all_known' => false, 'packages' => []];
+        $result = ['systems' => [], 'packages' => []];
         if ($aliases === []) {
             return $result;
         }
@@ -757,11 +790,10 @@ final class ParkCveSources
             $items[(string) $row['itemtype']][(int) $row['items_id']] = true;
             $packages[strtolower(trim((string) $row['software']))] = true;
         }
+        $result['packages'] = array_keys($packages);
         if ($items === []) {
             return $result;
         }
-        $releases = [];
-        $allKnown = true;
         foreach ($items as $itemtype => $ids) {
             $systems = [];
             foreach (
@@ -796,24 +828,11 @@ final class ParkCveSources
                 ];
             }
             foreach (array_keys($ids) as $id) {
-                [$name, $osVersion] = $systems[$id] ?? ['', ''];
-                $release = DistroFixRules::machineRelease(
-                    OperatingSystemVersion::family($name),
-                    OperatingSystemVersion::release($name, $osVersion, '')
-                );
-                if ($release === null) {
-                    $allKnown = false;
-                    continue;
-                }
-                $releases[$release['distro'] . "\0" . $release['release']] = $release;
+                $result['systems'][] = $systems[$id] ?? ['', ''];
             }
         }
 
-        return [
-            'releases'  => array_values($releases),
-            'all_known' => $allKnown,
-            'packages'  => array_keys($packages),
-        ];
+        return $result;
     }
 
     /**

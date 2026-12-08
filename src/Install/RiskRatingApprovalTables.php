@@ -30,7 +30,8 @@ use Migration;
  *   valeur vide : non modifiée par la demande, ou résiduel « À évaluer »), les niveaux d'alors, le
  *   motif, son auteur, l'étape en cours et les groupes valideurs figés à la demande (un changement
  *   des réglages ne touche pas les demandes en cours).
- * - Une décision par étape franchie : qui, quand, validée ou refusée, motif.
+ * - Une décision par étape franchie : qui, quand, validée ou refusée, motif, et le suppléant qui
+ *   l'a prise pour le compte d'un valideur absent (issue #1361).
  */
 final class RiskRatingApprovalTables implements FeatureTables
 {
@@ -85,8 +86,20 @@ final class RiskRatingApprovalTables implements FeatureTables
         }
     }
 
+    /**
+     * Issue #1361 : suppléant qui a tranché une étape pour le compte du titulaire absent (users_id),
+     * 0 si le titulaire a tranché lui-même. Ajouté ici, installation neuve comme mise à jour, comme
+     * pour les réponses aux approbations de politique et de DdA (DelegationTables).
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::DECISIONS) && !$DB->fieldExists(self::DECISIONS, 'users_id_substitute')) {
+            $migration->addField(self::DECISIONS, 'users_id_substitute', 'fkey', ['after' => 'users_id']);
+            $migration->addKey(self::DECISIONS, 'users_id_substitute');
+            $migration->migrationOneTable(self::DECISIONS);
+        }
     }
 
     public static function uninstall(Migration $migration): void
