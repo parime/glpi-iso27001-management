@@ -95,6 +95,9 @@ parameters:
         # Issue #611 : réglages de l'approbation des politiques (Config, User, Group), même raison.
         # PolicyApprovalRules.php, dans le même dossier, reste dans le périmètre : PHP pur.
         - src/Services/Policy/PolicyApprovalConfig.php
+        # Issue #882 : état des référentiels et connecteurs (FrameworkConfig, configurations des
+        # connecteurs), même raison. PolicyConditionalText.php reste dans le périmètre : PHP pur.
+        - src/Services/Policy/PolicyConditions.php
         # Issue #112 : rend le rapport via TemplateRenderer et le $DB global, même raison.
         - src/Services/Control/SoaReportBuilder.php
         - src/Services/Risk/ReviewReminderService.php
