@@ -78,6 +78,17 @@ final class RiskSection extends AbstractSection
         ];
     }
 
+    /**
+     * Issue #1198 : onglet replié des listes qui complètent le registre (signalements à trier,
+     * actions de traitement).
+     *
+     * @return array{label: string, icon: string}
+     */
+    public static function registerTabGroup(): array
+    {
+        return ['label' => __('Register', 'grcmanager'), 'icon' => 'ti ti-list-details'];
+    }
+
     public static function pages(): array
     {
         $register = __('Register', 'grcmanager');
@@ -88,6 +99,10 @@ final class RiskSection extends AbstractSection
             // Issue #872 : risques signalés par les collaborateurs, à trier.
             ReportedRisk::class => [
                 'group'            => $register,
+                // Issue #1198 : onglet replié « Registre », partagé avec la liste des actions de
+                // traitement (RiskTreatmentActionListFeature), pour garder 7 onglets au plus.
+                'tab_group'        => self::registerTabGroup()['label'],
+                'tab_group_icon'   => self::registerTabGroup()['icon'],
                 'card_title'       => __('Reports to sort', 'grcmanager'),
                 'card_description' => __(
                     'Risks raised by staff, to add to the register or to dismiss.',

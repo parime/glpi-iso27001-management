@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Feature;
 
+use GlpiPlugin\Grcmanager\Navigation\Section\RiskSection;
 use GlpiPlugin\Grcmanager\ReportedRisk;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
@@ -37,6 +38,9 @@ final class RiskTreatmentActionListFeature implements MenuPagesProvider, PageHel
                 RiskTreatmentAction::class => [
                     'group'            => __('Register', 'grcmanager'),
                     'after'            => ReportedRisk::class,
+                    // Onglet replié « Registre » avec les signalements : 7 onglets au plus.
+                    'tab_group'        => RiskSection::registerTabGroup()['label'],
+                    'tab_group_icon'   => RiskSection::registerTabGroup()['icon'],
                     'card_description' => __(
                         'Every action of the treatment plans, with its owner, due date and status.',
                         'grcmanager'
