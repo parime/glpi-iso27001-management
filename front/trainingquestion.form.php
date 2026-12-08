@@ -45,7 +45,7 @@ if ($questionId > 0) {
 }
 (new Training())->check($bankId, UPDATE);
 
-if (isset($_POST['save_settings'])) {
+if (isset($_POST['save_draw'])) {
     TrainingCycle::saveSettings($bankId, [
         'questions_per_attempt' => QuizRules::questionCount($_POST['questions_per_attempt'] ?? null),
         'draw_by_theme'         => empty($_POST['draw_by_theme']) ? 0 : 1,

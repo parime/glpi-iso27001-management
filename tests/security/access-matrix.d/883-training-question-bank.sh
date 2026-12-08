@@ -9,7 +9,7 @@ expect "front/trainingquestion.form.php : ouverte directement" 400 "$(code "$P/t
 expect "front/trainingcycle.form.php : ouverte directement" 400 "$(code "$P/trainingcycle.form.php")"
 expect "front/trainingattempt.form.php : ouverte directement" 400 "$(code "$P/trainingattempt.form.php")"
 expect "front/trainingquestion.form.php : envoi sans jeton CSRF" 403 \
-  "$(code -d "save_settings=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1" "$P/trainingquestion.form.php")"
+  "$(code -d "save_draw=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1" "$P/trainingquestion.form.php")"
 
 see_bank=non; case $ROLE in reader|limited|general|admin) see_bank=oui ;; esac
 contains "onglet Banque de questions de la formation de A" "Question securite banque hameconnage" $see_bank \
@@ -25,16 +25,16 @@ contains "Mes formations : questions de son tirage" "grc-quiz-$(id training_atte
 case $ROLE in
   none|reader)
     expect "banque de questions : reglage sans droit de modifier" 403 \
-      "$(code -d "save_settings=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1&_glpi_csrf_token=$(csrf)" "$P/trainingquestion.form.php")"
+      "$(code -d "save_draw=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1&_glpi_csrf_token=$(csrf)" "$P/trainingquestion.form.php")"
     expect "programme : reglage sans droit de modifier" 403 \
       "$(code -d "save_programme=1&trainings_id=$(id training_bank)&cycle_months=12&cycle_due_days=30&_glpi_csrf_token=$(csrf)" "$P/trainingcycle.form.php")" ;;
   limited)
     expect "banque de questions : formation de B" 403 \
-      "$(code -d "save_settings=1&trainings_id=$(id training_B)&questions_per_attempt=2&_glpi_csrf_token=$(csrf)" "$P/trainingquestion.form.php")"
+      "$(code -d "save_draw=1&trainings_id=$(id training_B)&questions_per_attempt=2&_glpi_csrf_token=$(csrf)" "$P/trainingquestion.form.php")"
     expect "programme : formation de B" 403 \
       "$(code -d "save_programme=1&trainings_id=$(id training_B)&cycle_months=0&_glpi_csrf_token=$(csrf)" "$P/trainingcycle.form.php")"
     expect "banque de questions : reglage de la formation de A" 302 \
-      "$(code -d "save_settings=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1&_glpi_csrf_token=$(csrf)" "$P/trainingquestion.form.php")" ;;
+      "$(code -d "save_draw=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1&_glpi_csrf_token=$(csrf)" "$P/trainingquestion.form.php")" ;;
   admin)
     expect "programme : reglage de la formation de A" 302 \
       "$(code -d "save_programme=1&trainings_id=$(id training_bank)&cycle_months=12&cycle_due_days=30&_glpi_csrf_token=$(csrf)" "$P/trainingcycle.form.php")" ;;
