@@ -190,6 +190,16 @@ final class BusinessDataLinksTest extends GrcmanagerIntegrationTestCase
         $html = (string) ob_get_clean();
         $this->assertStringContainsString('name="is_personal_data"', $html);
         $this->assertStringContainsString('name="unlink_item"', $html);
+        // Sans le droit de modifier la donnée : le constat reste, sans le bouton.
+        $saved = $_SESSION['glpiactiveprofile'][BusinessData::RIGHTNAME];
+        $_SESSION['glpiactiveprofile'][BusinessData::RIGHTNAME] = READ;
+        try {
+            ob_start();
+            ProcessingActivity::displayTabContentForItem($data);
+            $this->assertStringNotContainsString('name="is_personal_data"', (string) ob_get_clean());
+        } finally {
+            $_SESSION['glpiactiveprofile'][BusinessData::RIGHTNAME] = $saved;
+        }
         $this->assertTrue($data->update(['id' => $data->getID(), 'is_personal_data' => 1]));
         $data->getFromDB((int) $data->getID());
         ob_start();

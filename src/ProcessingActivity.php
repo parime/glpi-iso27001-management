@@ -820,7 +820,8 @@ class ProcessingActivity extends ProcessingActivityBase
             'choices'      => $canLink ? self::linkChoices($item) : [],
             'suggest_personal' => $isData && $activities !== []
                 && (int) $item->fields['is_personal_data'] === 0,
-            'can_update_item'  => $isData && $item->canUpdateItem(),
+            // can() : droit de modifier du type et entité (canUpdateItem() ne regarde que l'entité).
+            'can_update_item'  => $isData && $item->can((int) $item->getID(), UPDATE),
             'item_form_url'    => $isData ? BusinessData::getFormURL() : '',
         ]);
 
