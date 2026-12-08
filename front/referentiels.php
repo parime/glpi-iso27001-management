@@ -34,6 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
 use GlpiPlugin\Grcmanager\AccessReview;
@@ -260,7 +261,8 @@ $moduleLinks = static function (array $keys) use ($moduleClasses): array {
  * objet résumé par ce projet, correspondance Annexe A indicative, liens vers les modules.
  *
  * @param array<int|string, array{fr: string, en: string}> $groups
- * @param array<int|string, array{fr: string, en: string, annex_a: list<string>, modules: list<string>}> $items
+ * @param array<int|string, array{fr: string, en: string, annex_a: list<string>, modules: list<string>,
+ *     points?: array<string, string>}> $items Issue #617 : `points`, point du texte par mesure de l'Annexe A
  * @return list<array{code: string, title: string, open: bool, rows: list<array<string, mixed>>}>
  */
 $isoGroups = static function (
@@ -282,7 +284,12 @@ $isoGroups = static function (
             }
             $controls = [];
             foreach ($item['annex_a'] as $annexACode) {
-                $controls[] = ['code' => $annexACode, 'id' => $idsByCode[$annexACode] ?? null];
+                $controls[] = [
+                    'code'  => $annexACode,
+                    'id'    => $idsByCode[$annexACode] ?? null,
+                    // Issue #617 : point du texte qui justifie la correspondance, s'il est connu.
+                    'point' => (string) ($item['points'][$annexACode] ?? ''),
+                ];
             }
             $rows[] = [
                 'code'     => (string) $code,
@@ -334,6 +341,26 @@ foreach (MonServiceSecuriseCatalogDefaults::THEMES as $code => $theme) {
             . sprintf(__('Measures: %s', 'grcmanager'), implode(', ', $theme['measures'])),
         'annex_a'  => $theme['annex_a'],
         'modules'  => $theme['modules'],
+    ];
+}
+
+// Issue #617 : règlement d'exécution (UE) 2024/2690, un point de l'annexe par ligne : intitulé officiel,
+// résumé de ce projet et articles NIS2 correspondants ; chaque mesure de l'Annexe A porte le point qui la
+// justifie (infobulle).
+$nis2IrItems = [];
+foreach (Nis2ImplementingCatalogDefaults::requirements() as $code => $requirement) {
+    $language = CatalogLanguage::resolve($requirement);
+    $nis2IrItems[$code] = [
+        'theme'   => $requirement['theme'],
+        $language => CatalogLanguage::pick($requirement, 'title_', $language) . ($language === 'fr' ? ' : ' : ': ')
+            . CatalogLanguage::pick($requirement, '', $language) . ' '
+            . sprintf(__('NIS2: %s.', 'grcmanager'), implode(', ', array_map(
+                static fn (string $nis2): string => Nis2CatalogDefaults::reference($nis2),
+                $requirement['nis2']
+            ))),
+        'annex_a' => $requirement['annex_a'],
+        'points'  => $requirement['points'],
+        'modules' => $requirement['modules'],
     ];
 }
 
@@ -479,6 +506,17 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     ) : [],
     'scf_source'      => ScfCatalogDefaults::SOURCE_URL,
     'scf_license'     => ScfCatalogDefaults::LICENSE_URL,
+    // Issue #617 : règlement d'exécution (UE) 2024/2690, source EUR-Lex et date de la version reprise.
+    'nis2_2690'       => $isEnabled(FrameworkSelection::NIS2_2690) ? $isoGroups(
+        Nis2ImplementingCatalogDefaults::THEMES,
+        $nis2IrItems,
+        'theme',
+        true,
+        '1'
+    ) : [],
+    'nis2_2690_source'  => Nis2ImplementingCatalogDefaults::SOURCE_URL,
+    'nis2_2690_version' => Html::convDate(Nis2ImplementingCatalogDefaults::VERSION_DATE),
+    'nis2_2690_count'   => count(Nis2ImplementingCatalogDefaults::REQUIREMENTS),
     // Issue #703 : NIS2 Italia - ACN, catalogue des mesures et lien vers le registre de l'entité.
     'acn'             => $isEnabled(FrameworkSelection::ACN_IT)
         ? \GlpiPlugin\Grcmanager\AcnRequirement::referentialCard() : null,

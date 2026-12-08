@@ -255,6 +255,14 @@ final class FrameworkConfig
                     . 'per requirement, per GLPI entity classified below. Requires NIS2.',
                 'grcmanager'
             ),
+            // Issue #617 : règlement d'exécution de NIS2, fournisseurs de services numériques.
+            FrameworkSelection::NIS2_2690    => __(
+                'Digital service providers under NIS2 (cloud, data centres, managed services, DNS, trust '
+                    . 'services...): the points of Implementing Regulation (EU) 2024/2690, their references on the '
+                    . 'controls, its score and the significant incident criteria on security incidents. Disabled by '
+                    . 'default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

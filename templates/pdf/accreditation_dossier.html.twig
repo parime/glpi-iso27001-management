@@ -1,0 +1,132 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #547 : dossier d'homologation de sécurité en PDF : système, analyse de risque (étude EBIOS RM
+   et risques du registre), mesures, risques résiduels acceptés, dérogations, puis décision de
+   l'autorité (ou cadre de la décision quand elle reste à prendre). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+{% set d = dossier %}
+
+<h2>{{ __('Accreditation request', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Framework', 'grcmanager') }}</td><td>{{ framework }}</td></tr>
+  <tr><td>{{ __('Status') }}</td><td>{{ status }}</td></tr>
+  <tr><td>{{ __('Dossier owner', 'grcmanager') }}</td><td>{{ people.owner }}</td></tr>
+  <tr><td>{{ __('Accreditation authority', 'grcmanager') }}</td><td>{{ people.authority }}{% if item.authority_title %} ({{ item.authority_title }}){% endif %}</td></tr>
+  <tr><td>{{ _n('Appliance', 'Appliances', 1) }}</td><td>{{ d.appliance ? d.appliance.name : __('None', 'grcmanager') }}{% if d.appliance and d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}</td></tr>
+  <tr><td>{{ __('Business process', 'grcmanager') }}</td><td>{{ d.process ? d.process.name : __('None', 'grcmanager') }}</td></tr>
+</table>
+{% if item.scope %}
+  <h2>{{ __('Scope of the system', 'grcmanager') }}</h2>
+  <p>{{ item.scope|nl2br }}</p>
+{% endif %}
+{% if d.hidden > 0 %}
+  <p><em>{{ _n('%d item of the dossier is not shown to you (rights or entity).', '%d items of the dossier are not shown to you (rights or entity).', d.hidden, 'grcmanager')|format(d.hidden) }}</em></p>
+{% endif %}
+
+<h2>{{ __('EBIOS RM study', 'grcmanager') }}</h2>
+{% if d.study %}
+  <p>{{ d.study.name }} ({{ d.study.status }})</p>
+  {% if d.study.scenarios is not empty %}
+    <table class="grcmanager-pdf-table">
+      <thead><tr><th>{{ __('Operational scenario', 'grcmanager') }}</th><th>{{ __('Risk level', 'grcmanager') }}</th><th>{{ __('Treatment', 'grcmanager') }}</th><th>{{ __('Risk of the register', 'grcmanager') }}</th></tr></thead>
+      <tbody>
+        {% for s in d.study.scenarios %}
+          <tr><td>{{ s.name }}</td><td>{{ d.study.levels[s.level]|default(s.level) }}</td><td>{{ d.study.treatments[s.treatment]|default(s.treatment) }}</td><td>{{ s.risk ? s.risk.title : __('Not in the register', 'grcmanager') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>{{ __('No operational scenario in this study yet.', 'grcmanager') }}</p>
+  {% endif %}
+{% else %}
+  <p>{{ __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
+{% endif %}
+
+<h2>{{ __('Risks of the system', 'grcmanager') }}</h2>
+{% if d.risks is empty %}
+  <p>{{ __('No risk in the dossier yet.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th>{{ __('Risk', 'grcmanager') }}</th><th>{{ __('Initial level', 'grcmanager') }}</th><th>{{ __('Treatment', 'grcmanager') }}</th><th>{{ __('Residual level', 'grcmanager') }}</th><th>{{ __('Owner', 'grcmanager') }}</th><th>{{ __('Origin', 'grcmanager') }}</th></tr></thead>
+    <tbody>
+      {% for r in d.risks %}
+        <tr><td>{{ r.title }}</td><td>{{ r.level }}</td><td>{{ r.treatment }}</td><td>{{ r.residual }}</td><td>{{ r.owner }}</td><td>{{ r.sources|join(', ') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<h2>{{ __('Security measures', 'grcmanager') }}</h2>
+{% if d.measures is empty %}
+  <p>{{ __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th>{{ __('Control', 'grcmanager') }}</th><th>{{ __('Implementation', 'grcmanager') }}</th><th>{{ __('Risks treated', 'grcmanager') }}</th></tr></thead>
+    <tbody>
+      {% for m in d.measures %}
+        <tr><td>{{ m.code }} {{ m.title }}</td><td>{{ m.status }}</td><td>{{ m.risks|join(', ') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<h2>{{ __('Accepted residual risks', 'grcmanager') }}</h2>
+{% if d.accepted is empty %}
+  <p>{{ __('No accepted risk in the dossier.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th>{{ __('Risk', 'grcmanager') }}</th><th>{{ __('Residual level', 'grcmanager') }}</th><th>{{ __('Owner', 'grcmanager') }}</th><th>{{ __('Justification', 'grcmanager') }}</th></tr></thead>
+    <tbody>
+      {% for r in d.accepted %}
+        <tr><td>{{ r.title }}</td><td>{{ r.residual ?: r.level }}</td><td>{{ r.owner }}</td><td>{{ r.justification }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<h2>{{ __('Waivers', 'grcmanager') }}</h2>
+{% if d.waivers is empty %}
+  <p>{{ __('No waiver in the dossier.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Status') }}</th><th>{{ __('End date', 'grcmanager') }}</th><th>{{ __('Compensating controls', 'grcmanager') }}</th></tr></thead>
+    <tbody>
+      {% for w in d.waivers %}
+        <tr><td>{{ w.name }}</td><td>{{ w.state.label }}</td><td>{{ w.date_end }}</td><td>{{ w.measures }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<h2 style="page-break-before: always">{{ __('Accreditation decision', 'grcmanager') }}</h2>
+{% if decided %}
+  <table class="grcmanager-pdf-summary">
+    <tr><td>{{ __('Decision', 'grcmanager') }}</td><td>{{ status }}</td></tr>
+    <tr><td>{{ __('Decision date', 'grcmanager') }}</td><td>{{ decision_date }}</td></tr>
+    {% if expiry %}<tr><td>{{ __('Expiry date', 'grcmanager') }}</td><td>{{ expiry }}</td></tr>{% endif %}
+    {% if item.decision_conditions %}<tr><td>{{ __('Conditions and reservations', 'grcmanager') }}</td><td>{{ item.decision_conditions|nl2br }}</td></tr>{% endif %}
+    <tr><td>{{ __('Recorded by', 'grcmanager') }}</td><td>{{ people.decider }}</td></tr>
+  </table>
+  {% if item.dossier_sha256 %}<p>{{ __('SHA-256 fingerprint of the frozen dossier', 'grcmanager') }} : {{ item.dossier_sha256 }}</p>{% endif %}
+{% else %}
+  <p>{{ __('Having read this dossier, the accreditation authority decides to accredit the system, to grant a provisional authorisation, or to refuse the accreditation, for a stated duration and with any conditions. The decision is signed in GLPI (Decision tab of the dossier) or on paper, then attached to the dossier.', 'grcmanager') }}</p>
+  <table class="grcmanager-pdf-summary">
+    <tr><td>{{ __('Accreditation authority', 'grcmanager') }}</td><td>{{ people.authority }}{% if item.authority_title %} ({{ item.authority_title }}){% endif %}</td></tr>
+    <tr><td>{{ __('Decision', 'grcmanager') }}</td><td>..............................................................</td></tr>
+    <tr><td>{{ __('Decision date', 'grcmanager') }}</td><td>..............................................................</td></tr>
+    <tr><td>{{ __('Valid for (months)', 'grcmanager') }}</td><td>..............................................................</td></tr>
+    <tr><td>{{ __('Signature', 'grcmanager') }}</td><td><br><br><br></td></tr>
+  </table>
+{% endif %}

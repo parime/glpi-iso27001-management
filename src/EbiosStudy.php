@@ -442,6 +442,17 @@ class EbiosStudy extends EbiosStudyBase
     }
 
     /**
+     * Issue #547 : scénarios opérationnels décidés à l'atelier 5 (du risque le plus fort au plus
+     * faible, avec leur risque du registre), repris dans le dossier d'homologation du système étudié.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function treatmentScenarios(int $studyId): array
+    {
+        return self::workshopFiveData($studyId)['scenarios'];
+    }
+
+    /**
      * Scénarios du risque le plus fort au plus faible, avec leur décision et leur risque du registre.
      *
      * @return array<string, mixed>
