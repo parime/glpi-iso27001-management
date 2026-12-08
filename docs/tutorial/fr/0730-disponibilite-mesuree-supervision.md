@@ -14,7 +14,7 @@ votre outil de supervision au lieu de la déduire des seuls problèmes graves.
    d'après les problèmes** (part du temps sans problème de gravité haute) pour un hôte sans ces
    éléments. Un actif suivi par plusieurs hôtes prend la plus basse. Les hôtes non rapprochés
    d'un actif affichent aussi leur disponibilité mesurée.
-4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager aujourd'hui), la page
+4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager, LibreNMS ou Paessler PRTG aujourd'hui), la page
    l'indique et garde la disponibilité estimée d'après les problèmes.
 5. Ajoutez la carte **Actifs critiques non supervisés (NMS)** au tableau de bord : elle mène à la page
    de la supervision. Dans GRC > Tableau de bord > **Préparation à la certification**, l'étape de la

@@ -2,9 +2,9 @@
 
 The auditor asks how servers and services are monitored, whether they are as available as planned
 and whether their capacity is followed up. The **Monitoring (NMS)** module reads your network
-monitoring system **in read only**, Zabbix or ManageEngine OpManager, and matches its hosts with
-the computers and network devices of GLPI; it never changes anything in the tool. It needs the
-plugin right and the native read right on computers.
+monitoring system **in read only** (Zabbix, ManageEngine OpManager, LibreNMS or Paessler PRTG) and
+matches its hosts with the computers and network devices of GLPI; it never changes anything in the
+tool. It needs the plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
    - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
@@ -14,17 +14,23 @@ plugin right and the native read right on computers.
    - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
      REST API access enabled (disabled by default); logged in as this user, gear icon > Quick
      Links > REST API Key to copy its key.
+   - **LibreNMS**: gear menu > Manage Users, a user with the **Global Read** level, which can read
+     everything and change nothing; gear menu > API > API Tokens, a token for it.
+   - **PRTG**: Setup > System Administration > User Accounts, a read-only user, in a user group
+     with read access to the groups to monitor; logged in as this user, Setup > Account Settings >
+     API Keys, a key with read access.
 2. Open Setup > Plugins > GRC Manager, **Connectors** tab (or the **Set up the connection** button
    of Technical security > **Monitoring (NMS)**). Choose the **NMS type** (Zabbix by default): only
-   the fields of this type are shown, those of the other type are kept. Enter the address (for
-   example `https://zabbix.example.test/zabbix` or `https://opmanager.example.test:8061`) and the
-   token or key, choose the entity of the readings, then save; **Test the connection** checks the
-   address and the secret without saving anything. The token or key is encrypted by GLPI and never
-   displayed again. A server on an internal address requires allowing internal addresses (plugin
-   configuration > Outgoing connections).
+   the fields of this type are shown, those of the other types are kept. Enter the name or IP
+   address of the server, with a path if needed (for example `zabbix.example.test/zabbix`), and its
+   port in the next field: the plugin adds the protocol itself. The **Use HTTP (not encrypted)** box
+   only appears when internal addresses are allowed (plugin configuration > Outgoing connections).
+   Enter the token or key, choose the entity of the readings, then save; **Test the connection**
+   checks the address and the secret without saving anything. The token or key is encrypted by
+   GLPI and never displayed again.
 3. On the **Monitoring (NMS)** page, click **Read now**. A failed reading does not replace the
    previous one; the "Read automatically every day" box enables the "zabbix" automatic action (name
-   kept for both tools), disabled by default.
+   kept for all tools), disabled by default.
 4. In **Which assets must be monitored?**, choose the assets concerned (critical assets, servers and
    network devices, by default) and the period of the problems.
 5. The counters give the rate of monitored assets, the **critical assets not monitored**, the open
@@ -33,13 +39,25 @@ plugin right and the native read right on computers.
    availability, its open problems and its longest outage compared with the RTO of the business
    processes that depend on it.
 6. In **Problems of the last N days**, a high-severity problem can be **proposed as a security
-   incident** or turned into a **ticket**: it is only created on your click.
+   incident** or turned into a **ticket**: it is only created on your click. A problem acknowledged
+   in the tool has the badge "Acknowledged in" followed by the name of the tool.
 7. With Zabbix, in **Availability of the services (Zabbix SLA)**, link each service to the business
-   process it supports. OpManager provides no SLA through the calls read: this frame is then
-   hidden. Hosts not matched with an asset are listed apart.
-8. With OpManager, a device is matched by its name or its IP address (no serial number in the
-   device list); an alarm back to "Clear" shows as resolved, with no known duration, because
-   OpManager only gives the time of its last change.
+   process it supports. OpManager, LibreNMS and PRTG provide no SLA through the calls read: this
+   frame is then hidden. Hosts not matched with an asset are listed apart.
+8. What each other tool provides:
+   - **OpManager**: a device is matched by its name or its IP address (no serial number in the
+     device list); an alarm back to "Clear" shows as resolved, with no known duration, because
+     OpManager only gives the time of its last change.
+   - **LibreNMS**: a device is matched by its name, its IP address or its **serial number**; a
+     disabled or ignored device is not monitored, an unreachable device is unavailable. The
+     severity comes from the alert rule (critical or warning). Only open alerts are read: an alert
+     back to normal disappears at the next reading.
+   - **PRTG**: only the devices and the sensors in an alarm state are read. A device is matched by
+     its name or its IP address; when paused, it is not monitored. A Down sensor gives a
+     high-severity problem, a Warning or Unusual sensor an average one; "Down (acknowledged)" shows
+     as acknowledged. A device's status sums up its sensors: a disk sensor in alarm does not make
+     the device unavailable. The time shown is the sensor's last check, not necessarily the start
+     of the problem.
 9. On the record of controls A.8.16, A.8.6 and A.5.30, the "Monitoring (NMS)" frame shows the
    coverage, the saturations or the availability, with the date of the reading and the tool read.
    Computers, network devices and business processes have a "Monitoring (NMS)" tab, and risk
