@@ -162,3 +162,66 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 .steps.grcmanager-steps .step-item.active ~ .step-item {
     color: var(--tblr-body-color);
 }
+
+/*
+ * 6. Issue #1076 : thème sombre de GLPI (palettes darker, auror_dark, midnight : GLPI pose
+ *    data-glpi-theme-dark sur la page, sans data-bs-theme), sur les écrans du plugin seulement.
+ *    Les textes secondaires (aides, en-têtes de tableau, libellés de groupe des barres d'onglets,
+ *    boutons « secondaires » et « contour ») prennent la couleur secondaire de la palette éclaircie
+ *    de moitié : même teinte, au moins 4,5:1 sur les fonds sombres (WCAG 1.4.3, RGAA 3.2).
+ *    La palette darker a en plus des liens gris moyen (#888, environ 4:1) et des boutons pleins en
+ *    texte gris sur fond gris (#aaa sur #6b6b6b, 2,3:1) : liens éclaircis, texte des boutons en
+ *    blanc, fond du bouton « info » assombri. Défaut de la palette signalé à GLPI.
+ */
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) {
+    --grcmanager-dark-secondary: color-mix(in srgb, var(--tblr-secondary, #737572) 50%, #fff);
+    --grcmanager-dark-primary: color-mix(in srgb, rgb(var(--tblr-primary-rgb, 107, 107, 107)) 50%, #fff);
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    :is(.text-secondary, .text-muted, .form-text, .form-hint, .form-check-label, .table > thead th, .card-subtitle,
+    .alert-description) {
+    color: var(--grcmanager-dark-secondary) !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    :is(.btn-outline-secondary, .btn-ghost-secondary, .btn-link.link-secondary) {
+    --tblr-btn-color: var(--grcmanager-dark-secondary);
+    color: var(--grcmanager-dark-secondary);
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: var(--grcmanager-dark-primary);
+    color: var(--grcmanager-dark-primary);
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 50%, #fff);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 50%, #fff);
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    :is(.btn-outline-success, .btn-ghost-success) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 50%, #fff);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 50%, #fff);
+}
+
+[data-glpi-theme="darker"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) {
+    --tblr-link-color-rgb: 196, 196, 196;
+    --tblr-link-color: #c4c4c4;
+    --tblr-primary-fg: #fff;
+}
+
+[data-glpi-theme="darker"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    :is(.btn-primary, .btn-info) {
+    --tblr-btn-color: #fff;
+    color: #fff;
+}
+
+[data-glpi-theme="darker"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) .btn-info {
+    --tblr-btn-bg: #3d6aa6;
+    --tblr-btn-border-color: #3d6aa6;
+    background-color: #3d6aa6;
+}

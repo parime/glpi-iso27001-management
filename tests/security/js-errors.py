@@ -5,7 +5,10 @@ front/ du plugin, en super-admin, et relève :
 - les erreurs JavaScript non interceptées (événement « pageerror », par exemple
   « Maximum call stack size exceeded ») ;
 - les boîtes de dialogue ouvertes par la page (« alert ») : après `setup.php xss`, une charge
-  piégée exécutée au lieu d'être échappée en ouvre une.
+  piégée exécutée au lieu d'être échappée en ouvre une ;
+- issue #1076 (accessibilité) : le nombre de titres h1 de chaque page servie (200, HTML, mise en page
+  de GLPI), qui doit être exactement un (Menu::header() ou Menu::pageTitle(), ou l'en-tête des fiches
+  de GLPI), une fois les onglets chargés en AJAX.
 
 Une erreur n'est retenue que si elle revient à une seconde visite de la page : une erreur isolée,
 due à une page quittée en plein chargement sur une machine lente, est signalée en avertissement.
@@ -28,11 +31,24 @@ PAGES = ['front/central.php'] + [
 ]
 
 
-def visit(page, url, found):
+# Issue #1076 : titres h1 de la page, s'il s'agit d'une page HTML servie dans la mise en page de GLPI.
+H1_COUNT = """() => document.querySelector('main#page') === null ? -1
+  : document.querySelectorAll('h1').length"""
+
+
+def h1_count(page):
+    """Titres h1 de la page ; -1 hors mise en page de GLPI ou page quittée pendant l'évaluation."""
+    try:
+        return page.evaluate(H1_COUNT)
+    except Exception:
+        return -1
+
+
+def visit(page, url, found, headings=None):
     """Ouvre la page et laisse ses scripts et ses appels AJAX se terminer (2 s au plus)."""
     found.clear()
     try:
-        page.goto(BASE + '/' + url, wait_until='load')
+        resp = page.goto(BASE + '/' + url, wait_until='load')
     except Exception as exc:  # téléchargement direct (PDF, CSV) : aucune page à vérifier
         if 'Download is starting' not in str(exc):
             found.append('navigation : ' + str(exc).splitlines()[0][:200])
@@ -41,6 +57,18 @@ def visit(page, url, found):
         page.wait_for_load_state('networkidle', timeout=2000)
     except Exception:
         pass
+    html = resp is not None and resp.status == 200 and 'text/html' in (resp.headers.get('content-type') or '')
+    if headings is not None and html:
+        count = h1_count(page)
+        if count == 0:  # fiche d'un nouvel élément : h1 de GLPI dans l'onglet chargé en AJAX
+            try:
+                page.wait_for_selector('h1', state='attached', timeout=5000)
+            except Exception:
+                pass
+            count = h1_count(page)
+        if count not in (-1, 1):
+            headings.append("%s : %d titre(s) h1 au lieu d'un seul (Menu::header() ou Menu::pageTitle())"
+                            % (url, count))
     return list(found)
 
 
@@ -69,8 +97,9 @@ def main():
 
         page.on('dialog', on_dialog)
 
+        headings = []
         for url in PAGES:
-            first = visit(page, url, found)
+            first = visit(page, url, found, headings if url.startswith('plugins/') else None)
             if not first:
                 continue
             again = visit(page, url, found)
@@ -81,6 +110,7 @@ def main():
             print('%s : %d erreur(s) puis %d a la seconde visite' % (url, len(first), len(again)), flush=True)
         browser.close()
 
+    failures += headings
     for msg in warnings:
         print('::warning::' + msg)
     for msg in failures:
