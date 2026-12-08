@@ -1,0 +1,27 @@
+{
+    "_source": "Réponses fictives bâties sur la vSphere Automation API 8.0.3 (https://developer.broadcom.com/xapis/vsphere-automation-api/8.0.3/) : session, Cluster.Summary, Host.Summary, VM.Summary, VM.Info (sous-ensemble des champs documentés), Vm.Guest.Identity.Info",
+    "POST /api/session": [201, "fictive-session-0001"],
+    "DELETE /api/session": [204, null],
+    "GET /api/vcenter/cluster": [200, [
+        {"cluster": "domain-c7", "name": "Production", "ha_enabled": true, "drs_enabled": true}
+    ]],
+    "GET /api/vcenter/host": [200, [
+        {"host": "host-10", "name": "esx01.example.test", "connection_state": "CONNECTED", "power_state": "POWERED_ON"},
+        {"host": "host-11", "name": "esx02.example.test", "connection_state": "CONNECTED", "power_state": "POWERED_ON"}
+    ]],
+    "GET /api/vcenter/host?clusters=domain-c7": [200, [
+        {"host": "host-10", "name": "esx01.example.test", "connection_state": "CONNECTED", "power_state": "POWERED_ON"}
+    ]],
+    "GET /api/vcenter/vm?hosts=host-10": [200, [
+        {"vm": "vm-42", "name": "crm-app", "power_state": "POWERED_ON", "cpu_count": 2, "memory_size_MiB": 4096},
+        {"vm": "vm-44", "name": "crm-batch", "power_state": "POWERED_ON", "cpu_count": 2, "memory_size_MiB": 2048}
+    ]],
+    "GET /api/vcenter/vm?hosts=host-11": [200, [
+        {"vm": "vm-43", "name": "legacy-ftp", "power_state": "POWERED_OFF", "cpu_count": 1, "memory_size_MiB": 1024}
+    ]],
+    "GET /api/vcenter/vm/vm-42": [200, {"name": "crm-app", "guest_OS": "RHEL_9_64", "power_state": "POWERED_ON", "identity": {"name": "crm-app", "bios_uuid": "4211a1b2-c3d4-4e5f-8a6b-7c8d9e0f1a2b", "instance_uuid": "5011a1b2-c3d4-4e5f-8a6b-7c8d9e0f1a2b"}}],
+    "GET /api/vcenter/vm/vm-42/guest/identity": [200, {"name": "RHEL_9_64", "family": "LINUX", "full_name": {"id": "fictive.message.id", "default_message": "Red Hat Enterprise Linux 9 (64-bit)", "args": []}, "host_name": "crm-app.example.test", "ip_address": "192.0.2.42"}],
+    "GET /api/vcenter/vm/vm-44": [200, {"name": "crm-batch", "guest_OS": "RHEL_9_64", "power_state": "POWERED_ON", "identity": {"name": "crm-batch", "bios_uuid": "4211b2c3-d4e5-4f60-9b7c-8d9e0f1a2b3c", "instance_uuid": "5011b2c3-d4e5-4f60-9b7c-8d9e0f1a2b3c"}}],
+    "GET /api/vcenter/vm/vm-44/guest/identity": [503, {"messages": [{"id": "fictive.message.id", "default_message": "VMware Tools is not running.", "args": []}], "error_type": "SERVICE_UNAVAILABLE"}],
+    "GET /api/vcenter/vm/vm-43": [200, {"name": "legacy-ftp", "guest_OS": "WINDOWS_SERVER_2019", "power_state": "POWERED_OFF", "identity": {"name": "legacy-ftp", "bios_uuid": "4211c3d4-e5f6-4a70-8c8d-9e0f1a2b3c4d", "instance_uuid": "5011c3d4-e5f6-4a70-8c8d-9e0f1a2b3c4d"}}]
+}

@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #840 : cadre de preuve de la virtualisation (mesures A.5.9 et A.8.14), dans les entités de la personne.
+   Reçoit « evidence » (Virtualization::evidence()), affiché par control_form.html.twig. #}
+<div id="grc-virtualization-evidence">
+   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-server-2 me-1"></i>{{ __('Virtual machines: %d', 'grcmanager')|format(evidence.vms) }}</span>
+   {% if evidence.code == 'A.5.9' %}
+      <span class="badge {{ evidence.missing > 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-help-hexagon me-1"></i>{{ __('VMs missing from GLPI: %d', 'grcmanager')|format(evidence.missing) }}</span>
+      <span class="badge {{ evidence.old_snapshots > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-camera me-1"></i>{{ __('VMs with an old snapshot: %d', 'grcmanager')|format(evidence.old_snapshots) }}</span>
+   {% else %}
+      <span class="badge {{ evidence.critical_no_ha > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-shield-off me-1"></i>{{ __('Critical VMs without high availability: %1$d of %2$d', 'grcmanager')|format(evidence.critical_no_ha, evidence.critical) }}</span>
+      <span class="badge {{ evidence.concentrations > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-stack-2 me-1"></i>{{ __('Groups of VMs on a single host: %d', 'grcmanager')|format(evidence.concentrations) }}</span>
+   {% endif %}
+   {% if evidence.date %}<span class="small text-muted me-2">{{ __('Last reading: %s', 'grcmanager')|format(evidence.date) }}</span>{% endif %}
+   <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>

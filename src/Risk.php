@@ -107,6 +107,13 @@ class Risk extends RiskBase
      */
     public const SUPPLIER_ITEMTYPES = [Supplier::class];
 
+    /**
+     * Issue #1329 : les données métier sont aussi des actifs supports d'un risque (fichier clients
+     * volé, données de paie altérées), par la même table de liaison. Gardées hors de
+     * getLinkableItemtypes() (actifs de la CMDB) pour la même raison que les fournisseurs.
+     */
+    public const BUSINESS_DATA_ITEMTYPES = [BusinessData::class];
+
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_grcmanager_risks';
@@ -928,6 +935,8 @@ class Risk extends RiskBase
         $assetGroups = self::linkGroups(self::getLinkableItemtypes(), $linkedIdsByType);
         // Issue #1095 : fournisseurs liés au risque, même table de liaison et même sélection.
         $supplierGroups = self::linkGroups(self::SUPPLIER_ITEMTYPES, $linkedIdsByType);
+        // Issue #1329 : données métier concernées par le risque (droit de la continuité requis).
+        $dataGroups = self::linkGroups(self::BUSINESS_DATA_ITEMTYPES, $linkedIdsByType);
 
         // Issue #368 : alertes Wazuh récentes des ordinateurs liés (déjà filtrés sur les droits de
         // l'utilisateur par getLinkedAssets()), lecture seule ; rien si le plugin Wazuh est absent.
@@ -960,6 +969,7 @@ class Risk extends RiskBase
             'plan_relevant'       => $planRelevant,
             'asset_groups'        => $assetGroups,
             'supplier_groups'     => $supplierGroups,
+            'data_groups'         => $dataGroups,
             // Issue #378 : position par rapport à l'appétence, acceptation formelle, KRI liés.
             'appetite_position'   => $isNew
                 ? RiskAppetiteRules::UNDEFINED
@@ -1187,7 +1197,10 @@ class Risk extends RiskBase
             if (!is_a($itemtype, CommonDBTM::class, true) || !$itemtype::canView()) {
                 continue;
             }
-            $classificationsByItemsId = AssetClassification::getByItemtype($itemtype);
+            // Issue #1329 : une donnée métier porte sa propre classification C/I/D.
+            $classificationsByItemsId = $itemtype === BusinessData::class
+                ? BusinessData::classificationsById()
+                : AssetClassification::getByItemtype($itemtype);
 
             // Le risque est global, les actifs non : seulement ceux que l'utilisateur voit (entités
             // de la session), hors corbeille et gabarits.
@@ -1262,7 +1275,7 @@ class Risk extends RiskBase
      */
     public static function getRiskLinkItemtypes(): array
     {
-        return array_merge(self::getLinkableItemtypes(), self::SUPPLIER_ITEMTYPES);
+        return array_merge(self::getLinkableItemtypes(), self::SUPPLIER_ITEMTYPES, self::BUSINESS_DATA_ITEMTYPES);
     }
 
     /**
@@ -1364,7 +1377,10 @@ class Risk extends RiskBase
     private static function hasHighClassificationAmongLinkedAssets(int $riskId): bool
     {
         foreach (self::getLinkedAssets($riskId) as $asset) {
-            $classification = AssetClassification::getByItem($asset['itemtype'], $asset['items_id']);
+            // Issue #1329 : une donnée métier porte sa propre classification C/I/D.
+            $classification = $asset['itemtype'] === BusinessData::class
+                ? (BusinessData::classificationsById()[$asset['items_id']] ?? null)
+                : AssetClassification::getByItem($asset['itemtype'], $asset['items_id']);
             if (ClassificationLevels::hasHighAxis($classification)) {
                 return true;
             }
@@ -1607,7 +1623,9 @@ class Risk extends RiskBase
      */
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof CommonDBTM || !in_array($item->getType(), self::getLinkableItemtypes(), true)) {
+        // Issue #1329 : onglet « Risques » aussi sur les données métier (actifs supports).
+        $itemtypes = array_merge(self::getLinkableItemtypes(), self::BUSINESS_DATA_ITEMTYPES);
+        if (!$item instanceof CommonDBTM || !in_array($item->getType(), $itemtypes, true)) {
             return '';
         }
 

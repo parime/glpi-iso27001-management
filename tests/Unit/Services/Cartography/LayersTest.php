@@ -33,7 +33,10 @@ final class LayersTest extends TestCase
     public function testLogicalLayerSitsBetweenPhysicalNetworkAndServers(): void
     {
         $this->assertSame(
-            [Layers::NETWORK, Layers::LOGICAL_NETWORK, Layers::INFRASTRUCTURE, Layers::APPLICATION, Layers::BUSINESS],
+            [
+                Layers::NETWORK, Layers::LOGICAL_NETWORK, Layers::INFRASTRUCTURE, Layers::APPLICATION, Layers::DATA,
+                Layers::BUSINESS,
+            ],
             Layers::ALL
         );
         $this->assertSame(
@@ -45,7 +48,10 @@ final class LayersTest extends TestCase
         $this->assertSame(1, Layers::rankOf('IPNetwork'));
         $this->assertSame(1, Layers::rankOf('Network'));
         $this->assertSame(2, Layers::rankOf('Computer'));
-        $this->assertSame(4, Layers::rankOf('GlpiPlugin\\Grcmanager\\BusinessProcess'));
+        // Issue #1329 : les données métier entre les applications et les processus, plus parmi les serveurs.
+        $this->assertSame(4, Layers::rankOf('GlpiPlugin\\Grcmanager\\BusinessData'));
+        $this->assertSame(5, Layers::rankOf('GlpiPlugin\\Grcmanager\\BusinessProcess'));
+        $this->assertSame(6, Layers::DATA, 'Numéros des couches existantes inchangés.');
     }
 
     public function testDirectionFollowsTheRankNotTheNumber(): void
@@ -68,7 +74,10 @@ final class LayersTest extends TestCase
         $layout = LayeredLayout::place($layers);
 
         $this->assertSame(
-            [Layers::BUSINESS, Layers::APPLICATION, Layers::INFRASTRUCTURE, Layers::LOGICAL_NETWORK, Layers::NETWORK],
+            [
+                Layers::BUSINESS, Layers::DATA, Layers::APPLICATION, Layers::INFRASTRUCTURE, Layers::LOGICAL_NETWORK,
+                Layers::NETWORK,
+            ],
             array_column($layout['bands'], 'layer')
         );
         $this->assertLessThan($layout['nodes']['Vlan:2']['y'], $layout['nodes']['Computer:3']['y']);

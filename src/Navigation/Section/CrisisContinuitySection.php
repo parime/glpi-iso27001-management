@@ -36,8 +36,9 @@ use PluginGrcmanagerSecurityIncident;
  * messages de crise). Page d'accueil à cartes groupées (CrisisContinuity).
  *
  * Les exercices, processus et scénarios quittaient la rubrique « Opérations » du menu GRC (option
- * from) ; les modèles de messages, les liens de l'entrée Incidents de sécurité. Il reste deux places
- * pour les plans de continuité et de reprise (issue #1083).
+ * from) ; les modèles de messages, les liens de l'entrée Incidents de sécurité. Les plans de continuité
+ * et de reprise (issue #1083) occupent la dernière place ; les données métier (issue #1329) partagent
+ * l'onglet replié des processus métier.
  */
 final class CrisisContinuitySection extends AbstractSection
 {
@@ -63,10 +64,17 @@ final class CrisisContinuitySection extends AbstractSection
     {
         $prepare = __('Prepare', 'grcmanager');
         $train = __('Train', 'grcmanager');
+        // Issue #1329 : processus et données métier repliés sous un onglet « BIA » (barre de 7 onglets au plus).
+        $bia = __('Business impact analysis', 'grcmanager');
 
         return [
             // Issue #377 : processus métier et analyses d'impact sur l'activité (BIA).
-            BusinessProcess::class => ['from' => AccessReview::class, 'group' => $prepare],
+            BusinessProcess::class => [
+                'from'           => AccessReview::class,
+                'group'          => $prepare,
+                'tab_group'      => $bia,
+                'tab_group_icon' => 'ti ti-building',
+            ],
             // Issue #776 : scénarios de crise sécurité de l'information du PCA (A.5.29).
             CrisisScenario::class  => ['from' => AccessReview::class, 'group' => $prepare],
             CrisisExercise::class  => ['from' => AccessReview::class, 'group' => $train],

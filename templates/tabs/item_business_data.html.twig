@@ -1,0 +1,47 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1329 : données métier stockées ou traitées par cet élément, voir
+   GlpiPlugin\\Grcmanager\\BusinessDataItem::displayTabContentForItem(). #}
+<p class="text-muted">{{ __('The business data this item stores or processes. Links are managed from each business data.', 'grcmanager') }}</p>
+{% if data is empty %}
+  <p class="text-muted">{{ __('This item stores or processes no business data you can see.', 'grcmanager') }}</p>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">{{ _n('Business data', 'Business data', 1, 'grcmanager') }}</th>
+          <th scope="col">{{ __('Role', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Comment') }}</th>
+          <th scope="col">{{ __('Confidentiality', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Integrity', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Availability', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+          <tr>
+            <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+            <td>{{ roles[row.role] }}</td>
+            <td>{{ row.comment }}</td>
+            <td>{{ levels[row.confidentiality] ?? __('Not classified', 'grcmanager') }}</td>
+            <td>{{ levels[row.integrity] ?? __('Not classified', 'grcmanager') }}</td>
+            <td>{{ levels[row.availability] ?? __('Not classified', 'grcmanager') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}

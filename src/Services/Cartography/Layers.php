@@ -27,6 +27,9 @@ namespace GlpiPlugin\Grcmanager\Services\Cartography;
  * Lot 3 : couche du réseau logique (VLAN, réseaux IP, réseaux GLPI) entre le réseau physique et les
  * serveurs. Les numéros des couches restent ceux des lots 1 et 2 (adresses déjà partagées) : l'ordre
  * de bas en haut est celui de ALL, et rank() le donne.
+ *
+ * Issue #1329 : couche des données métier entre les applications et les processus métier (une
+ * donnée n'est plus rangée parmi les serveurs).
  */
 final class Layers
 {
@@ -35,15 +38,19 @@ final class Layers
     public const APPLICATION = 3;
     public const BUSINESS = 4;
     public const LOGICAL_NETWORK = 5;
+    public const DATA = 6;
 
     /** Du bas vers le haut. */
-    public const ALL = [self::NETWORK, self::LOGICAL_NETWORK, self::INFRASTRUCTURE, self::APPLICATION, self::BUSINESS];
+    public const ALL = [
+        self::NETWORK, self::LOGICAL_NETWORK, self::INFRASTRUCTURE, self::APPLICATION, self::DATA, self::BUSINESS,
+    ];
 
     /** Objets natifs de GLPI de la couche du réseau logique. */
     public const LOGICAL_ITEMTYPES = ['Vlan', 'IPNetwork', 'Network'];
 
     public const DOCKER_SERVICE = 'GlpiPlugin\\Dockerinventory\\Service';
     public const BUSINESS_PROCESS = 'GlpiPlugin\\Grcmanager\\BusinessProcess';
+    public const BUSINESS_DATA = 'GlpiPlugin\\Grcmanager\\BusinessData';
 
     private const BY_ITEMTYPE = [
         'NetworkEquipment'     => self::NETWORK,
@@ -56,6 +63,7 @@ final class Layers
         'DatabaseInstance'     => self::APPLICATION,
         'Database'             => self::APPLICATION,
         self::DOCKER_SERVICE   => self::APPLICATION,
+        self::BUSINESS_DATA    => self::DATA,
         self::BUSINESS_PROCESS => self::BUSINESS,
     ];
 
@@ -92,6 +100,7 @@ final class Layers
             self::LOGICAL_NETWORK => __('VLAN and IP networks', 'grcmanager'),
             self::INFRASTRUCTURE => __('Servers, workstations and virtualisation', 'grcmanager'),
             self::APPLICATION    => __('Applications', 'grcmanager'),
+            self::DATA           => _n('Business data', 'Business data', 2, 'grcmanager'),
             self::BUSINESS       => __('Business processes', 'grcmanager'),
         ];
     }
@@ -106,6 +115,7 @@ final class Layers
             self::LOGICAL_NETWORK => 'ti-topology-star-3',
             self::INFRASTRUCTURE => 'ti-server',
             self::APPLICATION    => 'ti-apps',
+            self::DATA           => 'ti-file-database',
             self::BUSINESS       => 'ti-building',
         ];
     }
