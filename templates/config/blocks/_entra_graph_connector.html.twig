@@ -38,10 +38,69 @@
     <p class="small">{{ __('The same application reads the MFA methods of the accounts and the sharing rights of SharePoint, OneDrive and Teams, when you click the button on these pages. The MFA methods can also be read by an automatic action, disabled by default (below). Nothing is ever written in Entra ID or Microsoft 365.', 'grcmanager') }}</p>
     <ol class="small text-muted">
       <li>{{ __('In the Entra admin center, App registrations > New registration: create an application (for example "GLPI GRC - MFA report").', 'grcmanager') }}</li>
-      <li>{{ __('API permissions > Add a permission > Microsoft Graph > Application permissions: AuditLog.Read.All, then Grant admin consent. The report requires an Entra ID P1 or P2 licence.', 'grcmanager') }}</li>
-      <li>{{ __('For the sharing rights, also grant Sites.Read.All, Files.Read.All, User.Read.All and GroupMember.Read.All.', 'grcmanager') }}</li>
+      <li>{{ __('API permissions > Add a permission > Microsoft Graph > Application permissions: add the permissions of the list below, then Grant admin consent.', 'grcmanager') }}</li>
       <li>{{ __('Certificates & secrets > New client secret, then copy here the tenant ID, the application (client) ID and the secret value.', 'grcmanager') }}</li>
+      <li>{{ __('Save, then click "Test the connection": each prerequisite below is checked and its status shown.', 'grcmanager') }}</li>
     </ol>
+    {# #1086 : prérequis documentés par Microsoft (permissions d'application, licence du rapport MFA). #}
+    {% set labels = {
+      'mfa_report': __('Read the MFA methods of the accounts (MFA coverage)', 'grcmanager'),
+      'organization': __('Recognise the accounts from outside the organisation', 'grcmanager'),
+      'sites': __('List the SharePoint sites', 'grcmanager'),
+      'users': __('List the accounts and their OneDrive', 'grcmanager'),
+      'groups': __('List the Teams teams and their members', 'grcmanager'),
+      'files.read.all': __('See who can open the SharePoint and OneDrive files', 'grcmanager'),
+    } %}
+    <div class="table-responsive mb-3">
+      <table class="table table-sm table-vcenter mb-1" aria-describedby="grc-entra-graph-checks-hint">
+        <caption class="small text-muted" id="grc-entra-graph-checks-hint">
+          {% if g.checks.date %}
+            {{ __('Prerequisites checked on %s.', 'grcmanager')|format(g.checks.date) }}
+          {% else %}
+            {{ __('Prerequisites not checked yet: click "Test the connection".', 'grcmanager') }}
+          {% endif %}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ __('What it is used for', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Permission to grant', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Microsoft licence', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Status', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in g.checks.rows %}
+            <tr>
+              <td>{{ labels[row.key] ?? row.key }}</td>
+              <td><code>{{ row.permission }}</code></td>
+              <td>
+                {% if row.license %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate me-1"></i>{{ __('Entra ID P1 or P2 required', 'grcmanager') }}</span>
+                {% else %}
+                  <span class="text-muted">{{ __('None', 'grcmanager') }}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if row.status == 'ok' %}
+                  <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Granted', 'grcmanager') }}</span>
+                {% elseif row.status == 'missing_permission' %}
+                  <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-lock-off me-1"></i>{{ __('Permission missing: grant it, with admin consent', 'grcmanager') }}</span>
+                {% elseif row.status == 'missing_license' %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate-off me-1"></i>{{ __('Licence missing: import the CSV export instead', 'grcmanager') }}</span>
+                {% elseif row.status == 'error' %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Could not be checked', 'grcmanager') }}</span>
+                {% elseif row.key == 'files.read.all' %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Checked at the first reading of the sharing rights', 'grcmanager') }}</span>
+                {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Not checked', 'grcmanager') }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="small text-muted mb-0">{{ __('Without the Entra ID P1 or P2 licence, the MFA coverage stays available by importing the CSV export of the MFA methods; the sharing rights do not need this licence.', 'grcmanager') }}</p>
+    </div>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="col-md-4">
