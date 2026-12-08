@@ -22,7 +22,8 @@ Ne garde que les tactiques (ordre de la matrice), les techniques et sous-techniq
 « achieves », parent « specializes », plateformes, maturité) et les mesures d'atténuation (catégories,
 phases, techniques « mitigates » avec la précision de MITRE pour chacune). Modifications apportées
 (Apache 2.0, section 4 b) : études de cas, entités et logiciels retirés ; liens Markdown des
-descriptions ramenés à leur texte. Aucune donnée n'est ajoutée.
+descriptions ramenés à leur texte, renvois bibliographiques « [[...]] » retirés. Aucune donnée
+n'est ajoutée.
 
 Usage : python3 tools/atlas_compact.py <ATLAS-<version>.yaml> [resources/mitre-atlas.json]
 Dépendance : PyYAML (outil de maintenance, pas utilisé par le plugin).
@@ -39,14 +40,17 @@ SOURCE_URL = 'https://github.com/mitre-atlas/atlas-data'
 NOTICE = (
     'MITRE ATLAS(TM) data, Copyright 2021-2026 MITRE, licensed under the Apache License, Version 2.0 '
     '(resources/mitre-atlas-LICENSE.txt, http://www.apache.org/licenses/LICENSE-2.0). '
-    'Changes by GRC Manager: tactics, techniques and mitigations only; Markdown links turned into plain text.'
+    'Changes by GRC Manager: tactics, techniques and mitigations only; Markdown links turned into plain text, '
+    'citation markers removed.'
 )
 LINK = re.compile(r'\[([^\]]+)\]\([^)]*\)')
+# Renvois aux références bibliographiques de MITRE (« [[gemini-phishing]] »), non repris ici.
+CITATION = re.compile(r'[ \t]*\[\[[^\]]+\]\]')
 
 
 def plain(text):
-    """Texte d'une description, liens Markdown ramenés à leur libellé."""
-    return LINK.sub(r'\1', (text or '').strip())
+    """Texte d'une description, liens Markdown ramenés à leur libellé, sans renvois bibliographiques."""
+    return CITATION.sub('', LINK.sub(r'\1', (text or '').strip())).strip()
 
 
 def main(source, target):

@@ -17,7 +17,8 @@ limitations under the License.
 
 Changes made by GRC Manager for GLPI (December 2026, issue #880, tools/atlas_compact.py):
 tactics, techniques, sub-techniques and mitigations only (case studies, entities and software
-removed), converted from YAML to JSON, Markdown links turned into plain text.
+removed), converted from YAML to JSON, Markdown links turned into plain text, citation
+markers ("[[...]]") removed.
 
 Full text of the Apache License, Version 2.0:
 

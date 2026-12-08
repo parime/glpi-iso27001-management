@@ -82,6 +82,9 @@ final class MitreAtlas
     /** @var array<string, Mitigation>|null */
     private static ?array $mitigations = null;
 
+    /** @var array<string, list<array{id: string, name: string, how: string}>>|null */
+    private static ?array $byTechnique = null;
+
     private static ?string $path = null;
 
     /**
@@ -93,6 +96,7 @@ final class MitreAtlas
         self::$data = null;
         self::$techniques = null;
         self::$mitigations = null;
+        self::$byTechnique = null;
     }
 
     /**
@@ -201,17 +205,21 @@ final class MitreAtlas
      */
     public static function mitigationsFor(string $techniqueId): array
     {
-        $found = [];
-        foreach (self::mitigations() as $mitigation) {
-            foreach ($mitigation['techniques'] as $link) {
-                if ($link['id'] === $techniqueId) {
-                    $found[] = ['id' => $mitigation['id'], 'name' => $mitigation['name'], 'how' => $link['how']];
-                    break;
+        if (self::$byTechnique === null) {
+            $index = [];
+            foreach (self::mitigations() as $mitigation) {
+                foreach ($mitigation['techniques'] as $link) {
+                    $index[$link['id']][$mitigation['id']] ??= [
+                        'id'   => $mitigation['id'],
+                        'name' => $mitigation['name'],
+                        'how'  => $link['how'],
+                    ];
                 }
             }
+            self::$byTechnique = array_map('array_values', $index);
         }
 
-        return $found;
+        return self::$byTechnique[$techniqueId] ?? [];
     }
 
     /**

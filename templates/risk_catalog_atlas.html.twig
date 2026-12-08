@@ -16,7 +16,7 @@
    voir GlpiPlugin\\Grcmanager\\RiskAtlasTechnique::catalogData(). Données officielles de MITRE
    (Apache 2.0), mention de licence en pied de page. #}
 {% macro technique(t, small) %}
-   <details class="mb-1 grc-atlas-item" data-atlas-text="{{ (t.id ~ ' ' ~ t.name ~ ' ' ~ t.description ~ ' ' ~ t.mitigations|join(' '))|lower }}">
+   <details class="mb-1 grc-atlas-item">
       <summary>
          <code>{{ t.id }}</code> <span class="{{ small ? '' : 'fw-bold' }}">{{ t.name }}</span>
          <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1" title="{{ __('Maturity (MITRE)', 'grcmanager') }}">{{ t.maturity }}</span>
@@ -155,13 +155,10 @@
       }
       input.addEventListener('input', function () {
          var query = input.value.trim().toLowerCase();
+         // Le texte d'une technique comprend celui de ses sous-techniques : une technique reste
+         // visible dès qu'elle ou l'une d'elles correspond.
          root.querySelectorAll('.grc-atlas-item').forEach(function (item) {
-            var match = query === '' || item.dataset.atlasText.includes(query);
-            var childMatch = Array.prototype.some.call(
-               item.querySelectorAll('.grc-atlas-item'),
-               function (child) { return query !== '' && child.dataset.atlasText.includes(query); }
-            );
-            item.hidden = !(match || childMatch);
+            item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query);
          });
          root.querySelectorAll('.grc-atlas-tactic').forEach(function (tactic) {
             var visible = Array.prototype.some.call(
