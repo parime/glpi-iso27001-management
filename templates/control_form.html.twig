@@ -209,6 +209,14 @@
       {% endset %}
       {% set framework_rows = framework_rows|merge({'scf': fields.htmlField('', scf_html, __('SCF domains', 'grcmanager'), {'full_width': true})}) %}
    {% endif %}
+   {# Issue #617 : points de l'annexe du règlement d'exécution (UE) 2024/2690 (NIS2). #}
+   {% if nis2_2690 is defined and nis2_2690 is not empty %}
+      {% set nis2_2690_html %}
+         {% for c in nis2_2690 %}<span class="badge bg-purple-lt me-1">2024/2690 {{ c }}</span>{% endfor %}
+         {{ _self.referentials_hint(__('Indicative mapping made by this project: see', 'grcmanager'), referentials_url) }}
+      {% endset %}
+      {% set framework_rows = framework_rows|merge({'nis2_2690': fields.htmlField('', nis2_2690_html, __('NIS2 implementing regulation points', 'grcmanager'), {'full_width': true})}) %}
+   {% endif %}
    {# Issue #537 : exigences des référentiels personnalisés actifs qui citent cette mesure. #}
    {% for custom in custom_frameworks %}
       {% set custom_html %}

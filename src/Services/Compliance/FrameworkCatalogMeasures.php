@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
@@ -126,6 +127,13 @@ final class FrameworkCatalogMeasures
                 ScfCatalogDefaults::DOMAINS,
                 static fn (string $code): string => $code,
                 $language
+            ),
+            // Issue #617 : un point de l'annexe du règlement d'exécution (UE) 2024/2690 par ligne.
+            FrameworkSelection::NIS2_2690    => self::fromEntries(
+                Nis2ImplementingCatalogDefaults::requirements(),
+                static fn (string $code): string => $code,
+                $language,
+                'title_'
             ),
             default                          => [],
         };

@@ -46,6 +46,8 @@ parameters:
         # Issue #838 : règles des sauvegardes et client Veeam (transport injectable), PHP pur.
         - src/Services/Backup/BackupCoverageRules.php
         - src/Services/Backup/VeeamClient.php
+        # Issue #547 : règles des dossiers d'homologation (RGS, PSSIE), PHP pur.
+        - src/Services/Accreditation
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,
@@ -74,6 +76,9 @@ parameters:
         - src/Services/Risk/LossCriteriaConfig.php
         # Issue #541 : réglages de l'estimation financière (Config et Html de GLPI).
         - src/Services/Risk/FinancialEstimateSettings.php
+        # Issue #1183 : réglages de la simulation de Monte-Carlo (Config de GLPI). MonteCarloRules.php et
+        # SeededRandom.php, dans le même dossier, restent dans le périmètre : PHP pur.
+        - src/Services/Risk/MonteCarloSettings.php
         # Issue #109 : lit la table d'assetsign via le global $DB, Plugin et Session, même raison.
         - src/Services/Control/AssetsignEvidenceProvider.php
         # Issue #368 : lit les tables du plugin Wazuh via le global $DB, Plugin et Computer, même raison.
@@ -154,6 +159,9 @@ parameters:
         # Issue #160 : veille des vulnérabilités du parc (base, NVD, Config de GLPI), même
         # rationale. ParkVulnerabilityRules.php reste analysé : pur PHP.
         - src/Services/Cve/ParkVulnerabilitySync.php
+        # Issues #1338 et #1339 : correctifs des distributions et enregistrements CVE (base, Config
+        # de GLPI), même rationale. DpkgVersion, DistroFixRules et CveRecordRules restent analysés.
+        - src/Services/Cve/ParkCveSources.php
         # Issue #704 : réglages, cache et inventaire de la fin de support (base, Config de GLPI),
         # même rationale. Client, rapprochement et mise à jour du cache restent analysés : pur PHP.
         - src/Services/Lifecycle/EndOfLifeStore.php

@@ -36,10 +36,12 @@
                 <td>{{ row.text }}</td>
                 <td>
                   {% for control in row.controls %}
+                    {# Issue #617 : point du texte qui justifie la correspondance, entre parenthèses. #}
+                    {% set point_title = control.point|default('') ? __('Point %s of the text', 'grcmanager')|format(control.point) : '' %}
                     {% if control.id %}
-                      <a class="badge bg-azure-lt" href="{{ path('/plugins/grcmanager/front/control.form.php') }}?id={{ control.id }}">{{ control.code }}</a>
+                      <a class="badge bg-azure-lt" href="{{ path('/plugins/grcmanager/front/control.form.php') }}?id={{ control.id }}"{% if point_title %} title="{{ point_title }}"{% endif %}>{{ control.code }}{% if point_title %} ({{ control.point }}){% endif %}</a>
                     {% else %}
-                      <span class="badge bg-azure-lt">{{ control.code }}</span>
+                      <span class="badge bg-azure-lt"{% if point_title %} title="{{ point_title }}"{% endif %}>{{ control.code }}{% if point_title %} ({{ control.point }}){% endif %}</span>
                     {% endif %}
                   {% endfor %}
                 </td>
