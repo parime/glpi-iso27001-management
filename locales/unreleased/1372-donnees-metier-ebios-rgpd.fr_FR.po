@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d other business value you cannot see is not listed."
+msgid_plural "%d other business values you cannot see are not listed."
+msgstr[0] "%d autre valeur métier que vous ne pouvez pas voir n'est pas listée."
+msgstr[1] "%d autres valeurs métier que vous ne pouvez pas voir ne sont pas listées."
+
+msgid "%d processing activity of the GDPR record cites this data: choose \"Yes\"."
+msgid_plural "%d processing activities of the GDPR record cite this data: choose \"Yes\"."
+msgstr[0] "%d activité de traitement du registre RGPD cite cette donnée : choisissez « Oui »."
+msgstr[1] "%d activités de traitement du registre RGPD citent cette donnée : choisissez « Oui »."
+
+msgid "A processing activity of the GDPR record cites this data, but it is not marked as containing personal data."
+msgstr "Une activité de traitement du registre RGPD cite cette donnée, mais elle n'est pas marquée comme contenant des données personnelles."
+
+msgid "Business data of a business value"
+msgid_plural "Business data of business values"
+msgstr[0] "Donnée métier d'une valeur métier"
+msgstr[1] "Données métier des valeurs métier"
+
+msgid "Business data to link"
+msgstr "Donnée métier à relier"
+
+msgid "Choose the business data to link to the business value."
+msgstr "Choisissez la donnée métier à relier à la valeur métier."
+
+msgid "Describe a business data first"
+msgstr "Décrivez d'abord une donnée métier"
+
+msgid "Mark as containing personal data"
+msgstr "Marquer comme contenant des données personnelles"
+
+msgid "No EBIOS RM study you can see cites this data yet."
+msgstr "Aucune étude EBIOS RM que vous pouvez voir ne cite encore cette donnée."
+
+msgid "No business data yet: choose the data this value relies on (customer file, payroll...)."
+msgstr "Aucune donnée métier pour l'instant : choisissez les données sur lesquelles repose cette valeur (fichier clients, paie...)."
+
+msgid "Nothing is drawn by hand: the map reads what GLPI and GRC already know (network connections, virtual machines, installed software, appliances, GLPI impact analysis, dependencies of the business processes, the Business data layer filled from the business data register: where each data is stored and which processes use it). A missing link is completed in GLPI, on the process or on the business data; two connected switches do not spread the impact, declare it in the GLPI impact analysis."
+msgstr "Rien n'est dessiné à la main : la carte lit ce que GLPI et GRC connaissent déjà (connexions réseau, machines virtuelles, logiciels installés, applications, analyse d'impact de GLPI, dépendances des processus métier, couche Données métier alimentée par le registre des données métier : où chaque donnée est stockée et quels processus l'utilisent). Un lien manquant se complète dans GLPI, sur le processus ou sur la donnée métier ; deux switchs reliés ne propagent pas l'impact, déclarez-le dans l'analyse d'impact de GLPI."
+
+msgid "Open the EBIOS RM studies"
+msgstr "Ouvrir les études EBIOS RM"
+
+msgid "Processing activities of the GDPR record that use this business data. The link also shows on the processing activity, in its list of business data."
+msgstr "Activités de traitement du registre RGPD qui utilisent cette donnée métier. Le lien se voit aussi sur la fiche du traitement, dans sa liste de données métier."
+
+msgid "Shows the information system layer by layer, from the network to the business processes: network equipment and cables, VLAN and IP networks, servers, workstations and virtual machines, installed software and applications with their environment (production, test, pre-production), the business data they store or process, then the processes of the business impact analysis. Choose an item to see what its failure affects, up to the business data, the processes and their RTO, or what a process depends on, down to the network."
+msgstr "Montre le système d'information couche par couche, du réseau aux processus métier : matériels réseau et câbles, VLAN et réseaux IP, serveurs, postes et machines virtuelles, logiciels installés et applications avec leur environnement (production, recette, préproduction), les données métier qu'elles stockent ou traitent, puis les processus du BIA. Choisissez un élément pour voir ce que sa panne touche, jusqu'aux données métier, aux processus et à leur RTO, ou ce dont un processus dépend, jusqu'au réseau."
+
+msgid "The risk studies whose business values (workshop 1) rely on this data. To add one, open the study, workshop 1, and choose this data on the business value."
+msgstr "Les études de risques dont une valeur métier (atelier 1) repose sur cette donnée. Pour en ajouter une, ouvrez l'étude, atelier 1, et choisissez cette donnée sur la valeur métier."
+
+msgid "This business data is already linked to the business value."
+msgstr "Cette donnée métier est déjà reliée à la valeur métier."

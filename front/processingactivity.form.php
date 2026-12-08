@@ -54,6 +54,22 @@ if (isset($_POST['add'])) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
     }
     Html::back();
+} elseif (isset($_POST['link_item']) || isset($_POST['unlink_item'])) {
+    // Issue #1372 : même lien depuis l'onglet d'un incident ou d'une donnée métier (liste fermée de
+    // types, ProcessingActivity::getPickerItemtypes()). Contrôles dans setItemLink() : modifier
+    // l'élément et lire la fiche.
+    Session::checkRight(ProcessingActivity::$rightname, READ);
+    if (
+        !ProcessingActivity::setItemLink(
+            (int) ($_POST['plugin_grcmanager_processingactivities_id'] ?? 0),
+            (string) ($_POST['itemtype'] ?? ''),
+            (int) ($_POST['items_id'] ?? 0),
+            isset($_POST['link_item'])
+        )
+    ) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    Html::back();
 } elseif (isset($_POST['update'])) {
     $item->check((int) $_POST['id'], UPDATE);
     $item->update($_POST);

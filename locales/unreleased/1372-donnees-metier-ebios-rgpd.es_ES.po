@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d other business value you cannot see is not listed."
+msgid_plural "%d other business values you cannot see are not listed."
+msgstr[0] "%d otro valor de negocio que no puede ver no aparece."
+msgstr[1] "%d otros valores de negocio que no puede ver no aparecen."
+
+msgid "%d processing activity of the GDPR record cites this data: choose \"Yes\"."
+msgid_plural "%d processing activities of the GDPR record cite this data: choose \"Yes\"."
+msgstr[0] "%d actividad de tratamiento del registro RGPD cita este dato: elija «Sí»."
+msgstr[1] "%d actividades de tratamiento del registro RGPD citan este dato: elija «Sí»."
+
+msgid "A processing activity of the GDPR record cites this data, but it is not marked as containing personal data."
+msgstr "Una actividad de tratamiento del registro RGPD cita este dato, pero no está marcado como que contiene datos personales."
+
+msgid "Business data of a business value"
+msgid_plural "Business data of business values"
+msgstr[0] "Dato de negocio de un valor de negocio"
+msgstr[1] "Datos de negocio de valores de negocio"
+
+msgid "Business data to link"
+msgstr "Dato de negocio que vincular"
+
+msgid "Choose the business data to link to the business value."
+msgstr "Elija el dato de negocio que vincular al valor de negocio."
+
+msgid "Describe a business data first"
+msgstr "Describa primero un dato de negocio"
+
+msgid "Mark as containing personal data"
+msgstr "Marcar como que contiene datos personales"
+
+msgid "No EBIOS RM study you can see cites this data yet."
+msgstr "Ningún estudio EBIOS RM que pueda ver cita aún este dato."
+
+msgid "No business data yet: choose the data this value relies on (customer file, payroll...)."
+msgstr "Aún no hay datos de negocio: elija los datos en los que se basa este valor (fichero de clientes, nóminas...)."
+
+msgid "Nothing is drawn by hand: the map reads what GLPI and GRC already know (network connections, virtual machines, installed software, appliances, GLPI impact analysis, dependencies of the business processes, the Business data layer filled from the business data register: where each data is stored and which processes use it). A missing link is completed in GLPI, on the process or on the business data; two connected switches do not spread the impact, declare it in the GLPI impact analysis."
+msgstr "Nada se dibuja a mano: el mapa lee lo que GLPI y GRC ya conocen (conexiones de red, máquinas virtuales, software instalado, aplicaciones, análisis de impacto de GLPI, dependencias de los procesos de negocio, la capa Datos de negocio alimentada por el registro de datos de negocio: dónde se almacena cada dato y qué procesos lo usan). Un vínculo que falta se completa en GLPI, en el proceso o en el dato de negocio; dos switches conectados no propagan el impacto, declárelo en el análisis de impacto de GLPI."
+
+msgid "Open the EBIOS RM studies"
+msgstr "Abrir los estudios EBIOS RM"
+
+msgid "Processing activities of the GDPR record that use this business data. The link also shows on the processing activity, in its list of business data."
+msgstr "Actividades de tratamiento del registro RGPD que usan este dato de negocio. El vínculo también se ve en la actividad de tratamiento, en su lista de datos de negocio."
+
+msgid "Shows the information system layer by layer, from the network to the business processes: network equipment and cables, VLAN and IP networks, servers, workstations and virtual machines, installed software and applications with their environment (production, test, pre-production), the business data they store or process, then the processes of the business impact analysis. Choose an item to see what its failure affects, up to the business data, the processes and their RTO, or what a process depends on, down to the network."
+msgstr "Muestra el sistema de información capa por capa, de la red a los procesos de negocio: equipos de red y cables, VLAN y redes IP, servidores, puestos y máquinas virtuales, software instalado y aplicaciones con su entorno (producción, pruebas, preproducción), los datos de negocio que almacenan o tratan, y luego los procesos del análisis de impacto en el negocio. Elija un elemento para ver lo que afecta su avería, hasta los datos de negocio, los procesos y su RTO, o de qué depende un proceso, hasta la red."
+
+msgid "The risk studies whose business values (workshop 1) rely on this data. To add one, open the study, workshop 1, and choose this data on the business value."
+msgstr "Los estudios de riesgos cuyos valores de negocio (taller 1) se basan en este dato. Para añadir uno, abra el estudio, taller 1, y elija este dato en el valor de negocio."
+
+msgid "This business data is already linked to the business value."
+msgstr "Este dato de negocio ya está vinculado al valor de negocio."
