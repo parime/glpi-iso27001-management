@@ -35,6 +35,10 @@ use GlpiPlugin\Grcmanager\Services\Risk\WeightedQuestionnaire;
  * Propositions : seules les réponses validées sont proposées. Un mot-clé (ou une expression) dont
  * tous les mots figurent dans la question rapporte KEYWORD_POINTS ; chaque mot commun avec le sujet
  * ou la question type rapporte TITLE_POINTS ; chaque mot commun avec le texte de la réponse, 1 point.
+ *
+ * @phpstan-type AnswerIndex array{
+ *     id: int, keywords: list<list<string>>, title: array<string, int>, text: array<string, int>
+ * }
  */
 final class AnswerLibraryRules
 {
@@ -224,6 +228,52 @@ final class AnswerLibraryRules
     }
 
     /**
+     * Mots d'une réponse de la bibliothèque, découpés une fois pour toutes (issue #1149) : l'écran
+     * des réponses compare chaque question de la page à toute la bibliothèque, il ne redécoupe plus
+     * le texte de chaque réponse pour chaque question.
+     *
+     * @param array<string, mixed> $answer id, name, question, answer, keywords
+     * @return AnswerIndex
+     */
+    public static function indexAnswer(array $answer): array
+    {
+        $keywords = [];
+        foreach (preg_split('/\s*,\s*/u', (string) ($answer['keywords'] ?? '')) ?: [] as $keyword) {
+            $words = self::tokens($keyword);
+            if ($words !== []) {
+                $keywords[] = $words;
+            }
+        }
+
+        return [
+            'id'       => (int) ($answer['id'] ?? 0),
+            'keywords' => $keywords,
+            'title'    => array_flip(self::tokens(
+                ((string) ($answer['name'] ?? '')) . ' ' . ((string) ($answer['question'] ?? ''))
+            )),
+            'text'     => array_flip(self::tokens((string) ($answer['answer'] ?? ''))),
+        ];
+    }
+
+    /**
+     * Index des réponses validées de la bibliothèque, à préparer une fois par page.
+     *
+     * @param list<array<string, mixed>> $answers réponses de la bibliothèque (id, status, name...)
+     * @return list<AnswerIndex>
+     */
+    public static function index(array $answers): array
+    {
+        $index = [];
+        foreach ($answers as $answer) {
+            if (self::sanitizeStatus($answer['status'] ?? '') === self::STATUS_VALIDATED) {
+                $index[] = self::indexAnswer($answer);
+            }
+        }
+
+        return $index;
+    }
+
+    /**
      * Points d'une réponse de la bibliothèque pour une question.
      *
      * @param list<string>         $questionTokens tokens() de la question
@@ -231,21 +281,29 @@ final class AnswerLibraryRules
      */
     public static function score(array $questionTokens, array $answer): int
     {
+        return self::scoreIndexed($questionTokens, self::indexAnswer($answer));
+    }
+
+    /**
+     * Points d'une réponse déjà découpée par indexAnswer().
+     *
+     * @param list<string> $questionTokens tokens() de la question
+     * @param AnswerIndex  $entry          entrée de indexAnswer()
+     */
+    public static function scoreIndexed(array $questionTokens, array $entry): int
+    {
         if ($questionTokens === []) {
             return 0;
         }
         $inQuestion = array_flip($questionTokens);
         $score = 0;
-        foreach (preg_split('/\s*,\s*/u', (string) ($answer['keywords'] ?? '')) ?: [] as $keyword) {
-            $words = self::tokens($keyword);
-            if ($words !== [] && array_diff($words, $questionTokens) === []) {
+        foreach ($entry['keywords'] as $words) {
+            if (array_diff_key(array_flip($words), $inQuestion) === []) {
                 $score += self::KEYWORD_POINTS;
             }
         }
-        $title = self::tokens(((string) ($answer['name'] ?? '')) . ' ' . ((string) ($answer['question'] ?? '')));
-        $score += self::TITLE_POINTS * count(array_intersect_key(array_flip($title), $inQuestion));
-        $text = self::tokens((string) ($answer['answer'] ?? ''));
-        $score += min(self::TEXT_POINTS_MAX, count(array_intersect_key(array_flip($text), $inQuestion)));
+        $score += self::TITLE_POINTS * count(array_intersect_key($entry['title'], $inQuestion));
+        $score += min(self::TEXT_POINTS_MAX, count(array_intersect_key($entry['text'], $inQuestion)));
 
         return $score;
     }
@@ -258,15 +316,23 @@ final class AnswerLibraryRules
      */
     public static function suggest(string $question, array $answers, int $limit = self::MAX_SUGGESTIONS): array
     {
+        return self::suggestIndexed($question, self::index($answers), $limit);
+    }
+
+    /**
+     * Comme suggest(), sur un index préparé par index().
+     *
+     * @param list<AnswerIndex> $index entrées de index()
+     * @return list<array{id: int, score: int}>
+     */
+    public static function suggestIndexed(string $question, array $index, int $limit = self::MAX_SUGGESTIONS): array
+    {
         $tokens = self::tokens($question);
         $scored = [];
-        foreach ($answers as $answer) {
-            if (self::sanitizeStatus($answer['status'] ?? '') !== self::STATUS_VALIDATED) {
-                continue;
-            }
-            $score = self::score($tokens, $answer);
+        foreach ($index as $entry) {
+            $score = self::scoreIndexed($tokens, $entry);
             if ($score >= self::MIN_SCORE) {
-                $scored[] = ['id' => (int) $answer['id'], 'score' => $score];
+                $scored[] = ['id' => $entry['id'], 'score' => $score];
             }
         }
         usort($scored, static fn (array $x, array $y): int => $y['score'] <=> $x['score'] ?: $x['id'] <=> $y['id']);

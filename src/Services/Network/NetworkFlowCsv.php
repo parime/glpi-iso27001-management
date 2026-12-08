@@ -26,7 +26,9 @@ namespace GlpiPlugin\Grcmanager\Services\Network;
  *
  * Colonnes reconnues : nom, type, source, destination, protocole, ports, justification,
  * proprietaire (identifiant GLPI), date_fin (AAAA-MM-JJ ou JJ/MM/AAAA). Seules source et
- * destination sont obligatoires.
+ * destination sont obligatoires. Issue #832, facultatives : protocole_applicatif (clé ou nom, par
+ * exemple « https » ou « SSH / SFTP »), chiffre (oui / non), site_source et site_destination (nom
+ * ou nom complet d'un lieu GLPI).
  */
 final class NetworkFlowCsv
 {
@@ -40,6 +42,11 @@ final class NetworkFlowCsv
         'justification' => ['justification', 'motif', 'besoin', 'raison'],
         'owner'         => ['owner', 'proprietaire', 'responsable', 'login'],
         'date_end'      => ['date_end', 'date_fin', 'fin', 'expiration', 'end_date'],
+        // Issue #832 : colonnes facultatives du protocole applicatif, du chiffrement et des sites.
+        'app_protocol'  => ['app_protocol', 'protocole_applicatif', 'application_protocol'],
+        'is_encrypted'  => ['encrypted', 'is_encrypted', 'chiffre', 'chiffrement', 'encryption'],
+        'source_site'   => ['source_site', 'site_source', 'lieu_source'],
+        'destination_site' => ['destination_site', 'site_destination', 'lieu_destination'],
     ];
 
     private const TYPE_ALIASES = [
@@ -52,12 +59,15 @@ final class NetworkFlowCsv
         'partenaire' => 'partner_tunnel', 'partner' => 'partner_tunnel',
         'admin' => 'admin_access', 'administration' => 'admin_access', 'bastion' => 'admin_access',
         'sauvegarde' => 'backup', 'autre' => 'other',
+        // Issue #832 : VPN d'accès à distance.
+        'nomade' => 'remote_access', 'nomades' => 'remote_access', 'teletravail' => 'remote_access',
+        'remote_access' => 'remote_access', 'acces_distant' => 'remote_access', 'vpn_utilisateur' => 'remote_access',
     ];
 
     /**
      * @return array{rows: list<array{line: int, name: string, flow_type: string, source_label: string,
      *     destination_label: string, protocol: string, ports: string, justification: string, owner: string,
-     *     date_end: ?string}>, errors: list<array{line: int, message: string}>}
+     *     date_end: ?string, detail?: array<string, string>}>, errors: list<array{line: int, message: string}>}
      */
     public static function parse(string $content): array
     {
@@ -125,7 +135,8 @@ final class NetworkFlowCsv
      * @param array<string, string> $values
      * @return array{line: int, name: string, flow_type: string, source_label: string,
      *     destination_label: string, protocol: string, ports: string, justification: string, owner: string,
-     *     date_end: ?string}|string ligne prête, ou code d'erreur
+     *     date_end: ?string, detail?: array{app_protocol: string, is_encrypted: string, source_site: string,
+     *     destination_site: string}}|string ligne prête, ou code d'erreur
      */
     private static function buildRow(array $values, int $number): array|string
     {
@@ -150,7 +161,7 @@ final class NetworkFlowCsv
             $name = $source . ' → ' . $destination . ($ports !== 'any' ? ' (' . $ports . ')' : '');
         }
 
-        return [
+        $row = [
             'line'              => $number,
             'name'              => mb_substr($name, 0, 255),
             'flow_type'         => NetworkFlowRules::normalizeType($type),
@@ -162,6 +173,18 @@ final class NetworkFlowCsv
             'owner'             => $values['owner'] ?? '',
             'date_end'          => $dateEnd,
         ];
+        // Issue #832 : protocole applicatif, chiffrement et sites, si l'une des colonnes est remplie.
+        $detail = [
+            'app_protocol'     => NetworkFlowDetailRules::protocolFromText($values['app_protocol'] ?? ''),
+            'is_encrypted'     => NetworkFlowDetailRules::encryptionFromText($values['is_encrypted'] ?? ''),
+            'source_site'      => mb_substr($values['source_site'] ?? '', 0, 255),
+            'destination_site' => mb_substr($values['destination_site'] ?? '', 0, 255),
+        ];
+        if (array_filter($detail, static fn (string $value): bool => $value !== '') !== []) {
+            $row['detail'] = $detail;
+        }
+
+        return $row;
     }
 
     /**

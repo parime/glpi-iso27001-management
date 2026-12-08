@@ -56,6 +56,12 @@
       'add_field_html': hints.hint(__('For a temporary flow (migration, contractor).', 'grcmanager')),
    }) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments', 'grcmanager'), {'full_width': true}) }}
+   {# Issue #832 : protocole applicatif, chiffrement et sites #}
+   {{ include('@grcmanager/_network_flow_detail_fields.html.twig', {'detail': detail}) }}
+   {% if vpn.show %}
+      {# Issue #832 : VPN d'accès à distance et paramètres cryptographiques des tunnels #}
+      {{ include('@grcmanager/_network_flow_vpn_fields.html.twig', {'vpn': vpn, 'is_new': is_new}) }}
+   {% endif %}
    {% if not is_new %}
       {{ fields.htmlField('', checks, __('Checks', 'grcmanager'), {'full_width': true}) }}
    {% endif %}

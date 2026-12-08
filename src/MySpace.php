@@ -144,6 +144,8 @@ class MySpace extends CommonGLPI
             'obligation_review'    => [__('Obligation to review', 'grcmanager'), 'ti-scale'],
             'soa_approval'         => [__('SoA approval', 'grcmanager'), 'ti-signature'],
             'policy_approval'      => [__('Policy to approve', 'grcmanager'), 'ti-signature'],
+            // Issue #885 : modifications de cotation de risque à valider.
+            'rating_approval'      => [__('Risk rating change to validate', 'grcmanager'), 'ti-scale'],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],

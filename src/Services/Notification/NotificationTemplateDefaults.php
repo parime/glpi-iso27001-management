@@ -61,6 +61,7 @@ use GlpiPlugin\Grcmanager\ReadinessAlert;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskIndicator;
 use GlpiPlugin\Grcmanager\NotificationTargetRisk;
+use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTargetAlert;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\SoaVersion;
@@ -564,6 +565,18 @@ final class NotificationTemplateDefaults
                     NotificationTargetRisk::TARGET_RISK_MANAGERS,
                 ],
                 'Plan terminé, cible non atteinte', '',
+            ],
+            // Issue #885 : validation en plusieurs étapes d'une modification de cotation.
+            'risk_rating_request' => [
+                // Textes repris du code (événement, balises, onglet), déjà extraits pour la traduction.
+                Risk::class, RiskRatingRequest::REQUEST_EVENT, 'Rating change to validate', '',
+                [NotificationTargetRisk::TARGET_RATING_VALIDATORS],
+                'Modification de cotation à valider', '',
+            ],
+            'risk_rating_decision' => [
+                Risk::class, RiskRatingRequest::DECISION_EVENT, 'Rating change decided', '',
+                [NotificationTargetRisk::TARGET_RATING_REQUESTER, Notification::ITEM_USER],
+                'Modification de cotation tranchée', '',
             ],
             // Issue #877 : récapitulatif de ce qui attend la personne (« Mon espace GRC »), adressé à elle seule.
             'personal_digest' => [
@@ -1152,6 +1165,28 @@ final class NotificationTemplateDefaults
                     $line('Actions completed', '##risk.actionsdone##'),
                     $line('Effectiveness of the treatment', '##risk.effectiveness##'),
                 ], ['##risk.effectivenesshelp##'], '##risk.url##', $t('View the risk'), $head);
+
+            case 'risk_rating_request':
+                $title = $head('##risk.action##', '##risk.title##');
+
+                return self::simple($title, $title, [
+                    $line('Requested by', '##risk.ratingrequester##'),
+                    $line('Requested rating change', '##risk.ratingchange##'),
+                    $line('Reason for the change', '##risk.ratingcomment##'),
+                    $line('Validation step', '##risk.ratingstep##'),
+                ], [
+                    $t('A change to the probability or the impact of this risk (initial or residual) is applied only '
+                        . 'once each validation step has approved it. Until then, the current rating stays in force.'),
+                ], '##risk.ratingurl##', $t('See the request'), $head);
+
+            case 'risk_rating_decision':
+                $title = $head('##risk.action##', '##risk.title##');
+
+                return self::simple($title, $title, [
+                    $line('Decision', '##risk.ratingdecision##'),
+                    $line('Requested rating change', '##risk.ratingchange##'),
+                    $line('Decisions of the validators', '##risk.ratingdecisions##'),
+                ], [], '##risk.ratingurl##', $t('View the risk'), $head);
 
             case 'personal_digest':
                 return self::plain('##personaldigest.subject##', "##personaldigest.title##\n\n"

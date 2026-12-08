@@ -38,11 +38,15 @@ final class NetworkFlowRules
         'partner_tunnel',
         'admin_access',
         'backup',
+        // Issue #832 : VPN d'accès à distance (nomades, télétravail).
+        'remote_access',
         'other',
     ];
     public const DEFAULT_TYPE = 'internal';
 
-    public const PROTOCOLS = ['tcp', 'udp', 'tcp_udp', 'icmp', 'ipsec', 'any'];
+    // Issue #832 : protocoles de VPN (GRE, ESP, WireGuard, OpenVPN, SSL VPN) en plus d'IPsec.
+    public const PROTOCOLS = ['tcp', 'udp', 'tcp_udp', 'icmp', 'ipsec', 'esp', 'gre', 'wireguard', 'openvpn', 'sslvpn',
+        'any'];
     public const DEFAULT_PROTOCOL = 'tcp';
 
     /** Jours avant la date de fin pendant lesquels un flux est signalé « bientôt expiré ». */
@@ -94,7 +98,7 @@ final class NetworkFlowRules
     {
         $value = strtolower(str_replace(['/', ' ', '+'], '_', trim($value)));
         $aliases = ['tcp_udp' => 'tcp_udp', 'udp_tcp' => 'tcp_udp', 'both' => 'tcp_udp', '*' => 'any', 'all' => 'any',
-            'ip' => 'any', 'esp' => 'ipsec', 'ike' => 'ipsec'];
+            'ip' => 'any', 'ike' => 'ipsec', 'ssl_vpn' => 'sslvpn', 'ssl-vpn' => 'sslvpn', 'wg' => 'wireguard'];
         $value = $aliases[$value] ?? $value;
 
         return in_array($value, self::PROTOCOLS, true) ? $value : null;

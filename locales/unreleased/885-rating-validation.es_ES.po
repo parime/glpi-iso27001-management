@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s by %2$s on %3$s"
+msgstr "%1$s por %2$s el %3$s"
+
+msgid "%1$s, changed to %2$s"
+msgstr "%1$s, cambiado a %2$s"
+
+msgid "%1$s, on %2$s"
+msgstr "%1$s, el %2$s"
+
+msgid "A change to the probability or the impact (initial or residual) is sent for validation before being applied. Explain it here for the validators."
+msgstr "Un cambio de la probabilidad o del impacto (inicial o residual) se envía a validación antes de aplicarse. Explíquelo aquí para los validadores."
+
+msgid "A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force."
+msgstr "Un cambio de la probabilidad o del impacto de este riesgo (inicial o residual) solo se aplica cuando cada etapa de validación lo ha aprobado. Hasta entonces, la valoración actual sigue vigente."
+
+msgid "A rating change is awaiting validation: the values above are the current rating, still in force. Another change can be requested once this one is closed."
+msgstr "Un cambio de valoración está pendiente de validación: los valores anteriores son la valoración actual, todavía vigente. Se podrá solicitar otro cambio cuando este se cierre."
+
+msgid "After"
+msgstr "Después"
+
+msgid "Approve this step"
+msgstr "Aprobar esta etapa"
+
+msgid "Approved and applied"
+msgstr "Aprobado y aplicado"
+
+msgid "Awaiting validation"
+msgstr "Pendiente de validación"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "Change the probability or the impact on the risk form: the change will be sent for validation."
+msgstr "Cambie la probabilidad o el impacto en la ficha del riesgo: el cambio se enviará a validación."
+
+msgid "Choose a validating group for each step."
+msgstr "Elija un grupo validador para cada etapa."
+
+msgid "Decisions of the validators"
+msgstr "Decisiones de los validadores"
+
+msgid "Enable the validation of rating changes"
+msgstr "Activar la validación de los cambios de valoración"
+
+msgid "History of the rating changes"
+msgstr "Historial de los cambios de valoración"
+
+msgid "No closed request yet."
+msgstr "Todavía no hay ninguna solicitud cerrada."
+
+msgid "No rating change awaiting validation"
+msgstr "Ningún cambio de valoración pendiente"
+
+msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
+msgstr "Solo un miembro del grupo de la etapa actual puede validarla, y nunca la persona que hizo la solicitud."
+
+msgid "Only the groups of the first steps, up to this number, are used."
+msgstr "Solo se usan los grupos de las primeras etapas, hasta este número."
+
+msgid "Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned."
+msgstr "Opcional. Una vez activada, un cambio de la probabilidad o del impacto de un riesgo existente (inicial o residual), desde la ficha del riesgo, una modificación masiva, la importación CSV o la API, no se aplica directamente: espera a que un miembro del grupo de cada etapa, en orden, lo haya aprobado, y nunca la persona que lo hizo. Un rechazo, con su motivo, mantiene la valoración actual. La valoración de un riesgo nuevo no está afectada."
+
+msgid "Person who requested the rating change"
+msgstr "Persona que solicitó el cambio de valoración"
+
+msgid "Rating change decided"
+msgstr "Cambio de valoración decidido"
+
+msgid "Rating change in progress"
+msgstr "Cambio de valoración en curso"
+
+msgid "Rating change to validate"
+msgstr "Cambio de valoración por validar"
+
+msgid "Rating validation"
+msgstr "Validación de la valoración"
+
+msgid "Rating validation settings saved."
+msgstr "Ajustes de la validación de la valoración guardados."
+
+msgid "Reason for the change"
+msgstr "Motivo del cambio"
+
+msgid "Reason for the rating change"
+msgstr "Motivo del cambio de valoración"
+
+msgid "Reject the change"
+msgstr "Rechazar el cambio"
+
+msgid "Rejection recorded: the current rating is unchanged."
+msgstr "Rechazo registrado: la valoración actual no cambia."
+
+msgid "Request withdrawn: the current rating is unchanged."
+msgstr "Solicitud retirada: la valoración actual no cambia."
+
+msgid "Requested by %1$s on %2$s"
+msgstr "Solicitado por %1$s el %2$s"
+
+msgid "Requested rating change"
+msgstr "Cambio de valoración solicitado"
+
+msgid "Risk rating change to validate"
+msgstr "Cambio de valoración de riesgo por validar"
+
+msgid "See the request"
+msgstr "Ver la solicitud"
+
+msgid "Step %1$d of %2$d"
+msgstr "Etapa %1$d de %2$d"
+
+msgid "Step %1$d: %2$s"
+msgstr "Etapa %1$d: %2$s"
+
+msgid "The members of the validating groups need the read right on the risk register. Disabling the validation cancels the changes still awaiting it."
+msgstr "Los miembros de los grupos validadores necesitan el derecho de lectura sobre el registro de riesgos. Desactivar la validación cancela los cambios que aún la esperan."
+
+msgid "The rating could not be applied: the request stays at this step."
+msgstr "No se pudo aplicar la valoración: la solicitud permanece en esta etapa."
+
+msgid "The rating of the risk \"%s\" was not changed: a rating change is already awaiting validation. It must be approved, rejected or withdrawn first (tab \"Rating validation\")."
+msgstr "La valoración del riesgo «%s» no se ha cambiado: ya hay un cambio de valoración pendiente de validación. Primero debe aprobarse, rechazarse o retirarse (pestaña «Validación de la valoración»)."
+
+msgid "The size of the risk matrix has changed since the request: it was cancelled. Change the rating again on the risk."
+msgstr "El tamaño de la matriz de riesgos ha cambiado desde la solicitud: se ha cancelado. Vuelva a cambiar la valoración en el riesgo."
+
+msgid "The validation of rating changes is not enabled: the rating is changed directly on the risk form."
+msgstr "La validación de los cambios de valoración no está activada: la valoración se cambia directamente en la ficha del riesgo."
+
+msgid "This request cannot be withdrawn."
+msgstr "Esta solicitud no se puede retirar."
+
+msgid "This request is not awaiting your validation."
+msgstr "Esta solicitud no espera su validación."
+
+msgid "Validating group of step %d"
+msgstr "Grupo validador de la etapa %d"
+
+msgid "Validation of rating changes"
+msgstr "Validación de los cambios de valoración"
+
+msgid "Validation recorded."
+msgstr "Validación registrada."
+
+msgid "Validation step"
+msgstr "Etapa de validación"
+
+msgid "Validators of the current step"
+msgstr "Validadores de la etapa actual"
+
+msgid "You made this request: another person, member of the group of the step, must validate it."
+msgstr "Usted hizo esta solicitud: otra persona, miembro del grupo de la etapa, debe validarla."
+
+msgid "Your comment (required to reject)"
+msgstr "Su comentario (obligatorio para rechazar)"
+
+msgid "%d rating change awaiting validation was cancelled."
+msgid_plural "%d rating changes awaiting validation were cancelled."
+msgstr[0] "Se ha cancelado %d cambio de valoración pendiente."
+msgstr[1] "Se han cancelado %d cambios de valoración pendientes."
+
+msgid "The rating change of the risk \"%1$s\" was sent for validation (%2$d step). The current rating stays in force until it is approved."
+msgid_plural "The rating change of the risk \"%1$s\" was sent for validation (%2$d steps). The current rating stays in force until it is approved."
+msgstr[0] "El cambio de valoración del riesgo «%1$s» se ha enviado a validación (%2$d etapa). La valoración actual sigue vigente hasta su aprobación."
+msgstr[1] "El cambio de valoración del riesgo «%1$s» se ha enviado a validación (%2$d etapas). La valoración actual sigue vigente hasta su aprobación."

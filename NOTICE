@@ -38,3 +38,17 @@ faux serveur et ses tests) est adapté du pilote LibreNMS du plugin GLPI « NMS 
 Portions Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 ou ultérieure.
 Modifications (décembre 2026, issue #1284) : lectures seulement, client et analyse réunis en une
 classe qui implémente MonitoringDriver, appels par Http::send(), sans filtre de groupes d'équipements.
+
+The PRTG driver of Monitoring (NMS) (src/Services/Monitoring/PrtgDriver.php, with its fake server
+and tests) is adapted from the PRTG driver of the "NMS Integration" GLPI plugin, Portions
+Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 or later. Changes
+(December 2026, issue #1284): classic API read path only (/api/table.json), client and parsers
+merged into one class implementing MonitoringDriver, calls through Http::send(), API key in the
+Authorization header only, no group filter, no user name and passhash mode.
+
+Le pilote PRTG de la Supervision (NMS) (src/Services/Monitoring/PrtgDriver.php, avec son faux
+serveur et ses tests) est adapté du pilote PRTG du plugin GLPI « NMS Integration », Portions
+Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 ou ultérieure. Modifications
+(décembre 2026, issue #1284) : seule lecture de l'API classique (/api/table.json), client et
+analyse réunis en une classe qui implémente MonitoringDriver, appels par Http::send(), clé d'API
+dans l'en-tête Authorization seulement, sans filtre de groupes ni mode identifiant et passhash.
