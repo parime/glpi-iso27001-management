@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$s by %2$s on %3$s"
+msgstr "%1$s por %2$s em %3$s"
+
+msgid "%1$s, changed to %2$s"
+msgstr "%1$s, alterado para %2$s"
+
+msgid "%1$s, on %2$s"
+msgstr "%1$s, em %2$s"
+
+msgid "A change to the probability or the impact (initial or residual) is sent for validation before being applied. Explain it here for the validators."
+msgstr "Uma alteração da probabilidade ou do impacto (inicial ou residual) é enviada para validação antes de ser aplicada. Explique-a aqui para os validadores."
+
+msgid "A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force."
+msgstr "Uma alteração da probabilidade ou do impacto deste risco (inicial ou residual) só é aplicada depois de aprovada por cada etapa de validação. Até lá, a classificação atual continua em vigor."
+
+msgid "A rating change is awaiting validation: the values above are the current rating, still in force. Another change can be requested once this one is closed."
+msgstr "Uma alteração de classificação aguarda validação: os valores acima são a classificação atual, ainda em vigor. Outra alteração poderá ser pedida quando esta for encerrada."
+
+msgid "After"
+msgstr "Depois"
+
+msgid "Approve this step"
+msgstr "Aprovar esta etapa"
+
+msgid "Approved and applied"
+msgstr "Aprovada e aplicada"
+
+msgid "Awaiting validation"
+msgstr "Aguardando validação"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "Change the probability or the impact on the risk form: the change will be sent for validation."
+msgstr "Altere a probabilidade ou o impacto na ficha do risco: a alteração será enviada para validação."
+
+msgid "Choose a validating group for each step."
+msgstr "Escolha um grupo validador para cada etapa."
+
+msgid "Decisions of the validators"
+msgstr "Decisões dos validadores"
+
+msgid "Enable the validation of rating changes"
+msgstr "Ativar a validação das alterações de classificação"
+
+msgid "History of the rating changes"
+msgstr "Histórico das alterações de classificação"
+
+msgid "No closed request yet."
+msgstr "Ainda não há pedidos encerrados."
+
+msgid "No rating change awaiting validation"
+msgstr "Nenhuma alteração de classificação pendente"
+
+msgid "Only a member of the group of the current step can validate it, and never the person who made the request."
+msgstr "Apenas um membro do grupo da etapa atual pode validá-la, e nunca a pessoa que fez o pedido."
+
+msgid "Only the groups of the first steps, up to this number, are used."
+msgstr "Apenas são usados os grupos das primeiras etapas, até este número."
+
+msgid "Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned."
+msgstr "Opcional. Quando ativada, uma alteração da probabilidade ou do impacto de um risco existente (inicial ou residual), a partir da ficha do risco, de uma modificação em massa, da importação CSV ou da API, não é aplicada diretamente: aguarda que um membro do grupo de cada etapa, por ordem, a tenha aprovado, e nunca a pessoa que a fez. Uma recusa, com o seu motivo, mantém a classificação atual. A classificação de um novo risco não é abrangida."
+
+msgid "Person who requested the rating change"
+msgstr "Pessoa que pediu a alteração de classificação"
+
+msgid "Rating change decided"
+msgstr "Alteração de classificação decidida"
+
+msgid "Rating change in progress"
+msgstr "Alteração de classificação em curso"
+
+msgid "Rating change to validate"
+msgstr "Alteração de classificação a validar"
+
+msgid "Rating validation"
+msgstr "Validação da classificação"
+
+msgid "Rating validation settings saved."
+msgstr "Definições da validação da classificação guardadas."
+
+msgid "Reason for the change"
+msgstr "Motivo da alteração"
+
+msgid "Reason for the rating change"
+msgstr "Motivo da alteração de classificação"
+
+msgid "Reject the change"
+msgstr "Recusar a alteração"
+
+msgid "Rejection recorded: the current rating is unchanged."
+msgstr "Recusa registada: a classificação atual mantém-se."
+
+msgid "Request withdrawn: the current rating is unchanged."
+msgstr "Pedido retirado: a classificação atual mantém-se."
+
+msgid "Requested by %1$s on %2$s"
+msgstr "Pedido por %1$s em %2$s"
+
+msgid "Requested rating change"
+msgstr "Alteração de classificação pedida"
+
+msgid "Risk rating change to validate"
+msgstr "Alteração de classificação de risco a validar"
+
+msgid "See the request"
+msgstr "Ver o pedido"
+
+msgid "Step %1$d of %2$d"
+msgstr "Etapa %1$d de %2$d"
+
+msgid "Step %1$d: %2$s"
+msgstr "Etapa %1$d: %2$s"
+
+msgid "The members of the validating groups need the read right on the risk register. Disabling the validation cancels the changes still awaiting it."
+msgstr "Os membros dos grupos validadores precisam do direito de leitura sobre o registo de riscos. Desativar a validação cancela as alterações que ainda a aguardam."
+
+msgid "The rating could not be applied: the request stays at this step."
+msgstr "Não foi possível aplicar a classificação: o pedido permanece nesta etapa."
+
+msgid "The rating of the risk \"%s\" was not changed: a rating change is already awaiting validation. It must be approved, rejected or withdrawn first (tab \"Rating validation\")."
+msgstr "A classificação do risco «%s» não foi alterada: já há uma alteração de classificação a aguardar validação. Primeiro tem de ser aprovada, recusada ou retirada (separador «Validação da classificação»)."
+
+msgid "The size of the risk matrix has changed since the request: it was cancelled. Change the rating again on the risk."
+msgstr "O tamanho da matriz de riscos mudou desde o pedido: foi cancelado. Altere de novo a classificação no risco."
+
+msgid "The validation of rating changes is not enabled: the rating is changed directly on the risk form."
+msgstr "A validação das alterações de classificação não está ativada: a classificação é alterada diretamente na ficha do risco."
+
+msgid "This request cannot be withdrawn."
+msgstr "Este pedido não pode ser retirado."
+
+msgid "This request is not awaiting your validation."
+msgstr "Este pedido não aguarda a sua validação."
+
+msgid "Validating group of step %d"
+msgstr "Grupo validador da etapa %d"
+
+msgid "Validation of rating changes"
+msgstr "Validação das alterações de classificação"
+
+msgid "Validation recorded."
+msgstr "Validação registada."
+
+msgid "Validation step"
+msgstr "Etapa de validação"
+
+msgid "Validators of the current step"
+msgstr "Validadores da etapa atual"
+
+msgid "You made this request: another person, member of the group of the step, must validate it."
+msgstr "Fez este pedido: outra pessoa, membro do grupo da etapa, tem de o validar."
+
+msgid "Your comment (required to reject)"
+msgstr "O seu comentário (obrigatório para recusar)"
+
+msgid "%d rating change awaiting validation was cancelled."
+msgid_plural "%d rating changes awaiting validation were cancelled."
+msgstr[0] "%d alteração de classificação pendente foi cancelada."
+msgstr[1] "%d alterações de classificação pendentes foram canceladas."
+
+msgid "The rating change of the risk \"%1$s\" was sent for validation (%2$d step). The current rating stays in force until it is approved."
+msgid_plural "The rating change of the risk \"%1$s\" was sent for validation (%2$d steps). The current rating stays in force until it is approved."
+msgstr[0] "A alteração de classificação do risco «%1$s» foi enviada para validação (%2$d etapa). A classificação atual continua em vigor até ser aprovada."
+msgstr[1] "A alteração de classificação do risco «%1$s» foi enviada para validação (%2$d etapas). A classificação atual continua em vigor até ser aprovada."

@@ -27,6 +27,24 @@ final class NetworkFlowCsvTest extends TestCase
         self::assertSame('Site A → Site B (10000-10010)', $result['rows'][1]['name'], 'Nom construit si absent.');
     }
 
+    /** Issue #832, lot 2 : colonnes facultatives du protocole applicatif, du chiffrement et des sites. */
+    public function testOptionalApplicationProtocolEncryptionAndSites(): void
+    {
+        $csv = "Source;Destination;Ports;Protocole applicatif;Chiffré;Site source;Site destination\n"
+            . "Bureau;Serveur;23;Telnet;non;Paris;Lyon\n"
+            . "Bureau;Serveur;443;;;;\n";
+        $result = NetworkFlowCsv::parse($csv);
+
+        self::assertSame([], $result['errors']);
+        self::assertSame([
+            'app_protocol'     => 'telnet',
+            'is_encrypted'     => 'no',
+            'source_site'      => 'Paris',
+            'destination_site' => 'Lyon',
+        ], $result['rows'][0]['detail']);
+        self::assertArrayNotHasKey('detail', $result['rows'][1], 'Colonnes vides : rien à enregistrer.');
+    }
+
     public function testEnglishHeaderWithCommasAndQuotedValues(): void
     {
         $csv = "name,source,destination,protocol,ports,justification\n"
