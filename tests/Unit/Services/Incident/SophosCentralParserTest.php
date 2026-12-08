@@ -31,12 +31,21 @@ final class SophosCentralParserTest extends TestCase
     {
         $who = SophosCentralParser::whoami((string) json_encode([
             'id' => '57ca9a6b-885f-4e36-95ec-290548c26059', 'idType' => 'tenant',
-            'apiHosts' => ['global' => 'https://api.central.sophos.com', 'dataRegion' => 'https://api-us03.central.sophos.com'],
+            'apiHosts' => [
+                'global'     => 'https://api.central.sophos.com',
+                'dataRegion' => 'https://api-us03.central.sophos.com',
+            ],
         ]));
 
         self::assertSame('tenant', $who['type'] ?? '');
-        self::assertSame('https://api-us03.central.sophos.com', SophosCentralParser::normalizeDataRegion($who['data_region'] ?? ''));
-        self::assertSame('https://api-eu02.central.sophos.com', SophosCentralParser::normalizeDataRegion('https://api-eu02.central.sophos.com/'));
+        self::assertSame(
+            'https://api-us03.central.sophos.com',
+            SophosCentralParser::normalizeDataRegion($who['data_region'] ?? '')
+        );
+        self::assertSame(
+            'https://api-eu02.central.sophos.com',
+            SophosCentralParser::normalizeDataRegion('https://api-eu02.central.sophos.com/')
+        );
         foreach (
             [
                 'http://api-eu01.central.sophos.com', 'https://api-eu01.central.sophos.com.example.test',
@@ -51,14 +60,19 @@ final class SophosCentralParserTest extends TestCase
 
     public function testTokenIsReadFromTheDocumentedAnswer(): void
     {
-        self::assertSame('abc.def', SophosCentralParser::token('{"access_token":"abc.def","expires_in":3600,"token_type":"bearer"}'));
+        self::assertSame(
+            'abc.def',
+            SophosCentralParser::token('{"access_token":"abc.def","expires_in":3600,"token_type":"bearer"}')
+        );
         self::assertNull(SophosCentralParser::token('{"errorCode":"success"}'));
         self::assertNull(SophosCentralParser::token('not json'));
     }
 
     public function testPageReadsTheNextKeyAndTheOptionalItemCount(): void
     {
-        $page = SophosCentralParser::page('{"pages":{"fromKey":"3cc3deef","nextKey":"49bbba02","size":50,"maxSize":100},"items":[{"id":"a"}]}');
+        $page = SophosCentralParser::page(
+            '{"pages":{"fromKey":"3cc3deef","nextKey":"49bbba02","size":50,"maxSize":100},"items":[{"id":"a"}]}'
+        );
         self::assertSame('49bbba02', $page['next_key'] ?? null);
         self::assertNull($page['total'] ?? null);
         self::assertCount(1, $page['items'] ?? []);
@@ -93,7 +107,8 @@ final class SophosCentralParserTest extends TestCase
         self::assertNull($endpoint['tamper_protection']);
         self::assertSame('2.4.0', $endpoint['agent_version']);
         self::assertStringContainsString('interceptX 2.0.14', $endpoint['products']);
-        self::assertSame('unknown', SophosCentralParser::endpoint(['id' => 'x', 'health' => ['overall' => 'odd']])['health'] ?? '');
+        $odd = SophosCentralParser::endpoint(['id' => 'x', 'health' => ['overall' => 'odd']]);
+        self::assertSame('unknown', $odd['health'] ?? '');
         self::assertNull(SophosCentralParser::endpoint(['hostname' => 'sans-id']));
     }
 

@@ -120,14 +120,20 @@ final class SophosCentralBlock extends ConfigBlock
             return;
         }
         $test = SophosCentralConfig::client()->testConnection();
-        SophosCentralConfig::saveChecks($test['checks'], (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
+        SophosCentralConfig::saveChecks(
+            $test['checks'],
+            (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'))
+        );
         if (!$test['ok']) {
             Session::addMessageAfterRedirect(htmlescape(SophosCentralAlert::errorLabel($test['error'])), false, ERROR);
 
             return;
         }
         $message = sprintf(
-            __('Connection to Sophos Central succeeded: %1$s protected computer(s) and %2$s alert(s) visible.', 'grcmanager'),
+            __(
+                'Connection to Sophos Central succeeded: %1$s protected computer(s) and %2$s alert(s) visible.',
+                'grcmanager'
+            ),
             $test['endpoints'] === null ? '?' : (string) $test['endpoints'],
             $test['alerts'] === null ? '?' : (string) $test['alerts']
         );

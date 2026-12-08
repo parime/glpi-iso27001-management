@@ -143,7 +143,10 @@ final class SophosCentralClientTest extends TestCase
         self::assertSame(2, $fetch['pages']);
         self::assertCount(4, array_unique($seen));
         // Postes : taille de page non envoyée (valeur par défaut documentée) ; deuxième page par clé.
-        $pages = array_values(array_filter($this->calls, static fn (array $c): bool => str_contains($c['url'], '/endpoints')));
+        $pages = array_values(array_filter(
+            $this->calls,
+            static fn (array $c): bool => str_contains($c['url'], '/endpoints')
+        ));
         self::assertStringNotContainsString('pageSize', $pages[0]['url']);
         self::assertStringContainsString('pageFromKey=2', $pages[1]['url']);
     }

@@ -144,7 +144,11 @@ final class SophosCentralConfig
     public static function saveChecks(array $results, string $date): void
     {
         Config::setConfigurationValues(self::CONTEXT, [
-            self::CHECKS_KEY => EdrPrerequisites::encode(array_keys(SophosCentralClient::PREREQUISITES), $results, $date),
+            self::CHECKS_KEY => EdrPrerequisites::encode(
+                array_keys(SophosCentralClient::PREREQUISITES),
+                $results,
+                $date
+            ),
         ]);
     }
 

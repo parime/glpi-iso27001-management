@@ -52,7 +52,11 @@ foreach ($edrConnectors as $prefix => $connector) {
     if (isset($_POST[$prefix . '_import']) || isset($_POST[$prefix . '_ignore'])) {
         $ids = array_values(array_filter(array_map('intval', (array) ($_POST[$prefix . '_ids'] ?? []))));
         if ($ids === []) {
-            Session::addMessageAfterRedirect(htmlescape(__('Select at least one alert.', 'grcmanager')), false, WARNING);
+            Session::addMessageAfterRedirect(
+                htmlescape(__('Select at least one alert.', 'grcmanager')),
+                false,
+                WARNING
+            );
         } elseif (isset($_POST[$prefix . '_import'])) {
             $result = $connector::importProposals($ids);
             Session::addMessageAfterRedirect(htmlescape(sprintf(

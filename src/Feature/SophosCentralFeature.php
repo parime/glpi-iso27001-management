@@ -131,7 +131,10 @@ final class SophosCentralFeature implements ControlEvidenceProvider, AssetSecuri
         if ((int) $endpoint['is_active'] !== 1) {
             return [
                 'status'  => Rules::STATUS_WARNING,
-                'summary' => __('Sophos Central has not heard from this computer recently: it may no longer be protected.', 'grcmanager'),
+                'summary' => __(
+                    'Sophos Central has not heard from this computer recently: it may no longer be protected.',
+                    'grcmanager'
+                ),
                 'facts'   => $facts,
                 'url'     => $url,
             ];

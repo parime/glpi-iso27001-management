@@ -118,7 +118,10 @@ class SophosCentralAlert extends SophosCentralAlertBase
     public static function cronInfo(string $name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Sophos Central: reads the protected computers and new alerts (read only)', 'grcmanager')]
+            ? ['description' => __(
+                'Sophos Central: reads the protected computers and new alerts (read only)',
+                'grcmanager'
+            )]
             : [];
     }
 
@@ -224,7 +227,12 @@ class SophosCentralAlert extends SophosCentralAlertBase
             $DB->delete(self::AGENTS_TABLE, $seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]]);
         }
 
-        return ['items' => $fetch['items'], 'new' => $new, 'complete' => $fetch['complete'], 'error' => $fetch['error']];
+        return [
+            'items'    => $fetch['items'],
+            'new'      => $new,
+            'complete' => $fetch['complete'],
+            'error'    => $fetch['error'],
+        ];
     }
 
     /**
@@ -260,7 +268,12 @@ class SophosCentralAlert extends SophosCentralAlertBase
             SophosCentralConfig::setAlertsSince($latest);
         }
 
-        return ['items' => $fetch['items'], 'new' => $new, 'complete' => $fetch['complete'], 'error' => $fetch['error']];
+        return [
+            'items'    => $fetch['items'],
+            'new'      => $new,
+            'complete' => $fetch['complete'],
+            'error'    => $fetch['error'],
+        ];
     }
 
     /**

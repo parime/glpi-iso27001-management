@@ -200,7 +200,11 @@ final class SentinelOneConfig
     public static function saveChecks(array $results, string $date): void
     {
         Config::setConfigurationValues(self::CONTEXT, [
-            self::CHECKS_KEY => EdrPrerequisites::encode(array_keys(SentinelOneClient::PREREQUISITES), $results, $date),
+            self::CHECKS_KEY => EdrPrerequisites::encode(
+                array_keys(SentinelOneClient::PREREQUISITES),
+                $results,
+                $date
+            ),
         ]);
     }
 
@@ -212,7 +216,10 @@ final class SentinelOneConfig
      */
     public static function checks(): array
     {
-        return EdrPrerequisites::decode((string) (self::values()[self::CHECKS_KEY] ?? ''), SentinelOneClient::PREREQUISITES);
+        return EdrPrerequisites::decode(
+            (string) (self::values()[self::CHECKS_KEY] ?? ''),
+            SentinelOneClient::PREREQUISITES
+        );
     }
 
     /** État affiché d'un code d'erreur de vérification. */

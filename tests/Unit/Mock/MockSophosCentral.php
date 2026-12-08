@@ -216,7 +216,15 @@ final class MockSophosCentral
     {
         return [
             $this->endpoint('4f725e46-a174-45a7-a352-49ed15840ab1', 'POSTE-SOPHOS-01', 'good', true, 1, 'windows'),
-            $this->endpoint('5a8c2e10-1b2c-4d3e-8f90-0a1b2c3d4e02', 'MAC-SOPHOS-02', 'bad', true, 2, 'macOS', 'C02FICTIF02'),
+            $this->endpoint(
+                '5a8c2e10-1b2c-4d3e-8f90-0a1b2c3d4e02',
+                'MAC-SOPHOS-02',
+                'bad',
+                true,
+                2,
+                'macOS',
+                'C02FICTIF02',
+            ),
             $this->endpoint('6b9d3f21-2c3d-4e4f-9a01-1b2c3d4e5f03', 'SRV-SOPHOS-03', 'suspicious', false, 3, 'linux'),
             // Poste silencieux depuis 30 jours : pas compté actif.
             $this->endpoint('7cae4032-3d4e-4f50-8b12-2c3d4e5f6a04', 'POSTE-ANCIEN-04', 'unknown', null, 30, 'windows'),
@@ -250,7 +258,9 @@ final class MockSophosCentral
             ],
             'os'       => [
                 'isServer' => $platform === 'linux', 'platform' => $platform,
-                'name' => $platform === 'macOS' ? 'macOS Sonoma' : ($platform === 'linux' ? 'Ubuntu 24.04' : 'Windows 11 Pro'),
+                'name' => $platform === 'macOS'
+                    ? 'macOS Sonoma'
+                    : ($platform === 'linux' ? 'Ubuntu 24.04' : 'Windows 11 Pro'),
                 'majorVersion' => 10, 'minorVersion' => 0, 'build' => 17134,
             ],
             'ipv4Addresses'    => ['10.10.10.100'],
@@ -281,11 +291,43 @@ final class MockSophosCentral
     private function alerts(string $from): array
     {
         $alerts = [
-            $this->alert('a5ded91c-6575-435c-a6b4-64b94f904801', 'malware', 'high', 'Event::Endpoint::Threat', 'POSTE-SOPHOS-01', '4f725e46-a174-45a7-a352-49ed15840ab1', 5),
-            $this->alert('f9415c5f-e0e9-41d7-8126-1956223a6602', 'pua', 'medium', 'Event::Endpoint::PUADetected', 'MAC-SOPHOS-02', '5a8c2e10-1b2c-4d3e-8f90-0a1b2c3d4e02', 4),
-            $this->alert('b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d03', 'runtimeDetections', 'high', 'Event::Endpoint::CoreSuspiciousBehaviour', 'HOTE-INCONNU-99', '9f0e1d2c-3b4a-4c5d-8e6f-7a8b9c0d1e99', 3),
+            $this->alert(
+                'a5ded91c-6575-435c-a6b4-64b94f904801',
+                'malware',
+                'high',
+                'Event::Endpoint::Threat',
+                'POSTE-SOPHOS-01',
+                '4f725e46-a174-45a7-a352-49ed15840ab1',
+                5,
+            ),
+            $this->alert(
+                'f9415c5f-e0e9-41d7-8126-1956223a6602',
+                'pua',
+                'medium',
+                'Event::Endpoint::PUADetected',
+                'MAC-SOPHOS-02',
+                '5a8c2e10-1b2c-4d3e-8f90-0a1b2c3d4e02',
+                4,
+            ),
+            $this->alert(
+                'b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d03',
+                'runtimeDetections',
+                'high',
+                'Event::Endpoint::CoreSuspiciousBehaviour',
+                'HOTE-INCONNU-99',
+                '9f0e1d2c-3b4a-4c5d-8e6f-7a8b9c0d1e99',
+                3,
+            ),
             // Catégorie de santé : non proposée comme incident.
-            $this->alert('c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e04', 'updating', 'medium', 'Event::Endpoint::OutOfDate', 'POSTE-ANCIEN-04', '7cae4032-3d4e-4f50-8b12-2c3d4e5f6a04', 2),
+            $this->alert(
+                'c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e04',
+                'updating',
+                'medium',
+                'Event::Endpoint::OutOfDate',
+                'POSTE-ANCIEN-04',
+                '7cae4032-3d4e-4f50-8b12-2c3d4e5f6a04',
+                2,
+            ),
         ];
         if ($from === '') {
             return $alerts;

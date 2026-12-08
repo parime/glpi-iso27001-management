@@ -217,13 +217,19 @@ final class SophosCentralConnectorTest extends GrcmanagerIntegrationTestCase
         ])->current();
         self::assertNotSame('secret-fictif-850', (string) ($stored['value'] ?? ''));
 
-        SophosCentralConfig::saveChecks(['tenant' => '', 'endpoints' => '', 'alerts' => 'forbidden'], '2026-01-01 10:00:00');
+        SophosCentralConfig::saveChecks(
+            ['tenant' => '', 'endpoints' => '', 'alerts' => 'forbidden'],
+            '2026-01-01 10:00:00'
+        );
         $checks = SophosCentralConfig::checks();
         self::assertSame(
             [EdrPrerequisites::CHECK_OK, EdrPrerequisites::CHECK_OK, EdrPrerequisites::CHECK_PERMISSION],
             array_column($checks['rows'], 'status')
         );
-        self::assertSame([SophosCentralClient::ROLE], array_values(array_unique(array_column($checks['rows'], 'permission'))));
+        self::assertSame(
+            [SophosCentralClient::ROLE],
+            array_values(array_unique(array_column($checks['rows'], 'permission')))
+        );
 
         // Secret vide : gardé, vérification gardée.
         SophosCentralConfig::save(true, 'client-fictif', '', false, 0, '30');
