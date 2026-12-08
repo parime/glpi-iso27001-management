@@ -58,7 +58,9 @@ final class TrainingQuestionStatsTest extends GrcmanagerIntegrationTestCase
     public function testSeveralRightAnswersAreSavedAndGraded(): void
     {
         $alice = $this->user('formee-a-1384');
-        $trainingId = (int) (new Training())->add(['title' => 'Sensibilisation fictive 1384', 'participants' => [$alice]]);
+        $trainingId = (int) (new Training())->add([
+            'title' => 'Sensibilisation fictive 1384', 'participants' => [$alice],
+        ]);
         $this->assertGreaterThan(0, $trainingId);
 
         $this->assertSame(QuizRules::ERROR_CORRECT_CHOICE, TrainingQuestion::save($trainingId, 0, [
@@ -74,7 +76,11 @@ final class TrainingQuestionStatsTest extends GrcmanagerIntegrationTestCase
 
         // Question écrite avant l'issue (colonne vide) : son unique bonne réponse.
         global $DB;
-        $DB->update(TrainingQuestion::TABLE, ['correct_choices' => null, 'correct_choice' => 1], ['id' => $question['id']]);
+        $DB->update(
+            TrainingQuestion::TABLE,
+            ['correct_choices' => null, 'correct_choice' => 1],
+            ['id' => $question['id']]
+        );
         $legacy = TrainingQuestion::byIds([$question['id']])[$question['id']];
         $this->assertSame([1], $legacy['correct_choices']);
         $this->assertFalse($legacy['multiple']);

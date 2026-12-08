@@ -46,7 +46,8 @@ $report = TrainingQuestionStats::report($bankId, $filters);
 
 if (($_GET['export'] ?? '') === 'csv') {
     header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="statistiques-questions-' . $bankId . '-' . date('Y-m-d') . '.csv"');
+    $filename = 'statistiques-questions-' . $bankId . '-' . date('Y-m-d') . '.csv';
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
     foreach (TrainingQuestionStats::csvRows($report) as $line) {
