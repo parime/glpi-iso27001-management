@@ -497,6 +497,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #880 : onglet « MITRE ATLAS » du risque (affiché si le catalogue est activé).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskAtlasTechnique::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
     // Issue #885 : onglet « Validation de la cotation » du risque (validation active ou historique).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskRatingRequest::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],

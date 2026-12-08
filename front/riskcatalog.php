@@ -66,8 +66,32 @@ foreach (InfrastructureRiskCatalog::keys() as $key) {
     }
 }
 $iso27090Enabled = FrameworkConfig::isEnabled(FrameworkSelection::ISO27090);
+// Issue #880 : vue « MITRE ATLAS » (menaces sur les systèmes d'IA), seulement si le catalogue est
+// activé dans l'onglet Référentiels de la configuration ; sinon rien n'en paraît.
+$atlasEnabled = FrameworkConfig::isEnabled(FrameworkSelection::MITRE_ATLAS);
+$views = $atlasEnabled ? [
+    'risks' => \GlpiPlugin\Grcmanager\RiskCatalog::getSearchURL(),
+    'atlas' => \GlpiPlugin\Grcmanager\RiskCatalog::getSearchURL() . '?view=atlas',
+] : [];
+
+if ($atlasEnabled && ($_GET['view'] ?? '') === 'atlas') {
+    TemplateRenderer::getInstance()->display(
+        '@grcmanager/risk_catalog_atlas.html.twig',
+        \GlpiPlugin\Grcmanager\RiskAtlasTechnique::catalogData(
+            \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode()
+        ) + [
+            'views'     => $views,
+            'view'      => 'atlas',
+            'risks_url' => \GlpiPlugin\Grcmanager\Risk::getSearchURL(),
+        ]
+    );
+    Html::footer();
+    return;
+}
 
 TemplateRenderer::getInstance()->display('@grcmanager/risk_catalog.html.twig', [
+    'views'      => $views,
+    'view'       => 'risks',
     'action'     => \GlpiPlugin\Grcmanager\RiskCatalog::getSearchURL(),
     'risks_url'  => \GlpiPlugin\Grcmanager\Risk::getSearchURL(),
     'entries'    => \GlpiPlugin\Grcmanager\RiskCatalog::getEntries(),
