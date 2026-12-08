@@ -36,6 +36,19 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * absente de la console), 429 (limite de débit, avec Retry-After) arrêtent la lecture en cours, qui
  * reprend au passage suivant ; rien n'est levé.
  *
+ * Issue #1084 : chemins, paramètres, pagination et droits repris de la spécification « S1 MGMT
+ * API » 2.1 (Swagger 2.0) publiée par SentinelOne sur GitHub (dépôt Sentinel-One/ai-siem, commit
+ * 52a8f04) :
+ * https://github.com/Sentinel-One/ai-siem/blob/52a8f049408efd085e9a50eb616bb6c3b63b22d0/plugins/s1-secops-skills/skills/mgmt-console-api/spec/swagger_2_1.json
+ * - pagination : « limit » de 1 à 1000 (10 par défaut), « cursor » = pagination.nextCursor de la
+ *   réponse précédente, « null » à la dernière page ; pagination.totalItems ;
+ * - en-tête d'authentification « Authorization » (securityDefinitions ApiTokenAuth) ; le préfixe
+ *   « ApiToken » n'est pas écrit dans la spécification, il vient du client Python du même dépôt
+ *   (scripts/s1_client.py) ;
+ * - droits requis (x-s1-required-permissions), voir PREREQUISITES ;
+ * - réponses documentées : 200, 400, 401 (et 403 pour les vulnérabilités). 404 et 429 ne sont pas
+ *   décrits pour ces chemins : ils restent gérés par prudence, sans hypothèse sur leur corps.
+ *
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
  * @phpstan-type Transport Closure(string, array<string, string>): HttpResult
  * @phpstan-type Fetch array{items: int, pages: int, complete: bool, error: string, retry_after: int}
@@ -52,6 +65,28 @@ final class SentinelOneClient
         'vulnerabilities' => '/application-management/risks',
     ];
 
+    /**
+     * Issue #1084 : droit SentinelOne exigé par chaque liste (x-s1-required-permissions de la
+     * spécification citée plus haut). Affichés à l'écran de réglage et vérifiés par
+     * testConnection().
+     */
+    public const PREREQUISITES = [
+        'agents'          => 'Endpoints.view',
+        'threats'         => 'Threats.view',
+        'alerts'          => 'Custom Alerts.view',
+        'vulnerabilities' => 'Applications Page.viewRisks',
+    ];
+
+    /**
+     * Issue #1084 : colonne de tri par date de création. Les menaces acceptent « createdAt » ; la
+     * liste des valeurs de « sortBy » des alertes ne contient pas « createdAt » mais
+     * « alertInfoCreatedAt ».
+     */
+    public const SORT_BY_CREATED = [
+        'threats' => 'createdAt',
+        'alerts'  => 'alertInfoCreatedAt',
+    ];
+
     public const ERROR_UNAUTHORIZED = 'unauthorized';
     public const ERROR_FORBIDDEN = 'forbidden';
     public const ERROR_NOT_FOUND = 'not_found';
@@ -62,7 +97,7 @@ final class SentinelOneClient
     public const ERROR_INVALID = 'invalid_response';
     public const ERROR_STATUS = 'http_error';
 
-    /** Taille des pages demandées (maximum de l'API : 1000 ; 100 pour les menaces). */
+    /** Taille des pages demandées par défaut (l'API accepte de 1 à 1000 pour ces quatre listes). */
     public const PAGE_SIZE = 100;
 
     /** Pages lues au plus par liste et par passage : la suite est lue au passage suivant. */
@@ -126,18 +161,29 @@ final class SentinelOneClient
     }
 
     /**
-     * Test de connexion : une page d'un élément d'agents et de menaces. « empty » si le jeton est
-     * accepté mais ne voit rien (rôle sans site, compte d'un autre périmètre) : avertissement.
+     * Test de connexion : une page d'un élément de chaque liste (agents, menaces, alertes,
+     * vulnérabilités). « empty » si le jeton est accepté mais ne voit rien (rôle sans site, compte
+     * d'un autre périmètre) : avertissement. « checks » donne le code d'erreur de chaque liste
+     * ('' : lue) pour l'écran des prérequis (#1084) ; si les agents ne sont pas lus (jeton refusé,
+     * console injoignable), les autres listes ne sont pas interrogées et reprennent ce code.
      *
-     * @return array{ok: bool, error: string, agents: int|null, threats: int|null, empty: bool}
+     * @return array{ok: bool, error: string, agents: int|null, threats: int|null, empty: bool,
+     *     checks: array<string, string>}
      */
     public function testConnection(): array
     {
         $agents = $this->page('agents', ['limit' => '1']);
         if ($agents['error'] !== '') {
-            return ['ok' => false, 'error' => $agents['error'], 'agents' => null, 'threats' => null, 'empty' => false];
+            return [
+                'ok' => false, 'error' => $agents['error'], 'agents' => null, 'threats' => null, 'empty' => false,
+                'checks' => array_fill_keys(array_keys(self::PREREQUISITES), $agents['error']),
+            ];
         }
         $threats = $this->page('threats', ['limit' => '1']);
+        $checks = ['agents' => '', 'threats' => $threats['error']];
+        foreach (['alerts', 'vulnerabilities'] as $list) {
+            $checks[$list] = $this->page($list, ['limit' => '1'])['error'];
+        }
         $agentCount = $agents['total'] ?? count($agents['items']);
         $threatCount = $threats['error'] === '' ? ($threats['total'] ?? count($threats['items'])) : null;
 
@@ -147,6 +193,7 @@ final class SentinelOneClient
             'agents'  => $agentCount,
             'threats' => $threatCount,
             'empty'   => $agentCount === 0 && (int) $threatCount === 0,
+            'checks'  => $checks,
         ];
     }
 

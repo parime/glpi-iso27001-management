@@ -1,0 +1,7 @@
+### Fixed
+
+- **Connecteur SentinelOne conforme à la spécification publiée de l'API** (issue #1084, mesures A.8.7 et A.8.16). Les alertes des règles de détection (STAR) ne lisent plus de champs absents des réponses de l'API : la criticité vient de la règle, la date de l'alerte elle-même, le fichier visé du processus cible, et l'ordinateur est retrouvé par l'UUID de l'agent (une alerte ne donne pas son identifiant). Les alertes ne portent pas de tactique ni de technique MITRE ATT&CK : ces champs restent vides, à compléter sur l'incident ; les menaces, elles, les portent toujours. Les alertes sont triées par la colonne que l'API accepte, ce qui évite un refus de la console. Les vulnérabilités applicatives lisent seulement les champs documentés : le score NVD est utilisé quand le score de base manque (offre Singularity Vulnerability Management) et une vulnérabilité disparue du poste n'est plus importée. Le lien vers la console ouvre la console elle-même, l'adresse d'une page précise n'étant pas documentée.
+
+### Added
+
+- **Prérequis SentinelOne à l'écran de réglage** (issue #1084). Le bloc « Connecteur SentinelOne » (Configuration > Plugins > GRC Manager > Connecteurs) explique en langage simple comment créer l'utilisateur de service, liste chaque lecture (ordinateurs, menaces, alertes, vulnérabilités) avec le droit du rôle SentinelOne qu'elle exige, et, après « Tester la connexion », l'état de chacune : lisible, droit absent, non proposé par la console (contrat) ou vérification impossible.

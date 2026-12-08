@@ -248,6 +248,8 @@ if (
         )), false, ERROR);
     } elseif (isset($_POST['test_sentinelone_config'])) {
         $test = SentinelOneConfig::client()->testConnection();
+        // Issue #1084 : état de chaque prérequis, affiché à l'écran de réglage.
+        SentinelOneConfig::saveChecks($test['checks'], (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
         if (!$test['ok']) {
             Session::addMessageAfterRedirect(htmlescape(SentinelOneAlert::errorLabel($test['error'])), false, ERROR);
         } elseif ($test['empty']) {
