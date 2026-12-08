@@ -104,9 +104,6 @@ msgstr "Profil appliqué : %1$d retenues, %2$d exclues, %3$d non applicables, %4
 msgid "Profiles applied"
 msgstr "Profils appliqués"
 
-msgid "Selected"
-msgstr "Retenue"
-
 msgid "Selected by the profile"
 msgstr "Retenue par le profil"
 
