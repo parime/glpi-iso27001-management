@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\AuditLog;
+use GlpiPlugin\Grcmanager\BusinessData;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\ContinuityPlan;
 use GlpiPlugin\Grcmanager\CrisisContinuity;
@@ -81,6 +82,8 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
         $pages = array_keys(Sections::pages(CrisisContinuity::class));
         $this->assertSame([
             BusinessProcess::class,
+            // Issue #1329 : données métier, juste après les processus qui les utilisent.
+            BusinessData::class,
             CrisisScenario::class,
             // Issue #1083 : plans de continuité et de reprise, groupe « Se préparer ».
             ContinuityPlan::class,
@@ -88,7 +91,7 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
             CrisisContinuity::RECOVERY_PROGRAMME,
             CrisisMessageTemplate::class,
         ], $pages);
-        // Issue #1083 : 6 onglets sur 7 au plus.
+        // Issue #1329 : 7 onglets sur 7 au plus.
         $this->assertLessThanOrEqual(Sections::MAX_PAGES, count($pages));
         foreach ($pages as $page) {
             $this->assertSame(['helpdesk', CrisisContinuity::class, $page], Menu::sectorPath($page), "$page");
@@ -145,7 +148,8 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
                 $urls[] = (string) $card['url'];
             }
         }
-        $this->assertCount(6, $urls);
+        // Issue #1329 : carte des données métier.
+        $this->assertCount(7, $urls);
 
         // Sans aucun droit du plugin : ni page, ni carte.
         $saved = $_SESSION['glpiactiveprofile'];

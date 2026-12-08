@@ -1,0 +1,96 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #840 : onglet « Virtualisation » d'un ordinateur : l'ordinateur vu comme VM (hôte, haute disponibilité,
+   instantanés) et comme hôte (VM qu'il fait tourner). Lecture seule. #}
+{% macro badge(infos, key) %}
+   {% set info = infos[key]|default(null) %}
+   {% if info %}
+      <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
+   {% elseif key %}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ key }}</span>
+   {% endif %}
+{% endmacro %}
+<div id="grc-virtualization-tab" class="p-2">
+   {% if not readings %}
+      <div class="alert alert-info d-flex align-items-start gap-2">
+         <i class="ti ti-info-circle fs-2"></i>
+         <div>{{ __('Nothing has been read from Proxmox VE or vCenter yet.', 'grcmanager') }} <a href="{{ page_url }}">{{ __('Virtualization', 'grcmanager') }}</a></div>
+      </div>
+   {% endif %}
+
+   <h4><i class="ti ti-server-2 me-1"></i>{{ __('This computer as a virtual machine', 'grcmanager') }}</h4>
+   {% if as_vm is empty %}
+      <p class="text-muted">{{ __('No VM read in Proxmox VE or vCenter matches this computer.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive mb-3">
+         <table class="table table-vcenter table-sm">
+            <thead><tr>
+               <th>{{ __('Virtual machine', 'grcmanager') }}</th>
+               <th>{{ __('Host', 'grcmanager') }}</th>
+               <th>{{ __('State', 'grcmanager') }}</th>
+               <th>{{ __('High availability', 'grcmanager') }}</th>
+               <th>{{ __('Snapshots', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for vm in as_vm %}
+               <tr>
+                  <td><span class="fw-bold">{{ vm.name }}</span><div class="small text-muted">{{ vm.source_name }}{% if vm.os %} · {{ vm.os }}{% endif %}</div>
+                     {% if vm.critical %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-flame me-1"></i>{{ __('Critical', 'grcmanager') }}</span>{% endif %}</td>
+                  <td>{{ vm.host }}{% if vm.cluster %}<div class="small text-muted">{{ vm.cluster }}</div>{% endif %}</td>
+                  <td>{{ _self.badge(power_infos, vm.power) }}</td>
+                  <td>{{ _self.badge(ha_infos, vm.ha) }}</td>
+                  <td class="small">
+                     {% if vm.snapshot_count is null %}
+                        <span class="text-muted">{{ __('Not available', 'grcmanager') }}</span>
+                     {% else %}
+                        {{ vm.snapshot_count }}
+                        {% if vm.snapshot_old %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Older than %d days', 'grcmanager')|format(snapshot_days) }}</span>{% endif %}
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+
+   {% if is_host %}
+      <h4><i class="ti ti-server me-1"></i>{{ __('Virtual machines running on this host', 'grcmanager') }}</h4>
+      {% if guests is empty %}
+         <p class="text-muted">{{ __('No VM read on this host.', 'grcmanager') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter table-sm">
+               <thead><tr>
+                  <th>{{ __('Virtual machine', 'grcmanager') }}</th>
+                  <th>{{ __('State', 'grcmanager') }}</th>
+                  <th>{{ __('High availability', 'grcmanager') }}</th>
+                  <th>{{ __('GLPI computer', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for vm in guests %}
+                  <tr>
+                     <td>{{ vm.name }}{% if vm.critical %} <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-flame me-1"></i>{{ __('Critical', 'grcmanager') }}</span>{% endif %}</td>
+                     <td>{{ _self.badge(power_infos, vm.power) }}</td>
+                     <td>{{ _self.badge(ha_infos, vm.ha) }}</td>
+                     <td>{% if vm.computer_url %}<a href="{{ vm.computer_url }}">{{ vm.computer_name }}</a>{% else %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-help-hexagon me-1"></i>{{ __('Missing from GLPI', 'grcmanager') }}</span>{% endif %}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   {% endif %}
+</div>

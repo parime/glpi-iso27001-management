@@ -63,6 +63,15 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         );
         // Issue #874 : page de confiance, sous-page de « Organisation du SMSI » une fois activée.
         \GlpiPlugin\Grcmanager\TrustCenter::saveSettings([\GlpiPlugin\Grcmanager\TrustCenter::ENABLED_KEY => 1]);
+        // Issue #840 : virtualisation, sous-page de « Sécurité du parc » une fois un hyperviseur configuré.
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::saveConnection(
+            'proxmox',
+            'https://pve.example.test:8006',
+            'audit@pve!grc',
+            'secret-fictif',
+            false,
+            true
+        );
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
         $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
