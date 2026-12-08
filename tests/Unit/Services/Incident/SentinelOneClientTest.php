@@ -80,6 +80,47 @@ final class SentinelOneClientTest extends TestCase
 
         self::assertFalse($result['ok']);
         self::assertSame(SentinelOneClient::ERROR_UNAUTHORIZED, $result['error']);
+        // #1084 : les autres listes ne sont pas interrogées et reprennent le refus.
+        self::assertCount(1, $this->calls);
+        self::assertSame(
+            array_fill_keys(array_keys(SentinelOneClient::PREREQUISITES), SentinelOneClient::ERROR_UNAUTHORIZED),
+            $result['checks']
+        );
+    }
+
+    /** Issue #1084 : le test de connexion lit une page de chaque liste et donne l'état de chacune. */
+    public function testConnectionChecksEachPrerequisite(): void
+    {
+        $result = $this->client(MockSentinelOne::VIEWER_TOKEN)->testConnection();
+        self::assertSame(['agents' => '', 'threats' => '', 'alerts' => '', 'vulnerabilities' => ''], $result['checks']);
+        self::assertCount(4, $this->calls);
+        foreach ($this->calls as $call) {
+            self::assertStringContainsString('limit=1', $call['url']);
+        }
+
+        $this->calls = [];
+        $licence = $this->client(MockSentinelOne::LICENCE_TOKEN)->testConnection();
+        self::assertTrue($licence['ok']);
+        self::assertSame(SentinelOneClient::ERROR_FORBIDDEN, $licence['checks']['alerts']);
+        self::assertSame(SentinelOneClient::ERROR_NOT_FOUND, $licence['checks']['vulnerabilities']);
+        self::assertSame('', $licence['checks']['agents']);
+    }
+
+    /**
+     * Issue #1084 : tri des alertes par « alertInfoCreatedAt » (liste des valeurs de sortBy de la
+     * spécification) ; « createdAt » y est refusé.
+     */
+    public function testAlertsAreSortedByTheDocumentedColumn(): void
+    {
+        $client = $this->client(MockSentinelOne::VIEWER_TOKEN);
+        $noop = static function (): void {
+        };
+        $ok = $client->fetchAll('alerts', ['sortBy' => SentinelOneClient::SORT_BY_CREATED['alerts'], 'sortOrder' => 'asc'], $noop);
+        self::assertTrue($ok['complete']);
+        self::assertSame(2, $ok['items']);
+        $refused = $client->fetchAll('alerts', ['sortBy' => 'createdAt'], $noop);
+        self::assertSame(SentinelOneClient::ERROR_STATUS, $refused['error']);
+        self::assertSame('createdAt', SentinelOneClient::SORT_BY_CREATED['threats']);
     }
 
     public function testPaginationFollowsTheCursorUntilTheEnd(): void

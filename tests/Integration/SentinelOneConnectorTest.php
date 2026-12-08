@@ -95,6 +95,8 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         $suffix = (string) random_int(1000, 9999);
         // Noms propres au test : les ordinateurs de la fausse console sont rapprochés par série.
         $bySerial = $this->computer('PORTABLE-RH-' . $suffix, 'SN-FICTIF-RH-01');
+        // #1084 : ordinateur de l'agent 1900000000000000001, sous un autre nom que celui de l'alerte.
+        $byUuid = $this->computer('POSTE-COMPTA-' . $suffix, 'SN-FICTIF-0001');
         $incidentsBefore = countElementsInTable(PluginGrcmanagerSecurityIncident::getTable());
 
         $steps = SentinelOneAlert::synchronize($this->client(MockSentinelOne::VIEWER_TOKEN));
@@ -114,6 +116,11 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertSame(1, countElementsInTable(SentinelOneAlert::getTable(), [
             'external_id'  => '1950000000000000102',
             'computers_id' => $bySerial,
+        ]));
+        // #1084 : une alerte ne donne que l'UUID de l'agent ; l'ordinateur est retrouvé par lui.
+        self::assertSame(1, countElementsInTable(SentinelOneAlert::getTable(), [
+            'external_id'  => '1960000000000000201',
+            'computers_id' => $byUuid,
         ]));
         // Uniquement des lectures.
         self::assertSame(['GET'], array_values(array_unique($this->methods)));
@@ -295,8 +302,9 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::TOKEN_KEY => 'stored']);
 
         $steps = SentinelOneAlert::synchronize($this->client(MockSentinelOne::VIEWER_TOKEN));
-        // Huit lignes lues, dont une sans CVE valide, ignorée ; sans seuil, tout est gardé.
-        self::assertSame(8, $steps['vulnerabilities']['items']);
+        // Neuf lignes lues, dont une sans CVE valide et une « Removed » (#1084), ignorées ; sans
+        // seuil, tout le reste est gardé.
+        self::assertSame(9, $steps['vulnerabilities']['items']);
         self::assertSame(7, countElementsInTable(SentinelOneAlert::VULNERABILITIES_TABLE));
 
         $vulnerabilities = SentinelOneEvidenceProvider::fetchVulnerabilities([]);
@@ -336,7 +344,7 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
             SentinelOneConfig::setMinSeverity('high');
             self::assertSame('high', SentinelOneConfig::minSeverity());
             $steps = SentinelOneAlert::synchronize($this->client(MockSentinelOne::VIEWER_TOKEN));
-            self::assertSame(8, $steps['vulnerabilities']['items']);
+            self::assertSame(9, $steps['vulnerabilities']['items']);
             self::assertTrue($steps['vulnerabilities']['complete']);
             self::assertSame(5, countElementsInTable(SentinelOneAlert::VULNERABILITIES_TABLE));
             self::assertNotContains('CVE-2000-90001', $cves());
@@ -374,6 +382,40 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
             self::assertSame(5, SentinelOneConfig::timeout());
         } finally {
             \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::TIMEOUT_KEY => '']);
+        }
+    }
+
+    /**
+     * Issue #1084 : état des prérequis enregistré après un test de connexion, affiché à l'écran de
+     * réglage, et effacé quand le jeton change.
+     */
+    public function testPrerequisiteChecksAreSavedAndResetWhenTheTokenChanges(): void
+    {
+        $rows = static fn (): array => array_column(SentinelOneConfig::checks()['rows'], 'status', 'key');
+        try {
+            \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::CHECKS_KEY => '']);
+            self::assertSame(array_fill_keys(array_keys(SentinelOneClient::PREREQUISITES), SentinelOneConfig::CHECK_UNCHECKED), $rows());
+            self::assertSame('', SentinelOneConfig::checks()['date']);
+
+            $test = $this->client(MockSentinelOne::LICENCE_TOKEN)->testConnection();
+            SentinelOneConfig::saveChecks($test['checks'], '2026-01-15 10:00:00');
+            self::assertSame([
+                'agents'          => SentinelOneConfig::CHECK_OK,
+                'threats'         => SentinelOneConfig::CHECK_OK,
+                'alerts'          => SentinelOneConfig::CHECK_PERMISSION,
+                'vulnerabilities' => SentinelOneConfig::CHECK_UNAVAILABLE,
+            ], $rows());
+            self::assertSame('2026-01-15 10:00:00', SentinelOneConfig::checks()['date']);
+            self::assertSame('Custom Alerts.view', SentinelOneConfig::checks()['rows'][2]['permission']);
+
+            // Nouveau jeton : l'ancienne vérification ne vaut plus.
+            SentinelOneConfig::save(false, self::BASE, 'phpunit-autre-jeton', false, 0);
+            self::assertSame(SentinelOneConfig::CHECK_UNCHECKED, $rows()['alerts']);
+        } finally {
+            \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
+                SentinelOneConfig::CHECKS_KEY => '',
+                SentinelOneConfig::TOKEN_KEY  => '',
+            ]);
         }
     }
 }

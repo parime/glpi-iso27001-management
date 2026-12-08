@@ -73,10 +73,8 @@ final class SentinelOneParserTest extends TestCase
         self::assertSame(str_repeat('a1', 32), $threat['sha256']);
         self::assertSame('T1204.002, T1547.001', $threat['technique']);
         self::assertSame('critical', EdrCsvImport::severity($threat['severity']));
-        self::assertSame(
-            'https://console.example.test/incidents/threats/1950000000000000101/overview',
-            $threat['console_url']
-        );
+        // #1084 : aucune adresse de page de la console n'est documentée : lien vers la console.
+        self::assertSame('https://console.example.test', $threat['console_url']);
         self::assertNotNull(EdrCsvImport::parseDate($threat['detected_at']));
     }
 
@@ -88,9 +86,50 @@ final class SentinelOneParserTest extends TestCase
         self::assertSame('alert', $alert['kind']);
         self::assertSame('1960000000000000201', $alert['alert_id']);
         self::assertSame('critical', EdrCsvImport::severity($alert['severity']));
-        self::assertSame('T1003.001', $alert['technique']);
         self::assertStringContainsString('lsass', $alert['command_line']);
         self::assertSame('', $alert['console_url']);
+        // #1084 : pas d'identifiant d'agent dans une alerte, seulement son UUID.
+        self::assertSame('', $alert['agent_id']);
+        self::assertSame(md5('agent-1900000000000000001'), $alert['agent_uuid']);
+        // Fichier du processus visé : targetProcessInfo.tgtFilePath.
+        self::assertSame('C:\\Windows\\Temp\\lsass.dmp', $alert['file_name']);
+        // Aucun champ MITRE ATT&CK dans le schéma des alertes.
+        self::assertSame('', $alert['tactic']);
+        self::assertSame('', $alert['technique']);
+        self::assertNotNull(EdrCsvImport::parseDate($alert['detected_at']));
+    }
+
+    /**
+     * Issue #1084 : seuls les champs du schéma des alertes (AlertInformationSchema) sont lus ; les
+     * anciens noms supposés (mitreTechniques, alertInfo.severity, alertInfo.eventTime,
+     * agentDetectionInfo.id, targetProcessInfo.filePath, id à la racine) sont ignorés.
+     */
+    public function testAlertIgnoresFieldsAbsentFromTheSchema(): void
+    {
+        $alert = SentinelOneParser::alert([
+            'id'                 => 'racine',
+            'alertInfo'          => ['alertId' => '42', 'severity' => 'Critical', 'eventTime' => '2026-01-01T00:00:00Z'],
+            'ruleInfo'           => ['name' => 'Règle fictive'],
+            'agentDetectionInfo' => ['id' => '7', 'name' => 'PC-01'],
+            'targetProcessInfo'  => ['filePath' => 'C:\\x.exe'],
+            'mitreTechniques'    => [['name' => 'T1003']],
+            'mitreTactics'       => [['name' => 'Credential Access']],
+        ], 'https://console.example.test');
+
+        self::assertNotNull($alert);
+        self::assertSame('42', $alert['alert_id']);
+        self::assertSame('', $alert['severity']);
+        self::assertSame('', $alert['detected_at']);
+        self::assertSame('', $alert['agent_id']);
+        self::assertSame('', $alert['file_name']);
+        self::assertSame('', $alert['technique']);
+        self::assertSame('', $alert['tactic']);
+        self::assertSame('https://console.example.test', $alert['console_url']);
+        // Sans alertInfo.alertId, l'alerte est ignorée même avec un « id » à la racine.
+        self::assertNull(SentinelOneParser::alert(['id' => '1', 'ruleInfo' => ['name' => 'x']]));
+        // Date de création dans STAR quand l'envoi pour détection manque.
+        $reported = SentinelOneParser::alert(['alertInfo' => ['alertId' => '1', 'reportedAt' => '2026-02-01T10:00:00.000000Z']]);
+        self::assertSame('2026-02-01T10:00:00.000000Z', $reported['detected_at'] ?? null);
     }
 
     public function testObjectsWithoutIdentifierOrWithInvalidValuesAreDropped(): void
@@ -118,10 +157,39 @@ final class SentinelOneParserTest extends TestCase
             [SentinelOneParser::class, 'vulnerability'],
             $this->items('application-management/risks')
         )));
+        // 9 lignes : une CVE mal formée et une vulnérabilité « Removed » écartées.
         self::assertCount(7, $vulnerabilities);
         self::assertSame('CVE-2025-29927', $vulnerabilities[0]['cve']);
         self::assertSame(9.1, $vulnerabilities[0]['score']);
         self::assertSame('Next.js', $vulnerabilities[0]['application']);
+        self::assertNotContains('CVE-2000-90003', array_column($vulnerabilities, 'cve'));
+    }
+
+    /**
+     * Issue #1084 : score en chaîne, baseScore sinon nvdBaseScore (offre Singularity Vulnerability
+     * Management) ; anciens noms hors du schéma ignorés.
+     */
+    public function testVulnerabilityReadsOnlyTheDocumentedFields(): void
+    {
+        $nvd = SentinelOneParser::vulnerability([
+            'cveId' => 'cve-2024-0001', 'nvdBaseScore' => '8.1', 'severity' => 'HIGH', 'status' => 'Detected',
+            'endpointId' => '9', 'endpointName' => 'PC-09', 'application' => 'Outil 1.0',
+        ]);
+        self::assertNotNull($nvd);
+        self::assertSame('CVE-2024-0001', $nvd['cve']);
+        self::assertSame(8.1, $nvd['score']);
+        self::assertSame('Outil 1.0', $nvd['application']);
+
+        $legacy = SentinelOneParser::vulnerability([
+            'cveId' => 'CVE-2024-0002', 'cvssScore' => 9.0, 'agentId' => '1', 'computerName' => 'PC', 'version' => '2',
+        ]);
+        self::assertNotNull($legacy);
+        self::assertNull($legacy['score']);
+        self::assertSame('', $legacy['endpoint_id']);
+        self::assertSame('', $legacy['endpoint_name']);
+        self::assertSame('', $legacy['version']);
+        self::assertNull(SentinelOneParser::vulnerability(['cve' => 'CVE-2024-0003']));
+        self::assertNull(SentinelOneParser::vulnerability(['cveId' => 'CVE-2024-0004', 'status' => 'Removed']));
     }
 
     public function testImportRowFollowsTheCsvImportFields(): void
