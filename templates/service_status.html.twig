@@ -152,12 +152,14 @@
                            </div>
                            <div class="col-md-3">
                               <label class="form-label" for="dropdown_problems_idp{{ s.id }}">{{ __('Linked problem', 'grcmanager') }}</label>
-                              {{ s.problem_dropdown|raw }}
+                              {% set problem_dropdown = s.problem_dropdown %}
+                              {{ problem_dropdown|raw }}
                            </div>
                            <div class="col-md-3">
                               {% if s.incident_dropdown %}
                                  <label class="form-label" for="dropdown_plugin_grcmanager_securityincidents_idi{{ s.id }}">{{ __('Security incident (crisis)', 'grcmanager') }}</label>
-                                 {{ s.incident_dropdown|raw }}
+                                 {% set incident_dropdown = s.incident_dropdown %}
+                                 {{ incident_dropdown|raw }}
                               {% else %}
                                  <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ s.incident ? s.incident.id : 0 }}">
                               {% endif %}

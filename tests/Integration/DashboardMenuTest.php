@@ -63,6 +63,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         );
         // Issue #874 : page de confiance, sous-page de « Organisation du SMSI » une fois activée.
         \GlpiPlugin\Grcmanager\TrustCenter::saveSettings([\GlpiPlugin\Grcmanager\TrustCenter::ENABLED_KEY => 1]);
+        // Issue #862 : état des services, sous-page de « Crise et continuité » une fois activé.
+        \GlpiPlugin\Grcmanager\ServiceStatus::saveSettings(['enabled' => '1']);
         // Issue #840 : virtualisation, sous-page de « Sécurité du parc » une fois un hyperviseur configuré.
         \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::saveConnection(
             'proxmox',

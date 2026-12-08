@@ -20,7 +20,6 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\ServiceStatus;
 
 // Issue #862 : état des services (Assistance > Crise et continuité, onglet « État des services »).
@@ -60,6 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 Menu::header(ServiceStatus::class, ServiceStatus::getTypeName(), $back);
 Menu::showSection(ServiceStatus::class);
-PageHelp::show('servicestatus');
+\GlpiPlugin\Grcmanager\PageHelp::show('servicestatus');
 TemplateRenderer::getInstance()->display('@grcmanager/service_status.html.twig', ServiceStatus::pageData());
 Html::footer();
