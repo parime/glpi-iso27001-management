@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A Debian or Ubuntu package whose distribution version is fixed (for instance openssl 3.0.15-1~deb12u1 on Debian 12) is no longer reported, even when NVD considers its original version number vulnerable. The fleet vulnerabilities page lists these vulnerabilities apart, with the fixed version. Sources: Debian security tracker and Ubuntu CVE tracker, in the OSV format published by OSV.dev; only the public identifier of each CVE appears in the address."
+msgstr "Un paquete de Debian o Ubuntu cuya versión de distribución está corregida (por ejemplo openssl 3.0.15-1~deb12u1 en Debian 12) ya no se señala, aunque NVD considere vulnerable su número de versión original. La página de vulnerabilidades del parque lista estas vulnerabilidades aparte, con la versión corregida. Fuentes: seguimiento de seguridad de Debian y seguimiento de CVE de Ubuntu, en el formato OSV publicado por OSV.dev; solo el identificador público de cada CVE figura en la dirección."
+
+msgid "CVE record"
+msgstr "Registro CVE"
+
+msgid "Fixed by %1$s in %2$s"
+msgstr "Corregida por %1$s en %2$s"
+
+msgid "For %s: the affected versions listed in the CVE record (by the organization that published the CVE, or by CISA) are used while NVD has not analyzed the vulnerability. Sources: NVD searched by software name, the same request for every installation, and the public cvelistV5 repository of the CVE program."
+msgstr "Para %s: se usan las versiones afectadas indicadas en el registro CVE (por la organización que publicó la CVE, o por CISA) mientras NVD no haya analizado la vulnerabilidad. Fuentes: NVD consultado por nombre de software, la misma solicitud para todas las instalaciones, y el repositorio público cvelistV5 del programa CVE."
+
+msgid "Installed versions"
+msgstr "Versiones instaladas"
+
+msgid "NVD does not describe the affected versions yet: they come from the CVE record (CNA or CISA ADP)."
+msgstr "NVD aún no describe las versiones afectadas: provienen del registro CVE (CNA o CISA ADP)."
+
+msgid "NVD only knows the original version number of the software. Debian and Ubuntu fix vulnerabilities in their own packages without changing that number: according to the Debian security tracker and the Ubuntu CVE tracker, these vulnerabilities are already fixed by the package installed on every machine concerned. They are not counted above."
+msgstr "NVD solo conoce el número de versión original del software. Debian y Ubuntu corrigen las vulnerabilidades en sus propios paquetes sin cambiar ese número: según el seguimiento de seguridad de Debian y el seguimiento de CVE de Ubuntu, estas vulnerabilidades ya están corregidas por el paquete instalado en todas las máquinas afectadas. No se cuentan arriba."
+
+msgid "Set aside: fixed by the Linux distribution"
+msgstr "Descartadas: corregidas por la distribución Linux"
+
+msgid "Sources that refine the fleet vulnerabilities"
+msgstr "Fuentes que afinan las vulnerabilidades del parque"
+
+msgid "Take the Debian and Ubuntu security fixes into account"
+msgstr "Tener en cuenta las correcciones de seguridad de Debian y Ubuntu"
+
+msgid "These sources are only read when NVD enrichment is enabled (section above)."
+msgstr "Estas fuentes solo se leen si el enriquecimiento NVD está activado (sección anterior)."
+
+msgid "Two public and free sources make the NVD results more accurate. Nothing from the inventory is sent: the records are downloaded, then compared with the installed versions on the GLPI server."
+msgstr "Dos fuentes públicas y gratuitas hacen más precisos los resultados de NVD. No se envía nada del inventario: los registros se descargan y luego se comparan con las versiones instaladas en el servidor GLPI."
+
+msgid "Use the CVE records when NVD does not describe the affected versions"
+msgstr "Usar los registros CVE cuando NVD no describe las versiones afectadas"
+
+msgid "Vulnerability sources saved."
+msgstr "Fuentes de vulnerabilidades guardadas."
+
+msgid "Why it is set aside"
+msgstr "Por qué se descarta"
+
+msgid "package %s"
+msgstr "paquete %s"

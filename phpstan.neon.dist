@@ -46,6 +46,8 @@ parameters:
         # Issue #838 : règles des sauvegardes et client Veeam (transport injectable), PHP pur.
         - src/Services/Backup/BackupCoverageRules.php
         - src/Services/Backup/VeeamClient.php
+        # Issue #547 : règles des dossiers d'homologation (RGS, PSSIE), PHP pur.
+        - src/Services/Accreditation
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,
@@ -157,6 +159,9 @@ parameters:
         # Issue #160 : veille des vulnérabilités du parc (base, NVD, Config de GLPI), même
         # rationale. ParkVulnerabilityRules.php reste analysé : pur PHP.
         - src/Services/Cve/ParkVulnerabilitySync.php
+        # Issues #1338 et #1339 : correctifs des distributions et enregistrements CVE (base, Config
+        # de GLPI), même rationale. DpkgVersion, DistroFixRules et CveRecordRules restent analysés.
+        - src/Services/Cve/ParkCveSources.php
         # Issue #704 : réglages, cache et inventaire de la fin de support (base, Config de GLPI),
         # même rationale. Client, rapprochement et mise à jour du cache restent analysés : pur PHP.
         - src/Services/Lifecycle/EndOfLifeStore.php

@@ -1,0 +1,123 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #547 : onglet « Décision » d'une homologation : soumission du dossier (PDF figé avec son
+   empreinte), décision de l'autorité (signée dans sa session GLPI, ou décision signée sur papier
+   enregistrée avec le document joint), puis trace de la décision. #}
+<div class="card mb-3" id="grc-accreditation-decision">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Accreditation decision', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         <span class="badge {{ state.class }}"><i class="ti {{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
+      </div>
+   </div>
+   <div class="card-body">
+      <ol class="mb-3">
+         <li>{{ __('The dossier owner completes the dossier, then submits it: the dossier is frozen as a PDF document.', 'grcmanager') }}</li>
+         <li>{{ __('The accreditation authority reads it and signs the decision here, with their own GLPI account.', 'grcmanager') }}</li>
+         <li>{{ __('Before the end of the decision, a renewal ticket is opened for the dossier owner.', 'grcmanager') }}</li>
+      </ol>
+
+      {# 1. Soumission #}
+      {% if can_submit %}
+         <h4><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Submit the dossier to the authority', 'grcmanager') }}</h4>
+         {% if gaps is not empty %}
+            <div class="alert alert-warning" role="status">
+               <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('To complete before submitting the dossier:', 'grcmanager') }}
+               {% for gap in gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}
+            </div>
+         {% else %}
+            <form method="post" action="{{ action }}" class="mb-3">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="id" value="{{ item.id }}">
+               <p class="text-muted">{{ __('Check the Contents of the dossier tab first. Once submitted, the PDF of the dossier is kept as it is, with its SHA-256 fingerprint.', 'grcmanager') }}</p>
+               <button type="submit" name="submit_dossier" value="1" class="btn btn-primary"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Submit the dossier', 'grcmanager') }}</button>
+            </form>
+         {% endif %}
+      {% endif %}
+
+      {% if date_submitted %}
+         <h4><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Submitted dossier', 'grcmanager') }}</h4>
+         <ul class="mb-3">
+            <li>{{ __('Submitted on %1$s by %2$s', 'grcmanager')|format(date_submitted, people.submitter) }}</li>
+            <li>{{ __('Accreditation authority', 'grcmanager') }} : {{ people.authority }}{% if item.authority_title %} ({{ item.authority_title }}){% endif %}</li>
+            {% if document_url %}
+               <li><a href="{{ document_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Frozen dossier (PDF)', 'grcmanager') }}</a></li>
+            {% endif %}
+            {% if item.dossier_sha256 %}
+               <li>{{ __('SHA-256 fingerprint of the frozen dossier', 'grcmanager') }} : <code class="text-break">{{ item.dossier_sha256 }}</code></li>
+            {% endif %}
+         </ul>
+      {% endif %}
+
+      {# 2. Décision #}
+      {% if can_decide %}
+         <h4><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Record the decision', 'grcmanager') }}</h4>
+         {% if is_authority %}
+            <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('You are the accreditation authority: your decision is signed with your GLPI account, with the date and the fingerprint of the frozen dossier.', 'grcmanager') }}</div>
+         {% else %}
+            <div class="alert alert-warning" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('You are not the accreditation authority: you can only record a decision the authority signed on paper. Attach the signed decision in the Documents tab first.', 'grcmanager') }}</div>
+         {% endif %}
+         <form method="post" action="{{ action }}" class="row g-3 mb-3">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="id" value="{{ item.id }}">
+            <fieldset class="col-12">
+               <legend class="form-label">{{ __('Decision', 'grcmanager') }}</legend>
+               {% for key, label in decisions %}
+                  <div class="form-check">
+                     <input class="form-check-input" type="radio" name="decision" id="grc-accreditation-decision-{{ key }}" value="{{ key }}" {{ loop.first ? 'checked' }}>
+                     <label class="form-check-label" for="grc-accreditation-decision-{{ key }}">{{ label }}</label>
+                  </div>
+               {% endfor %}
+            </fieldset>
+            <div class="col-md-4">
+               <label class="form-label" for="grc-accreditation-decision-date">{{ __('Decision date', 'grcmanager') }}</label>
+               <input type="date" class="form-control" id="grc-accreditation-decision-date" name="decision_date" value="{{ today }}" required>
+            </div>
+            <div class="col-md-4">
+               <label class="form-label" for="grc-accreditation-months">{{ __('Valid for (months)', 'grcmanager') }}</label>
+               <input type="number" class="form-control" id="grc-accreditation-months" name="validity_months" value="{{ default_months }}" min="1" max="{{ max_months }}">
+               <div class="form-hint">{{ __('At most %1$d months, %2$d for a provisional authorisation. Not used for a refusal.', 'grcmanager')|format(max_months, max_provisional) }}</div>
+            </div>
+            <div class="col-12">
+               <label class="form-label" for="grc-accreditation-conditions">{{ __('Conditions and reservations', 'grcmanager') }}</label>
+               <textarea class="form-control" id="grc-accreditation-conditions" name="decision_conditions" rows="3"></textarea>
+               <div class="form-hint">{{ __('E.g. measures to finish before a date, uses that are not allowed.', 'grcmanager') }}</div>
+            </div>
+            <div class="col-12">
+               <button type="submit" name="record_decision" value="1" class="btn btn-primary"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ is_authority ? __('Sign the decision', 'grcmanager') : __('Record the signed decision', 'grcmanager') }}</button>
+            </div>
+         </form>
+      {% elseif submitted %}
+         <p class="text-muted"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('The dossier awaits the decision of %s.', 'grcmanager')|format(people.authority) }}</p>
+      {% endif %}
+
+      {# 3. Trace de la décision #}
+      {% if decided %}
+         <h4><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Decision taken', 'grcmanager') }}</h4>
+         <ul class="mb-0">
+            <li>{{ status_label }}, {{ __('on %s', 'grcmanager')|format(decision_date) }}</li>
+            {% if expiry %}<li>{{ __('Valid until %s', 'grcmanager')|format(expiry) }} ({{ _n('%d month', '%d months', item.validity_months, 'grcmanager')|format(item.validity_months) }})</li>{% endif %}
+            {% if item.decision_conditions %}<li>{{ __('Conditions and reservations', 'grcmanager') }} : {{ item.decision_conditions }}</li>{% endif %}
+            <li>
+               {% if session_signed %}
+                  {{ __('Signed in GLPI by %1$s on %2$s', 'grcmanager')|format(people.decider, date_decided) }}
+               {% else %}
+                  {{ __('Signed on paper by the authority, recorded by %1$s on %2$s (see the Documents tab)', 'grcmanager')|format(people.decider, date_decided) }}
+               {% endif %}
+            </li>
+         </ul>
+      {% endif %}
+   </div>
+</div>
