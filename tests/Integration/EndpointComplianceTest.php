@@ -218,6 +218,10 @@ final class EndpointComplianceTest extends GrcmanagerIntegrationTestCase
     public function testClearAndDisabledModule(): void
     {
         EndpointCompliance::read(self::readers());
+        // Effacement réservé à qui voit l'entité racine (appareils absents de GLPI).
+        $this->assertFalse(EndpointCompliance::clear());
+        $_SESSION['glpiactiveentities'] = [0, $this->entity];
+        $_SESSION['glpiactiveentities_string'] = self::entitiesString([0, $this->entity]);
         $this->assertTrue(EndpointCompliance::clear());
         $this->assertSame(0, countElementsInTable(EndpointComplianceTables::TABLE));
 
