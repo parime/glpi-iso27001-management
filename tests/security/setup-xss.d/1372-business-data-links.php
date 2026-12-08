@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 // Issue #1372 : étude EBIOS RM et valeur métier piégées (entité A) citant la donnée piégée ; le
 // traitement piégé cite aussi la donnée piégée.
 

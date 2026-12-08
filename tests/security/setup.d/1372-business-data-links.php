@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 // Issue #1372 : une étude EBIOS RM par entité, dont la valeur métier cite la donnée métier de son
 // entité ; la donnée de A est aussi citée par le traitement RGPD de A (sans être marquée « données
 // personnelles »). Données fictives, retrouvées si le script est relancé.
