@@ -105,7 +105,7 @@ final class ServiceStatusRules
         }
         sort($ids);
 
-        return array_values($ids);
+        return $ids;
     }
 
     /**
