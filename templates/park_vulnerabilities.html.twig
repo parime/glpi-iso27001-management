@@ -328,6 +328,78 @@
    </div>
    {% endif %}
 
+   {# Issues #1350 à #1352 : statut de chaque version installée, avec la raison (« pourquoi »). #}
+   {% if version_status.rows is not empty %}
+   {% set vendors = {'chrome': 'Google', 'edge': 'Microsoft'} %}
+   {% set platform_labels = {'windows': 'Windows', 'mac': 'macOS', 'linux': 'Linux'} %}
+   {% set status_badges = {
+      'action_required': ['bg-red-lt', 'ti-alert-octagon', __('Action required', 'grcmanager')],
+      'to_update': ['bg-yellow-lt', 'ti-clock-up', __('To update', 'grcmanager')],
+      'unknown': ['bg-secondary-lt', 'ti-help-circle', __('Unknown', 'grcmanager')],
+      'current': ['bg-green-lt', 'ti-circle-check', __('Up to date', 'grcmanager')],
+   } %}
+   <div class="card mt-3" id="grc-version-status">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-versions me-2" aria-hidden="true"></i>{{ __('Status of the installed versions', 'grcmanager') }}</h3>
+         {% for status in ['action_required', 'to_update', 'unknown', 'current'] %}
+            {% if version_status.counts[status] %}
+               <span class="badge {{ status_badges[status][0] }} ms-2"><i class="ti {{ status_badges[status][1] }} me-1" aria-hidden="true"></i>{{ __('%1$s: %2$d', 'grcmanager')|format(status_badges[status][2], version_status.counts[status]) }}</span>
+            {% endif %}
+         {% endfor %}
+      </div>
+      <div class="card-body border-bottom py-2">
+         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Each installed version of a watched software compared with a reference version. Chrome and Edge: version published by Google or Microsoft for the platform of the machines. Other software: most recent version found in GLPI, which never requires an action on its own. Deployment delay: %d days.', 'grcmanager')|format(version_status.delay) }}</p>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Software', 'grcmanager') }}</th>
+                  <th>{{ __('Installed version', 'grcmanager') }}</th>
+                  <th class="text-end">{{ __('Machines', 'grcmanager') }}</th>
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  <th>{{ __('Why', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for row in version_status.rows %}
+               {% set badge = status_badges[row.status] %}
+               {% set vendor = vendors[row.vendor] ?? '' %}
+               {% set platform = platform_labels[row.platform] ?? '' %}
+               <tr data-status="{{ row.status }}" data-reason="{{ row.reason }}">
+                  <td>{{ row.product }}</td>
+                  <td><span class="badge bg-azure-lt">{{ row.version }}</span></td>
+                  <td class="text-end">{{ row.machines }}</td>
+                  <td class="text-nowrap"><span class="badge {{ badge[0] }}"><i class="ti {{ badge[1] }} me-1" aria-hidden="true"></i>{{ badge[2] }}</span></td>
+                  <td class="small">
+                     {% if row.reason == 'vendor_current' %}
+                        {{ __('Same as or newer than version %1$s, published by %2$s for %3$s.', 'grcmanager')|format(row.reference, vendor, platform) }}
+                     {% elseif row.reason == 'weak_current' %}
+                        {{ __('Most recent version found in GLPI; no version published by the vendor is read for this software.', 'grcmanager') }}
+                     {% elseif row.reason == 'weak_older' %}
+                        {{ __('Older than %s, the most recent version found in GLPI. This reference alone never requires an action.', 'grcmanager')|format(row.reference) }}
+                     {% elseif row.reason == 'within_delay' %}
+                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: deployment delay until %5$s.', 'grcmanager')|format(row.reference, vendor, row.released|formatted_date, platform, row.until|formatted_date) }}
+                     {% elseif row.reason == 'delay_over' %}
+                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: the deployment delay of %5$d days is over.', 'grcmanager')|format(row.reference, vendor, row.released|formatted_date, platform, version_status.delay) }}
+                     {% elseif row.reason == 'kev' %}
+                        {{ __('An exploited vulnerability (CISA KEV) affects this exact version: no deployment delay. Version published by %1$s: %2$s.', 'grcmanager')|format(vendor, row.reference) }}
+                     {% elseif row.reason == 'high_cvss' %}
+                        {{ __('A vulnerability scored %1$s (CVSS) affects this exact version: no deployment delay. Version published by %2$s: %3$s.', 'grcmanager')|format(row.max_cvss|number_format(1), vendor, row.reference) }}
+                     {% elseif row.reason == 'not_comparable' %}
+                        {{ __('This version number cannot be compared with the reference %s.', 'grcmanager')|format(row.reference) }}
+                     {% else %}
+                        {{ __('No reference: no version published by the vendor, and no other comparable version in GLPI.', 'grcmanager') }}
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+   {% endif %}
+
    {# Issue #368 : CVE vues par les agents Wazuh et absentes de la veille ci-dessus (sans doublon). #}
    {% if wazuh %}
    <div class="card mt-3" id="grc-wazuh-vulnerabilities">
