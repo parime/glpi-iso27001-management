@@ -55,3 +55,6 @@
     </tbody>
   </table>
 {% endif %}
+{% if programme %}
+  {% include '@grcmanager/_training_programme.html.twig' with {'p': programme} %}
+{% endif %}
