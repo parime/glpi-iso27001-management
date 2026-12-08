@@ -31,8 +31,9 @@ Session::checkRight(Training::$rightname, READ);
 
 $requested = (int) ($_GET['trainings_id'] ?? 0);
 if ($requested <= 0) {
-    // Ouverte sans formation : la liste des formations, d'où l'on choisit la banque.
-    Html::redirect(Training::getSearchURL());
+    // Page d'une banque de questions, ouverte depuis son onglet : sans formation, la requête est
+    // invalide (même règle que les points d'envoi des formulaires de l'onglet, issue #1114).
+    throw new \Glpi\Exception\Http\BadRequestHttpException();
 }
 $bankId = TrainingQuestion::bankTrainingId($requested);
 $bank = new Training();

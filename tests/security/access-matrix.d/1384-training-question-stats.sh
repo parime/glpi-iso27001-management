@@ -25,3 +25,4 @@ case $ROLE in
     expect "statistiques par question : formation de B" 403 \
       "$(code "$P/trainingquestion.stats.php?trainings_id=$(id training_B)")" ;;
 esac
+expect "statistiques par question : ouverte sans formation" 400 "$(code "$P/trainingquestion.stats.php")"
