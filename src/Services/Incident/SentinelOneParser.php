@@ -347,9 +347,6 @@ final class SentinelOneParser
         return EdrCsvImport::toImportRow($proposal);
     }
 
-        return ['headers' => $headers, 'row' => $row, 'mapping' => array_flip($headers)];
-    }
-
     /**
      * Date ISO 8601 de l'API pour le filtre « createdAt__gt » (UTC, millisecondes).
      */
