@@ -19,12 +19,12 @@
 {% endmacro %}
 {% import _self as ack %}
 
-<div class="row g-3">
+<div class="row g-3 grcmanager-governance">
    {# ---------------------------------------------------------------- Public cible #}
    <div class="col-12 col-xl-5">
       <div class="card h-100">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Target audience', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Target audience', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <p><span class="badge bg-blue-lt" id="grc-ack-members"><i class="ti ti-user me-1"></i>{{ __('%d person(s) currently match', 'grcmanager')|format(members_count) }}</span></p>
@@ -92,7 +92,7 @@
    <div class="col-12 col-xl-7">
       <div class="card h-100">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-speakerphone me-2"></i>{{ __('Acknowledgement campaign', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-speakerphone me-2"></i>{{ __('Acknowledgement campaign', 'grcmanager') }}</h2>
             {% if current %}
                <div class="card-actions d-flex flex-wrap gap-1">
                   <span class="badge bg-purple-lt"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(current.campaign.version) }}</span>
@@ -138,7 +138,7 @@
                   {% if not current.is_open %} &middot; {{ __('Closed on %s', 'grcmanager')|format(current.dates.close) }}{% endif %}
                </p>
 
-               <h4 class="mt-3"><i class="ti ti-building me-1"></i>{{ __('Rate per entity', 'grcmanager') }}</h4>
+               <h3 class="h4 mt-3"><i class="ti ti-building me-1"></i>{{ __('Rate per entity', 'grcmanager') }}</h3>
                <table class="table table-sm table-vcenter" id="grc-ack-entities">
                   <thead><tr><th>{{ __('Entity', 'grcmanager') }}</th><th class="text-end">{{ __('Confirmed', 'grcmanager') }}</th><th class="text-end">{{ __('Late', 'grcmanager') }}</th><th class="text-end">{{ __('Rate', 'grcmanager') }}</th></tr></thead>
                   <tbody>
@@ -150,7 +150,7 @@
                   </tbody>
                </table>
 
-               <h4 class="mt-3"><i class="ti ti-alarm me-1"></i>{{ __('Latecomers', 'grcmanager') }} <span class="badge {{ current.latecomers is empty ? 'bg-green-lt' : 'bg-red-lt' }}">{{ current.latecomers|length }}</span></h4>
+               <h3 class="h4 mt-3"><i class="ti ti-alarm me-1"></i>{{ __('Latecomers', 'grcmanager') }} <span class="badge {{ current.latecomers is empty ? 'bg-green-lt' : 'bg-red-lt' }}">{{ current.latecomers|length }}</span></h3>
                {% if current.latecomers is empty %}
                   <p class="text-muted" id="grc-ack-no-late"><i class="ti ti-circle-check me-1 text-green"></i>{{ current.late ? __('Nobody is late.', 'grcmanager') : __('The deadline has not passed yet: nobody is late.', 'grcmanager') }}</p>
                {% else %}
@@ -218,7 +218,7 @@
    {% if history is not empty %}
       <div class="col-12">
          <div class="card">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Previous campaigns', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Previous campaigns', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <table class="table table-sm table-vcenter" id="grc-ack-history">
                   <thead><tr><th>{{ __('Version', 'grcmanager') }}</th><th>{{ __('Launched on', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th class="text-end">{{ __('Confirmed', 'grcmanager') }}</th><th class="text-end">{{ __('Rate', 'grcmanager') }}</th><th></th></tr></thead>

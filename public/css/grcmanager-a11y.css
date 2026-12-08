@@ -296,3 +296,11 @@ main#page:has(.grcmanager-governance) .btn-warning {
     :is(.text-success, .text-success-emphasis):not(.badge, .badge *, .alert *, .bg-light *, [class*="-subtle"] *, .table-danger *) {
     color: color-mix(in srgb, var(--tblr-success, #2fb344) 50%, #fff) !important;
 }
+
+/* Thème sombre : bouton plein « secondaire » (ouvrir un cycle de formation) : texte clair sur gris
+   moyen (4,2:1) ; fond assombri, même teinte. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-governance) .btn-secondary {
+    --tblr-btn-bg: color-mix(in srgb, var(--tblr-secondary, #737572) 70%, #000);
+    --tblr-btn-border-color: color-mix(in srgb, var(--tblr-secondary, #737572) 70%, #000);
+    background-color: color-mix(in srgb, var(--tblr-secondary, #737572) 70%, #000);
+}
