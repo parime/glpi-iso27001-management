@@ -34,6 +34,17 @@ use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
  * @phpstan-type Row array{source: string, server: string, share: string, share_path: string,
  *     folder: string, depth: int, scope: string, identity: string, sid: string, type: string,
  *     rights: string, level: string, is_deny: bool, is_inherited: bool, is_protected: bool, owner: string}
+ * @phpstan-type Person array{upn: string, mail: string, guest: bool}
+ *
+ * #1086 : champs des permissions et des identités d'après la documentation de Microsoft Graph v1.0
+ * (https://learn.microsoft.com/en-us/graph/api/resources/permission?view=graph-rest-1.0,
+ * https://learn.microsoft.com/en-us/graph/api/resources/identity?view=graph-rest-1.0,
+ * https://learn.microsoft.com/en-us/graph/api/resources/sharepointidentity?view=graph-rest-1.0) :
+ * aucune adresse électronique dans une identité, pas de « inheritedFrom » sur SharePoint ni
+ * OneDrive Entreprise. Seule l'invitation (sharingInvitation) porte une adresse (« email »).
+ * Les noms de connexion SharePoint (loginName) des groupes « tout le monde » et des invités
+ * (« spo-grid-all-users », « #ext# ») ne sont pas décrits par la documentation de Graph : ils ne
+ * servent que de signal complémentaire, en plus du nom affiché et du type de compte de l'annuaire.
  */
 final class M365ShareRules
 {
@@ -146,13 +157,16 @@ final class M365ShareRules
     }
 
     /**
-     * Identité d'un principal Graph (identitySet ou sharePointIdentitySet).
+     * Identité d'un principal Graph (identitySet ou sharePointIdentitySet : id, displayName et, pour
+     * SharePoint, loginName). Pour un compte (« user ») dont l'id est connu de l'annuaire, l'adresse
+     * (userPrincipalName, sinon mail) et le type invité viennent de $directory (GET /users/{id}).
      *
      * @param array<string, mixed> $set
      * @param list<string> $domains
+     * @param (\Closure(string): ?Person)|null $directory compte de l'annuaire par id, null si inconnu
      * @return array{identity: string, sid: string, type: string}|null
      */
-    public static function principal(array $set, array $domains): ?array
+    public static function principal(array $set, array $domains, ?\Closure $directory = null): ?array
     {
         foreach (['user', 'siteUser', 'group', 'siteGroup', 'application', 'device'] as $key) {
             $entry = $set[$key] ?? null;
@@ -160,17 +174,21 @@ final class M365ShareRules
                 continue;
             }
             $name = self::text($entry['displayName'] ?? '');
-            $email = self::text($entry['email'] ?? '');
             $login = self::text($entry['loginName'] ?? '');
             $id = self::text($entry['id'] ?? '');
-            $identity = $email !== '' ? $email : ($name !== '' ? $name : $login);
+            $person = $key === 'user' && $id !== '' && $directory !== null ? $directory($id) : null;
+            $address = $person === null ? '' : ($person['upn'] !== '' ? $person['upn'] : $person['mail']);
+            $identity = $address !== '' ? $address : ($name !== '' ? $name : $login);
             if ($identity === '') {
                 return null;
             }
             $type = in_array($key, ['group', 'siteGroup'], true) ? 'group' : 'user';
             if (self::isBroadPrincipal($name, $login)) {
                 $type = Rules::KIND_BROAD;
-            } elseif ($type === 'user' && self::isExternal($email, $login, $domains)) {
+            } elseif (
+                $type === 'user'
+                && (($person['guest'] ?? false) || self::isExternal($address, $login, $domains))
+            ) {
                 $type = Rules::KIND_EXTERNAL;
             }
 
@@ -193,10 +211,15 @@ final class M365ShareRules
      * @param array{source: string, server: string, share: string, share_path: string, folder: string,
      *     depth: int, is_protected: bool, owner: string} $context
      * @param list<string> $domains
+     * @param (\Closure(string): ?Person)|null $directory compte de l'annuaire par id (voir principal())
      * @return list<Row>
      */
-    public static function permissionRows(array $permission, array $context, array $domains): array
-    {
+    public static function permissionRows(
+        array $permission,
+        array $context,
+        array $domains,
+        ?\Closure $directory = null
+    ): array {
         $roles = [];
         foreach (is_array($permission['roles'] ?? null) ? $permission['roles'] : [] as $role) {
             if (is_string($role)) {
@@ -215,7 +238,9 @@ final class M365ShareRules
             'rights'       => mb_substr($rights, 0, 255),
             'level'        => $level,
             'is_deny'      => false,
-            'is_inherited' => is_array($permission['inheritedFrom'] ?? null) && $permission['inheritedFrom'] !== [],
+            // SharePoint et OneDrive Entreprise ne renvoient pas inheritedFrom (#1086) : les droits
+            // hérités sont reconnus par M365ShareReader, en les comparant à ceux de la racine.
+            'is_inherited' => false,
         ];
         $linkScope = mb_strtolower(self::text($link['scope'] ?? ''));
         if ($linkScope === 'anonymous') {
@@ -239,7 +264,7 @@ final class M365ShareRules
         }
         $rows = [];
         foreach ($sets as $set) {
-            $principal = self::principal($set, $domains);
+            $principal = self::principal($set, $domains, $directory);
             if ($principal !== null) {
                 $rows[] = self::row($base, $principal['identity'], $principal['sid'], $principal['type']);
             }
