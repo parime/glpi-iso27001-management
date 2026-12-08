@@ -46,6 +46,7 @@ use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SoaSelectionRules;
@@ -1564,6 +1565,8 @@ class Control extends ControlBase
         $showMss = FrameworkConfig::isEnabled(FrameworkSelection::MSS);
         $showEtsi = FrameworkConfig::isEnabled(FrameworkSelection::ETSI_319401);
         $showScf = FrameworkConfig::isEnabled(FrameworkSelection::SCF);
+        // Issue #617 : points de l'annexe du règlement d'exécution (UE) 2024/2690.
+        $showNis2Ir = FrameworkConfig::isEnabled(FrameworkSelection::NIS2_2690);
         $showNist = FrameworkConfig::isEnabled(FrameworkSelection::NIST_CSF);
         // Issue #537 : exigences des référentiels personnalisés actifs qui citent cette mesure.
         $customFrameworks = [];
@@ -1690,6 +1693,8 @@ class Control extends ControlBase
             'mss'                     => $showMss ? MonServiceSecuriseCatalogDefaults::themesForControl($code) : [],
             'etsi_319401'             => $showEtsi ? Etsi319401CatalogDefaults::requirementsForControl($code) : [],
             'scf'                     => $showScf ? ScfCatalogDefaults::domainsForControl($code) : [],
+            'nis2_2690'               => $showNis2Ir
+                ? Nis2ImplementingCatalogDefaults::requirementsForControl($code) : [],
             'custom_frameworks'       => $customFrameworks,
             'anssi'                   => $anssi,
             'cis'                     => $cis,

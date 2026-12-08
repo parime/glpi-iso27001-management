@@ -53,6 +53,8 @@ final class FrameworksEuropeBlock extends FrameworkFamilyBlock
                 'parent'   => FrameworkSelection::NIS2,
                 'children' => [FrameworkSelection::RECYF, FrameworkSelection::ACN_IT, FrameworkSelection::DL125_PT],
             ],
+            // Issue #617 : règlement d'exécution de NIS2 pour les fournisseurs de services numériques.
+            FrameworkSelection::NIS2_2690,
             FrameworkSelection::DORA,
             FrameworkSelection::AI_ACT,
         ];
