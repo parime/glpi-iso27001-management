@@ -5,9 +5,9 @@
 # Gerer la banque et les cycles exige de modifier la formation, dans les entites de la session ;
 # demarrer ou envoyer un quiz n'est permis qu'a la personne elle-meme.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
-for page in trainingquestion.form.php trainingcycle.form.php trainingattempt.form.php; do
-  expect "front/$page : ouverte directement" 400 "$(code "$P/$page")"
-done
+expect "front/trainingquestion.form.php : ouverte directement" 400 "$(code "$P/trainingquestion.form.php")"
+expect "front/trainingcycle.form.php : ouverte directement" 400 "$(code "$P/trainingcycle.form.php")"
+expect "front/trainingattempt.form.php : ouverte directement" 400 "$(code "$P/trainingattempt.form.php")"
 expect "front/trainingquestion.form.php : envoi sans jeton CSRF" 403 \
   "$(code -d "save_settings=1&trainings_id=$(id training_bank)&questions_per_attempt=2&draw_by_theme=1" "$P/trainingquestion.form.php")"
 
