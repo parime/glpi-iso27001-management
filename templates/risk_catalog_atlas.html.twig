@@ -38,7 +38,7 @@
          {% else %}
             <ul class="small mb-0 ps-3">
                {% for id, name in t.mitigations %}
-                  <li><a href="#grc-atlas-{{ id|replace({'.': '-'}) }}">{{ id }}</a> {{ name }}</li>
+                  <li><a class="text-decoration-underline" href="#grc-atlas-{{ id|replace({'.': '-'}) }}">{{ id }}</a> {{ name }}</li>
                {% endfor %}
             </ul>
          {% endif %}
@@ -141,8 +141,8 @@
    </div>
 
    <p class="text-muted small">
-      <i class="ti ti-info-circle me-1"></i>{{ source }} ({{ date }}), <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ source_url }}</a>. {{ notice }}
-      <a href="{{ site }}" target="_blank" rel="noopener noreferrer">atlas.mitre.org</a>
+      <i class="ti ti-info-circle me-1"></i>{{ source }} ({{ date }}), <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ source_url }}</a>. {{ notice }}
+      <a href="{{ site }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">atlas.mitre.org</a>
    </p>
 </div>
 

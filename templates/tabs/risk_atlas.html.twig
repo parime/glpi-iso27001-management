@@ -21,7 +21,7 @@
   <div>
     <div class="fw-bold">{{ __('Threats against AI systems', 'grcmanager') }}</div>
     {{ __('Link the MITRE ATLAS techniques an attacker could use against the AI system concerned by this risk. For each one, you see the mitigations published by MITRE and the Annex A controls they suggest in your Statement of Applicability.', 'grcmanager') }}
-    <a href="{{ catalog }}">{{ __('Browse the MITRE ATLAS catalog', 'grcmanager') }}</a>
+    <a href="{{ catalog }}" class="text-decoration-underline">{{ __('Browse the MITRE ATLAS catalog', 'grcmanager') }}</a>
   </div>
 </div>
 
@@ -114,7 +114,7 @@
             <ul class="small mb-0 ps-3">
               {% for mitigation in row.mitigations %}
                 <li>
-                  <a href="{{ mitigation.url }}" target="_blank" rel="noopener noreferrer">{{ mitigation.id }}</a>
+                  <a href="{{ mitigation.url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ mitigation.id }}</a>
                   {{ mitigation.name }}
                   {% if mitigation.how %}<div class="text-muted">{{ mitigation.how }}</div>{% endif %}
                 </li>
@@ -158,5 +158,5 @@
 
 <p class="text-muted small mt-3 mb-0">
   <i class="ti ti-info-circle me-1"></i>{{ source }} ({{ date }}). {{ notice }}
-  <a href="{{ site }}" target="_blank" rel="noopener noreferrer">atlas.mitre.org</a>
+  <a href="{{ site }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">atlas.mitre.org</a>
 </p>

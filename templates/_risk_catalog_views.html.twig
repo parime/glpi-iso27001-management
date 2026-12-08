@@ -15,16 +15,14 @@
 {# Issue #880 : vues du catalogue de risques (risques types, MITRE ATLAS), seulement quand le
    catalogue MITRE ATLAS est activé (views vide sinon). #}
 {% if views is not empty %}
-<ul class="nav nav-pills mb-3" aria-label="{{ __('Catalog views', 'grcmanager') }}">
-   <li class="nav-item">
-      <a class="nav-link {{ view == 'risks' ? 'active' : '' }}" href="{{ views.risks }}"{% if view == 'risks' %} aria-current="page"{% endif %}>
-         <i class="ti ti-books me-1"></i>{{ __('Typical risks', 'grcmanager') }}
-      </a>
-   </li>
-   <li class="nav-item">
-      <a class="nav-link {{ view == 'atlas' ? 'active' : '' }}" href="{{ views.atlas }}"{% if view == 'atlas' %} aria-current="page"{% endif %}>
-         <i class="ti ti-robot me-1"></i>{{ __('AI threats (MITRE ATLAS)', 'grcmanager') }}
-      </a>
-   </li>
+<ul class="nav nav-pills mb-3 grcmanager-section-subnav" role="tablist" aria-label="{{ __('Catalog views', 'grcmanager') }}">
+   {% for key, tab in {'risks': {'icon': 'ti ti-books', 'label': __('Typical risks', 'grcmanager')}, 'atlas': {'icon': 'ti ti-robot', 'label': __('AI threats (MITRE ATLAS)', 'grcmanager')}} %}
+      <li class="nav-item" role="presentation">
+         <a class="nav-link py-1{{ view == key ? ' active' : '' }}" href="{{ views[key] }}" role="tab"
+            aria-selected="{{ view == key ? 'true' : 'false' }}"{% if view == key %} aria-current="page"{% endif %}>
+            <i class="{{ tab.icon }} me-1" aria-hidden="true"></i>{{ tab.label }}
+         </a>
+      </li>
+   {% endfor %}
 </ul>
 {% endif %}
