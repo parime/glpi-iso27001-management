@@ -49431,3 +49431,1707 @@ msgstr "Kto może to przeczytać?"
 
 msgid "%s settings saved."
 msgstr "Zapisano ustawienia %s."
+
+msgid "How to prepare PRTG:"
+msgstr "Jak przygotować PRTG:"
+
+msgid ""
+"Setup > System Administration > User Accounts: create a read-only user, in a "
+"user group with read access to the groups to monitor."
+msgstr ""
+"Setup > System Administration > User Accounts: utwórz użytkownika tylko do "
+"odczytu, w grupie użytkowników z dostępem do odczytu do monitorowanych grup."
+
+msgid ""
+"Logged in as this user, Setup > Account Settings > API Keys: add a key with "
+"read access, then copy it here with the address of the PRTG server."
+msgstr ""
+"Po zalogowaniu jako ten użytkownik, Setup > Account Settings > API Keys: "
+"dodaj klucz z dostępem do odczytu, a następnie skopiuj go tutaj wraz z "
+"adresem serwera PRTG."
+
+msgid ""
+"Only the devices and the sensors in an alarm state are read (table.json of "
+"the classic API); PRTG provides no service level (SLA) through it."
+msgstr ""
+"Odczytywane są tylko urządzenia i czujniki w stanie alarmu (table.json "
+"klasycznego API); PRTG nie udostępnia przez nie żadnego poziomu usług (SLA)."
+
+msgid "Address of the PRTG server"
+msgstr "Adres serwera PRTG"
+
+msgid "Enter the address of the PRTG server and an API key first."
+msgstr "Najpierw podaj adres serwera PRTG i klucz API."
+
+msgid ""
+"PRTG refused the API key: check that it is valid, not expired, and that its "
+"user is active."
+msgstr ""
+"PRTG odrzucił klucz API: sprawdź, czy jest ważny, czy nie wygasł i czy jego "
+"użytkownik jest aktywny."
+
+msgid ""
+"PRTG refused access: give the user of the API key read access to the groups "
+"to monitor."
+msgstr ""
+"PRTG odmówił dostępu: nadaj użytkownikowi klucza API dostęp do odczytu do "
+"monitorowanych grup."
+
+msgid ""
+"The PRTG server has an internal address, refused by default: allow internal "
+"addresses in the plugin configuration page (Outgoing connections)."
+msgstr ""
+"Serwer PRTG ma adres wewnętrzny, domyślnie odrzucany: zezwól na adresy "
+"wewnętrzne na stronie konfiguracji wtyczki (Połączenia wychodzące)."
+
+msgid ""
+"The PRTG server could not be reached: check the address, the network access "
+"or the GLPI proxy."
+msgstr ""
+"Nie można połączyć się z serwerem PRTG: sprawdź adres, dostęp do sieci lub "
+"serwer proxy GLPI."
+
+msgid "Refused: the connector only reads from PRTG."
+msgstr "Odrzucono: łącznik tylko odczytuje dane z PRTG."
+
+msgid "PRTG returned an unexpected answer."
+msgstr "PRTG zwrócił nieoczekiwaną odpowiedź."
+
+msgid ""
+"Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager, "
+"LibreNMS or Paessler PRTG), in read only: hosts, problems and, with Zabbix, "
+"availability of the services. Hosts are matched with the computers and "
+"network devices of GLPI to show the assets that nobody monitors, the "
+"measured availability compared with the recovery time objectives of the "
+"business processes, and the saturations of disk, memory or processor."
+msgstr ""
+"Odczytuje system monitorowania sieci (NMS: Zabbix, ManageEngine OpManager, "
+"LibreNMS lub Paessler PRTG) w trybie tylko do odczytu: hosty, problemy oraz, "
+"w przypadku Zabbix, dostępność usług. Hosty są dopasowywane do komputerów i "
+"urządzeń sieciowych GLPI, aby pokazać zasoby, których nikt nie monitoruje, "
+"zmierzoną dostępność w porównaniu z docelowym czasem odtworzenia (RTO) "
+"procesów biznesowych oraz nasycenie dysku, pamięci lub procesora."
+
+msgid "Ansible inventory"
+msgstr "Inwentarz Ansible"
+
+msgid ""
+"One group per software with the computers to update or with an action "
+"required, in the INI inventory format of Ansible. Computers whose GLPI name "
+"is not a valid host name are left out."
+msgstr ""
+"Jedna grupa na oprogramowanie z komputerami do aktualizacji lub wymagającymi "
+"działania, w formacie inwentarza INI Ansible. Komputery, których nazwa w "
+"GLPI nie jest prawidłową nazwą hosta, są pomijane."
+
+msgid ""
+"A Debian or Ubuntu package whose distribution version is fixed (for instance "
+"openssl 3.0.15-1~deb12u1 on Debian 12) is no longer reported, even when NVD "
+"considers its original version number vulnerable. The fleet vulnerabilities "
+"page lists these vulnerabilities apart, with the fixed version. Sources: "
+"Debian security tracker and Ubuntu CVE tracker, in the OSV format published "
+"by OSV.dev; only the public identifier of each CVE appears in the address."
+msgstr ""
+"Pakiet Debiana lub Ubuntu, którego wersja dystrybucji jest poprawiona (na "
+"przykład openssl 3.0.15-1~deb12u1 w Debianie 12), nie jest już zgłaszany, "
+"nawet jeśli NVD uznaje jego pierwotny numer wersji za podatny. Strona "
+"podatności floty wymienia te podatności osobno, z poprawioną wersją. Źródła: "
+"Debian Security Tracker i Ubuntu CVE Tracker, w formacie OSV publikowanym "
+"przez OSV.dev; w adresie pojawia się tylko publiczny identyfikator każdej "
+"CVE."
+
+msgid "CVE record"
+msgstr "Rekord CVE"
+
+msgid "Fixed by %1$s in %2$s"
+msgstr "Poprawiona przez %1$s w %2$s"
+
+msgid ""
+"For %s: the affected versions listed in the CVE record (by the organization "
+"that published the CVE, or by CISA) are used while NVD has not analyzed the "
+"vulnerability. Sources: NVD searched by software name, the same request for "
+"every installation, and the public cvelistV5 repository of the CVE program."
+msgstr ""
+"Dla %s: wersje podatne podane w rekordzie CVE (przez organizację, która "
+"opublikowała CVE, lub przez CISA) są używane, dopóki NVD nie przeanalizuje "
+"podatności. Źródła: NVD odpytywane po nazwie oprogramowania, to samo "
+"zapytanie dla każdej instalacji, oraz publiczne repozytorium cvelistV5 "
+"programu CVE."
+
+msgid "Installed versions"
+msgstr "Zainstalowane wersje"
+
+msgid ""
+"NVD does not describe the affected versions yet: they come from the CVE "
+"record (CNA or CISA ADP)."
+msgstr ""
+"NVD nie opisuje jeszcze podatnych wersji: pochodzą one z rekordu CVE (CNA "
+"lub CISA ADP)."
+
+msgid ""
+"NVD only knows the original version number of the software. Debian and "
+"Ubuntu fix vulnerabilities in their own packages without changing that "
+"number: according to the Debian security tracker and the Ubuntu CVE tracker, "
+"these vulnerabilities are already fixed by the package installed on every "
+"machine concerned. They are not counted above."
+msgstr ""
+"NVD zna tylko pierwotny numer wersji oprogramowania. Debian i Ubuntu "
+"poprawiają podatności we własnych pakietach bez zmiany tego numeru: według "
+"Debian Security Tracker i Ubuntu CVE Tracker te podatności są już poprawione "
+"przez pakiet zainstalowany na wszystkich danych maszynach. Nie są liczone "
+"powyżej."
+
+msgid "Set aside: fixed by the Linux distribution"
+msgstr "Odłożone: poprawione przez dystrybucję Linuksa"
+
+msgid "Sources that refine the fleet vulnerabilities"
+msgstr "Źródła uściślające podatności floty"
+
+msgid "Take the Debian and Ubuntu security fixes into account"
+msgstr "Uwzględniaj poprawki bezpieczeństwa Debiana i Ubuntu"
+
+msgid ""
+"These sources are only read when NVD enrichment is enabled (section above)."
+msgstr ""
+"Te źródła są odczytywane tylko wtedy, gdy wzbogacanie NVD jest włączone "
+"(sekcja powyżej)."
+
+msgid ""
+"Two public and free sources make the NVD results more accurate. Nothing from "
+"the inventory is sent: the records are downloaded, then compared with the "
+"installed versions on the GLPI server."
+msgstr ""
+"Dwa publiczne i bezpłatne źródła zwiększają dokładność wyników NVD. Nic z "
+"inwentarza nie jest wysyłane: rekordy są pobierane, a następnie porównywane "
+"z zainstalowanymi wersjami na serwerze GLPI."
+
+msgid "Use the CVE records when NVD does not describe the affected versions"
+msgstr "Używaj rekordów CVE, gdy NVD nie opisuje podatnych wersji"
+
+msgid "Vulnerability sources saved."
+msgstr "Zapisano źródła podatności."
+
+msgid "Why it is set aside"
+msgstr "Dlaczego odłożona"
+
+msgid "package %s"
+msgstr "pakiet %s"
+
+msgid ""
+"A vulnerability scored %1$s (CVSS) affects this exact version: no deployment "
+"delay. Version published by %2$s: %3$s."
+msgstr ""
+"Podatność z oceną %1$s (CVSS) dotyczy dokładnie tej wersji: brak terminu "
+"wdrożenia. Wersja opublikowana przez %2$s: %3$s."
+
+msgid "Action required"
+msgstr "Wymagane działanie"
+
+msgid ""
+"An exploited vulnerability (CISA KEV) affects this exact version: no "
+"deployment delay. Version published by %1$s: %2$s."
+msgstr ""
+"Wykorzystywana podatność (CISA KEV) dotyczy dokładnie tej wersji: brak "
+"terminu wdrożenia. Wersja opublikowana przez %1$s: %2$s."
+
+msgid ""
+"An outdated version stays \"to update\" during this delay after the vendor "
+"publishes the newer version, then becomes \"action required\". The delay "
+"never applies when an exploited vulnerability (CISA KEV) or a vulnerability "
+"scored 7 or more (CVSS) affects the exact installed version."
+msgstr ""
+"Nieaktualna wersja pozostaje \"do aktualizacji\" przez ten okres od "
+"opublikowania nowszej wersji przez producenta, a następnie otrzymuje stan "
+"\"wymagane działanie\". Termin nigdy nie obowiązuje, gdy wykorzystywana "
+"podatność (CISA KEV) lub podatność z oceną 7 lub wyższą (CVSS) dotyczy "
+"dokładnie zainstalowanej wersji."
+
+msgid ""
+"Compare Chrome and Edge with the versions published by Google and Microsoft"
+msgstr ""
+"Porównuj Chrome i Edge z wersjami opublikowanymi przez Google i Microsoft"
+
+msgid "Deployment delay (days)"
+msgstr "Termin wdrożenia (dni)"
+
+msgid ""
+"Each installed version of a watched software compared with a reference "
+"version. Chrome and Edge: version published by Google or Microsoft for the "
+"platform of the machines. Other software: most recent version found in GLPI, "
+"which never requires an action on its own. Deployment delay: %d days."
+msgstr ""
+"Każda zainstalowana wersja monitorowanego oprogramowania porównana z wersją "
+"referencyjną. Chrome i Edge: wersja opublikowana przez Google lub Microsoft "
+"dla platformy komputerów. Inne oprogramowanie: najnowsza wersja znaleziona w "
+"GLPI, która sama nigdy nie wymaga działania. Termin wdrożenia: %d dni."
+
+msgid ""
+"Each installed version of a watched software is compared with a reference "
+"version: up to date, to update, action required or unknown, with the reason. "
+"Without a version published by the vendor, the reference is the most recent "
+"version found in GLPI: it can make a version \"to update\", never \"action "
+"required\"."
+msgstr ""
+"Każda zainstalowana wersja monitorowanego oprogramowania jest porównywana z "
+"wersją referencyjną: aktualna, do aktualizacji, wymagane działanie lub "
+"nieznany, wraz z powodem. Bez wersji opublikowanej przez producenta "
+"odniesieniem jest najnowsza wersja znaleziona w GLPI: może ona oznaczyć "
+"wersję jako \"do aktualizacji\", nigdy jako \"wymagane działanie\"."
+
+msgid ""
+"Most recent version found in GLPI; no version published by the vendor is "
+"read for this software."
+msgstr ""
+"Najnowsza wersja znaleziona w GLPI; dla tego oprogramowania nie jest "
+"odczytywana żadna wersja opublikowana przez producenta."
+
+msgid ""
+"No reference: no version published by the vendor, and no other comparable "
+"version in GLPI."
+msgstr ""
+"Brak odniesienia: brak wersji opublikowanej przez producenta i brak innej "
+"porównywalnej wersji w GLPI."
+
+msgid ""
+"Older than %s, the most recent version found in GLPI. This reference alone "
+"never requires an action."
+msgstr ""
+"Starsza niż %s, najnowsza wersja znaleziona w GLPI. Samo to odniesienie "
+"nigdy nie wymaga działania."
+
+msgid ""
+"Reference for each platform (Windows, macOS, Linux) of the machines: the "
+"stable Chrome version rolled out to all users (Google VersionHistory API) "
+"and the stable Edge version (Microsoft Edge update list). An unexpected "
+"answer, or a list whose last release is more than 45 days old, is ignored. "
+"The same requests for every installation, read once a day: nothing from the "
+"inventory is sent."
+msgstr ""
+"Odniesienie dla każdej platformy (Windows, macOS, Linux) komputerów: "
+"stabilna wersja Chrome wdrożona dla wszystkich użytkowników (API "
+"VersionHistory Google) i stabilna wersja Edge (lista aktualizacji Microsoft "
+"Edge). Nieoczekiwana odpowiedź lub lista, której ostatnie wydanie jest "
+"starsze niż 45 dni, jest pomijana. Te same zapytania dla każdej instalacji, "
+"odczytywane raz dziennie: nic z inwentarza nie jest wysyłane."
+
+msgid "Same as or newer than version %1$s, published by %2$s for %3$s."
+msgstr ""
+"Taka sama lub nowsza niż wersja %1$s, opublikowana przez %2$s dla %3$s."
+
+msgid "Status of the installed versions"
+msgstr "Stan zainstalowanych wersji"
+
+msgid ""
+"The vendor versions are only read when NVD enrichment is enabled (section "
+"above)."
+msgstr ""
+"Wersje producentów są odczytywane tylko wtedy, gdy wzbogacanie NVD jest "
+"włączone (sekcja powyżej)."
+
+msgid "This version number cannot be compared with the reference %s."
+msgstr "Tego numeru wersji nie można porównać z odniesieniem %s."
+
+msgid ""
+"Version %1$s published by %2$s on %3$s for %4$s: deployment delay until %5$s."
+msgstr ""
+"Wersja %1$s opublikowana przez %2$s dnia %3$s dla %4$s: termin wdrożenia do "
+"%5$s."
+
+msgid ""
+"Version %1$s published by %2$s on %3$s for %4$s: the deployment delay of "
+"%5$d days is over."
+msgstr ""
+"Wersja %1$s opublikowana przez %2$s dnia %3$s dla %4$s: termin wdrożenia "
+"wynoszący %5$d dni minął."
+
+msgid "Version status settings saved."
+msgstr "Zapisano ustawienia stanu wersji."
+
+msgid "no release in the last 45 days, ignored"
+msgstr "brak wydania w ciągu ostatnich 45 dni, pominięte"
+
+msgid "not reachable"
+msgstr "niedostępne"
+
+msgid "unexpected answer, ignored"
+msgstr "nieoczekiwana odpowiedź, pominięta"
+
+msgid "Decide on behalf of"
+msgstr "Zdecyduj w imieniu"
+
+msgid ""
+"Only a member of the group of the current step, or the substitute of an "
+"absent member, can validate it, and never the person who made the request."
+msgstr ""
+"Zatwierdzić go może tylko członek grupy bieżącego etapu lub zastępca "
+"nieobecnego członka, nigdy osoba, która złożyła wniosek."
+
+msgid "Risk rating validation"
+msgstr "Zatwierdzanie oceny ryzyka"
+
+msgid ""
+"The substitute validates or rejects the step for the absent member of the "
+"validating group, never a request he made himself, nor a step after another "
+"step he already decided."
+msgstr ""
+"Zastępca zatwierdza lub odrzuca etap w imieniu nieobecnego członka grupy "
+"zatwierdzającej, nigdy wniosku, który sam złożył, ani etapu po innym etapie, "
+"o którym już zdecydował."
+
+msgid ""
+"A catalog in the NIST OSCAL %s format is also accepted: it is checked "
+"against the official schema before anything is read. Each group gives the "
+"theme, each control a requirement (its label or identifier as code, its "
+"title, its statement as description); links to ISO 27001 Annex A controls "
+"are kept. The framework name and version are taken from the catalog if you "
+"leave them empty. Importing the same catalog again updates the requirements "
+"by code, without duplicates."
+msgstr ""
+"Akceptowany jest również katalog w formacie NIST OSCAL %s: przed odczytem "
+"jest sprawdzany względem oficjalnego schematu. Każda grupa daje temat, każde "
+"zabezpieczenie wymaganie (jego etykieta lub identyfikator jako kod, tytuł, "
+"treść jako opis); powiązania z zabezpieczeniami z Załącznika A normy ISO "
+"27001 są zachowywane. Nazwa i wersja ramy są pobierane z katalogu, jeśli "
+"pozostawisz je puste. Ponowny import tego samego katalogu aktualizuje "
+"wymagania według kodu, bez duplikatów."
+
+msgid "CSV or OSCAL file"
+msgstr "Plik CSV lub OSCAL"
+
+msgid "Choose a CSV or OSCAL (JSON) file of 2 MB at most."
+msgstr "Wybierz plik CSV lub OSCAL (JSON) o rozmiarze najwyżej 2 MB."
+
+msgid "Not compliant with the OSCAL %1$s catalog schema: %2$s"
+msgstr "Niezgodny ze schematem katalogu OSCAL %1$s: %2$s"
+
+msgid "OSCAL catalog (JSON)"
+msgstr "Katalog OSCAL (JSON)"
+
+msgid "The file is nested too deeply."
+msgstr "Plik jest zbyt głęboko zagnieżdżony."
+
+msgid "The file is not an OSCAL catalog: the \"catalog\" object is missing."
+msgstr "Plik nie jest katalogiem OSCAL: brak obiektu „catalog”."
+
+msgid "The file is not valid JSON."
+msgstr "Plik nie jest poprawnym JSON."
+
+msgid "%d other business value you cannot see is not listed."
+msgid_plural "%d other business values you cannot see are not listed."
+msgstr[0] "%d inna wartość biznesowa, której nie widzisz, nie jest wymieniona."
+msgstr[1] "%d inne wartości biznesowe, których nie widzisz, nie są wymienione."
+msgstr[2] ""
+"%d innych wartości biznesowych, których nie widzisz, nie jest wymienionych."
+
+msgid ""
+"%d processing activity of the GDPR record cites this data: choose \"Yes\"."
+msgid_plural ""
+"%d processing activities of the GDPR record cite this data: choose \"Yes\"."
+msgstr[0] ""
+"%d czynność przetwarzania z rejestru RODO wskazuje te dane: wybierz „Tak”."
+msgstr[1] ""
+"%d czynności przetwarzania z rejestru RODO wskazują te dane: wybierz „Tak”."
+msgstr[2] ""
+"%d czynności przetwarzania z rejestru RODO wskazuje te dane: wybierz „Tak”."
+
+msgid ""
+"A processing activity of the GDPR record cites this data, but it is not "
+"marked as containing personal data."
+msgstr ""
+"Czynność przetwarzania z rejestru RODO wskazuje te dane, ale nie są one "
+"oznaczone jako zawierające dane osobowe."
+
+msgid "Business data of a business value"
+msgid_plural "Business data of business values"
+msgstr[0] "Dane biznesowe wartości biznesowej"
+msgstr[1] "Dane biznesowe wartości biznesowych"
+msgstr[2] "Dane biznesowe wartości biznesowych"
+
+msgid "Business data to link"
+msgstr "Dane biznesowe do powiązania"
+
+msgid "Choose the business data to link to the business value."
+msgstr "Wybierz dane biznesowe do powiązania z wartością biznesową."
+
+msgid "Describe a business data first"
+msgstr "Najpierw opisz dane biznesowe"
+
+msgid "Mark as containing personal data"
+msgstr "Oznacz jako zawierające dane osobowe"
+
+msgid "No EBIOS RM study you can see cites this data yet."
+msgstr ""
+"Żadne widoczne dla Ciebie badanie EBIOS RM nie wskazuje jeszcze tych danych."
+
+msgid ""
+"No business data yet: choose the data this value relies on (customer file, "
+"payroll...)."
+msgstr ""
+"Brak danych biznesowych: wybierz dane, na których opiera się ta wartość "
+"(kartoteka klientów, płace...)."
+
+msgid ""
+"Nothing is drawn by hand: the map reads what GLPI and GRC already know "
+"(network connections, virtual machines, installed software, appliances, GLPI "
+"impact analysis, dependencies of the business processes, the Business data "
+"layer filled from the business data register: where each data is stored and "
+"which processes use it). A missing link is completed in GLPI, on the process "
+"or on the business data; two connected switches do not spread the impact, "
+"declare it in the GLPI impact analysis."
+msgstr ""
+"Nic nie jest rysowane ręcznie: mapa odczytuje to, co GLPI i GRC już wiedzą "
+"(połączenia sieciowe, maszyny wirtualne, zainstalowane oprogramowanie, "
+"aplikacje, analiza wpływu GLPI, zależności procesów biznesowych, warstwa "
+"Dane biznesowe zasilana z rejestru danych biznesowych: gdzie przechowywane "
+"są dane i które procesy ich używają). Brakujące powiązanie uzupełnia się w "
+"GLPI, w procesie lub w danych biznesowych; dwa połączone przełączniki nie "
+"przenoszą wpływu, zadeklaruj go w analizie wpływu GLPI."
+
+msgid "Open the EBIOS RM studies"
+msgstr "Otwórz badania EBIOS RM"
+
+msgid ""
+"Processing activities of the GDPR record that use this business data. The "
+"link also shows on the processing activity, in its list of business data."
+msgstr ""
+"Czynności przetwarzania z rejestru RODO, które używają tych danych "
+"biznesowych. Powiązanie widać też w czynności przetwarzania, na jej liście "
+"danych biznesowych."
+
+msgid ""
+"Shows the information system layer by layer, from the network to the "
+"business processes: network equipment and cables, VLAN and IP networks, "
+"servers, workstations and virtual machines, installed software and "
+"applications with their environment (production, test, pre-production), the "
+"business data they store or process, then the processes of the business "
+"impact analysis. Choose an item to see what its failure affects, up to the "
+"business data, the processes and their RTO, or what a process depends on, "
+"down to the network."
+msgstr ""
+"Pokazuje system informacyjny warstwa po warstwie, od sieci po procesy "
+"biznesowe: urządzenia sieciowe i kable, VLAN i sieci IP, serwery, stacje "
+"robocze i maszyny wirtualne, zainstalowane oprogramowanie i aplikacje z ich "
+"środowiskiem (produkcja, testy, preprodukcja), dane biznesowe, które "
+"przechowują lub przetwarzają, a następnie procesy analizy wpływu na biznes. "
+"Wybierz element, aby zobaczyć, na co wpływa jego awaria, aż po dane "
+"biznesowe, procesy i ich RTO, lub od czego zależy proces, aż po sieć."
+
+msgid ""
+"The risk studies whose business values (workshop 1) rely on this data. To "
+"add one, open the study, workshop 1, and choose this data on the business "
+"value."
+msgstr ""
+"Badania ryzyka, których wartości biznesowe (warsztat 1) opierają się na tych "
+"danych. Aby dodać kolejne, otwórz badanie, warsztat 1, i wybierz te dane "
+"przy wartości biznesowej."
+
+msgid "This business data is already linked to the business value."
+msgstr "Te dane biznesowe są już powiązane z wartością biznesową."
+
+msgid "All sites"
+msgstr "Wszystkie lokalizacje"
+
+msgid "Application protocol"
+msgstr "Protokół aplikacyjny"
+
+msgid "Application protocol and sites"
+msgstr "Protokół aplikacyjny i lokalizacje"
+
+msgid "Application protocol, encryption or sites updated"
+msgstr "Zmieniono protokół aplikacyjny, szyfrowanie lub lokalizacje"
+
+msgid "Destination site"
+msgstr "Lokalizacja docelowa"
+
+msgid "Empty: deduced from the port (%s)."
+msgstr "Puste: wywnioskowane z portu (%s)."
+
+msgid ""
+"Empty: deduced from the port when it is a well-known port (IANA registry)."
+msgstr "Puste: wywnioskowane z portu, jeśli jest to znany port (rejestr IANA)."
+
+msgid "Empty: deduced from the protocol (encrypted)."
+msgstr "Puste: wywnioskowane z protokołu (szyfrowany)."
+
+msgid "Empty: deduced from the protocol (not encrypted)."
+msgstr "Puste: wywnioskowane z protokołu (nieszyfrowany)."
+
+msgid "Empty: location of the linked asset (%s)."
+msgstr "Puste: lokalizacja powiązanego zasobu (%s)."
+
+msgid "Empty: location of the linked asset, if it has one."
+msgstr "Puste: lokalizacja powiązanego zasobu, jeśli ją ma."
+
+msgid "Empty: unknown, no check."
+msgstr "Puste: nieznane, brak kontroli."
+
+msgid "Encrypted"
+msgstr "Szyfrowany"
+
+msgid ""
+"For OpenVPN servers, only the mode, port, networks, description and "
+"algorithm names were read (backup area: OpenVPN), never the shared key nor "
+"the TLS key."
+msgstr ""
+"W przypadku serwerów OpenVPN odczytano tylko tryb, port, sieci, opis i nazwy "
+"algorytmów (obszar kopii: OpenVPN), nigdy klucza współdzielonego ani klucza "
+"TLS."
+
+msgid ""
+"Grouped by GLPI location, each end is placed in the site entered on the "
+"flow, or else in the location of its linked asset. A site filter keeps only "
+"the flows that start or end in this site or one of its sub-locations."
+msgstr ""
+"Przy grupowaniu według lokalizacji GLPI każdy koniec trafia do lokalizacji "
+"podanej w przepływie, a w przeciwnym razie do lokalizacji powiązanego "
+"zasobu. Filtr lokalizacji zachowuje tylko przepływy, które zaczynają się lub "
+"kończą w tej lokalizacji albo w jednej z jej podlokalizacji."
+
+msgid ""
+"In a pfSense backup, each enabled OpenVPN server also becomes a flow: a site-"
+"to-site tunnel (peer to peer mode) or a remote access VPN (remote access "
+"modes), with its port, its data encryption algorithms, its digest and its "
+"authentication mode. Keys and certificates are never read."
+msgstr ""
+"W kopii pfSense każdy aktywny serwer OpenVPN również staje się przepływem: "
+"tunelem między lokalizacjami (tryb peer to peer) lub VPN dostępu zdalnego "
+"(tryby dostępu zdalnego), z jego portem, algorytmami szyfrowania danych, "
+"skrótem i trybem uwierzytelniania. Klucze i certyfikaty nigdy nie są "
+"odczytywane."
+
+msgid "Inter-site flow"
+msgstr "Przepływ między lokalizacjami"
+
+msgid "No site"
+msgstr "Brak lokalizacji"
+
+msgid ""
+"OpenVPN servers: %d, imported as site-to-site tunnels (peer to peer mode) or "
+"remote access VPNs. The minimum TLS version is not in the backup: fill it in "
+"on the flow."
+msgstr ""
+"Serwery OpenVPN: %d, zaimportowane jako tunele między lokalizacjami (tryb "
+"peer to peer) lub VPN dostępu zdalnego. Minimalnej wersji TLS nie ma w "
+"kopii: uzupełnij ją w przepływie."
+
+msgid ""
+"Optional columns: app_protocol (for example https or \"SSH / SFTP\"; empty: "
+"deduced from the port), encrypted (yes or no; empty: deduced from the "
+"protocol), source_site and destination_site (name of a GLPI location). "
+"French column names also accepted."
+msgstr ""
+"Kolumny opcjonalne: app_protocol (na przykład https lub „SSH / SFTP”; puste: "
+"wywnioskowane z portu), encrypted (yes lub no; puste: wywnioskowane z "
+"protokołu), source_site i destination_site (nazwa lokalizacji GLPI). "
+"Akceptowane są też francuskie nazwy kolumn."
+
+msgid ""
+"Site \"%s\" not found among the GLPI locations: flow imported without this "
+"site."
+msgstr ""
+"Nie znaleziono lokalizacji „%s” wśród lokalizacji GLPI: przepływ "
+"zaimportowano bez tej lokalizacji."
+
+msgid "Site × site (GLPI location)"
+msgstr "Lokalizacja × lokalizacja (lokalizacja GLPI)"
+
+msgid "Sites"
+msgstr "Lokalizacje"
+
+msgid "Source site"
+msgstr "Lokalizacja źródłowa"
+
+msgid "Unencrypted administration protocol"
+msgstr "Nieszyfrowany protokół administracyjny"
+
+msgid "Unencrypted protocol exposed on the Internet"
+msgstr "Nieszyfrowany protokół wystawiony w Internecie"
+
+msgid "%1$d VPN described, %2$d with their cryptographic parameters"
+msgstr "Opisane VPN: %1$d, z parametrami kryptograficznymi: %2$d"
+
+msgid "%1$d remote access VPN, %2$d without MFA"
+msgstr "VPN dostępu zdalnego: %1$d, bez MFA: %2$d"
+
+msgid "%d outside the cryptography policy"
+msgstr "Poza polityką kryptograficzną: %d"
+
+msgid "%s, aggressive mode"
+msgstr "%s, tryb agresywny"
+
+msgid "%s, main mode"
+msgstr "%s, tryb główny"
+
+msgid "0: no limit. The ANSSI note gives no value for phase 1."
+msgstr "0: bez limitu. Nota ANSSI nie podaje wartości dla fazy 1."
+
+msgid "ANSSI default values"
+msgstr "Wartości domyślne ANSSI"
+
+msgid "ANSSI recommendations (default values)"
+msgstr "zalecenia ANSSI (wartości domyślne)"
+
+msgid ""
+"ANSSI suggests renewing the keys every hour (3600 seconds). 0: no limit."
+msgstr ""
+"ANSSI proponuje odnawianie kluczy co godzinę (3600 sekund). 0: bez limitu."
+
+msgid ""
+"Algorithms and lifetimes accepted for the VPN described in the network flow "
+"matrix. A tunnel or a remote access VPN that uses another value is reported "
+"on its flow, and the result is shown as evidence on control A.8.24. DES, "
+"3DES, MD5, SHA-1, Diffie-Hellman groups 1 and 2, SSLv3, TLS 1.0 and TLS 1.1 "
+"are always reported as weak."
+msgstr ""
+"Algorytmy i czasy życia akceptowane dla VPN opisanych w macierzy przepływów. "
+"Tunel lub VPN dostępu zdalnego używający innej wartości jest zgłaszany przy "
+"swoim przepływie, a wynik służy jako dowód dla zabezpieczenia A.8.24. DES, "
+"3DES, MD5, SHA-1, grupy Diffie-Hellman 1 i 2, SSLv3, TLS 1.0 i TLS 1.1 są "
+"zawsze zgłaszane jako słabe."
+
+msgid "Allowed Diffie-Hellman groups"
+msgstr "Dozwolone grupy Diffie-Hellman"
+
+msgid "Allowed IKE versions"
+msgstr "Dozwolone wersje IKE"
+
+msgid "Allowed TLS versions"
+msgstr "Dozwolone wersje TLS"
+
+msgid "Allowed encryption"
+msgstr "Dozwolone szyfrowanie"
+
+msgid "Allowed integrity"
+msgstr "Dozwolone algorytmy integralności"
+
+msgid "As shown by the equipment, for the record."
+msgstr "Tak jak pokazuje urządzenie, dla informacji."
+
+msgid "Certificate and login"
+msgstr "Certyfikat i login"
+
+msgid "Cryptography policy saved."
+msgstr "Polityka kryptograficzna zapisana."
+
+msgid "Cryptography policy: %1$s, checked on %2$s."
+msgstr "Polityka kryptograficzna: %1$s, sprawdzona %2$s."
+
+msgid "Default values: ANSSI recommendations."
+msgstr "Wartości domyślne: zalecenia ANSSI."
+
+msgid "Diffie-Hellman groups"
+msgstr "Grupy Diffie-Hellman"
+
+msgid "Empty or 0: unknown."
+msgstr "Puste lub 0: nieznany."
+
+msgid "Empty with AES-GCM or ChaCha20-Poly1305, which include it."
+msgstr "Puste przy AES-GCM lub ChaCha20-Poly1305, które ją zawierają."
+
+msgid "Encryption"
+msgstr "Szyfrowanie"
+
+msgid "Every algorithm accepted by the tunnel: the weakest one sets its level."
+msgstr ""
+"Wszystkie algorytmy akceptowane przez tunel: najsłabszy wyznacza jego poziom."
+
+msgid "Fixed parameters"
+msgstr "Stałe parametry"
+
+msgid "GRE (no encryption)"
+msgstr "GRE (bez szyfrowania)"
+
+msgid ""
+"GRE carries the traffic without encrypting it: protect it with IPsec if it "
+"crosses an untrusted network."
+msgstr ""
+"GRE przenosi ruch bez szyfrowania: chroń go przez IPsec, jeśli przechodzi "
+"przez niezaufaną sieć."
+
+msgid "IKE version"
+msgstr "Wersja IKE"
+
+msgid "IKEv1 aggressive mode"
+msgstr "IKEv1 w trybie agresywnym"
+
+msgid "IPsec (DAT-NT-003, version 1.1, 2015)"
+msgstr "IPsec (DAT-NT-003, wersja 1.1, 2015)"
+
+msgid "IPsec only."
+msgstr "Tylko IPsec."
+
+msgid "Login and password (EAP, XAuth, RADIUS, LDAP)"
+msgstr "Login i hasło (EAP, XAuth, RADIUS, LDAP)"
+
+msgid "Maximum phase 1 lifetime (seconds)"
+msgstr "Maksymalny czas życia fazy 1 (sekundy)"
+
+msgid "Maximum phase 2 lifetime (seconds)"
+msgstr "Maksymalny czas życia fazy 2 (sekundy)"
+
+msgid "Multi-factor authentication (MFA)"
+msgstr "Uwierzytelnianie wieloskładnikowe (MFA)"
+
+msgid "NULL (no encryption)"
+msgstr "NULL (bez szyfrowania)"
+
+msgid "New Diffie-Hellman exchange in phase 2."
+msgstr "Nowa wymiana Diffie-Hellman w fazie 2."
+
+msgid "No encryption"
+msgstr "Bez szyfrowania"
+
+msgid "No perfect forward secrecy (PFS)"
+msgstr "Brak doskonałej poufności przekazywania (PFS)"
+
+msgid "OpenVPN and SSL VPN only."
+msgstr "Tylko OpenVPN i SSL VPN."
+
+msgid "Outside the cryptography policy"
+msgstr "Poza polityką kryptograficzną"
+
+msgid "Perfect forward secrecy (PFS)"
+msgstr "Doskonała poufność przekazywania (PFS)"
+
+msgid "Phase 1 groups, and the phase 2 group when PFS is enabled."
+msgstr "Grupy fazy 1 oraz grupa fazy 2, gdy PFS jest włączone."
+
+msgid "Phase 1 lifetime (seconds)"
+msgstr "Czas życia fazy 1 (sekundy)"
+
+msgid "Phase 2 lifetime (seconds)"
+msgstr "Czas życia fazy 2 (sekundy)"
+
+msgid "Remote access VPN"
+msgstr "VPN dostępu zdalnego"
+
+msgid "Remote access VPN: GLPI group of the users allowed to connect."
+msgstr ""
+"VPN dostępu zdalnego: grupa GLPI użytkowników uprawnionych do połączenia."
+
+msgid "Remote access VPN: a second factor is required from every user."
+msgstr ""
+"VPN dostępu zdalnego: od każdego użytkownika wymagany jest drugi składnik."
+
+msgid "Restore the ANSSI values"
+msgstr "Przywróć wartości ANSSI"
+
+msgid "SSL VPN"
+msgstr "SSL VPN"
+
+msgid "Shared key (PSK)"
+msgstr "Klucz współdzielony (PSK)"
+
+msgid "Shared key on a remote access VPN"
+msgstr "Klucz współdzielony w VPN dostępu zdalnego"
+
+msgid "Suggested from the protocol of the flow."
+msgstr "Proponowana na podstawie protokołu przepływu."
+
+msgid "TLS (SDE-NT-35, version 1.2, 2020)"
+msgstr "TLS (SDE-NT-35, wersja 1.2, 2020)"
+
+msgid "TLS cipher suites"
+msgstr "Zestawy szyfrów TLS"
+
+msgid "TLS versions"
+msgstr "Wersje TLS"
+
+msgid ""
+"The algorithms are compared with the cryptography policy of the plugin (by "
+"default, the ANSSI recommendations for IPsec and TLS). Nothing is changed on "
+"the equipment."
+msgstr ""
+"Algorytmy są porównywane z polityką kryptograficzną wtyczki (domyślnie "
+"zalecenia ANSSI dla IPsec i TLS). Na urządzeniu nic nie jest zmieniane."
+
+msgid ""
+"To fill in only for a tunnel or a remote access VPN. Leave empty for another "
+"flow."
+msgstr ""
+"Wypełnij tylko dla tunelu lub VPN dostępu zdalnego. Dla innego przepływu "
+"pozostaw puste."
+
+msgid "User VPN without MFA"
+msgstr "VPN użytkowników bez MFA"
+
+msgid "Users concerned (group)"
+msgstr "Użytkownicy objęci (grupa)"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "VPN cryptography"
+msgstr "Kryptografia VPN"
+
+msgid "VPN cryptography policy"
+msgstr "Polityka kryptograficzna VPN"
+
+msgid "VPN key lifetime too long"
+msgstr "Zbyt długi czas życia kluczy VPN"
+
+msgid "VPN of the network flow matrix"
+msgstr "VPN macierzy przepływów"
+
+msgid "VPN parameter outside the cryptography policy"
+msgstr "Parametr VPN poza polityką kryptograficzną"
+
+msgid "VPN parameters updated"
+msgstr "Zmieniono parametry VPN"
+
+msgid "VPN technology"
+msgstr "Technologia VPN"
+
+msgid "Values adapted by the organisation"
+msgstr "Wartości dostosowane przez organizację"
+
+msgid "View the network flows"
+msgstr "Zobacz przepływy sieciowe"
+
+msgid "Weak or obsolete"
+msgstr "Słaby lub przestarzały"
+
+msgid "Weak or obsolete VPN algorithm"
+msgstr "Słaby lub przestarzały algorytm VPN"
+
+msgid ""
+"WireGuard uses algorithms fixed by the protocol (ChaCha20-Poly1305, "
+"Curve25519, BLAKE2s): there is no cryptographic parameter to choose."
+msgstr ""
+"WireGuard używa algorytmów ustalonych przez protokół (ChaCha20-Poly1305, "
+"Curve25519, BLAKE2s): nie ma parametrów kryptograficznych do wyboru."
+
+msgid "adapted by the organisation"
+msgstr "dostosowana przez organizację"
+
+msgid ""
+"This backup contains secrets of the firewall (keys, passwords, "
+"certificates). Only interfaces, aliases, filter rules, port forwards and the "
+"networks and algorithm names of IPsec tunnels were read, and the file was "
+"not kept. Next time, export only the needed areas (Diagnostics > Backup & "
+"Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) and "
+"do not store or send the full backup."
+msgstr ""
+"Ta kopia zapasowa zawiera sekrety zapory (klucze, hasła, certyfikaty). "
+"Odczytano tylko interfejsy, aliasy, reguły filtrowania, przekierowania "
+"portów i sieci i nazwy algorytmów tuneli IPsec, a plik nie został zachowany. "
+"Następnym razem eksportuj tylko potrzebne obszary (Diagnostics > Backup & "
+"Restore > Backup area: Aliases, Firewall Rules, NAT, Interfaces, IPsec) i "
+"nie przechowuj ani nie wysyłaj pełnej kopii."
+
+msgid ""
+"\"%s\" is not a known MITRE ATLAS technique (AML.T0051, AML.T0051.000 or its "
+"name)."
+msgstr ""
+"„%s” nie jest znaną techniką MITRE ATLAS (AML.T0051, AML.T0051.000 lub jej "
+"nazwa)."
+
+msgid "AI threats (MITRE ATLAS)"
+msgstr "Zagrożenia dla AI (MITRE ATLAS)"
+
+msgid "Already linked to this risk"
+msgstr "Już powiązane z tym ryzykiem"
+
+msgid "Annex A controls (indicative)"
+msgstr "Zabezpieczenia z załącznika A (orientacyjnie)"
+
+msgid "Annex A controls suggested by these mitigations"
+msgstr "Zabezpieczenia z załącznika A sugerowane przez te środki zaradcze"
+
+msgid "Browse the MITRE ATLAS catalog"
+msgstr "Przeglądaj katalog MITRE ATLAS"
+
+msgid "Catalog views"
+msgstr "Widoki katalogu"
+
+msgid "Filter the techniques"
+msgstr "Filtruj techniki"
+
+msgid ""
+"Indicative correspondence proposed by GRC Manager, not published by MITRE: "
+"check it against your context. Hover over a control to read why it is "
+"suggested."
+msgstr ""
+"Orientacyjne powiązanie zaproponowane przez GRC Manager, niepublikowane "
+"przez MITRE: sprawdź je w swoim kontekście. Najedź na zabezpieczenie, aby "
+"przeczytać uzasadnienie."
+
+msgid ""
+"Link the MITRE ATLAS techniques an attacker could use against the AI system "
+"concerned by this risk. For each one, you see the mitigations published by "
+"MITRE and the Annex A controls they suggest in your Statement of "
+"Applicability."
+msgstr ""
+"Powiąż techniki MITRE ATLAS, których atakujący mógłby użyć przeciwko "
+"systemowi AI objętemu tym ryzykiem. Dla każdej zobaczysz środki zaradcze "
+"opublikowane przez MITRE i sugerowane przez nie zabezpieczenia z załącznika "
+"A w deklaracji stosowania."
+
+msgid ""
+"MITRE ATLAS lists the tactics and techniques used by attackers against AI "
+"systems, as observed or demonstrated, with the mitigations that counter "
+"them. Browse it to identify the threats against your AI systems, then link "
+"them to a risk from the \"MITRE ATLAS\" tab of the risk: the mitigations and "
+"the Annex A controls they suggest are shown there."
+msgstr ""
+"MITRE ATLAS zawiera taktyki i techniki stosowane przez atakujących przeciwko "
+"systemom AI, zaobserwowane lub zademonstrowane, wraz ze środkami zaradczymi. "
+"Przeglądaj go, aby rozpoznać zagrożenia dla swoich systemów AI, a następnie "
+"powiąż je z ryzykiem na karcie „MITRE ATLAS” ryzyka: są tam wyświetlane "
+"środki zaradcze i sugerowane przez nie zabezpieczenia z załącznika A."
+
+msgid ""
+"MITRE ATLAS threats against AI systems: tactics, techniques and mitigations "
+"published by MITRE, browsable in the catalog of typical risks and linkable "
+"to risks, with indicative Annex A controls. Disabled by default."
+msgstr ""
+"Zagrożenia MITRE ATLAS dla systemów AI: taktyki, techniki i środki zaradcze "
+"opublikowane przez MITRE, dostępne w katalogu typowych ryzyk i możliwe do "
+"powiązania z ryzykami, z orientacyjnymi zabezpieczeniami z załącznika A. "
+"Domyślnie wyłączone."
+
+msgid "MITRE publishes no mitigation for this technique."
+msgstr "MITRE nie publikuje żadnego środka zaradczego dla tej techniki."
+
+msgid "Maturity (MITRE)"
+msgstr "Dojrzałość (MITRE)"
+
+msgid "Mitigation"
+msgstr "Środek zaradczy"
+
+msgid "Mitigations (MITRE ATLAS)"
+msgstr "Środki zaradcze (MITRE ATLAS)"
+
+msgid "Mitigations and indicative Annex A controls"
+msgstr "Środki zaradcze i orientacyjne zabezpieczenia z załącznika A"
+
+msgid "No Annex A control suggested for these mitigations."
+msgstr ""
+"Brak sugerowanych zabezpieczeń z załącznika A dla tych środków zaradczych."
+
+msgid "No MITRE ATLAS technique linked yet"
+msgstr "Nie powiązano jeszcze żadnej techniki MITRE ATLAS"
+
+msgid "No longer in this version of the catalog"
+msgstr "Nie ma jej już w tej wersji katalogu"
+
+msgid ""
+"Search the list by identifier or keyword, or type an identifier (AML.T0051, "
+"AML.T0051.000) or an exact name."
+msgstr ""
+"Wyszukaj na liście po identyfikatorze lub słowie kluczowym albo wpisz "
+"identyfikator (AML.T0051, AML.T0051.000) lub dokładną nazwę."
+
+msgid "Sub-techniques"
+msgstr "Podtechniki"
+
+msgid "Tactics and techniques"
+msgstr "Taktyki i techniki"
+
+msgid "Technique"
+msgstr "Technika"
+
+msgid "Techniques"
+msgstr "Techniki"
+
+msgid ""
+"The mitigations and their links to techniques come from MITRE. The Annex A "
+"column is an indicative correspondence proposed by GRC Manager, not "
+"published by MITRE, with its reason: check it against your context."
+msgstr ""
+"Środki zaradcze i ich powiązania z technikami pochodzą od MITRE. Kolumna "
+"Załącznik A to orientacyjne powiązanie zaproponowane przez GRC Manager, "
+"niepublikowane przez MITRE, wraz z uzasadnieniem: sprawdź je w swoim "
+"kontekście."
+
+msgid "Threats against AI systems"
+msgstr "Zagrożenia dla systemów AI"
+
+msgid "Typical risks"
+msgstr "Typowe ryzyka"
+
+msgid "Unlink this technique?"
+msgstr "Odłączyć tę technikę?"
+
+msgid ""
+"Useful when the risk concerns an AI system: prompt injection, data "
+"poisoning, model theft..."
+msgstr ""
+"Przydatne, gdy ryzyko dotyczy systemu AI: wstrzykiwanie poleceń, zatruwanie "
+"danych, kradzież modelu..."
+
+msgid "e.g. internal assistant fed with the document base"
+msgstr "np. wewnętrzny asystent zasilany bazą dokumentów"
+
+msgid "%d technique"
+msgid_plural "%d techniques"
+msgstr[0] "%d technika"
+msgstr[1] "%d techniki"
+msgstr[2] "%d technik"
+
+msgid "Linked to %d risk"
+msgid_plural "Linked to %d risks"
+msgstr[0] "Powiązana z %d ryzykiem"
+msgstr[1] "Powiązana z %d ryzykami"
+msgstr[2] "Powiązana z %d ryzykami"
+
+msgid "MITRE ATLAS technique"
+msgid_plural "MITRE ATLAS techniques"
+msgstr[0] "Technika MITRE ATLAS"
+msgstr[1] "Techniki MITRE ATLAS"
+msgstr[2] "Technik MITRE ATLAS"
+
+msgid "%1$d cycle(s) opened, %2$d reminder(s) sent."
+msgstr "Otwarte cykle: %1$d, wysłane przypomnienia: %2$d."
+
+msgid "%1$s - cycle %2$d"
+msgstr "%1$s - cykl %2$d"
+
+msgid "%d participant(s) called at each cycle"
+msgstr "Uczestnicy wzywani w każdym cyklu: %d"
+
+msgid "0: single programme. 12: once a year."
+msgstr "0: program jednorazowy. 12: raz w roku."
+
+msgid ""
+"1 for the first line, 2 for the second... The answers are shown to each "
+"participant in a different order."
+msgstr ""
+"1 dla pierwszego wiersza, 2 dla drugiego... Odpowiedzi są pokazywane każdemu "
+"uczestnikowi w innej kolejności."
+
+msgid "Active (can be drawn)"
+msgstr "Aktywne (może zostać wylosowane)"
+
+msgid "Active questions"
+msgstr "Aktywne pytania"
+
+msgid "Add a question"
+msgstr "Dodaj pytanie"
+
+msgid "Add participants to this training to open a cycle."
+msgstr "Dodaj uczestników do tego szkolenia, aby otworzyć cykl."
+
+msgid "Between 0 (no reminder) and %d. Default: 3."
+msgstr "Od 0 (bez przypomnień) do %d. Domyślnie: 3."
+
+msgid "Between 1 and %d. Default: 7."
+msgstr "Od 1 do %d. Domyślnie: 7."
+
+msgid "Cycle opened: its session has been created."
+msgstr "Cykl otwarty: utworzono jego sesję."
+
+msgid "Days between two reminders"
+msgstr "Dni między dwoma przypomnieniami"
+
+msgid "Delete this question?"
+msgstr "Usunąć to pytanie?"
+
+msgid "Draw of the questions"
+msgstr "Losowanie pytań"
+
+msgid "Due date of each cycle, counted from its opening."
+msgstr "Termin każdego cyklu, liczony od jego otwarcia."
+
+msgid ""
+"Each theme is drawn in turn, so that every participant gets questions on "
+"every theme."
+msgstr ""
+"Tematy są losowane po kolei, aby każdy uczestnik dostał pytania ze "
+"wszystkich tematów."
+
+msgid "Empty: default value of the plugin settings (%d)."
+msgstr "Puste: wartość domyślna z ustawień wtyczki (%d)."
+
+msgid "Empty: default value of the plugin settings (%d). 0: no reminder."
+msgstr "Puste: wartość domyślna z ustawień wtyczki (%d). 0: bez przypomnień."
+
+msgid "Give at least two answers, one per line."
+msgstr "Podaj co najmniej dwie odpowiedzi, po jednej w wierszu."
+
+msgid "Give the number of the right answer, as shown in the list."
+msgstr "Podaj numer poprawnej odpowiedzi, tak jak na liście."
+
+msgid "History of the cycles"
+msgstr "Historia cykli"
+
+msgid ""
+"If the bank has fewer active questions, each participant gets all of them, "
+"in a different order."
+msgstr ""
+"Jeśli bank ma mniej aktywnych pytań, każdy uczestnik dostaje wszystkie, w "
+"innej kolejności."
+
+msgid "Next cycle: %s"
+msgstr "Następny cykl: %s"
+
+msgid "No cycle opened yet."
+msgstr "Nie otwarto jeszcze żadnego cyklu."
+
+msgid "Not passed"
+msgstr "Niezaliczone"
+
+msgid "Number of reminders"
+msgstr "Liczba przypomnień"
+
+msgid "Number of the right answer"
+msgstr "Numer poprawnej odpowiedzi"
+
+msgid "Online quiz"
+msgstr "Quiz online"
+
+msgid ""
+"Open a new cycle now? A session is created with the participants of this "
+"programme."
+msgstr ""
+"Otworzyć teraz nowy cykl? Zostanie utworzona sesja z uczestnikami tego "
+"programu."
+
+msgid "Open the first cycle"
+msgstr "Otwórz pierwszy cykl"
+
+msgid "Open the next cycle now"
+msgstr "Otwórz teraz następny cykl"
+
+msgid "Opened by the automatic task"
+msgstr "Otwarty przez akcję automatyczną"
+
+msgid ""
+"Opening a cycle creates a new session of this training with the participants "
+"of this form, to be done before the due date: it is the new obligation of "
+"each of them. The sessions of the previous cycles stay, with their results, "
+"as evidence of the training over time."
+msgstr ""
+"Otwarcie cyklu tworzy nową sesję tego szkolenia z uczestnikami z tego "
+"formularza, do odbycia przed terminem: to nowy obowiązek każdego z nich. "
+"Sesje poprzednich cykli pozostają wraz z wynikami jako dowód szkolenia w "
+"czasie."
+
+msgid "Optional, for example \"Passwords\" or \"Phishing\"."
+msgstr "Opcjonalnie, na przykład „Hasła” lub „Phishing”."
+
+msgid "Participants who have not done the training yet"
+msgstr "Uczestnicy, którzy jeszcze nie odbyli szkolenia"
+
+msgid "Pass mark: %d %% of right answers (pass threshold of the training)."
+msgstr "Zaliczenie: %d %% poprawnych odpowiedzi (próg zaliczenia szkolenia)."
+
+msgid ""
+"Pass mark: %d %% of right answers. Set a pass threshold on the training form "
+"to change it."
+msgstr ""
+"Zaliczenie: %d %% poprawnych odpowiedzi. Aby to zmienić, ustaw próg "
+"zaliczenia w formularzu szkolenia."
+
+msgid "Programme and cycles"
+msgstr "Program i cykle"
+
+msgid "Programme settings saved."
+msgstr "Zapisano ustawienia programu."
+
+msgid "Proposed answers, one per line"
+msgstr "Proponowane odpowiedzi, po jednej w wierszu"
+
+msgid "Question bank"
+msgstr "Bank pytań"
+
+msgid "Question deleted."
+msgstr "Usunięto pytanie."
+
+msgid "Question saved."
+msgstr "Zapisano pytanie."
+
+msgid "Questions"
+msgstr "Pytania"
+
+msgid "Questions per participant"
+msgstr "Pytania na uczestnika"
+
+msgid ""
+"Quiz not passed: %1$d right answers out of %2$d. You can take it again: new "
+"questions will be drawn."
+msgstr ""
+"Quiz niezaliczony: %1$d poprawnych odpowiedzi z %2$d. Możesz podejść "
+"ponownie: zostaną wylosowane nowe pytania."
+
+msgid "Quiz passed: %1$d right answers out of %2$d."
+msgstr "Quiz zaliczony: %1$d poprawnych odpowiedzi z %2$d."
+
+msgid "Quiz settings saved."
+msgstr "Zapisano ustawienia quizu."
+
+msgid "Quiz: %s"
+msgstr "Quiz: %s"
+
+msgid "Quizzes sent"
+msgstr "Wysłane quizy"
+
+msgid "Reminders sent"
+msgstr "Wysłane przypomnienia"
+
+msgid "Reminders: %1$d, every %2$d days"
+msgstr "Przypomnienia: %1$d, co %2$d dni"
+
+msgid "Repeat every (months)"
+msgstr "Powtarzaj co (miesiące)"
+
+msgid "Repeated every %d months"
+msgstr "Powtarzany co %d mies."
+
+msgid "Right answer"
+msgstr "Poprawna odpowiedź"
+
+msgid "Send your answers? You cannot change them afterwards."
+msgstr "Wysłać odpowiedzi? Nie będzie można ich potem zmienić."
+
+msgid "Session deleted"
+msgstr "Sesja usunięta"
+
+msgid "Single programme"
+msgstr "Program jednorazowy"
+
+msgid ""
+"Some trainings have an online quiz: start it here, answer every question, "
+"then send your answers. Your questions are drawn for you; reloading the page "
+"keeps them."
+msgstr ""
+"Niektóre szkolenia mają quiz online: rozpocznij go tutaj, odpowiedz na każde "
+"pytanie, a następnie wyślij odpowiedzi. Pytania są losowane dla Ciebie; "
+"ponowne wczytanie strony ich nie zmienia."
+
+msgid "Spread the questions across the themes"
+msgstr "Rozłóż pytania między tematy"
+
+msgid "Start the quiz"
+msgstr "Rozpocznij quiz"
+
+msgid "Take the quiz again"
+msgstr "Podejdź ponownie do quizu"
+
+msgid ""
+"The automatic task \"trainingcycle\" is disabled: the next cycles are not "
+"opened and the reminders are not sent by themselves. Open each cycle with "
+"the button below, or ask your GLPI administrator to enable the task."
+msgstr ""
+"Akcja automatyczna „trainingcycle” jest wyłączona: kolejne cykle nie "
+"otwierają się, a przypomnienia nie są wysyłane samoczynnie. Otwieraj każdy "
+"cykl przyciskiem poniżej albo poproś administratora GLPI o włączenie akcji."
+
+msgid "The bank is empty: this training has no online quiz yet."
+msgstr "Bank jest pusty: to szkolenie nie ma jeszcze quizu online."
+
+msgid "The question could not be saved."
+msgstr "Nie udało się zapisać pytania."
+
+msgid "Themes:"
+msgstr "Tematy:"
+
+msgid "These answers have already been sent."
+msgstr "Te odpowiedzi zostały już wysłane."
+
+msgid "This programme is single: its cycle has already been opened."
+msgstr "Ten program jest jednorazowy: jego cykl został już otwarty."
+
+msgid "This quiz is not yours."
+msgstr "Ten quiz nie jest Twój."
+
+msgid "This training has no quiz to take."
+msgstr "To szkolenie nie ma quizu do rozwiązania."
+
+msgid "Time to do it (days)"
+msgstr "Czas na wykonanie (dni)"
+
+msgid "To do before %s"
+msgstr "Do wykonania przed %s"
+
+msgid "Training cycle"
+msgstr "Cykl szkoleniowy"
+
+msgid "Training programmes: default reminders"
+msgstr "Programy szkoleń: domyślne przypomnienia"
+
+msgid ""
+"Training programmes: opens the next cycles and reminds the participants who "
+"have not done them"
+msgstr ""
+"Programy szkoleń: otwiera kolejne cykle i przypomina uczestnikom, którzy ich "
+"nie odbyli"
+
+msgid "Training to do (cycle reminder)"
+msgstr "Szkolenie do odbycia (przypomnienie cyklu)"
+
+msgid ""
+"Values used by the training programmes that do not set their own. The "
+"participants who have not done the current cycle of a programme are reminded "
+"at this interval, counted from the opening of the cycle, at most this number "
+"of times. The reminders are sent by the automatic task \"trainingcycle\", "
+"disabled at installation."
+msgstr ""
+"Wartości stosowane przez programy szkoleń, które nie ustalają własnych. "
+"Uczestnikom, którzy nie odbyli bieżącego cyklu programu, przypomina się w "
+"tym odstępie, liczonym od otwarcia cyklu, najwyżej tyle razy. Przypomnienia "
+"wysyła akcja automatyczna „trainingcycle”, wyłączona przy instalacji."
+
+msgid "Write the question."
+msgstr "Wpisz pytanie."
+
+msgid ""
+"Write the questions of this training here. Each participant answers an "
+"online quiz from the \"My trainings\" tab of their preferences, with their "
+"own draw of questions from this bank: two participants rarely get the same "
+"quiz. The score is computed on their own questions and recorded on their "
+"participation, as if you had typed it. A training with no question keeps "
+"working as before (score typed by the trainer, quiz copy attached)."
+msgstr ""
+"Wpisz tutaj pytania tego szkolenia. Każdy uczestnik rozwiązuje quiz online w "
+"zakładce „Moje szkolenia” swoich preferencji, z własnym losowaniem pytań z "
+"tego banku: dwóch uczestników rzadko dostaje ten sam quiz. Wynik jest "
+"liczony na podstawie jego pytań i zapisywany w jego uczestnictwie, tak jakby "
+"wpisał go prowadzący. Szkolenie bez pytań działa jak dotąd (wynik wpisany "
+"przez prowadzącego, dołączona kopia quizu)."
+
+msgid "You have already passed this quiz."
+msgstr "Ten quiz został już przez Ciebie zaliczony."
+
+msgid "Annex A and enabled frameworks (OSCAL catalog)"
+msgstr "Załącznik A i włączone ramy (katalog OSCAL)"
+
+msgid ""
+"Applicability, justification and implementation status (OSCAL system "
+"security plan)"
+msgstr ""
+"Stosowanie, uzasadnienie i stan wdrożenia (plan bezpieczeństwa systemu OSCAL)"
+
+msgid "Applicable controls of the SoA (OSCAL profile)"
+msgstr "Stosowane zabezpieczenia z deklaracji SoA (profil OSCAL)"
+
+msgid "Control catalogue"
+msgstr "Katalog zabezpieczeń"
+
+msgid "Controls selected in the Statement of Applicability of: %s"
+msgstr "Zabezpieczenia wybrane w deklaracji stosowania dla: %s"
+
+msgid "Effectiveness test of %1$s on %2$s: %3$s."
+msgstr "Test skuteczności %1$s z dnia %2$s: %3$s."
+
+msgid "Effectiveness test results"
+msgstr "Wyniki testów skuteczności"
+
+msgid "Effectiveness test results of: %s"
+msgstr "Wyniki testów skuteczności dla: %s"
+
+msgid "Effectiveness tests of the controls"
+msgstr "Testy skuteczności zabezpieczeń"
+
+msgid ""
+"Effectiveness tests recorded for the Annex A controls of the Statement of "
+"Applicability."
+msgstr ""
+"Testy skuteczności zarejestrowane dla zabezpieczeń z Załącznika A w "
+"deklaracji stosowania."
+
+msgid "Export to OSCAL"
+msgstr "Eksportuj do OSCAL"
+
+msgid ""
+"Exported from GRC Manager for GLPI. Only the identifiers and titles shown by "
+"the plugin are included, never the text of the standards."
+msgstr ""
+"Wyeksportowano z GRC Manager dla GLPI. Zawiera tylko identyfikatory i tytuły "
+"wyświetlane przez wtyczkę, nigdy treści norm."
+
+msgid ""
+"GRC Manager does not categorize information types: see the inventory of "
+"information assets."
+msgstr ""
+"GRC Manager nie kategoryzuje typów informacji: zobacz inwentarz aktywów "
+"informacyjnych."
+
+msgid "Information security management system (ISMS) of the entity: %s"
+msgstr "System zarządzania bezpieczeństwem informacji (SZBI) jednostki: %s"
+
+msgid "Information within the ISMS scope"
+msgstr "Informacje w zakresie SZBI"
+
+msgid "JSON file for another GRC tool"
+msgstr "Plik JSON dla innego narzędzia GRC"
+
+msgid "No justification recorded."
+msgstr "Nie wprowadzono uzasadnienia."
+
+msgid "OSCAL catalogue exported from the same page on the same day."
+msgstr "Katalog OSCAL wyeksportowany z tej samej strony tego samego dnia."
+
+msgid "OSCAL is the open exchange format of the NIST, read by other GRC tools."
+msgstr ""
+"OSCAL to otwarty format wymiany NIST, odczytywany przez inne narzędzia GRC."
+
+msgid "OSCAL profile exported from the same page on the same day."
+msgstr "Profil OSCAL wyeksportowany z tej samej strony tego samego dnia."
+
+msgid ""
+"One observation per test, one finding per tested control (OSCAL assessment "
+"results)"
+msgstr ""
+"Jedna obserwacja na test, jedno ustalenie na testowane zabezpieczenie "
+"(wyniki oceny OSCAL)"
+
+msgid ""
+"Scope of the ISMS (ISO/IEC 27001 clause 4.3) as documented in GRC Manager."
+msgstr "Zakres SZBI (ISO/IEC 27001, punkt 4.3) udokumentowany w GRC Manager."
+
+msgid "Selected controls"
+msgstr "Wybrane zabezpieczenia"
+
+msgid ""
+"Statement of Applicability: applicability, justification and implementation "
+"status of each Annex A control."
+msgstr ""
+"Deklaracja stosowania: stosowanie, uzasadnienie i stan wdrożenia każdego "
+"zabezpieczenia z Załącznika A."
+
+msgid ""
+"Nothing to export: the Statement of Applicability of this entity has no "
+"applicable control."
+msgstr ""
+"Brak danych do eksportu: deklaracja stosowania tej jednostki nie zawiera "
+"żadnego stosowanego zabezpieczenia."
+
+msgid ""
+"The frequency, method and owner of the tests are planned on each control in "
+"GRC Manager; this plan is not exported as an OSCAL assessment plan."
+msgstr ""
+"Częstotliwość, metoda i osoba odpowiedzialna za testy są planowane dla "
+"każdego zabezpieczenia w GRC Manager; ten plan nie jest eksportowany jako "
+"plan oceny OSCAL."
+
+msgid "Users of the ISMS"
+msgstr "Użytkownicy SZBI"
+
+msgid "%1$s by %2$s on %3$s"
+msgstr "%1$s przez %2$s dnia %3$s"
+
+msgid "%1$s, changed to %2$s"
+msgstr "%1$s, zmienione na %2$s"
+
+msgid "%1$s, on %2$s"
+msgstr "%1$s, dnia %2$s"
+
+msgid ""
+"A change to the probability or the impact (initial or residual) is sent for "
+"validation before being applied. Explain it here for the validators."
+msgstr ""
+"Zmiana prawdopodobieństwa lub wpływu (początkowego lub rezydualnego) jest "
+"przekazywana do zatwierdzenia przed zastosowaniem. Wyjaśnij ją tutaj "
+"zatwierdzającym."
+
+msgid ""
+"A change to the probability or the impact of this risk (initial or residual) "
+"is applied only once each validation step has approved it. Until then, the "
+"current rating stays in force."
+msgstr ""
+"Zmiana prawdopodobieństwa lub wpływu tego ryzyka (początkowego lub "
+"rezydualnego) jest stosowana dopiero po zatwierdzeniu przez każdy etap. Do "
+"tego czasu obowiązuje obecna ocena."
+
+msgid ""
+"A rating change is awaiting validation: the values above are the current "
+"rating, still in force. Another change can be requested once this one is "
+"closed."
+msgstr ""
+"Zmiana oceny oczekuje na zatwierdzenie: powyższe wartości to obecna, nadal "
+"obowiązująca ocena. Kolejną zmianę można zgłosić po zamknięciu tej."
+
+msgid "After"
+msgstr "Po"
+
+msgid "Approve this step"
+msgstr "Zatwierdź ten etap"
+
+msgid "Approved and applied"
+msgstr "Zatwierdzona i zastosowana"
+
+msgid "Awaiting validation"
+msgstr "Oczekuje na zatwierdzenie"
+
+msgid "Before"
+msgstr "Przed"
+
+msgid ""
+"Change the probability or the impact on the risk form: the change will be "
+"sent for validation."
+msgstr ""
+"Zmień prawdopodobieństwo lub wpływ w formularzu ryzyka: zmiana zostanie "
+"przekazana do zatwierdzenia."
+
+msgid "Choose a validating group for each step."
+msgstr "Wybierz grupę zatwierdzającą dla każdego etapu."
+
+msgid "Decisions of the validators"
+msgstr "Decyzje zatwierdzających"
+
+msgid "Enable the validation of rating changes"
+msgstr "Włącz zatwierdzanie zmian oceny"
+
+msgid "History of the rating changes"
+msgstr "Historia zmian oceny"
+
+msgid "No closed request yet."
+msgstr "Brak zamkniętych wniosków."
+
+msgid "No rating change awaiting validation"
+msgstr "Brak zmian oceny oczekujących na zatwierdzenie"
+
+msgid "Only the groups of the first steps, up to this number, are used."
+msgstr "Używane są tylko grupy pierwszych etapów, do tej liczby."
+
+msgid ""
+"Optional. When enabled, a change to the probability or the impact of an "
+"existing risk (initial or residual), from the risk form, a mass update, the "
+"CSV import or the API, is not applied directly: it waits until a member of "
+"the group of each step, in order, has approved it, and never the person who "
+"made the change. A rejection, with its reason, keeps the current rating. The "
+"rating of a new risk is not concerned."
+msgstr ""
+"Opcjonalne. Po włączeniu zmiana prawdopodobieństwa lub wpływu istniejącego "
+"ryzyka (początkowego lub rezydualnego), z formularza ryzyka, zmiany masowej, "
+"importu CSV lub API, nie jest stosowana od razu: czeka, aż członek grupy "
+"każdego etapu, po kolei, ją zatwierdzi, nigdy osoba, która ją wprowadziła. "
+"Odrzucenie z uzasadnieniem zachowuje obecną ocenę. Ocena nowego ryzyka nie "
+"jest objęta."
+
+msgid "Person who requested the rating change"
+msgstr "Osoba, która wnioskowała o zmianę oceny"
+
+msgid "Rating change decided"
+msgstr "Rozstrzygnięto zmianę oceny"
+
+msgid "Rating change in progress"
+msgstr "Trwająca zmiana oceny"
+
+msgid "Rating change to validate"
+msgstr "Zmiana oceny do zatwierdzenia"
+
+msgid "Rating validation"
+msgstr "Zatwierdzanie oceny"
+
+msgid "Rating validation settings saved."
+msgstr "Zapisano ustawienia zatwierdzania oceny."
+
+msgid "Reason for the change"
+msgstr "Powód zmiany"
+
+msgid "Reason for the rating change"
+msgstr "Powód zmiany oceny"
+
+msgid "Reject the change"
+msgstr "Odrzuć zmianę"
+
+msgid "Rejection recorded: the current rating is unchanged."
+msgstr "Odrzucenie zapisane: obecna ocena bez zmian."
+
+msgid "Request withdrawn: the current rating is unchanged."
+msgstr "Wniosek wycofany: obecna ocena bez zmian."
+
+msgid "Requested by %1$s on %2$s"
+msgstr "Zgłoszone przez %1$s dnia %2$s"
+
+msgid "Requested rating change"
+msgstr "Wnioskowana zmiana oceny"
+
+msgid "Risk rating change to validate"
+msgstr "Zmiana oceny ryzyka do zatwierdzenia"
+
+msgid "See the request"
+msgstr "Zobacz wniosek"
+
+msgid "Step %1$d of %2$d"
+msgstr "Etap %1$d z %2$d"
+
+msgid "Step %1$d: %2$s"
+msgstr "Etap %1$d: %2$s"
+
+msgid ""
+"The members of the validating groups need the read right on the risk "
+"register. Disabling the validation cancels the changes still awaiting it."
+msgstr ""
+"Członkowie grup zatwierdzających potrzebują prawa odczytu rejestru ryzyk. "
+"Wyłączenie zatwierdzania anuluje zmiany, które nadal na nie czekają."
+
+msgid "The rating could not be applied: the request stays at this step."
+msgstr "Nie udało się zastosować oceny: wniosek pozostaje na tym etapie."
+
+msgid ""
+"The rating of the risk \"%s\" was not changed: a rating change is already "
+"awaiting validation. It must be approved, rejected or withdrawn first (tab "
+"\"Rating validation\")."
+msgstr ""
+"Ocena ryzyka „%s” nie została zmieniona: zmiana oceny już oczekuje na "
+"zatwierdzenie. Najpierw musi zostać zatwierdzona, odrzucona lub wycofana "
+"(karta „Zatwierdzanie oceny”)."
+
+msgid ""
+"The size of the risk matrix has changed since the request: it was cancelled. "
+"Change the rating again on the risk."
+msgstr ""
+"Rozmiar macierzy ryzyka zmienił się od złożenia wniosku: został anulowany. "
+"Zmień ocenę ponownie w ryzyku."
+
+msgid ""
+"The validation of rating changes is not enabled: the rating is changed "
+"directly on the risk form."
+msgstr ""
+"Zatwierdzanie zmian oceny nie jest włączone: ocenę zmienia się bezpośrednio "
+"w formularzu ryzyka."
+
+msgid "This request cannot be withdrawn."
+msgstr "Tego wniosku nie można wycofać."
+
+msgid "This request is not awaiting your validation."
+msgstr "Ten wniosek nie oczekuje na Twoje zatwierdzenie."
+
+msgid "Validating group of step %d"
+msgstr "Grupa zatwierdzająca etapu %d"
+
+msgid "Validation of rating changes"
+msgstr "Zatwierdzanie zmian oceny"
+
+msgid "Validation recorded."
+msgstr "Zatwierdzenie zapisane."
+
+msgid "Validation step"
+msgstr "Etap zatwierdzania"
+
+msgid "Validators of the current step"
+msgstr "Zatwierdzający bieżącego etapu"
+
+msgid ""
+"You made this request: another person, member of the group of the step, must "
+"validate it."
+msgstr ""
+"Złożyłeś ten wniosek: musi go zatwierdzić inna osoba, członek grupy etapu."
+
+msgid "Your comment (required to reject)"
+msgstr "Twój komentarz (wymagany przy odrzuceniu)"
+
+msgid "%d rating change awaiting validation was cancelled."
+msgid_plural "%d rating changes awaiting validation were cancelled."
+msgstr[0] "Anulowano %d oczekującą zmianę oceny."
+msgstr[1] "Anulowano %d oczekujące zmiany oceny."
+msgstr[2] "Anulowano %d oczekujących zmian oceny."
+
+msgid ""
+"The rating change of the risk \"%1$s\" was sent for validation (%2$d step). "
+"The current rating stays in force until it is approved."
+msgid_plural ""
+"The rating change of the risk \"%1$s\" was sent for validation (%2$d steps). "
+"The current rating stays in force until it is approved."
+msgstr[0] ""
+"Zmiana oceny ryzyka „%1$s” została przekazana do zatwierdzenia (%2$d etap). "
+"Obecna ocena obowiązuje do czasu zatwierdzenia."
+msgstr[1] ""
+"Zmiana oceny ryzyka „%1$s” została przekazana do zatwierdzenia (%2$d etapy). "
+"Obecna ocena obowiązuje do czasu zatwierdzenia."
+msgstr[2] ""
+"Zmiana oceny ryzyka „%1$s” została przekazana do zatwierdzenia (%2$d "
+"etapów). Obecna ocena obowiązuje do czasu zatwierdzenia."

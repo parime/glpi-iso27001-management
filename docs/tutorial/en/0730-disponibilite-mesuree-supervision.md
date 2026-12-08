@@ -14,7 +14,7 @@ monitoring tool instead of deducing it from serious problems only.
    **Estimated from problems** (share of time without a high-severity problem) for a host without
    these items. An asset followed by several hosts takes the lowest one. The hosts not matched with
    an asset also show their measured availability.
-4. With a tool that does not provide this measure (ManageEngine OpManager today), the page says so
+4. With a tool that does not provide this measure (ManageEngine OpManager, LibreNMS or Paessler PRTG today), the page says so
    and keeps the availability estimated from the problems.
 5. Add the **Critical assets not monitored (NMS)** card to the dashboard: it leads to the
    monitoring page. In GRC > Dashboard > **Certification readiness**, the step of the statement of

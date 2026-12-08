@@ -1530,9 +1530,9 @@ ni le score de maturité.
 
 L'auditeur demande comment les serveurs et services sont surveillés, s'ils sont disponibles comme
 prévu et si leur capacité est suivie. Le module **Supervision (NMS)** lit votre outil de supervision
-réseau **en lecture seule**, Zabbix ou ManageEngine OpManager, et rapproche ses hôtes des
-ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans l'outil. Il faut le droit
-du plugin et la lecture native des ordinateurs.
+réseau **en lecture seule** (Zabbix, ManageEngine OpManager, LibreNMS ou Paessler PRTG) et
+rapproche ses hôtes des ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans
+l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
    - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
@@ -1543,18 +1543,24 @@ du plugin et la lecture native des ordinateurs.
    - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
      équipements à superviser, avec l'accès à l'API REST activé (désactivé par défaut) ; connecté
      avec lui, icône d'engrenage > Quick Links > REST API Key pour copier sa clé.
+   - **LibreNMS** : menu engrenage > Manage Users, un utilisateur de niveau **Global Read**, qui
+     peut tout lire et ne rien modifier ; menu engrenage > API > API Tokens, un jeton pour lui.
+   - **PRTG** : Setup > System Administration > User Accounts, un utilisateur en lecture seule,
+     dans un groupe d'utilisateurs qui a l'accès en lecture aux groupes à superviser ; connecté
+     avec lui, Setup > Account Settings > API Keys, une clé avec l'accès en lecture.
 2. Ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs** (ou le bouton **Régler la
    connexion** de Sécurité technique > **Supervision (NMS)**). Choisissez le **Type de NMS**
-   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux de l'autre type sont gardés.
-   Saisissez l'adresse (par exemple `https://zabbix.exemple.test/zabbix` ou
-   `https://opmanager.exemple.test:8061`) et le jeton ou la clé, choisissez l'entité des lectures
-   puis enregistrez ; **Tester la connexion** vérifie l'adresse et le secret sans rien enregistrer.
-   Le jeton ou la clé est chiffré par GLPI et n'est jamais réaffiché. Un serveur sur une adresse
-   interne demande d'autoriser les adresses internes (Configuration du plugin > Connexions
-   sortantes).
+   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux des autres types sont
+   gardés. Saisissez le nom ou l'adresse IP du serveur, avec un chemin si besoin (par exemple
+   `zabbix.exemple.test/zabbix`), et son port dans le champ voisin : le plugin ajoute lui-même le
+   protocole. La case **Utiliser HTTP (non chiffré)** n'apparaît que si les adresses internes sont
+   autorisées (Configuration du plugin > Connexions sortantes). Saisissez le jeton ou la clé,
+   choisissez l'entité des lectures puis enregistrez ; **Tester la connexion** vérifie l'adresse et
+   le secret sans rien enregistrer. Le jeton ou la clé est chiffré par GLPI et n'est jamais
+   réaffiché.
 3. Sur la page **Supervision (NMS)**, cliquez sur **Lire maintenant**. Une lecture en échec ne
    remplace pas la précédente ; la case « Lire automatiquement chaque jour » active la tâche
-   automatique « zabbix » (nom gardé pour les deux outils), désactivée par défaut.
+   automatique « zabbix » (nom gardé pour tous les outils), désactivée par défaut.
 4. Dans **Quels actifs doivent être supervisés ?**, choisissez les actifs concernés (actifs
    critiques, serveurs et matériels réseau, par défaut) et la période des problèmes.
 5. Les compteurs donnent le taux d'actifs supervisés, les **actifs critiques non supervisés**, les
@@ -1563,13 +1569,25 @@ du plugin et la lecture native des ordinateurs.
    sa supervision, sa disponibilité mesurée, ses problèmes ouverts et son plus long arrêt comparé au
    RTO des processus métier qui en dépendent.
 6. Dans **Problèmes des N derniers jours**, un problème de gravité haute peut être **proposé comme
-   incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic.
+   incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic. Un problème
+   acquitté dans l'outil porte le badge « Acquitté dans » suivi du nom de l'outil.
 7. Avec Zabbix, dans **Disponibilité des services (SLA Zabbix)**, rattachez chaque service au
-   processus métier qu'il porte. OpManager ne fournit pas de SLA par les appels lus : ce cadre est
-   alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
-8. Avec OpManager, un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
-   série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue, sans
-   durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+   processus métier qu'il porte. OpManager, LibreNMS et PRTG ne fournissent pas de SLA par les
+   appels lus : ce cadre est alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
+8. Ce que chaque autre outil fournit :
+   - **OpManager** : un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
+     série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue,
+     sans durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+   - **LibreNMS** : un équipement est rapproché par son nom, son adresse IP ou son **numéro de
+     série** ; un équipement désactivé ou ignoré n'est pas supervisé, un équipement injoignable est
+     indisponible. La gravité vient de la règle d'alerte (critical ou warning). Seules les alertes
+     ouvertes sont lues : une alerte revenue à la normale disparaît à la lecture suivante.
+   - **PRTG** : seuls les équipements et les capteurs en état d'alarme sont lus. Un équipement est
+     rapproché par son nom ou son adresse IP ; en pause, il n'est pas supervisé. Un capteur Down
+     donne un problème de gravité haute, un capteur Warning ou Unusual un problème moyen ; « Down
+     (acquitté) » apparaît comme acquitté. L'état d'un équipement résume ses capteurs : un capteur
+     de disque en alarme ne rend pas l'équipement indisponible. L'heure affichée est celle du
+     dernier contrôle du capteur, pas forcément le début du problème.
 9. Sur la fiche des mesures A.8.16, A.8.6 et A.5.30, le cadre « Supervision (NMS) » montre la
    couverture, les saturations ou la disponibilité, avec la date de la lecture et l'outil lu. Les
    ordinateurs, matériels réseau et processus métier ont un onglet « Supervision (NMS) », et les
@@ -1919,7 +1937,7 @@ sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
    de fin de support déjà rempli ; une fin de vie constructeur atteinte est critique.
 3. **EDR** : avec le connecteur SentinelOne, l'onglet montre si un agent actif protège l'ordinateur
    et si des alertes attendent une vérification.
-4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix ou OpManager) ou un import des
+4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix, OpManager, LibreNMS ou PRTG) ou un import des
    outils de sauvegarde et de collecte, l'actif affiche son état et le lien vers la page du module.
 
 Le score global tient compte de toutes les sources évaluées ; aucune n'est modifiée depuis l'onglet.
@@ -2364,7 +2382,7 @@ avec un pourcentage d'avancement :
 3. **Donner les droits à un profil** : seul Super-Admin utilise le plugin après l'installation ;
    ouvrez un profil, puis son onglet GRC Manager.
 4. **Choisir le groupe RSSI** : ses membres voient tous les audits et leurs documents.
-5. **Tester au moins un connecteur** (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub ou GitLab,
+5. **Tester au moins un connecteur** (SentinelOne, un NMS comme Zabbix, OpManager, LibreNMS ou PRTG, Uptime Kuma, GitHub ou GitLab,
    endoflife.date) : l'étape est faite après une première lecture réussie.
 6. **Cadrer la SoA** : répondez à toutes les questions de l'écran **Cadrage de la SoA**, dans le
    menu GRC.
@@ -2450,7 +2468,7 @@ ordinateurs et des matériels réseau.
      fin de vie des matériels, retard des correctifs, licences ;
    - **Durcissement** : contrôles techniques automatiques, conformité de configuration, chiffrement
      des disques (l'audit de l'Active Directory est dans **GRC & Conformité > Accès et comptes**) ;
-   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager), Uptime Kuma, contrôleurs de serveurs ;
+   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, contrôleurs de serveurs ;
    - **Sauvegardes et réseau** : sauvegardes, messagerie et domaines, matrice des flux ;
    - **Sites et développement** : sécurité physique, développement sécurisé, sécurité du code.
 2. La barre d'onglets en haut de chaque page montre un onglet par thème ; la seconde barre montre les
@@ -3174,7 +3192,7 @@ votre outil de supervision au lieu de la déduire des seuls problèmes graves.
    d'après les problèmes** (part du temps sans problème de gravité haute) pour un hôte sans ces
    éléments. Un actif suivi par plusieurs hôtes prend la plus basse. Les hôtes non rapprochés
    d'un actif affichent aussi leur disponibilité mesurée.
-4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager aujourd'hui), la page
+4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager, LibreNMS ou Paessler PRTG aujourd'hui), la page
    l'indique et garde la disponibilité estimée d'après les problèmes.
 5. Ajoutez la carte **Actifs critiques non supervisés (NMS)** au tableau de bord : elle mène à la page
    de la supervision. Dans GRC > Tableau de bord > **Préparation à la certification**, l'étape de la
@@ -3300,7 +3318,31 @@ rapport.
 6. Après la correction, relancez l'outil et importez le nouveau rapport : les constats disparus
    sont marqués **Corrigé**. Les mesures A.5.23 et A.8.9 affichent ces résultats comme preuve.
 
-### Étape 116 : Décrire les données métier utilisées par vos processus
+### Étape 116 : Moins de faux positifs : correctifs Debian et Ubuntu, enregistrements CVE (mesure A.8.8)
+
+NVD décrit les vulnérabilités par le numéro de version d'origine des logiciels. Deux sources
+publiques corrigent ses résultats : les correctifs des distributions Debian et Ubuntu, et les
+enregistrements CVE publiés par l'organisme qui a attribué la CVE (CNA). Il faut l'enrichissement
+NVD activé et le droit « Registres sensibles » du plugin.
+
+1. Ouvrez Configuration > Plugins > GRC Manager, onglet **Parc**, bloc **Sources qui affinent les
+   vulnérabilités du parc**. Les deux interrupteurs sont activés par défaut. Rien de l'inventaire
+   n'est envoyé : les enregistrements sont téléchargés puis comparés sur le serveur GLPI.
+2. La tâche automatique « parkvulnerabilitysync » lit, pour chaque CVE déjà trouvée dans le parc,
+   la version corrigée par Debian (Debian 12, 13...) et par Ubuntu (22.04, 24.04...). Les versions
+   sont comparées comme dpkg : `3.0.15-1~deb12u1` est plus récente que `3.0.14-1~deb12u2`.
+3. Ouvrez Parc > Sécurité du parc > **Vulnérabilités du parc**. Une CVE corrigée par le paquet
+   installé sur toutes les machines concernées n'est plus comptée : elle apparaît dans le cadre
+   **Écartées : corrigées par la distribution Linux**, avec la raison, par exemple « Corrigée par
+   Debian 12 dans 3.0.15-1~deb12u1 ». Si une seule machine tourne sous un autre système, ou si la
+   distribution n'a pas encore publié de correctif, la CVE reste signalée.
+4. Pour 7-Zip, Notepad++, VLC, PuTTY, WinSCP, FileZilla, Wireshark, OpenVPN, TeamViewer, AnyDesk et
+   curl, une CVE que NVD n'a pas encore analysée est lue dans l'enregistrement CVE (versions
+   touchées du CNA, ou de la CISA). Elle porte le badge **Enregistrement CVE** ; le badge ouvre
+   l'enregistrement sur cve.org. Une version écrite en texte libre (« 2.6.9 and earlier ») n'est
+   jamais interprétée : la CVE n'est alors pas signalée sur cette base.
+
+### Étape 117 : Décrire les données métier utilisées par vos processus
 
 Un processus métier a besoin d'applications et de serveurs, mais surtout de **données** : le fichier
 clients, la paie, les plans de fabrication. GRC Manager les décrit à part, pour les retrouver dans
@@ -3324,8 +3366,18 @@ le BIA, dans la cartographie et dans l'analyse de risques sans les confondre ave
 5. Dans le **registre des risques**, ouvrez un risque (par exemple « Vol du fichier clients ») et
    choisissez la donnée dans **Données métier liées**. Le risque apparaît dans l'onglet **Risques**
    de la donnée.
+6. Une donnée qui contient des données personnelles est utilisée par un traitement du **registre
+   des traitements** (RGPD) : ouvrez l'onglet **Registre des activités de traitement** de la donnée
+   et choisissez le traitement, puis **Relier**. Le lien se voit aussi sur la fiche du traitement,
+   dans la liste **Données métier**, où vous pouvez le choisir de la même façon. Si la donnée
+   n'est pas encore marquée **Contient des données personnelles**, l'onglet le signale et propose
+   de la marquer d'un clic.
+7. Dans une **étude EBIOS RM** (**Analyses de risques > Études EBIOS RM**), onglet **Atelier 1 :
+   socle de sécurité**, chaque valeur métier a une partie **Données métier** : choisissez les
+   données qu'elle recouvre, puis **Relier**. L'onglet **EBIOS RM** de la donnée liste alors les
+   études et les valeurs métier qui la citent.
 
-### Étape 117 : Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
+### Étape 118 : Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
 
 Suite de 42 : au lieu d'exporter la liste des hôtes de chaque
 plateforme de journaux, GLPI peut la lire lui-même, en lecture seule et seulement quand vous
@@ -3350,7 +3402,51 @@ cliquez.
    la certification signale les actifs critiques qui n'envoient pas leurs journaux ainsi que les
    plateformes dont la conservation est plus courte que la politique.
 
-### Étape 118 : Homologuer un système d'information (RGS, PSSIE)
+### Étape 119 : Statut des versions installées : à jour, à mettre à jour, action requise (mesure A.8.8)
+
+Chaque version installée d'un logiciel surveillé est comparée à une version de référence, avec la
+raison du statut sur chaque ligne. Il faut le droit « Registres sensibles » du plugin.
+
+1. Ouvrez Configuration > Plugins > GRC Manager, onglet **Parc**, bloc **Statut des versions
+   installées**. L'interrupteur des versions des éditeurs est activé par défaut ; il sert si
+   l'enrichissement NVD est activé. Le **délai de déploiement** vaut 7 jours (de 0 à 90).
+2. Une fois par jour, la tâche automatique « parkvulnerabilitysync » lit la version stable de Chrome
+   déployée pour tous les utilisateurs (API VersionHistory de Google) et la version stable d'Edge
+   (liste de mises à jour de Microsoft), pour Windows, macOS et Linux. Une réponse inattendue, ou
+   une liste dont la dernière publication date de plus de 45 jours, est ignorée : le bloc l'indique
+   à côté de la date de la dernière lecture. Rien de l'inventaire n'est envoyé.
+3. Ouvrez Parc > Sécurité du parc > **Vulnérabilités du parc**, cadre **Statut des versions
+   installées**. La colonne **Pourquoi** explique chaque statut :
+   - Chrome ou Edge plus ancien que la version publiée pour la plateforme des machines : « à mettre
+     à jour » jusqu'à la fin du délai, puis « action requise » ;
+   - pas de délai si une CVE exploitée (CISA KEV) ou une CVE de score CVSS 7 ou plus touche cette
+     version exacte : « action requise » tout de suite ;
+   - autres logiciels : comparés à la version la plus récente trouvée dans GLPI. Une version plus
+     ancienne est « à mettre à jour », jamais « action requise », car cette référence ne dit pas si
+     l'éditeur a publié un correctif ;
+   - « inconnu » quand il n'y a pas de référence, ou quand le numéro de version ne se compare pas
+     (par exemple un paquet Debian `1:2.3-1~deb12u1`).
+
+### Étape 120 : Inventaire Ansible des postes à mettre à jour (mesure A.8.8)
+
+Pour enchaîner sur le correctif, la page des vulnérabilités du parc fournit la liste des
+ordinateurs à mettre à jour sous la forme d'un inventaire Ansible. Il faut le droit de lecture des
+ordinateurs.
+
+1. Ouvrez Parc > Sécurité du parc > **Vulnérabilités du parc**, cadre **Statut des versions
+   installées**. Le bouton **Inventaire Ansible** apparaît quand au moins une version est « à mettre
+   à jour » ou en « action requise ».
+2. Le fichier téléchargé suit le format INI de la documentation d'Ansible : une section par
+   logiciel, par exemple `[grc_update_google_chrome_12]`, avec un ordinateur par ligne, puis le
+   groupe parent `[grc_updates:children]`.
+3. Seul le nom GLPI de l'ordinateur est écrit, sans adresse ni variable. Un ordinateur dont le nom
+   n'est pas un nom d'hôte valide (espace, accent, souligné) est laissé de côté : corrigez son nom
+   dans GLPI pour qu'il apparaisse.
+4. L'export tient compte de vos entités et il est inscrit au journal d'audit du plugin.
+5. Exemple : `ansible-playbook -i inventaire-ansible-mises-a-jour.ini -l grc_update_google_chrome_12
+   mise-a-jour.yml`.
+
+### Étape 121 : Homologuer un système d'information (RGS, PSSIE)
 
 L'homologation est la décision, prise par un responsable (l'autorité d'homologation), de mettre un
 système en service en connaissance de ses risques résiduels. Le dossier réutilise ce que vous avez
@@ -3374,7 +3470,7 @@ déjà saisi : étude EBIOS RM, risques, mesures et dérogations.
    l'échéance (délai réglable dans Configuration > Plugins > GRC Manager, onglet **Mesures, audits
    et preuves**).
 
-### Étape 119 : Partager une page de confiance avec vos clients (clause 4.2, A.5.14)
+### Étape 122 : Partager une page de confiance avec vos clients (clause 4.2, A.5.14)
 
 Vos clients posent souvent les mêmes questions : êtes-vous certifiés, quelles mesures appliquez-vous,
 pouvons-nous lire votre politique ? La page de confiance leur répond sur une page servie par GLPI,
@@ -3403,7 +3499,7 @@ l'a pas ouverte.
 Une politique qui n'est plus approuvée, une réponse retirée de la bibliothèque ou un certificat
 expiré disparaît seul de la page : vous n'avez rien à retirer à la main.
 
-### Étape 120 : Suivre le règlement d'exécution NIS2 (UE) 2024/2690
+### Étape 123 : Suivre le règlement d'exécution NIS2 (UE) 2024/2690
 
 Un hébergeur, un infogéreur, un fournisseur de nuage, de centre de données, de DNS ou de services de
 confiance relève, en plus de la directive NIS2, du règlement d'exécution (UE) 2024/2690 : il détaille
@@ -3430,7 +3526,7 @@ Pour masquer le référentiel, décochez-le au même endroit : sa carte, ses bad
 critères d'incident disparaissent. La correspondance avec l'Annexe A est indicative, établie par le
 projet : relisez-la avec votre auditeur. Seule la version publiée au Journal officiel fait foi.
 
-### Étape 121 : Simuler les pertes annuelles (méthode de Monte-Carlo, exigences 6.1.2 et 6.1.3)
+### Étape 124 : Simuler les pertes annuelles (méthode de Monte-Carlo, exigences 6.1.2 et 6.1.3)
 
 La perte annuelle attendue est une moyenne : elle ne dit pas ce que coûterait une mauvaise année. La
 simulation tire au sort des milliers d'années possibles à partir de l'estimation financière des
@@ -3456,6 +3552,210 @@ trois dernières années (étape 104).
    historique des pertes), sa fréquence, et ses pertes avant et après traitement. Un risque sans
    valeurs après traitement garde sa perte : complétez la colonne **Après traitement** de son
    estimation financière.
+
+### Étape 125 : Décrire les VPN et leur cryptographie dans la matrice des flux
+
+Suite de 16 : la matrice des flux décrit aussi les VPN
+(tunnels site à site, tunnels vers un partenaire, accès à distance des nomades) et compare leurs
+algorithmes à une politique de cryptographie.
+
+1. Un administrateur vérifie la politique dans Configuration > Plugins > GRC Manager, onglet
+   **Parc**, bloc **Politique de cryptographie des VPN**. Les valeurs par défaut reprennent les
+   recommandations publiques de l'ANSSI pour IPsec et TLS (liens dans le bloc) : AES-128 ou
+   AES-256, SHA-2, groupes Diffie-Hellman d'au moins 2048 bits ou courbes elliptiques d'au moins
+   256 bits, IKEv2, TLS 1.2 et 1.3, renouvellement des clés de la phase 2 toutes les heures.
+   Adaptez-les si besoin ; **Revenir aux valeurs de l'ANSSI** les remet.
+2. Ouvrez Parc > Sécurité du parc > **Matrice des flux** et créez un flux de type **VPN d'accès à
+   distance** : population (groupe GLPI), authentification, et **Authentification multifacteur
+   (MFA)** à **Oui** si un second facteur est exigé de chaque utilisateur.
+3. Sur la fiche d'un tunnel ou d'un VPN d'accès à distance, remplissez le bloc **VPN** :
+   technologie, version d'IKE, chiffrement, intégrité, groupes Diffie-Hellman, PFS et durées de vie
+   pour IPsec ; versions et suites TLS pour OpenVPN et les VPN SSL. WireGuard n'a aucun paramètre à
+   choisir.
+4. Une sauvegarde pfSense importée remplit ces paramètres pour chaque tunnel IPsec et crée un VPN
+   d'accès à distance pour les clients nomades ; la MFA reste à déclarer sur la fiche.
+5. Les écarts apparaissent dans la colonne **Contrôles** : **VPN utilisateur sans MFA**, **Clé
+   partagée sur un VPN d'accès à distance**, **Algorithme VPN faible ou obsolète**, **Paramètre VPN
+   hors de la politique de cryptographie**, **IKEv1 en mode agressif**, **Sans confidentialité
+   persistante (PFS)**, **Durée de vie des clés VPN trop longue**. Rien n'est modifié sur les
+   équipements : corrigez la configuration, puis la fiche.
+6. La fiche des mesures A.8.24 et A.8.21 (GRC > Mesures de sécurité (SoA)) affiche le cadre **Cryptographie des
+   VPN**, preuve à présenter à l'auditeur.
+
+### Étape 126 : Faire passer un quiz tiré au hasard et répéter une formation chaque année (clauses 7.2, 7.3, A.6.3)
+
+La sensibilisation à la sécurité doit être suivie et renouvelée. Une banque de questions donne à
+chaque participant son propre quiz, et un programme par cycles recrée l'obligation chaque année en
+gardant la trace des années précédentes.
+
+1. Ouvrez **GRC > Personnel et sensibilisation > Formations** et la fiche de votre formation principale (par
+   exemple « Sensibilisation sécurité »). Ajoutez les participants concernés sur l'onglet principal.
+2. Onglet **Banque de questions** : dans **Ajouter une question**, écrivez la question, un thème
+   facultatif (« Mots de passe », « Hameçonnage »...), les réponses proposées, une par ligne, et le
+   numéro de la bonne réponse. Ajoutez plus de questions que vous n'en voulez par participant.
+3. Dans **Tirage des questions**, indiquez le nombre de **questions par participant** et cochez
+   **Répartir les questions entre les thèmes** si chacun doit être interrogé sur chaque thème.
+4. Onglet **Sessions**, bloc **Programme et cycles** : indiquez **Répéter tous les (mois)** (12 pour
+   une fois par an, 0 pour un programme unique) et le **délai pour le faire**. Laissez les relances
+   vides pour reprendre les valeurs par défaut, réglées par un administrateur dans
+   **Configuration > Plugins > GRC Manager**, onglet **Personnes et politiques**.
+5. Cliquez sur **Ouvrir le premier cycle** : une session « … - cycle 1 » est créée avec les
+   participants, en attente, et une échéance.
+6. Chaque participant ouvre **Préférences > Mes formations**, clique sur **Commencer le quiz**,
+   répond et envoie ses réponses. Deux personnes ont rarement les mêmes questions ; recharger la page
+   garde les siennes. Sa note et son résultat apparaissent aussitôt sur la session.
+7. Pour que les cycles suivants s'ouvrent seuls et que les retardataires soient relancés, un
+   administrateur active la tâche automatique **trainingcycle** (Configuration > Actions
+   automatiques). Sinon, cliquez sur **Ouvrir le cycle suivant maintenant** le moment venu.
+
+L'**historique des cycles** montre pour chaque année l'avancement, le taux de réussite et les
+relances envoyées : c'est la preuve attendue par l'auditeur.
+
+### Étape 127 : Échanger la SoA avec un autre outil de GRC (export OSCAL, clause 7.5)
+
+OSCAL est le format d'échange ouvert publié par le NIST : d'autres outils de GRC, d'audit ou de
+certification savent le lire. Le plugin exporte en OSCAL son catalogue de mesures, votre déclaration
+d'applicabilité et les résultats de vos tests d'efficacité.
+
+1. Ouvrez **GRC > Mesures de sécurité (SoA)**. En haut de la liste des mesures, cliquez sur **Exporter en
+   OSCAL** et choisissez le fichier voulu :
+   - **Catalogue des mesures** : les mesures de l'Annexe A et celles des référentiels activés, avec
+     leurs codes et intitulés (jamais le texte des normes) ;
+   - **Mesures retenues** : la liste des mesures applicables de votre SoA (profil OSCAL) ;
+   - **Déclaration d'Applicabilité** : pour chaque mesure, l'applicabilité, la justification, l'état
+     de mise en œuvre, les motifs de sélection et le détail des exclusions (plan de sécurité du
+     système OSCAL).
+2. Le même bouton est sur l'onglet **Cadrage de la SoA**.
+3. Ouvrez l'onglet **Tests d'efficacité** et cliquez sur **Exporter en OSCAL** > **Résultats des tests
+   d'efficacité** : une observation par test et un constat par mesure testée, d'après son dernier test.
+
+Les fichiers concernent la SoA de l'entité active. Pour qu'un autre outil relie les trois fichiers de
+la SoA, gardez-les ensemble dans le même dossier, sans les renommer. Chaque export est tracé dans le
+journal d'audit.
+
+### Étape 128 : Protocoles applicatifs, chiffrement et sites des flux
+
+Suite de 125 : chaque flux indique son protocole applicatif, s'il
+est chiffré et entre quels sites il circule.
+
+1. Ouvrez Parc > Sécurité du parc > **Matrice des flux**, puis un flux. Le bloc **Protocole
+   applicatif et sites** propose le protocole d'après le port (443 : HTTPS, 23 : Telnet...) ;
+   laissez vide pour garder cette proposition ou choisissez un autre protocole.
+2. **Chiffrement** : vide, il est déduit du protocole quand celui-ci chiffre toujours (HTTPS, SSH)
+   ou jamais (HTTP, Telnet). Pour un protocole dont le chiffrement est une option (LDAP, SMTP, bases
+   de données), précisez **Chiffré** ou **Non chiffré** : sans cela, aucun contrôle ne s'applique.
+3. **Site source** et **Site de destination** : des lieux GLPI. Vides, ce sont les lieux des actifs
+   liés au flux. Deux sites différents affichent le badge **Flux inter-sites**.
+4. Les écarts apparaissent dans la colonne **Contrôles** : **Protocole non chiffré exposé sur
+   Internet** et **Protocole d'administration non chiffré**. Remplacez le protocole (HTTPS, SSH,
+   SNMPv3...) puis mettez à jour la fiche.
+5. Bouton **Matrice par zone**, regroupement **Site × site (lieu GLPI)** : la matrice range chaque flux
+   par site ; le filtre de site ne garde que les flux qui touchent ce site ou ses sous-lieux. Cliquez
+   une case pour lister ses flux et voir les flux inter-sites.
+6. Import : un CSV peut porter les colonnes protocole_applicatif, chiffre, site_source et
+   site_destination ; une sauvegarde pfSense crée aussi un flux par serveur OpenVPN actif, avec ses
+   algorithmes (la version minimale de TLS reste à saisir sur la fiche).
+
+### Étape 129 : Relier les menaces sur l'IA (MITRE ATLAS) à vos risques
+
+MITRE ATLAS recense les tactiques et techniques employées contre les systèmes d'intelligence
+artificielle (injection d'instructions, empoisonnement des données d'entraînement, vol de modèle...)
+et les mesures d'atténuation qui les contrent. Le catalogue est désactivé par défaut.
+
+1. Dans **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, ouvrez la famille
+   **Catalogues de mesures**, cochez **MITRE ATLAS** puis enregistrez.
+2. Ouvrez **GRC > Risques > Catalogue de risques types** et choisissez la vue **Menaces sur l'IA
+   (MITRE ATLAS)**. Dépliez une tactique, puis une technique : sa description, ses plateformes, sa
+   maturité selon MITRE et ses atténuations s'affichent. Le champ **Filtrer** retrouve une technique
+   par identifiant ou mot-clé (`AML.T0051`, `prompt`...). Le tableau du bas donne, pour chaque
+   atténuation, les mesures de l'Annexe A correspondantes, avec la raison.
+3. Sur la fiche d'un risque qui concerne un système d'IA, onglet **MITRE ATLAS**, choisissez une
+   technique dans la liste (ou saisissez son identifiant), ajoutez au besoin un commentaire, puis
+   cliquez sur **Relier**. L'onglet montre les atténuations publiées par MITRE et, en bas, les mesures
+   de l'Annexe A suggérées : un clic ouvre leur fiche dans **Mesures de sécurité (SoA)**, une coche marque
+   celles déjà reliées au risque.
+
+Les techniques et les atténuations viennent telles quelles des données officielles de MITRE (licence
+Apache 2.0, version et date en bas de page). La correspondance avec l'Annexe A est indicative,
+proposée par le projet : relisez-la selon votre contexte. Décocher le catalogue le masque partout
+sans supprimer les rattachements.
+
+### Étape 130 : Faire valider les modifications de cotation des risques (exigences 6.1.2 et 8.2)
+
+Une cotation modifiée sans contrôle fausse le registre et l'appétence. Facultative, la validation de
+la cotation fait passer chaque modification de probabilité ou d'impact d'un risque existant (initial
+ou résiduel) par un ou plusieurs valideurs avant de l'appliquer, et garde l'historique complet.
+
+1. Dans Configuration > Plugins > GRC Manager, onglet **Risques**, cadre **Validation des
+   modifications de cotation**, cochez **Activer la validation des modifications de cotation**,
+   choisissez le **Nombre d'étapes** (de 1 à 5) puis le **Groupe valideur** de chaque étape (par
+   exemple le comité des risques, puis la direction). Enregistrez. Les membres de ces groupes
+   doivent pouvoir lire le registre des risques.
+2. Ouvrez un risque et changez sa probabilité ou son impact. Le champ **Motif de la modification de
+   cotation**, sous la cotation, explique le changement aux valideurs. Enregistrez : les autres
+   champs sont enregistrés tout de suite, la cotation reste celle en vigueur et un message indique
+   que la modification attend validation. Il en va de même pour une modification en masse, l'import
+   du registre en CSV ou l'API de GLPI ; la cotation d'un nouveau risque n'est pas concernée.
+3. Les membres du groupe de la première étape la retrouvent dans **GRC > Mon espace** (« Modification
+   de cotation de risque à valider ») et reçoivent une notification. L'onglet **Validation de la
+   cotation** du risque montre la cotation avant et après, les niveaux de risque qui en découlent et
+   l'avancement des étapes.
+4. Le valideur clique sur **Valider cette étape**, ou sur **Refuser la modification** en donnant son
+   motif (obligatoire). L'auteur de la demande ne peut jamais la valider, ni une même personne deux
+   étapes. Un refus clôt la demande sans rien changer ; la validation de la dernière étape applique
+   la cotation (niveau recalculé, appétence vérifiée, historique de GLPI tenu).
+5. Tant qu'une demande est en attente, aucune autre modification de cotation du risque n'est
+   acceptée ; son auteur, ou une personne qui peut modifier le risque, peut la **retirer**.
+6. L'historique de l'onglet garde, pour chaque demande, qui l'a faite et quand, la cotation avant et
+   après, le motif et la décision de chaque étape (qui, quand, commentaire). Le journal d'audit du
+   plugin trace aussi les demandes et les décisions. Désactiver la validation annule les demandes
+   encore en attente.
+
+### Étape 131 : Faire valider une cotation pendant l'absence d'un valideur
+
+Quand le seul valideur d'une étape est en congé, les modifications de cotation ne restent pas
+bloquées : son suppléant tranche pour son compte, avec le même mécanisme que les autres décisions
+délégables.
+
+1. L'administrateur ouvre **Configuration** de GRC Manager, onglet **Personnes**, et dans l'encadré
+   **Délégation pendant une absence** coche **Validation de la cotation des risques**, puis clique
+   sur **Sauvegarder**.
+2. Avant de partir, le valideur ouvre ses **Préférences** dans GLPI, onglet **Suppléants
+   autorisés**, choisit son suppléant et indique la **Date de début de substitution** et la **Date
+   de fin de substitution**.
+3. Pendant l'absence, le suppléant est prévenu comme les valideurs de l'étape et retrouve la demande
+   dans **GRC > Mon espace**, marquée **Pour le compte de ...**. Dans l'onglet **Validation de la
+   cotation** du risque, il valide l'étape ou la refuse avec un motif.
+
+Exemple fictif : Vera Valideuse, seule membre du comité des risques, est absente du 1er au 15 août ;
+Simon Suppleant valide à sa place la hausse de probabilité de la panne de climatisation.
+L'historique de la demande indique « Simon Suppleant pour le compte de Vera Valideuse ».
+
+L'auteur de la demande ne la valide jamais, même comme suppléant ou pour le compte d'un absent, et
+une même personne ne tranche pas deux étapes, en son nom ou par délégation. Chaque décision du
+suppléant figure aussi dans la page **Décisions déléguées** et dans le journal d'audit du plugin.
+
+### Étape 132 : Importer un catalogue OSCAL comme référentiel personnalisé
+
+Un référentiel publié au format OSCAL (catalogue JSON du NIST, version 1.2.3) s'importe directement,
+sans passer par un tableur : exigences d'un groupe, d'un client ou d'un secteur, ou catalogue exporté
+par une autre instance du plugin.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, bloc **Créer ou importer
+   un référentiel personnalisé**.
+2. Choisissez le fichier `.json` dans **Fichier CSV ou OSCAL**. Le nom et la version peuvent rester
+   vides : ils sont repris du catalogue. Cliquez sur **Analyser le fichier**.
+3. Le fichier est d'abord contrôlé par rapport au schéma officiel du NIST : un catalogue non conforme
+   est refusé, avec les écarts trouvés, et rien n'est enregistré. Sinon, l'aperçu liste les exigences :
+   chaque groupe donne le thème, chaque mesure une exigence (son libellé ou son identifiant comme code,
+   son intitulé, son énoncé comme description, ses liens vers les mesures de l'Annexe A).
+4. Cliquez sur **Confirmer l'import**. Le référentiel s'utilise ensuite comme un référentiel importé
+   depuis un CSV ; l'import est tracé dans le journal d'audit.
+
+Pour une nouvelle version du catalogue, cliquez sur **Nouvelle version** en face du référentiel :
+les exigences sont rapprochées par code, mises à jour sans doublon, et celles qui ont disparu sont
+marquées comme retirées avec leur statut conservé. Seul le catalogue est importé, pas le profil OSCAL
+(mesures retenues).
 
 ## 🇬🇧 English
 
@@ -4885,9 +5185,9 @@ optional: they change neither the implementation status of the controls nor the 
 
 The auditor asks how servers and services are monitored, whether they are as available as planned
 and whether their capacity is followed up. The **Monitoring (NMS)** module reads your network
-monitoring system **in read only**, Zabbix or ManageEngine OpManager, and matches its hosts with
-the computers and network devices of GLPI; it never changes anything in the tool. It needs the
-plugin right and the native read right on computers.
+monitoring system **in read only** (Zabbix, ManageEngine OpManager, LibreNMS or Paessler PRTG) and
+matches its hosts with the computers and network devices of GLPI; it never changes anything in the
+tool. It needs the plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
    - **Zabbix**: Users > User roles, a role of type User whose API is limited to host.get,
@@ -4897,17 +5197,23 @@ plugin right and the native read right on computers.
    - **OpManager**: Settings > User Management, a read-only user on the devices to monitor, with
      REST API access enabled (disabled by default); logged in as this user, gear icon > Quick
      Links > REST API Key to copy its key.
+   - **LibreNMS**: gear menu > Manage Users, a user with the **Global Read** level, which can read
+     everything and change nothing; gear menu > API > API Tokens, a token for it.
+   - **PRTG**: Setup > System Administration > User Accounts, a read-only user, in a user group
+     with read access to the groups to monitor; logged in as this user, Setup > Account Settings >
+     API Keys, a key with read access.
 2. Open Setup > Plugins > GRC Manager, **Connectors** tab (or the **Set up the connection** button
    of Technical security > **Monitoring (NMS)**). Choose the **NMS type** (Zabbix by default): only
-   the fields of this type are shown, those of the other type are kept. Enter the address (for
-   example `https://zabbix.example.test/zabbix` or `https://opmanager.example.test:8061`) and the
-   token or key, choose the entity of the readings, then save; **Test the connection** checks the
-   address and the secret without saving anything. The token or key is encrypted by GLPI and never
-   displayed again. A server on an internal address requires allowing internal addresses (plugin
-   configuration > Outgoing connections).
+   the fields of this type are shown, those of the other types are kept. Enter the name or IP
+   address of the server, with a path if needed (for example `zabbix.example.test/zabbix`), and its
+   port in the next field: the plugin adds the protocol itself. The **Use HTTP (not encrypted)** box
+   only appears when internal addresses are allowed (plugin configuration > Outgoing connections).
+   Enter the token or key, choose the entity of the readings, then save; **Test the connection**
+   checks the address and the secret without saving anything. The token or key is encrypted by
+   GLPI and never displayed again.
 3. On the **Monitoring (NMS)** page, click **Read now**. A failed reading does not replace the
    previous one; the "Read automatically every day" box enables the "zabbix" automatic action (name
-   kept for both tools), disabled by default.
+   kept for all tools), disabled by default.
 4. In **Which assets must be monitored?**, choose the assets concerned (critical assets, servers and
    network devices, by default) and the period of the problems.
 5. The counters give the rate of monitored assets, the **critical assets not monitored**, the open
@@ -4916,13 +5222,25 @@ plugin right and the native read right on computers.
    availability, its open problems and its longest outage compared with the RTO of the business
    processes that depend on it.
 6. In **Problems of the last N days**, a high-severity problem can be **proposed as a security
-   incident** or turned into a **ticket**: it is only created on your click.
+   incident** or turned into a **ticket**: it is only created on your click. A problem acknowledged
+   in the tool has the badge "Acknowledged in" followed by the name of the tool.
 7. With Zabbix, in **Availability of the services (Zabbix SLA)**, link each service to the business
-   process it supports. OpManager provides no SLA through the calls read: this frame is then
-   hidden. Hosts not matched with an asset are listed apart.
-8. With OpManager, a device is matched by its name or its IP address (no serial number in the
-   device list); an alarm back to "Clear" shows as resolved, with no known duration, because
-   OpManager only gives the time of its last change.
+   process it supports. OpManager, LibreNMS and PRTG provide no SLA through the calls read: this
+   frame is then hidden. Hosts not matched with an asset are listed apart.
+8. What each other tool provides:
+   - **OpManager**: a device is matched by its name or its IP address (no serial number in the
+     device list); an alarm back to "Clear" shows as resolved, with no known duration, because
+     OpManager only gives the time of its last change.
+   - **LibreNMS**: a device is matched by its name, its IP address or its **serial number**; a
+     disabled or ignored device is not monitored, an unreachable device is unavailable. The
+     severity comes from the alert rule (critical or warning). Only open alerts are read: an alert
+     back to normal disappears at the next reading.
+   - **PRTG**: only the devices and the sensors in an alarm state are read. A device is matched by
+     its name or its IP address; when paused, it is not monitored. A Down sensor gives a
+     high-severity problem, a Warning or Unusual sensor an average one; "Down (acknowledged)" shows
+     as acknowledged. A device's status sums up its sensors: a disk sensor in alarm does not make
+     the device unavailable. The time shown is the sensor's last check, not necessarily the start
+     of the problem.
 9. On the record of controls A.8.16, A.8.6 and A.5.30, the "Monitoring (NMS)" frame shows the
    coverage, the saturations or the availability, with the date of the reading and the tool read.
    Computers, network devices and business processes have a "Monitoring (NMS)" tab, and risk
@@ -5258,7 +5576,7 @@ source only appears once its data has been imported.
    support cache already filled; a manufacturer end of life reached is critical.
 3. **EDR**: with the SentinelOne connector, the tab shows whether an active agent protects the
    computer and whether alerts are waiting to be reviewed.
-4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix or OpManager) or an import from the backup and
+4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix, OpManager, LibreNMS or PRTG) or an import from the backup and
    log collection tools, the asset shows its status and the link to the module page.
 
 The overall score takes every evaluated source into account; nothing is changed from the tab.
@@ -5685,7 +6003,7 @@ completion percentage:
 3. **Give the rights to a profile**: after installation, only Super-Admin can use the plugin;
    open a profile, then its GRC Manager tab.
 4. **Choose the CISO group**: its members can see every audit and its documents.
-5. **Test at least one connector** (SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub or GitLab,
+5. **Test at least one connector** (SentinelOne, an NMS such as Zabbix, OpManager, LibreNMS or PRTG, Uptime Kuma, GitHub or GitLab,
    endoflife.date): the step is done after a first successful read.
 6. **Scope the Statement of Applicability**: answer every question of the **SoA scoping** screen,
    in the GRC menu.
@@ -5768,7 +6086,7 @@ devices.
      end of life, late patches, licences;
    - **Hardening**: automated technical checks, configuration compliance, disk encryption (the Active
      Directory audit is in **GRC & Compliance > Access and accounts**);
-   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager), Uptime Kuma, server management controllers;
+   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, server management controllers;
    - **Backups and network**: backups, mail and domains, network flow matrix;
    - **Sites and development**: physical security, secure development, code security.
 2. The tab bar at the top of each page shows one tab per theme; the second bar shows the pages of the
@@ -6468,7 +6786,7 @@ monitoring tool instead of deducing it from serious problems only.
    **Estimated from problems** (share of time without a high-severity problem) for a host without
    these items. An asset followed by several hosts takes the lowest one. The hosts not matched with
    an asset also show their measured availability.
-4. With a tool that does not provide this measure (ManageEngine OpManager today), the page says so
+4. With a tool that does not provide this measure (ManageEngine OpManager, LibreNMS or Paessler PRTG today), the page says so
    and keeps the availability estimated from the problems.
 5. Add the **Critical assets not monitored (NMS)** card to the dashboard: it leads to the
    monitoring page. In GRC > Dashboard > **Certification readiness**, the step of the statement of
@@ -6590,7 +6908,31 @@ connects to your accounts: you run the tool yourself and import its report.
 6. Once fixed, run the tool again and import the new report: the findings that are gone are
    marked **Fixed**. Controls A.5.23 and A.8.9 show these results as evidence.
 
-### Step 116: Describe the business data your processes use
+### Step 116: Fewer false positives: Debian and Ubuntu fixes, CVE records (control A.8.8)
+
+NVD describes vulnerabilities by the original version number of the software. Two public sources
+refine its results: the fixes of the Debian and Ubuntu distributions, and the CVE records published
+by the organization that assigned the CVE (CNA). NVD enrichment must be enabled, and you need the
+"Sensitive registers" right of the plugin.
+
+1. Open Setup > Plugins > GRC Manager, **Fleet** tab, **Sources that refine the fleet
+   vulnerabilities** block. Both switches are on by default. Nothing from the inventory is sent:
+   the records are downloaded, then compared on the GLPI server.
+2. The "parkvulnerabilitysync" automatic action reads, for each CVE already found in the fleet, the
+   version fixed by Debian (Debian 12, 13...) and by Ubuntu (22.04, 24.04...). Versions are compared
+   as dpkg does: `3.0.15-1~deb12u1` is newer than `3.0.14-1~deb12u2`.
+3. Open Assets > Asset security > **Fleet vulnerabilities**. A CVE fixed by the package installed
+   on every machine concerned is no longer counted: it appears in the **Set aside: fixed by the
+   Linux distribution** frame, with the reason, for instance "Fixed by Debian 12 in
+   3.0.15-1~deb12u1". If a single machine runs another system, or if the distribution has not
+   published a fix yet, the CVE is still reported.
+4. For 7-Zip, Notepad++, VLC, PuTTY, WinSCP, FileZilla, Wireshark, OpenVPN, TeamViewer, AnyDesk and
+   curl, a CVE that NVD has not analyzed yet is read from the CVE record (affected versions given by
+   the CNA, or by CISA). It carries the **CVE record** badge, which opens the record on cve.org. A
+   version written as free text ("2.6.9 and earlier") is never interpreted: the CVE is then not
+   reported on that basis.
+
+### Step 117: Describe the business data your processes use
 
 A business process needs applications and servers, but above all **data**: the customer file,
 payroll, manufacturing drawings. GRC Manager describes them separately, so that you find them in
@@ -6612,8 +6954,17 @@ the BIA, in the IT system map and in the risk analysis without mixing them up wi
    processes that use it, or from what stores it.
 5. In the **risk register**, open a risk (for example "Theft of the customer file") and choose the
    data in **Linked business data**. The risk appears in the **Risks** tab of the data.
+6. A data that contains personal data is used by a processing activity of the **record of
+   processing activities** (GDPR): open the **Record of processing activities** tab of the data and
+   choose the processing activity, then **Link**. The link also shows on the processing activity,
+   in its **Business data** list, where you can choose it the same way. If the data is not marked
+   **Contains personal data** yet, the tab says so and offers to mark it in one click.
+7. In an **EBIOS RM study** (**Risk analyses > EBIOS RM studies**), **Workshop 1: security
+   baseline** tab, each business value has a **Business data** part: choose the data it covers,
+   then **Link**. The **EBIOS RM** tab of the data then lists the studies and business values that
+   cite it.
 
-### Step 117: Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
+### Step 118: Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
 
 Follow-up of 42: instead of exporting the list of hosts of each
 log platform, GLPI can read it itself, read-only and only when you click.
@@ -6637,7 +6988,50 @@ log platform, GLPI can read it itself, read-only and only when you click.
    readiness flags the critical assets that do not send their logs and the platforms whose retention
    is shorter than the policy.
 
-### Step 118: Accredit an information system (RGS, PSSIE)
+### Step 119: Status of the installed versions: up to date, to update, action required (control A.8.8)
+
+Each installed version of a watched software is compared with a reference version, with the reason
+for its status on each line. You need the plugin's "Sensitive registers" right.
+
+1. Open Setup > Plugins > GRC Manager, **Fleet** tab, **Status of the installed versions** block.
+   The vendor versions switch is on by default; it is used when NVD enrichment is enabled. The
+   **deployment delay** is 7 days (from 0 to 90).
+2. Once a day, the "parkvulnerabilitysync" automatic action reads the stable Chrome version rolled
+   out to all users (Google VersionHistory API) and the stable Edge version (Microsoft update list),
+   for Windows, macOS and Linux. An unexpected answer, or a list whose last release is more than
+   45 days old, is ignored: the block says so next to the date of the last reading. Nothing from the
+   inventory is sent.
+3. Open Assets > Asset security > **Fleet vulnerabilities**, **Status of the installed versions**
+   frame. The **Why** column explains each status:
+   - Chrome or Edge older than the version published for the platform of the machines: "to update"
+     until the end of the delay, then "action required";
+   - no delay when an exploited vulnerability (CISA KEV) or a vulnerability scored 7 or more (CVSS)
+     affects this exact version: "action required" at once;
+   - other software: compared with the most recent version found in GLPI. An older version is "to
+     update", never "action required", because this reference does not tell whether the vendor
+     published a fix;
+   - "unknown" when there is no reference, or when the version number cannot be compared (for
+     instance a Debian package `1:2.3-1~deb12u1`).
+
+### Step 120: Ansible inventory of the computers to update (control A.8.8)
+
+To move on to the fix, the fleet vulnerabilities page gives the list of the computers to update as
+an Ansible inventory. You need the right to read computers.
+
+1. Open Assets > Asset security > **Fleet vulnerabilities**, **Status of the installed versions**
+   frame. The **Ansible inventory** button appears when at least one version is "to update" or has
+   an "action required".
+2. The downloaded file follows the INI format of the Ansible documentation: one section per
+   software, for instance `[grc_update_google_chrome_12]`, with one computer per line, then the
+   `[grc_updates:children]` parent group.
+3. Only the GLPI name of the computer is written, without address or variable. A computer whose
+   name is not a valid host name (space, accent, underscore) is left out: fix its name in GLPI so
+   that it appears.
+4. The export follows your entities and is written to the plugin audit log.
+5. Example: `ansible-playbook -i inventaire-ansible-mises-a-jour.ini -l grc_update_google_chrome_12
+   update.yml`.
+
+### Step 121: Accredit an information system (RGS, PSSIE)
 
 Security accreditation is the decision, taken by a manager (the accreditation authority), to put a
 system into service knowing its residual risks. The dossier reuses what you have already entered:
@@ -6660,7 +7054,7 @@ EBIOS RM study, risks, controls and waivers.
    awaiting a decision, expiring soon and expired; a renewal ticket is opened before the expiry date
    (delay set in Setup > Plugins > GRC Manager, **Controls, audits and evidence** tab).
 
-### Step 119: Share a trust center page with your customers (clause 4.2, A.5.14)
+### Step 122: Share a trust center page with your customers (clause 4.2, A.5.14)
 
 Your customers often ask the same questions: are you certified, which controls do you apply, can we
 read your policy? The trust center answers them on a page served by GLPI, with only what you choose
@@ -6686,7 +7080,7 @@ to show. It stays disabled until an administrator opens it.
 A policy that is no longer approved, an answer retired from the library or an expired certificate
 disappears from the page by itself: there is nothing to remove by hand.
 
-### Step 120: Follow the NIS2 Implementing Regulation (EU) 2024/2690
+### Step 123: Follow the NIS2 Implementing Regulation (EU) 2024/2690
 
 A hosting provider, a managed service provider, a cloud, data centre, DNS or trust service provider
 is subject, in addition to the NIS2 directive, to Implementing Regulation (EU) 2024/2690: it details
@@ -6711,7 +7105,7 @@ To hide the framework, untick it in the same place: its card, badges, rate and i
 disappear. The mapping to Annex A is indicative and made by the project: review it with your
 auditor. Only the version published in the Official Journal is authentic.
 
-### Step 121: Simulate the annual losses (Monte Carlo method, clauses 6.1.2 and 6.1.3)
+### Step 124: Simulate the annual losses (Monte Carlo method, clauses 6.1.2 and 6.1.3)
 
 The annual loss expectancy is an average: it does not tell what a bad year would cost. The simulation
 draws thousands of possible years from the financial estimate of the risks (step
@@ -6734,3 +7128,197 @@ years (step 104).
 6. The **By risk** table gives where the data of each risk come from (financial estimate or loss
    history), its frequency, and its losses before and after treatment. A risk without values after
    treatment keeps its loss: fill in the **After treatment** column of its financial estimate.
+
+### Step 125: Describe the VPN and their cryptography in the network flow matrix
+
+Follow-up of 16: the network flow matrix also describes the
+VPN (site-to-site tunnels, tunnels to a partner, remote access of mobile users) and compares their
+algorithms with a cryptography policy.
+
+1. An administrator checks the policy in Setup > Plugins > GRC Manager, **Fleet** tab, block **VPN
+   cryptography policy**. The default values follow the public ANSSI recommendations for IPsec and
+   TLS (links in the block): AES-128 or AES-256, SHA-2, Diffie-Hellman groups of at least 2048 bits
+   or elliptic curves of at least 256 bits, IKEv2, TLS 1.2 and 1.3, phase 2 keys renewed every hour.
+   Adapt them if needed; **Restore the ANSSI values** puts them back.
+2. Open Assets > Asset security > **Network flow matrix** and create a flow of type **Remote access
+   VPN**: population (GLPI group), authentication, and **Multi-factor authentication (MFA)** set to
+   **Yes** when a second factor is required from every user.
+3. On the form of a tunnel or of a remote access VPN, fill in the **VPN** block: technology, IKE
+   version, encryption, integrity, Diffie-Hellman groups, PFS and lifetimes for IPsec; TLS versions
+   and cipher suites for OpenVPN and SSL VPN. WireGuard has no parameter to choose.
+4. An imported pfSense backup fills in these parameters for each IPsec tunnel and creates a remote
+   access VPN for the mobile clients; MFA remains to be declared on the form.
+5. The gaps appear in the **Checks** column: **User VPN without MFA**, **Shared key on a remote access
+   VPN**, **Weak or obsolete VPN algorithm**, **VPN parameter outside the cryptography policy**,
+   **IKEv1 aggressive mode**, **No perfect forward secrecy (PFS)**, **VPN key lifetime too long**.
+   Nothing is changed on the equipment: fix the configuration, then the form.
+6. The form of controls A.8.24 and A.8.21 (GRC > Security controls (SoA)) shows the **VPN cryptography**
+   frame, evidence to show the auditor.
+
+### Step 126: Give a randomly drawn quiz and repeat a training every year (clauses 7.2, 7.3, A.6.3)
+
+Security awareness must be followed and renewed. A question bank gives each participant their own
+quiz, and a programme by cycles creates the obligation again every year while keeping the record of
+the previous years.
+
+1. Open **GRC > People and awareness > Trainings** and the form of your main training (for example
+   "Security awareness"). Add the people concerned as participants on the main tab.
+2. **Question bank** tab: in **Add a question**, write the question, an optional theme
+   ("Passwords", "Phishing"...), the proposed answers, one per line, and the number of the right
+   answer. Add more questions than you want per participant.
+3. In **Draw of the questions**, set the number of **questions per participant** and tick **Spread
+   the questions across the themes** if everyone must be asked about every theme.
+4. **Sessions** tab, **Programme and cycles** block: set **Repeat every (months)** (12 for once a
+   year, 0 for a single programme) and the **time to do it**. Leave the reminders empty to use the
+   default values, set by an administrator in **Setup > Plugins > GRC Manager**, **People and
+   policies** tab.
+5. Click **Open the first cycle**: a session "… - cycle 1" is created with the participants, pending,
+   and a due date.
+6. Each participant opens **Preferences > My trainings**, clicks **Start the quiz**, answers and
+   sends the answers. Two people rarely get the same questions; reloading the page keeps theirs.
+   Their score and result appear at once on the session.
+7. For the next cycles to open by themselves and the late participants to be reminded, an
+   administrator enables the automatic action **trainingcycle** (Setup > Automatic actions).
+   Otherwise, click **Open the next cycle now** when the time comes.
+
+The **history of the cycles** shows for each year the progress, the pass rate and the reminders
+sent: it is the evidence the auditor expects.
+
+### Step 127: Share the SoA with another GRC tool (OSCAL export, clause 7.5)
+
+OSCAL is the open exchange format published by NIST: other GRC, audit or certification tools can
+read it. The plugin exports its control catalogue, your Statement of Applicability and the results of
+your effectiveness tests in OSCAL.
+
+1. Open **GRC > Security controls (SoA)**. At the top of the list of controls, click **Export to
+   OSCAL** and choose the file you need:
+   - **Control catalogue**: the Annex A controls and those of the enabled frameworks, with their codes
+     and titles (never the text of the standards);
+   - **Selected controls**: the applicable controls of your SoA (OSCAL profile);
+   - **Statement of Applicability**: for each control, its applicability, justification,
+     implementation status, reasons for selection and exclusion details (OSCAL system security plan).
+2. The same button is on the **SoA scoping** tab.
+3. Open the **Effectiveness tests** tab and click **Export to OSCAL** > **Effectiveness test
+   results**: one observation per test and one finding per tested control, based on its latest test.
+
+The files cover the SoA of the active entity. For another tool to link the three SoA files, keep them
+together in the same folder without renaming them. Each export is recorded in the audit log.
+
+### Step 128: Application protocols, encryption and sites of the flows
+
+Follow-up of 125: each flow states its application protocol, whether
+it is encrypted and between which sites it travels.
+
+1. Open Assets > Asset security > **Network flow matrix**, then a flow. The **Application protocol
+   and sites** block suggests the protocol from the port (443: HTTPS, 23: Telnet...); leave it empty
+   to keep this suggestion or choose another protocol.
+2. **Encryption**: when empty, it is deduced from the protocol when this one always encrypts (HTTPS,
+   SSH) or never does (HTTP, Telnet). For a protocol whose encryption is an option (LDAP, SMTP,
+   databases), choose **Encrypted** or **Not encrypted**: otherwise no check applies.
+3. **Source site** and **Destination site**: GLPI locations. When empty, they are the locations of
+   the assets linked to the flow. Two different sites show the **Inter-site flow** badge.
+4. Gaps appear in the **Checks** column: **Unencrypted protocol exposed on the Internet** and
+   **Unencrypted administration protocol**. Replace the protocol (HTTPS, SSH, SNMPv3...) then update
+   the flow.
+5. **Zone matrix** button, **Site × site (GLPI location)** grouping: the matrix places each flow by
+   site; the site filter keeps only the flows touching this site or its sub-locations. Click a cell
+   to list its flows and see the inter-site flows.
+6. Import: a CSV may carry the app_protocol, encrypted, source_site and destination_site columns; a
+   pfSense backup also creates a flow for each enabled OpenVPN server, with its algorithms (the
+   minimum TLS version remains to be filled in on the flow).
+
+### Step 129: Link AI threats (MITRE ATLAS) to your risks
+
+MITRE ATLAS lists the tactics and techniques used against artificial intelligence systems (prompt
+injection, training data poisoning, model theft...) and the mitigations that counter them. The
+catalog is disabled by default.
+
+1. In **Setup > Plugins > GRC Manager**, **Frameworks** tab, open the **Control catalogs** family,
+   tick **MITRE ATLAS** and save.
+2. Open **GRC > Risks > Catalog of typical risks** and choose the **AI threats (MITRE ATLAS)** view.
+   Expand a tactic, then a technique: its description, platforms, maturity according to MITRE and
+   mitigations are shown. The **Filter** field finds a technique by identifier or keyword
+   (`AML.T0051`, `prompt`...). The table at the bottom gives, for each mitigation, the matching Annex
+   A controls, with the reason.
+3. On a risk that concerns an AI system, **MITRE ATLAS** tab, pick a technique from the list (or
+   type its identifier), add a comment if needed, then click **Link**. The tab shows the mitigations
+   published by MITRE and, at the bottom, the suggested Annex A controls: a click opens them in
+   **Security controls (SoA)**, a tick marks those already linked to the risk.
+
+Techniques and mitigations come unchanged from the official MITRE data (Apache 2.0 licence, version
+and date at the bottom of the page). The correspondence with Annex A is indicative, proposed by the
+project: review it against your context. Unticking the catalog hides it everywhere without deleting
+the links.
+
+### Step 130: Have the rating changes of the risks validated (requirements 6.1.2 and 8.2)
+
+A rating changed without control distorts the register and the appetite. The optional validation of
+the rating sends every change to the probability or the impact of an existing risk (initial or
+residual) to one or more validators before it is applied, and keeps the full history.
+
+1. In Setup > Plugins > GRC Manager, **Risks** tab, **Validation of rating changes** box, tick
+   **Enable the validation of rating changes**, choose the **Number of steps** (1 to 5), then the
+   **Validating group** of each step (for example the risk committee, then management). Save. The
+   members of these groups need to be able to read the risk register.
+2. Open a risk and change its probability or its impact. The **Reason for the rating change** field,
+   under the rating, explains the change to the validators. Save: the other fields are saved at
+   once, the rating stays the one in force and a message says the change awaits validation. The
+   same goes for a mass update, the CSV import of the register or the GLPI API; the rating of a new
+   risk is not concerned.
+3. The members of the group of the first step find it in **GRC > My space** ("Risk rating change to
+   validate") and receive a notification. The **Rating validation** tab of the risk shows the rating
+   before and after, the resulting risk levels and the progress of the steps.
+4. The validator clicks **Approve this step**, or **Reject the change** with a reason (required).
+   The person who made the request can never validate it, nor can the same person validate two
+   steps. A rejection closes the request without changing anything; the approval of the last step
+   applies the rating (level recalculated, appetite checked, GLPI history kept).
+5. While a request is pending, no other rating change of the risk is accepted; its author, or a
+   person who can modify the risk, can **withdraw** it.
+6. The history in the tab keeps, for each request, who made it and when, the rating before and
+   after, the reason and the decision of each step (who, when, comment). The audit log of the plugin
+   also records the requests and the decisions. Disabling the validation cancels the requests still
+   pending.
+
+### Step 131: Have a rating validated while a validator is absent
+
+When the only validator of a step is on leave, rating changes are not blocked: his substitute
+decides on his behalf, with the same mechanism as the other delegable decisions.
+
+1. The administrator opens the GRC Manager **Setup**, **People** tab, and in the **Delegation during
+   an absence** box ticks **Risk rating validation**, then clicks **Save**.
+2. Before leaving, the validator opens his **Preferences** in GLPI, **Authorized substitutes** tab,
+   chooses his substitute and fills in the **Substitution start date** and the **Substitution end
+   date**.
+3. During the absence, the substitute is notified like the validators of the step and finds the
+   request in **GRC > My space**, marked **On behalf of ...**. In the **Rating validation** tab of
+   the risk, he approves the step or rejects it with a reason.
+
+Fictitious example: Vera Valideuse, the only member of the risk committee, is away from 1 to
+15 August; Simon Suppleant approves in her place the higher probability of the air conditioning
+failure. The history of the request shows "Simon Suppleant on behalf of Vera Valideuse".
+
+The person who made the request never validates it, not even as a substitute or on behalf of an
+absent person, and the same person never decides two steps, in his own name or by delegation. Each
+decision of the substitute also appears in the **Delegated decisions** page and in the audit log of
+the plugin.
+
+### Step 132: Importing an OSCAL catalog as a custom framework
+
+A framework published in the OSCAL format (NIST JSON catalog, version 1.2.3) is imported directly,
+without going through a spreadsheet: group, customer or sector requirements, or a catalog exported by
+another instance of the plugin.
+
+1. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Create or import a custom framework**
+   block.
+2. Choose the `.json` file in **CSV or OSCAL file**. The name and version can stay empty: they are
+   taken from the catalog. Click **Analyse the file**.
+3. The file is first checked against the official NIST schema: a non-compliant catalog is refused,
+   with the deviations found, and nothing is saved. Otherwise the preview lists the requirements: each
+   group gives the theme, each control a requirement (its label or identifier as code, its title, its
+   statement as description, its links to Annex A controls).
+4. Click **Confirm the import**. The framework is then used like one imported from a CSV file; the
+   import is recorded in the audit log.
+
+For a new version of the catalog, click **New version** next to the framework: requirements are
+matched by code and updated without duplicates, and those that disappeared are marked as removed with
+their status kept. Only the catalog is imported, not the OSCAL profile (selected controls).

@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #883 : relances par défaut des programmes de formation. #}
+<div class="card mb-3" id="grc-training-reminders-config">
+  <div class="card-body">
+    <h4><i class="ti ti-bell me-1"></i>{{ __('Training programmes: default reminders', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Values used by the training programmes that do not set their own. The participants who have not done the current cycle of a programme are reminded at this interval, counted from the opening of the cycle, at most this number of times. The reminders are sent by the automatic task "trainingcycle", disabled at installation.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-3 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <fieldset class="row g-3 m-0 p-0" {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-training-reminder-delay">{{ __('Days between two reminders', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-training-reminder-delay" name="training_reminder_delay_days"
+                 min="1" max="{{ training_reminders.max_delay }}" value="{{ training_reminders.delay }}">
+          <div class="form-hint">{{ __('Between 1 and %d. Default: 7.', 'grcmanager')|format(training_reminders.max_delay) }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-training-reminder-count">{{ __('Number of reminders', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-training-reminder-count" name="training_reminder_count"
+                 min="0" max="{{ training_reminders.max_count }}" value="{{ training_reminders.count }}">
+          <div class="form-hint">{{ __('Between 0 (no reminder) and %d. Default: 3.', 'grcmanager')|format(training_reminders.max_count) }}</div>
+        </div>
+      </fieldset>
+      {% if can_edit_config %}
+        <div class="col-12">
+          <button type="submit" name="update_training_reminders" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.105.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.106.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -497,6 +497,14 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #880 : onglet « MITRE ATLAS » du risque (affiché si le catalogue est activé).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskAtlasTechnique::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
+    // Issue #885 : onglet « Validation de la cotation » du risque (validation active ou historique).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskRatingRequest::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);
     // Issue #774 : compétences d'une personne, sur chaque utilisateur et dans ses préférences.
@@ -606,6 +614,12 @@ function plugin_init_grcmanager(): void
 function plugin_grcmanager_redefine_menus(array $menu): array
 {
     unset($menu['grcmanager']['content'][strtolower(\GlpiPlugin\Grcmanager\Menu::class)]);
+    // Issue #1377 : l'ancre est toujours ajoutée (titre et icône du secteur). Sans aucune rubrique
+    // visible pour ce profil, le secteur restait affiché, vide, et son lien menait à une erreur de
+    // droits : il est alors retiré du menu.
+    if (isset($menu['grcmanager']) && ($menu['grcmanager']['content'] ?? []) === []) {
+        unset($menu['grcmanager']);
+    }
 
     // Issue #539 : le menu est gardé en session ; le nombre d'éléments en attente de « Mon espace
     // GRC » est donc ajouté ici, à chaque page (MySpace::menuTitle() le recalcule au plus toutes

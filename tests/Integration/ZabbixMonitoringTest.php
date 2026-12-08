@@ -392,6 +392,13 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
      */
     public function testMeasuredAvailabilityCardAndReadinessFact(): void
     {
+        // read() recalcule la dernière heure pleine avec time() : un test lancé dans la dernière
+        // minute d'une heure et lu après le changement d'heure perd un échantillon (8/9 au lieu de
+        // 9/10). On attend alors le début de l'heure suivante (au plus une minute).
+        $intoHour = time() % 3600;
+        if ($intoHour > 3540) {
+            sleep(3600 - $intoHour + 1);
+        }
         $to = AvailabilityRules::lastFullHour(time());
         $trends = [];
         for ($i = 1; $i <= 10; $i++) {

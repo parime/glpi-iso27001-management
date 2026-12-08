@@ -515,7 +515,7 @@ class EbiosStudy extends EbiosStudyBase
     }
 
     /**
-     * Valeurs métier avec leurs événements redoutés et leurs biens supports.
+     * Valeurs métier avec leurs événements redoutés, leurs biens supports et leurs données métier.
      *
      * @return array<string, mixed>
      */
@@ -539,11 +539,21 @@ class EbiosStudy extends EbiosStudyBase
             }
         }
 
+        // Issue #1372 : données métier de chaque valeur (droit de la continuité pour les voir).
+        $data = BusinessDataEbiosValue::dataForValues(array_keys($values));
+        foreach ($data as $valueId => $entry) {
+            $values[$valueId]['business_data'] = $entry;
+        }
+
         return [
-            'values'     => array_values($values),
-            'severities' => self::getSeverityLabels(),
-            'itemtypes'  => BusinessProcessItem::getItemtypes(),
-            'processes'  => $processes,
+            'values'        => array_values($values),
+            'severities'    => self::getSeverityLabels(),
+            'itemtypes'     => BusinessProcessItem::getItemtypes(),
+            'processes'     => $processes,
+            'show_data'     => BusinessData::canView(),
+            'data_choices'  => BusinessDataEbiosValue::dataChoices(),
+            'data_form_url' => BusinessDataEbiosValue::getFormURL(),
+            'data_new_url'  => BusinessData::canCreate() ? BusinessData::getFormURL() : '',
         ];
     }
 

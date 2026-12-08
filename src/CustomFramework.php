@@ -25,6 +25,8 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
 use Session;
 
 /**
@@ -336,6 +338,17 @@ class CustomFramework extends CustomFrameworkBase
                 __('More than %s requirements: the following lines were not read.', 'grcmanager'),
                 $detail
             ),
+            OscalCatalogImport::ERROR_INVALID_JSON    => __('The file is not valid JSON.', 'grcmanager'),
+            OscalCatalogImport::ERROR_NOT_CATALOG     => __(
+                'The file is not an OSCAL catalog: the "catalog" object is missing.',
+                'grcmanager'
+            ),
+            OscalCatalogImport::ERROR_SCHEMA          => sprintf(
+                __('Not compliant with the OSCAL %1$s catalog schema: %2$s', 'grcmanager'),
+                OscalBuilder::OSCAL_VERSION,
+                $detail
+            ),
+            OscalCatalogImport::ERROR_TOO_DEEP        => __('The file is nested too deeply.', 'grcmanager'),
             default                                   => $reason,
         };
     }

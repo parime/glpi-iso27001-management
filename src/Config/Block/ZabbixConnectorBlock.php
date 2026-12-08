@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\PrtgDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixDriver;
 use GlpiPlugin\Grcmanager\ZabbixMonitoring;
@@ -36,7 +37,7 @@ use Session;
 
 /**
  * Issue #1254 : outil de supervision (NMS) choisi, Zabbix par défaut ou ManageEngine OpManager, avec
- * les champs propres à chacun. Issue #1284 : LibreNMS.
+ * les champs propres à chacun. Issue #1284 : LibreNMS et PRTG.
  * Issue #1042 : connexion à Zabbix (adresse, jeton chiffré jamais réaffiché, entité, lecture
  * automatique) et actifs à superviser, déplacés de front/zabbixmonitoring.php. La page d'exploitation
  * garde les résultats et le bouton « Lire maintenant ». Droits d'origine : lecture du plugin et des
@@ -92,6 +93,8 @@ final class ZabbixConnectorBlock extends ConfigBlock
                 // Issue #1284 : champs propres à LibreNMS (jeton jamais renvoyé).
                 'lnms_parts'    => ConnectorAddress::parts(ZabbixConfig::libreNmsRawUrl()),
                 'lnms_token'    => ZabbixConfig::hasLibreNmsToken(),
+                'prtg_parts'    => ConnectorAddress::parts(ZabbixConfig::prtgRawUrl()),
+                'prtg_key'      => ZabbixConfig::hasPrtgKey(),
                 'configured'    => ZabbixConfig::isConfigured(),
                 'entity'        => ZabbixConfig::entity(),
                 'enabled'       => ZabbixConfig::isEnabled(),
@@ -151,6 +154,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
         [$urlField, $tokenField, $clearField] = match ($type) {
             OpManagerDriver::SOURCE => ['opmanager_url', 'opmanager_api_key', 'opmanager_clear_key'],
             LibreNmsDriver::SOURCE  => ['librenms_url', 'librenms_api_token', 'librenms_clear_token'],
+            PrtgDriver::SOURCE      => ['prtg_url', 'prtg_api_key', 'prtg_clear_key'],
             default                 => ['zabbix_url', 'zabbix_api_token', 'zabbix_clear_token'],
         };
         $saved = ZabbixConfig::save(

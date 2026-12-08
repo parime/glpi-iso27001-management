@@ -1,0 +1,75 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issues #1350 et #1351 : statut des versions installées (versions publiées par Google et
+   Microsoft, délai de déploiement). Réglages seulement : rien de l'exploitation ici. #}
+{% set labels = {
+  'chrome': 'Google Chrome',
+  'edge': 'Microsoft Edge',
+} %}
+{% set platforms = {
+  'windows': 'Windows',
+  'mac': 'macOS',
+  'linux': 'Linux',
+} %}
+{% set failures = {
+  'unexpected': __('unexpected answer, ignored', 'grcmanager'),
+  'stale': __('no release in the last 45 days, ignored', 'grcmanager'),
+  'error': __('not reachable', 'grcmanager'),
+} %}
+<div class="card mb-3" id="grc-park-version-status">
+  <div class="card-body">
+    <h4><i class="ti ti-versions me-1" aria-hidden="true"></i>{{ __('Status of the installed versions', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Each installed version of a watched software is compared with a reference version: up to date, to update, action required or unknown, with the reason. Without a version published by the vendor, the reference is the most recent version found in GLPI: it can make a version "to update", never "action required".', 'grcmanager') }}
+    </p>
+    {% if not park_version_status.nvd_enabled %}
+      <div class="alert alert-info py-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('The vendor versions are only read when NVD enrichment is enabled (section above).', 'grcmanager') }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-check form-switch mb-1">
+        <input class="form-check-input" type="checkbox" role="switch" id="park_vendor_versions" name="park_vendor_versions" value="1" {{ park_version_status.vendor ? 'checked' : '' }}>
+        <label class="form-check-label" for="park_vendor_versions"><i class="ti ti-brand-chrome me-1" aria-hidden="true"></i>{{ __('Compare Chrome and Edge with the versions published by Google and Microsoft', 'grcmanager') }}</label>
+      </div>
+      <div class="form-hint mb-2">{{ __('Reference for each platform (Windows, macOS, Linux) of the machines: the stable Chrome version rolled out to all users (Google VersionHistory API) and the stable Edge version (Microsoft Edge update list). An unexpected answer, or a list whose last release is more than 45 days old, is ignored. The same requests for every installation, read once a day: nothing from the inventory is sent.', 'grcmanager') }}</div>
+      {% if park_version_status.last_check.checked_at %}
+        <div class="small text-muted mb-3">
+          <i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Last reading: %s', 'grcmanager')|format(park_version_status.last_check.checked_at|formatted_datetime) }}
+          {% for product, results in park_version_status.last_check.results %}
+            {% for platform, result in results %}
+              {% if result != 'ok' %}
+                <span class="badge bg-warning-lt ms-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('%1$s (%2$s): %3$s', 'grcmanager')|format(labels[product] ?? product, platforms[platform] ?? platform, failures[result] ?? result) }}</span>
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="mb-1" style="max-width: 16rem;">
+        <label class="form-label" for="park_update_delay_days"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Deployment delay (days)', 'grcmanager') }}</label>
+        <input class="form-control" type="number" min="0" max="{{ park_version_status.max_delay }}" step="1" id="park_update_delay_days" name="park_update_delay_days" value="{{ park_version_status.delay }}">
+      </div>
+      <div class="form-hint mb-2">{{ __('An outdated version stays "to update" during this delay after the vendor publishes the newer version, then becomes "action required". The delay never applies when an exploited vulnerability (CISA KEV) or a vulnerability scored 7 or more (CVSS) affects the exact installed version.', 'grcmanager') }}</div>
+
+      {% if can_edit_config %}
+      <div class="d-flex gap-2 mt-2">
+        <button type="submit" name="update_park_version_status" class="btn btn-primary">{{ __('Save') }}</button>
+      </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

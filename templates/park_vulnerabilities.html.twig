@@ -186,6 +186,10 @@
                      <td class="text-nowrap">
                         {% if row.priority %}<i class="ti ti-alert-triangle text-red me-1" title="{{ _x('singular', 'Priority', 'grcmanager') }}"></i>{% endif %}
                         <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id }}" target="_blank" rel="noopener">{{ row.cve_id }}</a>
+                        {# Issue #1339 : versions touchées lues dans l'enregistrement CVE, NVD ne les décrit pas encore. #}
+                        {% if row.cna %}
+                           <div><a href="https://www.cve.org/CVERecord?id={{ row.cve_id|url_encode }}" target="_blank" rel="noopener" class="badge bg-indigo-subtle text-indigo-emphasis" title="{{ __('NVD does not describe the affected versions yet: they come from the CVE record (CNA or CISA ADP).', 'grcmanager') }}"><i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('CVE record', 'grcmanager') }}</a></div>
+                        {% endif %}
                         {% if wazuh and wazuh.also[row.cve_id] is defined %}
                            <div><span class="badge bg-blue-lt" title="{{ __('Also detected by the Wazuh agents', 'grcmanager') }}"><i class="ti ti-heartbeat me-1"></i>{{ __('Wazuh: %d computer(s)', 'grcmanager')|format(wazuh.also[row.cve_id]) }}</span></div>
                         {% endif %}
@@ -279,6 +283,129 @@
          </div>
       {% endif %}
    </div>
+
+   {# Issue #1338 : CVE écartées parce que la distribution a corrigé le paquet installé. #}
+   {% if dismissed is not empty %}
+   <div class="card mt-3" id="grc-distro-dismissed">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-package-import me-2" aria-hidden="true"></i>{{ __('Set aside: fixed by the Linux distribution', 'grcmanager') }}</h3>
+         <span class="badge bg-green-subtle text-green-emphasis ms-2">{{ dismissed|length }}</span>
+      </div>
+      <div class="card-body border-bottom py-2">
+         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('NVD only knows the original version number of the software. Debian and Ubuntu fix vulnerabilities in their own packages without changing that number: according to the Debian security tracker and the Ubuntu CVE tracker, these vulnerabilities are already fixed by the package installed on every machine concerned. They are not counted above.', 'grcmanager') }}</p>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('CVE', 'grcmanager') }}</th>
+                  <th>{{ __('Software', 'grcmanager') }}</th>
+                  <th>{{ __('Installed versions', 'grcmanager') }}</th>
+                  <th class="text-end">{{ __('Machines', 'grcmanager') }}</th>
+                  <th>{{ __('Why it is set aside', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for row in dismissed %}
+               <tr>
+                  <td class="text-nowrap"><a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id }}" target="_blank" rel="noopener">{{ row.cve_id }}</a></td>
+                  <td>{{ row.product }}</td>
+                  <td>{% for version in row.versions %}<span class="badge bg-azure-lt me-1 mb-1">{{ version }}</span>{% endfor %}</td>
+                  <td class="text-end">{{ row.machines }}</td>
+                  <td>
+                     {% for reason in row.reasons %}
+                        <div>
+                           <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Fixed by %1$s in %2$s', 'grcmanager')|format(reason.label, reason.fixed) }}</span>
+                           {% if reason.package %}<span class="text-muted small ms-1">{{ __('package %s', 'grcmanager')|format(reason.package) }}</span>{% endif %}
+                        </div>
+                     {% endfor %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+   {% endif %}
+
+   {# Issues #1350 à #1352 : statut de chaque version installée, avec la raison (« pourquoi »). #}
+   {% if version_status.rows is not empty %}
+   {% set vendors = {'chrome': 'Google', 'edge': 'Microsoft'} %}
+   {% set platform_labels = {'windows': 'Windows', 'mac': 'macOS', 'linux': 'Linux'} %}
+   {% set status_badges = {
+      'action_required': ['bg-red-lt', 'ti-alert-octagon', __('Action required', 'grcmanager')],
+      'to_update': ['bg-yellow-lt', 'ti-clock-up', __('To update', 'grcmanager')],
+      'unknown': ['bg-secondary-lt', 'ti-help-circle', __('Unknown', 'grcmanager')],
+      'current': ['bg-green-lt', 'ti-circle-check', __('Up to date', 'grcmanager')],
+   } %}
+   <div class="card mt-3" id="grc-version-status">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-versions me-2" aria-hidden="true"></i>{{ __('Status of the installed versions', 'grcmanager') }}</h3>
+         {% for status in ['action_required', 'to_update', 'unknown', 'current'] %}
+            {% if version_status.counts[status] %}
+               <span class="badge {{ status_badges[status][0] }} ms-2"><i class="ti {{ status_badges[status][1] }} me-1" aria-hidden="true"></i>{{ __('%1$s: %2$d', 'grcmanager')|format(status_badges[status][2], version_status.counts[status]) }}</span>
+            {% endif %}
+         {% endfor %}
+         {# Issue #1359 : inventaire Ansible des ordinateurs à mettre à jour (lecture seulement). #}
+         {% if can_export_ansible and (version_status.counts['action_required'] or version_status.counts['to_update']) %}
+         <form method="post" action="{{ action }}" class="d-inline ms-auto">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" name="export_ansible" value="1" class="btn btn-outline-secondary btn-sm" title="{{ __('One group per software with the computers to update or with an action required, in the INI inventory format of Ansible. Computers whose GLPI name is not a valid host name are left out.', 'grcmanager') }}"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Ansible inventory', 'grcmanager') }}</button>
+         </form>
+         {% endif %}
+      </div>
+      <div class="card-body border-bottom py-2">
+         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Each installed version of a watched software compared with a reference version. Chrome and Edge: version published by Google or Microsoft for the platform of the machines. Other software: most recent version found in GLPI, which never requires an action on its own. Deployment delay: %d days.', 'grcmanager')|format(version_status.delay) }}</p>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Software', 'grcmanager') }}</th>
+                  <th>{{ __('Installed version', 'grcmanager') }}</th>
+                  <th class="text-end">{{ __('Machines', 'grcmanager') }}</th>
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  <th>{{ __('Why', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for row in version_status.rows %}
+               {% set badge = status_badges[row.status] %}
+               {% set vendor = vendors[row.vendor] ?? '' %}
+               {% set platform = platform_labels[row.platform] ?? '' %}
+               <tr data-status="{{ row.status }}" data-reason="{{ row.reason }}">
+                  <td>{{ row.product }}</td>
+                  <td><span class="badge bg-azure-lt">{{ row.version }}</span></td>
+                  <td class="text-end">{{ row.machines }}</td>
+                  <td class="text-nowrap"><span class="badge {{ badge[0] }}"><i class="ti {{ badge[1] }} me-1" aria-hidden="true"></i>{{ badge[2] }}</span></td>
+                  <td class="small">
+                     {% if row.reason == 'vendor_current' %}
+                        {{ __('Same as or newer than version %1$s, published by %2$s for %3$s.', 'grcmanager')|format(row.reference, vendor, platform) }}
+                     {% elseif row.reason == 'weak_current' %}
+                        {{ __('Most recent version found in GLPI; no version published by the vendor is read for this software.', 'grcmanager') }}
+                     {% elseif row.reason == 'weak_older' %}
+                        {{ __('Older than %s, the most recent version found in GLPI. This reference alone never requires an action.', 'grcmanager')|format(row.reference) }}
+                     {% elseif row.reason == 'within_delay' %}
+                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: deployment delay until %5$s.', 'grcmanager')|format(row.reference, vendor, row.released|formatted_date, platform, row.until|formatted_date) }}
+                     {% elseif row.reason == 'delay_over' %}
+                        {{ __('Version %1$s published by %2$s on %3$s for %4$s: the deployment delay of %5$d days is over.', 'grcmanager')|format(row.reference, vendor, row.released|formatted_date, platform, version_status.delay) }}
+                     {% elseif row.reason == 'kev' %}
+                        {{ __('An exploited vulnerability (CISA KEV) affects this exact version: no deployment delay. Version published by %1$s: %2$s.', 'grcmanager')|format(vendor, row.reference) }}
+                     {% elseif row.reason == 'high_cvss' %}
+                        {{ __('A vulnerability scored %1$s (CVSS) affects this exact version: no deployment delay. Version published by %2$s: %3$s.', 'grcmanager')|format(row.max_cvss|number_format(1), vendor, row.reference) }}
+                     {% elseif row.reason == 'not_comparable' %}
+                        {{ __('This version number cannot be compared with the reference %s.', 'grcmanager')|format(row.reference) }}
+                     {% else %}
+                        {{ __('No reference: no version published by the vendor, and no other comparable version in GLPI.', 'grcmanager') }}
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+   {% endif %}
 
    {# Issue #368 : CVE vues par les agents Wazuh et absentes de la veille ci-dessus (sans doublon). #}
    {% if wazuh %}

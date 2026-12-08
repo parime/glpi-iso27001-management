@@ -2,9 +2,9 @@
 
 L'auditeur demande comment les serveurs et services sont surveillés, s'ils sont disponibles comme
 prévu et si leur capacité est suivie. Le module **Supervision (NMS)** lit votre outil de supervision
-réseau **en lecture seule**, Zabbix ou ManageEngine OpManager, et rapproche ses hôtes des
-ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans l'outil. Il faut le droit
-du plugin et la lecture native des ordinateurs.
+réseau **en lecture seule** (Zabbix, ManageEngine OpManager, LibreNMS ou Paessler PRTG) et
+rapproche ses hôtes des ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans
+l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
    - **Zabbix** : Utilisateurs > Rôles utilisateur, un rôle de type Utilisateur dont l'API est
@@ -15,18 +15,24 @@ du plugin et la lecture native des ordinateurs.
    - **OpManager** : Settings > User Management, un utilisateur en lecture seule sur les
      équipements à superviser, avec l'accès à l'API REST activé (désactivé par défaut) ; connecté
      avec lui, icône d'engrenage > Quick Links > REST API Key pour copier sa clé.
+   - **LibreNMS** : menu engrenage > Manage Users, un utilisateur de niveau **Global Read**, qui
+     peut tout lire et ne rien modifier ; menu engrenage > API > API Tokens, un jeton pour lui.
+   - **PRTG** : Setup > System Administration > User Accounts, un utilisateur en lecture seule,
+     dans un groupe d'utilisateurs qui a l'accès en lecture aux groupes à superviser ; connecté
+     avec lui, Setup > Account Settings > API Keys, une clé avec l'accès en lecture.
 2. Ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs** (ou le bouton **Régler la
    connexion** de Sécurité technique > **Supervision (NMS)**). Choisissez le **Type de NMS**
-   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux de l'autre type sont gardés.
-   Saisissez l'adresse (par exemple `https://zabbix.exemple.test/zabbix` ou
-   `https://opmanager.exemple.test:8061`) et le jeton ou la clé, choisissez l'entité des lectures
-   puis enregistrez ; **Tester la connexion** vérifie l'adresse et le secret sans rien enregistrer.
-   Le jeton ou la clé est chiffré par GLPI et n'est jamais réaffiché. Un serveur sur une adresse
-   interne demande d'autoriser les adresses internes (Configuration du plugin > Connexions
-   sortantes).
+   (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux des autres types sont
+   gardés. Saisissez le nom ou l'adresse IP du serveur, avec un chemin si besoin (par exemple
+   `zabbix.exemple.test/zabbix`), et son port dans le champ voisin : le plugin ajoute lui-même le
+   protocole. La case **Utiliser HTTP (non chiffré)** n'apparaît que si les adresses internes sont
+   autorisées (Configuration du plugin > Connexions sortantes). Saisissez le jeton ou la clé,
+   choisissez l'entité des lectures puis enregistrez ; **Tester la connexion** vérifie l'adresse et
+   le secret sans rien enregistrer. Le jeton ou la clé est chiffré par GLPI et n'est jamais
+   réaffiché.
 3. Sur la page **Supervision (NMS)**, cliquez sur **Lire maintenant**. Une lecture en échec ne
    remplace pas la précédente ; la case « Lire automatiquement chaque jour » active la tâche
-   automatique « zabbix » (nom gardé pour les deux outils), désactivée par défaut.
+   automatique « zabbix » (nom gardé pour tous les outils), désactivée par défaut.
 4. Dans **Quels actifs doivent être supervisés ?**, choisissez les actifs concernés (actifs
    critiques, serveurs et matériels réseau, par défaut) et la période des problèmes.
 5. Les compteurs donnent le taux d'actifs supervisés, les **actifs critiques non supervisés**, les
@@ -35,13 +41,25 @@ du plugin et la lecture native des ordinateurs.
    sa supervision, sa disponibilité mesurée, ses problèmes ouverts et son plus long arrêt comparé au
    RTO des processus métier qui en dépendent.
 6. Dans **Problèmes des N derniers jours**, un problème de gravité haute peut être **proposé comme
-   incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic.
+   incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic. Un problème
+   acquitté dans l'outil porte le badge « Acquitté dans » suivi du nom de l'outil.
 7. Avec Zabbix, dans **Disponibilité des services (SLA Zabbix)**, rattachez chaque service au
-   processus métier qu'il porte. OpManager ne fournit pas de SLA par les appels lus : ce cadre est
-   alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
-8. Avec OpManager, un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
-   série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue, sans
-   durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+   processus métier qu'il porte. OpManager, LibreNMS et PRTG ne fournissent pas de SLA par les
+   appels lus : ce cadre est alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
+8. Ce que chaque autre outil fournit :
+   - **OpManager** : un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
+     série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue,
+     sans durée connue, car OpManager ne donne que l'heure de sa dernière modification.
+   - **LibreNMS** : un équipement est rapproché par son nom, son adresse IP ou son **numéro de
+     série** ; un équipement désactivé ou ignoré n'est pas supervisé, un équipement injoignable est
+     indisponible. La gravité vient de la règle d'alerte (critical ou warning). Seules les alertes
+     ouvertes sont lues : une alerte revenue à la normale disparaît à la lecture suivante.
+   - **PRTG** : seuls les équipements et les capteurs en état d'alarme sont lus. Un équipement est
+     rapproché par son nom ou son adresse IP ; en pause, il n'est pas supervisé. Un capteur Down
+     donne un problème de gravité haute, un capteur Warning ou Unusual un problème moyen ; « Down
+     (acquitté) » apparaît comme acquitté. L'état d'un équipement résume ses capteurs : un capteur
+     de disque en alarme ne rend pas l'équipement indisponible. L'heure affichée est celle du
+     dernier contrôle du capteur, pas forcément le début du problème.
 9. Sur la fiche des mesures A.8.16, A.8.6 et A.5.30, le cadre « Supervision (NMS) » montre la
    couverture, les saturations ou la disponibilité, avec la date de la lecture et l'outil lu. Les
    ordinateurs, matériels réseau et processus métier ont un onglet « Supervision (NMS) », et les

@@ -24,6 +24,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\SoaScopingTables;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use Html;
 use Session;
 
@@ -510,6 +511,10 @@ class SoaScoping extends CommonGLPI
             'journal'    => self::journal($entityId, 20),
             'entity'     => Dropdown::getDropdownName('glpi_entities', $entityId),
             'soa_url'    => Control::getSearchURL(),
+            // Issue #884 : export OSCAL du catalogue et de la SoA de l'entité.
+            'oscal_menu' => OscalExport::menu([
+                OscalBuilder::MODEL_CATALOG, OscalBuilder::MODEL_PROFILE, OscalBuilder::MODEL_SSP,
+            ]),
         ]);
     }
 }

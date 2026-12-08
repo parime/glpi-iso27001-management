@@ -2062,12 +2062,15 @@ final class Installer
         }
 
         // Issue #160 : CVE touchant une version installée (réponse de NVD à la dernière vérification).
+        // Issue #1292 : `origin` dit d'où vient la ligne (NVD ou enregistrement CVE de la CNA) ; les
+        // installations plus anciennes la reçoivent par ParkCveSourcesTables::migrate().
         if (!$DB->tableExists(self::PARK_CVES_TABLE)) {
             $query = "CREATE TABLE `" . self::PARK_CVES_TABLE . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `plugin_grcmanager_canonicalproducts_id` int {$keySign} NOT NULL,
                 `version` varchar(100) NOT NULL,
                 `cve_id` varchar(20) NOT NULL,
+                `origin` varchar(255) NOT NULL DEFAULT 'nvd' COMMENT 'nvd ou cna (enregistrement CVE)',
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity_cve` (`plugin_grcmanager_canonicalproducts_id`, `version`, `cve_id`),
                 KEY `cve_id` (`cve_id`)

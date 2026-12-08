@@ -27,13 +27,15 @@ use Migration;
  *
  * - une ligne par donnée métier : responsable, classification C/I/D, RPO, données personnelles ;
  * - les processus métier qui l'utilisent, avec leur usage (création, modification, lecture) ;
- * - les éléments GLPI qui la stockent ou la traitent (applications, bases, serveurs, fournisseurs).
+ * - les éléments GLPI qui la stockent ou la traitent (applications, bases, serveurs, fournisseurs) ;
+ * - issue #1372 : les valeurs métier des études EBIOS RM (atelier 1) qui la citent.
  */
 final class BusinessDataTables implements FeatureTables
 {
     public const DATA = 'glpi_plugin_grcmanager_businessdatas';
     public const PROCESSES = 'glpi_plugin_grcmanager_businessdatas_businessprocesses';
     public const ITEMS = 'glpi_plugin_grcmanager_businessdatas_items';
+    public const EBIOS_VALUES = 'glpi_plugin_grcmanager_businessdatas_ebiosvalues';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -95,15 +97,29 @@ final class BusinessDataTables implements FeatureTables
                 KEY `item` (`itemtype`, `items_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
+        // Issue #1372 : créée aussi à la mise à jour d'une installation qui a déjà les trois premières.
+        if (!$DB->tableExists(self::EBIOS_VALUES)) {
+            $DB->doQuery("CREATE TABLE `" . self::EBIOS_VALUES . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_grcmanager_businessdatas_id` int {$keySign} NOT NULL DEFAULT 0,
+                `plugin_grcmanager_ebiosvalues_id` int {$keySign} NOT NULL DEFAULT 0,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`plugin_grcmanager_businessdatas_id`, `plugin_grcmanager_ebiosvalues_id`),
+                KEY `plugin_grcmanager_ebiosvalues_id` (`plugin_grcmanager_ebiosvalues_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        }
     }
 
     public static function migrate(Migration $migration): void
     {
-        // Rien : les trois tables naissent complètes (install()).
+        // Rien : les tables naissent complètes (install(), rejouée à chaque mise à jour).
     }
 
     public static function uninstall(Migration $migration): void
     {
+        $migration->dropTable(self::EBIOS_VALUES);
         $migration->dropTable(self::ITEMS);
         $migration->dropTable(self::PROCESSES);
         $migration->dropTable(self::DATA);
@@ -115,6 +131,7 @@ final class BusinessDataTables implements FeatureTables
             \GlpiPlugin\Grcmanager\BusinessData::class,
             \GlpiPlugin\Grcmanager\BusinessDataProcess::class,
             \GlpiPlugin\Grcmanager\BusinessDataItem::class,
+            \GlpiPlugin\Grcmanager\BusinessDataEbiosValue::class,
         ];
     }
 }
