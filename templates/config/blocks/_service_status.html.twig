@@ -35,6 +35,12 @@
             <span class="form-check-label">{{ __('Show the service status', 'grcmanager') }}</span>
           </label>
           <div class="form-hint">{{ __('Disabled by default. When disabled, the tab and the banner are hidden.', 'grcmanager') }}</div>
+          {# Issue #1398 : abonnements et notifications des changements d'état. #}
+          <label class="form-check mt-3">
+            <input type="checkbox" class="form-check-input" name="subscriptions" value="1" {{ service_status.subscriptions ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+            <span class="form-check-label">{{ __('Let the users subscribe to the services', 'grcmanager') }}</span>
+          </label>
+          <div class="form-hint">{{ __('Disabled by default. The subscribers receive an e-mail at each change of state through the GLPI notification "Change of state of a service" (Setup > Notifications), sent by the GLPI e-mail queue. No other channel is used.', 'grcmanager') }}</div>
         </div>
         <div class="col-md-8">
           <label class="form-label" for="dropdown_processes__862">{{ __('Services shown', 'grcmanager') }}</label>

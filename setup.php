@@ -474,6 +474,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ReportedRisk::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, Preference::class],
     ]);
+    // Issue #1398 : « Mes abonnements aux services » dans les préférences (toute session), quand les
+    // abonnements à l'état des services sont activés.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ServiceStatusSubscription::class, [
+        'addtabon' => [Preference::class],
+    ]);
     // Issue #871 : trajectoire projetée du risque, d'après les échéances de son plan de traitement.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
