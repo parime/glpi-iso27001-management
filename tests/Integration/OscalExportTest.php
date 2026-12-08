@@ -102,7 +102,7 @@ final class OscalExportTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(93, $count);
 
         $profile = $this->export(OscalBuilder::MODEL_PROFILE);
-        $this->assertSame('1.1.3', $profile['metadata']['oscal-version']);
+        $this->assertSame('1.2.3', $profile['metadata']['oscal-version']);
 
         $ssp = $this->export(OscalBuilder::MODEL_SSP);
         $this->assertCount(93, $ssp['control-implementation']['implemented-requirements']);

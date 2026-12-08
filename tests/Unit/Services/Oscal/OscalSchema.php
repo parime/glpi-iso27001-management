@@ -24,7 +24,7 @@ use Opis\JsonSchema\Validator;
 
 /**
  * Issue #884 : validation d'un document OSCAL contre le schéma JSON officiel publié par le NIST
- * (OSCAL 1.1.3, copie dans tests/fixtures/oscal/v1.1.3, voir le README.md de ce dossier).
+ * (OSCAL 1.2.3, copie dans tests/fixtures/oscal/v1.2.3, voir le README.md de ce dossier).
  */
 final class OscalSchema
 {
@@ -43,7 +43,7 @@ final class OscalSchema
      */
     public static function errors(string $model, string $json): array
     {
-        $file = dirname(__DIR__, 3) . '/fixtures/oscal/v1.1.3/' . self::FILES[$model];
+        $file = dirname(__DIR__, 3) . '/fixtures/oscal/v1.2.3/' . self::FILES[$model];
         $schema = json_decode((string) file_get_contents($file), false, 512, JSON_THROW_ON_ERROR);
         $validator = new Validator();
         $validator->setMaxErrors(20);

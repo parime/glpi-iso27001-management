@@ -74,8 +74,8 @@ msgstr "Selected controls"
 msgid "Statement of Applicability: applicability, justification and implementation status of each Annex A control."
 msgstr "Statement of Applicability: applicability, justification and implementation status of each Annex A control."
 
-msgid "The Statement of Applicability of this entity has no control to export."
-msgstr "The Statement of Applicability of this entity has no control to export."
+msgid "Nothing to export: the Statement of Applicability of this entity has no applicable control."
+msgstr "Nothing to export: the Statement of Applicability of this entity has no applicable control."
 
 msgid "The frequency, method and owner of the tests are planned on each control in GRC Manager; this plan is not exported as an OSCAL assessment plan."
 msgstr "The frequency, method and owner of the tests are planned on each control in GRC Manager; this plan is not exported as an OSCAL assessment plan."

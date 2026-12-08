@@ -104,7 +104,7 @@ final class OscalExport
 
     /**
      * Document OSCAL du modèle demandé, pour la SoA suivie par l'entité active ; null pour un modèle
-     * inconnu ou une SoA sans mesure.
+     * inconnu, une SoA sans mesure, ou un profil sans aucune mesure retenue.
      *
      * @return array<string, mixed>|null
      */

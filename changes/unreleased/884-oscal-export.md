@@ -2,7 +2,7 @@
 
 - **Export OSCAL du catalogue, de la SoA et des résultats des tests** (issue #884, clause 7.5) : bouton
   **Exporter en OSCAL** sur GRC > Mesures de sécurité (SoA) (liste des mesures et cadrage de la SoA) et sur les
-  tests d'efficacité. Fichiers JSON au format OSCAL 1.1.3 du NIST, lus par d'autres outils de GRC :
+  tests d'efficacité. Fichiers JSON au format OSCAL 1.2.3 du NIST, lus par d'autres outils de GRC :
   catalogue des mesures (Annexe A et référentiels activés, intégrés ou personnalisés, avec leurs
   correspondances vers l'Annexe A), profil (mesures retenues dans la SoA), plan de sécurité du système
   (applicabilité, justification, état de mise en œuvre, motifs de sélection et détail des exclusions de

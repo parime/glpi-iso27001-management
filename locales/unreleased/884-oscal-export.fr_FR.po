@@ -74,8 +74,8 @@ msgstr "Mesures retenues"
 msgid "Statement of Applicability: applicability, justification and implementation status of each Annex A control."
 msgstr "Déclaration d'Applicabilité : applicabilité, justification et état de mise en œuvre de chaque mesure de l'Annexe A."
 
-msgid "The Statement of Applicability of this entity has no control to export."
-msgstr "La Déclaration d'Applicabilité de cette entité n'a aucune mesure à exporter."
+msgid "Nothing to export: the Statement of Applicability of this entity has no applicable control."
+msgstr "Rien à exporter : la Déclaration d'Applicabilité de cette entité n'a aucune mesure applicable."
 
 msgid "The frequency, method and owner of the tests are planned on each control in GRC Manager; this plan is not exported as an OSCAL assessment plan."
 msgstr "La fréquence, la méthode et le responsable des tests sont planifiés sur chaque mesure dans GRC Manager ; ce plan n'est pas exporté comme plan d'évaluation OSCAL."

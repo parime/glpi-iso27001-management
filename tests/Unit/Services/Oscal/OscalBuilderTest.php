@@ -27,7 +27,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Issue #884 : documents OSCAL construits par OscalBuilder, validés contre les schémas JSON officiels
- * du NIST (OSCAL 1.1.3).
+ * du NIST (OSCAL 1.2.3).
  */
 final class OscalBuilderTest extends TestCase
 {
@@ -116,7 +116,7 @@ final class OscalBuilderTest extends TestCase
 
         $catalog = $document['catalog'];
         self::assertMatchesRegularExpression(self::UUID_V4, $catalog['uuid']);
-        self::assertSame('1.1.3', $catalog['metadata']['oscal-version']);
+        self::assertSame('1.2.3', $catalog['metadata']['oscal-version']);
         $annexA = $catalog['groups'][0];
         self::assertSame('iso27001', $annexA['id']);
         self::assertCount(4, $annexA['groups']);
@@ -167,12 +167,13 @@ final class OscalBuilderTest extends TestCase
     {
         $catalog = self::resource('Catalog', 'oscal-catalog-2026-12-08.json');
         $document = OscalBuilder::profile(self::metadata(), ['A.5.1', 'A.8.2', 'A.5.1'], $catalog);
+        self::assertNotNull($document);
         self::assertValid('profile', $document);
         $import = $document['profile']['imports'][0];
         self::assertSame('#' . $catalog['uuid'], $import['href']);
         self::assertSame([['with-ids' => ['a.5.1', 'a.8.2']]], $import['include-controls']);
 
-        self::assertValid('profile', OscalBuilder::profile(self::metadata(), [], $catalog));
+        self::assertNull(OscalBuilder::profile(self::metadata(), [], $catalog), 'Aucune mesure retenue.');
     }
 
     /**
@@ -287,6 +288,10 @@ final class OscalBuilderTest extends TestCase
         $empty = OscalBuilder::assessmentResults(self::metadata(), $result, [], $plan);
         self::assertValid('assessment-results', $empty);
         self::assertArrayNotHasKey('findings', $empty['assessment-results']['results'][0]);
+        self::assertArrayHasKey(
+            'include-all',
+            $empty['assessment-results']['results'][0]['reviewed-controls']['control-selections'][0]
+        );
     }
 
     public function testInvalidDocumentsAreRejectedBySchema(): void

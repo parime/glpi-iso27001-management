@@ -35,7 +35,10 @@ if (!in_array($model, OscalBuilder::MODELS, true)) {
 $document = OscalExport::build($model);
 if ($document === null) {
     Session::addMessageAfterRedirect(
-        htmlescape(__('The Statement of Applicability of this entity has no control to export.', 'grcmanager')),
+        htmlescape(__(
+            'Nothing to export: the Statement of Applicability of this entity has no applicable control.',
+            'grcmanager'
+        )),
         false,
         ERROR
     );

@@ -74,8 +74,8 @@ msgstr "Ausgewählte Maßnahmen"
 msgid "Statement of Applicability: applicability, justification and implementation status of each Annex A control."
 msgstr "Erklärung zur Anwendbarkeit: Anwendbarkeit, Begründung und Umsetzungsstand jeder Anhang-A-Maßnahme."
 
-msgid "The Statement of Applicability of this entity has no control to export."
-msgstr "Die Erklärung zur Anwendbarkeit dieser Einheit enthält keine zu exportierende Maßnahme."
+msgid "Nothing to export: the Statement of Applicability of this entity has no applicable control."
+msgstr "Nichts zu exportieren: Die Erklärung zur Anwendbarkeit dieser Einheit enthält keine anwendbare Maßnahme."
 
 msgid "The frequency, method and owner of the tests are planned on each control in GRC Manager; this plan is not exported as an OSCAL assessment plan."
 msgstr "Häufigkeit, Methode und Verantwortlicher der Tests werden in GRC Manager je Maßnahme geplant; dieser Plan wird nicht als OSCAL-Bewertungsplan exportiert."

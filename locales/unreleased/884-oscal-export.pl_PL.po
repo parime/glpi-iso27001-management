@@ -74,8 +74,8 @@ msgstr "Wybrane zabezpieczenia"
 msgid "Statement of Applicability: applicability, justification and implementation status of each Annex A control."
 msgstr "Deklaracja stosowania: stosowanie, uzasadnienie i stan wdrożenia każdego zabezpieczenia z Załącznika A."
 
-msgid "The Statement of Applicability of this entity has no control to export."
-msgstr "Deklaracja stosowania tej jednostki nie zawiera żadnego zabezpieczenia do eksportu."
+msgid "Nothing to export: the Statement of Applicability of this entity has no applicable control."
+msgstr "Brak danych do eksportu: deklaracja stosowania tej jednostki nie zawiera żadnego stosowanego zabezpieczenia."
 
 msgid "The frequency, method and owner of the tests are planned on each control in GRC Manager; this plan is not exported as an OSCAL assessment plan."
 msgstr "Częstotliwość, metoda i osoba odpowiedzialna za testy są planowane dla każdego zabezpieczenia w GRC Manager; ten plan nie jest eksportowany jako plan oceny OSCAL."

@@ -13,7 +13,7 @@ case $ROLE in
     OSCAL_SSP=$(body "$P/oscal.export.php?model=system-security-plan")
     contains "front/oscal.export.php : SoA de A exportee" "Justification securite A" oui "$OSCAL_SSP"
     contains "front/oscal.export.php : SoA de B jamais exportee" "Justification securite B" non "$OSCAL_SSP"
-    contains "front/oscal.export.php : version OSCAL" '"oscal-version": "1.1.3"' oui "$OSCAL_SSP"
+    contains "front/oscal.export.php : version OSCAL" '"oscal-version": "1.2.3"' oui "$OSCAL_SSP"
     ;;
   admin)
     expect "front/oscal.export.php : modele inconnu" 400 "$(code "$P/oscal.export.php?model=inconnu")"

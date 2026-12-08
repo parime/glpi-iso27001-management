@@ -23,15 +23,15 @@ namespace GlpiPlugin\Grcmanager\Services\Oscal;
  * Issue #884 : documents OSCAL (Open Security Controls Assessment Language, NIST) construits à partir
  * de données déjà lues et traduites. Logique pure, sans GLPI.
  *
- * Références (OSCAL 1.1.3, version stable de la branche 1.1) :
+ * Références (OSCAL 1.2.3, dernière version publiée par le NIST) :
  * - modèles : https://pages.nist.gov/OSCAL/resources/concepts/layer/
- * - référence JSON du catalogue : https://pages.nist.gov/OSCAL-Reference/models/v1.1.3/catalog/json-reference/
- * - profil : https://pages.nist.gov/OSCAL-Reference/models/v1.1.3/profile/json-reference/
+ * - référence JSON du catalogue : https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/catalog/json-reference/
+ * - profil : https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/profile/json-reference/
  * - plan de sécurité du système (SSP) :
- *   https://pages.nist.gov/OSCAL-Reference/models/v1.1.3/system-security-plan/json-reference/
- * - résultats d'évaluation : https://pages.nist.gov/OSCAL-Reference/models/v1.1.3/assessment-results/json-reference/
- * - schémas JSON officiels : https://github.com/usnistgov/OSCAL/releases/tag/v1.1.3 (copie dans
- *   tests/fixtures/oscal/v1.1.3, contre laquelle les tests valident chaque document).
+ *   https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/system-security-plan/json-reference/
+ * - résultats d'évaluation : https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/assessment-results/json-reference/
+ * - schémas JSON officiels : https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3 (copie dans
+ *   tests/fixtures/oscal/v1.2.3, contre laquelle les tests valident chaque document).
  *
  * Contraintes des schémas respectées ici :
  * - identifiants (`id`, `control-id`, `target-id`) : jetons NCName, `^(\p{L}|_)(\p{L}|\p{N}|[.\-_])*$` ;
@@ -44,7 +44,7 @@ namespace GlpiPlugin\Grcmanager\Services\Oscal;
  */
 final class OscalBuilder
 {
-    public const OSCAL_VERSION = '1.1.3';
+    public const OSCAL_VERSION = '1.2.3';
 
     /** Espace de noms des propriétés propres au plugin (les noms sans `ns` sont ceux d'OSCAL). */
     public const NS = 'https://github.com/parime/glpi-iso27001-management/ns/oscal';
@@ -344,18 +344,21 @@ final class OscalBuilder
      * @param array<string, mixed> $metadata
      * @param list<string>         $codes   codes des mesures retenues
      * @param array<string, mixed> $catalog ressource d'annexe du catalogue (resource())
-     * @return array<string, mixed>
+     * @return array<string, mixed>|null null sans aucune mesure retenue : depuis OSCAL 1.2, un import
+     *     doit inclure des mesures (include-all ou include-controls), et include-all prendrait aussi
+     *     les autres référentiels du catalogue
      */
-    public static function profile(array $metadata, array $codes, array $catalog): array
+    public static function profile(array $metadata, array $codes, array $catalog): ?array
     {
         $import = ['href' => '#' . $catalog['uuid']];
         $ids = array_values(array_unique(array_map(
             static fn (string $code): string => self::controlId(self::ANNEX_A, $code),
             $codes
         )));
-        if ($ids !== []) {
-            $import['include-controls'] = [['with-ids' => $ids]];
+        if ($ids === []) {
+            return null;
         }
+        $import['include-controls'] = [['with-ids' => $ids]];
 
         return ['profile' => [
             'uuid'        => self::uuid(),
@@ -576,7 +579,9 @@ final class OscalBuilder
         $node['reviewed-controls'] = [
             'control-selections' => [$selected !== []
                 ? ['include-controls' => $selected]
-                : ['description' => $result['empty']]],
+                // Aucun test : tout le périmètre évalué, sans observation (OSCAL 1.2 exige include-all
+                // ou include-controls).
+                : ['description' => $result['empty'], 'include-all' => new \stdClass()]],
         ];
         if ($observations !== []) {
             $node['observations'] = $observations;
