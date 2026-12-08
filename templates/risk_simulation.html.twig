@@ -1,0 +1,188 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1183, dernier lot : simulation de Monte-Carlo de la perte annuelle (rubrique Analyses de
+   risques). Variables : voir RiskSimulation::pageData(). La page ne calcule rien : elle montre le
+   dernier résultat gardé pour les entités de la session. #}
+<div class="row g-3 mb-3">
+   <div class="col-lg-7">
+      <div class="card h-100" id="grc-risk-simulation-method">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-bulb me-1 text-yellow"></i>{{ __('How does the simulation work?', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            <ol class="mb-0 ps-3">
+               <li class="mb-1">{{ __('Each simulated year draws how many losses hit each risk, around its annual frequency (Poisson distribution), and what each loss costs.', 'grcmanager') }}</li>
+               <li class="mb-1">{{ __('The cost of a loss comes from the financial estimate of the risk (minimum, most likely and maximum loss, PERT distribution). Without an estimate, it comes from the real losses of the last %d years (lognormal distribution fitted on their amounts): the average simulated year then matches the annual loss expectancy of the history.', 'grcmanager')|format(years) }}</li>
+               <li class="mb-1">{{ __('Repeating this thousands of times gives the range of possible years: P90 is the loss exceeded only one year in ten, P99 one year in a hundred. The curve gives, for each amount, the probability that the loss of the year exceeds it.', 'grcmanager') }}</li>
+               <li class="mb-1">{{ __('"After treatment" uses the values after treatment of the financial estimates; a risk without them keeps its loss. The risks are simulated independently and the portfolio adds them up year by year.', 'grcmanager') }}</li>
+               <li>{{ __('The same data and the same seed always give the same figures. They are orders of magnitude, only as reliable as the estimates and the recorded losses.', 'grcmanager') }}</li>
+            </ol>
+         </div>
+      </div>
+   </div>
+   <div class="col-lg-5">
+      <div class="card h-100" id="grc-risk-simulation-run">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-player-play me-1"></i>{{ __('Simulation', 'grcmanager') }}</h3>
+            {% if config_url %}
+               <div class="card-actions">
+                  <a class="btn btn-sm btn-ghost-secondary" href="{{ config_url }}"><i class="ti ti-adjustments me-1"></i>{{ __('Settings of the simulation', 'grcmanager') }}</a>
+               </div>
+            {% endif %}
+         </div>
+         <div class="card-body">
+            {% if result %}
+               <p class="mb-2">
+                  <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-clock me-1"></i>{{ result.user ? __('Last simulation: %1$s by %2$s', 'grcmanager')|format(result.date, result.user) : __('Last simulation: %s', 'grcmanager')|format(result.date) }}</span>
+               </p>
+               <p class="small text-secondary mb-2">{{ __('%1$s simulated years, seed %2$d.', 'grcmanager')|format(result.iterations, result.seed) }}</p>
+               {% if result.stale %}
+                  <div class="alert alert-warning py-2 mb-2" id="grc-risk-simulation-stale"><i class="ti ti-alert-triangle me-1"></i>{{ __('Risks or loss events have changed since this simulation: run it again to update the figures.', 'grcmanager') }}</div>
+               {% endif %}
+               {% if result.other_settings %}
+                  <div class="alert alert-info py-2 mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('The settings have changed since this simulation (simulated years or seed).', 'grcmanager') }}</div>
+               {% endif %}
+               {% if result.reduced %}
+                  <div class="alert alert-info py-2 mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('With this many risks, fewer years were simulated than the setting, to keep the computation short.', 'grcmanager') }}</div>
+               {% endif %}
+            {% else %}
+               <p class="text-secondary"><i class="ti ti-circle-dashed me-1"></i>{{ __('No simulation has been run yet for your entities.', 'grcmanager') }}</p>
+            {% endif %}
+            {% if not estimate_on %}
+               <p class="small text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('The financial estimate of the risks is disabled: only the loss history is used.', 'grcmanager') }}</p>
+            {% endif %}
+            {% if can_run %}
+               <form method="post" action="{{ run_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" name="run_simulation" value="1" class="btn btn-primary"><i class="ti ti-player-play me-1"></i>{{ __('Run the simulation', 'grcmanager') }}</button>
+                  {# Réglages déjà rappelés avec le dernier résultat, sauf s'ils ont changé depuis. #}
+                  {% if result and not result.other_settings %}
+                     <div class="form-hint mt-1">{{ __('It takes a few seconds.', 'grcmanager') }}</div>
+                  {% else %}
+                     <div class="form-hint mt-1">{{ __('%1$s simulated years, seed %2$d. It takes a few seconds.', 'grcmanager')|format(iterations, seed) }}</div>
+                  {% endif %}
+               </form>
+            {% else %}
+               <p class="small text-secondary mb-0"><i class="ti ti-lock me-1"></i>{{ __('Only a person who can modify the risk register can run the simulation.', 'grcmanager') }}</p>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+</div>
+
+{% if result %}
+   {% if result.simulated == 0 %}
+      <div class="alert alert-info" id="grc-risk-simulation-empty">
+         <i class="ti ti-info-circle me-1"></i>{{ __('No risk could be simulated: give a financial estimate on the risks or record their loss events.', 'grcmanager') }}
+         <a href="{{ loss_event_url }}">{{ __('Loss events', 'grcmanager') }}</a>
+      </div>
+   {% else %}
+      <div class="card mb-3" id="grc-risk-simulation-portfolio">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-briefcase me-1"></i>{{ __('All the simulated risks', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body">
+            <p class="small text-secondary">
+               {{ __('Risks simulated: %1$d (from their financial estimate: %2$d, from their loss history: %3$d).', 'grcmanager')|format(result.simulated, result.estimate, result.history) }}
+               {% if result.without > 0 %}
+                  {{ __('Open risks left out, with neither a financial estimate nor a real loss over the period: %d.', 'grcmanager')|format(result.without) }}
+               {% endif %}
+            </p>
+            <div class="row g-3">
+               <div class="col-xl-5">
+                  <table class="table table-sm table-vcenter mb-2">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Loss of the year', 'grcmanager') }}</th>
+                           <th scope="col" class="text-end">{{ __('Before treatment', 'grcmanager') }}</th>
+                           <th scope="col" class="text-end">{{ __('After treatment', 'grcmanager') }}</th>
+                           <th scope="col" class="text-end">{{ __('Reduction', 'grcmanager') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for row in result.rows %}
+                           <tr id="grc-risk-simulation-{{ row.key }}">
+                              <th scope="row" class="fw-normal">{{ row.label }}</th>
+                              <td class="text-end text-nowrap"><span class="badge bg-red-subtle text-red-emphasis">{{ row.before }}</span></td>
+                              <td class="text-end text-nowrap"><span class="badge bg-green-subtle text-green-emphasis">{{ row.after }}</span></td>
+                              <td class="text-end text-nowrap">{{ row.saved }}</td>
+                           </tr>
+                        {% endfor %}
+                        <tr>
+                           <th scope="row" class="fw-normal">{{ __('Probability of at least one loss in the year', 'grcmanager') }}</th>
+                           <td class="text-end">{{ result.probability_before }} %</td>
+                           <td class="text-end">{{ result.probability_after }} %</td>
+                           <td></td>
+                        </tr>
+                     </tbody>
+                  </table>
+                  {% if result.treated == 0 %}
+                     <p class="small text-secondary mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No risk has values after treatment yet: both columns are equal. Fill in the "After treatment" column of the financial estimate of the risks.', 'grcmanager') }}</p>
+                  {% else %}
+                     <p class="small text-secondary mb-0">{{ __('Risks with values after treatment: %d; the others keep their loss.', 'grcmanager')|format(result.treated) }}</p>
+                  {% endif %}
+               </div>
+               <div class="col-xl-7">
+                  <h4 class="mb-1">{{ __('Loss exceedance curve', 'grcmanager') }}</h4>
+                  <p class="small text-secondary mb-2">{{ __('A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %.', 'grcmanager') }}</p>
+                  {% include '@grcmanager/_risk_simulation_chart.html.twig' with {chart: result.chart, choices: result.choices} only %}
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div class="card mb-3" id="grc-risk-simulation-risks">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('By risk', 'grcmanager') }}</h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Risk', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Data used', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('Events per year', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('Probability of a loss in the year', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('Average year before treatment', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('P95 before treatment', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('P99 before treatment', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('Average year after treatment', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('P95 after treatment', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for risk in result.risks %}
+                     <tr>
+                        <td><a href="{{ risk.url }}">{{ risk.title }}</a></td>
+                        <td><span class="badge {{ risk.source_class }}"><i class="{{ risk.source_icon }} me-1"></i>{{ risk.source }}</span></td>
+                        <td class="text-end">{{ risk.frequency }}</td>
+                        <td class="text-end">{{ risk.probability }} %</td>
+                        <td class="text-end text-nowrap">{{ risk.mean_before }}</td>
+                        <td class="text-end text-nowrap">{{ risk.p95_before }}</td>
+                        <td class="text-end text-nowrap">{{ risk.p99_before }}</td>
+                        {% if risk.treated %}
+                           <td class="text-end text-nowrap">{{ risk.mean_after }}</td>
+                           <td class="text-end text-nowrap">{{ risk.p95_after }}</td>
+                        {% else %}
+                           <td class="text-end" colspan="2"><span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-circle-dashed me-1"></i>{{ __('Not estimated', 'grcmanager') }}</span></td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+{% endif %}
