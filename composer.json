@@ -16,11 +16,11 @@
     },
     "require": {
         "php": ">=8.2",
-        "dompdf/dompdf": "^3.0"
+        "dompdf/dompdf": "^3.0",
+        "opis/json-schema": "^2.4"
     },
     "require-dev": {
         "glpi-project/tools": "^0.8.4",
-        "opis/json-schema": "^2.4",
         "phpstan/phpstan": "^2.0",
         "phpunit/phpunit": "^11.5",
         "squizlabs/php_codesniffer": "^4.0"
