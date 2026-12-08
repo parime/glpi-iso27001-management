@@ -760,6 +760,11 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection::DORA
         ),
         'cra_enabled'  => \GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig::isEnabled(),
+        // Issue #617 : critères d'incident important du règlement d'exécution (UE) 2024/2690 (articles 3 à 14).
+        'nis2_2690_criteria' => \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::isEnabled(
+            \GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection::NIS2_2690
+        ) ? \GlpiPlugin\Grcmanager\Services\Incident\Nis2SignificantIncidentCriteria::describe() : null,
+        'nis2_2690_source'   => \GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults::SOURCE_URL,
         'cra_types'    => PluginGrcmanagerSecurityIncident::getCraReportTypes(),
         // Issue #620 : fiche du registre des violations (droit RGPD), ou proposition de l'y inscrire.
         'breach'      => \GlpiPlugin\Grcmanager\DataBreach::canView()
@@ -932,6 +937,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\ApprovedApplication::forgetItem($item);
     // Issue #1095 : et ses liens vers les risques généraux (fournisseurs, actifs).
     \GlpiPlugin\Grcmanager\Risk::forgetLinkedItem($item);
+    // Issue #1329 : et les données métier qu'il stockait ou traitait (mêmes types d'éléments).
+    \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
 }
 
 /**

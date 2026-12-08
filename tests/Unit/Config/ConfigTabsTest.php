@@ -100,7 +100,9 @@ final class ConfigTabsTest extends TestCase
                 // Issue #1183 : critères de l'historique des pertes, juste après la matrice.
                 // Issue #1181 : taxonomie des risques, après l'appétence.
                 // Issue #541 : estimation financière, après les critères de l'historique des pertes.
-                'RiskMatrix', 'LossCriteria', 'FinancialEstimate', 'RiskAppetite', 'RiskTaxonomy', 'KriAlert',
+                // Issue #1183 : simulation de Monte-Carlo, après l'estimation financière.
+                'RiskMatrix', 'LossCriteria', 'FinancialEstimate', 'MonteCarlo', 'RiskAppetite', 'RiskTaxonomy',
+                'KriAlert',
                 'ConsistencyRules',
                 'SecurityIncidents',
                 'ContinuityPlan',

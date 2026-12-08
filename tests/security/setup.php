@@ -1471,6 +1471,9 @@ foreach ($lot3 as $key => [$item, $input]) {
 // Issue #621 : référentiel AI Act activé ici, avant les fragments : le registre des systèmes d'IA
 // le suit, et 1037-menu-sections (chargé avant 621-ai-systems) relève les écrans du menu.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('ai_act', true);
+// Issue #617 : règlement d'exécution NIS2 (UE) 2024/2690 activé ici, avant les fragments : sa carte,
+// ses badges et ses critères d'incident important sont parcourus par les tests de sécurité.
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('nis2_2690', true);
 // Issue #703 : registre NIS2 Italia - ACN, entité A importante et entité B essentielle.
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('acn_it', true);
 foreach (['A' => [$a, 'important'], 'B' => [$b, 'essential']] as $suffix => [$entity, $category]) {

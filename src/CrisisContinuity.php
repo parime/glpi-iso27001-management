@@ -98,6 +98,12 @@ class CrisisContinuity extends CommonGLPI
                         'Critical activities, their business impact analysis (BIA) and recovery objectives.',
                         'grcmanager'
                     )),
+                    // Issue #1329 : données métier utilisées par les processus.
+                    self::classCard(BusinessData::class, __(
+                        'The business data the processes use: classification, maximum data loss and where '
+                            . 'it is stored.',
+                        'grcmanager'
+                    )),
                     self::classCard(CrisisScenario::class, __(
                         'Crisis scenarios of the continuity plan and how ready you are for each one.',
                         'grcmanager'

@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.104.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.105.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -75,6 +75,13 @@ function plugin_init_grcmanager(): void
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
         'grcmanager',
         '#^/front/supplierportal\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+    // Issue #874 : page de confiance publique, sans session ; désactivée par défaut, elle ne montre que
+    // les éléments publiés et s'autorise par le jeton d'accès pour les éléments réservés (TrustCenterToken).
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/trustcenter\.public\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
 
@@ -153,6 +160,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
+    // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Accreditation::class;
     // Issue #170 : validation signée d'une dérogation, analyse de risque jointe.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Waiver::class;
     // Issue #139 : feuille d'émargement, support et quiz d'une session de formation.
@@ -289,7 +298,9 @@ function plugin_init_grcmanager(): void
         // Issue #859 : secret de la clé d'API d'organisation de Bitwarden (lecture des membres).
         \GlpiPlugin\Grcmanager\Services\Access\PrivilegedVaultConfig::SECURED,
         // Issue #1225 : secret du client de l'API publique de Mantra (sensibilisation).
-        \GlpiPlugin\Grcmanager\Services\Training\MantraConfig::SECURED
+        \GlpiPlugin\Grcmanager\Services\Training\MantraConfig::SECURED,
+        // Issue #840 : secret du jeton Proxmox VE et mot de passe du compte vCenter (lecture seule).
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::SECURED
     );
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).
@@ -304,6 +315,9 @@ function plugin_init_grcmanager(): void
     // Issue #843 : onglet « Contrôleur de gestion » sur les ordinateurs (iLO, iDRAC, XClarity, IPMI),
     // lecture seule.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ServerManagement::class, ['addtabon' => ['Computer']]);
+    // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
+    // lecture seule, affiché quand un hyperviseur est configuré.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\Virtualization::class, ['addtabon' => ['Computer']]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\HardwareModelEol::class, [
@@ -380,6 +394,15 @@ function plugin_init_grcmanager(): void
     // « BIA » et « Dépendances » du processus.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\BusinessProcessItem::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessProcessItem::getItemtypes(),
+    ]);
+
+    // Issue #1329 : onglet « Données métier » du processus (données qu'il crée, modifie ou lit), et
+    // onglet « Données métier » des éléments qui en stockent ou en traitent (seulement s'il y en a).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\BusinessDataProcess::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
+    ]);
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\BusinessDataItem::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
     ]);
 
     // Issue #540 : onglet « Registre DORA » des fournisseurs (prestataires TIC), des contrats (accords
@@ -463,6 +486,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CustomerQuestionnaire::class, [
         'addtabon' => [Supplier::class, Entity::class],
     ]);
+    // Issue #547 : onglet « Homologation » des applications (dossiers d'homologation de sécurité).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\Accreditation::class, ['addtabon' => [Appliance::class]]);
     // Issue #1183 : onglet « Événements de perte » du risque (historique, cotation suggérée) et de
     // l'incident de sécurité (report dans la base sans double saisie).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\LossEvent::class, [
