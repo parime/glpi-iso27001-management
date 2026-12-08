@@ -153,6 +153,19 @@
       {% endfor %}
    {% endif %}
 
+   {# Issue #1329 : données métier concernées par ce risque (affiché seulement avec le droit de la continuité). #}
+   {% if data_groups is not empty %}
+      {{ fields.smallTitle(__('Linked business data', 'grcmanager'), 'ti ti-file-database') }}
+      {% for group in data_groups %}
+         {{ fields.dropdownArrayField(group.field, null, group.options, group.label, {
+            'multiple': true,
+            'values': group.values,
+            'full_width': true,
+            'add_field_html': hints.hint(__('The customer file, payroll data... threatened by this risk, as described in Assistance > Crisis and continuity > Business data. The risk also appears in the Risks tab of each linked business data.', 'grcmanager')),
+         }) }}
+      {% endfor %}
+   {% endif %}
+
    {# Issue #368 : alertes Wazuh récentes des ordinateurs liés, lues dans le plugin Wazuh (lecture seule). #}
    {% if wazuh_alerts is not null %}
       {% set alert_badges = {'high': 'bg-red text-white', 'medium': 'bg-orange-lt', 'low': 'bg-secondary-lt', 'unknown': 'bg-secondary-lt'} %}

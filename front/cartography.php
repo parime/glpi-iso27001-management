@@ -101,6 +101,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/cartography.html.twig', [
     'not_found'    => $notFound,
     'entry'        => $map === null && !$notFound ? Cartography::entryPoints() : null,
     'process_type' => BusinessProcess::class,
+    'data_type'    => \GlpiPlugin\Grcmanager\BusinessData::class,
     'max_nodes'    => DependencyWalker::MAX_NODES,
     'flows'        => $flows,
     'layers'       => $layers,

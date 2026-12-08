@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #874 : réglages de la page de confiance (désactivée par défaut), enregistrés par le bloc
+   (TrustCenterBlock::handle()). Le choix des éléments publiés relève de l'exploitation. #}
+{% set trust = trust_center %}
+{% set can_save = can_edit_config and trust.can_enable %}
+<div class="card mb-3" id="grc-trust-center-config">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center">
+      <i class="ti ti-world-check me-2"></i>{{ __('Trust center', 'grcmanager') }}
+      {% if trust.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-plug-off me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="text-muted">
+      {{ __('A public page served by GLPI where your customers and prospects find the security information you choose to share: certificates, summary of the statement of applicability, policies, answers of the questionnaire library. Documents under a non-disclosure agreement are only opened with a personal access link, which expires and can be revoked. When this setting is off, the page answers "not found" and nothing is shown, even for elements marked as published.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="grc-trust-center-enabled" name="trust_center_enabled" value="1" {{ trust.enabled ? 'checked' }} {{ can_save ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-trust-center-enabled">{{ __('Serve the trust center page', 'grcmanager') }}</label>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="grc-trust-center-url">{{ __('Public address of GLPI', 'grcmanager') }}</label>
+          <input type="url" class="form-control" id="grc-trust-center-url" name="trust_center_public_url" maxlength="255" placeholder="https://glpi.example.com" value="{{ trust.public_url }}" {{ can_save ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Address of GLPI as your customers reach it, used to build the links you share. Empty: the address of GLPI set in the general configuration.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="grc-trust-center-title">{{ __('Name shown on the page', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-trust-center-title" name="trust_center_title" maxlength="255" value="{{ trust.title }}" {{ can_save ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('For example the name of your organisation. Empty: "Trust center". The names of the GLPI entities are never shown.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="grc-trust-center-days">{{ __('Default validity of access links (days)', 'grcmanager') }}</label>
+          <input type="number" class="form-control" style="max-width: 10rem;" id="grc-trust-center-days" name="trust_center_token_days" min="1" max="{{ trust.max_days }}" value="{{ trust.token_days }}" {{ can_save ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Between 1 and %d days; it can be changed for each link.', 'grcmanager')|format(trust.max_days) }}</div>
+        </div>
+      </div>
+      {% if can_save %}
+        <button type="submit" name="update_trust_center" value="1" class="btn btn-primary mt-3">{{ __('Save') }}</button>
+      {% elseif can_edit_config %}
+        <div class="form-hint mt-2"><i class="ti ti-lock me-1"></i>{{ __('Changing these settings also requires the right to update the general configuration of GLPI.', 'grcmanager') }}</div>
+      {% endif %}
+    </form>
+  </div>
+</div>

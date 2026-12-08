@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #840 : âge maximal d'un instantané de VM avant signalement. #}
+{% set s = virtualization_snapshots %}
+{% set disabled = can_edit_config ? '' : 'disabled' %}
+<div class="card mb-3" id="grc-virtualization-snapshots-config">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-camera"></i>{{ __('Snapshots of the virtual machines', 'grcmanager') }}
+    </h4>
+    <p class="mb-2 small">
+      <i class="ti ti-info-circle me-1"></i>{{ __('A snapshot is not a backup: kept too long, it grows, slows down the VM and keeps data that should have gone. Snapshots older than this limit are reported (read from Proxmox VE).', 'grcmanager') }}
+      <span class="ms-1 text-secondary"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(s.page_path) }}</span>
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-3 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-4">
+        <label class="form-label" for="grc-virtualization-snapshot-days">{{ __('Maximum age of a snapshot (days)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-virtualization-snapshot-days" name="virtualization_snapshot_days" min="1" max="{{ s.max_days }}" value="{{ s.settings.snapshot_days }}" {{ disabled }}>
+      </div>
+      {% if can_edit_config %}
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary" name="save_virtualization_settings" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save', 'grcmanager') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1329 : fiche d'une donnée métier, voir GlpiPlugin\Grcmanager\BusinessData::showForm() #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Example: "Customer file", "Payroll data", "Manufacturing drawings".', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'add_field_html': hints.hint(__('The person accountable for the data: they decide who may access it and how it is protected.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Group'), {
+      'condition': {'is_itemgroup': 1},
+   }) }}
+   {{ fields.smallTitle(__('Classification', 'grcmanager'), 'ti ti-shield-lock') }}
+   {{ fields.dropdownArrayField('confidentiality', item.fields['confidentiality'], levels, __('Confidentiality', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Harm if the data is disclosed to people who should not see it.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('integrity', item.fields['integrity'], levels, __('Integrity', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Harm if the data is wrong, altered or incomplete.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('availability', item.fields['availability'], levels, __('Availability', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Harm if the data cannot be used when needed.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('rpo_hours', item.fields['rpo_hours'], durations, 'RPO', {
+      'add_field_html': hints.hint(__('Maximum acceptable data loss: the applications and servers that store the data must be able to restore it at least this recently.', 'grcmanager')),
+   }) }}
+   {% set personal_hint %}
+      {{ __('Customer, employee or supplier contact details, health data...', 'grcmanager') }}
+      {% if gdpr_url %}
+         <a href="{{ gdpr_url }}">{{ __('Describe the processing in the record of processing activities', 'grcmanager') }}</a>
+      {% endif %}
+   {% endset %}
+   {{ fields.dropdownYesNo('is_personal_data', item.fields['is_personal_data'], __('Contains personal data', 'grcmanager'), {
+      'add_field_html': hints.hint(personal_hint),
+   }) }}
+   {{ fields.textareaField('description', item.fields['description'], __('Description'), {
+      'full_width': true,
+   }) }}
+{% endblock %}

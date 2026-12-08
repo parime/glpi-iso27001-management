@@ -932,6 +932,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\ApprovedApplication::forgetItem($item);
     // Issue #1095 : et ses liens vers les risques généraux (fournisseurs, actifs).
     \GlpiPlugin\Grcmanager\Risk::forgetLinkedItem($item);
+    // Issue #1329 : et les données métier qu'il stockait ou traitait (mêmes types d'éléments).
+    \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
 }
 
 /**
