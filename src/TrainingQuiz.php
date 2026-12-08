@@ -156,6 +156,8 @@ class TrainingQuiz extends CommonGLPI
         $participationId = self::getParticipationId($trainingId, $usersId);
         if ($participationId > 0) {
             self::deleteCopy($participationId);
+            // Issue #883 : ses tentatives de quiz partent avec sa participation.
+            TrainingAttempt::purgeFor($participationId);
         }
     }
 
@@ -164,6 +166,17 @@ class TrainingQuiz extends CommonGLPI
         if ($documentsId > 0) {
             (new Document())->delete(['id' => $documentsId], true);
         }
+    }
+
+    /**
+     * Issue #883 : « Mes formations » des préférences, où la personne formée répond au quiz.
+     */
+    public static function getMyTrainingsURL(): string
+    {
+        global $CFG_GLPI;
+
+        return rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') . '/front/preference.php?forcetab='
+            . rawurlencode(self::class . '$1');
     }
 
     public static function getDownloadURL(int $participationId): string
@@ -239,7 +252,8 @@ class TrainingQuiz extends CommonGLPI
             $DB->request([
                 'SELECT'     => [
                     'links.id', 'links.completion_status', 'links.completion_date', 'links.assessment_result',
-                    'links.score', 'links.documents_id', 't.title', 't.date_delivered', 't.max_score',
+                    'links.score', 'links.documents_id', 't.id AS trainings_id', 't.title', 't.date_delivered',
+                    't.max_score',
                 ],
                 'FROM'       => self::TABLE . ' AS links',
                 'INNER JOIN' => [
@@ -261,9 +275,19 @@ class TrainingQuiz extends CommonGLPI
                 'score'  => $row['score'] !== null && $maxScore > 0
                     ? TrainingScore::format((float) $row['score'], $maxScore) : '',
                 'url'    => (int) $row['documents_id'] > 0 ? self::getDownloadURL((int) $row['id']) : '',
+                // Issue #883 : quiz en ligne tiré de la banque de la formation, et échéance du cycle.
+                'quiz'   => TrainingAttempt::myQuizState((int) $row['id'], (int) $row['trainings_id']),
+                'due'    => ($cycle = TrainingCycle::forSession((int) $row['trainings_id'])) !== null
+                    && $row['completion_status'] === 'pending'
+                    ? Html::convDate($cycle['date_due']) : '',
             ];
         }
+        global $CFG_GLPI;
 
-        TemplateRenderer::getInstance()->display('@grcmanager/my_trainings_tab.html.twig', ['rows' => $rows]);
+        TemplateRenderer::getInstance()->display('@grcmanager/my_trainings_tab.html.twig', [
+            'rows'        => $rows,
+            'has_quiz'    => array_filter($rows, static fn (array $r): bool => $r['quiz']['state'] !== 'none') !== [],
+            'quiz_action' => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingattempt.form.php',
+        ]);
     }
 }

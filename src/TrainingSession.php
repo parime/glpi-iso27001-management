@@ -59,6 +59,8 @@ class TrainingSession extends CommonGLPI
             'add_url'      => Training::canCreate()
                 ? Training::getFormURL() . '?session_of=' . $mainId
                 : '',
+            // Issue #883 : programme unique ou répété par cycle, relances et historique des cycles.
+            'programme'    => ($programme = new Training())->getFromDB($mainId) ? TrainingCycle::tabData($programme) : null,
         ]);
 
         return true;

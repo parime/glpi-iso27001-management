@@ -70,6 +70,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
 use GlpiPlugin\Grcmanager\ReportedRisk;
 use GlpiPlugin\Grcmanager\Training;
+use GlpiPlugin\Grcmanager\TrainingCycle;
 use GlpiPlugin\Grcmanager\VulnerabilityDigest;
 use GlpiPlugin\Grcmanager\Waiver;
 use Notification;
@@ -380,6 +381,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetTraining::TARGET_OVERDUE_PARTICIPANTS],
                 'Renouvellement de formation en retard',
                 $legacyByTask . 'lorsqu\'un participant est en retard de renouvellement pour une formation.',
+            ],
+            // Issue #883 : relance des participants qui n'ont pas fait le cycle en cours d'un programme.
+            'training_cycle_reminder' => [
+                // Nom repris du code (événement de NotificationTargetTraining).
+                Training::class, TrainingCycle::REMINDER_EVENT, 'Training to do (cycle reminder)', '',
+                [NotificationTargetTraining::TARGET_PENDING_PARTICIPANTS],
+                'Formation à faire (relance du cycle)', '',
             ],
             'accesswatch_changed' => [
                 IncidentAccessWatch::class, IncidentAccessWatch::ACCESS_CHANGED_EVENT,
@@ -856,6 +864,13 @@ final class NotificationTemplateDefaults
                     $line('Format', '##training.format##'),
                     $line('Renewal (months)', '##training.renewalmonths##'),
                 ], [], '##training.url##', $t('View the training'), $head);
+
+            case 'training_cycle_reminder':
+                $title = $head('##training.action##', '##training.title##');
+
+                return self::simple($title, $title, [
+                    $line('Due date', '##training.duedate##'),
+                ], [], '##training.mytrainingsurl##', $t('My trainings'), $head);
 
             case 'accesswatch_changed':
             case 'accesswatch_disabled':
