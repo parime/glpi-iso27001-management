@@ -50722,9 +50722,6 @@ msgstr ""
 "are allowed, without user name, password or parameters), the index and the "
 "field names."
 
-msgid "%s settings saved."
-msgstr "%s settings saved."
-
 msgid ""
 "Connection to %1$s succeeded: %2$d host(s) sent logs during the period read."
 msgstr ""
@@ -50899,6 +50896,1926 @@ msgid ""
 msgstr ""
 "Graylog 5.0 or later (search scripting API). The messages are grouped by "
 "this field (source by default) with the date of the most recent one."
+
+msgid ""
+"\"After treatment\" uses the values after treatment of the financial "
+"estimates; a risk without them keeps its loss. The risks are simulated "
+"independently and the portfolio adds them up year by year."
+msgstr ""
+"\"After treatment\" uses the values after treatment of the financial "
+"estimates; a risk without them keeps its loss. The risks are simulated "
+"independently and the portfolio adds them up year by year."
+
+msgid "%1$s simulated years, seed %2$d."
+msgstr "%1$s simulated years, seed %2$d."
+
+msgid "%1$s simulated years, seed %2$d. It takes a few seconds."
+msgstr "%1$s simulated years, seed %2$d. It takes a few seconds."
+
+msgid ""
+"A point (X, Y) reads: the loss of the year exceeds X with a probability of Y "
+"%."
+msgstr ""
+"A point (X, Y) reads: the loss of the year exceeds X with a probability of Y "
+"%."
+
+msgid "All the simulated risks"
+msgstr "All the simulated risks"
+
+msgid "Annual loss (%s)"
+msgstr "Annual loss (%s)"
+
+msgid "Any whole number. Keep it unchanged to compare two simulations."
+msgstr "Any whole number. Keep it unchanged to compare two simulations."
+
+msgid "Average year"
+msgstr "Average year"
+
+msgid "Average year after treatment"
+msgstr "Average year after treatment"
+
+msgid "Average year before treatment"
+msgstr "Average year before treatment"
+
+msgid "Bad year, one in ten (P90)"
+msgstr "Bad year, one in ten (P90)"
+
+msgid ""
+"Between %1$d and %2$d. With many risks, fewer years are simulated to keep "
+"the computation short."
+msgstr ""
+"Between %1$d and %2$d. With many risks, fewer years are simulated to keep "
+"the computation short."
+
+msgid "By risk"
+msgstr "By risk"
+
+msgid "Curve of"
+msgstr "Curve of"
+
+msgid ""
+"Each simulated year draws how many losses hit each risk, around its annual "
+"frequency (Poisson distribution), and what each loss costs."
+msgstr ""
+"Each simulated year draws how many losses hit each risk, around its annual "
+"frequency (Poisson distribution), and what each loss costs."
+
+msgid ""
+"Estimates how much the risks could cost in a year, from an average year to "
+"an extreme one, by simulating thousands of possible years (Monte Carlo "
+"method) from the financial estimate of each risk or, failing that, from its "
+"real losses of the last three years."
+msgstr ""
+"Estimates how much the risks could cost in a year, from an average year to "
+"an extreme one, by simulating thousands of possible years (Monte Carlo "
+"method) from the financial estimate of each risk or, failing that, from its "
+"real losses of the last three years."
+
+msgid "Events per year"
+msgstr "Events per year"
+
+msgid "Extreme year, one in a hundred (P99)"
+msgstr "Extreme year, one in a hundred (P99)"
+
+msgid "Financial losses"
+msgstr "Financial losses"
+
+msgid "How does the simulation work?"
+msgstr "How does the simulation work?"
+
+msgid "ISO/IEC 27001, clauses 6.1.2 and 6.1.3"
+msgstr "ISO/IEC 27001, clauses 6.1.2 and 6.1.3"
+
+msgid "It takes a few seconds."
+msgstr "It takes a few seconds."
+
+msgid "Last simulation: %1$s by %2$s"
+msgstr "Last simulation: %1$s by %2$s"
+
+msgid "Last simulation: %s"
+msgstr "Last simulation: %s"
+
+msgid "Loss exceedance curve"
+msgstr "Loss exceedance curve"
+
+msgid "Loss exceedance curve, before and after treatment"
+msgstr "Loss exceedance curve, before and after treatment"
+
+msgid "Loss history"
+msgstr "Loss history"
+
+msgid "Loss of the year"
+msgstr "Loss of the year"
+
+msgid "Loss simulation"
+msgstr "Loss simulation"
+
+msgid "Monte Carlo simulation of the losses"
+msgstr "Monte Carlo simulation of the losses"
+
+msgid "Monte Carlo simulation settings saved."
+msgstr "Monte Carlo simulation settings saved."
+
+msgid ""
+"No risk could be simulated: give a financial estimate on the risks or record "
+"their loss events."
+msgstr ""
+"No risk could be simulated: give a financial estimate on the risks or record "
+"their loss events."
+
+msgid ""
+"No risk has values after treatment yet: both columns are equal. Fill in the "
+"\"After treatment\" column of the financial estimate of the risks."
+msgstr ""
+"No risk has values after treatment yet: both columns are equal. Fill in the "
+"\"After treatment\" column of the financial estimate of the risks."
+
+msgid "No simulation has been run yet for your entities."
+msgstr "No simulation has been run yet for your entities."
+
+msgid "One year in two (P50, median)"
+msgstr "One year in two (P50, median)"
+
+msgid "Only a person who can modify the risk register can run the simulation."
+msgstr "Only a person who can modify the risk register can run the simulation."
+
+msgid ""
+"Open risks left out, with neither a financial estimate nor a real loss over "
+"the period: %d."
+msgstr ""
+"Open risks left out, with neither a financial estimate nor a real loss over "
+"the period: %d."
+
+msgid "P95 after treatment"
+msgstr "P95 after treatment"
+
+msgid "P95 before treatment"
+msgstr "P95 before treatment"
+
+msgid "P99 before treatment"
+msgstr "P99 before treatment"
+
+msgid "Probability of a loss in the year"
+msgstr "Probability of a loss in the year"
+
+msgid "Probability of at least one loss in the year"
+msgstr "Probability of at least one loss in the year"
+
+msgid "Probability of exceeding it (%)"
+msgstr "Probability of exceeding it (%)"
+
+msgid "Reduction"
+msgstr "Reduction"
+
+msgid ""
+"Repeating this thousands of times gives the range of possible years: P90 is "
+"the loss exceeded only one year in ten, P99 one year in a hundred. The curve "
+"gives, for each amount, the probability that the loss of the year exceeds it."
+msgstr ""
+"Repeating this thousands of times gives the range of possible years: P90 is "
+"the loss exceeded only one year in ten, P99 one year in a hundred. The curve "
+"gives, for each amount, the probability that the loss of the year exceeds it."
+
+msgid ""
+"Risks or loss events have changed since this simulation: run it again to "
+"update the figures."
+msgstr ""
+"Risks or loss events have changed since this simulation: run it again to "
+"update the figures."
+
+msgid ""
+"Risks simulated: %1$d (from their financial estimate: %2$d, from their loss "
+"history: %3$d)."
+msgstr ""
+"Risks simulated: %1$d (from their financial estimate: %2$d, from their loss "
+"history: %3$d)."
+
+msgid "Risks with values after treatment: %d; the others keep their loss."
+msgstr "Risks with values after treatment: %d; the others keep their loss."
+
+msgid "Run the simulation"
+msgstr "Run the simulation"
+
+msgid ""
+"Run the simulation after updating the estimates or recording losses, then "
+"read what a bad year could cost and how much the treatment plans reduce it. "
+"The figures help decide the treatment and inform the management; nothing is "
+"changed automatically."
+msgstr ""
+"Run the simulation after updating the estimates or recording losses, then "
+"read what a bad year could cost and how much the treatment plans reduce it. "
+"The figures help decide the treatment and inform the management; nothing is "
+"changed automatically."
+
+msgid "Seed of the random draws"
+msgstr "Seed of the random draws"
+
+msgid "Settings of the simulation"
+msgstr "Settings of the simulation"
+
+msgid "Simulated years"
+msgstr "Simulated years"
+
+msgid "Simulation"
+msgstr "Simulation"
+
+msgid "Simulation done (risks: %1$d, simulated years: %2$s)."
+msgstr "Simulation done (risks: %1$d, simulated years: %2$s)."
+
+msgid ""
+"The cost of a loss comes from the financial estimate of the risk (minimum, "
+"most likely and maximum loss, PERT distribution). Without an estimate, it "
+"comes from the real losses of the last %d years (lognormal distribution "
+"fitted on their amounts): the average simulated year then matches the annual "
+"loss expectancy of the history."
+msgstr ""
+"The cost of a loss comes from the financial estimate of the risk (minimum, "
+"most likely and maximum loss, PERT distribution). Without an estimate, it "
+"comes from the real losses of the last %d years (lognormal distribution "
+"fitted on their amounts): the average simulated year then matches the annual "
+"loss expectancy of the history."
+
+msgid ""
+"The financial estimate of the risks is disabled: only the loss history is "
+"used."
+msgstr ""
+"The financial estimate of the risks is disabled: only the loss history is "
+"used."
+
+msgid ""
+"The same data and the same seed always give the same figures. They are "
+"orders of magnitude, only as reliable as the estimates and the recorded "
+"losses."
+msgstr ""
+"The same data and the same seed always give the same figures. They are "
+"orders of magnitude, only as reliable as the estimates and the recorded "
+"losses."
+
+msgid ""
+"The settings have changed since this simulation (simulated years or seed)."
+msgstr ""
+"The settings have changed since this simulation (simulated years or seed)."
+
+msgid ""
+"The simulation draws many possible years from the loss history and the "
+"financial estimates of the risks. More simulated years give steadier figures "
+"but take longer. The same seed always gives the same figures for the same "
+"data."
+msgstr ""
+"The simulation draws many possible years from the loss history and the "
+"financial estimates of the risks. More simulated years give steadier figures "
+"but take longer. The same seed always gives the same figures for the same "
+"data."
+
+msgid ""
+"Thousands of possible years drawn from the loss history and the financial "
+"estimates: what a bad year could cost, before and after treatment."
+msgstr ""
+"Thousands of possible years drawn from the loss history and the financial "
+"estimates: what a bad year could cost, before and after treatment."
+
+msgid "Very bad year, one in twenty (P95)"
+msgstr "Very bad year, one in twenty (P95)"
+
+msgid ""
+"With this many risks, fewer years were simulated than the setting, to keep "
+"the computation short."
+msgstr ""
+"With this many risks, fewer years were simulated than the setting, to keep "
+"the computation short."
+
+msgid "Business data used by this process"
+msgstr "Business data used by this process"
+
+msgid "Business process that uses this data"
+msgstr "Business process that uses this data"
+
+msgid "Cannot restore the data recently enough (RPO)"
+msgstr "Cannot restore the data recently enough (RPO)"
+
+msgid "Choose the business data and the business process to link."
+msgstr "Choose the business data and the business process to link."
+
+msgid "Contains personal data"
+msgstr "Contains personal data"
+
+msgid "Creates it"
+msgstr "Creates it"
+
+msgid "Customer, employee or supplier contact details, health data..."
+msgstr "Customer, employee or supplier contact details, health data..."
+
+msgid "Data RPO looser than the process RPO"
+msgstr "Data RPO looser than the process RPO"
+
+msgid "Data not listed? Describe it in the business data register"
+msgstr "Data not listed? Describe it in the business data register"
+
+msgid ""
+"Describe each important data once, link it to its processes and to where it "
+"is stored, then use it as a supporting asset in the risk register. The IT "
+"system map shows it in its own layer, between the applications and the "
+"business processes."
+msgstr ""
+"Describe each important data once, link it to its processes and to where it "
+"is stored, then use it as a supporting asset in the risk register. The IT "
+"system map shows it in its own layer, between the applications and the "
+"business processes."
+
+msgid "Describe the processing in the record of processing activities"
+msgstr "Describe the processing in the record of processing activities"
+
+msgid "E.g. \"Main database\", \"Nightly export\""
+msgstr "E.g. \"Main database\", \"Nightly export\""
+
+msgid "E.g. \"Monthly payslips\""
+msgstr "E.g. \"Monthly payslips\""
+
+msgid ""
+"Example: \"Customer file\", \"Payroll data\", \"Manufacturing drawings\"."
+msgstr ""
+"Example: \"Customer file\", \"Payroll data\", \"Manufacturing drawings\"."
+
+msgid "Give the business data a name."
+msgstr "Give the business data a name."
+
+msgid "Harm if the data cannot be used when needed."
+msgstr "Harm if the data cannot be used when needed."
+
+msgid "Harm if the data is disclosed to people who should not see it."
+msgstr "Harm if the data is disclosed to people who should not see it."
+
+msgid "Harm if the data is wrong, altered or incomplete."
+msgstr "Harm if the data is wrong, altered or incomplete."
+
+msgid "ISO/IEC 27001, controls A.5.9, A.5.12 and A.5.30; ISO 22301"
+msgstr "ISO/IEC 27001, controls A.5.9, A.5.12 and A.5.30; ISO 22301"
+
+msgid "Linked business data"
+msgstr "Linked business data"
+
+msgid ""
+"Maximum acceptable data loss: the applications and servers that store the "
+"data must be able to restore it at least this recently."
+msgstr ""
+"Maximum acceptable data loss: the applications and servers that store the "
+"data must be able to restore it at least this recently."
+
+msgid ""
+"No business data yet: add the files and information this process creates, "
+"updates or reads."
+msgstr ""
+"No business data yet: add the files and information this process creates, "
+"updates or reads."
+
+msgid ""
+"No business data yet: describe them in Assistance > Crisis and continuity > "
+"Business data."
+msgstr ""
+"No business data yet: describe them in Assistance > Crisis and continuity > "
+"Business data."
+
+msgid "No business process you can see uses this data yet."
+msgstr "No business process you can see uses this data yet."
+
+msgid ""
+"No item yet: add where this data is stored and which applications process it."
+msgstr ""
+"No item yet: add where this data is stored and which applications process it."
+
+msgid "Processes it"
+msgstr "Processes it"
+
+msgid "RPO to meet: %s"
+msgstr "RPO to meet: %s"
+
+msgid "Reads it"
+msgstr "Reads it"
+
+msgid "Storage and processing"
+msgstr "Storage and processing"
+
+msgid "Stores it"
+msgstr "Stores it"
+
+msgid ""
+"The RPO of this data tolerates more loss than this process: shorten it on "
+"the main tab."
+msgstr ""
+"The RPO of this data tolerates more loss than this process: shorten it on "
+"the main tab."
+
+msgid ""
+"The applications, databases, servers or suppliers that store or process this "
+"data. Their RPO comes from the C/I/A classification tab of each item."
+msgstr ""
+"The applications, databases, servers or suppliers that store or process this "
+"data. Their RPO comes from the C/I/A classification tab of each item."
+
+msgid ""
+"The business data of the organisation (customer file, payroll, manufacturing "
+"drawings...), kept apart from the IT assets: their owner, their "
+"confidentiality, integrity and availability, and the maximum data loss they "
+"tolerate (RPO). Each one lists the business processes that create, update or "
+"read it, and the applications, servers or suppliers that store or process it."
+msgstr ""
+"The business data of the organisation (customer file, payroll, manufacturing "
+"drawings...), kept apart from the IT assets: their owner, their "
+"confidentiality, integrity and availability, and the maximum data loss they "
+"tolerate (RPO). Each one lists the business processes that create, update or "
+"read it, and the applications, servers or suppliers that store or process it."
+
+msgid ""
+"The business data the processes use: classification, maximum data loss and "
+"where it is stored."
+msgstr ""
+"The business data the processes use: classification, maximum data loss and "
+"where it is stored."
+
+msgid ""
+"The business data this item stores or processes. Links are managed from each "
+"business data."
+msgstr ""
+"The business data this item stores or processes. Links are managed from each "
+"business data."
+
+msgid ""
+"The business data this process needs, separate from the applications and "
+"servers of the Dependencies tab. Their classification and RPO are set on "
+"each business data."
+msgstr ""
+"The business data this process needs, separate from the applications and "
+"servers of the Dependencies tab. Their classification and RPO are set on "
+"each business data."
+
+msgid ""
+"The customer file, payroll data... threatened by this risk, as described in "
+"Assistance > Crisis and continuity > Business data. The risk also appears in "
+"the Risks tab of each linked business data."
+msgstr ""
+"The customer file, payroll data... threatened by this risk, as described in "
+"Assistance > Crisis and continuity > Business data. The risk also appears in "
+"the Risks tab of each linked business data."
+
+msgid ""
+"The person accountable for the data: they decide who may access it and how "
+"it is protected."
+msgstr ""
+"The person accountable for the data: they decide who may access it and how "
+"it is protected."
+
+msgid ""
+"The processes that create, update or read this data. A process that creates "
+"or updates it sets the maximum data loss (RPO) the data can tolerate."
+msgstr ""
+"The processes that create, update or read this data. A process that creates "
+"or updates it sets the maximum data loss (RPO) the data can tolerate."
+
+msgid "This business data is already linked to the process."
+msgstr "This business data is already linked to the process."
+
+msgid "This item is already linked to the business data."
+msgstr "This item is already linked to the business data."
+
+msgid "This item stores or processes no business data you can see."
+msgstr "This item stores or processes no business data you can see."
+
+msgid "Updates it"
+msgstr "Updates it"
+
+msgid "Usage"
+msgstr "Usage"
+
+msgid "Which processes use this data?"
+msgstr "Which processes use this data?"
+
+msgid "Business data"
+msgid_plural "Business data"
+msgstr[0] "Business data"
+msgstr[1] "Business data"
+
+msgid "Business data usage"
+msgid_plural "Business data usages"
+msgstr[0] "Business data usage"
+msgstr[1] "Business data usages"
+
+msgid "%d other business data you cannot see is not listed."
+msgid_plural "%d other business data you cannot see are not listed."
+msgstr[0] "%d other business data you cannot see is not listed."
+msgstr[1] "%d other business data you cannot see are not listed."
+
+msgid ""
+"\"Expires soon\": less than %d days before the end of the decision. A "
+"renewal ticket is then opened for the dossier owner."
+msgstr ""
+"\"Expires soon\": less than %d days before the end of the decision. A "
+"renewal ticket is then opened for the dossier owner."
+
+msgid "%1$d accreditation(s) to renew, %2$d ticket(s) opened."
+msgstr "%1$d accreditation(s) to renew, %2$d ticket(s) opened."
+
+msgid "%d item of the dossier is not shown to you (rights or entity)."
+msgid_plural "%d items of the dossier are not shown to you (rights or entity)."
+msgstr[0] "%d item of the dossier is not shown to you (rights or entity)."
+msgstr[1] "%d items of the dossier are not shown to you (rights or entity)."
+
+msgid ""
+"A renewal ticket is opened for the dossier owner from this many days before "
+"the expiry date. 0: on the expiry date."
+msgstr ""
+"A renewal ticket is opened for the dossier owner from this many days before "
+"the expiry date. 0: on the expiry date."
+
+msgid "Accepted exceptions to a policy or a measure that concern this system."
+msgstr "Accepted exceptions to a policy or a measure that concern this system."
+
+msgid "Accepted residual risks"
+msgstr "Accepted residual risks"
+
+msgid "Accredit the system"
+msgstr "Accredit the system"
+
+msgid "Accreditation"
+msgstr "Accreditation"
+
+msgid "Accreditation authority"
+msgstr "Accreditation authority"
+
+msgid "Accreditation decision"
+msgstr "Accreditation decision"
+
+msgid "Accreditation dossier submitted on %s"
+msgstr "Accreditation dossier submitted on %s"
+
+msgid "Accreditation of %s"
+msgstr "Accreditation of %s"
+
+msgid "Accreditation refused"
+msgstr "Accreditation refused"
+
+msgid "Accreditation request"
+msgstr "Accreditation request"
+
+msgid "Accreditation settings saved."
+msgstr "Accreditation settings saved."
+
+msgid "Accreditations to renew or decide"
+msgstr "Accreditations to renew or decide"
+
+msgid "Accredited"
+msgstr "Accredited"
+
+msgid "Accredited systems"
+msgstr "Accredited systems"
+
+msgid "All accreditations"
+msgstr "All accreditations"
+
+msgid ""
+"At most %1$d months, %2$d for a provisional authorisation. Not used for a "
+"refusal."
+msgstr ""
+"At most %1$d months, %2$d for a provisional authorisation. Not used for a "
+"refusal."
+
+msgid "Attach the decision signed by the authority in the Documents tab first."
+msgstr ""
+"Attach the decision signed by the authority in the Documents tab first."
+
+msgid "Awaiting decision"
+msgstr "Awaiting decision"
+
+msgid ""
+"Before the end of the decision, a renewal ticket is opened for the dossier "
+"owner."
+msgstr ""
+"Before the end of the decision, a renewal ticket is opened for the dossier "
+"owner."
+
+msgid "Being prepared"
+msgstr "Being prepared"
+
+msgid ""
+"Check the Contents of the dossier tab first. Once submitted, the PDF of the "
+"dossier is kept as it is, with its SHA-256 fingerprint."
+msgstr ""
+"Check the Contents of the dossier tab first. Once submitted, the PDF of the "
+"dossier is kept as it is, with its SHA-256 fingerprint."
+
+msgid "Choose the decision."
+msgstr "Choose the decision."
+
+msgid "Chosen in the dossier"
+msgstr "Chosen in the dossier"
+
+msgid "Complete the dossier first: %s"
+msgstr "Complete the dossier first: %s"
+
+msgid "Conditions and reservations"
+msgstr "Conditions and reservations"
+
+msgid "Contents of the dossier"
+msgstr "Contents of the dossier"
+
+msgid "Decision taken"
+msgstr "Decision taken"
+
+msgid "Default accreditation authority"
+msgstr "Default accreditation authority"
+
+msgid "Default validity (months)"
+msgstr "Default validity (months)"
+
+msgid "Dossier owner"
+msgstr "Dossier owner"
+
+msgid "Download the dossier (PDF)"
+msgstr "Download the dossier (PDF)"
+
+msgid "E.g. Director general, Secretary general."
+msgstr "E.g. Director general, Secretary general."
+
+msgid "E.g. accreditation of the online services portal."
+msgstr "E.g. accreditation of the online services portal."
+
+msgid "E.g. measures to finish before a date, uses that are not allowed."
+msgstr "E.g. measures to finish before a date, uses that are not allowed."
+
+msgctxt "accreditation"
+msgid "Expired"
+msgstr "Expired"
+
+msgid "Expiry date"
+msgstr "Expiry date"
+
+msgid "Frozen dossier (PDF)"
+msgstr "Frozen dossier (PDF)"
+
+msgid "Give how many months the decision is valid."
+msgstr "Give how many months the decision is valid."
+
+msgid "Give the date of the decision."
+msgstr "Give the date of the decision."
+
+msgid "Give the name of the system to accredit."
+msgstr "Give the name of the system to accredit."
+
+msgid "Grant a provisional authorisation"
+msgstr "Grant a provisional authorisation"
+
+msgid ""
+"Having read this dossier, the accreditation authority decides to accredit "
+"the system, to grant a provisional authorisation, or to refuse the "
+"accreditation, for a stated duration and with any conditions. The decision "
+"is signed in GLPI (Decision tab of the dossier) or on paper, then attached "
+"to the dossier."
+msgstr ""
+"Having read this dossier, the accreditation authority decides to accredit "
+"the system, to grant a provisional authorisation, or to refuse the "
+"accreditation, for a stated duration and with any conditions. The decision "
+"is signed in GLPI (Decision tab of the dossier) or on paper, then attached "
+"to the dossier."
+
+msgid "Initial level"
+msgstr "Initial level"
+
+msgid ""
+"Its scenarios and the risks they put in the register are added to the "
+"dossier."
+msgstr ""
+"Its scenarios and the risks they put in the register are added to the "
+"dossier."
+
+msgid ""
+"Lists the security accreditations of your information systems: accredited, "
+"awaiting a decision, expiring soon or expired. An accreditation is the "
+"decision, by a manager, to put a system into service after reading its risk "
+"analysis, its security measures, its accepted residual risks and its waivers."
+msgstr ""
+"Lists the security accreditations of your information systems: accredited, "
+"awaiting a decision, expiring soon or expired. An accreditation is the "
+"decision, by a manager, to put a system into service after reading its risk "
+"analysis, its security measures, its accepted residual risks and its waivers."
+
+msgid "New accreditation dossier"
+msgstr "New accreditation dossier"
+
+msgid "No Annex A control is linked to the risks of the dossier."
+msgstr "No Annex A control is linked to the risks of the dossier."
+
+msgid "No EBIOS RM study and no risk"
+msgstr "No EBIOS RM study and no risk"
+
+msgid "No EBIOS RM study chosen."
+msgstr "No EBIOS RM study chosen."
+
+msgid "No accepted risk in the dossier."
+msgstr "No accepted risk in the dossier."
+
+msgid "No accreditation authority"
+msgstr "No accreditation authority"
+
+msgid "No accreditation expires soon and no dossier awaits a decision."
+msgstr "No accreditation expires soon and no dossier awaits a decision."
+
+msgid "No appliance chosen"
+msgstr "No appliance chosen"
+
+msgid "No operational scenario in this study yet."
+msgstr "No operational scenario in this study yet."
+
+msgid "No risk in the dossier yet."
+msgstr "No risk in the dossier yet."
+
+msgid "No waiver in the dossier."
+msgstr "No waiver in the dossier."
+
+msgid "Only the accreditation authority can sign the decision."
+msgstr "Only the accreditation authority can sign the decision."
+
+msgid ""
+"Open a dossier from the Accreditation tab of the appliance (Management > "
+"Appliances), choose the EBIOS RM study or the risks, check the contents and "
+"the PDF, then submit it to the authority, who signs the decision. A renewal "
+"ticket is opened before the expiry date."
+msgstr ""
+"Open a dossier from the Accreditation tab of the appliance (Management > "
+"Appliances), choose the EBIOS RM study or the risks, check the contents and "
+"the PDF, then submit it to the authority, who signs the decision. A renewal "
+"ticket is opened before the expiry date."
+
+msgid "Open the accreditation dossier"
+msgstr "Open the accreditation dossier"
+
+msgid "Open the renewal ticket"
+msgstr "Open the renewal ticket"
+
+msgid "Opens a renewal ticket before a security accreditation expires"
+msgstr "Opens a renewal ticket before a security accreditation expires"
+
+msgid "Optional: the risks linked to this process are added to the dossier."
+msgstr "Optional: the risks linked to this process are added to the dossier."
+
+msgid "Other framework or internal policy"
+msgstr "Other framework or internal policy"
+
+msgid "Other risks of the register"
+msgstr "Other risks of the register"
+
+msgid "PSSIE (State information systems security policy)"
+msgstr "PSSIE (State information systems security policy)"
+
+msgid "Position of the authority"
+msgstr "Position of the authority"
+
+msgid "Prepares the dossier and receives the renewal ticket."
+msgstr "Prepares the dossier and receives the renewal ticket."
+
+msgid ""
+"Proposed to the authority when it signs; an accreditation is usually granted "
+"for three years at most."
+msgstr ""
+"Proposed to the authority when it signs; an accreditation is usually granted "
+"for three years at most."
+
+msgid "Provisional authorisation"
+msgstr "Provisional authorisation"
+
+msgid ""
+"RGS (decree 2010-112), PSSIE (circular 5725/SG), ANSSI accreditation guide; "
+"ISO/IEC 27001 clauses 6.1.3 and 8.3"
+msgstr ""
+"RGS (decree 2010-112), PSSIE (circular 5725/SG), ANSSI accreditation guide; "
+"ISO/IEC 27001 clauses 6.1.3 and 8.3"
+
+msgid "RGS (general security framework, public bodies)"
+msgstr "RGS (general security framework, public bodies)"
+
+msgid ""
+"RGS: services offered online by public bodies. PSSIE: information systems of "
+"the French State."
+msgstr ""
+"RGS: services offered online by public bodies. PSSIE: information systems of "
+"the French State."
+
+msgid "Record the decision"
+msgstr "Record the decision"
+
+msgid "Record the signed decision"
+msgstr "Record the signed decision"
+
+msgid "Refuse the accreditation"
+msgstr "Refuse the accreditation"
+
+msgid "Renew the security accreditation %s"
+msgstr "Renew the security accreditation %s"
+
+msgid "Renewal reminder (days before the expiry date)"
+msgstr "Renewal reminder (days before the expiry date)"
+
+msgid "Report of the study (PDF)"
+msgstr "Report of the study (PDF)"
+
+msgid "Risk analysis"
+msgstr "Risk analysis"
+
+msgid "Risks of the system"
+msgstr "Risks of the system"
+
+msgid ""
+"Risks of the system that are neither in the study nor linked to the process. "
+"Their measures and their residual risk are shown in the dossier."
+msgstr ""
+"Risks of the system that are neither in the study nor linked to the process. "
+"Their measures and their residual risk are shown in the dossier."
+
+msgid "SHA-256 fingerprint of the frozen dossier"
+msgstr "SHA-256 fingerprint of the frozen dossier"
+
+msgid "Scope of the system"
+msgstr "Scope of the system"
+
+msgid "Scope of the system not described"
+msgstr "Scope of the system not described"
+
+msgid "Security accreditation"
+msgid_plural "Security accreditations"
+msgstr[0] "Security accreditation"
+msgstr[1] "Security accreditations"
+
+msgid "Security accreditation of this appliance"
+msgstr "Security accreditation of this appliance"
+
+msgid "Sign the decision"
+msgstr "Sign the decision"
+
+msgid "Signed in GLPI by %1$s on %2$s"
+msgstr "Signed in GLPI by %1$s on %2$s"
+
+msgid ""
+"Signed on paper by the authority, recorded by %1$s on %2$s (see the "
+"Documents tab)"
+msgstr ""
+"Signed on paper by the authority, recorded by %1$s on %2$s (see the "
+"Documents tab)"
+
+msgid "Submit the dossier"
+msgstr "Submit the dossier"
+
+msgid "Submit the dossier before recording the decision."
+msgstr "Submit the dossier before recording the decision."
+
+msgid "Submit the dossier to the authority"
+msgstr "Submit the dossier to the authority"
+
+msgid "Submitted dossier"
+msgstr "Submitted dossier"
+
+msgid "Submitted on %1$s by %2$s"
+msgstr "Submitted on %1$s by %2$s"
+
+msgid "System to accredit"
+msgstr "System to accredit"
+
+msgid ""
+"The accreditation authority reads it and signs the decision here, with their "
+"own GLPI account."
+msgstr ""
+"The accreditation authority reads it and signs the decision here, with their "
+"own GLPI account."
+
+msgid ""
+"The appliance of GLPI (Management > Appliances) that the accreditation "
+"covers."
+msgstr ""
+"The appliance of GLPI (Management > Appliances) that the accreditation "
+"covers."
+
+msgid "The decision has been recorded."
+msgstr "The decision has been recorded."
+
+msgid "The dossier awaits the decision of %s."
+msgstr "The dossier awaits the decision of %s."
+
+msgid "The dossier could not be saved as a document."
+msgstr "The dossier could not be saved as a document."
+
+msgid ""
+"The dossier gathers what already exists in GLPI and in this plugin. To "
+"change it, edit the linked items or the choices on the main tab."
+msgstr ""
+"The dossier gathers what already exists in GLPI and in this plugin. To "
+"change it, edit the linked items or the choices on the main tab."
+
+msgid "The dossier has been submitted to the accreditation authority."
+msgstr "The dossier has been submitted to the accreditation authority."
+
+msgid ""
+"The dossier owner completes the dossier, then submits it: the dossier is "
+"frozen as a PDF document."
+msgstr ""
+"The dossier owner completes the dossier, then submits it: the dossier is "
+"frozen as a PDF document."
+
+msgid ""
+"The formal decision to put an information system into service knowing its "
+"residual risks (RGS, PSSIE): dossier, signature and renewal."
+msgstr ""
+"The formal decision to put an information system into service knowing its "
+"residual risks (RGS, PSSIE): dossier, signature and renewal."
+
+msgid ""
+"The manager who takes the decision and accepts the residual risks. They sign "
+"in the Decision tab."
+msgstr ""
+"The manager who takes the decision and accepts the residual risks. They sign "
+"in the Decision tab."
+
+msgid "The security accreditation \"%1$s\" expires on %2$s."
+msgstr "The security accreditation \"%1$s\" expires on %2$s."
+
+msgid ""
+"This appliance has no accreditation dossier yet. An accreditation is the "
+"formal decision of a manager to put the system into service knowing its "
+"residual risks."
+msgstr ""
+"This appliance has no accreditation dossier yet. An accreditation is the "
+"formal decision of a manager to put the system into service knowing its "
+"residual risks."
+
+msgid "This dossier has already been submitted."
+msgstr "This dossier has already been submitted."
+
+msgid "To complete before submitting the dossier:"
+msgstr "To complete before submitting the dossier:"
+
+msgid ""
+"Update the risk analysis, the measures and the waivers, then create a new "
+"accreditation dossier from the Accreditation tab of the appliance and submit "
+"it to the authority before this date."
+msgstr ""
+"Update the risk analysis, the measures and the waivers, then create a new "
+"accreditation dossier from the Accreditation tab of the appliance and submit "
+"it to the authority before this date."
+
+msgid "Valid for (months)"
+msgstr "Valid for (months)"
+
+msgid ""
+"Values proposed for a new accreditation dossier and delay of the renewal "
+"reminder. Each dossier keeps its own authority and the duration chosen at "
+"the decision."
+msgstr ""
+"Values proposed for a new accreditation dossier and delay of the renewal "
+"reminder. Each dossier keeps its own authority and the duration chosen at "
+"the decision."
+
+msgid "Waivers"
+msgstr "Waivers"
+
+msgid "What the system does, its users, its interconnections and its hosting."
+msgstr "What the system does, its users, its interconnections and its hosting."
+
+msgid ""
+"You are not the accreditation authority: you can only record a decision the "
+"authority signed on paper. Attach the signed decision in the Documents tab "
+"first."
+msgstr ""
+"You are not the accreditation authority: you can only record a decision the "
+"authority signed on paper. Attach the signed decision in the Documents tab "
+"first."
+
+msgid ""
+"You are the accreditation authority: your decision is signed with your GLPI "
+"account, with the date and the fingerprint of the frozen dossier."
+msgstr ""
+"You are the accreditation authority: your decision is signed with your GLPI "
+"account, with the date and the fingerprint of the frozen dossier."
+
+msgid ""
+"You cannot read the risk register: the risks of the dossier are not shown."
+msgstr ""
+"You cannot read the risk register: the risks of the dossier are not shown."
+
+msgid "You need the right to read the risk register to submit this dossier."
+msgstr "You need the right to read the risk register to submit this dossier."
+
+msgid "You submitted this dossier: another person must sign the decision."
+msgstr "You submitted this dossier: another person must sign the decision."
+
+msgid "on %s"
+msgstr "on %s"
+
+msgid "owner: %s"
+msgstr "owner: %s"
+
+msgid "technical owner: %s"
+msgstr "technical owner: %s"
+
+msgid "until %s"
+msgstr "until %s"
+
+msgid "All entities (Article 3)"
+msgstr "All entities (Article 3)"
+
+msgid "By type of entity (Articles 5 to 14)"
+msgstr "By type of entity (Articles 5 to 14)"
+
+msgid ""
+"Digital service providers under NIS2 (cloud, data centres, managed services, "
+"DNS, trust services...): the points of Implementing Regulation (EU) "
+"2024/2690, their references on the controls, its score and the significant "
+"incident criteria on security incidents. Disabled by default."
+msgstr ""
+"Digital service providers under NIS2 (cloud, data centres, managed services, "
+"DNS, trust services...): the points of Implementing Regulation (EU) "
+"2024/2690, their references on the controls, its score and the significant "
+"incident criteria on security incidents. Disabled by default."
+
+msgid ""
+"For digital service providers (cloud, data centres, managed services, DNS, "
+"trust services...). The incident is significant when one or more of these "
+"criteria are met: then tick \"Subject to NIS2\" above. Nothing is computed "
+"automatically."
+msgstr ""
+"For digital service providers (cloud, data centres, managed services, DNS, "
+"trust services...). The incident is significant when one or more of these "
+"criteria are met: then tick \"Subject to NIS2\" above. Nothing is computed "
+"automatically."
+
+msgid ""
+"Is it a significant incident? Criteria of Implementing Regulation (EU) "
+"2024/2690"
+msgstr ""
+"Is it a significant incident? Criteria of Implementing Regulation (EU) "
+"2024/2690"
+
+msgid "NIS2 implementing regulation points"
+msgstr "NIS2 implementing regulation points"
+
+msgid "NIS2: %s."
+msgstr "NIS2: %s."
+
+msgid ""
+"NIS2: Implementing Regulation (EU) 2024/2690 for digital service providers"
+msgstr ""
+"NIS2: Implementing Regulation (EU) 2024/2690 for digital service providers"
+
+msgid "Point %s of the text"
+msgstr "Point %s of the text"
+
+msgid "Recurring incidents (Article 4): all these criteria together"
+msgstr "Recurring incidents (Article 4): all these criteria together"
+
+msgid ""
+"Source: Commission Implementing Regulation (EU) 2024/2690 of 17 October "
+"2024, © European Union, EUR-Lex, version published in the Official Journal "
+"on %s. Titles of the themes and points are the official ones; summaries and "
+"the mapping to ISO 27001 Annex A are indicative, both made by this project. "
+"Only the version published in the Official Journal of the EU is authentic."
+msgstr ""
+"Source: Commission Implementing Regulation (EU) 2024/2690 of 17 October "
+"2024, © European Union, EUR-Lex, version published in the Official Journal "
+"on %s. Titles of the themes and points are the official ones; summaries and "
+"the mapping to ISO 27001 Annex A are indicative, both made by this project. "
+"Only the version published in the Official Journal of the EU is authentic."
+
+msgid ""
+"Source: Commission Implementing Regulation (EU) 2024/2690, © European Union, "
+"EUR-Lex. Only the version published in the Official Journal of the EU is "
+"authentic."
+msgstr ""
+"Source: Commission Implementing Regulation (EU) 2024/2690, © European Union, "
+"EUR-Lex. Only the version published in the Official Journal of the EU is "
+"authentic."
+
+msgid ""
+"Technical and methodological requirements of the NIS2 risk-management "
+"measures for DNS service providers, TLD name registries, cloud computing, "
+"data centre, content delivery network, managed and managed security service "
+"providers, online marketplaces, search engines, social networks and trust "
+"service providers: the %d points of the annex, grouped by its 13 themes, "
+"with the matching NIS2 articles. Each ISO 27001 Annex A control is followed, "
+"in brackets, by the point of the annex that justifies it. The last column "
+"links to the modules of this plugin that already help meet them."
+msgstr ""
+"Technical and methodological requirements of the NIS2 risk-management "
+"measures for DNS service providers, TLD name registries, cloud computing, "
+"data centre, content delivery network, managed and managed security service "
+"providers, online marketplaces, search engines, social networks and trust "
+"service providers: the %d points of the annex, grouped by its 13 themes, "
+"with the matching NIS2 articles. Each ISO 27001 Annex A control is followed, "
+"in brackets, by the point of the annex that justifies it. The last column "
+"links to the modules of this plugin that already help meet them."
+
+msgid "%1$s read: %2$d host(s), %3$d VM(s)."
+msgstr "%1$s read: %2$d host(s), %3$d VM(s)."
+
+msgid "Virtualization readings deleted."
+msgstr "Virtualization readings deleted."
+
+msgid ""
+"Not saved: the address must start with https:// (or http:// when internal "
+"addresses are allowed), and the token ID must look like user@realm!name."
+msgstr ""
+"Not saved: the address must start with https:// (or http:// when internal "
+"addresses are allowed), and the token ID must look like user@realm!name."
+
+msgid ""
+"Reads your Proxmox VE and vCenter servers, in read only: hosts, clusters and "
+"virtual machines (VMs) with their state and guest system. Each VM is matched "
+"with a GLPI computer, the VMs missing from GLPI are listed, the old "
+"snapshots are reported, and the critical VMs without high availability or "
+"all running on the same host are shown. The native ESX inventory of GLPI is "
+"not replaced."
+msgstr ""
+"Reads your Proxmox VE and vCenter servers, in read only: hosts, clusters and "
+"virtual machines (VMs) with their state and guest system. Each VM is matched "
+"with a GLPI computer, the VMs missing from GLPI are listed, the old "
+"snapshots are reported, and the critical VMs without high availability or "
+"all running on the same host are shown. The native ESX inventory of GLPI is "
+"not replaced."
+
+msgid ""
+"Set up the connections in the configuration (Connectors tab), read now, then "
+"declare the missing VMs in GLPI, delete or justify the old snapshots, and "
+"spread the critical VMs over several hosts with high availability. Nothing "
+"is started or changed in the hypervisors."
+msgstr ""
+"Set up the connections in the configuration (Connectors tab), read now, then "
+"declare the missing VMs in GLPI, delete or justify the old snapshots, and "
+"spread the critical VMs over several hosts with high availability. Nothing "
+"is started or changed in the hypervisors."
+
+msgid "ISO/IEC 27001, controls A.5.9 and A.8.14"
+msgstr "ISO/IEC 27001, controls A.5.9 and A.8.14"
+
+msgid "VMs missing from the GLPI inventory (virtualization)"
+msgstr "VMs missing from the GLPI inventory (virtualization)"
+
+msgid "VMs with an old snapshot (virtualization)"
+msgstr "VMs with an old snapshot (virtualization)"
+
+msgid "Critical VMs without high availability (virtualization)"
+msgstr "Critical VMs without high availability (virtualization)"
+
+msgid "Virtualization (Proxmox VE, vCenter)"
+msgstr "Virtualization (Proxmox VE, vCenter)"
+
+msgid "Virtualization"
+msgstr "Virtualization"
+
+msgid "%1$s: VM on host %2$s"
+msgstr "%1$s: VM on host %2$s"
+
+msgid ""
+"%1$d VM(s), %2$d critical without high availability, %3$d with an old "
+"snapshot."
+msgstr ""
+"%1$d VM(s), %2$d critical without high availability, %3$d with an old "
+"snapshot."
+
+msgid "No high availability"
+msgstr "No high availability"
+
+msgid "High availability unknown"
+msgstr "High availability unknown"
+
+msgid "Running"
+msgstr "Running"
+
+msgid "Stopped"
+msgstr "Stopped"
+
+msgid "Suspended"
+msgstr "Suspended"
+
+msgid "Enter the address of vCenter, a read-only user and its password first."
+msgstr "Enter the address of vCenter, a read-only user and its password first."
+
+msgid "Enter the address of Proxmox VE, the API token ID and its secret first."
+msgstr ""
+"Enter the address of Proxmox VE, the API token ID and its secret first."
+
+msgid "vCenter refused the user name or the password."
+msgstr "vCenter refused the user name or the password."
+
+msgid ""
+"Proxmox VE refused the API token: check its ID, its secret and its expiry "
+"date."
+msgstr ""
+"Proxmox VE refused the API token: check its ID, its secret and its expiry "
+"date."
+
+msgid ""
+"vCenter refused access: give the user the \"Read-only\" role on the "
+"inventory."
+msgstr ""
+"vCenter refused access: give the user the \"Read-only\" role on the "
+"inventory."
+
+msgid "Proxmox VE refused access: give the token the PVEAuditor role on \"/\"."
+msgstr ""
+"Proxmox VE refused access: give the token the PVEAuditor role on \"/\"."
+
+msgid ""
+"%s has an internal address, refused by default: allow internal addresses in "
+"the plugin configuration (Outgoing connections)."
+msgstr ""
+"%s has an internal address, refused by default: allow internal addresses in "
+"the plugin configuration (Outgoing connections)."
+
+msgid ""
+"%s could not be reached: check the address, the network access, the GLPI "
+"proxy or the certificate of the server."
+msgstr ""
+"%s could not be reached: check the address, the network access, the GLPI "
+"proxy or the certificate of the server."
+
+msgid "Refused: the connector only reads from %s."
+msgstr "Refused: the connector only reads from %s."
+
+msgid "%s returned an unexpected answer."
+msgstr "%s returned an unexpected answer."
+
+msgid ""
+"Virtualization: reads the hosts and VMs of Proxmox VE and vCenter (read only)"
+msgstr ""
+"Virtualization: reads the hosts and VMs of Proxmox VE and vCenter (read only)"
+
+msgid "Virtual machines: %d"
+msgstr "Virtual machines: %d"
+
+msgid "VMs missing from GLPI: %d"
+msgstr "VMs missing from GLPI: %d"
+
+msgid "VMs with an old snapshot: %d"
+msgstr "VMs with an old snapshot: %d"
+
+msgid "Critical VMs without high availability: %1$d of %2$d"
+msgstr "Critical VMs without high availability: %1$d of %2$d"
+
+msgid "Groups of VMs on a single host: %d"
+msgstr "Groups of VMs on a single host: %d"
+
+msgid "Nothing has been read from Proxmox VE or vCenter yet."
+msgstr "Nothing has been read from Proxmox VE or vCenter yet."
+
+msgid "This computer as a virtual machine"
+msgstr "This computer as a virtual machine"
+
+msgid "No VM read in Proxmox VE or vCenter matches this computer."
+msgstr "No VM read in Proxmox VE or vCenter matches this computer."
+
+msgid "Virtual machine"
+msgstr "Virtual machine"
+
+msgid "Snapshots"
+msgstr "Snapshots"
+
+msgid "Not available"
+msgstr "Not available"
+
+msgid "Older than %d days"
+msgstr "Older than %d days"
+
+msgid "Virtual machines running on this host"
+msgstr "Virtual machines running on this host"
+
+msgid "No VM read on this host."
+msgstr "No VM read on this host."
+
+msgid "GLPI computer"
+msgstr "GLPI computer"
+
+msgid "Missing from GLPI"
+msgstr "Missing from GLPI"
+
+msgid "Virtualization: Proxmox VE and vCenter (read only)"
+msgstr "Virtualization: Proxmox VE and vCenter (read only)"
+
+msgid ""
+"The hosts, clusters and virtual machines are read to compare them with the "
+"GLPI inventory, report the old snapshots and check the high availability of "
+"the critical VMs. Nothing is started or changed in the hypervisors. The "
+"native ESX inventory of the GLPI agent is not replaced."
+msgstr ""
+"The hosts, clusters and virtual machines are read to compare them with the "
+"GLPI inventory, report the old snapshots and check the high availability of "
+"the critical VMs. Nothing is started or changed in the hypervisors. The "
+"native ESX inventory of the GLPI agent is not replaced."
+
+msgid ""
+"A hypervisor on an internal address (private network) is refused by default: "
+"an administrator can allow internal addresses in the plugin configuration."
+msgstr ""
+"A hypervisor on an internal address (private network) is refused by default: "
+"an administrator can allow internal addresses in the plugin configuration."
+
+msgid ""
+"Datacenter > Permissions > API Tokens: add a token to a user, with "
+"\"Privilege Separation\" checked."
+msgstr ""
+"Datacenter > Permissions > API Tokens: add a token to a user, with "
+"\"Privilege Separation\" checked."
+
+msgid ""
+"Datacenter > Permissions: give this token the PVEAuditor role on the path \"/"
+"\" (read only)."
+msgstr ""
+"Datacenter > Permissions: give this token the PVEAuditor role on the path \"/"
+"\" (read only)."
+
+msgid "Copy the token ID (user@realm!name) and its secret here."
+msgstr "Copy the token ID (user@realm!name) and its secret here."
+
+msgid "Address of Proxmox VE"
+msgstr "Address of Proxmox VE"
+
+msgid "API token ID"
+msgstr "API token ID"
+
+msgid "Token secret"
+msgstr "Token secret"
+
+msgid ""
+"The secret is encrypted with the GLPI key, never displayed again nor logged. "
+"Only this server is called, and only to read."
+msgstr ""
+"The secret is encrypted with the GLPI key, never displayed again nor logged. "
+"Only this server is called, and only to read."
+
+msgid ""
+"Check the certificate of the server (uncheck only for a self-signed "
+"certificate on a trusted network)"
+msgstr ""
+"Check the certificate of the server (uncheck only for a self-signed "
+"certificate on a trusted network)"
+
+msgid ""
+"Create a vCenter user with the \"Read-only\" role on the inventory (vSphere "
+"7.0 Update 2 or later). The snapshots are not available through the REST API "
+"of vCenter: only Proxmox VE snapshots are checked."
+msgstr ""
+"Create a vCenter user with the \"Read-only\" role on the inventory (vSphere "
+"7.0 Update 2 or later). The snapshots are not available through the REST API "
+"of vCenter: only Proxmox VE snapshots are checked."
+
+msgid "Address of vCenter"
+msgstr "Address of vCenter"
+
+msgid "Read-only user"
+msgstr "Read-only user"
+
+msgid ""
+"The password is encrypted with the GLPI key, never displayed again nor "
+"logged. Each reading opens a session, reads, then closes the session."
+msgstr ""
+"The password is encrypted with the GLPI key, never displayed again nor "
+"logged. Each reading opens a session, reads, then closes the session."
+
+msgid "Readings"
+msgstr "Readings"
+
+msgid ""
+"The readings are visible in this entity and its sub-entities; VMs not "
+"matched with a computer are only listed in this entity."
+msgstr ""
+"The readings are visible in this entity and its sub-entities; VMs not "
+"matched with a computer are only listed in this entity."
+
+msgid "Read automatically every day (automatic action \"virtualization\")"
+msgstr "Read automatically every day (automatic action \"virtualization\")"
+
+msgid "Snapshots of the virtual machines"
+msgstr "Snapshots of the virtual machines"
+
+msgid ""
+"A snapshot is not a backup: kept too long, it grows, slows down the VM and "
+"keeps data that should have gone. Snapshots older than this limit are "
+"reported (read from Proxmox VE)."
+msgstr ""
+"A snapshot is not a backup: kept too long, it grows, slows down the VM and "
+"keeps data that should have gone. Snapshots older than this limit are "
+"reported (read from Proxmox VE)."
+
+msgid "Maximum age of a snapshot (days)"
+msgstr "Maximum age of a snapshot (days)"
+
+msgid "Virtual machines"
+msgstr "Virtual machines"
+
+msgid "%d host(s) read"
+msgstr "%d host(s) read"
+
+msgid "VMs missing from GLPI"
+msgstr "VMs missing from GLPI"
+
+msgid "No computer matches them in the inventory"
+msgstr "No computer matches them in the inventory"
+
+msgid "VMs with an old snapshot"
+msgstr "VMs with an old snapshot"
+
+msgid "Critical VMs without high availability"
+msgstr "Critical VMs without high availability"
+
+msgid "%d critical VM(s) in all"
+msgstr "%d critical VM(s) in all"
+
+msgid "Groups of VMs on a single host"
+msgstr "Groups of VMs on a single host"
+
+msgid "Same business process, or critical VMs of a cluster"
+msgstr "Same business process, or critical VMs of a cluster"
+
+msgid ""
+"Nothing has been read from Proxmox VE or vCenter yet: set up the connection "
+"in the configuration, then click \"Read now\"."
+msgstr ""
+"Nothing has been read from Proxmox VE or vCenter yet: set up the connection "
+"in the configuration, then click \"Read now\"."
+
+msgid "VMs that should be spread over several hosts"
+msgstr "VMs that should be spread over several hosts"
+
+msgid ""
+"These VMs all run on the same host: if the host stops, they all stop "
+"together, even with high availability while they restart elsewhere. Spread "
+"them over several hosts (anti-affinity rules)."
+msgstr ""
+"These VMs all run on the same host: if the host stops, they all stop "
+"together, even with high availability while they restart elsewhere. Spread "
+"them over several hosts (anti-affinity rules)."
+
+msgid "Critical VMs of %s"
+msgstr "Critical VMs of %s"
+
+msgid ""
+"A VM is matched with a GLPI computer by its SMBIOS identifier (UUID), then "
+"by its name, the host name or the IP address seen by the guest tools. A VM "
+"without a computer is not in the asset inventory: install the GLPI agent in "
+"it, or declare it."
+msgstr ""
+"A VM is matched with a GLPI computer by its SMBIOS identifier (UUID), then "
+"by its name, the host name or the IP address seen by the guest tools. A VM "
+"without a computer is not in the asset inventory: install the GLPI agent in "
+"it, or declare it."
+
+msgid "Every VM read matches a GLPI computer."
+msgstr "Every VM read matches a GLPI computer."
+
+msgid "No VM read yet."
+msgstr "No VM read yet."
+
+msgid "Guest system"
+msgstr "Guest system"
+
+msgid "Declare a computer"
+msgstr "Declare a computer"
+
+msgid "Old snapshots"
+msgstr "Old snapshots"
+
+msgid ""
+"A snapshot is not a backup: delete it once the change is validated, or note "
+"why it is kept."
+msgstr ""
+"A snapshot is not a backup: delete it once the change is validated, or note "
+"why it is kept."
+
+msgid "Oldest snapshot"
+msgstr "Oldest snapshot"
+
+msgid ""
+"A VM is critical when its GLPI computer has a high classification on one "
+"axis, or is published on the Internet. The high availability is read from "
+"the HA manager of Proxmox VE and from vSphere HA on the cluster of the host."
+msgstr ""
+"A VM is critical when its GLPI computer has a high classification on one "
+"axis, or is published on the Internet. The high availability is read from "
+"the HA manager of Proxmox VE and from vSphere HA on the cluster of the host."
+
+msgid "No VM read in your entities."
+msgstr "No VM read in your entities."
+
+msgid "%1$d VMs: the first %2$d are shown, gaps first."
+msgstr "%1$d VMs: the first %2$d are shown, gaps first."
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid "%1$d host(s), %2$d VM(s)."
+msgstr "%1$d host(s), %2$d VM(s)."
+
+msgid "Only the first VMs were read"
+msgstr "Only the first VMs were read"
+
+msgid ""
+"Read only: nothing is ever started or changed in Proxmox VE or vCenter from "
+"GLPI."
+msgstr ""
+"Read only: nothing is ever started or changed in Proxmox VE or vCenter from "
+"GLPI."
+
+msgid "A certificate"
+msgstr "A certificate"
+
+msgid "A certificate whose validity date has passed disappears from the page."
+msgstr "A certificate whose validity date has passed disappears from the page."
+
+msgid "A document"
+msgstr "A document"
+
+msgid ""
+"A personal link opens the elements reserved under NDA of the entity in which "
+"it was created and of its sub-entities. It expires and can be revoked at any "
+"time; each opening and each download is recorded."
+msgstr ""
+"A personal link opens the elements reserved under NDA of the entity in which "
+"it was created and of its sub-entities. It expires and can be revoked at any "
+"time; each opening and each download is recorded."
+
+msgid ""
+"A public page served by GLPI where your customers and prospects find the "
+"security information you choose to share: certificates, summary of the "
+"statement of applicability, policies, answers of the questionnaire library. "
+"Documents under a non-disclosure agreement are only opened with a personal "
+"access link, which expires and can be revoked. When this setting is off, the "
+"page answers \"not found\" and nothing is shown, even for elements marked as "
+"published."
+msgstr ""
+"A public page served by GLPI where your customers and prospects find the "
+"security information you choose to share: certificates, summary of the "
+"statement of applicability, policies, answers of the questionnaire library. "
+"Documents under a non-disclosure agreement are only opened with a personal "
+"access link, which expires and can be revoked. When this setting is off, the "
+"page answers \"not found\" and nothing is shown, even for elements marked as "
+"published."
+
+msgid "A validated answer of the questionnaire library"
+msgstr "A validated answer of the questionnaire library"
+
+msgid "Access link"
+msgid_plural "Access links"
+msgstr[0] "Access link"
+msgstr[1] "Access links"
+
+msgid "Access link created: copy it now, it will not be shown again."
+msgstr "Access link created: copy it now, it will not be shown again."
+
+msgid ""
+"Access link of %1$s, valid until %2$s: the reserved documents are open. Do "
+"not share this link."
+msgstr ""
+"Access link of %1$s, valid until %2$s: the reserved documents are open. Do "
+"not share this link."
+
+msgid "Access link revoked."
+msgstr "Access link revoked."
+
+msgid "Access link to send"
+msgstr "Access link to send"
+
+msgid "Access links (non-disclosure agreement)"
+msgstr "Access links (non-disclosure agreement)"
+
+msgid "Add an element"
+msgstr "Add an element"
+
+msgid ""
+"Add the elements, check that each one is marked \"Public\" or \"Under NDA\", "
+"then publish them: a new element is never published. Give an access link to "
+"each customer who signed a non-disclosure agreement, revoke it when it is no "
+"longer needed and check the consultations."
+msgstr ""
+"Add the elements, check that each one is marked \"Public\" or \"Under NDA\", "
+"then publish them: a new element is never published. Give an access link to "
+"each customer who signed a non-disclosure agreement, revoke it when it is no "
+"longer needed and check the consultations."
+
+msgid ""
+"Address of GLPI as your customers reach it, used to build the links you "
+"share. Empty: the address of GLPI set in the general configuration."
+msgstr ""
+"Address of GLPI as your customers reach it, used to build the links you "
+"share. Empty: the address of GLPI set in the general configuration."
+
+msgid "Address of the trust center page"
+msgstr "Address of the trust center page"
+
+msgid "An approved policy"
+msgstr "An approved policy"
+
+msgid "Available under a non-disclosure agreement"
+msgstr "Available under a non-disclosure agreement"
+
+msgid "Between 1 and %d days; it can be changed for each link."
+msgstr "Between 1 and %d days; it can be changed for each link."
+
+msgid "Certificate to download (optional)"
+msgstr "Certificate to download (optional)"
+
+msgid "Certification body: %s"
+msgstr "Certification body: %s"
+
+msgid ""
+"Changing these settings also requires the right to update the general "
+"configuration of GLPI."
+msgstr ""
+"Changing these settings also requires the right to update the general "
+"configuration of GLPI."
+
+msgid "Choose a validated answer of the library."
+msgstr "Choose a validated answer of the library."
+
+msgid "Choose an approved policy."
+msgstr "Choose an approved policy."
+
+msgid "Choose the document to offer."
+msgstr "Choose the document to offer."
+
+msgid "Choose the kind of element."
+msgstr "Choose the kind of element."
+
+msgid ""
+"Chooses, one by one, what your customers and prospects can read on the "
+"public trust center page: certificates, summary of the statement of "
+"applicability, approved policies, validated answers of the questionnaire "
+"library and documents. Elements reserved for a non-disclosure agreement are "
+"only opened with a personal access link."
+msgstr ""
+"Chooses, one by one, what your customers and prospects can read on the "
+"public trust center page: certificates, summary of the statement of "
+"applicability, approved policies, validated answers of the questionnaire "
+"library and documents. Elements reserved for a non-disclosure agreement are "
+"only opened with a personal access link."
+
+msgid "Consultations with an access link"
+msgstr "Consultations with an access link"
+
+msgid "Create the link"
+msgstr "Create the link"
+
+msgid "Default validity of access links (days)"
+msgstr "Default validity of access links (days)"
+
+msgid "Document to download"
+msgstr "Document to download"
+
+msgid "Document to download (optional)"
+msgstr "Document to download (optional)"
+
+msgid "Download: %s"
+msgstr "Download: %s"
+
+msgid ""
+"Each element added, published or removed, each link created or revoked and "
+"each consultation is also recorded in the security audit log, with the IP "
+"address."
+msgstr ""
+"Each element added, published or removed, each link created or revoked and "
+"each consultation is also recorded in the security audit log, with the IP "
+"address."
+
+msgid ""
+"Each element is added to the entity %s, not published and reserved for the "
+"holders of an access link. Choose \"Everyone (public)\" only for what anyone "
+"may read."
+msgstr ""
+"Each element is added to the entity %s, not published and reserved for the "
+"holders of an access link. Choose \"Everyone (public)\" only for what anyone "
+"may read."
+
+msgid "Element"
+msgstr "Element"
+
+msgid "Element added. It is not published yet: check it, then publish it."
+msgstr "Element added. It is not published yet: check it, then publish it."
+
+msgid "Elements of the page"
+msgstr "Elements of the page"
+
+msgid "Everyone (public)"
+msgstr "Everyone (public)"
+
+msgid ""
+"For example a penetration test summary or a business continuity overview. "
+"Without an access link, a reserved document is only named on the page."
+msgstr ""
+"For example a penetration test summary or a business continuity overview. "
+"Without an access link, a reserved document is only named on the page."
+
+msgid ""
+"For example the name of your organisation. Empty: \"Trust center\". The "
+"names of the GLPI entities are never shown."
+msgstr ""
+"For example the name of your organisation. Empty: \"Trust center\". The "
+"names of the GLPI entities are never shown."
+
+msgid "Give the name of the person or company that receives the link."
+msgstr "Give the name of the person or company that receives the link."
+
+msgid "Hidden"
+msgstr "Hidden"
+
+msgid "ISO/IEC 27001, clause 4.2 and control A.5.14"
+msgstr "ISO/IEC 27001, clause 4.2 and control A.5.14"
+
+msgid "Make public"
+msgstr "Make public"
+
+msgid "NDA"
+msgstr "NDA"
+
+msgid "Name shown on the page"
+msgstr "Name shown on the page"
+
+msgid "No access link yet."
+msgstr "No access link yet."
+
+msgid "No approved policy yet."
+msgstr "No approved policy yet."
+
+msgid "No consultation yet."
+msgstr "No consultation yet."
+
+msgid ""
+"No element yet. Add below what you want to share; nothing is published until "
+"you choose it."
+msgstr ""
+"No element yet. Add below what you want to share; nothing is published until "
+"you choose it."
+
+msgid "No validated answer in the library yet."
+msgstr "No validated answer in the library yet."
+
+msgid "Nothing is published yet."
+msgstr "Nothing is published yet."
+
+msgid ""
+"Nothing is visible from outside, even the published elements. You can "
+"prepare the elements; an administrator opens the page in the plugin settings."
+msgstr ""
+"Nothing is visible from outside, even the published elements. You can "
+"prepare the elements; an administrator opens the page in the plugin settings."
+
+msgid "On the page"
+msgstr "On the page"
+
+msgid "Only the holders of an access link (under NDA)"
+msgstr "Only the holders of an access link (under NDA)"
+
+msgid ""
+"Only the published elements are shown. Address to share with your customers "
+"and prospects:"
+msgstr ""
+"Only the published elements are shown. Address to share with your customers "
+"and prospects:"
+
+msgid "Open the public page"
+msgstr "Open the public page"
+
+msgid "Opening of the page"
+msgstr "Opening of the page"
+
+msgid "Public"
+msgstr "Public"
+
+msgid "Public address of GLPI"
+msgstr "Public address of GLPI"
+
+msgid "Public text"
+msgstr "Public text"
+
+msgid "Publish"
+msgstr "Publish"
+
+msgid "Recipient (person or company)"
+msgstr "Recipient (person or company)"
+
+msgid "Reference of the signed NDA"
+msgstr "Reference of the signed NDA"
+
+msgid "Remove from the page"
+msgstr "Remove from the page"
+
+msgid "Reserve under NDA"
+msgstr "Reserve under NDA"
+
+msgid "Serve the trust center page"
+msgstr "Serve the trust center page"
+
+msgid ""
+"Shows, for each theme of Annex A, the number of applicable, excluded and "
+"implemented controls of the SoA of the entity, kept up to date. Neither the "
+"controls nor the justifications are shown."
+msgstr ""
+"Shows, for each theme of Annex A, the number of applicable, excluded and "
+"implemented controls of the SoA of the entity, kept up to date. Neither the "
+"controls nor the justifications are shown."
+
+msgid "Summary of the statement of applicability"
+msgstr "Summary of the statement of applicability"
+
+msgid "The certificate has expired."
+msgstr "The certificate has expired."
+
+msgid "The document cannot be found or you cannot read it."
+msgstr "The document cannot be found or you cannot read it."
+
+msgid "The name is mandatory."
+msgstr "The name is mandatory."
+
+msgid ""
+"The page shows the question and the current validated text of the answer, as "
+"a frequently asked question; it disappears from the page when the answer is "
+"no longer validated."
+msgstr ""
+"The page shows the question and the current validated text of the answer, as "
+"a frequently asked question; it disappears from the page when the answer is "
+"no longer validated."
+
+msgid ""
+"The page shows the title, the version and the approval date of the policy; "
+"it disappears from the page when the policy is no longer approved."
+msgstr ""
+"The page shows the title, the version and the approval date of the policy; "
+"it disappears from the page when the policy is no longer approved."
+
+msgid ""
+"The policy is no longer approved, the answer is no longer validated or the "
+"document was deleted."
+msgstr ""
+"The policy is no longer approved, the answer is no longer validated or the "
+"document was deleted."
+
+msgid ""
+"The public address must start with https:// or http://, without spaces or "
+"parameters."
+msgstr ""
+"The public address must start with https:// or http://, without spaces or "
+"parameters."
+
+msgid "The summary of the statement of applicability"
+msgstr "The summary of the statement of applicability"
+
+msgid "The trust center page is disabled"
+msgstr "The trust center page is disabled"
+
+msgid "The trust center page is open"
+msgstr "The trust center page is open"
+
+msgid ""
+"These elements are reserved. Ask your contact in the organisation for a "
+"personal access link."
+msgstr ""
+"These elements are reserved. Ask your contact in the organisation for a "
+"personal access link."
+
+msgid ""
+"This access link can no longer be used: it has expired or was revoked. Ask "
+"your contact for a new link."
+msgstr ""
+"This access link can no longer be used: it has expired or was revoked. Ask "
+"your contact for a new link."
+
+msgid "This page cannot be found. Check that you copied the address in full."
+msgstr "This page cannot be found. Check that you copied the address in full."
+
+msgid ""
+"This page presents the security information that the organisation chose to "
+"share with its customers and partners. Some documents are reserved for the "
+"holders of a personal access link, given after the signature of a non-"
+"disclosure agreement."
+msgstr ""
+"This page presents the security information that the organisation chose to "
+"share with its customers and partners. Some documents are reserved for the "
+"holders of a personal access link, given after the signature of a non-"
+"disclosure agreement."
+
+msgid "Title on the page (optional)"
+msgstr "Title on the page (optional)"
+
+msgid "Trust center"
+msgstr "Trust center"
+
+msgid "Trust center element"
+msgid_plural "Trust center elements"
+msgstr[0] "Trust center element"
+msgstr[1] "Trust center elements"
+
+msgid "Under NDA"
+msgstr "Under NDA"
+
+msgid "Unpublish"
+msgstr "Unpublish"
+
+msgid "Who can read it?"
+msgstr "Who can read it?"
+
+msgid "%s settings saved."
+msgstr "%s settings saved."
 
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
