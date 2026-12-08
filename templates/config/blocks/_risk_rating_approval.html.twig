@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #885 : validation en plusieurs étapes des modifications de cotation (désactivée par défaut). #}
+<div class="card mb-3" id="grc-risk-rating-approval-config">
+  <div class="card-body">
+    <h4><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Validation of rating changes', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned.', 'grcmanager') }}
+    </p>
+    <p class="text-muted small">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('The members of the validating groups need the read right on the risk register. Disabling the validation cancels the changes still awaiting it.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-3">
+        <input type="hidden" name="risk_rating_approval_enabled" value="0">
+        <input class="form-check-input" type="checkbox" role="switch" id="grc-risk-rating-approval-enabled" name="risk_rating_approval_enabled" value="1" {{ risk_rating_approval.enabled ? 'checked' : '' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-risk-rating-approval-enabled">{{ __('Enable the validation of rating changes', 'grcmanager') }}</label>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="grc-risk-rating-approval-steps">{{ __('Number of steps', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-risk-rating-approval-steps" name="risk_rating_approval_steps" {{ can_edit_config ? '' : 'disabled' }}>
+            {% for n in 1..risk_rating_approval.max_steps %}
+              <option value="{{ n }}" {{ n == risk_rating_approval.steps ? 'selected' : '' }}>{{ n }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-hint">{{ __('Only the groups of the first steps, up to this number, are used.', 'grcmanager') }}</div>
+        </div>
+        {% for step in risk_rating_approval.groups %}
+          <div class="col-md-3">
+            <label class="form-label" for="{{ step.id }}">{{ step.label }}</label>
+            {{ step.dropdown|raw }}
+          </div>
+        {% endfor %}
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" name="update_risk_rating_approval" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
