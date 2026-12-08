@@ -103,12 +103,17 @@
       {% for q in questions %}
         <tr>
           <td>{% if q.theme %}<span class="badge bg-azure-lt">{{ q.theme }}</span>{% endif %}</td>
-          <td>{{ q.question }}</td>
+          <td>
+            {{ q.question }}
+            {% if q.multiple %}
+              <div><span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-checks me-1" aria-hidden="true"></i>{{ __('Several right answers', 'grcmanager') }}</span></div>
+            {% endif %}
+          </td>
           <td>
             <ol class="mb-0 ps-3">
               {% for choice in q.choices %}
                 <li>
-                  {% if loop.index0 == q.correct_choice %}
+                  {% if loop.index0 in q.correct_choices %}
                     <strong>{{ choice }}</strong> <span class="badge bg-green-lt"><i class="ti ti-check me-1"></i>{{ __('Right answer', 'grcmanager') }}</span>
                   {% else %}
                     {{ choice }}

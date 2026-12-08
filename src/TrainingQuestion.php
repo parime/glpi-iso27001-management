@@ -60,7 +60,7 @@ class TrainingQuestion extends CommonGLPI
      * Questions de la banque.
      *
      * @return list<array{id: int, theme: string, question: string, choices: list<string>,
-     *     correct_choice: int, is_active: bool}>
+     *     correct_choice: int, correct_choices: list<int>, multiple: bool, is_active: bool}>
      */
     public static function questions(int $bankId, bool $activeOnly = false): array
     {
@@ -84,19 +84,23 @@ class TrainingQuestion extends CommonGLPI
     /**
      * @param array<string, mixed> $row
      * @return array{id: int, theme: string, question: string, choices: list<string>,
-     *     correct_choice: int, is_active: bool}
+     *     correct_choice: int, correct_choices: list<int>, multiple: bool, is_active: bool}
      */
     private static function normalizeRow(array $row): array
     {
         $choices = json_decode((string) ($row['choices'] ?? '[]'), true);
+        $correct = QuizRules::correctIndexes($row['correct_choices'] ?? null, (int) $row['correct_choice']);
 
         return [
-            'id'             => (int) $row['id'],
-            'theme'          => (string) $row['theme'],
-            'question'       => (string) $row['question'],
-            'choices'        => is_array($choices) ? array_values(array_map('strval', $choices)) : [],
-            'correct_choice' => (int) $row['correct_choice'],
-            'is_active'      => (bool) $row['is_active'],
+            'id'              => (int) $row['id'],
+            'theme'           => (string) $row['theme'],
+            'question'        => (string) $row['question'],
+            'choices'         => is_array($choices) ? array_values(array_map('strval', $choices)) : [],
+            'correct_choice'  => $correct[0],
+            // Issue #1384 : toutes les bonnes réponses ; plusieurs = cases à cocher pour le participant.
+            'correct_choices' => $correct,
+            'multiple'        => count($correct) > 1,
+            'is_active'       => (bool) $row['is_active'],
         ];
     }
 
@@ -105,7 +109,7 @@ class TrainingQuestion extends CommonGLPI
      *
      * @param list<int> $ids
      * @return array<int, array{id: int, theme: string, question: string, choices: list<string>,
-     *     correct_choice: int, is_active: bool}>
+     *     correct_choice: int, correct_choices: list<int>, multiple: bool, is_active: bool}>
      */
     public static function byIds(array $ids): array
     {
@@ -159,7 +163,8 @@ class TrainingQuestion extends CommonGLPI
     /**
      * Ajoute ($questionId = 0) ou modifie une question. Renvoie le code d'erreur, null si enregistrée.
      *
-     * @param array<string, mixed> $input question, theme, choices (une réponse par ligne), correct (n° à partir de 1)
+     * @param array<string, mixed> $input question, theme, choices (une réponse par ligne), correct (n° à
+     *     partir de 1 ; plusieurs séparés par des virgules ou des espaces, issue #1384)
      */
     public static function save(int $bankId, int $questionId, array $input): ?string
     {
@@ -167,18 +172,19 @@ class TrainingQuestion extends CommonGLPI
 
         $question = trim((string) ($input['question'] ?? ''));
         $choices = QuizRules::parseChoices((string) ($input['choices'] ?? ''));
-        $correct = (int) ($input['correct'] ?? 0);
+        $correct = QuizRules::parseCorrectNumbers($input['correct'] ?? '');
         $error = QuizRules::validate($question, $choices, $correct);
         if ($error !== null) {
             return $error;
         }
         $row = [
-            'theme'          => mb_substr(trim((string) ($input['theme'] ?? '')), 0, 255),
-            'question'       => $question,
-            'choices'        => json_encode($choices, JSON_UNESCAPED_UNICODE),
-            'correct_choice' => $correct - 1,
-            'is_active'      => empty($input['is_active']) && $questionId > 0 ? 0 : 1,
-            'date_mod'       => date('Y-m-d H:i:s'),
+            'theme'           => mb_substr(trim((string) ($input['theme'] ?? '')), 0, 255),
+            'question'        => $question,
+            'choices'         => json_encode($choices, JSON_UNESCAPED_UNICODE),
+            'correct_choice'  => $correct[0] - 1,
+            'correct_choices' => json_encode(array_map(static fn (int $n): int => $n - 1, $correct)),
+            'is_active'       => empty($input['is_active']) && $questionId > 0 ? 0 : 1,
+            'date_mod'        => date('Y-m-d H:i:s'),
         ];
         if ($questionId > 0) {
             $DB->update(self::TABLE, $row, ['id' => $questionId, 'plugin_grcmanager_trainings_id' => $bankId]);
@@ -209,7 +215,7 @@ class TrainingQuestion extends CommonGLPI
             QuizRules::ERROR_QUESTION_REQUIRED => __('Write the question.', 'grcmanager'),
             QuizRules::ERROR_TWO_CHOICES => __('Give at least two answers, one per line.', 'grcmanager'),
             QuizRules::ERROR_CORRECT_CHOICE => __(
-                'Give the number of the right answer, as shown in the list.',
+                'Give the numbers of the right answers, as shown in the list, separated by commas.',
                 'grcmanager'
             ),
             default => __('The question could not be saved.', 'grcmanager'),
