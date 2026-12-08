@@ -145,7 +145,8 @@ final class OscalProfileImportBlock extends ConfigBlock
         foreach ($parsed['errors'] as $error) {
             $errors[] = $error + ['message' => CustomFramework::errorLabel($error['reason'], $error['detail'])];
         }
-        $plan = $parsed['errors'] === [] ? OscalProfileImport::plan(CustomFramework::profileRequirements($frameworkId), $parsed) : null;
+        $plan = $parsed['errors'] === []
+            ? OscalProfileImport::plan(CustomFramework::profileRequirements($frameworkId), $parsed) : null;
         $token = bin2hex(random_bytes(16));
         $_SESSION[self::SESSION_KEY] = [
             'token'     => $token,
