@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Uses (EBIOS RM, processing activities)"
+msgstr "Usos (EBIOS RM, atividades de tratamento)"
+
+msgid "Where this business data is used: in the risk studies (EBIOS RM) and in the GDPR record of processing activities. Each section only shows what your profile can read."
+msgstr "Onde este dado de negócio é usado: nos estudos de riscos (EBIOS RM) e no registro de atividades de tratamento (RGPD). Cada seção mostra apenas o que o seu perfil pode ler."
+
+msgid "No business data linked to this value."
+msgstr "Nenhum dado de negócio vinculado a este valor."
+
+msgid "%d business data you cannot see is linked to this value."
+msgid_plural "%d business data you cannot see are linked to this value."
+msgstr[0] "%d dado de negócio que você não pode ver está vinculado a este valor."
+msgstr[1] "%d dados de negócio que você não pode ver estão vinculados a este valor."

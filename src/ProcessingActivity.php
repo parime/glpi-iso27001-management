@@ -786,6 +786,9 @@ class ProcessingActivity extends ProcessingActivityBase
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView()
             || !in_array($item::class, self::getTabItemtypes(), true)
+            // Issue #1383 : sur une donnée métier, les traitements forment une section de l'onglet
+            // « Usages » (BusinessDataEbiosValue), pour rester sous la limite de 7 onglets.
+            || $item instanceof BusinessData
         ) {
             return '';
         }
@@ -803,13 +806,31 @@ class ProcessingActivity extends ProcessingActivityBase
         ) {
             return false;
         }
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/processing_activity_tab.html.twig',
+            self::tabParameters($item)
+        );
+
+        return true;
+    }
+
+    /**
+     * Paramètres du gabarit processing_activity_tab.html.twig pour un élément que la personne peut
+     * lire (droits vérifiés par l'appelant). Issue #1383 : repris par la section « Registre des
+     * traitements » de l'onglet « Usages » de la donnée métier.
+     *
+     * @return array<string, mixed>
+     */
+    public static function tabParameters(CommonDBTM $item): array
+    {
         $isIncident = $item::class === self::INCIDENT_ITEMTYPE;
         $canLink = in_array($item::class, self::getPickerItemtypes(), true)
             && $item->can((int) $item->getID(), UPDATE);
         $activities = self::getForItem($item);
         // Issue #1372 : une donnée métier citée par un traitement contient des données personnelles.
         $isData = $item instanceof BusinessData;
-        TemplateRenderer::getInstance()->display('@grcmanager/processing_activity_tab.html.twig', [
+
+        return [
             'activities'   => $activities,
             'is_incident'  => $isIncident,
             'is_data'      => $isData,
@@ -823,9 +844,7 @@ class ProcessingActivity extends ProcessingActivityBase
             // can() : droit de modifier du type et entité (canUpdateItem() ne regarde que l'entité).
             'can_update_item'  => $isData && $item->can((int) $item->getID(), UPDATE),
             'item_form_url'    => $isData ? BusinessData::getFormURL() : '',
-        ]);
-
-        return true;
+        ];
     }
 
     /**

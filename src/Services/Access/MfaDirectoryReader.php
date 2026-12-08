@@ -44,6 +44,11 @@ interface MfaDirectoryReader
     public const ERROR_TOO_LARGE = 'too_large';
     /** Google : clé du compte de service illisible ou signature impossible (extension openssl). */
     public const ERROR_KEY = 'invalid_key';
+    /**
+     * #1086 : Microsoft Graph refuse un rapport faute de licence Microsoft Entra ID P1 ou P2
+     * (code « Authentication_RequestFromNonPremiumTenantOrB2CTenant »).
+     */
+    public const ERROR_LICENSE = 'license_required';
 
     /** Fournisseur au sens de MfaCoverageRules::PROVIDERS (entra, okta, google). */
     public function provider(): string;
