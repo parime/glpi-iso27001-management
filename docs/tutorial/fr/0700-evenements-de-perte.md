@@ -8,7 +8,7 @@ trois dernières années suggèrent la probabilité et l'impact de chaque risque
    des pertes**, indiquez la borne haute de chaque niveau d'impact (par exemple Faible jusqu'à
    1 000, Moyen jusqu'à 10 000, Élevé jusqu'à 100 000 ; Critique au-delà). Les bornes de fréquence
    annuelle de la probabilité sont proposées par défaut et se modifient au même endroit.
-2. Ouvrez Analyses de risques > **Événements de perte** (ou l'onglet du même nom sur la fiche d'un
+2. Ouvrez Analyses de risques > Pertes financières > **Événements de perte** (ou l'onglet du même nom sur la fiche d'un
    risque) et cliquez sur **Ajouter** : ce qui s'est passé, la
    nature (perte, quasi-accident ou gain), la date, le montant, le risque concerné et, au choix, le
    ticket, le problème, le changement ou l'incident de sécurité qui le documente.

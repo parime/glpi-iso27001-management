@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Business data used by this process"
+msgstr "Dane biznesowe używane przez ten proces"
+
+msgid "Business process that uses this data"
+msgstr "Proces biznesowy, który używa tych danych"
+
+msgid "Cannot restore the data recently enough (RPO)"
+msgstr "Nie przywraca danych wystarczająco aktualnych (RPO)"
+
+msgid "Choose the business data and the business process to link."
+msgstr "Wybierz dane biznesowe i proces biznesowy do powiązania."
+
+msgid "Contains personal data"
+msgstr "Zawiera dane osobowe"
+
+msgid "Creates it"
+msgstr "Tworzy je"
+
+msgid "Customer, employee or supplier contact details, health data..."
+msgstr "Dane kontaktowe klientów, pracowników lub dostawców, dane o zdrowiu..."
+
+msgid "Data RPO looser than the process RPO"
+msgstr "RPO danych mniej rygorystyczne niż RPO procesu"
+
+msgid "Data not listed? Describe it in the business data register"
+msgstr "Danych nie ma na liście? Opisz je w rejestrze danych biznesowych"
+
+msgid "Describe each important data once, link it to its processes and to where it is stored, then use it as a supporting asset in the risk register. The IT system map shows it in its own layer, between the applications and the business processes."
+msgstr "Opisz raz każde ważne dane, powiąż je z ich procesami i miejscem przechowywania, a następnie użyj ich jako aktywa wspierającego w rejestrze ryzyk. Mapa systemu IT pokazuje je w osobnej warstwie, między aplikacjami a procesami biznesowymi."
+
+msgid "Describe the processing in the record of processing activities"
+msgstr "Opisz przetwarzanie w rejestrze czynności przetwarzania"
+
+msgid "E.g. \"Main database\", \"Nightly export\""
+msgstr "Np. „Główna baza danych”, „Eksport nocny”"
+
+msgid "E.g. \"Monthly payslips\""
+msgstr "Np. „Miesięczne odcinki wypłat”"
+
+msgid "Example: \"Customer file\", \"Payroll data\", \"Manufacturing drawings\"."
+msgstr "Przykład: „Kartoteka klientów”, „Dane płacowe”, „Rysunki produkcyjne”."
+
+msgid "Give the business data a name."
+msgstr "Nadaj nazwę danym biznesowym."
+
+msgid "Harm if the data cannot be used when needed."
+msgstr "Szkoda, jeśli danych nie można użyć, gdy są potrzebne."
+
+msgid "Harm if the data is disclosed to people who should not see it."
+msgstr "Szkoda, jeśli dane zostaną ujawnione osobom, które nie powinny ich widzieć."
+
+msgid "Harm if the data is wrong, altered or incomplete."
+msgstr "Szkoda, jeśli dane są błędne, zmienione lub niekompletne."
+
+msgid "ISO/IEC 27001, controls A.5.9, A.5.12 and A.5.30; ISO 22301"
+msgstr "ISO/IEC 27001, zabezpieczenia A.5.9, A.5.12 i A.5.30; ISO 22301"
+
+msgid "Linked business data"
+msgstr "Powiązane dane biznesowe"
+
+msgid "Maximum acceptable data loss: the applications and servers that store the data must be able to restore it at least this recently."
+msgstr "Maksymalna akceptowalna utrata danych: aplikacje i serwery przechowujące dane muszą móc przywrócić je co najmniej tak aktualne."
+
+msgid "No business data yet: add the files and information this process creates, updates or reads."
+msgstr "Brak danych biznesowych: dodaj pliki i informacje, które ten proces tworzy, modyfikuje lub odczytuje."
+
+msgid "No business data yet: describe them in Assistance > Crisis and continuity > Business data."
+msgstr "Brak danych biznesowych: opisz je w Asysta > Kryzys i ciągłość > Dane biznesowe."
+
+msgid "No business process you can see uses this data yet."
+msgstr "Żaden widoczny dla Ciebie proces biznesowy nie używa jeszcze tych danych."
+
+msgid "No item yet: add where this data is stored and which applications process it."
+msgstr "Brak elementów: dodaj, gdzie te dane są przechowywane i które aplikacje je przetwarzają."
+
+msgid "Processes it"
+msgstr "Przetwarza je"
+
+msgid "RPO to meet: %s"
+msgstr "RPO do spełnienia: %s"
+
+msgid "Reads it"
+msgstr "Odczytuje je"
+
+msgid "Storage and processing"
+msgstr "Przechowywanie i przetwarzanie"
+
+msgid "Stores it"
+msgstr "Przechowuje je"
+
+msgid "The RPO of this data tolerates more loss than this process: shorten it on the main tab."
+msgstr "RPO tych danych dopuszcza większą utratę niż ten proces: skróć je na karcie głównej."
+
+msgid "The applications, databases, servers or suppliers that store or process this data. Their RPO comes from the C/I/A classification tab of each item."
+msgstr "Aplikacje, bazy danych, serwery lub dostawcy, którzy przechowują lub przetwarzają te dane. Ich RPO pochodzi z karty Klasyfikacja P/I/D każdego elementu."
+
+msgid "The business data of the organisation (customer file, payroll, manufacturing drawings...), kept apart from the IT assets: their owner, their confidentiality, integrity and availability, and the maximum data loss they tolerate (RPO). Each one lists the business processes that create, update or read it, and the applications, servers or suppliers that store or process it."
+msgstr "Dane biznesowe organizacji (kartoteka klientów, płace, rysunki produkcyjne...), oddzielone od zasobów IT: ich właściciel, poufność, integralność i dostępność oraz maksymalna tolerowana utrata danych (RPO). Każde z nich wymienia procesy biznesowe, które je tworzą, modyfikują lub odczytują, oraz aplikacje, serwery lub dostawców, którzy je przechowują lub przetwarzają."
+
+msgid "The business data the processes use: classification, maximum data loss and where it is stored."
+msgstr "Dane biznesowe używane przez procesy: klasyfikacja, maksymalna utrata danych i miejsce przechowywania."
+
+msgid "The business data this item stores or processes. Links are managed from each business data."
+msgstr "Dane biznesowe, które ten element przechowuje lub przetwarza. Powiązaniami zarządza się z poziomu danych biznesowych."
+
+msgid "The business data this process needs, separate from the applications and servers of the Dependencies tab. Their classification and RPO are set on each business data."
+msgstr "Dane biznesowe potrzebne temu procesowi, oddzielone od aplikacji i serwerów z karty Zależności. Ich klasyfikację i RPO określa się przy każdych danych biznesowych."
+
+msgid "The customer file, payroll data... threatened by this risk, as described in Assistance > Crisis and continuity > Business data. The risk also appears in the Risks tab of each linked business data."
+msgstr "Kartoteka klientów, dane płacowe... zagrożone tym ryzykiem, opisane w Asysta > Kryzys i ciągłość > Dane biznesowe. Ryzyko pojawia się też na karcie Ryzyka każdych powiązanych danych biznesowych."
+
+msgid "The person accountable for the data: they decide who may access it and how it is protected."
+msgstr "Osoba odpowiedzialna za dane: decyduje, kto może mieć do nich dostęp i jak są chronione."
+
+msgid "The processes that create, update or read this data. A process that creates or updates it sets the maximum data loss (RPO) the data can tolerate."
+msgstr "Procesy, które tworzą, modyfikują lub odczytują te dane. Proces, który je tworzy lub modyfikuje, wyznacza maksymalną dopuszczalną utratę danych (RPO)."
+
+msgid "This business data is already linked to the process."
+msgstr "Te dane biznesowe są już powiązane z procesem."
+
+msgid "This item is already linked to the business data."
+msgstr "Ten element jest już powiązany z danymi biznesowymi."
+
+msgid "This item stores or processes no business data you can see."
+msgstr "Ten element nie przechowuje ani nie przetwarza widocznych dla Ciebie danych biznesowych."
+
+msgid "Updates it"
+msgstr "Modyfikuje je"
+
+msgid "Usage"
+msgstr "Użycie"
+
+msgid "Which processes use this data?"
+msgstr "Które procesy używają tych danych?"
+
+msgid "Business data"
+msgid_plural "Business data"
+msgstr[0] "Dane biznesowe"
+msgstr[1] "Dane biznesowe"
+msgstr[2] "Dane biznesowe"
+
+msgid "Business data usage"
+msgid_plural "Business data usages"
+msgstr[0] "Użycie danych biznesowych"
+msgstr[1] "Użycia danych biznesowych"
+msgstr[2] "Użyć danych biznesowych"
+
+msgid "%d other business data you cannot see is not listed."
+msgid_plural "%d other business data you cannot see are not listed."
+msgstr[0] "%d inne niewidoczne dla Ciebie dane biznesowe nie są wymienione."
+msgstr[1] "%d inne niewidoczne dla Ciebie dane biznesowe nie są wymienione."
+msgstr[2] "%d innych niewidocznych dla Ciebie danych biznesowych nie wymieniono."

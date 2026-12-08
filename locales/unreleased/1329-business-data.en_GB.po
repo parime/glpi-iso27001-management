@@ -1,0 +1,154 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Business data used by this process"
+msgstr "Business data used by this process"
+
+msgid "Business process that uses this data"
+msgstr "Business process that uses this data"
+
+msgid "Cannot restore the data recently enough (RPO)"
+msgstr "Cannot restore the data recently enough (RPO)"
+
+msgid "Choose the business data and the business process to link."
+msgstr "Choose the business data and the business process to link."
+
+msgid "Contains personal data"
+msgstr "Contains personal data"
+
+msgid "Creates it"
+msgstr "Creates it"
+
+msgid "Customer, employee or supplier contact details, health data..."
+msgstr "Customer, employee or supplier contact details, health data..."
+
+msgid "Data RPO looser than the process RPO"
+msgstr "Data RPO looser than the process RPO"
+
+msgid "Data not listed? Describe it in the business data register"
+msgstr "Data not listed? Describe it in the business data register"
+
+msgid "Describe each important data once, link it to its processes and to where it is stored, then use it as a supporting asset in the risk register. The IT system map shows it in its own layer, between the applications and the business processes."
+msgstr "Describe each important data once, link it to its processes and to where it is stored, then use it as a supporting asset in the risk register. The IT system map shows it in its own layer, between the applications and the business processes."
+
+msgid "Describe the processing in the record of processing activities"
+msgstr "Describe the processing in the record of processing activities"
+
+msgid "E.g. \"Main database\", \"Nightly export\""
+msgstr "E.g. \"Main database\", \"Nightly export\""
+
+msgid "E.g. \"Monthly payslips\""
+msgstr "E.g. \"Monthly payslips\""
+
+msgid "Example: \"Customer file\", \"Payroll data\", \"Manufacturing drawings\"."
+msgstr "Example: \"Customer file\", \"Payroll data\", \"Manufacturing drawings\"."
+
+msgid "Give the business data a name."
+msgstr "Give the business data a name."
+
+msgid "Harm if the data cannot be used when needed."
+msgstr "Harm if the data cannot be used when needed."
+
+msgid "Harm if the data is disclosed to people who should not see it."
+msgstr "Harm if the data is disclosed to people who should not see it."
+
+msgid "Harm if the data is wrong, altered or incomplete."
+msgstr "Harm if the data is wrong, altered or incomplete."
+
+msgid "ISO/IEC 27001, controls A.5.9, A.5.12 and A.5.30; ISO 22301"
+msgstr "ISO/IEC 27001, controls A.5.9, A.5.12 and A.5.30; ISO 22301"
+
+msgid "Linked business data"
+msgstr "Linked business data"
+
+msgid "Maximum acceptable data loss: the applications and servers that store the data must be able to restore it at least this recently."
+msgstr "Maximum acceptable data loss: the applications and servers that store the data must be able to restore it at least this recently."
+
+msgid "No business data yet: add the files and information this process creates, updates or reads."
+msgstr "No business data yet: add the files and information this process creates, updates or reads."
+
+msgid "No business data yet: describe them in Assistance > Crisis and continuity > Business data."
+msgstr "No business data yet: describe them in Assistance > Crisis and continuity > Business data."
+
+msgid "No business process you can see uses this data yet."
+msgstr "No business process you can see uses this data yet."
+
+msgid "No item yet: add where this data is stored and which applications process it."
+msgstr "No item yet: add where this data is stored and which applications process it."
+
+msgid "Processes it"
+msgstr "Processes it"
+
+msgid "RPO to meet: %s"
+msgstr "RPO to meet: %s"
+
+msgid "Reads it"
+msgstr "Reads it"
+
+msgid "Storage and processing"
+msgstr "Storage and processing"
+
+msgid "Stores it"
+msgstr "Stores it"
+
+msgid "The RPO of this data tolerates more loss than this process: shorten it on the main tab."
+msgstr "The RPO of this data tolerates more loss than this process: shorten it on the main tab."
+
+msgid "The applications, databases, servers or suppliers that store or process this data. Their RPO comes from the C/I/A classification tab of each item."
+msgstr "The applications, databases, servers or suppliers that store or process this data. Their RPO comes from the C/I/A classification tab of each item."
+
+msgid "The business data of the organisation (customer file, payroll, manufacturing drawings...), kept apart from the IT assets: their owner, their confidentiality, integrity and availability, and the maximum data loss they tolerate (RPO). Each one lists the business processes that create, update or read it, and the applications, servers or suppliers that store or process it."
+msgstr "The business data of the organisation (customer file, payroll, manufacturing drawings...), kept apart from the IT assets: their owner, their confidentiality, integrity and availability, and the maximum data loss they tolerate (RPO). Each one lists the business processes that create, update or read it, and the applications, servers or suppliers that store or process it."
+
+msgid "The business data the processes use: classification, maximum data loss and where it is stored."
+msgstr "The business data the processes use: classification, maximum data loss and where it is stored."
+
+msgid "The business data this item stores or processes. Links are managed from each business data."
+msgstr "The business data this item stores or processes. Links are managed from each business data."
+
+msgid "The business data this process needs, separate from the applications and servers of the Dependencies tab. Their classification and RPO are set on each business data."
+msgstr "The business data this process needs, separate from the applications and servers of the Dependencies tab. Their classification and RPO are set on each business data."
+
+msgid "The customer file, payroll data... threatened by this risk, as described in Assistance > Crisis and continuity > Business data. The risk also appears in the Risks tab of each linked business data."
+msgstr "The customer file, payroll data... threatened by this risk, as described in Assistance > Crisis and continuity > Business data. The risk also appears in the Risks tab of each linked business data."
+
+msgid "The person accountable for the data: they decide who may access it and how it is protected."
+msgstr "The person accountable for the data: they decide who may access it and how it is protected."
+
+msgid "The processes that create, update or read this data. A process that creates or updates it sets the maximum data loss (RPO) the data can tolerate."
+msgstr "The processes that create, update or read this data. A process that creates or updates it sets the maximum data loss (RPO) the data can tolerate."
+
+msgid "This business data is already linked to the process."
+msgstr "This business data is already linked to the process."
+
+msgid "This item is already linked to the business data."
+msgstr "This item is already linked to the business data."
+
+msgid "This item stores or processes no business data you can see."
+msgstr "This item stores or processes no business data you can see."
+
+msgid "Updates it"
+msgstr "Updates it"
+
+msgid "Usage"
+msgstr "Usage"
+
+msgid "Which processes use this data?"
+msgstr "Which processes use this data?"
+
+msgid "Business data"
+msgid_plural "Business data"
+msgstr[0] "Business data"
+msgstr[1] "Business data"
+
+msgid "Business data usage"
+msgid_plural "Business data usages"
+msgstr[0] "Business data usage"
+msgstr[1] "Business data usages"
+
+msgid "%d other business data you cannot see is not listed."
+msgid_plural "%d other business data you cannot see are not listed."
+msgstr[0] "%d other business data you cannot see is not listed."
+msgstr[1] "%d other business data you cannot see are not listed."

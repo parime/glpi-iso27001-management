@@ -1,0 +1,298 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #840 : virtualisation lue dans Proxmox VE et vCenter (A.5.9, A.8.14), ordinateurs des entités de la
+   personne. Lecture seule : rien n'est lancé ni modifié dans les hyperviseurs ; aucun secret n'est réaffiché. #}
+{% macro stat_card(id, icon, color, value, title, help) %}
+   <div class="col-sm-6 col-lg"><div class="card card-sm h-100"><div class="card-body">
+      <div class="d-flex align-items-center">
+         <span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis me-2 fs-3"><i class="{{ icon }}"></i></span>
+         <div>
+            <div class="fw-bold fs-3" id="{{ id }}">{{ value }}</div>
+            <div class="small">{{ title }}</div>
+         </div>
+      </div>
+      {% if help %}<div class="small text-muted mt-1">{{ help }}</div>{% endif %}
+   </div></div></div>
+{% endmacro %}
+{% macro badge(infos, key) %}
+   {% set info = infos[key]|default(null) %}
+   {% if info %}
+      <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
+   {% elseif key %}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ key }}</span>
+   {% endif %}
+{% endmacro %}
+{% macro computer(vm) %}
+   {% if vm.computer_url %}
+      <a href="{{ vm.computer_url }}">{{ vm.computer_name }}</a>
+   {% else %}
+      <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-help-hexagon me-1"></i>{{ __('Missing from GLPI', 'grcmanager') }}</span>
+   {% endif %}
+{% endmacro %}
+
+<div id="grc-virtualization">
+   <div class="row row-cards mb-3">
+      {{ _self.stat_card('grc-virtualization-vms', 'ti ti-server-2', summary.vms > 0 ? 'azure' : 'secondary', summary.vms, __('Virtual machines', 'grcmanager'), __('%d host(s) read', 'grcmanager')|format(summary.hosts)) }}
+      {{ _self.stat_card('grc-virtualization-missing', 'ti ti-help-hexagon', summary.missing > 0 ? 'orange' : 'success', summary.missing, __('VMs missing from GLPI', 'grcmanager'), __('No computer matches them in the inventory', 'grcmanager')) }}
+      {{ _self.stat_card('grc-virtualization-snapshots', 'ti ti-camera', summary.old_snapshots > 0 ? 'warning' : 'success', summary.old_snapshots, __('VMs with an old snapshot', 'grcmanager'), __('Older than %d days', 'grcmanager')|format(summary.snapshot_days)) }}
+      {{ _self.stat_card('grc-virtualization-noha', 'ti ti-shield-off', summary.critical_no_ha > 0 ? 'danger' : 'success', summary.critical_no_ha, __('Critical VMs without high availability', 'grcmanager'), __('%d critical VM(s) in all', 'grcmanager')|format(summary.critical)) }}
+      {{ _self.stat_card('grc-virtualization-concentrations', 'ti ti-stack-2', summary.concentrations > 0 ? 'danger' : 'success', summary.concentrations, __('Groups of VMs on a single host', 'grcmanager'), __('Same business process, or critical VMs of a cluster', 'grcmanager')) }}
+   </div>
+
+   {% if not readings %}
+      <div class="alert alert-info d-flex align-items-start gap-2 mb-3" id="grc-virtualization-empty">
+         <i class="ti ti-info-circle fs-2"></i>
+         <div>{{ __('Nothing has been read from Proxmox VE or vCenter yet: set up the connection in the configuration, then click "Read now".', 'grcmanager') }}</div>
+      </div>
+   {% endif %}
+
+   {# Concentrations : une panne d'un hôte arrête tout le groupe. #}
+   {% if concentrations is not empty %}
+      <div class="card mb-3" id="grc-virtualization-concentrations-list">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-stack-2 me-2"></i>{{ __('VMs that should be spread over several hosts', 'grcmanager') }}</h3>
+         </div>
+         <div class="card-body small pb-0 text-muted">{{ __('These VMs all run on the same host: if the host stops, they all stop together, even with high availability while they restart elsewhere. Spread them over several hosts (anti-affinity rules).', 'grcmanager') }}</div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Group', 'grcmanager') }}</th>
+                  <th>{{ __('Host', 'grcmanager') }}</th>
+                  <th>{{ __('Virtual machines', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for alert in concentrations %}
+                  <tr>
+                     <td>
+                        {% if alert.kind == 'process' %}
+                           <i class="ti ti-building-factory-2 me-1"></i>{% if alert.url %}<a href="{{ alert.url }}">{{ alert.label }}</a>{% else %}{{ alert.label }}{% endif %}
+                        {% else %}
+                           <i class="ti ti-flame me-1"></i>{{ __('Critical VMs of %s', 'grcmanager')|format(alert.label) }}
+                        {% endif %}
+                        <div class="small text-muted">{{ alert.source_name }}</div>
+                     </td>
+                     <td>{{ alert.host }}</td>
+                     <td class="small">{{ alert.vms|join(', ') }}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+
+   {# VM absentes de GLPI. #}
+   <div class="card mb-3" id="grc-virtualization-missing-list">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-help-hexagon me-2"></i>{{ __('VMs missing from GLPI', 'grcmanager') }}</h3>
+         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_missing }}</span></div>
+      </div>
+      <div class="card-body small pb-0 text-muted">{{ __('A VM is matched with a GLPI computer by its SMBIOS identifier (UUID), then by its name, the host name or the IP address seen by the guest tools. A VM without a computer is not in the asset inventory: install the GLPI agent in it, or declare it.', 'grcmanager') }}</div>
+      {% if missing is empty %}
+         <div class="card-body text-muted">{{ readings ? __('Every VM read matches a GLPI computer.', 'grcmanager') : __('No VM read yet.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Virtual machine', 'grcmanager') }}</th>
+                  <th>{{ __('Host', 'grcmanager') }}</th>
+                  <th>{{ __('State', 'grcmanager') }}</th>
+                  <th>{{ __('Guest system', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for vm in missing %}
+                  <tr>
+                     <td><span class="fw-bold">{{ vm.name }}</span><div class="small text-muted">{{ vm.source_name }} · {{ vm.key }}{% if vm.hostname %} · {{ vm.hostname }}{% endif %}</div></td>
+                     <td>{{ vm.host }}{% if vm.cluster %}<div class="small text-muted">{{ vm.cluster }}</div>{% endif %}</td>
+                     <td>{{ _self.badge(power_infos, vm.power) }}</td>
+                     <td class="small">{{ vm.os ?: '-' }}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if can_manage %}
+            <div class="card-body pt-2"><a class="btn btn-sm btn-outline-primary" href="{{ computer_add_url }}"><i class="ti ti-plus me-1"></i>{{ __('Declare a computer', 'grcmanager') }}</a></div>
+         {% endif %}
+      {% endif %}
+   </div>
+
+   {# Instantanés anciens. #}
+   {% if old_snapshots is not empty %}
+      <div class="card mb-3" id="grc-virtualization-snapshots-list">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-camera me-2"></i>{{ __('Old snapshots', 'grcmanager') }}</h3>
+            <div class="card-actions"><span class="badge bg-warning-subtle text-warning-emphasis">{{ old_snapshots|length }}</span></div>
+         </div>
+         <div class="card-body small pb-0 text-muted">{{ __('A snapshot is not a backup: delete it once the change is validated, or note why it is kept.', 'grcmanager') }}</div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Virtual machine', 'grcmanager') }}</th>
+                  <th>{{ __('Oldest snapshot', 'grcmanager') }}</th>
+                  <th>{{ __('Snapshots', 'grcmanager') }}</th>
+                  <th>{{ __('GLPI computer', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for vm in old_snapshots %}
+                  <tr>
+                     <td><span class="fw-bold">{{ vm.name }}</span><div class="small text-muted">{{ vm.source_name }} · {{ vm.host }}</div></td>
+                     <td><span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-clock-exclamation me-1"></i>{{ vm.snapshot_label }}</span></td>
+                     <td>{{ vm.snapshot_count }}</td>
+                     <td>{{ _self.computer(vm) }}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+
+   {# Toutes les VM : écarts d'abord. #}
+   <div class="card mb-3" id="grc-virtualization-vms-list">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-server-2 me-2"></i>{{ __('Virtual machines', 'grcmanager') }}</h3>
+         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_vms }}</span></div>
+      </div>
+      <div class="card-body small pb-0 text-muted">{{ __('A VM is critical when its GLPI computer has a high classification on one axis, or is published on the Internet. The high availability is read from the HA manager of Proxmox VE and from vSphere HA on the cluster of the host.', 'grcmanager') }}</div>
+      {% if vms is empty %}
+         <div class="card-body text-muted">{{ __('No VM read in your entities.', 'grcmanager') }}</div>
+      {% else %}
+         {% if total_vms > vms|length %}
+            <div class="card-body small pb-0">{{ __('%1$d VMs: the first %2$d are shown, gaps first.', 'grcmanager')|format(total_vms, vms|length) }}</div>
+         {% endif %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Virtual machine', 'grcmanager') }}</th>
+                  <th>{{ __('Host', 'grcmanager') }}</th>
+                  <th>{{ __('State', 'grcmanager') }}</th>
+                  <th>{{ __('High availability', 'grcmanager') }}</th>
+                  <th>{{ __('Snapshots', 'grcmanager') }}</th>
+                  <th>{{ __('GLPI computer', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for vm in vms %}
+                  <tr>
+                     <td>
+                        <span class="fw-bold">{{ vm.name }}</span>
+                        <div class="small text-muted">{{ vm.source_name }}{% if vm.os %} · {{ vm.os }}{% endif %}</div>
+                        {% if vm.critical %}<span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-flame me-1"></i>{{ __('Critical', 'grcmanager') }}</span>{% endif %}
+                        {% if vm.is_template %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ __('Template', 'grcmanager') }}</span>{% endif %}
+                        {% for process in vm.processes %}<a class="badge bg-azure-subtle text-azure-emphasis me-1" href="{{ process.url }}"><i class="ti ti-building-factory-2 me-1"></i>{{ process.name }}</a>{% endfor %}
+                     </td>
+                     <td>{{ vm.host }}{% if vm.cluster %}<div class="small text-muted">{{ vm.cluster }}</div>{% endif %}</td>
+                     <td>{{ _self.badge(power_infos, vm.power) }}</td>
+                     <td>{{ _self.badge(ha_infos, vm.ha) }}</td>
+                     <td class="small">
+                        {% if vm.snapshot_count is null %}
+                           <span class="text-muted">{{ __('Not available', 'grcmanager') }}</span>
+                        {% elseif vm.snapshot_count == 0 %}
+                           0
+                        {% else %}
+                           {{ vm.snapshot_count }}
+                           {% if vm.snapshot_old %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-clock-exclamation me-1"></i>{{ vm.snapshot_label }}</span>{% endif %}
+                        {% endif %}
+                     </td>
+                     <td>{{ _self.computer(vm) }}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {# Hôtes. #}
+   {% if hosts is not empty %}
+      <div class="card mb-3" id="grc-virtualization-hosts-list">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-server me-2"></i>{{ __('Hosts', 'grcmanager') }}</h3>
+            <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ hosts|length }}</span></div>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Host', 'grcmanager') }}</th>
+                  <th>{{ __('Cluster', 'grcmanager') }}</th>
+                  <th>{{ __('State', 'grcmanager') }}</th>
+                  <th>{{ __('Virtual machines', 'grcmanager') }}</th>
+                  <th>{{ __('GLPI computer', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for host in hosts %}
+                  <tr>
+                     <td><span class="fw-bold">{{ host.name }}</span><div class="small text-muted">{{ host.source_name }}</div></td>
+                     <td>
+                        {{ host.cluster ?: '-' }}
+                        {% if host.ha_enabled is same as(true) %}<span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-shield-check me-1"></i>vSphere HA</span>{% elseif host.ha_enabled is same as(false) %}<span class="badge bg-orange-subtle text-orange-emphasis ms-1"><i class="ti ti-shield-off me-1"></i>{{ __('No high availability', 'grcmanager') }}</span>{% endif %}
+                     </td>
+                     <td><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ host.state ?: '-' }}</span></td>
+                     <td>{{ host.vms }}{% if host.critical > 0 %} <span class="badge bg-red-subtle text-red-emphasis ms-1"><i class="ti ti-flame me-1"></i>{{ __('%d critical', 'grcmanager')|format(host.critical) }}</span>{% endif %}</td>
+                     <td>{% if host.computer_url %}<a href="{{ host.computer_url }}">{{ host.name }}</a>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+
+   {# Lectures. #}
+   <div class="card mb-3" id="grc-virtualization-connection">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-plug me-2"></i>{{ __('Readings', 'grcmanager') }}</h3>
+      </div>
+      <div class="card-body">
+         {% for src in sources %}
+            <p class="small mb-2">
+               <span class="fw-bold me-1">{{ src.name }}</span>
+               {% if src.configured %}
+                  <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
+               {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-plug-x me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
+               {% endif %}
+               {% if src.date_label %}
+                  <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(src.date_label) }}</span>
+                  {{ __('%1$d host(s), %2$d VM(s).', 'grcmanager')|format(src.hosts, src.vms) }}
+                  {% if src.truncated %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ __('Only the first VMs were read', 'grcmanager') }}</span>{% endif %}
+               {% endif %}
+               {% if src.error_label %}<span class="d-block text-danger mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ src.error_label }}</span>{% endif %}
+            </p>
+         {% endfor %}
+         <p class="small mb-2">
+            <span class="badge {{ auto ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-refresh me-1"></i>{{ auto ? __('Read automatically every day', 'grcmanager') : __('Read on click only', 'grcmanager') }}</span>
+         </p>
+         <div class="d-flex flex-wrap gap-2">
+            {% if can_manage %}
+               <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  {% if any_configured %}
+                     <button type="submit" class="btn btn-primary" name="read_virtualization" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
+                  {% endif %}
+                  {% if readings %}
+                     <button type="submit" class="btn btn-outline-danger" name="clear_virtualization" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the readings', 'grcmanager') }}</button>
+                  {% endif %}
+               </form>
+            {% endif %}
+            <a class="btn btn-outline-secondary" href="{{ connector_url }}" id="grc-virtualization-settings"><i class="ti ti-settings me-1"></i>{{ __('Set up the connection', 'grcmanager') }}</a>
+         </div>
+      </div>
+   </div>
+
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <span class="text-muted small me-auto"><i class="ti ti-lock me-1"></i>{{ __('Read only: nothing is ever started or changed in Proxmox VE or vCenter from GLPI.', 'grcmanager') }}</span>
+   </div>
+</div>
