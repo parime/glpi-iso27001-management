@@ -111,7 +111,11 @@ final class PolicyConditionalTextTest extends GrcmanagerIntegrationTestCase
             PolicyApprovalConfig::QUORUM_KEY    => (string) Rules::QUORUM_ALL,
         ]);
         $policy = $this->policy();
-        PolicyVersion::setDesignated($policy, [['itemtype' => User::class, 'items_id' => $alice]], Rules::QUORUM_DEFAULT);
+        PolicyVersion::setDesignated(
+            $policy,
+            [['itemtype' => User::class, 'items_id' => $alice]],
+            Rules::QUORUM_DEFAULT
+        );
         $policy->getFromDB($policy->getID());
         $versionId = PolicyVersion::submit($policy, 'PHPUnit');
         $this->assertGreaterThan(0, $versionId);

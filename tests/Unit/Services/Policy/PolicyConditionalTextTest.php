@@ -21,7 +21,8 @@ final class PolicyConditionalTextTest extends TestCase
 
     public function testShownAndHiddenBlocksWithoutMarkersInTheResult(): void
     {
-        $text = "Intro.\n\n[[if framework:nis2]]\nNIS2 paragraph.\n[[endif]]\n\n[[if framework:dora]]\nDORA paragraph.\n"
+        $text = "Intro.\n\n[[if framework:nis2]]\nNIS2 paragraph.\n[[endif]]\n\n"
+            . "[[if framework:dora]]\nDORA paragraph.\n"
             . "[[endif]]\n\nEnd.";
         $result = Text::render($text, self::STATE);
 
@@ -37,7 +38,8 @@ final class PolicyConditionalTextTest extends TestCase
 
     public function testNegationUnknownConditionAndCaseInsensitiveMarkers(): void
     {
-        $text = "[[ IF NOT connector:veeam ]]\nManual check.\n[[ENDIF]]\n[[if connector:unknown_tool]]\nSecret.\n[[endif]]";
+        $text = "[[ IF NOT connector:veeam ]]\nManual check.\n[[ENDIF]]\n"
+            . "[[if connector:unknown_tool]]\nSecret.\n[[endif]]";
         $result = Text::render($text, self::STATE);
 
         self::assertSame('Manual check.', $result['text']);

@@ -686,7 +686,9 @@ class Policy extends PolicyBase
                     PolicyVersion::hasPending($this->getID())
                 ),
             // Issue #882 : blocs conditionnels (insertion sans syntaxe, aperçu des blocs masqués).
-            'condition_editable' => (bool) ($this->isNewItem() ? self::canCreate() : $this->can($this->getID(), UPDATE)),
+            'condition_editable' => (bool) ($this->isNewItem()
+                ? self::canCreate()
+                : $this->can($this->getID(), UPDATE)),
             'condition_choices'  => PolicyConditions::choices(),
             'condition_state'    => PolicyConditions::state(),
             'condition_open'     => PolicyConditionalText::openMarker('TYPE', 'KEY'),
