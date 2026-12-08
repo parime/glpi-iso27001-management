@@ -1,0 +1,159 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A token lets an assistant read the data with your rights. Create one per assistant or per computer; revoke it when you stop using it."
+msgstr "Ein Token erlaubt einem Assistenten, die Daten mit Ihren Rechten zu lesen. Erstellen Sie eines pro Assistent oder pro Computer; widerrufen Sie es, wenn Sie es nicht mehr verwenden."
+
+msgid "AI assistant (MCP)"
+msgstr "KI-Assistent (MCP)"
+
+msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", %4$d result(s)"
+msgstr "KI-Assistent (MCP): %1$s hat %2$s mit dem Token „%3$s“ aufgerufen, %4$d Ergebnis(se)"
+
+msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", call refused (unknown tool or invalid arguments)"
+msgstr "KI-Assistent (MCP): %1$s hat %2$s mit dem Token „%3$s“ aufgerufen, Aufruf abgelehnt (unbekanntes Werkzeug oder ungültige Argumente)"
+
+msgid "AI assistant (MCP): missing, invalid, expired or revoked token from %s"
+msgstr "KI-Assistent (MCP): fehlendes, ungültiges, abgelaufenes oder widerrufenes Token von %s"
+
+msgid "AI assistant (MCP): rate limit reached for the token \"%1$s\" of %2$s"
+msgstr "KI-Assistent (MCP): Aufruflimit für das Token „%1$s“ von %2$s erreicht"
+
+msgid "AI assistant (MCP): the account of the token \"%1$s\" is disabled or has no profile"
+msgstr "KI-Assistent (MCP): Das Konto des Tokens „%1$s“ ist deaktiviert oder hat kein Profil"
+
+msgid "AI assistant (MCP): too many failed attempts from %s, access refused"
+msgstr "KI-Assistent (MCP): zu viele Fehlversuche von %s, Zugriff verweigert"
+
+msgid "AI assistant"
+msgstr "KI-Assistent"
+
+msgid "Address of the MCP server"
+msgstr "Adresse des MCP-Servers"
+
+msgid "All tokens"
+msgstr "Alle Tokens"
+
+msgid "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence and your security incidents, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
+msgstr "Ein KI-Assistent Ihrer Wahl (auf Ihrem Computer installiert oder von einem vertrauenswürdigen Dienst bereitgestellt) kann Ihre Risiken, Ihre Erklärung zur Anwendbarkeit, die Liste Ihrer Nachweise und Ihre Sicherheitsvorfälle lesen, um Fragen wie „Welche hohen Risiken haben keine Behandlung?“ zu beantworten. Er verwendet das MCP-Protokoll (Model Context Protocol)."
+
+msgid "Ask a question, for example: \"List my high risks that have no treatment decision\"."
+msgstr "Stellen Sie eine Frage, zum Beispiel: „Liste meine hohen Risiken ohne Behandlungsentscheidung auf“."
+
+msgid "Calls allowed per minute and per token"
+msgstr "Erlaubte Aufrufe pro Minute und pro Token"
+
+msgid "Calls"
+msgstr "Aufrufe"
+
+msgid "Changing these settings requires the right to update the configuration of the plugin and the general configuration of GLPI."
+msgstr "Das Ändern dieser Einstellungen erfordert das Recht, die Konfiguration des Plugins und die allgemeine Konfiguration von GLPI zu ändern."
+
+msgid "Checks that the server answers and lists the tools available with your own rights."
+msgstr "Prüft, ob der Server antwortet, und listet die mit Ihren eigenen Rechten verfügbaren Werkzeuge auf."
+
+msgid "Connect an assistant"
+msgstr "Einen Assistenten verbinden"
+
+msgid "Copy this token now: it will not be shown again."
+msgstr "Kopieren Sie dieses Token jetzt: Es wird nicht noch einmal angezeigt."
+
+msgid "Create a token above and copy it."
+msgstr "Erstellen Sie oben ein Token und kopieren Sie es."
+
+msgid "Create a token"
+msgstr "Token erstellen"
+
+msgid "Data exposed"
+msgstr "Freigegebene Daten"
+
+msgid "Enable the MCP server"
+msgstr "MCP-Server aktivieren"
+
+msgid "Even for a domain exposed here, each person only gets what their GLPI rights already show them."
+msgstr "Auch bei einem hier freigegebenen Bereich erhält jede Person nur, was ihre GLPI-Rechte ihr bereits zeigen."
+
+msgid "Evidence (document names and validity dates, never the files)"
+msgstr "Nachweise (Dokumentnamen und Gültigkeitsdaten, niemals die Dateien)"
+
+msgid "For example: assistant on my laptop"
+msgstr "Zum Beispiel: Assistent auf meinem Laptop"
+
+msgid "GLPI never sends anything by itself: the assistant asks, GLPI answers. The assistant only sees what the owner of the token sees in GLPI (same rights, same entities) and can change nothing. Every call is written in Administration > Logs."
+msgstr "GLPI sendet nie etwas von sich aus: Der Assistent fragt, GLPI antwortet. Der Assistent sieht nur, was der Inhaber des Tokens in GLPI sieht (gleiche Rechte, gleiche Einheiten), und kann nichts ändern. Jeder Aufruf wird unter Verwaltung > Protokolle eingetragen."
+
+msgid "Generic example of a client configuration (the exact form depends on your assistant):"
+msgstr "Allgemeines Beispiel einer Client-Konfiguration (die genaue Form hängt von Ihrem Assistenten ab):"
+
+msgid "Give it the header \"Authorization\" with the value \"Bearer\" followed by a space and your token."
+msgstr "Geben Sie ihm den Header „Authorization“ mit dem Wert „Bearer“, gefolgt von einem Leerzeichen und Ihrem Token."
+
+msgid "In your assistant, add an MCP server of type \"HTTP\" (sometimes called \"Streamable HTTP\") with this address:"
+msgstr "Fügen Sie in Ihrem Assistenten einen MCP-Server vom Typ „HTTP“ (manchmal „Streamable HTTP“ genannt) mit dieser Adresse hinzu:"
+
+msgid "Last use"
+msgstr "Letzte Verwendung"
+
+msgid "Maximum validity of a token (days)"
+msgstr "Maximale Gültigkeit eines Tokens (Tage)"
+
+msgid "My tokens"
+msgstr "Meine Tokens"
+
+msgid "Name of the token"
+msgstr "Name des Tokens"
+
+msgid "No token has been created."
+msgstr "Es wurde kein Token erstellt."
+
+msgid "Protocol versions supported: %s. The token is sent only in the header, never in the address."
+msgstr "Unterstützte Protokollversionen: %s. Das Token wird nur im Header gesendet, niemals in der Adresse."
+
+msgid "Risks (register and risk records)"
+msgstr "Risiken (Register und Risikodatensätze)"
+
+msgid "See the access log"
+msgstr "Zugriffsprotokoll anzeigen"
+
+msgid "Statement of applicability and compliance by framework"
+msgstr "Erklärung zur Anwendbarkeit und Konformität pro Rahmenwerk"
+
+msgid "The MCP server answers (protocol versions %1$s). Tools available with your rights: %2$s."
+msgstr "Der MCP-Server antwortet (Protokollversionen %1$s). Mit Ihren Rechten verfügbare Werkzeuge: %2$s."
+
+msgid "The MCP server answers, but no data is exposed to you: check the data exposed and your rights."
+msgstr "Der MCP-Server antwortet, aber Ihnen werden keine Daten freigegeben: Prüfen Sie die freigegebenen Daten und Ihre Rechte."
+
+msgid "The MCP server did not answer as expected."
+msgstr "Der MCP-Server hat nicht wie erwartet geantwortet."
+
+msgid "The MCP server is disabled: enable it, save, then test again."
+msgstr "Der MCP-Server ist deaktiviert: Aktivieren Sie ihn, speichern Sie und testen Sie erneut."
+
+msgid "The MCP server is disabled: no token can be created."
+msgstr "Der MCP-Server ist deaktiviert: Es kann kein Token erstellt werden."
+
+msgid "This token cannot be revoked."
+msgstr "Dieses Token kann nicht widerrufen werden."
+
+msgid "Token created. Copy it now: it will not be shown again."
+msgstr "Token erstellt. Kopieren Sie es jetzt: Es wird nicht noch einmal angezeigt."
+
+msgid "Token revoked."
+msgstr "Token widerrufen."
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Tokens can be created once the MCP server is enabled."
+msgstr "Tokens können erstellt werden, sobald der MCP-Server aktiviert ist."
+
+msgid "What the assistant does with the data depends on the assistant: choose one whose data handling suits your organisation."
+msgstr "Was der Assistent mit den Daten macht, hängt vom Assistenten ab: Wählen Sie einen, dessen Datenverarbeitung zu Ihrer Organisation passt."
+
+msgid "You have no token."
+msgstr "Sie haben kein Token."
+
+msgid "Test the server"
+msgstr "Server testen"
