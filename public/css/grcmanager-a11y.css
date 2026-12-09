@@ -317,6 +317,15 @@ main#page:has(.grcmanager-regpriv) :is(.grcmanager-regpriv, .card-body)
 
 /* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */
 main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline: 2px solid var(--tblr-primary, #206bc4);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline-color: #fff;
+}
+
+/*
  * 10. Gouvernance (#1068) : pages de la rubrique (exigences du SMSI, contexte, responsabilités,
  *     compétences et fonctions, politiques et procédures, formations, objectifs, revues de
  *     direction, dérogations, décisions déléguées), repérées par la classe grcmanager-governance
@@ -414,7 +423,6 @@ main#page:has(.grcmanager-governance) .btn-warning {
     outline-offset: 2px;
 }
 
-[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
 [data-glpi-theme-dark="1"] .grcmanager-myspace :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
     outline-color: #fff;
 }
