@@ -38,12 +38,25 @@ namespace GlpiPlugin\Grcmanager\Services\Policy;
  * (« framework:nis2 » => vrai ou faux). Une condition absente de l'état est inconnue : son bloc est
  * masqué et signalé à l'auteur. Les blocs peuvent s'imbriquer ; un repère orphelin est signalé et
  * n'est jamais affiché. Les repères disparaissent toujours du texte rendu.
+ *
+ * Issue #1429 : conditions « module » (module de GRC activé) et « entité » (entity:12, l'entité
+ * seule ; entity_tree:12, l'entité et ses sous-entités). Les blocs d'entité peuvent être laissés
+ * « en attente » (render(..., deferred: les types d'entité)) : leurs repères restent dans le texte
+ * rendu, pour être résolus plus tard selon l'entité du lecteur.
  */
 final class PolicyConditionalText
 {
     public const TYPE_FRAMEWORK = 'framework';
     public const TYPE_CONNECTOR = 'connector';
-    public const TYPES = [self::TYPE_FRAMEWORK, self::TYPE_CONNECTOR];
+    public const TYPE_MODULE = 'module';
+    public const TYPE_ENTITY = 'entity';
+    public const TYPE_ENTITY_TREE = 'entity_tree';
+    /** entity_tree avant entity : le motif prend le nom le plus long. */
+    public const TYPES = [
+        self::TYPE_FRAMEWORK, self::TYPE_CONNECTOR, self::TYPE_MODULE, self::TYPE_ENTITY_TREE, self::TYPE_ENTITY,
+    ];
+    /** Conditions résolues selon l'entité du lecteur. */
+    public const ENTITY_TYPES = [self::TYPE_ENTITY, self::TYPE_ENTITY_TREE];
 
     /** Motif d'une clé de condition : celui des clés de référentiels et de connecteurs. */
     private const KEY = '[a-z0-9_]{1,64}';
@@ -52,6 +65,7 @@ final class PolicyConditionalText
     public const REASON_HIDDEN = 'hidden';
     public const REASON_UNKNOWN = 'unknown';
     public const REASON_PARENT_HIDDEN = 'parent_hidden';
+    public const REASON_DEFERRED = 'deferred';
 
     public const ERROR_UNCLOSED = 'unclosed';
     public const ERROR_ORPHAN_END = 'orphan_end';
@@ -110,6 +124,7 @@ final class PolicyConditionalText
      * Rend le texte selon l'état des conditions.
      *
      * @param array<string, bool> $state condition (« framework:nis2 ») => vraie ou fausse
+     * @param list<string> $deferred types laissés en attente : repères gardés, contenu visible
      * @return array{
      *     text: string,
      *     blocks: list<array{type: string, key: string, negated: bool, line: int, depth: int,
@@ -117,7 +132,7 @@ final class PolicyConditionalText
      *     errors: list<array{error: string, line: int}>
      * }
      */
-    public static function render(string $text, array $state): array
+    public static function render(string $text, array $state, array $deferred = []): array
     {
         $lines = explode("\n", str_replace("\r\n", "\n", $text));
         $out = [];
@@ -128,6 +143,25 @@ final class PolicyConditionalText
         foreach ($lines as $index => $line) {
             $parsed = self::parseLine($line);
             $visible = self::allShown($stack, $blocks);
+            if ($parsed['kind'] === 'open' && in_array($parsed['type'], $deferred, true)) {
+                $blocks[] = [
+                    'type'     => $parsed['type'],
+                    'key'      => $parsed['key'],
+                    'negated'  => $parsed['negated'],
+                    'line'     => $index + 1,
+                    'depth'    => count($stack),
+                    'shown'    => $visible,
+                    'reason'   => $visible ? self::REASON_DEFERRED : self::REASON_PARENT_HIDDEN,
+                    'excerpt'  => '',
+                    'own'      => true,
+                    'deferred' => true,
+                ];
+                $stack[] = count($blocks) - 1;
+                if ($visible) {
+                    $out[] = self::openMarker($parsed['type'], $parsed['key'], $parsed['negated']);
+                }
+                continue;
+            }
             if ($parsed['kind'] === 'open') {
                 $id = self::conditionId($parsed['type'], $parsed['key']);
                 $known = array_key_exists($id, $state);
@@ -147,6 +181,7 @@ final class PolicyConditionalText
                     'excerpt' => '',
                     // Valeur brute, gardée pour la raison affichée (condition réalisée ou non).
                     'own'     => $shown,
+                    'deferred' => false,
                 ];
                 $stack[] = count($blocks) - 1;
                 continue;
@@ -155,7 +190,10 @@ final class PolicyConditionalText
                 if ($stack === []) {
                     $errors[] = ['error' => self::ERROR_ORPHAN_END, 'line' => $index + 1];
                 } else {
-                    array_pop($stack);
+                    $closed = $blocks[(int) array_pop($stack)];
+                    if ($closed['deferred'] && $closed['shown']) {
+                        $out[] = self::closeMarker();
+                    }
                 }
                 continue;
             }
@@ -171,8 +209,14 @@ final class PolicyConditionalText
         foreach ($stack as $open) {
             $errors[] = ['error' => self::ERROR_UNCLOSED, 'line' => $blocks[$open]['line']];
         }
+        foreach ($stack as $open) {
+            // Bloc en attente jamais fermé : fermé à la fin, pour qu'il reste lisible plus tard.
+            if ($blocks[$open]['deferred'] && $blocks[$open]['shown']) {
+                $out[] = self::closeMarker();
+            }
+        }
         foreach ($blocks as &$block) {
-            unset($block['own']);
+            unset($block['own'], $block['deferred']);
         }
         unset($block);
 
@@ -187,10 +231,42 @@ final class PolicyConditionalText
      * Texte rendu seul.
      *
      * @param array<string, bool> $state
+     * @param list<string> $deferred
      */
-    public static function renderText(string $text, array $state): string
+    public static function renderText(string $text, array $state, array $deferred = []): string
     {
-        return self::hasMarkers($text) ? self::render($text, $state)['text'] : $text;
+        return self::hasMarkers($text) ? self::render($text, $state, $deferred)['text'] : $text;
+    }
+
+    /**
+     * Issue #1429 : nombre de blocs masqués par leur propre condition (fausse ou inconnue). Un bloc
+     * imbriqué dans un bloc masqué n'est pas compté une seconde fois ; un bloc en attente non plus.
+     *
+     * @param list<array{reason: string}> $blocks blocs rendus par render()
+     */
+    public static function hiddenCount(array $blocks): int
+    {
+        return count(array_filter(
+            $blocks,
+            static fn (array $block): bool => in_array($block['reason'], [self::REASON_HIDDEN, self::REASON_UNKNOWN], true)
+        ));
+    }
+
+    /**
+     * Issue #1429 : lignes d'un texte rendu dont les blocs d'entité sont en attente, pour un document
+     * lu par les approbateurs : repère d'ouverture, de fermeture, ou texte.
+     *
+     * @return list<array{kind: 'open', type: string, key: string, negated: bool}|array{kind: 'close'}|array{kind: 'text', text: string}>
+     */
+    public static function lines(string $text): array
+    {
+        $lines = [];
+        foreach (explode("\n", str_replace("\r\n", "\n", $text)) as $line) {
+            $parsed = self::parseLine($line);
+            $lines[] = $parsed['kind'] === 'text' ? ['kind' => 'text', 'text' => $line] : $parsed;
+        }
+
+        return $lines;
     }
 
     /**
