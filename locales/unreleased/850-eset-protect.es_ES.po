@@ -1,0 +1,189 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d ESET PROTECT detections waiting to be reviewed for this computer."
+msgstr "%d detecciones de ESET PROTECT pendientes de revisión para este equipo."
+
+msgid "%d computer(s) with a critical problem (attention required)"
+msgstr "%d equipo(s) con un problema crítico (intervención necesaria)"
+
+msgid "%d computer(s) with a problem to fix (attention recommended)"
+msgstr "%d equipo(s) con un problema que corregir (intervención recomendada)"
+
+msgid "%d device(s) known but not managed (enrollment pending or failed)"
+msgstr "%d dispositivo(s) conocido(s) pero no gestionado(s) (inscripción pendiente o fallida)"
+
+msgid "A computer counts as covered when it is enrolled and has synchronized with ESET PROTECT in the last %d days. The detections read this way do not carry any MITRE ATT&CK technique (ESET does not provide them in this list): add them on the incident if needed."
+msgstr "Un equipo se considera cubierto cuando está inscrito y se ha sincronizado con ESET PROTECT en los últimos %d días. Las detecciones leídas así no incluyen ninguna técnica MITRE ATT&CK (ESET no las da en esta lista): añádalas en el incidente si es necesario."
+
+msgid "Canada (CA)"
+msgstr "Canadá (CA)"
+
+msgid "Choose the region of your ESET PROTECT account."
+msgstr "Elija la región de su cuenta de ESET PROTECT."
+
+msgid "Choose the region where your ESET PROTECT console is hosted, enter the email and the password of this user, save, then click \"Test the connection\"."
+msgstr "Elija la región donde está alojada su consola de ESET PROTECT, introduzca el correo electrónico y la contraseña de este usuario, guarde y haga clic en «Probar la conexión»."
+
+msgid "Computer name in ESET PROTECT"
+msgstr "Nombre del equipo en ESET PROTECT"
+
+msgid "Connection to ESET PROTECT succeeded: %1$s managed computer(s) and %2$s detection(s) visible."
+msgstr "Conexión con ESET PROTECT correcta: %1$s equipo(s) gestionado(s) y %2$s detección(es) visibles."
+
+msgid "Detections"
+msgstr "Detecciones"
+
+msgid "ESET Connect could not be reached: check the outgoing connections of the GLPI server (HTTPS, port 443) and its proxy."
+msgstr "No se puede contactar con ESET Connect: compruebe las conexiones salientes del servidor GLPI (HTTPS, puerto 443) y su proxy."
+
+msgid "ESET Connect is still preparing the answer: the next run tries again."
+msgstr "ESET Connect aún está preparando la respuesta: la próxima ejecución lo intentará de nuevo."
+
+msgid "ESET Connect is unavailable or under maintenance: the next run tries again."
+msgstr "ESET Connect no está disponible o está en mantenimiento: la próxima ejecución lo intentará de nuevo."
+
+msgid "ESET Connect limits the number of requests (429): the next run resumes where this one stopped."
+msgstr "ESET Connect limita el número de solicitudes (429): la próxima ejecución continuará donde se detuvo esta."
+
+msgid "ESET Connect returned an error."
+msgstr "ESET Connect devolvió un error."
+
+msgid "ESET Connect sent an unexpected answer."
+msgstr "ESET Connect envió una respuesta inesperada."
+
+msgid "ESET PROTECT connector"
+msgstr "Conector de ESET PROTECT"
+
+msgid "ESET PROTECT coverage"
+msgstr "Cobertura de ESET PROTECT"
+
+msgid "ESET PROTECT detections to review"
+msgstr "Detecciones de ESET PROTECT por revisar"
+
+msgid "ESET PROTECT detections"
+msgstr "Detecciones de ESET PROTECT"
+
+msgid "ESET PROTECT knows this computer but does not manage it (enrollment not finished)."
+msgstr "ESET PROTECT conoce este equipo pero no lo gestiona (inscripción no terminada)."
+
+msgid "ESET PROTECT read: %1$d new detection(s) to review, %2$d managed computer(s)."
+msgstr "Lectura de ESET PROTECT: %1$d detección(es) nueva(s) por revisar, %2$d equipo(s) gestionado(s)."
+
+msgid "ESET PROTECT reports %d problem(s) on this computer."
+msgstr "ESET PROTECT indica %d problema(s) en este equipo."
+
+msgid "ESET PROTECT settings saved."
+msgstr "Ajustes de ESET PROTECT guardados."
+
+msgid "ESET PROTECT: reads the managed computers and new detections (read only)"
+msgstr "ESET PROTECT: lee los equipos gestionados y las nuevas detecciones (solo lectura)"
+
+msgid "ESET components: %s"
+msgstr "Componentes de ESET: %s"
+
+msgid "ESET refused the API user (401): check the email, the password, the region and that Integrations is turned on for this user."
+msgstr "ESET rechazó el usuario de la API (401): compruebe el correo electrónico, la contraseña, la región y que «Integrations» esté activado para este usuario."
+
+msgid "Email of the API user"
+msgstr "Correo electrónico del usuario de la API"
+
+msgid "Encrypted with the GLPI key, sent only to the ESET sign-in service of the region to get a one-hour token, never displayed again nor logged."
+msgstr "Cifrada con la clave de GLPI, enviada solo al servicio de inicio de sesión de ESET de la región para obtener un token de una hora, nunca se vuelve a mostrar ni se registra."
+
+msgid "Endpoint protection (ESET PROTECT)"
+msgstr "Protección del puesto (ESET PROTECT)"
+
+msgid "Enter the email and the password of the ESET API user first."
+msgstr "Introduzca primero el correo electrónico y la contraseña del usuario de la API de ESET."
+
+msgid "Entity of the detections whose computer is not found in GLPI"
+msgstr "Entidad de las detecciones cuyo equipo no se encuentra en GLPI"
+
+msgid "Europe (EU)"
+msgstr "Europa (EU)"
+
+msgid "Every hour, the detections of ESET PROTECT (malware, blocked attacks, suspicious activity...) are fetched through ESET Connect and proposed as security incidents on the EDR import screen: nothing is created without your validation. The managed computers are matched with the GLPI computers (serial number, then exact name), with their status. Nothing is ever sent to ESET (no task, no isolation, no detection resolved)."
+msgstr "Cada hora, las detecciones de ESET PROTECT (software malicioso, ataques bloqueados, actividad sospechosa...) se leen a través de ESET Connect y se proponen como incidentes de seguridad en la pantalla de importación EDR: nada se crea sin su validación. Los equipos gestionados se asocian con los equipos de GLPI (número de serie y luego nombre exacto), con su estado. Nunca se envía nada a ESET (ni tareas, ni aislamiento, ni detecciones resueltas)."
+
+msgid "Fetch automatically from ESET PROTECT"
+msgstr "Leer automáticamente ESET PROTECT"
+
+msgid "From the last reading of ESET PROTECT: a computer is covered when a device enrolled and synchronized recently is matched with it (serial number or exact name)."
+msgstr "Según la última lectura de ESET PROTECT: un equipo está cubierto cuando se le asocia un dispositivo inscrito y sincronizado recientemente (número de serie o nombre exacto)."
+
+msgid "Germany (DE)"
+msgstr "Alemania (DE)"
+
+msgid "Give this user read access only, as shown below. The new user accepts the invitation and signs in to ESET PROTECT Hub once before the API answers."
+msgstr "Dé a este usuario acceso de solo lectura, como se indica abajo. El nuevo usuario acepta la invitación e inicia sesión una vez en ESET PROTECT Hub antes de que la API responda."
+
+msgid "In ESET PROTECT Hub (or ESET Business Account), a superuser adds a dedicated user for the API and turns on \"Integrations\" for it. The superuser account itself cannot be used."
+msgstr "En ESET PROTECT Hub (o ESET Business Account), un superusuario añade un usuario dedicado a la API y activa «Integrations» para él. La propia cuenta de superusuario no puede usarse."
+
+msgid "Japan (JPN)"
+msgstr "Japón (JPN)"
+
+msgid "Location of your ESET PROTECT console."
+msgstr "Ubicación de su consola de ESET PROTECT."
+
+msgid "Managed by ESET PROTECT, no problem reported, no detection waiting."
+msgstr "Gestionado por ESET PROTECT, sin problemas indicados, sin detecciones pendientes."
+
+msgid "Managed computers"
+msgstr "Equipos gestionados"
+
+msgid "Match the managed computers with GLPI and follow their status"
+msgstr "Asociar los equipos gestionados con GLPI y seguir su estado"
+
+msgid "No ESET PROTECT computer matched this computer."
+msgstr "Ningún equipo de ESET PROTECT se ha asociado con este equipo."
+
+msgid "No ESET PROTECT detection waiting for review."
+msgstr "Ninguna detección de ESET PROTECT pendiente de revisión."
+
+msgid "Not available for this ESET account"
+msgstr "No disponible para esta cuenta de ESET"
+
+msgid "Permission of the API user"
+msgstr "Permiso del usuario de la API"
+
+msgid "Propose the detections as security incidents"
+msgstr "Proponer las detecciones como incidentes de seguridad"
+
+msgid "Region"
+msgstr "Región"
+
+msgid "Right missing: give this permission to the API user"
+msgstr "Falta un permiso: dé este permiso al usuario de la API"
+
+msgid "Sign in to ESET Connect with the API user"
+msgstr "Iniciar sesión en ESET Connect con el usuario de la API"
+
+msgid "The ESET API user is not allowed to read this information (403): give it read access to the computers (Groups & Computers: Read)."
+msgstr "El usuario de la API de ESET no tiene permiso para leer esta información (403): dele acceso de lectura a los equipos (Groups & Computers: Read)."
+
+msgid "The address of ESET Connect was refused as an internal address: check the DNS of the GLPI server."
+msgstr "La dirección de ESET Connect se rechazó como dirección interna: compruebe el DNS del servidor GLPI."
+
+msgid "The dedicated user with \"Integrations\" turned on."
+msgstr "El usuario dedicado, con «Integrations» activado."
+
+msgid "The detections read from ESET PROTECT are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr "Las detecciones leídas de ESET PROTECT se revisan, y una lectura puede lanzarse en cualquier momento, en Asistencia > Incidentes de seguridad > Importación de alertas EDR."
+
+msgid "This computer has not synchronized with ESET PROTECT recently: it may no longer be protected."
+msgstr "Este equipo no se ha sincronizado con ESET PROTECT recientemente: puede que ya no esté protegido."
+
+msgid "This information is not available for this ESET account (404)."
+msgstr "Esta información no está disponible para esta cuenta de ESET (404)."
+
+msgid "Tick the detections that deserve a security incident: each one becomes an incident with its computer and its category. ESET does not give any MITRE ATT&CK technique in this list: add it on the incident if needed. The others can be set aside. Nothing is changed in ESET PROTECT."
+msgstr "Marque las detecciones que merecen un incidente de seguridad: cada una se convierte en un incidente con su equipo y su categoría. ESET no da ninguna técnica MITRE ATT&CK en esta lista: añádala en el incidente si es necesario. Las demás pueden descartarse. No se modifica nada en ESET PROTECT."
+
+msgid "Turns on the automatic action that reads ESET PROTECT every hour. Off by default."
+msgstr "Activa la acción automática que lee ESET PROTECT cada hora. Desactivada por defecto."
+
+msgid "United States (US)"
+msgstr "Estados Unidos (US)"
