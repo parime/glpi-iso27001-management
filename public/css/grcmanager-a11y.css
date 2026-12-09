@@ -281,6 +281,9 @@ main#page:has(.grcmanager-controls) a.badge {
     justify-content: center;
     min-height: 24px;
     min-width: 24px;
+}
+
+/*
  * 10. Gouvernance (#1068) : pages de la rubrique (exigences du SMSI, contexte, responsabilités,
  *     compétences et fonctions, politiques et procédures, formations, objectifs, revues de
  *     direction, dérogations, décisions déléguées), repérées par la classe grcmanager-governance
