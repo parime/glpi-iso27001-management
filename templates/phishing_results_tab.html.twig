@@ -12,11 +12,14 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #604 : onglet « Résultats » d'une campagne de simulation d'hameçonnage. Taux pour qui lit la
    campagne ; détail par personne et lignes non rapprochées avec le droit des registres sensibles. #}
 {% macro step(value, class) %}{% if value %}<span class="badge {{ class }}">{{ __('Yes') }}</span>{% else %}<span class="text-secondary">{{ __('No') }}</span>{% endif %}{% endmacro %}
 <div class="card mb-3">
-   <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-bar me-2"></i>{{ __('Rates of the campaign', 'grcmanager') }}</h3></div>
+   <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-bar me-2"></i>{{ __('Rates of the campaign', 'grcmanager') }}</h2></div>
    <div class="card-body">
       {% include '@grcmanager/_phishing_rates.html.twig' with {'summary': summary} only %}
       {% if summary.imported %}
@@ -54,7 +57,7 @@
    {% endif %}
 
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Results per person', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Results per person', 'grcmanager') }}</h2></div>
       {% if rows is empty %}
          <div class="card-body text-secondary">{{ summary.anonymized ? __('The individual results have been deleted.', 'grcmanager') : __('No person matched yet.', 'grcmanager') }}</div>
       {% else %}
@@ -89,7 +92,7 @@
 
    {% if unmatched is not empty %}
       <div class="card mb-3 border-warning">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-user-question me-2"></i>{{ _n('%d line not matched', '%d lines not matched', unmatched|length, 'grcmanager')|format(unmatched|length) }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-user-question me-2"></i>{{ _n('%d line not matched', '%d lines not matched', unmatched|length, 'grcmanager')|format(unmatched|length) }}</h2></div>
          <div class="card-body">
             <p class="text-secondary small">{{ __('No single active GLPI user of the entity of the campaign has this email address or login. Correct the address in GLPI (or in the file), then import the file again. These lines still count in the rates.', 'grcmanager') }}</p>
             <table class="table table-sm mb-0">
@@ -107,7 +110,7 @@
 
 {% if can_import %}
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the results', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the results', 'grcmanager') }}</h2></div>
       <div class="card-body">
          <form method="post" action="{{ import_url }}" enctype="multipart/form-data">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">

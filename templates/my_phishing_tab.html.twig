@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #604 : « Mes simulations d'hameçonnage », dans les préférences de l'utilisateur connecté. #}
 {% macro step(value) %}{% if value %}{{ __('Yes') }}{% else %}<span class="text-secondary">{{ __('No') }}</span>{% endif %}{% endmacro %}
 <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('Your results in the phishing simulations of your organization. They help you spot the traps; they are seen only by you and by the people in charge of information security.', 'grcmanager') }}</div>

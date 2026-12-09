@@ -275,6 +275,20 @@ main#page:has(.grcmanager-people) .btn-success {
     background-color: #1f7a2e;
 }
 
+/* Champs en lecture seule des fiches (fuite de données d'une exposition) : gris #737a85 sur #eff0f1
+   (3,8:1), écrits dans la couleur du texte. */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) .form-control[readonly] {
+    color: var(--tblr-body-color, #1d273b);
+}
+
+/* Bouton plein « avertissement » (« Planifier une formation » après une campagne d'hameçonnage) :
+   texte blanc sur orange (2,1:1), écrit en noir sur le même orange (WCAG 1.4.3). */
+main#page:has(.grcmanager-people) .btn-warning {
+    --tblr-btn-color: #1d1d1d;
+    --tblr-btn-hover-color: #1d1d1d;
+    color: #1d1d1d;
+}
+
 /*
  * Thème sombre : textes « emphasis » et couleurs vives hors badges (raisons « à retirer » d'une revue
  * des accès, taux de couverture MFA, scores de l'audit de l'Active Directory), qui gardent la teinte
