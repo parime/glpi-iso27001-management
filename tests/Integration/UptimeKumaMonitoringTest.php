@@ -71,7 +71,8 @@ final class UptimeKumaMonitoringTest extends GrcmanagerIntegrationTestCase
             'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
             'glpiactive_entity'         => $_SESSION['glpiactive_entity'],
         ];
-        $this->now = (int) strtotime($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'));
+        // Issue #1400 : même instant pour les pulsations simulées et pour read().
+        $this->now = $this->freezeClock();
         $this->suffix = (string) random_int(1000, 9999);
         $this->entity = $this->createTestEntity(0, 'PhpUnitDemo Kuma ' . $this->suffix);
         $this->hiddenEntity = $this->createTestEntity(0, 'PhpUnitDemo Kuma cachée ' . $this->suffix);

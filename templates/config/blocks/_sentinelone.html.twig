@@ -30,6 +30,32 @@
     <p class="text-muted">
       {{ __('Every hour, the threats and alerts detected by SentinelOne are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The agents are matched with the GLPI computers (serial number, then exact name) and the application vulnerabilities join the fleet vulnerabilities. Nothing is ever sent to SentinelOne (no isolation, no resolution).', 'grcmanager') }}
     </p>
+    {# Issue #1084 : droits exigés par chaque lecture, d'après la spécification de l'API publiée par
+       SentinelOne (x-s1-required-permissions ; sources dans SentinelOneClient). #}
+    <p class="small mb-1"><strong>{{ __('Before you start', 'grcmanager') }}</strong></p>
+    <ol class="small text-muted">
+      <li>{{ __('In the SentinelOne console, create a service user with a read-only role (Viewer) on the accounts or sites to follow, and generate its API token.', 'grcmanager') }}</li>
+      <li>{{ __('Its role must include the rights of the list below. Alerts and vulnerabilities also depend on your SentinelOne contract: without them, the other readings still work.', 'grcmanager') }}</li>
+      <li>{{ __('Save, then click "Test the connection": each reading below is tried once and its status shown.', 'grcmanager') }}</li>
+    </ol>
+    {% set check_labels = {
+      'agents': __('Match the protected computers with GLPI', 'grcmanager'),
+      'threats': __('Propose the threats as security incidents', 'grcmanager'),
+      'alerts': __('Propose the alerts of the detection rules (STAR) as security incidents', 'grcmanager'),
+      'vulnerabilities': __('Follow the vulnerabilities of the installed applications', 'grcmanager'),
+    } %}
+    <div class="table-responsive mb-3">
+      {# Issue #850 : tableau des prérequis commun aux connecteurs EDR. #}
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: s1.checks,
+        check_labels: check_labels,
+        hint_id: 'grc-s1-checks-hint',
+        permission_header: __('Right of the SentinelOne role', 'grcmanager'),
+        missing_label: __('Right missing: add it to the role of the service user', 'grcmanager'),
+        unavailable_label: __('Not offered by this console: check your SentinelOne contract', 'grcmanager'),
+      }, with_context = false) }}
+      <p class="form-hint mb-0">{{ __('The alerts read this way do not carry any MITRE ATT&CK tactic or technique (SentinelOne does not provide them in this list): add them on the incident if needed. The threats do carry them.', 'grcmanager') }}</p>
+    </div>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="form-check form-switch mb-2">

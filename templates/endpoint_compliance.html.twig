@@ -1,0 +1,223 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #839 : conformité des postes lue dans Microsoft Intune et Defender for Endpoint (A.8.1, A.8.7, A.8.8,
+   A.8.24), ordinateurs des entités de la personne. Lecture seule : rien n'est lancé ni modifié dans Intune ou
+   Defender ; aucun secret n'est réaffiché. #}
+{% macro stat_card(id, icon, color, value, title, help) %}
+   <div class="col-sm-6 col-lg"><div class="card card-sm h-100"><div class="card-body">
+      <div class="d-flex align-items-center">
+         <span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis me-2 fs-3"><i class="{{ icon }}"></i></span>
+         <div>
+            <div class="fw-bold fs-3" id="{{ id }}">{{ value }}</div>
+            <div class="small">{{ title }}</div>
+         </div>
+      </div>
+      {% if help %}<div class="small text-muted mt-1">{{ help }}</div>{% endif %}
+   </div></div></div>
+{% endmacro %}
+{% macro badge(infos, key) %}
+   {% set info = infos[key]|default(null) %}
+   {% if info %}
+      <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
+   {% elseif key %}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ key }}</span>
+   {% else %}
+      <span class="text-muted">-</span>
+   {% endif %}
+{% endmacro %}
+{% macro device_rows(devices, compliance_infos, exposure_infos) %}
+   {% for d in devices %}
+      <tr>
+         <td>
+            <span class="fw-bold">{{ d.name ?: d.key }}</span>
+            <div class="small text-muted">{{ d.source_name }}{% if d.os %} · {{ d.os }}{% endif %}{% if d.serial %} · {{ d.serial }}{% endif %}</div>
+         </td>
+         <td>
+            {% if d.source == 'intune' %}
+               {{ _self.badge(compliance_infos, d.compliance) }}
+               {% if d.encrypted is same as(false) %}
+                  <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-lock-open me-1"></i>{{ __('Not encrypted', 'grcmanager') }}</span>
+               {% elseif d.encrypted is same as(true) %}
+                  <span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-lock me-1"></i>{{ __('Encrypted', 'grcmanager') }}</span>
+               {% endif %}
+            {% else %}
+               {{ _self.badge(exposure_infos, d.exposure) }}
+               {% if d.health and d.health != 'Active' %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-antenna-bars-off me-1"></i>{{ __('Sensor: %s', 'grcmanager')|format(d.health) }}</span>
+               {% endif %}
+            {% endif %}
+         </td>
+         <td class="small">
+            {% if d.sync_label %}{{ d.sync_label }}{% else %}<span class="text-muted">-</span>{% endif %}
+            {% if d.stale %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Old', 'grcmanager') }}</span>{% endif %}
+         </td>
+         <td>
+            {% if d.source == 'defender' %}
+               {% if d.vuln_total > 0 %}
+                  {{ d.vuln_total }}
+                  {% if d.vuln_critical > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1">{{ __('%d critical', 'grcmanager')|format(d.vuln_critical) }}</span>{% endif %}
+                  {% if d.vuln_high > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis ms-1">{{ __('%d high', 'grcmanager')|format(d.vuln_high) }}</span>{% endif %}
+                  {% if d.cves is not empty %}<div class="small text-muted">{{ d.cves|slice(0, 5)|join(', ') }}</div>{% endif %}
+               {% else %}
+                  0
+               {% endif %}
+            {% else %}
+               <span class="text-muted">-</span>
+            {% endif %}
+         </td>
+         <td>
+            {% if d.computer_url %}
+               <a href="{{ d.computer_url }}">{{ d.name ?: d.key }}</a>
+            {% else %}
+               <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-help-hexagon me-1"></i>{{ __('Missing from GLPI', 'grcmanager') }}</span>
+            {% endif %}
+         </td>
+      </tr>
+   {% endfor %}
+{% endmacro %}
+{% macro device_table(id, devices, compliance_infos, exposure_infos) %}
+   <div class="table-responsive">
+      <table class="table table-vcenter card-table" id="{{ id }}">
+         <thead><tr>
+            <th>{{ __('Device', 'grcmanager') }}</th>
+            <th>{{ __('State', 'grcmanager') }}</th>
+            <th>{{ __('Last report', 'grcmanager') }}</th>
+            <th>{{ __('Vulnerabilities', 'grcmanager') }}</th>
+            <th>{{ __('GLPI computer', 'grcmanager') }}</th>
+         </tr></thead>
+         <tbody>{{ _self.device_rows(devices, compliance_infos, exposure_infos) }}</tbody>
+      </table>
+   </div>
+{% endmacro %}
+
+<div id="grc-endpoint-compliance">
+   <div class="row row-cards mb-3">
+      {{ _self.stat_card('grc-endpoint-intune', 'ti ti-device-laptop', summary.intune > 0 ? 'azure' : 'secondary', summary.intune, __('Devices managed by Intune', 'grcmanager'), __('%d compliant', 'grcmanager')|format(summary.compliant)) }}
+      {{ _self.stat_card('grc-endpoint-noncompliant', 'ti ti-circle-x', summary.non_compliant > 0 ? 'danger' : 'success', summary.non_compliant, __('Not compliant', 'grcmanager'), __('Including the grace period', 'grcmanager')) }}
+      {{ _self.stat_card('grc-endpoint-unencrypted', 'ti ti-lock-open', summary.unencrypted > 0 ? 'danger' : 'success', summary.unencrypted, __('Not encrypted', 'grcmanager'), __('Encryption reported off by Intune', 'grcmanager')) }}
+      {{ _self.stat_card('grc-endpoint-stale', 'ti ti-clock-exclamation', summary.stale > 0 ? 'warning' : 'success', summary.stale, __('No synchronisation for a long time', 'grcmanager'), __('More than %d days', 'grcmanager')|format(summary.stale_days)) }}
+      {{ _self.stat_card('grc-endpoint-unmanaged-intune', 'ti ti-device-desktop-off', summary.unmanaged_intune > 0 ? 'orange' : 'success', summary.unmanaged_intune, __('GLPI computers missing from Intune', 'grcmanager'), __('Not managed', 'grcmanager')) }}
+   </div>
+   <div class="row row-cards mb-3">
+      {{ _self.stat_card('grc-endpoint-defender', 'ti ti-shield', summary.defender > 0 ? 'azure' : 'secondary', summary.defender, __('Machines seen by Defender', 'grcmanager'), __('%d sensor(s) not active', 'grcmanager')|format(summary.inactive)) }}
+      {{ _self.stat_card('grc-endpoint-exposure', 'ti ti-flame', summary.high_exposure > 0 ? 'danger' : 'success', summary.high_exposure, __('High exposure', 'grcmanager'), __('Exposure level evaluated by Defender', 'grcmanager')) }}
+      {{ _self.stat_card('grc-endpoint-critical', 'ti ti-bug', summary.critical_vulns > 0 ? 'danger' : 'success', summary.critical_vulns, __('With a critical vulnerability', 'grcmanager'), __('Severity given by Defender', 'grcmanager')) }}
+      {{ _self.stat_card('grc-endpoint-unmanaged-defender', 'ti ti-shield-off', summary.unmanaged_defender > 0 ? 'orange' : 'success', summary.unmanaged_defender, __('GLPI computers missing from Defender', 'grcmanager'), __('No sensor', 'grcmanager')) }}
+   </div>
+
+   {% if not any_enabled %}
+      <div class="alert alert-info d-flex align-items-start gap-2 mb-3" id="grc-endpoint-disabled">
+         <i class="ti ti-info-circle fs-2"></i>
+         <div>{{ __('The reading of Intune and Defender for Endpoint is not enabled: in the configuration, Connectors tab, set up the Microsoft Entra ID application and tick the readings to make.', 'grcmanager') }}</div>
+      </div>
+   {% elseif not readings %}
+      <div class="alert alert-info d-flex align-items-start gap-2 mb-3" id="grc-endpoint-empty">
+         <i class="ti ti-info-circle fs-2"></i>
+         <div>{{ __('Nothing has been read from Intune or Defender for Endpoint yet: click "Read now".', 'grcmanager') }}</div>
+      </div>
+   {% endif %}
+
+   {# Postes à traiter. #}
+   <div class="card mb-3" id="grc-endpoint-issues">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-alert-triangle me-2"></i>{{ __('Workstations to deal with', 'grcmanager') }}</h3>
+         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_issues }}</span></div>
+      </div>
+      <div class="card-body small pb-0 text-muted">{{ __('Not compliant, not encrypted, not synchronised for a long time, highly exposed, with a critical vulnerability, inactive sensor, or missing from GLPI. A device is matched with a GLPI computer by its serial number, then by its name; a Defender machine also through the Entra ID device of Intune.', 'grcmanager') }}</div>
+      {% if issues is empty %}
+         <div class="card-body text-muted">{{ readings ? __('No workstation to deal with.', 'grcmanager') : __('No device read yet.', 'grcmanager') }}</div>
+      {% else %}
+         {{ _self.device_table('grc-endpoint-issues-table', issues, compliance_infos, exposure_infos) }}
+      {% endif %}
+   </div>
+
+   {# Postes non gérés. #}
+   {% for list in unmanaged %}
+      <div class="card mb-3" id="grc-endpoint-unmanaged-{{ list.key }}">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-device-desktop-off me-2"></i>{{ __('GLPI computers missing from %s', 'grcmanager')|format(list.name) }}</h3>
+            <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ list.total }}</span></div>
+         </div>
+         <div class="card-body small pb-0 text-muted">{{ __('No device read matches these computers. Servers and machines that do not need this tool may appear here: put them in a status excluded from the compliance audit to remove them from the list.', 'grcmanager') }}</div>
+         {% if list.computers is empty %}
+            <div class="card-body text-muted">{{ __('Every GLPI computer is matched.', 'grcmanager') }}</div>
+         {% else %}
+            <div class="card-body">
+               {% for c in list.computers %}
+                  <a class="badge bg-orange-subtle text-orange-emphasis me-1 mb-1" href="{{ c.url }}"><i class="ti ti-device-desktop me-1"></i>{{ c.name ?: c.id }}</a>
+               {% endfor %}
+               {% if list.total > list.computers|length %}<div class="small text-muted mt-1">{{ __('Only the first %d are shown.', 'grcmanager')|format(list.computers|length) }}</div>{% endif %}
+            </div>
+         {% endif %}
+      </div>
+   {% endfor %}
+
+   {# Tous les appareils. #}
+   {% if devices is not empty %}
+      <div class="card mb-3" id="grc-endpoint-devices">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('All devices read', 'grcmanager') }}</h3>
+            <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_devices }}</span></div>
+         </div>
+         {{ _self.device_table('grc-endpoint-devices-table', devices, compliance_infos, exposure_infos) }}
+         {% if total_devices > devices|length %}<div class="card-body small text-muted">{{ __('Only the first %d are shown.', 'grcmanager')|format(devices|length) }}</div>{% endif %}
+      </div>
+   {% endif %}
+
+   {# Lectures. #}
+   <div class="card mb-3" id="grc-endpoint-readings">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-plug me-2"></i>{{ __('Readings', 'grcmanager') }}</h3>
+      </div>
+      <div class="card-body">
+         {% for src in sources %}
+            <p class="small mb-2">
+               <span class="fw-bold me-1">{{ src.name }}</span>
+               {% if src.enabled %}
+                  <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+               {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-plug-x me-1"></i>{{ __('Not enabled', 'grcmanager') }}</span>
+               {% endif %}
+               {% if src.date_label %}
+                  <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(src.date_label) }}</span>
+                  {{ __('%d device(s).', 'grcmanager')|format(src.devices) }}
+               {% endif %}
+               {% if src.error_label %}<span class="d-block text-danger mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ src.error_label }}</span>{% endif %}
+            </p>
+         {% endfor %}
+         <p class="small mb-2">
+            <span class="badge {{ auto ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-refresh me-1"></i>{{ auto ? __('Read automatically every day', 'grcmanager') : __('Read on click only', 'grcmanager') }}</span>
+         </p>
+         <div class="d-flex flex-wrap gap-2">
+            {% if can_manage %}
+               <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  {% if any_enabled %}
+                     <button type="submit" class="btn btn-primary" name="read_endpoints" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
+                  {% endif %}
+                  {% if readings and can_clear %}
+                     <button type="submit" class="btn btn-outline-danger" name="clear_endpoints" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the readings', 'grcmanager') }}</button>
+                  {% endif %}
+               </form>
+            {% endif %}
+            <a class="btn btn-outline-secondary" href="{{ connector_url }}" id="grc-endpoint-settings"><i class="ti ti-settings me-1"></i>{{ __('Set up the connection', 'grcmanager') }}</a>
+         </div>
+      </div>
+   </div>
+
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <span class="text-muted small me-auto"><i class="ti ti-lock me-1"></i>{{ __('Read only: nothing is ever started or changed in Intune or Defender for Endpoint from GLPI.', 'grcmanager') }}</span>
+   </div>
+</div>

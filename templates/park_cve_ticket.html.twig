@@ -14,6 +14,8 @@
  #}
 {# Issue #160, phase 2 : contenu du ticket de mise à jour d'un logiciel vulnérable du parc #}
 <p><strong>{{ product }}</strong> - {{ __('versions', 'grcmanager') }} {{ versions|join(', ') }}</p>
+{# Issue #1266, étape 2 : description NVD de la CVE, pour un ticket par CVE. #}
+{% if description is defined and description %}<p>{{ description }}</p>{% endif %}
 <ul>
    <li>{{ __('Affected machines', 'grcmanager') }} : {{ machines }}</li>
    {% if kev %}<li><strong>{{ __('Actively exploited vulnerabilities (CISA KEV catalog)', 'grcmanager') }} : {{ kev }}</strong></li>{% endif %}

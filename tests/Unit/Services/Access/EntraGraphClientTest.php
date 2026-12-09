@@ -315,4 +315,36 @@ final class EntraGraphClientTest extends TestCase
         $elsewhere = $client->fetchEntity('https://ailleurs.test/v1.0/users/u3');
         self::assertSame(EntraGraphClient::ERROR_INVALID, $elsewhere['error']);
     }
+
+    /**
+     * Issue #839 : prérequis d'Intune (Graph) et de Defender for Endpoint (autre jeton, autre hôte),
+     * vérifiés seulement pour les fonctions demandées, une page chacun.
+     */
+    public function testEndpointPrerequisitesUseTheirOwnApi(): void
+    {
+        $disabled = (string) json_encode(['error' => ['code' => EntraGraphClient::DEFENDER_DISABLED_CODE]]);
+        $client = $this->client([
+            ['status' => 403, 'body' => ''],
+            ['status' => 403, 'body' => $disabled],
+            self::page([]),
+        ]);
+        $checks = $client->checkPrerequisites(['intune', 'defender']);
+        self::assertSame(
+            [
+                'intune_devices' => 'forbidden', 'defender_machines' => 'license_required',
+                'defender_vulnerabilities' => '',
+            ],
+            $checks
+        );
+        $posts = array_values(array_filter($this->calls, static fn (array $c): bool => $c['method'] === 'POST'));
+        self::assertCount(2, $posts, 'Un jeton Graph, un jeton Defender.');
+        self::assertStringContainsString(
+            'scope=' . rawurlencode(EntraGraphClient::DEFENDER_SCOPE),
+            (string) $posts[1]['body']
+        );
+        $gets = array_values(array_filter($this->calls, static fn (array $c): bool => $c['method'] === 'GET'));
+        self::assertSame(EntraGraphClient::INTUNE_DEVICES_URL, $gets[0]['url']);
+        self::assertSame(EntraGraphClient::DEFENDER_API . 'machines?$top=1', $gets[1]['url']);
+        self::assertArrayNotHasKey('mfa_report', $checks, 'Fonctions non demandées : non vérifiées.');
+    }
 }

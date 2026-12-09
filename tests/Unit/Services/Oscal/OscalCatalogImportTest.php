@@ -183,9 +183,14 @@ final class OscalCatalogImportTest extends TestCase
             [OscalCatalogImport::ERROR_INVALID_JSON],
             self::reasons(OscalCatalogImport::parse('{"catalog": ', self::annexA())['errors'])
         );
+        // Issue #1382 : un profil est reconnu, pour orienter vers l'application d'un profil.
+        self::assertSame(
+            [OscalCatalogImport::ERROR_IS_PROFILE],
+            self::reasons(OscalCatalogImport::parse('{"profile": {}}', self::annexA())['errors'])
+        );
         self::assertSame(
             [OscalCatalogImport::ERROR_NOT_CATALOG],
-            self::reasons(OscalCatalogImport::parse('{"profile": {}}', self::annexA())['errors'])
+            self::reasons(OscalCatalogImport::parse('{"mapping-collection": {}}', self::annexA())['errors'])
         );
         self::assertSame(
             [OscalCatalogImport::ERROR_NOT_CATALOG],
