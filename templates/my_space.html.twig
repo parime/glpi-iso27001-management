@@ -84,6 +84,10 @@
             </tbody>
          </table>
          {% endif %}
+         {# Issue #1414 : activités et rôles de la personne dans la matrice des responsabilités. #}
+         {% if responsibilities is defined and responsibilities is not null %}
+            {{ include('@grcmanager/_my_responsibilities.html.twig', {'mine': responsibilities}) }}
+         {% endif %}
       </div>
    </div>
 </div>

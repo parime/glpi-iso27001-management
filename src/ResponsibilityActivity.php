@@ -460,7 +460,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
      * @param list<int> $groupIds
      * @return array<int, list<int>>
      */
-    private static function activeMembers(array $groupIds): array
+    public static function activeMembers(array $groupIds): array
     {
         global $DB;
 
@@ -495,7 +495,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
      * @param list<int> $userIds
      * @return array<int, bool>
      */
-    private static function activeUsers(array $userIds): array
+    public static function activeUsers(array $userIds): array
     {
         global $DB;
 
@@ -969,6 +969,11 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'isms_roles_url' => IsmsRoles::canEdit()
                 ? ConfigTabs::anchorUrl(IsmsRolesBlock::ANCHOR)
                 : '',
+            // Issue #1414 : prise de connaissance par les personnes affectées, relance facultative.
+            'acknowledgement'  => ResponsibilityAcknowledgement::tracking(),
+            'ack_action'       => ResponsibilityAcknowledgement::getFormURL(),
+            'ack_can_remind'   => ResponsibilityAcknowledgement::canRemind(),
+            'ack_notification' => ResponsibilityAcknowledgement::notificationUrl(),
         ]);
     }
 
@@ -995,6 +1000,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'matrix'             => self::matrix(),
             'roles'              => self::getRoles(),
             'isms_roles'         => IsmsRoles::summary(),
+            'acknowledgement'    => ResponsibilityAcknowledgement::tracking(),
         ]);
     }
 }

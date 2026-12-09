@@ -1,0 +1,74 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1414 : « Mes responsabilités » dans « Mon espace GRC ». La personne voit seulement ses
+   propres activités et rôles (directs ou par un groupe) et confirme en avoir pris connaissance.
+   Rien de la matrice ne se modifie ici. #}
+{% set pending = mine.status != 'acknowledged' %}
+<div class="card mt-3 {{ pending ? 'border-warning' : 'border-success' }}" id="grc-my-responsibilities" data-status="{{ mine.status }}">
+   <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+      <h4 class="card-title me-auto"><i class="ti ti-users-group me-1"></i>{{ __('My responsibilities in the ISMS', 'grcmanager') }}</h4>
+      {% if mine.status == 'acknowledged' %}
+         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Acknowledged on %s', 'grcmanager')|format(mine.last_date) }}</span>
+      {% elseif mine.status == 'changed' %}
+         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-refresh-alert me-1"></i>{{ __('Changed since your last confirmation', 'grcmanager') }}</span>
+      {% else %}
+         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('To acknowledge', 'grcmanager') }}</span>
+      {% endif %}
+   </div>
+   <div class="card-body">
+      <p class="text-secondary small mb-2">
+         <i class="ti ti-info-circle me-1"></i>{{ __('These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix.', 'grcmanager') }}
+      </p>
+      <table class="table table-sm table-vcenter mb-2">
+         <thead>
+            <tr>
+               <th>{{ __('Activity', 'grcmanager') }}</th>
+               <th>{{ __('My role', 'grcmanager') }}</th>
+               <th>{{ __('How it is assigned to you', 'grcmanager') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for row in mine.rows %}
+               <tr>
+                  <td>
+                     {{ row.label }}
+                     {% if row.is_new %}<span class="badge bg-info-subtle text-info-emphasis ms-1"><i class="ti ti-sparkles me-1"></i>{{ __('New', 'grcmanager') }}</span>{% endif %}
+                  </td>
+                  <td>
+                     {% for role in row.roles %}
+                        <span class="badge {{ role.class ?? 'bg-secondary-subtle text-secondary-emphasis' }} me-1"><i class="ti {{ role.icon ?? 'ti-point' }} me-1"></i>{{ role.label }}</span>
+                     {% endfor %}
+                  </td>
+                  <td class="small text-secondary">
+                     {% if row.direct %}<div><i class="ti ti-user me-1"></i>{{ __('Directly', 'grcmanager') }}</div>{% endif %}
+                     {% if row.groups is not empty %}<div><i class="ti ti-users me-1"></i>{{ __('Through the group %s', 'grcmanager')|format(row.groups|join(', ')) }}</div>{% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+      {% if pending %}
+         <form method="post" action="{{ mine.action }}" class="d-flex flex-wrap gap-2 align-items-center">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="fingerprint" value="{{ mine.fingerprint }}">
+            <label class="form-check mb-0 me-2">
+               <input class="form-check-input" type="checkbox" name="confirm_read" value="1" required>
+               <span class="form-check-label">{{ __('I have read my responsibilities listed above and I take note of them.', 'grcmanager') }}</span>
+            </label>
+            <button type="submit" name="acknowledge" value="1" class="btn btn-sm btn-primary"><i class="ti ti-check me-1"></i>{{ __('Confirm', 'grcmanager') }}</button>
+         </form>
+      {% endif %}
+   </div>
+</div>
