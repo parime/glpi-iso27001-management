@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #139 : copies de quiz des participants, lisibles par le participant, le formateur et le groupe RSSI. #}
 <p class="text-muted">{{ __('Each copy can only be read by its participant, the session\'s trainer and the CISO group.', 'grcmanager') }}</p>
 {% if rows is empty %}

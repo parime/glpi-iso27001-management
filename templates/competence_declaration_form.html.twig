@@ -18,7 +18,10 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
-   {{ fields.smallTitle(__('Declared competence', 'grcmanager'), 'ti ti-file-certificate') }}
+   {# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-people" hidden></div>
+   {{ fields.smallTitle(__('Declared competence', 'grcmanager'), 'ti ti-file-certificate', '', '', 2) }}
    {% if item.isNewItem() %}
       {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], user_label, {
          'right': 'all',

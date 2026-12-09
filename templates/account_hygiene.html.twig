@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #184 : hygiène des comptes (issue #199 : affichage passé de PHP à Twig) #}
 <div class="card"><div class="card-body">
    <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Active accounts in the entities you can see that deserve a check. Nothing is disabled automatically: tick the accounts and open a review ticket, or handle them in an access review campaign.', 'grcmanager') }}</p>
@@ -49,7 +52,7 @@
          <input type="hidden" name="days" value="{{ days }}">
          <div class="table-responsive">
             <table class="table table-hover align-middle">
-               <thead><tr><th></th><th>{{ __('User', 'grcmanager') }}</th><th>{{ __('Login', 'grcmanager') }}</th><th>{{ __('Last login', 'grcmanager') }}</th><th>{{ __('Points to check', 'grcmanager') }}</th></tr></thead>
+               <thead><tr><th><span class="visually-hidden">{{ __('Selection', 'grcmanager') }}</span></th><th>{{ __('User', 'grcmanager') }}</th><th>{{ __('Login', 'grcmanager') }}</th><th>{{ __('Last login', 'grcmanager') }}</th><th>{{ __('Points to check', 'grcmanager') }}</th></tr></thead>
                <tbody>
                   {% for a in accounts %}
                      <tr>

@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #141 : revues périodiques, une ligne par revue du catalogue (issue #199 : passé de PHP à Twig) #}
 <div class="card"><div class="card-body">
    <p class="text-muted mb-3"><i class="ti ti-info-circle me-1"></i>{{ __('Each enabled review becomes a native GLPI recurrent ticket (Assistance > Recurrent tickets), created at the chosen frequency and assigned to the owner. Solving the ticket dates the review: this is the evidence the auditor expects.', 'grcmanager') }}</p>
@@ -20,7 +23,7 @@
    {% endif %}
    <div class="table-responsive">
       <table class="table table-hover align-middle">
-         <thead><tr><th>{{ __('Review', 'grcmanager') }}</th><th>{{ __('Frequency', 'grcmanager') }}</th><th>{{ __('Owner', 'grcmanager') }}</th><th>{{ _x('state', 'Status', 'grcmanager') }}</th><th>{{ __('Last review', 'grcmanager') }}</th><th>{{ __('Next ticket', 'grcmanager') }}</th><th></th></tr></thead>
+         <thead><tr><th>{{ __('Review', 'grcmanager') }}</th><th>{{ __('Frequency', 'grcmanager') }}</th><th>{{ __('Owner', 'grcmanager') }}</th><th>{{ _x('state', 'Status', 'grcmanager') }}</th><th>{{ __('Last review', 'grcmanager') }}</th><th>{{ __('Next ticket', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
          <tbody>
             {% for r in reviews %}
                {% set form_id = 'grc-review-' ~ r.id %}

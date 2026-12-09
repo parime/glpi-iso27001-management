@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #852 : couverture MFA par compte (A.8.5, A.5.17), comptes habilités dans les entités de la
    personne. Aucun secret n'est lu ni stocké ; rien n'est modifié dans GLPI. #}
 {% macro rate_color(rate) %}{{ rate is null ? 'secondary' : (rate >= 95 ? 'success' : (rate >= 80 ? 'warning' : 'danger')) }}{% endmacro %}
@@ -68,7 +71,7 @@
    {# Comptes : écarts d'abord, administrateurs en tête. #}
    <div class="card mb-3" id="grc-mfa-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Accounts and authentication methods', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Accounts and authentication methods', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       {% if rows is empty %}
@@ -127,7 +130,7 @@
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-mfa-unmatched">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-user-question me-2"></i>{{ __('Imported accounts not matched with a GLPI account', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-user-question me-2"></i>{{ __('Imported accounts not matched with a GLPI account', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ unmatched|length }}</span></div>
          </div>
          <div class="card-body small pb-0 text-muted">{{ __('They are matched on the login, the email address, or the part of the user principal name before the @. Check them: an account unknown in GLPI may be a service account or a former employee.', 'grcmanager') }}</div>
@@ -153,7 +156,7 @@
    {# Import des méthodes d'authentification d'un fournisseur d'identité. #}
    <div class="card mb-3" id="grc-mfa-import">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Methods registered with your identity provider', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Methods registered with your identity provider', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('Export the authentication methods registered per user from your identity provider, then import the CSV file here. A new import of the same provider replaces the previous one in the current entity. Only method names are kept, never a secret.', 'grcmanager') }}</p>
@@ -212,7 +215,7 @@
       règle dans la configuration (issue #1043). #}
    <div class="card mb-3" id="grc-mfa-graph">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
             <i class="ti ti-cloud-download"></i>{{ __('Read Microsoft Entra ID directly (Microsoft Graph)', 'grcmanager') }}
             <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
             {% if graph.configured %}
@@ -220,7 +223,7 @@
             {% else %}
                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
             {% endif %}
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('Instead of downloading the CSV export, GLPI can read the same report (user registration details) from Microsoft Graph when you click the button, or every day if the scheduled reading is enabled in the configuration. The result replaces the Microsoft Entra ID import of the current entity. Nothing is ever written in Entra ID.', 'grcmanager') }}</p>
@@ -246,10 +249,10 @@
       Les connexions se règlent dans la configuration, onglet Connecteurs. #}
    <div class="card mb-3" id="grc-mfa-direct">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
             <i class="ti ti-cloud-download"></i>{{ __('Read Okta and Google Workspace directly', 'grcmanager') }}
             <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('Instead of importing a CSV file, GLPI can read Okta (active factors of each user) and Google Workspace (2-step verification enrollment) when you click the button, or every day if the scheduled reading is enabled in the configuration. The result replaces the import of the same provider in the current entity. Nothing is ever written at the provider.', 'grcmanager') }}</p>
@@ -283,7 +286,7 @@
    {# Comptes à accès distant : groupes GLPI choisis dans la configuration (issue #1043) ; ici, leur rappel. #}
    <div class="card mb-3" id="grc-mfa-remote">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-world-share me-2"></i>{{ __('Which accounts have remote access?', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-world-share me-2"></i>{{ __('Which accounts have remote access?', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="small mb-2">

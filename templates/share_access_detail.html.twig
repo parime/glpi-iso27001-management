@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #846 : fiche d'un partage de fichiers : classification, propriétaire, droits par dossier,
    écarts, droits retirés au dernier import et revue des droits par le propriétaire. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -25,13 +28,13 @@
 
    <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
             {% set src = sources[share.source] ?? sources['smb'] %}
             <i class="{{ share.source == 'smb' ? 'ti ti-folder-share' : src.icon }}"></i><span id="grc-share-label">{{ share.label }}</span>
             {% if share.source != 'smb' %}<span class="badge bg-{{ src.color }}-subtle text-{{ src.color }}-emphasis">{{ src.label }}</span>{% endif %}
             {{ sharem.score(share.score, scores[share.score_level]) }}
             {% if not share.is_present %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-folder-off me-1"></i>{{ __('Absent from the last import', 'grcmanager') }}</span>{% endif %}
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <div class="row g-3">
@@ -58,7 +61,7 @@
    {# Classification, propriétaire désigné, commentaire. #}
    {% if can_manage %}
       <div class="card mb-3" id="grc-share-settings">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-tags me-2"></i>{{ __('Classification and owner', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-tags me-2"></i>{{ __('Classification and owner', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <form method="post" action="{{ action }}">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -91,7 +94,7 @@
    {# Revue des droits du partage par son propriétaire. #}
    <div class="card mb-3" id="grc-share-review">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
             <i class="ti ti-checklist"></i>{{ __('Review of the rights', 'grcmanager') }}
             {% if share.review_open %}
                <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-progress me-1"></i>{{ __('In progress', 'grcmanager') }}</span>
@@ -100,7 +103,7 @@
             {% else %}
                <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Never reviewed', 'grcmanager') }}</span>
             {% endif %}
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('During a review, the owner decides for each right: keep it, change it or remove it. Decisions are recorded with their author and date; GLPI changes nothing on the server: the administrator applies the changes, and the next import shows the removed rights.', 'grcmanager') }}</p>
@@ -124,12 +127,12 @@
    {% for folder in folders %}
       <div class="card mb-3 grc-share-folder">
          <div class="card-header">
-            <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+            <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
                <i class="ti {{ folder.depth == 0 ? 'ti-folder-root' : 'ti-folder' }}"></i>{{ folder.folder }}
                {% if folder.depth > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Level %d', 'grcmanager')|format(folder.depth) }}</span>{% endif %}
                {% if folder.is_protected and folder.depth > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-link-off me-1"></i>{{ __('Inheritance broken', 'grcmanager') }}</span>{% endif %}
                {% if folder.owner %}<span class="small text-muted">{{ __('Owner: %s', 'grcmanager')|format(folder.owner) }}</span>{% endif %}
-            </h3>
+            </h2>
          </div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">
@@ -198,7 +201,7 @@
    {% if removed is not empty %}
       <div class="card mb-3" id="grc-share-removed">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-user-minus me-2"></i>{{ __('Rights removed since the previous import', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-user-minus me-2"></i>{{ __('Rights removed since the previous import', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-success-subtle text-success-emphasis">{{ removed|length }}</span></div>
          </div>
          <div class="table-responsive">

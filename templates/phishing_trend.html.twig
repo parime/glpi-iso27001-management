@@ -12,12 +12,15 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #604 : tendance des campagnes de simulation d'hameçonnage (taux agrégés, jamais nominatifs). #}
 {% set measured = rows|filter(row => row.counts.sent > 0) %}
 {% if measured is not empty %}
 <div class="container-fluid mb-3">
    <div class="card" id="grc-phishing-trend">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-trending-down me-2"></i>{{ __('Trend from one campaign to the next', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-trending-down me-2"></i>{{ __('Trend from one campaign to the next', 'grcmanager') }}</h2></div>
       <div class="table-responsive">
          <table class="table table-sm table-vcenter card-table">
             <thead>

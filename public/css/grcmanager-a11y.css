@@ -233,3 +233,99 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 [data-glpi-theme="auror_dark"] .grcmanager-section-subnav .nav-link.active {
     color: #fff;
 }
+
+/*
+ * Personnes et accès (#1073) : pages des rubriques « Accès et comptes » (revues des accès, revues
+ *     périodiques, hygiène des comptes, couverture MFA, partages de fichiers, audit de l'Active
+ *     Directory) et « Personnes et sensibilisation » (conformité du personnel, arrivées et départs,
+ *     formations et leurs questionnaires, statistiques par question, hameçonnage, compétences, fuites
+ *     de données), leurs formulaires et leurs onglets, repérés par la classe grcmanager-people.
+ *     Thème clair : boutons « contour » et « fantôme » primaire, avertissement, succès et danger de la
+ *     palette par défaut de GLPI (jaune #fec95c, vert #2fb344 ou rouge #d63939 sur blanc, 1,4:1 à
+ *     4,3:1) assombris dans la même teinte ; boutons pleins « succès » (« Clore la revue »,
+ *     « Activer ») sur un vert plus foncé (WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.btn-outline-success, .btn-ghost-success) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+main#page:has(.grcmanager-people) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #1f7a2e;
+    --tblr-btn-border-color: #1f7a2e;
+    --tblr-btn-hover-bg: #186124;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #1f7a2e;
+}
+
+/*
+ * Thème sombre : textes « emphasis » et couleurs vives hors badges (raisons « à retirer » d'une revue
+ * des accès, taux de couverture MFA, scores de l'audit de l'Active Directory), qui gardent la teinte
+ * du thème clair (#624000 sur #242323, 1,7:1 ; #d63939 sur #232e3c, 2,9:1) : teintes pâles de la
+ * même couleur, sauf sur les fonds pâles « subtle », qui gardent leur texte foncé.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) .text-warning-emphasis:not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffd88a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) .text-danger-emphasis:not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffb3b3 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) .text-success-emphasis:not(.badge, .badge *, [class*="-subtle"]) {
+    color: #a3e4b0 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #b3d4f5 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(.text-red, .text-danger):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ff9a9a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(.text-green, .text-success):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #8fdc9c !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(.text-orange, .text-warning, .text-yellow):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffc870 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) code:not(.badge *) {
+    color: color-mix(in srgb, var(--tblr-pink, #d6336c) 40%, #fff);
+}
+
+/*
+ * Focus clavier net sur les boutons, liens, champs et cases à cocher (dont celles des questions à
+ * plusieurs réponses d'un questionnaire) (WCAG 2.4.7, RGAA 10.7) : contour de la couleur primaire
+ * assombrie (le jaune de la palette par défaut serait à peine visible sur blanc), blanc en thème
+ * sombre ; les boutons radio masqués des décisions de revue (btn-check) le reportent sur leur libellé.
+ */
+main#page:has(.grcmanager-people) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible,
+main#page:has(.grcmanager-people) .btn-check:focus-visible + .btn {
+    outline: 2px solid color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible,
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) .btn-check:focus-visible + .btn {
+    outline-color: #fff;
+}

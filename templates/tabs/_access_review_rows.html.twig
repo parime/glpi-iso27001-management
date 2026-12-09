@@ -72,7 +72,7 @@
             {% endif %}
             <td style="min-width: 300px">
                {% if can_decide and not locked %}
-                  <div class="btn-group btn-group-sm" role="group">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="{{ __('Decision', 'grcmanager') }} : {{ line.user_name }}">
                      {% for value in ['keep', 'modify', 'remove'] %}
                         <input type="radio" class="btn-check" name="decisions[{{ line.id }}]" id="d-{{ line.id }}-{{ value }}" value="{{ value }}" {{ line.decision == value ? 'checked' : '' }}>
                         <label class="btn btn-outline-secondary" for="d-{{ line.id }}-{{ value }}"{% if line.suggested_decision == value %} title="{{ __('Suggested by the rules', 'grcmanager') }}"{% endif %}>{% if line.suggested_decision == value %}<i class="ti ti-bulb me-1 text-warning"></i>{% endif %}{{ decisions[value] }}</label>

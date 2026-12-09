@@ -18,7 +18,10 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
-   {{ fields.smallTitle(__('Competence', 'grcmanager'), 'ti ti-certificate') }}
+   {# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-people" hidden></div>
+   {{ fields.smallTitle(__('Competence', 'grcmanager'), 'ti ti-certificate', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'placeholder': default_label,
       'add_field_html': hints.hint(__('For example "Secure configuration of firewalls".', 'grcmanager')),
@@ -30,7 +33,7 @@
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 
    {% if not item.isNewItem() %}
-      {{ fields.smallTitle(__('Trainings that give this competence', 'grcmanager'), 'ti ti-school') }}
+      {{ fields.smallTitle(__('Trainings that give this competence', 'grcmanager'), 'ti ti-school', '', '', 2) }}
       <div class="col-12 mb-3">
          {% if trainings is empty %}
             <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('No training linked yet. A person who passes a linked training (or one of its sessions) acquires the competence at the level given.', 'grcmanager') }}</div>

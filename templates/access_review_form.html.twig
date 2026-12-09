@@ -17,6 +17,9 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
 {% block form_fields %}
+   {# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-people" hidden></div>
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'full_width': true,
       'additional_attributes': {'placeholder': __('E.g.: Access review Q4 2026', 'grcmanager')},
