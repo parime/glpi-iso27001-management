@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d Uptime Kuma monitor"
+msgid_plural "%d Uptime Kuma monitors"
+msgstr[0] "%d sonda Uptime Kuma"
+msgstr[1] "%d sonde Uptime Kuma"
+
+msgid "%d service is not operational: the users see it on the home page of the simplified interface."
+msgid_plural "%d services are not operational: the users see them on the home page of the simplified interface."
+msgstr[0] "%d servizio non è operativo: gli utenti lo vedono nella home page dell'interfaccia semplificata."
+msgstr[1] "%d servizi non sono operativi: gli utenti li vedono nella home page dell'interfaccia semplificata."
+
+msgid "%d service not operational"
+msgid_plural "%d services not operational"
+msgstr[0] "%d servizio non operativo"
+msgstr[1] "%d servizi non operativi"
+
+msgid "All the services are operational: no banner is shown to the users."
+msgstr "Tutti i servizi sono operativi: nessun banner viene mostrato agli utenti."
+
+msgid "Apply the suggestion"
+msgstr "Applica il suggerimento"
+
+msgid "As soon as an outage is confirmed, set the state of the service, write a short message and link the GLPI problem that follows the outage. When the problem is solved, the page proposes to set the service back to operational. The availability measured by Uptime Kuma or Zabbix only suggests a state: nothing is changed without you."
+msgstr "Non appena un'interruzione è confermata, impostate lo stato del servizio, scrivete un breve messaggio e collegate il problema GLPI che segue l'interruzione. Quando il problema è risolto, la pagina propone di riportare il servizio a operativo. La disponibilità misurata da Uptime Kuma o Zabbix suggerisce solo uno stato: nulla viene cambiato senza di voi."
+
+msgid "Change the state"
+msgstr "Cambia lo stato"
+
+msgid "Choose among the business processes of the business impact analysis (BIA), for example the e-mail, the intranet or the payroll. A user only sees the services of their own entities."
+msgstr "Scegliete tra i processi aziendali dell'analisi di impatto sul business (BIA), ad esempio la posta elettronica, la intranet o le buste paga. Un utente vede solo i servizi delle proprie entità."
+
+msgid "Degraded"
+msgstr "Degradato"
+
+msgid "Disabled by default. When disabled, the tab and the banner are hidden."
+msgstr "Disattivato per impostazione predefinita. Se disattivato, la scheda e il banner sono nascosti."
+
+msgid "During an outage, tells the users which services are down and since when, so that they do not all open the same ticket. The states are changed in Assistance > Crisis and continuity > Service status; the users see a banner on the home page of the simplified interface."
+msgstr "Durante un'interruzione, indica agli utenti quali servizi sono colpiti e da quando, perché non aprano tutti lo stesso ticket. Gli stati si cambiano in Assistenza > Crisi e continuità > Stato dei servizi; gli utenti vedono un banner nella home page dell'interfaccia semplificata."
+
+msgid "For example: the e-mail is slow, our teams are working on it."
+msgstr "Ad esempio: la posta è lenta, i nostri team ci stanno lavorando."
+
+msgid "History of the states of %s"
+msgstr "Cronologia degli stati di %s"
+
+msgid "ISO/IEC 27001, controls A.5.24, A.5.26 and A.5.30"
+msgstr "ISO/IEC 27001, controlli A.5.24, A.5.26 e A.5.30"
+
+msgid "Linked problem"
+msgstr "Problema collegato"
+
+msgid "Measured availability"
+msgstr "Disponibilità misurata"
+
+msgid "Message to the users"
+msgstr "Messaggio agli utenti"
+
+msgid "No service to show in your entities. Choose the services (business processes) in the plugin settings."
+msgstr "Nessun servizio da mostrare nelle vostre entità. Scegliete i servizi (processi aziendali) nelle impostazioni del plugin."
+
+msgid "Nothing is changed until you confirm."
+msgstr "Nulla viene cambiato finché non confermate."
+
+msgid "Nothing is shown to the users. An administrator enables it and chooses the services in the plugin settings."
+msgstr "Nulla viene mostrato agli utenti. Un amministratore lo attiva e sceglie i servizi nelle impostazioni del plugin."
+
+msgid "Our teams know about the following issues and are working on them: there is no need to open a ticket for them."
+msgstr "I nostri team conoscono i seguenti problemi e ci stanno lavorando: non serve aprire un ticket."
+
+msgid "Outage"
+msgstr "Interruzione"
+
+msgid "Security incident (crisis)"
+msgstr "Incidente di sicurezza (crisi)"
+
+msgid "Service status"
+msgstr "Stato dei servizi"
+
+msgid "Services"
+msgstr "Servizi"
+
+msgid "Services shown"
+msgstr "Servizi mostrati"
+
+msgid "Set back to operational"
+msgstr "Riporta a operativo"
+
+msgid "Settings of the service status saved."
+msgstr "Impostazioni dello stato dei servizi salvate."
+
+msgid "Show the service status"
+msgstr "Mostra lo stato dei servizi"
+
+msgid "Since"
+msgstr "Da"
+
+msgid "State of the service saved."
+msgstr "Stato del servizio salvato."
+
+msgid "The \"weather\" of the services during an outage: for each service shown to the users, its state (operational, degraded, outage, maintenance), a short message and the time of the last change. The users see a banner on the home page of the simplified interface, so that they do not all open the same ticket."
+msgstr "Il «meteo» dei servizi durante un'interruzione: per ogni servizio mostrato agli utenti, il suo stato (operativo, degradato, interruzione, manutenzione), un breve messaggio e l'ora dell'ultimo cambiamento. Gli utenti vedono un banner nella home page dell'interfaccia semplificata, perché non aprano tutti lo stesso ticket."
+
+msgid "The linked problem is solved. Set the service back to operational? The banner of the users will disappear."
+msgstr "Il problema collegato è risolto. Riportare il servizio a operativo? Il banner degli utenti scomparirà."
+
+msgid "The service status is disabled"
+msgstr "Lo stato dei servizi è disattivato"
+
+msgid "The state of the services shown to the users during an outage, with the linked problem."
+msgstr "Lo stato dei servizi mostrato agli utenti durante un'interruzione, con il problema collegato."
+
+msgid "The state of this service cannot be changed: check that the service status is enabled and that the service is shown."
+msgstr "Lo stato di questo servizio non può essere cambiato: verificate che lo stato dei servizi sia attivato e che il servizio sia mostrato."
+
+msgid "The users of the entity see the new state at once on their home page."
+msgstr "Gli utenti dell'entità vedono subito il nuovo stato nella loro home page."
+
+msgid "Uptime Kuma suggests this state:"
+msgstr "Uptime Kuma suggerisce questo stato:"
+
+msgid "Zabbix: %1$s %% (target %2$s %%)"
+msgstr "Zabbix: %1$s %% (obiettivo %2$s %%)"

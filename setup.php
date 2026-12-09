@@ -586,6 +586,12 @@ function plugin_init_grcmanager(): void
     // be discarded when this plugin runs earlier in that chain. See hook.php.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['grcmanager'] = 'plugin_grcmanager_dashboard_cards';
 
+    // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
+    // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).
+    $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['grcmanager'] = [
+        \GlpiPlugin\Grcmanager\ServiceStatus::class, 'displayHelpdeskBanner',
+    ];
+
     // Strips \GlpiPlugin\Grcmanager\Menu's own row from the "GRC & Conformité" submenu (v1.1.4): it must
     // stay in the MENU_TOADD array above, FIRST, so Html::generateMenuSession() (GLPI core) still
     // picks up its title/icon for the whole sector - but once that title/icon are set, its own
