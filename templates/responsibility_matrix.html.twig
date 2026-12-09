@@ -161,6 +161,8 @@
    {% endif %}
 </div>
 
+{{ include('@grcmanager/_responsibility_acknowledgement.html.twig') }}
+
 {% if matrix.alerts is not empty %}
    <div class="card mb-3">
       <div class="card-header"><h3 class="card-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Alerts', 'grcmanager') }}</h3></div>
