@@ -12,16 +12,16 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1206 : vulnérabilités détectées sur les ordinateurs (SentinelOne), une ligne par ordinateur et
+{# Issue #1206 : vulnérabilités détectées sur les ordinateurs (SentinelOne, Defender for Endpoint #1410), une ligne par ordinateur et
    CVE, avec le cycle de correction de la page (première détection, échéance, dérogation, ticket).
    Variables : endpoint (EndpointVulnerability::pageData()), action, waiver_new_url, csrf_token. #}
 <div class="card mt-3" id="grc-endpoint-vulnerabilities">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-shield-search me-2"></i>{{ __('Detected on the computers (SentinelOne)', 'grcmanager') }}</h3>
+      <h3 class="card-title"><i class="ti ti-shield-search me-2"></i>{{ __('Detected on the computers (SentinelOne, Defender for Endpoint)', 'grcmanager') }}</h3>
       {% if endpoint.updated %}<div class="card-actions text-muted small">{{ __('Last read: %s', 'grcmanager')|format(endpoint.updated) }}</div>{% endif %}
    </div>
    <div class="card-body pb-0">
-      <p class="text-muted small mb-2">{{ __('Application vulnerabilities seen by SentinelOne on your computers, one line per computer and CVE. A CVE also reported by Wazuh or found by the software watch on the same computer stays on one line, with all its sources. A vulnerability that SentinelOne no longer reports is marked as fixed.', 'grcmanager') }}</p>
+      <p class="text-muted small mb-2">{{ __('Vulnerabilities seen by SentinelOne or Microsoft Defender for Endpoint on your computers, one line per computer and CVE. A CVE reported by several tools, or also found by the software watch on the same computer, stays on one line with all its sources. A vulnerability that no tool reports anymore is marked as fixed.', 'grcmanager') }}</p>
       <div class="d-flex flex-wrap gap-2 mb-2">
          <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-bug me-1"></i>{{ __('%d open', 'grcmanager')|format(endpoint.summary.open) }}</span>
          {% if endpoint.policy %}
@@ -33,7 +33,7 @@
       {% if endpoint.total > endpoint.rows|length %}<p class="small">{{ __('%1$d vulnerabilities: the %2$d highest-priority ones are shown.', 'grcmanager')|format(endpoint.total, endpoint.rows|length) }}</p>{% endif %}
    </div>
    {% if endpoint.rows is empty %}
-      <div class="card-body text-muted"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('No open vulnerability reported by SentinelOne on your computers.', 'grcmanager') }}</div>
+      <div class="card-body text-muted"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('No open vulnerability reported by SentinelOne or Defender for Endpoint on your computers.', 'grcmanager') }}</div>
    {% else %}
       <div class="table-responsive">
          <table class="table table-vcenter card-table">
@@ -62,7 +62,7 @@
                   <td>{% for p in row.applications %}<span class="badge bg-azure-subtle text-azure-emphasis me-1 mb-1">{{ p }}</span>{% endfor %}</td>
                   <td>
                      {% for source in row.sources %}
-                        <span class="badge bg-purple-subtle text-purple-emphasis me-1 mb-1"><i class="ti {{ source == 'wazuh' ? 'ti-heartbeat' : (source == 'watch' ? 'ti-apps' : 'ti-shield-search') }} me-1"></i>{{ endpoint.source_labels[source] ?? source }}</span>
+                        <span class="badge bg-purple-subtle text-purple-emphasis me-1 mb-1"><i class="ti {{ source == 'wazuh' ? 'ti-heartbeat' : (source == 'watch' ? 'ti-apps' : (source == 'defender' ? 'ti-brand-windows' : 'ti-shield-search')) }} me-1"></i>{{ endpoint.source_labels[source] ?? source }}</span>
                      {% endfor %}
                   </td>
                   <td><span class="badge {{ cvss_class }}">{{ row.score is null ? (row.severity ?: __('n/a', 'grcmanager')) : row.score|number_format(1, ',') }}</span></td>

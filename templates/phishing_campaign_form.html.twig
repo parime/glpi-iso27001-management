@@ -19,7 +19,10 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
-   {{ fields.smallTitle(__('Campaign', 'grcmanager'), 'ti ti-fish-hook') }}
+   {# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-people" hidden></div>
+   {{ fields.smallTitle(__('Campaign', 'grcmanager'), 'ti ti-fish-hook', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'required': true,
       'add_field_html': hints.hint(__('For example "Fake parcel delivery, spring 2026".', 'grcmanager')),

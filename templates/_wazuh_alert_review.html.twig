@@ -18,7 +18,7 @@
 {% set level_badges = {'high': 'bg-red text-white', 'medium': 'bg-orange-lt', 'low': 'bg-secondary-lt', 'unknown': 'bg-secondary-lt'} %}
 <div class="card mb-3" id="grc-wazuh-review">
   <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-heartbeat me-2"></i>{{ __('Wazuh alerts to review', 'grcmanager') }}</h3>
+    <h2 class="card-title h3"><i class="ti ti-heartbeat me-2"></i>{{ __('Wazuh alerts to review', 'grcmanager') }}</h2>
     <div class="card-actions">
       <form method="get" action="{{ action }}#grc-wazuh-review" class="d-flex align-items-center gap-2">
         <label for="grc-wazuh-level" class="small text-muted mb-0">{{ __('Minimum rule level', 'grcmanager') }}</label>

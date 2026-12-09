@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #853 : couverture de la journalisation (A.8.15, A.8.16, A.8.17), dans les entités de la
    personne. Le plugin lit seulement : rien n'est lancé sur les plateformes de journaux. #}
 {% macro rate_color(rate) %}{{ rate is null ? 'secondary' : (rate >= 95 ? 'success' : (rate >= 80 ? 'warning' : 'danger')) }}{% endmacro %}
@@ -131,7 +134,7 @@
    {# Réglages. #}
    <div class="card mb-3" id="grc-log-settings">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ __('Which assets must send their logs?', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-adjustments me-2"></i>{{ __('Which assets must send their logs?', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ scopes[settings.scope] }} · {{ __('No event for more than %d days: logs stopped', 'grcmanager')|format(settings.stale_days) }} · {{ __('Retention required by the policy: %d days', 'grcmanager')|format(settings.policy_days) }}</p>
@@ -146,7 +149,7 @@
    {# Sources de journaux : Wazuh lu en direct, imports CSV. #}
    <div class="card mb-3" id="grc-log-import">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-database-import me-2"></i>{{ __('Log sources', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-database-import me-2"></i>{{ __('Log sources', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          {% if wazuh_available %}
@@ -263,7 +266,7 @@
    {# Conservation et horloges, par plateforme. #}
    <div class="card mb-3" id="grc-log-retention">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-archive me-2"></i>{{ __('Retention and clock synchronization', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-archive me-2"></i>{{ __('Retention and clock synchronization', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="small text-muted">{{ __('Declare, for each platform, how long the logs are kept and whether the clocks are synchronized. The retention required is the longest between the policy and the obligation chosen. These are declarations: keep the screenshot of the setting as evidence.', 'grcmanager') }}</p>
@@ -303,7 +306,7 @@
    {# Actifs concernés : rien d'abord, puis plus rien depuis N jours. #}
    <div class="card mb-3" id="grc-log-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Assets that must send their logs', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-list-details me-2"></i>{{ __('Assets that must send their logs', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       {% if rows is empty %}
@@ -352,7 +355,7 @@
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-log-unmatched">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-question-mark me-2"></i>{{ __('Hosts that send logs but are not found in GLPI', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-question-mark me-2"></i>{{ __('Hosts that send logs but are not found in GLPI', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_unmatched }}</span></div>
          </div>
          <div class="card-body small pb-0">{{ __('Check the name of the asset in GLPI, or add the asset to the inventory: an unknown host may be an asset missing from the inventory.', 'grcmanager') }}</div>

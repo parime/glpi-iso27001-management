@@ -180,7 +180,7 @@ class CodeSecurity extends CommonGLPI
     public static function providerInfos(): array
     {
         return [
-            Rules::PROVIDER_GITHUB => ['label' => 'GitHub', 'color' => 'dark', 'icon' => 'ti ti-brand-github'],
+            Rules::PROVIDER_GITHUB => ['label' => 'GitHub', 'color' => 'secondary', 'icon' => 'ti ti-brand-github'],
             Rules::PROVIDER_GITLAB => ['label' => 'GitLab', 'color' => 'orange', 'icon' => 'ti ti-brand-gitlab'],
             Rules::PROVIDER_FORGEJO => ['label' => 'Forgejo / Gitea', 'color' => 'teal', 'icon' => 'ti ti-brand-git'],
         ];

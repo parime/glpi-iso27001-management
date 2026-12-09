@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1072 : repère de la rubrique « Réglementaire et vie privée » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-regpriv" hidden></div>
    <input type="hidden" name="{{ lists_marker }}" value="1">
 
    {{ fields.textField('name', item.fields['name'], __('Name', 'grcmanager'), {
@@ -36,7 +39,7 @@
       {{ fields.htmlField('', checks_html, __('Checks', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
 
-   {{ fields.smallTitle(__('Controller and purpose', 'grcmanager'), 'ti ti-target') }}
+   {{ fields.smallTitle(__('Controller and purpose', 'grcmanager'), 'ti ti-target', '', '', 2) }}
    {{ fields.dropdownArrayField('role', item.fields['role'] ?: 'controller', roles, __('Role of the organisation', 'grcmanager'), {
       'add_field_html': hints.hint(__('As a processor, the record lists the processing carried out on behalf of each controller (article 30.2).', 'grcmanager')),
    }) }}
@@ -52,7 +55,7 @@
       'add_field_html': hints.hint(__('The text, contract or interest relied upon (e.g. "Labour code").', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Data subjects and data', 'grcmanager'), 'ti ti-users') }}
+   {{ fields.smallTitle(__('Data subjects and data', 'grcmanager'), 'ti ti-users', '', '', 2) }}
    {{ fields.dropdownArrayField('data_subjects', '', data_subjects, __('Data subjects', 'grcmanager'), {
       'multiple': true, 'values': values.data_subjects,
    }) }}
@@ -68,7 +71,7 @@
       'add_field_html': hints.hint(__('The data actually collected, without any real personal data (e.g. "name, bank details, salary").', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Recipients and transfers', 'grcmanager'), 'ti ti-send') }}
+   {{ fields.smallTitle(__('Recipients and transfers', 'grcmanager'), 'ti ti-send', '', '', 2) }}
    {{ fields.textareaField('recipients', item.fields['recipients'], __('Recipients', 'grcmanager'), {
       'full_width': true,
       'add_field_html': hints.hint(__('Internal departments and external recipients (processors, authorities...). Link the suppliers concerned below.', 'grcmanager')),
@@ -77,7 +80,7 @@
    {{ fields.textField('transfer_countries', item.fields['transfer_countries'], __('Destination countries', 'grcmanager')) }}
    {{ fields.dropdownArrayField('transfer_safeguards', item.fields['transfer_safeguards'], safeguards, __('Transfer safeguards', 'grcmanager')) }}
 
-   {{ fields.smallTitle(__('Retention and security', 'grcmanager'), 'ti ti-lock') }}
+   {{ fields.smallTitle(__('Retention and security', 'grcmanager'), 'ti ti-lock', '', '', 2) }}
    {{ fields.textareaField('retention_period', item.fields['retention_period'], __('Retention period', 'grcmanager'), {
       'full_width': true,
       'add_field_html': hints.hint(__('Per category of data if needed (e.g. "5 years after the employee leaves, then archived").', 'grcmanager')),
@@ -92,7 +95,7 @@
       }) }}
    {% endif %}
 
-   {{ fields.smallTitle(__('Impact assessment and review', 'grcmanager'), 'ti ti-clipboard-check') }}
+   {{ fields.smallTitle(__('Impact assessment and review', 'grcmanager'), 'ti ti-clipboard-check', '', '', 2) }}
    {{ fields.dropdownArrayField('dpia_status', item.fields['dpia_status'] ?: 'not_assessed', dpia_statuses, __('DPIA', 'grcmanager'), {
       'add_field_html': hints.hint(__('Data protection impact assessment (article 35): record here whether one is needed.', 'grcmanager')),
    }) }}
@@ -101,7 +104,7 @@
    }) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments', 'grcmanager'), {'full_width': true}) }}
 
-   {{ fields.smallTitle(__('Applications, assets and suppliers', 'grcmanager'), 'ti ti-apps') }}
+   {{ fields.smallTitle(__('Applications, assets and suppliers', 'grcmanager'), 'ti ti-apps', '', '', 2) }}
    {% if hidden_links > 0 %}
       <div class="col-12 mb-2 text-muted small"><i class="ti ti-eye-off me-1"></i>{{ _n('%d linked item is not visible to you and stays linked.', '%d linked items are not visible to you and stay linked.', hidden_links, 'grcmanager')|format(hidden_links) }}</div>
    {% endif %}

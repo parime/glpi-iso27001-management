@@ -39,6 +39,8 @@ final class EndpointComplianceConfig
     public const DEFENDER_KEY = 'endpoint_defender_enabled';
     public const AUTO_KEY = 'endpoint_auto_read';
     public const LAST_READ_KEY = 'endpoint_last_read';
+    /** Issue #1410 : vulnérabilités Defender versées dans le suivi du parc (activé par défaut). */
+    public const PARK_KEY = 'endpoint_defender_park_vulnerabilities';
 
     public const SOURCE_INTUNE = 'intune';
     public const SOURCE_DEFENDER = 'defender';
@@ -88,6 +90,21 @@ final class EndpointComplianceConfig
         return $features;
     }
 
+    /**
+     * Issue #1410 : les vulnérabilités lues dans Defender for Endpoint alimentent le suivi des
+     * vulnérabilités du parc. Activé par défaut, seulement si la lecture de Defender l'est.
+     */
+    public static function isParkFeedEnabled(): bool
+    {
+        return self::isSourceEnabled(self::SOURCE_DEFENDER) && self::isParkFeedChecked();
+    }
+
+    /** Case du réglage (cochée tant qu'elle n'a jamais été décochée), lecture de Defender à part. */
+    public static function isParkFeedChecked(): bool
+    {
+        return (self::values()[self::PARK_KEY] ?? '1') !== '0';
+    }
+
     public static function isAutoRead(): bool
     {
         return !empty(self::values()[self::AUTO_KEY]);
@@ -114,6 +131,12 @@ final class EndpointComplianceConfig
                 $values[$key] = $wanted;
                 $changes[$key] = $wanted;
             }
+        }
+        // Issue #1410 : activé tant qu'il n'a jamais été décoché.
+        $wanted = !empty($post[self::PARK_KEY]) ? '1' : '0';
+        if ($wanted !== (($current[self::PARK_KEY] ?? '1') !== '0' ? '1' : '0')) {
+            $values[self::PARK_KEY] = $wanted;
+            $changes[self::PARK_KEY] = $wanted;
         }
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
@@ -157,7 +180,7 @@ final class EndpointComplianceConfig
     private static function values(): array
     {
         return Config::getConfigurationValues(self::CONTEXT, [
-            self::INTUNE_KEY, self::DEFENDER_KEY, self::AUTO_KEY, self::LAST_READ_KEY,
+            self::INTUNE_KEY, self::DEFENDER_KEY, self::AUTO_KEY, self::LAST_READ_KEY, self::PARK_KEY,
         ]);
     }
 }

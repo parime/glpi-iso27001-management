@@ -17,11 +17,12 @@
    42001, PCI DSS). Variables : card_id, title, intro, footer, source, source_label (iso.org par
    défaut ; vide : pas de lien, issue #537), badge_class et groups, une liste de
    {code, title, open, rows: [{code, text, controls: [{code, id}], modules: [{label, url}]}]}. #}
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-controls">
   <div class="card-header d-flex justify-content-between align-items-center">
-    <h3 class="card-title mb-0">{{ title }}</h3>
+    <h2 class="card-title mb-0">{{ title }}</h2>
     <input type="search" class="form-control form-control-sm w-auto grcmanager-ref-filter"
-           data-target="grcmanager-{{ card_id }}-body" placeholder="{{ __('Filter…', 'grcmanager') }}">
+           data-target="grcmanager-{{ card_id }}-body" placeholder="{{ __('Filter…', 'grcmanager') }}"
+           aria-label="{{ __('Filter: %s', 'grcmanager')|format(title) }}">
   </div>
   <div class="card-body" id="grcmanager-{{ card_id }}-body">
     <p class="text-muted small">{{ intro }}</p>

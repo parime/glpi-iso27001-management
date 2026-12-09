@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #837 : vue « Sécurité 360° » de l'actif (onglet de l'ordinateur ou du matériel réseau), lecture seule. #}
 {% set level = levels[score.level] %}
 <div id="grc-security-360" class="p-2">
@@ -51,7 +54,7 @@
                   <th>{{ __('State', 'grcmanager') }}</th>
                   <th>{{ __('Summary', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Points (weight)', 'grcmanager') }}</th>
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr>
             </thead>
             <tbody>

@@ -14,11 +14,11 @@
  #}
 {# Issue #868 : dossier de preuves exportable pour l'auditeur : choix du périmètre, aperçu du contenu,
    génération de l'archive ZIP, limite de taille et dossiers déjà archivés. #}
-<div class="row g-3 mt-1">
+<div class="row g-3 mt-1 grcmanager-audits">
    <div class="col-xl-7">
       <div class="card h-100">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-file-zip me-2"></i>{{ __('Evidence pack for the auditor', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-file-zip me-2"></i>{{ __('Evidence pack for the auditor', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <p class="text-secondary">{{ __('One ZIP archive per perimeter: the evidence attached to each Annex A control and each ISMS requirement, and the reports already archived by the plugin, with a PDF index listing them control by control, with their date, their state and their SHA-256 fingerprint.', 'grcmanager') }}</p>
@@ -98,7 +98,7 @@
       {% include '@grcmanager/config/_settings_link.html.twig' with {settings_title: __('Maximum size of the archive (MB)', 'grcmanager')} %}
       <div class="card">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-archive me-2"></i>{{ __('Archived evidence packs', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-archive me-2"></i>{{ __('Archived evidence packs', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             {% for pack in packs %}

@@ -12,9 +12,12 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #144 : import CSV de la matrice des flux, simulation d'abord (issue #199 : passé de PHP à Twig) #}
 <div class="card mb-3"><div class="card-body">
-   <h3 class="card-title"><i class="ti ti-file-import me-1"></i>{{ title }}</h3>
+   <h2 class="card-title h3"><i class="ti ti-file-import me-1"></i>{{ title }}</h2>
    <p>{{ __('CSV file separated by semicolons or commas, with a header line. Recognised columns: name, type, source, destination, protocol, ports, justification, owner (GLPI login), date_end (French column names also accepted). Only source and destination are required.', 'grcmanager') }}</p>
    <p class="small" id="grc-networkflow-import-detail"><i class="ti ti-world-share me-1"></i>{{ __('Optional columns: app_protocol (for example https or "SSH / SFTP"; empty: deduced from the port), encrypted (yes or no; empty: deduced from the protocol), source_site and destination_site (name of a GLPI location). French column names also accepted.', 'grcmanager') }}</p>
    <pre class="bg-light p-2 small mb-3" tabindex="0">{{ example }}</pre>
@@ -90,7 +93,7 @@
       {% if rows is not empty %}
          <div class="table-responsive">
             <table class="table table-sm align-middle">
-               <thead><tr><th>{{ __('Line', 'grcmanager') }}</th><th>{{ __('Name', 'grcmanager') }}</th><th>{{ __('Type', 'grcmanager') }}</th><th>{{ __('Source', 'grcmanager') }}</th><th>{{ __('Destination', 'grcmanager') }}</th><th>{{ __('Ports', 'grcmanager') }}</th><th>{{ __('Checks', 'grcmanager') }}</th><th></th></tr></thead>
+               <thead><tr><th>{{ __('Line', 'grcmanager') }}</th><th>{{ __('Name', 'grcmanager') }}</th><th>{{ __('Type', 'grcmanager') }}</th><th>{{ __('Source', 'grcmanager') }}</th><th>{{ __('Destination', 'grcmanager') }}</th><th>{{ __('Ports', 'grcmanager') }}</th><th>{{ __('Checks', 'grcmanager') }}</th><th>{{ __('Status') }}</th></tr></thead>
                <tbody>
                   {% for row in rows %}
                      {% set type_html = row.type_html %}

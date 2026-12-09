@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #1269 : comptes Portainer et sujets Kubernetes (plugin Inventaire Docker) figés dans la campagne. #}
 <div class="alert alert-info d-flex align-items-start gap-2 mb-3" id="grc-arcont-help">
    <i class="ti ti-help-circle fs-2"></i>
@@ -36,7 +39,7 @@
    </div></div>
 {% else %}
    <div class="card mb-3" id="grc-arcont-sources">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-clock-search me-2"></i>{{ __('Last reading of the platforms', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-clock-search me-2"></i>{{ __('Last reading of the platforms', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if has_stale %}
             <div class="alert alert-warning d-flex align-items-start gap-2" id="grc-arcont-stale">
@@ -54,7 +57,7 @@
    </div>
    <div class="card mb-3" id="grc-arcont-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-brand-docker me-2"></i>{{ __('Container platform accounts', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-brand-docker me-2"></i>{{ __('Container platform accounts', 'grcmanager') }}</h2>
          <div class="card-actions">
             <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('%d to review', 'grcmanager')|format(pending) }}</span>
             <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('%d decided', 'grcmanager')|format(decided) }}</span>

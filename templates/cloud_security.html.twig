@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #857 : sécurité du cloud public d'après les rapports importés de Prowler et ScoutSuite,
    dans les entités de la personne. Le contenu des rapports est non fiable : il n'est affiché
    qu'échappé par Twig. Rien n'est modifié dans les comptes cloud. #}
@@ -58,7 +61,7 @@
    {# Import d'un rapport. #}
    {% if can_manage %}
       <div class="card mb-3" id="grc-cloud-import">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2" aria-hidden="true"></i>{{ __('Import a cloud report', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-file-upload me-2" aria-hidden="true"></i>{{ __('Import a cloud report', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="small mb-2">{{ __('Run Prowler or ScoutSuite yourself, with a read-only account, then import the file it produced. The plugin never connects to your cloud accounts. Importing the same report again updates it without duplicates; a finding missing from a later report of the same account is marked fixed.', 'grcmanager') }}</p>
             <div class="row g-2 mb-2">
@@ -90,7 +93,7 @@
 
    {# Comptes cloud. #}
    <div class="card mb-3" id="grc-cloud-accounts">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-cloud me-2" aria-hidden="true"></i>{{ __('Cloud accounts', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-cloud me-2" aria-hidden="true"></i>{{ __('Cloud accounts', 'grcmanager') }}</h2></div>
       {% if accounts is empty %}
          <div class="card-body text-muted">
             <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No report imported yet. Import a Prowler or ScoutSuite report to see the configuration gaps of your cloud accounts.', 'grcmanager') }}
@@ -104,7 +107,7 @@
                   <th>{{ __('Last report', 'grcmanager') }}</th>
                   <th>{{ __('Open findings', 'grcmanager') }}</th>
                   <th>{{ __('Since the previous report', 'grcmanager') }}</th>
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                {% for account in accounts %}
@@ -156,7 +159,7 @@
    {% for a in shown_accounts %}{% if a.services is not empty %}{% set has_services = true %}{% endif %}{% endfor %}
    {% if has_services %}
       <div class="card mb-3" id="grc-cloud-services">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-stack-2 me-2" aria-hidden="true"></i>{{ __('Open findings by account and service', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-stack-2 me-2" aria-hidden="true"></i>{{ __('Open findings by account and service', 'grcmanager') }}</h2></div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">
                <thead><tr>
@@ -183,7 +186,7 @@
    {# Constats. #}
    <div class="card mb-3" id="grc-cloud-findings">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-         <h3 class="card-title me-auto"><i class="ti ti-list-check me-2" aria-hidden="true"></i>{{ __('Findings', 'grcmanager') }}{% if filters.service %} <span class="badge bg-azure-lt ms-1"><i class="ti ti-box me-1" aria-hidden="true"></i>{{ filters.service }}</span>{% endif %}</h3>
+         <h2 class="card-title me-auto h3"><i class="ti ti-list-check me-2" aria-hidden="true"></i>{{ __('Findings', 'grcmanager') }}{% if filters.service %} <span class="badge bg-azure-lt ms-1"><i class="ti ti-box me-1" aria-hidden="true"></i>{{ filters.service }}</span>{% endif %}</h2>
          <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
             {% if filters.service %}<input type="hidden" name="service" value="{{ filters.service }}">{% endif %}
             <select name="account" class="form-select form-select-sm w-auto" aria-label="{{ __('Account', 'grcmanager') }}">
@@ -218,7 +221,7 @@
                   <th>{{ __('Service and resource', 'grcmanager') }}</th>
                   <th>{{ __('Frameworks', 'grcmanager') }}</th>
                   <th>{{ __('Last seen', 'grcmanager') }}</th>
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                {% for row in rows %}
@@ -252,7 +255,7 @@
 
    {# Journal des imports. #}
    <div class="card mb-3" id="grc-cloud-history">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Import history', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Import history', 'grcmanager') }}</h2></div>
       {% if imports is empty %}
          <div class="card-body text-muted small">{{ __('No report imported yet.', 'grcmanager') }}</div>
       {% else %}
@@ -265,7 +268,7 @@
                   <th>{{ __('Findings by severity', 'grcmanager') }}</th>
                   <th>{{ __('Checks', 'grcmanager') }}</th>
                   <th>{{ __('Since the previous report', 'grcmanager') }}</th>
-                  {% if can_manage %}<th></th>{% endif %}
+                  {% if can_manage %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
                </tr></thead>
                <tbody>
                {% for import in imports %}

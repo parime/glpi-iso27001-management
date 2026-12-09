@@ -47,7 +47,13 @@
       {% endif %}
 
       <div class="card mb-3">
-         <div class="card-header"><h2 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h2></div>
+         <div class="card-header">
+            <h2 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h2>
+            {# Issue #1398 : page de ses abonnements (aussi onglet des préférences et lien du bandeau). #}
+            {% if subscriptions %}
+               <div class="card-actions"><a href="{{ subscribe_url }}" class="btn btn-sm btn-outline-secondary" id="grc-service-subscriptions-link"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('My service subscriptions', 'grcmanager') }}</a></div>
+            {% endif %}
+         </div>
          <div class="table-responsive">
             <table class="table table-vcenter card-table" id="grc-service-status-table">
                <thead><tr>
@@ -92,6 +98,23 @@
                         {% if s.monitor_count == 0 and not s.zabbix %}<span class="text-muted">-</span>{% endif %}
                      </td>
                      <td class="text-end text-nowrap">
+                        {# Issue #1398 : abonnés du service et abonnement de la personne connectée. #}
+                        {% if subscriptions %}
+                           <form method="post" action="{{ subscribe_url }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="processes_id" value="{{ s.id }}">
+                              {% if s.subscribed %}
+                                 <button type="submit" name="unsubscribe" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Unsubscribe', 'grcmanager') }}"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</button>
+                              {% else %}
+                                 <button type="submit" name="subscribe" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-bell-plus me-1" aria-hidden="true"></i>{{ __('Notify me of changes', 'grcmanager') }}</button>
+                              {% endif %}
+                           </form>
+                           {% if s.subscribers is defined %}
+                              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#grc-service-subscribers-{{ s.id }}" aria-expanded="false" aria-controls="grc-service-subscribers-{{ s.id }}"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ _n('%d subscriber', '%d subscribers', s.subscriber_count, 'grcmanager')|format(s.subscriber_count) }}</button>
+                           {% else %}
+                              <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ _n('%d subscriber', '%d subscribers', s.subscriber_count, 'grcmanager')|format(s.subscriber_count) }}</span>
+                           {% endif %}
+                        {% endif %}
                         {% if can_manage %}
                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#grc-service-edit-{{ s.id }}" aria-expanded="false" aria-controls="grc-service-edit-{{ s.id }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Change the state', 'grcmanager') }}</button>
                         {% endif %}
@@ -172,6 +195,18 @@
                               <span class="form-hint ms-2">{{ __('The users of the entity see the new state at once on their home page.', 'grcmanager') }}</span>
                            </div>
                         </form>
+                     </td></tr>
+                  {% endif %}
+                  {% if subscriptions and s.subscribers is defined %}
+                     <tr class="collapse" id="grc-service-subscribers-{{ s.id }}"><td colspan="7">
+                        {% if s.subscribers is empty %}
+                           <span class="text-muted">{{ __('Nobody has subscribed to this service yet.', 'grcmanager') }}</span>
+                        {% else %}
+                           <div class="text-muted small mb-1">{{ __('They receive an e-mail at each change of state (GLPI notification "Change of state of a service").', 'grcmanager') }}</div>
+                           <ul class="list-inline mb-0">
+                              {% for name in s.subscribers %}<li class="list-inline-item"><i class="ti ti-user me-1" aria-hidden="true"></i>{{ name }}</li>{% endfor %}
+                           </ul>
+                        {% endif %}
                      </td></tr>
                   {% endif %}
                   {% if s.history is not empty %}

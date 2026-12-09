@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #546 : liste globale des fiches de conformité sécurité, filtrable, avec agrégation par groupe. #}
 {% import '@grcmanager/_personnel_compliance.html.twig' as pc %}
 <div class="container-fluid">
@@ -112,7 +115,7 @@
       <div class="col-lg-9">
          <div class="card">
             <div class="card-header d-flex align-items-center">
-               <h4 class="card-title mb-0"><i class="ti ti-user-shield me-1"></i>{{ _n('%d person', '%d people', total, 'grcmanager')|format(total) }}</h4>
+               <h2 class="card-title mb-0"><i class="ti ti-user-shield me-1"></i>{{ _n('%d person', '%d people', total, 'grcmanager')|format(total) }}</h2>
                <div class="ms-auto d-flex gap-2">
                   <a class="btn btn-outline-secondary btn-sm" href="{{ export_url }}?{{ (query|merge({'format': 'csv'}))|url_encode }}"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export as CSV', 'grcmanager') }}</a>
                   <a class="btn btn-outline-secondary btn-sm" href="{{ export_url }}?{{ (query|merge({'format': 'pdf'}))|url_encode }}"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export as PDF', 'grcmanager') }}</a>
@@ -165,7 +168,7 @@
       </div>
       <div class="col-lg-3">
          <div class="card">
-            <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-users-group me-1"></i>{{ __('By group', 'grcmanager') }}</h4></div>
+            <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-users-group me-1"></i>{{ __('By group', 'grcmanager') }}</h2></div>
             {% if groups is empty %}
                <div class="card-body text-muted small">{{ __('No group: add the people to GLPI groups to see the compliance of each department.', 'grcmanager') }}</div>
             {% else %}
