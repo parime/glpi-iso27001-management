@@ -16,7 +16,7 @@
    colonnes, alertes de séparation des tâches et de responsables manquants. #}
 {% set high = matrix.counts.high %}
 {% set medium = matrix.counts.medium %}
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-governance">
    <div class="card-body d-flex flex-wrap align-items-center gap-2">
       <div class="me-auto">
          <span class="badge bg-primary-subtle text-primary-emphasis me-1"><i class="ti ti-list-check me-1"></i>{{ _n('%d activity', '%d activities', matrix.counts.activities, 'grcmanager')|format(matrix.counts.activities) }}</span>
@@ -51,7 +51,7 @@
 {# Issue #1054 : rôles du SMSI (mesure A.5.2), choisis dans la configuration du plugin. #}
 <div class="card mb-3" id="grc-isms-roles">
    <div class="card-header d-flex flex-wrap gap-2 align-items-center">
-      <h3 class="card-title me-auto"><i class="ti ti-users-group me-1"></i>{{ __('ISMS roles', 'grcmanager') }}</h3>
+      <h2 class="card-title me-auto"><i class="ti ti-users-group me-1"></i>{{ __('ISMS roles', 'grcmanager') }}</h2>
       {% if isms_roles_url is not empty %}
          <a href="{{ isms_roles_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-settings me-1"></i>{{ __('Choose the roles', 'grcmanager') }}</a>
       {% endif %}
@@ -89,7 +89,7 @@
 
 <div class="card mb-3">
    <div class="card-header d-flex flex-wrap gap-2 align-items-center">
-      <h3 class="card-title me-auto"><i class="ti ti-table me-1"></i>{{ __('Responsibility matrix', 'grcmanager') }}</h3>
+      <h2 class="card-title me-auto"><i class="ti ti-table me-1"></i>{{ __('Responsibility matrix', 'grcmanager') }}</h2>
       {% for key, style in role_styles %}
          <span class="badge {{ style.class }}"><i class="ti {{ style.icon }} me-1"></i>{{ style.letter }} = {{ roles[key] }}</span>
       {% endfor %}
@@ -156,7 +156,7 @@
 
 {% if matrix.alerts is not empty %}
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Alerts', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Alerts', 'grcmanager') }}</h2></div>
       <div class="list-group list-group-flush">
          {% for row in matrix.rows|filter(r => r.alerts is not empty) %}
             {% set worst = row.alerts|filter(a => a.severity == 'high') is not empty ? 'high' : 'medium' %}
@@ -178,7 +178,7 @@
 {% endif %}
 
 <div class="card mb-3">
-   <div class="card-header"><h3 class="card-title"><i class="ti ti-file-certificate me-1"></i>{{ __('Archived matrices', 'grcmanager') }}</h3></div>
+   <div class="card-header"><h2 class="card-title"><i class="ti ti-file-certificate me-1"></i>{{ __('Archived matrices', 'grcmanager') }}</h2></div>
    {% if exports is empty %}
       <div class="card-body text-secondary">{{ __('No archived matrix yet. Archive it before the audit: the dated PDF is attached to requirement 5.3 and to control A.5.3.', 'grcmanager') }}</div>
    {% else %}

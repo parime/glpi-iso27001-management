@@ -37388,9 +37388,6 @@ msgstr "Zaplanuj jego odnowienie."
 msgid "To improve"
 msgstr "Do poprawy"
 
-msgid "Not checked yet"
-msgstr "Jeszcze nie sprawdzono"
-
 msgid ""
 "Enter a domain name only, for example example.org (no e-mail address, no "
 "https://)."
@@ -51135,3 +51132,1793 @@ msgstr[1] ""
 msgstr[2] ""
 "Zmiana oceny ryzyka „%1$s” została przekazana do zatwierdzenia (%2$d "
 "etapów). Obecna ocena obowiązuje do czasu zatwierdzenia."
+
+msgid "Lines shown: %d"
+msgstr "Wyświetlone wiersze: %d"
+
+msgid "What it is used for"
+msgstr "Do czego służy"
+
+msgid "Prerequisites checked on %s."
+msgstr "Wymagania sprawdzone %s."
+
+msgid "Prerequisites not checked yet: click \"Test the connection\"."
+msgstr "Wymagania jeszcze niesprawdzone: kliknij „Przetestuj połączenie”."
+
+msgid "Could not be checked"
+msgstr "Nie udało się sprawdzić"
+
+msgid "Before you start"
+msgstr "Zanim zaczniesz"
+
+msgid ""
+"In the SentinelOne console, create a service user with a read-only role "
+"(Viewer) on the accounts or sites to follow, and generate its API token."
+msgstr ""
+"W konsoli SentinelOne utwórz użytkownika usługi z rolą tylko do odczytu "
+"(Viewer) dla kont lub witryn do obserwowania i wygeneruj jego token API."
+
+msgid ""
+"Its role must include the rights of the list below. Alerts and "
+"vulnerabilities also depend on your SentinelOne contract: without them, the "
+"other readings still work."
+msgstr ""
+"Jego rola musi obejmować uprawnienia z poniższej listy. Alerty i podatności "
+"zależą też od umowy z SentinelOne: bez nich pozostałe odczyty nadal działają."
+
+msgid ""
+"Save, then click \"Test the connection\": each reading below is tried once "
+"and its status shown."
+msgstr ""
+"Zapisz, a następnie kliknij „Testuj połączenie”: każdy odczyt poniżej "
+"zostanie wypróbowany raz i zostanie pokazany jego stan."
+
+msgid "Match the protected computers with GLPI"
+msgstr "Dopasować chronione komputery do GLPI"
+
+msgid "Propose the threats as security incidents"
+msgstr "Proponować zagrożenia jako incydenty bezpieczeństwa"
+
+msgid "Propose the alerts of the detection rules (STAR) as security incidents"
+msgstr ""
+"Proponować alerty reguł wykrywania (STAR) jako incydenty bezpieczeństwa"
+
+msgid "Follow the vulnerabilities of the installed applications"
+msgstr "Śledzić podatności zainstalowanych aplikacji"
+
+msgid "Right of the SentinelOne role"
+msgstr "Uprawnienie roli SentinelOne"
+
+msgid "Readable"
+msgstr "Do odczytu"
+
+msgid "Right missing: add it to the role of the service user"
+msgstr "Brak uprawnienia: dodaj je do roli użytkownika usługi"
+
+msgid "Not offered by this console: check your SentinelOne contract"
+msgstr "Niedostępne w tej konsoli: sprawdź umowę z SentinelOne"
+
+msgid ""
+"The alerts read this way do not carry any MITRE ATT&CK tactic or technique "
+"(SentinelOne does not provide them in this list): add them on the incident "
+"if needed. The threats do carry them."
+msgstr ""
+"Alerty odczytane w ten sposób nie zawierają taktyk ani technik MITRE ATT&CK "
+"(SentinelOne nie podaje ich na tej liście): w razie potrzeby dodaj je w "
+"incydencie. Zagrożenia je zawierają."
+
+msgid ""
+"API permissions > Add a permission > Microsoft Graph > Application "
+"permissions: add the permissions of the list below, then Grant admin consent."
+msgstr ""
+"Uprawnienia interfejsu API > Dodaj uprawnienie > Microsoft Graph > "
+"Uprawnienia aplikacji: dodaj uprawnienia z poniższej listy, a następnie "
+"udziel zgody administratora."
+
+msgid ""
+"Access refused by Microsoft Graph: grant the Sites.Read.All, Files.Read.All, "
+"User.Read.All, GroupMember.Read.All and Organization.Read.All application "
+"permissions with admin consent."
+msgstr ""
+"Microsoft Graph odmówił dostępu: przyznaj uprawnienia aplikacji "
+"Sites.Read.All, Files.Read.All, User.Read.All, GroupMember.Read.All i "
+"Organization.Read.All ze zgodą administratora."
+
+msgid "Checked at the first reading of the sharing rights"
+msgstr "Sprawdzane przy pierwszym odczycie praw udostępniania"
+
+msgid ""
+"Connection to Microsoft Graph succeeded, but some prerequisites are missing: "
+"see the list below."
+msgstr ""
+"Połączenie z Microsoft Graph udane, ale brakuje niektórych wymagań: zobacz "
+"listę poniżej."
+
+msgid "Entra ID P1 or P2 required"
+msgstr "Wymagana licencja Entra ID P1 lub P2"
+
+msgid "Granted"
+msgstr "Przyznane"
+
+msgid "Licence missing: import the CSV export instead"
+msgstr "Brak licencji: zaimportuj zamiast tego eksport CSV"
+
+msgid "List the SharePoint sites"
+msgstr "Wyświetlić witryny SharePoint"
+
+msgid "List the Teams teams and their members"
+msgstr "Wyświetlić zespoły Teams i ich członków"
+
+msgid "List the accounts and their OneDrive"
+msgstr "Wyświetlić konta i ich OneDrive"
+
+msgid "Microsoft licence"
+msgstr "Licencja Microsoft"
+
+msgid "Not checked"
+msgstr "Nie sprawdzono"
+
+msgid "Permission missing: grant it, with admin consent"
+msgstr "Brak uprawnienia: przyznaj je ze zgodą administratora"
+
+msgid "Permission to grant"
+msgstr "Uprawnienie do przyznania"
+
+msgid "Read the MFA methods of the accounts (MFA coverage)"
+msgstr "Odczytać metody MFA kont (pokrycie MFA)"
+
+msgid "Recognise the accounts from outside the organisation"
+msgstr "Rozpoznać konta spoza organizacji"
+
+msgid ""
+"Save, then click \"Test the connection\": each prerequisite below is checked "
+"and its status shown."
+msgstr ""
+"Zapisz, a następnie kliknij „Przetestuj połączenie”: każde wymaganie poniżej "
+"zostanie sprawdzone, a jego stan wyświetlony."
+
+msgid "See who can open the SharePoint and OneDrive files"
+msgstr "Zobaczyć, kto może otwierać pliki SharePoint i OneDrive"
+
+msgid ""
+"Without the Entra ID P1 or P2 licence, the MFA coverage stays available by "
+"importing the CSV export of the MFA methods; the sharing rights do not need "
+"this licence."
+msgstr ""
+"Bez licencji Entra ID P1 lub P2 pokrycie MFA pozostaje dostępne przez import "
+"eksportu CSV metod MFA; prawa udostępniania nie wymagają tej licencji."
+
+msgid ""
+"Your Microsoft subscription does not include the MFA report: it requires a "
+"Microsoft Entra ID P1 or P2 licence. Meanwhile, import the CSV export of the "
+"MFA methods. If you have this licence, Microsoft also advises granting the "
+"Directory.Read.All permission."
+msgstr ""
+"Twoja subskrypcja Microsoft nie obejmuje raportu MFA: wymaga on licencji "
+"Microsoft Entra ID P1 lub P2. Tymczasem zaimportuj eksport CSV metod MFA. "
+"Jeśli masz tę licencję, Microsoft zaleca też przyznanie uprawnienia "
+"Directory.Read.All."
+
+msgid "Click a figure to open the list of what it counts."
+msgstr "Kliknij liczbę, aby otworzyć listę tego, co zlicza."
+
+msgid ""
+"Every action of the treatment plans, with its owner, due date and status."
+msgstr ""
+"Wszystkie działania planów postępowania z ryzykiem, z właścicielem, terminem "
+"i statusem."
+
+msgid ""
+"Filter the list (status, due date, owner), then open the risk of an action "
+"to update it: actions are added and changed in the treatment plan of their "
+"risk."
+msgstr ""
+"Przefiltruj listę (status, termin, właściciel), a następnie otwórz ryzyko "
+"działania, aby je zaktualizować: działania dodaje się i zmienia w planie "
+"postępowania z ich ryzykiem."
+
+msgid "ISO/IEC 27001, clauses 6.1.3 and 8.3"
+msgstr "ISO/IEC 27001, rozdziały 6.1.3 i 8.3"
+
+msgid ""
+"Lists the actions of every risk treatment plan of your entities, with their "
+"owner, due date and status, for example the overdue actions counted by the "
+"dashboard."
+msgstr ""
+"Wyświetla działania wszystkich planów postępowania z ryzykiem w Twoich "
+"jednostkach, z właścicielem, terminem i statusem, na przykład działania po "
+"terminie liczone przez pulpit."
+
+msgid "No open risk exceeds the tolerance of its category."
+msgstr "Żadne otwarte ryzyko nie przekracza tolerancji swojej kategorii."
+
+msgid "Open the list of these items"
+msgstr "Otwórz listę tych elementów"
+
+msgid "Show all the open risks above appetite"
+msgstr "Pokaż wszystkie otwarte ryzyka powyżej apetytu na ryzyko"
+
+msgid ""
+"To open the list behind each figure, display the active entity with its sub-"
+"entities."
+msgstr ""
+"Aby otworzyć listę za każdą liczbą, wyświetl aktywną jednostkę wraz z jej "
+"jednostkami podrzędnymi."
+
+msgid "Group tickets"
+msgstr "Grupowanie zgłoszeń"
+
+msgid "Per software"
+msgstr "Według oprogramowania"
+
+msgid "Per vulnerability (CVE)"
+msgstr "Według podatności (CVE)"
+
+msgid ""
+"Per vulnerability: one ticket per CVE and per software, with the machines "
+"affected by that CVE only. A vulnerability already in an open ticket of its "
+"software gets no second ticket; open tickets keep their followups when the "
+"grouping changes."
+msgstr ""
+"Według podatności: jedno zgłoszenie na CVE i na oprogramowanie, tylko z "
+"maszynami, których dotyczy ta CVE. Podatność, która jest już w otwartym "
+"zgłoszeniu swojego oprogramowania, nie dostaje drugiego zgłoszenia; otwarte "
+"zgłoszenia zachowują swoje działania następcze po zmianie grupowania."
+
+#, php-format
+msgid "%1$s (%2$s): %3$s, %4$d machine(s)"
+msgstr "%1$s (%2$s): %3$s, maszyny: %4$d"
+
+#, php-format
+msgid "%1$s: %2$s, %3$d machine(s)"
+msgstr "%1$s: %2$s, maszyny: %3$d"
+
+msgid "%d back to not assessed"
+msgstr "%d ponownie nieocenione"
+
+msgid "%d controls of the profile are not in the framework:"
+msgstr "%d zabezpieczeń profilu nie ma w ramach:"
+
+msgid "%d excluded but already assessed: status kept"
+msgstr "%d wykluczonych, ale już ocenionych: status zachowany"
+
+msgid "%d justifications to write"
+msgstr "%d uzasadnień do napisania"
+
+msgid "%d more unchanged requirements are not listed."
+msgstr "%d kolejnych niezmienionych wymagań nie wymieniono."
+
+msgid "%d parameters set"
+msgstr "%d ustalonych parametrów"
+
+msgid "%d proposed as not applicable"
+msgstr "%d zaproponowanych jako niemające zastosowania"
+
+msgid "%d selected"
+msgstr "%d wybranych"
+
+msgid ""
+"%d text changes of controls (alters) are not imported: the requirement texts "
+"stay those of the catalog."
+msgstr ""
+"%d zmian tekstu zabezpieczeń (alters) nie zaimportowano: teksty wymagań "
+"pozostają takie jak w katalogu."
+
+msgid ""
+"An OSCAL profile (a baseline, such as the NIST SP 800-53 LOW, MODERATE or "
+"HIGH baselines) says which controls of a catalog you keep and how their "
+"parameters are set. Import the catalog above first, then apply the profile "
+"to it: the controls kept are marked as selected, the others are proposed as "
+"not applicable, with a justification to write."
+msgstr ""
+"Profil OSCAL (linia bazowa, np. linie bazowe LOW, MODERATE lub HIGH z NIST "
+"SP 800-53) określa, które zabezpieczenia katalogu zachowujesz i jak "
+"ustawione są ich parametry. Najpierw zaimportuj katalog powyżej, a następnie "
+"zastosuj do niego profil: zachowane zabezpieczenia zostaną oznaczone jako "
+"wybrane, pozostałe zaproponowane jako niemające zastosowania, z "
+"uzasadnieniem do napisania."
+
+msgid ""
+"An existing justification or an already assessed status is never replaced."
+msgstr ""
+"Istniejące uzasadnienie ani już oceniony status nigdy nie są zastępowane."
+
+msgid "Analyse the profile"
+msgstr "Analizuj profil"
+
+msgid "Apply an OSCAL profile"
+msgstr "Zastosuj profil OSCAL"
+
+msgid "Apply the profile"
+msgstr "Zastosuj profil"
+
+msgid ""
+"Catalog cited by the profile (not opened, the profile is applied to the "
+"chosen framework):"
+msgstr ""
+"Katalog wskazany przez profil (nie jest otwierany, profil stosuje się do "
+"wybranych ram):"
+
+msgid "Choose an OSCAL profile (JSON) file of 2 MB at most."
+msgstr "Wybierz plik profilu OSCAL (JSON) o rozmiarze maksymalnie 2 MB."
+
+msgid "Choose the framework the profile applies to."
+msgstr "Wybierz ramy, do których stosuje się profil."
+
+msgid "Choose…"
+msgstr "Wybierz…"
+
+msgid "Excluded by the profile"
+msgstr "Wykluczone przez profil"
+
+msgid "Framework the profile applies to"
+msgstr "Ramy, do których stosuje się profil"
+
+msgid "Justification to write"
+msgstr "Uzasadnienie do napisania"
+
+msgid ""
+"No control of this profile belongs to the chosen framework: check that you "
+"chose the framework imported from the catalog the profile refers to."
+msgstr ""
+"Żadne zabezpieczenie tego profilu nie należy do wybranych ram: sprawdź, czy "
+"wybrano ramy zaimportowane z katalogu, do którego odnosi się profil."
+
+msgid ""
+"No control of this profile belongs to the chosen framework: nothing was "
+"changed."
+msgstr ""
+"Żadne zabezpieczenie tego profilu nie należy do wybranych ram: nic nie "
+"zmieniono."
+
+msgid ""
+"No custom framework yet: import the catalog the profile refers to first."
+msgstr ""
+"Brak jeszcze własnych ram: najpierw zaimportuj katalog, do którego odnosi "
+"się profil."
+
+msgid "Not compliant with the OSCAL %1$s profile schema: %2$s"
+msgstr "Niezgodny ze schematem profilu OSCAL %1$s: %2$s"
+
+msgid "OSCAL identifier"
+msgstr "Identyfikator OSCAL"
+
+msgid "OSCAL parameters"
+msgstr "Parametry OSCAL"
+
+msgid "OSCAL profile (JSON)"
+msgstr "Profil OSCAL (JSON)"
+
+msgid "OSCAL profile applied: %s"
+msgstr "Zastosowany profil OSCAL: %s"
+
+msgid "Parameters"
+msgstr "Parametry"
+
+msgid "Parameters without a control in the framework:"
+msgstr "Parametry bez zabezpieczenia w ramach:"
+
+msgid "Profile \"%1$s\" applied to \"%2$s\""
+msgstr "Profil „%1$s” zastosowany do „%2$s”"
+
+msgid ""
+"Profile applied: %1$d selected, %2$d excluded, %3$d not applicable, %4$d "
+"justifications to write."
+msgstr ""
+"Profil zastosowany: %1$d wybranych, %2$d wykluczonych, %3$d niemających "
+"zastosowania, %4$d uzasadnień do napisania."
+
+msgid "Profiles applied"
+msgstr "Zastosowane profile"
+
+msgid "Selected by the profile"
+msgstr "Wybrane przez profil"
+
+msgid "The file is not an OSCAL profile: the \"profile\" object is missing."
+msgstr "Plik nie jest profilem OSCAL: brak obiektu „profile”."
+
+msgid "The profile cannot be applied"
+msgstr "Nie można zastosować profilu"
+
+msgid ""
+"The profile is checked against the official NIST OSCAL %s schema. Nothing is "
+"saved before you confirm: the analysis first shows what will be selected, "
+"excluded and changed."
+msgstr ""
+"Profil jest sprawdzany względem oficjalnego schematu NIST OSCAL %s. Nic nie "
+"jest zapisywane przed potwierdzeniem: analiza najpierw pokazuje, co zostanie "
+"wybrane, wykluczone i zmienione."
+
+msgid ""
+"This is an OSCAL profile: import its catalog first, then use \"Apply an "
+"OSCAL profile\" below."
+msgstr ""
+"To jest profil OSCAL: najpierw zaimportuj jego katalog, a następnie użyj "
+"poniżej „Zastosuj profil OSCAL”."
+
+msgid "Uses (EBIOS RM, processing activities)"
+msgstr "Zastosowania (EBIOS RM, czynności przetwarzania)"
+
+msgid ""
+"Where this business data is used: in the risk studies (EBIOS RM) and in the "
+"GDPR record of processing activities. Each section only shows what your "
+"profile can read."
+msgstr ""
+"Gdzie są używane te dane biznesowe: w analizach ryzyka (EBIOS RM) i w "
+"rejestrze czynności przetwarzania RODO. Każda sekcja pokazuje tylko to, co "
+"może odczytać Twój profil."
+
+msgid "No business data linked to this value."
+msgstr "Brak danych biznesowych powiązanych z tą wartością."
+
+msgid "%d business data you cannot see is linked to this value."
+msgid_plural "%d business data you cannot see are linked to this value."
+msgstr[0] ""
+"%d niewidoczna dla Ciebie pozycja danych biznesowych jest powiązana z tą "
+"wartością."
+msgstr[1] ""
+"%d niewidoczne dla Ciebie pozycje danych biznesowych są powiązane z tą "
+"wartością."
+msgstr[2] ""
+"%d niewidocznych dla Ciebie pozycji danych biznesowych jest powiązanych z tą "
+"wartością."
+
+#, php-format
+msgid "%1$d right out of %2$d"
+msgstr "%1$d poprawnych z %2$d"
+
+#, php-format
+msgid "%1$d times (%2$d %%)"
+msgstr "%1$d razy (%2$d %%)"
+
+msgid ""
+"1 for the first line, 2 for the second... Several right answers: separate "
+"them with commas, for example \"1, 3\". The answers are shown to each "
+"participant in a different order."
+msgstr ""
+"1 dla pierwszego wiersza, 2 dla drugiego... Kilka poprawnych odpowiedzi: "
+"oddziel je przecinkami, na przykład \"1, 3\". Odpowiedzi są pokazywane "
+"każdemu uczestnikowi w innej kolejności."
+
+#, php-format
+msgid ""
+"A question counts as right only with all the right answers and no wrong one. "
+"Success rate: well understood from %1$d %%, to reinforce from %2$d %%, "
+"misunderstood below."
+msgstr ""
+"Pytanie jest zaliczone tylko przy wszystkich poprawnych odpowiedziach i "
+"żadnej błędnej. Wskaźnik poprawnych odpowiedzi: dobrze zrozumiane od %1$d "
+"%%, do utrwalenia od %2$d %%, poniżej źle zrozumiane."
+
+msgid "All entities"
+msgstr "Wszystkie jednostki"
+
+msgid "All sessions"
+msgstr "Wszystkie sesje"
+
+msgid "Answered right"
+msgstr "Poprawne odpowiedzi udzielone"
+
+#, php-format
+msgid "Back to the training: %s"
+msgstr "Powrót do szkolenia: %s"
+
+msgid ""
+"Give the numbers of the right answers, as shown in the list, separated by "
+"commas."
+msgstr ""
+"Podaj numery poprawnych odpowiedzi, tak jak na liście, oddzielone "
+"przecinkami."
+
+#, php-format
+msgid "Misunderstood questions (under %d %%)"
+msgstr "Źle zrozumiane pytania (poniżej %d %%)"
+
+msgid "Misunderstood"
+msgstr "Źle zrozumiane"
+
+msgid "Most chosen wrong answers"
+msgstr "Najczęściej wybierane błędne odpowiedzi"
+
+msgid "Never asked"
+msgstr "Nigdy nie zadane"
+
+msgid "Numbers of the right answers"
+msgstr "Numery poprawnych odpowiedzi"
+
+msgid ""
+"Only totals are shown: no name and no individual answer. The results of each "
+"person stay on the participants tab of the sessions."
+msgstr ""
+"Pokazywane są tylko sumy: bez nazwisk i bez indywidualnych odpowiedzi. "
+"Wyniki każdej osoby pozostają na karcie uczestników sesji."
+
+msgid "Questions never asked"
+msgstr "Pytania nigdy nie zadane"
+
+msgid "Right answers"
+msgstr "Poprawne odpowiedzi"
+
+msgid ""
+"Scoring rule: with several right answers, the participant ticks boxes and "
+"the question counts as right only with all the right answers and no wrong "
+"one (no partial points)."
+msgstr ""
+"Zasada oceniania: przy kilku poprawnych odpowiedziach uczestnik zaznacza "
+"pola, a pytanie jest zaliczone tylko przy wszystkich poprawnych "
+"odpowiedziach i żadnej błędnej (bez punktów częściowych)."
+
+msgid ""
+"See which questions of this training are well understood and which ones are "
+"not, from the quizzes sent by the participants. A question often failed "
+"shows a point of the awareness programme to explain again; the most chosen "
+"wrong answers show the usual misunderstandings. This is evidence of the "
+"effectiveness of awareness for an auditor (ISO 27001, A.6.3)."
+msgstr ""
+"Zobacz, które pytania tego szkolenia są dobrze zrozumiane, a które nie, na "
+"podstawie quizów wysłanych przez uczestników. Pytanie często błędnie "
+"rozwiązywane wskazuje punkt programu świadomości do ponownego wyjaśnienia; "
+"najczęściej wybierane błędne odpowiedzi pokazują typowe nieporozumienia. To "
+"dowód skuteczności działań uświadamiających dla audytora (ISO 27001, A.6.3)."
+
+msgid "Sent from"
+msgstr "Wysłane od"
+
+msgid "Sent until"
+msgstr "Wysłane do"
+
+msgid "Session or cycle"
+msgstr "Sesja lub cykl"
+
+msgid "Several right answers"
+msgstr "Kilka poprawnych odpowiedzi"
+
+msgid "Statistics of this question"
+msgstr "Statystyki tego pytania"
+
+msgid "Statistics per question"
+msgstr "Statystyki według pytań"
+
+msgid "Success rate (percent)"
+msgstr "Wskaźnik poprawnych odpowiedzi (procent)"
+
+msgid "Success rate"
+msgstr "Wskaźnik poprawnych odpowiedzi"
+
+msgid ""
+"Tick every right answer: the question counts as right only with all the "
+"right answers and no wrong one."
+msgstr ""
+"Zaznacz każdą poprawną odpowiedź: pytanie jest zaliczone tylko przy "
+"wszystkich poprawnych odpowiedziach i żadnej błędnej."
+
+msgid "Times asked"
+msgstr "Liczba zadań"
+
+msgid "To reinforce"
+msgstr "Do utrwalenia"
+
+msgid "Well understood"
+msgstr "Dobrze zrozumiane"
+
+#, php-format
+msgid "including %d without answer"
+msgstr "w tym %d bez odpowiedzi"
+
+#, php-format
+msgid "%1$s read: %2$d device(s)."
+msgstr "Odczytano %1$s: %2$d urządzeń."
+
+#, php-format
+msgid "%d compliant"
+msgstr "zgodne: %d"
+
+#, php-format
+msgid "%d device(s) read in Intune or Defender for Endpoint."
+msgstr "Odczytane urządzenia w Intune lub Defender for Endpoint: %d."
+
+#, php-format
+msgid "%d device(s)."
+msgstr "Urządzenia: %d."
+
+#, php-format
+msgid "%d sensor(s) not active"
+msgstr "nieaktywne czujniki: %d"
+
+msgid ""
+"Access refused by Defender for Endpoint: grant the Machine.Read.All and "
+"Vulnerability.Read.All application permissions of the WindowsDefenderATP "
+"API, with admin consent."
+msgstr ""
+"Defender for Endpoint odmówił dostępu: nadaj uprawnienia aplikacji "
+"Machine.Read.All i Vulnerability.Read.All interfejsu API WindowsDefenderATP "
+"ze zgodą administratora."
+
+msgid ""
+"Access refused by Microsoft Graph: grant the "
+"DeviceManagementManagedDevices.Read.All application permission with admin "
+"consent; the tenant also needs an active Intune licence."
+msgstr ""
+"Microsoft Graph odmówił dostępu: nadaj uprawnienie aplikacji "
+"DeviceManagementManagedDevices.Read.All ze zgodą administratora; dzierżawa "
+"musi też mieć aktywną licencję Intune."
+
+msgid "All devices read"
+msgstr "Wszystkie odczytane urządzenia"
+
+msgid "Compliance error"
+msgstr "Błąd zgodności"
+
+msgid "Compliance unknown"
+msgstr "Zgodność nieznana"
+
+msgid "Conflicting policies"
+msgstr "Sprzeczne zasady"
+
+msgid "Defender for Endpoint Plan 2 required"
+msgstr "Wymagany Defender for Endpoint Plan 2"
+
+msgid ""
+"Defender for Endpoint answers that this feature is not enabled for your "
+"tenant: check your Defender for Endpoint licence (vulnerability management "
+"is part of Plan 2)."
+msgstr ""
+"Defender for Endpoint odpowiada, że ta funkcja nie jest włączona w Twojej "
+"dzierżawie: sprawdź licencję Defender for Endpoint (zarządzanie "
+"podatnościami należy do Plan 2)."
+
+msgid "Defender for Endpoint required"
+msgstr "Wymagany Defender for Endpoint"
+
+#, php-format
+msgid ""
+"Defender: exposure %1$s, %2$d vulnerability(ies) including %3$d critical"
+msgstr "Defender: ekspozycja %1$s, podatności: %2$d, w tym krytyczne: %3$d"
+
+msgid "Device"
+msgstr "Urządzenie"
+
+msgid "Devices managed by Intune"
+msgstr "Urządzenia zarządzane przez Intune"
+
+#, php-format
+msgid "Devices managed by Intune: %d"
+msgstr "Urządzenia zarządzane przez Intune: %d"
+
+msgid ""
+"Enable the reading in the configuration (Connectors tab, Microsoft Entra ID "
+"block), read now, then bring the non-compliant or unencrypted workstations "
+"back into line, enrol the unmanaged computers and fix the critical "
+"vulnerabilities. Nothing is started or changed in Intune or Defender."
+msgstr ""
+"Włącz odczyt w konfiguracji (karta Konektory, blok Microsoft Entra ID), "
+"odczytaj teraz, a następnie doprowadź do zgodności stanowiska niezgodne lub "
+"niezaszyfrowane, zarejestruj niezarządzane komputery i usuń krytyczne "
+"podatności. W Intune ani Defender nic nie jest uruchamiane ani zmieniane."
+
+msgid "Encryption reported off by Intune"
+msgstr "Szyfrowanie zgłoszone przez Intune jako wyłączone"
+
+msgid "Every GLPI computer is matched."
+msgstr "Każdy komputer GLPI jest dopasowany."
+
+msgid "Exposure level evaluated by Defender"
+msgstr "Poziom ekspozycji oceniony przez Defender"
+
+msgid "Feature not enabled for your tenant: check the Defender licence"
+msgstr "Funkcja niewłączona w Twojej dzierżawie: sprawdź licencję Defender"
+
+msgid ""
+"For Defender for Endpoint: Add a permission > APIs my organization uses > "
+"WindowsDefenderATP > Application permissions: add Machine.Read.All and "
+"Vulnerability.Read.All, then Grant admin consent."
+msgstr ""
+"Dla Defender for Endpoint: Dodaj uprawnienie > Interfejsy API używane przez "
+"moją organizację > WindowsDefenderATP > Uprawnienia aplikacji: dodaj "
+"Machine.Read.All i Vulnerability.Read.All, a następnie Udziel zgody "
+"administratora."
+
+#, php-format
+msgid "GLPI computers missing from %s"
+msgstr "Komputery GLPI nieobecne w %s"
+
+msgid "GLPI computers missing from Defender"
+msgstr "Komputery GLPI nieobecne w Defender"
+
+#, php-format
+msgid "GLPI computers missing from Defender: %d"
+msgstr "Komputery GLPI nieobecne w Defender: %d"
+
+msgid "GLPI computers missing from Intune"
+msgstr "Komputery GLPI nieobecne w Intune"
+
+#, php-format
+msgid "GLPI computers missing from Intune: %d"
+msgstr "Komputery GLPI nieobecne w Intune: %d"
+
+msgid "High exposure"
+msgstr "Wysoka ekspozycja"
+
+#, php-format
+msgid "High exposure: %d"
+msgstr "Wysoka ekspozycja: %d"
+
+msgid "ISO/IEC 27001, controls A.8.1, A.8.7, A.8.8 and A.8.24"
+msgstr "ISO/IEC 27001, zabezpieczenia A.8.1, A.8.7, A.8.8 i A.8.24"
+
+msgid "Including the grace period"
+msgstr "Łącznie z okresem prolongaty"
+
+msgid "Intune licence required"
+msgstr "Wymagana licencja Intune"
+
+#, php-format
+msgid "Intune: %1$s, encryption %2$s"
+msgstr "Intune: %1$s, szyfrowanie %2$s"
+
+msgid "Low exposure"
+msgstr "Niska ekspozycja"
+
+msgid "Machines seen by Defender"
+msgstr "Maszyny widziane przez Defender"
+
+#, php-format
+msgid "Machines seen by Defender: %d"
+msgstr "Maszyny widziane przez Defender: %d"
+
+msgid "Managed by Configuration Manager"
+msgstr "Zarządzane przez Configuration Manager"
+
+msgid "Medium exposure"
+msgstr "Średnia ekspozycja"
+
+msgid "Microsoft asks to slow down: try again in a few minutes."
+msgstr "Microsoft prosi o spowolnienie: spróbuj ponownie za kilka minut."
+
+msgid ""
+"Microsoft could not be reached: check the network access or the GLPI proxy."
+msgstr ""
+"Nie można połączyć się z Microsoft: sprawdź dostęp do sieci lub serwer proxy "
+"GLPI."
+
+msgid "Microsoft returned an unexpected answer."
+msgstr "Microsoft zwrócił nieoczekiwaną odpowiedź."
+
+#, php-format
+msgid "More than %d days"
+msgstr "Ponad %d dni"
+
+msgid ""
+"No device read matches these computers. Servers and machines that do not "
+"need this tool may appear here: put them in a status excluded from the "
+"compliance audit to remove them from the list."
+msgstr ""
+"Żadne odczytane urządzenie nie odpowiada tym komputerom. Mogą się tu pojawić "
+"serwery i maszyny, które nie potrzebują tego narzędzia: nadaj im status "
+"wyłączony z audytu zgodności, aby usunąć je z listy."
+
+msgid "No device read yet."
+msgstr "Nie odczytano jeszcze żadnego urządzenia."
+
+msgid "No exposure"
+msgstr "Brak ekspozycji"
+
+msgid "No sensor"
+msgstr "Brak czujnika"
+
+msgid "No synchronisation for a long time"
+msgstr "Brak synchronizacji od dawna"
+
+msgid "No workstation to deal with."
+msgstr "Brak stanowisk do obsłużenia."
+
+msgid "Not compliant"
+msgstr "Niezgodne"
+
+msgid "Not compliant (grace period)"
+msgstr "Niezgodne (okres prolongaty)"
+
+msgid ""
+"Not compliant, not encrypted, not synchronised for a long time, highly "
+"exposed, with a critical vulnerability, inactive sensor, or missing from "
+"GLPI. A device is matched with a GLPI computer by its serial number, then by "
+"its name; a Defender machine also through the Entra ID device of Intune."
+msgstr ""
+"Niezgodne, niezaszyfrowane, długo niesynchronizowane, silnie narażone, z "
+"krytyczną podatnością, z nieaktywnym czujnikiem lub nieobecne w GLPI. "
+"Urządzenie jest dopasowywane do komputera GLPI po numerze seryjnym, a "
+"następnie po nazwie; maszyna Defender także przez urządzenie Entra ID z "
+"Intune."
+
+#, php-format
+msgid "Not compliant: %d"
+msgstr "Niezgodne: %d"
+
+#, php-format
+msgid "Not encrypted: %d"
+msgstr "Niezaszyfrowane: %d"
+
+msgid "Not managed"
+msgstr "Niezarządzane"
+
+msgid ""
+"Nothing has been read from Intune or Defender for Endpoint yet: click \"Read "
+"now\"."
+msgstr ""
+"Nic jeszcze nie odczytano z Intune ani Defender for Endpoint: kliknij "
+"„Odczytaj teraz”."
+
+msgid "Old"
+msgstr "Dawno"
+
+msgid "Only a person who sees the root entity can delete the readings."
+msgstr "Odczyty może usunąć tylko osoba widząca jednostkę główną."
+
+#, php-format
+msgid "Only the first %d are shown."
+msgstr "Wyświetlono tylko pierwsze %d."
+
+msgid ""
+"Read Microsoft Defender for Endpoint: sensor state, exposure level and "
+"vulnerabilities of the machines"
+msgstr ""
+"Odczytuj Microsoft Defender for Endpoint: stan czujnika, poziom ekspozycji i "
+"podatności maszyn"
+
+msgid ""
+"Read Microsoft Intune: compliance, encryption and last synchronisation of "
+"the managed devices"
+msgstr ""
+"Odczytuj Microsoft Intune: zgodność, szyfrowanie i ostatnią synchronizację "
+"zarządzanych urządzeń"
+
+msgid ""
+"Read only: nothing is ever started or changed in Intune or Defender for "
+"Endpoint from GLPI."
+msgstr ""
+"Tylko odczyt: z GLPI nic nie jest nigdy uruchamiane ani zmieniane w Intune "
+"ani Defender for Endpoint."
+
+msgid "Read the Defender for Endpoint machines and their exposure"
+msgstr "Odczytuj maszyny Defender for Endpoint i ich ekspozycję"
+
+msgid "Read the compliance and encryption of the Intune devices"
+msgstr "Odczytuj zgodność i szyfrowanie urządzeń Intune"
+
+msgid "Read the vulnerabilities found by Defender for Endpoint"
+msgstr "Odczytuj podatności wykryte przez Defender for Endpoint"
+
+msgid "Read them automatically every day"
+msgstr "Odczytuj je automatycznie codziennie"
+
+msgid ""
+"Reads, in read only, the workstations managed by Microsoft Intune "
+"(compliance with your policies, disk encryption, last synchronisation) and "
+"the machines of Microsoft Defender for Endpoint (sensor state, exposure "
+"level, vulnerabilities). Each device is matched with a GLPI computer by its "
+"serial number or its name; the GLPI computers that Intune or Defender do not "
+"know are listed as not managed."
+msgstr ""
+"Odczytuje, tylko do odczytu, stanowiska zarządzane przez Microsoft Intune "
+"(zgodność z zasadami, szyfrowanie dysków, ostatnia synchronizacja) oraz "
+"maszyny Microsoft Defender for Endpoint (stan czujnika, poziom ekspozycji, "
+"podatności). Każde urządzenie jest dopasowywane do komputera GLPI po numerze "
+"seryjnym lub nazwie; komputery GLPI nieznane Intune lub Defender są "
+"wymieniane jako niezarządzane."
+
+msgid ""
+"Refused: grant the permission with admin consent, and check the Intune "
+"licence"
+msgstr ""
+"Odmowa: nadaj uprawnienie ze zgodą administratora i sprawdź licencję Intune"
+
+#, php-format
+msgid "Sensor: %s"
+msgstr "Czujnik: %s"
+
+#, php-format
+msgid "Sensors not active: %d"
+msgstr "Nieaktywne czujniki: %d"
+
+msgid ""
+"Set up the Microsoft Entra ID application and enable the reading of Intune "
+"or Defender for Endpoint first (configuration, Connectors tab)."
+msgstr ""
+"Najpierw skonfiguruj aplikację Microsoft Entra ID i włącz odczyt Intune lub "
+"Defender for Endpoint (konfiguracja, karta Konektory)."
+
+msgid "Severity given by Defender"
+msgstr "Ważność podana przez Defender"
+
+msgid ""
+"The reading of Intune and Defender for Endpoint is not enabled: in the "
+"configuration, Connectors tab, set up the Microsoft Entra ID application and "
+"tick the readings to make."
+msgstr ""
+"Odczyt Intune i Defender for Endpoint nie jest włączony: w konfiguracji, na "
+"karcie Konektory, skonfiguruj aplikację Microsoft Entra ID i zaznacz odczyty "
+"do wykonania."
+
+#, php-format
+msgid ""
+"Ticking a reading adds its prerequisites to the list above. The results are "
+"in %s."
+msgstr ""
+"Zaznaczenie odczytu dodaje jego wymagania do listy powyżej. Wyniki są w %s."
+
+msgid ""
+"Too many devices to read in one click: enable the automatic reading instead."
+msgstr ""
+"Zbyt wiele urządzeń do odczytu jednym kliknięciem: włącz zamiast tego odczyt "
+"automatyczny."
+
+msgid "With a critical vulnerability"
+msgstr "Z krytyczną podatnością"
+
+#, php-format
+msgid "With a critical vulnerability: %d"
+msgstr "Z krytyczną podatnością: %d"
+
+msgid "Workstation compliance"
+msgstr "Zgodność stanowisk"
+
+msgid "Workstation compliance (Intune, Defender for Endpoint)"
+msgstr "Zgodność stanowisk (Intune, Defender for Endpoint)"
+
+msgid ""
+"Workstation compliance: reads Microsoft Intune and Defender for Endpoint "
+"(read only)"
+msgstr ""
+"Zgodność stanowisk: odczytuje Microsoft Intune i Defender for Endpoint "
+"(tylko odczyt)"
+
+msgid "Workstation readings deleted."
+msgstr "Odczyty stanowisk usunięte."
+
+msgid "Workstations not compliant (Intune)"
+msgstr "Niezgodne stanowiska (Intune)"
+
+msgid "Workstations not compliant or not encrypted (Intune)"
+msgstr "Stanowiska niezgodne lub niezaszyfrowane (Intune)"
+
+msgid "Workstations not encrypted (Intune)"
+msgstr "Niezaszyfrowane stanowiska (Intune)"
+
+msgid "Workstations to deal with"
+msgstr "Stanowiska do obsłużenia"
+
+msgid "Workstations with a critical vulnerability (Defender for Endpoint)"
+msgstr "Stanowiska z krytyczną podatnością (Defender for Endpoint)"
+
+msgid "You are not allowed to read the workstations."
+msgstr "Nie masz uprawnień do odczytu stanowisk."
+
+msgid "off"
+msgstr "wyłączone"
+
+msgid "on"
+msgstr "włączone"
+
+msgid "unknown"
+msgstr "nieznane"
+
+msgid "%d Sophos Central alerts waiting to be reviewed for this computer."
+msgstr "%d alertów Sophos Central czeka na weryfikację dla tego komputera."
+
+msgid "%d computer(s) in bad or suspicious health"
+msgstr "%d komputer(ów) w złym lub podejrzanym stanie"
+
+msgid "%d computer(s) without tamper protection"
+msgstr "%d komputer(ów) bez ochrony przed manipulacją"
+
+msgid ""
+"A computer counts as covered when Sophos Central has heard from it in the "
+"last %d days. The alerts read this way do not carry any MITRE ATT&CK "
+"technique (Sophos does not provide them in this list): add them on the "
+"incident if needed."
+msgstr ""
+"Komputer uznaje się za objęty ochroną, gdy Sophos Central miał z nim kontakt "
+"w ciągu ostatnich %d dni. Odczytane w ten sposób alerty nie zawierają żadnej "
+"techniki MITRE ATT&CK (Sophos nie podaje ich na tej liście): w razie "
+"potrzeby dodaj ją w incydencie."
+
+msgid "Agent version: %s"
+msgstr "Wersja agenta: %s"
+
+msgid "Computer name in Sophos Central"
+msgstr "Nazwa komputera w Sophos Central"
+
+msgid ""
+"Connection to Sophos Central succeeded: %1$s protected computer(s) and %2$s "
+"alert(s) visible."
+msgstr ""
+"Połączenie z Sophos Central udane: widoczne chronione komputery: %1$s, "
+"alerty: %2$s."
+
+msgid ""
+"Copy the client ID and the client secret: Sophos shows the secret only once. "
+"Credentials have an expiry date and Sophos sends no warning: note it."
+msgstr ""
+"Skopiuj identyfikator klienta i sekret klienta: Sophos pokazuje sekret tylko "
+"raz. Dane uwierzytelniające mają datę ważności, a Sophos nie wysyła "
+"ostrzeżenia: zanotuj ją."
+
+msgid ""
+"Encrypted with the GLPI key, sent only to Sophos ID to get a one-hour token, "
+"never displayed again nor logged."
+msgstr ""
+"Zaszyfrowany kluczem GLPI, wysyłany tylko do Sophos ID w celu uzyskania "
+"tokenu ważnego godzinę, nigdy ponownie nie wyświetlany ani nie zapisywany w "
+"dziennikach."
+
+msgid "Endpoint protection (Sophos Central)"
+msgstr "Ochrona stacji (Sophos Central)"
+
+msgid ""
+"Enter the client ID and the client secret of the Sophos Central API first."
+msgstr ""
+"Najpierw wprowadź identyfikator klienta i sekret klienta API Sophos Central."
+
+msgid ""
+"Every hour, the detection alerts of Sophos Central (malware, unwanted "
+"applications, suspicious behaviour...) are fetched and proposed as security "
+"incidents on the EDR import screen: nothing is created without your "
+"validation. The protected computers are matched with the GLPI computers "
+"(serial number, then exact name), with their health and tamper protection. "
+"Nothing is ever sent to Sophos Central (no isolation, no scan, no "
+"acknowledgement)."
+msgstr ""
+"Co godzinę alerty wykrywania z Sophos Central (złośliwe oprogramowanie, "
+"niepożądane aplikacje, podejrzane zachowanie...) są odczytywane i "
+"proponowane jako incydenty bezpieczeństwa na ekranie importu EDR: nic nie "
+"jest tworzone bez Twojej akceptacji. Chronione komputery są dopasowywane do "
+"komputerów GLPI (numer seryjny, następnie dokładna nazwa), wraz z ich stanem "
+"i ochroną przed manipulacją. Nic nie jest wysyłane do Sophos Central (bez "
+"izolacji, skanowania ani potwierdzania)."
+
+msgid "Fetch automatically from Sophos Central"
+msgstr "Automatycznie odczytuj z Sophos Central"
+
+msgid ""
+"From the last reading of Sophos Central: a computer is covered when a "
+"computer seen recently by Sophos Central is matched with it (serial number "
+"or exact name)."
+msgstr ""
+"Według ostatniego odczytu Sophos Central: komputer jest objęty ochroną, gdy "
+"dopasowano do niego stację widzianą niedawno przez Sophos Central (numer "
+"seryjny lub dokładna nazwa)."
+
+msgid ""
+"How long to wait for each answer before giving up (%1$d seconds by default, "
+"from %2$d to %3$d)."
+msgstr ""
+"Jak długo czekać na każdą odpowiedź przed rezygnacją (domyślnie %1$d s, od "
+"%2$d do %3$d)."
+
+msgid ""
+"In Sophos Central (account of the company, not a partner one), open Global "
+"Settings > API Credentials and add credentials with the role shown below: it "
+"sees everything and cannot change anything."
+msgstr ""
+"W Sophos Central (konto firmy, nie partnera) otwórz Ustawienia globalne > "
+"Dane uwierzytelniające API i dodaj dane uwierzytelniające z rolą podaną "
+"poniżej: widzi wszystko i nie może niczego zmienić."
+
+msgid "Match the protected computers with GLPI and follow their protection"
+msgstr "Dopasuj chronione komputery do GLPI i śledź ich ochronę"
+
+msgid "No Sophos Central alert waiting for review."
+msgstr "Brak alertów Sophos Central oczekujących na weryfikację."
+
+msgid "No Sophos Central computer matched this computer."
+msgstr "Do tego komputera nie dopasowano żadnej stacji Sophos Central."
+
+msgid "Not available for this Sophos Central account"
+msgstr "Niedostępne dla tego konta Sophos Central"
+
+msgid "Propose the detection alerts as security incidents"
+msgstr "Proponuj alerty wykrywania jako incydenty bezpieczeństwa"
+
+msgid "Protected by Sophos Central, in good health, no alert waiting."
+msgstr ""
+"Chroniony przez Sophos Central, w dobrym stanie, brak oczekujących alertów."
+
+msgid "Protected computers"
+msgstr "Chronione komputery"
+
+msgid "Right missing: give this role to the API credentials"
+msgstr "Brak uprawnienia: nadaj tę rolę danym uwierzytelniającym API"
+
+msgid "Role of the API credentials"
+msgstr "Rola danych uwierzytelniających API"
+
+msgid "Shown by Sophos Central when the API credentials are created."
+msgstr ""
+"Wyświetlany przez Sophos Central podczas tworzenia danych "
+"uwierzytelniających API."
+
+msgid "Sign in to Sophos Central and find the data region of the account"
+msgstr "Zaloguj się do Sophos Central i znajdź region danych konta"
+
+msgid "Sophos Central alerts to review"
+msgstr "Alerty Sophos Central do weryfikacji"
+
+msgid "Sophos Central alerts"
+msgstr "Alerty Sophos Central"
+
+msgid "Sophos Central connector"
+msgstr "Łącznik Sophos Central"
+
+msgid ""
+"Sophos Central could not be reached: check the outgoing connections of the "
+"GLPI server and its proxy."
+msgstr ""
+"Nie można połączyć się z Sophos Central: sprawdź połączenia wychodzące "
+"serwera GLPI i jego serwer proxy."
+
+msgid "Sophos Central coverage"
+msgstr "Pokrycie Sophos Central"
+
+msgid ""
+"Sophos Central did not give a known data region address: nothing was read."
+msgstr ""
+"Sophos Central nie podał znanego adresu regionu danych: nic nie zostało "
+"odczytane."
+
+msgid ""
+"Sophos Central has not heard from this computer recently: it may no longer "
+"be protected."
+msgstr ""
+"Sophos Central nie miał ostatnio kontaktu z tym komputerem: może już nie być "
+"chroniony."
+
+msgid ""
+"Sophos Central limits the number of requests (429): the next run resumes "
+"where this one stopped."
+msgstr ""
+"Sophos Central ogranicza liczbę żądań (429): następne uruchomienie wznowi od "
+"miejsca, w którym to się zatrzymało."
+
+msgid ""
+"Sophos Central read: %1$d new alert(s) to review, %2$d protected computer(s)."
+msgstr ""
+"Odczyt Sophos Central: nowe alerty do weryfikacji: %1$d, chronione "
+"komputery: %2$d."
+
+msgid ""
+"Sophos Central refused the API credentials (401): check the client ID and "
+"secret, and that the credentials have not expired."
+msgstr ""
+"Sophos Central odrzucił dane uwierzytelniające API (401): sprawdź "
+"identyfikator i sekret klienta oraz czy dane nie wygasły."
+
+msgid "Sophos Central reports a health problem on this computer."
+msgstr "Sophos Central zgłasza problem ze stanem tego komputera."
+
+msgid "Sophos Central returned an error."
+msgstr "Sophos Central zwrócił błąd."
+
+msgid "Sophos Central sent an unexpected answer."
+msgstr "Sophos Central wysłał nieoczekiwaną odpowiedź."
+
+msgid "Sophos Central settings saved."
+msgstr "Ustawienia Sophos Central zapisane."
+
+msgid ""
+"Sophos Central: reads the protected computers and new alerts (read only)"
+msgstr ""
+"Sophos Central: odczytuje chronione komputery i nowe alerty (tylko odczyt)"
+
+msgid "Sophos Central: tamper protection is turned off on this computer."
+msgstr ""
+"Sophos Central: ochrona przed manipulacją jest wyłączona na tym komputerze."
+
+msgid ""
+"The API credentials are not allowed to read this information (403): give "
+"them the Service Principal Read-Only role."
+msgstr ""
+"Dane uwierzytelniające API nie mają prawa odczytu tej informacji (403): "
+"nadaj im rolę Service Principal Read-Only."
+
+msgid ""
+"The address of Sophos Central was refused as an internal address: check the "
+"DNS of the GLPI server."
+msgstr ""
+"Adres Sophos Central został odrzucony jako adres wewnętrzny: sprawdź DNS "
+"serwera GLPI."
+
+msgid ""
+"The alerts read from Sophos Central are reviewed, and a reading can be "
+"started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr ""
+"Alerty odczytane z Sophos Central weryfikuje się, a odczyt można uruchomić w "
+"dowolnym momencie, w Pomoc techniczna > Incydenty bezpieczeństwa > Import "
+"alertów EDR."
+
+msgid ""
+"These API credentials belong to a partner or an organization: create them in "
+"the Sophos Central account of the company itself (tenant)."
+msgstr ""
+"Te dane uwierzytelniające API należą do partnera lub organizacji: utwórz je "
+"na koncie Sophos Central samej firmy (tenant)."
+
+msgid ""
+"This information is not available for this Sophos Central account (404)."
+msgstr "Ta informacja nie jest dostępna dla tego konta Sophos Central (404)."
+
+msgid ""
+"Tick the alerts that deserve a security incident: each one becomes an "
+"incident with its computer and its category. Sophos does not give any MITRE "
+"ATT&CK technique in this list: add it on the incident if needed. The others "
+"can be set aside. Nothing is changed in Sophos Central."
+msgstr ""
+"Zaznacz alerty, które zasługują na incydent bezpieczeństwa: każdy staje się "
+"incydentem z komputerem i kategorią. Sophos nie podaje na tej liście żadnej "
+"techniki MITRE ATT&CK: w razie potrzeby dodaj ją w incydencie. Pozostałe "
+"można odłożyć. W Sophos Central nic nie jest zmieniane."
+
+msgid ""
+"Turns on the automatic action that reads Sophos Central every hour. Off by "
+"default."
+msgstr ""
+"Włącza akcję automatyczną, która co godzinę odczytuje Sophos Central. "
+"Domyślnie wyłączona."
+
+msgid "%d Uptime Kuma monitor"
+msgid_plural "%d Uptime Kuma monitors"
+msgstr[0] "%d monitor Uptime Kuma"
+msgstr[1] "%d monitory Uptime Kuma"
+msgstr[2] "%d monitorów Uptime Kuma"
+
+msgid ""
+"%d service is not operational: the users see it on the home page of the "
+"simplified interface."
+msgid_plural ""
+"%d services are not operational: the users see them on the home page of the "
+"simplified interface."
+msgstr[0] ""
+"%d usługa nie działa: użytkownicy widzą to na stronie głównej uproszczonego "
+"interfejsu."
+msgstr[1] ""
+"%d usługi nie działają: użytkownicy widzą to na stronie głównej "
+"uproszczonego interfejsu."
+msgstr[2] ""
+"%d usług nie działa: użytkownicy widzą to na stronie głównej uproszczonego "
+"interfejsu."
+
+msgid "%d service not operational"
+msgid_plural "%d services not operational"
+msgstr[0] "%d usługa niedziałająca"
+msgstr[1] "%d usługi niedziałające"
+msgstr[2] "%d usług niedziałających"
+
+msgid "All the services are operational: no banner is shown to the users."
+msgstr ""
+"Wszystkie usługi działają: użytkownikom nie jest pokazywany żaden baner."
+
+msgid "Apply the suggestion"
+msgstr "Zastosuj sugestię"
+
+msgid ""
+"As soon as an outage is confirmed, set the state of the service, write a "
+"short message and link the GLPI problem that follows the outage. When the "
+"problem is solved, the page proposes to set the service back to operational. "
+"The availability measured by Uptime Kuma or Zabbix only suggests a state: "
+"nothing is changed without you."
+msgstr ""
+"Gdy tylko awaria zostanie potwierdzona, ustaw stan usługi, napisz krótki "
+"komunikat i powiąż problem GLPI, który śledzi awarię. Gdy problem zostanie "
+"rozwiązany, strona proponuje przywrócenie usługi do stanu działającego. "
+"Dostępność mierzona przez Uptime Kuma lub Zabbix jedynie sugeruje stan: nic "
+"nie zmienia się bez Ciebie."
+
+msgid "Change the state"
+msgstr "Zmień stan"
+
+msgid ""
+"Choose among the business processes of the business impact analysis (BIA), "
+"for example the e-mail, the intranet or the payroll. A user only sees the "
+"services of their own entities."
+msgstr ""
+"Wybierz spośród procesów biznesowych analizy wpływu na działalność (BIA), na "
+"przykład poczta, intranet lub płace. Użytkownik widzi tylko usługi własnych "
+"jednostek."
+
+msgid "Degraded"
+msgstr "Zakłócona"
+
+msgid "Disabled by default. When disabled, the tab and the banner are hidden."
+msgstr "Domyślnie wyłączone. Po wyłączeniu karta i baner są ukryte."
+
+msgid ""
+"During an outage, tells the users which services are down and since when, so "
+"that they do not all open the same ticket. The states are changed in "
+"Assistance > Crisis and continuity > Service status; the users see a banner "
+"on the home page of the simplified interface."
+msgstr ""
+"Podczas awarii informuje użytkowników, które usługi nie działają i od kiedy, "
+"aby nie otwierali wszyscy tego samego zgłoszenia. Stany zmienia się w Pomoc "
+"> Kryzys i ciągłość > Stan usług; użytkownicy widzą baner na stronie głównej "
+"uproszczonego interfejsu."
+
+msgid "For example: the e-mail is slow, our teams are working on it."
+msgstr "Na przykład: poczta działa wolno, nasze zespoły nad tym pracują."
+
+msgid "History of the states of %s"
+msgstr "Historia stanów %s"
+
+msgid "ISO/IEC 27001, controls A.5.24, A.5.26 and A.5.30"
+msgstr "ISO/IEC 27001, zabezpieczenia A.5.24, A.5.26 i A.5.30"
+
+msgid "Linked problem"
+msgstr "Powiązany problem"
+
+msgid "Measured availability"
+msgstr "Zmierzona dostępność"
+
+msgid "Message to the users"
+msgstr "Komunikat dla użytkowników"
+
+msgid ""
+"No service to show in your entities. Choose the services (business "
+"processes) in the plugin settings."
+msgstr ""
+"Brak usług do wyświetlenia w Twoich jednostkach. Wybierz usługi (procesy "
+"biznesowe) w ustawieniach wtyczki."
+
+msgid "Nothing is changed until you confirm."
+msgstr "Nic nie zostanie zmienione, dopóki nie potwierdzisz."
+
+msgid ""
+"Nothing is shown to the users. An administrator enables it and chooses the "
+"services in the plugin settings."
+msgstr ""
+"Użytkownikom nic nie jest pokazywane. Administrator włącza funkcję i wybiera "
+"usługi w ustawieniach wtyczki."
+
+msgid ""
+"Our teams know about the following issues and are working on them: there is "
+"no need to open a ticket for them."
+msgstr ""
+"Nasze zespoły wiedzą o poniższych problemach i pracują nad nimi: nie trzeba "
+"otwierać zgłoszenia."
+
+msgid "Outage"
+msgstr "Awaria"
+
+msgid "Security incident (crisis)"
+msgstr "Incydent bezpieczeństwa (kryzys)"
+
+msgid "Service status"
+msgstr "Stan usług"
+
+msgid "Services"
+msgstr "Usługi"
+
+msgid "Services shown"
+msgstr "Wyświetlane usługi"
+
+msgid "Set back to operational"
+msgstr "Przywróć do stanu działającego"
+
+msgid "Settings of the service status saved."
+msgstr "Ustawienia stanu usług zapisane."
+
+msgid "Show the service status"
+msgstr "Pokazuj stan usług"
+
+msgid "Since"
+msgstr "Od"
+
+msgid "State of the service saved."
+msgstr "Stan usługi zapisany."
+
+msgid ""
+"The \"weather\" of the services during an outage: for each service shown to "
+"the users, its state (operational, degraded, outage, maintenance), a short "
+"message and the time of the last change. The users see a banner on the home "
+"page of the simplified interface, so that they do not all open the same "
+"ticket."
+msgstr ""
+"„Pogoda” usług podczas awarii: dla każdej usługi pokazywanej użytkownikom "
+"jej stan (działa, zakłócona, awaria, konserwacja), krótki komunikat i "
+"godzina ostatniej zmiany. Użytkownicy widzą baner na stronie głównej "
+"uproszczonego interfejsu, aby nie otwierali wszyscy tego samego zgłoszenia."
+
+msgid ""
+"The linked problem is solved. Set the service back to operational? The "
+"banner of the users will disappear."
+msgstr ""
+"Powiązany problem został rozwiązany. Przywrócić usługę do stanu "
+"działającego? Baner użytkowników zniknie."
+
+msgid "The service status is disabled"
+msgstr "Stan usług jest wyłączony"
+
+msgid ""
+"The state of the services shown to the users during an outage, with the "
+"linked problem."
+msgstr ""
+"Stan usług pokazywany użytkownikom podczas awarii, z powiązanym problemem."
+
+msgid ""
+"The state of this service cannot be changed: check that the service status "
+"is enabled and that the service is shown."
+msgstr ""
+"Nie można zmienić stanu tej usługi: sprawdź, czy stan usług jest włączony i "
+"czy usługa jest wyświetlana."
+
+msgid "The users of the entity see the new state at once on their home page."
+msgstr ""
+"Użytkownicy jednostki od razu widzą nowy stan na swojej stronie głównej."
+
+msgid "Uptime Kuma suggests this state:"
+msgstr "Uptime Kuma sugeruje ten stan:"
+
+msgid "Zabbix: %1$s %% (target %2$s %%)"
+msgstr "Zabbix: %1$s %% (cel %2$s %%)"
+
+msgid ""
+"A token lets an assistant read the data with your rights. Create one per "
+"assistant or per computer; revoke it when you stop using it."
+msgstr ""
+"Token pozwala asystentowi odczytywać dane z Twoimi uprawnieniami. Utwórz "
+"jeden na asystenta lub na komputer; unieważnij go, gdy przestaniesz z niego "
+"korzystać."
+
+msgid "AI assistant (MCP)"
+msgstr "Asystent AI (MCP)"
+
+msgid ""
+"AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", %4$d result(s)"
+msgstr "Asystent AI (MCP): %1$s wywołał %2$s tokenem „%3$s”, wyniki: %4$d"
+
+msgid ""
+"AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", refused "
+"(invalid call)"
+msgstr ""
+"Asystent AI (MCP): %1$s wywołał %2$s tokenem „%3$s”, odrzucono "
+"(nieprawidłowe wywołanie)"
+
+msgid "AI assistant (MCP): missing, invalid, expired or revoked token from %s"
+msgstr ""
+"Asystent AI (MCP): brakujący, nieprawidłowy, wygasły lub unieważniony token "
+"z %s"
+
+msgid "AI assistant (MCP): rate limit reached for the token \"%1$s\" of %2$s"
+msgstr ""
+"Asystent AI (MCP): osiągnięto limit wywołań dla tokenu „%1$s” użytkownika "
+"%2$s"
+
+msgid ""
+"AI assistant (MCP): the account of the token \"%1$s\" is disabled or has no "
+"profile"
+msgstr ""
+"Asystent AI (MCP): konto tokenu „%1$s” jest wyłączone lub nie ma profilu"
+
+msgid "AI assistant (MCP): too many failed attempts from %s, access refused"
+msgstr "Asystent AI (MCP): zbyt wiele nieudanych prób z %s, dostęp odmówiony"
+
+msgid "AI assistant"
+msgstr "Asystent AI"
+
+msgid "All tokens"
+msgstr "Wszystkie tokeny"
+
+msgid ""
+"An AI assistant of your choice (installed on your computer or provided by a "
+"service you trust) can read your risks, your statement of applicability, the "
+"list of your evidence and your security incidents, to answer questions such "
+"as \"which high risks have no treatment?\". It uses the MCP protocol (Model "
+"Context Protocol)."
+msgstr ""
+"Wybrany przez Ciebie asystent AI (zainstalowany na Twoim komputerze lub "
+"dostarczany przez zaufaną usługę) może odczytywać Twoje ryzyka, deklarację "
+"stosowania, listę dowodów i incydenty bezpieczeństwa, aby odpowiadać na "
+"pytania takie jak „które wysokie ryzyka nie mają postępowania?”. Korzysta z "
+"protokołu MCP (Model Context Protocol)."
+
+msgid ""
+"Ask a question, for example: \"List my high risks that have no treatment "
+"decision\"."
+msgstr ""
+"Zadaj pytanie, na przykład: „Wypisz moje wysokie ryzyka bez decyzji o "
+"postępowaniu”."
+
+msgid "Calls allowed per minute and per token"
+msgstr "Dozwolone wywołania na minutę i na token"
+
+msgid "Calls"
+msgstr "Wywołania"
+
+msgid ""
+"Changing these settings requires the right to update the configuration of "
+"the plugin and the general configuration of GLPI."
+msgstr ""
+"Zmiana tych ustawień wymaga uprawnienia do zmiany konfiguracji wtyczki i "
+"ogólnej konfiguracji GLPI."
+
+msgid ""
+"Checks that the server answers and lists the tools available with your own "
+"rights."
+msgstr ""
+"Sprawdza, czy serwer odpowiada, i wyświetla narzędzia dostępne z Twoimi "
+"uprawnieniami."
+
+msgid "Connect an assistant"
+msgstr "Połącz asystenta"
+
+msgid "Copy this token now: it will not be shown again."
+msgstr "Skopiuj ten token teraz: nie zostanie ponownie wyświetlony."
+
+msgid "Create a token above and copy it."
+msgstr "Utwórz token powyżej i skopiuj go."
+
+msgid "Create a token"
+msgstr "Utwórz token"
+
+msgid "Data exposed"
+msgstr "Udostępnione dane"
+
+msgid "Enable the MCP server"
+msgstr "Włącz serwer MCP"
+
+msgid ""
+"Even for a domain exposed here, each person only gets what their GLPI rights "
+"already show them."
+msgstr ""
+"Nawet w przypadku udostępnionego tutaj obszaru każda osoba otrzymuje tylko "
+"to, co już pokazują jej uprawnienia w GLPI."
+
+msgid "Evidence (document names and validity dates, never the files)"
+msgstr "Dowody (nazwy dokumentów i daty ważności, nigdy pliki)"
+
+msgid "For example: assistant on my laptop"
+msgstr "Na przykład: asystent na moim laptopie"
+
+msgid ""
+"GLPI never sends anything by itself: the assistant asks, GLPI answers. The "
+"assistant only sees what the owner of the token sees in GLPI (same rights, "
+"same entities) and can change nothing. Every call is written in "
+"Administration > Logs."
+msgstr ""
+"GLPI nigdy nie wysyła niczego z własnej inicjatywy: asystent pyta, GLPI "
+"odpowiada. Asystent widzi tylko to, co właściciel tokenu widzi w GLPI (te "
+"same uprawnienia, te same jednostki), i nie może niczego zmienić. Każde "
+"wywołanie jest zapisywane w Administracja > Dzienniki."
+
+msgid ""
+"Generic example of a client configuration (the exact form depends on your "
+"assistant):"
+msgstr ""
+"Ogólny przykład konfiguracji klienta (dokładna postać zależy od Twojego "
+"asystenta):"
+
+msgid ""
+"Give it the header \"Authorization\" with the value \"Bearer\" followed by a "
+"space and your token."
+msgstr ""
+"Przekaż mu nagłówek „Authorization” z wartością „Bearer”, po której "
+"następuje spacja i Twój token."
+
+msgid ""
+"In your assistant, add an MCP server of type \"HTTP\" (sometimes called "
+"\"Streamable HTTP\") with this address:"
+msgstr ""
+"W swoim asystencie dodaj serwer MCP typu „HTTP” (czasem nazywany „Streamable "
+"HTTP”) z tym adresem:"
+
+msgid "Last use"
+msgstr "Ostatnie użycie"
+
+msgid "Maximum validity of a token (days)"
+msgstr "Maksymalna ważność tokenu (dni)"
+
+msgid "My tokens"
+msgstr "Moje tokeny"
+
+msgid "Name of the token"
+msgstr "Nazwa tokenu"
+
+msgid "No token has been created."
+msgstr "Nie utworzono żadnego tokenu."
+
+msgid ""
+"Protocol versions supported: %s. The token is sent only in the header, never "
+"in the address."
+msgstr ""
+"Obsługiwane wersje protokołu: %s. Token jest wysyłany tylko w nagłówku, "
+"nigdy w adresie."
+
+msgid "Risks (register and risk records)"
+msgstr "Ryzyka (rejestr i karty ryzyka)"
+
+msgid "See the access log"
+msgstr "Zobacz dziennik dostępu"
+
+msgid "Statement of applicability and compliance by framework"
+msgstr "Deklaracja stosowania i zgodność według ram"
+
+msgid ""
+"The MCP server answers (protocol versions %1$s). Tools available with your "
+"rights: %2$s."
+msgstr ""
+"Serwer MCP odpowiada (wersje protokołu %1$s). Narzędzia dostępne z Twoimi "
+"uprawnieniami: %2$s."
+
+msgid ""
+"The MCP server answers, but no data is exposed to you: check the data "
+"exposed and your rights."
+msgstr ""
+"Serwer MCP odpowiada, ale żadne dane nie są Ci udostępnione: sprawdź "
+"udostępnione dane i swoje uprawnienia."
+
+msgid "The MCP server did not answer as expected."
+msgstr "Serwer MCP nie odpowiedział zgodnie z oczekiwaniami."
+
+msgid "The MCP server is disabled: enable it, save, then test again."
+msgstr ""
+"Serwer MCP jest wyłączony: włącz go, zapisz, a następnie przetestuj ponownie."
+
+msgid "The MCP server is disabled: no token can be created."
+msgstr "Serwer MCP jest wyłączony: nie można utworzyć żadnego tokenu."
+
+msgid "This token cannot be revoked."
+msgstr "Tego tokenu nie można unieważnić."
+
+msgid "Token created. Copy it now: it will not be shown again."
+msgstr "Token utworzony. Skopiuj go teraz: nie zostanie ponownie wyświetlony."
+
+msgid "Token revoked."
+msgstr "Token unieważniony."
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Tokens can be created once the MCP server is enabled."
+msgstr "Tokeny można tworzyć po włączeniu serwera MCP."
+
+msgid ""
+"What the assistant does with the data depends on the assistant: choose one "
+"whose data handling suits your organisation."
+msgstr ""
+"To, co asystent robi z danymi, zależy od asystenta: wybierz takiego, którego "
+"przetwarzanie danych odpowiada Twojej organizacji."
+
+msgid "You have no token."
+msgstr "Nie masz żadnego tokenu."
+
+msgid "Test the server"
+msgstr "Przetestuj serwer"
+
+msgid ""
+"A framework or a connector used by a conditional block has changed since the "
+"approval: readers still receive the approved text. Prepare a new version and "
+"have it approved to publish the current text."
+msgstr ""
+"Ramy lub konektor używane przez blok warunkowy zmieniły się od "
+"zatwierdzenia: czytelnicy nadal otrzymują zatwierdzony tekst. Przygotuj nową "
+"wersję i przekaż ją do zatwierdzenia, aby opublikować bieżący tekst."
+
+msgid ""
+"A framework or a connector used by a conditional block has changed since "
+"version %s was approved: readers still receive the approved text. Prepare a "
+"new version and have it approved to publish the current text."
+msgstr ""
+"Ramy lub konektor używane przez blok warunkowy zmieniły się od zatwierdzenia "
+"wersji %s: czytelnicy nadal otrzymują zatwierdzony tekst. Przygotuj nową "
+"wersję i przekaż ją do zatwierdzenia, aby opublikować bieżący tekst."
+
+msgid "Beginning of the block"
+msgstr "Początek bloku"
+
+msgid "Condition"
+msgstr "Warunek"
+
+msgid "Conditional block"
+msgstr "Blok warunkowy"
+
+msgid "Conditional paragraphs:"
+msgstr "Akapity warunkowe:"
+
+msgid "Connector"
+msgstr "Konektor"
+
+msgid "Connectors (Configuration > Connectors tab)"
+msgstr "Konektory (Konfiguracja > karta Konektory)"
+
+msgid "Frameworks (Configuration > Frameworks tab)"
+msgstr "Ramy (Konfiguracja > karta Ramy)"
+
+msgid "Hidden: the enclosing block is hidden"
+msgstr "Ukryty: blok nadrzędny jest ukryty"
+
+msgid "Hidden: unknown condition"
+msgstr "Ukryty: nieznany warunek"
+
+msgid "Insert a conditional block"
+msgstr "Wstaw blok warunkowy"
+
+msgid "Line %d: [[endif]] without a matching opening marker; it is ignored."
+msgstr ""
+"Wiersz %d: [[endif]] bez odpowiadającego znacznika otwierającego; jest "
+"ignorowany."
+
+msgid ""
+"Line %d: this block is never closed by [[endif]]; it runs to the end of the "
+"text."
+msgstr ""
+"Wiersz %d: ten blok nie jest zamknięty przez [[endif]]; obejmuje tekst do "
+"końca."
+
+msgid "Preview of the conditional blocks"
+msgstr "Podgląd bloków warunkowych"
+
+msgid "Rendered text changed since approval"
+msgstr "Wyświetlany tekst zmienił się od zatwierdzenia"
+
+msgid ""
+"Saved text, with the current frameworks and connectors. Save the policy to "
+"refresh this preview."
+msgstr ""
+"Zapisany tekst z bieżącymi ramami i konektorami. Zapisz politykę, aby "
+"odświeżyć ten podgląd."
+
+msgid ""
+"Select a paragraph in the text above, then click the button: the paragraph "
+"is shown only when the condition is met. Without a selection, an empty block "
+"is added at the cursor. The markers in double square brackets must stay "
+"alone on their line; readers never see them."
+msgstr ""
+"Zaznacz akapit w powyższym tekście, a następnie kliknij przycisk: akapit "
+"jest wyświetlany tylko wtedy, gdy warunek jest spełniony. Bez zaznaczenia w "
+"miejscu kursora dodawany jest pusty blok. Znaczniki w podwójnych nawiasach "
+"kwadratowych muszą być same w swoim wierszu; czytelnicy nigdy ich nie widzą."
+
+msgid "Show the block when it is NOT enabled or configured"
+msgstr "Pokaż blok, gdy NIE jest włączony lub skonfigurowany"
+
+msgid "Show the block when it is enabled or configured"
+msgstr "Pokaż blok, gdy jest włączony lub skonfigurowany"
+
+msgid "Shown"
+msgstr "Wyświetlany"
+
+msgid "Text as readers will see it"
+msgstr "Tekst, jaki zobaczą czytelnicy"
+
+msgid "Text of the paragraph shown only when the condition is met."
+msgstr "Tekst akapitu wyświetlanego tylko wtedy, gdy warunek jest spełniony."
+
+msgid "The connector is configured."
+msgstr "Konektor jest skonfigurowany."
+
+msgid "The connector is not configured."
+msgstr "Konektor nie jest skonfigurowany."
+
+msgid "The framework is disabled."
+msgstr "Ramy są wyłączone."
+
+msgid "The framework is enabled."
+msgstr "Ramy są włączone."
+
+msgid "When is the block shown?"
+msgstr "Kiedy blok jest wyświetlany?"
+
+msgid "configured"
+msgstr "skonfigurowany"
+
+msgid "enabled"
+msgstr "włączony"
+
+msgid "if %s"
+msgstr "jeśli %s"
+
+msgid "if NOT %s"
+msgstr "chyba że %s"
+
+msgid "not configured"
+msgstr "nieskonfigurowany"
+
+msgid "Not checked yet"
+msgstr "Jeszcze niesprawdzone"
