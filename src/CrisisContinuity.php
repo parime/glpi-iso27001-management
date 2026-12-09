@@ -128,6 +128,8 @@ class CrisisContinuity extends CommonGLPI
                         'Ready-to-use crisis messages and their distribution lists.',
                         'grcmanager'
                     )),
+                    // Issue #862 : état des services montré aux utilisateurs pendant une panne.
+                    ServiceStatus::hubCard(),
                 ])),
             ],
         ];

@@ -559,9 +559,37 @@ class RiskAppetite extends CommonGLPI
      */
     public static function countAbove(bool $toleranceOnly): int
     {
-        return count(array_filter(
+        return count(self::risksAbove($toleranceOnly));
+    }
+
+    /**
+     * Issue #1198 : risques ouverts au-dessus de l'appétence, ou au-delà de la tolérance seulement :
+     * ceux que comptent countAbove() et les chiffres du tableau de bord, et que montre la page.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function risksAbove(bool $toleranceOnly): array
+    {
+        return array_values(array_filter(
             self::risksAboveAppetite(),
             static fn (array $row): bool => !$toleranceOnly || $row['position'] === RiskAppetiteRules::ABOVE_TOLERANCE
         ));
+    }
+
+    /** Issue #1198 : ancre de la liste des risques au-dessus de l'appétence sur la page. */
+    public const ABOVE_LIST_ANCHOR = 'grc-risks-above-appetite';
+
+    /** Issue #1198 : valeur du paramètre `position` qui réduit la liste à la tolérance dépassée. */
+    public const TOLERANCE_FILTER = RiskAppetiteRules::ABOVE_TOLERANCE;
+
+    /**
+     * Issue #1198 : adresse de la liste de la page qui montre exactement les risques comptés par
+     * countAbove($toleranceOnly).
+     */
+    public static function aboveListUrl(bool $toleranceOnly): string
+    {
+        return self::getSearchURL()
+            . ($toleranceOnly ? '?' . http_build_query(['position' => self::TOLERANCE_FILTER]) : '')
+            . '#' . self::ABOVE_LIST_ANCHOR;
     }
 }

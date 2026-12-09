@@ -970,9 +970,12 @@ class LossEvent extends LossEventBase
      */
     public static function underestimatedCard(array $params = []): array
     {
+        $risks = self::underestimatedRisks();
+
         return [
-            'number' => count(self::underestimatedRisks()),
-            'url'    => self::getSearchURL(),
+            'number' => count($risks),
+            // Issue #1198 : la liste exacte des risques comptés, plutôt que la base des pertes.
+            'url'    => Risk::listUrlForIds(array_column($risks, 'id')),
             'label'  => $params['label'] ?? __('Risks underestimated according to loss history', 'grcmanager'),
             'icon'   => 'ti ti-alert-triangle',
         ];

@@ -108,6 +108,8 @@ final class ConfigTabsTest extends TestCase
                 'ConsistencyRules',
                 'SecurityIncidents',
                 'ContinuityPlan',
+                // Issue #862 : état des services, après les plans de continuité.
+                'ServiceStatus',
                 // Issue #1182 : profils prêts à attribuer.
                 'RiskProfiles',
             ],

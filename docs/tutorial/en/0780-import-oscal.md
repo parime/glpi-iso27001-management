@@ -17,4 +17,5 @@ another instance of the plugin.
 
 For a new version of the catalog, click **New version** next to the framework: requirements are
 matched by code and updated without duplicates, and those that disappeared are marked as removed with
-their status kept. Only the catalog is imported, not the OSCAL profile (selected controls).
+their status kept. To keep only part of the controls (OSCAL profile, baseline), see
+{{step:0790-profil-oscal}}.

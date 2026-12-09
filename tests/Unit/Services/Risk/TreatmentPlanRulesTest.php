@@ -141,7 +141,7 @@ final class TreatmentPlanRulesTest extends TestCase
                 ['field' => 8, 'searchtype' => 'equals', 'value' => 'identified'],
                 ['link' => 'OR', 'field' => 8, 'searchtype' => 'equals', 'value' => 'in_treatment'],
             ]],
-            ['link' => 'AND', 'field' => 29, 'searchtype' => 'equals', 'value' => 0],
+            ['link' => 'AND', 'field' => 29, 'searchtype' => 'contains', 'value' => 0],
         ], TreatmentPlanRules::missingPlanSearchCriteria(6, 8, 29));
     }
 

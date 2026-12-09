@@ -90,9 +90,13 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
             CrisisExercise::class,
             CrisisContinuity::RECOVERY_PROGRAMME,
             CrisisMessageTemplate::class,
+            // Issue #862 : état des services, groupe « Communiquer » (affiché une fois activé).
+            \GlpiPlugin\Grcmanager\ServiceStatus::class,
         ], $pages);
-        // Issue #1329 : 7 onglets sur 7 au plus.
-        $this->assertLessThanOrEqual(Sections::MAX_PAGES, count($pages));
+        // Issue #1329 : 7 onglets au plus ; issue #862 : l'onglet replié de la BIA (processus et données
+        // métier) ne compte que pour un onglet de la barre.
+        // Barre réelle : l'onglet « Vue d'ensemble » de la page parente compte aussi (parcours des pages).
+        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(CrisisContinuity::class) + 1);
         foreach ($pages as $page) {
             $this->assertSame(['helpdesk', CrisisContinuity::class, $page], Menu::sectorPath($page), "$page");
         }
@@ -178,7 +182,11 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('fetch_sentinelone_now', $template);
         $this->assertStringNotContainsString('review_url', $template);
         $this->assertStringContainsString('test_sentinelone_config', $template);
-        $import = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/edr_import.html.twig');
-        $this->assertStringContainsString('s1_fetch_now', $import);
+        // Issue #850 : la carte de revue est commune aux EDR ; le préfixe s1 vient de reviewData().
+        $import = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/_edr_vendor_review.html.twig');
+        $this->assertStringContainsString('{{ review.prefix }}_fetch_now', $import);
+        $this->assertStringContainsString('_edr_vendor_review.html.twig', (string) file_get_contents(
+            dirname(__DIR__, 2) . '/templates/edr_import.html.twig'
+        ));
     }
 }

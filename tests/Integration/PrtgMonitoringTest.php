@@ -44,6 +44,9 @@ final class PrtgMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private int $entity;
 
+    /** Issue #1400 : instant figé, partagé par le faux serveur et par le code lu. */
+    private int $now;
+
     /** Rapproché par son nom de l'équipement 2001 (srv-web01, capteurs Down). */
     private int $web;
 
@@ -57,6 +60,7 @@ final class PrtgMonitoringTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         ZabbixMonitoring::reset();
+        $this->now = $this->freezeClock();
         $this->savedSession = [
             'glpiactiveentities'        => $_SESSION['glpiactiveentities'],
             'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
@@ -99,7 +103,7 @@ final class PrtgMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private function driver(string $key = MockPrtg::VIEWER_KEY): PrtgDriver
     {
-        $server = new MockPrtg(time());
+        $server = new MockPrtg($this->now);
 
         return new PrtgDriver(
             self::URL,

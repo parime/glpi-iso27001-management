@@ -9,6 +9,10 @@ l'issue #663, pour qu'elles ne reviennent pas :
 Les éléments propres à GLPI (en-tête, menu latéral, pagination des listes, listes déroulantes
 select2, champs de date, barre d'outils des tableaux de bord) sont exclus : ils ne se corrigent pas dans le plugin.
 
+Issue #1076 : chaque page a exactement un titre h1 (Menu::header()), et, en thème sombre, le contraste
+est aussi vérifié sur les textes secondaires, en-têtes de tableau, boutons, liens et barres d'onglets
+des rubriques (règles de la section 6 de public/css/grcmanager-a11y.css).
+
 Un lot qui corrige une nouvelle règle l'ajoute à RULES ; une nouvelle page clé, à PAGES.
 
 Usage : python3 a11y-check.py <url GLPI> <nom du thème> [identifiant] [mot de passe]
@@ -42,13 +46,21 @@ RULES = [
     'image-alt', 'label', 'duplicate-id-aria', 'nested-interactive',
 ]
 
-# Éléments de GLPI exclus de l'analyse (barre d'outils des tableaux de bord comprise).
+# Éléments de GLPI exclus de l'analyse (barre d'outils des tableaux de bord comprise ; badges et
+# titres des cartes des tableaux de bord et des listes du cœur pour le contraste).
 CORE = [
     'header', 'aside', '.navbar', '.search-pager', '.select2-container', '.flatpickr-calendar',
-    '.flatpickr-input', '.debug-card', '[id^="comment_link_"]', '.dashboard .toolbar',
+    '.flatpickr-input', '.debug-card', '[id^="comment_link_"]', '.dashboard .toolbar', '.glpi-badge',
+    '.dashboard .main-label',
 ]
 # Contraste : badges du plugin et encadré d'aide, où qu'ils soient dans la page.
 CONTRAST_SCOPE = ['.badge', '.grcmanager-page-help-toggle']
+# Issue #1076 : en thème sombre, aussi les éléments que la palette de GLPI rend trop pâles.
+DARK_SCOPE = [
+    'main#page .text-secondary', 'main#page .text-muted', 'main#page .form-text', 'main#page .form-hint',
+    'main#page .table > thead th', 'main#page .btn', 'main#page a', '.grcmanager-section-nav',
+    '.grcmanager-section-subnav',
+]
 
 
 def axe_source():
@@ -60,14 +72,19 @@ def axe_source():
 
 
 RUN = """async ([core, rules, scope]) => {
+  const headings = document.querySelectorAll('h1').length;
   const structural = await axe.run({exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: rules}, resultTypes: ['violations']});
   const present = scope.filter(s => document.querySelector(s));
   const contrast = present.length ? await axe.run({include: present.map(s => [s]), exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: ['color-contrast']}, resultTypes: ['violations']}) : {violations: []};
-  return structural.violations.concat(contrast.violations)
+  const found = structural.violations.concat(contrast.violations)
     .filter(v => v.impact === 'serious' || v.impact === 'critical')
     .map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
+  if (headings !== 1) {
+    found.push({id: 'page-has-heading-one', impact: 'moderate', nodes: [headings + " titre(s) h1 au lieu d'un seul"]});
+  }
+  return found;
 }"""
 
 
@@ -97,7 +114,8 @@ def main():
                 failures.append('%s : réponse %s' % (name, resp.status if resp else 'absente'))
                 continue
             page.add_script_tag(content=axe)
-            for v in page.evaluate(RUN, [CORE, RULES, CONTRAST_SCOPE]):
+            scope = CONTRAST_SCOPE + (DARK_SCOPE if THEME != 'default' else [])
+            for v in page.evaluate(RUN, [CORE, RULES, scope]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
         browser.close()

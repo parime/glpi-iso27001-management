@@ -36,6 +36,15 @@ final class EntraGraphConfig
     public const TENANT_KEY = 'mfa_graph_tenant';
     public const CLIENT_KEY = 'mfa_graph_client_id';
     public const SECRET_KEY = 'mfa_graph_secret';
+    /** #1086 : résultat de la dernière vérification des prérequis (JSON, sans secret). */
+    public const CHECKS_KEY = 'mfa_graph_checks';
+
+    /** États d'un prérequis affichés à l'écran de réglage. */
+    public const CHECK_OK = 'ok';
+    public const CHECK_PERMISSION = 'missing_permission';
+    public const CHECK_LICENSE = 'missing_license';
+    public const CHECK_ERROR = 'error';
+    public const CHECK_UNCHECKED = 'unchecked';
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
@@ -114,10 +123,84 @@ final class EntraGraphConfig
             $changes[self::SECRET_KEY] = 'changed';
         }
         if ($values !== []) {
+            // Autre application ou autre secret : l'ancienne vérification ne vaut plus.
+            $values[self::CHECKS_KEY] = '';
             Config::setConfigurationValues(self::CONTEXT, $values);
         }
 
         return ['saved' => true, 'changes' => $changes];
+    }
+
+    /**
+     * #1086 : enregistre le résultat d'une vérification (codes d'erreur par prérequis, cf.
+     * EntraGraphClient::checkPrerequisites()).
+     *
+     * @param array<string, string> $results
+     */
+    public static function saveChecks(array $results, string $date): void
+    {
+        $codes = [];
+        // #839 : seuls les prérequis vérifiés (fonctions actives) ; les autres restent « non vérifiés ».
+        foreach (array_keys(EntraGraphClient::PREREQUISITES) as $key) {
+            if (isset($results[$key])) {
+                $codes[$key] = (string) $results[$key];
+            }
+        }
+        Config::setConfigurationValues(self::CONTEXT, [
+            self::CHECKS_KEY => (string) json_encode(['date' => $date, 'results' => $codes]),
+        ]);
+    }
+
+    /**
+     * #1086 : prérequis du connecteur pour l'écran de réglage : permission, licence, usage et état de
+     * la dernière vérification (CHECK_*). Sans vérification, tout est « non vérifié ».
+     * #839 : seulement les prérequis des fonctions données (Intune et Defender quand leur lecture est
+     * activée) ; « license » : licence exigée, vide si aucune.
+     *
+     * @param list<string> $features
+     * @return array{date: string, rows: list<array{key: string, permission: string, license: string,
+     *     feature: string, api: string, status: string}>}
+     */
+    public static function checks(array $features = EntraGraphClient::BASE_FEATURES): array
+    {
+        $values = Config::getConfigurationValues(self::CONTEXT, [self::CHECKS_KEY]);
+        $stored = json_decode((string) ($values[self::CHECKS_KEY] ?? ''), true);
+        $stored = is_array($stored) ? $stored : [];
+        $results = is_array($stored['results'] ?? null) ? $stored['results'] : [];
+        $rows = [];
+        foreach (EntraGraphClient::PREREQUISITES as $key => $prerequisite) {
+            if (!in_array($prerequisite['feature'], $features, true)) {
+                continue;
+            }
+            $code = $results[$key] ?? null;
+            $rows[] = [
+                'key'        => $key,
+                'permission' => $prerequisite['permission'],
+                'license'    => $prerequisite['license'],
+                'feature'    => $prerequisite['feature'],
+                'api'        => $prerequisite['api'] ?? 'graph',
+                'status'     => is_string($code) ? self::status($code) : self::CHECK_UNCHECKED,
+            ];
+        }
+        foreach (EntraGraphClient::UNCHECKED_PERMISSIONS as $permission) {
+            $rows[] = [
+                'key' => mb_strtolower($permission), 'permission' => $permission, 'license' => '',
+                'feature' => 'shares', 'api' => 'graph', 'status' => self::CHECK_UNCHECKED,
+            ];
+        }
+
+        return ['date' => is_string($stored['date'] ?? null) ? $stored['date'] : '', 'rows' => $rows];
+    }
+
+    /** État affiché d'un code d'erreur de vérification. */
+    public static function status(string $code): string
+    {
+        return match ($code) {
+            ''                                   => self::CHECK_OK,
+            EntraGraphClient::ERROR_FORBIDDEN    => self::CHECK_PERMISSION,
+            EntraGraphClient::ERROR_LICENSE      => self::CHECK_LICENSE,
+            default                              => self::CHECK_ERROR,
+        };
     }
 
     /**
