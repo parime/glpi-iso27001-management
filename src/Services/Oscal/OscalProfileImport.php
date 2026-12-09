@@ -62,36 +62,66 @@ final class OscalProfileImport
     /** Longueur maximale d'une valeur de paramètre gardée. */
     public const MAX_VALUE_LENGTH = 1000;
 
+    /** Issue #1432 : profils imbriqués (profil qui importe un profil) sur 8 niveaux au plus. */
+    public const MAX_PROFILE_DEPTH = 8;
+
+    /** Fichiers envoyés ensemble au plus (le profil et ceux qu'il importe). */
+    public const MAX_FILES = 10;
+
+    public const ERROR_PROFILE_LOOP = 'oscal_profile_loop';
+    public const ERROR_PROFILE_TOO_DEEP = 'oscal_profile_too_deep';
+    public const ERROR_SEVERAL_ROOTS = 'oscal_profile_several_roots';
+
+    /** Ce que désigne un import : un profil envoyé, un catalogue envoyé, ou le référentiel choisi. */
+    public const SOURCE_PROFILE = 'profile';
+    public const SOURCE_CATALOG = 'catalog';
+    public const SOURCE_FRAMEWORK = 'framework';
+
     /**
+     * Lecture d'un seul profil (JSON, XML ou YAML depuis l'issue #1432). Ses imports ne sont pas
+     * résolus : voir resolve() pour un profil qui importe d'autres profils.
+     *
      * @return array{title: string, version: string, imports: list<array{href: string, all: bool,
      *     include: list<array{ids: list<string>, patterns: list<string>, children: bool}>,
      *     exclude: list<array{ids: list<string>, patterns: list<string>, children: bool}>}>,
      *     parameters: array<string, array{label: string, value: string}>, alters: int,
+     *     resources: array<string, list<string>>,
      *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
      */
-    public static function parse(string $content): array
+    public static function parse(string $content, string $filename = ''): array
     {
-        $result = ['title' => '', 'version' => '', 'imports' => [], 'parameters' => [], 'alters' => 0, 'errors' => []];
-        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
-        try {
-            $document = json_decode($content, false, OscalCatalogImport::MAX_JSON_DEPTH, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $exception) {
-            $result['errors'][] = self::error(
-                $exception->getCode() === JSON_ERROR_DEPTH
-                    ? OscalCatalogImport::ERROR_TOO_DEEP : OscalCatalogImport::ERROR_INVALID_JSON
-            );
+        return self::fromRead(OscalDocumentReader::read($content, $filename));
+    }
+
+    /**
+     * @param array{format: string, error: string, model: string, document: ?\stdClass, schema: list<string>} $read
+     * @return array{title: string, version: string, imports: list<array{href: string, all: bool,
+     *     include: list<array{ids: list<string>, patterns: list<string>, children: bool}>,
+     *     exclude: list<array{ids: list<string>, patterns: list<string>, children: bool}>}>,
+     *     parameters: array<string, array{label: string, value: string}>, alters: int,
+     *     resources: array<string, list<string>>,
+     *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
+     */
+    private static function fromRead(array $read): array
+    {
+        $result = [
+            'title' => '', 'version' => '', 'imports' => [], 'parameters' => [], 'alters' => 0, 'resources' => [],
+            'errors' => [],
+        ];
+        if ($read['error'] !== '') {
+            $result['errors'][] = self::error($read['error']);
 
             return $result;
         }
-        if (!$document instanceof \stdClass || !($document->profile ?? null) instanceof \stdClass) {
+        $document = $read['document'];
+        if ($read['model'] !== OscalBuilder::MODEL_PROFILE || $document === null) {
             $result['errors'][] = self::error(self::ERROR_NOT_PROFILE);
 
             return $result;
         }
         // Validation complète avant toute lecture : rien n'est retenu d'un document invalide.
-        $schemaErrors = OscalSchemaValidator::errors(OscalBuilder::MODEL_PROFILE, $document);
-        if ($schemaErrors !== []) {
-            foreach ($schemaErrors as $message) {
+        if ($read['schema'] !== []) {
+            foreach ($read['schema'] as $message) {
                 $result['errors'][] = self::error(self::ERROR_SCHEMA, mb_substr($message, 0, 500));
             }
 
@@ -129,8 +159,222 @@ final class OscalProfileImport
             }
             $result['alters'] = count((array) ($modify->alters ?? []));
         }
+        // Issue #1432 : ressources de l'annexe, pour un import « #uuid » (référence interne).
+        foreach ((array) ($profile->{'back-matter'}->resources ?? []) as $resource) {
+            if (!$resource instanceof \stdClass || (string) ($resource->uuid ?? '') === '') {
+                continue;
+            }
+            $hrefs = [];
+            foreach ((array) ($resource->rlinks ?? []) as $rlink) {
+                if ($rlink instanceof \stdClass && (string) ($rlink->href ?? '') !== '') {
+                    $hrefs[] = mb_substr((string) $rlink->href, 0, 1000);
+                }
+            }
+            $result['resources'][(string) $resource->uuid] = $hrefs;
+        }
 
         return $result;
+    }
+
+    /**
+     * Issue #1432 : lecture d'un profil et des profils qu'il importe, envoyés ensemble (JSON, XML ou
+     * YAML, mélangés au besoin), résolus jusqu'au catalogue.
+     *
+     * D'après la spécification de résolution d'un profil (NIST,
+     * https://pages.nist.gov/OSCAL/learn/concepts/processing/profile-resolution/) :
+     * - un profil importé est résolu d'abord, puis l'import ne choisit que parmi ses mesures retenues ;
+     * - un import « #uuid » renvoie à une ressource de l'annexe (back-matter) et à ses liens (rlinks) ;
+     * - un import circulaire (un profil qui s'importe, directement ou non) arrête la résolution ;
+     * - set-parameters : le profil qui importe remplace les réglages du profil importé.
+     * Aucune adresse n'est ouverte : un import désigne un fichier envoyé par son nom (dernier segment
+     * du chemin ou de l'URL, sans tenir compte de la casse), ou la même ressource publiée dans un autre
+     * des trois formats (même nom, extension .json, .xml, .yaml ou .yml), comme le NIST le fait dans
+     * usnistgov/oscal-content. Un import qui ne désigne aucun fichier envoyé (ni aucune ressource
+     * de l'annexe) est le catalogue : il s'applique au référentiel choisi, déjà importé. Écart assumé
+     * avec la spécification, qui demande d'arrêter : le plugin n'ouvre jamais le catalogue cité.
+     *
+     * Le profil appliqué est le seul que n'importe aucun autre fichier envoyé.
+     *
+     * @param list<array{name: string, content: string}> $files
+     * @return array<string, mixed> résultat de parse() pour le profil appliqué, imports résolus
+     *     (clé « profile » d'un import), réglages des paramètres réunis, et « sources » : ce que
+     *     désigne chaque import (href, fichier, nature, niveau)
+     */
+    public static function resolve(array $files): array
+    {
+        $files = array_slice(array_values($files), 0, self::MAX_FILES);
+        $docs = [];
+        $errors = [];
+        foreach ($files as $index => $file) {
+            $read = OscalDocumentReader::read($file['content'], $file['name']);
+            if ($read['error'] === '' && $read['model'] === OscalBuilder::MODEL_CATALOG) {
+                $docs[$index] = ['name' => $file['name'], 'catalog' => true, 'profile' => null];
+                continue;
+            }
+            $parsed = self::fromRead($read);
+            foreach ($parsed['errors'] as $error) {
+                $errors[] = ['code' => mb_substr($file['name'], 0, 255)] + $error;
+            }
+            $docs[$index] = ['name' => $file['name'], 'catalog' => false, 'profile' => $parsed];
+        }
+        $empty = self::fromRead(['format' => '', 'error' => '', 'model' => '', 'document' => null, 'schema' => []]);
+        $empty['errors'] = [];
+        $empty['sources'] = [];
+        if ($errors !== [] || $docs === []) {
+            $empty['errors'] = $errors !== [] ? $errors : [self::error(self::ERROR_NOT_PROFILE)];
+
+            return $empty;
+        }
+
+        // Fichier désigné par chaque import de chaque profil.
+        $byName = [];
+        $byStem = [];
+        foreach ($docs as $index => $doc) {
+            $name = mb_strtolower(basename(str_replace('\\', '/', $doc['name'])));
+            $byName[$name] ??= $index;
+            $byStem[self::stem($name)] ??= $index;
+        }
+        $targets = [];
+        $imported = [];
+        foreach ($docs as $index => $doc) {
+            if ($doc['profile'] === null) {
+                continue;
+            }
+            foreach ($doc['profile']['imports'] as $position => $import) {
+                $target = self::locate($import['href'], $doc['profile']['resources'], $byName, $byStem);
+                $targets[$index][$position] = $target;
+                if ($target !== null && $target !== $index) {
+                    $imported[$target] = true;
+                }
+            }
+        }
+        $roots = array_values(array_filter(
+            array_keys($docs),
+            static fn (int $index): bool => $docs[$index]['profile'] !== null && !isset($imported[$index])
+        ));
+        if (count($roots) !== 1) {
+            // Aucun profil de départ : tous s'importent en boucle ; plusieurs : lequel appliquer ?
+            $empty['errors'][] = self::error(
+                $roots === [] ? self::ERROR_PROFILE_LOOP : self::ERROR_SEVERAL_ROOTS,
+                implode(', ', array_map(static fn (int $index): string => $docs[$index]['name'], $roots))
+            );
+
+            return $empty;
+        }
+
+        $sources = [];
+        $resolved = self::build($roots[0], [$roots[0]], $docs, $targets, $sources, $empty['errors']);
+        if ($resolved === null) {
+            return $empty;
+        }
+        $resolved['sources'] = $sources;
+
+        return $resolved;
+    }
+
+    /**
+     * Profil $index avec ses imports résolus (clé « profile »), paramètres et modifications réunis ;
+     * null après une erreur (boucle, profondeur).
+     *
+     * @param list<int> $chain profils en cours de résolution, du profil appliqué à celui-ci
+     * @param array<int, array{name: string, catalog: bool, profile: ?array<string, mixed>}> $docs
+     * @param array<int, array<int, int|null>> $targets
+     * @param list<array{href: string, file: string, kind: string, level: int}> $sources
+     * @param list<array<string, mixed>> $errors
+     * @return array<string, mixed>|null
+     */
+    private static function build(int $index, array $chain, array $docs, array $targets, array &$sources, array &$errors): ?array
+    {
+        if (count($chain) > self::MAX_PROFILE_DEPTH) {
+            $errors[] = self::error(self::ERROR_PROFILE_TOO_DEEP, (string) self::MAX_PROFILE_DEPTH);
+
+            return null;
+        }
+        $profile = (array) $docs[$index]['profile'];
+        $parameters = [];
+        $alters = 0;
+        foreach ($profile['imports'] as $position => $import) {
+            $target = $targets[$index][$position] ?? null;
+            $kind = self::SOURCE_FRAMEWORK;
+            if ($target !== null && $docs[$target]['profile'] !== null) {
+                if (in_array($target, $chain, true)) {
+                    $names = array_map(static fn (int $i): string => $docs[$i]['name'], [...$chain, $target]);
+                    $errors[] = self::error(self::ERROR_PROFILE_LOOP, implode(' > ', $names));
+
+                    return null;
+                }
+                $kind = self::SOURCE_PROFILE;
+            } elseif ($target !== null) {
+                $kind = self::SOURCE_CATALOG;
+            }
+            $sources[] = [
+                'href'  => $import['href'],
+                'file'  => $target !== null ? $docs[$target]['name'] : '',
+                'kind'  => $kind,
+                'level' => count($chain) - 1,
+            ];
+            if ($kind === self::SOURCE_PROFILE && $target !== null) {
+                $nested = self::build($target, [...$chain, $target], $docs, $targets, $sources, $errors);
+                if ($nested === null) {
+                    return null;
+                }
+                $profile['imports'][$position]['profile'] = $nested;
+                // Réglages du profil importé d'abord : ceux du profil qui importe les remplacent.
+                foreach ($nested['parameters'] as $paramId => $setting) {
+                    $parameters[$paramId] = $setting;
+                }
+                $alters += $nested['alters'];
+            }
+        }
+        foreach ($profile['parameters'] as $paramId => $setting) {
+            $current = $parameters[$paramId] ?? ['label' => '', 'value' => ''];
+            $parameters[$paramId] = [
+                'label' => $setting['label'] !== '' ? $setting['label'] : $current['label'],
+                'value' => $setting['value'] !== '' ? $setting['value'] : $current['value'],
+            ];
+        }
+        $profile['parameters'] = $parameters;
+        $profile['alters'] += $alters;
+
+        return $profile;
+    }
+
+    /**
+     * Fichier envoyé que désigne un import : son index, null si aucun (le catalogue déjà importé).
+     *
+     * @param array<string, list<string>> $resources
+     * @param array<string, int> $byName
+     * @param array<string, int> $byStem
+     */
+    private static function locate(string $href, array $resources, array $byName, array $byStem): ?int
+    {
+        $candidates = str_starts_with($href, '#') ? $resources[substr($href, 1)] ?? [] : [$href];
+        $names = [];
+        foreach ($candidates as $candidate) {
+            $path = (string) (parse_url($candidate, PHP_URL_PATH) ?? '');
+            $name = mb_strtolower(rawurldecode(basename(str_replace('\\', '/', $path))));
+            if ($name !== '') {
+                $names[] = $name;
+            }
+        }
+        foreach ($names as $name) {
+            if (isset($byName[$name])) {
+                return $byName[$name];
+            }
+        }
+        foreach ($names as $name) {
+            if (isset($byStem[self::stem($name)])) {
+                return $byStem[self::stem($name)];
+            }
+        }
+
+        return null;
+    }
+
+    /** Nom sans l'extension d'un format OSCAL (.json, .xml, .yaml, .yml). */
+    private static function stem(string $name): string
+    {
+        return (string) preg_replace('/\.(json|xml|ya?ml)$/i', '', $name);
     }
 
     /**
@@ -172,32 +416,9 @@ final class OscalProfileImport
             }
         }
 
-        $selected = [];
         $unknown = [];
-        foreach ($profile['imports'] as $import) {
-            $included = $import['all'] ? array_fill_keys(array_keys($requirements), true) : [];
-            foreach ($import['include'] as $selector) {
-                $included += self::match($selector, $keys, $byKey, $children, $unknown);
-            }
-            // Une mesure retenue fait retenir ses parentes (résolution d'un profil, NIST).
-            foreach (array_keys($included) as $index) {
-                $seen = [];
-                for ($parent = $requirements[$index]['oscal_parent']; $parent !== '' && isset($byKey[$parent]);) {
-                    $parentIndex = $byKey[$parent];
-                    if (isset($seen[$parentIndex])) {
-                        break;
-                    }
-                    $seen[$parentIndex] = true;
-                    $included[$parentIndex] = true;
-                    $parent = $requirements[$parentIndex]['oscal_parent'];
-                }
-            }
-            $excluded = [];
-            foreach ($import['exclude'] as $selector) {
-                $excluded += self::match($selector, $keys, $byKey, $children, $unknown);
-            }
-            $selected += array_diff_key($included, $excluded);
-        }
+        $all = array_fill_keys(array_keys($requirements), true);
+        $selected = self::selection($profile, $requirements, $keys, $byKey, $children, $all, $unknown, 0);
 
         // Paramètres fixés : rattachés à la mesure qui les déclare.
         $values = [];
@@ -310,21 +531,86 @@ final class OscalProfileImport
     }
 
     /**
-     * Exigences désignées par un sélecteur (index => true), avec leurs descendantes si demandé.
+     * Mesures retenues par un profil, import par import puis réunies (résolution d'un profil, NIST).
+     * Issue #1432 : un import qui désigne un profil résolu (clé « profile », voir resolve()) ne
+     * propose que les mesures retenues par ce profil ; sinon, tout le référentiel (le catalogue).
+     *
+     * @param array<string, mixed>  $profile
+     * @param list<array<string, mixed>> $requirements
+     * @param array<int, string>    $keys
+     * @param array<string, int>    $byKey
+     * @param array<int, list<int>> $children
+     * @param array<int, true>      $catalog toutes les exigences du référentiel
+     * @param list<string>          $unknown identifiants cités absents
+     * @return array<int, true>
+     */
+    private static function selection(
+        array $profile,
+        array $requirements,
+        array $keys,
+        array $byKey,
+        array $children,
+        array $catalog,
+        array &$unknown,
+        int $depth
+    ): array {
+        $selected = [];
+        foreach ((array) ($profile['imports'] ?? []) as $import) {
+            $nested = $import['profile'] ?? null;
+            $available = is_array($nested) && $depth < self::MAX_PROFILE_DEPTH
+                ? self::selection($nested, $requirements, $keys, $byKey, $children, $catalog, $unknown, $depth + 1)
+                : $catalog;
+            $included = $import['all'] ? $available : [];
+            foreach ($import['include'] as $selector) {
+                $included += self::match($selector, $keys, $byKey, $children, $available, $unknown);
+            }
+            // Une mesure retenue fait retenir ses parentes (résolution d'un profil, NIST).
+            foreach (array_keys($included) as $index) {
+                $seen = [];
+                for ($parent = $requirements[$index]['oscal_parent']; $parent !== '' && isset($byKey[$parent]);) {
+                    $parentIndex = $byKey[$parent];
+                    if (isset($seen[$parentIndex]) || !isset($available[$parentIndex])) {
+                        break;
+                    }
+                    $seen[$parentIndex] = true;
+                    $included[$parentIndex] = true;
+                    $parent = $requirements[$parentIndex]['oscal_parent'];
+                }
+            }
+            $excluded = [];
+            foreach ($import['exclude'] as $selector) {
+                $excluded += self::match($selector, $keys, $byKey, $children, $available, $unknown);
+            }
+            $selected += array_diff_key($included, $excluded);
+        }
+
+        return $selected;
+    }
+
+    /**
+     * Exigences désignées par un sélecteur (index => true), avec leurs descendantes si demandé, parmi
+     * les mesures disponibles ($available : le référentiel, ou ce qu'a retenu un profil importé).
      *
      * @param array{ids: list<string>, patterns: list<string>, children: bool} $selector
      * @param array<int, string>     $keys
      * @param array<string, int>     $byKey
      * @param array<int, list<int>>  $children
-     * @param list<string>           $unknown identifiants cités absents du référentiel
+     * @param array<int, true>       $available
+     * @param list<string>           $unknown identifiants cités absents des mesures disponibles
      * @return array<int, true>
      */
-    private static function match(array $selector, array $keys, array $byKey, array $children, array &$unknown): array
-    {
+    private static function match(
+        array $selector,
+        array $keys,
+        array $byKey,
+        array $children,
+        array $available,
+        array &$unknown
+    ): array {
         $found = [];
         foreach ($selector['ids'] as $id) {
             $index = $byKey[$id] ?? $byKey[mb_strtolower($id)] ?? null;
-            if ($index === null) {
+            if ($index === null || !isset($available[$index])) {
                 $unknown[] = $id;
                 continue;
             }
@@ -333,7 +619,7 @@ final class OscalProfileImport
         foreach ($selector['patterns'] as $pattern) {
             $regex = '/^' . strtr(preg_quote($pattern, '/'), ['\*' => '.*', '\?' => '.']) . '$/u';
             foreach ($keys as $index => $key) {
-                if (preg_match($regex, $key) === 1) {
+                if (isset($available[$index]) && preg_match($regex, $key) === 1) {
                     $found[$index] = true;
                 }
             }
@@ -343,7 +629,7 @@ final class OscalProfileImport
             while ($queue !== []) {
                 $index = array_pop($queue);
                 foreach ($children[$index] ?? [] as $child) {
-                    if (!isset($found[$child])) {
+                    if (!isset($found[$child]) && isset($available[$child])) {
                         $found[$child] = true;
                         $queue[] = $child;
                     }
