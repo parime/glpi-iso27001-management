@@ -29,9 +29,6 @@ msgstr "Asystent AI (MCP): zbyt wiele nieudanych prób z %s, dostęp odmówiony"
 msgid "AI assistant"
 msgstr "Asystent AI"
 
-msgid "Address of the MCP server"
-msgstr "Adres serwera MCP"
-
 msgid "All tokens"
 msgstr "Wszystkie tokeny"
 

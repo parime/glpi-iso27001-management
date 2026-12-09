@@ -169,7 +169,7 @@
     <ol>
       <li>{{ __('Create a token above and copy it.', 'grcmanager') }}</li>
       <li>{{ __('In your assistant, add an MCP server of type "HTTP" (sometimes called "Streamable HTTP") with this address:', 'grcmanager') }}
-        <input type="text" class="form-control font-monospace my-1" value="{{ mcp.endpoint }}" readonly aria-label="{{ __('Address of the MCP server', 'grcmanager') }}">
+        <div class="font-monospace border rounded px-2 py-1 mt-1 mb-1 user-select-all text-break">{{ mcp.endpoint }}</div>
       </li>
       <li>{{ __('Give it the header "Authorization" with the value "Bearer" followed by a space and your token.', 'grcmanager') }}</li>
       <li>{{ __('Ask a question, for example: "List my high risks that have no treatment decision".', 'grcmanager') }}</li>

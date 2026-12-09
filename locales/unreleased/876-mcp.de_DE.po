@@ -29,9 +29,6 @@ msgstr "KI-Assistent (MCP): zu viele Fehlversuche von %s, Zugriff verweigert"
 msgid "AI assistant"
 msgstr "KI-Assistent"
 
-msgid "Address of the MCP server"
-msgstr "Adresse des MCP-Servers"
-
 msgid "All tokens"
 msgstr "Alle Tokens"
 
