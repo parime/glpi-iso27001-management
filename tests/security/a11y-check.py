@@ -82,6 +82,9 @@ HEADING_PAGES = globals().get('HEADING_PAGES', [])
 HEADING_PAGES += PILOTAGE_PAGES
 # GLPI 11 : champ de date visible créé par flatpickr (sans nom ni libellé), élément du cœur.
 CORE += ['input.input.form-control:not([name])']
+# Bandeau « données de démonstration » des tableaux de bord de GLPI (titre h4, bouton « info ») ; son
+# contenu aussi, l'encadré lui-même étant dans le périmètre du contraste ci-dessus.
+CORE += ['.alert:has(.disable-dashboard-demo)', '.alert:has(.disable-dashboard-demo) > *']
 
 
 def axe_source():
