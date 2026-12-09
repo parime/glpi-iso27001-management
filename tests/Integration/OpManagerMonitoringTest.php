@@ -46,6 +46,9 @@ final class OpManagerMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private int $entity;
 
+    /** Issue #1400 : instant figé, partagé par le faux serveur et par le code lu. */
+    private int $now;
+
     private int $computer;
 
     /** @var array<string, mixed> */
@@ -61,6 +64,7 @@ final class OpManagerMonitoringTest extends GrcmanagerIntegrationTestCase
             'glpiactive_entity'         => $_SESSION['glpiactive_entity'],
             'glpi_currenttime'          => $_SESSION['glpi_currenttime'] ?? null,
         ];
+        $this->now = $this->freezeClock();
         OpManagerAlarmMemory::forget();
         $this->entity = $this->createTestEntity(0, 'PhpUnitDemo OpManager ' . random_int(1000, 9999));
         $_SESSION['glpiactiveentities'] = [$this->entity];
@@ -97,7 +101,7 @@ final class OpManagerMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private function driver(?MockOpManager $server = null, string $key = MockOpManager::VIEWER_KEY): OpManagerDriver
     {
-        $server ??= new MockOpManager(time());
+        $server ??= new MockOpManager($this->now);
 
         return new OpManagerDriver(
             self::URL,
@@ -205,7 +209,7 @@ final class OpManagerMonitoringTest extends GrcmanagerIntegrationTestCase
         ]);
 
         // Première lecture : l'alarme 1005 de la VM (deviceName de l'hôte VMware) est ouverte.
-        $start = time() - 4 * 3600;
+        $start = $this->now - 4 * 3600;
         $server = new MockOpManager($start);
         $_SESSION['glpi_currenttime'] = date('Y-m-d H:i:s', $start);
         $this->assertSame('', ZabbixMonitoring::read($this->driver($server))['error']);
