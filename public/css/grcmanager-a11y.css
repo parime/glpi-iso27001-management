@@ -276,8 +276,8 @@ main#page:has(.grcmanager-people) .btn-success {
 }
 
 /* Champs en lecture seule des fiches (fuite de données d'une exposition) : gris #737a85 sur #eff0f1
-   (3,8:1), écrits dans la couleur du texte. */
-html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) .form-control[readonly] {
+   (3,8:1) en clair, gris sur gris en sombre, écrits dans la couleur du texte. */
+main#page:has(.grcmanager-people) .form-control[readonly] {
     color: var(--tblr-body-color, #1d273b);
 }
 
@@ -321,6 +321,16 @@ main#page:has(.grcmanager-people) .btn-warning {
 
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(.text-orange, .text-warning, .text-yellow):not(.badge, .badge *, [class*="-subtle"]) {
     color: #ffc870 !important;
+}
+
+/* Bouton plein « secondaire » (« Ouvrir un nouveau cycle » d'une formation) : texte pâle sur gris moyen
+   (#f3f3f3 sur #737572, 4,2:1), fond plus foncé. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) .btn-secondary {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #5a5c59;
+    --tblr-btn-border-color: #5a5c59;
+    color: #fff;
+    background-color: #5a5c59;
 }
 
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) code:not(.badge *) {

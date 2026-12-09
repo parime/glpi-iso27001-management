@@ -33,7 +33,7 @@
    {{ fields.textareaField('comment', item.fields['comment'], __('Comment', 'grcmanager'), {'full_width': true}) }}
    {# Issue #866 : règles qui pré-remplissent chaque compte d'une suggestion et de sa raison #}
    <div class="col-12 mb-3">
-      <div class="card border-0 bg-light-subtle">
+      <div class="card">
          <div class="card-body py-2">
             <div class="fw-bold mb-1"><i class="ti ti-bulb me-1 text-warning"></i>{{ __('Suggestion rules', 'grcmanager') }}</div>
             <div class="text-muted small mb-2">{{ __('Each account arrives with a suggestion (keep, remove or examine) and its reason. The suggestion never decides: the reviewer chooses, and keeping an account the rules suggest removing requires a comment.', 'grcmanager') }}</div>
