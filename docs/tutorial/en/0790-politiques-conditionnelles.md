@@ -17,3 +17,14 @@ Once the policy is approved, its rendered text is frozen: if a framework or a co
 afterwards, readers still receive the approved text and the policy shows "Rendered text changed since
 approval". Then prepare a new version and have it approved. The policy templates (**GRC > Policies and procedures >
 Policy templates**) list their conditional paragraphs on each card.
+
+**Modules and entities.** The **Conditional block** list also offers the GRC modules (trust center,
+policy approval workflow, and so on) and the entities. For an entity, tick **Include its
+sub-entities** if the paragraph also applies to them. A single policy, placed in the root entity
+and visible from the sub-entities, can thus hold the rules of each site: every reader receives, in
+**My policies**, the text of their active entity.
+
+**Live preview.** The preview is updated as you type, without saving (the **Text not saved yet**
+badge reminds you). Choose in **Preview for the entity** the entity whose text you want to see. In
+the PDF submitted for approval, each paragraph reserved to an entity is framed and named, and the
+footer of the document gives the number of blocks hidden by their condition.

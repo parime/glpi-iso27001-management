@@ -25,7 +25,10 @@
     <tr><td>{{ __('Pass threshold (%)', 'grcmanager') }}</td><td>{{ training.pass_threshold }} % ({{ __('maximum score: %s', 'grcmanager')|format(training.max_score) }})</td></tr>
   {% endif %}
   <tr><td>{{ __('Participants', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ participants|length }}</td></tr>
-  {% if session_rate.rate is not null %}
+  {# Issue #1426 : taux masqué sous le seuil minimal de répondants. #}
+  {% if session_rate.masked %}
+    <tr><td>{{ __('Pass rate', 'grcmanager') }}</td><td>{{ masked_message }}</td></tr>
+  {% elseif session_rate.rate is not null %}
     <tr><td>{{ __('Pass rate', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ session_rate.passed }} / {{ session_rate.assessed }} ({{ session_rate.rate }} %)</td></tr>
   {% endif %}
 </table>
@@ -35,15 +38,16 @@
   <p>{{ training.description|nl2br }}</p>
 {% endif %}
 
-<h2>{{ __('Attendance and results', 'grcmanager') }}</h2>
+<h2>{{ show_results ? __('Attendance and results', 'grcmanager') : __('Attendance', 'grcmanager') }}</h2>
+{% set with_scores = is_scored and show_results %}
 <table class="grcmanager-pdf-table">
   <thead>
     <tr>
       <th>{{ __('Participant', 'grcmanager') }}</th>
       <th>{{ __('Completion status', 'grcmanager') }}</th>
       <th>{{ __('Completion date', 'grcmanager') }}</th>
-      {% if is_scored %}<th>{{ __('Score', 'grcmanager') }}</th>{% endif %}
-      <th>{{ __('Assessment', 'grcmanager') }}</th>
+      {% if with_scores %}<th>{{ __('Score', 'grcmanager') }}</th>{% endif %}
+      {% if show_results %}<th>{{ __('Assessment', 'grcmanager') }}</th>{% endif %}
       <th style="width: 22%;">{{ __('Signature', 'grcmanager') }}</th>
     </tr>
   </thead>
@@ -53,12 +57,12 @@
         <td>{{ p.name }}</td>
         <td>{{ p.status_label }}</td>
         <td>{{ p.date_label }}</td>
-        {% if is_scored %}<td>{{ p.score_label }}</td>{% endif %}
-        <td>{{ p.result_label }}</td>
+        {% if with_scores %}<td>{{ p.score_label }}</td>{% endif %}
+        {% if show_results %}<td>{{ p.result_label }}</td>{% endif %}
         <td style="height: 28px;"></td>
       </tr>
     {% else %}
-      <tr><td colspan="{{ is_scored ? 6 : 5 }}">{{ __('No participant.', 'grcmanager') }}</td></tr>
+      <tr><td colspan="{{ 4 + (with_scores ? 1 : 0) + (show_results ? 1 : 0) }}">{{ __('No participant.', 'grcmanager') }}</td></tr>
     {% endfor %}
   </tbody>
 </table>

@@ -62,6 +62,16 @@ final class SamplingPlanRules
         ],
         'internal_audit'           => ['GlpiPlugin\\Grcmanager\\Audit', 'GlpiPlugin\\Grcmanager\\AuditProgramme'],
         'management_review'        => ['GlpiPlugin\\Grcmanager\\ManagementReview'],
+        // Issue #1413 : activités ajoutées au catalogue.
+        'statement_of_applicability' => ['GlpiPlugin\\Grcmanager\\Control', 'GlpiPlugin\\Grcmanager\\SoaVersion'],
+        'audit_programme'            => ['GlpiPlugin\\Grcmanager\\AuditProgramme'],
+        'document_control'           => ['GlpiPlugin\\Grcmanager\\Policy'],
+        'corrective_actions'         => ['GlpiPlugin\\Grcmanager\\Nonconformity'],
+        'regulatory_watch'           => ['GlpiPlugin\\Grcmanager\\ContextItem'],
+        'information_classification' => ['GlpiPlugin\\Grcmanager\\AssetClassification'],
+        'breach_notification'        => ['GlpiPlugin\\Grcmanager\\DataBreach'],
+        'isms_communication'         => ['GlpiPlugin\\Grcmanager\\CrisisCommunication'],
+        'physical_incidents'         => ['GlpiPlugin\\Grcmanager\\PhysicalSecurity'],
     ];
 
     /** @return list<string> */

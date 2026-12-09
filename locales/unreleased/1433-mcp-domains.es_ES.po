@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Audits (programme, audits, findings and their corrective actions)"
+msgstr "Auditorías (programa, auditorías, hallazgos y sus acciones correctivas)"
+
+msgid "Suppliers (criticality, assessments, review dates, external posture)"
+msgstr "Proveedores (criticidad, evaluaciones, fechas de revisión, postura externa)"
+
+msgid "Business continuity (impact analysis, plans, recovery tests)"
+msgstr "Continuidad del negocio (análisis de impacto, planes, pruebas de recuperación)"
+
+msgid "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence, your security incidents, your audits and findings, your suppliers and your business continuity, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
+msgstr "Un asistente de IA de su elección (instalado en su equipo o proporcionado por un servicio de confianza) puede leer sus riesgos, su declaración de aplicabilidad, la lista de sus evidencias, sus incidentes de seguridad, sus auditorías y hallazgos, sus proveedores y su continuidad del negocio, para responder a preguntas como \"¿qué riesgos altos no tienen tratamiento?\". Utiliza el protocolo MCP (Model Context Protocol)."

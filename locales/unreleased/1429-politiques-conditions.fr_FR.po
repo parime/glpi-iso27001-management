@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A block reserved to an entity is shown to the readers of that entity (and of its sub-entities if the box is ticked); with \"NOT\", to the readers of every other entity."
+msgstr "Un bloc réservé à une entité est montré aux lecteurs de cette entité (et de ses sous-entités si la case est cochée) ; avec l’option « PAS », aux lecteurs de toutes les autres entités."
+
+msgid "Depends on the entity of the reader"
+msgstr "Dépend de l'entité du lecteur"
+
+msgid "GRC modules (settings of the plugin)"
+msgstr "Modules GRC (réglages du plugin)"
+
+msgid "Include its sub-entities"
+msgstr "Inclure ses sous-entités"
+
+msgid "Module"
+msgstr "Module"
+
+msgid "No block hidden"
+msgstr "Aucun bloc masqué"
+
+msgid "No conditional block in the text: every reader receives the whole text."
+msgstr "Aucun bloc conditionnel dans le texte : chaque lecteur reçoit le texte entier."
+
+#, php-format
+msgid "Paragraph for every entity except: %s"
+msgstr "Paragraphe pour toutes les entités sauf : %s"
+
+#, php-format
+msgid "Paragraph only for: %s"
+msgstr "Paragraphe réservé à : %s"
+
+msgid "Preview for the entity"
+msgstr "Aperçu pour l'entité"
+
+msgid "Text not saved yet"
+msgstr "Texte pas encore enregistré"
+
+msgid "The chosen entity is concerned."
+msgstr "L'entité choisie est concernée."
+
+msgid "The chosen entity is not concerned."
+msgstr "L'entité choisie n'est pas concernée."
+
+msgid "The module is disabled."
+msgstr "Le module est désactivé."
+
+msgid "The module is enabled."
+msgstr "Le module est activé."
+
+msgid "Updated as you type, with the current frameworks, connectors and modules, as a reader of the chosen entity will see it. Nothing is saved until you save the policy."
+msgstr "Mis à jour pendant la saisie, avec les référentiels, connecteurs et modules actuels, tel qu'un lecteur de l'entité choisie le verra. Rien n'est enregistré avant d'enregistrer la politique."
+
+#, php-format
+msgid "%d conditional block"
+msgid_plural "%d conditional blocks"
+msgstr[0] "%d bloc conditionnel"
+msgstr[1] "%d blocs conditionnels"
+
+#, php-format
+msgid "%d block hidden by its condition"
+msgid_plural "%d blocks hidden by their condition"
+msgstr[0] "%d bloc masqué par sa condition"
+msgstr[1] "%d blocs masqués par leur condition"
+
+#, php-format
+msgid "Adapted version: %d conditional block is hidden by its condition (framework, connector or module)."
+msgid_plural "Adapted version: %d conditional blocks are hidden by their condition (framework, connector or module)."
+msgstr[0] "Version adaptée : %d bloc conditionnel est masqué par sa condition (référentiel, connecteur ou module)."
+msgstr[1] "Version adaptée : %d blocs conditionnels sont masqués par leur condition (référentiel, connecteur ou module)."

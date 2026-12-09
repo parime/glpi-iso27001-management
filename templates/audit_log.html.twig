@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #371 : journal d'audit des incidents de sécurité, voir front/auditlog.php. #}
 {% if verification is not null %}
   <div class="alert {{ verification.valid ? 'alert-success' : 'alert-danger' }} d-flex gap-2 align-items-start" role="status">

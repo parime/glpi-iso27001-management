@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="8a1d6f2e-3b4c-4d5e-9f60-718293a4b5c6">
+  <metadata>
+    <title>Fictitious catalog with the structure of the NIST basic catalog example</title>
+    <last-modified>2026-12-08T09:30:00Z</last-modified>
+    <version>1.0</version>
+    <oscal-version>1.2.3</oscal-version>
+  </metadata>
+  <group id="s1">
+    <title>Fictitious group s1</title>
+    <group id="s1.1">
+      <title>Fictitious group s1.1</title>
+      <control id="s1.1.1">
+        <title>Fictitious control s1.1.1</title>
+        <param id="s1.1.1-prm1">
+          <label>fictitious parameter s1.1.1-prm1</label>
+        </param>
+        <param id="s1.1.1-prm_2">
+          <label>fictitious parameter s1.1.1-prm_2</label>
+        </param>
+        <part id="s1.1.1_stm" name="statement">
+          <p>Fictitious statement of control s1.1.1.</p>
+        </part>
+      </control>
+      <control id="s1.1.2">
+        <title>Fictitious control s1.1.2</title>
+        <part id="s1.1.2_stm" name="statement">
+          <p>Fictitious statement of control s1.1.2.</p>
+        </part>
+      </control>
+    </group>
+  </group>
+  <group id="s2">
+    <title>Fictitious group s2</title>
+    <group id="s2.1">
+      <title>Fictitious group s2.1</title>
+      <control id="s2.1.1">
+        <title>Fictitious control s2.1.1</title>
+        <part id="s2.1.1_stm" name="statement">
+          <p>Fictitious statement of control s2.1.1.</p>
+        </part>
+      </control>
+      <control id="s2.1.2">
+        <title>Fictitious control s2.1.2</title>
+        <part id="s2.1.2_stm" name="statement">
+          <p>Fictitious statement of control s2.1.2.</p>
+        </part>
+      </control>
+    </group>
+  </group>
+</catalog>

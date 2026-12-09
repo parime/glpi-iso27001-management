@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalDocumentReader;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalProfileImport;
 use Session;
 
@@ -443,6 +444,28 @@ class CustomFramework extends CustomFrameworkBase
             OscalProfileImport::ERROR_SCHEMA          => sprintf(
                 __('Not compliant with the OSCAL %1$s profile schema: %2$s', 'grcmanager'),
                 OscalBuilder::OSCAL_VERSION,
+                $detail
+            ),
+            // Issue #1432 : formats XML et YAML, profils imbriqués.
+            OscalDocumentReader::ERROR_INVALID_XML    => __('The file is not valid XML.', 'grcmanager'),
+            OscalDocumentReader::ERROR_INVALID_YAML   => __('The file is not valid YAML.', 'grcmanager'),
+            OscalDocumentReader::ERROR_XML_DOCTYPE    => __(
+                'XML files with a DOCTYPE or entity declaration are refused (protection against external entities).',
+                'grcmanager'
+            ),
+            OscalProfileImport::ERROR_PROFILE_LOOP    => sprintf(
+                __('The profile imports itself, directly or through another profile: %s', 'grcmanager'),
+                $detail
+            ),
+            OscalProfileImport::ERROR_PROFILE_TOO_DEEP => sprintf(
+                __('Profiles imported over more than %s levels.', 'grcmanager'),
+                $detail
+            ),
+            OscalProfileImport::ERROR_SEVERAL_ROOTS   => sprintf(
+                __(
+                    'Several profiles are imported by no other one (%s): send only one profile and those it imports.',
+                    'grcmanager'
+                ),
                 $detail
             ),
             default                                   => $reason,
