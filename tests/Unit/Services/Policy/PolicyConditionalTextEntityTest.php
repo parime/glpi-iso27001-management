@@ -31,7 +31,10 @@ final class PolicyConditionalTextEntityTest extends TestCase
             ['kind' => 'open', 'type' => 'entity_tree', 'key' => '12', 'negated' => true],
             Text::parseLine('[[if not entity_tree:12]]')
         );
-        self::assertSame(['kind' => 'open', 'type' => 'entity', 'key' => '0', 'negated' => false], Text::parseLine('[[if entity:0]]'));
+        self::assertSame(
+            ['kind' => 'open', 'type' => 'entity', 'key' => '0', 'negated' => false],
+            Text::parseLine('[[if entity:0]]')
+        );
         self::assertSame(['kind' => 'text'], Text::parseLine('[[if group:4]]'));
         self::assertSame('[[if entity_tree:5]]', Text::openMarker(Text::TYPE_ENTITY_TREE, '5'));
     }
@@ -61,7 +64,8 @@ final class PolicyConditionalTextEntityTest extends TestCase
     public function testDeferredEntityBlocksKeepTheirMarkers(): void
     {
         $text = "A.\n[[if framework:nis2]]\nNIS2.\n[[if entity:3]]\nThree.\n[[endif]]\n[[endif]]\n"
-            . "[[if module:ai_systems]]\n[[if not entity_tree:1]]\nHidden.\n[[endif]]\n[[endif]]\n[[if entity:9]]\nNine.";
+            . "[[if module:ai_systems]]\n[[if not entity_tree:1]]\nHidden.\n[[endif]]\n[[endif]]\n"
+            . "[[if entity:9]]\nNine.";
         $result = Text::render($text, self::STATE, Text::ENTITY_TYPES);
 
         self::assertSame(
@@ -70,13 +74,19 @@ final class PolicyConditionalTextEntityTest extends TestCase
             'bloc d\'entité visible gardé avec ses repères, fermé à la fin s\'il ne l\'était pas'
         );
         self::assertSame(
-            [Text::REASON_SHOWN, Text::REASON_DEFERRED, Text::REASON_HIDDEN, Text::REASON_PARENT_HIDDEN, Text::REASON_DEFERRED],
+            [
+                Text::REASON_SHOWN, Text::REASON_DEFERRED, Text::REASON_HIDDEN,
+                Text::REASON_PARENT_HIDDEN, Text::REASON_DEFERRED,
+            ],
             array_column($result['blocks'], 'reason')
         );
         self::assertSame(1, Text::hiddenCount($result['blocks']), 'un bloc en attente n\'est pas masqué');
 
         // Résolution ultérieure selon l'entité du lecteur : seul le texte des entités reste à trancher.
-        self::assertSame("A.\nNIS2.\nThree.", Text::renderText($result['text'], ['entity:3' => true, 'entity:9' => false]));
+        self::assertSame(
+            "A.\nNIS2.\nThree.",
+            Text::renderText($result['text'], ['entity:3' => true, 'entity:9' => false])
+        );
     }
 
     public function testDocumentLines(): void
