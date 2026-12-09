@@ -12,9 +12,12 @@
   - Thème clair : boutons « contour » et « fantôme » (Rapport PDF, Préremplir avec les suggestions,
     Avertir le responsable, Créer le risque, Statistiques par question) assombris dans leur teinte,
     la palette par défaut les rendant illisibles sur blanc ; boutons « Clore la revue » et
-    « Activer » sur un vert plus foncé.
-  - Thème sombre : textes de couleur hors badges éclaircis ; règles communes du thème sombre
-    appliquées aux formulaires et aux onglets des fiches.
+    « Activer » sur un vert plus foncé ; « Proposer une formation de rattrapage » écrit en noir ;
+    champs en lecture seule d'une exposition à une fuite opaques.
+  - Thème sombre : textes de couleur hors badges éclaircis, encadré des règles de suggestion d'une
+    revue des accès lisible, bouton « Ouvrir un nouveau cycle » plus contrasté ; règles communes du
+    thème sombre appliquées aux formulaires et aux onglets des fiches.
   - Questionnaires : la règle des questions à plusieurs réponses est lue avec la question, cases à
     cocher et boutons de décision d'une revue des accès entourés d'un focus clavier net ; groupe des
-    décisions de chaque compte nommé.
+    décisions de chaque compte nommé, tableau des comptes à revoir joignable au clavier ; boutons
+    d'envoi et de retrait d'une copie de questionnaire nommés.
