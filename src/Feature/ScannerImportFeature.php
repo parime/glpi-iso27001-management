@@ -49,7 +49,8 @@ final class ScannerImportFeature implements
                         . 'Qualys VM or Rapid7 InsightVM) and of your penetration tests and application scans (ZAP, '
                         . 'Nuclei, Nmap, Burp Suite, generic CSV file or entry by hand) into the ISMS: '
                         . 'each finding is matched to a GLPI computer, kept from one scan to the next and closed '
-                        . 'when a later scan of the same host no longer reports it or when a dated retest shows it fixed.',
+                        . 'when a later scan of the same host no longer reports it or when a dated retest shows it '
+                        . 'fixed.',
                     'grcmanager'
                 ),
                 'expected'  => __(

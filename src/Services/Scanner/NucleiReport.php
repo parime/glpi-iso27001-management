@@ -201,7 +201,11 @@ final class NucleiReport implements ScannerReportParser
                 'severity'     => $score['score'],
                 'score_source' => $score['source'],
                 'cves'         => ScannerReports::cves(self::list($classification['cve-id'] ?? [])),
-                'solution'     => ScannerReports::text(self::text($info['remediation'] ?? ''), PentestReports::MAX_SOLUTION, true),
+                'solution'     => ScannerReports::text(
+                    self::text($info['remediation'] ?? ''),
+                    PentestReports::MAX_SOLUTION,
+                    true
+                ),
                 'location'     => self::text($event['matched-at'] ?? ($event['url'] ?? '')),
             ], self::SCANNER);
         }
@@ -229,7 +233,13 @@ final class NucleiReport implements ScannerReportParser
         $host = self::text($event['host'] ?? '');
         $port = self::text($event['port'] ?? '');
         $fromUrl = ['host' => '', 'port' => ''];
-        foreach ([$host, self::text($event['matched-at'] ?? ''), self::text($event['url'] ?? ''), self::text($event['path'] ?? '')] as $candidate) {
+        $candidates = [
+            $host,
+            self::text($event['matched-at'] ?? ''),
+            self::text($event['url'] ?? ''),
+            self::text($event['path'] ?? ''),
+        ];
+        foreach ($candidates as $candidate) {
             $fromUrl = str_contains($candidate, '://') ? PentestReports::urlTarget($candidate) : $fromUrl;
             if ($fromUrl['host'] !== '') {
                 break;

@@ -155,9 +155,13 @@ if (isset($_POST['scanner_retest'])) {
         (string) ($_POST['retest_result'] ?? ''),
         (string) ($_POST['retest_comment'] ?? '')
     );
-    Session::addMessageAfterRedirect(htmlescape($saved
-        ? __('Retest recorded.', 'grcmanager')
-        : __('Not saved: choose the result and a date between the first detection and today.', 'grcmanager')), false, $saved ? INFO : ERROR);
+    Session::addMessageAfterRedirect(
+        htmlescape($saved
+            ? __('Retest recorded.', 'grcmanager')
+            : __('Not saved: choose the result and a date between the first detection and today.', 'grcmanager')),
+        false,
+        $saved ? INFO : ERROR
+    );
     Html::redirect($page . '#grc-scanner-findings');
 }
 

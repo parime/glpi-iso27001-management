@@ -172,7 +172,9 @@ final class GenericCsvReport implements ScannerReportParser
                 : '';
             $hostValue = $get('host');
             $target = PentestReports::urlTarget($hostValue);
-            $host = $target['host'] !== '' ? $target['host'] : ScannerReports::normalizeHost(ScannerReports::text($hostValue));
+            $host = $target['host'] !== ''
+                ? $target['host']
+                : ScannerReports::normalizeHost(ScannerReports::text($hostValue));
             if ($host === '') {
                 $out['skipped']++;
                 continue;
@@ -202,14 +204,18 @@ final class GenericCsvReport implements ScannerReportParser
                 'host'         => $host,
                 'hostname'     => $hostname,
                 'port'         => $port,
-                'test_id'      => $testId !== '' ? $testId : 'name-' . substr(hash('sha256', mb_strtolower($name)), 0, 16),
+                'test_id'      => $testId !== ''
+                    ? $testId
+                    : 'name-' . substr(hash('sha256', mb_strtolower($name)), 0, 16),
                 'name'         => $name,
                 'family'       => ScannerReports::text($get('tool'), 128),
                 'severity'     => $score['score'],
                 'score_source' => $score['source'],
                 'cves'         => ScannerReports::cves([$get('cve')]),
                 'solution'     => ScannerReports::text($get('solution'), PentestReports::MAX_SOLUTION, true),
-                'location'     => $get('location') !== '' ? $get('location') : ($target['host'] !== '' ? $hostValue : ''),
+                'location'     => $get('location') !== ''
+                    ? $get('location')
+                    : ($target['host'] !== '' ? $hostValue : ''),
             ], self::SCANNER);
         }
         if ($out['hosts'] === []) {

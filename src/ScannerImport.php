@@ -823,7 +823,10 @@ class ScannerImport extends CommonGLPI
             return (int) $finding['tickets_id'];
         }
         $computer = new Computer();
-        if ($finding['computers_id'] > 0 && (!$computer->getFromDB($finding['computers_id']) || !$computer->canViewItem())) {
+        if (
+            $finding['computers_id'] > 0
+            && (!$computer->getFromDB($finding['computers_id']) || !$computer->canViewItem())
+        ) {
             return 0;
         }
         $target = $finding['computers_id'] > 0 ? (string) $computer->fields['name'] : (string) $finding['host'];

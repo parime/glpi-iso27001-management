@@ -266,7 +266,10 @@ final class ZapReport implements ScannerReportParser
                 $risk = trim((string) $alert['riskcode']);
                 $confidence = trim((string) $alert['confidence']);
                 $level = ctype_digit($risk) ? (self::LEVELS[(int) $risk] ?? null) : null;
-                $testId = ScannerReports::text($alert['alertRef'] !== '' ? $alert['alertRef'] : $alert['pluginid'], 128);
+                $testId = ScannerReports::text(
+                    $alert['alertRef'] !== '' ? $alert['alertRef'] : $alert['pluginid'],
+                    128
+                );
                 if ($level === null || $confidence === '0' || $testId === '') {
                     $out['skipped']++;
                     continue;
@@ -287,7 +290,9 @@ final class ZapReport implements ScannerReportParser
                     'solution'     => PentestReports::htmlText((string) $alert['solution']),
                     'location'     => (string) $alert['uri'],
                     'confidence'   => ctype_digit($confidence) ? (self::CONFIDENCES[(int) $confidence] ?? '') : '',
-                ], self::SCANNER, ctype_digit($count) && (int) $count > 0 ? (int) $count : max(1, (int) $alert['instances']));
+                ], self::SCANNER, ctype_digit($count) && (int) $count > 0
+                    ? (int) $count
+                    : max(1, (int) $alert['instances']));
             }
         }
         if ($out['hosts'] === []) {
