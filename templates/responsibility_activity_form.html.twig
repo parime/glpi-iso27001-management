@@ -49,9 +49,10 @@
    {{ fields.checkboxField('is_sensitive', item.fields['is_sensitive'], __('Sensitive activity', 'grcmanager'), {
       'add_field_html': hints.hint(__('The same person must not both perform and approve a sensitive activity (segregation of duties).', 'grcmanager')),
    }) }}
-   {{ fields.dropdownArrayField('_control_codes', '', controls, __('Related Annex A controls', 'grcmanager'), {
+   {# Issue #1413 : exigences des articles 4 à 10, mesures de la SoA et articles du RGPD. #}
+   {{ fields.dropdownArrayField('_control_codes', '', controls, __('Related requirements and controls', 'grcmanager'), {
       'multiple': true, 'values': codes, 'full_width': true,
-      'add_field_html': hints.hint(__('Optional: the controls of your Statement of Applicability that this activity implements.', 'grcmanager')),
+      'add_field_html': hints.hint(__('Optional: the requirements of the standard (for example 9.2.2), the controls of your Statement of Applicability and the GDPR articles that this activity covers.', 'grcmanager')),
    }) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 
