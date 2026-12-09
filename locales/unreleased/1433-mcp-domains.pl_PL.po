@@ -10,3 +10,6 @@ msgstr "Dostawcy (krytyczność, oceny, terminy przeglądów, postawa zewnętrzn
 
 msgid "Business continuity (impact analysis, plans, recovery tests)"
 msgstr "Ciągłość działania (analiza wpływu, plany, testy odtworzenia)"
+
+msgid "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence, your security incidents, your audits and findings, your suppliers and your business continuity, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
+msgstr "Wybrany asystent AI (zainstalowany na komputerze lub udostępniany przez zaufaną usługę) może odczytywać ryzyka, deklarację stosowania, listę dowodów, incydenty bezpieczeństwa, audyty i ustalenia, dostawców oraz ciągłość działania, aby odpowiadać na pytania takie jak „które wysokie ryzyka nie mają postępowania?”. Korzysta z protokołu MCP (Model Context Protocol)."

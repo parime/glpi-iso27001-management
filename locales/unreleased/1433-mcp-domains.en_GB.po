@@ -10,3 +10,6 @@ msgstr "Suppliers (criticality, assessments, review dates, external posture)"
 
 msgid "Business continuity (impact analysis, plans, recovery tests)"
 msgstr "Business continuity (impact analysis, plans, recovery tests)"
+
+msgid "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence, your security incidents, your audits and findings, your suppliers and your business continuity, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
+msgstr "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence, your security incidents, your audits and findings, your suppliers and your business continuity, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
