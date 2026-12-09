@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1069 : repère de la rubrique « Risques » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-risks" hidden></div>
    {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true}) }}
    {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], supplier_label, {
       'add_field_html': hints.hint(__('Required: this register is dedicated to supplier-related risks.', 'grcmanager')),

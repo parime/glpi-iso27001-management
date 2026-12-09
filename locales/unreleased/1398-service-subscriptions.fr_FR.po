@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d subscriber"
+msgid_plural "%d subscribers"
+msgstr[0] "%d abonné"
+msgstr[1] "%d abonnés"
+
+msgid "%d subscription"
+msgid_plural "%d subscriptions"
+msgstr[0] "%d abonnement"
+msgstr[1] "%d abonnements"
+
+msgid "Back to operational"
+msgstr "Retour à l'état opérationnel"
+
+msgid "Be told by e-mail when a service you use changes state: outage, degraded service, maintenance, and when it is back to normal. You only see the services of your entities."
+msgstr "Soyez prévenu par e-mail quand un service que vous utilisez change d'état : panne, service perturbé, maintenance, et quand il revient à la normale. Vous ne voyez que les services de vos entités."
+
+msgid "Change of state of a service"
+msgstr "Changement d'état d'un service"
+
+msgid "Click \"Notify me of changes\" next to the services you follow. You can unsubscribe at any time from this page, from the banner of the home page or from your preferences."
+msgstr "Cliquez sur « Me prévenir des changements » à côté des services que vous suivez. Vous pouvez vous désabonner à tout moment depuis cette page, depuis le bandeau de l'accueil ou depuis vos préférences."
+
+msgid "Disabled by default. The subscribers receive an e-mail at each change of state through the GLPI notification \"Change of state of a service\" (Setup > Notifications), sent by the GLPI e-mail queue. No other channel is used."
+msgstr "Désactivé par défaut. Les abonnés reçoivent un e-mail à chaque changement d'état par la notification GLPI « Changement d'état d'un service » (Configuration > Notifications), envoyée par la file d'attente des courriels de GLPI. Aucun autre canal n'est utilisé."
+
+msgid "How to unsubscribe"
+msgstr "Comment se désabonner"
+
+msgid "Let the users subscribe to the services"
+msgstr "Permettre aux utilisateurs de s'abonner aux services"
+
+msgid "My service subscriptions"
+msgstr "Mes abonnements aux services"
+
+msgid "My service subscriptions page URL"
+msgstr "URL de la page Mes abonnements aux services"
+
+msgid "No service is shown in your entities for the moment."
+msgstr "Aucun service n'est affiché dans vos entités pour le moment."
+
+msgid "Nobody has subscribed to this service yet."
+msgstr "Personne ne s'est encore abonné à ce service."
+
+msgid "Notify me of changes"
+msgstr "Me prévenir des changements"
+
+msgid "Previous state"
+msgstr "État précédent"
+
+msgid "Service subscription"
+msgid_plural "Service subscriptions"
+msgstr[0] "Abonnement à un service"
+msgstr[1] "Abonnements aux services"
+
+msgid "Subscribe to a service to receive an e-mail at each change of its state: outage, degraded service, maintenance, and when it is back to normal."
+msgstr "Abonnez-vous à un service pour recevoir un e-mail à chaque changement de son état : panne, service perturbé, maintenance, et quand il revient à la normale."
+
+msgid "Subscribed"
+msgstr "Abonné"
+
+msgid "Subscribers of the service"
+msgstr "Abonnés du service"
+
+msgid "Subscription"
+msgstr "Abonnement"
+
+msgid "The subscriptions to the service status are not enabled. Ask your administrator if you want to be told about outages by e-mail."
+msgstr "Les abonnements à l'état des services ne sont pas activés. Demandez à votre administrateur si vous souhaitez être prévenu des pannes par e-mail."
+
+msgid "They receive an e-mail at each change of state (GLPI notification \"Change of state of a service\")."
+msgstr "Ils reçoivent un e-mail à chaque changement d'état (notification GLPI « Changement d'état d'un service »)."
+
+msgid "Unsubscribe"
+msgstr "Se désabonner"
+
+msgid "You receive this message because you subscribed to this service. You can unsubscribe at any time from your service subscriptions."
+msgstr "Vous recevez ce message parce que vous êtes abonné à ce service. Vous pouvez vous désabonner à tout moment depuis vos abonnements aux services."
+
+msgid "You will no longer receive e-mails about this service."
+msgstr "Vous ne recevrez plus d'e-mails sur ce service."
+
+msgid "You will receive an e-mail at each change of state of this service."
+msgstr "Vous recevrez un e-mail à chaque changement d'état de ce service."

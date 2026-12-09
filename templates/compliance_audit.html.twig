@@ -17,7 +17,7 @@
 <div class="grcmanager-parc" hidden></div>
 {# Issue #162 : audit de conformité technique, score par référentiel et écarts #}
 {% macro score_class(score) %}{{ score is null ? 'bg-secondary-lt' : (score >= 90 ? 'bg-green-lt' : (score >= 70 ? 'bg-orange-lt' : 'bg-red-lt')) }}{% endmacro %}
-<div class="container-fluid">
+<div class="container-fluid grcmanager-audits">
    <div class="row g-3 mb-3">
       {% for s in scores %}
          <div class="col-md-4">
