@@ -301,8 +301,8 @@ class ShareAccess extends CommonGLPI
     {
         return match ($code) {
             EntraGraphClient::ERROR_FORBIDDEN => __(
-                'Access refused by Microsoft Graph: grant the Sites.Read.All, Files.Read.All, User.Read.All '
-                    . 'and GroupMember.Read.All application permissions with admin consent.',
+                'Access refused by Microsoft Graph: grant the Sites.Read.All, Files.Read.All, User.Read.All, '
+                    . 'GroupMember.Read.All and Organization.Read.All application permissions with admin consent.',
                 'grcmanager'
             ),
             EntraGraphClient::ERROR_TOO_LARGE => __(

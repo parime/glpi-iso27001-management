@@ -147,21 +147,125 @@ final class BusinessDataLinksTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(BusinessDataEbiosValue::canManage((int) $dataB->getID(), $valueId));
     }
 
-    public function testEbiosTabRequiresBothRights(): void
+    /**
+     * Issue #1383 : l'onglet « Usages » montre la section EBIOS RM avec les deux droits (continuité et
+     * registres sensibles), la section RGPD avec le droit RGPD, et disparaît sans aucune des deux.
+     */
+    public function testUsagesTabShowsEachSectionWithItsOwnRight(): void
     {
         $data = $this->data();
-        foreach ([EbiosStudy::RIGHTNAME, BusinessData::RIGHTNAME] as $right) {
-            $saved = $_SESSION['glpiactiveprofile'][$right] ?? 0;
-            $_SESSION['glpiactiveprofile'][$right] = 0;
+        $cases = [
+            // droits retirés => onglet affiché, section EBIOS, section RGPD
+            [[BusinessData::RIGHTNAME], false, false, false],
+            [[EbiosStudy::RIGHTNAME], true, false, true],
+            [[ProcessingActivity::RIGHTNAME], true, true, false],
+            [[EbiosStudy::RIGHTNAME, ProcessingActivity::RIGHTNAME], false, false, false],
+        ];
+        foreach ($cases as [$rights, $tab, $ebios, $gdpr]) {
+            $saved = [];
+            foreach ($rights as $right) {
+                $saved[$right] = $_SESSION['glpiactiveprofile'][$right] ?? 0;
+                $_SESSION['glpiactiveprofile'][$right] = 0;
+            }
+            $label = implode(', ', $rights);
             try {
-                $this->assertSame('', (new BusinessDataEbiosValue())->getTabNameForItem($data), $right);
+                $name = (new BusinessDataEbiosValue())->getTabNameForItem($data);
+                $this->assertSame($tab, $name !== '', $label);
                 ob_start();
                 $shown = BusinessDataEbiosValue::displayTabContentForItem($data);
-                $this->assertSame('', (string) ob_get_clean());
-                $this->assertFalse($shown);
+                $html = (string) ob_get_clean();
+                $this->assertSame($tab, $shown, $label);
+                $this->assertSame($ebios, str_contains($html, 'grc-usages-ebios'), $label);
+                $this->assertSame($gdpr, str_contains($html, 'grc-usages-gdpr'), $label);
             } finally {
-                $_SESSION['glpiactiveprofile'][$right] = $saved;
+                foreach ($saved as $right => $value) {
+                    $_SESSION['glpiactiveprofile'][$right] = $value;
+                }
             }
+        }
+    }
+
+    /**
+     * Issue #1383 : 7 onglets au plus sur la fiche ; le registre des traitements n'a plus d'onglet à
+     * lui, ses actions (relier, délier, marquer comme données personnelles) sont dans « Usages ».
+     */
+    public function testDataFormHasAtMostSevenTabsAndUsagesKeepsTheActions(): void
+    {
+        $data = $this->data();
+        $tabs = $data->defineTabs();
+        $this->assertLessThanOrEqual(7, count($tabs), implode(' | ', array_keys($tabs)));
+        $this->assertArrayHasKey(BusinessDataEbiosValue::class . '$1', $tabs);
+        $this->assertSame('', (new ProcessingActivity())->getTabNameForItem($data));
+
+        $activityId = (int) (new ProcessingActivity())->add(['name' => 'Paie DEMO usages', 'entities_id' => 0]);
+        $dataId = (int) $data->getID();
+        $this->assertTrue(ProcessingActivity::setItemLink($activityId, BusinessData::class, $dataId, true));
+        [, $valueId] = $this->studyWithValue();
+        $this->link((int) $data->getID(), $valueId);
+
+        ob_start();
+        $this->assertTrue(BusinessDataEbiosValue::displayTabContentForItem($data));
+        $html = (string) ob_get_clean();
+        $this->assertStringContainsString('Etude DEMO', $html);
+        $this->assertStringContainsString('Paie DEMO usages', $html);
+        $this->assertStringContainsString('name="unlink_item"', $html);
+        $this->assertStringContainsString('name="is_personal_data"', $html);
+        $this->assertStringContainsString('processingactivity.form.php', $html, 'Mêmes envois POST qu\'avant.');
+
+        // L'ancien onglet reste servi (liens enregistrés) : même contenu RGPD.
+        ob_start();
+        $this->assertTrue(ProcessingActivity::displayTabContentForItem($data));
+        $this->assertStringContainsString('Paie DEMO usages', (string) ob_get_clean());
+    }
+
+    /**
+     * Issue #1383 : le rapport PDF de l'étude cite, pour chaque valeur métier, ses données métier
+     * (nom, classification, données personnelles) ; sans droit de lecture sur la continuité, ou pour
+     * une donnée d'une autre entité, la donnée est seulement comptée.
+     */
+    public function testStudyReportListsBusinessDataWithTheReaderRights(): void
+    {
+        $data = $this->data([
+            'name' => 'Fichier paie DEMO PDF', 'confidentiality' => 'high', 'is_personal_data' => 1,
+        ]);
+        $other = $this->createTestEntity(0, 'Donnees DEMO PDF ' . random_int(1000, 9999));
+        $dataB = $this->data(['name' => 'Donnee DEMO PDF B', 'entities_id' => $other]);
+        [$studyId, $valueId] = $this->studyWithValue();
+        $this->link((int) $data->getID(), $valueId);
+        $this->link((int) $dataB->getID(), $valueId);
+
+        $report = BusinessDataEbiosValue::reportDataForValues([$valueId]);
+        $this->assertSame(
+            ['Donnee DEMO PDF B', 'Fichier paie DEMO PDF'],
+            array_column($report[$valueId]['data'], 'name')
+        );
+        $html = $this->study($studyId)->renderReport();
+        $this->assertStringContainsString('Fichier paie DEMO PDF', $html);
+        $this->assertStringContainsString('Prise de commande DEMO', $html);
+
+        // Autre entité hors de la session : comptée, jamais nommée.
+        $_SESSION['glpiactiveentities'] = array_values(array_diff($_SESSION['glpiactiveentities'], [$other]));
+        $_SESSION['glpiactiveentities_string'] = self::entitiesString($_SESSION['glpiactiveentities']);
+        $report = BusinessDataEbiosValue::reportDataForValues([$valueId]);
+        $this->assertSame(['Fichier paie DEMO PDF'], array_column($report[$valueId]['data'], 'name'));
+        $this->assertTrue($report[$valueId]['data'][0]['personal']);
+        $this->assertSame(1, $report[$valueId]['hidden']);
+        $html = $this->study($studyId)->renderReport(1);
+        $this->assertStringContainsString('Fichier paie DEMO PDF', $html);
+        $this->assertStringNotContainsString('Donnee DEMO PDF B', $html);
+
+        // Sans droit de lecture sur la continuité : rien n'est nommé, les deux sont comptées.
+        $saved = $_SESSION['glpiactiveprofile'][BusinessData::RIGHTNAME];
+        $_SESSION['glpiactiveprofile'][BusinessData::RIGHTNAME] = 0;
+        try {
+            $report = BusinessDataEbiosValue::reportDataForValues([$valueId]);
+            $this->assertSame([], $report[$valueId]['data']);
+            $this->assertSame(2, $report[$valueId]['hidden']);
+            $html = $this->study($studyId)->renderReport();
+            $this->assertStringNotContainsString('Fichier paie DEMO PDF', $html);
+            $this->assertStringContainsString('Prise de commande DEMO', $html);
+        } finally {
+            $_SESSION['glpiactiveprofile'][BusinessData::RIGHTNAME] = $saved;
         }
     }
 

@@ -1,0 +1,46 @@
+{
+  "_source": "Exemple de https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines (réponse de GET /api/vulnerabilities/machinesVulnerabilities) ; deux lignes ajoutées avec les mêmes propriétés et des gravités documentées (Critical, High : https://learn.microsoft.com/en-us/defender-endpoint/api/vulnerability).",
+  "@odata.context": "https://api.security.microsoft.com/api/$metadata#Collection(microsoft.windowsDefenderATP.api.PublicAssetVulnerabilityDto)",
+  "value": [
+    {
+      "id": "5afa3afc92a7c63d4b70129e0a6f33f63a427e21-_-CVE-2020-6494-_-microsoft-_-edge_chromium-based-_-81.0.416.77-_-",
+      "cveId": "CVE-2020-6494",
+      "machineId": "5afa3afc92a7c63d4b70129e0a6f33f63a427e21",
+      "fixingKbId": null,
+      "productName": "edge_chromium-based",
+      "productVendor": "microsoft",
+      "productVersion": "81.0.416.77",
+      "severity": "Low"
+    },
+    {
+      "id": "7a704e17d1c2977c0e7b665fb18ae6e1fe7f3283-_-CVE-2016-3348-_-microsoft-_-windows_server_2012_r2-_-6.3.9600.19728-_-3185911",
+      "cveId": "CVE-2016-3348",
+      "machineId": "7a704e17d1c2977c0e7b665fb18ae6e1fe7f3283",
+      "fixingKbId": "3185911",
+      "productName": "windows_server_2012_r2",
+      "productVendor": "microsoft",
+      "productVersion": "6.3.9600.19728",
+      "severity": "Low"
+    },
+    {
+      "id": "5afa3afc92a7c63d4b70129e0a6f33f63a427e21-_-CVE-2026-0839-_-exemple-_-produit_a-_-1.0-_-",
+      "cveId": "CVE-2026-0839",
+      "machineId": "5afa3afc92a7c63d4b70129e0a6f33f63a427e21",
+      "fixingKbId": null,
+      "productName": "produit_a",
+      "productVendor": "exemple",
+      "productVersion": "1.0",
+      "severity": "Critical"
+    },
+    {
+      "id": "5afa3afc92a7c63d4b70129e0a6f33f63a427e21-_-CVE-2026-0839-_-exemple-_-produit_b-_-2.0-_-",
+      "cveId": "CVE-2026-0839",
+      "machineId": "5afa3afc92a7c63d4b70129e0a6f33f63a427e21",
+      "fixingKbId": null,
+      "productName": "produit_b",
+      "productVendor": "exemple",
+      "productVersion": "2.0",
+      "severity": "High"
+    }
+  ]
+}

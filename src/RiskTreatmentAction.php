@@ -47,6 +47,10 @@ use Session;
  * kept for its own sake, an orphaned treatment action would otherwise never be visible or
  * cleanable again (no menu entry, no own search screen).
  *
+ * Issue #1198 : les actions ont désormais leur liste en lecture (rubrique « Risques », recherche
+ * GLPI standard), pour ouvrir par exemple les actions en retard que compte le tableau de bord. Elles
+ * se créent et se modifient toujours depuis la fiche de leur risque.
+ *
  * A treatment plan is only relevant for `treatment` = `mitigate`/`transfer` (see
  * TreatmentPlanRules::isTreatmentPlanRelevant(), and Risk::showForm()/
  * showTreatmentPlan() for where this itemtype is actually surfaced): `accept` has no treatment plan
@@ -77,6 +81,157 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
     public static function getIcon()
     {
         return 'ti ti-list-check';
+    }
+
+    // ------------------------------------------------------------------ Liste (issue #1198).
+
+    /** Issue #1198 : options de recherche citées par les liens des chiffres. */
+    public const SEARCH_RISK = 1;
+    public const SEARCH_ID = 2;
+    public const SEARCH_DUE_DATE = 5;
+    public const SEARCH_STATUS = 6;
+
+    /** Colonnes par défaut de la liste (sans préférence d'affichage, voir SearchPage). */
+    public const DEFAULT_COLUMNS = [2, 3, 1, 4, 5, 6, 7, 80];
+
+    /**
+     * Issue #1198 : liste de toutes les actions de traitement (rubrique « Risques »), pour ouvrir
+     * par exemple les actions en retard que compte le tableau de bord. Les actions se créent et se
+     * modifient toujours depuis la fiche de leur risque : la liste ne propose pas d'en ajouter.
+     */
+    public static function getSearchURL($full = true)
+    {
+        global $CFG_GLPI;
+
+        return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/risktreatmentaction.php';
+    }
+
+    public static function getMenuContent()
+    {
+        if (!self::canView()) {
+            return false;
+        }
+
+        return [
+            'title' => self::getTypeName(Session::getPluralNumber()),
+            'page'  => self::getSearchURL(false),
+            'icon'  => self::getIcon(),
+        ];
+    }
+
+    /**
+     * Les plus proches échéances d'abord.
+     *
+     * @return array<string, mixed>
+     */
+    public static function getDefaultSearchRequest(): array
+    {
+        return ['sort' => self::SEARCH_DUE_DATE, 'order' => 'ASC'];
+    }
+
+    public function rawSearchOptions()
+    {
+        $tab = [];
+
+        $tab[] = [
+            'id'   => 'common',
+            'name' => self::getTypeName(1),
+        ];
+        // Le risque traité : son titre ouvre sa fiche, où se trouve le plan de traitement.
+        $tab[] = [
+            'id'       => self::SEARCH_RISK,
+            'table'    => Risk::getTable(),
+            'field'    => 'title',
+            'name'     => Risk::getTypeName(1),
+            'datatype' => 'itemlink',
+            'itemtype' => Risk::class,
+        ];
+        $tab[] = [
+            'id'       => self::SEARCH_ID,
+            'table'    => $this->getTable(),
+            'field'    => 'id',
+            'name'     => __('ID'),
+            'datatype' => 'itemlink',
+            'itemtype' => self::class,
+        ];
+        $tab[] = [
+            'id'            => 3,
+            'table'         => $this->getTable(),
+            'field'         => 'description',
+            'name'          => __('Description'),
+            'datatype'      => 'text',
+            'massiveaction' => false,
+        ];
+        $tab[] = [
+            'id'       => 4,
+            'table'    => 'glpi_users',
+            'field'    => 'name',
+            'name'     => _x('owner', 'Owner', 'grcmanager'),
+            'datatype' => 'dropdown',
+            'right'    => 'all',
+        ];
+        $tab[] = [
+            'id'       => self::SEARCH_DUE_DATE,
+            'table'    => $this->getTable(),
+            'field'    => 'due_date',
+            'name'     => __('Due date', 'grcmanager'),
+            'datatype' => 'date',
+        ];
+        $tab[] = [
+            'id'         => self::SEARCH_STATUS,
+            'table'      => $this->getTable(),
+            'field'      => 'status',
+            'name'       => __('Status', 'grcmanager'),
+            'datatype'   => 'specific',
+            'searchtype' => ['equals', 'notequals'],
+        ];
+        $tab[] = [
+            'id'       => 7,
+            'table'    => $this->getTable(),
+            'field'    => 'completion_date',
+            'name'     => __('Completion date', 'grcmanager'),
+            'datatype' => 'date',
+        ];
+        foreach (EntityPerimeter::searchOptions($this->getTable()) as $option) {
+            $tab[] = $option;
+        }
+
+        return $tab;
+    }
+
+    /**
+     * @param array<string, mixed>|string $values
+     * @param array<string, mixed>        $options
+     */
+    public static function getSpecificValueToDisplay($field, $values, array $options = [])
+    {
+        if (!is_array($values)) {
+            $values = [$field => $values];
+        }
+        if ($field === 'status') {
+            return self::statusBadge((string) ($values[$field] ?? ''));
+        }
+
+        return parent::getSpecificValueToDisplay($field, $values, $options);
+    }
+
+    /**
+     * @param array<string, mixed>|string $values
+     * @param array<string, mixed>        $options
+     */
+    public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
+    {
+        if (!is_array($values)) {
+            $values = [$field => $values];
+        }
+        if ($field === 'status') {
+            $options['display'] = false;
+            $options['value'] = $values[$field] ?? '';
+
+            return \Dropdown::showFromArray($name, self::getStatuses(), $options);
+        }
+
+        return parent::getSpecificValueToSelect($field, $name, $values, $options);
     }
 
     /**

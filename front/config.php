@@ -634,6 +634,8 @@ if (isset($_POST['update_nvd_config'])) {
     ]);
     // Issue #160, phase 2 : seuils des tickets automatiques des vulnérabilités du parc.
     \GlpiPlugin\Grcmanager\ParkVulnerability::saveTicketThresholds($_POST);
+    // Issue #1266, étape 2 : regroupement des tickets, par logiciel ou par CVE.
+    \GlpiPlugin\Grcmanager\ParkCveTicket::saveGrouping($_POST);
     // Issue #601 : délais de correction des vulnérabilités du parc.
     \GlpiPlugin\Grcmanager\ParkRemediation::saveSettings($_POST);
     // Issue #485 : rapport des vulnérabilités du parc par e-mail.
@@ -665,12 +667,9 @@ if ($tab === '') {
 }
 
 $page = ConfigTabs::pageData($tab);
-Html::header(
-    __('Configuration', 'grcmanager') . ' - ' . $page['current_label'],
-    $_SERVER['PHP_SELF'],
-    'config',
-    'plugin'
-);
+$pageTitle = __('Configuration', 'grcmanager') . ' - ' . $page['current_label'];
+Html::header($pageTitle, $_SERVER['PHP_SELF'], 'config', 'plugin');
+\GlpiPlugin\Grcmanager\Menu::pageTitle($pageTitle);
 \GlpiPlugin\Grcmanager\PageHelp::show('config');
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display(

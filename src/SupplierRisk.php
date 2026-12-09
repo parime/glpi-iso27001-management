@@ -48,6 +48,9 @@ class SupplierRisk extends SupplierRiskBase
     // Registre sensible : droit dédié, voir Installer::SENSITIVE_RIGHT.
     public const RIGHTNAME = 'plugin_grcmanager_sensitive';
 
+    /** Issue #1198 : date de création, pour la liste des risques identifiés pendant un trimestre. */
+    public const CREATION_SEARCH_OPTION = 121;
+
     /**
      * GLPI notification event name (see inc/notificationtargetsupplierrisk.class.php and
      * src/Services/Risk/ReviewReminderService.php), same single-source-of-truth pattern as
@@ -270,6 +273,16 @@ class SupplierRisk extends SupplierRiskBase
             'name'     => __('ID'),
             'datatype' => 'itemlink',
             'itemtype' => self::class,
+        ];
+
+        // Issue #1198 : date de création (rapport au comité, risques identifiés pendant le trimestre).
+        $tab[] = [
+            'id'            => self::CREATION_SEARCH_OPTION,
+            'table'         => $this->getTable(),
+            'field'         => 'date_creation',
+            'name'          => __('Creation date'),
+            'datatype'      => 'datetime',
+            'massiveaction' => false,
         ];
 
         // Issue #536, lot 3 : entité de l'élément et visibilité dans les sous-entités.
