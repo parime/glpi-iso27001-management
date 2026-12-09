@@ -17,7 +17,6 @@
 
 use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\ResponsibilityActivity;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
@@ -95,7 +94,7 @@ if (isset($_POST['answer'])) {
 Menu::header(ResponsibilityVersion::MENU_KEY, __('Matrix approval', 'grcmanager'), $selfUrl);
 Menu::showSection(ResponsibilityVersion::MENU_KEY);
 // Encadré « À quoi sert cette page ? ».
-PageHelp::show('responsibilityapproval');
+\GlpiPlugin\Grcmanager\PageHelp::show('responsibilityapproval');
 
 $canRequest = $canRead && ResponsibilityVersion::canRequest();
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/responsibility_approval.html.twig', [

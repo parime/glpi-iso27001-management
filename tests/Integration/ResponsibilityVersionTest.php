@@ -107,11 +107,11 @@ final class ResponsibilityVersionTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($status['proposed']);
         $this->assertSame(2, $status['change_count']);
 
-        $second = ResponsibilityVersion::requestApproval([$director], 'Nouvelle activité', 'Merci', null);
+        $second = ResponsibilityVersion::requestApproval([$director], 'Motif fictif 1415', 'Merci', null);
         $this->assertGreaterThan($first, $second);
         $history = ResponsibilityVersion::history();
         $this->assertSame($second, $history[0]['id']);
-        $this->assertSame('Nouvelle activité', $history[0]['reason']);
+        $this->assertSame('Motif fictif 1415', $history[0]['reason']);
         $this->assertSame(2, $history[0]['change_count']);
         $this->assertSame([true, true], array_column($history[0]['changes'], 'added'));
 

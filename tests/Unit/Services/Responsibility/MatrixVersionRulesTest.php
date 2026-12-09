@@ -30,21 +30,21 @@ final class MatrixVersionRulesTest extends TestCase
     /**
      * @return array<string, mixed>
      */
-    private static function matrix(string $label = 'Sauvegardes'): array
+    private static function matrix(string $label = 'PHPUnit A'): array
     {
         return ['activities' => [
             ['id' => 3, 'label' => $label, 'assignments' => [
                 ['itemtype' => 'User', 'items_id' => 7, 'name' => 'Alice Exemple', 'role' => 'accountable'],
-                ['itemtype' => 'Group', 'items_id' => 2, 'name' => 'Exploitation', 'role' => 'responsible'],
+                ['itemtype' => 'Group', 'items_id' => 2, 'name' => 'PHPUnit groupe', 'role' => 'responsible'],
             ]],
-            ['id' => 5, 'label' => 'Journaux', 'assignments' => []],
+            ['id' => 5, 'label' => 'PHPUnit B', 'assignments' => []],
         ]];
     }
 
     public function testFingerprintIgnoresNamesAndOrder(): void
     {
         $matrix = self::matrix();
-        $renamed = self::matrix('Sauvegardes et restaurations');
+        $renamed = self::matrix('PHPUnit A renommee');
         $renamed['activities'][0]['assignments'][0]['name'] = 'Alice Martin';
         $reordered = ['activities' => array_reverse($matrix['activities'])];
 
@@ -82,21 +82,21 @@ final class MatrixVersionRulesTest extends TestCase
         unset($after['activities'][1]);
         $after['activities'][0]['assignments'][0]['items_id'] = 8;
         $after['activities'][0]['assignments'][0]['name'] = 'Bruno Exemple';
-        $after['activities'][] = ['id' => 9, 'label' => 'Revue des accès', 'assignments' => [
+        $after['activities'][] = ['id' => 9, 'label' => 'PHPUnit C', 'assignments' => [
             ['itemtype' => 'User', 'items_id' => 7, 'name' => 'Alice Exemple', 'role' => 'responsible'],
         ]];
 
         $changes = Rules::changes($before, $after);
-        self::assertSame(['Revue des accès'], $changes['activities_added']);
-        self::assertSame(['Journaux'], $changes['activities_removed']);
+        self::assertSame(['PHPUnit C'], $changes['activities_added']);
+        self::assertSame(['PHPUnit B'], $changes['activities_removed']);
         self::assertSame(['Bruno Exemple', 'Alice Exemple'], array_column($changes['added'], 'name'));
         self::assertSame(['Alice Exemple'], array_column($changes['removed'], 'name'));
-        self::assertSame('Sauvegardes', $changes['removed'][0]['activity']);
+        self::assertSame('PHPUnit A', $changes['removed'][0]['activity']);
         self::assertSame(5, Rules::changeCount($changes));
 
         // Sans version de référence, tout est nouveau ; deux versions identiques, rien.
         self::assertSame(4, Rules::changeCount(Rules::changes(null, $before)));
-        self::assertSame(0, Rules::changeCount(Rules::changes($before, self::matrix('Autre nom'))));
+        self::assertSame(0, Rules::changeCount(Rules::changes($before, self::matrix('PHPUnit A bis'))));
     }
 
     public function testReviewDates(): void
