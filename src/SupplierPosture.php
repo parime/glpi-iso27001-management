@@ -278,6 +278,15 @@ class SupplierPosture extends CommonGLPI
     }
 
     /**
+     * Issue #1433 : date de la dernière lecture de la posture (AAAA-MM-JJ hh:mm:ss), vide si jamais
+     * lue ; à n'appeler qu'après view(), qui vérifie les droits et la visibilité du fournisseur.
+     */
+    public static function lastCheck(int $suppliersId): string
+    {
+        return (string) (self::row($suppliersId)['last_check'] ?? '');
+    }
+
+    /**
      * Ligne de posture d'un fournisseur (sans contrôle de droits), ou null.
      *
      * @return array<string, mixed>|null

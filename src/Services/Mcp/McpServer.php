@@ -43,6 +43,12 @@ use Throwable;
  *   https://modelcontextprotocol.io/specification/2026-07-28/server/discover
  * - tools/list et tools/call, erreurs de protocole (-32602) et d'exécution (`isError`),
  *   structuredContent doublé d'un bloc texte : https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+ * - ressources (issue #1433) : resources/list, resources/templates/list et resources/read, capacité
+ *   `resources` sans abonnement ni notification, résultats « cacheables » (ttlMs, cacheScope privé),
+ *   ressource introuvable en -32602 (2026-07-28) ou -32002 (versions anciennes) :
+ *   https://modelcontextprotocol.io/specification/2026-07-28/server/resources,
+ *   https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching et
+ *   https://modelcontextprotocol.io/specification/2025-11-25/server/resources
  * - versions anciennes : `initialize` et `ping` de
  *   https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle et
  *   https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/ping
@@ -58,6 +64,9 @@ final class McpServer
 {
     public const SERVER_NAME = 'glpi-grcmanager';
 
+    /** Ressource introuvable dans les versions anciennes (2025-11-25 et avant). */
+    public const LEGACY_RESOURCE_NOT_FOUND = -32002;
+
     /**
      * @param array{name: string, version: string, title?: string} $serverInfo
      */
@@ -65,6 +74,7 @@ final class McpServer
         private readonly McpToolProvider $tools,
         private readonly array $serverInfo,
         private readonly string $instructions = '',
+        private readonly ?McpResourceProvider $resources = null,
     ) {
     }
 
@@ -209,13 +219,16 @@ final class McpServer
         return match ($method) {
             'server/discover' => $this->result($id, $method, [
                 'supportedVersions' => McpProtocol::supportedVersions(),
-                'capabilities'      => ['tools' => new stdClass()],
+                'capabilities'      => $this->capabilities(new stdClass(), new stdClass()),
                 'instructions'      => $this->instructions,
                 'ttlMs'             => 300000,
                 'cacheScope'        => 'private',
             ], true),
             'tools/list' => $this->listTools($id, $method, $params, true),
             'tools/call' => $this->callTool($id, $method, $params, $paramsObject, true),
+            'resources/list', 'resources/templates/list', 'resources/read' => $this->resources === null
+                ? self::methodNotFound(404, $id, $method)
+                : $this->resourceRequest($id, $method, $params, true),
             default => self::methodNotFound(404, $id, $method),
         };
     }
@@ -244,7 +257,7 @@ final class McpServer
 
             return $this->result($id, $method, [
                 'protocolVersion' => $version,
-                'capabilities'    => ['tools' => ['listChanged' => false]],
+                'capabilities'    => $this->capabilities(['listChanged' => false], new stdClass()),
                 'serverInfo'      => $this->serverInfo,
                 'instructions'    => $this->instructions,
             ], false);
@@ -266,8 +279,84 @@ final class McpServer
             'ping'       => $this->result($id, $method, [], false),
             'tools/list' => $this->listTools($id, $method, $params, false),
             'tools/call' => $this->callTool($id, $method, $params, $paramsObject, false),
+            'resources/list', 'resources/templates/list', 'resources/read' => $this->resources === null
+                ? self::methodNotFound(200, $id, $method)
+                : $this->resourceRequest($id, $method, $params, false),
             default      => self::methodNotFound(200, $id, $method),
         };
+    }
+
+    /**
+     * Capacités annoncées : outils, et ressources si un fournisseur de ressources est branché.
+     *
+     * @param array<string, mixed>|stdClass $tools
+     * @return array<string, mixed>
+     */
+    private function capabilities(array|stdClass $tools, stdClass $resources): array
+    {
+        $capabilities = ['tools' => $tools];
+        if ($this->resources !== null) {
+            // Ni `subscribe` ni `listChanged` : « Servers that support neither ... may omit both fields ».
+            $capabilities['resources'] = $resources;
+        }
+
+        return $capabilities;
+    }
+
+    /**
+     * resources/list, resources/templates/list et resources/read (issue #1433).
+     *
+     * @param array<string, mixed> $params
+     */
+    private function resourceRequest(string|int $id, string $method, array $params, bool $modern): McpResponse
+    {
+        /** @var McpResourceProvider $resources */
+        $resources = $this->resources;
+        if ($method !== 'resources/read') {
+            if (array_key_exists('cursor', $params) && $params['cursor'] !== null) {
+                // Toute la liste tient en une page : tout curseur est invalide.
+                return McpResponse::error(200, McpProtocol::INVALID_PARAMS, 'Invalid cursor', $id, null, [], $method);
+            }
+            $result = $method === 'resources/list'
+                ? ['resources' => $resources->resources()]
+                : ['resourceTemplates' => $resources->resourceTemplates()];
+            if ($modern) {
+                // CacheableResult : la liste dépend des droits de l'appelant, cache privé.
+                $result += ['ttlMs' => 60000, 'cacheScope' => 'private'];
+            }
+
+            return $this->result($id, $method, $result, $modern);
+        }
+        $uri = $params['uri'] ?? null;
+        if (!is_string($uri) || $uri === '') {
+            return self::invalidParams("Invalid params for resources/read: 'uri' must be a string", $id, $method);
+        }
+        $read = $resources->read($uri);
+        if ($read === null) {
+            // Introuvable, inconnue ou invisible : même réponse. Code -32602 en 2026-07-28 (« servers
+            // MUST return a JSON-RPC error with code -32602 »), -32002 avant (2025-11-25).
+            $code = $modern ? McpProtocol::INVALID_PARAMS : self::LEGACY_RESOURCE_NOT_FOUND;
+
+            return McpResponse::error(200, $code, 'Resource not found', $id, ['uri' => self::clean($uri)], [], $method)
+                ->withCall(self::clean($uri), 0, true);
+        }
+        $result = ['contents' => $read['contents']];
+        if ($modern) {
+            // Contenu propre à l'utilisateur et vivant : aussitôt périmé, jamais partagé.
+            $result += ['ttlMs' => 0, 'cacheScope' => 'private'];
+        }
+
+        return $this->result($id, $method, $result, $modern)->withCall($uri, $read['count'], false);
+    }
+
+    /**
+     * URI recopiée dans une erreur ou le journal : 200 caractères imprimables au plus.
+     */
+    private static function clean(string $value): string
+    {
+        $clean = preg_replace('/[^\x20-\x7E]/', '?', mb_substr($value, 0, 200));
+
+        return is_string($clean) ? $clean : '';
     }
 
     /**
