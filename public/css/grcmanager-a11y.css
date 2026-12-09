@@ -241,8 +241,8 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
  * par la classe grcmanager-regpriv posée sur leurs gabarits.
  * Thème clair : boutons « contour » primaire, avertissement et danger de la palette par défaut de
  * GLPI (jaune #fec95c, orange #f59f00 ou rouge #d63939 sur blanc ou gris très clair, 1,4:1 à 4,3:1)
- * assombris dans la même teinte ; champs en lecture seule (#737a85 sur #eff0f1, 3,8:1) écrits dans
- * la couleur du texte (WCAG 1.4.3, RGAA 3.2).
+ * assombris dans la même teinte ; champs en lecture seule (texte à 70 % d'opacité, #737a85 sur
+ * #eff0f1, 3,8:1) écrits dans la couleur du texte, en clair comme en sombre (WCAG 1.4.3, RGAA 3.2).
  */
 html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-primary, .btn-ghost-primary) {
     --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
@@ -261,6 +261,7 @@ html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn
 
 main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) {
     color: var(--tblr-body-color);
+    opacity: 1;
 }
 
 /*
@@ -283,6 +284,15 @@ main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) 
 
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *) {
     color: #b3d4f5 !important;
+}
+
+/* Filtre actif (bouton plein « secondaire ») du calendrier de conformité : #f3f3f3 sur #737572 (4,2:1). */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .btn-secondary {
+    --tblr-btn-bg: #5a5c59;
+    --tblr-btn-border-color: #5a5c59;
+    --tblr-btn-color: #fff;
+    color: #fff;
+    background-color: #5a5c59;
 }
 
 /* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */

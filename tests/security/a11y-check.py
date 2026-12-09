@@ -62,6 +62,25 @@ DARK_SCOPE = [
     '.grcmanager-section-subnav',
 ]
 
+# Issue #1072 : rubrique « Réglementaire et vie privée » (registres, calendrier de conformité, transferts
+# et formulaires de création), ajoutée en fin de PAGES. Le contraste y est vérifié sur tout le contenu
+# du plugin (classe grcmanager-regpriv, et cartes des formulaires génériques qui la portent), et
+# l'ordre des titres (heading-order, règle « moderate » pour axe-core) y est contrôlé.
+REGPRIV_PAGES = [
+    'officialcontact.php', 'processingactivity.php', 'complianceobligation.php', 'databreach.php',
+    'datasubjectrequest.php', 'breachexposure.php', 'complianceevent.php', 'compliancecalendar.php',
+    'transferassessment.php', 'subprocessor.php', 'processingactivity.form.php', 'datasubjectrequest.form.php',
+    'databreach.form.php', 'complianceobligation.form.php', 'complianceevent.form.php',
+    'transferassessment.form.php', 'subprocessor.form.php',
+]
+PAGES += REGPRIV_PAGES
+CONTRAST_SCOPE += ['.grcmanager-regpriv', 'main#page:has(.grcmanager-regpriv) .card-body']
+HEADINGS_RUN = """async (core) => {
+  const r = await axe.run({exclude: core.map(s => [s])}, {
+    runOnly: {type: 'rule', values: ['heading-order']}, resultTypes: ['violations']});
+  return r.violations.map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
+}"""
+
 
 def axe_source():
     with urllib.request.urlopen(AXE_URL, timeout=60) as resp:
@@ -118,6 +137,10 @@ def main():
             for v in page.evaluate(RUN, [CORE, RULES, scope]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
+            # Issue #1072 : ordre des titres sur les pages de la rubrique « Réglementaire et vie privée ».
+            if name in REGPRIV_PAGES:
+                for v in page.evaluate(HEADINGS_RUN, CORE):
+                    failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
         browser.close()
     for line in failures:
         print('::error::accessibilité, thème %s : %s' % (THEME, line))
