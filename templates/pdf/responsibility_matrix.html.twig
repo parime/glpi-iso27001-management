@@ -68,7 +68,7 @@
         <td>
           {{ row.label }}
           {% if row.is_sensitive %}<br><span class="grc-sensitive">{{ __('Sensitive', 'grcmanager') }}</span>{% endif %}
-          {% if row.codes is not empty %}<br><span class="grc-codes">{{ row.codes|map(c => c.code)|join(', ') }}</span>{% endif %}
+          {% if row.codes is not empty %}<br><span class="grc-codes">{{ row.codes|map(c => c.label)|join(', ') }}</span>{% endif %}
         </td>
         {% for role, label in roles %}
           <td>{{ (row.by_role[role] ?? [])|join(', ') }}</td>
