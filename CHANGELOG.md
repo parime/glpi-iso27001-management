@@ -7,6 +7,189 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.107.0] - 2026-12-09
+
+### Added
+
+- **Prérequis SentinelOne à l'écran de réglage** (issue #1084). Le bloc « Connecteur SentinelOne » (Configuration > Plugins > GRC Manager > Connecteurs) explique en langage simple comment créer l'utilisateur de service, liste chaque lecture (ordinateurs, menaces, alertes, vulnérabilités) avec le droit du rôle SentinelOne qu'elle exige, et, après « Tester la connexion », l'état de chacune : lisible, droit absent, non proposé par la console (contrat) ou vérification impossible.
+
+- **Liste des actions de traitement des risques** (issue #1198, clauses 6.1.3 et 8.3), dans
+  « Risques » (groupe « Registre ») : toutes les actions des plans de traitement de vos entités, avec
+  leur risque, leur responsable, leur échéance et leur statut, filtrables comme toute liste de GLPI.
+  Lecture seule : une action s'ouvre sur la fiche de son risque, où elle se modifie. Le chiffre
+  « Actions de traitement en retard » du tableau de bord y mène, filtré sur les actions en retard.
+- **Rapport au comité des risques : chiffres cliquables** (issue #1198, clause 9.3). Pour le
+  trimestre en cours, chaque chiffre (risques ouverts, par niveau, identifiés pendant le trimestre,
+  actions en retard, cases de la carte des risques, pour les risques SI comme pour les risques
+  fournisseurs) ouvre la liste exacte qu'il compte, limitée à l'entité du rapport et à ses
+  sous-entités. Il faut pour cela afficher l'entité active avec ses sous-entités (le rapport le
+  rappelle sinon). Le nom de chaque KRI ouvre sa fiche.
+
+- **Vulnérabilités du parc : tickets regroupés par CVE, au choix** (issue #1266, étape 2, mesure
+  A.8.8). Nouveau réglage « Regrouper les tickets » dans les tickets des vulnérabilités du parc :
+  **par logiciel** (comportement actuel, par défaut) ou **par vulnérabilité (CVE)**. Par CVE, chaque
+  couple CVE et produit du catalogue au-delà des seuils reçoit son ticket, par exemple
+  « CVE-2026-0001 (CVSS 9.8, KEV) : Produit, 3 machine(s) », avec la description NVD, les liens de
+  correctif, l'échéance de correction (#601) et les seules machines touchées par cette CVE, liées
+  comme en #702. Mêmes seuils, même plafond par passage (les plus graves d'abord) et mêmes suivis
+  (plus de machines, devenue KEV, machines liées, plus aucune machine vulnérable). Jamais deux
+  tickets pour la même CVE quand le regroupement change : une CVE déjà signalée dans le ticket
+  ouvert de son logiciel n'a pas de ticket par CVE, et une CVE qui a son ticket par CVE ouvert ne
+  justifie pas un ticket par logiciel. Les tickets ouverts gardent leurs suivis jusqu'à leur
+  clôture. La page des vulnérabilités du parc montre le ticket de la CVE sur sa ligne.
+- Table `glpi_plugin_grcmanager_parkcveticketcves` (un ticket par CVE et par produit), créée à
+  l'installation et à la mise à jour, supprimée à la désinstallation.
+
+- **Application d'un profil OSCAL à un référentiel personnalisé** (issue #1382, suite de #1369).
+  Un profil OSCAL 1.2.3 (JSON), par exemple une ligne de base NIST SP 800-53 LOW, MODERATE ou HIGH,
+  s'applique au référentiel importé depuis son catalogue : onglet **Référentiels** de la
+  configuration, bloc **Appliquer un profil OSCAL**. Le profil est contrôlé par rapport au schéma
+  officiel du NIST, puis un aperçu montre les mesures retenues, les mesures exclues proposées « non
+  applicables » (justification à écrire), les paramètres fixés et ce qui est ignoré (mesures absentes
+  du référentiel, modifications de texte). Rien n'est enregistré avant la confirmation ; l'application
+  est tracée dans le journal d'audit. Un statut déjà évalué ou une justification déjà écrite ne sont
+  jamais remplacés. La fiche du référentiel affiche le profil appliqué, la sélection et les paramètres
+  de chaque exigence.
+- L'import d'un catalogue OSCAL garde désormais l'identifiant OSCAL de chaque mesure, de sa mesure
+  parente et de ses paramètres ; un profil envoyé par erreur à la place d'un catalogue est reconnu.
+
+- **Rapport PDF EBIOS RM : données métier de chaque valeur métier** (issue #1383, suite de #1372).
+  L'atelier 1 du rapport cite, sous chaque valeur métier, les données métier reliées avec leur
+  classification (confidentialité, intégrité, disponibilité) et l'indication « contient des données
+  personnelles ». Les droits du lecteur sont respectés : une donnée qu'il ne peut pas consulter
+  (droit de la continuité ou entité) n'est jamais nommée, seulement comptée.
+
+- **Formations : plusieurs bonnes réponses par question et statistiques par question** (issue #1384,
+  suite de la banque de questions #883, mesure A.6.3). Une question de la banque peut avoir plusieurs
+  bonnes réponses (« 1, 3 ») : le participant coche alors des cases, et la question n'est réussie
+  qu'avec toutes les bonnes réponses et aucune mauvaise, règle affichée à l'auteur et au participant.
+  Les questions existantes gardent leur unique bonne réponse. Nouvelle page **Statistiques par
+  question**, ouverte depuis l'onglet **Banque de questions** (bouton général et lien sur chaque
+  question) : taux de réussite par question avec un badge de couleur (bien comprise, à renforcer,
+  mal comprise), réponses fausses les plus choisies, questions jamais posées, filtres par période
+  d'envoi, entité et session ou cycle, export CSV. Seuls des totaux sont affichés : ni nom, ni réponse
+  d'une personne.
+
+- **Conformité des postes lue dans Microsoft Intune et Microsoft Defender for Endpoint** (issue #839,
+  mesures A.8.1, A.8.7, A.8.8 et A.8.24), en lecture seule. Nouvel onglet **Parc > Sécurité du
+  parc > Conformité des postes** (groupe Durcissement) : état de conformité Intune (`complianceState`),
+  chiffrement (`isEncrypted`), dernière synchronisation, et pour Defender for Endpoint l'état du
+  capteur, le niveau d'exposition et les vulnérabilités par machine (gravité, CVE). Chaque appareil
+  est rapproché d'un ordinateur GLPI par son numéro de série, puis par son nom ; une machine Defender
+  aussi par l'appareil Entra ID d'Intune. Les ordinateurs GLPI inconnus d'Intune ou de Defender sont
+  listés comme non gérés. Source de la vue sécurité 360° des ordinateurs, trois indicateurs de risque,
+  une carte du tableau de bord et une preuve sur les mesures A.8.1, A.8.7, A.8.8 et A.8.24. Même
+  application Entra ID que la couverture MFA : deux cases à cocher dans le bloc Microsoft Entra ID
+  de l'onglet Connecteurs, prérequis (permissions `DeviceManagementManagedDevices.Read.All`,
+  `Machine.Read.All`, `Vulnerability.Read.All`, licences) vérifiés par « Tester la connexion ». Tâche
+  automatique quotidienne désactivée par défaut. Rien n'est jamais lancé ni modifié dans Intune ou
+  Defender.
+
+- **Connecteur Sophos Central en lecture seule** (issue #850, mesures A.8.7, A.8.16, A.5.25 et A.5.26), sur le modèle de SentinelOne. Réglage dans Configuration > Plugins > GRC Manager > Connecteurs (identifiant et secret du client d'API, chiffré par GLPI ; rôle « Service Principal Read-Only » ; tableau des prérequis et « Tester la connexion »). Toutes les heures si on l'active (désactivé par défaut) : les ordinateurs protégés sont rapprochés de ceux de GLPI (numéro de série, puis nom exact) avec leur santé, leur protection contre la falsification, la version de l'agent et le dernier contact ; les alertes de détection (logiciel malveillant, application indésirable, comportement suspect, alerte d'attaque critique, MDR, réputation, élément bloqué) sont **proposées** comme incidents dans Assistance > Incidents de sécurité > Import des alertes EDR, jamais créées toutes seules. Couverture du parc et postes en mauvaise santé en preuve sur les mesures A.8.7 et A.8.16, dans les blocages des mesures, et source « Protection du poste (Sophos Central) » de l'onglet Sécurité 360° de l'ordinateur. Rien n'est jamais envoyé à Sophos (ni isolement, ni analyse, ni acquittement). Écrit d'après la documentation publique de Sophos (developer.sophos.com).
+
+- **État des services pour les utilisateurs pendant une panne** (issue #862, mesures A.5.24, A.5.26
+  et A.5.30). Nouvel onglet **État des services** dans **Assistance > Crise et continuité** (groupe
+  « Communiquer ») : pour chaque service affiché (processus métier de la BIA), un badge coloré
+  **Opérationnel**, **Perturbé**, **Panne** ou **Maintenance**, un message court, l'heure et
+  l'auteur du dernier changement, le **Problème GLPI** et l'incident de sécurité liés, et
+  l'historique des changements d'état. Quand le Problème lié est résolu, la page **propose** de
+  repasser le service en Opérationnel (rien n'est changé seul) ; les sondes Uptime Kuma liées au
+  service suggèrent un état, la disponibilité Zabbix est affichée, sans jamais changer l'état sans
+  confirmation. Les utilisateurs de l'interface simplifiée voient un **bandeau** sur leur page
+  d'accueil, seulement pour les services de leurs entités qui ne sont pas opérationnels, avec le
+  message « inutile d'ouvrir un ticket ». Réglages dans **Configuration > Plugins > GRC Manager**,
+  onglet **Risques et incidents**, bloc **État des services** : activation (désactivée par défaut)
+  et services affichés. L'onglet apparaît à la connexion suivante (menu gardé en session).
+
+- **Assistant IA : serveur MCP en lecture seule, premier lot** (issue #876). Un assistant IA choisi
+  par l'organisation peut lire, par le protocole MCP (spécification 2026-07-28, transport Streamable
+  HTTP, versions 2025-03-26 à 2025-11-25 encore acceptées), les risques (liste filtrée et fiche), la
+  conformité par référentiel et les mesures de la Déclaration d'applicabilité, les métadonnées des
+  preuves (jamais les fichiers) et les incidents de sécurité (liste et fiche). Réglages dans
+  **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc **Assistant IA (MCP)** :
+  activation (désactivé par défaut), données exposées (incidents non exposés par défaut), appels par
+  minute, validité des jetons, bouton **Tester**, aide pour connecter un assistant. Chaque utilisateur
+  crée ses jetons personnels (affichés une seule fois, seule l'empreinte est gardée, expiration,
+  révocation) ; l'administrateur voit et révoque tous les jetons. Chaque appel ouvre une session GLPI
+  de l'utilisateur du jeton : droits, profil et entités appliqués par les classes existantes, aucune
+  écriture possible. En-tête Origin vérifié, débit limité par jeton, échecs limités par adresse IP,
+  jeton refusé dans l'adresse ; chaque appel et chaque refus sont inscrits dans **Administration >
+  Journaux**.
+
+- **Politiques à blocs conditionnels** (issue #882, mesure A.5.1). Un paragraphe d'une politique
+  s'affiche ou se masque selon les référentiels activés (onglet Référentiels de la configuration) ou
+  les connecteurs configurés (onglet Connecteurs). Sous la description de la politique, l'auteur
+  choisit la condition dans une liste et clique sur **Insérer un bloc conditionnel**, sans connaître
+  de syntaxe ; les repères `[[if ...]]` / `[[endif]]` forment une liste fermée, jamais évaluée comme
+  du code. Un aperçu liste chaque bloc, affiché ou masqué, avec sa raison (référentiel désactivé,
+  connecteur non configuré, condition inconnue, repère mal fermé) et le texte tel que les lecteurs le
+  verront. Le texte rendu est celui du PDF soumis à l'approbation et de l'onglet **Mes politiques** ;
+  il est figé à l'approbation : si un référentiel ou un connecteur change ensuite, la politique
+  approuvée n'est pas modifiée en silence, l'onglet **Approbation** et la fiche signalent « Texte
+  rendu changé depuis l'approbation ». Les modèles de politiques fournis en donnent des exemples
+  (notification NIS2 et DORA, relevé des sauvegardes Veeam, MFA lue dans Entra ID, plateforme de
+  journaux).
+
+### Changed
+
+- **Prérequis du connecteur Microsoft Graph visibles** (issue #1086). Dans Configuration > Plugins
+  > GRC Manager > Connecteurs, le bloc Microsoft Entra ID liste chaque prérequis (à quoi il sert,
+  permission à accorder, licence) ; « Tester la connexion » vérifie chacun et affiche son état :
+  accordée, permission absente, licence absente.
+
+- **Fiche de la donnée métier : 7 onglets au plus** (issue #1383). Les onglets « EBIOS RM » et
+  « Registre des activités de traitement » sont regroupés dans un seul onglet **Usages (EBIOS RM,
+  traitements)** à deux sections, chacune affichée selon son droit. Les actions relier et délier un
+  traitement et le bouton « Marquer comme contenant des données personnelles » restent dans la
+  section du registre ; les anciens liens vers l'onglet du registre restent servis.
+
+- **Carte de revue des alertes EDR et tableau des prérequis communs** (issue #850) : SentinelOne et Sophos Central partagent le même écran de revue (cocher, créer les incidents, écarter, dernière lecture, postes sans ordinateur GLPI) et le même tableau « Avant de commencer » ; rien ne change pour SentinelOne.
+
+### Fixed
+
+- **Accessibilité, points communs à toutes les pages** (issue #1076, suite de #663, niveau AA du
+  RGAA 4.1 et des WCAG 2.2).
+  - Chaque page du plugin a un titre `h1` unique, au nom de la page, posé par l'en-tête commun
+    (`Menu::header()`, ou `Menu::pageTitle()` pour la configuration et le changement de taille de
+    la matrice) : masqué à l'écran, où le fil d'Ariane montre déjà ce nom, il est lu par les
+    lecteurs d'écran. Les fiches gardent le `h1` de GLPI : le script commun retire le titre masqué
+    quand l'en-tête de fiche de GLPI en apporte un, et en pose un à une page restée sans titre.
+  - Thème sombre de GLPI (palettes darker, auror_dark, midnight) : textes secondaires, en-têtes de
+    tableau, libellés de groupe des onglets de rubrique, boutons « secondaires », « contour » et
+    « fantômes » éclaircis jusqu'à 4,5:1 au moins, dans la teinte de la palette ; avec la palette
+    darker, liens éclaircis et texte des boutons principaux en blanc ; bouton « info » assombri.
+    Écrans du plugin seulement.
+  - Messages annoncés aux lecteurs d'écran : deux zones `role="status"` et `role="alert"` présentes
+    dès le chargement de chaque page reçoivent les messages qu'un script fait apparaître (message
+    caché puis révélé, comme « Copié » dans la communication de crise ou le résultat du
+    préremplissage de la revue des accès) et, après la saisie dans un filtre (référentiels, registres
+    ACN, DL 125, RECYF, MITRE ATLAS, exigences d'un référentiel personnalisé), le nombre de lignes
+    encore affichées.
+  - Contrôle de non-régression : le parcours des pages échoue sur toute page sans `h1` ou avec
+    plusieurs ; le test axe-core vérifie aussi, en thème sombre, le contraste des textes
+    secondaires, en-têtes de tableau, boutons, liens et onglets des rubriques.
+
+- **Connecteur SentinelOne conforme à la spécification publiée de l'API** (issue #1084, mesures A.8.7 et A.8.16). Les alertes des règles de détection (STAR) ne lisent plus de champs absents des réponses de l'API : la criticité vient de la règle, la date de l'alerte elle-même, le fichier visé du processus cible, et l'ordinateur est retrouvé par l'UUID de l'agent (une alerte ne donne pas son identifiant). Les alertes ne portent pas de tactique ni de technique MITRE ATT&CK : ces champs restent vides, à compléter sur l'incident ; les menaces, elles, les portent toujours. Les alertes sont triées par la colonne que l'API accepte, ce qui évite un refus de la console. Les vulnérabilités applicatives lisent seulement les champs documentés : le score NVD est utilisé quand le score de base manque (offre Singularity Vulnerability Management) et une vulnérabilité disparue du poste n'est plus importée. Le lien vers la console ouvre la console elle-même, l'adresse d'une page précise n'étant pas documentée.
+
+- **Connecteur Microsoft Graph conforme à la documentation officielle** (issue #1086, mesures A.5.15
+  et A.8.5). Les sites SharePoint sont listés par `GET /sites/getAllSites` (la recherche
+  `sites?search=*` n'est pas documentée), les sites personnels écartés par `isPersonalSite`. Les
+  droits hérités d'une bibliothèque ne sont plus comptés deux fois : SharePoint et OneDrive
+  Entreprise ne renvoient pas `inheritedFrom`, ils sont reconnus en les comparant aux droits de la
+  racine. Une identité Graph n'ayant pas d'adresse électronique, l'adresse et le type invité d'un
+  compte sont lus dans l'annuaire par son identifiant. Propriétaires et membres d'équipe lus en
+  requête avancée, comme l'exige la documentation. Permission `Organization.Read.All` ajoutée à la
+  liste. Sans licence Microsoft Entra ID P1 ou P2, la lecture du rapport MFA affiche un message
+  clair et propose l'import CSV, au lieu d'un refus d'accès générique.
+
+- **Tableau de bord des risques : chaque chiffre ouvre la liste exacte qu'il compte** (issue #1198).
+  « Risques ouverts au-dessus de l'appétence » et « au-delà de la tolérance » mènent à la liste de la
+  page d'appétence (réduite aux risques au-delà de la tolérance pour le second) ; « KRI au rouge » ne
+  liste plus que les KRI actifs, comme le chiffre ; « Fournisseurs avec au moins un risque élevé ou
+  critique ouvert » ouvre la liste de ces fournisseurs ; « Plans terminés sans atteindre la cible »,
+  « Acceptations de risque à renouveler » et « Risques sous-estimés d'après l'historique des pertes »
+  ouvrent la liste de ces risques au lieu du registre entier.
+
 ## [2.106.0] - 2026-12-08
 
 ### Added

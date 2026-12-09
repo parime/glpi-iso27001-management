@@ -15,10 +15,10 @@
 {# Issue #872 : « Mes signalements de risques ». Formulaire de signalement ouvert à toute personne
    connectée, puis ses propres signalements avec la décision du tri. Ni le registre des risques ni le
    risque retenu ne sont montrés. #}
-<div class="container-fluid my-2">
+<div class="container-fluid my-2 grcmanager-myspace">
    <div class="card mb-3" id="grc-reportedrisk-form">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-message-report me-2"></i>{{ __('Report a risk', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-message-report me-2"></i>{{ __('Report a risk', 'grcmanager') }}</h2>
          {% if evidence_url %}
             <div class="card-actions">
                <a class="btn btn-sm btn-outline-secondary" href="{{ evidence_url }}"><i class="ti ti-file-upload me-1"></i>{{ __('My evidence requests', 'grcmanager') }}</a>
@@ -60,7 +60,7 @@
 
    <div class="card" id="grc-reportedrisk-mine">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('My risk reports', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('My risk reports', 'grcmanager') }}</h2>
          <div class="card-actions">
             <span class="badge bg-blue-lt"><i class="ti ti-list me-1"></i>{{ _n('%d report', '%d reports', rows|length, 'grcmanager')|format(rows|length) }}</span>
          </div>

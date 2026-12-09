@@ -317,10 +317,104 @@ main#page:has(.grcmanager-regpriv) :is(.grcmanager-regpriv, .card-body)
 
 /* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */
 main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+ * 10. Gouvernance (#1068) : pages de la rubrique (exigences du SMSI, contexte, responsabilités,
+ *     compétences et fonctions, politiques et procédures, formations, objectifs, revues de
+ *     direction, dérogations, décisions déléguées), repérées par la classe grcmanager-governance
+ *     posée dans leurs gabarits (formulaires compris), qui leur applique aussi la section 6.
+ *
+ *     Thème clair : la palette auror (celle de GLPI par défaut) a un primaire jaune pâle (#fec95c,
+ *     1,5:1 sur blanc) ; les boutons « contour » (primaire, succès, avertissement, danger, info)
+ *     écrivent leur texte dans leur couleur assombrie, même teinte, au moins 4,5:1 (WCAG 1.4.3,
+ *     RGAA 3.2). Le survol garde le fond plein de la palette.
+ */
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-governance) .btn-outline-primary {
+    --tblr-btn-color: color-mix(in srgb, rgb(var(--tblr-primary-rgb, 32, 107, 196)) 40%, #000);
+    color: color-mix(in srgb, rgb(var(--tblr-primary-rgb, 32, 107, 196)) 40%, #000);
+}
+
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-governance) .btn-outline-success {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 45%, #000);
+}
+
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-governance) .btn-outline-warning {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 45%, #000);
+}
+
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-governance) .btn-outline-danger {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 70%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 70%, #000);
+}
+
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-governance) .btn-outline-info {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-info, #4299e1) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-info, #4299e1) 50%, #000);
+}
+
+/* Bouton plein « avertissement » (question du changement climatique du contexte) : texte blanc
+   (2:1) ou gris (1,1:1 avec darker) sur orange ; texte foncé, dans tous les thèmes. */
+main#page:has(.grcmanager-governance) .btn-warning {
+    --tblr-btn-color: #1d273b;
+    --tblr-btn-hover-color: #1d273b;
+    --tblr-btn-active-color: #1d273b;
+    color: #1d273b;
+}
+
+/* Thème sombre : textes d'alerte hors badges et hors fonds clairs (« Personne n'approuve cette
+   activité », « Le groupe n'a aucun membre actif ») : rouge #d63939 (3,4:1) ou orange foncé
+   « emphasis » du thème clair (#624000, 1,7:1) sur le fond sombre ; couleur éclaircie de moitié. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-governance)
+    :is(.text-danger, .text-danger-emphasis):not(.badge, .badge *, .alert *, .bg-light *, [class*="-subtle"] *, .table-danger *) {
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 50%, #fff) !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-governance)
+    :is(.text-warning, .text-warning-emphasis):not(.badge, .badge *, .alert *, .bg-light *, [class*="-subtle"] *, .table-danger *) {
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #fff) !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-governance)
+    :is(.text-success, .text-success-emphasis):not(.badge, .badge *, .alert *, .bg-light *, [class*="-subtle"] *, .table-danger *) {
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 50%, #fff) !important;
+}
+
+/* Thème sombre : bouton plein « secondaire » (ouvrir un cycle de formation) : texte clair sur gris
+   moyen (4,2:1) ; fond assombri, même teinte. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-governance) .btn-secondary {
+    --tblr-btn-bg: color-mix(in srgb, var(--tblr-secondary, #737572) 70%, #000);
+    --tblr-btn-border-color: color-mix(in srgb, var(--tblr-secondary, #737572) 70%, #000);
+    background-color: color-mix(in srgb, var(--tblr-secondary, #737572) 70%, #000);
+}
+
+/*
+ * 7. Issue #1067 : lignes de tableau « danger » (échéances en retard de « Mon espace », par exemple)
+ *    en thème sombre de GLPI : la palette assombrit le fond de la ligne (#642b2b avec darker) mais
+ *    garde le texte foncé du thème clair (1,3:1). Texte clair sur ces lignes, rouge pâle pour le
+ *    texte « danger » (au moins 7:1) ; les badges gardent leurs propres couleurs.
+ */
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) .table-danger {
+    --tblr-table-color: #f8e1e1;
+    --tblr-table-color-state: #f8e1e1;
+    color: #f8e1e1;
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    .table-danger :is(.text-danger, .text-danger-emphasis):not(.badge, .badge *) {
+    color: #ffb3b3 !important;
+}
+
+/*
+ * 8. Issue #1067 : rubrique « Mon espace » (pages ouvertes à tous, interface simplifiée comprise) :
+ *    focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7), l'ombre pâle de
+ *    Tabler (25 % d'opacité) étant à peine visible, surtout en thème sombre.
+ */
+.grcmanager-myspace :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
     outline: 2px solid var(--tblr-primary, #206bc4);
     outline-offset: 2px;
 }
 
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+[data-glpi-theme-dark="1"] .grcmanager-myspace :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
     outline-color: #fff;
 }
