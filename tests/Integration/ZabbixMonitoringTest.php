@@ -53,6 +53,9 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private int $process;
 
+    /** Issue #1400 : instant figé, partagé par le faux serveur, le test et le code lu. */
+    private int $now;
+
     /** @var array<string, mixed> */
     private array $savedSession;
 
@@ -60,6 +63,7 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         ZabbixMonitoring::reset();
+        $this->now = $this->freezeClock();
         $this->savedSession = [
             'glpiactiveentities'        => $_SESSION['glpiactiveentities'],
             'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
@@ -125,7 +129,7 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
      */
     private function client(int $status = 200, array $extra = []): ZabbixClient
     {
-        $now = time();
+        $now = $this->now;
         $answers = $extra + [
             'apiinfo.version' => '7.0.0',
             'host.get'        => [
@@ -392,14 +396,9 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
      */
     public function testMeasuredAvailabilityCardAndReadinessFact(): void
     {
-        // read() recalcule la dernière heure pleine avec time() : un test lancé dans la dernière
-        // minute d'une heure et lu après le changement d'heure perd un échantillon (8/9 au lieu de
-        // 9/10). On attend alors le début de l'heure suivante (au plus une minute).
-        $intoHour = time() % 3600;
-        if ($intoHour > 3540) {
-            sleep(3600 - $intoHour + 1);
-        }
-        $to = AvailabilityRules::lastFullHour(time());
+        // Issue #1400 : read() prend la dernière heure pleine de l'heure de session, figée dans
+        // setUp() ; les tendances sont datées sur le même instant, quelle que soit l'heure réelle.
+        $to = AvailabilityRules::lastFullHour($this->now);
         $trends = [];
         for ($i = 1; $i <= 10; $i++) {
             $down = $i === 4 ? '0' : '1';

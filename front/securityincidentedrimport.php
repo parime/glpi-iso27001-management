@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
+use GlpiPlugin\Grcmanager\SophosCentralAlert;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use GlpiPlugin\Grcmanager\Services\Incident\WazuhAlertGrouping;
 use GlpiPlugin\Grcmanager\WazuhAlertImport;
@@ -33,36 +34,45 @@ if (isset($_GET['example'])) {
     return;
 }
 
-// Issue #1041 : lecture de SentinelOne à la demande, sortie de la configuration. Même droit
-// qu'avant (modifier la configuration du plugin) ; les identifiants restent dans l'onglet Connecteurs.
-if (isset($_POST['s1_fetch_now'])) {
-    Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
-    SentinelOneAlert::fetchNow();
-    Html::redirect(SecurityIncidentEdrImport::getImportURL() . '#grc-sentinelone-review');
-}
-
-// Issue #707 : alertes SentinelOne proposées par la tâche automatique. Elles ne deviennent des
-// incidents que sur ce choix explicite ; « écarter » les retire de la liste. Rien n'est envoyé à
-// SentinelOne. Seules les propositions des entités actives de l'utilisateur sont traitées.
-if (isset($_POST['s1_import']) || isset($_POST['s1_ignore'])) {
-    $ids = array_values(array_filter(array_map('intval', (array) ($_POST['s1_ids'] ?? []))));
-    if ($ids === []) {
-        Session::addMessageAfterRedirect(htmlescape(__('Select at least one alert.', 'grcmanager')), false, WARNING);
-    } elseif (isset($_POST['s1_import'])) {
-        $result = SentinelOneAlert::importProposals($ids);
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('%1$d incident(s) created, %2$d alert(s) ignored (already imported or not allowed).', 'grcmanager'),
-            count($result['created']),
-            $result['skipped']
-        )));
-        if (count($result['created']) === 1) {
-            Html::redirect(PluginGrcmanagerSecurityIncident::getFormURLWithID($result['created'][0]));
-        }
-    } else {
-        $count = SentinelOneAlert::ignoreProposals($ids);
-        Session::addMessageAfterRedirect(htmlescape(sprintf(__('%d alert(s) set aside.', 'grcmanager'), $count)));
+// Issue #707 / #850 : connecteurs EDR en lecture seule (SentinelOne, Sophos Central), même circuit.
+// Champs préfixés par connecteur (s1_..., sophos_...) ; les anciens noms de SentinelOne sont gardés.
+$edrConnectors = ['s1' => SentinelOneAlert::class, 'sophos' => SophosCentralAlert::class];
+foreach ($edrConnectors as $prefix => $connector) {
+    $anchor = $prefix === 's1' ? '#grc-sentinelone-review' : '#grc-' . $prefix . '-review';
+    // Issue #1041 : lecture à la demande, sortie de la configuration. Même droit qu'avant (modifier
+    // la configuration du plugin) ; les identifiants restent dans l'onglet Connecteurs.
+    if (isset($_POST[$prefix . '_fetch_now'])) {
+        Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
+        $connector::fetchNow();
+        Html::redirect(SecurityIncidentEdrImport::getImportURL() . $anchor);
     }
-    Html::redirect(SecurityIncidentEdrImport::getImportURL() . '#grc-sentinelone-review');
+    // Alertes proposées par la tâche automatique. Elles ne deviennent des incidents que sur ce choix
+    // explicite ; « écarter » les retire de la liste. Rien n'est envoyé à l'éditeur. Seules les
+    // propositions des entités actives de l'utilisateur sont traitées.
+    if (isset($_POST[$prefix . '_import']) || isset($_POST[$prefix . '_ignore'])) {
+        $ids = array_values(array_filter(array_map('intval', (array) ($_POST[$prefix . '_ids'] ?? []))));
+        if ($ids === []) {
+            Session::addMessageAfterRedirect(
+                htmlescape(__('Select at least one alert.', 'grcmanager')),
+                false,
+                WARNING
+            );
+        } elseif (isset($_POST[$prefix . '_import'])) {
+            $result = $connector::importProposals($ids);
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('%1$d incident(s) created, %2$d alert(s) ignored (already imported or not allowed).', 'grcmanager'),
+                count($result['created']),
+                $result['skipped']
+            )));
+            if (count($result['created']) === 1) {
+                Html::redirect(PluginGrcmanagerSecurityIncident::getFormURLWithID($result['created'][0]));
+            }
+        } else {
+            $count = $connector::ignoreProposals($ids);
+            Session::addMessageAfterRedirect(htmlescape(sprintf(__('%d alert(s) set aside.', 'grcmanager'), $count)));
+        }
+        Html::redirect(SecurityIncidentEdrImport::getImportURL() . $anchor);
+    }
 }
 
 // Issue #1185 : groupes d'alertes Wazuh choisis -> incidents de sécurité. Même droit que la page (créer
@@ -194,7 +204,8 @@ if (isset($_POST['import']) && $valid) {
 \GlpiPlugin\Grcmanager\PageHelp::show('securityincidentedrimport');
 TemplateRenderer::getInstance()->display('@grcmanager/edr_import.html.twig', $params + [
     'step'        => $step,
-    'sentinelone' => $step === 'upload' ? SentinelOneAlert::reviewData() : null,
+    'edr_reviews' => $step === 'upload'
+        ? array_values(array_filter([SentinelOneAlert::reviewData(), SophosCentralAlert::reviewData()])) : [],
     'wazuh'       => $step === 'upload'
         ? WazuhAlertImport::reviewData(WazuhAlertGrouping::level($_GET['wazuh_level'] ?? null)) : null,
 ]);

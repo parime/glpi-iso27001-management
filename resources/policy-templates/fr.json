@@ -29,7 +29,7 @@
                 },
                 "compliance": {
                     "title": "Respect des règles",
-                    "body": "Chacun est informé de cette politique à son arrivée et à chaque changement. Le respect des règles de sécurité est vérifié régulièrement. Un manquement délibéré peut donner lieu à des mesures prévues par le règlement intérieur, en proportion de sa gravité."
+                    "body": "Chacun est informé de cette politique à son arrivée et à chaque changement. Le respect des règles de sécurité est vérifié régulièrement. Un manquement délibéré peut donner lieu à des mesures prévues par le règlement intérieur, en proportion de sa gravité.\n\n[[if framework:nis2]]\n{organisation} relevant du champ de la directive NIS2, l'organe de direction approuve les mesures de gestion des risques de cybersécurité, supervise leur mise en œuvre et ses membres suivent une formation régulière sur ces risques.\n[[endif]]"
                 }
             }
         },
@@ -51,7 +51,7 @@
                 },
                 "authentication": {
                     "title": "Authentification",
-                    "body": "Les mots de passe sont longs, propres à chaque service, jamais partagés ni écrits en clair. L'authentification multifacteur est exigée pour les accès à distance, la messagerie, les services en nuage et tous les comptes d'administration. Les secrets d'authentification sont transmis par un canal distinct de l'identifiant."
+                    "body": "Les mots de passe sont longs, propres à chaque service, jamais partagés ni écrits en clair. L'authentification multifacteur est exigée pour les accès à distance, la messagerie, les services en nuage et tous les comptes d'administration. Les secrets d'authentification sont transmis par un canal distinct de l'identifiant.\n\n[[if connector:entra_id]]\nLa couverture de l'authentification multifacteur est relevée depuis Microsoft Entra ID et revue régulièrement ; les comptes sans second facteur sont suivis jusqu'à leur correction.\n[[endif]]"
                 },
                 "privileged": {
                     "title": "Accès à privilèges",
@@ -103,7 +103,7 @@
                 },
                 "restore": {
                     "title": "Tests de restauration",
-                    "body": "Les sauvegardes sont surveillées et les échecs traités sans délai. Un test de restauration est mené au moins tous les {review_months} mois sur un échantillon de systèmes, et son résultat et sa durée sont consignés."
+                    "body": "Les sauvegardes sont surveillées et les échecs traités sans délai. Un test de restauration est mené au moins tous les {review_months} mois sur un échantillon de systèmes, et son résultat et sa durée sont consignés.\n\n[[if connector:veeam]]\nLes résultats des tâches de sauvegarde sont relevés automatiquement depuis Veeam Backup & Replication dans l'outil de pilotage de la sécurité, où les échecs sont suivis.\n[[endif]]\n\n[[if not connector:veeam]]\nLes résultats des tâches de sauvegarde sont vérifiés au moins une fois par semaine et consignés.\n[[endif]]"
                 }
             }
         },
@@ -125,7 +125,7 @@
                 },
                 "monitoring": {
                     "title": "Surveillance",
-                    "body": "Les journaux et les alertes sont examinés régulièrement, automatiquement si possible. Un comportement inhabituel est analysé et, si besoin, traité comme un incident de sécurité. Les règles de surveillance sont ajustées après chaque incident important."
+                    "body": "Les journaux et les alertes sont examinés régulièrement, automatiquement si possible. Un comportement inhabituel est analysé et, si besoin, traité comme un incident de sécurité. Les règles de surveillance sont ajustées après chaque incident important.\n\n[[if connector:log_platform]]\nLa plateforme centrale des journaux est interrogée par l'outil de pilotage de la sécurité pour vérifier que les actifs critiques continuent d'envoyer leurs journaux.\n[[endif]]"
                 }
             }
         },
@@ -147,7 +147,7 @@
                 },
                 "response": {
                     "title": "Préparation et réponse",
-                    "body": "Les rôles, contacts et procédures de réponse aux incidents sont écrits et tenus à jour. La réponse vise d'abord à contenir l'incident, puis à en supprimer la cause et à rétablir l'activité. Les notifications exigées par la loi ou les contrats sont faites dans les délais."
+                    "body": "Les rôles, contacts et procédures de réponse aux incidents sont écrits et tenus à jour. La réponse vise d'abord à contenir l'incident, puis à en supprimer la cause et à rétablir l'activité. Les notifications exigées par la loi ou les contrats sont faites dans les délais.\n\n[[if framework:nis2]]\nPour un incident important relevant de la directive NIS2, {ciso} adresse une alerte précoce à l'autorité compétente ou au CSIRT dans les 24 heures après en avoir eu connaissance, une notification dans les 72 heures, puis un rapport final dans le mois.\n[[endif]]\n\n[[if framework:dora]]\nPour un incident majeur lié aux TIC relevant du règlement DORA, la notification initiale, le rapport intermédiaire et le rapport final sont adressés à l'autorité de supervision financière compétente dans les délais fixés par le règlement.\n[[endif]]"
                 },
                 "evidence": {
                     "title": "Preuves",

@@ -23,3 +23,13 @@
     <span class="{{ worse ? 'text-danger' : 'text-success' }} fw-bold">{{ row.delta > 0 ? '+' : '' }}{{ row.delta }}</span>
   {%- endif -%}
 {% endmacro %}
+
+{# Issue #1198 : chiffre du rapport, lien vers la liste exacte qu'il compte quand url est donnée
+   (trimestre en cours, listes qui voient tout le périmètre). #}
+{% macro count(value, url) %}
+  {%- if url -%}
+    <a href="{{ url }}" class="text-decoration-underline" title="{{ __('Open the list of these items', 'grcmanager') }}">{{ value }}</a>
+  {%- else -%}
+    {{ value }}
+  {%- endif -%}
+{% endmacro %}

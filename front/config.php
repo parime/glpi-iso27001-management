@@ -248,6 +248,8 @@ if (
         )), false, ERROR);
     } elseif (isset($_POST['test_sentinelone_config'])) {
         $test = SentinelOneConfig::client()->testConnection();
+        // Issue #1084 : état de chaque prérequis, affiché à l'écran de réglage.
+        SentinelOneConfig::saveChecks($test['checks'], (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
         if (!$test['ok']) {
             Session::addMessageAfterRedirect(htmlescape(SentinelOneAlert::errorLabel($test['error'])), false, ERROR);
         } elseif ($test['empty']) {
@@ -632,6 +634,8 @@ if (isset($_POST['update_nvd_config'])) {
     ]);
     // Issue #160, phase 2 : seuils des tickets automatiques des vulnérabilités du parc.
     \GlpiPlugin\Grcmanager\ParkVulnerability::saveTicketThresholds($_POST);
+    // Issue #1266, étape 2 : regroupement des tickets, par logiciel ou par CVE.
+    \GlpiPlugin\Grcmanager\ParkCveTicket::saveGrouping($_POST);
     // Issue #601 : délais de correction des vulnérabilités du parc.
     \GlpiPlugin\Grcmanager\ParkRemediation::saveSettings($_POST);
     // Issue #485 : rapport des vulnérabilités du parc par e-mail.
