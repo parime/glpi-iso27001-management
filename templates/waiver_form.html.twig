@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
    {{ fields.textField('name', item.fields['name'], __('Name'), {'required': true}) }}
    {{ fields.htmlField('', '<span class="badge ' ~ state.class ~ '">' ~ state.label|e ~ '</span>', _x('state', 'Status', 'grcmanager')) }}
 
@@ -58,7 +61,7 @@
       'add_field_html': hints.hint(__('CVE identifiers separated by commas, e.g. CVE-2099-10001. Once the waiver is approved, these vulnerabilities follow its end date instead of the remediation deadline, then become overdue again if it expires.', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Assets concerned', 'grcmanager'), 'ti ti-device-desktop') }}
+   {{ fields.smallTitle(__('Assets concerned', 'grcmanager'), 'ti ti-device-desktop', '', '', 2) }}
    {% for group in groups %}
       {{ fields.dropdownField(group.itemtype, group.field, group.values, group.label, {'multiple': true}) }}
    {% endfor %}

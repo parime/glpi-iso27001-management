@@ -13,7 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #883 : banque de questions d'une formation, tirées au hasard pour chaque participant. #}
-<div class="alert alert-info d-flex gap-2">
+<div class="alert alert-info d-flex gap-2 grcmanager-governance">
   <i class="ti ti-info-circle fs-2" aria-hidden="true"></i>
   <div>
     <strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
@@ -44,7 +44,7 @@
 
 <div class="card mb-3">
   <div class="card-body">
-    <h4><i class="ti ti-adjustments me-1"></i>{{ __('Draw of the questions', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-adjustments me-1"></i>{{ __('Draw of the questions', 'grcmanager') }}</h2>
     <p class="text-muted mb-2">
       {% if has_threshold %}
         {{ __('Pass mark: %d %% of right answers (pass threshold of the training).', 'grcmanager')|format(threshold) }}
@@ -86,7 +86,7 @@
 </div>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-  <h4 class="mb-0"><i class="ti ti-help-circle me-1"></i>{{ __('Questions', 'grcmanager') }}</h4>
+  <h2 class="h4 mb-0"><i class="ti ti-help-circle me-1"></i>{{ __('Questions', 'grcmanager') }}</h2>
   {% if questions is not empty %}
     {# Issue #1384 : taux de réussite par question, réponses fausses les plus choisies. #}
     <a href="{{ stats_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Statistics per question', 'grcmanager') }}</a>
@@ -161,7 +161,7 @@
 {% if can_edit %}
   <div class="card mt-3">
     <div class="card-body">
-      <h4><i class="ti ti-plus me-1"></i>{{ __('Add a question', 'grcmanager') }}</h4>
+      <h2 class="h4"><i class="ti ti-plus me-1"></i>{{ __('Add a question', 'grcmanager') }}</h2>
       {% include '@grcmanager/_training_question_form.html.twig' with {'q': null} %}
     </div>
   </div>

@@ -16,9 +16,9 @@
    sections, reliée à plusieurs mesures de la SoA d'un coup. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
-<div class="card" id="grc-policy-coverage-tab">
+<div class="card grcmanager-governance" id="grc-policy-coverage-tab">
    <div class="card-header d-flex flex-wrap align-items-center gap-2">
-      <h3 class="card-title mb-0"><i class="ti ti-file-check me-2"></i>{{ __('Controls covered by this text', 'grcmanager') }}</h3>
+      <h2 class="card-title mb-0"><i class="ti ti-file-check me-2"></i>{{ __('Controls covered by this text', 'grcmanager') }}</h2>
       <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-policy-links-count" data-count="{{ links|length }}"><i class="ti ti-link me-1"></i>{{ _n('%d linked control', '%d linked controls', links|length, 'grcmanager')|format(links|length) }}</span>
       <a href="{{ report_url }}" class="btn btn-sm btn-ghost-secondary ms-auto"><i class="ti ti-report-search me-1"></i>{{ __('Controls not covered by any text', 'grcmanager') }}</a>
    </div>
@@ -32,7 +32,7 @@
          <form method="post" action="{{ form_url }}" class="border rounded p-3 mb-3" id="grc-policy-coverage-add">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="policies_id[]" value="{{ policy_id }}">
-            <h4 class="mb-2"><i class="ti ti-link-plus me-1"></i>{{ __('Link controls', 'grcmanager') }}</h4>
+            <h3 class="h4 mb-2"><i class="ti ti-link-plus me-1"></i>{{ __('Link controls', 'grcmanager') }}</h3>
             <div class="row">
                {{ fields.textField('section', '', __('Section', 'grcmanager'), {
                   'field_class': 'col-12', 'full_width': true,
