@@ -12,7 +12,7 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #883 : ajout (q vide) ou modification d'une question de la banque. #}
+{# Issue #883 : ajout (q vide) ou modification d'une question de la banque ; #1384 : plusieurs bonnes réponses. #}
 {% set key = q ? q.id : 'new' %}
 <form method="post" action="{{ action }}" class="row g-2 mt-1 text-wrap">
   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -32,9 +32,14 @@
     <textarea class="form-control" id="grc-question-choices-{{ key }}" name="choices" rows="4" required>{{ q ? q.choices|join("\n") : '' }}</textarea>
   </div>
   <div class="col-md-4">
-    <label class="form-label" for="grc-question-correct-{{ key }}">{{ __('Number of the right answer', 'grcmanager') }}</label>
-    <input type="number" class="form-control" id="grc-question-correct-{{ key }}" name="correct" min="1" max="10" required value="{{ q ? q.correct_choice + 1 : 1 }}">
-    <div class="form-hint">{{ __('1 for the first line, 2 for the second... The answers are shown to each participant in a different order.', 'grcmanager') }}</div>
+    <label class="form-label" for="grc-question-correct-{{ key }}">{{ __('Numbers of the right answers', 'grcmanager') }}</label>
+    <input type="text" class="form-control" id="grc-question-correct-{{ key }}" name="correct" required inputmode="numeric"
+           pattern="[0-9]+([ ,;]+[0-9]+)*" value="{{ q ? q.correct_choices|map(i => i + 1)|join(', ') : '1' }}"
+           aria-describedby="grc-question-correct-hint-{{ key }}">
+    <div class="form-hint" id="grc-question-correct-hint-{{ key }}">
+      {{ __('1 for the first line, 2 for the second... Several right answers: separate them with commas, for example "1, 3". The answers are shown to each participant in a different order.', 'grcmanager') }}
+      <br><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Scoring rule: with several right answers, the participant ticks boxes and the question counts as right only with all the right answers and no wrong one (no partial points).', 'grcmanager') }}
+    </div>
     {% if q %}
       <div class="form-check mt-2">
         <input type="checkbox" class="form-check-input" id="grc-question-active-{{ key }}" name="is_active" value="1" {{ q.is_active ? 'checked' : '' }}>

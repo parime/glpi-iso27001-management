@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A framework or a connector used by a conditional block has changed since the approval: readers still receive the approved text. Prepare a new version and have it approved to publish the current text."
+msgstr "Un référentiel ou un connecteur utilisé par un bloc conditionnel a changé depuis l'approbation : les lecteurs reçoivent toujours le texte approuvé. Préparez une nouvelle version et faites-la approuver pour publier le texte actuel."
+
+msgid "A framework or a connector used by a conditional block has changed since version %s was approved: readers still receive the approved text. Prepare a new version and have it approved to publish the current text."
+msgstr "Un référentiel ou un connecteur utilisé par un bloc conditionnel a changé depuis l'approbation de la version %s : les lecteurs reçoivent toujours le texte approuvé. Préparez une nouvelle version et faites-la approuver pour publier le texte actuel."
+
+msgid "Beginning of the block"
+msgstr "Début du bloc"
+
+msgid "Condition"
+msgstr "Condition"
+
+msgid "Conditional block"
+msgstr "Bloc conditionnel"
+
+msgid "Conditional paragraphs:"
+msgstr "Paragraphes conditionnels :"
+
+msgid "Connector"
+msgstr "Connecteur"
+
+msgid "Connectors (Configuration > Connectors tab)"
+msgstr "Connecteurs (Configuration > onglet Connecteurs)"
+
+msgid "Frameworks (Configuration > Frameworks tab)"
+msgstr "Référentiels (Configuration > onglet Référentiels)"
+
+msgid "Hidden: the enclosing block is hidden"
+msgstr "Masqué : le bloc englobant est masqué"
+
+msgid "Hidden: unknown condition"
+msgstr "Masqué : condition inconnue"
+
+msgid "Insert a conditional block"
+msgstr "Insérer un bloc conditionnel"
+
+msgid "Line %d: [[endif]] without a matching opening marker; it is ignored."
+msgstr "Ligne %d : [[endif]] sans repère d'ouverture correspondant ; il est ignoré."
+
+msgid "Line %d: this block is never closed by [[endif]]; it runs to the end of the text."
+msgstr "Ligne %d : ce bloc n'est jamais fermé par [[endif]] ; il court jusqu'à la fin du texte."
+
+msgid "Preview of the conditional blocks"
+msgstr "Aperçu des blocs conditionnels"
+
+msgid "Rendered text changed since approval"
+msgstr "Texte rendu changé depuis l'approbation"
+
+msgid "Saved text, with the current frameworks and connectors. Save the policy to refresh this preview."
+msgstr "Texte enregistré, avec les référentiels et connecteurs actuels. Enregistrez la politique pour mettre à jour cet aperçu."
+
+msgid "Select a paragraph in the text above, then click the button: the paragraph is shown only when the condition is met. Without a selection, an empty block is added at the cursor. The markers in double square brackets must stay alone on their line; readers never see them."
+msgstr "Sélectionnez un paragraphe dans le texte ci-dessus, puis cliquez sur le bouton : le paragraphe ne s'affiche que si la condition est remplie. Sans sélection, un bloc vide est ajouté à l'emplacement du curseur. Les repères entre doubles crochets doivent rester seuls sur leur ligne ; les lecteurs ne les voient jamais."
+
+msgid "Show the block when it is NOT enabled or configured"
+msgstr "Afficher le bloc quand il n'est PAS activé ou configuré"
+
+msgid "Show the block when it is enabled or configured"
+msgstr "Afficher le bloc quand il est activé ou configuré"
+
+msgid "Shown"
+msgstr "Affiché"
+
+msgid "Text as readers will see it"
+msgstr "Texte tel que les lecteurs le verront"
+
+msgid "Text of the paragraph shown only when the condition is met."
+msgstr "Texte du paragraphe affiché seulement si la condition est remplie."
+
+msgid "The connector is configured."
+msgstr "Le connecteur est configuré."
+
+msgid "The connector is not configured."
+msgstr "Le connecteur n'est pas configuré."
+
+msgid "The framework is disabled."
+msgstr "Le référentiel est désactivé."
+
+msgid "The framework is enabled."
+msgstr "Le référentiel est activé."
+
+msgid "When is the block shown?"
+msgstr "Quand le bloc s'affiche-t-il ?"
+
+msgid "configured"
+msgstr "configuré"
+
+msgid "enabled"
+msgstr "activé"
+
+msgid "if %s"
+msgstr "si %s"
+
+msgid "if NOT %s"
+msgstr "sauf si %s"
+
+msgid "not configured"
+msgstr "non configuré"

@@ -49,6 +49,8 @@ final class FleetVulnerabilitiesBlock extends ConfigBlock
         return [
             'nvd_config'           => \GlpiPlugin\Grcmanager\Services\Cve\NvdConfig::load(),
             'park_thresholds'      => \GlpiPlugin\Grcmanager\ParkVulnerability::getTicketThresholds(),
+            // Issue #1266, étape 2 : tickets par logiciel ou par CVE.
+            'park_grouping'        => \GlpiPlugin\Grcmanager\ParkCveTicket::getGrouping(),
             'digest'               => \GlpiPlugin\Grcmanager\VulnerabilityDigest::configData(),
             'remediation_settings' => \GlpiPlugin\Grcmanager\ParkRemediation::getSettings(),
             'remediation_levels'   => \GlpiPlugin\Grcmanager\ParkRemediation::getLevelLabels(),

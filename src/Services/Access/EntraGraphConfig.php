@@ -140,8 +140,11 @@ final class EntraGraphConfig
     public static function saveChecks(array $results, string $date): void
     {
         $codes = [];
+        // #839 : seuls les prérequis vérifiés (fonctions actives) ; les autres restent « non vérifiés ».
         foreach (array_keys(EntraGraphClient::PREREQUISITES) as $key) {
-            $codes[$key] = (string) ($results[$key] ?? '');
+            if (isset($results[$key])) {
+                $codes[$key] = (string) $results[$key];
+            }
         }
         Config::setConfigurationValues(self::CONTEXT, [
             self::CHECKS_KEY => (string) json_encode(['date' => $date, 'results' => $codes]),
@@ -151,11 +154,14 @@ final class EntraGraphConfig
     /**
      * #1086 : prérequis du connecteur pour l'écran de réglage : permission, licence, usage et état de
      * la dernière vérification (CHECK_*). Sans vérification, tout est « non vérifié ».
+     * #839 : seulement les prérequis des fonctions données (Intune et Defender quand leur lecture est
+     * activée) ; « license » : licence exigée, vide si aucune.
      *
-     * @return array{date: string, rows: list<array{key: string, permission: string, license: bool,
-     *     feature: string, status: string}>}
+     * @param list<string> $features
+     * @return array{date: string, rows: list<array{key: string, permission: string, license: string,
+     *     feature: string, api: string, status: string}>}
      */
-    public static function checks(): array
+    public static function checks(array $features = EntraGraphClient::BASE_FEATURES): array
     {
         $values = Config::getConfigurationValues(self::CONTEXT, [self::CHECKS_KEY]);
         $stored = json_decode((string) ($values[self::CHECKS_KEY] ?? ''), true);
@@ -163,19 +169,23 @@ final class EntraGraphConfig
         $results = is_array($stored['results'] ?? null) ? $stored['results'] : [];
         $rows = [];
         foreach (EntraGraphClient::PREREQUISITES as $key => $prerequisite) {
+            if (!in_array($prerequisite['feature'], $features, true)) {
+                continue;
+            }
             $code = $results[$key] ?? null;
             $rows[] = [
                 'key'        => $key,
                 'permission' => $prerequisite['permission'],
                 'license'    => $prerequisite['license'],
                 'feature'    => $prerequisite['feature'],
+                'api'        => $prerequisite['api'] ?? 'graph',
                 'status'     => is_string($code) ? self::status($code) : self::CHECK_UNCHECKED,
             ];
         }
         foreach (EntraGraphClient::UNCHECKED_PERMISSIONS as $permission) {
             $rows[] = [
-                'key' => mb_strtolower($permission), 'permission' => $permission, 'license' => false,
-                'feature' => 'shares', 'status' => self::CHECK_UNCHECKED,
+                'key' => mb_strtolower($permission), 'permission' => $permission, 'license' => '',
+                'feature' => 'shares', 'api' => 'graph', 'status' => self::CHECK_UNCHECKED,
             ];
         }
 

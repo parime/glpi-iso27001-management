@@ -20,6 +20,7 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyCoverage;
 use GlpiPlugin\Grcmanager\PolicyTemplate;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyTemplateCatalog as Catalog;
 
 // Issue #545 : catalogue de modèles de politiques prêts à adapter. Importer crée une nouvelle
@@ -91,6 +92,8 @@ TemplateRenderer::getInstance()->display('@grcmanager/policy_templates.html.twig
     'templates'      => Catalog::templates(Catalog::load($language)),
     'imported'       => PolicyTemplate::importedPolicies(),
     'control_titles' => Control::getControlTitles(),
+    // Issue #882 : noms des référentiels et connecteurs cités par les blocs conditionnels.
+    'condition_labels' => array_merge(...array_values(PolicyConditions::choices())),
     'organisation'   => PolicyTemplate::defaultOrganisation(),
     'ciso_users_id'  => (int) Session::getLoginUserID(),
     'review_months'  => Catalog::REVIEW_MONTHS_DEFAULT,

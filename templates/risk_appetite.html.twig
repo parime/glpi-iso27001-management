@@ -106,8 +106,13 @@
    {% endif %}
 </div></div>
 
-<div class="card"><div class="card-body">
-   <h3>{{ __('Open risks above appetite', 'grcmanager') }}</h3>
+<div class="card" id="{{ above_list_id }}"><div class="card-body">
+   {% if tolerance_only %}
+      <h3>{{ __('Open risks above tolerance', 'grcmanager') }}</h3>
+      <p><a href="{{ all_above_url }}" class="text-decoration-underline"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Show all the open risks above appetite', 'grcmanager') }}</a></p>
+   {% else %}
+      <h3>{{ __('Open risks above appetite', 'grcmanager') }}</h3>
+   {% endif %}
    <div class="table-responsive">
       <table class="table table-hover align-middle">
          <thead><tr><th>{{ __('Risk', 'grcmanager') }}</th><th>{{ __('Category', 'grcmanager') }}</th><th>{{ __('Risk level', 'grcmanager') }}</th><th>{{ __('Position', 'grcmanager') }}</th><th>{{ __('Treatment', 'grcmanager') }}</th></tr></thead>
@@ -135,7 +140,7 @@
                   </td>
                </tr>
             {% else %}
-               <tr><td colspan="5" class="text-muted">{{ __('No open risk exceeds the appetite of its category.', 'grcmanager') }}</td></tr>
+               <tr><td colspan="5" class="text-muted">{{ tolerance_only ? __('No open risk exceeds the tolerance of its category.', 'grcmanager') : __('No open risk exceeds the appetite of its category.', 'grcmanager') }}</td></tr>
             {% endfor %}
          </tbody>
       </table>

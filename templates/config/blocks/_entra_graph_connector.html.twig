@@ -39,6 +39,9 @@
     <ol class="small text-muted">
       <li>{{ __('In the Entra admin center, App registrations > New registration: create an application (for example "GLPI GRC - MFA report").', 'grcmanager') }}</li>
       <li>{{ __('API permissions > Add a permission > Microsoft Graph > Application permissions: add the permissions of the list below, then Grant admin consent.', 'grcmanager') }}</li>
+      {% if g.endpoints.defender %}
+        <li>{{ __('For Defender for Endpoint: Add a permission > APIs my organization uses > WindowsDefenderATP > Application permissions: add Machine.Read.All and Vulnerability.Read.All, then Grant admin consent.', 'grcmanager') }}</li>
+      {% endif %}
       <li>{{ __('Certificates & secrets > New client secret, then copy here the tenant ID, the application (client) ID and the secret value.', 'grcmanager') }}</li>
       <li>{{ __('Save, then click "Test the connection": each prerequisite below is checked and its status shown.', 'grcmanager') }}</li>
     </ol>
@@ -50,6 +53,15 @@
       'users': __('List the accounts and their OneDrive', 'grcmanager'),
       'groups': __('List the Teams teams and their members', 'grcmanager'),
       'files.read.all': __('See who can open the SharePoint and OneDrive files', 'grcmanager'),
+      'intune_devices': __('Read the compliance and encryption of the Intune devices', 'grcmanager'),
+      'defender_machines': __('Read the Defender for Endpoint machines and their exposure', 'grcmanager'),
+      'defender_vulnerabilities': __('Read the vulnerabilities found by Defender for Endpoint', 'grcmanager'),
+    } %}
+    {% set licences = {
+      'entra_p1': __('Entra ID P1 or P2 required', 'grcmanager'),
+      'intune': __('Intune licence required', 'grcmanager'),
+      'defender': __('Defender for Endpoint required', 'grcmanager'),
+      'defender_vm': __('Defender for Endpoint Plan 2 required', 'grcmanager'),
     } %}
     <div class="table-responsive mb-3">
       <table class="table table-sm table-vcenter mb-1" aria-describedby="grc-entra-graph-checks-hint">
@@ -72,10 +84,10 @@
           {% for row in g.checks.rows %}
             <tr>
               <td>{{ labels[row.key] ?? row.key }}</td>
-              <td><code>{{ row.permission }}</code></td>
+              <td><code>{{ row.permission }}</code>{% if row.api == 'defender' %}<div class="small text-muted">WindowsDefenderATP</div>{% endif %}</td>
               <td>
                 {% if row.license %}
-                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate me-1"></i>{{ __('Entra ID P1 or P2 required', 'grcmanager') }}</span>
+                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate me-1"></i>{{ licences[row.license] ?? row.license }}</span>
                 {% else %}
                   <span class="text-muted">{{ __('None', 'grcmanager') }}</span>
                 {% endif %}
@@ -83,8 +95,13 @@
               <td>
                 {% if row.status == 'ok' %}
                   <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Granted', 'grcmanager') }}</span>
+                {% elseif row.status == 'missing_permission' and row.feature == 'intune' %}
+                  {# #839 : la documentation ne distingue pas le refus faute de licence Intune. #}
+                  <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-lock-off me-1"></i>{{ __('Refused: grant the permission with admin consent, and check the Intune licence', 'grcmanager') }}</span>
                 {% elseif row.status == 'missing_permission' %}
                   <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-lock-off me-1"></i>{{ __('Permission missing: grant it, with admin consent', 'grcmanager') }}</span>
+                {% elseif row.status == 'missing_license' and row.api == 'defender' %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate-off me-1"></i>{{ __('Feature not enabled for your tenant: check the Defender licence', 'grcmanager') }}</span>
                 {% elseif row.status == 'missing_license' %}
                   <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate-off me-1"></i>{{ __('Licence missing: import the CSV export instead', 'grcmanager') }}</span>
                 {% elseif row.status == 'error' %}
@@ -126,6 +143,24 @@
         {% endif %}
       </div>
       {% include '@grcmanager/config/_mfa_schedule_fields.html.twig' with {s: g.schedule, disabled: disabled} only %}
+      {# #839 : conformité des postes, lue avec la même application (rien n'est écrit dans Intune ni Defender). #}
+      <fieldset class="col-12 border rounded p-2" id="grc-endpoint-settings">
+        <legend class="fs-5 float-none w-auto px-1 mb-0"><i class="ti ti-device-laptop me-1"></i>{{ __('Workstation compliance', 'grcmanager') }}</legend>
+        <input type="hidden" name="endpoint_settings" value="1">
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="grc-endpoint-intune" name="endpoint_intune_enabled" value="1" {{ g.endpoints.intune ? 'checked' : '' }} {{ disabled }}>
+          <label class="form-check-label" for="grc-endpoint-intune">{{ __('Read Microsoft Intune: compliance, encryption and last synchronisation of the managed devices', 'grcmanager') }}</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="grc-endpoint-defender" name="endpoint_defender_enabled" value="1" {{ g.endpoints.defender ? 'checked' : '' }} {{ disabled }}>
+          <label class="form-check-label" for="grc-endpoint-defender">{{ __('Read Microsoft Defender for Endpoint: sensor state, exposure level and vulnerabilities of the machines', 'grcmanager') }}</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="grc-endpoint-auto" name="endpoint_auto_read" value="1" {{ g.endpoints.auto ? 'checked' : '' }} {{ disabled }}>
+          <label class="form-check-label" for="grc-endpoint-auto">{{ __('Read them automatically every day', 'grcmanager') }}</label>
+        </div>
+        <div class="form-hint">{{ __('Ticking a reading adds its prerequisites to the list above. The results are in %s.', 'grcmanager')|format(g.endpoints.menu_path) }}</div>
+      </fieldset>
       {% if can_edit_config %}
         <div class="col-12 d-flex flex-wrap gap-2">
           <button type="submit" class="btn btn-primary" name="save_mfa_graph" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>

@@ -29,6 +29,10 @@
       {% elseif state == 'changed' %}
          <span class="badge bg-yellow-lt fs-5"><i class="ti ti-alert-triangle me-1"></i>{{ __('Changed since approval', 'grcmanager') }}</span>
          <span>{{ __('The attached documents have changed since version %s was approved: prepare a new version and have it approved.', 'grcmanager')|format(version) }}</span>
+      {% elseif state == 'rendered_changed' %}
+         {# Issue #882 : un référentiel ou un connecteur a changé depuis l'approbation. #}
+         <span class="badge bg-yellow-lt fs-5" id="grc-policy-rendered-changed"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rendered text changed since approval', 'grcmanager') }}</span>
+         <span>{{ __('A framework or a connector used by a conditional block has changed since version %s was approved: readers still receive the approved text. Prepare a new version and have it approved to publish the current text.', 'grcmanager')|format(version) }}</span>
       {% elseif state == 'legacy' %}
          <span class="badge bg-green-lt fs-5"><i class="ti ti-circle-check me-1"></i>{{ __('Approved before the workflow', 'grcmanager') }}</span>
          <span>{{ __('Version %s was marked as approved before the approval workflow was enabled: no frozen version exists. The next version will go through the workflow.', 'grcmanager')|format(version) }}</span>
