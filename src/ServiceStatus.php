@@ -738,7 +738,7 @@ class ServiceStatus extends ServiceStatusBase
     {
         global $DB;
 
-        if (!in_array('status', $problem->updates ?? [], true)) {
+        if (!in_array('status', $problem->updates, true)) {
             return 0;
         }
         $settings = self::settings();
