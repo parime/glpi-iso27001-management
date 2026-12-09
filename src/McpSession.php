@@ -49,6 +49,8 @@ final class McpSession
         $auth->user = $user;
         $temporary = (new ReflectionMethod(Session::class, 'init'))->getNumberOfParameters() > 1;
         if ($temporary) {
+            // GLPI 12 : second paramètre « session temporaire », absent de GLPI 11 (branche ci-dessous).
+            // @phpstan-ignore arguments.count
             Session::init($auth, true);
         } else {
             // GLPI 11 : Session::init() détruit et régénère la session PHP ; elle doit exister. Sans

@@ -152,21 +152,23 @@ final class McpServer
         array $meta,
         array $headers
     ): McpResponse {
-        $version = $meta[McpProtocol::META_PROTOCOL_VERSION];
+        // Valeur du corps : une chaîne attendue ; toute autre valeur est traitée comme une version vide.
+        $bodyVersion = $meta[McpProtocol::META_PROTOCOL_VERSION];
+        $version = is_string($bodyVersion) ? $bodyVersion : '';
         $headerVersion = $headers[McpProtocol::HEADER_PROTOCOL_VERSION] ?? null;
         if ($headerVersion === null || !McpRules::validHeaderValue($headerVersion) || $headerVersion !== $version) {
             return McpResponse::error(400, McpProtocol::HEADER_MISMATCH, sprintf(
                 'Header mismatch: MCP-Protocol-Version header value %s does not match body value %s',
                 self::quote($headerVersion),
-                self::quote(is_string($version) ? $version : null)
+                self::quote($version)
             ), $id, null, [], $method);
         }
-        if (!is_string($version) || !in_array($version, McpProtocol::MODERN_VERSIONS, true)) {
+        if (!in_array($version, McpProtocol::MODERN_VERSIONS, true)) {
             $code = McpProtocol::UNSUPPORTED_PROTOCOL_VERSION;
 
             return McpResponse::error(400, $code, 'Unsupported protocol version', $id, [
                 'supported' => McpProtocol::supportedVersions(),
-                'requested' => is_string($version) ? $version : '',
+                'requested' => $version,
             ], [], $method);
         }
         $metaObject = $paramsObject->_meta ?? null;

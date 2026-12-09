@@ -49,6 +49,8 @@ define('PLUGIN_GRCMANAGER_MIN_PHP', '8.2.0');
  */
 function plugin_grcmanager_boot(): void
 {
+    // Méthode absente des premières versions 11.0.x : garde conservée malgré l'analyse sur une version récente.
+    // @phpstan-ignore function.alreadyNarrowedType
     if (method_exists(\Glpi\Http\SessionManager::class, 'registerPluginStatelessPath')) {
         \Glpi\Http\SessionManager::registerPluginStatelessPath('grcmanager', '#^/front/mcp\.php$#');
     }
