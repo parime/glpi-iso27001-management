@@ -68,7 +68,7 @@
    <div class="card mb-3">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
          <h3 class="card-title mb-0">{{ __('Tactics and techniques', 'grcmanager') }} <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ count }}</span></h3>
-         <input type="search" class="form-control form-control-sm w-auto" id="grc-atlas-filter"
+         <input type="search" class="form-control form-control-sm w-auto" id="grc-atlas-filter" data-grc-filter="grc-atlas-tactics" data-grc-filter-items=".grc-atlas-item"
                 aria-label="{{ __('Filter the techniques', 'grcmanager') }}" placeholder="{{ __('Filter…', 'grcmanager') }}">
       </div>
       <div class="card-body" id="grc-atlas-tactics">

@@ -229,6 +229,9 @@ function plugin_init_grcmanager(): void
     // blue, green...), absentes de GLPI et de Tabler. Chargée sur toutes les pages, car les badges
     // GRC apparaissent aussi dans les onglets des fiches du cœur (tickets, actifs...).
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['grcmanager'] = ['css/grcmanager.css', 'css/grcmanager-a11y.css'];
+    // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
+    // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js'];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir
@@ -605,6 +608,12 @@ function plugin_init_grcmanager(): void
     // Plugin::doHookFunction() chains multiple plugins hooking the same point, and would itself
     // be discarded when this plugin runs earlier in that chain. See hook.php.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['grcmanager'] = 'plugin_grcmanager_dashboard_cards';
+
+    // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
+    // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).
+    $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['grcmanager'] = [
+        \GlpiPlugin\Grcmanager\ServiceStatus::class, 'displayHelpdeskBanner',
+    ];
 
     // Strips \GlpiPlugin\Grcmanager\Menu's own row from the "GRC & Conformité" submenu (v1.1.4): it must
     // stay in the MENU_TOADD array above, FIRST, so Html::generateMenuSession() (GLPI core) still
