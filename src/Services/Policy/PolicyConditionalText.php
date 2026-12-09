@@ -248,7 +248,8 @@ final class PolicyConditionalText
     {
         return count(array_filter(
             $blocks,
-            static fn (array $block): bool => in_array($block['reason'], [self::REASON_HIDDEN, self::REASON_UNKNOWN], true)
+            static fn (array $block): bool
+                => in_array($block['reason'], [self::REASON_HIDDEN, self::REASON_UNKNOWN], true)
         ));
     }
 
@@ -256,7 +257,8 @@ final class PolicyConditionalText
      * Issue #1429 : lignes d'un texte rendu dont les blocs d'entité sont en attente, pour un document
      * lu par les approbateurs : repère d'ouverture, de fermeture, ou texte.
      *
-     * @return list<array{kind: 'open', type: string, key: string, negated: bool}|array{kind: 'close'}|array{kind: 'text', text: string}>
+     * @return list<array{kind: 'open', type: string, key: string, negated: bool}|array{kind: 'close'}
+     *     |array{kind: 'text', text: string}>
      */
     public static function lines(string $text): array
     {

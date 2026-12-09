@@ -317,7 +317,8 @@ final class PolicyConditions
      * Aperçu pour l'auteur : blocs avec leur libellé et leur raison, erreurs, texte rendu, nombre de
      * blocs masqués. Sans entité de contexte, les blocs d'entité sont en attente.
      *
-     * @return array{text: string, blocks: list<array<string, mixed>>, errors: list<array{error: string, line: int}>, hidden: int}
+     * @return array{text: string, blocks: list<array<string, mixed>>,
+     *     errors: list<array{error: string, line: int}>, hidden: int}
      */
     public static function preview(string $text, ?int $entityId = null): array
     {

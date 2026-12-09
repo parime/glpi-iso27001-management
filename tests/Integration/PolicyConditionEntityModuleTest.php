@@ -38,7 +38,10 @@ final class PolicyConditionEntityModuleTest extends GrcmanagerIntegrationTestCas
 
     private function approvalWorkflow(bool $enabled): void
     {
-        Config::setConfigurationValues(PolicyApprovalConfig::CONTEXT, [PolicyApprovalConfig::ENABLED_KEY => $enabled ? '1' : '0']);
+        Config::setConfigurationValues(
+            PolicyApprovalConfig::CONTEXT,
+            [PolicyApprovalConfig::ENABLED_KEY => $enabled ? '1' : '0']
+        );
         PolicyConditions::reset();
     }
 
