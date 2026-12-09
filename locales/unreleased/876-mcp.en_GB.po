@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A token lets an assistant read the data with your rights. Create one per assistant or per computer; revoke it when you stop using it."
+msgstr "A token lets an assistant read the data with your rights. Create one per assistant or per computer; revoke it when you stop using it."
+
+msgid "AI assistant (MCP)"
+msgstr "AI assistant (MCP)"
+
+msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", %4$d result(s)"
+msgstr "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", %4$d result(s)"
+
+msgid "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", refused (invalid call)"
+msgstr "AI assistant (MCP): %1$s called %2$s with the token \"%3$s\", refused (invalid call)"
+
+msgid "AI assistant (MCP): missing, invalid, expired or revoked token from %s"
+msgstr "AI assistant (MCP): missing, invalid, expired or revoked token from %s"
+
+msgid "AI assistant (MCP): rate limit reached for the token \"%1$s\" of %2$s"
+msgstr "AI assistant (MCP): rate limit reached for the token \"%1$s\" of %2$s"
+
+msgid "AI assistant (MCP): the account of the token \"%1$s\" is disabled or has no profile"
+msgstr "AI assistant (MCP): the account of the token \"%1$s\" is disabled or has no profile"
+
+msgid "AI assistant (MCP): too many failed attempts from %s, access refused"
+msgstr "AI assistant (MCP): too many failed attempts from %s, access refused"
+
+msgid "AI assistant"
+msgstr "AI assistant"
+
+msgid "All tokens"
+msgstr "All tokens"
+
+msgid "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence and your security incidents, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
+msgstr "An AI assistant of your choice (installed on your computer or provided by a service you trust) can read your risks, your statement of applicability, the list of your evidence and your security incidents, to answer questions such as \"which high risks have no treatment?\". It uses the MCP protocol (Model Context Protocol)."
+
+msgid "Ask a question, for example: \"List my high risks that have no treatment decision\"."
+msgstr "Ask a question, for example: \"List my high risks that have no treatment decision\"."
+
+msgid "Calls allowed per minute and per token"
+msgstr "Calls allowed per minute and per token"
+
+msgid "Calls"
+msgstr "Calls"
+
+msgid "Changing these settings requires the right to update the configuration of the plugin and the general configuration of GLPI."
+msgstr "Changing these settings requires the right to update the configuration of the plugin and the general configuration of GLPI."
+
+msgid "Checks that the server answers and lists the tools available with your own rights."
+msgstr "Checks that the server answers and lists the tools available with your own rights."
+
+msgid "Connect an assistant"
+msgstr "Connect an assistant"
+
+msgid "Copy this token now: it will not be shown again."
+msgstr "Copy this token now: it will not be shown again."
+
+msgid "Create a token above and copy it."
+msgstr "Create a token above and copy it."
+
+msgid "Create a token"
+msgstr "Create a token"
+
+msgid "Data exposed"
+msgstr "Data exposed"
+
+msgid "Enable the MCP server"
+msgstr "Enable the MCP server"
+
+msgid "Even for a domain exposed here, each person only gets what their GLPI rights already show them."
+msgstr "Even for a domain exposed here, each person only gets what their GLPI rights already show them."
+
+msgid "Evidence (document names and validity dates, never the files)"
+msgstr "Evidence (document names and validity dates, never the files)"
+
+msgid "For example: assistant on my laptop"
+msgstr "For example: assistant on my laptop"
+
+msgid "GLPI never sends anything by itself: the assistant asks, GLPI answers. The assistant only sees what the owner of the token sees in GLPI (same rights, same entities) and can change nothing. Every call is written in Administration > Logs."
+msgstr "GLPI never sends anything by itself: the assistant asks, GLPI answers. The assistant only sees what the owner of the token sees in GLPI (same rights, same entities) and can change nothing. Every call is written in Administration > Logs."
+
+msgid "Generic example of a client configuration (the exact form depends on your assistant):"
+msgstr "Generic example of a client configuration (the exact form depends on your assistant):"
+
+msgid "Give it the header \"Authorization\" with the value \"Bearer\" followed by a space and your token."
+msgstr "Give it the header \"Authorization\" with the value \"Bearer\" followed by a space and your token."
+
+msgid "In your assistant, add an MCP server of type \"HTTP\" (sometimes called \"Streamable HTTP\") with this address:"
+msgstr "In your assistant, add an MCP server of type \"HTTP\" (sometimes called \"Streamable HTTP\") with this address:"
+
+msgid "Last use"
+msgstr "Last use"
+
+msgid "Maximum validity of a token (days)"
+msgstr "Maximum validity of a token (days)"
+
+msgid "My tokens"
+msgstr "My tokens"
+
+msgid "Name of the token"
+msgstr "Name of the token"
+
+msgid "No token has been created."
+msgstr "No token has been created."
+
+msgid "Protocol versions supported: %s. The token is sent only in the header, never in the address."
+msgstr "Protocol versions supported: %s. The token is sent only in the header, never in the address."
+
+msgid "Risks (register and risk records)"
+msgstr "Risks (register and risk records)"
+
+msgid "See the access log"
+msgstr "See the access log"
+
+msgid "Statement of applicability and compliance by framework"
+msgstr "Statement of applicability and compliance by framework"
+
+msgid "The MCP server answers (protocol versions %1$s). Tools available with your rights: %2$s."
+msgstr "The MCP server answers (protocol versions %1$s). Tools available with your rights: %2$s."
+
+msgid "The MCP server answers, but no data is exposed to you: check the data exposed and your rights."
+msgstr "The MCP server answers, but no data is exposed to you: check the data exposed and your rights."
+
+msgid "The MCP server did not answer as expected."
+msgstr "The MCP server did not answer as expected."
+
+msgid "The MCP server is disabled: enable it, save, then test again."
+msgstr "The MCP server is disabled: enable it, save, then test again."
+
+msgid "The MCP server is disabled: no token can be created."
+msgstr "The MCP server is disabled: no token can be created."
+
+msgid "This token cannot be revoked."
+msgstr "This token cannot be revoked."
+
+msgid "Token created. Copy it now: it will not be shown again."
+msgstr "Token created. Copy it now: it will not be shown again."
+
+msgid "Token revoked."
+msgstr "Token revoked."
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Tokens can be created once the MCP server is enabled."
+msgstr "Tokens can be created once the MCP server is enabled."
+
+msgid "What the assistant does with the data depends on the assistant: choose one whose data handling suits your organisation."
+msgstr "What the assistant does with the data depends on the assistant: choose one whose data handling suits your organisation."
+
+msgid "You have no token."
+msgstr "You have no token."
+
+msgid "Test the server"
+msgstr "Test the server"
