@@ -20,6 +20,10 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les
+      règles d'accessibilité (public/css/grcmanager-a11y.css), le formulaire générique de GLPI
+      n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-assistance" hidden></div>
    {% if scenario is not null %}
       <div class="col-12 mb-3" id="grc-crisis-scenario-status">
          {% if not scenario.is_active %}
@@ -37,7 +41,7 @@
       </div>
    {% endif %}
 
-   {{ fields.smallTitle(__('Crisis situation', 'grcmanager'), 'ti ti-urgent') }}
+   {{ fields.smallTitle(__('Crisis situation', 'grcmanager'), 'ti ti-urgent', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'required': true,
       'add_field_html': hints.hint(__('For example "Ransomware attack" or "Unavailability of the hosting provider".', 'grcmanager')),

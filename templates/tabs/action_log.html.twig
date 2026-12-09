@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #370 : journal des actions d'investigation et de remédiation, voir
    GlpiPlugin\\Grcmanager\\SecurityIncidentAction::displayTabContentForItem(). #}
 
@@ -28,7 +31,7 @@
   {% if summary.users is not empty %}
     <span class="text-muted small"><i class="ti ti-users me-1"></i>{{ summary.users|map(u => users[u])|join(', ') }}</span>
   {% endif %}
-  <a href="{{ pdf_url }}" class="btn btn-sm btn-outline-secondary ms-auto {{ summary.count == 0 ? 'disabled' : '' }}">
+  <a href="{{ pdf_url }}" class="btn btn-sm btn-outline-secondary ms-auto {{ summary.count == 0 ? 'disabled' : '' }}"{% if summary.count == 0 %} aria-disabled="true" tabindex="-1"{% endif %}>
     <i class="ti ti-file-type-pdf me-1"></i>{{ __('Action and remediation log (PDF)', 'grcmanager') }}
   </a>
 </div>

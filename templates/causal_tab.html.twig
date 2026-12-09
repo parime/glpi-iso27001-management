@@ -23,7 +23,7 @@
    <div class="row mt-3">
       {% for side, rows in direct %}
          <div class="col-md-6">
-            <h4><i class="ti {{ side == 'causes' ? 'ti-arrow-big-left-lines' : 'ti-arrow-big-right-lines' }} me-1"></i>{{ side == 'causes' ? __('Can be caused by', 'grcmanager') : __('Can lead to', 'grcmanager') }}</h4>
+            <h2 class="h4"><i class="ti {{ side == 'causes' ? 'ti-arrow-big-left-lines' : 'ti-arrow-big-right-lines' }} me-1"></i>{{ side == 'causes' ? __('Can be caused by', 'grcmanager') : __('Can lead to', 'grcmanager') }}</h2>
             {% if rows is empty %}
                <p class="text-muted">-</p>
             {% else %}

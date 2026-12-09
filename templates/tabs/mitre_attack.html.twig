@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #369 : techniques MITRE ATT&CK de l'incident, voir
    GlpiPlugin\\Grcmanager\\SecurityIncidentTechnique::displayTabContentForItem(). #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -20,13 +23,13 @@
 <div class="d-flex flex-wrap gap-1 mb-3" role="list" aria-label="{{ __('Attack chain', 'grcmanager') }}">
   {% for tactic_id, tactic_name in tactics %}
     {% set n = matrix[tactic_id]|length %}
-    <a href="{{ n > 0 ? '#grc-tactic-' ~ tactic_id : 'https://attack.mitre.org/tactics/' ~ tactic_id ~ '/' }}"
+    {# Issue #1075 : rôle « listitem » sur un conteneur, un lien ne pouvant pas le porter (ARIA). #}
+    <span role="listitem"><a href="{{ n > 0 ? '#grc-tactic-' ~ tactic_id : 'https://attack.mitre.org/tactics/' ~ tactic_id ~ '/' }}"
        {% if n == 0 %}target="_blank" rel="noopener noreferrer"{% endif %}
-       role="listitem"
        class="badge {{ n > 0 ? 'bg-red text-white' : 'bg-secondary-lt text-muted' }} text-decoration-none"
        title="{{ tactic_id }} - {{ tactic_name }}">
       {% if loop.index > 1 %}<i class="ti ti-chevron-right me-1 opacity-50"></i>{% endif %}{{ tactic_name }}{% if n > 0 %} <span class="badge bg-white text-red ms-1">{{ n }}</span>{% endif %}
-    </a>
+    </a></span>
   {% endfor %}
 </div>
 
@@ -77,11 +80,11 @@
       <div class="col-md-6 col-xl-4" id="grc-tactic-{{ tactic_id }}">
         <div class="card h-100">
           <div class="card-header py-2">
-            <h3 class="card-title">
+            <h2 class="card-title">
               <a href="https://attack.mitre.org/tactics/{{ tactic_id }}/" target="_blank" rel="noopener noreferrer" class="text-reset">
                 <span class="badge bg-red-lt me-1">{{ tactic_id }}</span>{{ tactics[tactic_id] }}
               </a>
-            </h3>
+            </h2>
           </div>
           <div class="list-group list-group-flush">
             {% for row in rows %}

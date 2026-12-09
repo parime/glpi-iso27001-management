@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #370 : plan de remédiation de l'incident, voir
    GlpiPlugin\\Grcmanager\\SecurityIncidentPlaybookTask::displayTabContentForItem(). #}
 
@@ -88,8 +91,8 @@
 {% endif %}
 
 {% for phase, tasks in groups %}
-  <h4 class="mt-3 mb-2"><span class="badge bg-blue-lt">{{ phases[phase] }}</span>
-    <span class="text-muted small ms-1">{{ tasks|filter(t => t.status in ['done', 'not_applicable'])|length }}/{{ tasks|length }}</span></h4>
+  <h2 class="h4 mt-3 mb-2"><span class="badge bg-blue-lt">{{ phases[phase] }}</span>
+    <span class="text-muted small ms-1">{{ tasks|filter(t => t.status in ['done', 'not_applicable'])|length }}/{{ tasks|length }}</span></h2>
   <div class="list-group mb-2">
     {% for task in tasks %}
       {% set status = statuses[task.status]|default(statuses['todo']) %}

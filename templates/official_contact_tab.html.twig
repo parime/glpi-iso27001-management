@@ -53,7 +53,7 @@
       <input type="hidden" name="itemtype" value="{{ itemtype }}">
       <input type="hidden" name="items_id" value="{{ items_id }}">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-phone-outgoing me-2"></i>{{ __('Record a contact', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-phone-outgoing me-2"></i>{{ __('Record a contact', 'grcmanager') }}</h2>
       </div>
       <div class="card-body row g-3">
          <div class="col-12 col-md-6">
@@ -102,7 +102,7 @@
    </script>
 {% endif %}
 
-<h4 class="mt-3"><i class="ti ti-history me-1"></i>{{ _n('Recorded contact', 'Recorded contacts', 2, 'grcmanager') }}</h4>
+<h3 class="h4 mt-3"><i class="ti ti-history me-1"></i>{{ _n('Recorded contact', 'Recorded contacts', 2, 'grcmanager') }}</h3>
 {% if traces is empty %}
    <p class="text-secondary">{{ __('No contact recorded for this event yet.', 'grcmanager') }}</p>
 {% else %}
