@@ -17,5 +17,5 @@
     aides des champs, boutons des fiches et case « Sous-entités » éclaircis.
   - Focus clavier net sur les boutons, liens et champs de la rubrique, en clair comme en sombre.
   - Plus de lien vide pour un modèle de matériel sans nom (fin de vie constructeur).
-  - Contrôle en CI : vingt-neuf pages de la rubrique ajoutées au test axe-core, contraste vérifié
+  - Contrôle en CI : vingt-six pages de la rubrique ajoutées au test axe-core, contraste vérifié
     sur tout leur contenu, en clair et en sombre, et ordre des titres contrôlé.

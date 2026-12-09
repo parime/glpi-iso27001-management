@@ -71,13 +71,14 @@ PARC_PAGES = [
     'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php',
     'zabbixmonitoring.php', 'uptimekuma.php', 'virtualization.php', 'servermanagement.php', 'backupcoverage.php',
     'maildomainsecurity.php', 'attacksurface.php', 'networkflow.matrix.php', 'networkflow.import.php',
-    'networkflow.form.php', 'physicalsecurityassessment.form.php', 'canonicalproduct.form.php',
     'securedevelopment.php', 'codesecurity.php', 'productsbom.php', 'securityincidentedrimport.php',
 ]
 PAGES += [page for page in PARC_PAGES if page not in PAGES]
 CONTRAST_SCOPE += ['main#page:has(.grcmanager-parc)']
 # Pages où l'ordre des titres (heading-order, règle « moderate » pour axe-core) est aussi contrôlé ;
-# la liste est créée ici si aucun autre lot ne l'a encore fait.
+# la liste est créée ici si aucun autre lot ne l'a encore fait. Les formulaires génériques de la rubrique
+# (flux réseau, évaluation de sécurité physique, produit du catalogue) n'y sont pas : sous GLPI 11, leur
+# en-tête (h3), leurs titres de section et leurs champs de date viennent du cœur de GLPI.
 HEADING_PAGES = globals().get('HEADING_PAGES', [])
 HEADING_PAGES += PARC_PAGES + ['diskencryption.php', 'physicalsecurity.php']
 
