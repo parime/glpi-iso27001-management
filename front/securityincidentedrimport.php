@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\EsetProtectAlert;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\SophosCentralAlert;
@@ -36,7 +37,11 @@ if (isset($_GET['example'])) {
 
 // Issue #707 / #850 : connecteurs EDR en lecture seule (SentinelOne, Sophos Central), même circuit.
 // Champs préfixés par connecteur (s1_..., sophos_...) ; les anciens noms de SentinelOne sont gardés.
-$edrConnectors = ['s1' => SentinelOneAlert::class, 'sophos' => SophosCentralAlert::class];
+$edrConnectors = [
+    's1'     => SentinelOneAlert::class,
+    'sophos' => SophosCentralAlert::class,
+    'eset'   => EsetProtectAlert::class,
+];
 foreach ($edrConnectors as $prefix => $connector) {
     $anchor = $prefix === 's1' ? '#grc-sentinelone-review' : '#grc-' . $prefix . '-review';
     // Issue #1041 : lecture à la demande, sortie de la configuration. Même droit qu'avant (modifier
@@ -205,7 +210,11 @@ if (isset($_POST['import']) && $valid) {
 TemplateRenderer::getInstance()->display('@grcmanager/edr_import.html.twig', $params + [
     'step'        => $step,
     'edr_reviews' => $step === 'upload'
-        ? array_values(array_filter([SentinelOneAlert::reviewData(), SophosCentralAlert::reviewData()])) : [],
+        ? array_values(array_filter([
+            SentinelOneAlert::reviewData(),
+            SophosCentralAlert::reviewData(),
+            EsetProtectAlert::reviewData(),
+        ])) : [],
     'wazuh'       => $step === 'upload'
         ? WazuhAlertImport::reviewData(WazuhAlertGrouping::level($_GET['wazuh_level'] ?? null)) : null,
 ]);

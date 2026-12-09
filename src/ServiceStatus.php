@@ -148,6 +148,8 @@ class ServiceStatus extends ServiceStatusBase
         $settings = [
             self::ENABLED_KEY   => empty($input['enabled']) ? '0' : '1',
             self::PROCESSES_KEY => Rules::encodeIds(array_merge($kept, $chosen)),
+            // Issue #1398 : abonnements aux services (désactivés par défaut).
+            ServiceStatusSubscription::ENABLED_KEY => empty($input['subscriptions']) ? '0' : '1',
         ];
         Config::setConfigurationValues(self::CONFIG_CONTEXT, $settings);
         AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $settings]);
@@ -164,6 +166,7 @@ class ServiceStatus extends ServiceStatusBase
 
         return [
             'enabled'            => $settings['enabled'],
+            'subscriptions'      => ServiceStatusSubscription::isSettingEnabled(),
             'count'              => count($settings['processes']),
             'processes_dropdown' => BusinessProcess::dropdown([
                 'name'     => 'processes[]',
@@ -187,7 +190,7 @@ class ServiceStatus extends ServiceStatusBase
      * @param list<int> $ids
      * @return list<array{id: int, name: string, entities_id: int, is_recursive: int}>
      */
-    private static function visibleProcesses(array $ids): array
+    public static function visibleProcesses(array $ids): array
     {
         global $DB;
 
@@ -234,6 +237,26 @@ class ServiceStatus extends ServiceStatusBase
         }
 
         return $rows;
+    }
+
+    /**
+     * État courant (normalisé) et message des processus $ids qui ont une ligne ; les autres sont
+     * opérationnels. Lecture seule.
+     *
+     * @param list<int> $ids
+     * @return array<int, array{status: string, message: string}>
+     */
+    public static function currentStates(array $ids): array
+    {
+        $out = [];
+        foreach (self::statusRows($ids) as $processId => $row) {
+            $out[$processId] = [
+                'status'  => Rules::normalizeStatus((string) $row['status']),
+                'message' => (string) $row['message'],
+            ];
+        }
+
+        return $out;
     }
 
     /**
@@ -284,6 +307,11 @@ class ServiceStatus extends ServiceStatusBase
         $zabbix = self::zabbixAvailability($ids);
         $canManage = self::canManage();
         $infos = self::statusInfos();
+        // Issue #1398 : abonnés de chaque service, abonnement de la personne connectée.
+        $subscriptions = ServiceStatusSubscription::isEnabled();
+        $subscribers = $subscriptions ? ServiceStatusSubscription::subscribersOf($ids) : [];
+        $mine = $subscriptions
+            ? ServiceStatusSubscription::subscribedAmong((int) Session::getLoginUserID(), $ids) : [];
 
         $services = [];
         foreach ($processes as $process) {
@@ -318,7 +346,15 @@ class ServiceStatus extends ServiceStatusBase
                 'zabbix'           => $zabbix[$process['id']] ?? null,
                 'history'          => $row !== null ? self::history((int) $row['id']) : [],
                 'rank'             => Rules::rank($status),
+                'subscriber_count' => count($subscribers[$process['id']] ?? []),
+                'subscribed'       => in_array($process['id'], $mine, true),
             ];
+            if ($canManage && $subscriptions) {
+                $service['subscribers'] = array_map(
+                    static fn (int $usersId): string => (string) getUserName($usersId),
+                    $subscribers[$process['id']] ?? []
+                );
+            }
             if ($canManage) {
                 $service['problem_dropdown'] = Problem::dropdown([
                     'name'    => 'problems_id',
@@ -348,14 +384,16 @@ class ServiceStatus extends ServiceStatusBase
         $disrupted = count(array_filter($services, static fn (array $s): bool => Rules::isDisrupted($s['status'])));
 
         return [
-            'enabled'      => $settings['enabled'],
-            'services'     => $services,
-            'disrupted'    => $disrupted,
-            'statuses'     => $infos,
-            'can_manage'   => $canManage,
-            'settings_url' => ConfigTabs::anchorUrl(ServiceStatusBlock::ANCHOR),
-            'can_config'   => (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE),
-            'page_url'     => self::getSearchURL(),
+            'enabled'       => $settings['enabled'],
+            'services'      => $services,
+            'disrupted'     => $disrupted,
+            'statuses'      => $infos,
+            'can_manage'    => $canManage,
+            'settings_url'  => ConfigTabs::anchorUrl(ServiceStatusBlock::ANCHOR),
+            'can_config'    => (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE),
+            'page_url'      => self::getSearchURL(),
+            'subscriptions' => $subscriptions,
+            'subscribe_url' => ServiceStatusSubscription::getPageURL(),
         ];
     }
 
@@ -651,6 +689,8 @@ class ServiceStatus extends ServiceStatusBase
                 'users_id'        => (int) Session::getLoginUserID(),
                 'date_change'     => $_SESSION['glpi_currenttime'],
             ]);
+            // Issue #1398 : les abonnés sont prévenus par une notification GLPI (état changé seulement).
+            ServiceStatusSubscription::notifyChange($item, $before);
         }
 
         return true;
@@ -733,6 +773,7 @@ class ServiceStatus extends ServiceStatusBase
                 'message'     => (string) $row['message'],
                 'date_status' => empty($row['date_status']) ? '' : Html::convDateTime((string) $row['date_status']),
                 'rank'        => Rules::rank($status),
+                'id'          => $processId,
             ];
         }
         usort($out, static fn (array $a, array $b): int => [$a['rank'], $a['name']] <=> [$b['rank'], $b['name']]);
@@ -752,8 +793,19 @@ class ServiceStatus extends ServiceStatusBase
         if ($services === []) {
             return;
         }
+        // Issue #1398 : s'abonner depuis le bandeau (services que la personne voit seulement).
+        $subscriptions = ServiceStatusSubscription::isEnabled();
+        $available = $subscriptions ? array_column(ServiceStatusSubscription::availableServices(), 'id') : [];
+        $mine = ServiceStatusSubscription::subscribedAmong((int) Session::getLoginUserID(), $available);
+        foreach ($services as &$service) {
+            $service['can_subscribe'] = in_array($service['id'], $available, true);
+            $service['subscribed'] = in_array($service['id'], $mine, true);
+        }
+        unset($service);
         TemplateRenderer::getInstance()->display('@grcmanager/_service_status_banner.html.twig', [
-            'services' => $services,
+            'services'      => $services,
+            'subscriptions' => $subscriptions,
+            'subscribe_url' => ServiceStatusSubscription::getPageURL(),
         ]);
     }
 }

@@ -57,7 +57,7 @@ final class ServiceStatusBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['service_status' => ServiceStatus::settingsData()];
+        return ['service_status_settings' => ServiceStatus::settingsData()];
     }
 
     public static function handle(): bool

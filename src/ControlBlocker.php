@@ -519,6 +519,8 @@ class ControlBlocker extends CommonGLPI
             'SentinelOne' => [SentinelOneEvidenceProvider::fetchCoverage(), null],
             // Issue #850 : postes vus récemment par Sophos Central.
             'Sophos Central' => [\GlpiPlugin\Grcmanager\SophosCentralAlert::coverage(), null],
+            // Issue #850 : postes inscrits et synchronisés récemment avec ESET PROTECT.
+            'ESET PROTECT' => [\GlpiPlugin\Grcmanager\EsetProtectAlert::coverage(), null],
         ];
         foreach ($sources as $tool => [$coverage, $url]) {
             if ($coverage === null || (int) $coverage['computers'] <= 0) {
