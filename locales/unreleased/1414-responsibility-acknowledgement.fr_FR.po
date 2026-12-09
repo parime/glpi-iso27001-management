@@ -5,7 +5,7 @@ msgstr ""
 
 #, php-format
 msgid "%1$d%% acknowledged (%2$d of %3$d people)"
-msgstr "%1$d %% de prise de connaissance (%2$d personnes sur %3$d)"
+msgstr "%1$d %% de prise de connaissance (%2$d sur %3$d)"
 
 msgid "Acknowledge my responsibilities"
 msgstr "Prendre connaissance de mes responsabilités"
