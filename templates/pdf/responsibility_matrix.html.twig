@@ -80,6 +80,40 @@
   </tbody>
 </table>
 
+{# Issue #1414 : prise de connaissance par les personnes affectées (clause 5.3, « communiquées »). #}
+<h2>{{ __('Acknowledgement by the people assigned', 'grcmanager') }}</h2>
+{% set ack = acknowledgement %}
+{% if ack.rate is null %}
+  <p>{{ __('No active user is assigned to these activities yet.', 'grcmanager') }}</p>
+{% else %}
+  <p>{{ __('%1$d%% acknowledged (%2$d of %3$d people)', 'grcmanager')|format(ack.rate, ack.acknowledged, ack.total) }}</p>
+  {% set waiting = ack.people|filter(p => p.status != 'acknowledged') %}
+  {% if waiting is empty %}
+    <p>{{ __('Every person assigned has acknowledged their current responsibilities.', 'grcmanager') }}</p>
+  {% else %}
+    <table class="grcmanager-pdf-table">
+      <thead>
+        <tr>
+          <th>{{ __('Person', 'grcmanager') }}</th>
+          <th>{{ __('Status', 'grcmanager') }}</th>
+          <th>{{ __('Activities', 'grcmanager') }}</th>
+          <th>{{ __('Last confirmation', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for person in waiting %}
+          <tr>
+            <td>{{ person.name }}</td>
+            <td>{{ person.status == 'changed' ? __('To confirm again (assignments changed)', 'grcmanager') : __('Waiting for confirmation', 'grcmanager') }}</td>
+            <td>{{ person.activities }}</td>
+            <td>{{ person.date ?: '-' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endif %}
+
 <h2>{{ __('Alerts', 'grcmanager') }}</h2>
 {% if matrix.alerts is empty %}
   <p>{{ __('No alert: every activity has someone who performs it and a single approver, without conflict of duties.', 'grcmanager') }}</p>

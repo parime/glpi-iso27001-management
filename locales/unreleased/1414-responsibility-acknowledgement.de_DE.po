@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$d%% acknowledged (%2$d of %3$d people)"
+msgstr "%1$d %% bestätigt (%2$d von %3$d Personen)"
+
+msgid "Acknowledge my responsibilities"
+msgstr "Meine Verantwortlichkeiten bestätigen"
+
+#, php-format
+msgid "Acknowledged on %s"
+msgstr "Bestätigt am %s"
+
+msgid "Acknowledged"
+msgstr "Bestätigt"
+
+msgid "Acknowledgement by the people assigned"
+msgstr "Bestätigung durch die zugewiesenen Personen"
+
+msgid "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
+msgstr "Ihnen wurden Tätigkeiten des Informationssicherheits-Managementsystems zugewiesen, direkt oder über eine Ihrer Gruppen. Lesen Sie die Liste Ihrer Tätigkeiten und Rollen in Mein GRC-Bereich und bestätigen Sie anschließend, dass Sie sie zur Kenntnis genommen haben."
+
+msgid "Directly"
+msgstr "Direkt"
+
+msgid "How it is assigned to you"
+msgstr "Wie sie Ihnen zugewiesen ist"
+
+msgid "Changed since your last confirmation"
+msgstr "Seit Ihrer letzten Bestätigung geändert"
+
+msgid "Each person assigned to an activity, directly or through a group, finds the list of their activities and roles in My GRC space and confirms that they have taken note of it. A change in their assignments asks them to confirm again. Each confirmation is kept with its date and the assignments confirmed."
+msgstr "Jede Person, die einer Tätigkeit direkt oder über eine Gruppe zugewiesen ist, findet die Liste ihrer Tätigkeiten und Rollen in Mein GRC-Bereich und bestätigt, dass sie sie zur Kenntnis genommen hat. Eine Änderung ihrer Zuweisungen fordert eine erneute Bestätigung an. Jede Bestätigung wird mit ihrem Datum und den bestätigten Zuweisungen aufbewahrt."
+
+msgid "Enable the reminder e-mail"
+msgstr "Erinnerungs-E-Mail aktivieren"
+
+msgid "Every person assigned has acknowledged their current responsibilities."
+msgstr "Jede zugewiesene Person hat ihre aktuellen Verantwortlichkeiten bestätigt."
+
+msgid "I have read my responsibilities listed above and I take note of them."
+msgstr "Ich habe meine oben aufgeführten Verantwortlichkeiten gelesen und nehme sie zur Kenntnis."
+
+msgid "Last confirmation"
+msgstr "Letzte Bestätigung"
+
+msgid "Link text"
+msgstr "Linktext"
+
+msgid "My responsibilities in the ISMS"
+msgstr "Meine Verantwortlichkeiten im ISMS"
+
+msgid "My role"
+msgstr "Meine Rolle"
+
+msgid "No active user is assigned to these activities yet."
+msgstr "Diesen Tätigkeiten ist noch kein aktiver Benutzer zugewiesen."
+
+msgid "Nobody assigned yet"
+msgstr "Noch niemand zugewiesen"
+
+msgid "People who have not acknowledged their responsibilities"
+msgstr "Personen, die ihre Verantwortlichkeiten nicht bestätigt haben"
+
+msgid "Please acknowledge your ISMS responsibilities"
+msgstr "Bitte bestätigen Sie Ihre Verantwortlichkeiten im ISMS"
+
+msgid "Read and acknowledge my responsibilities"
+msgstr "Meine Verantwortlichkeiten lesen und bestätigen"
+
+msgid "Reminder e-mail disabled"
+msgstr "Erinnerungs-E-Mail deaktiviert"
+
+msgid "Reminders are sent by the notification \"Responsibilities to acknowledge\", which is disabled by default."
+msgstr "Erinnerungen werden über die Benachrichtigung „Zu bestätigende Verantwortlichkeiten“ versendet, die standardmäßig deaktiviert ist."
+
+msgid "Responsibilities to acknowledge"
+msgstr "Zu bestätigende Verantwortlichkeiten"
+
+msgid "The reminder notification is disabled: an administrator must enable it in Setup > Notifications."
+msgstr "Die Erinnerungsbenachrichtigung ist deaktiviert: Ein Administrator muss sie unter Einstellungen > Benachrichtigungen aktivieren."
+
+msgid "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
+msgstr "Dies sind die Tätigkeiten des Informationssicherheits-Managementsystems, die Ihnen direkt oder über eine Ihrer Gruppen zugewiesen sind. Lesen Sie sie und bestätigen Sie, dass Sie sie zur Kenntnis genommen haben: Ihre Bestätigung wird als Nachweis aufbewahrt, dass Ihnen Ihre Verantwortlichkeiten mitgeteilt wurden. Um eine Zuweisung zu ändern, wenden Sie sich an die für die Verantwortlichkeitsmatrix zuständige Person."
+
+#, php-format
+msgid "Through the group %s"
+msgstr "Über die Gruppe %s"
+
+msgid "Tick the box to confirm that you have read your responsibilities."
+msgstr "Kreuzen Sie das Kästchen an, um zu bestätigen, dass Sie Ihre Verantwortlichkeiten gelesen haben."
+
+msgid "To acknowledge"
+msgstr "Zu bestätigen"
+
+msgid "To confirm again (assignments changed)"
+msgstr "Erneut zu bestätigen (Zuweisungen geändert)"
+
+msgid "Waiting for confirmation"
+msgstr "Bestätigung ausstehend"
+
+msgid "You have no responsibility to acknowledge."
+msgstr "Sie haben keine zu bestätigenden Verantwortlichkeiten."
+
+msgid "Your assignments have changed since your last confirmation."
+msgstr "Ihre Zuweisungen haben sich seit Ihrer letzten Bestätigung geändert."
+
+msgid "Your responsibilities have changed since this page was displayed: read them again, then confirm."
+msgstr "Ihre Verantwortlichkeiten haben sich seit der Anzeige dieser Seite geändert: Lesen Sie sie erneut und bestätigen Sie dann."
+
+msgid "Acknowledgement of responsibilities"
+msgid_plural "Acknowledgements of responsibilities"
+msgstr[0] "Bestätigung der Verantwortlichkeiten"
+msgstr[1] "Bestätigungen der Verantwortlichkeiten"
+
+#, php-format
+msgid "Remind %d person"
+msgid_plural "Remind %d people"
+msgstr[0] "%d Person erinnern"
+msgstr[1] "%d Personen erinnern"
