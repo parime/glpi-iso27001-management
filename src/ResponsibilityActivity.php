@@ -158,11 +158,17 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'audit_programme'            => __('Planning of the internal audit programme', 'grcmanager'),
             'document_control'           => __('Management of ISMS documents and records', 'grcmanager'),
             'corrective_actions'         => __('Nonconformities and corrective actions', 'grcmanager'),
-            'regulatory_watch'           => __('Monitoring of legal, regulatory and standard requirements', 'grcmanager'),
+            'regulatory_watch'           => __(
+                'Monitoring of legal, regulatory and standard requirements',
+                'grcmanager'
+            ),
             'joiners_leavers'            => __('Arrivals, moves and departures of staff', 'grcmanager'),
             'information_classification' => __('Classification and labelling of information', 'grcmanager'),
             'breach_notification'        => __('Notification of personal data breaches', 'grcmanager'),
-            'isms_communication'         => __('Crisis communication and external communication of the ISMS', 'grcmanager'),
+            'isms_communication'         => __(
+                'Crisis communication and external communication of the ISMS',
+                'grcmanager'
+            ),
             'security_testing'           => __('Penetration tests and security assessments', 'grcmanager'),
             'physical_incidents'         => __('Handling of physical security incidents', 'grcmanager'),
         ];

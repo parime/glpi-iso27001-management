@@ -236,7 +236,10 @@ final class ResponsibilityActivityTest extends GrcmanagerIntegrationTestCase
         $renamed->update(['id' => $renamed->getID(), 'name' => 'PHPUnit appréciation des risques Exemple']);
         // Installation antérieure : suivi absent, une activité d'origine et une nouvelle supprimées.
         $DB->delete($table, ['default_key' => ['backups', 'isms_scope']]);
-        \Config::deleteConfigurationValues(ResponsibilityActivity::CONFIG_CONTEXT, [ResponsibilityActivity::OFFERED_KEYS]);
+        \Config::deleteConfigurationValues(
+            ResponsibilityActivity::CONFIG_CONTEXT,
+            [ResponsibilityActivity::OFFERED_KEYS]
+        );
 
         $this->assertSame(1, ResponsibilityActivity::offerNewDefaults());
         $this->assertSame(1, countElementsInTable($table, ['default_key' => 'isms_scope']));
