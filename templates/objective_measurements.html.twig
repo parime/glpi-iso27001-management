@@ -14,8 +14,8 @@
  #}
 {# Historique des mesures d'un objectif (issue #199 : passé de PHP à Twig). Hors du formulaire de
    l'objectif : ces mini formulaires postent vers front/objectivemeasurement.form.php. #}
-<div class="card mt-3"><div class="card-body">
-   <h3>{{ __('Measurement history', 'grcmanager') }}</h3>
+<div class="card mt-3 grcmanager-governance"><div class="card-body">
+   <h2 class="h3">{{ __('Measurement history', 'grcmanager') }}</h2>
    {% if can_edit %}
       <form method="post" action="{{ action }}" class="mb-3">
          <input type="hidden" name="plugin_grcmanager_objectives_id" value="{{ objective_id }}">
