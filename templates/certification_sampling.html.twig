@@ -16,10 +16,10 @@
    (processus x années du cycle), cases rattachées à l'audit de certification de chaque année, et
    processus échantillonnés de l'audit de l'année. #}
 {% set p = plan %}
-<div class="container-fluid" id="grc-certification-sampling">
+<div class="container-fluid grcmanager-audits" id="grc-certification-sampling">
    <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-table-options me-2"></i>{{ __('Sampling programme of the certification body', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-table-options me-2"></i>{{ __('Sampling programme of the certification body', 'grcmanager') }}</h2>
          <div class="card-actions d-flex gap-2">
             {% if new_audit_url %}<a href="{{ new_audit_url }}" class="btn btn-sm btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add an audit', 'grcmanager') }}</a>{% endif %}
             {% if findings_url %}<a href="{{ findings_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-certificate-2 me-1"></i>{{ __('Findings of previous audits', 'grcmanager') }}</a>{% endif %}
@@ -118,7 +118,7 @@
 
    <div class="card mb-3" id="grc-sampling-year">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-calendar-event me-2"></i>{{ __('Audit of the year', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-calendar-event me-2"></i>{{ __('Audit of the year', 'grcmanager') }}</h2>
          {% if year_audit %}
             <div class="card-actions"><a href="{{ year_audit.getLinkURL() }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-certificate me-1"></i>{{ year_audit.fields['title'] }}</a></div>
          {% endif %}

@@ -13,11 +13,11 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #772 : constats des audits de certification précédents et état de leur levée. Lecture seule. #}
-<div class="container-fluid my-2" id="grc-certification-findings">
+<div class="container-fluid my-2 grcmanager-audits" id="grc-certification-findings">
    <div class="row g-3">
       <div class="col-lg-8">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-bar me-2"></i>{{ __('Lifting status', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-bar me-2"></i>{{ __('Lifting status', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <div class="d-flex flex-wrap gap-2 mb-2">
                   <span class="badge {{ summary.open > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} fs-5" id="grc-certification-open">
@@ -36,7 +36,7 @@
       </div>
       <div class="col-lg-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-filter me-2"></i>{{ __('Display', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-filter me-2"></i>{{ __('Display', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <form method="get" action="{{ page_url }}" class="d-flex flex-column gap-2">
                   <select name="audit" class="form-select" aria-label="{{ __('Certification audit', 'grcmanager') }}">
@@ -80,7 +80,7 @@
    {% for audit in audits %}
       <div class="card mt-3 grc-certification-audit" data-audit="{{ audit.id }}">
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
-            <h3 class="card-title mb-0"><i class="ti ti-certificate me-2"></i><a href="{{ audit.url }}">{{ audit.title }}</a></h3>
+            <h2 class="card-title mb-0"><i class="ti ti-certificate me-2"></i><a href="{{ audit.url }}">{{ audit.title }}</a></h2>
             <span class="badge bg-purple-lt">{{ audit.type_label }}</span>
             <span class="text-muted small">
                {% if audit.body %}{{ audit.body }}{% endif %}

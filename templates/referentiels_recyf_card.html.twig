@@ -15,7 +15,7 @@
 {# Issue #599 : carte ReCyF (NIS2 France) de la page Référentiels, avec l'accès au registre. #}
 <div class="card mb-3" id="grcmanager-ref-recyf">
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <h3 class="card-title mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('NIS2 France: Cyber France framework of ANSSI (ReCyF %s)', 'grcmanager')|format(recyf.version) }}</h3>
+    <h2 class="card-title mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('NIS2 France: Cyber France framework of ANSSI (ReCyF %s)', 'grcmanager')|format(recyf.version) }}</h2>
     <div class="d-flex flex-wrap gap-2">
       {% if recyf.has_register %}
         <a class="btn btn-primary btn-sm" href="{{ recyf.register_url }}"><i class="ti ti-list-check me-1"></i>{{ __('Open the ReCyF register', 'grcmanager') }}</a>

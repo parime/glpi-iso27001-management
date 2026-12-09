@@ -15,7 +15,7 @@
 {# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
 {% import '@grcmanager/dora/_macros.html.twig' as m %}
 
-<div class="container-fluid grc-dora-register">
+<div class="container-fluid grc-dora-register grcmanager-controls">
    {% if not can_view_contracts %}
       <div class="alert alert-warning"><i class="ti ti-lock me-1"></i>{{ __('You need read access to contracts and suppliers to see the register.', 'grcmanager') }}</div>
    {% endif %}
@@ -31,7 +31,7 @@
    {# ---------------------------------------------------------------- Champs manquants #}
    <div class="card mb-3" id="grc-dora-completeness">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Missing fields before the export', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Missing fields before the export', 'grcmanager') }}</h2>
          <div class="card-actions">{{ m.rate(completeness.rate) }}</div>
       </div>
       <div class="card-body">
@@ -64,7 +64,7 @@
    {# ---------------------------------------------------------------- Accords #}
    <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-file-certificate me-2"></i>{{ __('Contractual arrangements', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-file-certificate me-2"></i>{{ __('Contractual arrangements', 'grcmanager') }}</h2>
          <div class="card-actions"><a href="{{ contract_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-list me-1"></i>{{ __('All contracts', 'grcmanager') }}</a></div>
       </div>
       <div class="card-body">
@@ -121,7 +121,7 @@
             (onglet Référentiels) ; ici, un résumé, ce qui manque et le lien « Régler ». #}
          {% set entity_issues = completeness.issues|filter(i => i.scope == 'entity') %}
          <div class="card h-100" id="grc-dora-settings">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-building-bank me-2"></i>{{ __('Financial entity maintaining the register', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_01.01 / B_01.02</span></h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-building-bank me-2"></i>{{ __('Financial entity maintaining the register', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_01.01 / B_01.02</span></h2></div>
             <div class="card-body">
                <dl class="row mb-2" id="grc-dora-entity-summary">
                   <dt class="col-5">{{ __('Legal name of the financial entity', 'grcmanager') }}</dt>
@@ -146,7 +146,7 @@
       <div class="col-12 col-xxl-7">
          <div class="card h-100" id="grc-dora-export">
             <div class="card-header">
-               <h3 class="card-title"><i class="ti ti-file-export me-2"></i>{{ __('Export for the supervisor', 'grcmanager') }}</h3>
+               <h2 class="card-title"><i class="ti ti-file-export me-2"></i>{{ __('Export for the supervisor', 'grcmanager') }}</h2>
                {% if zip_available %}
                   <div class="card-actions"><a href="{{ zip_url }}" class="btn btn-primary btn-sm" id="grc-dora-export-zip"><i class="ti ti-file-zip me-1"></i>{{ __('Download all the templates (ZIP)', 'grcmanager') }}</a></div>
                {% endif %}

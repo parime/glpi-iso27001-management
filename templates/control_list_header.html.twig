@@ -15,7 +15,7 @@
 {# En-tête de la liste des mesures de l'Annexe A : SoA, exports, approbation (issue #199 : passé de PHP à Twig) #}
 {# Issue #536 : périmètre de la SoA affichée (entité GLPI), et création de la SoA propre à l'entité. #}
 {% if perimeter %}
-   <div class="card mb-2">
+   <div class="card mb-2 grcmanager-controls">
       <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
          <div>
             <i class="ti ti-sitemap me-2"></i>
@@ -63,7 +63,7 @@
 {# Issue #609 : synthèse de la SoA par thème ; mises en œuvre, en cours et prévues parmi les mesures applicables. #}
 {% if theme_summary is not empty %}
    {% set totals = theme_summary.totals %}
-   <div class="card mb-2">
+   <div class="card mb-2 grcmanager-controls">
       <div class="card-header py-2">
          <a class="d-flex align-items-center text-reset text-decoration-none w-100" data-bs-toggle="collapse" href="#grcmanager-theme-summary" role="button" aria-expanded="false" aria-controls="grcmanager-theme-summary">
             <i class="ti ti-layout-list me-2"></i>
@@ -122,7 +122,7 @@
 {% endif %}
 {# Issue #610 : synthèse de la SoA par attribut des mesures (ISO/IEC 27002:2022), mesures non applicables écartées. #}
 {% if attribute_summary is not empty %}
-   <div class="card mb-2">
+   <div class="card mb-2 grcmanager-controls">
       <div class="card-header py-2">
          <a class="d-flex align-items-center text-reset text-decoration-none w-100" data-bs-toggle="collapse" href="#grcmanager-attribute-summary" role="button" aria-expanded="false" aria-controls="grcmanager-attribute-summary">
             <i class="ti ti-chart-bar me-2"></i>
