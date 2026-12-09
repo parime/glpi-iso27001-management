@@ -53,6 +53,22 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * - jeton d'application (client credentials, portée « /.default ») :
  *   https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow
  *
+ * Issue #839 : la même application lit aussi Microsoft Intune (par Graph) et l'API de Microsoft
+ * Defender for Endpoint (autre ressource, autre jeton : forDefender()) :
+ * - appareils gérés, permission d'application DeviceManagementManagedDevices.Read.All, licence
+ *   Intune active exigée :
+ *   https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0
+ * - jeton de l'API Defender : portée « https://api.securitycenter.microsoft.com/.default » (« Some
+ *   Microsoft Defender for Endpoint APIs continue to require access tokens issued for the legacy
+ *   resource »), appels sur https://api.security.microsoft.com :
+ *   https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-create-app-webapp
+ * - machines, permission d'application Machine.Read.All, $top au plus 10 000, $skip :
+ *   https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines
+ * - vulnérabilités par machine, permission d'application Vulnerability.Read.All :
+ *   https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines
+ * - erreurs de l'API Defender (« DisabledFeature », 403 : fonction du locataire non activée ;
+ *   429 avec Retry-After en secondes) : https://learn.microsoft.com/en-us/defender-endpoint/api/common-errors
+ *
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  */
@@ -70,6 +86,27 @@ final class EntraGraphClient implements MfaDirectoryReader
     public const NON_PREMIUM_CODE = 'Authentication_RequestFromNonPremiumTenantOrB2CTenant';
 
     public const V1 = self::GRAPH_BASE . 'v1.0/';
+
+    /**
+     * #839 : API de Microsoft Defender for Endpoint (adresse des exemples de la documentation) et
+     * portée du jeton (ressource historique exigée par certaines de ses API), d'après
+     * https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-create-app-webapp.
+     */
+    public const DEFENDER_BASE = 'https://api.security.microsoft.com/';
+    public const DEFENDER_API = self::DEFENDER_BASE . 'api/';
+    public const DEFENDER_SCOPE = 'https://api.securitycenter.microsoft.com/.default';
+
+    /**
+     * #839 : code d'erreur de l'API Defender « Tenant feature isn't enabled » (403), lu comme une
+     * licence ou un service absent (https://learn.microsoft.com/en-us/defender-endpoint/api/common-errors).
+     */
+    public const DEFENDER_DISABLED_CODE = 'DisabledFeature';
+
+    /**
+     * #839 : appareils gérés par Intune
+     * (https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0).
+     */
+    public const INTUNE_DEVICES_URL = self::V1 . 'deviceManagement/managedDevices';
 
     /**
      * Groupes qui portent une équipe Teams, filtre documenté (encodé pour l'adresse) :
@@ -90,29 +127,57 @@ final class EntraGraphClient implements MfaDirectoryReader
      * - équipes : https://learn.microsoft.com/en-us/graph/teams-list-all-teams et
      *   https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0
      *
-     * @var array<string, array{url: string, permission: string, license: bool, feature: string}>
+     * #839 : « license » donne la licence exigée (vide : aucune ; entra_p1, intune, defender,
+     * defender_vm), « api » la ressource interrogée (graph par défaut, defender : API de Defender for
+     * Endpoint, permissions de l'API « WindowsDefenderATP »). Fonctions intune et defender :
+     * - appareils Intune :
+     *   https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0
+     * - machines Defender : https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines
+     * - vulnérabilités Defender (gestion des vulnérabilités, comprise dans Defender for Endpoint
+     *   Plan 2 : https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-prerequisites) :
+     *   https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines
+     *
+     * @var array<string, array{url: string, permission: string, license: string, feature: string, api?: string}>
      */
     public const PREREQUISITES = [
         'mfa_report'   => [
-            'url' => self::REPORT_URL, 'permission' => 'AuditLog.Read.All', 'license' => true, 'feature' => 'mfa',
+            'url' => self::REPORT_URL, 'permission' => 'AuditLog.Read.All', 'license' => 'entra_p1',
+            'feature' => 'mfa',
         ],
         'organization' => [
             'url'        => self::V1 . 'organization?$select=verifiedDomains',
-            'permission' => 'Organization.Read.All', 'license' => false, 'feature' => 'shares',
+            'permission' => 'Organization.Read.All', 'license' => '', 'feature' => 'shares',
         ],
         'sites'        => [
-            'url' => self::V1 . 'sites/getAllSites', 'permission' => 'Sites.Read.All', 'license' => false,
+            'url' => self::V1 . 'sites/getAllSites', 'permission' => 'Sites.Read.All', 'license' => '',
             'feature' => 'shares',
         ],
         'users'        => [
-            'url' => self::V1 . 'users?$select=id&$top=1', 'permission' => 'User.Read.All', 'license' => false,
+            'url' => self::V1 . 'users?$select=id&$top=1', 'permission' => 'User.Read.All', 'license' => '',
             'feature' => 'shares',
         ],
         'groups'       => [
             'url'        => self::V1 . 'groups?$filter=' . self::TEAM_FILTER . '&$select=id&$top=1',
-            'permission' => 'GroupMember.Read.All', 'license' => false, 'feature' => 'shares',
+            'permission' => 'GroupMember.Read.All', 'license' => '', 'feature' => 'shares',
+        ],
+        'intune_devices' => [
+            'url'        => self::INTUNE_DEVICES_URL,
+            'permission' => 'DeviceManagementManagedDevices.Read.All', 'license' => 'intune', 'feature' => 'intune',
+        ],
+        'defender_machines' => [
+            'url'        => self::DEFENDER_API . 'machines?$top=1',
+            'permission' => 'Machine.Read.All', 'license' => 'defender', 'feature' => 'defender',
+            'api'        => 'defender',
+        ],
+        'defender_vulnerabilities' => [
+            'url'        => self::DEFENDER_API . 'vulnerabilities/machinesVulnerabilities?$top=1',
+            'permission' => 'Vulnerability.Read.All', 'license' => 'defender_vm', 'feature' => 'defender',
+            'api'        => 'defender',
         ],
     ];
+
+    /** Fonctions vérifiées par défaut (celles d'avant #839, toujours offertes). */
+    public const BASE_FEATURES = ['mfa', 'shares'];
 
     /** Permission sans requête d'essai (il faut connaître une bibliothèque) : Files.Read.All. */
     public const UNCHECKED_PERMISSIONS = ['Files.Read.All'];
@@ -137,6 +202,14 @@ final class EntraGraphClient implements MfaDirectoryReader
 
     /** Jeton gardé pendant une lecture (jamais écrit ailleurs). */
     private ?string $token = null;
+
+    /** #839 : portée du jeton et adresse de la ressource interrogée (Graph, ou API Defender). */
+    private string $scope = self::SCOPE;
+
+    private string $base = self::GRAPH_BASE;
+
+    /** #839 : codes d'erreur qui signalent une licence ou un service absent. */
+    private string $licenseCode = self::NON_PREMIUM_CODE;
 
     private int $requests = 0;
 
@@ -170,6 +243,38 @@ final class EntraGraphClient implements MfaDirectoryReader
 
             return $response + ['error' => (string) $error];
         };
+    }
+
+    /**
+     * #839 : le même client pour l'API de Microsoft Defender for Endpoint (même application, autre
+     * jeton). Lecture seule, GET sur DEFENDER_BASE ; « DisabledFeature » lu comme ERROR_LICENSE.
+     */
+    public function forDefender(): self
+    {
+        $client = clone $this;
+        $client->scope = self::DEFENDER_SCOPE;
+        $client->base = self::DEFENDER_BASE;
+        $client->licenseCode = self::DEFENDER_DISABLED_CODE;
+        $client->token = null;
+
+        return $client;
+    }
+
+    /**
+     * #839 : lecture par la tâche automatique : attente permise sur les réponses 429 (Retry-After),
+     * dans la limite de SCHEDULED_WAIT secondes au total.
+     */
+    public function allowWaiting(): self
+    {
+        $this->budget = new RetryBudget(self::SCHEDULED_WAIT, $this->sleep);
+
+        return $this;
+    }
+
+    /** Adresse de la ressource interrogée par ce client. */
+    public function base(): string
+    {
+        return $this->base;
     }
 
     /**
@@ -272,8 +377,8 @@ final class EntraGraphClient implements MfaDirectoryReader
                 }
             }
             $link = $page['@odata.nextLink'] ?? null;
-            // Page suivante : seulement sur Graph, jamais vers un autre hôte.
-            $next = is_string($link) && str_starts_with($link, self::GRAPH_BASE) ? $link : null;
+            // Page suivante : seulement sur la ressource interrogée, jamais vers un autre hôte.
+            $next = is_string($link) && str_starts_with($link, $this->base) ? $link : null;
         }
         $out['complete'] = true;
 
@@ -307,21 +412,45 @@ final class EntraGraphClient implements MfaDirectoryReader
      * d'application, licence). Rien n'est enregistré ni écrit dans Microsoft 365. Renvoie, pour
      * chaque clé de PREREQUISITES, le code d'erreur (vide si la requête a répondu). Files.Read.All
      * n'a pas de requête d'essai sans connaître une bibliothèque : il n'est pas vérifié ici.
+     * #839 : seulement les prérequis des fonctions données ; ceux de l'API Defender avec son jeton.
      *
+     * @param list<string> $features
      * @return array<string, string>
      */
-    public function checkPrerequisites(): array
+    public function checkPrerequisites(array $features = self::BASE_FEATURES): array
     {
+        $wanted = array_filter(
+            self::PREREQUISITES,
+            static fn (array $prerequisite): bool => in_array($prerequisite['feature'], $features, true)
+        );
+        $defender = null;
         $out = [];
-        foreach (self::PREREQUISITES as $key => $prerequisite) {
-            $out[$key] = $this->fetchCollection($prerequisite['url'], 1)['error'];
+        $stopped = [];
+        foreach ($wanted as $key => $prerequisite) {
+            $api = $prerequisite['api'] ?? 'graph';
+            if (isset($stopped[$api])) {
+                $out[$key] = $stopped[$api];
+                continue;
+            }
+            $client = $api === 'defender' ? ($defender ??= $this->forDefender()) : $this;
+            $out[$key] = $client->fetchCollection($prerequisite['url'], 1)['error'];
             if (in_array($out[$key], [self::ERROR_CONFIG, self::ERROR_UNAUTHORIZED, self::ERROR_UNREACHABLE], true)) {
-                // Jeton refusé ou Graph injoignable : inutile d'essayer les suivants.
-                return array_fill_keys(array_keys(self::PREREQUISITES), $out[$key]);
+                // Jeton refusé ou ressource injoignable : inutile d'essayer les suivants de la même API.
+                $stopped[$api] = $out[$key];
+                foreach ($wanted as $other => $next) {
+                    if (($next['api'] ?? 'graph') === $api) {
+                        $out[$other] = $out[$key];
+                    }
+                }
             }
         }
 
-        return $out;
+        $ordered = [];
+        foreach (array_keys($wanted) as $key) {
+            $ordered[$key] = $out[$key] ?? '';
+        }
+
+        return $ordered;
     }
 
     /**
@@ -332,7 +461,7 @@ final class EntraGraphClient implements MfaDirectoryReader
         if (!self::isValidTenant($this->tenant) || !self::isValidClientId($this->clientId) || $this->secret === '') {
             return self::ERROR_CONFIG;
         }
-        if (!str_starts_with($url, self::GRAPH_BASE)) {
+        if (!str_starts_with($url, $this->base)) {
             return self::ERROR_INVALID;
         }
         if ($this->token === null) {
@@ -370,7 +499,7 @@ final class EntraGraphClient implements MfaDirectoryReader
             );
         } while ($retry);
         $error = self::errorOf($result['status']);
-        if ($error !== '' && self::graphErrorCode($result['body']) === self::NON_PREMIUM_CODE) {
+        if ($error !== '' && self::graphErrorCode($result['body']) === $this->licenseCode) {
             $error = self::ERROR_LICENSE;
         }
 
@@ -410,7 +539,7 @@ final class EntraGraphClient implements MfaDirectoryReader
                 'grant_type'    => 'client_credentials',
                 'client_id'     => $this->clientId,
                 'client_secret' => $this->secret,
-                'scope'         => self::SCOPE,
+                'scope'         => $this->scope,
             ], '', '&', PHP_QUERY_RFC3986)
         );
         // Locataire, identifiant ou secret refusés : 400 ou 401 selon l'erreur OAuth.
