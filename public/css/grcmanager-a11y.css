@@ -281,6 +281,9 @@ main#page:has(.grcmanager-controls) a.badge {
     justify-content: center;
     min-height: 24px;
     min-width: 24px;
+}
+
+/*
  * 7. Issue #1067 : lignes de tableau « danger » (échéances en retard de « Mon espace », par exemple)
  *    en thème sombre de GLPI : la palette assombrit le fond de la ligne (#642b2b avec darker) mais
  *    garde le texte foncé du thème clair (1,3:1). Texte clair sur ces lignes, rouge pâle pour le
