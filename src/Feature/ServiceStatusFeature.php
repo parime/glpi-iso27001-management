@@ -35,9 +35,12 @@ final class ServiceStatusFeature implements MenuPagesProvider, PageHelpProvider
         return [
             CrisisContinuity::class => [
                 ServiceStatus::class => [
-                    'group'  => __('Communicate', 'grcmanager'),
-                    'after'  => CrisisMessageTemplate::class,
-                    'active' => ServiceStatus::isEnabled(),
+                    'group'          => __('Communicate', 'grcmanager'),
+                    'after'          => CrisisMessageTemplate::class,
+                    'active'         => ServiceStatus::isEnabled(),
+                    // Même onglet replié que les modèles de messages (CrisisContinuitySection).
+                    'tab_group'      => __('Crisis communication', 'grcmanager'),
+                    'tab_group_icon' => 'ti ti-speakerphone',
                 ],
             ],
         ];
