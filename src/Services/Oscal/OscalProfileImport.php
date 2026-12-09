@@ -401,7 +401,8 @@ final class OscalProfileImport
      * @return array{steps: list<array{id: int, code: string, title: string, selection: string,
      *     status_before: string, status: string, justify: bool, values: array<string, array{label: string,
      *     value: string}>, values_json: string, changed: bool}>,
-     *     unknown_ids: list<string>, unknown_params: list<string>, summary: array<string, int>}
+     *     unknown_ids: list<string>, unavailable_ids: list<string>, unknown_params: list<string>,
+     *     summary: array<string, int>}
      */
     public static function plan(array $requirements, array $profile): array
     {
@@ -427,9 +428,11 @@ final class OscalProfileImport
             }
         }
 
-        $unknown = [];
         $all = array_fill_keys(array_keys($requirements), true);
-        $selected = self::selection($profile, $requirements, $keys, $byKey, $children, $all, $unknown, 0);
+        $cited = ['unknown' => [], 'unavailable' => []];
+        $selected = self::selection($profile, $requirements, $keys, $byKey, $children, $all, $cited, 0);
+        $unknown = $cited['unknown'];
+        $unavailable = $cited['unavailable'];
 
         // Paramètres fixés : rattachés à la mesure qui les déclare.
         $values = [];
@@ -493,6 +496,8 @@ final class OscalProfileImport
         return [
             'steps'          => $steps,
             'unknown_ids'    => array_values(array_unique($unknown)),
+            // Issue #1432 : dans le référentiel, mais pas retenues par le profil importé.
+            'unavailable_ids' => array_values(array_diff(array_unique($unavailable), $unknown)),
             'unknown_params' => $unknownParams,
             'summary'        => $summary,
         ];
@@ -552,7 +557,8 @@ final class OscalProfileImport
      * @param array<string, int>    $byKey
      * @param array<int, list<int>> $children
      * @param array<int, true>      $catalog toutes les exigences du référentiel
-     * @param list<string>          $unknown identifiants cités absents
+     * @param array{unknown: list<string>, unavailable: list<string>} $found identifiants cités absents
+     *     du référentiel, ou présents mais non retenus par le profil importé
      * @return array<int, true>
      */
     private static function selection(
@@ -562,18 +568,18 @@ final class OscalProfileImport
         array $byKey,
         array $children,
         array $catalog,
-        array &$unknown,
+        array &$found,
         int $depth
     ): array {
         $selected = [];
         foreach ((array) ($profile['imports'] ?? []) as $import) {
             $nested = $import['profile'] ?? null;
             $available = is_array($nested) && $depth < self::MAX_PROFILE_DEPTH
-                ? self::selection($nested, $requirements, $keys, $byKey, $children, $catalog, $unknown, $depth + 1)
+                ? self::selection($nested, $requirements, $keys, $byKey, $children, $catalog, $found, $depth + 1)
                 : $catalog;
             $included = $import['all'] ? $available : [];
             foreach ($import['include'] as $selector) {
-                $included += self::match($selector, $keys, $byKey, $children, $available, $unknown);
+                $included += self::match($selector, $keys, $byKey, $children, $available, $found);
             }
             // Une mesure retenue fait retenir ses parentes (résolution d'un profil, NIST).
             foreach (array_keys($included) as $index) {
@@ -590,7 +596,7 @@ final class OscalProfileImport
             }
             $excluded = [];
             foreach ($import['exclude'] as $selector) {
-                $excluded += self::match($selector, $keys, $byKey, $children, $available, $unknown);
+                $excluded += self::match($selector, $keys, $byKey, $children, $available, $found);
             }
             $selected += array_diff_key($included, $excluded);
         }
@@ -607,7 +613,7 @@ final class OscalProfileImport
      * @param array<string, int>     $byKey
      * @param array<int, list<int>>  $children
      * @param array<int, true>       $available
-     * @param list<string>           $unknown identifiants cités absents des mesures disponibles
+     * @param array{unknown: list<string>, unavailable: list<string>} $cited identifiants cités absents
      * @return array<int, true>
      */
     private static function match(
@@ -616,13 +622,17 @@ final class OscalProfileImport
         array $byKey,
         array $children,
         array $available,
-        array &$unknown
+        array &$cited
     ): array {
         $found = [];
         foreach ($selector['ids'] as $id) {
             $index = $byKey[$id] ?? $byKey[mb_strtolower($id)] ?? null;
-            if ($index === null || !isset($available[$index])) {
-                $unknown[] = $id;
+            if ($index === null) {
+                $cited['unknown'][] = $id;
+                continue;
+            }
+            if (!isset($available[$index])) {
+                $cited['unavailable'][] = $id;
                 continue;
             }
             $found[$index] = true;

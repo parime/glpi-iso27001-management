@@ -74,11 +74,14 @@
                 </ul>
               </div>
             {% endif %}
-            {% if analysis.unknown_count > 0 or analysis.unknown_params is not empty or analysis.alters > 0 %}
+            {% if analysis.unknown_count > 0 or analysis.unavailable_ids is not empty or analysis.unknown_params is not empty or analysis.alters > 0 %}
               <div class="alert alert-warning d-block">
                 <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Ignored', 'grcmanager') }}</h4>
                 {% if analysis.unknown_count > 0 %}
                   <div class="mb-1">{{ __('%d controls of the profile are not in the framework:', 'grcmanager')|format(analysis.unknown_count) }} {% for id in analysis.unknown_ids %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
+                {% endif %}
+                {% if analysis.unavailable_ids is not empty %}
+                  <div class="mb-1">{{ __('Controls cited but not selected by the imported profile:', 'grcmanager') }} {% for id in analysis.unavailable_ids %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
                 {% endif %}
                 {% if analysis.unknown_params is not empty %}
                   <div class="mb-1">{{ __('Parameters without a control in the framework:', 'grcmanager') }} {% for id in analysis.unknown_params %}<code class="me-1">{{ id }}</code>{% endfor %}</div>

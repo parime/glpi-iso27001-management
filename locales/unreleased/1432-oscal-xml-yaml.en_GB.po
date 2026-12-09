@@ -2,6 +2,9 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Controls cited but not selected by the imported profile:"
+msgstr "Controls cited but not selected by the imported profile:"
+
 #, php-format
 msgid "A profile that imports other profiles: select it together with the profiles it imports (%d files at most). The catalog is the chosen framework."
 msgstr "A profile that imports other profiles: select it together with the profiles it imports (%d files at most). The catalogue is the chosen framework."

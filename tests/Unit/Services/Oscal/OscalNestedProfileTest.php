@@ -146,7 +146,9 @@ final class OscalNestedProfileTest extends TestCase
             self::selections($resolved)
         );
         $plan = OscalProfileImport::plan(self::requirements(), $resolved);
-        self::assertSame(['s1.1.2'], $plan['unknown_ids']);
+        // s1.1.2 est dans le référentiel, mais le profil importé ne la retient pas.
+        self::assertSame([], $plan['unknown_ids']);
+        self::assertSame(['s1.1.2'], $plan['unavailable_ids']);
         // Libellé fixé par le profil importé, valeur par le profil qui l'importe.
         self::assertSame(
             ['label' => 'a duration (maximum 30 minutes)', 'value' => '15 minutes'],

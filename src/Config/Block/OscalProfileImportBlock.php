@@ -177,6 +177,7 @@ final class OscalProfileImportBlock extends ConfigBlock
                 'unknown_ids'    => $plan !== null ? array_slice($plan['unknown_ids'], 0, 50) : [],
                 'unknown_count'  => $plan !== null ? count($plan['unknown_ids']) : 0,
                 'unknown_params' => $plan !== null ? array_slice($plan['unknown_params'], 0, 50) : [],
+                'unavailable_ids' => $plan !== null ? array_slice($plan['unavailable_ids'], 0, 50) : [],
                 // Aucune mesure du profil dans le référentiel : mauvais référentiel, rien à appliquer
                 // (sinon toutes ses exigences seraient proposées « non applicables »).
                 'applicable'     => $plan !== null && $plan['summary']['selected'] > 0,
