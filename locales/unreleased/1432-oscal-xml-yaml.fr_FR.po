@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Controls cited but not selected by the imported profile:"
+msgstr "Mesures citées mais non retenues par le profil importé :"
+
+#, php-format
+msgid "A profile that imports other profiles: select it together with the profiles it imports (%d files at most). The catalog is the chosen framework."
+msgstr "Un profil qui importe d'autres profils : sélectionnez-le avec les profils qu'il importe (%d fichiers au plus). Le catalogue est le référentiel choisi."
+
+#, php-format
+msgid "Catalog sent: %s, the profile is applied to the chosen framework"
+msgstr "Catalogue envoyé : %s, le profil s'applique au référentiel choisi"
+
+msgid "Catalog: the chosen framework"
+msgstr "Catalogue : le référentiel choisi"
+
+msgid "Choose a CSV or OSCAL (JSON, XML or YAML) file of 2 MB at most."
+msgstr "Choisissez un fichier CSV ou OSCAL (JSON, XML ou YAML) de 2 Mo au plus."
+
+#, php-format
+msgid "Choose the OSCAL profile and the profiles it imports: %d files of 2 MB at most."
+msgstr "Choisissez le profil OSCAL et les profils qu'il importe : %d fichiers de 2 Mo au plus."
+
+msgid "Imports of the profile (no address is opened):"
+msgstr "Imports du profil (aucune adresse n'est ouverte) :"
+
+msgid "OSCAL catalog (JSON, XML or YAML)"
+msgstr "Catalogue OSCAL (JSON, XML ou YAML)"
+
+msgid "OSCAL profile (JSON, XML or YAML)"
+msgstr "Profil OSCAL (JSON, XML ou YAML)"
+
+#, php-format
+msgid "Profile sent: %s"
+msgstr "Profil envoyé : %s"
+
+#, php-format
+msgid "Profiles imported over more than %s levels."
+msgstr "Profils importés sur plus de %s niveaux."
+
+#, php-format
+msgid "Several profiles are imported by no other one (%s): send only one profile and those it imports."
+msgstr "Plusieurs profils ne sont importés par aucun autre (%s) : envoyez un seul profil et ceux qu'il importe."
+
+msgid "The file is not valid XML."
+msgstr "Le fichier n'est pas un XML valide."
+
+msgid "The file is not valid YAML."
+msgstr "Le fichier n'est pas un YAML valide."
+
+#, php-format
+msgid "The profile imports itself, directly or through another profile: %s"
+msgstr "Le profil s'importe lui-même, directement ou par un autre profil : %s"
+
+msgid "The three official OSCAL formats are accepted, recognised from the content of the file."
+msgstr "Les trois formats officiels d'OSCAL sont acceptés, reconnus d'après le contenu du fichier."
+
+msgid "XML files with a DOCTYPE or entity declaration are refused (protection against external entities)."
+msgstr "Les fichiers XML avec une déclaration DOCTYPE ou d'entité sont refusés (protection contre les entités externes)."
