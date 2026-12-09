@@ -74,7 +74,8 @@ class ResponsibilityAcknowledgement extends CommonDBTM
     {
         global $CFG_GLPI;
 
-        return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/responsibilityacknowledgement.form.php';
+        return ($full ? $CFG_GLPI['root_doc'] : '')
+            . '/plugins/grcmanager/front/responsibilityacknowledgement.form.php';
     }
 
     /** Bloc « Mes responsabilités » de « Mon espace GRC ». */
