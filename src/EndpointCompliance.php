@@ -301,6 +301,10 @@ class EndpointCompliance extends CommonGLPI
                 continue;
             }
             self::store($source, $fetch['devices'], $now);
+            if ($source === Settings::SOURCE_DEFENDER) {
+                // Issue #1410 : couples machine et CVE versés dans le suivi des vulnérabilités du parc.
+                DefenderVulnerability::store($fetch['findings'] ?? [], $now);
+            }
             $count = count($fetch['devices']);
             $result['sources'][$source] = ['error' => '', 'devices' => $count];
             Settings::saveLastRead($source, ['date' => $now, 'error' => '', 'devices' => $count, 'failed_at' => '']);
@@ -449,6 +453,8 @@ class EndpointCompliance extends CommonGLPI
             $DB->delete(EndpointComplianceTables::TABLE, ['source' => $source]);
             Settings::saveLastRead($source, []);
         }
+        // Issue #1410 : la source Defender est aussi retirée du suivi des vulnérabilités du parc.
+        DefenderVulnerability::withdraw();
         AuditLog::record('purge', self::class, 0, 0, 'success', []);
         self::reset();
 

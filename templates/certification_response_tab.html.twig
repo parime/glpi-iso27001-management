@@ -12,10 +12,13 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1071 : repère de la rubrique « Audits et amélioration » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-audits" hidden></div>
 {# Issue #772, lot 3 : onglet « Réponse à l'organisme » d'un audit de certification. #}
 <div id="grc-certification-response-tab">
 <div class="alert alert-info">
-   <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h4>
+   <h2 class="alert-title h4"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h2>
    <div>{{ __('After the audit, the certification body asks you to send an action plan for each nonconformity (correction, root cause, corrective action), then the evidence that it is lifted, each within a deadline. This tab shows what is still to send and produces the action plan to send to the body.', 'grcmanager') }}</div>
    <div class="mt-1 small">{{ __('Enter the deadlines in the audit form, and the sending dates and the decision of the body in each finding. Nothing is changed automatically.', 'grcmanager') }}</div>
 </div>

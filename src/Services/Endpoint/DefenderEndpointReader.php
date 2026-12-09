@@ -68,23 +68,65 @@ final class DefenderEndpointReader
     }
 
     /**
-     * @return array{devices: list<array<string, mixed>>, error: string}
+     * Issue #1410 : « findings » garde chaque couple machine et CVE (findings()), pour le suivi des
+     * vulnérabilités du parc.
+     *
+     * @return array{devices: list<array<string, mixed>>, error: string,
+     *     findings: list<array{machine: string, cve: string, severity: string, application: string,
+     *     version: string, fixing_kb: string}>}
      */
     public function read(int $maxPages = self::MAX_PAGES): array
     {
         $machines = $this->collect(self::MACHINES_PATH, $maxPages, true);
         if ($machines['error'] !== '') {
-            return ['devices' => [], 'error' => $machines['error']];
+            return ['devices' => [], 'error' => $machines['error'], 'findings' => []];
         }
         $vulnerabilities = $this->collect(self::VULNERABILITIES_PATH, $maxPages, false);
         if ($vulnerabilities['error'] !== '') {
-            return ['devices' => [], 'error' => $vulnerabilities['error']];
+            return ['devices' => [], 'error' => $vulnerabilities['error'], 'findings' => []];
         }
 
         return [
-            'devices' => self::devices($machines['items'], Rules::vulnerabilitiesByMachine($vulnerabilities['items'])),
-            'error'   => '',
+            'devices'  => self::devices($machines['items'], Rules::vulnerabilitiesByMachine($vulnerabilities['items'])),
+            'error'    => '',
+            'findings' => self::findings($vulnerabilities['items']),
         ];
+    }
+
+    /**
+     * Issue #1410 : couples machine et CVE de machinesVulnerabilities, avec les propriétés
+     * documentées (https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines) :
+     * machineId, cveId, severity (gravité de Defender, sans score CVSS), productVendor, productName,
+     * productVersion, fixingKbId (null sans correctif KB). Une ligne par logiciel touché : la même
+     * CVE peut donc revenir pour plusieurs logiciels d'une machine. Les lignes sans machine ou sans
+     * identifiant CVE valide sont ignorées.
+     *
+     * @param list<array<string, mixed>> $items
+     * @return list<array{machine: string, cve: string, severity: string, application: string,
+     *     version: string, fixing_kb: string}>
+     */
+    public static function findings(array $items): array
+    {
+        $str = static fn (array $item, string $key, int $length = 255): string => is_scalar($item[$key] ?? null)
+            ? mb_substr(trim((string) $item[$key]), 0, $length) : '';
+        $findings = [];
+        foreach ($items as $item) {
+            $machine = $str($item, 'machineId', 64);
+            $cve = strtoupper($str($item, 'cveId', 20));
+            if ($machine === '' || preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) !== 1) {
+                continue;
+            }
+            $findings[] = [
+                'machine'     => $machine,
+                'cve'         => $cve,
+                'severity'    => strtolower(Rules::enum($item['severity'] ?? null, Rules::SEVERITIES)),
+                'application' => trim($str($item, 'productVendor', 100) . ' ' . $str($item, 'productName', 150)),
+                'version'     => $str($item, 'productVersion', 100),
+                'fixing_kb'   => $str($item, 'fixingKbId', 32),
+            ];
+        }
+
+        return $findings;
     }
 
     /**

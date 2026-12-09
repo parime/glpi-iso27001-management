@@ -18,11 +18,11 @@
 {% set evaluated = summary.evaluated %}
 {% set done_width = evaluated > 0 ? (summary.counts.done * 100 / evaluated)|round : 0 %}
 {% set partial_width = evaluated > 0 ? (summary.counts.partial * 100 / evaluated)|round : 0 %}
-<div class="container-fluid my-2" id="grc-readiness">
+<div class="container-fluid my-2 grcmanager-audits" id="grc-readiness">
    <div class="row g-3">
       <div class="col-md-6 col-xl-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-certificate me-2"></i>{{ __('Readiness score', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-certificate me-2"></i>{{ __('Readiness score', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <div class="d-flex align-items-baseline gap-2">
                   <div class="display-6 fw-bold text-{{ summary.color }}" id="grc-readiness-score">{{ summary.score is null ? '-' : summary.score ~ ' / 100' }}</div>
@@ -37,7 +37,7 @@
       </div>
       <div class="col-md-6 col-xl-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Steps', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Steps', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <div class="d-flex flex-wrap gap-2 mb-3">
                   {% for key, style in styles %}
@@ -53,7 +53,7 @@
       </div>
       <div class="col-xl-4">
          <div class="card h-100 {{ summary.next ? 'border-primary' : 'border-success' }}">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-flag me-2"></i>{{ __('Next step', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-flag me-2"></i>{{ __('Next step', 'grcmanager') }}</h2></div>
             <div class="card-body">
                {% if summary.next %}
                   <p class="mb-1"><strong>{{ summary.next.number }}. {{ summary.next.title }}</strong>
@@ -78,7 +78,7 @@
    <div class="row g-3 mt-0">
       <div class="col-xl-6">
          <div class="card h-100" id="grc-readiness-plan" data-mode="{{ plan.mode }}">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-calendar-event me-2"></i>{{ __('Target date and advised deadlines', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-calendar-event me-2"></i>{{ __('Target date and advised deadlines', 'grcmanager') }}</h2></div>
             <div class="card-body">
                {% if plan.target %}
                   <p class="mb-1 fs-4" id="grc-readiness-target" data-source="{{ plan.target.source }}" data-date="{{ plan.target.date }}">
@@ -125,7 +125,7 @@
       </div>
       <div class="col-xl-6">
          <div class="card h-100" id="grc-readiness-cycle">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-repeat me-2"></i>{{ __('Maintenance cycle', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-repeat me-2"></i>{{ __('Maintenance cycle', 'grcmanager') }}</h2></div>
             <div class="card-body">
                {% if maintenance %}
                   <p class="mb-2"><strong>{{ __('Certified on %s', 'grcmanager')|format(plan.certified) }}</strong>
@@ -167,7 +167,7 @@
    {% for phase in phases %}
       <div class="card mt-3 grc-readiness-phase" data-phase="{{ phase.key }}">
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
-            <h3 class="card-title mb-0"><i class="ti {{ phase.icon }} me-2"></i>{{ phase.label }}</h3>
+            <h2 class="card-title mb-0"><i class="ti {{ phase.icon }} me-2"></i>{{ phase.label }}</h2>
             <span class="text-muted small">{{ phase.summary }}</span>
             <span class="ms-auto d-flex gap-1">
                {% for key in ['done', 'partial', 'todo'] %}
