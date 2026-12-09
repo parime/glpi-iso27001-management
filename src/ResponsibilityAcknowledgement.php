@@ -238,7 +238,7 @@ class ResponsibilityAcknowledgement extends CommonDBTM
                 'label'         => ResponsibilityActivity::label($activity),
                 'name'          => (string) $activity['name'],
                 'default_key'   => (string) $activity['default_key'],
-                'roles'         => array_values($roles),
+                'roles'         => $roles,
                 'groups'        => array_values(array_filter($groups)),
                 'direct'        => $direct,
             ];

@@ -3,6 +3,7 @@
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
 # Chacun voit et confirme ses propres affectations depuis « Mon espace GRC », sans droit sur le
 # plugin ; la relance des personnes en attente exige le droit de modifier la matrice.
+# Page testee : front/responsibilityacknowledgement.form.php
 ACK_URL="$P/responsibilityacknowledgement.form.php"
 case $ROLE in
   none)
