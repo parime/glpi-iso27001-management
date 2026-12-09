@@ -31,12 +31,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     throw new \Glpi\Exception\Http\BadRequestHttpException();
 }
 $entityId = (int) ($_POST['entities_id'] ?? -1);
-if (!PolicyConditions::canUseEntity($entityId)) {
+if ($entityId < 0 || !Session::haveAccessToEntity($entityId)) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 // Texte d'une politique : borné, comme le champ de la fiche.
 $text = mb_substr((string) ($_POST['description'] ?? ''), 0, 200000);
 
+// Fragment HTML inséré dans la fiche de la politique, pas un écran : pas d'en-tête GLPI.
+header('Content-Type: text/html; charset=UTF-8');
 TemplateRenderer::getInstance()->display('@grcmanager/_policy_conditions_preview.html.twig', [
     'condition_preview' => PolicyConditionalText::hasMarkers($text)
         ? PolicyConditions::preview($text, $entityId)
