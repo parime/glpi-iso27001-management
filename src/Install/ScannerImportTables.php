@@ -31,6 +31,10 @@ use Migration;
  * apparus (ou réapparus) et persistants comptés par import, à côté des corrigés ; origine du score
  * de chaque constat (CVSS v3, v2, niveau de l'outil ou inconnu).
  *
+ * Issue #1439 : tests d'intrusion et analyses applicatives (ZAP, Nuclei, Nmap, Burp, CSV générique,
+ * saisie manuelle) : adresse et confiance de chaque constat, contre-test daté (date, résultat,
+ * commentaire, auteur) qui clôt un constat corrigé.
+ *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation. Aucune autre table n'est
  * modifiée.
  */
@@ -101,6 +105,12 @@ final class ScannerImportTables implements FeatureTables
                 `date_resolved` timestamp NULL DEFAULT NULL,
                 `" . self::FK . "` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Dernier import qui l a vu',
                 `tickets_id` int {$keySign} NOT NULL DEFAULT 0,
+                `location` varchar(255) NOT NULL DEFAULT '' COMMENT 'Adresse ou chemin concerne',
+                `confidence` varchar(16) NOT NULL DEFAULT '' COMMENT 'Confiance donnee par l outil',
+                `retest_date` date DEFAULT NULL COMMENT 'Dernier contre-test',
+                `retest_result` varchar(16) NOT NULL DEFAULT '' COMMENT 'fixed ou present',
+                `retest_comment` text,
+                `retest_users_id` int {$keySign} NOT NULL DEFAULT 0,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `finding` (`entities_id`, `finding_key`),
                 KEY `host` (`host`),
@@ -132,6 +142,31 @@ final class ScannerImportTables implements FeatureTables
             ]);
             $migration->migrationOneTable(self::FINDINGS);
         }
+        self::migrateRetest($migration);
+    }
+
+    /**
+     * Issue #1439 : adresse, confiance et contre-test des constats.
+     */
+    private static function migrateRetest(Migration $migration): void
+    {
+        global $DB;
+
+        if (!$DB->tableExists(self::FINDINGS) || $DB->fieldExists(self::FINDINGS, 'retest_date')) {
+            return;
+        }
+        $keySign = \DBConnection::getDefaultPrimaryKeySignOption();
+        $migration->addField(self::FINDINGS, 'location', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'tickets_id']);
+        $migration->addField(self::FINDINGS, 'confidence', "varchar(16) NOT NULL DEFAULT ''", ['after' => 'location']);
+        $migration->addField(self::FINDINGS, 'retest_date', 'date DEFAULT NULL', ['after' => 'confidence']);
+        $migration->addField(self::FINDINGS, 'retest_result', "varchar(16) NOT NULL DEFAULT ''", [
+            'after' => 'retest_date',
+        ]);
+        $migration->addField(self::FINDINGS, 'retest_comment', 'text', ['after' => 'retest_result']);
+        $migration->addField(self::FINDINGS, 'retest_users_id', "int {$keySign} NOT NULL DEFAULT 0", [
+            'after' => 'retest_comment',
+        ]);
+        $migration->migrationOneTable(self::FINDINGS);
     }
 
     public static function uninstall(Migration $migration): void

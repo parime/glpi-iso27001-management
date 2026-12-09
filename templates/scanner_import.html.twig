@@ -15,12 +15,15 @@
 {# Issue #543 : rapports de scanners de vulnérabilités importés (A.8.8), dans les entités de la
    personne. Le contenu des rapports est non fiable : il n'est affiché qu'échappé par Twig.
    Issue #841 : formats Nessus, Qualys et InsightVM, suivi d'un import à l'autre, délai de correction
-   de la politique du plugin, CVE déjà connues du parc et doublons d'un autre scanner. #}
+   de la politique du plugin, CVE déjà connues du parc et doublons d'un autre scanner.
+   Issue #1439 : tests d'intrusion et analyses applicatives (ZAP, Nuclei, Nmap, Burp, CSV générique),
+   saisie manuelle, adresse et confiance, contre-test daté qui clôt un constat. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% macro level(row, levels) %}
    {% set info = levels[row.level] ?? {'label': row.level, 'color': 'secondary'} %}
-   {% set exact = row.score_source not in ['tool', 'unknown'] %}
-   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis text-nowrap"{% if not exact %} title="{{ row.score_source == 'unknown' ? __('No CVSS score in the report: severity treated as medium, like any unknown severity in the plugin.', 'grcmanager') : __('Level given by the scanner, without a CVSS score of the same level in the report.', 'grcmanager') }}"{% endif %}><i class="ti ti-alert-triangle me-1"></i>{{ info.label }}{% if exact %} {{ row.severity|number_format(1) }}{% else %} <i class="ti ti-help-circle"></i>{% endif %}</span>
+   {% set exact = row.score_source not in ['tool', 'unknown', 'exposure'] %}
+   {% set hint = row.score_source == 'unknown' ? __('No CVSS score in the report: severity treated as medium, like any unknown severity in the plugin.', 'grcmanager') : (row.score_source == 'exposure' ? __('Open port found by Nmap, which gives no severity: low by convention of the plugin. Check that this service is expected.', 'grcmanager') : __('Level given by the scanner, without a CVSS score of the same level in the report.', 'grcmanager')) %}
+   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis text-nowrap"{% if not exact %} title="{{ hint }}"{% endif %}><i class="ti ti-alert-triangle me-1"></i>{{ info.label }}{% if exact %} {{ row.severity|number_format(1) }}{% else %} <i class="ti ti-help-circle"></i>{% endif %}</span>
 {% endmacro %}
 {% import _self as m %}
 
@@ -53,8 +56,17 @@
                <li><b>Qualys VM</b> : {{ __('generate a host-based scan report in the XML format, then download it.', 'grcmanager') }}</li>
                <li><b>Rapid7 InsightVM</b> : {{ __('create a report in the CSV Export format with at least the columns Asset IP Address, Vulnerability ID and Vulnerability Test Result Code.', 'grcmanager') }}</li>
             </ul>
+            <p class="small fw-bold mb-1"><i class="ti ti-shield-search me-1"></i>{{ __('Penetration tests and application scans', 'grcmanager') }}</p>
+            <ul class="small mb-2 ps-3">
+               <li><b>ZAP</b> : {{ __('generate the "Traditional JSON Report" or "Traditional XML Report" (Report menu, or the -J or -x option of the packaged scans).', 'grcmanager') }}</li>
+               <li><b>Nuclei</b> : {{ __('run the scan with the -jsonl -o results.jsonl options (or -json-export results.json).', 'grcmanager') }}</li>
+               <li><b>Nmap</b> : {{ __('run the scan with the -oX results.xml option: each open port becomes a low finding to review.', 'grcmanager') }}</li>
+               <li><b>Burp Suite</b> : {{ __('select the issues, then Report issues, the XML format.', 'grcmanager') }}</li>
+               <li><b>CSV</b> : {{ __('any other tool or the report of a provider: columns host, name and severity, and optionally port, test_id, cve, solution, location, tool and date (see the example file).', 'grcmanager') }}</li>
+            </ul>
+            <p class="small text-muted mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('GLPI never runs a scan: it only reads the files you import.', 'grcmanager') }}</p>
             <p class="small mb-2"><span class="text-muted">{{ __('Formats read:', 'grcmanager') }}</span>
-               {% for format in formats %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-radar-2 me-1"></i>{{ format.label }} ({{ format.extensions|join(', ') }})</span>{% endfor %}
+               {% for format in formats %}<span class="badge bg-{{ format.application ? 'primary' : 'secondary' }}-subtle text-{{ format.application ? 'primary' : 'secondary' }}-emphasis me-1"><i class="ti {{ format.application ? 'ti-shield-search' : 'ti-radar-2' }} me-1"></i>{{ format.label }} ({{ format.extensions|join(', ') }})</span>{% endfor %}
             </p>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -66,6 +78,64 @@
                {% for format in formats %}{% if format.example_url %}<a class="me-2" href="{{ format.example_url }}">{{ format.label }}</a>{% endif %}{% endfor %}
             </p>
          </div>
+      </div>
+
+      {# Issue #1439 : constat saisi à la main (rapport d'un prestataire, revue de code). #}
+      <div class="card mb-3" id="grc-scanner-manual">
+         <details>
+            <summary class="card-header"><h3 class="card-title d-inline"><i class="ti ti-pencil-plus me-2"></i>{{ __('Add a finding by hand', 'grcmanager') }}</h3></summary>
+            <div class="card-body">
+               <p class="small mb-2">{{ __('For a finding of a penetration test report delivered as a document, or of a code review. It follows the same deadlines and can be closed by a retest.', 'grcmanager') }}</p>
+               <form method="post" action="{{ action }}" class="row g-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <div class="col-md-6">
+                     <label class="form-label required" for="grc-manual-name">{{ __('Title of the finding', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-manual-name" name="name" maxlength="255" required>
+                  </div>
+                  <div class="col-md-3">
+                     <label class="form-label required" for="grc-manual-level">{{ __('Severity', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-manual-level" name="level" required>
+                        {% for key, info in levels %}<option value="{{ key }}" {{ key == 'medium' ? 'selected' }}>{{ info.label }}</option>{% endfor %}
+                     </select>
+                  </div>
+                  <div class="col-md-3">
+                     <label class="form-label" for="grc-manual-date">{{ __('Date found', 'grcmanager') }}</label>
+                     <input type="date" class="form-control" id="grc-manual-date" name="date" value="{{ pentest.today }}" max="{{ pentest.today }}">
+                  </div>
+                  <div class="col-md-4">
+                     <label class="form-label required" for="grc-manual-host">{{ __('Host or web address', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-manual-host" name="host" maxlength="255" required placeholder="app.example.test">
+                  </div>
+                  <div class="col-md-2">
+                     <label class="form-label" for="grc-manual-port">{{ __('Port', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-manual-port" name="port" maxlength="16" placeholder="443/tcp">
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-manual-location">{{ __('Address or page concerned', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-manual-location" name="location" maxlength="255" placeholder="https://app.example.test/login">
+                  </div>
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-manual-family">{{ __('Tool or provider', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-manual-family" name="family" maxlength="128">
+                  </div>
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-manual-cves">CVE</label>
+                     <input type="text" class="form-control" id="grc-manual-cves" name="cves" maxlength="255" placeholder="CVE-2021-44228">
+                  </div>
+                  <div class="col-md-4">
+                     <label class="form-label">{{ __('Computer (optional)', 'grcmanager') }}</label>
+                     {{ fields.dropdownField('Computer', 'computers_id', 0, '', {'no_label': true, 'rand': 'manual', 'aria_label': __('Computer (optional)', 'grcmanager'), 'display_emptychoice': true}) }}
+                  </div>
+                  <div class="col-12">
+                     <label class="form-label" for="grc-manual-solution">{{ __('Solution', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-manual-solution" name="solution" rows="2" maxlength="4000"></textarea>
+                  </div>
+                  <div class="col-12">
+                     <button type="submit" name="add_manual_finding" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add the finding', 'grcmanager') }}</button>
+                  </div>
+               </form>
+            </div>
+         </details>
       </div>
    {% endif %}
 
@@ -79,6 +149,11 @@
                <option value="open" {{ filters.status == 'open' ? 'selected' }}>{{ __('Open', 'grcmanager') }}</option>
                <option value="resolved" {{ filters.status == 'resolved' ? 'selected' }}>{{ __('Fixed', 'grcmanager') }}</option>
                <option value="all" {{ filters.status == 'all' ? 'selected' }}>{{ __('All', 'grcmanager') }}</option>
+            </select>
+            <select name="source" class="form-select form-select-sm w-auto" aria-label="{{ __('Source', 'grcmanager') }}">
+               <option value="">{{ __('All sources', 'grcmanager') }}</option>
+               <option value="network" {{ filters.source == 'network' ? 'selected' }}>{{ __('Vulnerability scanners', 'grcmanager') }}</option>
+               <option value="pentest" {{ filters.source == 'pentest' ? 'selected' }}>{{ __('Penetration tests and application scans', 'grcmanager') }}</option>
             </select>
             <select name="severity" class="form-select form-select-sm w-auto" aria-label="{{ __('Severity', 'grcmanager') }}">
                <option value="">{{ __('All severities', 'grcmanager') }}</option>
@@ -102,7 +177,7 @@
                   <th>{{ __('Port', 'grcmanager') }}</th>
                   <th>{{ __('Follow-up', 'grcmanager') }}</th>
                   <th>{{ __('Remediation deadline', 'grcmanager') }}</th>
-                  <th>{{ __('Ticket', 'grcmanager') }}</th>
+                  <th>{{ __('Actions', 'grcmanager') }}</th>
                </tr></thead>
                <tbody>
                {% for row in rows %}
@@ -110,7 +185,10 @@
                      <td>{{ m.level(row, levels) }}{% if row.is_resolved %}<div><span class="badge bg-success-subtle text-success-emphasis mt-1"><i class="ti ti-circle-check me-1"></i>{{ __('Fixed', 'grcmanager') }}</span></div>{% endif %}</td>
                      <td>
                         <div class="fw-bold">{{ row.name }}</div>
-                        <div class="small text-muted">{{ row.scanner_label }}{% if row.family %} · {{ row.family }}{% endif %}{% if row.qod is not null %} · {{ __('Detection quality %d%%', 'grcmanager')|format(row.qod) }}{% endif %}</div>
+                        <div class="small text-muted">{% if row.is_application %}<i class="ti ti-shield-search me-1"></i>{% endif %}{{ row.scanner_label }}{% if row.family %} · {{ row.family }}{% endif %}{% if row.qod is not null %} · {{ __('Detection quality %d%%', 'grcmanager')|format(row.qod) }}{% endif %}</div>
+                        {% if row.scanner == 'nmap' and row.test_id == 'open-port' %}<div class="small"><span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Open port: check that this service is expected', 'grcmanager') }}</span></div>{% endif %}
+                        {% if row.location %}<div class="small text-break"><i class="ti ti-link me-1"></i>{{ row.location }}</div>{% endif %}
+                        {% if row.confidence and pentest.confidences[row.confidence] is defined %}{% set c = pentest.confidences[row.confidence] %}<div class="small"><span class="badge bg-{{ c.color }}-subtle text-{{ c.color }}-emphasis" title="{{ __('Confidence given by the tool', 'grcmanager') }}"><i class="ti ti-target-arrow me-1"></i>{{ c.label }}</span></div>{% endif %}
                         {% if row.cve_list is not empty %}<div class="small">{% for cve in row.cve_list|slice(0, 5) %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ cve }}</span>{% endfor %}{% if row.cve_list|length > 5 %}<span class="small text-muted">+{{ row.cve_list|length - 5 }}</span>{% endif %}</div>{% endif %}
                         {% if row.park_cves is not empty %}<div class="small"><span class="badge bg-info-subtle text-info-emphasis" title="{{ __('These CVEs are already listed in the fleet vulnerabilities for this computer (software watch or EDR): the finding is not counted twice in the 360° security view.', 'grcmanager') }}"><i class="ti ti-copy-check me-1"></i>{{ __('Already known in the fleet: %s', 'grcmanager')|format(row.park_cves|join(', ')) }}</span></div>{% endif %}
                         {% if row.other_scanners is not empty %}<div class="small"><span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Another scanner reports the same CVEs on this computer: the finding is counted once in the 360° security view.', 'grcmanager') }}"><i class="ti ti-copy me-1"></i>{{ __('Also seen by: %s', 'grcmanager')|format(row.other_scanners|join(', ')) }}</span></div>{% endif %}
@@ -123,6 +201,9 @@
                         {% elseif row.tracking.status == 'persistent' %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-repeat me-1"></i>{{ __('Present for %d day(s)', 'grcmanager')|format(row.tracking.days) }}</span>
                         {% else %}<span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Fixed after %d day(s)', 'grcmanager')|format(row.tracking.days) }}</span>{% endif %}
                         <div class="text-muted">{{ __('Last seen', 'grcmanager') }} {{ row.last_seen_label }}</div>
+                        {% if row.retest_label %}
+                           <div class="mt-1"><span class="badge bg-{{ row.retest_result == 'fixed' ? 'success' : 'warning' }}-subtle text-{{ row.retest_result == 'fixed' ? 'success' : 'warning' }}-emphasis"{% if row.retest_comment %} title="{{ row.retest_comment }}"{% endif %}><i class="ti {{ row.retest_result == 'fixed' ? 'ti-calendar-check' : 'ti-calendar-x' }} me-1"></i>{{ row.retest_result == 'fixed' ? __('Retest of %s: fixed', 'grcmanager')|format(row.retest_label) : __('Retest of %s: still present', 'grcmanager')|format(row.retest_label) }}</span></div>
+                        {% endif %}
                      </td>
                      <td class="text-nowrap small">
                         {% if row.remediation %}<span class="badge {{ row.remediation.badge.class }}"><i class="{{ row.remediation.badge.icon }} me-1"></i>{{ row.remediation.badge.label }}</span>
@@ -131,11 +212,37 @@
                      <td>
                         {% if row.ticket_url %}
                            <a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.tickets_id) }}</a>
-                        {% elseif can_ticket and row.computer_url and not row.is_resolved %}
+                        {% elseif can_ticket and (row.computer_url or row.is_application) and not row.is_resolved %}
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                               <input type="hidden" name="finding" value="{{ row.id }}">
-                              <button type="submit" name="scanner_ticket" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Creates a ticket linked to the computer, with the finding and its solution. Nothing is created without this click.', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Propose a ticket', 'grcmanager') }}</button>
+                              <button type="submit" name="scanner_ticket" value="1" class="btn btn-sm btn-outline-secondary" title="{{ row.computer_url ? __('Creates a ticket linked to the computer, with the finding and its solution. Nothing is created without this click.', 'grcmanager') : __('Creates a ticket with the finding and its solution. Nothing is created without this click.', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Propose a ticket', 'grcmanager') }}</button>
+                           </form>
+                        {% endif %}
+                        {% if can_manage and not row.is_resolved %}
+                           {# Issue #1439 : contre-test daté ; « corrigé » clôt le constat. #}
+                           <details class="mt-1">
+                              <summary class="btn btn-sm btn-outline-primary"><i class="ti ti-calendar-check me-1"></i>{{ __('Record a retest', 'grcmanager') }}</summary>
+                              <form method="post" action="{{ action }}" class="mt-2 d-flex flex-column gap-1" style="min-width: 14rem;">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="finding" value="{{ row.id }}">
+                                 <label class="small" for="grc-retest-date-{{ row.id }}">{{ __('Retest date', 'grcmanager') }}</label>
+                                 <input type="date" class="form-control form-control-sm" id="grc-retest-date-{{ row.id }}" name="retest_date" value="{{ pentest.today }}" min="{{ row.first_seen|slice(0, 10) }}" max="{{ pentest.today }}" required>
+                                 <label class="small" for="grc-retest-result-{{ row.id }}">{{ __('Result', 'grcmanager') }}</label>
+                                 <select class="form-select form-select-sm" id="grc-retest-result-{{ row.id }}" name="retest_result" required>
+                                    {% for key, label in pentest.results %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                                 </select>
+                                 <label class="small" for="grc-retest-comment-{{ row.id }}">{{ __('Comment', 'grcmanager') }}</label>
+                                 <textarea class="form-control form-control-sm" id="grc-retest-comment-{{ row.id }}" name="retest_comment" rows="2" maxlength="2000"></textarea>
+                                 <button type="submit" name="scanner_retest" value="1" class="btn btn-sm btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+                              </form>
+                           </details>
+                        {% endif %}
+                        {% if can_manage and row.scanner == 'manual' %}
+                           <form method="post" action="{{ action }}" class="d-inline" data-grc-confirm="{{ __('Delete this finding entered by hand?', 'grcmanager') }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="finding" value="{{ row.id }}">
+                              <button type="submit" name="delete_manual_finding" value="1" class="btn btn-sm btn-ghost-danger mt-1" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                            </form>
                         {% endif %}
                      </td>
@@ -144,6 +251,9 @@
                </tbody>
             </table>
          </div>
+         {% if pentest.retest_required %}
+            <div class="card-footer small text-muted"><i class="ti ti-calendar-check me-1"></i>{{ __('Security test findings are closed only by a dated retest.', 'grcmanager') }}{% if pentest.can_settings %} <a href="{{ pentest.settings_url }}">{{ __('Change this setting', 'grcmanager') }}</a>{% endif %}</div>
+         {% endif %}
          {% if not policy %}
             <div class="card-footer small text-muted"><i class="ti ti-calendar-time me-1"></i>{{ __('Remediation deadlines are shown once the deadline policy is enabled.', 'grcmanager') }}{% if can_policy %} <a href="{{ policy_url }}">{{ __('Configure the remediation deadlines', 'grcmanager') }}</a>{% endif %}</div>
          {% endif %}

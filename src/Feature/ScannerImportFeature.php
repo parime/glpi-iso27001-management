@@ -31,6 +31,8 @@ use GlpiPlugin\Grcmanager\Services\Security360\Security360Rules as Rules;
  * ou élevés ouverts, preuve de la mesure A.8.8 et source de l'onglet Sécurité 360° de l'ordinateur.
  * Issue #841 : la source 360° ne recompte ni les constats dont les CVE sont déjà connues du parc
  * (source « vulnérabilités »), ni les doublons d'un autre scanner.
+ * Issue #1439 : l'aide cite aussi les tests d'intrusion et analyses applicatives (preuve de la mesure
+ * A.8.29 dans PentestFindingsFeature).
  */
 final class ScannerImportFeature implements
     PageHelpProvider,
@@ -44,9 +46,10 @@ final class ScannerImportFeature implements
             'scannerimport' => [
                 'purpose'   => __(
                     'Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable Nessus, '
-                        . 'Qualys VM or Rapid7 InsightVM) into the ISMS: '
-                        . 'each finding is matched to a GLPI computer, kept from one scan to the next and marked '
-                        . 'fixed when a later scan of the same host no longer reports it.',
+                        . 'Qualys VM or Rapid7 InsightVM) and of your penetration tests and application scans (ZAP, '
+                        . 'Nuclei, Nmap, Burp Suite, generic CSV file or entry by hand) into the ISMS: '
+                        . 'each finding is matched to a GLPI computer, kept from one scan to the next and closed '
+                        . 'when a later scan of the same host no longer reports it or when a dated retest shows it fixed.',
                     'grcmanager'
                 ),
                 'expected'  => __(
@@ -56,7 +59,7 @@ final class ScannerImportFeature implements
                         . 'neither in GLPI nor on the scanner.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, control A.8.8', 'grcmanager'),
+                'reference' => __('ISO/IEC 27001, controls A.8.8 and A.8.29', 'grcmanager'),
             ],
         ];
     }
