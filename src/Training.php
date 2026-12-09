@@ -273,7 +273,8 @@ class Training extends TrainingBase
                 'trainer'      => $row['users_id_trainer'] ? getUserName((int) $row['users_id_trainer']) : '',
                 'location'     => (string) ($row['location'] ?? ''),
                 'participants' => count($participants),
-                'rate'         => TrainingScore::sessionRate(array_column($participants, 'assessment_result')),
+                // Issue #1426 : taux masqué sous le seuil minimal de répondants.
+                'rate'         => TrainingResultsPrivacy::rate(array_column($participants, 'assessment_result')),
                 'url'          => self::getFormURLWithID((int) $row['id']),
             ];
         }
@@ -283,9 +284,9 @@ class Training extends TrainingBase
 
     /**
      * Taux de réussite de la formation : participants évalués de la formation principale et de
-     * toutes ses sessions.
+     * toutes ses sessions, masqué sous le seuil minimal de répondants (issue #1426).
      *
-     * @return array{passed: int, assessed: int, rate: ?int}
+     * @return array{passed: ?int, assessed: int, rate: ?int, masked: bool}
      */
     public static function getProgramRate(int $mainId): array
     {
@@ -294,7 +295,7 @@ class Training extends TrainingBase
             $results = array_merge($results, array_column(self::getParticipants($session['id']), 'assessment_result'));
         }
 
-        return TrainingScore::sessionRate($results);
+        return TrainingResultsPrivacy::rate($results);
     }
 
     /**
@@ -394,6 +395,10 @@ class Training extends TrainingBase
         $maxScore = (int) ($this->fields['max_score'] ?? 0);
         $threshold = (int) ($this->fields['pass_threshold'] ?? 0);
 
+        // Issue #1426 : sans le droit « Lire les résultats nominatifs », le formulaire n'envoie ni
+        // note ni résultat ; ceux enregistrés sont conservés tels quels.
+        $canReadResults = TrainingResultsPrivacy::canReadNominative();
+
         foreach (array_intersect($selectedIds, $existingIds) as $userId) {
             if (!isset($statuses[$userId])) {
                 continue;
@@ -427,12 +432,14 @@ class Training extends TrainingBase
                 $result = TrainingScore::result($score, $maxScore, $threshold) ?? 'not_applicable';
             }
 
-            $DB->update(self::PARTICIPANTS_TABLE, [
+            $values = [
                 'completion_status' => $status,
                 'completion_date'   => $date !== '' ? $date : null,
-                'assessment_result' => $result,
-                'score'             => $score,
-            ], [
+            ];
+            if ($canReadResults) {
+                $values += ['assessment_result' => $result, 'score' => $score];
+            }
+            $DB->update(self::PARTICIPANTS_TABLE, $values, [
                 'plugin_grcmanager_trainings_id' => $trainingId,
                 'users_id'                       => $userId,
             ]);
@@ -741,6 +748,8 @@ class Training extends TrainingBase
         $statuses = self::getCompletionStatuses();
         $results = self::getAssessmentResults();
         $participants = self::getParticipants($training->getID());
+        // Issue #1426 : notes et résultats de chacun seulement avec le droit dédié.
+        $canReadResults = TrainingResultsPrivacy::canReadNominative();
         $rows = [];
         foreach ($participants as $p) {
             $rows[] = [
@@ -769,8 +778,13 @@ class Training extends TrainingBase
                 $maxScore,
                 (int) ($training->fields['pass_threshold'] ?? 0)
             ),
-            'participants'       => $rows,
-            'session_rate'       => TrainingScore::sessionRate(array_column($participants, 'assessment_result')),
+            'participants'       => $canReadResults ? $rows : array_map(
+                static fn (array $row): array => ['score_label' => '', 'result_label' => ''] + $row,
+                $rows
+            ),
+            'show_results'       => $canReadResults,
+            'session_rate'       => TrainingResultsPrivacy::rate(array_column($participants, 'assessment_result')),
+            'masked_message'     => TrainingResultsPrivacy::maskedMessage(),
         ]);
     }
 
@@ -781,7 +795,9 @@ class Training extends TrainingBase
         $participants = $this->isNewID($ID) ? [] : self::getParticipants((int) $ID);
         $participantIds = array_column($participants, 'users_id');
         // Issue #139 : session de rattrapage proposée, rien n'est enregistré avant « Ajouter ».
-        $retakeOf = $this->isNewItem() ? (int) ($options['retake_of'] ?? 0) : 0;
+        // Issue #1426 : la liste des personnes à repasser est un résultat nominatif.
+        $canReadResults = TrainingResultsPrivacy::canReadNominative();
+        $retakeOf = $this->isNewItem() && $canReadResults ? (int) ($options['retake_of'] ?? 0) : 0;
         if ($retakeOf > 0 && ($source = new self())->getFromDB($retakeOf)) {
             $copied = [
                 'title', 'format', 'target_audience', 'is_mandatory', 'renewal_period_months',
@@ -842,6 +858,10 @@ class Training extends TrainingBase
         $mainId = (int) ($this->fields['plugin_grcmanager_trainings_id'] ?? 0);
         $maxScore = (int) ($this->fields['max_score'] ?? 0);
         foreach ($participants as &$participant) {
+            if (!$canReadResults) {
+                $participant['score'] = null;
+                $participant['assessment_result'] = '';
+            }
             $hasScore = $participant['score'] !== null && $maxScore > 0;
             $participant['score_label'] = $hasScore ? TrainingScore::format($participant['score'], $maxScore) : '';
             $participant['score_input'] = $participant['score'] !== null
@@ -864,8 +884,11 @@ class Training extends TrainingBase
             'completion_statuses' => self::getCompletionStatuses(),
             'assessment_results'  => self::getAssessmentResults(),
             'is_scored'           => TrainingScore::isScored($maxScore, (int) ($this->fields['pass_threshold'] ?? 0)),
-            'session_rate'        => TrainingScore::sessionRate(array_column($participants, 'assessment_result')),
-            'retake_count'        => count(self::getRetakeParticipantIds((int) $ID)),
+            'show_results'        => $canReadResults,
+            'session_rate'        => $this->isNewID($ID) ? ['rate' => null, 'masked' => false]
+                : TrainingResultsPrivacy::rate(array_column(self::getParticipants((int) $ID), 'assessment_result')),
+            'masked_message'      => TrainingResultsPrivacy::maskedMessage(),
+            'retake_count'        => $canReadResults ? count(self::getRetakeParticipantIds((int) $ID)) : 0,
             'retake_url'          => self::getFormURL() . '?retake_of=' . (int) $ID,
             'is_retake'           => $retakeOf > 0,
             'is_phishing_remedial' => $isPhishingRemedial,

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Responsibility;
 
+use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
+
 /**
  * Issue #612 : règles de la matrice des responsabilités du SMSI (ISO 27001, article 5.3 et mesure
  * A.5.3), sans GLPI (ni $DB, ni __()) pour être testées seules.
@@ -57,8 +59,19 @@ final class ResponsibilityRules
         self::ALERT_INACTIVE_USER       => 'medium',
     ];
 
+    /** Issue #1413 : nature d'une référence d'activité. */
+    public const REF_CLAUSE = 'clause';
+    public const REF_CONTROL = 'control';
+    public const REF_GDPR = 'gdpr';
+
+    /** Ordre d'affichage : exigences de la norme, puis mesures de l'Annexe A, puis RGPD. */
+    private const REF_ORDER = [self::REF_CLAUSE => 0, self::REF_CONTROL => 1, self::REF_GDPR => 2];
+
     /** Mesures de l'Annexe A : « A.5.3 », « A.8.13 »... */
     private const CODE_PATTERN = '/^A\.[5-8]\.\d{1,2}$/';
+
+    /** Article du RGPD, stocké « GDPR.33 » ; saisie tolérée « RGPD art. 33 », « GDPR 33 ». */
+    private const GDPR_PATTERN = '/^(?:GDPR|RGPD)\s*(?:\.|\s)\s*(?:art\.?\s*)?([1-9]\d?)$/i';
 
     public static function normalizeRole(mixed $value): ?string
     {
@@ -75,24 +88,76 @@ final class ResponsibilityRules
     }
 
     /**
-     * Codes de mesures valides, uniques et triés, séparés par des virgules (colonne control_codes).
+     * Issue #1413 : forme enregistrée d'une référence (« A.5.3 », « 9.2.2 », « GDPR.33 »), null si
+     * elle n'est ni une mesure de l'Annexe A, ni un sous-article des articles 4 à 10 suivi par le
+     * plugin, ni un article du RGPD.
+     */
+    public static function canonicalReference(mixed $code): ?string
+    {
+        $code = is_scalar($code) ? trim((string) $code) : '';
+        if (preg_match(self::CODE_PATTERN, $code) === 1 || isset(IsmsClauseCatalog::SUBCLAUSES[$code])) {
+            return $code;
+        }
+        if (preg_match(self::GDPR_PATTERN, $code, $match) === 1) {
+            return 'GDPR.' . $match[1];
+        }
+
+        return null;
+    }
+
+    /**
+     * Nature d'une référence enregistrée : REF_CLAUSE, REF_CONTROL ou REF_GDPR (null si invalide).
+     */
+    public static function referenceKind(string $code): ?string
+    {
+        $code = self::canonicalReference($code);
+        if ($code === null) {
+            return null;
+        }
+        if (str_starts_with($code, 'A.')) {
+            return self::REF_CONTROL;
+        }
+
+        return str_starts_with($code, 'GDPR.') ? self::REF_GDPR : self::REF_CLAUSE;
+    }
+
+    /**
+     * Références valides, uniques et triées, séparées par des virgules (colonne control_codes) :
+     * exigences de la norme (articles 4 à 10), mesures de l'Annexe A, articles du RGPD.
      *
-     * @param mixed $value liste de codes ou chaîne « A.5.3,A.5.15 »
+     * @param mixed $value liste de références ou chaîne « 5.3,A.5.15,GDPR.33 »
      */
     public static function normalizeCodes(mixed $value): string
     {
         $codes = is_array($value) ? $value : explode(',', is_scalar($value) ? (string) $value : '');
         $valid = [];
         foreach ($codes as $code) {
-            $code = is_scalar($code) ? trim((string) $code) : '';
-            if (preg_match(self::CODE_PATTERN, $code) === 1) {
+            $code = self::canonicalReference($code);
+            if ($code !== null) {
                 $valid[$code] = true;
             }
         }
-        $valid = array_keys($valid);
-        usort($valid, static fn (string $a, string $b): int => strnatcmp($a, $b));
+        $valid = array_map('strval', array_keys($valid));
+        usort($valid, self::compareReferences(...));
 
         return implode(',', $valid);
+    }
+
+    /**
+     * Tri : exigences (« 4.3 » avant « 10.1 »), puis mesures (« A.5.3 » avant « A.5.15 »), puis
+     * articles du RGPD (« GDPR.33 » avant « GDPR.34 »).
+     */
+    public static function compareReferences(string $a, string $b): int
+    {
+        $kindA = self::REF_ORDER[self::referenceKind($a) ?? self::REF_GDPR];
+        $kindB = self::REF_ORDER[self::referenceKind($b) ?? self::REF_GDPR];
+        if ($kindA !== $kindB) {
+            return $kindA <=> $kindB;
+        }
+
+        return $kindA === self::REF_ORDER[self::REF_CLAUSE]
+            ? IsmsClauseCatalog::compareCodes($a, $b)
+            : strnatcmp($a, $b);
     }
 
     /**
@@ -100,7 +165,22 @@ final class ResponsibilityRules
      */
     public static function splitCodes(string $codes): array
     {
-        return $codes === '' ? [] : explode(',', self::normalizeCodes($codes));
+        $codes = self::normalizeCodes($codes);
+
+        return $codes === '' ? [] : explode(',', $codes);
+    }
+
+    /**
+     * Seules les mesures de l'Annexe A d'une liste de références.
+     *
+     * @return list<string>
+     */
+    public static function annexCodes(string $codes): array
+    {
+        return array_values(array_filter(
+            self::splitCodes($codes),
+            static fn (string $code): bool => self::referenceKind($code) === self::REF_CONTROL
+        ));
     }
 
     /**

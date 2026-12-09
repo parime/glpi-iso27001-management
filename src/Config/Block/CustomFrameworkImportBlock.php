@@ -37,7 +37,8 @@ use Session;
  * front/customframework.php : définir un référentiel est un réglage. Liste des référentiels
  * importés, modèle de fichier, analyse d'un fichier (lignes rejetées et aperçu des changements),
  * puis import confirmé. Rien n'est enregistré avant la confirmation ; l'analyse est gardée dans la
- * session le temps de confirmer. Issue #1369 : un catalogue OSCAL 1.2.3 (JSON) est accepté comme
+ * session le temps de confirmer. Issue #1369 : un catalogue OSCAL 1.2.3 (JSON, et XML ou YAML depuis
+ * l'issue #1432) est accepté comme
  * second format, validé contre le schéma du NIST avant toute lecture (OscalCatalogImport). Droits
  * d'origine : lecture du plugin pour voir, création pour un nouveau référentiel, modification pour
  * une nouvelle version.
@@ -169,17 +170,18 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
         $name = trim((string) ($_POST['name'] ?? ''));
         if (!$uploaded) {
-            $message = __('Choose a CSV or OSCAL (JSON) file of 2 MB at most.', 'grcmanager');
+            $message = __('Choose a CSV or OSCAL (JSON, XML or YAML) file of 2 MB at most.', 'grcmanager');
             Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
             Html::redirect(self::url($target));
         }
         $content = (string) file_get_contents((string) $file['tmp_name']);
-        $oscal = str_ends_with(mb_strtolower((string) ($file['name'] ?? '')), '.json')
-            || OscalCatalogImport::looksLikeJson($content);
+        // Issue #1432 : catalogue OSCAL en JSON, XML ou YAML, reconnu au contenu puis à l'extension.
+        $fileName = (string) ($file['name'] ?? '');
+        $oscal = OscalCatalogImport::looksLikeOscal($content, $fileName);
         $version = trim((string) ($_POST['version'] ?? ''));
         if ($oscal) {
             // Catalogue OSCAL : validé contre le schéma du NIST, puis lu ; invalide = aucune ligne.
-            $parsed = OscalCatalogImport::parse($content, CustomFramework::annexACodes());
+            $parsed = OscalCatalogImport::parse($content, CustomFramework::annexACodes(), $fileName);
             $name = $name !== '' ? $name : $parsed['title'];
             $version = $version !== '' ? $version : $parsed['version'];
         } else {

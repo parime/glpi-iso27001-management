@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Annex A controls of your Statement of Applicability"
+msgstr "Annex A controls of your Statement of Applicability"
+
+msgid "Arrivals, moves and departures of staff"
+msgstr "Arrivals, moves and departures of staff"
+
+msgid "Classification and labelling of information"
+msgstr "Classification and labelling of information"
+
+msgid "Crisis communication and external communication of the ISMS"
+msgstr "Crisis communication and external communication of the ISMS"
+
+msgid "Data protection impact assessment"
+msgstr "Data protection impact assessment"
+
+msgid "Definition of the ISMS scope"
+msgstr "Definition of the ISMS scope"
+
+#, php-format
+msgid "GDPR art. %s"
+msgstr "GDPR art. %s"
+
+msgid "GDPR articles"
+msgstr "GDPR articles"
+
+msgid "Handling of physical security incidents"
+msgstr "Handling of physical security incidents"
+
+msgid "Informing the data subjects of a breach"
+msgstr "Informing the data subjects of a breach"
+
+msgid "Maintenance of the Statement of Applicability"
+msgstr "Maintenance of the Statement of Applicability"
+
+msgid "Management of ISMS documents and records"
+msgstr "Management of ISMS documents and records"
+
+msgid "Monitoring of legal, regulatory and standard requirements"
+msgstr "Monitoring of legal, regulatory and standard requirements"
+
+msgid "Notification of personal data breaches"
+msgstr "Notification of personal data breaches"
+
+msgid "Notifying a breach to the supervisory authority"
+msgstr "Notifying a breach to the supervisory authority"
+
+msgid "Optional: the requirements of the standard (for example 9.2.2), the controls of your Statement of Applicability and the GDPR articles that this activity covers."
+msgstr "Optional: the requirements of the standard (for example 9.2.2), the controls of your Statement of Applicability and the GDPR articles that this activity covers."
+
+msgid "Penetration tests and security assessments"
+msgstr "Penetration tests and security assessments"
+
+msgid "Planning of the internal audit programme"
+msgstr "Planning of the internal audit programme"
+
+msgid "Related requirements and controls"
+msgstr "Related requirements and controls"
+
+msgid "Requirements of the standard (clauses 4 to 10)"
+msgstr "Requirements of the standard (clauses 4 to 10)"
+
+msgid "Security of processing"
+msgstr "Security of processing"

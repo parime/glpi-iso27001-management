@@ -658,3 +658,114 @@ main#page:has(.grcmanager-governance) .btn-warning {
 [data-glpi-theme-dark="1"] .grcmanager-myspace :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
     outline-color: #fff;
 }
+
+/*
+ * Pilotage (#1066) : pages de la rubrique « Pilotage » (tableau de bord du SMSI et ses vues, score
+ *     de maturité, campagnes de maturité par mesure et leurs onglets, contrôles de cohérence,
+ *     préparation à la certification) et journal d'audit des incidents de sécurité, repérés par la
+ *     classe grcmanager-pilotage.
+ *     Thème clair : boutons « contour » et « fantôme » primaire, avertissement, succès et danger de la
+ *     palette par défaut de GLPI (jaune #fec95c sur blanc, 1,5:1 ; « Vérifier l'intégrité » en vert
+ *     #2fb344, 2,6:1) assombris dans la même teinte (WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.btn-outline-success, .btn-ghost-success) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+/* Nombre d'écarts d'une règle de cohérence : texte blanc sur rouge vif (#d63939, 4,4:1), même teinte
+   plus foncée dans les deux thèmes. */
+main#page:has(.grcmanager-pilotage) .badge.bg-red {
+    background-color: #b02a2a !important;
+    color: #fff !important;
+}
+
+/* Textes de couleur vive hors badges (score de cohérence ou de préparation, évolution d'une règle
+   depuis le mois précédent, pénalités du score de maturité, échéance dépassée d'un écart) : vert,
+   orange ou rouge sur blanc (2,6:1 à 4,4:1), assombris dans la même teinte. */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.text-green, .text-success):not(.badge, .badge *, [class*="-subtle"], .ti) {
+    color: #1f7a2e !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.text-red, .text-danger):not(.badge, .badge *, [class*="-subtle"], .ti) {
+    color: #b02a2a !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-pilotage) :is(.text-orange, .text-warning, .text-yellow):not(.badge, .badge *, [class*="-subtle"], .ti) {
+    color: #8a5a00 !important;
+}
+
+/*
+ * Thème sombre : mêmes textes de couleur vive (« − 16 » des pénalités, évolutions en rouge : #d63939
+ * sur #242323, 3,4:1) et textes « emphasis » hors badges (avertissements de la préparation à la
+ * certification) : teintes pâles de la même couleur, sauf sur les fonds pâles « subtle ».
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) :is(.text-red, .text-danger, .text-danger-emphasis):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ff9a9a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) :is(.text-green, .text-success, .text-success-emphasis):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #8fdc9c !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) :is(.text-orange, .text-warning, .text-yellow, .text-warning-emphasis):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffc870 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #b3d4f5 !important;
+}
+
+/* Case « Sous-entités » de l'en-tête de la fiche d'une campagne, dans un badge (#888 sur #333232,
+   3,6:1) : couleur secondaire éclaircie. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) .is_recursive-toggle .form-check-label {
+    color: var(--grcmanager-dark-secondary);
+}
+
+/*
+ * Tableau de bord : cartes « liste » du plugin (notifications réglementaires à suivre de la vue
+ * « Incidents de sécurité ») : GLPI écrit leur texte en gris bleuté #7f94a9 sur le fond clair de la
+ * carte (#eaedf1, 2,7:1), dans les deux thèmes ; texte foncé, le fond restant clair.
+ */
+main#page:has(.grcmanager-pilotage) .grid-stack-item[gs-id^="grcmanager_"] .articles-list :is(.label, .content, .content *, .date) {
+    color: #1d273b !important;
+}
+
+/*
+ * Liens survolés à la souris : la couleur de survol des palettes de GLPI est trop pâle (jaune
+ * #cba14a sur blanc avec la palette par défaut, 2,4:1) ; texte de la couleur du corps, le lien restant
+ * souligné (section 4).
+ */
+main#page:has(.grcmanager-pilotage) :is(.container-fluid, .card-body, .tab-pane, td)
+    a:not(.btn, .badge, .nav-link, .dropdown-item, .page-link, .card-link):hover {
+    color: var(--tblr-body-color);
+}
+
+/*
+ * Focus clavier net sur les boutons, liens, champs et cases à cocher (WCAG 2.4.7, RGAA 10.7) :
+ * contour de la couleur primaire assombrie (le jaune de la palette par défaut serait à peine visible
+ * sur blanc), blanc en thème sombre.
+ */
+main#page:has(.grcmanager-pilotage) :is(a, .btn, .form-control, .form-select, .form-check-input, summary):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) :is(a, .btn, .form-control, .form-select, .form-check-input, summary):focus-visible {
+    outline-color: #fff;
+}

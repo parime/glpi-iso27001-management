@@ -21,7 +21,8 @@
     <thead>
       <tr>
         <th>{{ __('Participant', 'grcmanager') }}</th>
-        <th>{{ __('Score', 'grcmanager') }}</th>
+        {# Issue #1426 : note de chacun seulement avec le droit « Lire les résultats nominatifs ». #}
+        {% if show_results %}<th>{{ __('Score', 'grcmanager') }}</th>{% endif %}
         <th>{{ __('Quiz copy', 'grcmanager') }}</th>
         {% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
       </tr>
@@ -30,7 +31,7 @@
       {% for row in rows %}
         <tr>
           <td>{{ row.name }}</td>
-          <td>{{ row.score }}</td>
+          {% if show_results %}<td>{{ row.score }}</td>{% endif %}
           <td>
             {% if row.has_copy %}
               {% if row.can_read %}
