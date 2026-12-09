@@ -74,6 +74,17 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             false,
             true
         );
+        // Issue #839 : conformité des postes, sous-page de « Sécurité du parc » une fois une lecture cochée.
+        \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::save(
+            'exemple.onmicrosoft.com',
+            '11111111-2222-3333-4444-555555555555',
+            'secret-fictif',
+            false
+        );
+        \GlpiPlugin\Grcmanager\Services\Endpoint\EndpointComplianceConfig::saveFromPost([
+            'endpoint_settings'       => '1',
+            'endpoint_intune_enabled' => '1',
+        ]);
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
         $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
 use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
+use GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
 
 /**
@@ -115,7 +116,7 @@ final class DashboardCardService
      */
     private static function searchUrl(string $itemtype, array $criteria): string
     {
-        return $itemtype::getSearchURL() . '?' . http_build_query(['criteria' => $criteria, 'reset' => 'reset']);
+        return $itemtype::getSearchURL() . '?' . RiskSearchCriteria::query($criteria);
     }
 
     public static function openRisksCount(array $params = []): array
@@ -514,18 +515,26 @@ final class DashboardCardService
     {
         global $DB;
 
-        $count = (int) $DB->request([
-            'SELECT' => [new QueryExpression('COUNT(DISTINCT suppliers_id) AS c')],
-            'FROM' => 'glpi_plugin_grcmanager_supplierrisks',
-            'WHERE' => array_merge([
-                'risk_level' => ['high', 'critical'],
-                'status'     => ['identified', 'in_treatment'],
-                new QueryExpression('suppliers_id > 0'),
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_supplierrisks')),
-        ])->current()['c'];
+        $suppliers = [];
+        foreach (
+            $DB->request([
+                'SELECT'   => ['suppliers_id'],
+                'DISTINCT' => true,
+                'FROM'     => 'glpi_plugin_grcmanager_supplierrisks',
+                'WHERE'    => array_merge([
+                    'risk_level' => ['high', 'critical'],
+                    'status'     => ['identified', 'in_treatment'],
+                    new QueryExpression('suppliers_id > 0'),
+                ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_supplierrisks')),
+            ]) as $row
+        ) {
+            $suppliers[] = (int) $row['suppliers_id'];
+        }
 
         return [
-            'number' => $count,
+            'number' => count($suppliers),
+            // Issue #1198 : la liste de ces fournisseurs (option 2 : identifiant du fournisseur).
+            'url' => self::searchUrl(\Supplier::class, RiskSearchCriteria::ids(2, $suppliers)),
             'label' => $params['label'] ?? __('Suppliers with at least one open high/critical risk', 'grcmanager'),
             'icon' => 'ti ti-building-warehouse',
         ];
@@ -898,6 +907,9 @@ final class DashboardCardService
     {
         global $DB;
 
+        // Issue #1198 : la date du jour de PHP, celle du lien vers la liste (et de
+        // TreatmentPlanRules::isOverdue()), plutôt que celle du serveur de base de données.
+        $today = date('Y-m-d');
         $count = (int) $DB->request([
             'COUNT' => 'c',
             'FROM' => 'glpi_plugin_grcmanager_risktreatmentactions',
@@ -905,12 +917,22 @@ final class DashboardCardService
             'WHERE' => array_merge([
                 'status' => ['<>', 'done'],
                 new QueryExpression('due_date IS NOT NULL'),
-                new QueryExpression('due_date < CURDATE()'),
+                ['due_date' => ['<', $today]],
             ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_risktreatmentactions')),
         ])->current()['c'];
 
         return [
             'number' => $count,
+            // Issue #1198 : le chiffre ouvre la liste des actions en retard (même définition),
+            // sous les droits et les entités de cette liste.
+            'url' => self::searchUrl(
+                \GlpiPlugin\Grcmanager\RiskTreatmentAction::class,
+                RiskSearchCriteria::overdueActions(
+                    \GlpiPlugin\Grcmanager\RiskTreatmentAction::SEARCH_STATUS,
+                    \GlpiPlugin\Grcmanager\RiskTreatmentAction::SEARCH_DUE_DATE,
+                    $today
+                )
+            ),
             'label' => $params['label'] ?? __('Overdue risk treatment actions', 'grcmanager'),
             'icon' => 'ti ti-calendar-due',
         ];
@@ -1013,7 +1035,8 @@ final class DashboardCardService
     {
         return [
             'number' => \GlpiPlugin\Grcmanager\RiskAppetite::countAbove(false),
-            'url'    => \GlpiPlugin\Grcmanager\RiskAppetite::getSearchURL(),
+            // Issue #1198 : la liste de la page d'appétence, celle que le chiffre compte.
+            'url'    => \GlpiPlugin\Grcmanager\RiskAppetite::aboveListUrl(false),
             'label'  => $params['label'] ?? __('Open risks above appetite', 'grcmanager'),
             'icon'   => 'ti ti-gauge',
         ];
@@ -1029,7 +1052,8 @@ final class DashboardCardService
     {
         return [
             'number' => \GlpiPlugin\Grcmanager\RiskAppetite::countAbove(true),
-            'url'    => \GlpiPlugin\Grcmanager\RiskAppetite::getSearchURL(),
+            // Issue #1198 : la même liste, réduite aux risques au-delà de la tolérance.
+            'url'    => \GlpiPlugin\Grcmanager\RiskAppetite::aboveListUrl(true),
             'label'  => $params['label'] ?? __('Open risks above tolerance', 'grcmanager'),
             'icon'   => 'ti ti-alert-octagon',
         ];
@@ -1099,8 +1123,10 @@ final class DashboardCardService
     {
         return [
             'number' => \GlpiPlugin\Grcmanager\RiskIndicator::countByStatus()['red'],
-            'url'    => \GlpiPlugin\Grcmanager\RiskIndicator::getSearchURL() . '?' . http_build_query([
-                'criteria' => [['field' => 2, 'searchtype' => 'equals', 'value' => 'red']],
+            // Issue #1198 : KRI actifs seulement, comme le chiffre (countByStatus()).
+            'url'    => self::searchUrl(\GlpiPlugin\Grcmanager\RiskIndicator::class, [
+                ['field' => 2, 'searchtype' => 'equals', 'value' => 'red'],
+                ['link' => 'AND', 'field' => 12, 'searchtype' => 'equals', 'value' => 1],
             ]),
             'label'  => $params['label'] ?? __('Risk indicators (KRI) in the red', 'grcmanager'),
             'icon'   => 'ti ti-alert-octagon',

@@ -1,0 +1,155 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1384 : statistiques par question de la banque d'une formation (taux agrégés seulement). #}
+{% set levels = {
+  'good':   {'class': 'bg-green-subtle text-green-emphasis', 'icon': 'ti-circle-check', 'label': __('Well understood', 'grcmanager')},
+  'medium': {'class': 'bg-orange-subtle text-orange-emphasis', 'icon': 'ti-alert-triangle', 'label': __('To reinforce', 'grcmanager')},
+  'weak':   {'class': 'bg-red-subtle text-red-emphasis', 'icon': 'ti-alert-octagon', 'label': __('Misunderstood', 'grcmanager')},
+  'never':  {'class': 'bg-secondary-subtle text-secondary-emphasis', 'icon': 'ti-clock-pause', 'label': __('Never asked', 'grcmanager')},
+} %}
+<div class="container-fluid">
+  <h2 class="mb-1"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Statistics per question', 'grcmanager') }}</h2>
+  <p class="mb-3">
+    <a href="{{ bank_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the training: %s', 'grcmanager')|format(bank_title) }}</a>
+  </p>
+
+  <div class="alert alert-info d-flex gap-2">
+    <i class="ti ti-info-circle fs-2" aria-hidden="true"></i>
+    <div>
+      <strong>{{ __('What is this page for?', 'grcmanager') }}</strong>
+      <div>{{ __('See which questions of this training are well understood and which ones are not, from the quizzes sent by the participants. A question often failed shows a point of the awareness programme to explain again; the most chosen wrong answers show the usual misunderstandings. This is evidence of the effectiveness of awareness for an auditor (ISO 27001, A.6.3).', 'grcmanager') }}</div>
+      <div class="mt-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Only totals are shown: no name and no individual answer. The results of each person stay on the participants tab of the sessions.', 'grcmanager') }}</div>
+    </div>
+  </div>
+
+  <form method="get" action="{{ action }}" class="card mb-3">
+    <div class="card-body row g-3 align-items-end">
+      <input type="hidden" name="trainings_id" value="{{ bank_id }}">
+      <div class="col-md-2">
+        <label class="form-label" for="grc-qstat-from">{{ __('Sent from', 'grcmanager') }}</label>
+        <input type="date" class="form-control" id="grc-qstat-from" name="date_from" value="{{ filters.date_from }}">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="grc-qstat-to">{{ __('Sent until', 'grcmanager') }}</label>
+        <input type="date" class="form-control" id="grc-qstat-to" name="date_to" value="{{ filters.date_to }}">
+      </div>
+      {% if show_entities %}
+        <div class="col-md-3">
+          <label class="form-label" for="grc-qstat-entity">{{ __('Entity') }}</label>
+          <select class="form-select" id="grc-qstat-entity" name="entities_id">
+            <option value="-1">{{ __('All entities', 'grcmanager') }}</option>
+            {% for id, name in entities %}
+              <option value="{{ id }}" {{ filters.entities_id == id ? 'selected' : '' }}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      <div class="col-md-3">
+        <label class="form-label" for="grc-qstat-session">{{ __('Session or cycle', 'grcmanager') }}</label>
+        <select class="form-select" id="grc-qstat-session" name="sessions_id">
+          <option value="0">{{ __('All sessions', 'grcmanager') }}</option>
+          {% for session in sessions %}
+            <option value="{{ session.id }}" {{ filters.sessions_id == session.id ? 'selected' : '' }}>{{ session.title }}{{ session.date ? ' (' ~ session.date ~ ')' : '' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filter', 'grcmanager') }}</button>
+        <a href="{{ export_url }}" class="btn btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+      </div>
+    </div>
+  </form>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <div class="card card-sm"><div class="card-body">
+        <div class="text-muted">{{ __('Quizzes sent', 'grcmanager') }}</div>
+        <div class="fs-2 fw-bold"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ report.attempts }}</div>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-sm"><div class="card-body">
+        <div class="text-muted">{{ __('Misunderstood questions (under %d %%)', 'grcmanager')|format(weak_rate) }}</div>
+        <div class="fs-2 fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ report.weak }}</div>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-sm"><div class="card-body">
+        <div class="text-muted">{{ __('Questions never asked', 'grcmanager') }}</div>
+        <div class="fs-2 fw-bold"><i class="ti ti-clock-pause me-1" aria-hidden="true"></i>{{ report.never_asked }}</div>
+      </div></div>
+    </div>
+  </div>
+
+  <p class="text-muted">
+    <i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('A question counts as right only with all the right answers and no wrong one. Success rate: well understood from %1$d %%, to reinforce from %2$d %%, misunderstood below.', 'grcmanager')|format(good_rate, weak_rate) }}
+  </p>
+
+  {% if report.questions is empty %}
+    <div class="alert alert-secondary">{{ __('The bank is empty: this training has no online quiz yet.', 'grcmanager') }}</div>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table table-hover card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Question', 'grcmanager') }}</th>
+            <th>{{ __('Success rate', 'grcmanager') }}</th>
+            <th>{{ __('Times asked', 'grcmanager') }}</th>
+            <th>{{ __('Most chosen wrong answers', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for q in report.questions %}
+            {% set level = levels[q.level] %}
+            <tr id="grc-qstat-{{ q.id }}">
+              <td>
+                {% if q.theme %}<span class="badge bg-azure-subtle text-azure-emphasis me-1">{{ q.theme }}</span>{% endif %}
+                {{ q.question }}
+                <div class="mt-1">
+                  {% if q.multiple %}<span class="badge bg-purple-subtle text-purple-emphasis me-1"><i class="ti ti-checks me-1" aria-hidden="true"></i>{{ __('Several right answers', 'grcmanager') }}</span>{% endif %}
+                  {% if not q.is_active %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-circle-off me-1" aria-hidden="true"></i>{{ __('Inactive') }}</span>{% endif %}
+                </div>
+              </td>
+              <td class="text-nowrap">
+                <span class="badge {{ level.class }}"><i class="ti {{ level.icon }} me-1" aria-hidden="true"></i>{{ level.label }}</span>
+                {% if q.rate is not null %}
+                  <div class="fw-bold mt-1">{{ q.rate }} %</div>
+                  <div class="text-muted small">{{ __('%1$d right out of %2$d', 'grcmanager')|format(q.right, q.asked) }}</div>
+                {% endif %}
+              </td>
+              <td>
+                {{ q.asked }}
+                {% if q.unanswered > 0 %}
+                  <div class="text-muted small">{{ __('including %d without answer', 'grcmanager')|format(q.unanswered) }}</div>
+                {% endif %}
+              </td>
+              <td>
+                {% if q.wrong is empty %}
+                  <span class="text-muted">{{ q.asked > 0 ? __('None', 'grcmanager') : '' }}</span>
+                {% else %}
+                  <ul class="mb-0 ps-3">
+                    {% for wrong in q.wrong %}
+                      <li>{{ wrong.text }} <span class="badge bg-red-subtle text-red-emphasis">{{ __('%1$d times (%2$d %%)', 'grcmanager')|format(wrong.count, wrong.percent) }}</span></li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>

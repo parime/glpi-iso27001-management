@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
 
 /**
  * Issue #707 : réglages du connecteur SentinelOne (contexte plugin:grcmanager).
@@ -53,6 +54,18 @@ final class SentinelOneConfig
      * SentinelOneClient::TIMEOUT ; borné entre MIN_TIMEOUT et MAX_TIMEOUT).
      */
     public const TIMEOUT_KEY = 'sentinelone_timeout';
+    /**
+     * Issue #1084 : résultat de la dernière vérification des prérequis (JSON : date et code
+     * d'erreur de chaque liste, sans secret), effacé quand la console ou le jeton change.
+     */
+    public const CHECKS_KEY = 'sentinelone_checks';
+
+    /** États d'un prérequis affichés à l'écran de réglage. */
+    public const CHECK_OK = EdrPrerequisites::CHECK_OK;
+    public const CHECK_PERMISSION = EdrPrerequisites::CHECK_PERMISSION;
+    public const CHECK_UNAVAILABLE = EdrPrerequisites::CHECK_UNAVAILABLE;
+    public const CHECK_ERROR = EdrPrerequisites::CHECK_ERROR;
+    public const CHECK_UNCHECKED = EdrPrerequisites::CHECK_UNCHECKED;
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY];
@@ -179,6 +192,43 @@ final class SentinelOneConfig
     }
 
     /**
+     * Issue #1084 : enregistre le résultat d'un test de connexion (code d'erreur de chaque liste,
+     * SentinelOneClient::testConnection()).
+     *
+     * @param array<string, string> $results
+     */
+    public static function saveChecks(array $results, string $date): void
+    {
+        Config::setConfigurationValues(self::CONTEXT, [
+            self::CHECKS_KEY => EdrPrerequisites::encode(
+                array_keys(SentinelOneClient::PREREQUISITES),
+                $results,
+                $date
+            ),
+        ]);
+    }
+
+    /**
+     * Issue #1084 : prérequis de chaque liste pour l'écran de réglage (droit SentinelOne et état de
+     * la dernière vérification, CHECK_*). Sans vérification, tout est « non vérifié ».
+     *
+     * @return array{date: string, rows: list<array{key: string, permission: string, status: string}>}
+     */
+    public static function checks(): array
+    {
+        return EdrPrerequisites::decode(
+            (string) (self::values()[self::CHECKS_KEY] ?? ''),
+            SentinelOneClient::PREREQUISITES
+        );
+    }
+
+    /** État affiché d'un code d'erreur de vérification. */
+    public static function status(string $code): string
+    {
+        return EdrPrerequisites::status($code);
+    }
+
+    /**
      * Enregistre les réglages du formulaire. Un jeton vide garde le jeton déjà enregistré (il n'est
      * jamais réaffiché) ; $clearToken l'efface. Une adresse refusée (pas HTTPS, identifiants dans
      * l'adresse) n'est pas enregistrée : renvoie false.
@@ -209,6 +259,10 @@ final class SentinelOneConfig
         } elseif ($token !== '') {
             $values[self::TOKEN_KEY] = $token;
         }
+        if (isset($values[self::TOKEN_KEY]) || ($normalized !== null && $normalized !== self::url())) {
+            // Autre jeton ou autre console : l'ancienne vérification des prérequis ne vaut plus.
+            $values[self::CHECKS_KEY] = '';
+        }
         $values[self::ENABLED_KEY] = $enabled && $normalized !== null ? '1' : '0';
         Config::setConfigurationValues(self::CONTEXT, $values);
 
@@ -223,7 +277,7 @@ final class SentinelOneConfig
         return Config::getConfigurationValues(self::CONTEXT, [
             self::ENABLED_KEY, self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY,
             self::THREATS_SINCE_KEY, self::ALERTS_SINCE_KEY, self::LAST_RUN_KEY, self::MIN_SEVERITY_KEY,
-            self::TIMEOUT_KEY,
+            self::TIMEOUT_KEY, self::CHECKS_KEY,
         ]);
     }
 }

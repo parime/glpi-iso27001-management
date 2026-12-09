@@ -1,0 +1,297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$s read: %2$d device(s)."
+msgstr "%1$s lu : %2$d appareil(s)."
+
+#, php-format
+msgid "%d compliant"
+msgstr "%d conforme(s)"
+
+#, php-format
+msgid "%d device(s) read in Intune or Defender for Endpoint."
+msgstr "%d appareil(s) lu(s) dans Intune ou Defender for Endpoint."
+
+#, php-format
+msgid "%d device(s)."
+msgstr "%d appareil(s)."
+
+#, php-format
+msgid "%d sensor(s) not active"
+msgstr "%d capteur(s) inactif(s)"
+
+msgid "Access refused by Defender for Endpoint: grant the Machine.Read.All and Vulnerability.Read.All application permissions of the WindowsDefenderATP API, with admin consent."
+msgstr "Accès refusé par Defender for Endpoint : accordez les permissions d'application Machine.Read.All et Vulnerability.Read.All de l'API WindowsDefenderATP, avec le consentement de l'administrateur."
+
+msgid "Access refused by Microsoft Graph: grant the DeviceManagementManagedDevices.Read.All application permission with admin consent; the tenant also needs an active Intune licence."
+msgstr "Accès refusé par Microsoft Graph : accordez la permission d'application DeviceManagementManagedDevices.Read.All avec le consentement de l'administrateur ; le locataire doit aussi avoir une licence Intune active."
+
+msgid "All devices read"
+msgstr "Tous les appareils lus"
+
+msgid "Compliance error"
+msgstr "Erreur de conformité"
+
+msgid "Compliance unknown"
+msgstr "Conformité inconnue"
+
+msgid "Conflicting policies"
+msgstr "Stratégies en conflit"
+
+msgid "Defender for Endpoint Plan 2 required"
+msgstr "Defender for Endpoint Plan 2 requis"
+
+msgid "Defender for Endpoint answers that this feature is not enabled for your tenant: check your Defender for Endpoint licence (vulnerability management is part of Plan 2)."
+msgstr "Defender for Endpoint répond que cette fonction n'est pas activée pour votre locataire : vérifiez votre licence Defender for Endpoint (la gestion des vulnérabilités fait partie du Plan 2)."
+
+msgid "Defender for Endpoint required"
+msgstr "Defender for Endpoint requis"
+
+#, php-format
+msgid "Defender: exposure %1$s, %2$d vulnerability(ies) including %3$d critical"
+msgstr "Defender : exposition %1$s, %2$d vulnérabilité(s) dont %3$d critique(s)"
+
+msgid "Device"
+msgstr "Appareil"
+
+msgid "Devices managed by Intune"
+msgstr "Appareils gérés par Intune"
+
+#, php-format
+msgid "Devices managed by Intune: %d"
+msgstr "Appareils gérés par Intune : %d"
+
+msgid "Enable the reading in the configuration (Connectors tab, Microsoft Entra ID block), read now, then bring the non-compliant or unencrypted workstations back into line, enrol the unmanaged computers and fix the critical vulnerabilities. Nothing is started or changed in Intune or Defender."
+msgstr "Activez la lecture dans la configuration (onglet Connecteurs, bloc Microsoft Entra ID), lisez maintenant, puis remettez en conformité les postes non conformes ou non chiffrés, inscrivez les ordinateurs non gérés et corrigez les vulnérabilités critiques. Rien n'est lancé ni modifié dans Intune ou Defender."
+
+msgid "Encryption reported off by Intune"
+msgstr "Chiffrement signalé désactivé par Intune"
+
+msgid "Every GLPI computer is matched."
+msgstr "Chaque ordinateur GLPI est rapproché."
+
+msgid "Exposure level evaluated by Defender"
+msgstr "Niveau d'exposition évalué par Defender"
+
+msgid "Feature not enabled for your tenant: check the Defender licence"
+msgstr "Fonction non activée pour votre locataire : vérifiez la licence Defender"
+
+msgid "For Defender for Endpoint: Add a permission > APIs my organization uses > WindowsDefenderATP > Application permissions: add Machine.Read.All and Vulnerability.Read.All, then Grant admin consent."
+msgstr "Pour Defender for Endpoint : Ajouter une autorisation > API utilisées par mon organisation > WindowsDefenderATP > Autorisations d'application : ajoutez Machine.Read.All et Vulnerability.Read.All, puis Accorder le consentement de l'administrateur."
+
+#, php-format
+msgid "GLPI computers missing from %s"
+msgstr "Ordinateurs GLPI absents de %s"
+
+msgid "GLPI computers missing from Defender"
+msgstr "Ordinateurs GLPI absents de Defender"
+
+#, php-format
+msgid "GLPI computers missing from Defender: %d"
+msgstr "Ordinateurs GLPI absents de Defender : %d"
+
+msgid "GLPI computers missing from Intune"
+msgstr "Ordinateurs GLPI absents d'Intune"
+
+#, php-format
+msgid "GLPI computers missing from Intune: %d"
+msgstr "Ordinateurs GLPI absents d'Intune : %d"
+
+msgid "High exposure"
+msgstr "Exposition élevée"
+
+#, php-format
+msgid "High exposure: %d"
+msgstr "Exposition élevée : %d"
+
+msgid "ISO/IEC 27001, controls A.8.1, A.8.7, A.8.8 and A.8.24"
+msgstr "ISO/IEC 27001, mesures A.8.1, A.8.7, A.8.8 et A.8.24"
+
+msgid "Including the grace period"
+msgstr "Période de grâce comprise"
+
+msgid "Intune licence required"
+msgstr "Licence Intune requise"
+
+#, php-format
+msgid "Intune: %1$s, encryption %2$s"
+msgstr "Intune : %1$s, chiffrement %2$s"
+
+msgid "Low exposure"
+msgstr "Exposition faible"
+
+msgid "Machines seen by Defender"
+msgstr "Machines vues par Defender"
+
+#, php-format
+msgid "Machines seen by Defender: %d"
+msgstr "Machines vues par Defender : %d"
+
+msgid "Managed by Configuration Manager"
+msgstr "Géré par Configuration Manager"
+
+msgid "Medium exposure"
+msgstr "Exposition moyenne"
+
+msgid "Microsoft asks to slow down: try again in a few minutes."
+msgstr "Microsoft demande de ralentir : réessayez dans quelques minutes."
+
+msgid "Microsoft could not be reached: check the network access or the GLPI proxy."
+msgstr "Microsoft est injoignable : vérifiez l'accès réseau ou le proxy de GLPI."
+
+msgid "Microsoft returned an unexpected answer."
+msgstr "Microsoft a renvoyé une réponse inattendue."
+
+#, php-format
+msgid "More than %d days"
+msgstr "Plus de %d jours"
+
+msgid "No device read matches these computers. Servers and machines that do not need this tool may appear here: put them in a status excluded from the compliance audit to remove them from the list."
+msgstr "Aucun appareil lu ne correspond à ces ordinateurs. Des serveurs et des machines qui n'ont pas besoin de cet outil peuvent apparaître ici : mettez-les dans un statut exclu de l'audit de conformité pour les retirer de la liste."
+
+msgid "No device read yet."
+msgstr "Aucun appareil lu pour l'instant."
+
+msgid "No exposure"
+msgstr "Aucune exposition"
+
+msgid "No sensor"
+msgstr "Sans capteur"
+
+msgid "No synchronisation for a long time"
+msgstr "Pas de synchronisation depuis longtemps"
+
+msgid "No workstation to deal with."
+msgstr "Aucun poste à traiter."
+
+msgid "Not compliant"
+msgstr "Non conforme"
+
+msgid "Not compliant (grace period)"
+msgstr "Non conforme (période de grâce)"
+
+msgid "Not compliant, not encrypted, not synchronised for a long time, highly exposed, with a critical vulnerability, inactive sensor, or missing from GLPI. A device is matched with a GLPI computer by its serial number, then by its name; a Defender machine also through the Entra ID device of Intune."
+msgstr "Non conformes, non chiffrés, sans synchronisation depuis longtemps, très exposés, avec une vulnérabilité critique, capteur inactif, ou absents de GLPI. Un appareil est rapproché d'un ordinateur GLPI par son numéro de série, puis par son nom ; une machine Defender aussi par l'appareil Entra ID d'Intune."
+
+#, php-format
+msgid "Not compliant: %d"
+msgstr "Non conformes : %d"
+
+#, php-format
+msgid "Not encrypted: %d"
+msgstr "Non chiffrés : %d"
+
+msgid "Not managed"
+msgstr "Non gérés"
+
+msgid "Nothing has been read from Intune or Defender for Endpoint yet: click \"Read now\"."
+msgstr "Rien n'a encore été lu dans Intune ou Defender for Endpoint : cliquez sur « Lire maintenant »."
+
+msgid "Old"
+msgstr "Ancienne"
+
+msgid "Only a person who sees the root entity can delete the readings."
+msgstr "Seule une personne qui voit l'entité racine peut effacer les lectures."
+
+#, php-format
+msgid "Only the first %d are shown."
+msgstr "Seuls les %d premiers sont affichés."
+
+msgid "Read Microsoft Defender for Endpoint: sensor state, exposure level and vulnerabilities of the machines"
+msgstr "Lire Microsoft Defender for Endpoint : état du capteur, niveau d'exposition et vulnérabilités des machines"
+
+msgid "Read Microsoft Intune: compliance, encryption and last synchronisation of the managed devices"
+msgstr "Lire Microsoft Intune : conformité, chiffrement et dernière synchronisation des appareils gérés"
+
+msgid "Read only: nothing is ever started or changed in Intune or Defender for Endpoint from GLPI."
+msgstr "Lecture seule : rien n'est jamais lancé ni modifié dans Intune ou Defender for Endpoint depuis GLPI."
+
+msgid "Read the Defender for Endpoint machines and their exposure"
+msgstr "Lire les machines de Defender for Endpoint et leur exposition"
+
+msgid "Read the compliance and encryption of the Intune devices"
+msgstr "Lire la conformité et le chiffrement des appareils Intune"
+
+msgid "Read the vulnerabilities found by Defender for Endpoint"
+msgstr "Lire les vulnérabilités trouvées par Defender for Endpoint"
+
+msgid "Read them automatically every day"
+msgstr "Les lire automatiquement chaque jour"
+
+msgid "Reads, in read only, the workstations managed by Microsoft Intune (compliance with your policies, disk encryption, last synchronisation) and the machines of Microsoft Defender for Endpoint (sensor state, exposure level, vulnerabilities). Each device is matched with a GLPI computer by its serial number or its name; the GLPI computers that Intune or Defender do not know are listed as not managed."
+msgstr "Lit, en lecture seule, les postes gérés par Microsoft Intune (conformité à vos stratégies, chiffrement des disques, dernière synchronisation) et les machines de Microsoft Defender for Endpoint (état du capteur, niveau d'exposition, vulnérabilités). Chaque appareil est rapproché d'un ordinateur GLPI par son numéro de série ou son nom ; les ordinateurs GLPI qu'Intune ou Defender ne connaissent pas sont listés comme non gérés."
+
+msgid "Refused: grant the permission with admin consent, and check the Intune licence"
+msgstr "Refusé : accordez la permission avec le consentement de l'administrateur, et vérifiez la licence Intune"
+
+#, php-format
+msgid "Sensor: %s"
+msgstr "Capteur : %s"
+
+#, php-format
+msgid "Sensors not active: %d"
+msgstr "Capteurs inactifs : %d"
+
+msgid "Set up the Microsoft Entra ID application and enable the reading of Intune or Defender for Endpoint first (configuration, Connectors tab)."
+msgstr "Configurez d'abord l'application Microsoft Entra ID et activez la lecture d'Intune ou de Defender for Endpoint (configuration, onglet Connecteurs)."
+
+msgid "Severity given by Defender"
+msgstr "Gravité donnée par Defender"
+
+msgid "The reading of Intune and Defender for Endpoint is not enabled: in the configuration, Connectors tab, set up the Microsoft Entra ID application and tick the readings to make."
+msgstr "La lecture d'Intune et de Defender for Endpoint n'est pas activée : dans la configuration, onglet Connecteurs, configurez l'application Microsoft Entra ID et cochez les lectures à faire."
+
+#, php-format
+msgid "Ticking a reading adds its prerequisites to the list above. The results are in %s."
+msgstr "Cocher une lecture ajoute ses prérequis à la liste ci-dessus. Les résultats sont dans %s."
+
+msgid "Too many devices to read in one click: enable the automatic reading instead."
+msgstr "Trop d'appareils à lire en un clic : activez plutôt la lecture automatique."
+
+msgid "With a critical vulnerability"
+msgstr "Avec une vulnérabilité critique"
+
+#, php-format
+msgid "With a critical vulnerability: %d"
+msgstr "Avec une vulnérabilité critique : %d"
+
+msgid "Workstation compliance"
+msgstr "Conformité des postes"
+
+msgid "Workstation compliance (Intune, Defender for Endpoint)"
+msgstr "Conformité des postes (Intune, Defender for Endpoint)"
+
+msgid "Workstation compliance: reads Microsoft Intune and Defender for Endpoint (read only)"
+msgstr "Conformité des postes : lit Microsoft Intune et Defender for Endpoint (lecture seule)"
+
+msgid "Workstation readings deleted."
+msgstr "Lectures des postes effacées."
+
+msgid "Workstations not compliant (Intune)"
+msgstr "Postes non conformes (Intune)"
+
+msgid "Workstations not compliant or not encrypted (Intune)"
+msgstr "Postes non conformes ou non chiffrés (Intune)"
+
+msgid "Workstations not encrypted (Intune)"
+msgstr "Postes non chiffrés (Intune)"
+
+msgid "Workstations to deal with"
+msgstr "Postes à traiter"
+
+msgid "Workstations with a critical vulnerability (Defender for Endpoint)"
+msgstr "Postes avec une vulnérabilité critique (Defender for Endpoint)"
+
+msgid "You are not allowed to read the workstations."
+msgstr "Vous n'avez pas le droit de lire les postes."
+
+msgid "off"
+msgstr "désactivé"
+
+msgid "on"
+msgstr "activé"
+
+msgid "unknown"
+msgstr "inconnu"

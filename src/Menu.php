@@ -210,13 +210,30 @@ class Menu extends CommonGLPI
      * rubrique (src/Navigation/Section/), le fil d'Ariane est « Rubrique > Sous-page ». $page est
      * l'entrée de menu d'une rubrique (en-tête sans sous-page) ou l'une de ses sous-pages. Déplacer
      * un écran ne touche ainsi que la déclaration de sa rubrique, pas sa page front/.
+     *
+     * Issue #1076 : la page reçoit son titre h1 ($title). $withTitle = false pour un nouvel élément
+     * affiché par showForm() avec l'en-tête de formulaire de GLPI, qui porte déjà le h1 de la page.
      */
-    public static function header(string $page, string $title, string $url = ''): void
+    public static function header(string $page, string $title, string $url = '', bool $withTitle = true): void
     {
         if ($url === '') {
             $url = (string) ($_SERVER['PHP_SELF'] ?? '');
         }
         Html::header($title, $url, ...self::sectorPath($page));
+        if ($withTitle) {
+            self::pageTitle($title);
+        }
+    }
+
+    /**
+     * Issue #1076 : titre h1 de la page (WCAG 2.4.6 et 1.3.1, RGAA 9.1), masqué à l'écran car le fil
+     * d'Ariane de GLPI montre déjà le nom de la page, mais lu par les lecteurs d'écran et repris par
+     * leur liste des titres. À appeler juste après Html::header() par les pages qui n'utilisent pas
+     * header() ci-dessus ; les fiches de GLPI (displayFullPageForItem()) ont déjà leur h1.
+     */
+    public static function pageTitle(string $title): void
+    {
+        TemplateRenderer::getInstance()->display('@grcmanager/_page_title.html.twig', ['title' => $title]);
     }
 
     /**

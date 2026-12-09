@@ -83,25 +83,12 @@ final class TreatmentPlanRules
     public static function missingPlanSearchCriteria(int $treatmentField, int $statusField, int $actionsField): array
     {
         return [
-            ['criteria' => self::anyOf($treatmentField, self::TREATMENTS_REQUIRING_A_PLAN)],
-            ['link' => 'AND', 'criteria' => self::anyOf($statusField, self::OPEN_RISK_STATUSES)],
-            ['link' => 'AND', 'field' => $actionsField, 'searchtype' => 'equals', 'value' => 0],
+            ['criteria' => RiskSearchCriteria::anyOf($treatmentField, self::TREATMENTS_REQUIRING_A_PLAN)],
+            ['link' => 'AND', 'criteria' => RiskSearchCriteria::anyOf($statusField, self::OPEN_RISK_STATUSES)],
+            // « contains » sur un nombre : égalité stricte, et l'opérateur que le filtre de GLPI propose
+            // (« est ») pour une colonne de nombres sans bornes.
+            ['link' => 'AND', 'field' => $actionsField, 'searchtype' => 'contains', 'value' => 0],
         ];
-    }
-
-    /**
-     * @param array<int, string> $values
-     * @return list<array<string, mixed>>
-     */
-    private static function anyOf(int $field, array $values): array
-    {
-        $criteria = [];
-        foreach (array_values($values) as $i => $value) {
-            $criteria[] = ($i === 0 ? [] : ['link' => 'OR'])
-                + ['field' => $field, 'searchtype' => 'equals', 'value' => $value];
-        }
-
-        return $criteria;
     }
 
     /**

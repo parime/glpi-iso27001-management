@@ -1,0 +1,144 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : carte de revue des alertes d'un connecteur EDR (SentinelOne #707, Sophos Central),
+   extraite de edr_import.html.twig. « review » vient de <Connecteur>Alert::reviewData() : préfixe
+   des champs du formulaire (s1, sophos), ancre, libellés propres à l'éditeur, propositions, dernière
+   lecture et postes sans ordinateur GLPI. Aucune création automatique, rien n'est envoyé à
+   l'éditeur. #}
+<div class="card mb-3" id="{{ review.anchor }}">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-shield-search me-2"></i>{{ review.labels.title }}</h3>
+    <div class="card-actions d-flex align-items-center gap-2">
+      <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('%d pending', 'grcmanager')|format(review.total) }}</span>
+      {% if review.last_run %}<span class="text-muted small">{{ __('Last read: %s', 'grcmanager')|format(review.last_run) }}</span>{% endif %}
+      {% if review.config_url %}<a href="{{ review.config_url }}" class="small"><i class="ti ti-settings me-1"></i>{{ __('Settings', 'grcmanager') }}</a>{% endif %}
+      {# Issue #1041 : lecture à la demande, auparavant dans la configuration. #}
+      {% if review.can_fetch %}
+        <form method="post" action="{{ action }}" class="d-inline">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" name="{{ review.prefix }}_fetch_now" class="btn btn-sm btn-outline-secondary"><i class="ti ti-refresh me-1"></i>{{ __('Fetch now', 'grcmanager') }}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  {% if review.rows is empty %}
+    <div class="card-body text-muted">
+      <i class="ti ti-circle-check me-1 text-green"></i>{{ review.labels.empty }}
+      {% if not review.enabled %}<div class="small mt-1">{{ __('The automatic reading is disabled: enable it in the Connectors tab of the plugin configuration, or use the button "Fetch now".', 'grcmanager') }}</div>{% endif %}
+    </div>
+  {% else %}
+    <form method="post" action="{{ action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <div class="card-body pb-0">
+        <p class="text-muted small mb-2">{{ review.labels.intro }}</p>
+        {% if review.total > review.rows|length %}<p class="small">{{ __('%1$d alerts: the %2$d most recent are shown.', 'grcmanager')|format(review.total, review.rows|length) }}</p>{% endif %}
+      </div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th class="w-1"><input type="checkbox" class="form-check-input" aria-label="{{ __('Select all', 'grcmanager') }}" onclick="this.closest('table').querySelectorAll('input[name=&quot;{{ review.prefix }}_ids[]&quot;]').forEach(function (box) { box.checked = this.checked; }, this);"></th>
+              <th>{{ __('Detection date', 'grcmanager') }}</th>
+              <th>{{ __('Alert name', 'grcmanager') }}</th>
+              <th>{{ __('Severity', 'grcmanager') }}</th>
+              <th>{{ __('Computer', 'grcmanager') }}</th>
+              <th>{{ __('Account', 'grcmanager') }}</th>
+              <th>{{ __('Entity') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for row in review.rows %}
+            {% set sev_class = row.severity == 'critical' ? 'bg-red-subtle text-red-emphasis' : (row.severity == 'major' ? 'bg-orange-subtle text-orange-emphasis' : 'bg-yellow-subtle text-yellow-emphasis') %}
+            <tr>
+              <td><input type="checkbox" class="form-check-input" name="{{ review.prefix }}_ids[]" value="{{ row.id }}" id="grc-{{ review.prefix }}-{{ row.id }}" aria-label="{{ row.name }}"></td>
+              <td class="text-nowrap">{{ row.detected_at }}</td>
+              <td>
+                <label for="grc-{{ review.prefix }}-{{ row.id }}" class="mb-0">{{ row.name }}</label>
+                <div>
+                  <span class="badge {{ row.kind == 'alert' ? 'bg-purple-subtle text-purple-emphasis' : 'bg-azure-subtle text-azure-emphasis' }}">{{ review.kinds[row.kind] ?? row.kind }}</span>
+                  {% if row.console_url %}<a href="{{ row.console_url }}" target="_blank" rel="noopener noreferrer" class="small ms-1"><i class="ti ti-external-link me-1"></i>{{ __('Console link', 'grcmanager') }}</a>{% endif %}
+                </div>
+              </td>
+              <td><span class="badge {{ sev_class }}">{{ review.severities[row.severity] ?? row.severity }}</span></td>
+              <td>
+                {% if row.computer_url %}
+                  <a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer }}</a>
+                {% else %}
+                  {{ row.hostname ?: '-' }}
+                  <div><span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Not found in GLPI', 'grcmanager') }}</span></div>
+                {% endif %}
+              </td>
+              <td>{{ row.username ?: '-' }}</td>
+              <td>{{ row.entity }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if review.can_import %}
+        <div class="card-footer d-flex flex-wrap gap-2">
+          <button type="submit" name="{{ review.prefix }}_import" class="btn btn-primary"><i class="ti ti-shield-plus me-1"></i>{{ __('Create the incidents of the selected alerts', 'grcmanager') }}</button>
+          <button type="submit" name="{{ review.prefix }}_ignore" class="btn btn-outline-secondary"><i class="ti ti-eye-off me-1"></i>{{ __('Set the selected alerts aside', 'grcmanager') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  {% endif %}
+  {# Issue #1041 : résultat de la dernière lecture et agents sans ordinateur GLPI (sortis de la configuration). #}
+  {% if review.steps is not empty or review.agents.agents > 0 %}
+    <div class="card-body border-top">
+      {% if review.steps is not empty %}
+        <h4 class="mb-2"><i class="ti ti-history me-1"></i>{{ __('Last read', 'grcmanager') }}</h4>
+        <ul class="list-unstyled mb-2">
+          {% for key, step in review.steps %}
+            <li class="mb-1">
+              <strong>{{ review.step_labels[key] ?? key }}</strong> :
+              {% if step.error is empty %}
+                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('%d read', 'grcmanager')|format(step.items) }}</span>
+                {% if step.new is defined and step.new > 0 %}<span class="badge bg-blue-subtle text-blue-emphasis">{{ __('%d new', 'grcmanager')|format(step.new) }}</span>{% endif %}
+                {% if not step.complete %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('continued at the next run', 'grcmanager') }}</span>{% endif %}
+              {% else %}
+                <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ review.error_labels[step.error] ?? step.error }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if review.agents.agents > 0 %}
+        <h4 class="mt-3 mb-2"><i class="ti ti-device-desktop me-1"></i>{{ __('Agents', 'grcmanager') }}</h4>
+        <p class="mb-1">
+          <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('%d agent(s) in the console', 'grcmanager')|format(review.agents.agents) }}</span>
+          {% if review.agents.total > 0 %}
+            <span class="badge bg-warning-subtle text-warning-emphasis">{{ __('%d without a matching GLPI computer', 'grcmanager')|format(review.agents.total) }}</span>
+          {% else %}
+            <span class="badge bg-success-subtle text-success-emphasis">{{ __('all matched with a GLPI computer', 'grcmanager') }}</span>
+          {% endif %}
+        </p>
+        {% if review.agents.rows is not empty %}
+          <p class="text-muted small mb-1">{{ __('These agents are never matched by a similar name: create or rename the computer in the inventory, or fill in its serial number.', 'grcmanager') }}</p>
+          <div class="table-responsive">
+            <table class="table table-sm table-vcenter small mb-0">
+              <thead><tr><th>{{ review.labels.agent_name }}</th><th>{{ __('Serial number') }}</th><th>{{ __('Operating system') }}</th></tr></thead>
+              <tbody>
+                {% for agent in review.agents.rows %}
+                  <tr><td>{{ agent.computer_name }}</td><td>{{ agent.serial ?: '-' }}</td><td>{{ agent.os ?: '-' }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
