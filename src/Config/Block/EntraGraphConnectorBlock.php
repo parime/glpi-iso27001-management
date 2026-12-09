@@ -19,13 +19,16 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
+use GlpiPlugin\Grcmanager\AssetSecurity;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\ConnectorsTab;
+use GlpiPlugin\Grcmanager\EndpointCompliance;
 use GlpiPlugin\Grcmanager\MfaCoverage;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
+use GlpiPlugin\Grcmanager\Services\Endpoint\EndpointComplianceConfig;
 use Session;
 use User;
 
@@ -37,6 +40,8 @@ use User;
  * enregistrer ou tester. #917 : lecture planifiée des méthodes MFA (désactivée par défaut) et son entité.
  * #1086 : l'essai vérifie aussi chaque prérequis documenté (permissions d'application, licence
  * Microsoft Entra ID P1 ou P2 du rapport MFA) ; le résultat s'affiche dans le bloc, en clair.
+ * #839 : interrupteurs de la lecture de Microsoft Intune et de Defender for Endpoint (conformité des
+ * postes, même application) et de leur lecture automatique ; leurs prérequis s'ajoutent à la liste.
  */
 final class EntraGraphConnectorBlock extends ConfigBlock
 {
@@ -78,7 +83,14 @@ final class EntraGraphConnectorBlock extends ConfigBlock
                 'configured' => EntraGraphConfig::isConfigured(),
                 'last_read'  => MfaCoverage::lastRead('entra'),
                 'schedule'   => MfaScheduleConfig::blockData('entra'),
-                'checks'     => EntraGraphConfig::checks(),
+                'checks'     => EntraGraphConfig::checks(EndpointComplianceConfig::features()),
+                // #839 : conformité des postes (Intune, Defender for Endpoint).
+                'endpoints'  => [
+                    'intune'    => EndpointComplianceConfig::isSourceEnabled(EndpointComplianceConfig::SOURCE_INTUNE),
+                    'defender'  => EndpointComplianceConfig::isSourceEnabled(EndpointComplianceConfig::SOURCE_DEFENDER),
+                    'auto'      => EndpointComplianceConfig::isAutoRead(),
+                    'menu_path' => AssetSecurity::menuPath(EndpointCompliance::getTypeName()),
+                ],
             ],
         ];
     }
@@ -127,7 +139,9 @@ final class EntraGraphConnectorBlock extends ConfigBlock
 
             return;
         }
-        $changes = $saved['changes'] + MfaScheduleConfig::saveFromPost('entra', $_POST);
+        $changes = $saved['changes'] + MfaScheduleConfig::saveFromPost('entra', $_POST)
+            + EndpointComplianceConfig::saveFromPost($_POST);
+        EndpointCompliance::syncCronState();
         if ($changes !== []) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $changes]);
         }
@@ -145,7 +159,7 @@ final class EntraGraphConnectorBlock extends ConfigBlock
             return;
         }
         // #1086 : une page de chaque requête, pour dire quelle permission ou licence manque.
-        $checks = $client->checkPrerequisites();
+        $checks = $client->checkPrerequisites(EndpointComplianceConfig::features());
         EntraGraphConfig::saveChecks($checks, (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
         if (array_filter($checks) === []) {
             Session::addMessageAfterRedirect(htmlescape(__('Connection to Microsoft Graph succeeded.', 'grcmanager')));

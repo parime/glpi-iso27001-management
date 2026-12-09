@@ -515,17 +515,24 @@ class PolicyVersion extends PolicyVersionBase
     }
 
     /**
-     * @return 'not_approved'|'legacy'|'up_to_date'|'changed'
+     * Issue #882 : « rendered_changed », contenu inchangé mais texte rendu différent de celui figé à
+     * l'approbation (un référentiel ou un connecteur a changé depuis).
+     *
+     * @return 'not_approved'|'legacy'|'up_to_date'|'changed'|'rendered_changed'
      */
     public static function currentState(Policy $policy): string
     {
         $approved = self::latest($policy->getID(), PolicyApprovalRules::VERSION_APPROVED);
 
-        return PolicyApprovalRules::currentState(
+        $state = PolicyApprovalRules::currentState(
             (string) ($policy->fields['status'] ?? ''),
             $approved === null || !empty($approved['is_legacy']) ? null : (string) $approved['fingerprint'],
             self::currentFingerprint($policy)
         );
+
+        return in_array($state, ['up_to_date', 'legacy'], true) && $policy->renderedChangedSinceApproval()
+            ? 'rendered_changed'
+            : $state;
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -603,6 +610,8 @@ class PolicyVersion extends PolicyVersionBase
             'WHERE'  => ['plugin_grcmanager_policies_id' => $policyId],
         ])->current()['r'] ?? 0) + 1;
         $fingerprint = self::currentFingerprint($policy);
+        // Issue #882 : texte rendu figé dans la demande, repris tel quel à l'approbation.
+        $renderedText = $policy->renderedText();
 
         $version = new self();
         $id = (int) $version->add([
@@ -614,6 +623,7 @@ class PolicyVersion extends PolicyVersionBase
             'fingerprint'                   => $fingerprint,
             'users_id'                      => $requesterId,
             'comment'                       => $comment,
+            'rendered_text'                 => $renderedText,
         ]);
         if ($id <= 0) {
             return 0;
@@ -737,6 +747,8 @@ class PolicyVersion extends PolicyVersionBase
                 'status'            => PolicyLifecycle::STATUS_APPROVED,
                 'approval_date'     => substr($now, 0, 10),
                 '_policy_approval'  => true,
+                // Issue #882 : le texte approuvé est celui que les approbateurs ont lu.
+                '_approved_text'    => $version->fields['rendered_text'] ?? null,
             ]);
             $recordId = self::archiveRecord($policy, $version);
             $version->update(['id' => $versionId, 'record_documents_id' => $recordId]);
@@ -883,7 +895,8 @@ class PolicyVersion extends PolicyVersionBase
                 'owner'       => (int) $policy->fields['users_id'] > 0
                     ? getUserName((int) $policy->fields['users_id'])
                     : '',
-                'description' => (string) ($policy->fields['description'] ?? ''),
+                // Issue #882 : texte rendu (blocs conditionnels appliqués), celui de l'écran.
+                'description' => (string) ($version->fields['rendered_text'] ?? $policy->renderedText()),
             ],
             'documents'          => self::policyDocuments($policy->getID()),
             'requested_by'       => getUserName((int) $version->fields['users_id']),

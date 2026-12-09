@@ -1,0 +1,43 @@
+{
+  "_source": "Exemple de réponse de https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0 (propriétés lues par le plugin, valeurs de la documentation ; la documentation tronque elle-même l'exemple). Second appareil : mêmes propriétés documentées, valeurs fictives.",
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.managedDevice",
+      "id": "705c034c-034c-705c-4c03-5c704c035c70",
+      "userId": "User Id value",
+      "deviceName": "Device Name value",
+      "managedDeviceOwnerType": "company",
+      "managementState": "retirePending",
+      "enrolledDateTime": "2016-12-31T23:59:43.797191-08:00",
+      "lastSyncDateTime": "2017-01-01T00:02:49.3205976-08:00",
+      "operatingSystem": "Operating System value",
+      "complianceState": "compliant",
+      "jailBroken": "Jail Broken value",
+      "managementAgent": "mdm",
+      "osVersion": "Os Version value",
+      "azureADRegistered": true,
+      "azureADDeviceId": "Azure ADDevice Id value",
+      "isEncrypted": true,
+      "userPrincipalName": "User Principal Name value",
+      "model": "Model value",
+      "manufacturer": "Manufacturer value",
+      "complianceGracePeriodExpirationDateTime": "2016-12-31T23:56:44.951111-08:00",
+      "serialNumber": "Serial Number value",
+      "userDisplayName": "User Display Name value",
+      "partnerReportedThreatState": "activated"
+    },
+    {
+      "@odata.type": "#microsoft.graph.managedDevice",
+      "id": "8f2a1d55-0000-4000-8000-000000000839",
+      "deviceName": "PC-COMPTA-07",
+      "managedDeviceOwnerType": "company",
+      "lastSyncDateTime": "2026-12-01T08:15:00Z",
+      "operatingSystem": "Windows",
+      "complianceState": "noncompliant",
+      "osVersion": "10.0.22631.4602",
+      "azureADDeviceId": "80fe8ff8-2624-418e-9591-41f0491218f9",
+      "isEncrypted": false,
+      "serialNumber": "SN-GRC-839-07"
+    }
+  ]
+}

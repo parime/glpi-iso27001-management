@@ -74,6 +74,15 @@
                            <span class="badge bg-azure-subtle text-azure-emphasis me-1" title="{{ control_titles[code] ?? code }}">{{ code }}</span>
                         {% endfor %}
                      </div>
+                     {# Issue #882 : paragraphes affichés selon les référentiels et connecteurs. #}
+                     {% if template.conditions is not empty %}
+                        <div class="small mb-2 grc-template-conditions">
+                           <span class="text-muted"><i class="ti ti-filter me-1"></i>{{ __('Conditional paragraphs:', 'grcmanager') }}</span>
+                           {% for id in template.conditions %}
+                              <span class="badge bg-purple-subtle text-purple-emphasis me-1">{{ condition_labels[id] ?? id }}</span>
+                           {% endfor %}
+                        </div>
+                     {% endif %}
                      <details>
                         <summary class="small">{{ __('Sections', 'grcmanager') }} ({{ template.sections|length }})</summary>
                         <ul class="small mb-0">

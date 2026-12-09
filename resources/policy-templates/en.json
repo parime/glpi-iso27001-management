@@ -29,7 +29,7 @@
                 },
                 "compliance": {
                     "title": "Compliance with the rules",
-                    "body": "Everyone is informed of this policy when they arrive and when it changes. Compliance with the security rules is checked regularly. A deliberate breach of the rules may lead to measures under the internal regulations, in proportion to its seriousness."
+                    "body": "Everyone is informed of this policy when they arrive and when it changes. Compliance with the security rules is checked regularly. A deliberate breach of the rules may lead to measures under the internal regulations, in proportion to its seriousness.\n\n[[if framework:nis2]]\nBecause {organisation} falls within the scope of the NIS2 directive, the management body approves the cybersecurity risk-management measures, oversees their implementation and its members follow regular training on these risks.\n[[endif]]"
                 }
             }
         },
@@ -51,7 +51,7 @@
                 },
                 "authentication": {
                     "title": "Authentication",
-                    "body": "Passwords are long, unique to each service and never shared or written in clear text. Multi-factor authentication is required for remote access, for messaging, for cloud services and for every administrator account. Authentication secrets are delivered through a channel separate from the identifier."
+                    "body": "Passwords are long, unique to each service and never shared or written in clear text. Multi-factor authentication is required for remote access, for messaging, for cloud services and for every administrator account. Authentication secrets are delivered through a channel separate from the identifier.\n\n[[if connector:entra_id]]\nMulti-factor authentication coverage is read from Microsoft Entra ID and reviewed regularly; accounts without a second factor are followed up until corrected.\n[[endif]]"
                 },
                 "privileged": {
                     "title": "Privileged access",
@@ -103,7 +103,7 @@
                 },
                 "restore": {
                     "title": "Restoration tests",
-                    "body": "Backup jobs are monitored and failures are handled without delay. A restoration test is carried out at least every {review_months} months on a sample of systems, and its result and duration are recorded."
+                    "body": "Backup jobs are monitored and failures are handled without delay. A restoration test is carried out at least every {review_months} months on a sample of systems, and its result and duration are recorded.\n\n[[if connector:veeam]]\nThe results of backup jobs are read automatically from Veeam Backup & Replication into the security management tool, where failures are followed up.\n[[endif]]\n\n[[if not connector:veeam]]\nThe results of backup jobs are checked at least once a week and recorded.\n[[endif]]"
                 }
             }
         },
@@ -125,7 +125,7 @@
                 },
                 "monitoring": {
                     "title": "Monitoring",
-                    "body": "Logs and alerts are reviewed regularly, automatically where possible. Unusual behaviour is analysed and, if needed, handled as a security incident. Monitoring rules are adjusted after each significant incident."
+                    "body": "Logs and alerts are reviewed regularly, automatically where possible. Unusual behaviour is analysed and, if needed, handled as a security incident. Monitoring rules are adjusted after each significant incident.\n\n[[if connector:log_platform]]\nThe central log platform is queried by the security management tool to check that critical assets keep sending their logs.\n[[endif]]"
                 }
             }
         },
@@ -147,7 +147,7 @@
                 },
                 "response": {
                     "title": "Preparation and response",
-                    "body": "Roles, contacts and procedures for responding to incidents are written down and kept up to date. The response aims first to contain the incident, then to remove its cause and restore operations. Notifications required by law or by contracts are made within the required time."
+                    "body": "Roles, contacts and procedures for responding to incidents are written down and kept up to date. The response aims first to contain the incident, then to remove its cause and restore operations. Notifications required by law or by contracts are made within the required time.\n\n[[if framework:nis2]]\nFor a significant incident within the scope of the NIS2 directive, {ciso} sends an early warning to the competent authority or CSIRT within 24 hours of becoming aware of it, a notification within 72 hours, then a final report within one month.\n[[endif]]\n\n[[if framework:dora]]\nFor a major ICT-related incident within the scope of the DORA regulation, the initial notification, intermediate report and final report are sent to the competent financial supervisor within the deadlines set by the regulation.\n[[endif]]"
                 },
                 "evidence": {
                     "title": "Evidence",
