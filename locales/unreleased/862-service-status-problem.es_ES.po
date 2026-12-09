@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Set a service back to operational when its linked problem is solved"
+msgstr "Volver a poner un servicio en operativo cuando se resuelve su problema vinculado"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, empties its message and warns its subscribers. The history shows it as automatic."
+msgstr "Desactivado por defecto: la página solo lo propone. Si se activa, resolver o cerrar el problema de GLPI vinculado a un servicio lo pone en verde de inmediato, vacía su mensaje y avisa a sus suscriptores. El historial lo indica como automático."
+
+msgid "Set back to operational automatically when the linked problem was solved."
+msgstr "Vuelto a operativo automáticamente al resolverse el problema vinculado."
+
+msgid "Automatic return is enabled: when the linked problem is solved, this service goes back to operational and its subscribers are warned."
+msgstr "La vuelta automática está activada: cuando se resuelve el problema vinculado, este servicio vuelve a operativo y se avisa a sus suscriptores."
+
+msgid "As soon as an outage is confirmed, set the state of the service, write a short message and link the GLPI problem that follows the outage. When the problem is solved, the page proposes to set the service back to operational, or does it alone and warns the subscribers if the automatic return is enabled in the settings. The availability measured by Uptime Kuma or Zabbix only suggests a state: nothing is changed without you."
+msgstr "En cuanto se confirme una avería, indique el estado del servicio, escriba un mensaje corto y vincule el problema de GLPI que sigue la avería. Cuando el problema se resuelve, la página propone volver a poner el servicio en operativo, o lo hace sola y avisa a los suscriptores si la vuelta automática está activada en los ajustes. La disponibilidad medida por Uptime Kuma o Zabbix solo sugiere un estado: no se cambia nada sin usted."

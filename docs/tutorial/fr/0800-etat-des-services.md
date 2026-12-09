@@ -20,3 +20,7 @@ page d'accueil de l'interface simplifiée.
 5. Quand le Problème lié est résolu, la page propose **Repasser en opérationnel** : un clic, et le
    bandeau disparaît. Le bouton **Historique** garde chaque changement d'état, avec son auteur et
    son message, utile à la revue de l'incident.
+6. Pour ne plus avoir à cliquer, cochez dans le même bloc de réglages **Repasser un service en
+   opérationnel quand son Problème lié est résolu** (désactivé par défaut). Dès que le technicien
+   résout ou clôt le Problème GLPI, le service repasse au vert, son message est vidé et ses abonnés
+   reçoivent le courriel habituel. L'historique marque ce changement d'un badge **Automatique**.

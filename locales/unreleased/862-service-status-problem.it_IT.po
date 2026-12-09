@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Set a service back to operational when its linked problem is solved"
+msgstr "Riportare un servizio in operativo quando il problema collegato è risolto"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, empties its message and warns its subscribers. The history shows it as automatic."
+msgstr "Disattivato per impostazione predefinita: la pagina lo propone soltanto. Se attivato, la risoluzione o la chiusura del problema GLPI collegato a un servizio lo riporta subito al verde, svuota il suo messaggio e avvisa i suoi iscritti. La cronologia lo indica come automatico."
+
+msgid "Set back to operational automatically when the linked problem was solved."
+msgstr "Riportato in operativo automaticamente alla risoluzione del problema collegato."
+
+msgid "Automatic return is enabled: when the linked problem is solved, this service goes back to operational and its subscribers are warned."
+msgstr "Il ritorno automatico è attivato: quando il problema collegato è risolto, questo servizio torna operativo e i suoi iscritti vengono avvisati."
+
+msgid "As soon as an outage is confirmed, set the state of the service, write a short message and link the GLPI problem that follows the outage. When the problem is solved, the page proposes to set the service back to operational, or does it alone and warns the subscribers if the automatic return is enabled in the settings. The availability measured by Uptime Kuma or Zabbix only suggests a state: nothing is changed without you."
+msgstr "Appena un'interruzione è confermata, indicate lo stato del servizio, scrivete un breve messaggio e collegate il problema GLPI che segue l'interruzione. Quando il problema è risolto, la pagina propone di riportare il servizio in operativo, oppure lo fa da sola e avvisa gli iscritti se il ritorno automatico è attivato nelle impostazioni. La disponibilità misurata da Uptime Kuma o Zabbix suggerisce solo uno stato: nulla viene cambiato senza di voi."

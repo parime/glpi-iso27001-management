@@ -988,6 +988,18 @@ function plugin_grcmanager_periodic_review_ticket_update(CommonDBTM $item): void
 }
 
 /**
+ * Issue #862 (lot 3) : un Problème qui passe à Résolu ou Clos repasse en Opérationnel les services
+ * affichés qui lui sont liés, si le retour automatique est activé dans les réglages de l'état des
+ * services ; les abonnés reçoivent la notification GLPI habituelle.
+ */
+function plugin_grcmanager_service_status_problem_update(CommonDBTM $item): void
+{
+    if ($item instanceof Problem) {
+        \GlpiPlugin\Grcmanager\ServiceStatus::onProblemUpdate($item);
+    }
+}
+
+/**
  * Issue #165 : action groupée « Qualifier en incident de sécurité » sur la liste des tickets
  * (Hooks::USE_MASSIVE_ACTION, setup.php), si le module est actif et la personne peut créer un incident.
  *

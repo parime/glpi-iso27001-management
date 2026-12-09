@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Set a service back to operational when its linked problem is solved"
+msgstr "Voltar um serviço para operacional quando o problema vinculado for resolvido"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, empties its message and warns its subscribers. The history shows it as automatic."
+msgstr "Desativado por padrão: a página apenas o propõe. Quando ativado, resolver ou fechar o problema do GLPI vinculado a um serviço o deixa verde na hora, esvazia sua mensagem e avisa seus assinantes. O histórico o indica como automático."
+
+msgid "Set back to operational automatically when the linked problem was solved."
+msgstr "Voltou para operacional automaticamente quando o problema vinculado foi resolvido."
+
+msgid "Automatic return is enabled: when the linked problem is solved, this service goes back to operational and its subscribers are warned."
+msgstr "O retorno automático está ativado: quando o problema vinculado for resolvido, este serviço volta para operacional e seus assinantes são avisados."
+
+msgid "As soon as an outage is confirmed, set the state of the service, write a short message and link the GLPI problem that follows the outage. When the problem is solved, the page proposes to set the service back to operational, or does it alone and warns the subscribers if the automatic return is enabled in the settings. The availability measured by Uptime Kuma or Zabbix only suggests a state: nothing is changed without you."
+msgstr "Assim que uma pane for confirmada, defina o estado do serviço, escreva uma mensagem curta e vincule o problema do GLPI que acompanha a pane. Quando o problema for resolvido, a página propõe voltar o serviço para operacional, ou o faz sozinha e avisa os assinantes se o retorno automático estiver ativado nas configurações. A disponibilidade medida pelo Uptime Kuma ou Zabbix apenas sugere um estado: nada é alterado sem você."

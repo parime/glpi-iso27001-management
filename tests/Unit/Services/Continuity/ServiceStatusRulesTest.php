@@ -65,6 +65,20 @@ final class ServiceStatusRulesTest extends TestCase
         $this->assertFalse(Rules::proposeBackToOperational(Rules::OPERATIONAL, 12, Rules::PROBLEM_SOLVED));
     }
 
+    public function testAutomaticReturnOnlyWhenEnabledAndTheProblemJustGotSolved(): void
+    {
+        $this->assertTrue(Rules::autoBackToOperational(true, Rules::OUTAGE, 2, Rules::PROBLEM_SOLVED));
+        $this->assertTrue(Rules::autoBackToOperational(true, Rules::MAINTENANCE, 4, Rules::PROBLEM_CLOSED));
+        $solved = Rules::PROBLEM_SOLVED;
+        $this->assertFalse(Rules::autoBackToOperational(false, Rules::OUTAGE, 2, $solved), 'Réglage désactivé.');
+        $this->assertFalse(Rules::autoBackToOperational(true, Rules::OPERATIONAL, 2, $solved), 'Déjà vert.');
+        $this->assertFalse(Rules::autoBackToOperational(true, Rules::OUTAGE, 2, 3), 'Problème encore en cours.');
+        $this->assertFalse(
+            Rules::autoBackToOperational(true, Rules::OUTAGE, Rules::PROBLEM_SOLVED, Rules::PROBLEM_CLOSED),
+            'Déjà résolu avant : la clôture ne compte pas.'
+        );
+    }
+
     public function testMonitorsOnlySuggestAState(): void
     {
         $this->assertNull(Rules::suggestFromMonitors([]));

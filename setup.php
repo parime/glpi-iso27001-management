@@ -569,6 +569,9 @@ function plugin_init_grcmanager(): void
     $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['grcmanager'] = [
         'Ticket'   => 'plugin_grcmanager_periodic_review_ticket_update',
         'Document' => 'plugin_grcmanager_evidence_document_update',
+        // Issue #862 (lot 3) : un Problème résolu repasse en Opérationnel les services qui lui sont
+        // liés, si le réglage le demande (\GlpiPlugin\Grcmanager\ServiceStatus::onProblemUpdate()).
+        'Problem'  => 'plugin_grcmanager_service_status_problem_update',
     ];
     // Issue #371 : journal d'audit chaîné des incidents de sécurité et de ce qui leur est rattaché.
     foreach (\GlpiPlugin\Grcmanager\Services\Incident\AuditedItems::ITEMTYPES as $auditedItemtype) {

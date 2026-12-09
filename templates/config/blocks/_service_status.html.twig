@@ -41,6 +41,12 @@
             <span class="form-check-label">{{ __('Let the users subscribe to the services', 'grcmanager') }}</span>
           </label>
           <div class="form-hint">{{ __('Disabled by default. The subscribers receive an e-mail at each change of state through the GLPI notification "Change of state of a service" (Setup > Notifications), sent by the GLPI e-mail queue. No other channel is used.', 'grcmanager') }}</div>
+          {# Issue #862 (lot 3) : retour automatique en Opérationnel quand le Problème lié est résolu. #}
+          <label class="form-check mt-3">
+            <input type="checkbox" class="form-check-input" name="auto_operational" value="1" {{ service_status_settings.auto ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+            <span class="form-check-label">{{ __('Set a service back to operational when its linked problem is solved', 'grcmanager') }}</span>
+          </label>
+          <div class="form-hint">{{ __('Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, empties its message and warns its subscribers. The history shows it as automatic.', 'grcmanager') }}</div>
         </div>
         <div class="col-md-8">
           <label class="form-label" for="dropdown_processes__862">{{ __('Services shown', 'grcmanager') }}</label>

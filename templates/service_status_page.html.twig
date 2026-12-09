@@ -17,6 +17,10 @@
 {% macro badge(info) %}
    <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>
 {% endmacro %}
+{# Lot 3 : changement fait seul à la résolution du Problème lié. #}
+{% macro auto_badge() %}
+   <span class="badge bg-teal-subtle text-teal-emphasis" title="{{ __('Set back to operational automatically when the linked problem was solved.', 'grcmanager') }}"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('Automatic', 'grcmanager') }}</span>
+{% endmacro %}
 {% import _self as m %}
 
 <div id="grc-service-status">
@@ -72,7 +76,7 @@
                      <td>{{ m.badge(s.info) }}</td>
                      <td>{{ s.message }}</td>
                      <td class="text-nowrap">
-                        {% if s.date_status %}{{ s.date_status }}{% if s.author %}<div class="text-muted small">{{ s.author }}</div>{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
+                        {% if s.date_status %}{{ s.date_status }}{% if s.author %}<div class="text-muted small">{{ s.author }}</div>{% endif %}{% if s.automatic %}<div>{{ m.auto_badge() }}</div>{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
                      </td>
                      <td>
                         {% if s.problem %}
@@ -190,6 +194,9 @@
                            <div class="col-12">
                               <button type="submit" name="update_status" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
                               <span class="form-hint ms-2">{{ __('The users of the entity see the new state at once on their home page.', 'grcmanager') }}</span>
+                              {% if auto %}
+                                 <div class="form-hint mt-1"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('Automatic return is enabled: when the linked problem is solved, this service goes back to operational and its subscribers are warned.', 'grcmanager') }}</div>
+                              {% endif %}
                            </div>
                         </form>
                      </td></tr>
@@ -217,7 +224,7 @@
                                  <td class="text-nowrap">{{ h.date }}</td>
                                  <td class="text-nowrap">{% if h.before_info %}{{ m.badge(h.before_info) }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {% endif %}{{ m.badge(h.info) }}</td>
                                  <td>{{ h.message }}</td>
-                                 <td>{{ h.author }}</td>
+                                 <td>{{ h.author }}{% if h.automatic %} {{ m.auto_badge() }}{% endif %}</td>
                               </tr>
                            {% endfor %}
                            </tbody>

@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Set a service back to operational when its linked problem is solved"
+msgstr "Einen Dienst wieder auf betriebsbereit setzen, wenn sein verknüpftes Problem gelöst ist"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, empties its message and warns its subscribers. The history shows it as automatic."
+msgstr "Standardmäßig deaktiviert: Die Seite schlägt es dann nur vor. Wenn aktiviert, setzt das Lösen oder Schließen des mit einem Dienst verknüpften GLPI-Problems den Dienst sofort auf Grün, leert seine Nachricht und benachrichtigt seine Abonnenten. Der Verlauf zeigt dies als automatisch an."
+
+msgid "Set back to operational automatically when the linked problem was solved."
+msgstr "Automatisch wieder auf betriebsbereit gesetzt, als das verknüpfte Problem gelöst wurde."
+
+msgid "Automatic return is enabled: when the linked problem is solved, this service goes back to operational and its subscribers are warned."
+msgstr "Die automatische Rückkehr ist aktiviert: Wenn das verknüpfte Problem gelöst ist, wird dieser Dienst wieder betriebsbereit und seine Abonnenten werden benachrichtigt."
+
+msgid "As soon as an outage is confirmed, set the state of the service, write a short message and link the GLPI problem that follows the outage. When the problem is solved, the page proposes to set the service back to operational, or does it alone and warns the subscribers if the automatic return is enabled in the settings. The availability measured by Uptime Kuma or Zabbix only suggests a state: nothing is changed without you."
+msgstr "Sobald ein Ausfall bestätigt ist, setzen Sie den Zustand des Dienstes, schreiben Sie eine kurze Nachricht und verknüpfen Sie das GLPI-Problem, das den Ausfall verfolgt. Wenn das Problem gelöst ist, schlägt die Seite vor, den Dienst wieder auf betriebsbereit zu setzen, oder tut dies selbst und benachrichtigt die Abonnenten, wenn die automatische Rückkehr in den Einstellungen aktiviert ist. Die von Uptime Kuma oder Zabbix gemessene Verfügbarkeit schlägt nur einen Zustand vor: Ohne Sie wird nichts geändert."
