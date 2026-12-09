@@ -31,6 +31,9 @@ msgstr "Als CSV herunterladen"
 msgid "Example: annual review, arrival of a new IT manager"
 msgstr "Beispiel: jährliche Überprüfung, neuer IT-Leiter"
 
+msgid "First version"
+msgstr "Erste Version"
+
 msgid "Freezes the current matrix (activities and who performs, approves, is consulted or informed) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change to the matrix will require a new version. Do it at least once a year, even without change: this is the review of the matrix."
 msgstr "Friert die aktuelle Matrix (Aktivitäten und wer durchführt, genehmigt, konsultiert oder informiert wird) mit ihrem Fingerabdruck ein und sendet sie an die gewählten Genehmiger. Jeder genehmigt in seiner eigenen GLPI-Sitzung. Jede spätere Änderung der Matrix erfordert eine neue Version. Mindestens einmal im Jahr durchführen, auch ohne Änderung: das ist die Überprüfung der Matrix."
 
@@ -68,6 +71,10 @@ msgstr "Matrix geändert"
 
 msgid "Next review of the matrix"
 msgstr "Nächste Überprüfung der Matrix"
+
+#, php-format
+msgid "No change since version %d"
+msgstr "Keine Änderung seit Version %d"
 
 msgid "No version of the matrix has been approved by management yet."
 msgstr "Noch keine Version der Matrix wurde von der Leitung freigegeben."

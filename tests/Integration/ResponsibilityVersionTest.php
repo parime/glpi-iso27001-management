@@ -162,7 +162,9 @@ final class ResponsibilityVersionTest extends GrcmanagerIntegrationTestCase
     public function testManagementReviewDossierHasAResponsibilitySection(): void
     {
         $review = new ManagementReview();
-        $id = (int) $review->add(['title' => 'PHPUnit revue Exemple', 'entities_id' => 0, 'review_date' => date('Y-m-d')]);
+        $id = (int) $review->add([
+            'title' => 'PHPUnit revue Exemple', 'entities_id' => 0, 'review_date' => date('Y-m-d'),
+        ]);
         $this->assertGreaterThan(0, $id);
         $review->getFromDB($id);
         $keys = array_column(

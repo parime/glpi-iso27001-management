@@ -307,7 +307,10 @@ class ResponsibilityVersion extends CommonDBTM
 
         $entityId = (int) Session::getActiveEntity();
         $approved = self::latest(Approval::VERSION_APPROVED, $entityId);
-        $changes = Rules::changes($approved !== null ? self::decode($approved, 'snapshot') : null, $snapshot);
+        // Première version : rien à comparer, la copie figée suffit.
+        $changes = $approved !== null
+            ? Rules::changes(self::decode($approved, 'snapshot'), $snapshot) + ['since' => (int) $approved['version']]
+            : ['since' => 0];
         $now = date('Y-m-d H:i:s');
         $last = (int) ($DB->request([
             'SELECT' => ['MAX' => 'version AS v'],
@@ -484,6 +487,8 @@ class ResponsibilityVersion extends CommonDBTM
                 'fingerprint'  => (string) $row['fingerprint'],
                 'changes'      => self::changeRows($changes),
                 'change_count' => Rules::changeCount($changes),
+                // Version de référence des changements (0 : première version, rien à comparer).
+                'since'        => (int) ($changes['since'] ?? 0),
                 'approvers'    => $approvers,
                 'pdf_url'      => self::getPageURL() . '?pdf=' . (int) $row['id'],
             ];
@@ -504,7 +509,9 @@ class ResponsibilityVersion extends CommonDBTM
         $rows = [];
         foreach (['activities_added' => true, 'activities_removed' => false] as $key => $added) {
             foreach ((array) ($changes[$key] ?? []) as $label) {
-                $rows[] = ['added' => $added, 'activity' => (string) $label, 'name' => '', 'itemtype' => '', 'role' => ''];
+                $rows[] = [
+                    'added' => $added, 'activity' => (string) $label, 'name' => '', 'itemtype' => '', 'role' => '',
+                ];
             }
         }
         foreach (['added' => true, 'removed' => false] as $key => $added) {

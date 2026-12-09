@@ -46,8 +46,12 @@
          <p class="mb-1">{{ __('Requested by %s.', 'grcmanager')|format(version.author) }}</p>
          <p class="mb-1">{{ __('%1$s: %2$s')|format(__('Reason for the revision', 'grcmanager'), version.reason) }}</p>
          {% if version.comment is not empty %}<p class="mb-1">{{ version.comment }}</p>{% endif %}
-         {% if version.changes is not empty %}
-            <div class="mb-2">{{ m.change_list(version.changes) }}</div>
+         {% if version.since == 0 %}
+            <p class="mb-2"><span class="badge bg-primary-subtle text-primary-emphasis"><i class="ti ti-flag me-1"></i>{{ __('First version', 'grcmanager') }}</span></p>
+         {% elseif version.changes is empty %}
+            <p class="mb-2 text-secondary">{{ __('No change since version %d', 'grcmanager')|format(version.since) }}</p>
+         {% else %}
+            <div class="mb-2"><div class="fw-bold small">{{ __('Changes since approved version %d', 'grcmanager')|format(version.since) }}</div>{{ m.change_list(version.changes) }}</div>
          {% endif %}
          <p><a href="{{ version.pdf_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Read the frozen version (PDF)', 'grcmanager') }}</a></p>
          <form method="post" action="{{ self_url }}">
@@ -138,8 +142,10 @@
                            <div class="small">{{ version.reason }}</div>
                            {% if version.comment %}<div class="small text-secondary">{{ version.comment }}</div>{% endif %}</td>
                         <td>
-                           {% if version.changes is empty %}
-                              <span class="text-secondary small">{{ __('No change', 'grcmanager') }}</span>
+                           {% if version.since == 0 %}
+                              <span class="badge bg-primary-subtle text-primary-emphasis"><i class="ti ti-flag me-1"></i>{{ __('First version', 'grcmanager') }}</span>
+                           {% elseif version.changes is empty %}
+                              <span class="text-secondary small">{{ __('No change since version %d', 'grcmanager')|format(version.since) }}</span>
                            {% else %}
                               <details>
                                  <summary class="small">{{ _n('%d change', '%d changes', version.change_count, 'grcmanager')|format(version.change_count) }}</summary>

@@ -174,7 +174,7 @@ final class MatrixVersionRules
      * Alertes d'organisation de la matrice (personne désactivée, groupe vide, activité sans
      * approbateur), qui justifient de proposer une revue.
      *
-     * @param iterable<array{type: string}> $alerts
+     * @param iterable<array<string, mixed>> $alerts
      */
     public static function organisationAlertCount(iterable $alerts): int
     {

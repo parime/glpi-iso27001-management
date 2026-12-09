@@ -41,7 +41,10 @@ $selfUrl = ResponsibilityVersion::getPageURL();
 
 if (isset($_GET['pdf'])) {
     $version = new ResponsibilityVersion();
-    if (!$version->getFromDB((int) $_GET['pdf']) || !ResponsibilityVersion::canReadVersion($version->fields, $usersId)) {
+    if (
+        !$version->getFromDB((int) $_GET['pdf'])
+        || !ResponsibilityVersion::canReadVersion($version->fields, $usersId)
+    ) {
         throw new NotFoundHttpException();
     }
     $pdf = PdfRenderer::renderHtmlToPdf(ResponsibilityVersion::renderPdf($version->fields));
@@ -80,7 +83,13 @@ if (isset($_POST['answer'])) {
     } else {
         Session::addMessageAfterRedirect(__('This version is not awaiting your answer.', 'grcmanager'), false, ERROR);
     }
-    Html::redirect($selfUrl);
+    // Un approbateur sans droit sur la matrice n'a plus rien à voir ici une fois sa réponse donnée :
+    // retour à « Mon espace GRC ».
+    Html::redirect(
+        $canRead || ResponsibilityVersion::pendingForUser($usersId) !== []
+            ? $selfUrl
+            : \GlpiPlugin\Grcmanager\MySpace::getSearchURL()
+    );
 }
 
 Menu::header(ResponsibilityVersion::MENU_KEY, __('Matrix approval', 'grcmanager'), $selfUrl);
@@ -101,6 +110,7 @@ $canRequest = $canRead && ResponsibilityVersion::canRequest();
         'reason'  => (string) ($row['reason'] ?? ''),
         'comment' => (string) ($row['comment'] ?? ''),
         'changes' => ResponsibilityVersion::changeRows(ResponsibilityVersion::decode($row, 'changes')),
+        'since'   => (int) (ResponsibilityVersion::decode($row, 'changes')['since'] ?? 0),
         'pdf_url' => $selfUrl . '?pdf=' . (int) $row['id'],
     ], $myPending),
     'approver_dropdown' => $canRequest ? \GlpiPlugin\Grcmanager\SoaVersion::approverDropdown() : '',
