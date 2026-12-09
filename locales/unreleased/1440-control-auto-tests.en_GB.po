@@ -117,6 +117,9 @@ msgstr "No indicator you can see in the entity of this control. An automated tes
 msgid "No owner of the test plan yet: choose one in the \"Effectiveness tests\" tab."
 msgstr "No owner of the test plan yet: choose one in the \"Effectiveness tests\" tab."
 
+msgid "Not measured: the indicator has no value yet, or no threshold for this condition. Record a value or set its orange and red thresholds on the indicator."
+msgstr "Not measured: the indicator has no value yet, or no threshold for this condition. Record a value or set its orange and red thresholds on the indicator."
+
 msgid "Nothing is corrected automatically: a ticket or a corrective action is only created when you click."
 msgstr "Nothing is corrected automatically: a ticket or a corrective action is only created when you click."
 

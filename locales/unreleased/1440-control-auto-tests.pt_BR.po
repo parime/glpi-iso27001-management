@@ -117,6 +117,9 @@ msgstr "Nenhum indicador visível para você na entidade deste controle. Um test
 msgid "No owner of the test plan yet: choose one in the \"Effectiveness tests\" tab."
 msgstr "Ainda não há responsável pelo plano de testes: escolha um na aba \"Testes de eficácia\"."
 
+msgid "Not measured: the indicator has no value yet, or no threshold for this condition. Record a value or set its orange and red thresholds on the indicator."
+msgstr "Não medido: o indicador ainda não tem valor, ou não tem limite para esta condição. Registre um valor ou defina os limites laranja e vermelho no indicador."
+
 msgid "Nothing is corrected automatically: a ticket or a corrective action is only created when you click."
 msgstr "Nada é corrigido automaticamente: um chamado ou uma ação corretiva só é criado quando você clica."
 

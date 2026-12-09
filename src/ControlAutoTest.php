@@ -824,6 +824,7 @@ class ControlAutoTest extends CommonDBTM
                 'is_active'     => (bool) $row['is_active'],
                 'last_result'   => $results[(string) $row['last_result']] ?? null,
                 'is_failed'     => (string) $row['last_result'] === Rules::FAILED,
+                'not_measured'  => (string) $row['last_result'] === Rules::NOT_MEASURED,
                 'last_value'    => $kriVisible ? self::formatValue($row['last_value']) : '',
                 'last_check'    => (string) ($row['last_check_date'] ?? ''),
                 'failing_since' => (string) ($row['failing_since'] ?? ''),

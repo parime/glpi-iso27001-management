@@ -77,6 +77,9 @@
             <dd class="col-sm-9">{{ test.failing_since|formatted_date }} <span class="text-muted">({{ _n('%d day', '%d days', test.failing_days, 'grcmanager')|format(test.failing_days) }})</span></dd>
           {% endif %}
         </dl>
+        {% if test.not_measured and not test.kri_missing %}
+          <p class="text-muted small"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Not measured: the indicator has no value yet, or no threshold for this condition. Record a value or set its orange and red thresholds on the indicator.', 'grcmanager') }}</p>
+        {% endif %}
 
         <div class="d-flex flex-wrap gap-2">
           {% if can_edit %}

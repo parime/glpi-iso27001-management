@@ -4,7 +4,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "\"Check now\" uses the last value recorded for the indicator; the daily automatic action measures it first."
-msgstr "« Relever maintenant » utilise la dernière valeur enregistrée de l'indicateur ; l'action automatique quotidienne la relève d'abord."
+msgstr "« Vérifier maintenant » utilise la dernière valeur enregistrée de l'indicateur ; l'action automatique quotidienne la relève d'abord."
 
 msgid "%1$d automated test(s) checked, %2$d failed."
 msgstr "%1$d test(s) automatique(s) relevé(s), %2$d en échec."
@@ -116,6 +116,9 @@ msgstr "Aucun indicateur visible pour vous dans l'entité de cette mesure. Un te
 
 msgid "No owner of the test plan yet: choose one in the \"Effectiveness tests\" tab."
 msgstr "Pas encore de responsable du plan de test : choisissez-en un dans l'onglet « Tests d'efficacité »."
+
+msgid "Not measured: the indicator has no value yet, or no threshold for this condition. Record a value or set its orange and red thresholds on the indicator."
+msgstr "Non mesuré : l'indicateur n'a pas encore de valeur, ou pas de seuil pour cette condition. Enregistrez une valeur ou réglez ses seuils orange et rouge sur la fiche de l'indicateur."
 
 msgid "Nothing is corrected automatically: a ticket or a corrective action is only created when you click."
 msgstr "Rien n'est corrigé automatiquement : un ticket ou une action corrective n'est créé que lorsque vous cliquez."
