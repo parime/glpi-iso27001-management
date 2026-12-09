@@ -88,6 +88,9 @@ msgstr "Alertas de organización"
 msgid "Reason for the revision"
 msgstr "Motivo de la revisión"
 
+msgid "Responsibilities"
+msgstr "Responsabilidades"
+
 msgid "Responsibility matrix to approve"
 msgstr "Matriz de responsabilidades por aprobar"
 

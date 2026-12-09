@@ -88,6 +88,9 @@ msgstr "Organisationswarnungen"
 msgid "Reason for the revision"
 msgstr "Grund der Revision"
 
+msgid "Responsibilities"
+msgstr "Verantwortlichkeiten"
+
 msgid "Responsibility matrix to approve"
 msgstr "Zu genehmigende Verantwortlichkeitsmatrix"
 

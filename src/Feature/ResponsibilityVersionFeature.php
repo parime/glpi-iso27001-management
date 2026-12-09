@@ -40,6 +40,8 @@ final class ResponsibilityVersionFeature implements MenuPagesProvider, PageHelpP
                     'page'             => ResponsibilityVersion::getPageURL(false),
                     'icon'             => 'ti ti-signature',
                     'rights_of'        => ResponsibilityActivity::class,
+                    'tab_group'        => ResponsibilityVersion::tabGroup(),
+                    'tab_group_icon'   => 'ti ti-users-group',
                     'card_title'       => __('Approval of the responsibility matrix', 'grcmanager'),
                     'card_description' => __(
                         'Versions of the matrix approved by management, revision history and annual review.',

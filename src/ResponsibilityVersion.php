@@ -102,6 +102,15 @@ class ResponsibilityVersion extends CommonDBTM
         return (bool) Session::haveRight(ResponsibilityActivity::$rightname, UPDATE);
     }
 
+    /**
+     * Onglet replié de la rubrique « Organisation du SMSI » qui regroupe la matrice et son
+     * approbation (barre de 7 onglets au plus).
+     */
+    public static function tabGroup(): string
+    {
+        return __('Responsibilities', 'grcmanager');
+    }
+
     public static function getPageURL(bool $full = true): string
     {
         global $CFG_GLPI;
