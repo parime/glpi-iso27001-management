@@ -23,8 +23,11 @@ msgstr "Bestätigung durch die zugewiesenen Personen"
 msgid "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
 msgstr "Ihnen wurden Tätigkeiten des Informationssicherheits-Managementsystems zugewiesen, direkt oder über eine Ihrer Gruppen. Lesen Sie die Liste Ihrer Tätigkeiten und Rollen in Mein GRC-Bereich und bestätigen Sie anschließend, dass Sie sie zur Kenntnis genommen haben."
 
-msgid "Assigned to you directly"
-msgstr "Ihnen direkt zugewiesen"
+msgid "Directly"
+msgstr "Direkt"
+
+msgid "How it is assigned to you"
+msgstr "Wie sie Ihnen zugewiesen ist"
 
 msgid "Changed since your last confirmation"
 msgstr "Seit Ihrer letzten Bestätigung geändert"
@@ -83,8 +86,9 @@ msgstr "Die Erinnerungsbenachrichtigung ist deaktiviert: Ein Administrator muss 
 msgid "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
 msgstr "Dies sind die Tätigkeiten des Informationssicherheits-Managementsystems, die Ihnen direkt oder über eine Ihrer Gruppen zugewiesen sind. Lesen Sie sie und bestätigen Sie, dass Sie sie zur Kenntnis genommen haben: Ihre Bestätigung wird als Nachweis aufbewahrt, dass Ihnen Ihre Verantwortlichkeiten mitgeteilt wurden. Um eine Zuweisung zu ändern, wenden Sie sich an die für die Verantwortlichkeitsmatrix zuständige Person."
 
-msgid "Through the group"
-msgstr "Über die Gruppe"
+#, php-format
+msgid "Through the group %s"
+msgstr "Über die Gruppe %s"
 
 msgid "Tick the box to confirm that you have read your responsibilities."
 msgstr "Kreuzen Sie das Kästchen an, um zu bestätigen, dass Sie Ihre Verantwortlichkeiten gelesen haben."

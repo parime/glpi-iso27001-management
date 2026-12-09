@@ -36,7 +36,7 @@
             <tr>
                <th>{{ __('Activity', 'grcmanager') }}</th>
                <th>{{ __('My role', 'grcmanager') }}</th>
-               <th>{{ __('Through the group', 'grcmanager') }}</th>
+               <th>{{ __('How it is assigned to you', 'grcmanager') }}</th>
             </tr>
          </thead>
          <tbody>
@@ -51,7 +51,10 @@
                         <span class="badge {{ role.class ?? 'bg-secondary-subtle text-secondary-emphasis' }} me-1"><i class="ti {{ role.icon ?? 'ti-point' }} me-1"></i>{{ role.label }}</span>
                      {% endfor %}
                   </td>
-                  <td class="small text-secondary">{{ row.groups is empty ? __('Assigned to you directly', 'grcmanager') : row.groups|join(', ') }}</td>
+                  <td class="small text-secondary">
+                     {% if row.direct %}<div><i class="ti ti-user me-1"></i>{{ __('Directly', 'grcmanager') }}</div>{% endif %}
+                     {% if row.groups is not empty %}<div><i class="ti ti-users me-1"></i>{{ __('Through the group %s', 'grcmanager')|format(row.groups|join(', ')) }}</div>{% endif %}
+                  </td>
                </tr>
             {% endfor %}
          </tbody>

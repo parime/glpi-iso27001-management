@@ -23,8 +23,11 @@ msgstr "Acknowledgement by the people assigned"
 msgid "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
 msgstr "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
 
-msgid "Assigned to you directly"
-msgstr "Assigned to you directly"
+msgid "Directly"
+msgstr "Directly"
+
+msgid "How it is assigned to you"
+msgstr "How it is assigned to you"
 
 msgid "Changed since your last confirmation"
 msgstr "Changed since your last confirmation"
@@ -83,8 +86,9 @@ msgstr "The reminder notification is disabled: an administrator must enable it i
 msgid "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
 msgstr "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
 
-msgid "Through the group"
-msgstr "Through the group"
+#, php-format
+msgid "Through the group %s"
+msgstr "Through the group %s"
 
 msgid "Tick the box to confirm that you have read your responsibilities."
 msgstr "Tick the box to confirm that you have read your responsibilities."

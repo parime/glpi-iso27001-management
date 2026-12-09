@@ -114,6 +114,12 @@ class MySpace extends CommonGLPI
         return self::remember($usersId, count(MySpaceProvider::items($usersId, date('Y-m-d'))));
     }
 
+    /** Issue #1414 : compteur du menu à recalculer (une tâche vient d'être faite). */
+    public static function forgetCount(): void
+    {
+        unset($_SESSION[self::SESSION_KEY]);
+    }
+
     private static function remember(int $usersId, int $count): int
     {
         $_SESSION[self::SESSION_KEY] = ['users_id' => $usersId, 'count' => $count, 'time' => time()];

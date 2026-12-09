@@ -23,8 +23,11 @@ msgstr "Prise de connaissance par les personnes affectées"
 msgid "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
 msgstr "Des activités du système de management de la sécurité de l'information vous ont été confiées, directement ou par l'un de vos groupes. Lisez la liste de vos activités et de vos rôles dans Mon espace GRC, puis confirmez en avoir pris connaissance."
 
-msgid "Assigned to you directly"
-msgstr "Confiée directement à vous"
+msgid "Directly"
+msgstr "Directement"
+
+msgid "How it is assigned to you"
+msgstr "Comment elle vous est confiée"
 
 msgid "Changed since your last confirmation"
 msgstr "Modifiées depuis votre dernière confirmation"
@@ -83,8 +86,9 @@ msgstr "La notification de relance est désactivée : un administrateur doit l'a
 msgid "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
 msgstr "Voici les activités du système de management de la sécurité de l'information qui vous sont confiées, directement ou par l'un de vos groupes. Lisez-les, puis confirmez en avoir pris connaissance : votre confirmation est conservée comme preuve que vos responsabilités vous ont été communiquées. Pour changer une affectation, adressez-vous à la personne chargée de la matrice des responsabilités."
 
-msgid "Through the group"
-msgstr "Par le groupe"
+#, php-format
+msgid "Through the group %s"
+msgstr "Par le groupe %s"
 
 msgid "Tick the box to confirm that you have read your responsibilities."
 msgstr "Cochez la case pour confirmer que vous avez lu vos responsabilités."

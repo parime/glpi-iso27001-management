@@ -23,8 +23,11 @@ msgstr "Potwierdzenie przez przypisane osoby"
 msgid "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
 msgstr "Przypisano Ci czynności systemu zarządzania bezpieczeństwem informacji, bezpośrednio lub przez jedną z Twoich grup. Przeczytaj listę swoich czynności i ról w Moja przestrzeń GRC, a następnie potwierdź, że się z nimi zapoznałeś."
 
-msgid "Assigned to you directly"
-msgstr "Przypisane bezpośrednio Tobie"
+msgid "Directly"
+msgstr "Bezpośrednio"
+
+msgid "How it is assigned to you"
+msgstr "Jak zostało Ci przypisane"
 
 msgid "Changed since your last confirmation"
 msgstr "Zmienione od ostatniego potwierdzenia"
@@ -83,8 +86,9 @@ msgstr "Powiadomienie przypominające jest wyłączone: administrator musi je w�
 msgid "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
 msgstr "Oto czynności systemu zarządzania bezpieczeństwem informacji przypisane Tobie, bezpośrednio lub przez jedną z Twoich grup. Przeczytaj je, a następnie potwierdź, że się z nimi zapoznałeś: potwierdzenie jest przechowywane jako dowód, że przekazano Ci Twoje obowiązki. Aby zmienić przypisanie, skontaktuj się z osobą odpowiedzialną za macierz odpowiedzialności."
 
-msgid "Through the group"
-msgstr "Przez grupę"
+#, php-format
+msgid "Through the group %s"
+msgstr "Przez grupę %s"
 
 msgid "Tick the box to confirm that you have read your responsibilities."
 msgstr "Zaznacz pole, aby potwierdzić, że przeczytałeś swoje obowiązki."

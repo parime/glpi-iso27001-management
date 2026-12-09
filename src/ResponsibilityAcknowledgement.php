@@ -219,6 +219,7 @@ class ResponsibilityAcknowledgement extends CommonDBTM
         $rows = [];
         foreach ($activities as $id => $activity) {
             $roles = $groups = [];
+            $direct = false;
             foreach ($assignments as $a) {
                 if ($a['activities_id'] !== $id) {
                     continue;
@@ -226,6 +227,8 @@ class ResponsibilityAcknowledgement extends CommonDBTM
                 $roles[$a['role']] = $a['role'];
                 if ($a['groups_id'] > 0) {
                     $groups[$a['groups_id']] = $groupNames['Group:' . $a['groups_id']] ?? '';
+                } else {
+                    $direct = true;
                 }
             }
             usort($roles, static fn (string $x, string $y): int => ($roleOrder[$x] ?? 9) <=> ($roleOrder[$y] ?? 9));
@@ -237,6 +240,7 @@ class ResponsibilityAcknowledgement extends CommonDBTM
                 'default_key'   => (string) $activity['default_key'],
                 'roles'         => array_values($roles),
                 'groups'        => array_values(array_filter($groups)),
+                'direct'        => $direct,
             ];
         }
 
@@ -331,6 +335,7 @@ class ResponsibilityAcknowledgement extends CommonDBTM
                 'label'  => $row['label'],
                 'roles'  => $badges,
                 'groups' => $row['groups'],
+                'direct' => $row['direct'],
                 'is_new' => $isNew,
             ];
         }

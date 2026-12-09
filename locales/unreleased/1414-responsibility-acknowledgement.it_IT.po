@@ -23,8 +23,11 @@ msgstr "Presa visione da parte delle persone assegnate"
 msgid "Activities of the information security management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
 msgstr "Le sono state assegnate attività del sistema di gestione della sicurezza delle informazioni, direttamente o tramite uno dei suoi gruppi. Legga l'elenco delle sue attività e dei suoi ruoli in Il mio spazio GRC, quindi confermi di averne preso visione."
 
-msgid "Assigned to you directly"
-msgstr "Assegnata direttamente a lei"
+msgid "Directly"
+msgstr "Direttamente"
+
+msgid "How it is assigned to you"
+msgstr "Come le è assegnata"
 
 msgid "Changed since your last confirmation"
 msgstr "Modificate dall'ultima conferma"
@@ -83,8 +86,9 @@ msgstr "La notifica di sollecito è disattivata: un amministratore deve attivarl
 msgid "These are the activities of the information security management system that are assigned to you, directly or through one of your groups. Read them, then confirm that you have taken note of them: your confirmation is kept as evidence that your responsibilities have been communicated to you. To change an assignment, contact the person in charge of the responsibility matrix."
 msgstr "Ecco le attività del sistema di gestione della sicurezza delle informazioni che le sono assegnate, direttamente o tramite uno dei suoi gruppi. Le legga, quindi confermi di averne preso visione: la conferma è conservata come prova che le sue responsabilità le sono state comunicate. Per modificare un'assegnazione, si rivolga alla persona responsabile della matrice delle responsabilità."
 
-msgid "Through the group"
-msgstr "Tramite il gruppo"
+#, php-format
+msgid "Through the group %s"
+msgstr "Tramite il gruppo %s"
 
 msgid "Tick the box to confirm that you have read your responsibilities."
 msgstr "Selezioni la casella per confermare di aver letto le sue responsabilità."

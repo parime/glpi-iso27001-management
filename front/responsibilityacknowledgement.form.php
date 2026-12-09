@@ -16,6 +16,7 @@
  */
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
 use GlpiPlugin\Grcmanager\ResponsibilityActivity;
 
@@ -44,6 +45,7 @@ if (isset($_POST['acknowledge'])) {
         (string) ($_POST['fingerprint'] ?? '')
     );
     if ($error === '') {
+        MySpace::forgetCount();
         Session::addMessageAfterRedirect(__('Thank you: your acknowledgement has been recorded.', 'grcmanager'));
     } else {
         Session::addMessageAfterRedirect(htmlescape($error), false, ERROR);
