@@ -96,7 +96,13 @@ final class EndpointComplianceConfig
      */
     public static function isParkFeedEnabled(): bool
     {
-        return self::isSourceEnabled(self::SOURCE_DEFENDER) && (self::values()[self::PARK_KEY] ?? '1') !== '0';
+        return self::isSourceEnabled(self::SOURCE_DEFENDER) && self::isParkFeedChecked();
+    }
+
+    /** Case du réglage (cochée tant qu'elle n'a jamais été décochée), lecture de Defender à part. */
+    public static function isParkFeedChecked(): bool
+    {
+        return (self::values()[self::PARK_KEY] ?? '1') !== '0';
     }
 
     public static function isAutoRead(): bool

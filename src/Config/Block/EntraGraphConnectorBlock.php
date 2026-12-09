@@ -93,7 +93,7 @@ final class EntraGraphConnectorBlock extends ConfigBlock
                     'defender'  => EndpointComplianceConfig::isSourceEnabled(EndpointComplianceConfig::SOURCE_DEFENDER),
                     'auto'      => EndpointComplianceConfig::isAutoRead(),
                     // #1410 : vulnérabilités Defender versées dans le suivi des vulnérabilités du parc.
-                    'park'      => EndpointComplianceConfig::isParkFeedEnabled(),
+                    'park'      => EndpointComplianceConfig::isParkFeedChecked(),
                     'park_path' => AssetSecurity::menuPath(ParkVulnerability::getTypeName()),
                     'menu_path' => AssetSecurity::menuPath(EndpointCompliance::getTypeName()),
                 ],
