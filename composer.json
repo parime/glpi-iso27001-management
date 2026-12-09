@@ -17,7 +17,8 @@
     "require": {
         "php": ">=8.2",
         "dompdf/dompdf": "^3.0",
-        "opis/json-schema": "^2.4"
+        "opis/json-schema": "^2.4",
+        "symfony/yaml": "^7.4"
     },
     "require-dev": {
         "glpi-project/tools": "^0.8.4",

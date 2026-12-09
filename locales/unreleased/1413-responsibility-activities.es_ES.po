@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Annex A controls of your Statement of Applicability"
+msgstr "Controles del Anexo A de su declaración de aplicabilidad"
+
+msgid "Arrivals, moves and departures of staff"
+msgstr "Incorporaciones, cambios y salidas del personal"
+
+msgid "Classification and labelling of information"
+msgstr "Clasificación y etiquetado de la información"
+
+msgid "Crisis communication and external communication of the ISMS"
+msgstr "Comunicación de crisis y comunicación externa del SGSI"
+
+msgid "Data protection impact assessment"
+msgstr "Evaluación de impacto relativa a la protección de datos"
+
+msgid "Definition of the ISMS scope"
+msgstr "Definición del alcance del SGSI"
+
+#, php-format
+msgid "GDPR art. %s"
+msgstr "RGPD art. %s"
+
+msgid "GDPR articles"
+msgstr "Artículos del RGPD"
+
+msgid "Handling of physical security incidents"
+msgstr "Gestión de incidentes de seguridad física"
+
+msgid "Informing the data subjects of a breach"
+msgstr "Comunicación de una violación a los interesados"
+
+msgid "Maintenance of the Statement of Applicability"
+msgstr "Mantenimiento de la declaración de aplicabilidad"
+
+msgid "Management of ISMS documents and records"
+msgstr "Gestión de los documentos y registros del SGSI"
+
+msgid "Monitoring of legal, regulatory and standard requirements"
+msgstr "Vigilancia de los requisitos legales, reglamentarios y normativos"
+
+msgid "Notification of personal data breaches"
+msgstr "Notificación de violaciones de datos personales"
+
+msgid "Notifying a breach to the supervisory authority"
+msgstr "Notificación de una violación a la autoridad de control"
+
+msgid "Optional: the requirements of the standard (for example 9.2.2), the controls of your Statement of Applicability and the GDPR articles that this activity covers."
+msgstr "Opcional: los requisitos de la norma (por ejemplo 9.2.2), los controles de su declaración de aplicabilidad y los artículos del RGPD que cubre esta actividad."
+
+msgid "Penetration tests and security assessments"
+msgstr "Pruebas de intrusión y evaluaciones de seguridad"
+
+msgid "Planning of the internal audit programme"
+msgstr "Planificación del programa de auditoría interna"
+
+msgid "Related requirements and controls"
+msgstr "Requisitos y controles relacionados"
+
+msgid "Requirements of the standard (clauses 4 to 10)"
+msgstr "Requisitos de la norma (cláusulas 4 a 10)"
+
+msgid "Security of processing"
+msgstr "Seguridad del tratamiento"

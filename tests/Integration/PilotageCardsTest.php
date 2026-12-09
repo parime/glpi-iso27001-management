@@ -172,6 +172,16 @@ final class PilotageCardsTest extends GrcmanagerIntegrationTestCase
         $review = new \GlpiPlugin\Grcmanager\AccessReview();
         $reviewId = 0;
         try {
+            // Issue #1426 : 4 évalués, sous le seuil par défaut (5) : la session n'est pas dans le graphique.
+            \GlpiPlugin\Grcmanager\TrainingResultsPrivacy::saveMinRespondents([]);
+            $labels = array_column(SecuredDashboardCards::trainingPassRateBySession()['data'], 'label');
+            $this->assertSame([], array_filter(
+                $labels,
+                static fn (string $label): bool => str_starts_with($label, 'PHPUnit session évaluée')
+            ));
+            \GlpiPlugin\Grcmanager\TrainingResultsPrivacy::saveMinRespondents(
+                [\GlpiPlugin\Grcmanager\TrainingResultsPrivacy::CONFIG_KEY => '1']
+            );
             $sessions = SecuredDashboardCards::trainingPassRateBySession()['data'];
             $last = end($sessions);
             $this->assertStringStartsWith('PHPUnit session évaluée', $last['label']);

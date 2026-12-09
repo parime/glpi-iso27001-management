@@ -251,6 +251,10 @@ class CertificationSampling extends CommonGLPI
         $controls = [];
         $canControls = Control::canView();
         foreach ($process['codes'] as $code) {
+            // Issue #1413 : les exigences et articles du RGPD du processus ne sont pas des mesures.
+            if (ResponsibilityRules::referenceKind($code) !== ResponsibilityRules::REF_CONTROL) {
+                continue;
+            }
             $controlId = $controlIds[$code] ?? 0;
             $controls[] = [
                 'code'  => $code,

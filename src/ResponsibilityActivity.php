@@ -53,6 +53,10 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
 
     public const FK = 'plugin_grcmanager_responsibilityactivities_id';
 
+    /** Issue #1413 : clés des activités par défaut déjà proposées (JSON), dans la configuration. */
+    public const CONFIG_CONTEXT = 'plugin:grcmanager';
+    public const OFFERED_KEYS = 'responsibility_offered_activities';
+
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_grcmanager_responsibilityactivities';
@@ -148,6 +152,25 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'business_continuity'      => __('Business continuity and recovery plans', 'grcmanager'),
             'internal_audit'           => __('Internal audit of the ISMS', 'grcmanager'),
             'management_review'        => __('Management review', 'grcmanager'),
+            // Issue #1413 : matrice SMSI type complétée.
+            'isms_scope'                 => __('Definition of the ISMS scope', 'grcmanager'),
+            'statement_of_applicability' => __('Maintenance of the Statement of Applicability', 'grcmanager'),
+            'audit_programme'            => __('Planning of the internal audit programme', 'grcmanager'),
+            'document_control'           => __('Management of ISMS documents and records', 'grcmanager'),
+            'corrective_actions'         => __('Nonconformities and corrective actions', 'grcmanager'),
+            'regulatory_watch'           => __(
+                'Monitoring of legal, regulatory and standard requirements',
+                'grcmanager'
+            ),
+            'joiners_leavers'            => __('Arrivals, moves and departures of staff', 'grcmanager'),
+            'information_classification' => __('Classification and labelling of information', 'grcmanager'),
+            'breach_notification'        => __('Notification of personal data breaches', 'grcmanager'),
+            'isms_communication'         => __(
+                'Crisis communication and external communication of the ISMS',
+                'grcmanager'
+            ),
+            'security_testing'           => __('Penetration tests and security assessments', 'grcmanager'),
+            'physical_incidents'         => __('Handling of physical security incidents', 'grcmanager'),
         ];
     }
 
@@ -610,6 +633,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
         );
 
         $soaIds = EntityPerimeter::controlIdsByCode();
+        $requirementIds = self::requirementIdsByCode();
         $rows = $alerts = [];
         $counts = ['high' => 0, 'medium' => 0, 'activities' => count($activities)];
         foreach ($activities as $activity) {
@@ -628,13 +652,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
                 $activityAlerts[] = $alert;
                 $alerts[] = $alert + ['activity' => self::label($activity), 'url' => self::getFormURLWithID($id)];
             }
-            $codes = [];
-            foreach (Rules::splitCodes((string) $activity['control_codes']) as $code) {
-                $codes[] = [
-                    'code' => $code,
-                    'url'  => isset($soaIds[$code]) ? Control::getFormURLWithID($soaIds[$code]) : '',
-                ];
-            }
+            $codes = self::references((string) $activity['control_codes'], $soaIds, $requirementIds);
             $rows[] = [
                 'id'           => $id,
                 'label'        => self::label($activity),
@@ -704,18 +722,167 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
     }
 
     /**
-     * @return array<string, string> code => « A.5.3 Titre », mesures de la SoA de l'entité.
+     * Issue #1413 : références d'une activité à afficher (exigence de la norme, mesure de
+     * l'Annexe A ou article du RGPD), avec le lien vers l'exigence ou la mesure de la SoA.
+     *
+     * @param array<string, int> $soaIds code => mesure de la SoA
+     * @param array<string, int> $requirementIds code => exigence des articles 4 à 10
+     * @return list<array{code: string, kind: string, label: string, title: string, url: string}>
      */
-    private static function controlChoices(int $entityId): array
+    public static function references(string $codes, array $soaIds, array $requirementIds): array
     {
-        $choices = [];
+        $references = [];
+        foreach (Rules::splitCodes($codes) as $code) {
+            $kind = (string) Rules::referenceKind($code);
+            $url = '';
+            if ($kind === Rules::REF_CONTROL && isset($soaIds[$code])) {
+                $url = Control::getFormURLWithID($soaIds[$code]);
+            } elseif ($kind === Rules::REF_CLAUSE && isset($requirementIds[$code])) {
+                $url = IsmsRequirement::getFormURLWithID($requirementIds[$code]);
+            }
+            $references[] = [
+                'code'  => $code,
+                'kind'  => $kind,
+                'label' => self::referenceLabel($code),
+                'title' => self::referenceTitle($code),
+                'url'   => $url,
+            ];
+        }
+
+        return $references;
+    }
+
+    /** Texte court d'une référence : « 9.2.2 », « A.5.3 », « GDPR art. 33 » (traduit). */
+    public static function referenceLabel(string $code): string
+    {
+        if (Rules::referenceKind($code) === Rules::REF_GDPR) {
+            return sprintf(__('GDPR art. %s', 'grcmanager'), substr($code, 5));
+        }
+
+        return $code;
+    }
+
+    /** Titre court d'une référence (infobulle et liste de choix). */
+    public static function referenceTitle(string $code): string
+    {
+        switch (Rules::referenceKind($code)) {
+            case Rules::REF_CLAUSE:
+                return IsmsRequirement::getClauseTitle($code);
+            case Rules::REF_CONTROL:
+                return Control::getControlTitle($code);
+            case Rules::REF_GDPR:
+                return self::gdprTitles()[$code] ?? '';
+        }
+
+        return '';
+    }
+
+    /**
+     * Articles du RGPD proposés dans la liste (titres courts rédigés par ce projet).
+     *
+     * @return array<string, string>
+     */
+    public static function gdprTitles(): array
+    {
+        return [
+            'GDPR.32' => __('Security of processing', 'grcmanager'),
+            'GDPR.33' => __('Notifying a breach to the supervisory authority', 'grcmanager'),
+            'GDPR.34' => __('Informing the data subjects of a breach', 'grcmanager'),
+            'GDPR.35' => __('Data protection impact assessment', 'grcmanager'),
+        ];
+    }
+
+    /**
+     * Exigences des articles 4 à 10 par numéro, pour qui peut les consulter.
+     *
+     * @return array<string, int>
+     */
+    private static function requirementIdsByCode(): array
+    {
+        global $DB;
+
+        if (!IsmsRequirement::canView() || !$DB->tableExists(IsmsRequirement::getTable())) {
+            return [];
+        }
+        $ids = [];
+        foreach ($DB->request(['SELECT' => ['id', 'code'], 'FROM' => IsmsRequirement::getTable()]) as $row) {
+            $ids[(string) $row['code']] = (int) $row['id'];
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Issue #1413 : choix de la fiche, par groupe : exigences des articles 4 à 10, mesures de la
+     * SoA de l'entité, articles du RGPD. Une référence déjà enregistrée reste proposée même si elle
+     * n'est plus dans la SoA, pour ne pas la perdre à l'enregistrement.
+     *
+     * @param list<string> $selected
+     * @return array<string, array<string, string>> groupe => code => « 9.2.2 Titre »
+     */
+    private static function referenceChoices(int $entityId, array $selected): array
+    {
+        $clauses = $controls = $gdpr = [];
+        foreach (array_keys(IsmsClauseCatalog::SUBCLAUSES) as $code) {
+            $clauses[(string) $code] = $code . ' ' . IsmsRequirement::getClauseTitle((string) $code);
+        }
         $codes = array_keys(EntityPerimeter::controlIdsByCode($entityId));
         usort($codes, IsmsClauseCatalog::compareCodes(...));
         foreach ($codes as $code) {
-            $choices[(string) $code] = $code . ' ' . Control::getControlTitle((string) $code);
+            $controls[(string) $code] = $code . ' ' . Control::getControlTitle((string) $code);
+        }
+        foreach (self::gdprTitles() as $code => $title) {
+            $gdpr[$code] = self::referenceLabel($code) . ' ' . $title;
+        }
+        foreach ($selected as $code) {
+            $choice = trim(self::referenceLabel($code) . ' ' . self::referenceTitle($code));
+            $kind = Rules::referenceKind($code);
+            if ($kind === Rules::REF_CONTROL) {
+                $controls[$code] ??= $choice;
+            } elseif ($kind === Rules::REF_GDPR) {
+                $gdpr[$code] ??= $choice;
+            } else {
+                $clauses[$code] ??= $choice;
+            }
         }
 
-        return $choices;
+        return array_filter([
+            __('Requirements of the standard (clauses 4 to 10)', 'grcmanager') => $clauses,
+            __('Annex A controls of your Statement of Applicability', 'grcmanager') => $controls,
+            __('GDPR articles', 'grcmanager') => $gdpr,
+        ]);
+    }
+
+    /**
+     * Issue #1413 : propose aux installations existantes les activités du catalogue qui ne l'ont
+     * jamais été, dans l'entité racine (récursives, comme à l'installation). Ne modifie aucune
+     * activité ; une activité supprimée ne revient pas (clés proposées gardées dans la
+     * configuration). Renvoie le nombre d'activités ajoutées.
+     */
+    public static function offerNewDefaults(): int
+    {
+        global $DB;
+
+        if (!$DB->tableExists(self::getTable())) {
+            return 0;
+        }
+        $values = \Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::OFFERED_KEYS]);
+        $offered = DefaultActivities::decodeOffered($values[self::OFFERED_KEYS] ?? null);
+        $present = [];
+        foreach ($DB->request(['SELECT' => ['default_key'], 'DISTINCT' => true, 'FROM' => self::getTable()]) as $row) {
+            $present[] = (string) $row['default_key'];
+        }
+        $toOffer = DefaultActivities::toOffer($offered, $present);
+        $added = 0;
+        if ($toOffer !== []) {
+            $others = array_diff(array_keys(DefaultActivities::CATALOG), $toOffer);
+            $added = self::addDefaults(0, array_values($others));
+        }
+        \Config::setConfigurationValues(self::CONFIG_CONTEXT, [
+            self::OFFERED_KEYS => DefaultActivities::encodeOffered($offered),
+        ]);
+
+        return $added;
     }
 
     public function rawSearchOptions()
@@ -764,7 +931,10 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'item'          => $this,
             'params'        => $options,
             'default_label' => self::defaultLabels()[(string) ($this->fields['default_key'] ?? '')] ?? '',
-            'controls'      => self::controlChoices($entityId),
+            'controls'      => self::referenceChoices(
+                $entityId,
+                Rules::splitCodes((string) ($this->fields['control_codes'] ?? ''))
+            ),
             'codes'         => Rules::splitCodes((string) ($this->fields['control_codes'] ?? '')),
             'assignments'   => $assignments,
             'roles'         => self::getRoles(),

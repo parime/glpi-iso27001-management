@@ -38,7 +38,7 @@
             <div class="alert alert-danger d-block">
               <h4 class="alert-title"><i class="ti ti-file-off me-1"></i>{{ __('The profile cannot be applied', 'grcmanager') }}</h4>
               <ul class="mb-0">
-                {% for error in analysis.errors %}<li>{{ error.message }}</li>{% endfor %}
+                {% for error in analysis.errors %}<li>{% if error.code %}<code class="me-1">{{ error.code }}</code>{% endif %}{{ error.message }}</li>{% endfor %}
               </ul>
             </div>
           {% elseif not analysis.applicable %}
@@ -55,14 +55,33 @@
               <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-adjustments me-1"></i>{{ __('%d parameters set', 'grcmanager')|format(s.parameters) }}</span>
             </div>
 
-            {% if analysis.hrefs is not empty %}
-              <div class="text-secondary small mb-2"><i class="ti ti-link me-1"></i>{{ __('Catalog cited by the profile (not opened, the profile is applied to the chosen framework):', 'grcmanager') }} {% for href in analysis.hrefs %}<code class="me-1">{{ href }}</code>{% endfor %}</div>
+            {% if analysis.sources is not empty %}
+              <div class="text-secondary small mb-2">
+                <div><i class="ti ti-link me-1"></i>{{ __('Imports of the profile (no address is opened):', 'grcmanager') }}</div>
+                <ul class="list-unstyled mb-0">
+                  {% for source in analysis.sources %}
+                    <li style="padding-left: {{ source.level * 1.5 + 1 }}rem">
+                      <code class="me-1">{{ source.href }}</code>
+                      {% if source.kind == 'profile' %}
+                        <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-filter me-1"></i>{{ __('Profile sent: %s', 'grcmanager')|format(source.file) }}</span>
+                      {% elseif source.kind == 'catalog' %}
+                        <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-book me-1"></i>{{ __('Catalog sent: %s, the profile is applied to the chosen framework', 'grcmanager')|format(source.file) }}</span>
+                      {% else %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-book me-1"></i>{{ __('Catalog: the chosen framework', 'grcmanager') }}</span>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
             {% endif %}
-            {% if analysis.unknown_count > 0 or analysis.unknown_params is not empty or analysis.alters > 0 %}
+            {% if analysis.unknown_count > 0 or analysis.unavailable_ids is not empty or analysis.unknown_params is not empty or analysis.alters > 0 %}
               <div class="alert alert-warning d-block">
                 <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Ignored', 'grcmanager') }}</h4>
                 {% if analysis.unknown_count > 0 %}
                   <div class="mb-1">{{ __('%d controls of the profile are not in the framework:', 'grcmanager')|format(analysis.unknown_count) }} {% for id in analysis.unknown_ids %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
+                {% endif %}
+                {% if analysis.unavailable_ids is not empty %}
+                  <div class="mb-1">{{ __('Controls cited but not selected by the imported profile:', 'grcmanager') }} {% for id in analysis.unavailable_ids %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
                 {% endif %}
                 {% if analysis.unknown_params is not empty %}
                   <div class="mb-1">{{ __('Parameters without a control in the framework:', 'grcmanager') }} {% for id in analysis.unknown_params %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
@@ -138,8 +157,9 @@
             </select>
           </div>
           <div class="col-md-5">
-            <label class="form-label required" for="grc-oscal-profile-file">{{ __('OSCAL profile (JSON)', 'grcmanager') }}</label>
-            <input type="file" class="form-control" id="grc-oscal-profile-file" name="profile_file" accept=".json,application/json" required>
+            <label class="form-label required" for="grc-oscal-profile-file">{{ __('OSCAL profile (JSON, XML or YAML)', 'grcmanager') }}</label>
+            <input type="file" class="form-control" id="grc-oscal-profile-file" name="profile_file[]" multiple accept=".json,application/json,.xml,application/xml,text/xml,.yaml,.yml,application/yaml" required>
+            <div class="form-hint"><i class="ti ti-files me-1"></i>{{ __('A profile that imports other profiles: select it together with the profiles it imports (%d files at most). The catalog is the chosen framework.', 'grcmanager')|format(pi.max_files) }}</div>
           </div>
         </div>
         <div class="d-flex gap-2 mt-3">

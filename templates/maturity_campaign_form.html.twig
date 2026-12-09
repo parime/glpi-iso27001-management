@@ -19,6 +19,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-pilotage" hidden></div>
    {% if summary is not null %}
       <div class="col-12 mb-3" id="grc-maturity-campaign-summary">
          <div class="d-flex flex-wrap gap-2 align-items-center">
