@@ -596,10 +596,21 @@ final class DashboardCardService
         ])->current()['c'];
 
         $rate = $assessed > 0 ? (int) round(($passed / $assessed) * 100) : 0;
+        $label = $params['label'] ?? __('Pass rate of assessed training sessions', 'grcmanager');
+        // Issue #1426 : sous le seuil minimal de répondants, le taux n'est pas affiché.
+        $minRespondents = \GlpiPlugin\Grcmanager\TrainingResultsPrivacy::minRespondents();
+        if (\GlpiPlugin\Grcmanager\Services\Training\ResultsPrivacy::isMasked($assessed, $minRespondents)) {
+            $rate = 0;
+            $label = sprintf(
+                __('%1$s: %2$s', 'grcmanager'),
+                $label,
+                \GlpiPlugin\Grcmanager\TrainingResultsPrivacy::maskedMessage()
+            );
+        }
 
         return [
             'number' => $rate,
-            'label' => $params['label'] ?? __('Pass rate of assessed training sessions', 'grcmanager'),
+            'label' => $label,
             'icon' => 'ti ti-certificate',
         ];
     }

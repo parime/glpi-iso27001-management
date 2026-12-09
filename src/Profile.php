@@ -133,6 +133,16 @@ class Profile extends CommonGLPI
                 'field'    => Installer::GDPR_RIGHT,
             ],
             [
+                // Issue #1426 : note et résultat de chaque participant des formations. Sans ce droit,
+                // seuls les taux agrégés (au-dessus du seuil de répondants) sont visibles.
+                'rights'   => [
+                    // Même libellé que la colonne « Lecture » des autres lignes (une seule colonne).
+                    READ => __('Read'),
+                ],
+                'label'    => __('Read the results by person (trainings)', 'grcmanager'),
+                'field'    => TrainingResultsPrivacy::RIGHT,
+            ],
+            [
                 'itemtype' => PluginGrcmanagerSecurityIncident::class,
                 'label'    => PluginGrcmanagerSecurityIncident::getTypeName(Session::getPluralNumber()),
                 'field'    => Installer::SECURITY_INCIDENT_RIGHT,

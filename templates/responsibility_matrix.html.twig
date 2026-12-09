@@ -129,11 +129,18 @@
                         {% endfor %}
                         {% if row.codes is not empty %}
                            <div class="mt-1">
+                              {# Issue #1413 : exigences de la norme, mesures de l'Annexe A, articles du RGPD. #}
                               {% for c in row.codes %}
+                                 {% set ref_styles = {
+                                    'clause': {'class': 'bg-primary-subtle text-primary-emphasis', 'icon': 'ti-book'},
+                                    'control': {'class': 'bg-info-subtle text-info-emphasis', 'icon': 'ti-shield-check'},
+                                    'gdpr': {'class': 'bg-success-subtle text-success-emphasis', 'icon': 'ti-scale'},
+                                 } %}
+                                 {% set ref_style = ref_styles[c.kind] ?? {'class': 'bg-secondary-subtle text-secondary-emphasis', 'icon': 'ti-link'} %}
                                  {% if c.url %}
-                                    <a href="{{ c.url }}" class="badge bg-info-subtle text-info-emphasis text-decoration-none">{{ c.code }}</a>
+                                    <a href="{{ c.url }}" class="badge {{ ref_style.class }} text-decoration-none" title="{{ c.title }}"><i class="ti {{ ref_style.icon }} me-1"></i>{{ c.label }}</a>
                                  {% else %}
-                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ c.code }}</span>
+                                    <span class="badge {{ c.kind == 'gdpr' ? ref_style.class : 'bg-secondary-subtle text-secondary-emphasis' }}" title="{{ c.title }}"><i class="ti {{ ref_style.icon }} me-1"></i>{{ c.label }}</span>
                                  {% endif %}
                               {% endfor %}
                            </div>
