@@ -75,8 +75,13 @@ REGPRIV_PAGES = [
 ]
 PAGES += REGPRIV_PAGES
 CONTRAST_SCOPE += ['.grcmanager-regpriv', 'main#page:has(.grcmanager-regpriv) .card-body']
+# GLPI 11 : champ de date visible créé par flatpickr (altInput, sans nom ni libellé), élément du cœur.
+CORE += ['input.input.form-control:not([name])']
+# Ordre des titres : pas sur les formulaires génériques, dont l'en-tête (h3) et les sections
+# (fields.smallTitle, toujours h4) viennent du cœur de GLPI 11 ; ni sur les titres d'alerte h4 du cœur.
+HEADING_PAGES_1072 = [n for n in REGPRIV_PAGES if not n.endswith('.form.php')]
 HEADINGS_RUN = """async (core) => {
-  const r = await axe.run({exclude: core.map(s => [s])}, {
+  const r = await axe.run({exclude: core.concat(['h4.alert-title']).map(s => [s])}, {
     runOnly: {type: 'rule', values: ['heading-order']}, resultTypes: ['violations']});
   return r.violations.map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
 }"""
@@ -138,7 +143,7 @@ def main():
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
             # Issue #1072 : ordre des titres sur les pages de la rubrique « Réglementaire et vie privée ».
-            if name in REGPRIV_PAGES:
+            if name in HEADING_PAGES_1072:
                 for v in page.evaluate(HEADINGS_RUN, CORE):
                     failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
         browser.close()

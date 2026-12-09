@@ -19,4 +19,5 @@
     annoncé aux lecteurs d'écran, et le bouton « Copier » du lien d'abonnement a un nom.
   - Focus clavier net sur les boutons, liens et champs de la rubrique, en clair comme en sombre.
   - Contrôle en CI : dix-sept pages de la rubrique ajoutées au test axe-core, contraste vérifié sur
-    tout leur contenu, en clair et en sombre, et ordre des titres contrôlé.
+    tout leur contenu, en clair et en sombre, et ordre des titres contrôlé hors formulaires génériques
+    (en-tête et sections fixés par GLPI 11).

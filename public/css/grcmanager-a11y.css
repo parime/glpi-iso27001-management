@@ -259,6 +259,11 @@ html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn
     color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
 }
 
+/* GLPI 11 : titres des sections des fiches (fields.smallTitle) en gris pâle, sous 4,5:1. */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) .card-subtitle {
+    color: var(--tblr-body-color);
+}
+
 main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) {
     color: var(--tblr-body-color);
     opacity: 1;
