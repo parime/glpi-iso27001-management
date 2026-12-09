@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #619 : préparation à la certification ISO 27001. Étapes ordonnées (planifier, faire,
    vérifier, agir), état calculé, attendu, lien vers l'écran à compléter, score global. Issue #761 :
    date cible, échéances conseillées, cycle de maintien et réglages (droit de modifier). #}
@@ -172,7 +175,7 @@
             <span class="ms-auto d-flex gap-1">
                {% for key in ['done', 'partial', 'todo'] %}
                   {% if phase.counts[key] > 0 %}
-                     <span class="badge {{ styles[key].class }}" title="{{ styles[key].label }}"><i class="ti {{ styles[key].icon }} me-1"></i>{{ phase.counts[key] }}</span>
+                     <span class="badge {{ styles[key].class }}" title="{{ styles[key].label }}"><i class="ti {{ styles[key].icon }} me-1" aria-hidden="true"></i><span class="visually-hidden">{{ styles[key].label }} :</span> {{ phase.counts[key] }}</span>
                   {% endif %}
                {% endfor %}
             </span>

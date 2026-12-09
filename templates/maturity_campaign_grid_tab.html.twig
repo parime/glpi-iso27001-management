@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #603 : onglet « Niveaux par mesure » d'une campagne : niveau actuel, niveau cible, échéance,
    responsable et justification de chaque mesure applicable, enregistrés d'un coup. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -19,7 +22,7 @@
 
 <div class="card" id="grc-maturity-grid">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Levels by control', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Levels by control', 'grcmanager') }}</h2>
       <div class="card-actions d-flex flex-wrap gap-1 align-items-center">
          <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-maturity-progress"><i class="ti ti-chart-pie me-1"></i>{{ __('%1$d of %2$d controls assessed', 'grcmanager')|format(summary.assessed, summary.total) }}</span>
          {% if summary.gaps > 0 %}

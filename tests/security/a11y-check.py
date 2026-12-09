@@ -19,6 +19,10 @@ Issue #1068 : sur les pages de la rubrique « Gouvernance » (classe grcmanager-
 est vérifié sur tout le contenu des cartes et sur tous les boutons.
 Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
 
+Issue #1066 : sur les pages de la rubrique « Pilotage » (et le journal d'audit des incidents), le
+contraste est vérifié sur tout le contenu du plugin (repère grcmanager-pilotage), et l'ordre des titres
+(heading-order) y est contrôlé hors formulaires génériques.
+
 Un lot qui corrige une nouvelle règle l'ajoute à RULES ; une nouvelle page clé, à PAGES.
 
 Usage : python3 a11y-check.py <url GLPI> <nom du thème> [identifiant] [mot de passe]
@@ -89,6 +93,26 @@ DARK_SCOPE = [
     'main#page .table > thead th', 'main#page .btn', 'main#page a', '.grcmanager-section-nav',
     '.grcmanager-section-subnav',
 ]
+
+# Issue #1066 : rubrique « Pilotage » (tableau de bord et sa vue par périmètre, score de maturité,
+# campagnes de maturité, contrôles de cohérence, préparation à la certification) et journal d'audit
+# des incidents, plus le formulaire de création d'une campagne, ajoutés en fin de PAGES.
+PILOTAGE_PAGES = [
+    'dashboard.php', 'dashboard.php?view=perimeters', 'maturity.php', 'maturitycampaign.php',
+    'consistencycheck.php', 'certificationreadiness.php', 'auditlog.php',
+]
+PAGES += [page for page in PILOTAGE_PAGES + ['maturitycampaign.form.php'] if page not in PAGES]
+# Contraste sur tout le contenu de ces pages (hors listes de GLPI).
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-pilotage) :is(.container-fluid, .card, .alert):not(.search-card, .search-card *)']
+# Ordre des titres (règle « moderate » pour axe-core) : pas sur les formulaires génériques, dont l'en-tête
+# et les titres de section viennent du cœur de GLPI 11.
+HEADING_PAGES = globals().get('HEADING_PAGES', [])
+HEADING_PAGES += PILOTAGE_PAGES
+# GLPI 11 : champ de date visible créé par flatpickr (sans nom ni libellé), élément du cœur.
+CORE += ['input.input.form-control:not([name])']
+# Bandeau « données de démonstration » des tableaux de bord de GLPI (titre h4, bouton « info ») ; son
+# contenu aussi, l'encadré lui-même étant dans le périmètre du contraste ci-dessus.
+CORE += ['.alert:has(.disable-dashboard-demo)', '.alert:has(.disable-dashboard-demo) > *']
 
 
 def axe_source():
