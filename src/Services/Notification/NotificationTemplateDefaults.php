@@ -341,12 +341,12 @@ final class NotificationTemplateDefaults
                 // Textes repris du code (événements de NotificationTargetControl).
                 Control::class, ControlAutoTest::EVENT_FAILED, 'Automated test of a control failed', '',
                 [NotificationTargetControl::TARGET_TESTER],
-                'Test automatique d'une mesure en échec', '',
+                'Test automatique d\'une mesure en échec', '',
             ],
             'controlautotest_escalated' => [
                 Control::class, ControlAutoTest::EVENT_ESCALATED, 'Automated test of a control still failing', '',
                 [NotificationTargetControl::TARGET_TESTER, NotificationTargetControl::TARGET_CISO_GROUP],
-                'Test automatique d'une mesure toujours en échec', '',
+                'Test automatique d\'une mesure toujours en échec', '',
             ],
             'kri_alert' => [
                 RiskIndicator::class, KriAlert::EVENT_ALERT, 'Risk indicator in alert',
