@@ -32,13 +32,29 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.106.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.107.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
 // Relevé de 8.1.0 à 8.2.0 en v2.0.0 : exigence héritée du module Incidents de sécurité absorbé
 // depuis glpi-security-incidents (ROADMAP.md "Version 2.0"), qui exigeait déjà PHP 8.2 minimum.
 define('PLUGIN_GRCMANAGER_MIN_PHP', '8.2.0');
+
+/**
+ * Issue #876 : appelé par GLPI au démarrage, AVANT l'ouverture de la session (BootPlugins passe avant
+ * SessionStart) ; plugin_init_grcmanager() vient trop tard pour déclarer une ressource sans état. Le
+ * point d'entrée MCP est sans état, comme l'API de GLPI : aucun cookie de session lu ni envoyé, pas
+ * de jeton CSRF (un client MCP n'est pas un navigateur) ; la page vérifie elle-même l'en-tête Origin
+ * et s'authentifie par le jeton personnel MCP (McpToken).
+ */
+function plugin_grcmanager_boot(): void
+{
+    // Méthode absente des premières versions 11.0.x : garde conservée malgré l'analyse sur une version récente.
+    // @phpstan-ignore function.alreadyNarrowedType
+    if (method_exists(\Glpi\Http\SessionManager::class, 'registerPluginStatelessPath')) {
+        \Glpi\Http\SessionManager::registerPluginStatelessPath('grcmanager', '#^/front/mcp\.php$#');
+    }
+}
 
 /**
  * Called by GLPI on every page load once the plugin is active. Registers hooks.
@@ -82,6 +98,13 @@ function plugin_init_grcmanager(): void
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
         'grcmanager',
         '#^/front/trustcenter\.public\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+    // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut), déclaré sans
+    // état dans plugin_grcmanager_boot() ; la page s'authentifie par le jeton personnel MCP (McpToken).
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/mcp\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
 
