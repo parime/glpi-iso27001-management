@@ -265,6 +265,11 @@ html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-assistance) :is(.
     color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
 }
 
+/* GLPI 11 : titres des sections des fiches (fields.smallTitle) en gris pâle, sous 4,5:1. */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-assistance) .card-subtitle {
+    color: var(--tblr-body-color);
+}
+
 /* Boutons pleins « succès » (« Valider le bilan » d'un exercice) et « danger » (« Lancer l'exercice »,
    « Activer la cellule de crise ») : texte clair sur vert vif (2,6:1), et en thème sombre texte gris
    #aaa sur rouge ou vert (1,2:1 à 2:1) ; fonds plus foncés de la même teinte, texte blanc. */
@@ -369,9 +374,10 @@ html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-assistance) :is(.
     background-color: #5a5c59;
 }
 
-/* Libellés des champs de la fiche d'un incident (#737572 sur #232222, 3,4:1) et case « Sous-entités »
-   de l'en-tête des fiches, dans un badge (#888 sur #333232, 3,6:1) : couleur secondaire éclaircie. */
-[data-glpi-theme-dark="1"] main#page:has(.grcmanager-assistance) :is(.col-form-label, .is_recursive-toggle .form-check-label) {
+/* Libellés et contenu des sections de la fiche d'un incident (texte gris #737572 des sections
+   dépliables sur #232222, 3,4:1 : dates, critères NIS2) et case « Sous-entités » de l'en-tête des
+   fiches, dans un badge (#888 sur #333232, 3,6:1) : couleur secondaire éclaircie. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-assistance) :is(.col-form-label, .itil-object-fields .accordion-body, .is_recursive-toggle .form-check-label) {
     color: var(--grcmanager-dark-secondary);
 }
 

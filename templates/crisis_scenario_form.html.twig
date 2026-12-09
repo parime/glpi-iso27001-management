@@ -54,7 +54,7 @@
       'add_field_html': hints.hint(__('What happens: the event, what it reaches, how it is detected.', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Impacted processes', 'grcmanager'), 'ti ti-building-factory-2') }}
+   {{ fields.smallTitle(__('Impacted processes', 'grcmanager'), 'ti ti-building-factory-2', '', '', 2) }}
    {% if can_processes %}
       <input type="hidden" name="_processes_sent" value="1">
       {{ fields.dropdownArrayField('_processes', '', processes, __('Impacted processes', 'grcmanager'), {
@@ -63,18 +63,18 @@
       }) }}
    {% endif %}
 
-   {{ fields.smallTitle(__('Secure degraded mode', 'grcmanager'), 'ti ti-shield-half') }}
+   {{ fields.smallTitle(__('Secure degraded mode', 'grcmanager'), 'ti ti-shield-half', '', '', 2) }}
    {{ fields.textareaField('degraded_mode', item.fields['degraded_mode'], __('Secure degraded mode', 'grcmanager'), {
       'full_width': true,
       'add_field_html': hints.hint(__('How the activity continues without lowering security: limited access, actions validated by a second person, controlled communication. The technical restoration stays in the recovery strategy of each process.', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Roles in the crisis', 'grcmanager'), 'ti ti-users-group') }}
+   {{ fields.smallTitle(__('Roles in the crisis', 'grcmanager'), 'ti ti-users-group', '', '', 2) }}
    {% for field, label in roles %}
       {{ fields.textareaField(field, item.fields[field], label, {'full_width': true, 'rows': 2}) }}
    {% endfor %}
 
-   {{ fields.smallTitle(__('Response and exercise', 'grcmanager'), 'ti ti-list-check') }}
+   {{ fields.smallTitle(__('Response and exercise', 'grcmanager'), 'ti ti-list-check', '', '', 2) }}
    {% if can_playbooks %}
       {{ fields.dropdownArrayField('plugin_grcmanager_playbooks_id', item.fields['plugin_grcmanager_playbooks_id'], playbooks, __('Response playbook', 'grcmanager'), {
          'add_field_html': hints.hint(__('Remediation playbook followed by the team; its steps become tasks of the incident.', 'grcmanager')),
