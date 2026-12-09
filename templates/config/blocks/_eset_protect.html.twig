@@ -1,0 +1,151 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : connecteur ESET PROTECT (ESET Connect) en lecture seule (voir EsetProtectBlock,
+   EsetProtectAlert). Le mot de passe n'est jamais renvoyé au navigateur : le champ reste vide, un
+   badge indique s'il est enregistré. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set es = eset %}
+<div class="card mb-3" id="grc-eset-protect">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-shield-search"></i>{{ __('ESET PROTECT connector', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if es.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="text-muted">
+      {{ __('Every hour, the detections of ESET PROTECT (malware, blocked attacks, suspicious activity...) are fetched through ESET Connect and proposed as security incidents on the EDR import screen: nothing is created without your validation. The managed computers are matched with the GLPI computers (serial number, then exact name), with their status. Nothing is ever sent to ESET (no task, no isolation, no detection resolved).', 'grcmanager') }}
+    </p>
+    <p class="small mb-1"><strong>{{ __('Before you start', 'grcmanager') }}</strong></p>
+    <ol class="small text-muted">
+      <li>{{ __('In ESET PROTECT Hub (or ESET Business Account), a superuser adds a dedicated user for the API and turns on "Integrations" for it. The superuser account itself cannot be used.', 'grcmanager') }}</li>
+      <li>{{ __('Give this user read access only, as shown below. The new user accepts the invitation and signs in to ESET PROTECT Hub once before the API answers.', 'grcmanager') }}</li>
+      <li>{{ __('Choose the region where your ESET PROTECT console is hosted, enter the email and the password of this user, save, then click "Test the connection".', 'grcmanager') }}</li>
+    </ol>
+    {% set check_labels = {
+      'token': __('Sign in to ESET Connect with the API user', 'grcmanager'),
+      'devices': __('Match the managed computers with GLPI and follow their status', 'grcmanager'),
+      'detections': __('Propose the detections as security incidents', 'grcmanager'),
+    } %}
+    <div class="table-responsive mb-3">
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: es.checks,
+        check_labels: check_labels,
+        hint_id: 'grc-eset-checks-hint',
+        permission_header: __('Permission of the API user', 'grcmanager'),
+        missing_label: __('Right missing: give this permission to the API user', 'grcmanager'),
+        unavailable_label: __('Not available for this ESET account', 'grcmanager'),
+      }, with_context = false) }}
+      <p class="form-hint mb-0">{{ __('A computer counts as covered when it is enrolled and has synchronized with ESET PROTECT in the last %d days. The detections read this way do not carry any MITRE ATT&CK technique (ESET does not provide them in this list): add them on the incident if needed.', 'grcmanager')|format(es.active_days) }}</p>
+    </div>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-2">
+        <input type="hidden" name="eset_enabled" value="0">
+        <input type="checkbox" class="form-check-input" role="switch" id="grc-eset-enabled" name="eset_enabled" value="1" {{ es.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-eset-enabled">{{ __('Fetch automatically from ESET PROTECT', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Turns on the automatic action that reads ESET PROTECT every hour. Off by default.', 'grcmanager') }}</div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-eset-region"><i class="ti ti-world me-1"></i>{{ __('Region', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-eset-region" name="eset_region" {{ can_edit_config ? '' : 'disabled' }}>
+            {% for code, label in es.regions %}
+              <option value="{{ code }}" {{ code == es.region ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-hint">{{ __('Location of your ESET PROTECT console.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-eset-username">{{ __('Email of the API user', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-eset-username" name="eset_username" value="{{ es.username }}" autocomplete="off" maxlength="255" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('The dedicated user with "Integrations" turned on.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-eset-password">{{ __('Password') }}</label>
+          <input type="password" class="form-control" id="grc-eset-password" name="eset_password" value="" autocomplete="new-password" placeholder="{{ es.has_password ? __('Password saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">
+            {% if es.has_password %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Password saved', 'grcmanager') }}</span>{% endif %}
+            {{ __('Encrypted with the GLPI key, sent only to the ESET sign-in service of the region to get a one-hour token, never displayed again nor logged.', 'grcmanager') }}
+          </div>
+          {% if es.has_password %}
+            <div class="form-check mt-1">
+              <input type="checkbox" class="form-check-input" id="grc-eset-clear" name="eset_clear_password" value="1" {{ can_edit_config ? '' : 'disabled' }}>
+              <label class="form-check-label" for="grc-eset-clear">{{ __('Delete the saved password', 'grcmanager') }}</label>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        {{ fields.dropdownField('Entity', 'eset_entities_id', es.entities_id, __('Entity of the detections whose computer is not found in GLPI', 'grcmanager'), {
+          'field_class': 'col-12',
+          'label_class': 'col-12',
+          'input_class': 'col-12',
+        }) }}
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        <label class="form-label" for="grc-eset-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-eset-timeout" name="eset_timeout" value="{{ es.timeout }}" min="{{ es.timeout_min }}" max="{{ es.timeout_max }}" step="1" required {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="form-hint">{{ __('How long to wait for each answer before giving up (%1$d seconds by default, from %2$d to %3$d).', 'grcmanager')|format(es.timeout_default, es.timeout_min, es.timeout_max) }}</div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button type="submit" name="save_eset" class="btn btn-primary">{{ __('Save') }}</button>
+          {% if es.configured %}
+            <button type="submit" name="test_eset" class="btn btn-outline-secondary"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+
+    {% if es.cron_url %}
+      <div class="form-hint mt-2">
+        <i class="ti ti-clock me-1"></i>{{ __('Automatic action', 'grcmanager') }} :
+        {% if es.cron_active %}
+          <span class="badge bg-success-subtle text-success-emphasis">{{ __('active', 'grcmanager') }}</span>
+        {% else %}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('disabled', 'grcmanager') }}</span>
+        {% endif %}
+        <a href="{{ es.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+      </div>
+    {% endif %}
+
+    {% if es.last_run %}
+      {% set es_errors = es.last_run.steps|filter(step => step.error is not empty) %}
+      <p class="mt-3 mb-1">
+        <i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(es.last_run.date) }}
+        {% if es_errors is empty %}
+          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
+        {% endif %}
+      </p>
+      {% if es_errors is not empty %}
+        <ul class="list-unstyled mb-2">
+          {% for key, step in es_errors %}
+            <li class="mb-1">
+              <strong>{{ es.step_labels[key] ?? key }}</strong> :
+              <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ es.error_labels[step.error] ?? step.error }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+    <p class="form-hint mt-2 mb-0">
+      <i class="ti ti-info-circle me-1"></i>{{ __('The detections read from ESET PROTECT are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import.', 'grcmanager') }}
+    </p>
+  </div>
+</div>

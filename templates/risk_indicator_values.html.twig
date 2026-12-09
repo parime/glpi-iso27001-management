@@ -15,15 +15,15 @@
 {# Issue #378 : historique des valeurs d'un KRI, relevé à la demande et ticket proposé au rouge.
    Hors du formulaire du KRI : ces mini formulaires postent vers riskindicatorvalue.form.php et
    riskindicator.form.php. #}
-<div class="card mt-3"><div class="card-body">
-   <h3>{{ __('Value history', 'grcmanager') }}
+<div class="card mt-3 grcmanager-risks"><div class="card-body">
+   <h2 class="h3">{{ __('Value history', 'grcmanager') }}
       {% if trend %}
          <span class="badge {{ worsening ? 'bg-red-lt' : 'bg-secondary-lt' }} ms-2">
             <i class="ti {{ trend == 'up' ? 'ti-trending-up' : (trend == 'down' ? 'ti-trending-down' : 'ti-arrow-right') }} me-1"></i>
             {{ worsening ? __('Worsening', 'grcmanager') : (trend == 'stable' ? __('Stable', 'grcmanager') : __('Improving', 'grcmanager')) }}
          </span>
       {% endif %}
-   </h3>
+   </h2>
    {# Courbe de tendance : valeurs relevées et seuils orange et rouge (données en attribut, échappées). #}
    {% if chart.points|length >= 2 %}
       <div id="grc-kri-trend-{{ kri_id }}" class="mb-3" style="height: 260px;"

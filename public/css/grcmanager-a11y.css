@@ -235,6 +235,329 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 }
 
 /*
+ * 12. Audits et amélioration (#1071) : pages des rubriques « Audits et preuves » et « Non-conformités
+ *     et amélioration » (programme d'audit, couverture, plan et constats de l'organisme de
+ *     certification, préparation à la certification, audit de conformité technique, stock des écarts,
+ *     dossier de preuves) et leurs formulaires (audit, non-conformité, revue de direction, objectif,
+ *     règle de couverture), repérés par la classe grcmanager-audits posée sur leurs gabarits.
+ *     Thème clair : boutons « contour » et « fantôme » primaire, avertissement, succès et danger de la
+ *     palette par défaut de GLPI (jaune #fec95c, vert #2fb344 ou rouge #d63939 sur blanc, 1,4:1 à
+ *     4,3:1) assombris dans la même teinte ; en-tête de l'année en cours (bg-azure-lt, bleu #4299e1
+ *     sur bleu pâle, 2,8:1) écrit en bleu foncé (WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-audits) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-audits) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-audits) :is(.btn-outline-success, .btn-ghost-success) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-audits) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) .grcmanager-audits th.bg-azure-lt {
+    color: #1a4f7a !important;
+}
+
+/* Bouton plein « succès » (« Accepter » une preuve) : texte blanc sur vert moyen (2,6:1), fond plus foncé. */
+main#page:has(.grcmanager-audits) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #1f7a2e;
+    --tblr-btn-border-color: #1f7a2e;
+    --tblr-btn-hover-bg: #186124;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #1f7a2e;
+}
+
+/*
+ * Thème sombre : textes « emphasis » hors badges (avertissements de la revue de direction, de la
+ * préparation à la certification), qui gardent la teinte foncée du thème clair (#624000 sur #242323,
+ * 1,7:1) : teintes pâles de la même couleur, sauf sur les fonds pâles « subtle » (pastilles des étapes)
+ * qui gardent leur texte foncé ; en-tête de l'année en cours en texte clair.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) .text-warning-emphasis:not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffd88a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) .text-danger-emphasis:not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffb3b3 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) .text-success-emphasis:not(.badge, .badge *, [class*="-subtle"]) {
+    color: #a3e4b0 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #b3d4f5 !important;
+}
+
+/*
+ * Palette auror_dark : score de préparation en rouge, vert ou orange vif (#d63939 sur #232e3c, 2,9:1)
+ * et empreintes en <code> du dossier de preuves (#535f71, 2,1:1), éclaircis dans la même teinte.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-red, .text-danger):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ff9a9a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-green, .text-success):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #8fdc9c !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-orange, .text-warning, .text-yellow):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffc870 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) code:not(.badge *) {
+    color: color-mix(in srgb, var(--tblr-pink, #d6336c) 40%, #fff);
+}
+
+[data-glpi-theme-dark="1"] .grcmanager-audits th.bg-azure-lt {
+    color: #fff !important;
+}
+
+/*
+ * Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7) : contour de la couleur
+ * primaire assombrie (le jaune de la palette par défaut serait à peine visible sur blanc), blanc en
+ * thème sombre.
+ */
+main#page:has(.grcmanager-audits) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline-color: #fff;
+}
+
+/*
+ * Réglementaire et vie privée (#1072) : registre des traitements, demandes d'exercice des droits,
+ * violations de données, transferts hors EEE et sous-traitants ultérieurs, contacts officiels,
+ * obligations et calendrier de conformité, expositions à des fuites, et leurs formulaires, repérés
+ * par la classe grcmanager-regpriv posée sur leurs gabarits.
+ * Thème clair : boutons « contour » primaire, avertissement et danger de la palette par défaut de
+ * GLPI (jaune #fec95c, orange #f59f00 ou rouge #d63939 sur blanc ou gris très clair, 1,4:1 à 4,3:1)
+ * assombris dans la même teinte ; champs en lecture seule (texte à 70 % d'opacité, #737a85 sur
+ * #eff0f1, 3,8:1) écrits dans la couleur du texte, en clair comme en sombre (WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+/* GLPI 11 : titres des sections des fiches (fields.smallTitle) en gris pâle, sous 4,5:1. */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) .card-subtitle {
+    color: var(--tblr-body-color);
+}
+
+main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) {
+    color: var(--tblr-body-color);
+    opacity: 1;
+}
+
+/*
+ * Thème sombre : les textes « emphasis » de Bootstrap gardent leur teinte foncée du thème clair
+ * (points à compléter d'une violation de données : #624000 sur #242323, 1,7:1), et le rouge de
+ * Tabler reste sous 4,5:1 (« À vérifier » des contacts officiels : 3,4:1). Teintes pâles de la
+ * même couleur hors badges, qui gardent leurs propres couleurs.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .text-warning-emphasis:not(.badge, .badge *) {
+    color: #ffd88a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(.text-danger, .text-danger-emphasis):not(.badge, .badge *, .ti) {
+    color: #ffb3b3 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .text-success-emphasis:not(.badge, .badge *) {
+    color: #a3e4b0 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *) {
+    color: #b3d4f5 !important;
+}
+
+/* Filtre actif (bouton plein « secondaire ») du calendrier de conformité : #f3f3f3 sur #737572 (4,2:1). */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .btn-secondary {
+    --tblr-btn-bg: #5a5c59;
+    --tblr-btn-border-color: #5a5c59;
+    --tblr-btn-color: #fff;
+    color: #fff;
+    background-color: #5a5c59;
+}
+
+/* Case « Sous-entités » de l'en-tête des fiches, dans un badge (#888 sur #333232, 3,6:1). */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .is_recursive-toggle .form-check-label {
+    color: var(--grcmanager-dark-secondary);
+}
+
+/*
+ * Liens survolés à la souris : la couleur de survol des palettes de GLPI est trop pâle (jaune
+ * #cba14a sur blanc avec la palette par défaut, 2,4:1) ; texte de la couleur du corps, le lien restant
+ * souligné (section 4).
+ */
+main#page:has(.grcmanager-regpriv) :is(.grcmanager-regpriv, .card-body)
+    a:not(.btn, .badge, .nav-link, .dropdown-item, .page-link):hover {
+    color: var(--tblr-body-color);
+}
+
+/* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */
+main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline: 2px solid var(--tblr-primary, #206bc4);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline-color: #fff;
+}
+
+/*
+ * 9. Issue #1070 : rubrique « Mesures et SoA » (pages qui portent la classe grcmanager-controls :
+ *    référentiels, SoA, cadrage, approbation, import CSV, couverture, mesures bloquées, registres
+ *    ReCyF, ACN, DL 125 et DORA, référentiels personnalisés, fiches des mesures et des exigences).
+ */
+
+/* Thème clair : texte des boutons « contour » et « fantôme » primaires assombri. Plusieurs palettes
+   de GLPI ont une couleur primaire pâle (jaune #fec95c de la palette par défaut, 1,5:1 sur blanc ;
+   bleu, beige ou orange pâles d'autres palettes) : même teinte, assombrie, au moins 4,5:1. Le
+   survol garde le fond plein de la palette. */
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-controls) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, rgb(var(--tblr-primary-rgb, 32, 107, 196)) 45%, #000);
+}
+
+/* Thème clair : « Supprimer » en contour rouge, 4,3:1 sur le fond gris clair de la page. */
+[data-glpi-theme-dark="0"] main#page:has(.grcmanager-controls) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: #b02a2a;
+}
+
+/* Bouton plein « succès » (« Activer » un référentiel) : texte blanc sur vert moyen, 2,6:1 en clair
+   et texte gris en palette darker (1,2:1) ; vert assombri et texte blanc (5:1) dans tous les thèmes. */
+main#page:has(.grcmanager-controls) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #237f33;
+    --tblr-btn-border-color: #237f33;
+    --tblr-btn-hover-color: #fff;
+    --tblr-btn-hover-bg: #1c6a2a;
+    --tblr-btn-hover-border-color: #1c6a2a;
+    color: #fff;
+}
+
+/* Thème sombre : libellés de champs obligatoires et messages d'erreur en rouge (#d63939 sur fond
+   sombre, 3,4:1), par exemple dans l'entité qui tient le registre DORA ; rouge éclairci (au moins
+   4,5:1). Les badges gardent leurs propres couleurs. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-controls)
+    :is(.text-danger, .invalid-feedback, .form-label.text-danger):not(.badge, .badge *, .bg-light, .bg-light *) {
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 50%, #fff) !important;
+}
+
+/* Cibles d'au moins 24 px (WCAG 2.5.8, RGAA 13.x) : codes de mesures affichés en badges cliquables
+   dans les tableaux de correspondance des référentiels (20 px de haut). */
+main#page:has(.grcmanager-controls) a.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+}
+
+/*
+ * 11. Risques (#1069) : pages de la rubrique « Risques » (registre, signalements, cartographie,
+ *     catalogue, import, appétence, dérogations, indicateurs, actions de traitement) et leurs
+ *     formulaires, repérés par la classe grcmanager-risks posée sur leurs gabarits.
+ *     Thème clair : boutons « contour » primaire et avertissement de la palette par défaut de GLPI
+ *     (jaune #fec95c ou orange #f59f00 sur blanc, 1,5:1 à 2,1:1) assombris de moitié dans la même
+ *     teinte ; boutons pleins « succès » et « info » (texte blanc sur vert ou bleu moyen, 2,3:1 à
+ *     2,6:1) sur un fond plus foncé de la même couleur (au moins 5:1, WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-risks) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-risks) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+main#page:has(.grcmanager-risks) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #1f7a2e;
+    --tblr-btn-border-color: #1f7a2e;
+    --tblr-btn-hover-bg: #186124;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #1f7a2e;
+}
+
+main#page:has(.grcmanager-risks) .btn-info {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #3d6aa6;
+    --tblr-btn-border-color: #3d6aa6;
+    --tblr-btn-hover-bg: #31578a;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #3d6aa6;
+}
+
+/*
+ * Thème sombre : les textes « emphasis » de Bootstrap (text-warning-emphasis, etc.) gardent leur
+ * teinte foncée du thème clair, GLPI ne posant pas data-bs-theme (#624000 sur #242323, 1,7:1).
+ * Teintes pâles de la même couleur hors badges, qui gardent leurs propres couleurs.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) .text-warning-emphasis:not(.badge, .badge *) {
+    color: #ffd88a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) .text-danger-emphasis:not(.badge, .badge *) {
+    color: #ffb3b3 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) .text-success-emphasis:not(.badge, .badge *) {
+    color: #a3e4b0 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *) {
+    color: #b3d4f5 !important;
+}
+
+/* Palette auror_dark : noms de colonnes en <code> de l'import (#535f71 sur #232e3c, 2,1:1), éclaircis. */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) code:not(.badge *) {
+    color: color-mix(in srgb, var(--tblr-pink, #d6336c) 40%, #fff);
+}
+
+/* Focus clavier net sur les boutons, liens, champs et cases de la matrice (WCAG 2.4.7, RGAA 10.7). */
+main#page:has(.grcmanager-risks) :is(.grcmanager-risks, .grcmanager-heatmap-table)
+    :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline: 2px solid var(--tblr-primary, #206bc4);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-risks) :is(.grcmanager-risks, .grcmanager-heatmap-table)
+    :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline-color: #fff;
+}
+
+/*
  * Personnes et accès (#1073) : pages des rubriques « Accès et comptes » (revues des accès, revues
  *     périodiques, hygiène des comptes, couverture MFA, partages de fichiers, audit de l'Active
  *     Directory) et « Personnes et sensibilisation » (conformité du personnel, arrivées et départs,

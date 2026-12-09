@@ -20,7 +20,7 @@
 {% block form_fields %}
    {{ fields.smallTitle(__('ReCyF measure', 'grcmanager'), 'ti ti-shield-check') }}
    {% set header_html %}
-      <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2 grcmanager-controls">
          <span class="badge bg-blue-subtle text-blue-emphasis fs-5"><i class="ti ti-hash me-1"></i>{{ reference }}</span>
          <strong>{{ objective }}</strong>
          {% if section %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ section }}</span>{% endif %}

@@ -16,9 +16,12 @@
    par combinaison, coloree par niveau de risque (meme matrice administrable que front/config.php,
    RiskMatrixConfig) et affichant le nombre de risques qui y tombent. Chaque cellule est un lien
    direct vers la liste des risques filtree sur cette combinaison exacte (voir front/riskheatmap.php
-   pour la construction de l'URL) : le volet "interactive" de cette fonctionnalite. #}
+   pour la construction de l'URL) : le volet "interactive" de cette fonctionnalite.
+   Issue #1069 (accessibilite) : le niveau de chaque case est ecrit en toutes lettres sous le nombre
+   (lisible sans la couleur, WCAG 1.4.1, RGAA 3.1), le lien porte une phrase complete pour les
+   lecteurs d'ecran, et les en-tetes de lignes et de colonnes sont relies aux cases (scope). #}
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center mb-3 grcmanager-risks">
   <div class="text-muted">
     {{ __('Click a cell to see the matching list of risks.', 'grcmanager') }}
   </div>
@@ -29,24 +32,28 @@
 
 <div class="table-responsive">
   <table class="table table-bordered grcmanager-heatmap-table text-center">
+    <caption class="visually-hidden">{{ __('Risk heatmap', 'grcmanager') }}</caption>
     <thead>
       <tr>
-        <th>{{ __('Probability', 'grcmanager') }} \ {{ __('Impact', 'grcmanager') }}</th>
+        <th scope="col">{{ __('Probability', 'grcmanager') }} \ {{ __('Impact', 'grcmanager') }}</th>
         {% for impact_key, impact_label in risk_impacts %}
-          <th>{{ impact_label }}</th>
+          <th scope="col">{{ impact_label }}</th>
         {% endfor %}
       </tr>
     </thead>
     <tbody>
       {% for probability_key, probability_label in risk_probabilities %}
         <tr>
-          <th>{{ probability_label }}</th>
+          <th scope="row">{{ probability_label }}</th>
           {% for impact_key, impact_label in risk_impacts %}
             {% set cell = heatmap[probability_key][impact_key]|default(null) %}
+            {% set level_label = risk_levels[cell ? cell.level : 'low']|default('') %}
             <td class="grcmanager-heatmap-cell grcmanager-level-{{ cell ? cell.level : 'low' }}">
               {% if cell %}
                 <a href="{{ cell.url }}" class="grcmanager-heatmap-link">
-                  <span class="grcmanager-heatmap-count">{{ cell.count }}</span>
+                  <span class="grcmanager-heatmap-count" aria-hidden="true">{{ cell.count }}</span>
+                  <span class="grcmanager-heatmap-level" aria-hidden="true">{{ level_label }}</span>
+                  <span class="visually-hidden">{{ __('%1$d risk(s), probability %2$s, impact %3$s, level %4$s', 'grcmanager')|format(cell.count, probability_label, impact_label, level_label) }}</span>
                 </a>
               {% endif %}
             </td>
@@ -95,6 +102,7 @@
   }
   .grcmanager-heatmap-link {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
@@ -109,5 +117,9 @@
   .grcmanager-heatmap-count {
     font-size: 1.4rem;
     font-weight: 600;
+    line-height: 1.2;
+  }
+  .grcmanager-heatmap-level {
+    font-size: 0.75rem;
   }
 </style>

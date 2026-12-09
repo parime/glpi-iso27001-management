@@ -14,7 +14,7 @@
 {# Issue #1255 : carte NIS2 Portugal (DL n.º 125/2025) de la page Référentiels, avec l'accès au registre. #}
 <div class="card mb-3" id="grcmanager-ref-dl125">
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <h3 class="card-title mb-0"><i class="ti ti-flag me-1"></i>{{ __('NIS2 Portugal: %1$s and %2$s', 'grcmanager')|format(dl125.law, dl125.regulation) }}</h3>
+    <h2 class="card-title mb-0"><i class="ti ti-flag me-1"></i>{{ __('NIS2 Portugal: %1$s and %2$s', 'grcmanager')|format(dl125.law, dl125.regulation) }}</h2>
     <div class="d-flex flex-wrap gap-2">
       {% if dl125.has_register %}
         <a class="btn btn-primary btn-sm" href="{{ dl125.register_url }}"><i class="ti ti-list-check me-1"></i>{{ __('Open the NIS2 Portugal register', 'grcmanager') }}</a>

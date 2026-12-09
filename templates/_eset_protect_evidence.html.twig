@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : couverture et état des postes d'après la dernière lecture d'ESET PROTECT (mesures A.8.7
+   et A.8.16), voir EsetProtectFeature. Reçoit « evidence » (EsetProtectAlert::coverage()). #}
+{% set ec = evidence %}
+<div class="mb-1" id="grc-eset-coverage">
+  <span class="badge bg-purple-subtle text-purple-emphasis me-1"><i class="ti ti-shield-search me-1"></i>{{ __('%1$d active agent(s) out of %2$d', 'grcmanager')|format(ec.active, ec.agents) }}</span>
+  {% if ec.rate is null %}
+    <span class="text-muted">{{ __('no computer in your entities', 'grcmanager') }}</span>
+  {% else %}
+    <span class="badge {{ ec.rate >= 90 ? 'bg-green-subtle text-green-emphasis' : (ec.rate >= 60 ? 'bg-yellow-subtle text-yellow-emphasis' : 'bg-red-subtle text-red-emphasis') }} me-1"><i class="ti ti-device-desktop me-1"></i>{{ __('%1$d of %2$d computers covered (%3$s %%)', 'grcmanager')|format(ec.covered, ec.computers, ec.rate|number_format(1, ',')) }}</span>
+  {% endif %}
+  {% if ec.required > 0 %}
+    <span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-alert-octagon me-1"></i>{{ __('%d computer(s) with a critical problem (attention required)', 'grcmanager')|format(ec.required) }}</span>
+  {% endif %}
+  {% if ec.recommended > 0 %}
+    <span class="badge bg-orange-subtle text-orange-emphasis me-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d computer(s) with a problem to fix (attention recommended)', 'grcmanager')|format(ec.recommended) }}</span>
+  {% endif %}
+  {% if ec.not_enrolled > 0 %}
+    <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-plug-off me-1"></i>{{ __('%d device(s) known but not managed (enrollment pending or failed)', 'grcmanager')|format(ec.not_enrolled) }}</span>
+  {% endif %}
+</div>
+<small class="form-hint d-block">{{ __('From the last reading of ESET PROTECT: a computer is covered when a device enrolled and synchronized recently is matched with it (serial number or exact name).', 'grcmanager') }}</small>

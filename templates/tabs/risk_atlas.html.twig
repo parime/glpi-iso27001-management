@@ -16,7 +16,7 @@
    GlpiPlugin\\Grcmanager\\RiskAtlasTechnique::displayTabContentForItem(). #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
-<div class="alert alert-info d-flex align-items-start gap-2" role="note">
+<div class="alert alert-info d-flex align-items-start gap-2 grcmanager-risks" role="note">
   <i class="ti ti-robot fs-2"></i>
   <div>
     <div class="fw-bold">{{ __('Threats against AI systems', 'grcmanager') }}</div>
@@ -129,7 +129,7 @@
 
 <div class="card">
   <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-list-check me-1"></i>{{ __('Annex A controls suggested by these mitigations', 'grcmanager') }}</h3>
+    <h2 class="card-title"><i class="ti ti-list-check me-1"></i>{{ __('Annex A controls suggested by these mitigations', 'grcmanager') }}</h2>
   </div>
   <div class="card-body">
     <p class="text-muted small">{{ __('Indicative correspondence proposed by GRC Manager, not published by MITRE: check it against your context. Hover over a control to read why it is suggested.', 'grcmanager') }}</p>
