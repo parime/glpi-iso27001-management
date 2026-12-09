@@ -229,6 +229,29 @@
       <p>{{ m.pill(__('No approved version of the SoA yet', 'grcmanager'), 'warn') }}</p>
     {% endif %}
 
+  {% elseif s.key == 'responsibilities' %}
+    {# Issue #1415 : matrice des responsabilités. #}
+    <table class="kpis"><tr>
+      <td><span class="num">{{ d.activities }}</span>{{ __('Activities', 'grcmanager') }}</td>
+      <td><span class="num {{ d.high > 0 ? 'num-bad' }}">{{ d.high }}</span>{{ __('Alerts to fix', 'grcmanager') }}</td>
+      <td><span class="num {{ d.organisation_alerts > 0 ? 'num-bad' }}">{{ d.organisation_alerts }}</span>{{ __('Organisation alerts', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.ack_rate is null ? '-' : d.ack_rate ~ ' %' }}</span>{{ __('Acknowledgement rate', 'grcmanager') }}</td>
+    </tr></table>
+    {% if d.approved %}
+      <p>
+        {{ __('Latest approved version: %1$d, on %2$s', 'grcmanager')|format(d.approved.version, d.approved.date) }}
+        {% if d.approved.approvers is not empty %}({{ d.approved.approvers|join(', ') }}){% endif %}
+        {{ d.state == 'changed' ? m.pill(__('Matrix changed', 'grcmanager'), 'warn') : m.pill(__('Unchanged since this approval', 'grcmanager'), 'ok') }}
+      </p>
+    {% else %}
+      <p>{{ m.pill(__('No version of the matrix has been approved by management yet.', 'grcmanager'), 'warn') }}</p>
+    {% endif %}
+    {% if d.next_review is not empty %}
+      <p>{{ __('Next review: %s', 'grcmanager')|format(d.next_review) }}
+        {% if d.review_state == 'overdue' %}{{ m.pill(__('Review overdue', 'grcmanager'), 'bad') }}{% elseif d.review_state == 'soon' %}{{ m.pill(__('Review soon', 'grcmanager'), 'warn') }}{% endif %}
+      </p>
+    {% endif %}
+
   {% elseif s.key == 'improvement' %}
     <table class="kpis"><tr>
       <td><span class="num">{{ d.score }} / 100</span>{{ __('Maturity score (out of 100)', 'grcmanager') }}</td>

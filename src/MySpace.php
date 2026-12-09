@@ -165,6 +165,9 @@ class MySpace extends CommonGLPI
             'responsibility_acknowledgement' => [
                 __('Responsibilities to acknowledge', 'grcmanager'), 'ti-users-group',
             ],
+            // Issue #1415 : version de la matrice à approuver, revue annuelle de la matrice.
+            'responsibility_approval' => [__('Responsibility matrix to approve', 'grcmanager'), 'ti-signature'],
+            'responsibility_review'   => [__('Responsibility matrix to review', 'grcmanager'), 'ti-calendar-due'],
         ];
     }
 

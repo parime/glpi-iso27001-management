@@ -38,6 +38,7 @@ use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
+use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
@@ -105,6 +106,7 @@ final class MySpaceProvider
             self::events($usersId),
             self::regulatoryNotifications($usersId),
             self::responsibilityAcknowledgements($usersId),
+            self::responsibilityVersions($usersId, $today),
             self::delegatedDecisions($usersId)
         ), $today);
     }
@@ -1042,5 +1044,39 @@ final class MySpaceProvider
                 ? __('Your assignments have changed since your last confirmation.', 'grcmanager')
                 : sprintf(_n('%d activity', '%d activities', $count, 'grcmanager'), $count)
         )];
+    }
+
+    /**
+     * Issue #1415 : versions de la matrice des responsabilités que la personne doit approuver (page
+     * ouverte sans droit sur le plugin), et revue de la matrice dont elle a fait approuver la
+     * dernière version, à l'approche de l'échéance ou après.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function responsibilityVersions(int $usersId, string $today): array
+    {
+        $list = [];
+        foreach (ResponsibilityVersion::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'responsibility_approval',
+                (int) $row['id'],
+                sprintf(__('Responsibility matrix, version %d', 'grcmanager'), (int) $row['version']),
+                null,
+                ResponsibilityVersion::getPageURL(),
+                true
+            );
+        }
+        foreach (ResponsibilityVersion::reviewsDueFor($usersId, $today) as $row) {
+            $list[] = self::candidate(
+                'responsibility_review',
+                $row['id'],
+                sprintf(__('Responsibility matrix, version %d', 'grcmanager'), $row['version']),
+                $row['date_next_review'],
+                ResponsibilityVersion::getPageURL(),
+                true
+            );
+        }
+
+        return $list;
     }
 }

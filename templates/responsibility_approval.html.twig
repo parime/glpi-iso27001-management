@@ -1,0 +1,170 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1415 : approbation de la matrice des responsabilités par la direction, historique des
+   révisions et revue annuelle. #}
+{% macro change_list(changes) %}
+   <ul class="list-unstyled small mb-0">
+      {% for c in changes %}
+         <li>
+            {% if c.added %}
+               <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plus me-1"></i>{{ __('Added', 'grcmanager') }}</span>
+            {% else %}
+               <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-minus me-1"></i>{{ __('Removed', 'grcmanager') }}</span>
+            {% endif %}
+            <strong>{{ c.activity }}</strong>
+            {% if c.name is not empty %}
+               : <i class="ti {{ c.itemtype == 'Group' ? 'ti-users' : 'ti-user' }} text-secondary"></i> {{ c.name }} ({{ c.role }})
+            {% else %}
+               <span class="text-secondary">({{ __('activity', 'grcmanager') }})</span>
+            {% endif %}
+         </li>
+      {% endfor %}
+   </ul>
+{% endmacro %}
+{% import _self as m %}
+
+{% if can_read %}
+   {{ include('@grcmanager/_responsibility_version_status.html.twig', {'status': status, 'with_link': false}) }}
+{% endif %}
+
+{% for version in my_pending %}
+   <div class="card mb-3 border-primary" id="grc-responsibility-pending-{{ version.id }}">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-signature me-2"></i>{{ __('Version %d of the responsibility matrix is awaiting your approval', 'grcmanager')|format(version.version) }}</h3></div>
+      <div class="card-body">
+         <p class="mb-1">{{ __('Requested by %s.', 'grcmanager')|format(version.author) }}</p>
+         <p class="mb-1">{{ __('%1$s: %2$s')|format(__('Reason for the revision', 'grcmanager'), version.reason) }}</p>
+         {% if version.comment is not empty %}<p class="mb-1">{{ version.comment }}</p>{% endif %}
+         {% if version.changes is not empty %}
+            <div class="mb-2">{{ m.change_list(version.changes) }}</div>
+         {% endif %}
+         <p><a href="{{ version.pdf_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Read the frozen version (PDF)', 'grcmanager') }}</a></p>
+         <form method="post" action="{{ self_url }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="answer" value="1">
+            <input type="hidden" name="versions_id" value="{{ version.id }}">
+            <label class="form-label" for="grcmanager-resp-answer-{{ version.id }}">{{ __('Comment (required to reject)', 'grcmanager') }}</label>
+            <textarea class="form-control mb-2" name="comment" id="grcmanager-resp-answer-{{ version.id }}" rows="2"></textarea>
+            <button type="submit" name="decision" value="approve" class="btn btn-success"><i class="ti ti-check me-1"></i>{{ __('I approve this version', 'grcmanager') }}</button>
+            <button type="submit" name="decision" value="reject" class="btn btn-outline-danger"><i class="ti ti-x me-1"></i>{{ __('Reject', 'grcmanager') }}</button>
+         </form>
+      </div>
+   </div>
+{% endfor %}
+
+{% if can_read and status.change_count > 0 and status.approved is not null %}
+   <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-git-compare me-2"></i>{{ __('Changes since approved version %d', 'grcmanager')|format(status.approved.version) }}</h3></div>
+      <div class="card-body">{{ m.change_list(status.changes_rows) }}</div>
+   </div>
+{% endif %}
+
+{% if can_request %}
+   <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-send me-2"></i>{{ __('Have the matrix approved by management', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         {% if not status.has_activities %}
+            <p class="text-secondary mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('The matrix has no activity yet: there is nothing to approve.', 'grcmanager') }}</p>
+         {% else %}
+            <p class="text-secondary">{{ __('Freezes the current matrix (activities and who performs, approves, is consulted or informed) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change to the matrix will require a new version. Do it at least once a year, even without change: this is the review of the matrix.', 'grcmanager') }}</p>
+            <form method="post" action="{{ self_url }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <div class="mb-2">
+                  <label class="form-label" for="grcmanager-resp-reason">{{ __('Reason for the revision', 'grcmanager') }} <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" name="reason" id="grcmanager-resp-reason" maxlength="255" required placeholder="{{ __('Example: annual review, arrival of a new IT manager', 'grcmanager') }}">
+               </div>
+               <div class="mb-2">
+                  <label class="form-label">{{ __('Approvers', 'grcmanager') }}</label>
+                  {{ approver_dropdown|raw }}
+               </div>
+               <div class="mb-2">
+                  <label class="form-label" for="grcmanager-resp-review">{{ __('Next review of the matrix', 'grcmanager') }}</label>
+                  <input type="date" class="form-control" name="date_next_review" id="grcmanager-resp-review" value="{{ default_review }}" style="max-width: 14rem">
+                  <div class="form-text">{{ __('One year by default.', 'grcmanager') }}</div>
+               </div>
+               <div class="mb-2">
+                  <label class="form-label" for="grcmanager-resp-comment">{{ __('Message to the approvers (optional)', 'grcmanager') }}</label>
+                  <textarea class="form-control" name="comment" id="grcmanager-resp-comment" rows="2"></textarea>
+               </div>
+               <button type="submit" name="request_approval" value="1" class="btn btn-primary"><i class="ti ti-send me-1"></i>{{ __('Freeze and send for approval', 'grcmanager') }}</button>
+               <a href="{{ matrix_url }}" class="btn btn-link">{{ __('Review the matrix first', 'grcmanager') }}</a>
+            </form>
+         {% endif %}
+      </div>
+   </div>
+{% endif %}
+
+{% if can_read %}
+   <div class="card mb-3" id="grc-responsibility-history">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Revision history', 'grcmanager') }}</h3></div>
+      {% if history is empty %}
+         <div class="card-body text-secondary">{{ __('No version yet.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter mb-0">
+               <thead>
+                  <tr>
+                     <th>{{ __('Version', 'grcmanager') }}</th>
+                     <th>{{ __('Status') }}</th>
+                     <th>{{ __('Revision', 'grcmanager') }}</th>
+                     <th>{{ __('Changes since the approved version', 'grcmanager') }}</th>
+                     <th>{{ __('Approvers', 'grcmanager') }}</th>
+                     <th>{{ __('Frozen PDF', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for version in history %}
+                     {% set status_class = {
+                        'approved': 'bg-success-subtle text-success-emphasis', 'pending': 'bg-info-subtle text-info-emphasis',
+                        'rejected': 'bg-danger-subtle text-danger-emphasis', 'obsolete': 'bg-secondary-subtle text-secondary-emphasis'
+                     }[version.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
+                     <tr>
+                        <td><strong>{{ version.version }}</strong></td>
+                        <td><span class="badge {{ status_class }}">{{ version.status_label }}</span>
+                           {% if version.answered_at %}<div class="text-secondary small">{{ version.answered_at }}</div>{% endif %}
+                           {% if version.status == 'approved' and version.next_review %}<div class="text-secondary small"><i class="ti ti-calendar me-1"></i>{{ __('Next review: %s', 'grcmanager')|format(version.next_review) }}</div>{% endif %}</td>
+                        <td>{{ version.date }}<div class="text-secondary small">{{ version.author }}</div>
+                           <div class="small">{{ version.reason }}</div>
+                           {% if version.comment %}<div class="small text-secondary">{{ version.comment }}</div>{% endif %}</td>
+                        <td>
+                           {% if version.changes is empty %}
+                              <span class="text-secondary small">{{ __('No change', 'grcmanager') }}</span>
+                           {% else %}
+                              <details>
+                                 <summary class="small">{{ _n('%d change', '%d changes', version.change_count, 'grcmanager')|format(version.change_count) }}</summary>
+                                 {{ m.change_list(version.changes) }}
+                              </details>
+                           {% endif %}
+                        </td>
+                        <td>
+                           {% for approver in version.approvers %}
+                              <div>{{ approver.name }} :
+                                 <span class="badge {{ approver.status == 'approved' ? 'bg-success-subtle text-success-emphasis' : (approver.status == 'rejected' ? 'bg-danger-subtle text-danger-emphasis' : 'bg-secondary-subtle text-secondary-emphasis') }}">{{ approver.status_label }}</span>
+                                 {% if approver.date_answered %}<span class="text-secondary small">{{ approver.date_answered }}</span>{% endif %}
+                                 {% if approver.comment %}<div class="small text-secondary">« {{ approver.comment }} »</div>{% endif %}
+                              </div>
+                           {% endfor %}
+                        </td>
+                        <td>
+                           <a href="{{ version.pdf_url }}"><i class="ti ti-file-type-pdf me-1"></i>PDF</a>
+                           <div class="text-secondary small" title="{{ version.fingerprint }}">SHA-256 {{ version.fingerprint|slice(0, 12) }}…</div>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+{% endif %}
