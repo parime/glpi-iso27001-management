@@ -179,10 +179,12 @@ final class TrainingQuestionStatsTest extends GrcmanagerIntegrationTestCase
         $this->assertNotSame('', $hiddenCsv[1][7]);
 
         // Une question jamais posée n'a rien à masquer : elle reste « jamais posée ».
-        $this->assertSame(
-            QuestionStatsRules::LEVEL_NEVER,
-            TrainingQuestionStats::report($trainingId, TrainingQuestionStats::filters([], $scope), 2)
-                ['questions'][2]['level']
+        $levels = array_column(
+            TrainingQuestionStats::report($trainingId, TrainingQuestionStats::filters([], $scope), 2)['questions'],
+            'level',
+            'question'
         );
+        $this->assertSame(QuestionStatsRules::LEVEL_NEVER, $levels['Jamais posee fictive']);
+        $this->assertSame(QuestionStatsRules::LEVEL_GOOD, $levels['Simple fictive']);
     }
 }
