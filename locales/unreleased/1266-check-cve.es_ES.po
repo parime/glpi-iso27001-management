@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Check a CVE"
+msgstr "Verificar una CVE"
+
+msgid "CVE identifiers"
+msgstr "Identificadores CVE"
+
+#, php-format
+msgid "Is the fleet affected? Enter up to %d CVE identifiers, separated by spaces or commas. A product affected in your fleet can receive a ticket for the CVE."
+msgstr "¿Está afectado el parque? Introduzca hasta %d identificadores CVE, separados por espacios o comas. Un producto afectado en su parque puede recibir un ticket para la CVE."
+
+#, php-format
+msgid "Not a CVE identifier, ignored: %s"
+msgstr "No es un identificador CVE, ignorado: %s"
+
+#, php-format
+msgid "Only the first %d identifiers were checked."
+msgstr "Solo se verificaron los %d primeros identificadores."
+
+msgid "Not found in NVD."
+msgstr "No encontrada en NVD."
+
+msgid "No NVD record yet: the details are shown once NVD enrichment has read it."
+msgstr "Aún no hay ficha NVD: los detalles se muestran cuando el enriquecimiento NVD la haya leído."
+
+msgid "Create the ticket for this CVE"
+msgstr "Crear el ticket de esta CVE"
+
+msgid "Assets matched by the inventory, for information: the fleet check does not list this CVE yet, so no ticket can be created from here."
+msgstr "Activos señalados por la correlación del inventario, a título informativo: la verificación del parque aún no incluye esta CVE, por lo que no se puede crear ningún ticket desde aquí."
+
+#, php-format
+msgid "%1$d of %2$d shown."
+msgstr "%1$d de %2$d mostrados."
+
+msgid "None of your watched software is affected, according to the last check of the fleet."
+msgstr "Ninguno de sus programas vigilados está afectado, según la última verificación del parque."
