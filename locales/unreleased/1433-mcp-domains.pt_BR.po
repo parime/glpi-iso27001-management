@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Audits (programme, audits, findings and their corrective actions)"
+msgstr "Auditorias (programa, auditorias, constatações e suas ações corretivas)"
+
+msgid "Suppliers (criticality, assessments, review dates, external posture)"
+msgstr "Fornecedores (criticidade, avaliações, prazos de revisão, postura externa)"
+
+msgid "Business continuity (impact analysis, plans, recovery tests)"
+msgstr "Continuidade de negócios (análise de impacto, planos, testes de recuperação)"
