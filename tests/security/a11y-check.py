@@ -13,6 +13,8 @@ Issue #1076 : chaque page a exactement un titre h1 (Menu::header()), et, en thè
 est aussi vérifié sur les textes secondaires, en-têtes de tableau, boutons, liens et barres d'onglets
 des rubriques (règles de la section 6 de public/css/grcmanager-a11y.css).
 
+Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
+
 Issue #1066 : sur les pages de la rubrique « Pilotage » (et le journal d'audit des incidents), le
 contraste est vérifié sur tout le contenu du plugin (repère grcmanager-pilotage), et l'ordre des titres
 (heading-order) y est contrôlé hors formulaires génériques.
@@ -40,7 +42,7 @@ PAGES = [
     'dashboard.php', 'myspace.php', 'risk.php', 'control.php', 'control.csv.php', 'soascoping.php',
     'frameworkassessment.php', 'recyfrequirement.php', 'acnrequirement.php', 'referentiels.php',
     'auditprogramme.php', 'auditlog.php', 'physicalsecurity.php', 'policycoverage.php',
-    'diskencryption.php',
+    'diskencryption.php', 'auditevidencerequest.mine.php', 'reportedrisk.mine.php',
 ]
 
 # Règles structurelles corrigées (toutes les gravités « serious » et « critical » de ces règles).
@@ -58,7 +60,12 @@ CORE = [
     '.dashboard .main-label',
 ]
 # Contraste : badges du plugin et encadré d'aide, où qu'ils soient dans la page.
-CONTRAST_SCOPE = ['.badge', '.grcmanager-page-help-toggle']
+# Issue #1067 : rubrique « Mon espace », tout le contenu des cartes (lignes en retard comprises).
+CONTRAST_SCOPE = [
+    '.badge', '.grcmanager-page-help-toggle', '#grc-myspace', '#grc-myspace-empty', '#grc-myspace-delegations',
+    '#grc-personal-digest', '#grc-reportedrisk-form', '#grc-reportedrisk-mine', '.grc-evreq-mine',
+    '#grc-evreq-mine-done',
+]
 # Issue #1076 : en thème sombre, aussi les éléments que la palette de GLPI rend trop pâles.
 DARK_SCOPE = [
     'main#page .text-secondary', 'main#page .text-muted', 'main#page .form-text', 'main#page .form-hint',
