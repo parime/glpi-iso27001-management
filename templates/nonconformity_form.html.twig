@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1071 : repère de la rubrique « Audits et amélioration » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-audits" hidden></div>
    {% if incident %}
       <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ incident.id }}">
       <input type="hidden" name="cve_id" value="{{ item.fields['cve_id'] }}">
@@ -150,7 +153,7 @@
    }) }}
    {# Issue #772, lot 3 : réponse à l'organisme de certification (dates saisies à la main). #}
    {% if certification %}
-      {{ fields.smallTitle(__('Response to the certification body', 'grcmanager'), 'ti ti-send') }}
+      {{ fields.smallTitle(__('Response to the certification body', 'grcmanager'), 'ti ti-send', '', '', 2) }}
       {{ fields.dateField('body_response_date', item.fields['body_response_date'], __('Action plan sent to the certification body on', 'grcmanager'), {
          'add_field_html': hints.hint(__('Date on which the correction, root cause and corrective action were sent to the certification body.', 'grcmanager')),
       }) }}
