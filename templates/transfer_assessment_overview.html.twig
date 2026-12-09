@@ -15,18 +15,18 @@
 {# Issue #615 : en tête de la page des évaluations de transfert : points à traiter (évaluations en
    alerte, sous-traitants ultérieurs hors EEE non évalués ou à examiner, traitements déclarant un
    transfert sans évaluation) et liste datée des décisions d'adéquation. #}
-<div class="row g-3 mb-3">
+<div class="row g-3 mb-3 grcmanager-regpriv">
    <div class="col-lg-8">
       <div class="card h-100" id="grc-transfer-issues">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger" aria-hidden="true"></i>{{ __('Points to handle', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger" aria-hidden="true"></i>{{ __('Points to handle', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             {% if activities is empty and subprocessors is empty and assessments is empty %}
                <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success" aria-hidden="true"></i>{{ __('Every transfer outside the EEA is assessed and up to date.', 'grcmanager') }}</p>
             {% endif %}
             {% if activities is not empty %}
-               <h4 class="mb-2"><i class="ti ti-user-shield me-1" aria-hidden="true"></i>{{ __('Processing activities declaring a transfer outside the EU without assessment', 'grcmanager') }}</h4>
+               <h3 class="h4 mb-2"><i class="ti ti-user-shield me-1" aria-hidden="true"></i>{{ __('Processing activities declaring a transfer outside the EU without assessment', 'grcmanager') }}</h3>
                <ul class="list-unstyled mb-3">
                {% for activity in activities %}
                   <li class="mb-1">
@@ -38,13 +38,13 @@
                </ul>
             {% endif %}
             {% if subprocessors is not empty %}
-               <h4 class="mb-2"><i class="ti ti-hierarchy-2 me-1" aria-hidden="true"></i>{{ _n('Sub-processor', 'Sub-processors', 2, 'grcmanager') }}</h4>
+               <h3 class="h4 mb-2"><i class="ti ti-hierarchy-2 me-1" aria-hidden="true"></i>{{ _n('Sub-processor', 'Sub-processors', 2, 'grcmanager') }}</h3>
                <div class="mb-3">
                   {% include '@grcmanager/tabs/_subprocessor_rows.html.twig' with {'rows': subprocessors, 'show_supplier': true} only %}
                </div>
             {% endif %}
             {% if assessments is not empty %}
-               <h4 class="mb-2"><i class="ti ti-world-share me-1" aria-hidden="true"></i>{{ __('Assessments', 'grcmanager') }}</h4>
+               <h3 class="h4 mb-2"><i class="ti ti-world-share me-1" aria-hidden="true"></i>{{ __('Assessments', 'grcmanager') }}</h3>
                {% include '@grcmanager/tabs/_transfer_assessment_rows.html.twig' with {'rows': assessments} only %}
             {% endif %}
          </div>
@@ -53,7 +53,7 @@
    <div class="col-lg-4">
       <div class="card h-100" id="grc-transfer-adequacy">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-world-check me-1" aria-hidden="true"></i>{{ __('Adequacy decisions', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-world-check me-1" aria-hidden="true"></i>{{ __('Adequacy decisions', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <p class="small text-muted">{{ __('Countries recognised by the European Commission as offering adequate protection. List checked on %s: always confirm on the official page before concluding.', 'grcmanager')|format(adequacy_as_of|formatted_date) }}</p>

@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1072 : repère de la rubrique « Réglementaire et vie privée » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-regpriv" hidden></div>
    {{ fields.textField('name', item.fields['name'], _n('Sub-processor', 'Sub-processors', 1, 'grcmanager'), {
       'required': true,
       'add_field_html': hints.hint(__('The company the supplier relies on, e.g. a hosting provider or a support centre.', 'grcmanager')),
@@ -41,7 +44,7 @@
    }) }}
 
    <div class="col-12 mt-3 mb-2">
-      <h4 class="mb-0"><i class="ti ti-file-check me-1" aria-hidden="true"></i>{{ __('Authorisation and changes', 'grcmanager') }}</h4>
+      <h2 class="h4 mb-0"><i class="ti ti-file-check me-1" aria-hidden="true"></i>{{ __('Authorisation and changes', 'grcmanager') }}</h2>
    </div>
    {{ fields.dropdownArrayField('authorization_type', item.fields['authorization_type'], authorizations, __('Authorisation', 'grcmanager'), {
       'add_field_html': hints.hint(__('As written in the contract with the supplier: a general authorisation lets it add sub-processors after informing you, so you can object; a specific one needs your approval each time.', 'grcmanager')),

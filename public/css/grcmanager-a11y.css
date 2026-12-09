@@ -233,3 +233,64 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 [data-glpi-theme="auror_dark"] .grcmanager-section-subnav .nav-link.active {
     color: #fff;
 }
+
+/*
+ * Réglementaire et vie privée (#1072) : registre des traitements, demandes d'exercice des droits,
+ * violations de données, transferts hors EEE et sous-traitants ultérieurs, contacts officiels,
+ * obligations et calendrier de conformité, expositions à des fuites, et leurs formulaires, repérés
+ * par la classe grcmanager-regpriv posée sur leurs gabarits.
+ * Thème clair : boutons « contour » primaire, avertissement et danger de la palette par défaut de
+ * GLPI (jaune #fec95c, orange #f59f00 ou rouge #d63939 sur blanc ou gris très clair, 1,4:1 à 4,3:1)
+ * assombris dans la même teinte ; champs en lecture seule (#737a85 sur #eff0f1, 3,8:1) écrits dans
+ * la couleur du texte (WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-regpriv) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) {
+    color: var(--tblr-body-color);
+}
+
+/*
+ * Thème sombre : les textes « emphasis » de Bootstrap gardent leur teinte foncée du thème clair
+ * (points à compléter d'une violation de données : #624000 sur #242323, 1,7:1), et le rouge de
+ * Tabler reste sous 4,5:1 (« À vérifier » des contacts officiels : 3,4:1). Teintes pâles de la
+ * même couleur hors badges, qui gardent leurs propres couleurs.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .text-warning-emphasis:not(.badge, .badge *) {
+    color: #ffd88a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(.text-danger, .text-danger-emphasis):not(.badge, .badge *, .ti) {
+    color: #ffb3b3 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .text-success-emphasis:not(.badge, .badge *) {
+    color: #a3e4b0 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *) {
+    color: #b3d4f5 !important;
+}
+
+/* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */
+main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline: 2px solid var(--tblr-primary, #206bc4);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline-color: #fff;
+}

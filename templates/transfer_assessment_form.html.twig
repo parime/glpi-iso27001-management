@@ -19,6 +19,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1072 : repère de la rubrique « Réglementaire et vie privée » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-regpriv" hidden></div>
    {% if alerts is not empty %}
       <div class="col-12 mb-2">
          {% for alert in alerts %}
@@ -46,7 +49,7 @@
    }) }}
 
    <div class="col-12 mt-3 mb-2">
-      <h4 class="mb-0"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Legal basis of the transfer', 'grcmanager') }}</h4>
+      <h2 class="h4 mb-0"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Legal basis of the transfer', 'grcmanager') }}</h2>
    </div>
    {{ fields.dropdownArrayField('transfer_tool', item.fields['transfer_tool'], tools, __('Transfer tool', 'grcmanager'), {
       'add_field_html': hints.hint(__('An adequacy decision needs no further assessment. Clauses, binding corporate rules, codes and certifications call for an assessment of the laws of the country. A derogation is for occasional transfers only.', 'grcmanager')),
@@ -59,7 +62,7 @@
    }) }}
 
    <div class="col-12 mt-3 mb-2">
-      <h4 class="mb-0"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Transfer impact assessment', 'grcmanager') }}</h4>
+      <h2 class="h4 mb-0"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Transfer impact assessment', 'grcmanager') }}</h2>
    </div>
    {{ fields.textareaField('law_assessment', item.fields['law_assessment'], __('Laws and practices of the destination country', 'grcmanager'), {
       'full_width': true,
