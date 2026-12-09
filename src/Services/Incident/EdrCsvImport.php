@@ -61,6 +61,25 @@ final class EdrCsvImport
     ];
 
     /**
+     * Issue #850 : ligne et en-têtes au format de l'import CSV (SecurityIncidentEdrImport::import())
+     * pour une alerte lue par un connecteur EDR : les champs de FIELDS, dans cet ordre, la
+     * correspondance étant l'identité (repris de SentinelOneParser::toImportRow(), #707).
+     *
+     * @param array<string, string> $proposal
+     * @return array{headers: list<string>, row: list<string>, mapping: array<string, int>}
+     */
+    public static function toImportRow(array $proposal): array
+    {
+        $headers = array_keys(self::FIELDS);
+        $row = [];
+        foreach ($headers as $field) {
+            $row[] = (string) ($proposal[$field] ?? '');
+        }
+
+        return ['headers' => $headers, 'row' => $row, 'mapping' => array_flip($headers)];
+    }
+
+    /**
      * Texte UTF-8 sans BOM : un fichier qui n'est pas de l'UTF-8 valide est lu en Windows-1252
      * (exports Excel français).
      */

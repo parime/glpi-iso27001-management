@@ -95,6 +95,9 @@ parameters:
         # Issue #611 : réglages de l'approbation des politiques (Config, User, Group), même raison.
         # PolicyApprovalRules.php, dans le même dossier, reste dans le périmètre : PHP pur.
         - src/Services/Policy/PolicyApprovalConfig.php
+        # Issue #882 : état des référentiels et connecteurs (FrameworkConfig, configurations des
+        # connecteurs), même raison. PolicyConditionalText.php reste dans le périmètre : PHP pur.
+        - src/Services/Policy/PolicyConditions.php
         # Issue #112 : rend le rapport via TemplateRenderer et le $DB global, même raison.
         - src/Services/Control/SoaReportBuilder.php
         - src/Services/Risk/ReviewReminderService.php
@@ -128,6 +131,12 @@ parameters:
         - src/Services/Incident/CraReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
+        # Issue #850 : réglages du connecteur Sophos Central (Config, GLPIKey), même raison.
+        - src/Services/Incident/SophosCentralConfig.php
+        # Issue #850 : rapprochement des postes EDR (classe Computer du cœur) et circuit commun des
+        # propositions (trait utilisé par les classes CommonDBTM des connecteurs), même raison.
+        - src/Services/Incident/Edr/EdrComputerMatcher.php
+        - src/Services/Incident/Edr/EdrProposalWorkflow.php
         # Issue #1225 : réglages du connecteur Mantra (Config, GLPIKey), même raison.
         - src/Services/Training/MantraConfig.php
         # Security-incident module absorbed from glpi-security-incidents (ROADMAP.md "Version
