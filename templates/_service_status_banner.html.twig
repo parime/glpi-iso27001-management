@@ -25,8 +25,23 @@
                <span class="badge bg-{{ s.info.color }}-subtle text-{{ s.info.color }}-emphasis"><i class="{{ s.info.icon }} me-1" aria-hidden="true"></i>{{ s.info.label }}</span>
                {% if s.message %}<span>{{ s.message }}</span>{% endif %}
                {% if s.date_status %}<span class="text-muted small"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('since %s', 'grcmanager')|format(s.date_status) }}</span>{% endif %}
+               {# Issue #1398 : être prévenu par e-mail du retour à la normale (services que la personne voit). #}
+               {% if s.can_subscribe %}
+                  <form method="post" action="{{ subscribe_url }}" class="ms-auto">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="processes_id" value="{{ s.id }}">
+                     {% if s.subscribed %}
+                        <button type="submit" name="unsubscribe" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Unsubscribe', 'grcmanager') }}"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</button>
+                     {% else %}
+                        <button type="submit" name="subscribe" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-bell-plus me-1" aria-hidden="true"></i>{{ __('Notify me of changes', 'grcmanager') }}</button>
+                     {% endif %}
+                  </form>
+               {% endif %}
             </li>
          {% endfor %}
       </ul>
+      {% if subscriptions %}
+         <p class="mt-2 mb-0 small"><a href="{{ subscribe_url }}"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('My service subscriptions', 'grcmanager') }}</a></p>
+      {% endif %}
    </section>
 </td></tr>

@@ -30,9 +30,22 @@ final class McpRules
     public const SCOPE_SOA = 'soa';
     public const SCOPE_EVIDENCE = 'evidence';
     public const SCOPE_INCIDENTS = 'incidents';
-    public const SCOPES = [self::SCOPE_RISKS, self::SCOPE_SOA, self::SCOPE_EVIDENCE, self::SCOPE_INCIDENTS];
-    /** Les incidents de sécurité, plus sensibles, ne sont exposés que sur choix explicite. */
-    public const DEFAULT_SCOPES = [self::SCOPE_RISKS, self::SCOPE_SOA, self::SCOPE_EVIDENCE];
+    /** Issue #1433 : audits et constats, fournisseurs, continuité (BIA, plans, tests de reprise). */
+    public const SCOPE_AUDITS = 'audits';
+    public const SCOPE_SUPPLIERS = 'suppliers';
+    public const SCOPE_CONTINUITY = 'continuity';
+    public const SCOPES = [
+        self::SCOPE_RISKS, self::SCOPE_SOA, self::SCOPE_EVIDENCE, self::SCOPE_INCIDENTS,
+        self::SCOPE_AUDITS, self::SCOPE_SUPPLIERS, self::SCOPE_CONTINUITY,
+    ];
+    /**
+     * Les incidents de sécurité, plus sensibles, ne sont exposés que sur choix explicite. Un réglage
+     * déjà enregistré garde sa liste : les domaines de l'issue #1433 s'y cochent à la main.
+     */
+    public const DEFAULT_SCOPES = [
+        self::SCOPE_RISKS, self::SCOPE_SOA, self::SCOPE_EVIDENCE,
+        self::SCOPE_AUDITS, self::SCOPE_SUPPLIERS, self::SCOPE_CONTINUITY,
+    ];
 
     public const DEFAULT_RATE_LIMIT = 60;
     public const MAX_RATE_LIMIT = 600;

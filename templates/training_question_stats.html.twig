@@ -18,6 +18,7 @@
   'medium': {'class': 'bg-orange-subtle text-orange-emphasis', 'icon': 'ti-alert-triangle', 'label': __('To reinforce', 'grcmanager')},
   'weak':   {'class': 'bg-red-subtle text-red-emphasis', 'icon': 'ti-alert-octagon', 'label': __('Misunderstood', 'grcmanager')},
   'never':  {'class': 'bg-secondary-subtle text-secondary-emphasis', 'icon': 'ti-clock-pause', 'label': __('Never asked', 'grcmanager')},
+  'masked': {'class': 'bg-secondary-subtle text-secondary-emphasis', 'icon': 'ti-eye-off', 'label': __('Not enough respondents to show a rate', 'grcmanager')},
 } %}
 <div class="container-fluid">
   <h2 class="mb-1"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Statistics per question', 'grcmanager') }}</h2>
@@ -72,6 +73,21 @@
     </div>
   </form>
 
+  {# Issue #1426 : seuil minimal de répondants (configuration du plugin). #}
+  {% if report.masked %}
+    <div class="alert alert-warning d-flex gap-2" id="grc-qstat-masked">
+      <i class="ti ti-eye-off fs-2" aria-hidden="true"></i>
+      <div>
+        <strong>{{ __('Not enough respondents to show a rate', 'grcmanager') }}</strong>
+        <div>{{ _n('%1$d person sent the quiz for this selection, fewer than the minimum of %2$d set in the configuration of the plugin: the rates are hidden so that nobody can be recognised. Widen the period or the sessions.', '%1$d people sent the quiz for this selection, fewer than the minimum of %2$d set in the configuration of the plugin: the rates are hidden so that nobody can be recognised. Widen the period or the sessions.', report.respondents, 'grcmanager')|format(report.respondents, report.min_respondents) }}</div>
+      </div>
+    </div>
+  {% else %}
+    <p class="text-muted" id="grc-qstat-threshold">
+      <i class="ti ti-shield-lock me-1" aria-hidden="true"></i>{{ __('A rate is shown only from %d respondents (setting of the plugin): below, it could identify a person.', 'grcmanager')|format(report.min_respondents) }}
+    </p>
+  {% endif %}
+
   <div class="row g-3 mb-3">
     <div class="col-md-4">
       <div class="card card-sm"><div class="card-body">
@@ -82,7 +98,7 @@
     <div class="col-md-4">
       <div class="card card-sm"><div class="card-body">
         <div class="text-muted">{{ __('Misunderstood questions (under %d %%)', 'grcmanager')|format(weak_rate) }}</div>
-        <div class="fs-2 fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ report.weak }}</div>
+        <div class="fs-2 fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ report.weak is null ? '-' : report.weak }}</div>
       </div></div>
     </div>
     <div class="col-md-4">
@@ -124,19 +140,21 @@
               </td>
               <td class="text-nowrap">
                 <span class="badge {{ level.class }}"><i class="ti {{ level.icon }} me-1" aria-hidden="true"></i>{{ level.label }}</span>
-                {% if q.rate is not null %}
+                {% if not q.masked and q.rate is not null %}
                   <div class="fw-bold mt-1">{{ q.rate }} %</div>
                   <div class="text-muted small">{{ __('%1$d right out of %2$d', 'grcmanager')|format(q.right, q.asked) }}</div>
                 {% endif %}
               </td>
               <td>
                 {{ q.asked }}
-                {% if q.unanswered > 0 %}
+                {% if not q.masked and q.unanswered > 0 %}
                   <div class="text-muted small">{{ __('including %d without answer', 'grcmanager')|format(q.unanswered) }}</div>
                 {% endif %}
               </td>
               <td>
-                {% if q.wrong is empty %}
+                {% if q.masked %}
+                  <span class="text-muted">-</span>
+                {% elseif q.wrong is empty %}
                   <span class="text-muted">{{ q.asked > 0 ? __('None', 'grcmanager') : '' }}</span>
                 {% else %}
                   <ul class="mb-0 ps-3">

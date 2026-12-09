@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d subscriber"
+msgid_plural "%d subscribers"
+msgstr[0] "%d iscritto"
+msgstr[1] "%d iscritti"
+
+msgid "%d subscription"
+msgid_plural "%d subscriptions"
+msgstr[0] "%d iscrizione"
+msgstr[1] "%d iscrizioni"
+
+msgid "Back to operational"
+msgstr "Ritorno allo stato operativo"
+
+msgid "Be told by e-mail when a service you use changes state: outage, degraded service, maintenance, and when it is back to normal. You only see the services of your entities."
+msgstr "Ricevete un'e-mail quando un servizio che utilizzate cambia stato: guasto, servizio degradato, manutenzione, e quando torna alla normalità. Vedete solo i servizi delle vostre entità."
+
+msgid "Change of state of a service"
+msgstr "Cambio di stato di un servizio"
+
+msgid "Click \"Notify me of changes\" next to the services you follow. You can unsubscribe at any time from this page, from the banner of the home page or from your preferences."
+msgstr "Fate clic su «Avvisami delle modifiche» accanto ai servizi che seguite. Potete annullare l'iscrizione in qualsiasi momento da questa pagina, dal banner della pagina iniziale o dalle vostre preferenze."
+
+msgid "Disabled by default. The subscribers receive an e-mail at each change of state through the GLPI notification \"Change of state of a service\" (Setup > Notifications), sent by the GLPI e-mail queue. No other channel is used."
+msgstr "Disattivato per impostazione predefinita. Gli iscritti ricevono un'e-mail a ogni cambio di stato tramite la notifica GLPI «Cambio di stato di un servizio» (Configurazione > Notifiche), inviata dalla coda delle e-mail di GLPI. Nessun altro canale è utilizzato."
+
+msgid "How to unsubscribe"
+msgstr "Come annullare l'iscrizione"
+
+msgid "Let the users subscribe to the services"
+msgstr "Permettere agli utenti di iscriversi ai servizi"
+
+msgid "My service subscriptions"
+msgstr "Le mie iscrizioni ai servizi"
+
+msgid "My service subscriptions page URL"
+msgstr "URL della pagina Le mie iscrizioni ai servizi"
+
+msgid "No service is shown in your entities for the moment."
+msgstr "Al momento nessun servizio è mostrato nelle vostre entità."
+
+msgid "Nobody has subscribed to this service yet."
+msgstr "Nessuno si è ancora iscritto a questo servizio."
+
+msgid "Notify me of changes"
+msgstr "Avvisami delle modifiche"
+
+msgid "Previous state"
+msgstr "Stato precedente"
+
+msgid "Service subscription"
+msgid_plural "Service subscriptions"
+msgstr[0] "Iscrizione a un servizio"
+msgstr[1] "Iscrizioni ai servizi"
+
+msgid "Subscribe to a service to receive an e-mail at each change of its state: outage, degraded service, maintenance, and when it is back to normal."
+msgstr "Iscrivetevi a un servizio per ricevere un'e-mail a ogni cambio di stato: guasto, servizio degradato, manutenzione, e quando torna alla normalità."
+
+msgid "Subscribed"
+msgstr "Iscritto"
+
+msgid "Subscribers of the service"
+msgstr "Iscritti al servizio"
+
+msgid "Subscription"
+msgstr "Iscrizione"
+
+msgid "The subscriptions to the service status are not enabled. Ask your administrator if you want to be told about outages by e-mail."
+msgstr "Le iscrizioni allo stato dei servizi non sono attivate. Chiedete al vostro amministratore se desiderate essere avvisati dei guasti via e-mail."
+
+msgid "They receive an e-mail at each change of state (GLPI notification \"Change of state of a service\")."
+msgstr "Ricevono un'e-mail a ogni cambio di stato (notifica GLPI «Cambio di stato di un servizio»)."
+
+msgid "Unsubscribe"
+msgstr "Annulla l'iscrizione"
+
+msgid "You receive this message because you subscribed to this service. You can unsubscribe at any time from your service subscriptions."
+msgstr "Ricevete questo messaggio perché siete iscritti a questo servizio. Potete annullare l'iscrizione in qualsiasi momento dalle vostre iscrizioni ai servizi."
+
+msgid "You will no longer receive e-mails about this service."
+msgstr "Non riceverete più e-mail su questo servizio."
+
+msgid "You will receive an e-mail at each change of state of this service."
+msgstr "Riceverete un'e-mail a ogni cambio di stato di questo servizio."

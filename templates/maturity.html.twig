@@ -12,16 +12,20 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #166 : score de maturité cyber, avec le détail du calcul. #}
-{% set level_colors = {1: '#d63939', 2: '#f76707', 3: '#f59f00', 4: '#74b816', 5: '#2fb344'} %}
+{# Issue #1066 : teintes assombries (texte blanc du badge lisible, 4,5:1 au moins). #}
+{% set level_colors = {1: '#b02a2a', 2: '#a84300', 3: '#8a5a00', 4: '#4d7a0e', 5: '#1f7a2e'} %}
 <div class="container-fluid my-2">
    <div class="row g-3">
       <div class="col-lg-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-gauge me-2"></i>{{ __('Maturity score', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-gauge me-2"></i>{{ __('Maturity score', 'grcmanager') }}</h2></div>
             <div class="card-body text-center">
-               <div id="grc-maturity-gauge" style="height: 220px;" data-score="{{ score }}" data-color="{{ level_colors[level] }}"></div>
-               <div class="fs-2 fw-bold" style="color: {{ level_colors[level] }}">{{ score }} / 100</div>
+               <div id="grc-maturity-gauge" style="height: 220px;" aria-hidden="true" data-score="{{ score }}" data-color="{{ level_colors[level] }}"></div>
+               <div class="fs-2 fw-bold">{{ score }} / 100</div>
                <span class="badge text-white" style="background: {{ level_colors[level] }}">{{ __('Level %1$d: %2$s', 'grcmanager')|format(level, level_labels[level]) }}</span>
                <p class="text-muted small mt-2 mb-0">{{ __('Levels: 1 Initial (0-19), 2 Repeatable (20-39), 3 Defined (40-59), 4 Managed (60-79), 5 Optimised (80-100).', 'grcmanager') }}</p>
             </div>
@@ -29,7 +33,7 @@
       </div>
       <div class="col-lg-8">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('Calculation details', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('Calculation details', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <table class="table table-sm table-vcenter">
                   <thead><tr><th>{{ __('Component', 'grcmanager') }}</th><th class="text-end text-nowrap">{{ __('Value', 'grcmanager') }}</th><th class="text-end text-nowrap">{{ __('Weight', 'grcmanager') }}</th><th class="text-end text-nowrap">{{ __('Contribution', 'grcmanager') }}</th></tr></thead>
@@ -56,25 +60,28 @@
 
       <div class="col-lg-6">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-radar me-2"></i>{{ __('Annex A implementation by theme', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-radar me-2"></i>{{ __('Annex A implementation by theme', 'grcmanager') }}</h2></div>
             <div class="card-body">
                {% if themes is empty %}
                   <p class="text-muted">{{ __('No control declared applicable in the SoA.', 'grcmanager') }}</p>
                {% else %}
-                  <div id="grc-maturity-radar" style="height: 300px;" data-themes="{{ themes|json_encode }}"></div>
+                  {# Issue #1066 : alternative textuelle du graphique (thème et taux de mise en œuvre). #}
+                  <div id="grc-maturity-radar" style="height: 300px;" data-themes="{{ themes|json_encode }}" role="img"
+                       aria-label="{{ __('Annex A implementation by theme', 'grcmanager') }} : {{ themes|map(t => t.label ~ ' ' ~ (t.value ?? 0)|round ~ ' %')|join(', ') }}"></div>
                {% endif %}
             </div>
          </div>
       </div>
       <div class="col-lg-6">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Monthly trend', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Monthly trend', 'grcmanager') }}</h2></div>
             <div class="card-body">
                {% if history|length < 2 %}
                   <p class="text-muted">{{ __('The history builds up month after month: the scheduled task records the score every day for the current month.', 'grcmanager') }}</p>
                {% endif %}
                {% if history is not empty %}
-                  <div id="grc-maturity-history" style="height: 260px;" data-history="{{ history|json_encode }}"></div>
+                  <div id="grc-maturity-history" style="height: 260px;" data-history="{{ history|json_encode }}" role="img"
+                       aria-label="{{ __('Monthly trend', 'grcmanager') }} : {{ history|map(p => p.month ~ ' ' ~ p.score ~ ' / 100')|join(', ') }}"></div>
                {% endif %}
             </div>
          </div>

@@ -96,4 +96,54 @@ final class OscalProfileImportTest extends GrcmanagerIntegrationTestCase
         $unchanged = array_column(CustomFramework::getRequirements($id), null, 'oscal_id');
         $this->assertSame(OscalProfileImport::SELECTED, $unchanged['s1.1.1']['profile_selection']);
     }
+
+    /**
+     * Issue #1432 : catalogue fictif importé depuis son XML, puis profil YAML fictif qui importe le
+     * profil officiel basic_select_with_match_profile (envoyé ensemble, en JSON) : seules les mesures
+     * retenues par le profil importé peuvent être retenues.
+     */
+    public function testXmlCatalogThenNestedYamlProfile(): void
+    {
+        $framework = new CustomFramework();
+        $id = (int) $framework->add(['name' => 'PHPUnit OSCAL XML catalog', 'version' => '1']);
+        $this->assertGreaterThan(0, $id);
+        $parsed = OscalCatalogImport::parse(
+            self::fixture('fictitious_catalog.xml'),
+            CustomFramework::annexACodes(),
+            'fictitious_catalog.xml'
+        );
+        $this->assertSame([], $parsed['errors']);
+        CustomFramework::applyPlan(
+            $id,
+            CustomFrameworkSync::plan(CustomFramework::getExistingForSync($id), $parsed['rows'])
+        );
+
+        $outer = "profile:\n"
+            . "  uuid: 5e2c7d3f-9a4b-4c6d-8e7f-0a1b2c3d4e5f\n"
+            . "  metadata:\n"
+            . "    title: PHPUnit tailored baseline\n"
+            . "    last-modified: \"2026-12-09T08:00:00Z\"\n"
+            . "    version: \"1\"\n"
+            . "    oscal-version: 1.2.3\n"
+            . "  imports:\n"
+            . "    - href: basic_select_with_match_profile.yaml\n"
+            . "      include-all: {}\n";
+        $profile = OscalProfileImport::resolve([
+            ['name' => 'tailored.yaml', 'content' => $outer],
+            [
+                'name'    => 'basic_select_with_match_profile.json',
+                'content' => self::fixture('basic_select_with_match_profile.json'),
+            ],
+        ]);
+        $this->assertSame([], $profile['errors']);
+        $this->assertNotNull(CustomFramework::applyProfile($id, $profile));
+
+        $after = array_column(CustomFramework::getRequirements($id), null, 'oscal_id');
+        $this->assertSame(OscalProfileImport::SELECTED, $after['s1.1.1']['profile_selection']);
+        $this->assertSame(OscalProfileImport::SELECTED, $after['s2.1.1']['profile_selection']);
+        $this->assertSame(OscalProfileImport::EXCLUDED, $after['s1.1.2']['profile_selection']);
+        $this->assertSame(CustomRequirement::STATUS_NOT_APPLICABLE, $after['s1.1.2']['status']);
+        $framework->getFromDB($id);
+        $this->assertSame('PHPUnit tailored baseline', $framework->fields['profile_title']);
+    }
 }

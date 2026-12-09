@@ -158,6 +158,22 @@ final class EndpointReadersTest extends TestCase
         );
         self::assertSame(['CVE-2026-0839', 'CVE-2020-6494'], $pc['vulns']['cves']);
 
+        // Issue #1410 : chaque couple machine et CVE, un par logiciel touché, pour le suivi du parc.
+        self::assertCount(4, $result['findings']);
+        self::assertSame([
+            'machine'     => '7a704e17d1c2977c0e7b665fb18ae6e1fe7f3283',
+            'cve'         => 'CVE-2016-3348',
+            'severity'    => 'low',
+            'application' => 'microsoft windows_server_2012_r2',
+            'version'     => '6.3.9600.19728',
+            'fixing_kb'   => '3185911',
+        ], $result['findings'][1]);
+        self::assertSame(
+            ['critical', 'high'],
+            array_column(array_slice($result['findings'], 2), 'severity'),
+            'CVE-2026-0839 : une ligne par logiciel, regroupées ensuite par le suivi.'
+        );
+
         self::assertStringContainsString(
             'scope=' . rawurlencode(EntraGraphClient::DEFENDER_SCOPE),
             (string) $this->calls[0]['body']
@@ -168,6 +184,23 @@ final class EndpointReadersTest extends TestCase
             EntraGraphClient::DEFENDER_API . 'vulnerabilities/machinesVulnerabilities?$top=10000&$skip=0',
             $gets[1]['url']
         );
+    }
+
+    public function testDefenderFindingsIgnoreLinesWithoutMachineOrValidCve(): void
+    {
+        $findings = DefenderEndpointReader::findings([
+            ['machineId' => 'm1', 'cveId' => 'cve-2024-1234', 'severity' => 'Medium', 'productName' => 'app',
+                'productVendor' => 'vendor', 'productVersion' => '1.2', 'fixingKbId' => null],
+            ['machineId' => '', 'cveId' => 'CVE-2024-1234', 'severity' => 'High'],
+            ['machineId' => 'm2', 'cveId' => 'TVM-2024-0001', 'severity' => 'High'],
+            ['machineId' => 'm3', 'cveId' => 'CVE-2024-5678', 'severity' => 'Inconnue'],
+        ]);
+
+        self::assertSame(['m1', 'm3'], array_column($findings, 'machine'));
+        self::assertSame(['CVE-2024-1234', 'CVE-2024-5678'], array_column($findings, 'cve'));
+        self::assertSame(['medium', ''], array_column($findings, 'severity'));
+        self::assertSame(['vendor app', ''], array_column($findings, 'application'));
+        self::assertSame('', $findings[0]['fixing_kb']);
     }
 
     public function testDefenderPagesWithSkipWhileAPageIsFull(): void

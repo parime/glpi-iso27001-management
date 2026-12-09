@@ -70,6 +70,9 @@ use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
 use GlpiPlugin\Grcmanager\ReportedRisk;
+use GlpiPlugin\Grcmanager\NotificationTargetServiceStatus;
+use GlpiPlugin\Grcmanager\ServiceStatus;
+use GlpiPlugin\Grcmanager\ServiceStatusSubscription;
 use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingCycle;
 use GlpiPlugin\Grcmanager\VulnerabilityDigest;
@@ -584,6 +587,13 @@ final class NotificationTemplateDefaults
                 '',
                 [NotificationTargetPersonalDigest::TARGET_PERSON],
                 'Votre récapitulatif GRC', '',
+            ],
+            // Issue #1398 : changement d'état d'un service (état des services, #862), adressé à ses abonnés.
+            'service_status_changed' => [
+                // Textes repris du code (NotificationTargetServiceStatus, page « Mes abonnements »).
+                ServiceStatus::class, ServiceStatusSubscription::EVENT, 'Change of state of a service', '',
+                [NotificationTargetServiceStatus::TARGET_SUBSCRIBERS],
+                'Changement d\'état d\'un service', '',
             ],
         ];
 
@@ -1197,6 +1207,18 @@ final class NotificationTemplateDefaults
                     . "##personaldigest.more##\n\n"
                     . "##personaldigest.explanation##\n\n##personaldigest.howtochange##\n"
                     . $line('My GRC space', '##personaldigest.url##'));
+
+            case 'service_status_changed':
+                $title = $head('##servicestatus.service##', '##servicestatus.status##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('State', '##servicestatus.status##') . "\n"
+                    . $line('Previous state', '##servicestatus.statusbefore##') . "\n"
+                    . '##IFservicestatus.message##' . $line('Message to the users', '##servicestatus.message##')
+                    . "\n##ENDIFservicestatus.message##"
+                    . $line('Since', '##servicestatus.date##') . "\n\n"
+                    . "##servicestatus.unsubscribe##\n\n"
+                    . $line('My service subscriptions', '##servicestatus.url##'));
         }
 
         throw new \InvalidArgumentException('Unknown notification template: ' . $key);

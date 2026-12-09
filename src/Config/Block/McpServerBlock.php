@@ -76,13 +76,26 @@ final class McpServerBlock extends ConfigBlock
         $userId = (int) Session::getLoginUserID();
         $created = McpToken::pullForDisplay();
         $scopeLabels = [
-            McpRules::SCOPE_RISKS     => __('Risks (register and risk records)', 'grcmanager'),
-            McpRules::SCOPE_SOA       => __('Statement of applicability and compliance by framework', 'grcmanager'),
-            McpRules::SCOPE_EVIDENCE  => __(
+            McpRules::SCOPE_RISKS      => __('Risks (register and risk records)', 'grcmanager'),
+            McpRules::SCOPE_SOA        => __('Statement of applicability and compliance by framework', 'grcmanager'),
+            McpRules::SCOPE_EVIDENCE   => __(
                 'Evidence (document names and validity dates, never the files)',
                 'grcmanager'
             ),
-            McpRules::SCOPE_INCIDENTS => __('Security incidents', 'grcmanager'),
+            McpRules::SCOPE_INCIDENTS  => __('Security incidents', 'grcmanager'),
+            // Issue #1433.
+            McpRules::SCOPE_AUDITS     => __(
+                'Audits (programme, audits, findings and their corrective actions)',
+                'grcmanager'
+            ),
+            McpRules::SCOPE_SUPPLIERS  => __(
+                'Suppliers (criticality, assessments, review dates, external posture)',
+                'grcmanager'
+            ),
+            McpRules::SCOPE_CONTINUITY => __(
+                'Business continuity (impact analysis, plans, recovery tests)',
+                'grcmanager'
+            ),
         ];
         $endpoint = McpSettings::endpointURL();
 

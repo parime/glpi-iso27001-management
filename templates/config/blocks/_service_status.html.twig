@@ -17,7 +17,7 @@
   <div class="card-body">
     <h4>
       <i class="ti ti-traffic-lights me-1" aria-hidden="true"></i>{{ __('Service status', 'grcmanager') }}
-      {% if service_status.enabled %}
+      {% if service_status_settings.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-power me-1" aria-hidden="true"></i>{{ __('Disabled', 'grcmanager') }}</span>
@@ -31,18 +31,24 @@
       <div class="row g-2 mb-2">
         <div class="col-md-4">
           <label class="form-check mt-4">
-            <input type="checkbox" class="form-check-input" name="enabled" value="1" {{ service_status.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+            <input type="checkbox" class="form-check-input" name="enabled" value="1" {{ service_status_settings.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
             <span class="form-check-label">{{ __('Show the service status', 'grcmanager') }}</span>
           </label>
           <div class="form-hint">{{ __('Disabled by default. When disabled, the tab and the banner are hidden.', 'grcmanager') }}</div>
+          {# Issue #1398 : abonnements et notifications des changements d'état. #}
+          <label class="form-check mt-3">
+            <input type="checkbox" class="form-check-input" name="subscriptions" value="1" {{ service_status_settings.subscriptions ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+            <span class="form-check-label">{{ __('Let the users subscribe to the services', 'grcmanager') }}</span>
+          </label>
+          <div class="form-hint">{{ __('Disabled by default. The subscribers receive an e-mail at each change of state through the GLPI notification "Change of state of a service" (Setup > Notifications), sent by the GLPI e-mail queue. No other channel is used.', 'grcmanager') }}</div>
         </div>
         <div class="col-md-8">
           <label class="form-label" for="dropdown_processes__862">{{ __('Services shown', 'grcmanager') }}</label>
           {% if can_edit_config %}
-            {% set processes_dropdown = service_status.processes_dropdown %}
+            {% set processes_dropdown = service_status_settings.processes_dropdown %}
             {{ processes_dropdown|raw }}
           {% else %}
-            <div class="form-control-plaintext">{{ service_status.count }}</div>
+            <div class="form-control-plaintext">{{ service_status_settings.count }}</div>
           {% endif %}
           <div class="form-hint">{{ __('Choose among the business processes of the business impact analysis (BIA), for example the e-mail, the intranet or the payroll. A user only sees the services of their own entities.', 'grcmanager') }}</div>
         </div>

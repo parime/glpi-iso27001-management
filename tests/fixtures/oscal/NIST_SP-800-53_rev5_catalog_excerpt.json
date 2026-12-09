@@ -1,0 +1,812 @@
+{
+  "catalog": {
+    "uuid": "d3880008-f544-4620-8f66-aaa4dfeb1202",
+    "metadata": {
+      "title": "Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures",
+      "last-modified": "2026-10-22T11:30:00.00000-00:00",
+      "version": "5.2.0",
+      "oscal-version": "1.2.3",
+      "revisions": [
+        {
+          "title": "Electronic Version of NIST SP 800-53 Rev 5 Controls and SP 800-53A Rev 5 Assessment Procedures",
+          "last-modified": "2023-10-12T00:00:00.000000-04:00",
+          "version": "5.1.1",
+          "oscal-version": "1.1.1",
+          "links": [
+            {
+              "href": "#5a5ffcb9-2272-484e-8d47-4483a0585dec",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This OSCAL version of the SP 800-53 Revision 5.1.1 catalog restores the non-padded prop/@name=\\\"label\\\" for all controls, for backwards compatibility and adds prop/@name=\\\"label\\\" with class=\\\"zero-padded\\\" to support and encourage users' transission to zero-padded control IDs. This SP 800-53 Revision 5.1.1 catalog preserves all content changes of the previous 5.1.1+u3 release: one new control (IA-13), three control enhancements, minor grammatical edits/clarifications that do not impact the implementation or outcome of the controls and introduces “leading 0s” to the control identifiers."
+        },
+        {
+          "title": "Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures",
+          "last-modified": "2023-11-14T00:00:00.000000-04:00",
+          "version": "5.1.1+u1",
+          "oscal-version": "1.1.1",
+          "links": [
+            {
+              "href": "#5a5ffcb9-2272-484e-8d47-4483a0585dec",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This revision of the SP 800-53 Revision 5 Catalog is the finalized changes to NIST SP 800-53 Revision 5.1.1 on November, 7, 2023."
+        },
+        {
+          "title": "Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures",
+          "last-modified": "2023-12-04T13:16:10.000000-04:00",
+          "version": "5.1.1+u2",
+          "oscal-version": "1.1.1",
+          "links": [
+            {
+              "href": "#1f2fcda3-408f-422c-aecd-b1717c3f7843",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides enhancements to data representation per community's suggestions."
+        },
+        {
+          "title": "Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures",
+          "last-modified": "2023-12-13T20:16:00.000000-00:00",
+          "version": "5.1.1+u3",
+          "oscal-version": "1.1.1",
+          "links": [
+            {
+              "href": "#9a0dc8cb-d398-4635-a7ec-dcbdef1d2113",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides enhancements to data representation per community's suggestions."
+        },
+        {
+          "title": "Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures",
+          "last-modified": "2024-02-04T23:16:00.000000-00:00",
+          "version": "5.1.1+u4",
+          "oscal-version": "1.1.2",
+          "links": [
+            {
+              "href": "#9b0c9c43-2722-4bbb-b132-13d34fb94d45",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides a bug fix in SI-03(09) control lines 77352-77359."
+        },
+        {
+          "title": "Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures",
+          "last-modified": "2024-10-31T21:16:00.000000-00:00",
+          "version": "5.1.1+u5",
+          "oscal-version": "1.1.2",
+          "links": [
+            {
+              "href": "#cb35e1b6-0467-4234-96ba-224045914965",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides bug fixes."
+        },
+        {
+          "title": "Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures",
+          "last-modified": "2025-08-26T14:33:16.00000-00:00",
+          "version": "5.2.0",
+          "oscal-version": "1.1.3",
+          "links": [
+            {
+              "href": "#5ba2a3ba-1aa2-47d8-ad69-5beef7372b98",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This OSCAL representation of the NIST SP 800-53 Revision 5.2.0 provides updates to the 800-53 v5.1.1 which support users to “securely and reliably deploy patches and updates\\\"."
+        },
+        {
+          "title": "Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures",
+          "last-modified": "2026-05-11T16:01:09.00000-00:00",
+          "version": "5.2.0",
+          "oscal-version": "1.2.2",
+          "links": [
+            {
+              "href": "#ea7c7688-79c5-463b-a91b-0650f2d98623",
+              "rel": "version-history"
+            }
+          ],
+          "remarks": "This OSCAL version of the Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures was released with the OSCAL content v1.5.0."
+        }
+      ],
+      "props": [
+        {
+          "name": "keywords",
+          "value": "Assessment, assessment plan, assurance, availability, computer security, confidentiality, control, control assessment, cybersecurity, FISMA, information security, information system, integrity, personally identifiable information, OSCAL, Open Security Controls Assessment Language, Privacy Act, privacy controls, privacy functions, privacy requirements, Risk Management Framework, security controls, security functions, security requirements, system, system security"
+        }
+      ],
+      "links": [
+        {
+          "href": "#c3397cc9-83c6-4459-adb2-836739dc1b94",
+          "rel": "alternate"
+        },
+        {
+          "href": "#f7cf488d-bc64-4a91-a994-810e153ee481",
+          "rel": "canonical"
+        },
+        {
+          "href": "#d68867c0-2f21-4193-bef8-300f32701016",
+          "rel": "cprt"
+        }
+      ],
+      "roles": [
+        {
+          "id": "creator",
+          "title": "OSCAL Version Creator"
+        },
+        {
+          "id": "contact-creator",
+          "title": "Contact"
+        },
+        {
+          "id": "publisher",
+          "title": "SP 800-53 Publisher"
+        },
+        {
+          "id": "contact-publisher",
+          "title": "Contact"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "41a93829-b76b-43ec-b9e7-250553511549",
+          "type": "organization",
+          "name": "Joint Task Force, Interagency Working Group",
+          "email-addresses": [
+            "sec-cert@nist.gov"
+          ],
+          "addresses": [
+            {
+              "addr-lines": [
+                "National Institute of Standards and Technology",
+                "Attn: Computer Security Division",
+                "Information Technology Laboratory",
+                "100 Bureau Drive (Mail Stop 8930)"
+              ],
+              "city": "Gaithersburg",
+              "state": "MD",
+              "postal-code": "20899-8930"
+            }
+          ]
+        },
+        {
+          "uuid": "98c78f9b-5d50-4b01-b47f-d16801e8d0ab",
+          "type": "organization",
+          "name": "OSCAL Program",
+          "short-name": "NIST",
+          "email-addresses": [
+            "oscal@nist.gov"
+          ],
+          "addresses": [
+            {
+              "addr-lines": [
+                "National Institute of Standards and Technology",
+                "Attn: Computer Security Division",
+                "Information Technology Laboratory",
+                "100 Bureau Drive (Mail Stop 2000)"
+              ],
+              "city": "Gaithersburg",
+              "state": "MD",
+              "postal-code": "20899-2000"
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "publisher",
+          "party-uuids": [
+            "41a93829-b76b-43ec-b9e7-250553511549"
+          ]
+        },
+        {
+          "role-id": "contact-publisher",
+          "party-uuids": [
+            "41a93829-b76b-43ec-b9e7-250553511549"
+          ]
+        },
+        {
+          "role-id": "creator",
+          "party-uuids": [
+            "98c78f9b-5d50-4b01-b47f-d16801e8d0ab"
+          ]
+        },
+        {
+          "role-id": "contact-creator",
+          "party-uuids": [
+            "98c78f9b-5d50-4b01-b47f-d16801e8d0ab"
+          ]
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "ac",
+        "class": "family",
+        "title": "Access Control",
+        "props": [
+          {
+            "name": "label",
+            "value": "AC"
+          }
+        ],
+        "controls": [
+          {
+            "id": "ac-9",
+            "class": "SP800-53",
+            "title": "Previous Logon Notification",
+            "props": [
+              {
+                "name": "label",
+                "value": "AC-09",
+                "class": "zero-padded"
+              },
+              {
+                "name": "label",
+                "value": "AC-9"
+              },
+              {
+                "name": "label",
+                "value": "AC-09",
+                "class": "sp800-53a"
+              },
+              {
+                "name": "sort-id",
+                "value": "ac-09"
+              },
+              {
+                "name": "implementation-level",
+                "ns": "http://csrc.nist.gov/ns/rmf",
+                "value": "system"
+              }
+            ],
+            "links": [
+              {
+                "href": "#ac-7",
+                "rel": "related"
+              },
+              {
+                "href": "#pl-4",
+                "rel": "related"
+              }
+            ],
+            "parts": [
+              {
+                "id": "ac-9_smt",
+                "name": "statement",
+                "prose": "Notify the user, upon successful logon to the system, of the date and time of the last logon."
+              },
+              {
+                "id": "ac-9_gdn",
+                "name": "guidance",
+                "prose": "Previous logon notification is applicable to system access via human user interfaces and access to systems that occurs in other types of architectures. Information about the last successful logon allows the user to recognize if the date and time provided is not consistent with the user’s last access."
+              },
+              {
+                "id": "ac-9_obj",
+                "name": "assessment-objective",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "AC-09",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "prose": "the user is notified, upon successful logon to the system, of the date and time of the last logon.",
+                "links": [
+                  {
+                    "href": "#ac-9_smt",
+                    "rel": "assessment-for"
+                  }
+                ]
+              },
+              {
+                "id": "ac-9_asm-examine",
+                "name": "assessment-method",
+                "props": [
+                  {
+                    "name": "method",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "EXAMINE"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-09-Examine",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "parts": [
+                  {
+                    "name": "assessment-objects",
+                    "prose": "Access control policy\n\nprocedures addressing previous logon notification\n\nsystem design documentation\n\nsystem configuration settings and associated documentation\n\nsystem notification messages\n\nsystem security plan\n\nother relevant documents or records"
+                  }
+                ]
+              },
+              {
+                "id": "ac-9_asm-interview",
+                "name": "assessment-method",
+                "props": [
+                  {
+                    "name": "method",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "INTERVIEW"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-09-Interview",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "parts": [
+                  {
+                    "name": "assessment-objects",
+                    "prose": "System/network administrators\n\norganizational personnel with information security responsibilities\n\nsystem developers"
+                  }
+                ]
+              },
+              {
+                "id": "ac-9_asm-test",
+                "name": "assessment-method",
+                "props": [
+                  {
+                    "name": "method",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "TEST"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-09-Test",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "parts": [
+                  {
+                    "name": "assessment-objects",
+                    "prose": "Mechanisms implementing access control policy for previous logon notification"
+                  }
+                ]
+              }
+            ],
+            "controls": [
+              {
+                "id": "ac-9.1",
+                "class": "SP800-53-enhancement",
+                "title": "Unsuccessful Logons",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "AC-09(01)",
+                    "class": "zero-padded"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-9(1)"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-09(01)",
+                    "class": "sp800-53a"
+                  },
+                  {
+                    "name": "sort-id",
+                    "value": "ac-09.01"
+                  },
+                  {
+                    "name": "implementation-level",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "system"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#ac-9",
+                    "rel": "required"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ac-9.1_smt",
+                    "name": "statement",
+                    "prose": "Notify the user, upon successful logon, of the number of unsuccessful logon attempts since the last successful logon."
+                  },
+                  {
+                    "id": "ac-9.1_gdn",
+                    "name": "guidance",
+                    "prose": "Information about the number of unsuccessful logon attempts since the last successful logon allows the user to recognize if the number of unsuccessful logon attempts is consistent with the user’s actual logon attempts."
+                  },
+                  {
+                    "id": "ac-9.1_obj",
+                    "name": "assessment-objective",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "AC-09(01)",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "prose": "the user is notified, upon successful logon, of the number of unsuccessful logon attempts since the last successful logon.",
+                    "links": [
+                      {
+                        "href": "#ac-9.1_smt",
+                        "rel": "assessment-for"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ac-9.1_asm-examine",
+                    "name": "assessment-method",
+                    "props": [
+                      {
+                        "name": "method",
+                        "ns": "http://csrc.nist.gov/ns/rmf",
+                        "value": "EXAMINE"
+                      },
+                      {
+                        "name": "label",
+                        "value": "AC-09(01)-Examine",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "parts": [
+                      {
+                        "name": "assessment-objects",
+                        "prose": "Access control policy\n\nprocedures addressing previous logon notification\n\nsystem design documentation\n\nsystem configuration settings and associated documentation\n\nsystem audit records\n\nsystem security plan\n\nother relevant documents or records"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ac-9.1_asm-interview",
+                    "name": "assessment-method",
+                    "props": [
+                      {
+                        "name": "method",
+                        "ns": "http://csrc.nist.gov/ns/rmf",
+                        "value": "INTERVIEW"
+                      },
+                      {
+                        "name": "label",
+                        "value": "AC-09(01)-Interview",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "parts": [
+                      {
+                        "name": "assessment-objects",
+                        "prose": "System/network administrators\n\norganizational personnel with information security responsibilities\n\nsystem developers"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ac-9.1_asm-test",
+                    "name": "assessment-method",
+                    "props": [
+                      {
+                        "name": "method",
+                        "ns": "http://csrc.nist.gov/ns/rmf",
+                        "value": "TEST"
+                      },
+                      {
+                        "name": "label",
+                        "value": "AC-09(01)-Test",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "parts": [
+                      {
+                        "name": "assessment-objects",
+                        "prose": "Mechanisms implementing access control policy for previous logon notification"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ac-12",
+            "class": "SP800-53",
+            "title": "Session Termination",
+            "params": [
+              {
+                "id": "ac-12_odp",
+                "props": [
+                  {
+                    "name": "alt-identifier",
+                    "value": "ac-12_prm_1"
+                  },
+                  {
+                    "name": "alt-label",
+                    "value": "conditions or trigger events requiring session disconnect",
+                    "class": "sp800-53"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-12_ODP",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "label": "conditions or trigger events",
+                "guidelines": [
+                  {
+                    "prose": "conditions or trigger events requiring session disconnect are defined;"
+                  }
+                ]
+              }
+            ],
+            "props": [
+              {
+                "name": "label",
+                "value": "AC-12",
+                "class": "zero-padded"
+              },
+              {
+                "name": "label",
+                "value": "AC-12"
+              },
+              {
+                "name": "label",
+                "value": "AC-12",
+                "class": "sp800-53a"
+              },
+              {
+                "name": "sort-id",
+                "value": "ac-12"
+              },
+              {
+                "name": "implementation-level",
+                "ns": "http://csrc.nist.gov/ns/rmf",
+                "value": "system"
+              }
+            ],
+            "links": [
+              {
+                "href": "#ma-4",
+                "rel": "related"
+              },
+              {
+                "href": "#sc-10",
+                "rel": "related"
+              },
+              {
+                "href": "#sc-23",
+                "rel": "related"
+              }
+            ],
+            "parts": [
+              {
+                "id": "ac-12_smt",
+                "name": "statement",
+                "prose": "Automatically terminate a user session after {{ insert: param, ac-12_odp }}."
+              },
+              {
+                "id": "ac-12_gdn",
+                "name": "guidance",
+                "prose": "Session termination addresses the termination of user-initiated logical sessions (in contrast to [SC-10](#sc-10) , which addresses the termination of network connections associated with communications sessions (i.e., network disconnect)). A logical session (for local, network, and remote access) is initiated whenever a user (or process acting on behalf of a user) accesses an organizational system. Such user sessions can be terminated without terminating network sessions. Session termination ends all processes associated with a user’s logical session except for those processes that are specifically created by the user (i.e., session owner) to continue after the session is terminated. Conditions or trigger events that require automatic termination of the session include organization-defined periods of user inactivity, targeted responses to certain types of incidents, or time-of-day restrictions on system use."
+              },
+              {
+                "id": "ac-12_obj",
+                "name": "assessment-objective",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "AC-12",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "prose": "a user session is automatically terminated after {{ insert: param, ac-12_odp }}.",
+                "links": [
+                  {
+                    "href": "#ac-12_smt",
+                    "rel": "assessment-for"
+                  }
+                ]
+              },
+              {
+                "id": "ac-12_asm-examine",
+                "name": "assessment-method",
+                "props": [
+                  {
+                    "name": "method",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "EXAMINE"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-12-Examine",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "parts": [
+                  {
+                    "name": "assessment-objects",
+                    "prose": "Access control policy\n\nprocedures addressing session termination\n\nsystem design documentation\n\nsystem configuration settings and associated documentation\n\nlist of conditions or trigger events requiring session disconnect\n\nsystem audit records\n\nsystem security plan\n\nother relevant documents or records"
+                  }
+                ]
+              },
+              {
+                "id": "ac-12_asm-interview",
+                "name": "assessment-method",
+                "props": [
+                  {
+                    "name": "method",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "INTERVIEW"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-12-Interview",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "parts": [
+                  {
+                    "name": "assessment-objects",
+                    "prose": "System/network administrators\n\norganizational personnel with information security responsibilities\n\nsystem developers"
+                  }
+                ]
+              },
+              {
+                "id": "ac-12_asm-test",
+                "name": "assessment-method",
+                "props": [
+                  {
+                    "name": "method",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "TEST"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-12-Test",
+                    "class": "sp800-53a"
+                  }
+                ],
+                "parts": [
+                  {
+                    "name": "assessment-objects",
+                    "prose": "Automated mechanisms implementing user session termination"
+                  }
+                ]
+              }
+            ],
+            "controls": [
+              {
+                "id": "ac-12.2",
+                "class": "SP800-53-enhancement",
+                "title": "Termination Message",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "AC-12(02)",
+                    "class": "zero-padded"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-12(2)"
+                  },
+                  {
+                    "name": "label",
+                    "value": "AC-12(02)",
+                    "class": "sp800-53a"
+                  },
+                  {
+                    "name": "sort-id",
+                    "value": "ac-12.02"
+                  },
+                  {
+                    "name": "implementation-level",
+                    "ns": "http://csrc.nist.gov/ns/rmf",
+                    "value": "system"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#ac-12",
+                    "rel": "required"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ac-12.2_smt",
+                    "name": "statement",
+                    "prose": "Display an explicit logout message to users indicating the termination of authenticated communications sessions."
+                  },
+                  {
+                    "id": "ac-12.2_gdn",
+                    "name": "guidance",
+                    "prose": "Logout messages for web access can be displayed after authenticated sessions have been terminated. However, for certain types of sessions, including file transfer protocol (FTP) sessions, systems typically send logout messages as final messages prior to terminating sessions."
+                  },
+                  {
+                    "id": "ac-12.2_obj",
+                    "name": "assessment-objective",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "AC-12(02)",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "prose": "an explicit logout message is displayed to users indicating the termination of authenticated communication sessions.",
+                    "links": [
+                      {
+                        "href": "#ac-12.2_smt",
+                        "rel": "assessment-for"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ac-12.2_asm-examine",
+                    "name": "assessment-method",
+                    "props": [
+                      {
+                        "name": "method",
+                        "ns": "http://csrc.nist.gov/ns/rmf",
+                        "value": "EXAMINE"
+                      },
+                      {
+                        "name": "label",
+                        "value": "AC-12(02)-Examine",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "parts": [
+                      {
+                        "name": "assessment-objects",
+                        "prose": "Access control policy\n\nprocedures addressing session termination\n\nuser logout messages\n\nsystem design documentation\n\nsystem configuration settings and associated documentation\n\nsystem audit records\n\nsystem security plan\n\nother relevant documents or records"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ac-12.2_asm-interview",
+                    "name": "assessment-method",
+                    "props": [
+                      {
+                        "name": "method",
+                        "ns": "http://csrc.nist.gov/ns/rmf",
+                        "value": "INTERVIEW"
+                      },
+                      {
+                        "name": "label",
+                        "value": "AC-12(02)-Interview",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "parts": [
+                      {
+                        "name": "assessment-objects",
+                        "prose": "System/network administrators\n\norganizational personnel with information security responsibilities\n\nsystem developers"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ac-12.2_asm-test",
+                    "name": "assessment-method",
+                    "props": [
+                      {
+                        "name": "method",
+                        "ns": "http://csrc.nist.gov/ns/rmf",
+                        "value": "TEST"
+                      },
+                      {
+                        "name": "label",
+                        "value": "AC-12(02)-Test",
+                        "class": "sp800-53a"
+                      }
+                    ],
+                    "parts": [
+                      {
+                        "name": "assessment-objects",
+                        "prose": "System session termination mechanisms\n\ndisplay of logout messages"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

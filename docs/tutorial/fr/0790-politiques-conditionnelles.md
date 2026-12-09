@@ -18,3 +18,14 @@ ensuite, les lecteurs reçoivent toujours le texte approuvé et la politique aff
 changé depuis l'approbation ». Préparez alors une nouvelle version pour la faire approuver. Les
 modèles de politiques (**GRC > Politiques et procédures > Modèles de politiques**) indiquent leurs paragraphes
 conditionnels sur chaque carte.
+
+**Modules et entités.** La liste **Bloc conditionnel** propose aussi les modules de GRC (page de
+confiance, circuit d'approbation des politiques, etc.) et les entités. Pour une entité, cochez
+**Inclure ses sous-entités** si le paragraphe vaut aussi pour elles. Une seule politique, placée
+dans l'entité racine et visible des sous-entités, peut ainsi contenir les règles propres à chaque
+site : chaque lecteur reçoit, dans **Mes politiques**, le texte de son entité active.
+
+**Aperçu en direct.** L'aperçu se met à jour pendant la saisie, sans enregistrer (le badge **Texte
+pas encore enregistré** le rappelle). Choisissez dans **Aperçu pour l'entité** l'entité dont vous
+voulez voir le texte. Dans le PDF soumis à l'approbation, chaque paragraphe réservé à une entité est
+encadré et nommé, et le pied du document indique combien de blocs sont masqués par leur condition.

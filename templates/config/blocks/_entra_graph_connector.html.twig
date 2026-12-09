@@ -155,6 +155,11 @@
           <input type="checkbox" class="form-check-input" id="grc-endpoint-defender" name="endpoint_defender_enabled" value="1" {{ g.endpoints.defender ? 'checked' : '' }} {{ disabled }}>
           <label class="form-check-label" for="grc-endpoint-defender">{{ __('Read Microsoft Defender for Endpoint: sensor state, exposure level and vulnerabilities of the machines', 'grcmanager') }}</label>
         </div>
+        {# #1410 : vulnérabilités de Defender dans le suivi des vulnérabilités du parc (activé par défaut). #}
+        <div class="form-check ms-4">
+          <input type="checkbox" class="form-check-input" id="grc-endpoint-defender-park" name="endpoint_defender_park_vulnerabilities" value="1" {{ g.endpoints.park ? 'checked' : '' }} {{ disabled }}>
+          <label class="form-check-label" for="grc-endpoint-defender-park">{{ __('Add the Defender vulnerabilities to the fleet vulnerability tracking (%s): deadlines, tickets and KEV', 'grcmanager')|format(g.endpoints.park_path) }}</label>
+        </div>
         <div class="form-check">
           <input type="checkbox" class="form-check-input" id="grc-endpoint-auto" name="endpoint_auto_read" value="1" {{ g.endpoints.auto ? 'checked' : '' }} {{ disabled }}>
           <label class="form-check-label" for="grc-endpoint-auto">{{ __('Read them automatically every day', 'grcmanager') }}</label>

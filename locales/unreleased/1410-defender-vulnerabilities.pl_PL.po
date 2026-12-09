@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "Add the Defender vulnerabilities to the fleet vulnerability tracking (%s): deadlines, tickets and KEV"
+msgstr "Dodawaj podatności z Defendera do śledzenia podatności floty (%s): terminy, zgłoszenia i KEV"
+
+msgid "Detected on the computers (SentinelOne, Defender for Endpoint)"
+msgstr "Wykryte na komputerach (SentinelOne, Defender for Endpoint)"
+
+msgid "Vulnerabilities seen by SentinelOne or Microsoft Defender for Endpoint on your computers, one line per computer and CVE. A CVE reported by several tools, or also found by the software watch on the same computer, stays on one line with all its sources. A vulnerability that no tool reports anymore is marked as fixed."
+msgstr "Podatności wykryte przez SentinelOne lub Microsoft Defender for Endpoint na Twoich komputerach, jeden wiersz na komputer i CVE. CVE zgłoszona przez kilka narzędzi lub znaleziona także przez monitorowanie oprogramowania na tym samym komputerze pozostaje jednym wierszem ze wszystkimi źródłami. Podatność, której żadne narzędzie już nie zgłasza, jest oznaczana jako naprawiona."
+
+msgid "No open vulnerability reported by SentinelOne or Defender for Endpoint on your computers."
+msgstr "Brak otwartych podatności zgłoszonych przez SentinelOne lub Defender for Endpoint na Twoich komputerach."
+
+#, php-format
+msgid "Vulnerability detected on %d computer(s) by the security tools, above the ticket thresholds of the fleet vulnerabilities. The computers are linked to this ticket. Fix it before the deadline, or request a waiver if it cannot be fixed in time."
+msgstr "Podatność wykryta na %d komputerach przez narzędzia bezpieczeństwa, powyżej progów zgłoszeń podatności floty. Komputery są powiązane z tym zgłoszeniem. Napraw ją przed terminem lub poproś o odstępstwo, jeśli nie można jej naprawić na czas."
