@@ -15,6 +15,11 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class GrcmanagerIntegrationTestCase extends TestCase
 {
+    /** Issue #1400 : horloge de session figée par freezeClock(), rendue dans tearDown(). */
+    private bool $clockFrozen = false;
+
+    private ?string $savedClock = null;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,10 +50,45 @@ abstract class GrcmanagerIntegrationTestCase extends TestCase
 
     protected function tearDown(): void
     {
+        if ($this->clockFrozen) {
+            if ($this->savedClock === null) {
+                unset($_SESSION['glpi_currenttime']);
+            } else {
+                $_SESSION['glpi_currenttime'] = $this->savedClock;
+            }
+            $this->clockFrozen = false;
+        }
+
         global $DB;
         $DB->rollBack();
 
         parent::tearDown();
+    }
+
+    /**
+     * Issue #1400 : fige l'heure courante de la session ($_SESSION['glpi_currenttime']), seule
+     * horloge lue par le code (ZabbixMonitoring::read(), UptimeKumaMonitoring::read()...), et la
+     * renvoie pour que le test bâtisse ses données sur le même instant. Sans cela, un test qui date
+     * ses données avec time() diverge du code dès qu'un test précédent a laissé une heure de session
+     * plus ancienne (posée une seule fois pour tout le processus) : passé une heure pleine, la
+     * fenêtre des heures complètes n'est plus la même (88,89 au lieu de 90).
+     *
+     * La variable d'environnement GRCMANAGER_TEST_NOW (par exemple « 2026-01-15 09:59:59 ») simule
+     * un autre instant, pour vérifier un test juste avant ou juste après une heure pleine.
+     */
+    protected function freezeClock(?int $at = null): int
+    {
+        if (!$this->clockFrozen) {
+            $this->savedClock = $_SESSION['glpi_currenttime'] ?? null;
+            $this->clockFrozen = true;
+        }
+        if ($at === null) {
+            $simulated = getenv('GRCMANAGER_TEST_NOW');
+            $at = is_string($simulated) && $simulated !== '' ? (int) strtotime($simulated) : time();
+        }
+        $_SESSION['glpi_currenttime'] = date('Y-m-d H:i:s', $at);
+
+        return $at;
     }
 
     /**
