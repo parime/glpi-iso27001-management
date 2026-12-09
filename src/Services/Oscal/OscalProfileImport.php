@@ -113,8 +113,7 @@ final class OscalProfileImport
 
             return $result;
         }
-        $document = $read['document'];
-        if ($read['model'] !== OscalBuilder::MODEL_PROFILE || $document === null) {
+        if ($read['model'] !== OscalBuilder::MODEL_PROFILE) {
             $result['errors'][] = self::error(self::ERROR_NOT_PROFILE);
 
             return $result;
@@ -124,6 +123,12 @@ final class OscalProfileImport
             foreach ($read['schema'] as $message) {
                 $result['errors'][] = self::error(self::ERROR_SCHEMA, mb_substr($message, 0, 500));
             }
+
+            return $result;
+        }
+        $document = $read['document'];
+        if ($document === null) {
+            $result['errors'][] = self::error(self::ERROR_NOT_PROFILE);
 
             return $result;
         }
@@ -202,7 +207,7 @@ final class OscalProfileImport
      */
     public static function resolve(array $files): array
     {
-        $files = array_slice(array_values($files), 0, self::MAX_FILES);
+        $files = array_slice($files, 0, self::MAX_FILES);
         $docs = [];
         $errors = [];
         foreach ($files as $index => $file) {
@@ -283,8 +288,14 @@ final class OscalProfileImport
      * @param list<array<string, mixed>> $errors
      * @return array<string, mixed>|null
      */
-    private static function build(int $index, array $chain, array $docs, array $targets, array &$sources, array &$errors): ?array
-    {
+    private static function build(
+        int $index,
+        array $chain,
+        array $docs,
+        array $targets,
+        array &$sources,
+        array &$errors
+    ): ?array {
         if (count($chain) > self::MAX_PROFILE_DEPTH) {
             $errors[] = self::error(self::ERROR_PROFILE_TOO_DEEP, (string) self::MAX_PROFILE_DEPTH);
 
@@ -308,12 +319,12 @@ final class OscalProfileImport
                 $kind = self::SOURCE_CATALOG;
             }
             $sources[] = [
-                'href'  => $import['href'],
+                'href'  => (string) $import['href'],
                 'file'  => $target !== null ? $docs[$target]['name'] : '',
                 'kind'  => $kind,
                 'level' => count($chain) - 1,
             ];
-            if ($kind === self::SOURCE_PROFILE && $target !== null) {
+            if ($kind === self::SOURCE_PROFILE) {
                 $nested = self::build($target, [...$chain, $target], $docs, $targets, $sources, $errors);
                 if ($nested === null) {
                     return null;

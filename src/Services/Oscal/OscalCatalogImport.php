@@ -90,8 +90,7 @@ final class OscalCatalogImport
 
             return $result;
         }
-        $document = $read['document'];
-        if ($read['model'] !== OscalBuilder::MODEL_CATALOG || $document === null) {
+        if ($read['model'] !== OscalBuilder::MODEL_CATALOG) {
             $isProfile = $read['model'] === OscalBuilder::MODEL_PROFILE;
             $result['errors'][] = self::error(0, '', $isProfile ? self::ERROR_IS_PROFILE : self::ERROR_NOT_CATALOG);
 
@@ -102,6 +101,12 @@ final class OscalCatalogImport
             foreach ($read['schema'] as $message) {
                 $result['errors'][] = self::error(0, '', self::ERROR_SCHEMA, mb_substr($message, 0, 500));
             }
+
+            return $result;
+        }
+        $document = $read['document'];
+        if ($document === null) {
+            $result['errors'][] = self::error(0, '', self::ERROR_NOT_CATALOG);
 
             return $result;
         }

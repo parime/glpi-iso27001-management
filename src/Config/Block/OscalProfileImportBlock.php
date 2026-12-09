@@ -38,6 +38,8 @@ use Session;
  * enregistré avant la confirmation. Droits : ceux d'une nouvelle version du catalogue (modification
  * des référentiels personnalisés) ; la lecture seule voit les profils appliqués, sans formulaire.
  * Le profil ne remplace jamais une justification ni un statut déjà évalué (OscalProfileImport).
+ * Issue #1432 : profil en JSON, XML ou YAML, envoyé avec les profils qu'il importe (plusieurs fichiers,
+ * OscalProfileImport::resolve) ; aucune adresse citée par un import n'est ouverte.
  */
 final class OscalProfileImportBlock extends ConfigBlock
 {
@@ -101,6 +103,7 @@ final class OscalProfileImportBlock extends ConfigBlock
             'analysis'      => $analysis,
             'can_update'    => (bool) Session::haveRight(CustomFramework::RIGHTNAME, UPDATE),
             'oscal_version' => OscalBuilder::OSCAL_VERSION,
+            'max_files'     => OscalProfileImport::MAX_FILES,
             'statuses'      => CustomRequirement::getStatuses(),
         ]];
     }
@@ -132,14 +135,20 @@ final class OscalProfileImportBlock extends ConfigBlock
             self::fail(__('Choose the framework the profile applies to.', 'grcmanager'), 0);
             return;
         }
-        $file = $_FILES['profile_file'] ?? null;
-        $uploaded = is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
-            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
-        if (!$uploaded) {
-            self::fail(__('Choose an OSCAL profile (JSON) file of 2 MB at most.', 'grcmanager'), $frameworkId);
+        $files = self::uploadedFiles($_FILES['profile_file'] ?? null);
+        if ($files === null) {
+            self::fail(sprintf(
+                __(
+                    'Choose the OSCAL profile and the profiles it imports: %d files of 2 MB at most.',
+                    'grcmanager'
+                ),
+                OscalProfileImport::MAX_FILES
+            ), $frameworkId);
             return;
         }
-        $parsed = OscalProfileImport::parse((string) file_get_contents((string) $file['tmp_name']));
+        $parsed = OscalProfileImport::resolve($files);
+        $fileName = $files[0]['name'];
+        unset($files);
         $errors = [];
         foreach ($parsed['errors'] as $error) {
             $errors[] = $error + ['message' => CustomFramework::errorLabel($error['reason'], $error['detail'])];
@@ -156,10 +165,10 @@ final class OscalProfileImportBlock extends ConfigBlock
                 'framework'      => $frameworkId,
                 'framework_name' => (string) $framework->fields['name'],
                 'title'          => $parsed['title'] !== ''
-                    ? $parsed['title'] : basename((string) ($file['name'] ?? '')),
+                    ? $parsed['title'] : basename($fileName),
                 'version'        => $parsed['version'],
                 'errors'         => $errors,
-                'hrefs'          => array_values(array_unique(array_filter(array_column($parsed['imports'], 'href')))),
+                'sources'        => array_slice($parsed['sources'] ?? [], 0, 50),
                 'alters'         => $parsed['alters'],
                 'summary'        => $plan['summary'] ?? null,
                 'steps'          => $plan !== null
@@ -219,6 +228,43 @@ final class OscalProfileImportBlock extends ConfigBlock
             $summary['justify']
         )));
         Html::redirect(CustomFramework::getFormURL() . '?id=' . $frameworkId);
+    }
+
+    /**
+     * Fichiers envoyés (un ou plusieurs) : nom et contenu ; null si aucun, trop nombreux ou trop gros.
+     *
+     * @return list<array{name: string, content: string}>|null
+     */
+    private static function uploadedFiles(mixed $upload): ?array
+    {
+        if (!is_array($upload)) {
+            return null;
+        }
+        // Un seul fichier (« profile_file ») ou plusieurs (« profile_file[] »).
+        $names = (array) ($upload['name'] ?? []);
+        $tmp = (array) ($upload['tmp_name'] ?? []);
+        $errors = (array) ($upload['error'] ?? []);
+        $sizes = (array) ($upload['size'] ?? []);
+        $files = [];
+        foreach ($names as $key => $name) {
+            $error = (int) ($errors[$key] ?? UPLOAD_ERR_NO_FILE);
+            if ($error === UPLOAD_ERR_NO_FILE) {
+                continue;
+            }
+            $path = (string) ($tmp[$key] ?? '');
+            if (
+                $error !== UPLOAD_ERR_OK || !is_uploaded_file($path) || (int) ($sizes[$key] ?? 0) > 2 * 1024 * 1024
+                || count($files) >= OscalProfileImport::MAX_FILES
+            ) {
+                return null;
+            }
+            $files[] = [
+                'name'    => mb_substr(basename((string) $name), 0, 255),
+                'content' => (string) file_get_contents($path),
+            ];
+        }
+
+        return $files === [] ? null : $files;
     }
 
     private static function fail(string $message, int $frameworkId): void

@@ -125,7 +125,9 @@ final class OscalDocumentReader
     private const BLOCKS = ['p', 'ol', 'ul', 'table', 'pre', 'blockquote', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 
     /** Éléments en ligne du texte balisé (markup-line). */
-    private const INLINE = ['a', 'b', 'br', 'code', 'em', 'i', 'img', 'insert', 'q', 'strong', 'sub', 'sup', 'li', 'tr', 'td', 'th'];
+    private const INLINE = [
+        'a', 'b', 'br', 'code', 'em', 'i', 'img', 'insert', 'q', 'strong', 'sub', 'sup', 'li', 'tr', 'td', 'th',
+    ];
 
     /**
      * Format reconnu au contenu, sinon à l'extension ; '' si rien n'indique un document OSCAL.
@@ -141,7 +143,9 @@ final class OscalDocumentReader
         if (str_starts_with($content, '<')) {
             return self::FORMAT_XML;
         }
-        if (preg_match('/\A(?:(?:%YAML[^\n]*|---[^\n]*|#[^\n]*|[ \t]*)\r?\n)*[a-z][a-z-]*:[ \t]*(?:#[^\n]*)?\r?\n/', $content) === 1) {
+        // En-tête YAML (directive, début de document, commentaires, lignes vides), puis une clé seule.
+        $yaml = '/\A(?:(?:%YAML[^\n]*|---[^\n]*|#[^\n]*|[ \t]*)\r?\n)*[a-z][a-z-]*:[ \t]*(?:#[^\n]*)?\r?\n/';
+        if (preg_match($yaml, $content) === 1) {
             return self::FORMAT_YAML;
         }
 
@@ -377,7 +381,7 @@ final class OscalDocumentReader
                 $markupOnly = $markupOnly && self::isMarkup($child);
             }
         }
-        $attributes = $element->attributes !== null ? $element->attributes->length : 0;
+        $attributes = $element->attributes->length;
         $name = (string) $element->localName;
         if ($attributes === 0 && $markupOnly && !in_array($name, self::EMPTY_OBJECTS, true)) {
             // Texte simple ou balisé (titre, libellé, valeur, remarques) : chaîne, Markdown en JSON.
@@ -385,7 +389,7 @@ final class OscalDocumentReader
         }
 
         $object = new \stdClass();
-        foreach ($element->attributes ?? [] as $attribute) {
+        foreach ($element->attributes as $attribute) {
             $object->{$attribute->localName} = $attribute->value;
         }
         $prose = [];
