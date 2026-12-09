@@ -8,7 +8,7 @@ connector, nothing below appears.
    and the **request timeout** (20 seconds by default, up to 300 for a console that answers
    slowly).
 2. After each SentinelOne reading (automatic action or reading on demand), open Assets > Fleet
-   security > **Fleet vulnerabilities**. The **Detected on the computers (SentinelOne)** card gives
+   security > **Fleet vulnerabilities**. The **Detected on the computers (SentinelOne, Defender for Endpoint)** card gives
    one line per computer and CVE, with the affected applications, the CVSS score, the EPSS, the KEV
    badge and the first detection date.
 3. The same CVE seen on the same computer by SentinelOne and by Wazuh, or also found by the software
