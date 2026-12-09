@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
    {% if is_retake %}
       <div class="col-12 mb-3">
          <div class="alert alert-info mb-0">

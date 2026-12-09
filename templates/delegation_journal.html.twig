@@ -12,10 +12,10 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
 {# Issue #618 : journal des décisions prises par un suppléant pendant l'absence du titulaire. #}
-<div class="container-fluid my-2">
+<div class="container-fluid my-2 grcmanager-governance">
   <div class="card">
     <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-user-share me-2"></i>{{ __('Delegated decisions', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-user-share me-2"></i>{{ __('Delegated decisions', 'grcmanager') }}</h2>
       <div class="card-actions d-flex flex-wrap gap-2">
         {% for key, info in types %}
           {% if key in enabled %}
