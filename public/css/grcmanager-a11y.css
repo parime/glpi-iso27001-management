@@ -295,6 +295,11 @@ main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) 
     background-color: #5a5c59;
 }
 
+/* Case « Sous-entités » de l'en-tête des fiches, dans un badge (#888 sur #333232, 3,6:1). */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-regpriv) .is_recursive-toggle .form-check-label {
+    color: var(--grcmanager-dark-secondary);
+}
+
 /* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */
 main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
     outline: 2px solid var(--tblr-primary, #206bc4);
