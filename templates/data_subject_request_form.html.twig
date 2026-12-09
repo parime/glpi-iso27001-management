@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1072 : repère de la rubrique « Réglementaire et vie privée » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-regpriv" hidden></div>
    {% if state %}
       <div class="col-12 mb-3">
          <div class="d-flex flex-wrap align-items-center gap-2">
@@ -53,13 +56,13 @@
    }) }}
    {{ fields.dropdownArrayField('plugin_grcmanager_processingactivities_id', item.fields['plugin_grcmanager_processingactivities_id'], activities, __('Processing activity concerned', 'grcmanager')) }}
 
-   <div class="col-12"><h4 class="border-bottom pb-1 mt-3"><i class="ti ti-calendar-plus me-1"></i>{{ __('Extension of the deadline', 'grcmanager') }}</h4></div>
+   <div class="col-12"><h2 class="h4 border-bottom pb-1 mt-3"><i class="ti ti-calendar-plus me-1"></i>{{ __('Extension of the deadline', 'grcmanager') }}</h2></div>
    {{ fields.dropdownYesNo('is_extended', item.fields['is_extended'], __('Extended by two months', 'grcmanager'), {
       'add_field_html': hints.hint(__('Allowed for complex or numerous requests. The person must be told within the first month.', 'grcmanager')),
    }) }}
    {{ fields.textareaField('extension_reason', item.fields['extension_reason'], __('Reason for the extension', 'grcmanager')) }}
 
-   <div class="col-12"><h4 class="border-bottom pb-1 mt-3"><i class="ti ti-mail-check me-1"></i>{{ __('Answer', 'grcmanager') }}</h4></div>
+   <div class="col-12"><h2 class="h4 border-bottom pb-1 mt-3"><i class="ti ti-mail-check me-1"></i>{{ __('Answer', 'grcmanager') }}</h2></div>
    {{ fields.dateField('date_answered', item.fields['date_answered'], __('Date of the answer', 'grcmanager'), {
       'add_field_html': hints.hint(__('If left empty, today is used when the request is closed. Attach the proof in the Documents tab.', 'grcmanager')),
    }) }}

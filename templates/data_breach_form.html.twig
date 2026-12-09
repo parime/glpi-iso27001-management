@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1072 : repère de la rubrique « Réglementaire et vie privée » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-regpriv" hidden></div>
    <input type="hidden" name="{{ lists_marker }}" value="1">
    <input type="hidden" name="{{ incident_fk }}" value="{{ item.fields[incident_fk]|default(0) }}">
 
@@ -64,7 +67,7 @@
       {% endif %}
    </div>
 
-   {{ fields.smallTitle(__('The breach', 'grcmanager'), 'ti ti-file-alert') }}
+   {{ fields.smallTitle(__('The breach', 'grcmanager'), 'ti ti-file-alert', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Title', 'grcmanager'), {
       'add_field_html': hints.hint(__('A short description, without the names of the people concerned.', 'grcmanager')),
    }) }}
@@ -92,7 +95,7 @@
       'add_field_html': hints.hint(__('What happened, how it was discovered, how long it lasted.', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('People and data concerned', 'grcmanager'), 'ti ti-users') }}
+   {{ fields.smallTitle(__('People and data concerned', 'grcmanager'), 'ti ti-users', '', '', 2) }}
    {{ fields.dropdownArrayField('data_subjects', '', data_subjects, __('Categories of people concerned', 'grcmanager'), {
       'multiple': true, 'values': values.data_subjects,
    }) }}
@@ -111,7 +114,7 @@
       'add_field_html': hints.hint(__('The kind of data, never the data themselves (e.g. "name, salary, bank details").', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Effects and measures', 'grcmanager'), 'ti ti-shield-half') }}
+   {{ fields.smallTitle(__('Effects and measures', 'grcmanager'), 'ti ti-shield-half', '', '', 2) }}
    {{ fields.textareaField('consequences', item.fields['consequences'], __('Likely consequences', 'grcmanager'), {
       'full_width': true,
       'add_field_html': hints.hint(__('For the people concerned: loss of control of their data, fraud, discrimination, damage to reputation...', 'grcmanager')),
@@ -126,7 +129,7 @@
       'full_width': true,
    }) }}
 
-   {{ fields.smallTitle(__('Notification to the supervisory authority (article 33)', 'grcmanager'), 'ti ti-building-bank') }}
+   {{ fields.smallTitle(__('Notification to the supervisory authority (article 33)', 'grcmanager'), 'ti ti-building-bank', '', '', 2) }}
    {{ fields.dropdownArrayField('authority_decision', item.fields['authority_decision'] ?: 'pending', authority_decisions, __('Decision', 'grcmanager'), {
       'add_field_html': hints.hint(__('Every breach stays in the register, notified or not. Not notifying is possible only if the breach is unlikely to result in a risk, and the reason must be written down.', 'grcmanager')),
    }) }}
@@ -142,7 +145,7 @@
       'add_field_html': hints.hint(__('Required when the notification is made more than 72 h after the breach became known.', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Information of the people concerned (article 34)', 'grcmanager'), 'ti ti-mail') }}
+   {{ fields.smallTitle(__('Information of the people concerned (article 34)', 'grcmanager'), 'ti ti-mail', '', '', 2) }}
    {{ fields.dropdownArrayField('subjects_decision', item.fields['subjects_decision'] ?: 'pending', subjects_decisions, __('Decision', 'grcmanager'), {
       'add_field_html': hints.hint(__('Required when the risk is high, unless an exception applies (data made unintelligible, risk removed since, disproportionate effort: then a public communication).', 'grcmanager')),
    }) }}
@@ -154,7 +157,7 @@
       'add_field_html': hints.hint(__('E-mail, letter, notice on the website...', 'grcmanager')),
    }) }}
 
-   {{ fields.smallTitle(__('Data protection officer', 'grcmanager'), 'ti ti-user-shield') }}
+   {{ fields.smallTitle(__('Data protection officer', 'grcmanager'), 'ti ti-user-shield', '', '', 2) }}
    {{ fields.textareaField('dpo_opinion', item.fields['dpo_opinion'], __('Opinion of the DPO', 'grcmanager'), {
       'full_width': true,
    }) }}

@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1071 : repère de la rubrique « Audits et amélioration » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-audits" hidden></div>
 {# Issue #881 : préparer l'audit du cycle suivant à partir de cet audit. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 <div id="grc-audit-duplication-tab">
@@ -31,7 +34,7 @@
 {% if copies is not empty %}
    <div class="card mb-3" id="grc-audit-duplication-copies">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-arrow-forward-up me-2"></i>{{ __('Audits prepared from this one', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-arrow-forward-up me-2"></i>{{ __('Audits prepared from this one', 'grcmanager') }}</h2>
          <div class="card-actions">
             <span class="badge bg-info-subtle text-info-emphasis">{{ copies|length }}</span>
          </div>
@@ -49,7 +52,7 @@
 
 <div class="card" id="grc-audit-duplication-form">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-copy me-2"></i>{{ __('Prepare the audit of the next cycle', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-copy me-2"></i>{{ __('Prepare the audit of the next cycle', 'grcmanager') }}</h2>
    </div>
    <div class="card-body">
       {% if not can_duplicate %}
@@ -75,7 +78,7 @@
                {% endif %}
             </div>
 
-            <h4 class="mt-3 mb-2"><i class="ti ti-checklist me-1"></i>{{ __('What to copy', 'grcmanager') }}</h4>
+            <h3 class="h4 mt-3 mb-2"><i class="ti ti-checklist me-1"></i>{{ __('What to copy', 'grcmanager') }}</h3>
             <div class="row g-2">
                <div class="col-md-6">
                   <label class="form-check border rounded p-2 ps-5 h-100 mb-0">

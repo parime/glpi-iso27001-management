@@ -14,10 +14,10 @@
  #}
 {# Issue #606 : couverture du programme d'audit (clause 9.2) : dernier audit et résultat de chaque
    exigence du SMSI et de chaque mesure applicable, exigences jamais auditées sur la période en tête. #}
-<div class="container-fluid" id="grc-coverage">
+<div class="container-fluid grcmanager-audits" id="grc-coverage">
    <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-chart-dots-3 me-2"></i>{{ __('Audit programme coverage', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-chart-dots-3 me-2"></i>{{ __('Audit programme coverage', 'grcmanager') }}</h2>
          <div class="card-actions">
             <a href="{{ audits_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-clipboard-check me-1"></i>{{ _n('Internal audit', 'Internal audits', 2, 'grcmanager') }}</a>
          </div>
