@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1426 : seuil minimal de répondants des formations (confidentialité des résultats). #}
+<div class="card mb-3" id="grc-training-results-privacy-config">
+  <div class="card-body">
+    <h4><i class="ti ti-shield-lock me-1"></i>{{ __('Trainings: confidentiality of the results', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('With very few respondents, a pass rate can reveal the result of one person. Below this number of respondents, the pass rates and the statistics per question of a session or a training are replaced by "Not enough respondents to show a rate" in the pages, the dashboard and the PDF and CSV exports.', 'grcmanager') }}
+    </p>
+    <p class="text-muted">
+      <i class="ti ti-user-shield me-1"></i>{{ __('The score and result of each participant are shown only to the profiles with the right "Read the results by person" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in "My trainings".', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-3 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <fieldset class="row g-3 m-0 p-0" {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-training-min-respondents">{{ __('Minimum number of respondents', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-training-min-respondents" name="{{ training_privacy.key }}"
+                 min="{{ training_privacy.lowest }}" max="{{ training_privacy.highest }}" value="{{ training_privacy.min_respondents }}">
+          <div class="form-hint">{{ __('Between %1$d (always show) and %2$d. Default: %3$d.', 'grcmanager')|format(training_privacy.lowest, training_privacy.highest, training_privacy.default) }}</div>
+        </div>
+      </fieldset>
+      {% if can_edit_config %}
+        <div class="col-12">
+          <button type="submit" name="update_training_results_privacy" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

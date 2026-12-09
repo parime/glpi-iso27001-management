@@ -57,6 +57,7 @@ class TrainingSession extends CommonGLPI
         TemplateRenderer::getInstance()->display('@grcmanager/training_sessions_tab.html.twig', [
             'sessions'     => Training::getSessions($mainId),
             'program_rate' => Training::getProgramRate($mainId),
+            'masked_message' => TrainingResultsPrivacy::maskedMessage(),
             'add_url'      => Training::canCreate()
                 ? Training::getFormURL() . '?session_of=' . $mainId
                 : '',

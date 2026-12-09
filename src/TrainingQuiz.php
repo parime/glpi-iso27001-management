@@ -212,6 +212,8 @@ class TrainingQuiz extends CommonGLPI
         global $CFG_GLPI;
 
         $maxScore = (int) ($item->fields['max_score'] ?? 0);
+        // Issue #1426 : note de chacun seulement avec le droit « Lire les résultats nominatifs ».
+        $showResults = TrainingResultsPrivacy::canReadNominative();
         $rows = [];
         foreach (Training::getParticipants($item->getID()) as $participant) {
             $participationId = self::getParticipationId($item->getID(), $participant['users_id']);
@@ -220,7 +222,7 @@ class TrainingQuiz extends CommonGLPI
             $rows[] = [
                 'id'        => $participationId,
                 'name'      => $participant['name'],
-                'score'     => $participant['score'] !== null && $maxScore > 0
+                'score'     => $showResults && $participant['score'] !== null && $maxScore > 0
                     ? TrainingScore::format($participant['score'], $maxScore) : '',
                 'has_copy'  => ($participation['documents_id'] ?? 0) > 0,
                 'can_read'  => $canRead,
@@ -230,6 +232,7 @@ class TrainingQuiz extends CommonGLPI
 
         TemplateRenderer::getInstance()->display('@grcmanager/training_quiz_tab.html.twig', [
             'rows'     => $rows,
+            'show_results' => $showResults,
             'can_edit' => $item->can($item->getID(), UPDATE),
             'action'   => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingquiz.form.php',
         ]);

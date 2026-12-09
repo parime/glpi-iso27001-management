@@ -21,6 +21,7 @@ use Dropdown;
 use Html;
 use GlpiPlugin\Grcmanager\Services\Training\QuestionStatsRules;
 use GlpiPlugin\Grcmanager\Services\Training\QuizRules;
+use GlpiPlugin\Grcmanager\Services\Training\ResultsPrivacy;
 
 /**
  * Issue #1384 : statistiques par question de la banque d'une formation (page « Statistiques par
@@ -94,7 +95,7 @@ final class TrainingQuestionStats
      *
      * @param array<int, array{id: int, title: string, date: string, entities_id: int}> $scope
      * @param array{date_from: string, date_to: string, entities_id: int, sessions_id: int} $filters
-     * @return list<array{questions: mixed, answers: mixed}>
+     * @return list<array{questions: mixed, answers: mixed, participations_id: int}>
      */
     public static function attempts(array $scope, array $filters): array
     {
@@ -126,7 +127,7 @@ final class TrainingQuestionStats
         $attempts = [];
         foreach (
             $DB->request([
-                'SELECT'     => ['a.questions', 'a.answers'],
+                'SELECT'     => ['a.questions', 'a.answers', 'a.participations_id'],
                 'FROM'       => TrainingAttempt::TABLE . ' AS a',
                 'INNER JOIN' => [
                     TrainingQuiz::TABLE . ' AS links' => ['FKEY' => ['a' => 'participations_id', 'links' => 'id']],
@@ -134,7 +135,11 @@ final class TrainingQuestionStats
                 'WHERE'      => $where,
             ]) as $row
         ) {
-            $attempts[] = ['questions' => $row['questions'], 'answers' => $row['answers']];
+            $attempts[] = [
+                'questions'         => $row['questions'],
+                'answers'           => $row['answers'],
+                'participations_id' => (int) $row['participations_id'],
+            ];
         }
 
         return $attempts;
@@ -143,13 +148,22 @@ final class TrainingQuestionStats
     /**
      * Statistiques des questions de la banque (inactives comprises), dans l'ordre de la banque.
      *
+     * Issue #1426 : sous le seuil minimal de répondants (personnes distinctes ayant envoyé un quiz),
+     * toutes les statistiques sont masquées ; au-dessus, une question posée à moins de personnes
+     * que le seuil l'est aussi.
+     *
      * @param array{date_from: string, date_to: string, entities_id: int, sessions_id: int} $filters
-     * @return array{questions: list<array<string, mixed>>, attempts: int, never_asked: int, weak: int}
+     * @param ?int $minRespondents seuil, celui de la configuration si null
+     * @return array{questions: list<array<string, mixed>>, attempts: int, respondents: int,
+     *     masked: bool, min_respondents: int, never_asked: int, weak: ?int}
      */
-    public static function report(int $bankId, array $filters): array
+    public static function report(int $bankId, array $filters, ?int $minRespondents = null): array
     {
+        $minRespondents ??= TrainingResultsPrivacy::minRespondents();
         $questions = TrainingQuestion::questions($bankId);
         $attempts = self::attempts(self::scope($bankId), $filters);
+        $respondents = count(array_unique(array_column($attempts, 'participations_id')));
+        $masked = ResultsPrivacy::isMasked($respondents, $minRespondents);
         $byId = [];
         foreach ($questions as $question) {
             $byId[$question['id']] = $question;
@@ -168,25 +182,38 @@ final class TrainingQuestionStats
                     'percent' => QuizRules::percent($entry['count'], $stat['asked']),
                 ];
             }
-            $never += $stat['asked'] === 0 ? 1 : 0;
-            $weak += $stat['level'] === QuestionStatsRules::LEVEL_WEAK ? 1 : 0;
-            $rows[] = $question + [
+            $row = $question + [
                 'asked'      => $stat['asked'],
                 'right'      => $stat['right'],
                 'unanswered' => $stat['unanswered'],
                 'rate'       => $stat['rate'],
                 'level'      => $stat['level'],
                 'wrong'      => $wrong,
+                'masked'     => false,
             ];
+            if ($masked || ResultsPrivacy::isMasked($stat['asked'], $minRespondents)) {
+                $row = ResultsPrivacy::maskQuestion($row);
+            }
+            $never += $stat['asked'] === 0 ? 1 : 0;
+            $weak += $row['level'] === QuestionStatsRules::LEVEL_WEAK ? 1 : 0;
+            $rows[] = $row;
         }
 
-        return ['questions' => $rows, 'attempts' => count($attempts), 'never_asked' => $never, 'weak' => $weak];
+        return [
+            'questions'       => $rows,
+            'attempts'        => count($attempts),
+            'respondents'     => $respondents,
+            'masked'          => $masked,
+            'min_respondents' => $minRespondents,
+            'never_asked'     => $never,
+            'weak'            => $masked ? null : $weak,
+        ];
     }
 
     /**
      * Lignes de l'export CSV (en-tête compris), cellules neutralisées contre les formules.
      *
-     * @param array{questions: list<array<string, mixed>>, attempts: int, never_asked: int, weak: int} $report
+     * @param array{questions: list<array<string, mixed>>, attempts: int, never_asked: int, weak: ?int} $report
      * @return list<list<string>>
      */
     public static function csvRows(array $report): array
@@ -217,9 +244,11 @@ final class TrainingQuestionStats
                 $row['is_active'] ? __('Active') : __('Inactive'),
                 implode(' | ', $right),
                 (string) $row['asked'],
-                (string) $row['right'],
-                (string) $row['unanswered'],
-                $row['rate'] === null ? '' : (string) $row['rate'],
+                // Issue #1426 : statistique masquée sous le seuil minimal de répondants.
+                $row['masked'] ? TrainingResultsPrivacy::maskedMessage() : (string) $row['right'],
+                $row['masked'] ? '' : (string) $row['unanswered'],
+                $row['masked'] ? TrainingResultsPrivacy::maskedMessage()
+                    : ($row['rate'] === null ? '' : (string) $row['rate']),
                 implode(' | ', $wrong),
             ]);
         }

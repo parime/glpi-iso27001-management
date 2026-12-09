@@ -137,8 +137,10 @@ final class TrainingQuestionStatsTest extends GrcmanagerIntegrationTestCase
 
         $scope = TrainingQuestionStats::scope($trainingId);
         $this->assertArrayHasKey($trainingId, $scope);
-        $report = TrainingQuestionStats::report($trainingId, TrainingQuestionStats::filters([], $scope));
+        $report = TrainingQuestionStats::report($trainingId, TrainingQuestionStats::filters([], $scope), 1);
         $this->assertSame(2, $report['attempts']);
+        $this->assertSame(2, $report['respondents']);
+        $this->assertFalse($report['masked']);
         $this->assertSame(1, $report['never_asked']);
         $rows = [];
         foreach ($report['questions'] as $row) {
@@ -161,5 +163,26 @@ final class TrainingQuestionStatsTest extends GrcmanagerIntegrationTestCase
         $csv = TrainingQuestionStats::csvRows($report);
         $this->assertCount(4, $csv);
         $this->assertCount(9, $csv[0]);
+
+        // Issue #1426 : 2 répondants sous le seuil de 3 : tout est masqué, page et CSV.
+        $hidden = TrainingQuestionStats::report($trainingId, TrainingQuestionStats::filters([], $scope), 3);
+        $this->assertTrue($hidden['masked']);
+        $this->assertNull($hidden['weak']);
+        foreach ($hidden['questions'] as $row) {
+            $this->assertTrue($row['masked']);
+            $this->assertNull($row['rate']);
+            $this->assertSame([], $row['wrong']);
+        }
+        $hiddenCsv = TrainingQuestionStats::csvRows($hidden);
+        $this->assertSame('2', $hiddenCsv[1][4]);
+        $this->assertNotSame('100', $hiddenCsv[1][7]);
+        $this->assertNotSame('', $hiddenCsv[1][7]);
+
+        // Une question jamais posée n'a rien à masquer : elle reste « jamais posée ».
+        $this->assertSame(
+            QuestionStatsRules::LEVEL_NEVER,
+            TrainingQuestionStats::report($trainingId, TrainingQuestionStats::filters([], $scope), 2)
+                ['questions'][2]['level']
+        );
     }
 }
