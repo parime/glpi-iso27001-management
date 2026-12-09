@@ -66,6 +66,9 @@
       </div></div></div>
    </div>
 
+   {# Issue #1266, étape 3 : le parc est-il touché par une CVE ? #}
+   {% include '@grcmanager/_park_cve_check.html.twig' %}
+
    {# Issue #601 : délais de correction par niveau et indicateurs de respect (A.8.8). #}
    {% if remediation %}
    <div class="card mb-3" id="grc-remediation">
