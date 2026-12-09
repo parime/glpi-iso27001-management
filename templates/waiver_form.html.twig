@@ -21,6 +21,9 @@
    {# Issue #1069 : repère de la rubrique « Risques » pour les règles d'accessibilité
       (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
    <div class="grcmanager-risks" hidden></div>
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
    {{ fields.textField('name', item.fields['name'], __('Name'), {'required': true}) }}
    {{ fields.htmlField('', '<span class="badge ' ~ state.class ~ '">' ~ state.label|e ~ '</span>', _x('state', 'Status', 'grcmanager')) }}
 
