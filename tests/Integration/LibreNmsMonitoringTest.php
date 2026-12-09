@@ -44,6 +44,9 @@ final class LibreNmsMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private int $entity;
 
+    /** Issue #1400 : instant figé, partagé par le faux serveur et par le code lu. */
+    private int $now;
+
     /** Rapproché par son numéro de série avec l'équipement 1 du faux serveur (nom différent). */
     private int $bySerial;
 
@@ -57,6 +60,7 @@ final class LibreNmsMonitoringTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         ZabbixMonitoring::reset();
+        $this->now = $this->freezeClock();
         $this->savedSession = [
             'glpiactiveentities'        => $_SESSION['glpiactiveentities'],
             'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
@@ -101,7 +105,7 @@ final class LibreNmsMonitoringTest extends GrcmanagerIntegrationTestCase
 
     private function driver(string $token = MockLibreNms::VIEWER_TOKEN): LibreNmsDriver
     {
-        $server = new MockLibreNms(time());
+        $server = new MockLibreNms($this->now);
 
         return new LibreNmsDriver(
             self::URL,

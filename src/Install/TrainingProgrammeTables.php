@@ -26,7 +26,7 @@ use Migration;
 /**
  * Issue #883 : banque de questions et programmes de formation par cycles.
  * - QUESTIONS : questions à choix multiple d'une formation principale (thème, réponses en JSON,
- *   bonne réponse) ;
+ *   bonne réponse ; plusieurs bonnes réponses en JSON depuis l'issue #1384) ;
  * - PROGRAMMES : réglages d'une formation principale (nombre de questions tirées, répartition par
  *   thème, durée du cycle, échéance, relances ; -1 = réglage par défaut du plugin) ;
  * - ATTEMPTS : tentatives des participants (graine et questions tirées, mémorisées pour ne pas
@@ -56,6 +56,7 @@ final class TrainingProgrammeTables implements FeatureTables
                 `question` text,
                 `choices` text COMMENT 'Reponses proposees, liste JSON',
                 `correct_choice` int NOT NULL DEFAULT 0 COMMENT 'Index de la bonne reponse, a partir de 0',
+                `correct_choices` text COMMENT 'Index des bonnes reponses, liste JSON',
                 `is_active` tinyint NOT NULL DEFAULT 1,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
@@ -132,6 +133,17 @@ final class TrainingProgrammeTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #1384 : plusieurs bonnes réponses par question. Vide pour les questions existantes,
+        // qui gardent leur unique bonne réponse (correct_choice) : aucune donnée n'est modifiée.
+        if ($DB->tableExists(self::QUESTIONS) && !$DB->fieldExists(self::QUESTIONS, 'correct_choices')) {
+            $migration->addField(self::QUESTIONS, 'correct_choices', 'text', [
+                'after'   => 'correct_choice',
+                'comment' => 'Index des bonnes reponses, liste JSON',
+            ]);
+            $migration->migrationOneTable(self::QUESTIONS);
+        }
     }
 
     public static function uninstall(Migration $migration): void

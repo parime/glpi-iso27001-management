@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A framework or a connector used by a conditional block has changed since the approval: readers still receive the approved text. Prepare a new version and have it approved to publish the current text."
+msgstr "Ein von einem bedingten Block verwendetes Rahmenwerk oder ein Konnektor hat sich seit der Genehmigung geändert: Die Leser erhalten weiterhin den genehmigten Text. Bereiten Sie eine neue Version vor und lassen Sie sie genehmigen, um den aktuellen Text zu veröffentlichen."
+
+msgid "A framework or a connector used by a conditional block has changed since version %s was approved: readers still receive the approved text. Prepare a new version and have it approved to publish the current text."
+msgstr "Ein von einem bedingten Block verwendetes Rahmenwerk oder ein Konnektor hat sich seit der Genehmigung von Version %s geändert: Die Leser erhalten weiterhin den genehmigten Text. Bereiten Sie eine neue Version vor und lassen Sie sie genehmigen, um den aktuellen Text zu veröffentlichen."
+
+msgid "Beginning of the block"
+msgstr "Anfang des Blocks"
+
+msgid "Condition"
+msgstr "Bedingung"
+
+msgid "Conditional block"
+msgstr "Bedingter Block"
+
+msgid "Conditional paragraphs:"
+msgstr "Bedingte Absätze:"
+
+msgid "Connector"
+msgstr "Konnektor"
+
+msgid "Connectors (Configuration > Connectors tab)"
+msgstr "Konnektoren (Konfiguration > Registerkarte Konnektoren)"
+
+msgid "Frameworks (Configuration > Frameworks tab)"
+msgstr "Rahmenwerke (Konfiguration > Registerkarte Rahmenwerke)"
+
+msgid "Hidden: the enclosing block is hidden"
+msgstr "Ausgeblendet: Der umgebende Block ist ausgeblendet"
+
+msgid "Hidden: unknown condition"
+msgstr "Ausgeblendet: unbekannte Bedingung"
+
+msgid "Insert a conditional block"
+msgstr "Bedingten Block einfügen"
+
+msgid "Line %d: [[endif]] without a matching opening marker; it is ignored."
+msgstr "Zeile %d: [[endif]] ohne passende öffnende Markierung; sie wird ignoriert."
+
+msgid "Line %d: this block is never closed by [[endif]]; it runs to the end of the text."
+msgstr "Zeile %d: Dieser Block wird nie mit [[endif]] geschlossen; er reicht bis zum Ende des Textes."
+
+msgid "Preview of the conditional blocks"
+msgstr "Vorschau der bedingten Blöcke"
+
+msgid "Rendered text changed since approval"
+msgstr "Dargestellter Text seit der Genehmigung geändert"
+
+msgid "Saved text, with the current frameworks and connectors. Save the policy to refresh this preview."
+msgstr "Gespeicherter Text mit den aktuellen Rahmenwerken und Konnektoren. Speichern Sie die Richtlinie, um diese Vorschau zu aktualisieren."
+
+msgid "Select a paragraph in the text above, then click the button: the paragraph is shown only when the condition is met. Without a selection, an empty block is added at the cursor. The markers in double square brackets must stay alone on their line; readers never see them."
+msgstr "Markieren Sie einen Absatz im obigen Text und klicken Sie dann auf die Schaltfläche: Der Absatz wird nur angezeigt, wenn die Bedingung erfüllt ist. Ohne Auswahl wird an der Cursorposition ein leerer Block eingefügt. Die Markierungen in doppelten eckigen Klammern müssen allein in ihrer Zeile stehen; Leser sehen sie nie."
+
+msgid "Show the block when it is NOT enabled or configured"
+msgstr "Block anzeigen, wenn es NICHT aktiviert oder konfiguriert ist"
+
+msgid "Show the block when it is enabled or configured"
+msgstr "Block anzeigen, wenn es aktiviert oder konfiguriert ist"
+
+msgid "Shown"
+msgstr "Angezeigt"
+
+msgid "Text as readers will see it"
+msgstr "Text, wie die Leser ihn sehen werden"
+
+msgid "Text of the paragraph shown only when the condition is met."
+msgstr "Text des Absatzes, der nur angezeigt wird, wenn die Bedingung erfüllt ist."
+
+msgid "The connector is configured."
+msgstr "Der Konnektor ist konfiguriert."
+
+msgid "The connector is not configured."
+msgstr "Der Konnektor ist nicht konfiguriert."
+
+msgid "The framework is disabled."
+msgstr "Das Rahmenwerk ist deaktiviert."
+
+msgid "The framework is enabled."
+msgstr "Das Rahmenwerk ist aktiviert."
+
+msgid "When is the block shown?"
+msgstr "Wann wird der Block angezeigt?"
+
+msgid "configured"
+msgstr "konfiguriert"
+
+msgid "enabled"
+msgstr "aktiviert"
+
+msgid "if %s"
+msgstr "wenn %s"
+
+msgid "if NOT %s"
+msgstr "außer wenn %s"
+
+msgid "not configured"
+msgstr "nicht konfiguriert"

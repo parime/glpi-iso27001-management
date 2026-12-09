@@ -106,6 +106,8 @@
       {% endif %}
    {% endif %}
    {{ fields.textareaField('description', item.fields['description'], __('Description', 'grcmanager'), {'full_width': true, 'readonly': content_locked}) }}
+   {# Issue #882 : blocs conditionnels (insertion, aperçu, texte rendu changé depuis l'approbation). #}
+   {% include '@grcmanager/_policy_conditions.html.twig' %}
    {{ fields.checkboxField('is_it_charter', item.fields['is_it_charter'] ?? 0, __('IT charter', 'grcmanager'), {
       'add_field_html': hints.hint(__('Reference version for assetsign charter campaigns: the most recent approved version is shown in them, and a new approved version calls for a new signature.', 'grcmanager')),
    }) }}

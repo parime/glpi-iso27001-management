@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : prérequis d'un connecteur EDR (droit ou rôle exigé par chaque lecture et état du
+   dernier test de connexion), extrait du bloc SentinelOne (#1084). Reçoit checks (EdrPrerequisites::
+   decode()), check_labels (clé => usage), hint_id, permission_header, missing_label et
+   unavailable_label. #}
+    <table class="table table-sm table-vcenter mb-1" aria-describedby="{{ hint_id }}">
+      <caption class="small text-muted" id="{{ hint_id }}">
+        {% if checks.date %}
+          {{ __('Prerequisites checked on %s.', 'grcmanager')|format(checks.date) }}
+        {% else %}
+          {{ __('Prerequisites not checked yet: click "Test the connection".', 'grcmanager') }}
+        {% endif %}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ __('What it is used for', 'grcmanager') }}</th>
+          <th scope="col">{{ permission_header }}</th>
+          <th scope="col">{{ __('Status', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in checks.rows %}
+          <tr>
+            <td>{{ check_labels[row.key] ?? row.key }}</td>
+            <td><code>{{ row.permission }}</code></td>
+            <td>
+              {% if row.status == 'ok' %}
+                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Readable', 'grcmanager') }}</span>
+              {% elseif row.status == 'missing_permission' %}
+                <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-lock-off me-1"></i>{{ missing_label }}</span>
+              {% elseif row.status == 'unavailable' %}
+                <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-certificate-off me-1"></i>{{ unavailable_label }}</span>
+              {% elseif row.status == 'error' %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Could not be checked', 'grcmanager') }}</span>
+              {% else %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Not checked yet', 'grcmanager') }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
