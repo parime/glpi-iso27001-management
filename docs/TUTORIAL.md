@@ -2897,9 +2897,15 @@ exemple les tickets de sécurité ouverts depuis plus de 30 jours, ou les ordina
 6. Choisissez le trimestre puis **Télécharger le rapport (PDF)** pour le comité de direction. Le
    trimestre en cours montre les chiffres du jour ; un trimestre passé, la situation enregistrée à
    son dernier jour par l'action automatique quotidienne.
-7. Dans le tableau de bord, les chiffres des risques (risques ouverts, par niveau, par catégorie, à
-   revoir, risques fournisseurs par niveau, KRI par statut) sont cliquables : ils ouvrent la liste
-   correspondante, avec vos droits habituels.
+7. Dans le tableau de bord, chaque chiffre des risques (risques ouverts, par niveau, par catégorie, à
+   revoir, sans plan de traitement, actions de traitement en retard, au-dessus de l'appétence ou de
+   la tolérance, fournisseurs à risque élevé, KRI) ouvre la liste exacte qu'il compte, avec vos
+   droits habituels. Les actions de traitement ont leur liste dans GRC > Risques > **Actions de
+   traitement des risques** ; une action s'ouvre sur la fiche de son risque.
+8. Dans le rapport au comité, les chiffres du trimestre en cours (risques ouverts, par niveau,
+   identifiés pendant le trimestre, actions en retard, cases de la carte) ouvrent eux aussi leur
+   liste, limitée à l'entité du rapport. Affichez pour cela l'entité active avec ses sous-entités
+   (sélecteur d'entité de GLPI) : le rapport vous le rappelle sinon.
 
 ### Étape 100 : Appuyer le plan de traitement d'un risque sur un projet, une politique ou une procédure (clauses 6.1.3 et 8.3)
 
@@ -3367,15 +3373,18 @@ le BIA, dans la cartographie et dans l'analyse de risques sans les confondre ave
    choisissez la donnée dans **Données métier liées**. Le risque apparaît dans l'onglet **Risques**
    de la donnée.
 6. Une donnée qui contient des données personnelles est utilisée par un traitement du **registre
-   des traitements** (RGPD) : ouvrez l'onglet **Registre des activités de traitement** de la donnée
-   et choisissez le traitement, puis **Relier**. Le lien se voit aussi sur la fiche du traitement,
+   des traitements** (RGPD) : ouvrez l'onglet **Usages (EBIOS RM, traitements)** de la donnée,
+   section **Registre des activités de traitement**, et choisissez le traitement, puis **Relier**. Le lien se voit aussi sur la fiche du traitement,
    dans la liste **Données métier**, où vous pouvez le choisir de la même façon. Si la donnée
    n'est pas encore marquée **Contient des données personnelles**, l'onglet le signale et propose
    de la marquer d'un clic.
 7. Dans une **étude EBIOS RM** (**Analyses de risques > Études EBIOS RM**), onglet **Atelier 1 :
    socle de sécurité**, chaque valeur métier a une partie **Données métier** : choisissez les
-   données qu'elle recouvre, puis **Relier**. L'onglet **EBIOS RM** de la donnée liste alors les
-   études et les valeurs métier qui la citent.
+   données qu'elle recouvre, puis **Relier**. L'onglet **Usages (EBIOS RM, traitements)** de la donnée
+   liste alors, dans sa section **Études EBIOS RM**, les études et les valeurs métier qui la citent.
+   Le rapport PDF de l'étude (bouton de l'atelier 1) cite, pour chaque valeur métier, ses données
+   métier avec leur classification C/I/D et l'indication « données personnelles » ; une donnée que
+   le lecteur ne peut pas consulter y est seulement comptée.
 
 ### Étape 118 : Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
 
@@ -3754,8 +3763,183 @@ par une autre instance du plugin.
 
 Pour une nouvelle version du catalogue, cliquez sur **Nouvelle version** en face du référentiel :
 les exigences sont rapprochées par code, mises à jour sans doublon, et celles qui ont disparu sont
-marquées comme retirées avec leur statut conservé. Seul le catalogue est importé, pas le profil OSCAL
-(mesures retenues).
+marquées comme retirées avec leur statut conservé. Pour retenir une partie des mesures (profil OSCAL,
+ligne de base), voir 135.
+
+### Étape 133 : Poser des questions à plusieurs bonnes réponses et lire les statistiques par question (A.6.3)
+
+Un auditeur attend la preuve que la sensibilisation est **efficace**, pas seulement suivie. Les
+statistiques par question montrent ce qui est compris et ce qu'il faut réexpliquer.
+
+1. Dans la banque de questions de votre formation (étape 126),
+   ajoutez une question dont plusieurs réponses sont justes, par exemple « Quels signes doivent
+   vous alerter dans un courriel ? ». Dans **Numéros des bonnes réponses**, écrivez les numéros
+   séparés par des virgules, par exemple `1, 3`. La question porte le badge **Plusieurs bonnes
+   réponses**.
+2. Le participant voit des cases à cocher au lieu de boutons radio, avec la règle : la question
+   n'est réussie qu'avec **toutes les bonnes réponses et aucune mauvaise** (pas de point partiel).
+3. Une fois des quiz envoyés, cliquez sur **Statistiques par question** au-dessus de la liste des
+   questions, ou sur **Statistiques de cette question** sous une question.
+4. Filtrez si besoin par **période d'envoi**, **entité** ou **session ou cycle** (par exemple le cycle
+   de cette année), puis cliquez sur **Filtrer**.
+5. Lisez le badge de chaque question : **Bien comprise** (80 % et plus), **À renforcer** (de 50 à
+   79 %), **Mal comprise** (moins de 50 %) ou **Jamais posée**. La colonne **Réponses fausses les
+   plus choisies** montre les confusions fréquentes, à reprendre dans le support de formation.
+6. Cliquez sur **Export CSV** pour joindre le tableau à votre revue de direction ou à votre
+   dossier d'audit.
+
+Seuls des totaux sont affichés : ni nom, ni réponse d'une personne. Les résultats individuels
+restent sur l'onglet des participants de chaque session.
+
+### Étape 134 : Adapter une politique aux référentiels et connecteurs activés
+
+Un même texte de politique peut contenir des paragraphes qui ne valent que dans certains cas : les
+délais de notification NIS2 si le référentiel NIS2 est activé, le relevé automatique des sauvegardes
+si le connecteur Veeam est configuré, etc.
+
+1. Ouvrez une politique (**GRC > Politiques et procédures > Politiques de sécurité**), puis sélectionnez dans la **Description** le
+   paragraphe concerné.
+2. Sous la description, dans **Bloc conditionnel**, choisissez le référentiel ou le connecteur (son
+   état actuel est indiqué entre parenthèses) et s'il faut afficher le bloc quand il est activé ou
+   quand il ne l'est pas. Cliquez sur **Insérer un bloc conditionnel**, puis enregistrez.
+3. Le cadre **Aperçu des blocs conditionnels** liste chaque bloc avec son résultat (affiché, masqué)
+   et la raison ; **Texte tel que les lecteurs le verront** montre le texte rendu, celui du PDF soumis
+   à l'approbation et de l'onglet **Mes politiques**.
+
+Une fois la politique approuvée, son texte rendu est figé : si un référentiel ou un connecteur change
+ensuite, les lecteurs reçoivent toujours le texte approuvé et la politique affiche « Texte rendu
+changé depuis l'approbation ». Préparez alors une nouvelle version pour la faire approuver. Les
+modèles de politiques (**GRC > Politiques et procédures > Modèles de politiques**) indiquent leurs paragraphes
+conditionnels sur chaque carte.
+
+### Étape 135 : Appliquer un profil OSCAL (ligne de base) à un référentiel importé
+
+Un profil OSCAL dit quelles mesures d'un catalogue sont retenues et comment leurs paramètres sont
+fixés : par exemple les lignes de base LOW, MODERATE et HIGH que le NIST publie pour le catalogue
+SP 800-53. Il s'applique à un référentiel déjà importé depuis son catalogue (132).
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, bloc **Appliquer un
+   profil OSCAL**.
+2. Choisissez le référentiel concerné et le fichier `.json` du profil, puis cliquez sur **Analyser le
+   profil**. Le profil est d'abord contrôlé par rapport au schéma officiel du NIST : un profil non
+   conforme est refusé et rien n'est enregistré.
+3. L'aperçu montre, pour chaque exigence, si elle est **retenue** ou **exclue**, le statut proposé et
+   les paramètres fixés par le profil. Une exigence exclue et pas encore évaluée est proposée « Non
+   applicable », avec le badge **Justification à écrire**. Une exigence déjà évaluée garde son statut,
+   et une justification déjà écrite n'est jamais remplacée. Les mesures du profil absentes du
+   référentiel et les modifications de texte du profil sont listées comme ignorées.
+4. Cliquez sur **Appliquer le profil**. L'application est tracée dans le journal d'audit.
+
+Sur la fiche du référentiel (**Réglementations**), le profil appliqué s'affiche sous le titre, chaque
+exigence porte son badge **Retenue par le profil** ou **Exclue par le profil** et les paramètres fixés.
+Écrivez la justification des exclusions dans la colonne **Commentaire**, comme dans une Déclaration
+d'applicabilité : l'auditeur y retrouve pourquoi chaque mesure a été écartée.
+
+### Étape 136 : Lire la conformité des postes dans Intune et Defender for Endpoint (mesures A.8.1, A.8.7, A.8.8)
+
+Le plugin lit **en lecture seule** les appareils gérés par Microsoft Intune (conformité à vos
+stratégies, chiffrement, dernière synchronisation) et les machines de Microsoft Defender for Endpoint
+(état du capteur, niveau d'exposition, vulnérabilités), et les rapproche des ordinateurs GLPI. Rien
+n'est jamais lancé ni modifié dans Intune ou Defender.
+
+1. Utilisez l'application Microsoft Entra ID déjà déclarée pour la couverture MFA (voir
+   85 pour la place des écrans) ou créez-en une dans le
+   centre d'administration Entra (**Inscriptions d'applications**).
+2. Dans **Autorisations de l'API**, ajoutez la permission d'application Microsoft Graph
+   **DeviceManagementManagedDevices.Read.All** pour Intune ; pour Defender, **API utilisées par mon
+   organisation > WindowsDefenderATP**, permissions d'application **Machine.Read.All** et
+   **Vulnerability.Read.All**. Accordez le consentement de l'administrateur. Intune exige une licence
+   Intune active du locataire ; les vulnérabilités, Defender for Endpoint Plan 2.
+3. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, bloc **Microsoft Entra ID et
+   Microsoft Graph**, cochez **Lire Microsoft Intune** et/ou **Lire Microsoft Defender for Endpoint**,
+   puis **Enregistrer** et **Tester la connexion** : le tableau des prérequis indique pour chaque
+   lecture si la permission ou la licence manque.
+4. Ouvrez **Parc > Sécurité du parc**, groupe **Durcissement**, onglet **Conformité des postes**, et
+   cliquez sur **Lire maintenant**. L'onglet n'apparaît qu'une fois une lecture cochée.
+5. Le cadre **Postes à traiter** liste les postes non conformes, non chiffrés, sans synchronisation
+   depuis plus de 30 jours, très exposés, avec une vulnérabilité critique ou un capteur inactif. Les
+   cadres **Ordinateurs GLPI absents d'Intune / de Defender** listent les postes non gérés : mettez les
+   serveurs qui n'en ont pas besoin dans un statut exclu de l'audit de conformité.
+6. Sur la fiche d'un ordinateur, la vue **Sécurité 360°** reprend son état Intune et Defender. Les
+   mesures A.8.1, A.8.7, A.8.8 et A.8.24 affichent la preuve correspondante.
+7. Pour des lectures régulières, cochez **Les lire automatiquement chaque jour** : la tâche
+   automatique `endpointcompliance` est désactivée après l'installation.
+
+### Étape 137 : Relier Sophos Central (lecture seule) pour les alertes et la couverture du parc
+
+Si vos postes sont protégés par Sophos Central, le plugin peut lire, sans jamais rien modifier chez
+Sophos, les ordinateurs protégés et les alertes de détection, comme le connecteur SentinelOne.
+
+1. Dans Sophos Central, ouvrez **Global Settings > API Credentials** et ajoutez des identifiants
+   avec le rôle **Service Principal Read-Only** (il voit tout et ne peut rien modifier). Copiez
+   l'identifiant du client et le secret : le secret n'est affiché qu'une fois, et les identifiants
+   expirent sans prévenir.
+2. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, carte **Connecteur Sophos
+   Central** : collez l'identifiant et le secret, choisissez l'entité des alertes dont l'ordinateur
+   n'est pas reconnu, puis **Enregistrer**.
+3. Cliquez **Tester la connexion** : le tableau « Avant de commencer » montre l'état de chaque
+   lecture (connexion et région des données, ordinateurs protégés, alertes). Un droit absent ou
+   des identifiants de partenaire y sont signalés en clair.
+4. Activez **Lire automatiquement Sophos Central** pour une lecture toutes les heures, ou lancez une
+   lecture avec **Récupérer maintenant** dans Assistance > Incidents de sécurité > **Import des
+   alertes EDR**.
+5. Sur cette même page, la carte **Alertes Sophos Central à vérifier** liste les détections
+   (logiciel malveillant, application indésirable, comportement suspect...). Cochez celles qui
+   méritent un incident et cliquez **Créer les incidents des alertes choisies** : l'incident reprend
+   l'ordinateur rapproché. Les autres peuvent être écartées. Les ordinateurs de Sophos sans
+   ordinateur GLPI sont listés en dessous pour les rapprocher dans l'inventaire.
+6. Sur les mesures A.8.7 et A.8.16 de la SoA, le cadre **Couverture Sophos Central** donne la part
+   des ordinateurs vus par Sophos dans les 7 derniers jours, les postes en mauvaise santé et ceux
+   sans protection contre la falsification. L'onglet **Sécurité 360°** de l'ordinateur montre son
+   état de protection.
+
+### Étape 138 : Informer les utilisateurs pendant une panne (état des services)
+
+Pendant une panne, des dizaines d'utilisateurs ouvrent le même ticket. L'état des services
+(« météo des services ») leur montre ce qui ne fonctionne pas et depuis quand, directement sur la
+page d'accueil de l'interface simplifiée.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Risques et incidents**, bloc **État
+   des services**. Cochez **Afficher l'état des services** et choisissez les **services affichés**
+   parmi les processus métier de la BIA (par exemple la messagerie ou l'intranet), puis
+   **Sauvegarder**. Reconnectez-vous pour voir le nouvel onglet dans le menu.
+2. Ouvrez **Assistance > Crise et continuité**, onglet **État des services**. Chaque service est
+   **Opérationnel** tant que personne n'a signalé de problème.
+3. Quand une panne est confirmée, cliquez sur **Changer l'état** : choisissez **Panne**,
+   **Perturbé** ou **Maintenance**, écrivez un message court (« La messagerie est lente, nos équipes
+   s'en occupent ») et liez le **Problème GLPI** qui suit la panne, ainsi que l'incident de sécurité
+   s'il y a une crise. Les utilisateurs des entités du service voient aussitôt un bandeau sur leur
+   accueil.
+4. Si des sondes Uptime Kuma sont reliées au processus métier, la page **suggère** un état ; cliquez
+   sur **Appliquer la suggestion** pour la confirmer. Rien ne change sans vous.
+5. Quand le Problème lié est résolu, la page propose **Repasser en opérationnel** : un clic, et le
+   bandeau disparaît. Le bouton **Historique** garde chaque changement d'état, avec son auteur et
+   son message, utile à la revue de l'incident.
+
+### Étape 139 : Connecter un assistant IA en lecture seule (MCP)
+
+Un assistant IA de votre choix peut interroger GRC Manager pour répondre à des questions comme
+« quels risques élevés n'ont pas de décision de traitement ? ». Il passe par le protocole MCP (Model
+Context Protocol). L'assistant ne lit que ce que vous voyez déjà dans GLPI (mêmes droits, mêmes
+entités) et ne peut rien modifier. Le serveur est désactivé tant qu'un administrateur ne l'a pas
+activé.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc **Assistant IA
+   (MCP)**.
+2. Un administrateur coche **Activer le serveur MCP** et choisit les **Données exposées** : risques,
+   Déclaration d'applicabilité et conformité par référentiel, preuves (noms des documents et dates
+   de validité, jamais les fichiers), incidents de sécurité (non exposés par défaut). Il peut aussi
+   régler le nombre d'appels par minute et la validité maximale des jetons, puis enregistrer.
+3. Cliquez sur **Tester le serveur** : le bloc affiche les outils disponibles avec vos propres droits.
+4. Dans **Mes jetons**, donnez un nom au jeton (par exemple « assistant de mon portable »), choisissez
+   sa durée et cliquez sur **Créer un jeton**. Copiez-le aussitôt : il n'est affiché qu'une fois.
+5. Dans votre assistant, ajoutez un serveur MCP de type « HTTP » avec l'adresse affichée dans le
+   bloc, et l'en-tête `Authorization` avec la valeur `Bearer` suivie de votre jeton. Le bloc montre
+   un exemple générique de configuration.
+
+Quand vous n'utilisez plus un assistant, cliquez sur **Révoquer** à côté de son jeton ; un
+administrateur voit et peut révoquer tous les jetons. Chaque appel (qui, quel outil, quand, combien
+de résultats) et chaque refus sont inscrits dans **Administration > Journaux**.
 
 ## 🇬🇧 English
 
@@ -6501,9 +6685,14 @@ tickets open for more than 30 days, or the computers without an antivirus.
 6. Choose the quarter then **Download the report (PDF)** for the management committee. The current
    quarter shows the figures of today; a past quarter, the situation recorded on its last day by the
    daily automatic action.
-7. In the dashboard, the risk figures (open risks, by level, by category, pending review, supplier
-   risks by level, KRI by status) can be clicked: they open the matching list, with your usual
-   rights.
+7. In the dashboard, each risk figure (open risks, by level, by category, pending review, without a
+   treatment plan, overdue treatment actions, above appetite or tolerance, suppliers with a high
+   risk, KRI) opens the exact list it counts, with your usual rights. Treatment actions have their
+   own list in GRC > Risks > **Risk treatment actions**; an action opens the form of its risk.
+8. In the committee report, the figures of the current quarter (open risks, by level, identified
+   during the quarter, overdue actions, heatmap cells) also open their list, limited to the entity
+   of the report. To do so, display the active entity with its sub-entities (GLPI entity selector):
+   otherwise the report reminds you.
 
 ### Step 100: Base a risk treatment plan on a project, a policy or a procedure (clauses 6.1.3 and 8.3)
 
@@ -6955,14 +7144,17 @@ the BIA, in the IT system map and in the risk analysis without mixing them up wi
 5. In the **risk register**, open a risk (for example "Theft of the customer file") and choose the
    data in **Linked business data**. The risk appears in the **Risks** tab of the data.
 6. A data that contains personal data is used by a processing activity of the **record of
-   processing activities** (GDPR): open the **Record of processing activities** tab of the data and
-   choose the processing activity, then **Link**. The link also shows on the processing activity,
+   processing activities** (GDPR): open the **Uses (EBIOS RM, processing activities)** tab of the data,
+   **Record of processing activities** section, and choose the processing activity, then **Link**. The link also shows on the processing activity,
    in its **Business data** list, where you can choose it the same way. If the data is not marked
    **Contains personal data** yet, the tab says so and offers to mark it in one click.
 7. In an **EBIOS RM study** (**Risk analyses > EBIOS RM studies**), **Workshop 1: security
    baseline** tab, each business value has a **Business data** part: choose the data it covers,
-   then **Link**. The **EBIOS RM** tab of the data then lists the studies and business values that
-   cite it.
+   then **Link**. The **Uses (EBIOS RM, processing activities)** tab of the data then lists,
+   in its **EBIOS RM studies** section, the studies and business values that cite it. The PDF
+   report of the study (button of workshop 1) cites, for each business value, its business data
+   with their C/I/A classification and whether they hold personal data; data the reader cannot
+   open is only counted.
 
 ### Step 118: Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
 
@@ -7321,4 +7513,170 @@ another instance of the plugin.
 
 For a new version of the catalog, click **New version** next to the framework: requirements are
 matched by code and updated without duplicates, and those that disappeared are marked as removed with
-their status kept. Only the catalog is imported, not the OSCAL profile (selected controls).
+their status kept. To keep only part of the controls (OSCAL profile, baseline), see
+135.
+
+### Step 133: Ask questions with several right answers and read the statistics per question (A.6.3)
+
+An auditor expects evidence that awareness is **effective**, not only attended. The statistics per
+question show what is understood and what must be explained again.
+
+1. In the question bank of your training (step 126), add
+   a question with several right answers, for example "Which signs should alert you in an email?".
+   In **Numbers of the right answers**, type the numbers separated by commas, for example `1, 3`.
+   The question gets the **Several right answers** badge.
+2. The participant sees check boxes instead of radio buttons, with the rule: the question counts as
+   right only with **all the right answers and no wrong one** (no partial points).
+3. Once quizzes have been sent, click **Statistics per question** above the list of questions, or
+   **Statistics of this question** under a question.
+4. Filter if needed by **sending period**, **entity** or **session or cycle** (for example this
+   year's cycle), then click **Filter**.
+5. Read the badge of each question: **Well understood** (80 % and more), **To reinforce** (50 to
+   79 %), **Misunderstood** (under 50 %) or **Never asked**. The **Most chosen wrong answers** column
+   shows the usual confusions, to cover again in the training material.
+6. Click **Export CSV** to attach the table to your management review or audit file.
+
+Only totals are shown: no name and no individual answer. The results of each person stay on the
+participants tab of each session.
+
+### Step 134: Adapting a policy to the enabled frameworks and connectors
+
+A single policy text can hold paragraphs that only apply in some cases: the NIS2 notification
+deadlines when the NIS2 framework is enabled, the automatic reading of backup results when the Veeam
+connector is configured, and so on.
+
+1. Open a policy (**GRC > Policies and procedures > Security policies**), then select the paragraph concerned in the
+   **Description**.
+2. Below the description, in **Conditional block**, choose the framework or the connector (its
+   current state is shown in brackets) and whether the block is shown when it is enabled or when it is
+   not. Click **Insert a conditional block**, then save.
+3. The **Preview of the conditional blocks** frame lists each block with its result (shown, hidden)
+   and the reason; **Text as readers will see it** shows the rendered text, the one of the PDF
+   submitted for approval and of the **My policies** tab.
+
+Once the policy is approved, its rendered text is frozen: if a framework or a connector changes
+afterwards, readers still receive the approved text and the policy shows "Rendered text changed since
+approval". Then prepare a new version and have it approved. The policy templates (**GRC > Policies and procedures >
+Policy templates**) list their conditional paragraphs on each card.
+
+### Step 135: Apply an OSCAL profile (baseline) to an imported framework
+
+An OSCAL profile says which controls of a catalog are kept and how their parameters are set: for
+example the LOW, MODERATE and HIGH baselines that NIST publishes for the SP 800-53 catalog. It applies
+to a framework already imported from its catalog (132).
+
+1. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Apply an OSCAL profile** block.
+2. Choose the framework and the profile `.json` file, then click **Analyse the profile**. The profile
+   is first checked against the official NIST schema: a non-compliant profile is refused and nothing
+   is saved.
+3. The preview shows, for each requirement, whether it is **selected** or **excluded**, the proposed
+   status and the parameters set by the profile. An excluded requirement not yet assessed is proposed
+   as "Not applicable", with the **Justification to write** badge. A requirement already assessed keeps
+   its status, and a justification already written is never replaced. Profile controls missing from
+   the framework and text changes of the profile are listed as ignored.
+4. Click **Apply the profile**. The operation is recorded in the audit log.
+
+On the framework page (**Regulations**), the applied profile is shown under the title, each
+requirement has its **Selected by the profile** or **Excluded by the profile** badge and the parameters
+set. Write the justification of the exclusions in the **Comment** column, as in a Statement of
+Applicability: the auditor finds there why each control was left out.
+
+### Step 136: Read the workstation compliance in Intune and Defender for Endpoint (controls A.8.1, A.8.7, A.8.8)
+
+The plugin reads, **in read only**, the devices managed by Microsoft Intune (compliance with your
+policies, encryption, last synchronisation) and the machines of Microsoft Defender for Endpoint
+(sensor state, exposure level, vulnerabilities), and matches them with the GLPI computers. Nothing is
+ever started or changed in Intune or Defender.
+
+1. Use the Microsoft Entra ID application already declared for the MFA coverage (see
+   85 for where the screens are) or create one in the Entra
+   admin center (**App registrations**).
+2. In **API permissions**, add the Microsoft Graph application permission
+   **DeviceManagementManagedDevices.Read.All** for Intune; for Defender, **APIs my organization uses >
+   WindowsDefenderATP**, application permissions **Machine.Read.All** and **Vulnerability.Read.All**.
+   Grant admin consent. Intune requires an active Intune licence for the tenant; the vulnerabilities,
+   Defender for Endpoint Plan 2.
+3. In Setup > Plugins > GRC Manager, **Connectors** tab, **Microsoft Entra ID and Microsoft Graph**
+   block, tick **Read Microsoft Intune** and/or **Read Microsoft Defender for Endpoint**, then **Save**
+   and **Test the connection**: the prerequisites table shows, for each reading, whether the permission
+   or the licence is missing.
+4. Open **Assets > Asset security**, **Hardening** group, **Workstation compliance** tab, and click
+   **Read now**. The tab only appears once a reading is ticked.
+5. The **Workstations to deal with** frame lists the workstations not compliant, not encrypted, not
+   synchronised for more than 30 days, highly exposed, with a critical vulnerability or an inactive
+   sensor. The **GLPI computers missing from Intune / Defender** frames list the unmanaged computers:
+   put the servers that do not need them in a status excluded from the compliance audit.
+6. On a computer, the **Security 360°** view shows its Intune and Defender state. Controls A.8.1,
+   A.8.7, A.8.8 and A.8.24 show the matching evidence.
+7. For regular readings, tick **Read them automatically every day**: the `endpointcompliance`
+   automatic action is disabled after installation.
+
+### Step 137: Connect Sophos Central (read only) for alerts and fleet coverage
+
+If your computers are protected by Sophos Central, the plugin can read, without ever changing
+anything at Sophos, the protected computers and the detection alerts, like the SentinelOne connector.
+
+1. In Sophos Central, open **Global Settings > API Credentials** and add credentials with the
+   **Service Principal Read-Only** role (it sees everything and cannot change anything). Copy the
+   client ID and the secret: the secret is shown only once, and credentials expire without warning.
+2. In Setup > Plugins > GRC Manager, **Connectors** tab, **Sophos Central connector** card: paste
+   the client ID and the secret, choose the entity of the alerts whose computer is not recognised,
+   then **Save**.
+3. Click **Test the connection**: the "Before you start" table shows the status of each reading
+   (sign-in and data region, protected computers, alerts). A missing right or partner credentials
+   are reported plainly.
+4. Turn on **Fetch automatically from Sophos Central** for an hourly reading, or start a reading
+   with **Fetch now** in Assistance > Security incidents > **EDR alerts import**.
+5. On that page, the **Sophos Central alerts to review** card lists the detections (malware,
+   unwanted application, suspicious behaviour...). Tick those that deserve an incident and click
+   **Create the incidents of the selected alerts**: the incident takes the matched computer. The
+   others can be set aside. Sophos computers without a GLPI computer are listed below, to match
+   them in the inventory.
+6. On controls A.8.7 and A.8.16 of the SoA, the **Sophos Central coverage** frame gives the share
+   of computers seen by Sophos in the last 7 days, the computers in bad health and those without
+   tamper protection. The **Security 360°** tab of the computer shows its protection status.
+
+### Step 138: Inform the users during an outage (service status)
+
+During an outage, dozens of users open the same ticket. The service status ("weather of the
+services") shows them what does not work and since when, directly on the home page of the
+simplified interface.
+
+1. Open **Setup > Plugins > GRC Manager**, **Risks and incidents** tab, **Service status** block.
+   Tick **Show the service status** and choose the **services shown** among the business processes
+   of the BIA (for example the e-mail or the intranet), then **Save**. Log in again to see the new
+   tab in the menu.
+2. Open **Assistance > Crisis and continuity**, **Service status** tab. Each service is
+   **Operational** as long as nobody reported an issue.
+3. When an outage is confirmed, click **Change the state**: choose **Outage**, **Degraded** or
+   **Maintenance**, write a short message ("The e-mail is slow, our teams are working on it") and
+   link the **GLPI problem** that follows the outage, and the security incident if there is a
+   crisis. The users of the entities of the service see a banner on their home page at once.
+4. If Uptime Kuma monitors are linked to the business process, the page **suggests** a state; click
+   **Apply the suggestion** to confirm it. Nothing changes without you.
+5. When the linked problem is solved, the page proposes **Set back to operational**: one click, and
+   the banner disappears. The **History** button keeps each change of state, with its author and
+   message, useful for the review of the incident.
+
+### Step 139: Connect a read-only AI assistant (MCP)
+
+An AI assistant of your choice can query GRC Manager to answer questions such as "which high risks
+have no treatment decision?". It uses the MCP protocol (Model Context Protocol). The assistant only
+reads what you already see in GLPI (same rights, same entities) and cannot change anything. The
+server stays disabled until an administrator enables it.
+
+1. Open **Setup > Plugins > GRC Manager**, **Connectors** tab, **AI assistant (MCP)** block.
+2. An administrator ticks **Enable the MCP server** and chooses the **Data exposed**: risks,
+   statement of applicability and compliance by framework, evidence (document names and validity
+   dates, never the files), security incidents (not exposed by default). They can also set the
+   number of calls per minute and the maximum validity of tokens, then save.
+3. Click **Test the server**: the block shows the tools available with your own rights.
+4. In **My tokens**, name the token (for example "assistant on my laptop"), choose its duration and
+   click **Create a token**. Copy it at once: it is shown only once.
+5. In your assistant, add an MCP server of type "HTTP" with the address shown in the block, and the
+   `Authorization` header with the value `Bearer` followed by your token. The block shows a generic
+   configuration example.
+
+When you stop using an assistant, click **Revoke** next to its token; an administrator sees and can
+revoke every token. Each call (who, which tool, when, how many results) and each refusal is written
+in **Administration > Logs**.
