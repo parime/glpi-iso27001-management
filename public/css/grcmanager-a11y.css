@@ -314,6 +314,19 @@ main#page:has(.grcmanager-parc) .btn-success {
 }
 
 /*
+ * Liens survolés : la couleur de survol de GLPI est plus pâle que celle du lien (#cba14a sur blanc,
+ * 2,4:1 avec la palette par défaut ; #565656 sur #242323, 2,1:1 avec darker). Primaire assombri en
+ * clair, blanc en sombre, hors boutons, badges, onglets et menus.
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) a:not(.btn, .badge, .nav-link, .dropdown-item, .page-link):hover {
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) a:not(.btn, .badge, .nav-link, .dropdown-item, .page-link):hover {
+    color: #fff;
+}
+
+/*
  * Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7), dans la teinte primaire
  * assombrie : le jaune de la palette par défaut se voit mal sur fond blanc (WCAG 1.4.11).
  */

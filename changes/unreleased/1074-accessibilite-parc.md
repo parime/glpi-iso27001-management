@@ -15,7 +15,8 @@
     orange ou rouges lisibles ; badge GitHub de la sécurité du code plus contrasté.
   - Contrastes en thème sombre : messages rouges (« En panne depuis... », serveur injoignable),
     aides des champs, boutons des fiches et case « Sous-entités » éclaircis.
-  - Focus clavier net sur les boutons, liens et champs de la rubrique, en clair comme en sombre.
+  - Focus clavier net sur les boutons, liens et champs de la rubrique, en clair comme en sombre ;
+    liens survolés lisibles (la couleur de survol de GLPI est trop pâle).
   - Plus de lien vide pour un modèle de matériel sans nom (fin de vie constructeur).
   - Contrôle en CI : vingt-six pages de la rubrique ajoutées au test axe-core, contraste vérifié
     sur tout leur contenu, en clair et en sombre, et ordre des titres contrôlé.
