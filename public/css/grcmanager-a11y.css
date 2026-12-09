@@ -302,6 +302,26 @@ main#page:has(.grcmanager-audits) .btn-success {
     color: #b3d4f5 !important;
 }
 
+/*
+ * Palette auror_dark : score de préparation en rouge, vert ou orange vif (#d63939 sur #232e3c, 2,9:1)
+ * et empreintes en <code> du dossier de preuves (#535f71, 2,1:1), éclaircis dans la même teinte.
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-red, .text-danger):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ff9a9a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-green, .text-success):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #8fdc9c !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) :is(.text-orange, .text-warning, .text-yellow):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #ffc870 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-audits) code:not(.badge *) {
+    color: color-mix(in srgb, var(--tblr-pink, #d6336c) 40%, #fff);
+}
+
 [data-glpi-theme-dark="1"] .grcmanager-audits th.bg-azure-lt {
     color: #fff !important;
 }
