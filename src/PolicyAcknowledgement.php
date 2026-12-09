@@ -789,13 +789,14 @@ class PolicyAcknowledgement extends CommonGLPI
             return [];
         }
         $list = [];
+        $readerEntity = isset($_SESSION['glpiactive_entity']) ? (int) Session::getActiveEntity() : null;
         foreach (
             $DB->request([
                 'SELECT'     => [
                     'l.id AS line_id', 'l.date_acknowledged', 'c.id AS campaign_id', 'c.version', 'c.status',
                     'c.due_date', 'c.plugin_grcmanager_policies_id', 'p.title', 'p.description',
                     // Issue #882 : texte remis au lecteur (blocs conditionnels, texte figé à l'approbation).
-                    'p.status AS policy_status', 'p.approved_text',
+                    'p.status AS policy_status', 'p.approved_text', 'p.entities_id AS policy_entities_id',
                 ],
                 'FROM'       => self::LINES_TABLE . ' AS l',
                 'INNER JOIN' => [
@@ -826,11 +827,13 @@ class PolicyAcknowledgement extends CommonGLPI
                 'line_id'      => (int) $row['line_id'],
                 'policies_id'  => $policyId,
                 'title'        => (string) $row['title'],
+                // Issue #1429 : paragraphes réservés à une entité résolus selon l'entité active du lecteur.
                 'description'  => Policy::publishedTextOf([
                     'description'   => $row['description'],
                     'status'        => $row['policy_status'],
                     'approved_text' => $row['approved_text'],
-                ]),
+                    'entities_id'   => $row['policy_entities_id'],
+                ], $readerEntity),
                 'version'      => (string) $row['version'],
                 'due_date'     => (string) $row['due_date'],
                 'pending'      => $pending,
