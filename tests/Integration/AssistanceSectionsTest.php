@@ -90,9 +90,13 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
             CrisisExercise::class,
             CrisisContinuity::RECOVERY_PROGRAMME,
             CrisisMessageTemplate::class,
+            // Issue #862 : état des services, groupe « Communiquer » (affiché une fois activé).
+            \GlpiPlugin\Grcmanager\ServiceStatus::class,
         ], $pages);
-        // Issue #1329 : 7 onglets sur 7 au plus.
-        $this->assertLessThanOrEqual(Sections::MAX_PAGES, count($pages));
+        // Issue #1329 : 7 onglets au plus ; issue #862 : l'onglet replié de la BIA (processus et données
+        // métier) ne compte que pour un onglet de la barre.
+        // Barre réelle : l'onglet « Vue d'ensemble » de la page parente compte aussi (parcours des pages).
+        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(CrisisContinuity::class) + 1);
         foreach ($pages as $page) {
             $this->assertSame(['helpdesk', CrisisContinuity::class, $page], Menu::sectorPath($page), "$page");
         }
