@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #854 : retard des correctifs de sécurité (A.8.8, A.8.19), d'après l'inventaire de GLPI, dans
    les entités de la personne. Lecture seule : aucune mise à jour n'est lancée. #}
 {% macro rate_color(rate) %}{{ rate is null ? 'secondary' : (rate >= 95 ? 'success' : (rate >= 80 ? 'warning' : 'danger')) }}{% endmacro %}
@@ -68,7 +71,7 @@
    {# Délais cibles par criticité. #}
    <div class="card mb-3" id="grc-patch-targets">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ __('Target delays by criticality', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-adjustments me-2"></i>{{ __('Target delays by criticality', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="text-muted small">{{ __('The criticality of a computer comes from its C/I/A classification (tab of the computer form): the highest of the three levels counts. A computer that a network flow publishes on the Internet is critical. A computer is late when its last known patch is older than the delay of its criticality.', 'grcmanager') }}</p>
@@ -108,7 +111,7 @@
    {# Ordinateurs : retards d'abord, exposés sur Internet et critiques en tête. #}
    <div class="card mb-3" id="grc-patch-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Patch status by computer', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-list-details me-2"></i>{{ __('Patch status by computer', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       {% if rows is empty %}

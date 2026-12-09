@@ -233,3 +233,95 @@ main#page:has(.grcmanager-section-nav, .grcmanager-page-help-toggle, [class*="gr
 [data-glpi-theme="auror_dark"] .grcmanager-section-subnav .nav-link.active {
     color: #fff;
 }
+
+/*
+ * Parc et sécurité technique (#1074) : page d'accueil de Parc > Sécurité du parc et ses écrans
+ * (vulnérabilités, fin de vie, correctifs, licences, contrôles techniques, conformité de configuration
+ * et des postes, cloud, chiffrement, journalisation, supervision, sauvegardes, messagerie, surface
+ * d'attaque, flux réseau, sécurité physique, développement et code), import EDR, fiches et onglets
+ * de fiche (Sécurité 360°...), repérés par la classe grcmanager-parc posée sur leurs gabarits.
+ * Thème clair : boutons « contour » primaire, avertissement et danger de la palette par défaut de
+ * GLPI (jaune #fec95c, orange #f59f00 ou rouge #d63939 sur blanc ou gris très clair, 1,4:1 à 4,3:1)
+ * assombris dans la même teinte ; bouton plein « succès » (blanc sur #2fb344, 2,6:1) et textes
+ * verts, orange et rouges hors badges (chiffres clés, « En panne depuis... ») assombris de même
+ * (WCAG 1.4.3, RGAA 3.2).
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.btn-outline-success, .btn-ghost-success) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 60%, #000);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 60%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.text-success, .text-green):not(.badge, .badge *, .ti) {
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 60%, #000) !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.text-warning, .text-yellow, .text-orange):not(.badge, .badge *, .ti) {
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000) !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-parc) :is(.text-danger, .text-red):not(.badge, .badge *, .ti) {
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000) !important;
+}
+
+/* Bouton plein « succès » (« Surveiller » des logiciels à surveiller), en clair comme en sombre. */
+main#page:has(.grcmanager-parc) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: color-mix(in srgb, var(--tblr-success, #2fb344) 70%, #000);
+    --tblr-btn-border-color: color-mix(in srgb, var(--tblr-success, #2fb344) 70%, #000);
+    color: #fff;
+    background-color: color-mix(in srgb, var(--tblr-success, #2fb344) 70%, #000);
+}
+
+/*
+ * Thème sombre : rouge de Tabler sous 4,5:1 (« En panne depuis... » d'Uptime Kuma, serveur Zabbix
+ * injoignable : #d63939 sur #242323, 3,4:1) et textes « emphasis » de Bootstrap restés foncés :
+ * teintes pâles de la même couleur hors badges, qui gardent leurs propres couleurs. Case
+ * « Sous-entités » de l'en-tête des fiches, dans un badge (#888 sur #333232, 3,6:1).
+ */
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) :is(.text-danger, .text-red, .text-danger-emphasis):not(.badge, .badge *, .ti) {
+    color: #ffb3b3 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) .text-warning-emphasis:not(.badge, .badge *) {
+    color: #ffd88a !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) .text-success-emphasis:not(.badge, .badge *) {
+    color: #a3e4b0 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) :is(.text-info-emphasis, .text-primary-emphasis):not(.badge, .badge *) {
+    color: #b3d4f5 !important;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) .is_recursive-toggle .form-check-label {
+    color: var(--grcmanager-dark-secondary);
+}
+
+/*
+ * Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7), dans la teinte primaire
+ * assombrie : le jaune de la palette par défaut se voit mal sur fond blanc (WCAG 1.4.11).
+ */
+main#page:has(.grcmanager-parc) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(.grcmanager-parc) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
+    outline-color: #fff;
+}

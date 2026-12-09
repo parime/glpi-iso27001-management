@@ -12,9 +12,12 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #144, phase 3 : vue zone × zone de la matrice des flux (registre sensible) #}
 <div class="card mb-3"><div class="card-body">
-   <h3 class="card-title"><i class="ti ti-grid-dots me-1"></i>{{ title }}</h3>
+   <h2 class="card-title h3"><i class="ti ti-grid-dots me-1"></i>{{ title }}</h2>
    <p>{{ __('Each cell counts the active flows from a source zone (row) to a destination zone (column). Its colour is the most serious check of its flows: red for a blocking gap, yellow for a gap to fix. Click a cell to list its flows. Grouped by site, zones are gathered by the start of their name, before the first "_", "-" or space.', 'grcmanager') }}
       {{ __('Grouped by GLPI location, each end is placed in the site entered on the flow, or else in the location of its linked asset. A site filter keeps only the flows that start or end in this site or one of its sub-locations.', 'grcmanager') }}</p>
    <form method="get" action="{{ matrix_url }}" class="d-flex flex-wrap align-items-center gap-2">
@@ -70,7 +73,7 @@
 
 {% if source is not null and destination is not null %}
    <div class="card" id="flows"><div class="card-body">
-      <h4 class="card-title">{{ source }} → {{ destination }}</h4>
+      <h3 class="card-title h4">{{ source }} → {{ destination }}</h3>
       {% if selected is empty %}
          <p class="text-muted mb-0">{{ __('No active flow in this cell.', 'grcmanager') }}</p>
       {% else %}

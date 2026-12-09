@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #781 : détail d'un résultat OpenSCAP (règles en échec) et historique de la machine. #}
 {% import '@grcmanager/_configuration_compliance_macros.html.twig' as cc %}
 
@@ -20,13 +23,13 @@
 
    <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title">
+         <h2 class="card-title h3">
             {% if report.computer_url %}
                <a href="{{ report.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ report.computer_name }}</a>
             {% else %}
                <span class="badge bg-warning-subtle text-warning-emphasis me-1"><i class="ti ti-link-off me-1"></i>{{ __('Not matched', 'grcmanager') }}</span>{{ report.hostname }}
             {% endif %}
-         </h3>
+         </h2>
          <div class="card-actions">{{ cc.rate(report) }} {{ cc.trend(report.trend) }}</div>
       </div>
       <div class="card-body">
@@ -72,7 +75,7 @@
    </div>
 
    <div class="card mb-3" id="grc-config-failures">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Failed rules', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-list-check me-2"></i>{{ __('Failed rules', 'grcmanager') }}</h2></div>
       {% if failures is empty %}
          <div class="card-body text-muted small"><i class="ti ti-circle-check text-success me-1"></i>{{ __('No failed rule in this scan.', 'grcmanager') }}</div>
       {% else %}
@@ -98,7 +101,7 @@
    </div>
 
    <div class="card mb-3" id="grc-config-history">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Scan history of this machine', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-history me-2"></i>{{ __('Scan history of this machine', 'grcmanager') }}</h2></div>
       <div class="table-responsive">
          <table class="table table-sm table-vcenter card-table">
             <thead><tr>

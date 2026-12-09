@@ -12,15 +12,18 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #1039 : page d'accueil de Parc > Sécurité du parc (GlpiPlugin\Grcmanager\AssetSecurity).
    Les écrans de la rubrique en cartes groupées par thème ; seuls ceux que le profil peut ouvrir. #}
 <div class="container-fluid my-2" id="grc-asset-security-home">
    {% for group in groups %}
       <section class="mb-4" aria-labelledby="grc-asset-group-{{ group.key }}">
-         <h3 class="h4 d-flex align-items-center mb-1" id="grc-asset-group-{{ group.key }}">
+         <h2 class="h4 d-flex align-items-center mb-1" id="grc-asset-group-{{ group.key }}">
             <span class="avatar avatar-sm bg-primary-subtle text-primary-emphasis me-2" aria-hidden="true"><i class="{{ group.icon }}"></i></span>{{ group.label }}
             <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ group.cards|length }}</span>
-         </h3>
+         </h2>
          {% if group.description %}<p class="text-muted small mb-2">{{ group.description }}</p>{% endif %}
          <div class="row row-cards">
             {% for card in group.cards %}

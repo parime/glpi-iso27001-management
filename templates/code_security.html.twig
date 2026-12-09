@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #858 : sécurité du code des applications du registre, lue dans GitHub et GitLab (A.8.28, A.8.29),
    applications des entités de la personne. Lecture seule : rien n'est modifié chez GitHub ni GitLab ; les jetons
    ne sont jamais réaffichés et la valeur d'un secret exposé n'est jamais lue. #}
@@ -57,7 +60,7 @@
    {# Applications et leurs dépôts. #}
    <div class="card mb-3" id="grc-cs-repositories">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-git-branch me-2"></i>{{ __('Applications and their repositories', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-git-branch me-2"></i>{{ __('Applications and their repositories', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ repositories|length }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">
@@ -107,7 +110,7 @@
    {# Alertes ouvertes : secrets prioritaires, alertes en retard, gravité, ancienneté. #}
    <div class="card mb-3" id="grc-cs-alerts">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-bug me-2"></i>{{ __('Open alerts', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-bug me-2"></i>{{ __('Open alerts', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_alerts }}</span></div>
       </div>
       <div class="card-body small pb-0">
@@ -130,7 +133,7 @@
    {# Délais de la politique de correction. #}
    <div class="card mb-3" id="grc-cs-policy">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-calendar-time me-2"></i>{{ __('Remediation deadlines', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-calendar-time me-2"></i>{{ __('Remediation deadlines', 'grcmanager') }}</h2>
       </div>
       <div class="card-body small">
          <p class="text-muted mb-2">{{ __('The deadlines are those of the vulnerability remediation policy of the plugin, counted from the day the alert was opened. An exposed secret must be revoked at once: it takes the shortest deadline (actively exploited vulnerabilities).', 'grcmanager') }}</p>
@@ -146,7 +149,7 @@
       ici, l'état de la dernière lecture et les boutons d'usage. #}
    <div class="card mb-3" id="grc-cs-connection">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to GitHub, GitLab and Forgejo / Gitea (read only)', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to GitHub, GitLab and Forgejo / Gitea (read only)', 'grcmanager') }}</h2>
          <div class="card-actions">
             {% if connection.configured %}
                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
@@ -165,7 +168,7 @@
             {% endif %}
          </p>
          <p class="small mb-2">
-            {% if connection.has_github %}<span class="badge bg-dark-subtle text-dark-emphasis me-1"><i class="ti ti-brand-github me-1"></i>GitHub</span>{% endif %}
+            {% if connection.has_github %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-brand-github me-1" aria-hidden="true"></i>GitHub</span>{% endif %}
             {% if connection.has_gitlab %}<span class="badge bg-orange-subtle text-orange-emphasis me-1"><i class="ti ti-brand-gitlab me-1"></i>GitLab</span>{% endif %}
             {% if connection.has_forgejo %}<span class="badge bg-teal-subtle text-teal-emphasis me-1"><i class="ti ti-brand-git me-1"></i>Forgejo / Gitea</span>{% endif %}
             {% if connection.enabled %}<span class="badge bg-azure-subtle text-azure-emphasis me-1"><i class="ti ti-clock-play me-1"></i>{{ __('Read automatically every day (automatic action "codesecurity")', 'grcmanager') }}</span>{% endif %}

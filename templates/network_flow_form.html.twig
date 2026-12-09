@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css). #}
+   <div class="grcmanager-parc" hidden></div>
    {% if is_new and prefilled %}
       {# Issue #909 : formulaire pré-rempli par une autre page (bouton « Proposer le flux » de l'inventaire Docker) #}
       <div class="col-12 mb-3">

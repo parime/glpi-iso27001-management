@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #781 : conformité de configuration (A.8.9) d'après les résultats OpenSCAP importés, dans les
    entités de la personne. Rien n'est modifié dans GLPI ni sur les machines. Issue #933 : résultats de
    Lynis, dossier surveillé, liste filtrée par la carte du tableau de bord (gravité haute). #}
@@ -65,7 +68,7 @@
    {# Import d'un fichier de résultats. #}
    {% if can_manage %}
       <div class="card mb-3" id="grc-config-import">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2"></i>{{ __('Import scan results (OpenSCAP, Lynis)', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-file-upload me-2"></i>{{ __('Import scan results (OpenSCAP, Lynis)', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="small mb-2">{{ __('Run the scan on the machine, then import the results file: XCCDF or ARF file of OpenSCAP (one file can hold several machines), or the lynis-report.dat or lynis.log file of Lynis. Each result is matched to the GLPI computer of the same name.', 'grcmanager') }}</p>
             <div class="row g-2 mb-2">
@@ -102,7 +105,7 @@
 
    {# Dernière analyse de chaque ordinateur, les plus faibles d'abord. #}
    <div class="card mb-3" id="grc-config-list">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-device-desktop me-2"></i>{{ __('Last scan of each computer', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-device-desktop me-2"></i>{{ __('Last scan of each computer', 'grcmanager') }}</h2></div>
       {% if high_only %}
          <div class="alert alert-info m-2 mb-0 d-flex flex-wrap align-items-center gap-2" id="grc-config-high-filter">
             <i class="ti ti-filter"></i>{{ __('Only the computers with a high severity rule failed are shown.', 'grcmanager') }}
@@ -124,7 +127,7 @@
                   <th class="text-end">{{ __('Change', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Rules failed', 'grcmanager') }}</th>
                   <th>{{ __('Ticket', 'grcmanager') }}</th>
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                {% for row in rows %}
@@ -161,7 +164,7 @@
    {# Résultats non rapprochés : aucun ordinateur visible ne porte ce nom. #}
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-config-unmatched">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-link-off me-2 text-warning"></i>{{ __('Scan results not matched to a computer', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-link-off me-2 text-warning"></i>{{ __('Scan results not matched to a computer', 'grcmanager') }}</h2></div>
          <div class="card-body small text-muted pb-0">{{ __('No computer you can see bears this name, or several do. Check the name of the computer in GLPI, or choose it here.', 'grcmanager') }}</div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">
@@ -171,7 +174,7 @@
                   <th>{{ __('Scan date', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Compliance', 'grcmanager') }}</th>
                   {% if can_manage %}<th>{{ __('Match to a computer', 'grcmanager') }}</th>{% endif %}
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                {% for row in unmatched %}
@@ -201,7 +204,7 @@
 
    {# Règles en échec les plus fréquentes sur les dernières analyses. #}
    <div class="card mb-3" id="grc-config-top-rules">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Most frequent failed rules', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-list-numbers me-2"></i>{{ __('Most frequent failed rules', 'grcmanager') }}</h2></div>
       {% if top_rules is empty %}
          <div class="card-body text-muted small">{{ __('No failed rule in the last scans.', 'grcmanager') }}</div>
       {% else %}

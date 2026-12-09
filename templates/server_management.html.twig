@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #843 : contrôleurs de gestion des serveurs (iLO, iDRAC, XClarity, IPMI), entités de la personne.
    Redfish en lecture seule ; le mot de passe n'est jamais réaffiché. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -90,7 +93,7 @@
    {# Contrôleurs : écarts graves d'abord. #}
    <div class="card mb-3" id="grc-bmc-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-server-cog me-2"></i>{{ __('Controllers and their gaps', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-server-cog me-2"></i>{{ __('Controllers and their gaps', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('A controller is matched with a computer of GLPI by the serial number of the server, or by the server chosen by hand. Gaps are only reported: nothing is changed on the controller. Hover a gap to see what to do.', 'grcmanager') }}</div>
@@ -190,7 +193,7 @@
    {# Comptes locaux des contrôleurs : revue des accès privilégiés (A.8.2). #}
    <div class="card mb-3" id="grc-bmc-accounts">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Local accounts of the controllers', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-users me-2"></i>{{ __('Local accounts of the controllers', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ s.accounts }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Accounts read on each controller, to review in the privileged access review: an account of a controller gives full control of the server, even switched off.', 'grcmanager') }}</div>
@@ -239,7 +242,7 @@
    {# Serveurs physiques sans contrôleur connu. #}
    <div class="card mb-3" id="grc-bmc-without">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-server-off me-2"></i>{{ __('Physical servers without a known controller', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-server-off me-2"></i>{{ __('Physical servers without a known controller', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_without }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Computers of GLPI seen as servers (type or operating system) and not virtual (model or manufacturer), for which no controller is declared. A controller nobody knows is never updated nor reviewed.', 'grcmanager') }}</div>
@@ -273,7 +276,7 @@
       {# Déclaration ou modification d'un contrôleur lu par Redfish. #}
       <div class="card mb-3" id="grc-bmc-form">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-{{ edit ? 'pencil' : 'plus' }} me-2"></i>{{ edit ? __('Edit the controller %s', 'grcmanager')|format(edit.name) : __('Declare a controller read by Redfish', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-{{ edit ? 'pencil' : 'plus' }} me-2"></i>{{ edit ? __('Edit the controller %s', 'grcmanager')|format(edit.name) : __('Declare a controller read by Redfish', 'grcmanager') }}</h2>
          </div>
          <form method="post" action="{{ action }}" autocomplete="off">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -322,7 +325,7 @@
       {# Import CSV des contrôleurs sans Redfish. #}
       <div class="card mb-3" id="grc-bmc-import">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import controllers without Redfish (CSV)', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-file-import me-2"></i>{{ __('Import controllers without Redfish (CSV)', 'grcmanager') }}</h2>
          </div>
          <form method="post" action="{{ action }}" enctype="multipart/form-data">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">

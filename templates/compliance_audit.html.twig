@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #162 : audit de conformité technique, score par référentiel et écarts #}
 {% macro score_class(score) %}{{ score is null ? 'bg-secondary-lt' : (score >= 90 ? 'bg-green-lt' : (score >= 70 ? 'bg-orange-lt' : 'bg-red-lt')) }}{% endmacro %}
 <div class="container-fluid">
@@ -71,7 +74,7 @@
             {% else %}
                <span class="badge {{ _self.score_class(c.rate) }}"><i class="ti ti-alert-triangle me-1"></i>{{ c.gap_count }} / {{ c.total }}</span>
             {% endif %}
-            <h4 class="card-title mb-0">{{ c.label }}</h4>
+            <h2 class="card-title mb-0 h4">{{ c.label }}</h2>
             <span class="ms-auto small text-muted">{{ c.references|join(' · ') }}</span>
          </div>
          <div class="card-body">

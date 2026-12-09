@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #836 : supervision lue dans Zabbix (A.8.16, A.8.6, A.5.30), actifs des entités de la personne.
    Lecture seule : rien n'est modifié dans Zabbix ; le jeton n'est jamais réaffiché. #}
 {% macro stat_card(id, icon, color, value, title, help) %}
@@ -57,7 +60,7 @@
    {# Actifs concernés : non supervisés d'abord, critiques en tête. #}
    <div class="card mb-3" id="grc-zabbix-assets">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-server-2 me-2"></i>{{ __('Assets and their monitoring', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-server-2 me-2"></i>{{ __('Assets and their monitoring', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">
@@ -134,7 +137,7 @@
    {# Problèmes de la période et problèmes ouverts. #}
    <div class="card mb-3" id="grc-zabbix-problems">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-alert-triangle me-2"></i>{{ __('Problems over the last %d days', 'grcmanager')|format(settings.period_days) }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-alert-triangle me-2"></i>{{ __('Problems over the last %d days', 'grcmanager')|format(settings.period_days) }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_problems }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Problems of severity Warning or higher, open ones first. A high-severity problem can be turned into a security incident or a ticket: it is only created when you click, never automatically.', 'grcmanager') }}</div>
@@ -209,7 +212,7 @@
    {% if sla_capable %}
    <div class="card mb-3" id="grc-zabbix-services">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Availability of the services (Zabbix SLA)', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-chart-line me-2"></i>{{ __('Availability of the services (Zabbix SLA)', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ services|length }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Availability measured by Zabbix over the current period of each SLA, compared with its objective (SLO). Link a service to the business process it supports to compare it with the continuity needs.', 'grcmanager') }}</div>
@@ -273,7 +276,7 @@
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-zabbix-unmatched">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-help-hexagon me-2"></i>{{ __('%s hosts not matched with a GLPI asset', 'grcmanager')|format(nms) }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-help-hexagon me-2"></i>{{ __('%s hosts not matched with a GLPI asset', 'grcmanager')|format(nms) }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_unmatched }}</span></div>
          </div>
          <div class="card-body small pb-0 text-muted">{{ __('Check them: the asset may be missing from the inventory, or named differently in GLPI and in %s.', 'grcmanager')|format(nms) }}</div>
@@ -307,7 +310,7 @@
    {# Dernière lecture et lecture sur clic ; la connexion se règle dans la configuration (issue #1042). #}
    <div class="card mb-3" id="grc-zabbix-connection">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to %s (read only)', 'grcmanager')|format(nms) }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to %s (read only)', 'grcmanager')|format(nms) }}</h2>
          <div class="card-actions">
             {% if connection.configured %}
                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
