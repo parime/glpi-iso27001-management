@@ -69,7 +69,7 @@ final class ParkCveTicket
      *
      * @return array<string, array{
      *     id: int, canonical_id: int, cve_id: string, tickets_id: int, machines: int, is_kev: bool,
-     *     resolved_notified: bool, open: bool
+     *     resolved_notified: bool, origin: string, seen_by_sync: bool, open: bool
      * }>
      */
     public static function ticketsByPair(): array
@@ -95,6 +95,8 @@ final class ParkCveTicket
                 'machines'          => (int) $row['machines'],
                 'is_kev'            => (bool) $row['is_kev'],
                 'resolved_notified' => (bool) $row['resolved_notified'],
+                'origin'            => ParkCveTicketRules::origin($row['origin'] ?? null),
+                'seen_by_sync'      => (bool) ($row['seen_by_sync'] ?? true),
                 'open'              => $row['ticket_status'] !== null && !$row['is_deleted']
                     && !in_array((int) $row['ticket_status'], $done, true),
             ];
@@ -129,9 +131,15 @@ final class ParkCveTicket
      * @param array<string, mixed> $row Ligne de ParkVulnerability::getVulnerabilityRows().
      * @param array<string, mixed>|null $entityCriteria Null pour la tâche planifiée (tout le parc) ;
      *        la restriction de la session pour une demande d'un utilisateur.
+     * @param string $origin ParkCveTicketRules::ORIGIN_* : un ticket demandé à la main n'est pas
+     *        encore vu par la tâche planifiée.
      */
-    public static function createTicket(array $row, ?array $entityCriteria = null): int
-    {
+    public static function createTicket(
+        array $row,
+        ?array $entityCriteria = null,
+        string $origin = ParkCveTicketRules::ORIGIN_AUTO
+    ): int {
+        $origin = ParkCveTicketRules::origin($origin);
         global $DB, $CFG_GLPI;
 
         $row = ParkRemediation::annotate([$row])[0];
@@ -195,6 +203,8 @@ final class ParkCveTicket
             'machines'          => count($machines),
             'is_kev'            => (int) $isKev,
             'resolved_notified' => 0,
+            'origin'            => $origin,
+            'seen_by_sync'      => (int) ($origin === ParkCveTicketRules::ORIGIN_AUTO),
             'date_creation'     => date('Y-m-d H:i:s'),
         ];
         $existing = self::ticketsByPair()[ParkCveTicketRules::pairKey($canonicalId, $cveId)] ?? null;
@@ -241,7 +251,7 @@ final class ParkCveTicket
         $criteria = ParkVulnerability::entityCriteria();
         foreach (ParkVulnerability::getVulnerabilityRows(false, $criteria) as $row) {
             if ($row['canonical_id'] === $canonicalId && $row['cve_id'] === $cveId) {
-                return self::createTicket($row, $criteria);
+                return self::createTicket($row, $criteria, ParkCveTicketRules::ORIGIN_MANUAL);
             }
         }
 
@@ -277,7 +287,12 @@ final class ParkCveTicket
             }
             $row = $byPair[$key] ?? null;
             if ($row === null) {
-                if (!$existing['resolved_notified']) {
+                // Un ticket demandé à la main n'est dit « résolu » qu'après que la tâche planifiée a
+                // vu sa CVE au moins une fois (#1266, point 4 de la réponse du 6 décembre).
+                if (
+                    !$existing['resolved_notified']
+                    && ParkCveTicketRules::resolvedNoticeDue($existing['origin'], $existing['seen_by_sync'])
+                ) {
                     $result['followups'] += ParkVulnerability::addFollowup($existing['tickets_id'], ['resolved'], 0);
                     $DB->update(self::TABLE, ['machines' => 0, 'resolved_notified' => 1], ['id' => $existing['id']]);
                 }
@@ -309,6 +324,7 @@ final class ParkCveTicket
                 'machines'          => $machines,
                 'is_kev'            => (int) $isKev,
                 'resolved_notified' => 0,
+                'seen_by_sync'      => 1,
             ], ['id' => $existing['id']]);
         }
 

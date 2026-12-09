@@ -38,6 +38,8 @@ final class ParkCveTicketTest extends GrcmanagerIntegrationTestCase
 
     private const CHECK_CPE = 'cpe:2.3:a:phpunitdemo:cvechecker:5.0:*:*:*:*:*:*:*';
 
+    private const ORIGIN_CPE = 'cpe:2.3:a:phpunitdemo:cveorigin:6.0:*:*:*:*:*:*:*';
+
     /**
      * @return list<int> Ordinateurs créés.
      */
@@ -318,6 +320,53 @@ final class ParkCveTicketTest extends GrcmanagerIntegrationTestCase
             $this->assertGreaterThan(0, $softwareTicket);
             $this->assertSame($softwareTicket, ParkCveTicket::ticketForPair($id, $other));
             $this->assertSame(0, $this->cveTicketOf($id, $other));
+        });
+    }
+
+    /**
+     * Étape 3, point 4 de la réponse du 6 décembre : un ticket demandé à la main (« manual ») ne
+     * reçoit le suivi « plus aucune machine vulnérable » qu'une fois sa CVE vue par la tâche
+     * planifiée ; un ticket de la tâche planifiée (« auto ») le reçoit comme avant.
+     */
+    public function testManualTicketIsResolvedOnlyAfterTheSyncSawItsCve(): void
+    {
+        $this->withSettings(ParkCveTicketRules::GROUPING_SOFTWARE, function (): void {
+            $name = 'PhpUnitDemo CveOrigin ' . random_int(1000, 9999);
+            $this->install($name, '6.0', 1);
+            $id = (int) ParkVulnerability::confirm($name, self::ORIGIN_CPE);
+            $cve = $this->cve(5.0);
+            ParkVulnerabilitySync::replaceParkCves($id, '6.0', [$cve]);
+
+            $ticketsId = ParkCveTicket::ticketForPair($id, $cve);
+            $this->assertGreaterThan(0, $ticketsId);
+            $state = ParkCveTicket::ticketsByPair()[ParkCveTicketRules::pairKey($id, $cve)];
+            $this->assertSame(ParkCveTicketRules::ORIGIN_MANUAL, $state['origin']);
+            $this->assertFalse($state['seen_by_sync']);
+
+            // La CVE disparaît avant tout passage de la tâche planifiée : pas de suivi « résolue ».
+            ParkVulnerabilitySync::replaceParkCves($id, '6.0', []);
+            ParkVulnerability::processTickets();
+            $this->assertSame(0, $this->followups($ticketsId));
+            $state = ParkCveTicket::ticketsByPair()[ParkCveTicketRules::pairKey($id, $cve)];
+            $this->assertFalse($state['resolved_notified']);
+
+            // Elle revient et la tâche planifiée la voit : toujours aucun suivi (rien n'a changé).
+            ParkVulnerabilitySync::replaceParkCves($id, '6.0', [$cve]);
+            ParkVulnerability::processTickets();
+            $this->assertSame(0, $this->followups($ticketsId));
+            $this->assertTrue(ParkCveTicket::ticketsByPair()[ParkCveTicketRules::pairKey($id, $cve)]['seen_by_sync']);
+
+            // Elle disparaît de nouveau : le suivi « résolue », une seule fois.
+            ParkVulnerabilitySync::replaceParkCves($id, '6.0', []);
+            ParkVulnerability::processTickets();
+            $this->assertSame(1, $this->followups($ticketsId));
+            ParkVulnerability::processTickets();
+            $this->assertSame(1, $this->followups($ticketsId));
+            $this->assertSame(
+                ParkCveTicketRules::ORIGIN_MANUAL,
+                ParkCveTicket::ticketsByPair()[ParkCveTicketRules::pairKey($id, $cve)]['origin'],
+                'L\'origine ne change pas au suivi.'
+            );
         });
     }
 

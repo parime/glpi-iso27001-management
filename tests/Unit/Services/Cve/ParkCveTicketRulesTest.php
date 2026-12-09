@@ -168,4 +168,28 @@ final class ParkCveTicketRulesTest extends TestCase
     {
         $this->assertSame($expected, ParkCveTicketRules::titleDetails($cvss, $isKev));
     }
+
+    public function testOriginFallsBackToAuto(): void
+    {
+        $this->assertSame(ParkCveTicketRules::ORIGIN_MANUAL, ParkCveTicketRules::origin('manual'));
+        $this->assertSame(ParkCveTicketRules::ORIGIN_AUTO, ParkCveTicketRules::origin('auto'));
+        $this->assertSame(ParkCveTicketRules::ORIGIN_AUTO, ParkCveTicketRules::origin(null));
+        $this->assertSame(ParkCveTicketRules::ORIGIN_AUTO, ParkCveTicketRules::origin('MANUAL'));
+    }
+
+    /** @return iterable<string, array{string, bool, bool}> */
+    public static function resolvedNoticeProvider(): iterable
+    {
+        yield 'automatique, vu' => [ParkCveTicketRules::ORIGIN_AUTO, true, true];
+        yield 'automatique, jamais vu (ligne d\'avant la colonne)' => [ParkCveTicketRules::ORIGIN_AUTO, false, true];
+        yield 'à la main, vu par la tâche planifiée' => [ParkCveTicketRules::ORIGIN_MANUAL, true, true];
+        yield 'à la main, jamais vu' => [ParkCveTicketRules::ORIGIN_MANUAL, false, false];
+        yield 'origine inconnue = automatique' => ['other', false, true];
+    }
+
+    #[DataProvider('resolvedNoticeProvider')]
+    public function testResolvedNoticeWaitsForTheSyncOnManualTickets(string $origin, bool $seen, bool $due): void
+    {
+        $this->assertSame($due, ParkCveTicketRules::resolvedNoticeDue($origin, $seen));
+    }
 }

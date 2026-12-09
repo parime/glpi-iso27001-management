@@ -34,10 +34,33 @@ final class ParkCveTicketRules
     /** Étape 3 : identifiants vérifiés au plus par demande (« Vérifier une CVE »). */
     public const MAX_CHECK = 5;
 
+    /** Ticket par CVE créé par la tâche planifiée. */
+    public const ORIGIN_AUTO = 'auto';
+
+    /** Étape 3 : ticket par CVE demandé depuis « Vérifier une CVE ». */
+    public const ORIGIN_MANUAL = 'manual';
+
     /** Regroupement enregistré, ramené au défaut s'il est inconnu. */
     public static function grouping(mixed $value): string
     {
         return $value === self::GROUPING_CVE ? self::GROUPING_CVE : self::GROUPING_SOFTWARE;
+    }
+
+    /** Origine enregistrée, ramenée à « auto » si elle est inconnue (lignes d'avant la colonne). */
+    public static function origin(mixed $value): string
+    {
+        return $value === self::ORIGIN_MANUAL ? self::ORIGIN_MANUAL : self::ORIGIN_AUTO;
+    }
+
+    /**
+     * Le suivi « plus aucune machine vulnérable » est-il dû quand le couple n'est plus dans le parc ?
+     * Toujours pour un ticket automatique ; pour un ticket demandé à la main, seulement une fois que
+     * la tâche planifiée a vu la CVE au moins une fois : avant cela, son absence ne prouve pas une
+     * correction (#1266, réponse du 6 décembre, point 4).
+     */
+    public static function resolvedNoticeDue(string $origin, bool $seenBySync): bool
+    {
+        return self::origin($origin) !== self::ORIGIN_MANUAL || $seenBySync;
     }
 
     /** Clé d'un couple (produit du catalogue, CVE). */
