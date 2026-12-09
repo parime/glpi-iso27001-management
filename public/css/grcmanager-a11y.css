@@ -368,6 +368,10 @@ main#page:has(.grcmanager-people) .btn-check:focus-visible + .btn {
 
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible,
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-people) .btn-check:focus-visible + .btn {
+    outline-color: #fff;
+}
+
+/*
  * 10. Gouvernance (#1068) : pages de la rubrique (exigences du SMSI, contexte, responsabilités,
  *     compétences et fonctions, politiques et procédures, formations, objectifs, revues de
  *     direction, dérogations, décisions déléguées), repérées par la classe grcmanager-governance
