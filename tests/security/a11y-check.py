@@ -62,15 +62,13 @@ CORE = [
     '.dashboard .main-label',
 ]
 # Contraste : badges du plugin et encadré d'aide, où qu'ils soient dans la page.
-CONTRAST_SCOPE = [
-    '.badge', '.grcmanager-page-help-toggle',
-    # Issue #1068 : rubrique « Gouvernance », cartes et boutons.
-    'main#page:has(.grcmanager-governance) .card', 'main#page:has(.grcmanager-governance) .btn',
 # Issue #1067 : rubrique « Mon espace », tout le contenu des cartes (lignes en retard comprises).
 CONTRAST_SCOPE = [
     '.badge', '.grcmanager-page-help-toggle', '#grc-myspace', '#grc-myspace-empty', '#grc-myspace-delegations',
     '#grc-personal-digest', '#grc-reportedrisk-form', '#grc-reportedrisk-mine', '.grc-evreq-mine',
     '#grc-evreq-mine-done',
+    # Issue #1068 : rubrique « Gouvernance », cartes et boutons.
+    'main#page:has(.grcmanager-governance) .card', 'main#page:has(.grcmanager-governance) .btn',
 ]
 # Issue #1076 : en thème sombre, aussi les éléments que la palette de GLPI rend trop pâles.
 DARK_SCOPE = [
