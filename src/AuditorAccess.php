@@ -352,6 +352,8 @@ class AuditorAccess extends CommonGLPI
     {
         if (Session::getCurrentInterface() === 'helpdesk') {
             Html::helpHeader($title);
+            // Issue #1067 : titre h1 de la page aussi dans l'interface simplifiée (WCAG 1.3.1, RGAA 9.1).
+            \GlpiPlugin\Grcmanager\Menu::pageTitle($title);
 
             return;
         }

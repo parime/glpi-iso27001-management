@@ -18,11 +18,14 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
    <input type="hidden" name="{{ links_marker }}" value="1">
    <input type="hidden" name="kind" value="{{ item.fields['kind'] }}">
 
    {% if is_party %}
-      {{ fields.smallTitle(__('Interested party', 'grcmanager'), 'ti ti-users-group') }}
+      {{ fields.smallTitle(__('Interested party', 'grcmanager'), 'ti ti-users-group', '', '', 2) }}
       {{ fields.textField('name', item.fields['name'], __('Name'), {
          'add_field_html': hints.hint(__('For example "Key account customers" or "Data protection authority". Leave empty to use the name of the supplier or group chosen below.', 'grcmanager')),
       }) }}
@@ -39,7 +42,7 @@
       }) }}
 
       {# Issue #771 : contact officiel (autorité, CSIRT, forces de l'ordre, groupe d'intérêt), A.5.5 et A.5.6. #}
-      {{ fields.smallTitle(__('Official contact (A.5.5, A.5.6)', 'grcmanager'), 'ti ti-address-book') }}
+      {{ fields.smallTitle(__('Official contact (A.5.5, A.5.6)', 'grcmanager'), 'ti ti-address-book', '', '', 2) }}
       {{ fields.checkboxField('is_official_contact', item.fields['is_official_contact'] ?? 0, _n('Official contact', 'Official contacts', 1, 'grcmanager'), {
          'id': 'grcmanager-is-official-contact',
          'add_field_html': hints.hint(__('Tick if your organization may have to contact this party officially (authority, CSIRT, police, insurer, special interest group). It then appears in the register of official contacts.', 'grcmanager')),
@@ -131,7 +134,7 @@
          });
       </script>
    {% else %}
-      {{ fields.smallTitle(__('Internal or external issue', 'grcmanager'), 'ti ti-world') }}
+      {{ fields.smallTitle(__('Internal or external issue', 'grcmanager'), 'ti ti-world', '', '', 2) }}
       {% if is_climate %}
          <div class="col-12">
             <div class="alert alert-info d-flex align-items-start">
@@ -151,7 +154,7 @@
       }) }}
    {% endif %}
 
-   {{ fields.smallTitle(__('Decision of the ISMS', 'grcmanager'), 'ti ti-scale') }}
+   {{ fields.smallTitle(__('Decision of the ISMS', 'grcmanager'), 'ti ti-scale', '', '', 2) }}
    {{ fields.dropdownArrayField('relevance', item.fields['relevance'] ?: 'to_assess', relevances, is_climate ? __('Is climate change relevant?', 'grcmanager') : __('Decision', 'grcmanager'), {
       'add_field_html': hints.hint(is_climate
          ? __('"Retained by the ISMS" means relevant; "Not retained" means not relevant. A justification is required in both cases.', 'grcmanager')
@@ -167,7 +170,7 @@
       'full_width': true,
    }) }}
 
-   {{ fields.smallTitle(__('Links with the ISMS', 'grcmanager'), 'ti ti-link') }}
+   {{ fields.smallTitle(__('Links with the ISMS', 'grcmanager'), 'ti ti-link', '', '', 2) }}
    {% set link_labels = {
       '_linked_risks': __('Related risks', 'grcmanager'),
       '_linked_obligations': __('Related obligations', 'grcmanager'),
@@ -184,7 +187,7 @@
       {% endif %}
    {% endfor %}
 
-   {{ fields.smallTitle(__('Follow-up', 'grcmanager'), 'ti ti-calendar-repeat') }}
+   {{ fields.smallTitle(__('Follow-up', 'grcmanager'), 'ti ti-calendar-repeat', '', '', 2) }}
    {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], _x('owner', 'Owner', 'grcmanager'), {
       'right': 'all',
    }) }}
