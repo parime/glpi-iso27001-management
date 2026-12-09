@@ -41,7 +41,11 @@ use Session;
  *   (front/servicestatus.php) : état de chaque service affiché (Opérationnel, Perturbé, Panne,
  *   Maintenance), message court, Problème GLPI et incident de sécurité liés, historique. Quand le
  *   Problème lié est résolu, la page propose de repasser le service en Opérationnel ; la
- *   disponibilité mesurée (Uptime Kuma #842, Zabbix #836) suggère un état. Rien n'est changé seul.
+ *   disponibilité mesurée (Uptime Kuma #842, Zabbix #836) suggère un état.
+ * - Lot 3 : si le réglage « retour automatique » est activé (désactivé par défaut), la résolution
+ *   du Problème lié repasse seule le service en Opérationnel (hook item_update de Problem), avec
+ *   une ligne d'historique marquée automatique, et les abonnés (#1398) sont prévenus par la même
+ *   notification GLPI. Rien n'est envoyé hors de GLPI.
  * - Réglages : configuration du plugin, onglet Risques et incidents (ServiceStatusBlock) :
  *   activation et services affichés (processus métier de la BIA).
  * - Interface simplifiée : bandeau sur l'accueil (hook display_central) quand un service de
@@ -56,6 +60,7 @@ class ServiceStatus extends ServiceStatusBase
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'service_status_enabled';
     public const PROCESSES_KEY = 'service_status_processes';
+    public const AUTO_KEY = 'service_status_auto_operational';
 
     /** Changements montrés dans l'historique de chaque service. */
     public const HISTORY_ROWS = 10;
@@ -121,15 +126,19 @@ class ServiceStatus extends ServiceStatusBase
     }
 
     /**
-     * @return array{enabled: bool, processes: list<int>}
+     * @return array{enabled: bool, processes: list<int>, auto: bool}
      */
     public static function settings(): array
     {
-        $values = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::ENABLED_KEY, self::PROCESSES_KEY]);
+        $values = Config::getConfigurationValues(
+            self::CONFIG_CONTEXT,
+            [self::ENABLED_KEY, self::PROCESSES_KEY, self::AUTO_KEY]
+        );
 
         return [
             'enabled'   => ($values[self::ENABLED_KEY] ?? '0') === '1',
             'processes' => Rules::parseIds($values[self::PROCESSES_KEY] ?? '[]'),
+            'auto'      => ($values[self::AUTO_KEY] ?? '0') === '1',
         ];
     }
 
@@ -150,6 +159,8 @@ class ServiceStatus extends ServiceStatusBase
             self::PROCESSES_KEY => Rules::encodeIds(array_merge($kept, $chosen)),
             // Issue #1398 : abonnements aux services (désactivés par défaut).
             ServiceStatusSubscription::ENABLED_KEY => empty($input['subscriptions']) ? '0' : '1',
+            // Lot 3 : retour automatique en Opérationnel à la résolution du Problème (désactivé par défaut).
+            self::AUTO_KEY                         => empty($input['auto_operational']) ? '0' : '1',
         ];
         Config::setConfigurationValues(self::CONFIG_CONTEXT, $settings);
         AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $settings]);
@@ -167,6 +178,7 @@ class ServiceStatus extends ServiceStatusBase
         return [
             'enabled'            => $settings['enabled'],
             'subscriptions'      => ServiceStatusSubscription::isSettingEnabled(),
+            'auto'               => $settings['auto'],
             'count'              => count($settings['processes']),
             'processes_dropdown' => BusinessProcess::dropdown([
                 'name'     => 'processes[]',
@@ -321,6 +333,7 @@ class ServiceStatus extends ServiceStatusBase
             $problem = self::problemInfo($problemsId);
             $incident = self::incidentInfo((int) ($row['plugin_grcmanager_securityincidents_id'] ?? 0));
             $suggested = Rules::suggestFromMonitors($monitors[$process['id']] ?? []);
+            $history = $row !== null ? self::history((int) $row['id']) : [];
             $service = [
                 'id'               => $process['id'],
                 'name'             => $process['name'],
@@ -344,7 +357,8 @@ class ServiceStatus extends ServiceStatusBase
                 'suggested_info'   => $suggested !== null ? $infos[$suggested] : null,
                 'monitor_count'    => count($monitors[$process['id']] ?? []),
                 'zabbix'           => $zabbix[$process['id']] ?? null,
-                'history'          => $row !== null ? self::history((int) $row['id']) : [],
+                'history'          => $history,
+                'automatic'        => $history !== [] && $history[0]['automatic'],
                 'rank'             => Rules::rank($status),
                 'subscriber_count' => count($subscribers[$process['id']] ?? []),
                 'subscribed'       => in_array($process['id'], $mine, true),
@@ -394,6 +408,7 @@ class ServiceStatus extends ServiceStatusBase
             'page_url'      => self::getSearchURL(),
             'subscriptions' => $subscriptions,
             'subscribe_url' => ServiceStatusSubscription::getPageURL(),
+            'auto'          => $settings['auto'],
         ];
     }
 
@@ -562,6 +577,8 @@ class ServiceStatus extends ServiceStatusBase
                 'message'     => (string) $row['message'],
                 'problems_id' => (int) $row['problems_id'],
                 'author'      => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
+                // Lot 3 : retour automatique à la résolution du Problème lié.
+                'automatic'   => (int) ($row['is_automatic'] ?? 0) === 1,
             ];
         }
 
@@ -622,8 +639,6 @@ class ServiceStatus extends ServiceStatusBase
      */
     public static function changeStatus(int $processId, array $input): bool
     {
-        global $DB;
-
         if (!self::isEnabled() || !self::canManage() || !in_array($processId, self::settings()['processes'], true)) {
             return false;
         }
@@ -679,21 +694,95 @@ class ServiceStatus extends ServiceStatusBase
         }
 
         if ($changed) {
-            $DB->insert(Tables::HISTORY, [
-                Tables::STATUS_FK => $item->getID(),
-                'entities_id'     => (int) $process->fields['entities_id'],
-                'status_before'   => $before,
-                'status'          => $status,
-                'message'         => $message,
-                'problems_id'     => $problemsId,
-                'users_id'        => (int) Session::getLoginUserID(),
-                'date_change'     => $_SESSION['glpi_currenttime'],
-            ]);
-            // Issue #1398 : les abonnés sont prévenus par une notification GLPI (état changé seulement).
-            ServiceStatusSubscription::notifyChange($item, $before);
+            self::recordChange($item, $before, false);
         }
 
         return true;
+    }
+
+    /**
+     * Ajoute la ligne d'historique du changement que $item vient d'enregistrer, puis prévient les
+     * abonnés (#1398, notification GLPI, seulement si l'état a changé).
+     */
+    private static function recordChange(self $item, string $before, bool $automatic): void
+    {
+        global $DB;
+
+        $DB->insert(Tables::HISTORY, [
+            Tables::STATUS_FK => $item->getID(),
+            'entities_id'     => (int) $item->fields['entities_id'],
+            'status_before'   => $before,
+            'status'          => (string) $item->fields['status'],
+            'message'         => (string) $item->fields['message'],
+            'problems_id'     => (int) $item->fields['problems_id'],
+            'users_id'        => (int) Session::getLoginUserID(),
+            'is_automatic'    => $automatic ? 1 : 0,
+            'date_change'     => $_SESSION['glpi_currenttime'],
+        ]);
+        ServiceStatusSubscription::notifyChange($item, $before);
+    }
+
+    /**
+     * Lot 3 (hook item_update de Problem) : le Problème vient de passer à Résolu ou Clos. Les services
+     * affichés qui lui sont liés et encore perturbés repassent en Opérationnel, si la fonction et le
+     * réglage « retour automatique » sont activés. Le message court est vidé (comme le retour proposé)
+     * et le Problème reste lié pour l'historique ; l'historique note la personne qui a résolu le
+     * Problème et le caractère automatique ; les abonnés reçoivent la notification habituelle.
+     *
+     * Aucun droit du plugin n'est demandé à la personne qui résout le Problème : c'est la conséquence
+     * d'une résolution que GLPI a déjà autorisée, décidée à l'avance par l'administrateur.
+     *
+     * @return int nombre de services repassés en Opérationnel
+     */
+    public static function onProblemUpdate(Problem $problem): int
+    {
+        global $DB;
+
+        if (!in_array('status', $problem->updates ?? [], true)) {
+            return 0;
+        }
+        $settings = self::settings();
+        if (!$settings['enabled'] || $settings['processes'] === []) {
+            return 0;
+        }
+        $after = (int) ($problem->fields['status'] ?? 0);
+        $before = (int) ($problem->oldvalues['status'] ?? 0);
+        $ids = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'status'],
+                'FROM'   => Tables::STATUSES,
+                'WHERE'  => [
+                    'problems_id'      => $problem->getID(),
+                    Tables::PROCESS_FK => $settings['processes'],
+                ],
+            ]) as $row
+        ) {
+            if (Rules::autoBackToOperational($settings['auto'], (string) $row['status'], $before, $after)) {
+                $ids[] = (int) $row['id'];
+            }
+        }
+        $done = 0;
+        foreach ($ids as $id) {
+            $item = new self();
+            if (!$item->getFromDB($id)) {
+                continue;
+            }
+            $previous = (string) $item->fields['status'];
+            $updated = $item->update([
+                'id'          => $id,
+                'status'      => Rules::OPERATIONAL,
+                'message'     => '',
+                'users_id'    => (int) Session::getLoginUserID(),
+                'date_status' => $_SESSION['glpi_currenttime'],
+            ]);
+            if ($updated) {
+                self::recordChange($item, $previous, true);
+                $done++;
+            }
+        }
+
+        return $done;
     }
 
     /**

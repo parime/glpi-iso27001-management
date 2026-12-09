@@ -123,7 +123,8 @@ final class ServiceStatusRules
 
     /**
      * Le Problème lié est résolu alors que le service est encore signalé perturbé : on propose de
-     * repasser le service en Opérationnel (jamais fait automatiquement).
+     * repasser le service en Opérationnel (automatique seulement si le réglage le demande, voir
+     * autoBackToOperational()).
      */
     public static function proposeBackToOperational(string $status, int $problemsId, ?int $problemStatus): bool
     {
@@ -131,6 +132,24 @@ final class ServiceStatusRules
             && $problemsId > 0
             && $problemStatus !== null
             && self::isProblemResolved($problemStatus);
+    }
+
+    /**
+     * Issue #862 (lot 3) : un Problème vient de passer à Résolu ou Clos. Le service qui lui est lié
+     * repasse seul en Opérationnel quand le réglage « retour automatique » est activé et que le
+     * service est encore perturbé (un service déjà opérationnel n'est pas touché, personne n'est
+     * prévenu deux fois). Un Problème qui était déjà résolu avant la mise à jour ne compte pas.
+     */
+    public static function autoBackToOperational(
+        bool $autoEnabled,
+        string $status,
+        int $problemStatusBefore,
+        int $problemStatusAfter
+    ): bool {
+        return $autoEnabled
+            && self::isDisrupted($status)
+            && !self::isProblemResolved($problemStatusBefore)
+            && self::isProblemResolved($problemStatusAfter);
     }
 
     /**

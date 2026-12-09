@@ -60,8 +60,9 @@ final class ServiceStatusFeature implements MenuPagesProvider, PageHelpProvider
                 'expected'  => __(
                     'As soon as an outage is confirmed, set the state of the service, write a short message and '
                         . 'link the GLPI problem that follows the outage. When the problem is solved, the page '
-                        . 'proposes to set the service back to operational. The availability measured by Uptime '
-                        . 'Kuma or Zabbix only suggests a state: nothing is changed without you.',
+                        . 'proposes to set the service back to operational, or does it alone and warns the '
+                        . 'subscribers if the automatic return is enabled in the settings. The availability '
+                        . 'measured by Uptime Kuma or Zabbix only suggests a state: nothing is changed without you.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, controls A.5.24, A.5.26 and A.5.30', 'grcmanager'),
