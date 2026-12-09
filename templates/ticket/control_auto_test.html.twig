@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1440 : contenu du ticket proposé pour un test automatique de mesure en échec. #}
+<p>{{ __('The automated test "%1$s" of control %2$s (%3$s) is failing.', 'grcmanager')|format(test, code, control_title) }}</p>
+<ul>
+   <li>{{ __('The test fails when', 'grcmanager') }} : {{ condition }}</li>
+   {% if failing_since %}<li>{{ __('Failing since', 'grcmanager') }} : {{ failing_since|formatted_date }}</li>{% endif %}
+   {% if value != '' %}<li>{{ __('Last value', 'grcmanager') }} : {{ value }}</li>{% endif %}
+</ul>
+<p>{{ __('Analyse the cause and decide on the actions that will make the test pass again, then record them in this ticket. Nothing was corrected automatically.', 'grcmanager') }}</p>
+<p><a href="{{ url }}">{{ url }}</a></p>
