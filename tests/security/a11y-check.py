@@ -62,6 +62,25 @@ DARK_SCOPE = [
     '.grcmanager-section-subnav',
 ]
 
+# Issue #1074 : rubrique « Parc et sécurité technique » (Parc > Sécurité du parc, import EDR et fiches),
+# ajoutée en fin de PAGES par un bloc à part. Le contraste y est vérifié sur tout le contenu de la page
+# (repère grcmanager-parc posé sur les gabarits de la rubrique), et l'ordre des titres y est contrôlé.
+PARC_PAGES = [
+    'assetsecurity.php', 'parkvulnerability.php', 'parkmachines.php', 'softwarewatch.php', 'scannerimport.php',
+    'hardwaremodeleol.php', 'patchcompliance.php', 'softwarelicensecompliance.php', 'complianceaudit.php',
+    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php',
+    'zabbixmonitoring.php', 'uptimekuma.php', 'virtualization.php', 'servermanagement.php', 'backupcoverage.php',
+    'maildomainsecurity.php', 'attacksurface.php', 'networkflow.matrix.php', 'networkflow.import.php',
+    'networkflow.form.php', 'physicalsecurityassessment.form.php', 'canonicalproduct.form.php',
+    'securedevelopment.php', 'codesecurity.php', 'productsbom.php', 'securityincidentedrimport.php',
+]
+PAGES += [page for page in PARC_PAGES if page not in PAGES]
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-parc)']
+# Pages où l'ordre des titres (heading-order, règle « moderate » pour axe-core) est aussi contrôlé ;
+# la liste est créée ici si aucun autre lot ne l'a encore fait.
+HEADING_PAGES = globals().get('HEADING_PAGES', [])
+HEADING_PAGES += PARC_PAGES + ['diskencryption.php', 'physicalsecurity.php']
+
 
 def axe_source():
     with urllib.request.urlopen(AXE_URL, timeout=60) as resp:
@@ -71,15 +90,15 @@ def axe_source():
     return data.decode('utf-8')
 
 
-RUN = """async ([core, rules, scope]) => {
+RUN = """async ([core, rules, scope, extra]) => {
   const headings = document.querySelectorAll('h1').length;
   const structural = await axe.run({exclude: core.map(s => [s])}, {
-    runOnly: {type: 'rule', values: rules}, resultTypes: ['violations']});
+    runOnly: {type: 'rule', values: rules.concat(extra)}, resultTypes: ['violations']});
   const present = scope.filter(s => document.querySelector(s));
   const contrast = present.length ? await axe.run({include: present.map(s => [s]), exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: ['color-contrast']}, resultTypes: ['violations']}) : {violations: []};
   const found = structural.violations.concat(contrast.violations)
-    .filter(v => v.impact === 'serious' || v.impact === 'critical')
+    .filter(v => v.impact === 'serious' || v.impact === 'critical' || extra.includes(v.id))
     .map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
   if (headings !== 1) {
     found.push({id: 'page-has-heading-one', impact: 'moderate', nodes: [headings + " titre(s) h1 au lieu d'un seul"]});
@@ -115,7 +134,8 @@ def main():
                 continue
             page.add_script_tag(content=axe)
             scope = CONTRAST_SCOPE + (DARK_SCOPE if THEME != 'default' else [])
-            for v in page.evaluate(RUN, [CORE, RULES, scope]):
+            extra = ['heading-order'] if name in HEADING_PAGES else []
+            for v in page.evaluate(RUN, [CORE, RULES, scope, extra]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
         browser.close()
