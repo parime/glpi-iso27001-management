@@ -51,7 +51,10 @@ final class ControlAutoTestRulesTest extends TestCase
         self::assertSame(Rules::PASSED, Rules::result(4.9, KriRules::RED, Rules::FAIL_THRESHOLD, 5.0, $higher));
         self::assertSame(Rules::FAILED, Rules::result(95.0, KriRules::GREEN, Rules::FAIL_THRESHOLD, 95.0, $lower));
         self::assertSame(Rules::PASSED, Rules::result(99.0, KriRules::GREEN, Rules::FAIL_THRESHOLD, 95.0, $lower));
-        self::assertSame(Rules::NOT_MEASURED, Rules::result(5.0, KriRules::GREEN, Rules::FAIL_THRESHOLD, null, $higher));
+        self::assertSame(
+            Rules::NOT_MEASURED,
+            Rules::result(5.0, KriRules::GREEN, Rules::FAIL_THRESHOLD, null, $higher)
+        );
     }
 
     public function testFailingSinceStartsOnTheFirstFailureAndEndsOnAPass(): void

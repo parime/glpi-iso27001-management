@@ -717,7 +717,10 @@ class ControlAutoTest extends CommonDBTM
                 $this->label()
             ),
             'description'           => sprintf(
-                __('The automated test "%1$s" of control %2$s has been failing since %3$s (condition: %4$s).', 'grcmanager'),
+                __(
+                    'The automated test "%1$s" of control %2$s has been failing since %3$s (condition: %4$s).',
+                    'grcmanager'
+                ),
                 $this->label(),
                 $code,
                 Html::convDate((string) ($this->fields['failing_since'] ?? $this->fields['last_check_date'] ?? '')),

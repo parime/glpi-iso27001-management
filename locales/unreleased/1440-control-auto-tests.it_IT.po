@@ -93,6 +93,9 @@ msgstr "Esempio: ogni portatile è cifrato"
 msgid "Failing since"
 msgstr "Non superato dal"
 
+msgid "Fix the cause, then check the test again, or open a corrective action."
+msgstr "Correggere la causa e verificare di nuovo il test, oppure aprire un'azione correttiva."
+
 msgid "History (evidence of monitoring)"
 msgstr "Cronologia (prova di monitoraggio)"
 
@@ -140,6 +143,9 @@ msgstr "Il test automatico «%1$s» del controllo %2$s (%3$s) non è superato."
 
 msgid "The automated test \"%1$s\" of control %2$s has been failing since %3$s (condition: %4$s)."
 msgstr "Il test automatico «%1$s» del controllo %2$s non è superato dal %3$s (condizione: %4$s)."
+
+msgid "The automated test has been failing since %s."
+msgstr "Il test automatico non è superato dal %s."
 
 msgid "The automated test is not failing: no non-conformity was opened."
 msgstr "Il test automatico è superato: nessuna non conformità è stata aperta."

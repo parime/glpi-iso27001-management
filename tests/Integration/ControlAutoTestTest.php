@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\ControlBlocker;
 use GlpiPlugin\Grcmanager\ControlAutoTest;
 use GlpiPlugin\Grcmanager\Install\ControlAutoTestTables;
 use GlpiPlugin\Grcmanager\Nonconformity;
@@ -218,6 +219,13 @@ final class ControlAutoTestTest extends GrcmanagerIntegrationTestCase
 
         $kri->recordValue(15, date('Y-m-d'));
         $test->evaluate(false);
+        $collected = ControlBlocker::collect($control->getID());
+        $blockers = $collected[$control->getID()]['blockers'] ?? [];
+        $this->assertContains(
+            $test->label(),
+            array_column($blockers, 'name'),
+            'Test en échec cité dans « Ce qui bloque cette mesure ».'
+        );
         $ticketsId = $test->createTicket();
         $this->assertGreaterThan(0, $ticketsId);
         $this->assertSame($ticketsId, $test->createTicket(), 'Ticket ouvert réutilisé.');
@@ -233,7 +241,9 @@ final class ControlAutoTestTest extends GrcmanagerIntegrationTestCase
     {
         $control = $this->control('A.8.24');
         // Source globale : actions de traitement en retard, au rouge dès 0.
-        $kri = $this->kri(['source' => 'overdue_treatment_actions', 'threshold_warning' => '0', 'threshold_critical' => '0']);
+        $kri = $this->kri([
+            'source' => 'overdue_treatment_actions', 'threshold_warning' => '0', 'threshold_critical' => '0',
+        ]);
         $active = ControlAutoTest::createFor($control, [
             'plugin_grcmanager_riskindicators_id' => $kri->getID(),
             'fail_level'                          => Rules::FAIL_RED,
@@ -307,7 +317,10 @@ final class ControlAutoTestTest extends GrcmanagerIntegrationTestCase
 
         $control = new Control();
         $this->assertTrue($control->getFromDBByCrit(['code' => $code, 'entities_id' => 0]));
-        $DB->update(Control::getTable(), ['users_id_tester' => $tester], ['id' => $control->getID()]);
+        $DB->update(Control::getTable(), [
+            'users_id_tester' => $tester,
+            'applicability'   => 'yes',
+        ], ['id' => $control->getID()]);
         $control->getFromDB($control->getID());
 
         return $control;

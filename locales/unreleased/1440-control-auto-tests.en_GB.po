@@ -93,6 +93,9 @@ msgstr "Example: every laptop is encrypted"
 msgid "Failing since"
 msgstr "Failing since"
 
+msgid "Fix the cause, then check the test again, or open a corrective action."
+msgstr "Fix the cause, then check the test again, or open a corrective action."
+
 msgid "History (evidence of monitoring)"
 msgstr "History (evidence of monitoring)"
 
@@ -140,6 +143,9 @@ msgstr "The automated test \"%1$s\" of control %2$s (%3$s) is failing."
 
 msgid "The automated test \"%1$s\" of control %2$s has been failing since %3$s (condition: %4$s)."
 msgstr "The automated test \"%1$s\" of control %2$s has been failing since %3$s (condition: %4$s)."
+
+msgid "The automated test has been failing since %s."
+msgstr "The automated test has been failing since %s."
 
 msgid "The automated test is not failing: no non-conformity was opened."
 msgstr "The automated test is not failing: no non-conformity was opened."

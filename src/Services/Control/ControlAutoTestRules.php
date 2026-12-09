@@ -208,7 +208,7 @@ final class ControlAutoTestRules
      * Synthèse d'un historique (du plus récent au plus ancien) : relevés réussis, en échec, non
      * mesurés, et taux de réussite sur les relevés mesurés (null sans relevé mesuré).
      *
-     * @param list<array{result: string}> $history
+     * @param list<array<string, mixed>> $history
      * @return array{passed: int, failed: int, not_measured: int, rate: ?int}
      */
     public static function summarize(array $history): array
