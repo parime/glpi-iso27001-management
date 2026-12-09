@@ -12,13 +12,16 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #603 : onglet « Comparaison » d'une campagne : niveaux actuels de deux campagnes de la même
    entité, mesure par mesure (la plus ancienne à gauche). #}
 {% set level_classes = {0: 'bg-red-subtle text-red-emphasis', 1: 'bg-red-subtle text-red-emphasis', 2: 'bg-orange-subtle text-orange-emphasis', 3: 'bg-yellow-subtle text-yellow-emphasis', 4: 'bg-lime-subtle text-lime-emphasis', 5: 'bg-green-subtle text-green-emphasis'} %}
 
 <div class="card" id="grc-maturity-compare">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-columns me-2"></i>{{ __('Comparison of two campaigns', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-columns me-2"></i>{{ __('Comparison of two campaigns', 'grcmanager') }}</h2>
    </div>
    <div class="card-body">
       {% if others is empty %}

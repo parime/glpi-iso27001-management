@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1071 : repère de la rubrique « Audits et amélioration » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-audits" hidden></div>
 {# Issue #606 : onglet « Grille d'audit » d'un audit interne : une ligne par exigence auditée
    (question, audité, preuves examinées, résultat, commentaire, constat), ajout depuis les exigences
    du SMSI, les mesures de l'Annexe A ou un référentiel, points libres, modèles de grille. #}
@@ -28,7 +31,7 @@
    <div class="col-12">
       <div class="card">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Audit checklist', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Audit checklist', 'grcmanager') }}</h2>
             <div class="card-actions d-flex flex-wrap gap-1 align-items-center">
                <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-checklist-progress" title="{{ __('Lines with a result', 'grcmanager') }}"><i class="ti ti-chart-pie me-1"></i>{{ __('%1$d of %2$d audited', 'grcmanager')|format(summary.audited, summary.total) }}</span>
                {% for key, result in results %}
@@ -151,7 +154,7 @@
    {# ---------------------------------------------------------------- Ajout d'exigences #}
    <div class="col-12 col-xl-7">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Add requirements to audit', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Add requirements to audit', 'grcmanager') }}</h2></div>
          <div class="card-body">
             {% if catalog_options is empty %}
                <div class="alert alert-info mb-3"><i class="ti ti-info-circle me-1"></i>{{ __('Every proposed requirement is already in the checklist.', 'grcmanager') }}</div>
@@ -188,7 +191,7 @@
    {# ---------------------------------------------------------------- Modèles #}
    <div class="col-12 col-xl-5">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-template me-2"></i>{{ __('Checklist templates', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-template me-2"></i>{{ __('Checklist templates', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="text-muted small">{{ __('A template keeps the requirements and the questions of a checklist, never the answers. Reuse it from one audit to the next, for example "Annual access control audit".', 'grcmanager') }}</p>
             {% if templates is not empty %}

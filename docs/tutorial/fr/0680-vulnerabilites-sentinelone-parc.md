@@ -9,7 +9,7 @@ logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
    console qui répond lentement).
 2. Après chaque lecture de SentinelOne (tâche automatique ou lecture à la demande), ouvrez Parc >
    Sécurité du parc > **Vulnérabilités du parc**. Le cadre **Détectées sur les ordinateurs
-   (SentinelOne)** donne une ligne par ordinateur et par CVE, avec les applications touchées, le
+   (SentinelOne, Defender for Endpoint)** donne une ligne par ordinateur et par CVE, avec les applications touchées, le
    score CVSS, l'EPSS, le badge KEV et la date de première détection.
 3. Une même CVE vue sur le même ordinateur par SentinelOne et par Wazuh, ou aussi trouvée par la
    veille des logiciels, reste une seule ligne : la colonne **Sources** les liste toutes.

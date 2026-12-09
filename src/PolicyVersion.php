@@ -25,6 +25,8 @@ use GlpiPlugin\Grcmanager\Compat\Base\PolicyVersionBase;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditionalText;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use Group;
 use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
@@ -882,6 +884,9 @@ class PolicyVersion extends PolicyVersionBase
 
     private static function renderFrozenHtml(Policy $policy, self $version): string
     {
+        $source = (string) ($policy->fields['description'] ?? '');
+        $renderedText = (string) ($version->fields['rendered_text'] ?? $policy->renderedText());
+
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/policy_version.html.twig', [
             'report_title'       => sprintf(
                 __('%1$s, version %2$s', 'grcmanager'),
@@ -896,8 +901,14 @@ class PolicyVersion extends PolicyVersionBase
                     ? getUserName((int) $policy->fields['users_id'])
                     : '',
                 // Issue #882 : texte rendu (blocs conditionnels appliqués), celui de l'écran.
-                'description' => (string) ($version->fields['rendered_text'] ?? $policy->renderedText()),
+                'description' => $renderedText,
+                // Issue #1429 : paragraphes réservés à une entité signalés comme tels.
+                'lines'       => PolicyConditions::documentLines($renderedText),
             ],
+            // Issue #1429 : blocs masqués par leurs conditions, notés en pied de document.
+            'hidden_blocks'      => PolicyConditionalText::hasMarkers($source)
+                ? PolicyConditions::preview($source)['hidden']
+                : 0,
             'documents'          => self::policyDocuments($policy->getID()),
             'requested_by'       => getUserName((int) $version->fields['users_id']),
             'requested_at'       => Html::convDateTime($version->fields['date_creation']),

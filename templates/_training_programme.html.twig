@@ -110,7 +110,7 @@
                 {% if c.is_late %}<span class="badge bg-red-lt"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Late', 'grcmanager') }}</span>{% endif %}
               </td>
               <td>{{ c.done }} / {{ c.total }}</td>
-              <td>{% if c.rate.rate is not null %}{{ c.rate.passed }} / {{ c.rate.assessed }} ({{ c.rate.rate }} %){% endif %}</td>
+              <td>{% if c.rate.masked %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Not enough respondents to show a rate', 'grcmanager') }}</span>{% elseif c.rate.rate is not null %}{{ c.rate.passed }} / {{ c.rate.assessed }} ({{ c.rate.rate }} %){% endif %}</td>
               <td>{{ c.reminders }}</td>
             </tr>
           {% endfor %}

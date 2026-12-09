@@ -30,9 +30,9 @@
 {% endmacro %}
 {% macro axis(title, icon, values, labels) %}
    <div class="col-md-6 col-xl-3"><div class="card h-100">
-      <div class="card-header"><h3 class="card-title"><i class="{{ icon }} me-1"></i>{{ title }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="{{ icon }} me-1"></i>{{ title }}</h2></div>
       <table class="table table-sm card-table mb-0">
-         <thead><tr><th></th><th class="text-end">{{ __('Open', 'grcmanager') }}</th><th class="text-end">{{ __('Overdue', 'grcmanager') }}</th></tr></thead>
+         <thead><tr><th><span class="visually-hidden">{{ title }}</span></th><th class="text-end">{{ __('Open', 'grcmanager') }}</th><th class="text-end">{{ __('Overdue', 'grcmanager') }}</th></tr></thead>
          <tbody>
          {% for key, v in values %}
             <tr>
@@ -48,7 +48,7 @@
    </div></div>
 {% endmacro %}
 
-<div id="grc-gap-stock">
+<div id="grc-gap-stock" class="grcmanager-audits">
    <form method="get" action="{{ url }}" class="card mb-3" id="grc-gap-stock-filters">
       <div class="card-body row g-2 align-items-end">
          <div class="col-6 col-md-2">
@@ -129,7 +129,7 @@
 
    <div class="row row-cards mb-3">
       <div class="col-md-4"><div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-hourglass me-1"></i>{{ __('Age of open gaps', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-hourglass me-1"></i>{{ __('Age of open gaps', 'grcmanager') }}</h2></div>
          <table class="table table-sm card-table mb-0" id="grc-gap-ages">
             {% for key, label in labels.ages %}
                {% set acolor = key == '180+' ? 'danger' : (key == '91-180' ? 'warning' : 'secondary') %}
@@ -138,10 +138,10 @@
          </table>
       </div></div>
       <div class="col-md-8"><div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-line me-1"></i>{{ __('Monthly trend', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-line me-1"></i>{{ __('Monthly trend', 'grcmanager') }}</h2></div>
          <div class="table-responsive">
             <table class="table table-sm card-table mb-0" id="grc-gap-trend">
-               <thead><tr><th>{{ __('Month', 'grcmanager') }}</th><th class="text-end">{{ __('Opened', 'grcmanager') }}</th><th class="text-end">{{ __('Closed', 'grcmanager') }}</th><th class="text-end">{{ __('Backlog at month end', 'grcmanager') }}</th><th class="w-50"></th></tr></thead>
+               <thead><tr><th>{{ __('Month', 'grcmanager') }}</th><th class="text-end">{{ __('Opened', 'grcmanager') }}</th><th class="text-end">{{ __('Closed', 'grcmanager') }}</th><th class="text-end">{{ __('Backlog at month end', 'grcmanager') }}</th><th class="w-50"><span class="visually-hidden">{{ __('Monthly trend', 'grcmanager') }}</span></th></tr></thead>
                <tbody>
                {% for p in s.trend %}
                   <tr>
@@ -159,7 +159,7 @@
    </div>
 
    <div class="card">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('Open gaps, most overdue first', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('Open gaps, most overdue first', 'grcmanager') }}</h2></div>
       <div class="table-responsive">
          <table class="table table-sm table-hover card-table mb-0" id="grc-gap-open-list">
             <thead><tr>

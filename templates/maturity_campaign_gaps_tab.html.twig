@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #603 : onglet « Écarts » d'une campagne : écarts (cible moins actuel) du plus grand au plus
    petit, filtrables par référentiel, thème et responsable, radar par thème et action par écart. #}
 {% set level_classes = {0: 'bg-red-subtle text-red-emphasis', 1: 'bg-red-subtle text-red-emphasis', 2: 'bg-orange-subtle text-orange-emphasis', 3: 'bg-yellow-subtle text-yellow-emphasis', 4: 'bg-lime-subtle text-lime-emphasis', 5: 'bg-green-subtle text-green-emphasis'} %}
@@ -19,12 +22,14 @@
 <div class="row g-3" id="grc-maturity-gaps">
    <div class="col-lg-5">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-radar me-2"></i>{{ __('Current and target levels by theme', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-radar me-2"></i>{{ __('Current and target levels by theme', 'grcmanager') }}</h2></div>
          <div class="card-body">
             {% if radar is empty %}
                <p class="text-muted mb-0">{{ __('The chart appears once controls have both a current and a target level.', 'grcmanager') }}</p>
             {% else %}
-               <div id="grc-maturity-gap-radar" style="height: 300px;" data-themes="{{ radar|json_encode }}" data-current="{{ __('Current level', 'grcmanager') }}" data-target="{{ __('Target level', 'grcmanager') }}"></div>
+               {# Issue #1066 : alternative textuelle du graphique (niveaux actuel et cible de chaque thème). #}
+               <div id="grc-maturity-gap-radar" style="height: 300px;" data-themes="{{ radar|json_encode }}" data-current="{{ __('Current level', 'grcmanager') }}" data-target="{{ __('Target level', 'grcmanager') }}" role="img"
+                    aria-label="{{ __('Current and target levels by theme', 'grcmanager') }} : {{ radar|map(t => t.label ~ ' (' ~ __('Current level', 'grcmanager') ~ ' ' ~ (t.current ?? 0)|number_format(1, ',') ~ ', ' ~ __('Target level', 'grcmanager') ~ ' ' ~ (t.target ?? 0)|number_format(1, ',') ~ ')')|join(' ; ') }}"></div>
                <p class="text-muted small mb-0">{{ __('Average level of the controls of each theme that have both levels.', 'grcmanager') }}</p>
             {% endif %}
          </div>
@@ -32,7 +37,7 @@
    </div>
    <div class="col-lg-7">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-report-analytics me-2"></i>{{ __('Summary', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-report-analytics me-2"></i>{{ __('Summary', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <div class="d-flex flex-wrap gap-2 mb-3">
                <span class="badge bg-blue-subtle text-blue-emphasis fs-5"><i class="ti ti-list-check me-1"></i>{{ __('%1$d of %2$d controls assessed', 'grcmanager')|format(summary.assessed, summary.total) }}</span>
@@ -52,7 +57,7 @@
    <div class="col-12">
       <div class="card">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-arrows-diff me-2"></i>{{ __('Gaps to close', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-arrows-diff me-2"></i>{{ __('Gaps to close', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             {% if rows is empty %}

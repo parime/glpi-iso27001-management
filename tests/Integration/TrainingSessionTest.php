@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Training;
+use GlpiPlugin\Grcmanager\TrainingResultsPrivacy;
 
 /**
  * Issue #139 (phase 2) : plusieurs sessions par formation, taux de réussite de l'ensemble.
@@ -86,13 +87,27 @@ final class TrainingSessionTest extends GrcmanagerIntegrationTestCase
         $this->results($main, [$users[0] => 'passed', $users[1] => 'failed']);
         $this->results($session, [$users[1] => 'passed', $users[2] => 'passed', $users[3] => 'failed']);
 
+        // Seuil de 1 répondant : tous les taux sont affichés.
+        TrainingResultsPrivacy::saveMinRespondents([TrainingResultsPrivacy::CONFIG_KEY => '1']);
         $this->assertSame(
-            ['passed' => 3, 'assessed' => 5, 'rate' => 60],
+            ['passed' => 3, 'assessed' => 5, 'rate' => 60, 'masked' => false],
             \GlpiPlugin\Grcmanager\Training::getProgramRate($main)
         );
         $sessions = \GlpiPlugin\Grcmanager\Training::getSessions($main);
         $this->assertSame(3, $sessions[0]['participants']);
         $this->assertSame(67, $sessions[0]['rate']['rate']);
+
+        // Issue #1426 : seuil par défaut (5) ; la formation (5 évalués) reste affichée, la session
+        // (3 évalués) est masquée, sans le nombre de réussites.
+        TrainingResultsPrivacy::saveMinRespondents([]);
+        $this->assertSame(5, TrainingResultsPrivacy::minRespondents());
+        $this->assertSame(60, \GlpiPlugin\Grcmanager\Training::getProgramRate($main)['rate']);
+        $masked = \GlpiPlugin\Grcmanager\Training::getSessions($main)[0]['rate'];
+        $this->assertSame(['passed' => null, 'assessed' => 3, 'rate' => null, 'masked' => true], $masked);
+
+        // Seuil de 6 : la formation aussi est masquée.
+        TrainingResultsPrivacy::saveMinRespondents([TrainingResultsPrivacy::CONFIG_KEY => '6']);
+        $this->assertTrue(\GlpiPlugin\Grcmanager\Training::getProgramRate($main)['masked']);
     }
 
     public function testPurgingTheMainTrainingFreesItsSessions(): void

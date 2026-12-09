@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A rate is shown only from %d respondents (setting of the plugin): below, it could identify a person."
+msgstr "Un taux n'est affiché qu'à partir de %d répondants (réglage du plugin) : en dessous, il pourrait désigner une personne."
+
+msgid "Attendance"
+msgstr "Présence"
+
+msgid "Between %1$d (always show) and %2$d. Default: %3$d."
+msgstr "Entre %1$d (toujours afficher) et %2$d. Par défaut : %3$d."
+
+msgid "Minimum number of respondents"
+msgstr "Nombre minimal de répondants"
+
+msgid "Not enough respondents to show a rate"
+msgstr "Pas assez de répondants pour afficher un taux"
+
+msgid "Read the results by person (trainings)"
+msgstr "Lire les résultats nominatifs (formations)"
+
+msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person (trainings)\"."
+msgstr "La note et le résultat de chaque participant sont masqués : votre profil n'a pas le droit « Lire les résultats nominatifs (formations) »."
+
+msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person (trainings)\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
+msgstr "La note et le résultat de chaque participant ne s'affichent qu'aux profils qui ont le droit « Lire les résultats nominatifs (formations) » (Administration > Profils > onglet GRC Manager). Chacun voit toujours ses propres résultats dans « Mes formations »."
+
+msgid "Training pass rate, all sessions: %s"
+msgstr "Taux de réussite de la formation, toutes sessions : %s"
+
+msgid "Trainings: confidentiality of the results"
+msgstr "Formations : confidentialité des résultats"
+
+msgid "With very few respondents, a pass rate can reveal the result of one person. Below this number of respondents, the pass rates and the statistics per question of a session or a training are replaced by \"Not enough respondents to show a rate\" in the pages, the dashboard and the PDF and CSV exports."
+msgstr "Avec très peu de répondants, un taux de réussite peut révéler le résultat d'une personne. En dessous de ce nombre de répondants, les taux de réussite et les statistiques par question d'une session ou d'une formation sont remplacés par « Pas assez de répondants pour afficher un taux » dans les pages, le tableau de bord et les exports PDF et CSV."
+
+msgid "%1$d person sent the quiz for this selection, fewer than the minimum of %2$d set in the configuration of the plugin: the rates are hidden so that nobody can be recognised. Widen the period or the sessions."
+msgid_plural "%1$d people sent the quiz for this selection, fewer than the minimum of %2$d set in the configuration of the plugin: the rates are hidden so that nobody can be recognised. Widen the period or the sessions."
+msgstr[0] "%1$d personne a envoyé le quiz pour cette sélection, moins que le minimum de %2$d réglé dans la configuration du plugin : les taux sont masqués pour que personne ne puisse être reconnu. Élargissez la période ou les sessions."
+msgstr[1] "%1$d personnes ont envoyé le quiz pour cette sélection, moins que le minimum de %2$d réglé dans la configuration du plugin : les taux sont masqués pour que personne ne puisse être reconnu. Élargissez la période ou les sessions."

@@ -311,6 +311,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
         // Issue #850 : secret du client d'API de Sophos Central.
         \GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig::SECURED,
+        // Issue #850 : mot de passe du compte API d'ESET PROTECT (ESET Connect).
+        \GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
@@ -501,6 +503,11 @@ function plugin_init_grcmanager(): void
     // risque les signalements qui l'ont créé ou lui ont été rattachés (lecture du registre).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ReportedRisk::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, Preference::class],
+    ]);
+    // Issue #1398 : « Mes abonnements aux services » dans les préférences (toute session), quand les
+    // abonnements à l'état des services sont activés.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ServiceStatusSubscription::class, [
+        'addtabon' => [Preference::class],
     ]);
     // Issue #871 : trajectoire projetée du risque, d'après les échéances de son plan de traitement.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
