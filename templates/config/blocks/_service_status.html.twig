@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #862 : réglages de l'état des services (activation, services affichés). #}
+<div class="card mb-3" id="grc-service-status-settings">
+  <div class="card-body">
+    <h4>
+      <i class="ti ti-traffic-lights me-1" aria-hidden="true"></i>{{ __('Service status', 'grcmanager') }}
+      {% if service_status.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-power me-1" aria-hidden="true"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="text-muted">
+      {{ __('During an outage, tells the users which services are down and since when, so that they do not all open the same ticket. The states are changed in Assistance > Crisis and continuity > Service status; the users see a banner on the home page of the simplified interface.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <label class="form-check mt-4">
+            <input type="checkbox" class="form-check-input" name="enabled" value="1" {{ service_status.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+            <span class="form-check-label">{{ __('Show the service status', 'grcmanager') }}</span>
+          </label>
+          <div class="form-hint">{{ __('Disabled by default. When disabled, the tab and the banner are hidden.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label" for="dropdown_processes__862">{{ __('Services shown', 'grcmanager') }}</label>
+          {% if can_edit_config %}
+            {% set processes_dropdown = service_status.processes_dropdown %}
+            {{ processes_dropdown|raw }}
+          {% else %}
+            <div class="form-control-plaintext">{{ service_status.count }}</div>
+          {% endif %}
+          <div class="form-hint">{{ __('Choose among the business processes of the business impact analysis (BIA), for example the e-mail, the intranet or the payroll. A user only sees the services of their own entities.', 'grcmanager') }}</div>
+        </div>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_service_status_settings" value="1" class="btn btn-primary">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>

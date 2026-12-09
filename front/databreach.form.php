@@ -52,7 +52,8 @@ if (isset($_POST['add'])) {
         $item->check($id, READ);
     }
 
-    \GlpiPlugin\Grcmanager\Menu::header(DataBreach::class, DataBreach::getTypeName(1));
+    // Issue #1076 : un nouvel élément a déjà son h1 (en-tête de formulaire de GLPI).
+    \GlpiPlugin\Grcmanager\Menu::header(DataBreach::class, DataBreach::getTypeName(1), '', $id > 0);
 
     // Création depuis un incident : proposition préremplie (incident lisible seulement, voir showForm()).
     $item->display([

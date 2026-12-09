@@ -46,7 +46,10 @@ if (isset($_POST['add'])) {
 
     \GlpiPlugin\Grcmanager\Menu::header(
         \GlpiPlugin\Grcmanager\Objective::class,
-        \GlpiPlugin\Grcmanager\Objective::getTypeName(1)
+        \GlpiPlugin\Grcmanager\Objective::getTypeName(1),
+        '',
+        // Issue #1076 : un nouvel élément a déjà son h1 (en-tête de formulaire de GLPI).
+        (int) ($_GET['id'] ?? 0) > 0
     );
 
     $id = (int) ($_GET['id'] ?? 0);
