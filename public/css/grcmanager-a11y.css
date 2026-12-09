@@ -275,6 +275,21 @@ main#page:has(.grcmanager-people) .btn-success {
     background-color: #1f7a2e;
 }
 
+/* Textes de couleur vive hors badges (évolution du taux de clic d'une campagne d'hameçonnage à
+   l'autre, raisons « à retirer » d'une revue des accès) : vert #2fb344 ou orange sur blanc (2,1:1 à
+   2,6:1), assombris dans la même teinte. */
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.text-green, .text-success):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #1f7a2e !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.text-red, .text-danger):not(.badge, .badge *, [class*="-subtle"]) {
+    color: #b02a2a !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has(.grcmanager-people) :is(.text-orange, .text-warning, .text-yellow):not(.badge, .badge *, [class*="-subtle"], .ti) {
+    color: #8a5a00 !important;
+}
+
 /* Champs en lecture seule des fiches (fuite de données d'une exposition) : gris #737a85 sur #eff0f1
    (3,8:1) en clair, gris sur gris en sombre, à cause d'une opacité de 0,7 : texte opaque, de la
    couleur du texte. */
