@@ -32,7 +32,8 @@
       <span class="badge bg-info-subtle text-info-emphasis d-none" data-grc-ar-prefill-result role="status"></span>
    </div>
 {% endif %}
-<div class="table-responsive">
+{# Issue #1073 : zone défilante joignable au clavier (WCAG 2.1.1, RGAA 12.13), nommée pour les lecteurs d'écran. #}
+<div class="table-responsive" tabindex="0" role="region" aria-label="{{ __('Accounts to review', 'grcmanager') }}">
 <table class="table table-sm table-vcenter mb-0">
    <thead>
       <tr>
