@@ -19,20 +19,17 @@ msgstr "Minimalna liczba respondentów"
 msgid "Not enough respondents to show a rate"
 msgstr "Za mało respondentów, aby pokazać wskaźnik"
 
-msgid "Read the results by person"
-msgstr "Odczyt wyników imiennych"
+msgid "Read the results by person (trainings)"
+msgstr "Odczyt wyników imiennych (szkolenia)"
 
-msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person\" of the trainings."
-msgstr "Wynik punktowy i rezultat każdego uczestnika są ukryte: Twój profil nie ma uprawnienia „Odczyt wyników imiennych” szkoleń."
+msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person (trainings)\"."
+msgstr "Wynik punktowy i rezultat każdego uczestnika są ukryte: Twój profil nie ma uprawnienia „Odczyt wyników imiennych (szkolenia)”."
 
-msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
-msgstr "Wynik punktowy i rezultat każdego uczestnika są widoczne tylko dla profili z uprawnieniem „Odczyt wyników imiennych” (Administracja > Profile > karta GRC Manager). Każdy zawsze widzi własne wyniki w „Moje szkolenia”."
+msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person (trainings)\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
+msgstr "Wynik punktowy i rezultat każdego uczestnika są widoczne tylko dla profili z uprawnieniem „Odczyt wyników imiennych (szkolenia)” (Administracja > Profile > karta GRC Manager). Każdy zawsze widzi własne wyniki w „Moje szkolenia”."
 
 msgid "Training pass rate, all sessions: %s"
 msgstr "Wskaźnik zdawalności szkolenia, wszystkie sesje: %s"
-
-msgid "Training results by person"
-msgstr "Imienne wyniki szkoleń"
 
 msgid "Trainings: confidentiality of the results"
 msgstr "Szkolenia: poufność wyników"

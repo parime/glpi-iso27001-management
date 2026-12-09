@@ -18,20 +18,17 @@ msgstr "Minimum number of respondents"
 msgid "Not enough respondents to show a rate"
 msgstr "Not enough respondents to show a rate"
 
-msgid "Read the results by person"
-msgstr "Read the results by person"
+msgid "Read the results by person (trainings)"
+msgstr "Read the results by person (trainings)"
 
-msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person\" of the trainings."
-msgstr "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person\" of the trainings."
+msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person (trainings)\"."
+msgstr "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person (trainings)\"."
 
-msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
-msgstr "The score and result of each participant are shown only to the profiles with the right \"Read the results by person\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
+msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person (trainings)\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
+msgstr "The score and result of each participant are shown only to the profiles with the right \"Read the results by person (trainings)\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
 
 msgid "Training pass rate, all sessions: %s"
 msgstr "Training pass rate, all sessions: %s"
-
-msgid "Training results by person"
-msgstr "Training results by person"
 
 msgid "Trainings: confidentiality of the results"
 msgstr "Trainings: confidentiality of the results"

@@ -20,7 +20,7 @@
       {{ __('With very few respondents, a pass rate can reveal the result of one person. Below this number of respondents, the pass rates and the statistics per question of a session or a training are replaced by "Not enough respondents to show a rate" in the pages, the dashboard and the PDF and CSV exports.', 'grcmanager') }}
     </p>
     <p class="text-muted">
-      <i class="ti ti-user-shield me-1"></i>{{ __('The score and result of each participant are shown only to the profiles with the right "Read the results by person" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in "My trainings".', 'grcmanager') }}
+      <i class="ti ti-user-shield me-1"></i>{{ __('The score and result of each participant are shown only to the profiles with the right "Read the results by person (trainings)" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in "My trainings".', 'grcmanager') }}
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-3 align-items-end">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

@@ -11,8 +11,9 @@ besoin de connaître la note de chacun.
    {{step:0790-formation-multi-reponses-statistiques}}) affichent le badge **Pas assez de répondants
    pour afficher un taux**, à l'écran, dans le tableau de bord et dans les exports PDF et CSV.
 3. Ouvrez **Administration > Profils**, choisissez un profil, onglet **GRC Manager** : la ligne
-   **Résultats nominatifs des formations** porte le droit **Lire**. Retirez-le aux profils qui n'ont
-   besoin que des taux agrégés (par exemple un manager ou un auditeur interne), puis enregistrez.
+   **Lire les résultats nominatifs (formations)** a une case dans la colonne **Lecture**. Décochez-la
+   pour les profils qui n'ont besoin que des taux agrégés (par exemple un manager ou un auditeur
+   interne), puis enregistrez.
 4. Avec un profil sans ce droit, la fiche d'une formation garde la liste des participants, leur
    statut et leur date (feuille d'émargement), mais plus leur note ni leur résultat ; un message
    l'indique au-dessus du tableau.

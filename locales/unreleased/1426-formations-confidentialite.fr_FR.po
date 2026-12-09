@@ -18,20 +18,17 @@ msgstr "Nombre minimal de répondants"
 msgid "Not enough respondents to show a rate"
 msgstr "Pas assez de répondants pour afficher un taux"
 
-msgid "Read the results by person"
-msgstr "Lire les résultats nominatifs"
+msgid "Read the results by person (trainings)"
+msgstr "Lire les résultats nominatifs (formations)"
 
-msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person\" of the trainings."
-msgstr "La note et le résultat de chaque participant sont masqués : votre profil n'a pas le droit « Lire les résultats nominatifs » des formations."
+msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person (trainings)\"."
+msgstr "La note et le résultat de chaque participant sont masqués : votre profil n'a pas le droit « Lire les résultats nominatifs (formations) »."
 
-msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
-msgstr "La note et le résultat de chaque participant ne s'affichent qu'aux profils qui ont le droit « Lire les résultats nominatifs » (Administration > Profils > onglet GRC Manager). Chacun voit toujours ses propres résultats dans « Mes formations »."
+msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person (trainings)\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
+msgstr "La note et le résultat de chaque participant ne s'affichent qu'aux profils qui ont le droit « Lire les résultats nominatifs (formations) » (Administration > Profils > onglet GRC Manager). Chacun voit toujours ses propres résultats dans « Mes formations »."
 
 msgid "Training pass rate, all sessions: %s"
 msgstr "Taux de réussite de la formation, toutes sessions : %s"
-
-msgid "Training results by person"
-msgstr "Résultats nominatifs des formations"
 
 msgid "Trainings: confidentiality of the results"
 msgstr "Formations : confidentialité des résultats"

@@ -18,20 +18,17 @@ msgstr "Número mínimo de participantes"
 msgid "Not enough respondents to show a rate"
 msgstr "No hay suficientes participantes para mostrar una tasa"
 
-msgid "Read the results by person"
-msgstr "Leer los resultados por persona"
+msgid "Read the results by person (trainings)"
+msgstr "Leer los resultados por persona (formaciones)"
 
-msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person\" of the trainings."
-msgstr "La nota y el resultado de cada participante están ocultos: su perfil no tiene el derecho «Leer los resultados por persona» de las formaciones."
+msgid "The score and result of each participant are hidden: your profile does not have the right \"Read the results by person (trainings)\"."
+msgstr "La nota y el resultado de cada participante están ocultos: su perfil no tiene el derecho «Leer los resultados por persona (formaciones)»."
 
-msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
-msgstr "La nota y el resultado de cada participante solo se muestran a los perfiles con el derecho «Leer los resultados por persona» (Administración > Perfiles > pestaña GRC Manager). Cada persona ve siempre sus propios resultados en «Mis formaciones»."
+msgid "The score and result of each participant are shown only to the profiles with the right \"Read the results by person (trainings)\" (Administration > Profiles > GRC Manager tab). Everyone always sees their own results in \"My trainings\"."
+msgstr "La nota y el resultado de cada participante solo se muestran a los perfiles con el derecho «Leer los resultados por persona (formaciones)» (Administración > Perfiles > pestaña GRC Manager). Cada persona ve siempre sus propios resultados en «Mis formaciones»."
 
 msgid "Training pass rate, all sessions: %s"
 msgstr "Tasa de aprobados de la formación, todas las sesiones: %s"
-
-msgid "Training results by person"
-msgstr "Resultados de las formaciones por persona"
 
 msgid "Trainings: confidentiality of the results"
 msgstr "Formaciones: confidencialidad de los resultados"

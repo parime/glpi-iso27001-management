@@ -9,9 +9,9 @@ failed; and not everyone who reads the trainings needs to know the score of each
    the pass rates and the statistics per question (step
    {{step:0790-formation-multi-reponses-statistiques}}) show the badge **Not enough respondents to
    show a rate**, on screen, in the dashboard and in the PDF and CSV exports.
-3. Open **Administration > Profiles**, choose a profile, tab **GRC Manager**: the row **Training
-   results by person** carries the right **Read**. Remove it from the profiles that only need the
-   aggregated rates (for instance a manager or an internal auditor), then save.
+3. Open **Administration > Profiles**, choose a profile, tab **GRC Manager**: the row **Read the
+   results by person (trainings)** has a box in the column **Read**. Untick it for the profiles that
+   only need the aggregated rates (for instance a manager or an internal auditor), then save.
 4. With a profile without this right, the form of a training keeps the list of participants, their
    status and their date (attendance sheet), but no longer their score or result; a message says
    so above the table.
