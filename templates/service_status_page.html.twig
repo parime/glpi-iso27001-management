@@ -1,0 +1,198 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #862 : état des services (« météo des services ») : état, message, Problème et incident liés,
+   suggestion de la disponibilité mesurée, retour à l'état opérationnel proposé, historique. #}
+{% macro badge(info) %}
+   <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>
+{% endmacro %}
+{% import _self as m %}
+
+<div id="grc-service-status">
+   {% if not enabled %}
+      <div class="alert alert-warning" id="grc-service-status-off">
+         <h4 class="alert-title"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('The service status is disabled', 'grcmanager') }}</h4>
+         <div class="text-secondary">{{ __('Nothing is shown to the users. An administrator enables it and chooses the services in the plugin settings.', 'grcmanager') }}
+            {% if can_config %}<a href="{{ settings_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}</div>
+      </div>
+   {% elseif services is empty %}
+      <div class="alert alert-info" id="grc-service-status-empty">
+         <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No service to show in your entities. Choose the services (business processes) in the plugin settings.', 'grcmanager') }}
+         {% if can_config %}<a href="{{ settings_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}
+      </div>
+   {% else %}
+      {% if disrupted > 0 %}
+         <div class="alert alert-danger" id="grc-service-status-summary">
+            <i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>
+            {{ _n('%d service is not operational: the users see it on the home page of the simplified interface.', '%d services are not operational: the users see them on the home page of the simplified interface.', disrupted, 'grcmanager')|format(disrupted) }}
+         </div>
+      {% else %}
+         <div class="alert alert-success" id="grc-service-status-summary">
+            <i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('All the services are operational: no banner is shown to the users.', 'grcmanager') }}
+         </div>
+      {% endif %}
+
+      <div class="card mb-3">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h3></div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table" id="grc-service-status-table">
+               <thead><tr>
+                  <th>{{ __('Service', 'grcmanager') }}</th>
+                  <th>{{ __('State', 'grcmanager') }}</th>
+                  <th>{{ __('Message to the users', 'grcmanager') }}</th>
+                  <th>{{ __('Since', 'grcmanager') }}</th>
+                  <th>{{ __('Linked problem', 'grcmanager') }}</th>
+                  <th>{{ __('Measured availability', 'grcmanager') }}</th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+               </tr></thead>
+               <tbody>
+               {% for s in services %}
+                  <tr id="grc-service-{{ s.id }}">
+                     <td>
+                        <a href="{{ s.process_url }}">{{ s.name }}</a>
+                        <div class="text-muted small">{{ s.entity }}</div>
+                     </td>
+                     <td>{{ m.badge(s.info) }}</td>
+                     <td>{{ s.message }}</td>
+                     <td class="text-nowrap">
+                        {% if s.date_status %}{{ s.date_status }}{% if s.author %}<div class="text-muted small">{{ s.author }}</div>{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
+                     </td>
+                     <td>
+                        {% if s.problem %}
+                           <a href="{{ s.problem.url }}"><i class="ti ti-alert-hexagon me-1" aria-hidden="true"></i>{{ s.problem.name }}</a>
+                           <div><span class="badge {{ s.problem.resolved ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ s.problem.status_label }}</span></div>
+                        {% else %}
+                           <span class="text-muted">-</span>
+                        {% endif %}
+                        {% if s.incident %}
+                           <div class="mt-1"><a href="{{ s.incident.url }}"><i class="ti ti-shield-exclamation me-1" aria-hidden="true"></i>{{ s.incident.name }}</a></div>
+                        {% endif %}
+                     </td>
+                     <td>
+                        {% if s.monitor_count > 0 %}
+                           <div class="small"><i class="ti ti-heartbeat me-1" aria-hidden="true"></i>{{ _n('%d Uptime Kuma monitor', '%d Uptime Kuma monitors', s.monitor_count, 'grcmanager')|format(s.monitor_count) }}</div>
+                        {% endif %}
+                        {% if s.zabbix %}
+                           <div class="small {{ s.zabbix.below ? 'text-danger' : '' }}"><i class="ti ti-chart-line me-1" aria-hidden="true"></i>{{ __('Zabbix: %1$s %% (target %2$s %%)', 'grcmanager')|format(s.zabbix.sli, s.zabbix.slo ?: '-') }}</div>
+                        {% endif %}
+                        {% if s.monitor_count == 0 and not s.zabbix %}<span class="text-muted">-</span>{% endif %}
+                     </td>
+                     <td class="text-end text-nowrap">
+                        {% if can_manage %}
+                           <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#grc-service-edit-{{ s.id }}" aria-expanded="false" aria-controls="grc-service-edit-{{ s.id }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Change the state', 'grcmanager') }}</button>
+                        {% endif %}
+                        {% if s.history is not empty %}
+                           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#grc-service-history-{{ s.id }}" aria-expanded="false" aria-controls="grc-service-history-{{ s.id }}"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('History') }}</button>
+                        {% endif %}
+                     </td>
+                  </tr>
+                  {% if s.propose_back %}
+                     <tr class="grc-service-proposal"><td colspan="7">
+                        <div class="alert alert-success mb-0 d-flex align-items-center flex-wrap gap-2" id="grc-service-back-{{ s.id }}">
+                           <i class="ti ti-circle-check" aria-hidden="true"></i>
+                           <span>{{ __('The linked problem is solved. Set the service back to operational? The banner of the users will disappear.', 'grcmanager') }}</span>
+                           {% if can_manage %}
+                              <form method="post" action="{{ page_url }}" class="ms-auto">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="processes_id" value="{{ s.id }}">
+                                 <button type="submit" name="back_to_operational" value="1" class="btn btn-sm btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Set back to operational', 'grcmanager') }}</button>
+                              </form>
+                           {% endif %}
+                        </div>
+                     </td></tr>
+                  {% endif %}
+                  {% if s.suggested %}
+                     <tr class="grc-service-suggestion"><td colspan="7">
+                        <div class="alert alert-info mb-0 d-flex align-items-center flex-wrap gap-2" id="grc-service-suggestion-{{ s.id }}">
+                           <i class="ti ti-bulb" aria-hidden="true"></i>
+                           <span>{{ __('Uptime Kuma suggests this state:', 'grcmanager') }}</span> {{ m.badge(s.suggested_info) }}
+                           <span class="text-muted small">{{ __('Nothing is changed until you confirm.', 'grcmanager') }}</span>
+                           {% if can_manage %}
+                              <form method="post" action="{{ page_url }}" class="ms-auto">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="processes_id" value="{{ s.id }}">
+                                 <input type="hidden" name="status" value="{{ s.suggested }}">
+                                 <input type="hidden" name="message" value="{{ s.message }}">
+                                 <input type="hidden" name="problems_id" value="{{ s.problem ? s.problem.id : 0 }}">
+                                 <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ s.incident ? s.incident.id : 0 }}">
+                                 <button type="submit" name="update_status" value="1" class="btn btn-sm btn-outline-info"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Apply the suggestion', 'grcmanager') }}</button>
+                              </form>
+                           {% endif %}
+                        </div>
+                     </td></tr>
+                  {% endif %}
+                  {% if can_manage %}
+                     <tr class="collapse" id="grc-service-edit-{{ s.id }}"><td colspan="7">
+                        <form method="post" action="{{ page_url }}" class="row g-2 align-items-end">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="processes_id" value="{{ s.id }}">
+                           <fieldset class="col-12">
+                              <legend class="form-label">{{ __('State', 'grcmanager') }}</legend>
+                              {% for key, info in statuses %}
+                                 <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="status" value="{{ key }}" id="grc-service-{{ s.id }}-{{ key }}" {{ key == s.status ? 'checked' }}>
+                                    <label class="form-check-label" for="grc-service-{{ s.id }}-{{ key }}">{{ m.badge(info) }}</label>
+                                 </div>
+                              {% endfor %}
+                           </fieldset>
+                           <div class="col-md-6">
+                              <label class="form-label" for="grc-service-message-{{ s.id }}">{{ __('Message to the users', 'grcmanager') }}</label>
+                              <input type="text" class="form-control" id="grc-service-message-{{ s.id }}" name="message" maxlength="255" value="{{ s.message }}" placeholder="{{ __('For example: the e-mail is slow, our teams are working on it.', 'grcmanager') }}">
+                           </div>
+                           <div class="col-md-3">
+                              <label class="form-label" for="dropdown_problems_idp{{ s.id }}">{{ __('Linked problem', 'grcmanager') }}</label>
+                              {% set problem_dropdown = s.problem_dropdown %}
+                              {{ problem_dropdown|raw }}
+                           </div>
+                           <div class="col-md-3">
+                              {% if s.incident_dropdown %}
+                                 <label class="form-label" for="dropdown_plugin_grcmanager_securityincidents_idi{{ s.id }}">{{ __('Security incident (crisis)', 'grcmanager') }}</label>
+                                 {% set incident_dropdown = s.incident_dropdown %}
+                                 {{ incident_dropdown|raw }}
+                              {% else %}
+                                 <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ s.incident ? s.incident.id : 0 }}">
+                              {% endif %}
+                           </div>
+                           <div class="col-12">
+                              <button type="submit" name="update_status" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+                              <span class="form-hint ms-2">{{ __('The users of the entity see the new state at once on their home page.', 'grcmanager') }}</span>
+                           </div>
+                        </form>
+                     </td></tr>
+                  {% endif %}
+                  {% if s.history is not empty %}
+                     <tr class="collapse" id="grc-service-history-{{ s.id }}"><td colspan="7">
+                        <table class="table table-sm mb-0">
+                           <caption class="visually-hidden">{{ __('History of the states of %s', 'grcmanager')|format(s.name) }}</caption>
+                           <thead><tr><th>{{ __('Date') }}</th><th>{{ __('Change', 'grcmanager') }}</th><th>{{ __('Message to the users', 'grcmanager') }}</th><th>{{ __('By', 'grcmanager') }}</th></tr></thead>
+                           <tbody>
+                           {% for h in s.history %}
+                              <tr>
+                                 <td class="text-nowrap">{{ h.date }}</td>
+                                 <td class="text-nowrap">{% if h.before_info %}{{ m.badge(h.before_info) }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {% endif %}{{ m.badge(h.info) }}</td>
+                                 <td>{{ h.message }}</td>
+                                 <td>{{ h.author }}</td>
+                              </tr>
+                           {% endfor %}
+                           </tbody>
+                        </table>
+                     </td></tr>
+                  {% endif %}
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+</div>

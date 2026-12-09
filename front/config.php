@@ -667,12 +667,9 @@ if ($tab === '') {
 }
 
 $page = ConfigTabs::pageData($tab);
-Html::header(
-    __('Configuration', 'grcmanager') . ' - ' . $page['current_label'],
-    $_SERVER['PHP_SELF'],
-    'config',
-    'plugin'
-);
+$pageTitle = __('Configuration', 'grcmanager') . ' - ' . $page['current_label'];
+Html::header($pageTitle, $_SERVER['PHP_SELF'], 'config', 'plugin');
+\GlpiPlugin\Grcmanager\Menu::pageTitle($pageTitle);
 \GlpiPlugin\Grcmanager\PageHelp::show('config');
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display(

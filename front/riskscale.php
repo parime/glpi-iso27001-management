@@ -73,6 +73,7 @@ $step = isset($_POST['preview']) ? 'confirm' : 'mapping';
 
 $title = __('Change the risk matrix size', 'grcmanager');
 Html::header($title, $_SERVER['PHP_SELF'], 'config', 'plugin');
+\GlpiPlugin\Grcmanager\Menu::pageTitle($title);
 TemplateRenderer::getInstance()->display('@grcmanager/risk_scale_change.html.twig', [
     'title'      => $title,
     'step'       => $step,

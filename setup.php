@@ -32,13 +32,29 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.106.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.107.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
 // Relevé de 8.1.0 à 8.2.0 en v2.0.0 : exigence héritée du module Incidents de sécurité absorbé
 // depuis glpi-security-incidents (ROADMAP.md "Version 2.0"), qui exigeait déjà PHP 8.2 minimum.
 define('PLUGIN_GRCMANAGER_MIN_PHP', '8.2.0');
+
+/**
+ * Issue #876 : appelé par GLPI au démarrage, AVANT l'ouverture de la session (BootPlugins passe avant
+ * SessionStart) ; plugin_init_grcmanager() vient trop tard pour déclarer une ressource sans état. Le
+ * point d'entrée MCP est sans état, comme l'API de GLPI : aucun cookie de session lu ni envoyé, pas
+ * de jeton CSRF (un client MCP n'est pas un navigateur) ; la page vérifie elle-même l'en-tête Origin
+ * et s'authentifie par le jeton personnel MCP (McpToken).
+ */
+function plugin_grcmanager_boot(): void
+{
+    // Méthode absente des premières versions 11.0.x : garde conservée malgré l'analyse sur une version récente.
+    // @phpstan-ignore function.alreadyNarrowedType
+    if (method_exists(\Glpi\Http\SessionManager::class, 'registerPluginStatelessPath')) {
+        \Glpi\Http\SessionManager::registerPluginStatelessPath('grcmanager', '#^/front/mcp\.php$#');
+    }
+}
 
 /**
  * Called by GLPI on every page load once the plugin is active. Registers hooks.
@@ -82,6 +98,13 @@ function plugin_init_grcmanager(): void
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
         'grcmanager',
         '#^/front/trustcenter\.public\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+    // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut), déclaré sans
+    // état dans plugin_grcmanager_boot() ; la page s'authentifie par le jeton personnel MCP (McpToken).
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/mcp\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
 
@@ -206,6 +229,9 @@ function plugin_init_grcmanager(): void
     // blue, green...), absentes de GLPI et de Tabler. Chargée sur toutes les pages, car les badges
     // GRC apparaissent aussi dans les onglets des fiches du cœur (tickets, actifs...).
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['grcmanager'] = ['css/grcmanager.css', 'css/grcmanager-a11y.css'];
+    // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
+    // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js'];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir
@@ -582,6 +608,12 @@ function plugin_init_grcmanager(): void
     // Plugin::doHookFunction() chains multiple plugins hooking the same point, and would itself
     // be discarded when this plugin runs earlier in that chain. See hook.php.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['grcmanager'] = 'plugin_grcmanager_dashboard_cards';
+
+    // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
+    // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).
+    $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['grcmanager'] = [
+        \GlpiPlugin\Grcmanager\ServiceStatus::class, 'displayHelpdeskBanner',
+    ];
 
     // Strips \GlpiPlugin\Grcmanager\Menu's own row from the "GRC & Conformité" submenu (v1.1.4): it must
     // stay in the MENU_TOADD array above, FIRST, so Html::generateMenuSession() (GLPI core) still
