@@ -1062,7 +1062,8 @@ class ContinuityPlan extends ContinuityPlanBase
     /**
      * Plans lisibles (hors corbeille) qui couvrent le processus.
      *
-     * @return list<array{name: string, url: string, type: string, status_label: string, status_class: string}>
+     * @return list<array{name: string, url: string, type: string, version: string,
+     *     status_label: string, status_class: string}>
      */
     public static function plansForProcess(CommonDBTM $process): array
     {
