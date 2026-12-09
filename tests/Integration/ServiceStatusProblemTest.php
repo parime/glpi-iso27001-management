@@ -108,7 +108,7 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($problem->update(['id' => $problemId, 'status' => $status]));
     }
 
-    private static function status(int $processId): string
+    private static function stateOf(int $processId): string
     {
         return ServiceStatus::currentStates([$processId])[$processId]['status'] ?? Rules::OPERATIONAL;
     }
@@ -137,7 +137,7 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         ]));
 
         $this->solve($problem);
-        $this->assertSame(Rules::OUTAGE, self::status($mail), 'Rien n\'est changé seul par défaut.');
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail), 'Rien n\'est changé seul par défaut.');
         $this->assertTrue(self::service($mail)['propose_back']);
         $this->assertSame(1, countElementsInTable(Tables::HISTORY));
     }
@@ -155,7 +155,9 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         $this->enable([$mail, $intranet], true, true);
 
         $usersId = $this->createTestUser('Abonne', 'Auto862');
-        $DB->insert('glpi_useremails', ['users_id' => $usersId, 'email' => 'abonne.862@example.org', 'is_default' => 1]);
+        $DB->insert('glpi_useremails', [
+            'users_id' => $usersId, 'email' => 'abonne.862@example.org', 'is_default' => 1,
+        ]);
         $DB->insert(SubscriptionTables::SUBSCRIPTIONS, [
             'users_id' => $usersId, Tables::PROCESS_FK => $mail, 'entities_id' => 0,
             'date_creation' => $_SESSION['glpi_currenttime'],
@@ -175,11 +177,11 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
 
         // Mise à jour du Problème sans changer son statut : rien.
         $this->assertTrue((new Problem())->update(['id' => $problem, 'name' => 'Mail outage 862 auto, renamed']));
-        $this->assertSame(Rules::OUTAGE, self::status($mail));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
 
         $this->solve($problem);
-        $this->assertSame(Rules::OPERATIONAL, self::status($mail));
-        $this->assertSame(Rules::DEGRADED, self::status($intranet), 'Un autre Problème : service intact.');
+        $this->assertSame(Rules::OPERATIONAL, self::stateOf($mail));
+        $this->assertSame(Rules::DEGRADED, self::stateOf($intranet), 'Un autre Problème : service intact.');
         $this->assertSame(2, $queued(), 'Les abonnés sont prévenus du retour au vert.');
 
         $service = self::service($mail);
@@ -210,14 +212,14 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         // Service retiré de la liste affichée : pas touché.
         Config::setConfigurationValues(ServiceStatus::CONFIG_CONTEXT, [ServiceStatus::PROCESSES_KEY => '[]']);
         $this->solve($problem);
-        $this->assertSame(Rules::OUTAGE, self::status($mail));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
 
         // Fonction désactivée : pas touché non plus, aucune ligne écrite.
         $this->solve($problem, Problem::INCOMING);
         $this->enable([$mail], true);
         Config::setConfigurationValues(ServiceStatus::CONFIG_CONTEXT, [ServiceStatus::ENABLED_KEY => '0']);
         $this->solve($problem);
-        $this->assertSame(Rules::OUTAGE, self::status($mail));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
         $this->assertSame(1, countElementsInTable(Tables::HISTORY));
     }
 

@@ -69,8 +69,9 @@ final class ServiceStatusRulesTest extends TestCase
     {
         $this->assertTrue(Rules::autoBackToOperational(true, Rules::OUTAGE, 2, Rules::PROBLEM_SOLVED));
         $this->assertTrue(Rules::autoBackToOperational(true, Rules::MAINTENANCE, 4, Rules::PROBLEM_CLOSED));
-        $this->assertFalse(Rules::autoBackToOperational(false, Rules::OUTAGE, 2, Rules::PROBLEM_SOLVED), 'Réglage désactivé.');
-        $this->assertFalse(Rules::autoBackToOperational(true, Rules::OPERATIONAL, 2, Rules::PROBLEM_SOLVED), 'Déjà vert.');
+        $solved = Rules::PROBLEM_SOLVED;
+        $this->assertFalse(Rules::autoBackToOperational(false, Rules::OUTAGE, 2, $solved), 'Réglage désactivé.');
+        $this->assertFalse(Rules::autoBackToOperational(true, Rules::OPERATIONAL, 2, $solved), 'Déjà vert.');
         $this->assertFalse(Rules::autoBackToOperational(true, Rules::OUTAGE, 2, 3), 'Problème encore en cours.');
         $this->assertFalse(
             Rules::autoBackToOperational(true, Rules::OUTAGE, Rules::PROBLEM_SOLVED, Rules::PROBLEM_CLOSED),
