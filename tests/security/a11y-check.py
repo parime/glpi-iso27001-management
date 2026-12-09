@@ -15,6 +15,7 @@ des rubriques (règles de la section 6 de public/css/grcmanager-a11y.css).
 
 Issue #1069 : sur les pages de la rubrique « Risques », le contraste est vérifié sur tout le contenu
 du plugin (classe grcmanager-risks), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
 
 Un lot qui corrige une nouvelle règle l'ajoute à RULES ; une nouvelle page clé, à PAGES.
 
@@ -49,6 +50,7 @@ PAGES = [
 HEADING_PAGES = [
     'risk.php', 'riskimport.php', 'reportedrisk.php', 'riskheatmap.php', 'riskappetite.php', 'riskcatalog.php',
     'approvedapplication.php', 'causalgraph.php', 'risktreatmentaction.php', 'waiver.php',
+    'diskencryption.php', 'auditevidencerequest.mine.php', 'reportedrisk.mine.php',
 ]
 
 # Règles structurelles corrigées (toutes les gravités « serious » et « critical » de ces règles).
@@ -69,6 +71,12 @@ CORE = [
 CONTRAST_SCOPE = ['.badge', '.grcmanager-page-help-toggle']
 # Issue #1069 : tout le contenu des pages de la rubrique « Risques ».
 CONTRAST_SCOPE += ['.grcmanager-risks', '.grcmanager-heatmap-table']
+# Issue #1067 : rubrique « Mon espace », tout le contenu des cartes (lignes en retard comprises).
+CONTRAST_SCOPE = [
+    '.badge', '.grcmanager-page-help-toggle', '#grc-myspace', '#grc-myspace-empty', '#grc-myspace-delegations',
+    '#grc-personal-digest', '#grc-reportedrisk-form', '#grc-reportedrisk-mine', '.grc-evreq-mine',
+    '#grc-evreq-mine-done',
+]
 # Issue #1076 : en thème sombre, aussi les éléments que la palette de GLPI rend trop pâles.
 DARK_SCOPE = [
     'main#page .text-secondary', 'main#page .text-muted', 'main#page .form-text', 'main#page .form-hint',

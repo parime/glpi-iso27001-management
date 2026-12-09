@@ -23,7 +23,8 @@ use Migration;
 
 /**
  * Issue #1266, étape 2 : un ticket par CVE et par produit du catalogue, et l'état connu au dernier
- * suivi (même rôle que la table des tickets par logiciel, avec la CVE dans la clé). Table propre à
+ * suivi (même rôle que la table des tickets par logiciel, avec la CVE dans la clé). Étape 3 : origine
+ * du ticket (tâche planifiée ou « Vérifier une CVE ») et CVE vue par la tâche planifiée. Table propre à
  * la fonctionnalité, créée si absente à chaque installation ou mise à jour, supprimée à la
  * désinstallation ; la table des tickets par logiciel ne change pas.
  */
@@ -44,6 +45,8 @@ final class ParkCveTicketCveTables implements FeatureTables
                 `machines` int NOT NULL DEFAULT 0 COMMENT 'Machines vulnerables au dernier passage',
                 `is_kev` tinyint NOT NULL DEFAULT 0,
                 `resolved_notified` tinyint NOT NULL DEFAULT 0,
+                `origin` varchar(10) NOT NULL DEFAULT 'auto' COMMENT 'auto (tache planifiee) ou manual',
+                `seen_by_sync` tinyint NOT NULL DEFAULT 1 COMMENT 'CVE vue par la tache planifiee',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_grcmanager_canonicalproducts_id`, `cve_id`),
@@ -52,8 +55,36 @@ final class ParkCveTicketCveTables implements FeatureTables
         }
     }
 
+    /**
+     * Étape 3 : origine du ticket (« auto » ou « manual ») et CVE vue par la tâche planifiée, pour
+     * une table créée par l'étape 2. Les lignes existantes viennent de la tâche planifiée : « auto »,
+     * déjà vues.
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if (!$DB->tableExists(self::TICKETS)) {
+            return;
+        }
+        $changed = false;
+        if (!$DB->fieldExists(self::TICKETS, 'origin')) {
+            $migration->addField(self::TICKETS, 'origin', 'varchar(10) NOT NULL DEFAULT \'auto\'', [
+                'after'   => 'resolved_notified',
+                'comment' => 'auto (tache planifiee) ou manual',
+            ]);
+            $changed = true;
+        }
+        if (!$DB->fieldExists(self::TICKETS, 'seen_by_sync')) {
+            $migration->addField(self::TICKETS, 'seen_by_sync', 'tinyint NOT NULL DEFAULT 1', [
+                'after'   => 'origin',
+                'comment' => 'CVE vue par la tache planifiee',
+            ]);
+            $changed = true;
+        }
+        if ($changed) {
+            $migration->migrationOneTable(self::TICKETS);
+        }
     }
 
     public static function uninstall(Migration $migration): void

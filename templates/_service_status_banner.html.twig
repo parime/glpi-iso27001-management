@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée. GLPI l'insère
+   dans un tableau (hook display_central), d'où la ligne et la cellule. #}
+<tr><td>
+   <section class="alert alert-warning bg-white d-block mb-3" id="grc-service-status-banner" role="status" aria-labelledby="grc-service-status-banner-title">
+      <h2 class="alert-title h3" id="grc-service-status-banner-title"><i class="ti ti-traffic-lights me-1" aria-hidden="true"></i>{{ __('Service status', 'grcmanager') }}</h2>
+      <p class="mb-2">{{ __('Our teams know about the following issues and are working on them: there is no need to open a ticket for them.', 'grcmanager') }}</p>
+      <ul class="list-unstyled mb-0">
+         {% for s in services %}
+            <li class="d-flex flex-wrap align-items-center gap-2 py-1">
+               <strong>{{ s.name }}</strong>
+               <span class="badge bg-{{ s.info.color }}-subtle text-{{ s.info.color }}-emphasis"><i class="{{ s.info.icon }} me-1" aria-hidden="true"></i>{{ s.info.label }}</span>
+               {% if s.message %}<span>{{ s.message }}</span>{% endif %}
+               {% if s.date_status %}<span class="text-muted small"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('since %s', 'grcmanager')|format(s.date_status) }}</span>{% endif %}
+            </li>
+         {% endfor %}
+      </ul>
+   </section>
+</td></tr>
