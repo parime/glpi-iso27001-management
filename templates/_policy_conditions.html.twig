@@ -13,11 +13,9 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #882 : blocs conditionnels d'une politique. Insertion d'un bloc sans connaître la syntaxe,
-   aperçu des blocs affichés ou masqués et de leur raison, texte rendu remis aux lecteurs. #}
-{% set type_labels = {
-   'framework': __('Framework', 'grcmanager'),
-   'connector': __('Connector', 'grcmanager'),
-} %}
+   aperçu des blocs affichés ou masqués et de leur raison, texte rendu remis aux lecteurs.
+   Issue #1429 : conditions « module » et « entité » (avec ou sans sous-entités), aperçu en direct
+   pour une entité choisie, sans enregistrer. #}
 <div class="col-12 mb-3" id="grc-policy-conditions">
    {% if rendered_changed %}
       <div class="alert alert-warning d-flex align-items-start gap-2" role="status" id="grc-policy-rendered-changed-alert">
@@ -39,15 +37,27 @@
                   </label>
                   <select class="form-select form-select-sm" id="grc-policy-condition">
                      {% for type, choices in condition_choices %}
-                        <optgroup label="{{ type == 'framework' ? __('Frameworks (Configuration > Frameworks tab)', 'grcmanager') : __('Connectors (Configuration > Connectors tab)', 'grcmanager') }}">
+                        {% set group_labels = {
+                           'framework': __('Frameworks (Configuration > Frameworks tab)', 'grcmanager'),
+                           'connector': __('Connectors (Configuration > Connectors tab)', 'grcmanager'),
+                           'module': __('GRC modules (settings of the plugin)', 'grcmanager'),
+                        } %}
+                        <optgroup label="{{ group_labels[type] ?? type }}">
                            {% for id, label in choices %}
                               {% set active = condition_state[id] ?? false %}
-                              <option value="{{ id }}">{{ label }} ({{ type == 'framework'
-                                 ? (active ? __('enabled', 'grcmanager') : __('disabled', 'grcmanager'))
-                                 : (active ? __('configured', 'grcmanager') : __('not configured', 'grcmanager')) }})</option>
+                              <option value="{{ id }}">{{ label }} ({{ type == 'connector'
+                                 ? (active ? __('configured', 'grcmanager') : __('not configured', 'grcmanager'))
+                                 : (active ? __('enabled', 'grcmanager') : __('disabled', 'grcmanager')) }})</option>
                            {% endfor %}
                         </optgroup>
                      {% endfor %}
+                     {% if condition_entities is not empty %}
+                        <optgroup label="{{ _n('Entity', 'Entities', 2) }}">
+                           {% for entity_id, entity_name in condition_entities %}
+                              <option value="entity:{{ entity_id }}">{{ entity_name }}</option>
+                           {% endfor %}
+                        </optgroup>
+                     {% endif %}
                   </select>
                </div>
                <div>
@@ -55,6 +65,12 @@
                      <option value="if">{{ __('Show the block when it is enabled or configured', 'grcmanager') }}</option>
                      <option value="not">{{ __('Show the block when it is NOT enabled or configured', 'grcmanager') }}</option>
                   </select>
+               </div>
+               <div class="form-check mb-1 d-none" id="grc-policy-condition-tree-wrapper">
+                  <input class="form-check-input" type="checkbox" id="grc-policy-condition-tree" checked>
+                  <label class="form-check-label small" for="grc-policy-condition-tree">
+                     <i class="ti ti-sitemap me-1"></i>{{ __('Include its sub-entities', 'grcmanager') }}
+                  </label>
                </div>
                <button type="button" class="btn btn-sm btn-outline-primary" id="grc-policy-condition-button"
                   data-open="{{ condition_open }}" data-open-not="{{ condition_open_not }}" data-close="{{ condition_close }}"
@@ -64,6 +80,9 @@
             </div>
             <p class="text-muted small mb-0 mt-2">
                <i class="ti ti-info-circle me-1"></i>{{ __('Select a paragraph in the text above, then click the button: the paragraph is shown only when the condition is met. Without a selection, an empty block is added at the cursor. The markers in double square brackets must stay alone on their line; readers never see them.', 'grcmanager') }}
+            </p>
+            <p class="text-muted small mb-0 mt-1">
+               <i class="ti ti-building me-1"></i>{{ __('A block reserved to an entity is shown to the readers of that entity (and of its sub-entities if the box is ticked); with "NOT", to the readers of every other entity.', 'grcmanager') }}
             </p>
          </div>
       </div>
@@ -75,11 +94,22 @@
             var openNot = button.dataset.openNot;
             var close = button.dataset.close;
             var placeholder = button.dataset.placeholder;
+            var condition = document.getElementById('grc-policy-condition');
+            var treeWrapper = document.getElementById('grc-policy-condition-tree-wrapper');
+            // Issue #1429 : la case « sous-entités » ne paraît que pour une entité.
+            var toggleTree = function () {
+               treeWrapper.classList.toggle('d-none', condition.value.indexOf('entity:') !== 0);
+            };
+            condition.addEventListener('change', toggleTree);
+            toggleTree();
             button.addEventListener('click', function () {
                if (!area) {
                   return;
                }
-               var id = document.getElementById('grc-policy-condition').value;
+               var id = condition.value;
+               if (id.indexOf('entity:') === 0 && document.getElementById('grc-policy-condition-tree').checked) {
+                  id = 'entity_tree:' + id.substring('entity:'.length);
+               }
                var negated = document.getElementById('grc-policy-condition-mode').value === 'not';
                var open = (negated ? openNot : openIf).replace('TYPE:KEY', id);
                var start = area.selectionStart;
@@ -102,82 +132,72 @@
       </script>
    {% endif %}
 
-   {% if condition_preview is not null %}
-      <div class="card card-sm" id="grc-policy-condition-preview">
-         <div class="card-header">
+   {% if condition_editable or condition_preview is not null %}
+      <div class="card card-sm" id="grc-policy-condition-preview" data-url="{{ preview_url }}">
+         <div class="card-header d-flex flex-wrap align-items-center gap-2">
             <h4 class="card-title mb-0">
                <i class="ti ti-eye me-1"></i>{{ __('Preview of the conditional blocks', 'grcmanager') }}
-               <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ condition_preview.blocks|length }}</span>
             </h4>
-         </div>
-         <div class="card-body">
-            <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Saved text, with the current frameworks and connectors. Save the policy to refresh this preview.', 'grcmanager') }}</p>
-            {% if condition_preview.errors is not empty %}
-               <div class="alert alert-danger" role="alert">
-                  <ul class="mb-0">
-                     {% for error in condition_preview.errors %}
-                        <li>
-                           {% if error.error == 'unclosed' %}
-                              {{ __('Line %d: this block is never closed by [[endif]]; it runs to the end of the text.', 'grcmanager')|format(error.line) }}
-                           {% else %}
-                              {{ __('Line %d: [[endif]] without a matching opening marker; it is ignored.', 'grcmanager')|format(error.line) }}
-                           {% endif %}
-                        </li>
+            <span class="badge bg-orange-subtle text-orange-emphasis d-none" id="grc-policy-preview-unsaved">
+               <i class="ti ti-pencil me-1"></i>{{ __('Text not saved yet', 'grcmanager') }}
+            </span>
+            {% if condition_entities is not empty %}
+               <div class="ms-auto d-flex align-items-center gap-1">
+                  <label class="form-label small mb-0" for="grc-policy-preview-entity">
+                     <i class="ti ti-building me-1"></i>{{ __('Preview for the entity', 'grcmanager') }}
+                  </label>
+                  <select class="form-select form-select-sm w-auto" id="grc-policy-preview-entity">
+                     {% for entity_id, entity_name in condition_entities %}
+                        <option value="{{ entity_id }}" {{ entity_id == preview_entity ? 'selected' : '' }}>{{ entity_name }}</option>
                      {% endfor %}
-                  </ul>
+                  </select>
                </div>
             {% endif %}
-            <table class="table table-sm table-vcenter mb-3">
-               <thead>
-                  <tr>
-                     <th>{{ __('Line', 'grcmanager') }}</th>
-                     <th>{{ __('Condition', 'grcmanager') }}</th>
-                     <th>{{ __('Result', 'grcmanager') }}</th>
-                     <th>{{ __('Beginning of the block', 'grcmanager') }}</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  {% for block in condition_preview.blocks %}
-                     <tr class="grc-policy-condition-block" data-shown="{{ block.shown ? 1 : 0 }}" data-reason="{{ block.reason }}">
-                        <td>{{ block.line }}</td>
-                        <td>
-                           {% if block.depth > 0 %}<i class="ti ti-corner-down-right text-muted me-1"></i>{% endif %}
-                           <span class="badge bg-azure-subtle text-azure-emphasis me-1">
-                              <i class="ti {{ block.type == 'framework' ? 'ti-books' : 'ti-plug-connected' }} me-1"></i>{{ type_labels[block.type] }}
-                           </span>
-                           {{ block.negated ? __('if NOT %s', 'grcmanager')|format(block.label) : __('if %s', 'grcmanager')|format(block.label) }}
-                        </td>
-                        <td>
-                           {% if block.reason == 'shown' %}
-                              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Shown', 'grcmanager') }}</span>
-                           {% elseif block.reason == 'unknown' %}
-                              <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Hidden: unknown condition', 'grcmanager') }}</span>
-                           {% elseif block.reason == 'parent_hidden' %}
-                              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Hidden: the enclosing block is hidden', 'grcmanager') }}</span>
-                           {% else %}
-                              <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Hidden', 'grcmanager') }}</span>
-                           {% endif %}
-                           {% if block.reason in ['shown', 'hidden'] %}
-                              {% set active = condition_state[block.type ~ ':' ~ block.key] ?? false %}
-                              <div class="small text-muted">
-                                 {% if block.type == 'framework' %}
-                                    {{ active ? __('The framework is enabled.', 'grcmanager') : __('The framework is disabled.', 'grcmanager') }}
-                                 {% else %}
-                                    {{ active ? __('The connector is configured.', 'grcmanager') : __('The connector is not configured.', 'grcmanager') }}
-                                 {% endif %}
-                              </div>
-                           {% endif %}
-                        </td>
-                        <td class="small text-muted">{{ block.excerpt ?: '-' }}</td>
-                     </tr>
-                  {% endfor %}
-               </tbody>
-            </table>
-            <details>
-               <summary><i class="ti ti-file-text me-1"></i>{{ __('Text as readers will see it', 'grcmanager') }}</summary>
-               <div class="border rounded p-2 mt-2" style="white-space: pre-wrap;" id="grc-policy-rendered-text">{{ condition_preview.text|default('-') }}</div>
-            </details>
+         </div>
+         <div class="card-body">
+            <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Updated as you type, with the current frameworks, connectors and modules, as a reader of the chosen entity will see it. Nothing is saved until you save the policy.', 'grcmanager') }}</p>
+            <div id="grc-policy-condition-preview-body" aria-live="polite">
+               {% include '@grcmanager/_policy_conditions_preview.html.twig' %}
+            </div>
          </div>
       </div>
+      <script>
+         $(function () {
+            var card = document.getElementById('grc-policy-condition-preview');
+            var body = document.getElementById('grc-policy-condition-preview-body');
+            var form = card.closest('form');
+            var area = form ? form.querySelector('textarea[name="description"]') : null;
+            var entity = document.getElementById('grc-policy-preview-entity');
+            var unsaved = document.getElementById('grc-policy-preview-unsaved');
+            var saved = area ? area.value : '';
+            var timer = null;
+            // Issue #1429 : aperçu recalculé par le serveur (mêmes règles que le texte publié),
+            // sans enregistrer ; jeton CSRF ajouté par GLPI aux requêtes AJAX.
+            var refresh = function () {
+               if (!area || !entity) {
+                  return;
+               }
+               unsaved.classList.toggle('d-none', area.value === saved);
+               $.ajax({
+                  url: card.dataset.url,
+                  type: 'POST',
+                  data: {description: area.value, entities_id: entity.value},
+                  success: function (html) {
+                     body.innerHTML = html;
+                  }
+               });
+            };
+            var later = function () {
+               window.clearTimeout(timer);
+               timer = window.setTimeout(refresh, 400);
+            };
+            if (area) {
+               area.addEventListener('input', later);
+            }
+            if (entity) {
+               entity.addEventListener('change', refresh);
+            }
+         });
+      </script>
    {% endif %}
 </div>

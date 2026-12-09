@@ -96,7 +96,12 @@
 
    {% if participants is not empty %}
       <div class="col-12 mb-2 d-flex flex-wrap align-items-center gap-2">
-         {% if session_rate.rate is not null %}
+         {# Issue #1426 : taux masqué sous le seuil minimal de répondants. #}
+         {% if session_rate.masked %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis fs-4" id="grc-training-rate-masked">
+               <i class="ti ti-eye-off me-1"></i>{{ masked_message }}
+            </span>
+         {% elseif session_rate.rate is not null %}
             <span class="badge {{ session_rate.rate >= 80 ? 'bg-green-lt' : (session_rate.rate >= 50 ? 'bg-yellow-lt' : 'bg-red-lt') }} fs-4">
                <i class="ti ti-certificate me-1"></i>
                {{ __('Session pass rate: %1$s out of %2$s (%3$s %%)', 'grcmanager')|format(session_rate.passed, session_rate.assessed, session_rate.rate) }}
@@ -109,6 +114,11 @@
             </a>
          {% endif %}
       </div>
+      {% if not show_results %}
+         <div class="col-12 mb-2 text-muted small" id="grc-training-results-hidden">
+            <i class="ti ti-lock me-1"></i>{{ __('The score and result of each participant are hidden: your profile does not have the right "Read the results by person (trainings)".', 'grcmanager') }}
+         </div>
+      {% endif %}
       <div class="col-12 mb-3">
          <table class="table card-table">
             <thead>
@@ -116,8 +126,10 @@
                   <th>{{ user_label }}</th>
                   <th>{{ __('Completion status', 'grcmanager') }}</th>
                   <th>{{ __('Completion date', 'grcmanager') }}</th>
-                  {% if is_scored %}<th>{{ __('Score', 'grcmanager') }}</th>{% endif %}
-                  <th>{{ __('Assessment', 'grcmanager') }}</th>
+                  {% if show_results %}
+                     {% if is_scored %}<th>{{ __('Score', 'grcmanager') }}</th>{% endif %}
+                     <th>{{ __('Assessment', 'grcmanager') }}</th>
+                  {% endif %}
                </tr>
             </thead>
             <tbody>
@@ -130,7 +142,9 @@
                         </select>
                      </td>
                      <td><input type="date" name="participant_date[{{ p.users_id }}]" value="{{ p.completion_date ? p.completion_date|slice(0, 10) }}" class="form-control" aria-label="{{ __('Completion date', 'grcmanager') }} - {{ p.name }}"></td>
-                     {% if is_scored %}
+                     {% if not show_results %}
+                        {# Issue #1426 : sans le droit « Lire les résultats nominatifs », ni note ni résultat. #}
+                     {% elseif is_scored %}
                         <td style="min-width: 170px;">
                            <div class="input-group">
                               <input type="text" inputmode="decimal" name="participant_score[{{ p.users_id }}]" value="{{ p.score_input }}" class="form-control" style="max-width: 90px;" aria-label="{{ __('Score', 'grcmanager') }} - {{ p.name }}">

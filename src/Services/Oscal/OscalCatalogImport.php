@@ -22,7 +22,8 @@ namespace GlpiPlugin\Grcmanager\Services\Oscal;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 
 /**
- * Issue #1369 : lecture d'un catalogue OSCAL 1.2.3 (JSON) pour en faire un référentiel personnalisé,
+ * Issue #1369 : lecture d'un catalogue OSCAL 1.2.3 (JSON, et XML ou YAML depuis l'issue #1432,
+ * OscalDocumentReader) pour en faire un référentiel personnalisé,
  * sans dépendance à GLPI (testée unitairement). Le document est validé contre le schéma officiel du
  * NIST avant d'être lu ; un document invalide ne donne aucune ligne.
  *
@@ -59,9 +60,16 @@ final class OscalCatalogImport
     /** Le contenu ressemble-t-il à un document JSON (et non à un CSV) ? */
     public static function looksLikeJson(string $content): bool
     {
-        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
+        return OscalDocumentReader::detect($content) === OscalDocumentReader::FORMAT_JSON;
+    }
 
-        return str_starts_with(ltrim($content), '{');
+    /**
+     * Issue #1432 : le fichier est-il un document OSCAL (JSON, XML ou YAML) plutôt qu'un CSV ?
+     * Reconnu au contenu, puis à l'extension.
+     */
+    public static function looksLikeOscal(string $content, string $filename = ''): bool
+    {
+        return OscalDocumentReader::detect($content, $filename) !== '';
     }
 
     /**
@@ -72,30 +80,33 @@ final class OscalCatalogImport
      *     oscal_params: string}>,
      *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
      */
-    public static function parse(string $content, array $annexACodes): array
+    public static function parse(string $content, array $annexACodes, string $filename = ''): array
     {
         $result = ['title' => '', 'version' => '', 'rows' => [], 'errors' => []];
-        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
-        try {
-            $document = json_decode($content, false, self::MAX_JSON_DEPTH, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $exception) {
-            $reason = $exception->getCode() === JSON_ERROR_DEPTH ? self::ERROR_TOO_DEEP : self::ERROR_INVALID_JSON;
-            $result['errors'][] = self::error(0, '', $reason);
+        // Issue #1432 : JSON, XML ou YAML, reconnu au contenu et validé contre le schéma officiel.
+        $read = OscalDocumentReader::read($content, $filename);
+        if ($read['error'] !== '') {
+            $result['errors'][] = self::error(0, '', $read['error']);
 
             return $result;
         }
-        if (!$document instanceof \stdClass || !($document->catalog ?? null) instanceof \stdClass) {
-            $isProfile = $document instanceof \stdClass && ($document->profile ?? null) instanceof \stdClass;
+        if ($read['model'] !== OscalBuilder::MODEL_CATALOG) {
+            $isProfile = $read['model'] === OscalBuilder::MODEL_PROFILE;
             $result['errors'][] = self::error(0, '', $isProfile ? self::ERROR_IS_PROFILE : self::ERROR_NOT_CATALOG);
 
             return $result;
         }
         // Validation complète avant toute lecture : rien n'est retenu d'un document invalide.
-        $schemaErrors = OscalSchemaValidator::errors(OscalBuilder::MODEL_CATALOG, $document);
-        if ($schemaErrors !== []) {
-            foreach ($schemaErrors as $message) {
+        if ($read['schema'] !== []) {
+            foreach ($read['schema'] as $message) {
                 $result['errors'][] = self::error(0, '', self::ERROR_SCHEMA, mb_substr($message, 0, 500));
             }
+
+            return $result;
+        }
+        $document = $read['document'];
+        if ($document === null) {
+            $result['errors'][] = self::error(0, '', self::ERROR_NOT_CATALOG);
 
             return $result;
         }

@@ -1,15 +1,17 @@
 ### Importing an OSCAL catalog as a custom framework
 
-A framework published in the OSCAL format (NIST JSON catalog, version 1.2.3) is imported directly,
+A framework published in the OSCAL format (NIST catalog, version 1.2.3, in JSON, XML or YAML) is imported directly,
 without going through a spreadsheet: group, customer or sector requirements, or a catalog exported by
 another instance of the plugin.
 
 1. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Create or import a custom framework**
    block.
-2. Choose the `.json` file in **CSV or OSCAL file**. The name and version can stay empty: they are
-   taken from the catalog. Click **Analyse the file**.
-3. The file is first checked against the official NIST schema: a non-compliant catalog is refused,
-   with the deviations found, and nothing is saved. Otherwise the preview lists the requirements: each
+2. Choose the `.json`, `.xml` or `.yaml` file in **CSV or OSCAL file**: the format is recognised
+   from the content. The name and version can stay empty: they are taken from the catalog. Click
+   **Analyse the file**.
+3. The file is first checked against the official NIST schema (XSD schema for XML, JSON schema for
+   JSON and YAML): a non-compliant catalog is refused, with the deviations found, and nothing is
+   saved. An XML file declaring a DOCTYPE or entities is refused. Otherwise the preview lists the requirements: each
    group gives the theme, each control a requirement (its label or identifier as code, its title, its
    statement as description, its links to Annex A controls).
 4. Click **Confirm the import**. The framework is then used like one imported from a CSV file; the
