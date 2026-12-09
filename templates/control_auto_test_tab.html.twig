@@ -152,8 +152,8 @@
           <summary>
             <i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('History (evidence of monitoring)', 'grcmanager') }}
             {% if test.summary.rate is not null %}
-              <span class="badge bg-success-subtle text-success-emphasis ms-1">{{ _n('%d passed', '%d passed', test.summary.passed, 'grcmanager')|format(test.summary.passed) }}</span>
-              <span class="badge bg-danger-subtle text-danger-emphasis">{{ _n('%d failed', '%d failed', test.summary.failed, 'grcmanager')|format(test.summary.failed) }}</span>
+              <span class="badge bg-success-subtle text-success-emphasis ms-1">{{ __('%d passed', 'grcmanager')|format(test.summary.passed) }}</span>
+              <span class="badge bg-danger-subtle text-danger-emphasis">{{ __('%d failed', 'grcmanager')|format(test.summary.failed) }}</span>
               <span class="text-muted ms-1">{{ __('%d%% passed', 'grcmanager')|format(test.summary.rate) }}</span>
             {% endif %}
           </summary>

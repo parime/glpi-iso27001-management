@@ -182,6 +182,11 @@ class NotificationTargetControl extends NotificationTarget
             date('Y-m-d')
         );
         $this->data['##controlautotest.tester##']       = $testerId > 0 ? getUserName($testerId) : '';
+        $this->data['##controlautotest.advice##']       = __(
+            'Nothing was corrected automatically. Open the "Automated tests" tab of the control to see the history, '
+                . 'then create a ticket or a non-conformity if needed.',
+            'grcmanager'
+        );
         $this->data['##controlautotest.brandcolor##']   = ControlTestReminder::brandColor();
         $this->data['##controlautotest.url##']          = $this->formatURL(
             $options['additionnaloption']['usertype'] ?? self::GLPI_USER,
@@ -214,11 +219,12 @@ class NotificationTargetControl extends NotificationTarget
             // Issue #1440 : test automatique en échec.
             'controlautotest.action'       => _n('Event', 'Events', 1),
             'controlautotest.control'      => __('Control', 'grcmanager'),
-            'controlautotest.name'         => __('Automated test', 'grcmanager'),
+            'controlautotest.name'         => _n('Automated test', 'Automated tests', 1, 'grcmanager'),
             'controlautotest.condition'    => __('The test fails when', 'grcmanager'),
             'controlautotest.failingsince' => __('Failing since', 'grcmanager'),
             'controlautotest.failingdays'  => __('Days of failure', 'grcmanager'),
             'controlautotest.tester'       => __('Test plan owner', 'grcmanager'),
+            'controlautotest.advice'       => __('Advice', 'grcmanager'),
             'controlautotest.brandcolor'   => __('Notification colour', 'grcmanager'),
             'controlautotest.url'          => __('URL'),
         ];

@@ -808,8 +808,8 @@ final class NotificationTemplateDefaults
 
             case 'controlautotest_failed':
             case 'controlautotest_escalated':
-                $advice = $t('Nothing was corrected automatically. Open the "Automated tests" tab of the control to see '
-                    . 'the history, then create a ticket or a non-conformity if needed.');
+                // Conseil fourni par NotificationTargetControl (texte du code, traduit par langue).
+                $advice = '##controlautotest.advice##';
                 $title = $head('##controlautotest.action##', '##controlautotest.control##');
                 $text = $title . "
 
