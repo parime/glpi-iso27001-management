@@ -300,6 +300,16 @@ main#page:has(.grcmanager-regpriv) .form-control[readonly]:not(input, textarea) 
     color: var(--grcmanager-dark-secondary);
 }
 
+/*
+ * Liens survolés à la souris : la couleur de survol des palettes de GLPI est trop pâle (jaune
+ * #cba14a sur blanc avec la palette par défaut, 2,4:1) ; texte de la couleur du corps, le lien restant
+ * souligné (section 4).
+ */
+main#page:has(.grcmanager-regpriv) :is(.grcmanager-regpriv, .card-body)
+    a:not(.btn, .badge, .nav-link, .dropdown-item, .page-link):hover {
+    color: var(--tblr-body-color);
+}
+
 /* Focus clavier net sur les boutons, liens et champs (WCAG 2.4.7, RGAA 10.7). */
 main#page:has(.grcmanager-regpriv) :is(a, .btn, .form-control, .form-select, .form-check-input):focus-visible {
     outline: 2px solid var(--tblr-primary, #206bc4);
