@@ -276,13 +276,15 @@ main#page:has(.grcmanager-people) .btn-success {
 }
 
 /* Champs en lecture seule des fiches (fuite de données d'une exposition) : gris #737a85 sur #eff0f1
-   (3,8:1) en clair, gris sur gris en sombre, écrits dans la couleur du texte. */
+   (3,8:1) en clair, gris sur gris en sombre, à cause d'une opacité de 0,7 : texte opaque, de la
+   couleur du texte. */
 main#page:has(.grcmanager-people) .form-control[readonly] {
-    color: var(--tblr-body-color, #1d273b);
+    color: var(--tblr-body-color, #1d273b) !important;
+    opacity: 1;
 }
 
-/* Bouton plein « avertissement » (« Planifier une formation » après une campagne d'hameçonnage) :
-   texte blanc sur orange (2,1:1), écrit en noir sur le même orange (WCAG 1.4.3). */
+/* Bouton plein « avertissement » (« Proposer une formation de rattrapage » après une campagne
+   d'hameçonnage) : texte blanc sur orange (2,1:1), écrit en noir sur le même orange (WCAG 1.4.3). */
 main#page:has(.grcmanager-people) .btn-warning {
     --tblr-btn-color: #1d1d1d;
     --tblr-btn-hover-color: #1d1d1d;
