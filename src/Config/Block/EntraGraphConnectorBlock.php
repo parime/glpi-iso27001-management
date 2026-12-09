@@ -24,8 +24,10 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\ConnectorsTab;
+use GlpiPlugin\Grcmanager\DefenderVulnerability;
 use GlpiPlugin\Grcmanager\EndpointCompliance;
 use GlpiPlugin\Grcmanager\MfaCoverage;
+use GlpiPlugin\Grcmanager\ParkVulnerability;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
 use GlpiPlugin\Grcmanager\Services\Endpoint\EndpointComplianceConfig;
@@ -42,6 +44,7 @@ use User;
  * Microsoft Entra ID P1 ou P2 du rapport MFA) ; le résultat s'affiche dans le bloc, en clair.
  * #839 : interrupteurs de la lecture de Microsoft Intune et de Defender for Endpoint (conformité des
  * postes, même application) et de leur lecture automatique ; leurs prérequis s'ajoutent à la liste.
+ * #1410 : interrupteur du versement des vulnérabilités Defender dans le suivi du parc.
  */
 final class EntraGraphConnectorBlock extends ConfigBlock
 {
@@ -89,6 +92,9 @@ final class EntraGraphConnectorBlock extends ConfigBlock
                     'intune'    => EndpointComplianceConfig::isSourceEnabled(EndpointComplianceConfig::SOURCE_INTUNE),
                     'defender'  => EndpointComplianceConfig::isSourceEnabled(EndpointComplianceConfig::SOURCE_DEFENDER),
                     'auto'      => EndpointComplianceConfig::isAutoRead(),
+                    // #1410 : vulnérabilités Defender versées dans le suivi des vulnérabilités du parc.
+                    'park'      => EndpointComplianceConfig::isParkFeedEnabled(),
+                    'park_path' => AssetSecurity::menuPath(ParkVulnerability::getTypeName()),
                     'menu_path' => AssetSecurity::menuPath(EndpointCompliance::getTypeName()),
                 ],
             ],
@@ -142,6 +148,10 @@ final class EntraGraphConnectorBlock extends ConfigBlock
         $changes = $saved['changes'] + MfaScheduleConfig::saveFromPost('entra', $_POST)
             + EndpointComplianceConfig::saveFromPost($_POST);
         EndpointCompliance::syncCronState();
+        if (!EndpointComplianceConfig::isParkFeedEnabled()) {
+            // #1410 : réglage décoché, la source Defender est retirée du suivi des vulnérabilités du parc.
+            DefenderVulnerability::withdraw();
+        }
         if ($changes !== []) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $changes]);
         }
