@@ -13,6 +13,8 @@ Issue #1076 : chaque page a exactement un titre h1 (Menu::header()), et, en thè
 est aussi vérifié sur les textes secondaires, en-têtes de tableau, boutons, liens et barres d'onglets
 des rubriques (règles de la section 6 de public/css/grcmanager-a11y.css).
 
+Issue #1068 : sur les pages de la rubrique « Gouvernance » (classe grcmanager-governance), le contraste
+est vérifié sur tout le contenu des cartes et sur tous les boutons.
 Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
 
 Issue #1066 : sur les pages de la rubrique « Pilotage » (et le journal d'audit des incidents), le
@@ -42,6 +44,10 @@ PAGES = [
     'dashboard.php', 'myspace.php', 'risk.php', 'control.php', 'control.csv.php', 'soascoping.php',
     'frameworkassessment.php', 'recyfrequirement.php', 'acnrequirement.php', 'referentiels.php',
     'auditprogramme.php', 'auditlog.php', 'physicalsecurity.php', 'policycoverage.php',
+    'diskencryption.php',
+    # Issue #1068 : rubrique « Gouvernance ».
+    'responsibilityactivity.php', 'ismsrequirement.php', 'operatingprocedure.php', 'ismsfunction.php',
+    'contextitem.php', 'policytemplate.php', 'delegation.php',
     'diskencryption.php', 'auditevidencerequest.mine.php', 'reportedrisk.mine.php',
 ]
 
@@ -65,6 +71,8 @@ CONTRAST_SCOPE = [
     '.badge', '.grcmanager-page-help-toggle', '#grc-myspace', '#grc-myspace-empty', '#grc-myspace-delegations',
     '#grc-personal-digest', '#grc-reportedrisk-form', '#grc-reportedrisk-mine', '.grc-evreq-mine',
     '#grc-evreq-mine-done',
+    # Issue #1068 : rubrique « Gouvernance », cartes et boutons.
+    'main#page:has(.grcmanager-governance) .card', 'main#page:has(.grcmanager-governance) .btn',
 ]
 # Issue #1076 : en thème sombre, aussi les éléments que la palette de GLPI rend trop pâles.
 DARK_SCOPE = [
