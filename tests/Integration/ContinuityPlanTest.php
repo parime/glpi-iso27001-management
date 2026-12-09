@@ -304,7 +304,9 @@ final class ContinuityPlanTest extends GrcmanagerIntegrationTestCase
             array_search(ContinuityPlan::class, $pages, true),
             'Juste après les scénarios de crise.'
         );
-        $this->assertLessThanOrEqual(Sections::MAX_PAGES, count($pages));
+        // Issue #862 : un onglet replié (« tab_group ») ne compte que pour un onglet de la barre.
+        // Barre réelle : l'onglet « Vue d'ensemble » de la page parente compte aussi (parcours des pages).
+        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(CrisisContinuity::class) + 1);
         $this->assertSame(
             ['helpdesk', CrisisContinuity::class, ContinuityPlan::class],
             Menu::sectorPath(ContinuityPlan::class)

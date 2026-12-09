@@ -76,7 +76,11 @@ case $STEP in
     # 23/11 : la photo mensuelle de maturite (maturitysnapshots) est ecrite par la tache automatique
     # « maturitysnapshot » de GLPI, que le mode cron interne lance au chargement de n'importe quelle page,
     # meme par un profil sans droit : ce n'est pas une ecriture du profil, la table est hors comparaison.
+    # Issue #876 : chaque appel au serveur MCP (front/mcp.php, fragment 876-mcp) compte les appels du
+    # jeton et les echecs de l'adresse IP dans mcpthrottles : compteurs de limitation de debit, pas une
+    # donnee du SMSI ; la table est hors comparaison.
     own='del(.glpi_plugin_grcmanager_personaldigests) | del(.glpi_plugin_grcmanager_maturitysnapshots)'
+    own="$own | del(.glpi_plugin_grcmanager_mcpthrottles)"
     counts_before=$(jq -cS "$own" <<< "$counts_before"); counts_after=$(jq -cS "$own" <<< "$counts_after")
     [ "$counts_before" = "$counts_after" ] || { echo "::error::un profil sans droit ou en lecture seule a cree ou supprime des donnees"; echo "avant : $counts_before"; echo "apres : $counts_after"; exit 1; }
     echo "OK  aucune ligne creee ni supprimee par les profils sans droit et lecteur"
