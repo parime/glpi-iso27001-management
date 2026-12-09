@@ -52,7 +52,11 @@ final class TrainingResultsPrivacyTables implements FeatureTables
                 $readers[] = (int) $row['profiles_id'];
             }
         }
-        $superAdmins = $DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]);
+        $superAdmins = $DB->request([
+            'SELECT' => ['id'],
+            'FROM'   => 'glpi_profiles',
+            'WHERE'  => ['name' => 'Super-Admin'],
+        ]);
         foreach ($superAdmins as $row) {
             $readers[] = (int) $row['id'];
         }
