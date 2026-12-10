@@ -100,6 +100,16 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         return $control->getID();
     }
 
+    /** @param array<string, mixed> $suggestion */
+    private function acceptSuggestion(Risk $risk, array $suggestion): string
+    {
+        return RiskResidualSuggestion::accept(
+            $risk,
+            (string) $suggestion['probability'],
+            (string) $suggestion['impact']
+        );
+    }
+
     public function testFullyEffectiveControlLowersTheProbabilityByTheMaximum(): void
     {
         $risk = $this->risk();
@@ -154,7 +164,7 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('changed', RiskResidualSuggestion::accept($risk, 'unknown', $suggestion['impact']));
         $this->assertSame('', (string) $risk->fields['residual_probability']);
 
-        $this->assertSame('applied', RiskResidualSuggestion::accept($risk, $suggestion['probability'], $suggestion['impact']));
+        $this->assertSame('applied', $this->acceptSuggestion($risk, $suggestion));
         $risk->getFromDB($risk->getID());
         $this->assertSame($suggestion['probability'], $risk->fields['residual_probability']);
         $this->assertSame($suggestion['impact'], $risk->fields['residual_impact']);
@@ -169,14 +179,17 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         $suggestion = RiskResidualSuggestion::compute($risk->fields)['suggestion'];
         $this->assertIsArray($suggestion);
         $this->assertFalse(RiskResidualSuggestion::canAccept($risk));
-        $this->assertSame('denied', RiskResidualSuggestion::accept($risk, $suggestion['probability'], $suggestion['impact']));
+        $this->assertSame('denied', $this->acceptSuggestion($risk, $suggestion));
         $risk->getFromDB($risk->getID());
         $this->assertSame('', (string) $risk->fields['residual_probability']);
     }
 
     public function testAcceptanceGoesThroughTheRatingValidationWhenEnabled(): void
     {
-        $groupId = (int) (new Group())->add(['name' => 'Comite phpunit 1444 ' . random_int(1000, 9999), 'entities_id' => 0]);
+        $groupId = (int) (new Group())->add([
+            'name'        => 'Comite phpunit 1444 ' . random_int(1000, 9999),
+            'entities_id' => 0,
+        ]);
         (new Group_User())->add(['groups_id' => $groupId, 'users_id' => $this->createTestUser('Victor', 'Valideur')]);
         Config::setConfigurationValues('plugin:grcmanager', [
             RatingApprovalSettings::ENABLED_KEY => '1',
@@ -188,7 +201,7 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         $this->linkControl($risk, 'A.8.24', 'verified', 'effective');
         $suggestion = RiskResidualSuggestion::compute($risk->fields)['suggestion'];
         $this->assertIsArray($suggestion);
-        $this->assertSame('requested', RiskResidualSuggestion::accept($risk, $suggestion['probability'], $suggestion['impact']));
+        $this->assertSame('requested', $this->acceptSuggestion($risk, $suggestion));
         $risk->getFromDB($risk->getID());
         $this->assertSame('', (string) $risk->fields['residual_probability'], 'cotation inchangée avant validation');
         $request = RiskRatingRequest::pendingForRisk($risk->getID());
@@ -206,7 +219,6 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($result['acceptable']);
         $this->assertTrue($result['alert']);
         $this->assertContains($risk->getID(), RiskResidualSuggestion::alertingRiskIds());
-
     }
 
     public function testWithoutTheRightNothingIsWritten(): void
@@ -224,7 +236,7 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][Risk::$rightname] = 0;
         try {
             $this->assertFalse(RiskResidualSuggestion::canAccept($risk));
-            $this->assertSame('denied', RiskResidualSuggestion::accept($risk, $suggestion['probability'], $suggestion['impact']));
+            $this->assertSame('denied', $this->acceptSuggestion($risk, $suggestion));
             $this->assertSame([], RiskResidualSuggestion::alertingRiskIds());
         } finally {
             $_SESSION['glpiactiveprofile'][Risk::$rightname] = $right;
@@ -243,6 +255,6 @@ final class RiskResidualSuggestionTest extends GrcmanagerIntegrationTestCase
         $this->assertIsArray($suggestion);
         Config::setConfigurationValues('plugin:grcmanager', [ResidualSuggestionSettings::ENABLED_KEY => '0']);
         ResidualSuggestionSettings::reset();
-        $this->assertSame('denied', RiskResidualSuggestion::accept($risk, $suggestion['probability'], $suggestion['impact']));
+        $this->assertSame('denied', $this->acceptSuggestion($risk, $suggestion));
     }
 }

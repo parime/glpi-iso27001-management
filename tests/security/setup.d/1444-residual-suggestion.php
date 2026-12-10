@@ -27,7 +27,10 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'treatment'   => 'accept',
         'status'      => 'accepted',
     ]);
-    $link = ['plugin_grcmanager_controls_id' => $suggestionControl, 'plugin_grcmanager_risks_id' => (int) $ids[$riskKey]];
+    $link = [
+        'plugin_grcmanager_controls_id' => $suggestionControl,
+        'plugin_grcmanager_risks_id'    => (int) $ids[$riskKey],
+    ];
     if ($suggestionControl > 0 && countElementsInTable('glpi_plugin_grcmanager_controls_risks', $link) === 0) {
         $insertOnce('glpi_plugin_grcmanager_controls_risks', $link + ['date_creation' => '2026-11-02 10:00:00']);
     }
