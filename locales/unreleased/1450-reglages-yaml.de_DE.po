@@ -56,8 +56,8 @@ msgstr "Abgelehnte Zeilen (nie angewendet)"
 msgid "Lines refused: %d"
 msgstr "Abgelehnte Zeilen: %d"
 
-msgid "No file is waiting. Send a settings file from the General tab of the configuration."
-msgstr "Keine Datei wartet. Senden Sie eine Einstellungsdatei über die Registerkarte Allgemein der Konfiguration."
+msgid "Import page, step by step"
+msgstr "Importseite, Schritt für Schritt"
 
 msgid "No secret in the file"
 msgstr "Kein Geheimnis in der Datei"

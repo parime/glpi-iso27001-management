@@ -56,8 +56,8 @@ msgstr "Lignes refusées (jamais appliquées)"
 msgid "Lines refused: %d"
 msgstr "Lignes refusées : %d"
 
-msgid "No file is waiting. Send a settings file from the General tab of the configuration."
-msgstr "Aucun fichier en attente. Envoyez un fichier de réglages depuis l'onglet Général de la configuration."
+msgid "Import page, step by step"
+msgstr "Page d'import, pas à pas"
 
 msgid "No secret in the file"
 msgstr "Aucun secret dans le fichier"

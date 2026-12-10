@@ -118,5 +118,6 @@ TemplateRenderer::getInstance()->display('@grcmanager/settings_file_preview.html
     'can_apply'     => SettingsFileStore::canApply(),
     'reasons'       => SettingsFileStore::reasonLabels(),
     'status_change' => SettingsFile::STATUS_CHANGE,
+    'max_kb'        => intdiv(SettingsFile::MAX_BYTES, 1024),
 ]);
 Html::footer();

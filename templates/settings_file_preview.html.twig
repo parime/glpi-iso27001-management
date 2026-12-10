@@ -36,8 +36,21 @@
 </div>
 
 {% if diff is null %}
-  <div class="alert alert-info">
-    <i class="ti ti-info-circle me-1"></i>{{ __('No file is waiting. Send a settings file from the General tab of the configuration.', 'grcmanager') }}
+  <div class="card mb-3">
+    <div class="card-body">
+      <form method="post" action="{{ page_url }}" enctype="multipart/form-data">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <label class="fw-bold mb-1" for="grc-settings-file-input">{{ __('Send the file', 'grcmanager') }}</label>
+        <p class="small text-muted mb-2">{{ __('Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied.', 'grcmanager') }}</p>
+        <div class="input-group" style="max-width: 36rem">
+          <input type="file" id="grc-settings-file-input" name="settings_file" accept=".yaml,.yml,text/yaml" class="form-control" required>
+          <button type="submit" name="preview_settings_file" value="1" class="btn btn-primary">
+            <i class="ti ti-file-search me-1"></i>{{ __('Show the differences', 'grcmanager') }}
+          </button>
+        </div>
+        <small class="form-hint d-block mt-1">{{ __('YAML file of %d KB at most, exported by GRC Manager.', 'grcmanager')|format(max_kb) }}</small>
+      </form>
+    </div>
   </div>
   <a href="{{ config_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the configuration', 'grcmanager') }}</a>
 {% else %}

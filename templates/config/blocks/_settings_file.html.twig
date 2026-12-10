@@ -46,7 +46,10 @@
               <i class="ti ti-file-search me-1"></i>{{ __('Show the differences', 'grcmanager') }}
             </button>
           </div>
-          <small class="form-hint d-block mt-1">{{ __('YAML file of %d KB at most, exported by GRC Manager.', 'grcmanager')|format(settings_file_max_kb) }}</small>
+          <small class="form-hint d-block mt-1">
+            {{ __('YAML file of %d KB at most, exported by GRC Manager.', 'grcmanager')|format(settings_file_max_kb) }}
+            <a href="{{ settings_file_url }}" class="ms-1"><i class="ti ti-list-check me-1"></i>{{ __('Import page, step by step', 'grcmanager') }}</a>
+          </small>
           {% if not settings_file_can_apply %}
             <div class="small text-warning-emphasis mt-1">
               <i class="ti ti-alert-triangle me-1"></i>{{ __('You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers.', 'grcmanager') }}

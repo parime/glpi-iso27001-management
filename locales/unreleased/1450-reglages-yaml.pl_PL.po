@@ -57,8 +57,8 @@ msgstr "Odrzucone wiersze (nigdy nie stosowane)"
 msgid "Lines refused: %d"
 msgstr "Odrzucone wiersze: %d"
 
-msgid "No file is waiting. Send a settings file from the General tab of the configuration."
-msgstr "Brak oczekującego pliku. Wyślij plik ustawień z karty Ogólne konfiguracji."
+msgid "Import page, step by step"
+msgstr "Strona importu, krok po kroku"
 
 msgid "No secret in the file"
 msgstr "Brak sekretów w pliku"
