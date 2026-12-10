@@ -55,7 +55,8 @@ final class SupplierReportRulesTest extends TestCase
             [Rules::ERROR_DESCRIPTION_TOO_LONG],
             Rules::collect(self::post(['description' => str_repeat('é', Rules::DESCRIPTION_MAX + 1)]))['errors']
         );
-        $this->assertSame([], Rules::collect(self::post(['description' => str_repeat('é', Rules::DESCRIPTION_MAX)]))['errors']);
+        $longest = str_repeat('é', Rules::DESCRIPTION_MAX);
+        $this->assertSame([], Rules::collect(self::post(['description' => $longest]))['errors']);
         $this->assertSame(
             [Rules::ERROR_CONTACT_TOO_LONG],
             Rules::collect(self::post(['contact' => str_repeat('c', Rules::CONTACT_MAX + 1)]))['errors']
@@ -68,7 +69,10 @@ final class SupplierReportRulesTest extends TestCase
         $this->assertSame([Rules::ERROR_NAME_REQUIRED], $result['errors']);
         $this->assertSame('', $result['values']['severity']);
         $this->assertSame('', $result['values']['contact']);
-        $this->assertSame([Rules::ERROR_KIND, Rules::ERROR_NAME_REQUIRED, Rules::ERROR_DESCRIPTION_REQUIRED], Rules::collect([])['errors']);
+        $this->assertSame(
+            [Rules::ERROR_KIND, Rules::ERROR_NAME_REQUIRED, Rules::ERROR_DESCRIPTION_REQUIRED],
+            Rules::collect([])['errors']
+        );
     }
 
     public function testDecisions(): void
@@ -104,7 +108,9 @@ final class SupplierReportRulesTest extends TestCase
         $this->assertSame(1, Rules::normalizeDays(-3));
         $this->assertSame(Rules::DEFAULT_USES, Rules::normalizeUses(null));
         $this->assertSame(Rules::MAX_USES, Rules::normalizeUses(1000));
-        $summary = Rules::summary([['status' => 'new'], ['status' => 'new'], ['status' => 'rejected'], ['status' => 'x']]);
+        $summary = Rules::summary([
+            ['status' => 'new'], ['status' => 'new'], ['status' => 'rejected'], ['status' => 'x'],
+        ]);
         $this->assertSame(2, $summary[Rules::STATUS_NEW]);
         $this->assertSame(1, $summary[Rules::STATUS_REJECTED]);
         $this->assertSame(0, $summary[Rules::STATUS_INCIDENT_CREATED]);

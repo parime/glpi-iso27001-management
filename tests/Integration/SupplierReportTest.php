@@ -150,7 +150,8 @@ final class SupplierReportTest extends GrcmanagerIntegrationTestCase
         $token = $this->createLink();
         $before = self::counts();
         $this->assertSame(422, $this->send($token, ['kind' => 'evidence'])['status']);
-        $this->assertSame(422, $this->send($token, ['description' => str_repeat('x', Rules::DESCRIPTION_MAX + 1)])['status']);
+        $tooLong = str_repeat('x', Rules::DESCRIPTION_MAX + 1);
+        $this->assertSame(422, $this->send($token, ['description' => $tooLong])['status']);
         $this->assertSame($before, self::counts());
         $this->assertSame(0, (int) SupplierReport::findByToken($token)['uses']);
     }
@@ -256,12 +257,18 @@ final class SupplierReportTest extends GrcmanagerIntegrationTestCase
         $this->send($token);
         [$first, $second] = array_map('intval', array_column(SupplierReport::queue($this->supplierId), 'id'));
 
-        $this->assertSame(Rules::ERROR_RISK_REQUIRED, SupplierReport::decide($first, Rules::STATUS_MERGED, '', 0)['error']);
+        $this->assertSame(
+            Rules::ERROR_RISK_REQUIRED,
+            SupplierReport::decide($first, Rules::STATUS_MERGED, '', 0)['error']
+        );
         $this->assertNull(SupplierReport::decide($first, Rules::STATUS_MERGED, '', $riskId)['error']);
         $risk->getFromDB($riskId);
         $this->assertSame($before, $risk->fields);
 
-        $this->assertSame(Rules::ERROR_REASON_REQUIRED, SupplierReport::decide($second, Rules::STATUS_REJECTED, ' ')['error']);
+        $this->assertSame(
+            Rules::ERROR_REASON_REQUIRED,
+            SupplierReport::decide($second, Rules::STATUS_REJECTED, ' ')['error']
+        );
         $risksBefore = countElementsInTable(SupplierRisk::getTable());
         $this->assertNull(SupplierReport::decide($second, Rules::STATUS_REJECTED, 'Doublon fictif')['error']);
         $this->assertSame($risksBefore, countElementsInTable(SupplierRisk::getTable()));

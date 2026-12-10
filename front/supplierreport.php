@@ -94,7 +94,11 @@ if (isset($_POST['decide'])) {
     Html::back();
 }
 
-Menu::header(SupplierReport::class, SupplierReport::getTypeName(Session::getPluralNumber()), SupplierReport::getSearchURL());
+Menu::header(
+    SupplierReport::class,
+    SupplierReport::getTypeName(Session::getPluralNumber()),
+    SupplierReport::getSearchURL()
+);
 Menu::showSection(SupplierReport::class);
 // Encadré « À quoi sert cette page ? ».
 PageHelp::show('supplierreport');
