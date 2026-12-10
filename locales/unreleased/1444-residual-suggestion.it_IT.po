@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This control is now failing while it protects a risk judged acceptable: review %s (tab \"Suggested residual risk\")."
+msgid_plural "This control is now failing while it protects risks judged acceptable: review %s (tab \"Suggested residual risk\")."
+msgstr[0] "Questa misura ora non è efficace mentre protegge un rischio ritenuto accettabile: riesaminare %s (scheda «Rischio residuo proposto»)."
+msgstr[1] "Questa misura ora non è efficace mentre protegge rischi ritenuti accettabili: riesaminare %s (scheda «Rischio residuo proposto»)."
+
+msgid "Suggested residual risk"
+msgstr "Rischio residuo proposto"
+
+msgid "Suggested residual risk accepted (linked controls and treatment plan)."
+msgstr "Rischio residuo proposto accettato (misure collegate e piano di trattamento)."
+
+msgid "Acceptable risks with a failing control"
+msgstr "Rischi accettabili con una misura non efficace"
+
+msgid "Limited by its latest test"
+msgstr "Limitato dal suo ultimo test"
+
+msgid "Limited by its maturity"
+msgstr "Limitato dalla sua maturità"
+
+msgid "Limited by its implementation status"
+msgstr "Limitato dal suo stato di attuazione"
+
+msgid "Suggested residual risk settings saved."
+msgstr "Impostazioni del rischio residuo proposto salvate."
+
+msgid "Suggested residual rating applied."
+msgstr "Valutazione residua proposta applicata."
+
+msgid "The suggestion has changed since it was displayed: check it again."
+msgstr "La proposta è cambiata da quando è stata visualizzata: verificarla di nuovo."
+
+msgid "The suggested residual rating was not applied."
+msgstr "La valutazione residua proposta non è stata applicata."
+
+msgid "%d linked control is failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision."
+msgid_plural "%d linked controls are failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision."
+msgstr[0] "%d misura collegata non è efficace (ultimo test inefficace) mentre questo rischio era ritenuto accettabile. Riesaminare la valutazione residua e la decisione di trattamento."
+msgstr[1] "%d misure collegate non sono efficaci (ultimo test inefficace) mentre questo rischio era ritenuto accettabile. Riesaminare la valutazione residua e la decisione di trattamento."
+
+msgid "Initial probability (%2$s) lowered by %1$d level"
+msgid_plural "Initial probability (%2$s) lowered by %1$d levels"
+msgstr[0] "Probabilità iniziale (%2$s) ridotta di %1$d livello"
+msgstr[1] "Probabilità iniziale (%2$s) ridotta di %1$d livelli"
+
+msgid "ISO 27001, 6.1.3 and 8.3: the treatment must stay effective for the residual risk to remain acceptable."
+msgstr "ISO 27001, 6.1.3 e 8.3: il trattamento deve restare efficace perché il rischio residuo resti accettabile."
+
+msgid "The suggested residual risk is turned off in the plugin configuration (tab \"Risks\")."
+msgstr "Il rischio residuo proposto è disattivato nella configurazione del plugin (scheda «Rischi»)."
+
+msgid "A suggestion only, computed from the linked controls and the treatment plan. Nothing changes until the risk owner accepts it."
+msgstr "Solo una proposta, calcolata dalle misure collegate e dal piano di trattamento. Nulla cambia finché il responsabile del rischio non la accetta."
+
+msgid "Current residual risk"
+msgstr "Rischio residuo attuale"
+
+msgid "Coverage of the risk"
+msgstr "Copertura del rischio"
+
+msgid "No linked control and no treatment action"
+msgstr "Nessuna misura collegata né azione di trattamento"
+
+msgid "%1$s probability, %2$s impact"
+msgstr "probabilità %1$s, impatto %2$s"
+
+msgid "No suggestion"
+msgstr "Nessuna proposta"
+
+msgid "Link controls to this risk, or add actions to its treatment plan, to get a suggested residual rating."
+msgstr "Collegare misure a questo rischio, o aggiungere azioni al suo piano di trattamento, per ottenere una valutazione residua proposta."
+
+msgid "Linked controls"
+msgstr "Misure collegate"
+
+msgid "Latest test"
+msgstr "Ultimo test"
+
+msgid "Maturity"
+msgstr "Maturità"
+
+msgid "Effect"
+msgstr "Effetto"
+
+msgid "No test"
+msgstr "Nessun test"
+
+msgid "No applicable control is linked to this risk."
+msgstr "Nessuna misura applicabile è collegata a questo rischio."
+
+msgid "Treatment plan"
+msgstr "Piano di trattamento"
+
+msgid "%1$d of %2$d actions completed"
+msgstr "%1$d azioni completate su %2$d"
+
+msgid "No treatment action."
+msgstr "Nessuna azione di trattamento."
+
+msgid "A rating change is already awaiting validation: the suggestion can be accepted once it is closed."
+msgstr "Una modifica della valutazione è già in attesa di convalida: la proposta potrà essere accettata quando sarà chiusa."
+
+msgid "Accept the suggested residual rating"
+msgstr "Accettare la valutazione residua proposta"
+
+msgid "The change will be sent for validation before being applied."
+msgstr "La modifica sarà inviata in convalida prima di essere applicata."
+
+msgid "The residual probability and impact of the risk will be replaced, and the change recorded in its history."
+msgstr "La probabilità e l'impatto residui del rischio saranno sostituiti e la modifica registrata nella sua cronologia."
+
+msgid "Only the risk owner can accept the suggestion."
+msgstr "Solo il responsabile del rischio può accettare la proposta."
+
+msgid "Accepting the suggestion requires the right to update this risk."
+msgstr "Accettare la proposta richiede il diritto di modificare questo rischio."
+
+msgid "See the details"
+msgstr "Vedere il dettaglio"
+
+msgid "Failing control"
+msgstr "Misura non efficace"
+
+msgid "Differs from the current residual rating"
+msgstr "Diversa dalla valutazione residua attuale"
+
+msgid "Matches the current residual rating"
+msgstr "Corrisponde alla valutazione residua attuale"
+
+msgid "Suggestion only, from the linked controls and the treatment plan: nothing changes until the risk owner accepts it."
+msgstr "Solo una proposta, dalle misure collegate e dal piano di trattamento: nulla cambia finché il responsabile del rischio non la accetta."
+
+msgid "See the explanation"
+msgstr "Vedere la spiegazione"
+
+msgid "How is the suggestion calculated?"
+msgstr "Come viene calcolata la proposta?"
+
+msgid "Each applicable linked control gets an effect from 0 to 100%%, the weakest of three signals: its implementation status (not started 0%%, in progress 25%%, implemented 75%%, verified 100%%), its latest effectiveness test (effective 100%%, partially effective 50%%, ineffective 0%%; no test: no limit) and its maturity in the latest campaign (level / 5; not assessed: no limit)."
+msgstr "Ogni misura collegata applicabile riceve un effetto da 0 a 100%%, il più debole di tre segnali: il suo stato di attuazione (non avviata 0%%, in corso 25%%, attuata 75%%, verificata 100%%), il suo ultimo test di efficacia (efficace 100%%, parzialmente efficace 50%%, inefficace 0%%; nessun test: nessun limite) e la sua maturità nell'ultima campagna (livello / 5; non valutata: nessun limite)."
+
+msgid "The coverage of the risk is the average of the mean effect of the controls and of the share of completed actions of the treatment plan (only what exists; with neither control nor action, there is no suggestion)."
+msgstr "La copertura del rischio è la media tra l'effetto medio delle misure e la quota di azioni completate del piano di trattamento (solo ciò che esiste; senza misure né azioni, nessuna proposta)."
+
+msgid "The suggested residual probability is the initial probability lowered by coverage × %d levels, rounded to the nearest level, never below the lowest one. Controls mainly reduce the likelihood: the suggested impact is the residual impact already assessed, otherwise the initial impact."
+msgstr "La probabilità residua proposta è la probabilità iniziale ridotta di copertura × %d livelli, arrotondata al livello più vicino, mai sotto il più basso. Le misure riducono soprattutto la verosimiglianza: l'impatto proposto è l'impatto residuo già valutato, altrimenti l'impatto iniziale."
+
+msgid "A control whose latest test is ineffective is failing: if the risk was judged acceptable (accepted, or within the appetite), an alert asks to review it."
+msgstr "Una misura il cui ultimo test è inefficace non è efficace: se il rischio era ritenuto accettabile (accettato, o entro la propensione), un avviso chiede di riesaminarlo."
+
+msgid "On the risk form, the plugin suggests a residual rating from the state of the linked controls and of the treatment plan. It is only a suggestion: nothing changes until the risk owner accepts it, through the validation of rating changes when it is enabled."
+msgstr "Nella scheda del rischio, il plugin propone una valutazione residua dallo stato delle misure collegate e del piano di trattamento. È solo una proposta: nulla cambia finché il responsabile del rischio non la accetta, tramite la convalida delle modifiche di valutazione quando è attiva."
+
+msgid "Show the suggested residual risk on the risk form"
+msgstr "Mostrare il rischio residuo proposto nella scheda del rischio"
+
+msgid "Maximum reduction of the probability (levels)"
+msgstr "Riduzione massima della probabilità (livelli)"
+
+msgid "Reduction reached when every linked control is fully effective and every action of the plan is completed."
+msgstr "Riduzione raggiunta quando tutte le misure collegate sono pienamente efficaci e tutte le azioni del piano completate."
