@@ -103,7 +103,8 @@ final class DependencyTrackBlock extends ConfigBlock
         }
         if ($result['invalid'] !== []) {
             Session::addMessageAfterRedirect(htmlescape(__(
-                'Address refused: enter an https:// address without user name, parameters or fragment (http:// only for a declared test laboratory).',
+                'Address refused: enter an https:// address without user name, parameters or fragment '
+                    . '(http:// only for a declared test laboratory).',
                 'grcmanager'
             )), false, ERROR);
 
@@ -134,7 +135,10 @@ final class DependencyTrackBlock extends ConfigBlock
         );
         $warning = in_array('forbidden', $test['checks'], true) || $test['extra'] !== [];
         if ($test['extra'] !== []) {
-            $message .= ' ' . __('The key can also change Dependency-Track: give its team the read permissions only.', 'grcmanager');
+            $message .= ' ' . __(
+                'The key can also change Dependency-Track: give its team the read permissions only.',
+                'grcmanager'
+            );
         }
         Session::addMessageAfterRedirect(htmlescape($message), false, $warning ? WARNING : INFO);
     }

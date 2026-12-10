@@ -70,7 +70,9 @@ class DependencyTrack extends CommonGLPI
     /** États qui ferment un constat (rien à corriger). */
     public const CLOSED_STATES = ['FALSE_POSITIVE', 'NOT_AFFECTED', 'RESOLVED'];
 
-    public const SEVERITY_RANK = ['CRITICAL' => 0, 'HIGH' => 1, 'MEDIUM' => 2, 'LOW' => 3, 'INFO' => 4, 'UNASSIGNED' => 5];
+    public const SEVERITY_RANK = [
+        'CRITICAL' => 0, 'HIGH' => 1, 'MEDIUM' => 2, 'LOW' => 3, 'INFO' => 4, 'UNASSIGNED' => 5,
+    ];
 
     /** Erreurs qui arrêtent un passage (les lectures suivantes ne répondraient pas mieux). */
     private const BLOCKING_ERRORS = [
@@ -121,7 +123,10 @@ class DependencyTrack extends CommonGLPI
     public static function cronInfo(string $name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Dependency-Track: reads the projects, findings and policy violations (read only)', 'grcmanager')]
+            ? ['description' => __(
+                'Dependency-Track: reads the projects, findings and policy violations (read only)',
+                'grcmanager'
+            )]
             : [];
     }
 
@@ -353,8 +358,9 @@ class DependencyTrack extends CommonGLPI
     {
         global $DB;
 
-        $row = $DB->request(['SELECT' => ['appliances_id'], 'FROM' => Tables::PROJECTS, 'WHERE' => ['id' => $projectId]])
-            ->current();
+        $row = $DB->request([
+            'SELECT' => ['appliances_id'], 'FROM' => Tables::PROJECTS, 'WHERE' => ['id' => $projectId],
+        ])->current();
 
         return $row === null ? 0 : (int) $row['appliances_id'];
     }
@@ -447,7 +453,8 @@ class DependencyTrack extends CommonGLPI
     private static function decorateProject(array $row): array
     {
         $row['id'] = (int) $row['id'];
-        $row['date_read_label'] = $row['date_read'] !== null ? (string) Html::convDateTime((string) $row['date_read']) : '';
+        $row['date_read_label'] = $row['date_read'] !== null
+            ? (string) Html::convDateTime((string) $row['date_read']) : '';
         $row['last_bom_label'] = $row['last_bom_import'] !== null
             ? (string) Html::convDateTime((string) $row['last_bom_import']) : '';
         $row['unaudited'] = max(0, (int) $row['findings_total'] - (int) $row['findings_audited']);
@@ -506,7 +513,8 @@ class DependencyTrack extends CommonGLPI
             $row['is_kev'] = $signal !== null && $signal['is_kev'];
             // EPSS de Dependency-Track, sinon celui de la veille (FIRST) pour la même CVE.
             $row['epss_value'] = $row['epss'] !== null ? (float) $row['epss'] : ($signal['epss'] ?? null);
-            $row['is_open'] = (int) $row['is_suppressed'] === 0 && !in_array($row['analysis_state'], self::CLOSED_STATES, true);
+            $row['is_open'] = (int) $row['is_suppressed'] === 0
+                && !in_array($row['analysis_state'], self::CLOSED_STATES, true);
             $row['ticket_url'] = (int) $row['tickets_id'] > 0 ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '';
             $row['appliance_url'] = (int) $row['appliances_id'] > 0
                 ? Appliance::getFormURLWithID((int) $row['appliances_id']) : '';
@@ -580,13 +588,17 @@ class DependencyTrack extends CommonGLPI
             return null;
         }
         $appliances = self::visibleApplianceIds();
-        $rows = $appliances === [] ? [] : self::findingRows([Tables::PROJECTS . '.appliances_id' => $appliances], false, null);
+        $rows = $appliances === []
+            ? [] : self::findingRows([Tables::PROJECTS . '.appliances_id' => $appliances], false, null);
         if ($priorityOnly) {
             $rows = array_values(array_filter($rows, static fn (array $row): bool
                 => $row['is_kev'] || $row['analysis_state'] === 'EXPLOITABLE' || $row['severity'] === 'CRITICAL'));
         }
         $names = [];
-        foreach ($appliances === [] ? [] : $DB->request(['SELECT' => ['id', 'name'], 'FROM' => 'glpi_appliances', 'WHERE' => ['id' => $appliances]]) as $row) {
+        $appliancesRows = $appliances === [] ? [] : $DB->request([
+            'SELECT' => ['id', 'name'], 'FROM' => 'glpi_appliances', 'WHERE' => ['id' => $appliances],
+        ]);
+        foreach ($appliancesRows as $row) {
             $names[(int) $row['id']] = (string) $row['name'];
         }
         foreach ($rows as &$row) {
@@ -597,7 +609,10 @@ class DependencyTrack extends CommonGLPI
         return [
             'rows'       => array_slice($rows, 0, self::MAX_ROWS),
             'total'      => count($rows),
-            'unanalysed' => count(array_filter($rows, static fn (array $row): bool => $row['analysis_state'] === 'NOT_SET')),
+            'unanalysed' => count(array_filter(
+                $rows,
+                static fn (array $row): bool => $row['analysis_state'] === 'NOT_SET'
+            )),
             'unlinked'   => countElementsInTable(Tables::PROJECTS, ['appliances_id' => 0]),
             'last_run'   => self::lastRunLabel(),
             'can_manage' => self::canManage() && Config::isConfigured(),
@@ -679,7 +694,11 @@ class DependencyTrack extends CommonGLPI
             return 0;
         }
         $existing = new Ticket();
-        if ((int) $row['tickets_id'] > 0 && $existing->getFromDB((int) $row['tickets_id']) && (int) $existing->fields['is_deleted'] === 0) {
+        if (
+            (int) $row['tickets_id'] > 0
+            && $existing->getFromDB((int) $row['tickets_id'])
+            && (int) $existing->fields['is_deleted'] === 0
+        ) {
             return $existing->can((int) $row['tickets_id'], READ) ? (int) $row['tickets_id'] : 0;
         }
         $ticketId = (int) (new Ticket())->add([
@@ -693,7 +712,9 @@ class DependencyTrack extends CommonGLPI
                 'row'          => $row,
                 'appliance'    => (string) $appliance->fields['name'],
                 'labels'       => self::labels(),
-                'project_url'  => self::projectUrl(self::projectUuid((int) $row['plugin_grcmanager_dependencytrackprojects_id'])),
+                'project_url'  => self::projectUrl(
+                    self::projectUuid((int) $row['plugin_grcmanager_dependencytrackprojects_id'])
+                ),
             ]),
             'type'        => Ticket::INCIDENT_TYPE,
             'entities_id' => (int) $appliance->fields['entities_id'],
@@ -720,7 +741,9 @@ class DependencyTrack extends CommonGLPI
     {
         global $DB;
 
-        $row = $DB->request(['SELECT' => ['uuid'], 'FROM' => Tables::PROJECTS, 'WHERE' => ['id' => $projectId]])->current();
+        $row = $DB->request([
+            'SELECT' => ['uuid'], 'FROM' => Tables::PROJECTS, 'WHERE' => ['id' => $projectId],
+        ])->current();
 
         return $row === null ? '' : (string) $row['uuid'];
     }
@@ -742,7 +765,8 @@ class DependencyTrack extends CommonGLPI
             return null;
         }
         $appliances = self::visibleApplianceIds();
-        $rows = $appliances === [] ? [] : self::findingRows([Tables::PROJECTS . '.appliances_id' => $appliances], false, null);
+        $rows = $appliances === []
+            ? [] : self::findingRows([Tables::PROJECTS . '.appliances_id' => $appliances], false, null);
         $projectIds = [];
         foreach (
             $appliances === [] ? [] : $DB->request([
@@ -763,8 +787,14 @@ class DependencyTrack extends CommonGLPI
             'linked'       => count($projectIds),
             'applications' => count($appliances),
             'open'         => count($rows),
-            'critical'     => count(array_filter($rows, static fn (array $r): bool => in_array($r['severity'], ['CRITICAL', 'HIGH'], true))),
-            'unanalysed'   => count(array_filter($rows, static fn (array $r): bool => $r['analysis_state'] === 'NOT_SET')),
+            'critical'     => count(array_filter(
+                $rows,
+                static fn (array $r): bool => in_array($r['severity'], ['CRITICAL', 'HIGH'], true)
+            )),
+            'unanalysed'   => count(array_filter(
+                $rows,
+                static fn (array $r): bool => $r['analysis_state'] === 'NOT_SET'
+            )),
             'kev'          => count(array_filter($rows, static fn (array $r): bool => $r['is_kev'])),
             'fail'         => $fail,
             'last_run'     => self::lastRunLabel(),
@@ -822,16 +852,42 @@ class DependencyTrack extends CommonGLPI
     public static function errorLabels(): array
     {
         return [
-            Client::ERROR_CONFIG       => __('Enter the address of the Dependency-Track API server and an API key first.', 'grcmanager'),
-            Client::ERROR_UNAUTHORIZED => __('Dependency-Track refused the API key: check it, or create a new one for the team.', 'grcmanager'),
-            Client::ERROR_FORBIDDEN    => __('The team of the API key lacks a permission: see the table of prerequisites.', 'grcmanager'),
-            Client::ERROR_NOT_FOUND    => __('Address not found: enter the address of the API server (the one that serves /api/version).', 'grcmanager'),
-            Client::ERROR_RATE_LIMITED => __('Dependency-Track asked to slow down: the reading will resume later.', 'grcmanager'),
-            Client::ERROR_UNREACHABLE  => __('Dependency-Track could not be reached: check the address, the proxy of GLPI and the certificate.', 'grcmanager'),
-            Client::ERROR_INTERNAL     => __('The address is on an internal network: allow internal addresses in the General tab of the plugin settings.', 'grcmanager'),
+            Client::ERROR_CONFIG       => __(
+                'Enter the address of the Dependency-Track API server and an API key first.',
+                'grcmanager'
+            ),
+            Client::ERROR_UNAUTHORIZED => __(
+                'Dependency-Track refused the API key: check it, or create a new one for the team.',
+                'grcmanager'
+            ),
+            Client::ERROR_FORBIDDEN    => __(
+                'The team of the API key lacks a permission: see the table of prerequisites.',
+                'grcmanager'
+            ),
+            Client::ERROR_NOT_FOUND    => __(
+                'Address not found: enter the address of the API server (the one that serves /api/version).',
+                'grcmanager'
+            ),
+            Client::ERROR_RATE_LIMITED => __(
+                'Dependency-Track asked to slow down: the reading will resume later.',
+                'grcmanager'
+            ),
+            Client::ERROR_UNREACHABLE  => __(
+                'Dependency-Track could not be reached: check the address, the proxy of GLPI and the '
+                    . 'certificate.',
+                'grcmanager'
+            ),
+            Client::ERROR_INTERNAL     => __(
+                'The address is on an internal network: allow internal addresses in the General tab of the '
+                    . 'plugin settings.',
+                'grcmanager'
+            ),
             Client::ERROR_INVALID      => __('The answer of Dependency-Track could not be read.', 'grcmanager'),
             Client::ERROR_STATUS       => __('Dependency-Track answered with an unexpected error.', 'grcmanager'),
-            Client::ERROR_UNAVAILABLE  => __('Dependency-Track is temporarily unavailable: try again later.', 'grcmanager'),
+            Client::ERROR_UNAVAILABLE  => __(
+                'Dependency-Track is temporarily unavailable: try again later.',
+                'grcmanager'
+            ),
         ];
     }
 

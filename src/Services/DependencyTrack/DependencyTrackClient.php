@@ -106,7 +106,11 @@ final class DependencyTrackClient
     ) {
         $this->timeout = self::normalizeTimeout($timeout);
         $seconds = $this->timeout;
-        $this->transport = $transport ?? static function (string $method, string $url, array $headers) use ($seconds): array {
+        $this->transport = $transport ?? static function (
+            string $method,
+            string $url,
+            array $headers
+        ) use ($seconds): array {
             $error = null;
             $responseHeaders = [];
             $response = Http::send($method, $url, $headers, $error, $seconds, null, true, $responseHeaders);

@@ -38,7 +38,9 @@ namespace GlpiPlugin\Grcmanager\Services\DependencyTrack;
 final class DependencyTrackParser
 {
     /** Énumération analysisState (schéma Analysis). */
-    public const ANALYSIS_STATES = ['EXPLOITABLE', 'IN_TRIAGE', 'FALSE_POSITIVE', 'NOT_AFFECTED', 'RESOLVED', 'NOT_SET'];
+    public const ANALYSIS_STATES = [
+        'EXPLOITABLE', 'IN_TRIAGE', 'FALSE_POSITIVE', 'NOT_AFFECTED', 'RESOLVED', 'NOT_SET',
+    ];
 
     /** Énumération severity des vulnérabilités. */
     public const SEVERITIES = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO', 'UNASSIGNED'];

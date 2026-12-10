@@ -100,7 +100,9 @@ final class DependencyTrackTables implements FeatureTables
                 `tickets_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ticket cree sur clic',
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
-                UNIQUE KEY `matrix` (`plugin_grcmanager_dependencytrackprojects_id`, `component_uuid`, `vulnerability_uuid`),
+                UNIQUE KEY `matrix` (
+                    `plugin_grcmanager_dependencytrackprojects_id`, `component_uuid`, `vulnerability_uuid`
+                ),
                 KEY `cve_id` (`cve_id`),
                 KEY `severity` (`severity`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
