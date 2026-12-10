@@ -42,7 +42,7 @@ use Session;
  * modifications de cotation (#885) quand elle est active ; sinon rien ne change.
  *
  * Droits : lecture du registre des risques et de ce risque (entité) ; les mesures prises en compte
- * sont celles des entités de la session.
+ * sont celles de la SoA qui s'applique à l'entité du risque.
  */
 class RiskResidualSuggestion extends CommonGLPI
 {
@@ -80,8 +80,8 @@ class RiskResidualSuggestion extends CommonGLPI
     // ------------------------------------------------------------------------------------------
 
     /**
-     * Mesures liées applicables au risque, visibles dans les entités de la session, avec leur dernier
-     * test retenu et leur maturité.
+     * Mesures liées applicables au risque, dans la SoA qui s'applique à son entité, avec leur
+     * dernier test retenu et leur maturité.
      *
      * @return list<array{id: int, code: string, status: string, test: ?string, maturity: ?int}>
      */
@@ -102,7 +102,7 @@ class RiskResidualSuggestion extends CommonGLPI
                 'WHERE'      => array_merge([
                     'links.plugin_grcmanager_risks_id' => $riskId,
                     ['NOT' => ['controls.applicability' => 'no']],
-                ], EntityPerimeter::criteria('controls')),
+                ], EntityPerimeter::controlCriteria($entityId, 'controls')),
                 'ORDER'      => 'controls.code ASC',
             ]) as $row
         ) {
@@ -262,7 +262,10 @@ class RiskResidualSuggestion extends CommonGLPI
                 RiskScale::impactKeys($size)
             );
             if ($suggestion !== null) {
-                $suggestion['level'] = RiskMatrixConfig::scoring()->level($suggestion['probability'], $suggestion['impact']);
+                $suggestion['level'] = RiskMatrixConfig::scoring()->level(
+                    $suggestion['probability'],
+                    $suggestion['impact']
+                );
             }
         }
         $acceptable = Rules::isJudgedAcceptable(
@@ -324,7 +327,10 @@ class RiskResidualSuggestion extends CommonGLPI
             'id'                    => $risk->getID(),
             'residual_probability'  => $probability,
             'residual_impact'       => $impact,
-            '_rating_change_reason' => __('Suggested residual risk accepted (linked controls and treatment plan).', 'grcmanager'),
+            '_rating_change_reason' => __(
+                'Suggested residual risk accepted (linked controls and treatment plan).',
+                'grcmanager'
+            ),
         ]);
         if (!$updated) {
             return 'failed';
@@ -437,7 +443,10 @@ class RiskResidualSuggestion extends CommonGLPI
             $risk = new Risk();
             if (
                 $risk->getFromDB((int) $riskId)
-                && Rules::isJudgedAcceptable((string) $risk->fields['treatment'], RiskAppetite::positionForRisk($risk->fields))
+                && Rules::isJudgedAcceptable(
+                    (string) $risk->fields['treatment'],
+                    RiskAppetite::positionForRisk($risk->fields)
+                )
             ) {
                 $risks[] = (string) $title;
             }
@@ -448,8 +457,10 @@ class RiskResidualSuggestion extends CommonGLPI
         $titles = implode(', ', array_map(static fn (string $title): string => '"' . $title . '"', $risks));
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             _n(
-                'This control is now failing while it protects a risk judged acceptable: review %s (tab "Suggested residual risk").',
-                'This control is now failing while it protects risks judged acceptable: review %s (tab "Suggested residual risk").',
+                'This control is now failing while it protects a risk judged acceptable: review %s '
+                    . '(tab "Suggested residual risk").',
+                'This control is now failing while it protects risks judged acceptable: review %s '
+                    . '(tab "Suggested residual risk").',
                 count($risks),
                 'grcmanager'
             ),

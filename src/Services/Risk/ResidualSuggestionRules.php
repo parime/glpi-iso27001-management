@@ -83,8 +83,9 @@ final class ResidualSuggestionRules
     {
         $effect = self::STATUS_FACTORS[$status] ?? 0.0;
         $limitedBy = self::LIMIT_STATUS;
-        if ($testResult !== null && isset(self::TEST_FACTORS[$testResult]) && self::TEST_FACTORS[$testResult] < $effect) {
-            $effect = self::TEST_FACTORS[$testResult];
+        $testFactor = $testResult === null ? null : (self::TEST_FACTORS[$testResult] ?? null);
+        if ($testFactor !== null && $testFactor < $effect) {
+            $effect = $testFactor;
             $limitedBy = self::LIMIT_TEST;
         }
         if ($maturityLevel !== null) {
