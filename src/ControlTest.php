@@ -361,6 +361,10 @@ class ControlTest extends ControlTestBase
         if (ControlTestRules::opensNonconformity($result)) {
             $this->openNonconformity($control);
         }
+        // Issue #1444 : mesure en échec qui protège un risque jugé acceptable, à revoir.
+        if ($result === ControlTestRules::RESULT_INEFFECTIVE) {
+            RiskResidualSuggestion::warnAfterFailedTest((int) $control->getID());
+        }
 
         AuditLog::record('create', self::class, (int) $this->getID(), 0, 'success', [
             'control' => $code,

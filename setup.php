@@ -563,6 +563,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskRatingRequest::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #1444 : onglet « Risque résiduel proposé » du risque.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskResidualSuggestion::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PhishingResult::class, ['addtabon' => [Preference::class]]);
     // Issue #774 : compétences d'une personne, sur chaque utilisateur et dans ses préférences.

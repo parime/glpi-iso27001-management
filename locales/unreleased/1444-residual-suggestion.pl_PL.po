@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+msgid "This control is now failing while it protects a risk judged acceptable: review %s (tab \"Suggested residual risk\")."
+msgid_plural "This control is now failing while it protects risks judged acceptable: review %s (tab \"Suggested residual risk\")."
+msgstr[0] "To zabezpieczenie jest teraz nieskuteczne, choć chroni ryzyko uznane za akceptowalne: przejrzyj %s (karta „Proponowane ryzyko rezydualne”)."
+msgstr[1] "To zabezpieczenie jest teraz nieskuteczne, choć chroni ryzyka uznane za akceptowalne: przejrzyj %s (karta „Proponowane ryzyko rezydualne”)."
+msgstr[2] "To zabezpieczenie jest teraz nieskuteczne, choć chroni ryzyka uznane za akceptowalne: przejrzyj %s (karta „Proponowane ryzyko rezydualne”)."
+
+msgid "Suggested residual risk"
+msgstr "Proponowane ryzyko rezydualne"
+
+msgid "Suggested residual risk accepted (linked controls and treatment plan)."
+msgstr "Zaakceptowano proponowane ryzyko rezydualne (powiązane zabezpieczenia i plan postępowania)."
+
+msgid "Acceptable risks with a failing control"
+msgstr "Akceptowalne ryzyka z nieskutecznym zabezpieczeniem"
+
+msgid "Limited by its latest test"
+msgstr "Ograniczone przez ostatni test"
+
+msgid "Limited by its maturity"
+msgstr "Ograniczone przez dojrzałość"
+
+msgid "Limited by its implementation status"
+msgstr "Ograniczone przez status wdrożenia"
+
+msgid "Suggested residual risk settings saved."
+msgstr "Zapisano ustawienia proponowanego ryzyka rezydualnego."
+
+msgid "Suggested residual rating applied."
+msgstr "Zastosowano proponowaną ocenę rezydualną."
+
+msgid "The suggestion has changed since it was displayed: check it again."
+msgstr "Propozycja zmieniła się od czasu wyświetlenia: sprawdź ją ponownie."
+
+msgid "The suggested residual rating was not applied."
+msgstr "Proponowana ocena rezydualna nie została zastosowana."
+
+msgid "%d linked control is failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision."
+msgid_plural "%d linked controls are failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision."
+msgstr[0] "%d powiązane zabezpieczenie jest nieskuteczne (ostatni test negatywny), choć to ryzyko uznano za akceptowalne. Przejrzyj ocenę rezydualną i decyzję o postępowaniu."
+msgstr[1] "%d powiązane zabezpieczenia są nieskuteczne (ostatni test negatywny), choć to ryzyko uznano za akceptowalne. Przejrzyj ocenę rezydualną i decyzję o postępowaniu."
+msgstr[2] "%d powiązanych zabezpieczeń jest nieskutecznych (ostatni test negatywny), choć to ryzyko uznano za akceptowalne. Przejrzyj ocenę rezydualną i decyzję o postępowaniu."
+
+msgid "Initial probability (%2$s) lowered by %1$d level"
+msgid_plural "Initial probability (%2$s) lowered by %1$d levels"
+msgstr[0] "Początkowe prawdopodobieństwo (%2$s) obniżone o %1$d poziom"
+msgstr[1] "Początkowe prawdopodobieństwo (%2$s) obniżone o %1$d poziomy"
+msgstr[2] "Początkowe prawdopodobieństwo (%2$s) obniżone o %1$d poziomów"
+
+msgid "ISO 27001, 6.1.3 and 8.3: the treatment must stay effective for the residual risk to remain acceptable."
+msgstr "ISO 27001, 6.1.3 i 8.3: postępowanie musi pozostać skuteczne, aby ryzyko rezydualne pozostało akceptowalne."
+
+msgid "The suggested residual risk is turned off in the plugin configuration (tab \"Risks\")."
+msgstr "Proponowane ryzyko rezydualne jest wyłączone w konfiguracji wtyczki (karta „Ryzyka”)."
+
+msgid "A suggestion only, computed from the linked controls and the treatment plan. Nothing changes until the risk owner accepts it."
+msgstr "Tylko propozycja, obliczona na podstawie powiązanych zabezpieczeń i planu postępowania. Nic się nie zmienia, dopóki właściciel ryzyka jej nie zaakceptuje."
+
+msgid "Current residual risk"
+msgstr "Obecne ryzyko rezydualne"
+
+msgid "Coverage of the risk"
+msgstr "Pokrycie ryzyka"
+
+msgid "No linked control and no treatment action"
+msgstr "Brak powiązanych zabezpieczeń i działań postępowania"
+
+msgid "Probability: %1$s, impact: %2$s"
+msgstr "Prawdopodobieństwo: %1$s, wpływ: %2$s"
+
+msgid "No suggestion"
+msgstr "Brak propozycji"
+
+msgid "Link controls to this risk, or add actions to its treatment plan, to get a suggested residual rating."
+msgstr "Powiąż zabezpieczenia z tym ryzykiem lub dodaj działania do planu postępowania, aby otrzymać proponowaną ocenę rezydualną."
+
+msgid "Linked controls"
+msgstr "Powiązane zabezpieczenia"
+
+msgid "Latest test"
+msgstr "Ostatni test"
+
+msgid "Maturity"
+msgstr "Dojrzałość"
+
+msgid "Effect"
+msgstr "Efekt"
+
+msgid "No test"
+msgstr "Brak testu"
+
+msgid "No applicable control is linked to this risk."
+msgstr "Z tym ryzykiem nie powiązano żadnego mającego zastosowanie zabezpieczenia."
+
+msgid "Treatment plan"
+msgstr "Plan postępowania"
+
+msgid "%1$d of %2$d actions completed"
+msgstr "Ukończono %1$d z %2$d działań"
+
+msgid "No treatment action."
+msgstr "Brak działań postępowania."
+
+msgid "A rating change is already awaiting validation: the suggestion can be accepted once it is closed."
+msgstr "Zmiana oceny już czeka na zatwierdzenie: propozycję będzie można zaakceptować po jej zamknięciu."
+
+msgid "Accept the suggested residual rating"
+msgstr "Zaakceptuj proponowaną ocenę rezydualną"
+
+msgid "The change will be sent for validation before being applied."
+msgstr "Zmiana zostanie wysłana do zatwierdzenia przed zastosowaniem."
+
+msgid "The residual probability and impact of the risk will be replaced, and the change recorded in its history."
+msgstr "Rezydualne prawdopodobieństwo i wpływ ryzyka zostaną zastąpione, a zmiana zapisana w jego historii."
+
+msgid "Only the risk owner can accept the suggestion."
+msgstr "Tylko właściciel ryzyka może zaakceptować propozycję."
+
+msgid "Accepting the suggestion requires the right to update this risk."
+msgstr "Akceptacja propozycji wymaga prawa do modyfikacji tego ryzyka."
+
+msgid "See the details"
+msgstr "Zobacz szczegóły"
+
+msgid "Failing control"
+msgstr "Nieskuteczne zabezpieczenie"
+
+msgid "Differs from the current residual rating"
+msgstr "Różni się od obecnej oceny rezydualnej"
+
+msgid "Matches the current residual rating"
+msgstr "Zgodna z obecną oceną rezydualną"
+
+msgid "Suggestion only, from the linked controls and the treatment plan: nothing changes until the risk owner accepts it."
+msgstr "Tylko propozycja, na podstawie powiązanych zabezpieczeń i planu postępowania: nic się nie zmienia, dopóki właściciel ryzyka jej nie zaakceptuje."
+
+msgid "See the explanation"
+msgstr "Zobacz wyjaśnienie"
+
+msgid "How is the suggestion calculated?"
+msgstr "Jak obliczana jest propozycja?"
+
+msgid "Each applicable linked control gets an effect from 0 to 100%%, the weakest of three signals: its implementation status (not started 0%%, in progress 25%%, implemented 75%%, verified 100%%), its latest effectiveness test (effective 100%%, partially effective 50%%, ineffective 0%%; no test: no limit) and its maturity in the latest campaign (level / 5; not assessed: no limit)."
+msgstr "Każde mające zastosowanie powiązane zabezpieczenie otrzymuje efekt od 0 do 100%%, najsłabszy z trzech sygnałów: status wdrożenia (nierozpoczęte 0%%, w toku 25%%, wdrożone 75%%, zweryfikowane 100%%), ostatni test skuteczności (skuteczne 100%%, częściowo skuteczne 50%%, nieskuteczne 0%%; brak testu: bez ograniczenia) i dojrzałość w ostatniej kampanii (poziom / 5; nieocenione: bez ograniczenia)."
+
+msgid "The coverage of the risk is the average of the mean effect of the controls and of the share of completed actions of the treatment plan (only what exists; with neither control nor action, there is no suggestion)."
+msgstr "Pokrycie ryzyka to średnia ze średniego efektu zabezpieczeń i udziału ukończonych działań planu postępowania (tylko to, co istnieje; bez zabezpieczeń i działań nie ma propozycji)."
+
+msgid "The suggested residual probability is the initial probability lowered by coverage × %d levels, rounded to the nearest level, never below the lowest one. Controls mainly reduce the likelihood: the suggested impact is the residual impact already assessed, otherwise the initial impact."
+msgstr "Proponowane prawdopodobieństwo rezydualne to prawdopodobieństwo początkowe obniżone o pokrycie × %d poziomy, zaokrąglone do najbliższego poziomu, nigdy poniżej najniższego. Zabezpieczenia głównie zmniejszają prawdopodobieństwo: proponowany wpływ to już oceniony wpływ rezydualny, w przeciwnym razie wpływ początkowy."
+
+msgid "A control whose latest test is ineffective is failing: if the risk was judged acceptable (accepted, or within the appetite), an alert asks to review it."
+msgstr "Zabezpieczenie, którego ostatni test jest negatywny, jest nieskuteczne: jeśli ryzyko uznano za akceptowalne (zaakceptowane lub w granicach apetytu), alert prosi o jego przegląd."
+
+msgid "On the risk form, the plugin suggests a residual rating from the state of the linked controls and of the treatment plan. It is only a suggestion: nothing changes until the risk owner accepts it, through the validation of rating changes when it is enabled."
+msgstr "Na karcie ryzyka wtyczka proponuje ocenę rezydualną na podstawie stanu powiązanych zabezpieczeń i planu postępowania. To tylko propozycja: nic się nie zmienia, dopóki właściciel ryzyka jej nie zaakceptuje, poprzez zatwierdzanie zmian oceny, gdy jest włączone."
+
+msgid "Show the suggested residual risk on the risk form"
+msgstr "Pokazuj proponowane ryzyko rezydualne na karcie ryzyka"
+
+msgid "Maximum reduction of the probability (levels)"
+msgstr "Maksymalne obniżenie prawdopodobieństwa (poziomy)"
+
+msgid "Reduction reached when every linked control is fully effective and every action of the plan is completed."
+msgstr "Obniżenie osiągane, gdy wszystkie powiązane zabezpieczenia są w pełni skuteczne, a wszystkie działania planu ukończone."

@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "This control is now failing while it protects a risk judged acceptable: review %s (tab \"Suggested residual risk\")."
+msgid_plural "This control is now failing while it protects risks judged acceptable: review %s (tab \"Suggested residual risk\")."
+msgstr[0] "Cette mesure est maintenant en échec alors qu'elle protège un risque jugé acceptable : revoyez %s (onglet « Risque résiduel proposé »)."
+msgstr[1] "Cette mesure est maintenant en échec alors qu'elle protège des risques jugés acceptables : revoyez %s (onglet « Risque résiduel proposé »)."
+
+msgid "Suggested residual risk"
+msgstr "Risque résiduel proposé"
+
+msgid "Suggested residual risk accepted (linked controls and treatment plan)."
+msgstr "Risque résiduel proposé accepté (mesures liées et plan de traitement)."
+
+msgid "Acceptable risks with a failing control"
+msgstr "Risques acceptables avec une mesure en échec"
+
+msgid "Limited by its latest test"
+msgstr "Limité par son dernier test"
+
+msgid "Limited by its maturity"
+msgstr "Limité par sa maturité"
+
+msgid "Limited by its implementation status"
+msgstr "Limité par son état de mise en œuvre"
+
+msgid "Suggested residual risk settings saved."
+msgstr "Réglages du risque résiduel proposé enregistrés."
+
+msgid "Suggested residual rating applied."
+msgstr "Cotation résiduelle proposée appliquée."
+
+msgid "The suggestion has changed since it was displayed: check it again."
+msgstr "La proposition a changé depuis son affichage : vérifiez-la de nouveau."
+
+msgid "The suggested residual rating was not applied."
+msgstr "La cotation résiduelle proposée n'a pas été appliquée."
+
+msgid "%d linked control is failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision."
+msgid_plural "%d linked controls are failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision."
+msgstr[0] "%d mesure liée est en échec (dernier test inefficace) alors que ce risque était jugé acceptable. Revoyez la cotation résiduelle et la décision de traitement."
+msgstr[1] "%d mesures liées sont en échec (dernier test inefficace) alors que ce risque était jugé acceptable. Revoyez la cotation résiduelle et la décision de traitement."
+
+msgid "Initial probability (%2$s) lowered by %1$d level"
+msgid_plural "Initial probability (%2$s) lowered by %1$d levels"
+msgstr[0] "Probabilité initiale (%2$s) abaissée de %1$d cran"
+msgstr[1] "Probabilité initiale (%2$s) abaissée de %1$d crans"
+
+msgid "ISO 27001, 6.1.3 and 8.3: the treatment must stay effective for the residual risk to remain acceptable."
+msgstr "ISO 27001, 6.1.3 et 8.3 : le traitement doit rester efficace pour que le risque résiduel reste acceptable."
+
+msgid "The suggested residual risk is turned off in the plugin configuration (tab \"Risks\")."
+msgstr "Le risque résiduel proposé est désactivé dans la configuration du plugin (onglet « Risques »)."
+
+msgid "A suggestion only, computed from the linked controls and the treatment plan. Nothing changes until the risk owner accepts it."
+msgstr "Une simple proposition, calculée d'après les mesures liées et le plan de traitement. Rien ne change tant que le propriétaire du risque ne l'a pas acceptée."
+
+msgid "Current residual risk"
+msgstr "Risque résiduel actuel"
+
+msgid "Coverage of the risk"
+msgstr "Couverture du risque"
+
+msgid "No linked control and no treatment action"
+msgstr "Aucune mesure liée ni action de traitement"
+
+msgid "Probability: %1$s, impact: %2$s"
+msgstr "Probabilité : %1$s, impact : %2$s"
+
+msgid "No suggestion"
+msgstr "Aucune proposition"
+
+msgid "Link controls to this risk, or add actions to its treatment plan, to get a suggested residual rating."
+msgstr "Liez des mesures à ce risque, ou ajoutez des actions à son plan de traitement, pour obtenir une cotation résiduelle proposée."
+
+msgid "Linked controls"
+msgstr "Mesures liées"
+
+msgid "Latest test"
+msgstr "Dernier test"
+
+msgid "Maturity"
+msgstr "Maturité"
+
+msgid "Effect"
+msgstr "Effet"
+
+msgid "No test"
+msgstr "Aucun test"
+
+msgid "No applicable control is linked to this risk."
+msgstr "Aucune mesure applicable n'est liée à ce risque."
+
+msgid "Treatment plan"
+msgstr "Plan de traitement"
+
+msgid "%1$d of %2$d actions completed"
+msgstr "%1$d action(s) terminée(s) sur %2$d"
+
+msgid "No treatment action."
+msgstr "Aucune action de traitement."
+
+msgid "A rating change is already awaiting validation: the suggestion can be accepted once it is closed."
+msgstr "Une modification de cotation attend déjà sa validation : la proposition pourra être acceptée une fois celle-ci close."
+
+msgid "Accept the suggested residual rating"
+msgstr "Accepter la cotation résiduelle proposée"
+
+msgid "The change will be sent for validation before being applied."
+msgstr "La modification sera envoyée en validation avant d'être appliquée."
+
+msgid "The residual probability and impact of the risk will be replaced, and the change recorded in its history."
+msgstr "La probabilité et l'impact résiduels du risque seront remplacés, et la modification inscrite dans son historique."
+
+msgid "Only the risk owner can accept the suggestion."
+msgstr "Seul le propriétaire du risque peut accepter la proposition."
+
+msgid "Accepting the suggestion requires the right to update this risk."
+msgstr "Accepter la proposition demande le droit de modifier ce risque."
+
+msgid "See the details"
+msgstr "Voir le détail"
+
+msgid "Failing control"
+msgstr "Mesure en échec"
+
+msgid "Differs from the current residual rating"
+msgstr "Diffère de la cotation résiduelle actuelle"
+
+msgid "Matches the current residual rating"
+msgstr "Conforme à la cotation résiduelle actuelle"
+
+msgid "Suggestion only, from the linked controls and the treatment plan: nothing changes until the risk owner accepts it."
+msgstr "Simple proposition, d'après les mesures liées et le plan de traitement : rien ne change tant que le propriétaire du risque ne l'a pas acceptée."
+
+msgid "See the explanation"
+msgstr "Voir l'explication"
+
+msgid "How is the suggestion calculated?"
+msgstr "Comment la proposition est-elle calculée ?"
+
+msgid "Each applicable linked control gets an effect from 0 to 100%%, the weakest of three signals: its implementation status (not started 0%%, in progress 25%%, implemented 75%%, verified 100%%), its latest effectiveness test (effective 100%%, partially effective 50%%, ineffective 0%%; no test: no limit) and its maturity in the latest campaign (level / 5; not assessed: no limit)."
+msgstr "Chaque mesure liée applicable reçoit un effet de 0 à 100 %%, le plus faible de trois signaux : son état de mise en œuvre (non démarrée 0 %%, en cours 25 %%, mise en œuvre 75 %%, vérifiée 100 %%), son dernier test d'efficacité (efficace 100 %%, partiellement efficace 50 %%, inefficace 0 %% ; aucun test : pas de limite) et sa maturité dans la dernière campagne (niveau / 5 ; non évaluée : pas de limite)."
+
+msgid "The coverage of the risk is the average of the mean effect of the controls and of the share of completed actions of the treatment plan (only what exists; with neither control nor action, there is no suggestion)."
+msgstr "La couverture du risque est la moyenne de l'effet moyen des mesures et de la part des actions terminées du plan de traitement (seulement ce qui existe ; sans mesure ni action, aucune proposition)."
+
+msgid "The suggested residual probability is the initial probability lowered by coverage × %d levels, rounded to the nearest level, never below the lowest one. Controls mainly reduce the likelihood: the suggested impact is the residual impact already assessed, otherwise the initial impact."
+msgstr "La probabilité résiduelle proposée est la probabilité initiale abaissée de couverture × %d crans, arrondi au cran le plus proche, jamais sous le plus bas. Les mesures réduisent surtout la vraisemblance : l'impact proposé est l'impact résiduel déjà évalué, sinon l'impact initial."
+
+msgid "A control whose latest test is ineffective is failing: if the risk was judged acceptable (accepted, or within the appetite), an alert asks to review it."
+msgstr "Une mesure dont le dernier test est inefficace est en échec : si le risque était jugé acceptable (accepté, ou dans l'appétence), une alerte demande de le revoir."
+
+msgid "On the risk form, the plugin suggests a residual rating from the state of the linked controls and of the treatment plan. It is only a suggestion: nothing changes until the risk owner accepts it, through the validation of rating changes when it is enabled."
+msgstr "Sur la fiche du risque, le plugin propose une cotation résiduelle d'après l'état des mesures liées et du plan de traitement. Ce n'est qu'une proposition : rien ne change tant que le propriétaire du risque ne l'a pas acceptée, en passant par la validation des modifications de cotation lorsqu'elle est active."
+
+msgid "Show the suggested residual risk on the risk form"
+msgstr "Afficher le risque résiduel proposé sur la fiche du risque"
+
+msgid "Maximum reduction of the probability (levels)"
+msgstr "Baisse maximale de la probabilité (crans)"
+
+msgid "Reduction reached when every linked control is fully effective and every action of the plan is completed."
+msgstr "Baisse atteinte quand toutes les mesures liées sont pleinement efficaces et toutes les actions du plan terminées."
