@@ -1188,9 +1188,8 @@ final class NotificationTemplateDefaults
 
                 return self::plain($title, $title . "\n\n"
                     . $line('Acknowledgement of receipt due by', '##whistleblow.ackdue##') . "\n\n"
-                    . $t('For confidentiality, this message does not contain the report. Open it in GLPI with '
-                        . 'your account.') . "\n\n"
-                    . $line('Open the report', '##whistleblow.url##'));
+                    . "##whistleblow.notice##\n\n"
+                    . $line('URL', '##whistleblow.url##'));
 
             case 'risk_target_not_reached':
                 $title = $head('##risk.action##', '##risk.title##');

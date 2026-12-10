@@ -87,6 +87,10 @@ class NotificationTargetWhistleblowReport extends NotificationTarget
         $this->data['##whistleblow.action##'] = $events[$event] ?? '';
         $this->data['##whistleblow.id##'] = (string) $id;
         $this->data['##whistleblow.ackdue##'] = (string) Html::convDate(Rules::acknowledgementDue($received));
+        $this->data['##whistleblow.notice##'] = __(
+            'For confidentiality, this message does not contain the report. Open it in GLPI with your account.',
+            'grcmanager'
+        );
         $this->data['##whistleblow.url##'] = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
             . WhistleblowReport::getFormURL(false) . '?id=' . $id;
 
@@ -105,6 +109,7 @@ class NotificationTargetWhistleblowReport extends NotificationTarget
             'whistleblow.action' => _n('Event', 'Events', 1),
             'whistleblow.id'     => __('Report number', 'grcmanager'),
             'whistleblow.ackdue' => __('Acknowledgement of receipt due by', 'grcmanager'),
+            'whistleblow.notice' => __('Confidentiality notice', 'grcmanager'),
             'whistleblow.url'    => __('URL'),
         ];
         foreach ($tags as $tag => $label) {
