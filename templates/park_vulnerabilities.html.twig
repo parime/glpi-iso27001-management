@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #160 : vulnérabilités du parc : CVE touchant les versions installées des logiciels surveillés #}
 <div class="container-fluid">
    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -65,6 +68,9 @@
          <div class="h2 mb-0">{{ summary.kev_refreshed ? summary.kev_refreshed|formatted_datetime : __('Never', 'grcmanager') }}</div>
       </div></div></div>
    </div>
+
+   {# Issue #1266, étape 3 : le parc est-il touché par une CVE ? #}
+   {% include '@grcmanager/_park_cve_check.html.twig' %}
 
    {# Issue #601 : délais de correction par niveau et indicateurs de respect (A.8.8). #}
    {% if remediation %}

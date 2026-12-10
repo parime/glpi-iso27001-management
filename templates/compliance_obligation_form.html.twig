@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1072 : repère de la rubrique « Réglementaire et vie privée » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-regpriv" hidden></div>
    {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true}) }}
    {{ fields.dropdownArrayField('type', item.fields['type'] ?: default_type, types, __('Type', 'grcmanager')) }}
    {{ fields.textField('reference_source', item.fields['reference_source'], __('Reference / source', 'grcmanager'), {

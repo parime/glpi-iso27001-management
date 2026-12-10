@@ -672,6 +672,15 @@ final class PilotageCards
                 $sessions[$row['training']]['passed']++;
             }
         }
+        // Issue #1426 : une session sous le seuil minimal de répondants n'est pas dans le graphique.
+        $minRespondents = \GlpiPlugin\Grcmanager\TrainingResultsPrivacy::minRespondents();
+        $sessions = array_filter(
+            $sessions,
+            static fn (array $counts): bool => !\GlpiPlugin\Grcmanager\Services\Training\ResultsPrivacy::isMasked(
+                $counts['total'],
+                $minRespondents
+            )
+        );
         $data = [];
         if ($sessions !== []) {
             foreach (

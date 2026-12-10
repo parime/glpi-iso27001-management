@@ -22,7 +22,7 @@
 {% endmacro %}
 
 {% block form_fields %}
-   {{ fields.htmlField('', '<strong>' ~ code|e ~ '</strong>', __('Control', 'grcmanager')) }}
+   {{ fields.htmlField('', '<strong class="grcmanager-controls">' ~ code|e ~ '</strong>', __('Control', 'grcmanager')) }}
    {{ fields.htmlField('', theme_badge, __('Theme', 'grcmanager')) }}
    {{ fields.htmlField('', title|e, _x('label', 'Title', 'grcmanager'), {'full_width': true}) }}
    {{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
@@ -245,7 +245,7 @@
       {% set family_rows = family.keys|filter(k => framework_rows[k] is defined) %}
       {% if family_rows is not empty %}
          <div class="col-12 mt-2">
-            <h4 class="fs-5 text-muted border-bottom pb-1 mb-2"><i class="ti {{ family.icon }} me-1" aria-hidden="true"></i>{{ family.label }}</h4>
+            <h2 class="fs-5 text-muted border-bottom pb-1 mb-2"><i class="ti {{ family.icon }} me-1" aria-hidden="true"></i>{{ family.label }}</h2>
          </div>
          {% for k in family_rows %}{{ framework_rows[k] }}{% endfor %}
       {% endif %}

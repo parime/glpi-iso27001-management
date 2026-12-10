@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #840 : virtualisation lue dans Proxmox VE et vCenter (A.5.9, A.8.14), ordinateurs des entités de la
    personne. Lecture seule : rien n'est lancé ni modifié dans les hyperviseurs ; aucun secret n'est réaffiché. #}
 {% macro stat_card(id, icon, color, value, title, help) %}
@@ -62,7 +65,7 @@
    {% if concentrations is not empty %}
       <div class="card mb-3" id="grc-virtualization-concentrations-list">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-stack-2 me-2"></i>{{ __('VMs that should be spread over several hosts', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-stack-2 me-2"></i>{{ __('VMs that should be spread over several hosts', 'grcmanager') }}</h2>
          </div>
          <div class="card-body small pb-0 text-muted">{{ __('These VMs all run on the same host: if the host stops, they all stop together, even with high availability while they restart elsewhere. Spread them over several hosts (anti-affinity rules).', 'grcmanager') }}</div>
          <div class="table-responsive">
@@ -96,7 +99,7 @@
    {# VM absentes de GLPI. #}
    <div class="card mb-3" id="grc-virtualization-missing-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-help-hexagon me-2"></i>{{ __('VMs missing from GLPI', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-help-hexagon me-2"></i>{{ __('VMs missing from GLPI', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_missing }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('A VM is matched with a GLPI computer by its SMBIOS identifier (UUID), then by its name, the host name or the IP address seen by the guest tools. A VM without a computer is not in the asset inventory: install the GLPI agent in it, or declare it.', 'grcmanager') }}</div>
@@ -133,7 +136,7 @@
    {% if old_snapshots is not empty %}
       <div class="card mb-3" id="grc-virtualization-snapshots-list">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-camera me-2"></i>{{ __('Old snapshots', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-camera me-2"></i>{{ __('Old snapshots', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-warning-subtle text-warning-emphasis">{{ old_snapshots|length }}</span></div>
          </div>
          <div class="card-body small pb-0 text-muted">{{ __('A snapshot is not a backup: delete it once the change is validated, or note why it is kept.', 'grcmanager') }}</div>
@@ -163,7 +166,7 @@
    {# Toutes les VM : écarts d'abord. #}
    <div class="card mb-3" id="grc-virtualization-vms-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-server-2 me-2"></i>{{ __('Virtual machines', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-server-2 me-2"></i>{{ __('Virtual machines', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_vms }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('A VM is critical when its GLPI computer has a high classification on one axis, or is published on the Internet. The high availability is read from the HA manager of Proxmox VE and from vSphere HA on the cluster of the host.', 'grcmanager') }}</div>
@@ -219,7 +222,7 @@
    {% if hosts is not empty %}
       <div class="card mb-3" id="grc-virtualization-hosts-list">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-server me-2"></i>{{ __('Hosts', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-server me-2"></i>{{ __('Hosts', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ hosts|length }}</span></div>
          </div>
          <div class="table-responsive">
@@ -253,7 +256,7 @@
    {# Lectures. #}
    <div class="card mb-3" id="grc-virtualization-connection">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug me-2"></i>{{ __('Readings', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-plug me-2"></i>{{ __('Readings', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          {% for src in sources %}

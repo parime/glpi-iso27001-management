@@ -26,7 +26,9 @@ use Migration;
  * Issue #862 : état des services (« météo des services ») affiché aux utilisateurs pendant une panne.
  * - états : un par service affiché (processus métier), avec son message court, le Problème GLPI et
  *   l'incident de sécurité liés ; pas de ligne = service opérationnel ;
- * - historique : chaque changement d'état (avant, après, message, auteur, date).
+ * - historique : chaque changement d'état (avant, après, message, auteur, date), avec
+ *   is_automatic = 1 quand le service est repassé seul en Opérationnel à la résolution du
+ *   Problème lié (lot 3, ajouté par migrate() aux installations existantes).
  * Créées si absentes (rejouable), supprimées à la désinstallation avec les réglages.
  */
 final class ServiceStatusTables implements FeatureTables
@@ -37,7 +39,12 @@ final class ServiceStatusTables implements FeatureTables
     public const STATUS_FK = 'plugin_grcmanager_servicestatuses_id';
 
     /** Réglages (configuration du plugin, onglet Risques et incidents). */
-    public const CONFIG_KEYS = ['service_status_enabled', 'service_status_processes'];
+    public const CONFIG_KEYS = [
+        'service_status_enabled',
+        'service_status_processes',
+        // Lot 3 : retour automatique en Opérationnel quand le Problème lié est résolu.
+        'service_status_auto_operational',
+    ];
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -85,6 +92,7 @@ final class ServiceStatusTables implements FeatureTables
                 `message` varchar(255) NOT NULL DEFAULT '',
                 `problems_id` int {$keySign} NOT NULL DEFAULT 0,
                 `users_id` int {$keySign} NOT NULL DEFAULT 0,
+                `is_automatic` tinyint NOT NULL DEFAULT 0 COMMENT 'Retour automatique a la resolution du Probleme',
                 `date_change` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `{$statusFk}` (`{$statusFk}`),
@@ -96,8 +104,21 @@ final class ServiceStatusTables implements FeatureTables
         }
     }
 
+    /**
+     * Lot 3 : colonne is_automatic ajoutée à l'historique créé par le lot 1.
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if (!$DB->tableExists(self::HISTORY) || $DB->fieldExists(self::HISTORY, 'is_automatic')) {
+            return;
+        }
+        $migration->addField(self::HISTORY, 'is_automatic', 'tinyint NOT NULL DEFAULT 0', [
+            'comment' => 'Retour automatique a la resolution du Probleme',
+            'after'   => 'users_id',
+        ]);
+        $migration->migrationOneTable(self::HISTORY);
     }
 
     public static function uninstall(Migration $migration): void

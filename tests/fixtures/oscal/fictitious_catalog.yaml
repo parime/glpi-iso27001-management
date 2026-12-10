@@ -1,0 +1,49 @@
+catalog:
+  uuid: 8a1d6f2e-3b4c-4d5e-9f60-718293a4b5c6
+  metadata:
+    title: Fictitious catalog with the structure of the NIST basic catalog example
+    last-modified: '2026-12-08T09:30:00Z'
+    version: '1.0'
+    oscal-version: 1.2.3
+  groups:
+  - id: s1
+    title: Fictitious group s1
+    groups:
+    - id: s1.1
+      title: Fictitious group s1.1
+      controls:
+      - id: s1.1.1
+        title: Fictitious control s1.1.1
+        params:
+        - id: s1.1.1-prm1
+          label: fictitious parameter s1.1.1-prm1
+        - id: s1.1.1-prm_2
+          label: fictitious parameter s1.1.1-prm_2
+        parts:
+        - id: s1.1.1_stm
+          name: statement
+          prose: Fictitious statement of control s1.1.1.
+      - id: s1.1.2
+        title: Fictitious control s1.1.2
+        parts:
+        - id: s1.1.2_stm
+          name: statement
+          prose: Fictitious statement of control s1.1.2.
+  - id: s2
+    title: Fictitious group s2
+    groups:
+    - id: s2.1
+      title: Fictitious group s2.1
+      controls:
+      - id: s2.1.1
+        title: Fictitious control s2.1.1
+        parts:
+        - id: s2.1.1_stm
+          name: statement
+          prose: Fictitious statement of control s2.1.1.
+      - id: s2.1.2
+        title: Fictitious control s2.1.2
+        parts:
+        - id: s2.1.2_stm
+          name: statement
+          prose: Fictitious statement of control s2.1.2.

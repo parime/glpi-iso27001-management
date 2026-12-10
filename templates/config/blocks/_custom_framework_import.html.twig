@@ -17,7 +17,7 @@
    confirmé ; l'auto-évaluation des exigences reste dans la rubrique Réglementations.
    Issue #1369 : un catalogue OSCAL 1.2.3 (JSON) est accepté comme second format. #}
 {% set ci = custom_import %}
-<div class="card mb-3" id="grc-custom-framework-import">
+<div class="card mb-3 grcmanager-controls" id="grc-custom-framework-import">
   <div class="card-header">
     <h3 class="card-title mb-0"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Create or import a custom framework', 'grcmanager') }}</h3>
   </div>
@@ -112,8 +112,9 @@
             {{ __('Semicolon or comma separator, UTF-8 encoding (a file saved by Excel is also accepted). %d requirements at most. French column names are accepted too.', 'grcmanager')|format(ci.max_rows) }}
           </div>
           <div class="text-secondary small mt-2">
-            <strong><i class="ti ti-braces me-1"></i>{{ __('OSCAL catalog (JSON)', 'grcmanager') }}</strong>
+            <strong><i class="ti ti-braces me-1"></i>{{ __('OSCAL catalog (JSON, XML or YAML)', 'grcmanager') }}</strong>
             <div>{{ __('A catalog in the NIST OSCAL %s format is also accepted: it is checked against the official schema before anything is read. Each group gives the theme, each control a requirement (its label or identifier as code, its title, its statement as description); links to ISO 27001 Annex A controls are kept. The framework name and version are taken from the catalog if you leave them empty. Importing the same catalog again updates the requirements by code, without duplicates.', 'grcmanager')|format(ci.oscal_version) }}</div>
+            <div class="mt-1"><span class="badge bg-blue-subtle text-blue-emphasis me-1">JSON</span><span class="badge bg-teal-subtle text-teal-emphasis me-1">XML</span><span class="badge bg-purple-subtle text-purple-emphasis me-1">YAML</span>{{ __('The three official OSCAL formats are accepted, recognised from the content of the file.', 'grcmanager') }}</div>
           </div>
         </div>
         <div class="col-md-5 d-flex align-items-start">
@@ -140,7 +141,7 @@
           </div>
           <div class="col-md-3">
             <label class="form-label required" for="grc-cf-file">{{ __('CSV or OSCAL file', 'grcmanager') }}</label>
-            <input type="file" class="form-control" id="grc-cf-file" name="csv_file" accept=".csv,text/csv,.txt,.json,application/json" required>
+            <input type="file" class="form-control" id="grc-cf-file" name="csv_file" accept=".csv,text/csv,.txt,.json,application/json,.xml,application/xml,text/xml,.yaml,.yml,application/yaml" required>
           </div>
         </div>
         <div class="d-flex gap-2 mt-3">

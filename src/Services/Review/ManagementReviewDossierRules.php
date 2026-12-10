@@ -41,6 +41,8 @@ final class ManagementReviewDossierRules
         'objectives'       => ['9.3.2 d 4', 'ti-target-arrow'],
         'risks'            => ['9.3.2 f', 'ti-shield-exclamation'],
         'soa'              => ['9.3.2 f', 'ti-file-certificate'],
+        // Issue #1415 : matrice des responsabilités (version approuvée, revue, alertes, prise de connaissance).
+        'responsibilities' => ['9.3.2 f', 'ti-users-group'],
         'improvement'      => ['9.3.2 g', 'ti-trending-up'],
     ];
 

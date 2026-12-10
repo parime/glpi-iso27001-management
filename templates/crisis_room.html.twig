@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #168 : salle de crise d'un exercice, étapes chronométrées #}
 {# Issue #185 : même salle en cellule de crise sur un incident réel (reprise face au RTO, journal) #}
 {% set statuses = {
@@ -69,7 +72,7 @@
       <div class="col-lg-8">
          <h3><i class="ti ti-list-check me-1"></i>{{ __('Plan steps', 'grcmanager') }}</h3>
          <table class="table table-vcenter card-table">
-            <thead><tr><th>#</th><th>{{ __('Step', 'grcmanager') }}</th><th>{{ __('Target', 'grcmanager') }}</th><th>{{ __('Done at', 'grcmanager') }}</th><th>{{ __('Outcome', 'grcmanager') }}</th><th></th></tr></thead>
+            <thead><tr><th>#</th><th>{{ __('Step', 'grcmanager') }}</th><th>{{ __('Target', 'grcmanager') }}</th><th>{{ __('Done at', 'grcmanager') }}</th><th>{{ __('Outcome', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
             <tbody>
                {% for s in steps %}
                   <tr>
@@ -97,7 +100,7 @@
             <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('No item linked to the incident. Add the affected items in the incident\'s "Items" tab: their recovery, and that of what depends on them, will be tracked here against their RTO.', 'grcmanager') }}</div>
          {% else %}
             <table class="table table-vcenter card-table">
-               <thead><tr><th>{{ __('Item', 'grcmanager') }}</th><th>RTO</th><th>{{ __('Due date', 'grcmanager') }}</th><th>{{ __('Duration', 'grcmanager') }}</th><th>{{ __('Outcome', 'grcmanager') }}</th><th></th></tr></thead>
+               <thead><tr><th>{{ __('Item', 'grcmanager') }}</th><th>RTO</th><th>{{ __('Due date', 'grcmanager') }}</th><th>{{ __('Duration', 'grcmanager') }}</th><th>{{ __('Outcome', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
                <tbody>
                   {% for r in recovery %}
                      <tr>

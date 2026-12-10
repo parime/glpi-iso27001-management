@@ -114,6 +114,12 @@ class MySpace extends CommonGLPI
         return self::remember($usersId, count(MySpaceProvider::items($usersId, date('Y-m-d'))));
     }
 
+    /** Issue #1414 : compteur du menu à recalculer (une tâche vient d'être faite). */
+    public static function forgetCount(): void
+    {
+        unset($_SESSION[self::SESSION_KEY]);
+    }
+
     private static function remember(int $usersId, int $count): int
     {
         $_SESSION[self::SESSION_KEY] = ['users_id' => $usersId, 'count' => $count, 'time' => time()];
@@ -155,6 +161,13 @@ class MySpace extends CommonGLPI
             'event'                => [__('Compliance event', 'grcmanager'), 'ti-calendar-event'],
             // Issue #600 : échéances de notification des incidents de sécurité confiés à la personne.
             'regulatory_notification' => [__('Regulatory notification to make', 'grcmanager'), 'ti-building-bank'],
+            // Issue #1414 : responsabilités de la matrice à lire et confirmer.
+            'responsibility_acknowledgement' => [
+                __('Responsibilities to acknowledge', 'grcmanager'), 'ti-users-group',
+            ],
+            // Issue #1415 : version de la matrice à approuver, revue annuelle de la matrice.
+            'responsibility_approval' => [__('Responsibility matrix to approve', 'grcmanager'), 'ti-signature'],
+            'responsibility_review'   => [__('Responsibility matrix to review', 'grcmanager'), 'ti-calendar-due'],
         ];
     }
 
@@ -184,6 +197,8 @@ class MySpace extends CommonGLPI
             'report_url'   => ReportedRisk::getMineURL(),
             // Issue #618 : absences en cours où la personne décide pour le compte d'un titulaire.
             'delegations'  => Delegation::activeFor($usersId),
+            // Issue #1414 : activités et rôles de la personne dans la matrice, à confirmer.
+            'responsibilities' => ResponsibilityAcknowledgement::mySummary($usersId),
         ]);
     }
 }

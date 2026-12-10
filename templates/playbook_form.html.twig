@@ -18,6 +18,10 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les
+      règles d'accessibilité (public/css/grcmanager-a11y.css), le formulaire générique de GLPI
+      n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-assistance" hidden></div>
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'required': true,
       'add_field_html': hints.hint(__('Example: "Ransomware", "Compromised account".', 'grcmanager')),

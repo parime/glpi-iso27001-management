@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model schematypens="http://www.w3.org/2001/XMLSchema" type="application/xml" href="https://github.com/usnistgov/OSCAL/releases/download/v1.1.1/oscal_complete_schema.xsd"?>
+<catalog xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="d3880008-f544-4620-8f66-aaa4dfeb1202">
+  <metadata>
+    <title>Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures</title>
+    <last-modified>2026-10-22T11:30:00.00000-00:00</last-modified>
+    <version>5.2.0</version>
+    <oscal-version>1.2.3</oscal-version>
+    <revisions>
+      <revision>
+        <title>Electronic Version of NIST SP 800-53 Rev 5 Controls and SP 800-53A Rev 5 Assessment Procedures</title>
+        <last-modified>2023-10-12T00:00:00.000000-04:00</last-modified>
+        <version>5.1.1</version>
+        <oscal-version>1.1.1</oscal-version>
+        <link rel="version-history" href="#5a5ffcb9-2272-484e-8d47-4483a0585dec"/>
+        <remarks>
+          <p>This OSCAL version of the SP 800-53 Revision 5.1.1 catalog restores the non-padded prop/@name="label" for all controls, for backwards compatibility and adds prop/@name="label" with class="zero-padded" to support and encourage users' transission to zero-padded control IDs. This SP 800-53 Revision 5.1.1 catalog preserves all content changes of the previous 5.1.1+u3 release: one new control (IA-13), three control enhancements, minor grammatical edits/clarifications that do not impact the implementation or outcome of the controls and introduces “leading 0s” to the control identifiers.</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures</title>
+        <last-modified>2023-11-14T00:00:00.000000-04:00</last-modified>
+        <version>5.1.1+u1</version>
+        <oscal-version>1.1.1</oscal-version>
+        <link rel="version-history" href="#5a5ffcb9-2272-484e-8d47-4483a0585dec"/>
+        <remarks>
+          <p>This revision of the SP 800-53 Revision 5 Catalog is the finalized changes to NIST SP 800-53 Revision 5.1.1 on November, 7, 2023.</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures</title>
+        <last-modified>2023-12-04T13:16:10.000000-04:00</last-modified>
+        <version>5.1.1+u2</version>
+        <oscal-version>1.1.1</oscal-version>
+        <link rel="version-history" href="#1f2fcda3-408f-422c-aecd-b1717c3f7843"/>
+        <remarks>
+          <p>This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides enhancements to data representation per community's suggestions.</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures</title>
+        <last-modified>2023-12-13T20:16:00.000000-00:00</last-modified>
+        <version>5.1.1+u3</version>
+        <oscal-version>1.1.1</oscal-version>
+        <link rel="version-history" href="#9a0dc8cb-d398-4635-a7ec-dcbdef1d2113"/>
+        <remarks>
+          <p>This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides enhancements to data representation per community's suggestions.</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures</title>
+        <last-modified>2024-02-04T23:16:00.000000-00:00</last-modified>
+        <version>5.1.1+u4</version>
+        <oscal-version>1.1.2</oscal-version>
+        <link rel="version-history" href="#9b0c9c43-2722-4bbb-b132-13d34fb94d45"/>
+        <remarks>
+          <p>This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides a bug fix in SI-03(09) control lines 77352-77359.</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures</title>
+        <last-modified>2024-10-31T21:16:00.000000-00:00</last-modified>
+        <version>5.1.1+u5</version>
+        <oscal-version>1.1.2</oscal-version>
+        <link rel="version-history" href="#cb35e1b6-0467-4234-96ba-224045914965"/>
+        <remarks>
+          <p>This revision of the OSCAL representation of the NIST SP 800-53 Revision 5.1.1 published on November, 7, 2023, provides bug fixes.</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures</title>
+        <last-modified>2025-08-26T14:33:16.00000-00:00</last-modified>
+        <version>5.2.0</version>
+        <oscal-version>1.1.3</oscal-version>
+        <link rel="version-history" href="#5ba2a3ba-1aa2-47d8-ad69-5beef7372b98"/>
+        <remarks>
+          <p>This OSCAL representation of the NIST SP 800-53 Revision 5.2.0 provides updates to the 800-53 v5.1.1 which support users to “securely and reliably deploy patches and updates".</p>
+        </remarks>
+      </revision>
+      <revision>
+        <title>Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures</title>
+        <last-modified>2026-05-11T16:01:09.00000-00:00</last-modified>
+        <version>5.2.0</version>
+        <oscal-version>1.2.2</oscal-version>
+        <link rel="version-history" href="#ea7c7688-79c5-463b-a91b-0650f2d98623"/>
+        <remarks>
+          <p>This OSCAL version of the Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures was released with the OSCAL content v1.5.0.</p>
+        </remarks>
+      </revision>
+    </revisions>
+    <prop name="keywords" value="Assessment, assessment plan, assurance, availability, computer security, confidentiality, control, control assessment, cybersecurity, FISMA, information security, information system, integrity, personally identifiable information, OSCAL, Open Security Controls Assessment Language, Privacy Act, privacy controls, privacy functions, privacy requirements, Risk Management Framework, security controls, security functions, security requirements, system, system security"/>
+    <link rel="alternate" href="#c3397cc9-83c6-4459-adb2-836739dc1b94"/>
+    <link rel="canonical" href="#f7cf488d-bc64-4a91-a994-810e153ee481"/>
+    <link rel="cprt" href="#d68867c0-2f21-4193-bef8-300f32701016"/>
+    <role id="creator">
+      <title>OSCAL Version Creator</title>
+    </role>
+    <role id="contact-creator">
+      <title>Contact</title>
+    </role>
+    <role id="publisher">
+      <title>SP 800-53 Publisher</title>
+    </role>
+    <role id="contact-publisher">
+      <title>Contact</title>
+    </role>
+    <party type="organization" uuid="41a93829-b76b-43ec-b9e7-250553511549">
+      <name>Joint Task Force, Interagency Working Group</name>
+      <email-address>sec-cert@nist.gov</email-address>
+      <address>
+        <addr-line>National Institute of Standards and Technology</addr-line>
+        <addr-line>Attn: Computer Security Division</addr-line>
+        <addr-line>Information Technology Laboratory</addr-line>
+        <addr-line>100 Bureau Drive (Mail Stop 8930)</addr-line>
+        <city>Gaithersburg</city>
+        <state>MD</state>
+        <postal-code>20899-8930</postal-code>
+      </address>
+    </party>
+    <party uuid="98c78f9b-5d50-4b01-b47f-d16801e8d0ab" type="organization">
+        <name>OSCAL Program</name>
+        <short-name>NIST</short-name>
+        <email-address>oscal@nist.gov</email-address>
+        <address>
+            <addr-line>National Institute of Standards and Technology</addr-line>
+            <addr-line>Attn: Computer Security Division</addr-line>
+            <addr-line>Information Technology Laboratory</addr-line>
+            <addr-line>100 Bureau Drive (Mail Stop 2000)</addr-line>
+            <city>Gaithersburg</city>
+            <state>MD</state>
+            <postal-code>20899-2000</postal-code>
+        </address>
+    </party>
+    <responsible-party role-id="publisher">
+      <party-uuid>41a93829-b76b-43ec-b9e7-250553511549</party-uuid>
+    </responsible-party>
+    <responsible-party role-id="contact-publisher">
+      <party-uuid>41a93829-b76b-43ec-b9e7-250553511549</party-uuid>
+    </responsible-party>
+        <responsible-party role-id="creator">
+      <party-uuid>98c78f9b-5d50-4b01-b47f-d16801e8d0ab</party-uuid>
+    </responsible-party>
+    <responsible-party role-id="contact-creator">
+      <party-uuid>98c78f9b-5d50-4b01-b47f-d16801e8d0ab</party-uuid>
+    </responsible-party>
+    <!-- remarks>
+      <p>This electronic version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures in OSCAL v1.2.2 only upgrades OSCAL version without any content changes.</p>
+    </remarks -->
+  </metadata>
+  <group class="family" id="ac">
+    <title>Access Control</title>
+    <prop name="label" value="AC"/>
+    <control class="SP800-53" id="ac-9">
+      <title>Previous Logon Notification</title>
+      <prop name="label" class="zero-padded" value="AC-09"/>
+        <prop name="label" value="AC-9"/>
+      <prop name="label" class="sp800-53a" value="AC-09"/>
+      <prop name="sort-id" value="ac-09"/>
+      <prop ns="http://csrc.nist.gov/ns/rmf" name="implementation-level" value="system"/>
+      <link rel="related" href="#ac-7"/>
+      <link rel="related" href="#pl-4"/>
+      <part name="statement" id="ac-9_smt">
+        <p>Notify the user, upon successful logon to the system, of the date and time of the last logon.</p>
+      </part>
+      <part name="guidance" id="ac-9_gdn">
+        <p>Previous logon notification is applicable to system access via human user interfaces and access to systems that occurs in other types of architectures. Information about the last successful logon allows the user to recognize if the date and time provided is not consistent with the user’s last access.</p>
+      </part>
+      <part id="ac-9_obj" name="assessment-objective">
+        <prop name="label" class="sp800-53a" value="AC-09"/>
+        <p>the user is notified, upon successful logon to the system, of the date and time of the last logon.</p>
+        <link rel="assessment-for" href="#ac-9_smt"/>
+      </part>
+      <part id="ac-9_asm-examine" name="assessment-method">
+        <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="EXAMINE"/>
+        <prop name="label" class="sp800-53a" value="AC-09-Examine"/>
+        <part name="assessment-objects">
+          <p>Access control policy</p>
+          <p>procedures addressing previous logon notification</p>
+          <p>system design documentation</p>
+          <p>system configuration settings and associated documentation</p>
+          <p>system notification messages</p>
+          <p>system security plan</p>
+          <p>other relevant documents or records</p>
+        </part>
+      </part>
+      <part id="ac-9_asm-interview" name="assessment-method">
+        <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="INTERVIEW"/>
+        <prop name="label" class="sp800-53a" value="AC-09-Interview"/>
+        <part name="assessment-objects">
+          <p>System/network administrators</p>
+          <p>organizational personnel with information security responsibilities</p>
+          <p>system developers</p>
+        </part>
+      </part>
+      <part id="ac-9_asm-test" name="assessment-method">
+        <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="TEST"/>
+        <prop name="label" class="sp800-53a" value="AC-09-Test"/>
+        <part name="assessment-objects">
+          <p>Mechanisms implementing access control policy for previous logon notification</p>
+        </part>
+      </part>
+      <control class="SP800-53-enhancement" id="ac-9.1">
+        <title>Unsuccessful Logons</title>
+        <prop name="label" class="zero-padded" value="AC-09(01)"/>
+        <prop name="label" value="AC-9(1)"/>
+        <prop name="label" class="sp800-53a" value="AC-09(01)"/>
+        <prop name="sort-id" value="ac-09.01"/>
+        <prop ns="http://csrc.nist.gov/ns/rmf" name="implementation-level" value="system"/>
+        <link rel="required" href="#ac-9"/>
+        <part name="statement" id="ac-9.1_smt">
+          <p>Notify the user, upon successful logon, of the number of unsuccessful logon attempts since the last successful logon.</p>
+        </part>
+        <part name="guidance" id="ac-9.1_gdn">
+          <p>Information about the number of unsuccessful logon attempts since the last successful logon allows the user to recognize if the number of unsuccessful logon attempts is consistent with the user’s actual logon attempts.</p>
+        </part>
+        <part id="ac-9.1_obj" name="assessment-objective">
+          <prop name="label" class="sp800-53a" value="AC-09(01)"/>
+          <p>the user is notified, upon successful logon, of the number of unsuccessful logon attempts since the last successful logon.</p>
+          <link rel="assessment-for" href="#ac-9.1_smt"/>
+        </part>
+        <part id="ac-9.1_asm-examine" name="assessment-method">
+          <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="EXAMINE"/>
+          <prop name="label" class="sp800-53a" value="AC-09(01)-Examine"/>
+          <part name="assessment-objects">
+            <p>Access control policy</p>
+            <p>procedures addressing previous logon notification</p>
+            <p>system design documentation</p>
+            <p>system configuration settings and associated documentation</p>
+            <p>system audit records</p>
+            <p>system security plan</p>
+            <p>other relevant documents or records</p>
+          </part>
+        </part>
+        <part id="ac-9.1_asm-interview" name="assessment-method">
+          <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="INTERVIEW"/>
+          <prop name="label" class="sp800-53a" value="AC-09(01)-Interview"/>
+          <part name="assessment-objects">
+            <p>System/network administrators</p>
+            <p>organizational personnel with information security responsibilities</p>
+            <p>system developers</p>
+          </part>
+        </part>
+        <part id="ac-9.1_asm-test" name="assessment-method">
+          <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="TEST"/>
+          <prop name="label" class="sp800-53a" value="AC-09(01)-Test"/>
+          <part name="assessment-objects">
+            <p>Mechanisms implementing access control policy for previous logon notification</p>
+          </part>
+        </part>
+      </control>
+    </control>
+    <control class="SP800-53" id="ac-12">
+      <title>Session Termination</title>
+      <param id="ac-12_odp">
+        <prop name="alt-identifier" value="ac-12_prm_1"/>
+        <prop name="alt-label" class="sp800-53" value="conditions or trigger events requiring session disconnect"/>
+        <prop name="label" class="sp800-53a" value="AC-12_ODP"/>
+        <label>conditions or trigger events</label>
+        <guideline>
+          <p>conditions or trigger events requiring session disconnect are defined;</p>
+        </guideline>
+      </param>
+      <prop name="label" class="zero-padded" value="AC-12"/>
+        <prop name="label" value="AC-12"/>
+      <prop name="label" class="sp800-53a" value="AC-12"/>
+      <prop name="sort-id" value="ac-12"/>
+      <prop ns="http://csrc.nist.gov/ns/rmf" name="implementation-level" value="system"/>
+      <link rel="related" href="#ma-4"/>
+      <link rel="related" href="#sc-10"/>
+      <link rel="related" href="#sc-23"/>
+      <part name="statement" id="ac-12_smt">
+        <p>Automatically terminate a user session after <insert type="param" id-ref="ac-12_odp"/>.</p>
+      </part>
+      <part name="guidance" id="ac-12_gdn">
+        <p>Session termination addresses the termination of user-initiated logical sessions (in contrast to <a href="#sc-10">SC-10</a> , which addresses the termination of network connections associated with communications sessions (i.e., network disconnect)). A logical session (for local, network, and remote access) is initiated whenever a user (or process acting on behalf of a user) accesses an organizational system. Such user sessions can be terminated without terminating network sessions. Session termination ends all processes associated with a user’s logical session except for those processes that are specifically created by the user (i.e., session owner) to continue after the session is terminated. Conditions or trigger events that require automatic termination of the session include organization-defined periods of user inactivity, targeted responses to certain types of incidents, or time-of-day restrictions on system use.</p>
+      </part>
+      <part id="ac-12_obj" name="assessment-objective">
+        <prop name="label" class="sp800-53a" value="AC-12"/>
+        <p>a user session is automatically terminated after <insert type="param" id-ref="ac-12_odp"/>.</p>
+        <link rel="assessment-for" href="#ac-12_smt"/>
+      </part>
+      <part id="ac-12_asm-examine" name="assessment-method">
+        <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="EXAMINE"/>
+        <prop name="label" class="sp800-53a" value="AC-12-Examine"/>
+        <part name="assessment-objects">
+          <p>Access control policy</p>
+          <p>procedures addressing session termination</p>
+          <p>system design documentation</p>
+          <p>system configuration settings and associated documentation</p>
+          <p>list of conditions or trigger events requiring session disconnect</p>
+          <p>system audit records</p>
+          <p>system security plan</p>
+          <p>other relevant documents or records</p>
+        </part>
+      </part>
+      <part id="ac-12_asm-interview" name="assessment-method">
+        <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="INTERVIEW"/>
+        <prop name="label" class="sp800-53a" value="AC-12-Interview"/>
+        <part name="assessment-objects">
+          <p>System/network administrators</p>
+          <p>organizational personnel with information security responsibilities</p>
+          <p>system developers</p>
+        </part>
+      </part>
+      <part id="ac-12_asm-test" name="assessment-method">
+        <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="TEST"/>
+        <prop name="label" class="sp800-53a" value="AC-12-Test"/>
+        <part name="assessment-objects">
+          <p>Automated mechanisms implementing user session termination</p>
+        </part>
+      </part>
+      <control class="SP800-53-enhancement" id="ac-12.2">
+        <title>Termination Message</title>
+        <prop name="label" class="zero-padded" value="AC-12(02)"/>
+        <prop name="label" value="AC-12(2)"/>
+        <prop name="label" class="sp800-53a" value="AC-12(02)"/>
+        <prop name="sort-id" value="ac-12.02"/>
+        <prop ns="http://csrc.nist.gov/ns/rmf" name="implementation-level" value="system"/>
+        <link rel="required" href="#ac-12"/>
+        <part name="statement" id="ac-12.2_smt">
+          <p>Display an explicit logout message to users indicating the termination of authenticated communications sessions.</p>
+        </part>
+        <part name="guidance" id="ac-12.2_gdn">
+          <p>Logout messages for web access can be displayed after authenticated sessions have been terminated. However, for certain types of sessions, including file transfer protocol (FTP) sessions, systems typically send logout messages as final messages prior to terminating sessions.</p>
+        </part>
+        <part id="ac-12.2_obj" name="assessment-objective">
+          <prop name="label" class="sp800-53a" value="AC-12(02)"/>
+          <p>an explicit logout message is displayed to users indicating the termination of authenticated communication sessions.</p>
+          <link rel="assessment-for" href="#ac-12.2_smt"/>
+        </part>
+        <part id="ac-12.2_asm-examine" name="assessment-method">
+          <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="EXAMINE"/>
+          <prop name="label" class="sp800-53a" value="AC-12(02)-Examine"/>
+          <part name="assessment-objects">
+            <p>Access control policy</p>
+            <p>procedures addressing session termination</p>
+            <p>user logout messages</p>
+            <p>system design documentation</p>
+            <p>system configuration settings and associated documentation</p>
+            <p>system audit records</p>
+            <p>system security plan</p>
+            <p>other relevant documents or records</p>
+          </part>
+        </part>
+        <part id="ac-12.2_asm-interview" name="assessment-method">
+          <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="INTERVIEW"/>
+          <prop name="label" class="sp800-53a" value="AC-12(02)-Interview"/>
+          <part name="assessment-objects">
+            <p>System/network administrators</p>
+            <p>organizational personnel with information security responsibilities</p>
+            <p>system developers</p>
+          </part>
+        </part>
+        <part id="ac-12.2_asm-test" name="assessment-method">
+          <prop name="method" ns="http://csrc.nist.gov/ns/rmf" value="TEST"/>
+          <prop name="label" class="sp800-53a" value="AC-12(02)-Test"/>
+          <part name="assessment-objects">
+            <p>System session termination mechanisms</p>
+            <p>display of logout messages</p>
+          </part>
+        </part>
+      </control>
+    </control>
+  </group>
+</catalog>

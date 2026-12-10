@@ -66,10 +66,10 @@
    'expired': ['bg-red-lt', 'ti-file-alert', __('Evidence expired', 'grcmanager')],
    'none':    ['bg-secondary-lt', 'ti-file-off', __('No evidence', 'grcmanager')],
 } %}
-<div class="container-fluid my-2">
+<div class="container-fluid my-2 grcmanager-controls">
    <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Assessment by framework', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Assessment by framework', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="text-muted small">
@@ -152,7 +152,7 @@
    {% if detail %}
    <div class="card" id="grc-assessment-gaps">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-search me-2"></i>{{ __('Gaps for %s', 'grcmanager')|format(detail.label) }}</h3>
+         <h2 class="card-title"><i class="ti ti-list-search me-2"></i>{{ __('Gaps for %s', 'grcmanager')|format(detail.label) }}</h2>
          <div class="card-actions">{{ _self.basis_badge(detail.basis, bases, detail.catalog ?? '') }}</div>
       </div>
       <div class="card-body">

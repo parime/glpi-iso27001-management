@@ -18,7 +18,7 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
 {% set d = detail.values %}
-{{ fields.smallTitle(__('Application protocol and sites', 'grcmanager'), 'ti ti-world-share') }}
+{{ fields.smallTitle(__('Application protocol and sites', 'grcmanager'), 'ti ti-world-share', '', '', 2) }}
 {% set protocol_hint = detail.suggested_label != ''
    ? __('Empty: deduced from the port (%s).', 'grcmanager')|format(detail.suggested_label)
    : __('Empty: deduced from the port when it is a well-known port (IANA registry).', 'grcmanager') %}

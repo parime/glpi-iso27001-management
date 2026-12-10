@@ -12,10 +12,13 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #774 : compétences (article 7.2) : fonctions du SMSI, matrice personnes x compétences,
    écarts et action proposée, dossier PDF archivé comme preuve. #}
 {% set summary = data.summary %}
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-governance">
    <div class="card-body d-flex flex-wrap align-items-center gap-2">
       <div class="me-auto">
          <span class="badge bg-primary-subtle text-primary-emphasis me-1"><i class="ti ti-id-badge-2 me-1"></i>{{ _n('%d function', '%d functions', data.functions|length, 'grcmanager')|format(data.functions|length) }}</span>
@@ -62,7 +65,7 @@
 </div>
 
 <div class="card mb-3">
-   <div class="card-header"><h3 class="card-title"><i class="ti ti-id-badge-2 me-1"></i>{{ __('ISMS functions', 'grcmanager') }}</h3></div>
+   <div class="card-header"><h2 class="card-title"><i class="ti ti-id-badge-2 me-1"></i>{{ __('ISMS functions', 'grcmanager') }}</h2></div>
    {% if data.functions is empty %}
       <div class="card-body text-secondary">
          <i class="ti ti-info-circle me-1"></i>{{ __('No function yet. Add the default functions (CISO, DPO, administrator...), then say who holds each one.', 'grcmanager') }}
@@ -122,7 +125,7 @@
 {% else %}
    <div class="card mb-3">
       <div class="card-header d-flex flex-wrap gap-2 align-items-center">
-         <h3 class="card-title me-auto"><i class="ti ti-table me-1"></i>{{ __('People and competences', 'grcmanager') }}</h3>
+         <h2 class="card-title me-auto"><i class="ti ti-table me-1"></i>{{ __('People and competences', 'grcmanager') }}</h2>
          {% for key, style in statuses %}
             <span class="badge {{ style.class }}"><i class="ti {{ style.icon }} me-1"></i>{{ style.label }}</span>
          {% endfor %}
@@ -168,7 +171,7 @@
    </div>
 
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Gaps and proposed actions', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Gaps and proposed actions', 'grcmanager') }}</h2></div>
       {% if data.gaps is empty %}
          <div class="card-body text-secondary"><i class="ti ti-circle-check me-1 text-success"></i>{{ __('No gap: every holder has the competences expected by their functions.', 'grcmanager') }}</div>
       {% else %}
@@ -218,7 +221,7 @@
    {# Lot 2 : formations à planifier, regroupées, pour les écarts sans inscription en attente. #}
    {% if data.to_plan is not empty %}
       <div class="card mb-3">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-calendar-plus me-1"></i>{{ __('Trainings to plan', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-calendar-plus me-1"></i>{{ __('Trainings to plan', 'grcmanager') }}</h2></div>
          <div class="card-body pb-0">
             <div class="alert alert-info mb-3">
                <i class="ti ti-info-circle me-1"></i>{{ __('For each training that closes a gap, the people concerned who are not yet enrolled. "Prepare a session" opens a new session of the training with these people preselected: you check the date and the list, and nothing is saved before you click "Add".', 'grcmanager') }}
@@ -231,7 +234,7 @@
                      <th>{{ __('Training', 'grcmanager') }}</th>
                      <th>{{ __('Competences concerned', 'grcmanager') }}</th>
                      <th>{{ __('People to enrol', 'grcmanager') }}</th>
-                     <th class="text-end"></th>
+                     <th class="text-end"><span class="visually-hidden">{{ __('Actions') }}</span></th>
                   </tr>
                </thead>
                <tbody>
@@ -257,7 +260,7 @@
    {% endif %}
 
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-file-certificate me-1"></i>{{ __('Archived competence files', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-file-certificate me-1"></i>{{ __('Archived competence files', 'grcmanager') }}</h2></div>
       {% if exports is empty %}
          <div class="card-body text-secondary">{{ __('No archived file yet. Archive it before the audit: the dated PDF is attached to requirement 7.2.', 'grcmanager') }}</div>
       {% else %}

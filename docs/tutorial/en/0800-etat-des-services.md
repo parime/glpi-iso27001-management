@@ -19,3 +19,7 @@ simplified interface.
 5. When the linked problem is solved, the page proposes **Set back to operational**: one click, and
    the banner disappears. The **History** button keeps each change of state, with its author and
    message, useful for the review of the incident.
+6. To skip that click, tick **Set a service back to operational when its linked problem is solved**
+   in the same settings block (disabled by default). As soon as the technician solves or closes the
+   GLPI problem, the service turns green, its message is emptied and its subscribers receive the
+   usual e-mail. The history marks this change with an **Automatic** badge.

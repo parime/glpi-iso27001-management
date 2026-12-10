@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1066 : repère de la rubrique « Pilotage » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-pilotage" hidden></div>
 {# Issue #614 : contrôles de cohérence du SMSI avant un audit (score, écarts par domaine et par règle,
    lien vers chaque fiche à corriger, tendance mensuelle). Lecture seule. #}
 {% set score_text = summary.score is null ? '-' : summary.score ~ ' / 100' %}
@@ -19,7 +22,7 @@
    <div class="row g-3">
       <div class="col-md-6 col-xl-3">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-target-arrow me-2"></i>{{ __('Consistency score', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-target-arrow me-2"></i>{{ __('Consistency score', 'grcmanager') }}</h2></div>
             <div class="card-body text-center">
                <div class="display-6 fw-bold text-{{ summary.color }}" id="grc-consistency-score">{{ score_text }}</div>
                {% if summary.score is null %}
@@ -35,7 +38,7 @@
       </div>
       <div class="col-md-6 col-xl-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Gaps by severity', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Gaps by severity', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <div class="d-flex flex-wrap gap-2 mb-3">
                   {% for key, s in severities %}
@@ -65,13 +68,15 @@
       </div>
       <div class="col-xl-5">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Monthly trend', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Monthly trend', 'grcmanager') }}</h2></div>
             <div class="card-body">
                {% if history|length < 2 %}
                   <p class="text-muted small">{{ __('The trend builds up month after month: each time you open this page, the result of the month is recorded for you and your current entity.', 'grcmanager') }}</p>
                {% endif %}
                {% if history is not empty %}
-                  <div id="grc-consistency-history" style="height: 200px;" data-history="{{ history|json_encode }}"
+                  {# Issue #1066 : alternative textuelle du graphique (score et écarts de chaque mois). #}
+                  <div id="grc-consistency-history" style="height: 200px;" data-history="{{ history|json_encode }}" role="img"
+                       aria-label="{{ __('Monthly trend', 'grcmanager') }} : {{ history|map(p => p.month ~ ' ' ~ (p.score is null ? '-' : p.score ~ ' / 100') ~ ', ' ~ __('Gaps: %d', 'grcmanager')|format(p.gaps))|join(' ; ') }}"
                        data-score-label="{{ __('Consistency score', 'grcmanager') }}" data-gaps-label="{{ __('Gaps', 'grcmanager') }}"></div>
                {% endif %}
             </div>
@@ -126,10 +131,10 @@
    {% for area in areas %}
       <div class="card mt-3 grc-consistency-area" data-area="{{ area.key }}">
          <div class="card-header d-flex align-items-center">
-            <h3 class="card-title mb-0">
+            <h2 class="card-title mb-0">
                <i class="ti ti-folder me-2"></i>{{ area.label }}
                <span class="text-muted small ms-1">{{ __('ISO 27001 %s', 'grcmanager')|format(area.clause) }}</span>
-            </h3>
+            </h2>
             <span class="ms-auto badge {{ area.gaps > 0 ? 'bg-red-lt' : 'bg-green-lt' }}">
                {% if area.gaps > 0 %}
                   <i class="ti ti-alert-triangle me-1"></i>{{ __('Gaps: %d', 'grcmanager')|format(area.gaps) }}
@@ -148,11 +153,12 @@
                      <span class="ms-auto d-flex align-items-center gap-2">
                         {% if rule.delta is not null and rule.delta != 0 %}
                            <span class="small {{ rule.delta > 0 ? 'text-red' : 'text-green' }}" title="{{ __('Change since the previous month', 'grcmanager') }}">
-                              <i class="ti {{ rule.delta > 0 ? 'ti-trending-up' : 'ti-trending-down' }}"></i>{{ rule.delta > 0 ? '+' : '' }}{{ rule.delta }}
+                              <span class="visually-hidden">{{ __('Change since the previous month', 'grcmanager') }} :</span>
+                              <i class="ti {{ rule.delta > 0 ? 'ti-trending-up' : 'ti-trending-down' }}" aria-hidden="true"></i>{{ rule.delta > 0 ? '+' : '' }}{{ rule.delta }}
                            </span>
                         {% endif %}
                         {% if rule.gap_count > 0 %}
-                           <span class="badge bg-red text-white">{{ rule.gap_count }} / {{ rule.total }}</span>
+                           <span class="badge bg-red text-white"><span class="visually-hidden">{{ __('Gaps', 'grcmanager') }} :</span> {{ rule.gap_count }} / {{ rule.total }}</span>
                         {% else %}
                            <span class="badge bg-green-lt"><i class="ti ti-check me-1"></i>{{ rule.total > 0 ? __('OK (%d checked)', 'grcmanager')|format(rule.total) : __('Nothing to check', 'grcmanager') }}</span>
                         {% endif %}

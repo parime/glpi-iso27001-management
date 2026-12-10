@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #779 : conformité des licences logicielles (A.5.32), par entité, dans les entités de la
    personne. Aucune donnée de GLPI n'est modifiée depuis cette page. #}
 <div id="grc-license-compliance">
@@ -65,7 +68,7 @@
       {% for group in groups %}
          <div class="card mb-3">
             <div class="card-header">
-               <h3 class="card-title"><i class="ti ti-building me-2"></i>{{ group.entity }}</h3>
+               <h2 class="card-title h3"><i class="ti ti-building me-2"></i>{{ group.entity }}</h2>
                <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ _n('%d finding', '%d findings', group.rows|length, 'grcmanager')|format(group.rows|length) }}</span></div>
             </div>
             <div class="table-responsive">
@@ -107,7 +110,7 @@
 
    <div class="card mt-3" id="grc-license-watch">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-eye me-2"></i>{{ __('Watched commercial publishers', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-eye me-2"></i>{{ __('Watched commercial publishers', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="text-muted small">{{ __('Software from these publishers (manufacturer in GLPI) must have a license recorded. Software whose name contains one of the ignored words (free tools from the same publishers) is never reported as missing a license.', 'grcmanager') }}</p>

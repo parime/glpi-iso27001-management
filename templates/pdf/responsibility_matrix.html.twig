@@ -29,6 +29,15 @@
   <tr><td>{{ __('Alerts to fix', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ matrix.counts.high }}</td></tr>
   <tr><td>{{ __('Points to check', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ matrix.counts.medium }}</td></tr>
   <tr><td>{{ __('Exported by', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ generated_by }}</td></tr>
+  {# Issue #1415 : version approuvée par la direction et échéance de revue. #}
+  {% if version_status is defined %}
+    <tr><td>{{ __('Approved version', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">
+      {% if version_status.approved is null %}{{ __('Never approved', 'grcmanager') }}{% else %}{{ __('Version %1$d, on %2$s', 'grcmanager')|format(version_status.approved.version, version_status.approved.date) }}{% if version_status.state == 'changed' %} ({{ __('Matrix changed', 'grcmanager') }}){% endif %}{% endif %}
+    </td></tr>
+    {% if version_status.next_review is not empty %}
+      <tr><td>{{ __('Next review of the matrix', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version_status.next_review }}</td></tr>
+    {% endif %}
+  {% endif %}
 </table>
 
 {# Issue #1054 : rôles du SMSI (mesure A.5.2), groupe, membres et adresse générique. #}
@@ -68,7 +77,7 @@
         <td>
           {{ row.label }}
           {% if row.is_sensitive %}<br><span class="grc-sensitive">{{ __('Sensitive', 'grcmanager') }}</span>{% endif %}
-          {% if row.codes is not empty %}<br><span class="grc-codes">{{ row.codes|map(c => c.code)|join(', ') }}</span>{% endif %}
+          {% if row.codes is not empty %}<br><span class="grc-codes">{{ row.codes|map(c => c.label)|join(', ') }}</span>{% endif %}
         </td>
         {% for role, label in roles %}
           <td>{{ (row.by_role[role] ?? [])|join(', ') }}</td>
@@ -79,6 +88,40 @@
     {% endfor %}
   </tbody>
 </table>
+
+{# Issue #1414 : prise de connaissance par les personnes affectées (clause 5.3, « communiquées »). #}
+<h2>{{ __('Acknowledgement by the people assigned', 'grcmanager') }}</h2>
+{% set ack = acknowledgement %}
+{% if ack.rate is null %}
+  <p>{{ __('No active user is assigned to these activities yet.', 'grcmanager') }}</p>
+{% else %}
+  <p>{{ __('%1$d%% acknowledged (%2$d of %3$d people)', 'grcmanager')|format(ack.rate, ack.acknowledged, ack.total) }}</p>
+  {% set waiting = ack.people|filter(p => p.status != 'acknowledged') %}
+  {% if waiting is empty %}
+    <p>{{ __('Every person assigned has acknowledged their current responsibilities.', 'grcmanager') }}</p>
+  {% else %}
+    <table class="grcmanager-pdf-table">
+      <thead>
+        <tr>
+          <th>{{ __('Person', 'grcmanager') }}</th>
+          <th>{{ __('Status', 'grcmanager') }}</th>
+          <th>{{ __('Activities', 'grcmanager') }}</th>
+          <th>{{ __('Last confirmation', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for person in waiting %}
+          <tr>
+            <td>{{ person.name }}</td>
+            <td>{{ person.status == 'changed' ? __('To confirm again (assignments changed)', 'grcmanager') : __('Waiting for confirmation', 'grcmanager') }}</td>
+            <td>{{ person.activities }}</td>
+            <td>{{ person.date ?: '-' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endif %}
 
 <h2>{{ __('Alerts', 'grcmanager') }}</h2>
 {% if matrix.alerts is empty %}

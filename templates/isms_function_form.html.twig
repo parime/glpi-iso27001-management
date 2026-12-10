@@ -18,7 +18,13 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
-   {{ fields.smallTitle(__('Function', 'grcmanager'), 'ti ti-id-badge-2') }}
+   {# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-people" hidden></div>
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
+   {{ fields.smallTitle(__('Function', 'grcmanager'), 'ti ti-id-badge-2', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'placeholder': default_label,
       'add_field_html': hints.hint(__('For example "Network administrator" or "Data protection officer".', 'grcmanager')),
@@ -30,7 +36,7 @@
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 
    {% if not item.isNewItem() %}
-      {{ fields.smallTitle(__('Who holds this function', 'grcmanager'), 'ti ti-users') }}
+      {{ fields.smallTitle(__('Who holds this function', 'grcmanager'), 'ti ti-users', '', '', 2) }}
       <div class="col-12 mb-3">
          {% if holders is empty %}
             <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('Nobody holds this function yet. Add below users, groups or job titles of GLPI.', 'grcmanager') }}</div>
@@ -79,7 +85,7 @@
          {{ fields.dropdownArrayField('_add_raci_role', 'responsible', raci_roles, __('Role in the activity', 'grcmanager')) }}
       {% endif %}
 
-      {{ fields.smallTitle(__('Required competences', 'grcmanager'), 'ti ti-certificate') }}
+      {{ fields.smallTitle(__('Required competences', 'grcmanager'), 'ti ti-certificate', '', '', 2) }}
       <div class="col-12 mb-3">
          {% if requirements is empty %}
             <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('No competence required yet. Add below the competences this function needs, with the expected level.', 'grcmanager') }}</div>
@@ -118,7 +124,7 @@
       {{ fields.dropdownArrayField('_add_mode', 'training', modes, __('How to acquire it', 'grcmanager')) }}
 
       {% if sheet %}
-         {{ fields.smallTitle(__('Coverage of the holders', 'grcmanager'), 'ti ti-chart-bar') }}
+         {{ fields.smallTitle(__('Coverage of the holders', 'grcmanager'), 'ti ti-chart-bar', '', '', 2) }}
          <div class="col-12 mb-3">
             {% if sheet.people is null %}
                <div class="text-secondary"><i class="ti ti-lock me-1"></i>{{ __('Reading the users of GLPI is needed to see the people.', 'grcmanager') }}</div>

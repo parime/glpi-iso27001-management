@@ -183,8 +183,8 @@ final class ResponsibilityActivityTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $activity = $this->activity(['name' => 'PHPUnit approbation des changements', 'is_sensitive' => 1]);
-        $this->assertStringContainsString('PHPUnit approbation des changements', ResponsibilityActivity::renderPdf());
+        $activity = $this->activity(['name' => 'PHPUnit activite sensible archivee', 'is_sensitive' => 1]);
+        $this->assertStringContainsString('PHPUnit activite sensible archivee', ResponsibilityActivity::renderPdf());
 
         $documentId = ResponsibilityExport::archive();
         try {
@@ -203,5 +203,54 @@ final class ResponsibilityActivityTest extends GrcmanagerIntegrationTestCase
                 (new Document())->delete(['id' => $documentId], true);
             }
         }
+    }
+
+    /**
+     * Issue #1413 : exigences des articles 4 à 10 et articles du RGPD dans les références, avec
+     * leur nature dans la matrice.
+     */
+    public function testClausesAndGdprArticlesAreReferenced(): void
+    {
+        $activity = $this->activity([
+            'name' => 'PHPUnit veille réglementaire Exemple',
+            '_control_codes' => ['A.5.31', '4.2', 'GDPR.33', '11.4', '4.1'],
+        ]);
+        $this->assertSame('4.1,4.2,A.5.31,GDPR.33', $activity->fields['control_codes']);
+        $kinds = array_column($this->row($activity->getID())['codes'], 'kind', 'code');
+        $this->assertSame(['4.1' => 'clause', '4.2' => 'clause', 'A.5.31' => 'control', 'GDPR.33' => 'gdpr'], $kinds);
+        $this->assertNotSame('', ResponsibilityActivity::referenceTitle('9.2.2'));
+        $this->assertStringContainsString('33', ResponsibilityActivity::referenceLabel('GDPR.33'));
+    }
+
+    /**
+     * Issue #1413 : une mise à jour propose les activités jamais proposées, sans doublon, sans
+     * toucher aux activités présentes ni faire revenir une activité supprimée.
+     */
+    public function testUpdateOffersNewActivitiesOnce(): void
+    {
+        global $DB;
+
+        $table = ResponsibilityActivity::getTable();
+        $renamed = new ResponsibilityActivity();
+        $this->assertTrue($renamed->getFromDBByCrit(['default_key' => 'risk_assessment']));
+        $renamed->update(['id' => $renamed->getID(), 'name' => 'PHPUnit appréciation des risques Exemple']);
+        // Installation antérieure : suivi absent, une activité d'origine et une nouvelle supprimées.
+        $DB->delete($table, ['default_key' => ['backups', 'isms_scope']]);
+        \Config::deleteConfigurationValues(
+            ResponsibilityActivity::CONFIG_CONTEXT,
+            [ResponsibilityActivity::OFFERED_KEYS]
+        );
+
+        $this->assertSame(1, ResponsibilityActivity::offerNewDefaults());
+        $this->assertSame(1, countElementsInTable($table, ['default_key' => 'isms_scope']));
+        $this->assertSame(0, countElementsInTable($table, ['default_key' => 'backups']), 'Suppression respectée.');
+        $renamed->getFromDB($renamed->getID());
+        $this->assertSame('PHPUnit appréciation des risques Exemple', $renamed->getName());
+
+        // Une seconde mise à jour n'ajoute rien, même après suppression de la nouvelle activité.
+        $this->assertSame(0, ResponsibilityActivity::offerNewDefaults());
+        $DB->delete($table, ['default_key' => 'isms_scope']);
+        $this->assertSame(0, ResponsibilityActivity::offerNewDefaults());
+        $this->assertSame(0, countElementsInTable($table, ['default_key' => 'isms_scope']));
     }
 }

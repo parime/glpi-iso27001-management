@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
+      public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
+   <span class="grcmanager-governance" hidden></span>
    {% if alerts is not empty %}
       <div class="col-12">
          <div class="alert alert-warning">
@@ -39,7 +42,7 @@
       </div>
    {% endif %}
 
-   {{ fields.smallTitle(__('Activity', 'grcmanager'), 'ti ti-list-check') }}
+   {{ fields.smallTitle(__('Activity', 'grcmanager'), 'ti ti-list-check', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
       'placeholder': default_label,
       'add_field_html': default_label
@@ -49,14 +52,15 @@
    {{ fields.checkboxField('is_sensitive', item.fields['is_sensitive'], __('Sensitive activity', 'grcmanager'), {
       'add_field_html': hints.hint(__('The same person must not both perform and approve a sensitive activity (segregation of duties).', 'grcmanager')),
    }) }}
-   {{ fields.dropdownArrayField('_control_codes', '', controls, __('Related Annex A controls', 'grcmanager'), {
+   {# Issue #1413 : exigences des articles 4 à 10, mesures de la SoA et articles du RGPD. #}
+   {{ fields.dropdownArrayField('_control_codes', '', controls, __('Related requirements and controls', 'grcmanager'), {
       'multiple': true, 'values': codes, 'full_width': true,
-      'add_field_html': hints.hint(__('Optional: the controls of your Statement of Applicability that this activity implements.', 'grcmanager')),
+      'add_field_html': hints.hint(__('Optional: the requirements of the standard (for example 9.2.2), the controls of your Statement of Applicability and the GDPR articles that this activity covers.', 'grcmanager')),
    }) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 
    {% if not item.isNewItem() %}
-      {{ fields.smallTitle(__('Who does what', 'grcmanager'), 'ti ti-users-group') }}
+      {{ fields.smallTitle(__('Who does what', 'grcmanager'), 'ti ti-users-group', '', '', 2) }}
       <div class="col-12 mb-3">
          {% if assignments is empty %}
             <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('Nobody is assigned yet. Add below who performs and who approves this activity.', 'grcmanager') }}</div>

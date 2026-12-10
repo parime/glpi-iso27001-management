@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.107.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.108.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -311,6 +311,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig::SECURED,
         // Issue #850 : secret du client d'API de Sophos Central.
         \GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig::SECURED,
+        // Issue #850 : mot de passe du compte API d'ESET PROTECT (ESET Connect).
+        \GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
@@ -462,6 +464,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ControlTest::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Control::class],
     ]);
+    // Issue #1440 : onglet « Tests automatiques » des mesures (règle sur un indicateur, historique).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ControlAutoTest::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Control::class],
+    ]);
 
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Evidence::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\Services\Evidence\EvidenceValidity::ITEMTYPES,
@@ -501,6 +507,11 @@ function plugin_init_grcmanager(): void
     // risque les signalements qui l'ont créé ou lui ont été rattachés (lecture du registre).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ReportedRisk::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, Preference::class],
+    ]);
+    // Issue #1398 : « Mes abonnements aux services » dans les préférences (toute session), quand les
+    // abonnements à l'état des services sont activés.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ServiceStatusSubscription::class, [
+        'addtabon' => [Preference::class],
     ]);
     // Issue #871 : trajectoire projetée du risque, d'après les échéances de son plan de traitement.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTrajectory::class, [
@@ -562,6 +573,9 @@ function plugin_init_grcmanager(): void
     $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['grcmanager'] = [
         'Ticket'   => 'plugin_grcmanager_periodic_review_ticket_update',
         'Document' => 'plugin_grcmanager_evidence_document_update',
+        // Issue #862 (lot 3) : un Problème résolu repasse en Opérationnel les services qui lui sont
+        // liés, si le réglage le demande (\GlpiPlugin\Grcmanager\ServiceStatus::onProblemUpdate()).
+        'Problem'  => 'plugin_grcmanager_service_status_problem_update',
     ];
     // Issue #371 : journal d'audit chaîné des incidents de sécurité et de ce qui leur est rattaché.
     foreach (\GlpiPlugin\Grcmanager\Services\Incident\AuditedItems::ITEMTYPES as $auditedItemtype) {

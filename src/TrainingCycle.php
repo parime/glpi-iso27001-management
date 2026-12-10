@@ -327,9 +327,8 @@ class TrainingCycle extends CommonGLPI
                 'url'          => $exists ? Training::getFormURLWithID($session->getID()) : '',
                 'done'         => $done,
                 'total'        => count($participants),
-                'rate'         => \GlpiPlugin\Grcmanager\Services\Training\TrainingScore::sessionRate(
-                    array_column($participants, 'assessment_result')
-                ),
+                // Issue #1426 : taux masqué sous le seuil minimal de répondants.
+                'rate'         => TrainingResultsPrivacy::rate(array_column($participants, 'assessment_result')),
                 'reminders'    => (int) $cycle['reminders_sent'],
                 'by_task'      => (int) $cycle['users_id'] === 0,
             ];

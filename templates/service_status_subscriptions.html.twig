@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1398 : « Mes abonnements aux services » (page de son espace et onglet de ses préférences). #}
+<div id="grc-service-subscriptions">
+   {% if not enabled %}
+      <div class="alert alert-info" id="grc-service-subscriptions-off">
+         <i class="ti ti-bell-off me-1" aria-hidden="true"></i>{{ __('The subscriptions to the service status are not enabled. Ask your administrator if you want to be told about outages by e-mail.', 'grcmanager') }}
+      </div>
+   {% elseif services is empty %}
+      <div class="alert alert-info" id="grc-service-subscriptions-empty">
+         <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No service is shown in your entities for the moment.', 'grcmanager') }}
+      </div>
+   {% else %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-bell-ringing me-2" aria-hidden="true"></i>{{ __('My service subscriptions', 'grcmanager') }}</h3>
+            <span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ _n('%d subscription', '%d subscriptions', count, 'grcmanager')|format(count) }}</span>
+         </div>
+         <div class="card-body pb-0">
+            <p class="text-muted">{{ __('Subscribe to a service to receive an e-mail at each change of its state: outage, degraded service, maintenance, and when it is back to normal.', 'grcmanager') }}</p>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table" id="grc-service-subscriptions-table">
+               <thead><tr>
+                  <th>{{ __('Service', 'grcmanager') }}</th>
+                  <th>{{ __('State', 'grcmanager') }}</th>
+                  <th>{{ __('Message to the users', 'grcmanager') }}</th>
+                  <th>{{ __('Subscription', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for s in services %}
+                  <tr id="grc-service-subscription-{{ s.id }}">
+                     <td><strong>{{ s.name }}</strong></td>
+                     <td><span class="badge bg-{{ s.info.color }}-subtle text-{{ s.info.color }}-emphasis"><i class="{{ s.info.icon }} me-1" aria-hidden="true"></i>{{ s.info.label }}</span></td>
+                     <td>{{ s.message }}</td>
+                     <td>
+                        <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="processes_id" value="{{ s.id }}">
+                           {% if s.subscribed %}
+                              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</span>
+                              <button type="submit" name="unsubscribe" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-bell-off me-1" aria-hidden="true"></i>{{ __('Unsubscribe', 'grcmanager') }}</button>
+                           {% else %}
+                              <button type="submit" name="subscribe" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-bell-plus me-1" aria-hidden="true"></i>{{ __('Notify me of changes', 'grcmanager') }}</button>
+                           {% endif %}
+                        </form>
+                     </td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+</div>

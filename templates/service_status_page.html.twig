@@ -12,17 +12,24 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #862 : état des services (« météo des services ») : état, message, Problème et incident liés,
    suggestion de la disponibilité mesurée, retour à l'état opérationnel proposé, historique. #}
 {% macro badge(info) %}
    <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>
+{% endmacro %}
+{# Lot 3 : changement fait seul à la résolution du Problème lié. #}
+{% macro auto_badge() %}
+   <span class="badge bg-teal-subtle text-teal-emphasis" title="{{ __('Set back to operational automatically when the linked problem was solved.', 'grcmanager') }}"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('Automatic', 'grcmanager') }}</span>
 {% endmacro %}
 {% import _self as m %}
 
 <div id="grc-service-status">
    {% if not enabled %}
       <div class="alert alert-warning" id="grc-service-status-off">
-         <h4 class="alert-title"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('The service status is disabled', 'grcmanager') }}</h4>
+         <h2 class="alert-title"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('The service status is disabled', 'grcmanager') }}</h2>
          <div class="text-secondary">{{ __('Nothing is shown to the users. An administrator enables it and chooses the services in the plugin settings.', 'grcmanager') }}
             {% if can_config %}<a href="{{ settings_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}</div>
       </div>
@@ -44,7 +51,13 @@
       {% endif %}
 
       <div class="card mb-3">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h3></div>
+         <div class="card-header">
+            <h2 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h2>
+            {# Issue #1398 : page de ses abonnements (aussi onglet des préférences et lien du bandeau). #}
+            {% if subscriptions %}
+               <div class="card-actions"><a href="{{ subscribe_url }}" class="btn btn-sm btn-outline-secondary" id="grc-service-subscriptions-link"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('My service subscriptions', 'grcmanager') }}</a></div>
+            {% endif %}
+         </div>
          <div class="table-responsive">
             <table class="table table-vcenter card-table" id="grc-service-status-table">
                <thead><tr>
@@ -66,7 +79,7 @@
                      <td>{{ m.badge(s.info) }}</td>
                      <td>{{ s.message }}</td>
                      <td class="text-nowrap">
-                        {% if s.date_status %}{{ s.date_status }}{% if s.author %}<div class="text-muted small">{{ s.author }}</div>{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
+                        {% if s.date_status %}{{ s.date_status }}{% if s.author %}<div class="text-muted small">{{ s.author }}</div>{% endif %}{% if s.automatic %}<div>{{ m.auto_badge() }}</div>{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
                      </td>
                      <td>
                         {% if s.problem %}
@@ -89,6 +102,23 @@
                         {% if s.monitor_count == 0 and not s.zabbix %}<span class="text-muted">-</span>{% endif %}
                      </td>
                      <td class="text-end text-nowrap">
+                        {# Issue #1398 : abonnés du service et abonnement de la personne connectée. #}
+                        {% if subscriptions %}
+                           <form method="post" action="{{ subscribe_url }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="processes_id" value="{{ s.id }}">
+                              {% if s.subscribed %}
+                                 <button type="submit" name="unsubscribe" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Unsubscribe', 'grcmanager') }}"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</button>
+                              {% else %}
+                                 <button type="submit" name="subscribe" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-bell-plus me-1" aria-hidden="true"></i>{{ __('Notify me of changes', 'grcmanager') }}</button>
+                              {% endif %}
+                           </form>
+                           {% if s.subscribers is defined %}
+                              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#grc-service-subscribers-{{ s.id }}" aria-expanded="false" aria-controls="grc-service-subscribers-{{ s.id }}"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ _n('%d subscriber', '%d subscribers', s.subscriber_count, 'grcmanager')|format(s.subscriber_count) }}</button>
+                           {% else %}
+                              <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ _n('%d subscriber', '%d subscribers', s.subscriber_count, 'grcmanager')|format(s.subscriber_count) }}</span>
+                           {% endif %}
+                        {% endif %}
                         {% if can_manage %}
                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#grc-service-edit-{{ s.id }}" aria-expanded="false" aria-controls="grc-service-edit-{{ s.id }}"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Change the state', 'grcmanager') }}</button>
                         {% endif %}
@@ -167,8 +197,23 @@
                            <div class="col-12">
                               <button type="submit" name="update_status" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
                               <span class="form-hint ms-2">{{ __('The users of the entity see the new state at once on their home page.', 'grcmanager') }}</span>
+                              {% if auto %}
+                                 <div class="form-hint mt-1"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('Automatic return is enabled: when the linked problem is solved, this service goes back to operational and its subscribers are warned.', 'grcmanager') }}</div>
+                              {% endif %}
                            </div>
                         </form>
+                     </td></tr>
+                  {% endif %}
+                  {% if subscriptions and s.subscribers is defined %}
+                     <tr class="collapse" id="grc-service-subscribers-{{ s.id }}"><td colspan="7">
+                        {% if s.subscribers is empty %}
+                           <span class="text-muted">{{ __('Nobody has subscribed to this service yet.', 'grcmanager') }}</span>
+                        {% else %}
+                           <div class="text-muted small mb-1">{{ __('They receive an e-mail at each change of state (GLPI notification "Change of state of a service").', 'grcmanager') }}</div>
+                           <ul class="list-inline mb-0">
+                              {% for name in s.subscribers %}<li class="list-inline-item"><i class="ti ti-user me-1" aria-hidden="true"></i>{{ name }}</li>{% endfor %}
+                           </ul>
+                        {% endif %}
                      </td></tr>
                   {% endif %}
                   {% if s.history is not empty %}
@@ -182,7 +227,7 @@
                                  <td class="text-nowrap">{{ h.date }}</td>
                                  <td class="text-nowrap">{% if h.before_info %}{{ m.badge(h.before_info) }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {% endif %}{{ m.badge(h.info) }}</td>
                                  <td>{{ h.message }}</td>
-                                 <td>{{ h.author }}</td>
+                                 <td>{{ h.author }}{% if h.automatic %} {{ m.auto_badge() }}{% endif %}</td>
                               </tr>
                            {% endfor %}
                            </tbody>

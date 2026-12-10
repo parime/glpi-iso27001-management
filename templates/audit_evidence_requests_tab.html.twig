@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1071 : repère de la rubrique « Audits et amélioration » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-audits" hidden></div>
 {# Issue #538 : onglet « Demandes de preuves » d'un audit : avancement, liste des pièces demandées
    (mesure ou exigence, personne désignée, échéance, statut, pièces), revue (accepter, renvoyer à
    compléter avec un motif), ajout et import CSV, relances, et accès en lecture des auditeurs. #}
@@ -23,7 +26,7 @@
    <div class="col-12">
       <div class="card">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-file-search me-2"></i>{{ __('Evidence requested by the auditor', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-file-search me-2"></i>{{ __('Evidence requested by the auditor', 'grcmanager') }}</h2>
             <div class="card-actions d-flex flex-wrap gap-1">
                <span class="badge bg-{{ progress.color }}-lt" id="grc-evreq-progress" title="{{ __('Accepted requests', 'grcmanager') }}"><i class="ti ti-chart-pie me-1"></i>{{ __('%d %% accepted', 'grcmanager')|format(progress.percent) }}</span>
                <span class="badge bg-orange-lt"><i class="ti ti-hourglass me-1"></i>{{ __('%d to provide', 'grcmanager')|format(progress.requested) }}</span>
@@ -153,7 +156,7 @@
    {# ---------------------------------------------------------------- Ajout et import #}
    <div class="col-12 col-xl-7">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Request evidence', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Request evidence', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <form method="post" action="{{ action }}" class="row g-2" id="grc-evreq-add">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -176,7 +179,7 @@
    </div>
    <div class="col-12 col-xl-5">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the auditor\'s list (CSV)', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the auditor\'s list (CSV)', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="text-muted small">{{ __('One line per requested evidence, with a header line. Recognised columns: Reference, Control (code such as A.5.15), Description, Due date (YYYY-MM-DD or DD/MM/YYYY), Assignee (login). Separator ";" or ",". At most %d lines; invalid lines are listed and not imported.', 'grcmanager')|format(csv_max_rows) }}</p>
             <pre class="small bg-light p-2 mb-3" tabindex="0">Reference;Control;Description;Due date;Assignee
@@ -203,7 +206,7 @@ REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/
    <div class="col-12">
       <div class="card">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-eye-check me-2"></i>{{ __('Auditor access (read only)', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-eye-check me-2"></i>{{ __('Auditor access (read only)', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <p class="text-muted small">

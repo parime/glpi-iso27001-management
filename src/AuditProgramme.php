@@ -366,7 +366,7 @@ class AuditProgramme extends CommonGLPI
             }
         }
 
-        return ResponsibilityRules::splitCodes(implode(',', $codes));
+        return ResponsibilityRules::annexCodes(implode(',', $codes));
     }
 
     /**

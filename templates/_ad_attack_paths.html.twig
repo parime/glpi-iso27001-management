@@ -30,10 +30,10 @@
 
 <div class="card mb-3" id="grc-ad-paths">
    <div class="card-header">
-      <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+      <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
          <i class="ti ti-route"></i>{{ __('Attack paths to Domain Admins', 'grcmanager') }}
          <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
-      </h3>
+      </h2>
    </div>
    <div class="card-body">
       <p class="small">{{ __('An attack path is a chain of rights, group memberships or open sessions that lets an ordinary account take control of the Domain Admins group. BloodHound CE and Adalanche draw these paths: import their export here to follow how many accounts have one, which ones are the most exposed, and how this changes over time.', 'grcmanager') }}</p>
@@ -96,7 +96,7 @@
             {% if d.accounts is empty %}
                <p class="small text-muted mb-0">{{ __('No account has a path to Domain Admins in this export.', 'grcmanager') }}</p>
             {% else %}
-               <h4 class="h5">{{ __('Most exposed accounts (%d at most)', 'grcmanager')|format(max_accounts) }}</h4>
+               <h3 class="h5">{{ __('Most exposed accounts (%d at most)', 'grcmanager')|format(max_accounts) }}</h3>
                <div class="table-responsive">
                   <table class="table table-sm table-hover mb-0" id="grc-ad-path-accounts">
                      <thead><tr>
@@ -104,7 +104,7 @@
                         <th>{{ __('Type') }}</th>
                         <th title="{{ __('Number of steps of the shortest path to Domain Admins', 'grcmanager') }}">{{ __('Steps', 'grcmanager') }}</th>
                         <th title="{{ __('Number of different rights or memberships that lead towards Domain Admins', 'grcmanager') }}">{{ __('Routes', 'grcmanager') }}</th>
-                        <th></th>
+                        <th><span class="visually-hidden">{{ __('New', 'grcmanager') }}</span></th>
                      </tr></thead>
                      <tbody>
                         {% for a in d.accounts %}
@@ -124,12 +124,12 @@
       {% endif %}
 
       {% if path_history|length > 1 %}
-         <h4 class="h5">{{ __('History', 'grcmanager') }}</h4>
+         <h3 class="h5">{{ __('History', 'grcmanager') }}</h3>
          <div class="table-responsive mb-3">
             <table class="table table-sm mb-0" id="grc-ad-path-history">
                <thead><tr>
                   <th>{{ __('Date') }}</th><th>{{ __('Domain', 'grcmanager') }}</th><th>{{ __('Tool', 'grcmanager') }}</th>
-                  <th>{{ __('Accounts with a path', 'grcmanager') }}</th><th></th>
+                  <th>{{ __('Accounts with a path', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                   {% for h in path_history %}

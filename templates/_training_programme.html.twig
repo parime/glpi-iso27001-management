@@ -15,7 +15,7 @@
 {# Issue #883 : programme unique ou répété par cycle, relances et historique des cycles. #}
 <div class="card mt-4" id="grc-training-programme">
   <div class="card-body">
-    <h4><i class="ti ti-repeat me-1"></i>{{ __('Programme and cycles', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-repeat me-1"></i>{{ __('Programme and cycles', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Opening a cycle creates a new session of this training with the participants of this form, to be done before the due date: it is the new obligation of each of them. The sessions of the previous cycles stay, with their results, as evidence of the training over time.', 'grcmanager') }}
     </p>
@@ -83,7 +83,7 @@
       {% endif %}
     </form>
 
-    <h5><i class="ti ti-history me-1"></i>{{ __('History of the cycles', 'grcmanager') }}</h5>
+    <h3 class="h5"><i class="ti ti-history me-1"></i>{{ __('History of the cycles', 'grcmanager') }}</h3>
     {% if p.history is empty %}
       <div class="alert alert-secondary mb-0">{{ __('No cycle opened yet.', 'grcmanager') }}</div>
     {% else %}
@@ -110,7 +110,7 @@
                 {% if c.is_late %}<span class="badge bg-red-lt"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Late', 'grcmanager') }}</span>{% endif %}
               </td>
               <td>{{ c.done }} / {{ c.total }}</td>
-              <td>{% if c.rate.rate is not null %}{{ c.rate.passed }} / {{ c.rate.assessed }} ({{ c.rate.rate }} %){% endif %}</td>
+              <td>{% if c.rate.masked %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Not enough respondents to show a rate', 'grcmanager') }}</span>{% elseif c.rate.rate is not null %}{{ c.rate.passed }} / {{ c.rate.assessed }} ({{ c.rate.rate }} %){% endif %}</td>
               <td>{{ c.reminders }}</td>
             </tr>
           {% endfor %}

@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\ControlAutoTest;
 use GlpiPlugin\Grcmanager\ControlTestReminder;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\IncidentAccessWatch;
@@ -70,6 +71,9 @@ use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
 use GlpiPlugin\Grcmanager\ReportedRisk;
+use GlpiPlugin\Grcmanager\NotificationTargetServiceStatus;
+use GlpiPlugin\Grcmanager\ServiceStatus;
+use GlpiPlugin\Grcmanager\ServiceStatusSubscription;
 use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingCycle;
 use GlpiPlugin\Grcmanager\VulnerabilityDigest;
@@ -332,6 +336,18 @@ final class NotificationTemplateDefaults
                 $legacyByTask . 'lorsqu\'un test d\'efficacité d\'une mesure de l\'Annexe A est en retard ou à '
                     . 'réaliser dans les 30 jours.',
             ],
+            // Issue #1440 : test automatique d'une mesure en échec, puis escaladé au groupe RSSI.
+            'controlautotest_failed' => [
+                // Textes repris du code (événements de NotificationTargetControl).
+                Control::class, ControlAutoTest::EVENT_FAILED, 'Automated test of a control failed', '',
+                [NotificationTargetControl::TARGET_TESTER],
+                'Test automatique d\'une mesure en échec', '',
+            ],
+            'controlautotest_escalated' => [
+                Control::class, ControlAutoTest::EVENT_ESCALATED, 'Automated test of a control still failing', '',
+                [NotificationTargetControl::TARGET_TESTER, NotificationTargetControl::TARGET_CISO_GROUP],
+                'Test automatique d\'une mesure toujours en échec', '',
+            ],
             'kri_alert' => [
                 RiskIndicator::class, KriAlert::EVENT_ALERT, 'Risk indicator in alert',
                 'Sent by GRC Manager when a key risk indicator (KRI) turns red, or orange depending on the '
@@ -585,6 +601,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetPersonalDigest::TARGET_PERSON],
                 'Votre récapitulatif GRC', '',
             ],
+            // Issue #1398 : changement d'état d'un service (état des services, #862), adressé à ses abonnés.
+            'service_status_changed' => [
+                // Textes repris du code (NotificationTargetServiceStatus, page « Mes abonnements »).
+                ServiceStatus::class, ServiceStatusSubscription::EVENT, 'Change of state of a service', '',
+                [NotificationTargetServiceStatus::TARGET_SUBSCRIBERS],
+                'Changement d\'état d\'un service', '',
+            ],
         ];
 
         $result = [];
@@ -780,6 +803,50 @@ final class NotificationTemplateDefaults
                         ['tag' => '##controltest.withdrawn##', 'if_tag' => 'controltest.withdrawn'],
                         [$advice],
                         ['url' => '##controltest.url##', 'text' => $t('View the control')]
+                    ),
+                ];
+
+            case 'controlautotest_failed':
+            case 'controlautotest_escalated':
+                // Conseil fourni par NotificationTargetControl (texte du code, traduit par langue).
+                $advice = '##controlautotest.advice##';
+                $title = $head('##controlautotest.action##', '##controlautotest.control##');
+                $text = $title . "
+
+"
+                    . $line('Automated test', '##controlautotest.name##') . "
+"
+                    . $line('The test fails when', '##controlautotest.condition##') . "
+"
+                    . $line('Failing since', '##controlautotest.failingsince##') . "
+"
+                    . $line('Days of failure', '##controlautotest.failingdays##') . "
+"
+                    . $line('Test plan owner', '##controlautotest.tester##') . "
+
+"
+                    . $advice . "
+
+"
+                    . $line('View the control', '##controlautotest.url##');
+
+                return [
+                    'subject'      => $title,
+                    'content_text' => $text,
+                    'content_html' => NotificationHtml::renderBranded(
+                        '##controlautotest.brandcolor##',
+                        $title,
+                        '##controlautotest.action##',
+                        self::rows($t, [
+                            'Automated test'      => '##controlautotest.name##',
+                            'The test fails when' => '##controlautotest.condition##',
+                            'Failing since'       => '##controlautotest.failingsince##',
+                            'Days of failure'     => '##controlautotest.failingdays##',
+                            'Test plan owner'     => '##controlautotest.tester##',
+                        ]),
+                        null,
+                        [$advice],
+                        ['url' => '##controlautotest.url##', 'text' => $t('View the control')]
                     ),
                 ];
 
@@ -1197,6 +1264,18 @@ final class NotificationTemplateDefaults
                     . "##personaldigest.more##\n\n"
                     . "##personaldigest.explanation##\n\n##personaldigest.howtochange##\n"
                     . $line('My GRC space', '##personaldigest.url##'));
+
+            case 'service_status_changed':
+                $title = $head('##servicestatus.service##', '##servicestatus.status##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('State', '##servicestatus.status##') . "\n"
+                    . $line('Previous state', '##servicestatus.statusbefore##') . "\n"
+                    . '##IFservicestatus.message##' . $line('Message to the users', '##servicestatus.message##')
+                    . "\n##ENDIFservicestatus.message##"
+                    . $line('Since', '##servicestatus.date##') . "\n\n"
+                    . "##servicestatus.unsubscribe##\n\n"
+                    . $line('My service subscriptions', '##servicestatus.url##'));
         }
 
         throw new \InvalidArgumentException('Unknown notification template: ' . $key);

@@ -57,9 +57,9 @@
    {% endif %}
 </div>
 
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-governance">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-layout-grid me-1"></i>{{ __('Coverage of the expected domains', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-layout-grid me-1"></i>{{ __('Coverage of the expected domains', 'grcmanager') }}</h2>
       {% if can_config %}
          <a href="{{ config_url }}" class="ms-auto small"><i class="ti ti-settings me-1"></i>{{ __('Change the list of domains', 'grcmanager') }}</a>
       {% endif %}
@@ -74,7 +74,7 @@
                   <th>{{ __('Domain', 'grcmanager') }}</th>
                   <th>{{ __('Coverage', 'grcmanager') }}</th>
                   <th>{{ __('Procedures', 'grcmanager') }}</th>
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr>
             </thead>
             <tbody>
@@ -98,7 +98,7 @@
 
 <div class="card">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-file-text me-1"></i>{{ __('Operating procedures', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-file-text me-1"></i>{{ __('Operating procedures', 'grcmanager') }}</h2>
    </div>
    {% if procedures is empty %}
       <div class="card-body">

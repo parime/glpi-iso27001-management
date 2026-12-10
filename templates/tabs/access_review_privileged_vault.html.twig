@@ -15,6 +15,9 @@
 {# Issue #859 : onglet « Comptes à privilèges » d'une campagne de revue des accès : écarts du coffre-fort
    dans les entités de la campagne (et de la personne). Rien n'est décidé ici : le retrait se fait dans le coffre. #}
 {% import '@grcmanager/_privileged_vault_macros.html.twig' as vault %}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 <div id="grc-review-privileged-vault">
    <div class="alert alert-info d-flex align-items-start gap-2">
       <i class="ti ti-lock-access fs-2"></i>
@@ -28,7 +31,7 @@
       <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-users me-1"></i>{{ _n('%d member', '%d members', summary.members, 'grcmanager')|format(summary.members) }}</span>
    </div>
 
-   <h4><i class="ti ti-users me-2"></i>{{ __('Members to review', 'grcmanager') }}</h4>
+   <h2 class="h4"><i class="ti ti-users me-2"></i>{{ __('Members to review', 'grcmanager') }}</h2>
    {% if members is empty %}
       <p class="text-muted">{{ __('No member with a gap.', 'grcmanager') }}</p>
    {% else %}
@@ -45,7 +48,7 @@
       </div>
    {% endif %}
 
-   <h4><i class="ti ti-key me-2"></i>{{ __('Shared accounts to review', 'grcmanager') }}</h4>
+   <h2 class="h4"><i class="ti ti-key me-2"></i>{{ __('Shared accounts to review', 'grcmanager') }}</h2>
    {% if entries is empty %}
       <p class="text-muted">{{ __('No shared account with a gap.', 'grcmanager') }}</p>
    {% else %}
@@ -62,7 +65,7 @@
    {% endif %}
 
    {% if equipment is not empty %}
-      <h4><i class="ti ti-server-cog me-2"></i>{{ __('Server controller administrator accounts missing from the vault', 'grcmanager') }}</h4>
+      <h2 class="h4"><i class="ti ti-server-cog me-2"></i>{{ __('Server controller administrator accounts missing from the vault', 'grcmanager') }}</h2>
       <div class="table-responsive">
          <table class="table table-sm table-vcenter">
             <thead><tr><th>{{ __('Controller', 'grcmanager') }}</th><th>{{ __('Login name', 'grcmanager') }}</th><th>{{ __('Role', 'grcmanager') }}</th></tr></thead>

@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #857 : détail d'un constat cloud (Prowler ou ScoutSuite) et propositions sur clic
    (non-conformité, action de traitement d'un risque). Contenu du rapport échappé par Twig. #}
 {% import '@grcmanager/_cloud_security_macros.html.twig' as cs %}
@@ -22,7 +25,7 @@
 
    <div class="card mb-3">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-         <h3 class="card-title me-auto"><i class="ti ti-cloud-lock me-2" aria-hidden="true"></i>{{ f.title is empty ? f.check_id : f.title }}</h3>
+         <h2 class="card-title me-auto h3"><i class="ti ti-cloud-lock me-2" aria-hidden="true"></i>{{ f.title is empty ? f.check_id : f.title }}</h2>
          {{ cs.severity(f.severity, levels) }}
          {{ cs.tracking(f.status, tracking) }}
       </div>
@@ -66,14 +69,14 @@
    ] %}
       {% if f[block.key] is not empty %}
          <div class="card mb-3">
-            <div class="card-header"><h3 class="card-title"><i class="{{ block.icon }} me-2" aria-hidden="true"></i>{{ block.title }}</h3></div>
+            <div class="card-header"><h2 class="card-title h3"><i class="{{ block.icon }} me-2" aria-hidden="true"></i>{{ block.title }}</h2></div>
             <div class="card-body text-break">{{ f[block.key]|nl2br }}</div>
          </div>
       {% endif %}
    {% endfor %}
 
    <div class="card mb-3" id="grc-cloud-proposal">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-checklist me-2" aria-hidden="true"></i>{{ __('Follow-up', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-checklist me-2" aria-hidden="true"></i>{{ __('Follow-up', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if f.item_url %}
             <a href="{{ f.item_url }}"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ f.item_label }}</a>

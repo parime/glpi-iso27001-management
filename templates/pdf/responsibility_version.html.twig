@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1415 : version figée de la matrice des responsabilités, rendue à partir de sa copie. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+<style>
+  .grc-sensitive { color: #a61e1e; font-size: 8px; font-weight: bold; }
+  .grc-fp { font-family: monospace; font-size: 7px; color: #495057; }
+</style>
+
+<h2>{{ __('Version', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Version', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.number }}</td></tr>
+  <tr><td>{{ __('Status') }}</td><td class="grcmanager-pdf-summary-number">{{ version.status }}</td></tr>
+  <tr><td>{{ __('Author of the revision', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.author }}</td></tr>
+  <tr><td>{{ __('Reason for the revision', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.reason }}</td></tr>
+  <tr><td>{{ __('Next review of the matrix', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.next_review }}</td></tr>
+</table>
+<p class="grc-fp">SHA-256 {{ version.fingerprint }}</p>
+
+<h2>{{ __('Approvers', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead><tr><th>{{ __('Approver', 'grcmanager') }}</th><th>{{ __('Status') }}</th><th>{{ __('Date') }}</th><th>{{ __('Comment') }}</th></tr></thead>
+  <tbody>
+    {% for approver in approvers %}
+      <tr><td>{{ approver.name }}</td><td>{{ approver.status_label }}</td><td>{{ approver.date_answered }}</td><td>{{ approver.comment }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>{{ __('Responsibility matrix', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead>
+    <tr>
+      <th>{{ __('Activity', 'grcmanager') }}</th>
+      {% for role, label in roles %}<th>{{ label }}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in activities %}
+      <tr>
+        <td>{{ row.label }}{% if row.sensitive %}<br><span class="grc-sensitive">{{ __('Sensitive', 'grcmanager') }}</span>{% endif %}</td>
+        {% for role, label in roles %}<td>{{ (row.by_role[role] ?? [])|join(', ') }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if changes is not empty %}
+  <h2>{{ __('Changes since the approved version', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <tbody>
+      {% for c in changes %}
+        <tr>
+          <td>{{ c.added ? __('Added', 'grcmanager') : __('Removed', 'grcmanager') }}</td>
+          <td>{{ c.activity }}</td>
+          <td>{{ c.name }}{% if c.role is not empty %} ({{ c.role }}){% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

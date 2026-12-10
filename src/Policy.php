@@ -495,7 +495,10 @@ class Policy extends PolicyBase
         return $input;
     }
 
-    /** Issue #882 : texte de la politique rendu selon les référentiels et connecteurs actuels. */
+    /**
+     * Issue #882 : texte de la politique rendu selon les référentiels et connecteurs actuels. Issue
+     * #1429 : les blocs d'entité y restent en attente, résolus selon l'entité du lecteur.
+     */
     public function renderedText(): string
     {
         return PolicyConditions::renderText((string) ($this->fields['description'] ?? ''));
@@ -506,24 +509,45 @@ class Policy extends PolicyBase
      * approuvée, pour qu'un réglage changé ensuite ne modifie pas en silence une politique approuvée ;
      * le texte rendu actuel sinon.
      */
-    public function publishedText(): string
+    public function publishedText(?int $entityId = null): string
     {
-        return self::publishedTextOf($this->fields);
+        return self::publishedTextOf($this->fields, $entityId);
     }
 
     /**
-     * @param array<string, mixed> $row ligne de la politique (description, status, approved_text)
+     * Issue #1429 : les blocs d'entité sont résolus selon l'entité du lecteur (celle de la politique
+     * si elle n'est pas donnée).
+     *
+     * @param array<string, mixed> $row ligne de la politique (description, status, approved_text, entities_id)
      */
-    public static function publishedTextOf(array $row): string
+    public static function publishedTextOf(array $row, ?int $entityId = null): string
     {
-        if (
-            ($row['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED
-            && isset($row['approved_text'])
-        ) {
-            return (string) $row['approved_text'];
-        }
+        $text = ($row['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED && isset($row['approved_text'])
+            ? (string) $row['approved_text']
+            : PolicyConditions::renderText((string) ($row['description'] ?? ''));
 
-        return PolicyConditions::renderText((string) ($row['description'] ?? ''));
+        return PolicyConditions::renderText($text, $entityId ?? (int) ($row['entities_id'] ?? 0));
+    }
+
+    /** Issue #1429 : aperçu en direct des blocs conditionnels (front/policyconditionpreview.php). */
+    public static function conditionPreviewURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/policyconditionpreview.php';
+    }
+
+    /**
+     * Issue #1429 : entité proposée par défaut dans l'aperçu : celle de la politique si la session y
+     * a accès, l'entité active sinon.
+     */
+    public function previewEntity(): int
+    {
+        $entityId = (int) ($this->fields['entities_id'] ?? -1);
+
+        return !$this->isNewItem() && PolicyConditions::canUseEntity($entityId)
+            ? $entityId
+            : (int) Session::getActiveEntity();
     }
 
     /**
@@ -692,8 +716,12 @@ class Policy extends PolicyBase
             'condition_open'     => PolicyConditionalText::openMarker('TYPE', 'KEY'),
             'condition_open_not' => PolicyConditionalText::openMarker('TYPE', 'KEY', true),
             'condition_close'    => PolicyConditionalText::closeMarker(),
+            // Issue #1429 : conditions d'entité et aperçu en direct, pour une entité choisie.
+            'condition_entities' => PolicyConditions::entityChoices(),
+            'preview_entity'     => $this->previewEntity(),
+            'preview_url'        => self::conditionPreviewURL(),
             'condition_preview'  => PolicyConditionalText::hasMarkers((string) ($this->fields['description'] ?? ''))
-                ? PolicyConditions::preview((string) $this->fields['description'])
+                ? PolicyConditions::preview((string) $this->fields['description'], $this->previewEntity())
                 : null,
             'rendered_changed'   => !$this->isNewItem() && $this->renderedChangedSinceApproval(),
         ]);

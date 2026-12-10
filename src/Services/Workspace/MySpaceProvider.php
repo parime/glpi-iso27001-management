@@ -37,6 +37,8 @@ use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
+use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
+use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
@@ -44,6 +46,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
+use GlpiPlugin\Grcmanager\Services\Responsibility\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Review\PeriodicReviewCatalog;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
 use GlpiPlugin\Grcmanager\PolicyVersion;
@@ -102,6 +105,8 @@ final class MySpaceProvider
             self::objectives($usersId),
             self::events($usersId),
             self::regulatoryNotifications($usersId),
+            self::responsibilityAcknowledgements($usersId),
+            self::responsibilityVersions($usersId, $today),
             self::delegatedDecisions($usersId)
         ), $today);
     }
@@ -1008,6 +1013,68 @@ final class MySpaceProvider
                     $labels[$deadline['key']] ?? $deadline['key']
                 );
             }
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1414 : prise de connaissance de ses responsabilités dans la matrice (affectations
+     * directes ou par un groupe), sans droit sur le plugin : le lien ouvre le bloc « Mes
+     * responsabilités » de cette page.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function responsibilityAcknowledgements(int $usersId): array
+    {
+        $mine = ResponsibilityAcknowledgement::mySummary($usersId);
+        if ($mine === null || $mine['status'] === AcknowledgementRules::STATUS_ACKNOWLEDGED) {
+            return [];
+        }
+        $count = count($mine['rows']);
+
+        return [self::candidate(
+            'responsibility_acknowledgement',
+            $usersId,
+            __('Acknowledge my responsibilities', 'grcmanager'),
+            null,
+            ResponsibilityAcknowledgement::getMineURL(),
+            true,
+            $mine['status'] === AcknowledgementRules::STATUS_CHANGED
+                ? __('Your assignments have changed since your last confirmation.', 'grcmanager')
+                : sprintf(_n('%d activity', '%d activities', $count, 'grcmanager'), $count)
+        )];
+    }
+
+    /**
+     * Issue #1415 : versions de la matrice des responsabilités que la personne doit approuver (page
+     * ouverte sans droit sur le plugin), et revue de la matrice dont elle a fait approuver la
+     * dernière version, à l'approche de l'échéance ou après.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function responsibilityVersions(int $usersId, string $today): array
+    {
+        $list = [];
+        foreach (ResponsibilityVersion::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'responsibility_approval',
+                (int) $row['id'],
+                sprintf(__('Responsibility matrix, version %d', 'grcmanager'), (int) $row['version']),
+                null,
+                ResponsibilityVersion::getPageURL(),
+                true
+            );
+        }
+        foreach (ResponsibilityVersion::reviewsDueFor($usersId, $today) as $row) {
+            $list[] = self::candidate(
+                'responsibility_review',
+                $row['id'],
+                sprintf(__('Responsibility matrix, version %d', 'grcmanager'), $row['version']),
+                $row['date_next_review'],
+                ResponsibilityVersion::getPageURL(),
+                true
+            );
         }
 
         return $list;
