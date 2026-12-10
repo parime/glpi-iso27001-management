@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Evidence source"
+msgid_plural "Evidence sources"
+msgstr[0] "Source de preuve"
+msgstr[1] "Sources des preuves"
+
+msgid "Give a folder made of simple names (letters, digits, dot, dash, underscore) separated by /, without \"..\"."
+msgstr "Indiquez un dossier fait de noms simples (lettres, chiffres, point, tiret, souligné) séparés par /, sans « .. »."
+
+msgid "You do not have the right to change this evidence."
+msgstr "Vous n'avez pas le droit de modifier cette preuve."
+
+msgid "No evidence folder is set in the plugin configuration (Connectors tab)."
+msgstr "Aucun dossier des preuves n'est réglé dans la configuration du plugin (onglet Connecteurs)."
+
+msgid "The folder cannot be found or created inside the evidence folder."
+msgstr "Le dossier est introuvable ou ne peut pas être créé dans le dossier des preuves."
+
+msgid "This SharePoint library is not among the libraries allowed in the plugin configuration."
+msgstr "Cette bibliothèque SharePoint ne fait pas partie des bibliothèques autorisées dans la configuration du plugin."
+
+msgid "The Microsoft Entra ID connection (Microsoft Graph) is not configured."
+msgstr "La connexion à Microsoft Entra ID (Microsoft Graph) n'est pas configurée."
+
+msgid "The library or the folder cannot be found on this SharePoint site."
+msgstr "La bibliothèque ou le dossier est introuvable sur ce site SharePoint."
+
+msgid "Microsoft Graph refused the reading: check the Sites.Read.All and Files.Read.All application permissions."
+msgstr "Microsoft Graph a refusé la lecture : vérifiez les permissions d'application Sites.Read.All et Files.Read.All."
+
+msgid "The SharePoint site cannot be found."
+msgstr "Le site SharePoint est introuvable."
+
+msgid "The source could not be read. Try again later."
+msgstr "La source n'a pas pu être lue. Réessayez plus tard."
+
+msgid "Evidence: proposes to renew the validity when a new file is found in its watched source"
+msgstr "Preuves : propose de renouveler la validité quand un nouveau fichier apparaît dans la source surveillée"
+
+msgid "Set the evidence folder or at least one SharePoint library before enabling the automatic check."
+msgstr "Réglez le dossier des preuves ou au moins une bibliothèque SharePoint avant d'activer la vérification automatique."
+
+msgid "%d SharePoint line(s) ignored: write one library per line as \"https://tenant.sharepoint.com/sites/Site | Library\"."
+msgstr "%d ligne(s) SharePoint ignorée(s) : écrivez une bibliothèque par ligne sous la forme « https://tenant.sharepoint.com/sites/Site | Bibliothèque »."
+
+msgid "Evidence source settings saved."
+msgstr "Réglages des sources des preuves enregistrés."
+
+msgid "Evidence renewal from a watched source"
+msgstr "Renouvellement d'une preuve depuis une source surveillée"
+
+msgid "Watched source saved."
+msgstr "Source surveillée enregistrée."
+
+msgid "A newer file was found: a renewal of the validity is proposed."
+msgstr "Un fichier plus récent a été trouvé : un renouvellement de la validité est proposé."
+
+msgid "No new file in the watched source."
+msgstr "Aucun nouveau fichier dans la source surveillée."
+
+msgid "Validity renewed until %s."
+msgstr "Validité renouvelée jusqu'au %s."
+
+msgid "Renewal from a watched source"
+msgstr "Renouvellement depuis une source surveillée"
+
+msgid "Link an evidence to a folder of the server or to a SharePoint library: when a newer file is dropped there, a renewal of the validity date is proposed here (file date + validity duration). Nothing changes until you accept it, and each decision is kept in the audit log."
+msgstr "Reliez une preuve à un dossier du serveur ou à une bibliothèque SharePoint : quand un fichier plus récent y est déposé, un renouvellement de la date de validité est proposé ici (date du fichier + durée de validité). Rien ne change tant que vous ne l'acceptez pas, et chaque décision est conservée dans le journal d'audit."
+
+msgid "First save a validity for a document in the table above."
+msgstr "Enregistrez d'abord une validité pour un document dans le tableau ci-dessus."
+
+msgid "No evidence folder and no SharePoint library is allowed yet: an administrator sets them in the plugin configuration, Connectors tab."
+msgstr "Aucun dossier des preuves ni aucune bibliothèque SharePoint n'est encore autorisé : un administrateur les règle dans la configuration du plugin, onglet Connecteurs."
+
+msgid "Watched source"
+msgstr "Source surveillée"
+
+msgid "Validity duration"
+msgstr "Durée de validité"
+
+msgid "Server folder"
+msgstr "Dossier du serveur"
+
+msgid "SharePoint library"
+msgstr "Bibliothèque SharePoint"
+
+msgid "Evidence folder"
+msgstr "Dossier des preuves"
+
+msgid "sub-folder, for example backups/monthly"
+msgstr "sous-dossier, par exemple sauvegardes/mensuel"
+
+msgid "folder in the library (optional)"
+msgstr "dossier de la bibliothèque (facultatif)"
+
+msgid "Folder in the SharePoint library"
+msgstr "Dossier de la bibliothèque SharePoint"
+
+msgid "New file: %1$s (%2$s, %3$s)"
+msgstr "Nouveau fichier : %1$s (%2$s, %3$s)"
+
+msgid "Proposed validity: until %s"
+msgstr "Validité proposée : jusqu'au %s"
+
+msgid "No new file"
+msgstr "Aucun nouveau fichier"
+
+msgid "%d file(s) ignored (type or size)"
+msgstr "%d fichier(s) ignoré(s) (type ou taille)"
+
+msgid "Renew the validity"
+msgstr "Renouveler la validité"
+
+msgid "Ignore this file"
+msgstr "Ignorer ce fichier"
+
+msgid "Files taken into account: %1$s, %2$d MB at most."
+msgstr "Fichiers pris en compte : %1$s, %2$d Mo au plus."
+
+msgid "Sources are also checked automatically every day."
+msgstr "Les sources sont aussi vérifiées automatiquement chaque jour."
+
+msgid "The automatic daily check is disabled: use \"Check now\"."
+msgstr "La vérification automatique quotidienne est désactivée : utilisez « Vérifier maintenant »."
+
+msgid "Evidence: watched sources"
+msgstr "Preuves : sources surveillées"
+
+msgid "Automatic check enabled"
+msgstr "Vérification automatique activée"
+
+msgid "Automatic check disabled"
+msgstr "Vérification automatique désactivée"
+
+msgid "An evidence can follow a folder of the server or a SharePoint library. When a newer file is dropped there, GRC proposes to renew its validity date in the \"Evidence validities\" tab of the item; the date only changes when someone accepts it, and the decision is kept in the audit log. Nothing is written in the folder or in SharePoint, and files are never opened: only their name, size and date are read."
+msgstr "Une preuve peut suivre un dossier du serveur ou une bibliothèque SharePoint. Quand un fichier plus récent y est déposé, GRC propose de renouveler sa date de validité dans l'onglet « Validités des preuves » de l'élément ; la date ne change que si quelqu'un l'accepte, et la décision est conservée dans le journal d'audit. Rien n'est écrit dans le dossier ni dans SharePoint, et les fichiers ne sont jamais ouverts : seuls leur nom, leur taille et leur date sont lus."
+
+msgid "%d source(s) checked"
+msgstr "%d source(s) vérifiée(s)"
+
+msgid "%d renewal(s) proposed"
+msgstr "%d renouvellement(s) proposé(s)"
+
+msgid "%d source(s) unreadable"
+msgstr "%d source(s) illisible(s)"
+
+msgid "Evidence folder, relative to the GLPI files folder"
+msgstr "Dossier des preuves, relatif au dossier des fichiers de GLPI"
+
+msgid "Each evidence then chooses a sub-folder of this folder. Simple names separated by /, without \"..\": the folder always stays inside the GLPI files folder. It is created if missing. Leave empty to allow no server folder."
+msgstr "Chaque preuve choisit ensuite un sous-dossier de ce dossier. Noms simples séparés par /, sans « .. » : le dossier reste toujours dans le dossier des fichiers de GLPI. Il est créé s'il manque. Laissez vide pour n'autoriser aucun dossier du serveur."
+
+msgid "Maximum file size (MB)"
+msgstr "Taille maximale d'un fichier (Mo)"
+
+msgid "Files taken into account: %s. Other files (scripts, programs, archives, web pages, hidden files, links) are ignored."
+msgstr "Fichiers pris en compte : %s. Les autres fichiers (scripts, programmes, archives, pages web, fichiers cachés, liens) sont ignorés."
+
+msgid "Allowed SharePoint libraries"
+msgstr "Bibliothèques SharePoint autorisées"
+
+msgid "Microsoft Graph connection ready"
+msgstr "Connexion Microsoft Graph prête"
+
+msgid "Microsoft Graph connection not configured"
+msgstr "Connexion Microsoft Graph non configurée"
+
+msgid "One library per line: the address of the site, a vertical bar, then the name of the library as shown in SharePoint. Only these libraries can be chosen on an evidence. They are read with the Microsoft Entra ID connection (application permissions Sites.Read.All and Files.Read.All), never written."
+msgstr "Une bibliothèque par ligne : l'adresse du site, une barre verticale, puis le nom de la bibliothèque tel qu'affiché dans SharePoint. Seules ces bibliothèques peuvent être choisies sur une preuve. Elles sont lues avec la connexion Microsoft Entra ID (permissions d'application Sites.Read.All et Files.Read.All), jamais écrites."
+
+msgid "Configure the Microsoft Entra ID connection"
+msgstr "Configurer la connexion Microsoft Entra ID"
+
+msgid "Check the sources automatically every day (automatic action \"evidencesourcewatch\")"
+msgstr "Vérifier les sources automatiquement chaque jour (action automatique « evidencesourcewatch »)"
+
+msgid "Without it, a source is only checked when someone clicks \"Check now\" on the evidence."
+msgstr "Sans elle, une source n'est vérifiée que lorsque quelqu'un clique sur « Vérifier maintenant » sur la preuve."
