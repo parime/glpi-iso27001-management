@@ -178,3 +178,6 @@ msgstr "Permite que um fornecedor ou parceiro comunique a você um risco ou inci
 
 msgid "Allow suppliers to report risks and incidents by secure link"
 msgstr "Permitir que os fornecedores comuniquem riscos e incidentes por link seguro"
+
+msgid "Send my report"
+msgstr "Enviar meu comunicado"

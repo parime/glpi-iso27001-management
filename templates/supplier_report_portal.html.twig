@@ -81,7 +81,7 @@
                <input type="text" class="form-control" id="grc-report-contact" name="contact" maxlength="{{ contact_max }}" value="{{ values.contact }}">
                <div class="form-hint">{{ __('Name and e-mail address or phone number of the person to contact about this report.', 'grcmanager') }}</div>
             </div>
-            <button type="submit" class="btn btn-primary" id="grc-report-send"><i class="ti ti-send me-1"></i>{{ __('Send the report', 'grcmanager') }}</button>
+            <button type="submit" class="btn btn-primary" id="grc-report-send"><i class="ti ti-send me-1"></i>{{ __('Send my report', 'grcmanager') }}</button>
          </div>
       </form>
    {% elseif state == 'sent' %}

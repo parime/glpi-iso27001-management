@@ -178,3 +178,6 @@ msgstr "Ermöglicht einem Lieferanten oder Partner, Ihnen auf einer von GLPI ber
 
 msgid "Allow suppliers to report risks and incidents by secure link"
 msgstr "Lieferanten erlauben, Risiken und Vorfälle über einen sicheren Link zu melden"
+
+msgid "Send my report"
+msgstr "Meine Meldung senden"
