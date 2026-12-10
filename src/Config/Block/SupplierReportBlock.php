@@ -62,8 +62,7 @@ final class SupplierReportBlock extends ConfigBlock
     {
         return [
             'supplier_report' => [
-                'enabled'   => SupplierReport::isEnabled(),
-                'queue_url' => SupplierReport::getSearchURL(),
+                'enabled' => SupplierReport::isEnabled(),
             ],
         ];
     }

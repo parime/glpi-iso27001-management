@@ -85,6 +85,9 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             'endpoint_settings'       => '1',
             'endpoint_intune_enabled' => '1',
         ]);
+        // Issue #1445 : signalements des fournisseurs, sous-page de « Sécurité des fournisseurs » une fois
+        // activés.
+        \GlpiPlugin\Grcmanager\SupplierReport::setEnabled(true);
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
         $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');

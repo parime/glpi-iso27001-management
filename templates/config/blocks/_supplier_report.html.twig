@@ -37,9 +37,6 @@
       {% if can_edit_config %}
         <button type="submit" name="update_supplier_report_config" value="1" class="btn btn-primary">{{ __('Save') }}</button>
       {% endif %}
-      {% if report.enabled %}
-        <a class="btn btn-outline-secondary ms-2" href="{{ report.queue_url }}"><i class="ti ti-list-check me-1"></i>{{ _n('Supplier report', 'Supplier reports', 2, 'grcmanager') }}</a>
-      {% endif %}
     </form>
   </div>
 </div>

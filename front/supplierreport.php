@@ -16,7 +16,6 @@
  */
 
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Risk\SupplierReportRules as Rules;
 use GlpiPlugin\Grcmanager\SupplierReport;
 
@@ -101,7 +100,7 @@ Menu::header(
 );
 Menu::showSection(SupplierReport::class);
 // Encadré « À quoi sert cette page ? ».
-PageHelp::show('supplierreport');
+\GlpiPlugin\Grcmanager\PageHelp::show('supplierreport');
 $filter = (string) ($_GET['status'] ?? '');
 SupplierReport::showQueue(
     in_array($filter, array_merge(['all'], Rules::STATUSES), true) ? $filter : '',
