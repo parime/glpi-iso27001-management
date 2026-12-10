@@ -14,3 +14,9 @@
   échec** les compte sur le tableau de bord. Réglages dans l'onglet **Risques** de la
   configuration : affichage de la proposition (actif par défaut) et baisse maximale de la
   probabilité (2 crans par défaut). Aucune table ajoutée.
+
+### Changed
+
+- **Surface d'attaque externe** : la page **Services exposés (Uptime Kuma)** propose un
+  lien vers la page de la surface d'attaque externe, que le menu masque tant que la recherche est
+  désactivée.

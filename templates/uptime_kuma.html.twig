@@ -268,6 +268,7 @@
 
    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <span class="text-muted small me-auto"><i class="ti ti-lock me-1"></i>{{ __('Read only: nothing is ever changed in Uptime Kuma from GLPI, and no certificate is renewed.', 'grcmanager') }}</span>
+      {% if attack_surface_url %}<a class="btn btn-sm btn-outline-secondary" href="{{ attack_surface_url }}" id="grc-kuma-attack-surface"><i class="ti ti-world-www me-1"></i>{{ __('External attack surface', 'grcmanager') }}</a>{% endif %}
       <a class="btn btn-sm btn-outline-secondary" href="{{ processes_url }}"><i class="ti ti-building-factory-2 me-1"></i>{{ __('Business processes', 'grcmanager') }}</a>
       <a class="btn btn-sm btn-outline-primary" href="{{ audit_url }}"><i class="ti ti-shield-check me-1"></i>{{ __('Technical security', 'grcmanager') }}</a>
    </div>

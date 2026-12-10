@@ -51,3 +51,11 @@ case $ROLE in
     expect "front/riskresidualsuggestion.form.php : sans acceptation, retour au registre" 302 \
       "$(code "$P/riskresidualsuggestion.form.php")" ;;
 esac
+
+# Lien stable de la page Uptime Kuma (services exposés) vers la surface d'attaque externe, que le menu
+# masque tant que l'analyse périodique est désactivée.
+case $ROLE in
+  admin)
+    contains "Uptime Kuma : lien vers la surface d'attaque externe" 'id="grc-kuma-attack-surface"' oui \
+      "$(body "$P/uptimekuma.php")" ;;
+esac
