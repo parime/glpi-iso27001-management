@@ -7,6 +7,405 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.108.0] - 2026-12-10
+
+### Added
+
+- **Vulnérabilités du parc : « Vérifier une CVE »** (issue #1266, étape 3, mesure A.8.8). Nouvelle
+  carte sur la page des vulnérabilités du parc : jusqu'à 5 identifiants CVE saisis, et pour chacun
+  le score CVSS, l'EPSS, le badge KEV, la description et les liens de correctif, puis les logiciels
+  du parc touchés (versions, machines) avec leur ticket ouvert. La fiche NVD manquante est lue à la
+  demande si l'enrichissement NVD est activé et que l'utilisateur peut modifier les vulnérabilités
+  du parc. Un bouton « Créer le ticket de cette CVE » crée un ticket par CVE pour un logiciel du
+  parc, même sous les seuils, limité aux machines et aux entités de l'utilisateur, puis suivi par la
+  tâche planifiée comme les autres (#1266, étape 2). Ce ticket est noté « à la main » : il ne reçoit
+  le suivi « plus aucune machine vulnérable » qu'une fois sa CVE vue par la tâche planifiée
+  (colonnes `origin` et `seen_by_sync`, ajoutées à la table des tickets par CVE à la mise à
+  jour). Jamais de doublon : le ticket par CVE ouvert,
+  ou le ticket ouvert du logiciel qui signale déjà la CVE, s'ouvre à la place. Une CVE que la
+  vérification du parc ne liste pas encore n'a pas de bouton : les actifs désignés par le
+  rapprochement de l'inventaire s'affichent pour information (50 au plus). Mêmes droits que le
+  ticket d'un logiciel (modifier les vulnérabilités du parc et créer un ticket).
+
+- **Abonnements à l'état des services** (issue #1398, suite de #862, mesures A.5.24 et A.5.26).
+  Une personne connectée, y compris dans l'interface simplifiée et sans aucun droit sur le plugin,
+  s'abonne aux services affichés de ses entités avec le bouton **Me prévenir des changements** :
+  dans le bandeau de l'accueil, sur la page **Mes abonnements aux services** (lien du bandeau et
+  onglet de ses **préférences**, sans nouvelle entrée de menu) ou sur l'onglet **État des
+  services** de **Assistance > Crise et continuité**, qui montre aussi le nombre d'abonnés (et leur
+  liste pour qui peut changer l'état). À chaque changement d'état fait par une personne (panne,
+  perturbation, maintenance, retour à l'état opérationnel), les abonnés qui voient encore le
+  service reçoivent la notification GLPI **Changement d'état d'un service** : modèle modifiable dans
+  **Configuration > Notifications**, envoi par la file d'attente des courriels de GLPI, aucun autre
+  canal. Un message modifié seul ne prévient personne. Réglage **Permettre aux utilisateurs de
+  s'abonner aux services** (désactivé par défaut) dans le bloc **État des services** de l'onglet
+  **Risques et incidents** de la configuration. La désinstallation supprime la table, le réglage, la
+  notification et son modèle.
+
+- **Vulnérabilités du parc : Microsoft Defender for Endpoint comme source** (issue #1410, mesure
+  A.8.8). Les couples machine et CVE lus dans Defender for Endpoint
+  (`/api/vulnerabilities/machinesVulnerabilities`, lecture de la conformité des postes #839)
+  alimentent le cadre **Détectées sur les ordinateurs (SentinelOne, Defender for Endpoint)** de la
+  page Vulnérabilités du parc. Une même CVE sur le même ordinateur, signalée par Defender et
+  SentinelOne ou trouvée par la veille, reste une seule ligne : la colonne **Sources** affiche
+  « Defender for Endpoint » à côté des autres. Première détection, échéance de la politique de
+  délais de correction (#601), KEV, EPSS, dérogation et ticket à la demande s'appliquent comme pour
+  SentinelOne. Defender ne donnant pas de score CVSS, le score de NVD est repris quand la veille le
+  connaît, sinon la gravité de Defender fixe le niveau d'échéance. Une vulnérabilité que Defender
+  ne signale plus passe corrigée à sa lecture complète suivante (une lecture en échec garde la
+  précédente). Réglage **Verser les vulnérabilités de Defender dans le suivi des vulnérabilités du
+  parc**, activé par défaut, dans le bloc Microsoft Entra ID de l'onglet Connecteurs : décoché, ou
+  après **Supprimer les lectures**, la source Defender est retirée du suivi. Rien n'est écrit chez
+  Microsoft.
+- **Tickets automatiques des vulnérabilités détectées sur les ordinateurs** (issue #1410).
+  Avec la création automatique des tickets du parc activée, la tâche planifiée des vulnérabilités
+  du parc crée, avec les mêmes seuils (KEV, CVSS, EPSS) et le même plafond par passage, un ticket
+  par CVE et par entité qui lie les ordinateurs touchés (SentinelOne et Defender for Endpoint). Un
+  ordinateur touché plus tard rejoint le ticket encore ouvert, avec un suivi. Pas de second ticket
+  pour une CVE qui a déjà un ticket ouvert de la veille (par logiciel ou par CVE, #1266).
+- Les scores EPSS des CVE détectées sur les ordinateurs sont désormais lus avec ceux de la veille.
+- Table `glpi_plugin_grcmanager_defendervulnerabilities` (dernière lecture des vulnérabilités de
+  Defender) et colonne `is_auto_ticket` de `glpi_plugin_grcmanager_endpointvulnerabilities`, créées
+  à l'installation et à la mise à jour, supprimées à la désinstallation.
+
+- **Matrice des responsabilités complétée** (issue #1413, article 5.3 et mesure A.5.2). Douze
+  activités s'ajoutent à la liste proposée par défaut, pour une matrice SMSI type : périmètre du
+  SMSI (4.3), déclaration d'applicabilité (6.1.3), programme d'audit interne (9.2.2), documents et
+  enregistrements (7.5), non-conformités et actions correctives (10.1, 10.2), veille légale et
+  normative (4.1, 4.2), arrivées et départs (A.6.1, A.6.5), classification des informations
+  (A.5.12, A.5.13), notification des violations de données (RGPD art. 33 et 34), communication de
+  crise et externe (7.4), tests d'intrusion (A.5.36, A.8.8) et incidents de sécurité physique (A.7).
+  L'indicateur « sensible » (séparation des tâches) est posé sur la déclaration d'applicabilité, les
+  actions correctives et les tests d'intrusion.
+- Une activité référence désormais les **exigences des articles 4 à 10** (« 5.3 », « 9.2.2 ») et des
+  **articles du RGPD**, à côté des mesures de l'Annexe A : liste de choix groupée sur la fiche,
+  badges distincts dans la matrice (lien vers l'exigence ou la mesure de la SoA) et dans le PDF.
+- Mise à jour : les nouvelles activités sont proposées une seule fois aux installations existantes,
+  sans doublon ; les activités présentes ne sont jamais modifiées et une activité supprimée ne
+  revient pas (clés déjà proposées gardées dans la configuration du plugin).
+
+- **Prise de connaissance des responsabilités** (issue #1414, clause 5.3 : responsabilités
+  attribuées **et communiquées**). Chaque utilisateur affecté à une activité de la matrice des
+  responsabilités, directement ou par un groupe, trouve dans « Mon espace GRC » la tâche « Prendre
+  connaissance de mes responsabilités » et le bloc « Mes responsabilités dans le SMSI » : ses
+  activités, ses rôles et le groupe par lequel il les tient. Il confirme d'une case à cocher, sans
+  aucun droit sur le plugin ; il ne voit et ne confirme que ses propres affectations et ne modifie
+  rien de la matrice.
+- Chaque confirmation est conservée : qui, quand, et la version confirmée de ses affectations
+  (empreinte et copie). Une activité ajoutée ou retirée, ou un rôle changé, redemande une prise de
+  connaissance ; les nouvelles activités sont signalées.
+- Matrice et PDF : taux de prise de connaissance (badge coloré) et liste des personnes en attente
+  ou à reconfirmer, sur les activités des entités de la session. Relance facultative par un bouton
+  de la matrice, avec la notification « Responsabilités à confirmer », **créée désactivée**.
+
+- **Approbation de la matrice des responsabilités par la direction** (issue #1415, clauses 5.3, 7.5
+  et 9.3). Nouvelle page **Approbation de la matrice** dans « Organisation du SMSI », juste après la
+  matrice : une révision fige la matrice (activités, et qui réalise, approuve, est consulté ou
+  informé) avec son empreinte, son auteur, sa date et son motif, puis la soumet aux approbateurs
+  choisis, sur le modèle des versions de la SoA. L'auteur ne peut pas s'approuver lui-même ; un refus
+  suffit à refuser la version. Les approbateurs, même sans droit sur le plugin, répondent depuis cette
+  page, annoncée dans « Mon espace GRC ». Chaque version se lit en PDF figé.
+- **Historique des révisions** : date, auteur, motif, statut, réponses des approbateurs et
+  activités ou affectations ajoutées ou retirées depuis la version approuvée.
+- **Revue annuelle** : date de la prochaine revue (un an par défaut), badge « Revue en retard » ou
+  « Revue prévue » sur la matrice, tâche dans « Mon espace GRC » pour l'auteur de la dernière version
+  approuvée, et « Revue proposée » quand la matrice a changé ou que des alertes d'organisation
+  apparaissent (utilisateur désactivé, groupe sans membre actif, activité sans approbateur). Rien
+  n'est modifié automatiquement.
+- **Revue de direction** : le dossier préparatoire a une section « Matrice des responsabilités »
+  (version approuvée, changements, échéance de revue, alertes, taux de prise de connaissance).
+- **Export tableur** de la matrice (CSV, cellules protégées contre l'injection de formule), en plus
+  du PDF ; le PDF de la matrice indique la version approuvée et la prochaine revue.
+
+- **Formations : confidentialité des résultats** (issue #1426, RGPD et mesure A.6.3).
+  - **Seuil minimal de répondants**, réglable dans Configuration > Plugins > GRC Manager, onglet
+    « Personnes et politiques » (5 par défaut, de 1 à 100). En dessous, les taux de réussite d'une
+    session, d'une formation ou d'un cycle et les statistiques par question sont remplacés par
+    « Pas assez de répondants pour afficher un taux » : fiche et onglet « Sessions » des
+    formations, page « Statistiques par question » et son export CSV, rapport PDF de session,
+    cartes « Taux de réussite » du tableau de bord (une session sous le seuil n'apparaît pas dans le
+    graphique par session). Une question posée à moins de personnes que le seuil est masquée aussi.
+  - **Droit distinct « Lire les résultats nominatifs »** (Administration > Profils, onglet GRC
+    Manager). Sans lui, la note et le résultat de chaque participant ne s'affichent ni sur la fiche
+    de la formation, ni dans l'onglet « Copies de quiz », ni dans le PDF de session (la feuille
+    d'émargement reste), et la session de rattrapage n'est pas proposée ; enregistrer la fiche ne
+    modifie pas les résultats déjà saisis. Chacun voit toujours ses propres résultats dans « Mes
+    formations » et « Mon espace GRC ». À la mise à jour, les profils qui lisent les formations
+    reçoivent ce droit : personne ne perd de fonction.
+
+- Politiques à blocs conditionnels (#1429) : conditions « module activé » (page de confiance,
+  circuit d'approbation des politiques, évaluation de la posture externe des fournisseurs, etc.) et
+  « entité », avec ou sans ses sous-entités. Une politique de l'entité racine remet à chaque lecteur
+  le texte de son entité active ; le texte figé à l'approbation garde ces paragraphes pour les
+  résoudre à la lecture.
+- Aperçu en direct des blocs conditionnels pendant la saisie, sans enregistrer, pour une entité
+  choisie.
+- PDF de la demande d'approbation : paragraphes réservés à une entité encadrés et nommés, nombre de
+  blocs masqués par leur condition noté en pied de document.
+
+- **OSCAL : catalogues et profils en XML et YAML, profils imbriqués** (issue #1432, suite de #1369
+  et #1382).
+  - L'import d'un catalogue et l'application d'un profil lisent les trois formats officiels d'OSCAL
+    1.2.3 (JSON, XML, YAML), reconnus d'après le contenu du fichier, avec la même validation et les
+    mêmes messages : schéma XSD officiel du NIST pour le XML (copié dans `resources/oscal/v1.2.3`),
+    schéma JSON pour le JSON et le YAML. Un même catalogue donne les mêmes exigences dans les trois
+    formats.
+  - XML lu sans DOCTYPE ni entités (protection contre les entités externes, XXE) et sans accès
+    réseau.
+  - Profil qui importe d'autres profils : ils s'envoient ensemble dans le même champ (10 fichiers au
+    plus), reconnus par leur nom de fichier ou par une ressource de l'annexe (`#uuid`), même publiés
+    dans un autre format. Le profil importé est résolu d'abord ; le profil qui l'importe ne retient
+    que parmi ses mesures, et ses réglages de paramètres remplacent ceux du profil importé. Boucles
+    refusées, 8 niveaux au plus. Aucune adresse citée n'est ouverte : le catalogue est le référentiel
+    choisi. L'aperçu montre ce que désigne chaque import.
+  - Nouvelle dépendance `symfony/yaml` (lecture du YAML), absente de GLPI 11 et de GLPI 12.
+
+- **Assistant IA (MCP) : audits, fournisseurs et continuité** (issue #1433). Le serveur MCP en
+  lecture seule répond aussi sur le programme d'audit pluriannuel, les audits planifiés et réalisés,
+  les constats et non-conformités avec leurs actions correctives et leur échéance, les fournisseurs
+  suivis (criticité, dernière évaluation, prochaine revue, posture externe), les analyses d'impact
+  (DMIA, RTO, RPO, tests de reprise et leur résultat) et les plans de continuité et de reprise (statut,
+  revue, tests et exercices, manques). Chaque nouvel outil déclare son schéma de sortie. Les mêmes
+  données sont proposées en **ressources MCP** (`grcmanager://audits/programme`,
+  `grcmanager://audits/{id}`, `grcmanager://suppliers/{id}`, etc.) pour les assistants qui les lisent.
+  Mêmes règles que le premier lot : droits GLPI et entités de l'utilisateur du jeton, listes paginées,
+  aucune écriture, lecture de chaque ressource inscrite dans **Administration > Journaux**. Trois
+  nouvelles cases dans **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc
+  **Assistant IA (MCP)** ; un réglage déjà enregistré ne les coche pas d'office.
+
+- **Tests automatiques d'une mesure** (issue #1440, clause 9.1, A.5.36) : nouvel onglet « Tests
+  automatiques » sur chaque mesure de l'Annexe A. Un test lit un indicateur de risque (KRI) déjà
+  relevé par GRC (recherche enregistrée de GLPI, donnée d'un connecteur ou saisie) et échoue quand
+  l'indicateur est au rouge, à l'orange ou au rouge, ou quand sa valeur atteint un seuil propre au
+  test.
+  - Relevé quotidien par l'action automatique « controlautotest » (l'indicateur est relevé d'abord
+    s'il ne l'a pas été dans la journée) ; un résultat par jour, réussi, en échec ou non mesuré,
+    conservé avec la valeur et la condition appliquée : preuve de surveillance de la mesure.
+  - Échec : notification « Test automatique d'une mesure en échec » au responsable du plan de test,
+    puis « ... toujours en échec » au groupe RSSI après N jours (7 par défaut, réglable dans l'onglet
+    « Mesures, audits et preuves » de la configuration, 0 : jamais).
+  - Aucune correction automatique : ticket (groupe RSSI, catégorie sécurité) et non-conformité
+    (rattachée à la mesure, visible dans « Ce qui bloque cette mesure ») seulement sur clic.
+  - Droits : aucune recherche enregistrée n'est exécutée par le test lui-même, il lit la valeur
+    relevée par le KRI avec les droits de la personne qui l'a choisie ; créer ou régler un test exige
+    de pouvoir modifier la mesure et voir l'indicateur ; la valeur n'est montrée qu'à qui voit
+    l'indicateur.
+
+- **Connecteur ESET PROTECT en lecture seule** (issue #850, mesures A.8.7, A.8.16, A.5.25 et A.5.26), par ESET Connect, sur le modèle de SentinelOne et Sophos Central. Réglage dans Configuration > Plugins > GRC Manager > Connecteurs (région de la console, adresse e-mail et mot de passe d'un utilisateur API dédié avec « Integrations », mot de passe chiffré par GLPI ; tableau des prérequis et « Tester la connexion »). Toutes les heures si on l'active (désactivé par défaut) : les ordinateurs gérés sont rapprochés de ceux de GLPI (numéro de série du BIOS, puis nom exact) avec leur état de fonctionnement, leur inscription, les composants ESET déployés et la dernière synchronisation ; les détections (hors informatives, vulnérabilités et correctifs) sont **proposées** comme incidents dans Assistance > Incidents de sécurité > Import des alertes EDR, jamais créées toutes seules. Couverture du parc, postes signalés par ESET et appareils non gérés en preuve sur les mesures A.8.7 et A.8.16, dans les blocages des mesures, et source « Protection du poste (ESET PROTECT) » de l'onglet Sécurité 360° de l'ordinateur. Rien n'est jamais envoyé à ESET (ni tâche, ni isolement, ni détection résolue). Écrit d'après la documentation publique d'ESET Connect (help.eset.com/eset_connect).
+
+- **État des services : retour automatique au vert quand le Problème lié est résolu** (issue #862,
+  dernier lot, mesures A.5.24 et A.5.26). Nouveau réglage **Repasser un service en opérationnel
+  quand son Problème lié est résolu** (désactivé par défaut) dans le bloc **État des services** de
+  l'onglet **Risques et incidents** de la configuration. Activé, la résolution ou la clôture du
+  Problème GLPI lié à un service affiché le repasse aussitôt en **Opérationnel** (message vidé,
+  Problème gardé pour l'historique), le bandeau de l'interface simplifiée disparaît et les abonnés
+  (#1398) reçoivent la notification GLPI **Changement d'état d'un service**, par la file d'attente
+  des courriels de GLPI, sans aucun envoi externe. Un service déjà opérationnel n'est pas touché ;
+  un Problème rouvert puis résolu à nouveau joue de nouveau. L'historique et la colonne « Depuis »
+  de **Assistance > Crise et continuité > État des services** marquent ce changement d'un badge
+  **Automatique**, avec la personne qui a résolu le Problème. Désactivé, la page continue de
+  proposer **Repasser en opérationnel** en un clic. Migration : colonne `is_automatic` ajoutée à
+  l'historique des états.
+
+### Fixed
+
+- **Accessibilité de la rubrique « Pilotage »** (issue #1066, suite de #663, niveau AA du RGAA 4.1
+  et des WCAG 2.2) : tableau de bord du SMSI et ses vues (dont la consolidation par périmètre), score
+  de maturité, campagnes de maturité par mesure et leurs onglets, contrôles de cohérence, préparation
+  à la certification, ainsi que le journal d'audit des incidents de sécurité.
+  - Ordre des titres : cartes de `h3` à `h2` sous le titre de la page (apparence inchangée).
+  - Graphiques : alternative textuelle des graphiques du score de maturité (taux par thème, tendance
+    mensuelle), des écarts d'une campagne (niveaux actuel et cible par thème) et de la tendance des
+    contrôles de cohérence ; jauge décorative masquée, le score restant écrit en clair.
+  - Chiffres nommés pour les lecteurs d'écran : nombre d'écarts et évolution depuis le mois
+    précédent de chaque règle de cohérence, compteurs des étapes de chaque phase de la préparation.
+  - Thème clair : boutons « contour » (« Créer l'action », liens des étapes de la préparation,
+    « Vérifier l'intégrité ») assombris dans leur teinte ; badge du niveau de maturité et nombre
+    d'écarts d'une règle sur des teintes plus foncées ; textes verts, rouges et orange plus contrastés.
+  - Thème sombre : textes de couleur (pénalités du score, évolutions), aides et bouton « Ajouter » du
+    formulaire d'une campagne, case « Sous-entités » éclaircis ou contrastés.
+  - Tableau de bord : texte des cartes « liste » du plugin (notifications réglementaires à suivre)
+    foncé sur leur fond clair.
+  - Focus clavier net sur les boutons, liens, champs et sections dépliables ; couleur de survol des
+    liens lisible.
+
+- **Accessibilité de la rubrique « Mon espace »** (issue #1067, suite de #663, niveau AA du RGAA 4.1
+  et des WCAG 2.2) : « Mon espace GRC », « Mes demandes de preuves » et « Signaler un risque ».
+  - Les titres des cartes passent en `h2`, juste sous le titre `h1` de la page, et le sous-titre
+    « Documents de cette demande » en `h3` : la hiérarchie des titres est continue, sans changement
+    d'apparence.
+  - Thème clair : sur une ligne en retard (fond rouge pâle), la date d'échéance est écrite en rouge
+    foncé, lisible (au moins 4,5:1), au lieu du rouge vif de Tabler qui passait sous ce seuil.
+  - Thème sombre : les lignes de tableau « en retard » gardaient le texte foncé du thème clair sur
+    un fond rouge sombre (1,3:1) ; texte clair et date en rouge pâle (au moins 7:1).
+  - Focus clavier net (contour de 2 px) sur les boutons, liens et champs de ces pages, en clair
+    comme en sombre.
+  - « Mes demandes de preuves » : boutons « Ajouter » en contour gris (texte lisible), au lieu du
+    contour de la couleur principale, trop pâle avec certaines palettes claires (jaune d'auror).
+  - Interface simplifiée : ces pages ont elles aussi leur titre `h1` (lu par les lecteurs d'écran).
+  - Bouton « Retirer » d'une pièce (icône seule) : nom lu par les lecteurs d'écran, avec le nom
+    du document.
+  - Le contrôle d'accessibilité de la CI (`tests/security/a11y-check.py`) couvre les trois pages et
+    vérifie le contraste de tout le contenu de leurs cartes.
+
+- **Accessibilité de la rubrique « Gouvernance »** (issue #1068, suite de #663, niveau AA du RGAA 4.1
+  et des WCAG 2.2) : exigences du SMSI, contexte, matrice des responsabilités, compétences et
+  fonctions, politiques, modèles et procédures, formations, objectifs, revues de direction,
+  dérogations et décisions déléguées, avec leurs fiches et leurs onglets.
+  - Titres continus : les cartes des pages et des onglets passent en `h2` juste sous le titre `h1`
+    de la page ou de la fiche, leurs sous-titres en `h3` ; les titres de section des formulaires
+    passent aussi en `h2`. Apparence inchangée.
+  - Thème clair : avec la palette par défaut de GLPI (primaire jaune pâle), les boutons « contour »
+    (téléchargement PDF, ajout d'une procédure, préparation d'une session...) écrivaient leur texte
+    à 1,5:1 ; texte dans la même teinte assombrie, au moins 4,5:1. Bouton orange « Répondre » du
+    contexte en texte foncé.
+  - Thème sombre : aides des formulaires, en-têtes de tableau et liens des fiches de la rubrique
+    lisibles (les corrections communes de #1076 s'y appliquent désormais) ; alertes rouges et
+    orange de la matrice des responsabilités éclaircies ; bouton « Ouvrir un nouveau cycle » de
+    formation assombri.
+  - Colonnes d'actions avec un en-tête lu par les lecteurs d'écran ; bouton de dépôt d'une copie
+    de quiz (icône seule) nommé.
+  - Le contrôle d'accessibilité de la CI (`tests/security/a11y-check.py`) couvre sept pages de la
+    rubrique et vérifie le contraste de leurs cartes et de leurs boutons.
+
+- **Accessibilité de la rubrique « Risques »** (issue #1069, suite de #663, niveau AA du RGAA 4.1 et
+  des WCAG 2.2).
+  - Cartographie des risques : le niveau de chaque case (faible, moyen, élevé, critique) est écrit en
+    toutes lettres sous le nombre de risques, lisible sans la couleur ; chaque case annonce aux
+    lecteurs d'écran le nombre de risques, la probabilité, l'impact et le niveau ; en-têtes de
+    lignes et de colonnes reliés aux cases.
+  - Ordre des titres : sous le titre de la page, les cartes commencent au niveau 2 (import et
+    export, signalements à trier, appétence, applications approuvées, effet domino, trajectoire du
+    registre, historique d'un indicateur, plan de traitement, sections des fiches risque et
+    dérogation), apparence inchangée.
+  - Contrastes en thème clair : boutons « contour » jaunes ou orange de la palette par défaut de
+    GLPI et boutons pleins « Accepter » et « Relier » de la file des signalements assombris dans la
+    même teinte (au moins 4,5:1).
+  - Contrastes en thème sombre : aides des champs, cases à cocher et boutons des fiches (risque,
+    dérogation, risque fournisseur, indicateur, processus métier, étude EBIOS RM, modèle de
+    questionnaire) éclaircis comme le reste du plugin ; textes d'avertissement des applications
+    approuvées lisibles.
+  - Focus clavier net sur les boutons, liens, champs et cases de la cartographie.
+  - Contrôle en CI : neuf pages de la rubrique ajoutées au test axe-core, contraste vérifié sur tout
+    leur contenu, en clair et en sombre, et ordre des titres contrôlé.
+
+- **Accessibilité de la rubrique « Mesures et SoA »** (issue #1070, suite de #663, niveau AA du RGAA 4.1
+  et des WCAG 2.2) : référentiels, cadrage, approbation et import CSV de la SoA, couverture par les
+  politiques, mesures bloquées, évaluation par référentiel, registres ReCyF, ACN, DL 125 et DORA,
+  référentiels personnalisés, fiches des mesures et des exigences.
+  - Les titres des cartes passent en `h2`, juste sous le titre `h1` de la page, et leurs sous-titres
+    en `h3` : la hiérarchie des titres est continue, sans changement d'apparence.
+  - Thème clair : les boutons « contour » primaires restaient écrits dans la couleur primaire de la
+    palette, illisible quand elle est pâle (jaune de la palette par défaut, 1,5:1) ; même teinte
+    assombrie (au moins 4,5:1). Le bouton « Supprimer le référentiel » (contour rouge) et le bouton
+    « Activer » (vert plein) passent aussi au-dessus de 4,5:1, ce dernier dans tous les thèmes.
+  - Thème sombre : libellés obligatoires et messages d'erreur en rouge éclairci (registre DORA).
+  - Codes de mesures cliquables des tableaux de correspondance : cibles d'au moins 24 px.
+  - Champs « Filtrer… » des référentiels nommés pour les lecteurs d'écran (« Filtrer : <référentiel> »).
+  - Le contrôle d'accessibilité de la CI (`tests/security/a11y-check.py`) couvre les pages de la
+    rubrique, le contraste de tout leur contenu et la taille des cibles.
+
+- **Accessibilité de la rubrique « Audits et amélioration »** (issue #1071, suite de #663, niveau AA
+  du RGAA 4.1 et des WCAG 2.2) : programme d'audit, couverture, plan et constats de l'organisme de
+  certification, préparation à la certification, audit de conformité technique, stock des écarts,
+  dossier de preuves, fiches audit, non-conformité, revue de direction et objectif, et leurs onglets.
+  - Ordre des titres : cartes de `h3` à `h2` sous le titre de la page, sous-titres en `h3` (apparence
+    inchangée) ; section « Réponse à l'organisme de certification » de la fiche non-conformité au
+    niveau 2 ; colonnes sans titre du stock des écarts nommées pour les lecteurs d'écran.
+  - Thème clair : boutons « contour » et « fantôme » (Planifier, Enregistrer, Importer, Relancer,
+    Exporter, Archiver comme preuve) assombris dans leur teinte, la palette par défaut les rendant
+    illisibles sur blanc ; bouton « Accepter » d'une preuve plus foncé ; en-tête de l'année en cours
+    lisible.
+  - Thème sombre : avertissements de la revue de direction éclaircis, pastilles des étapes de la
+    préparation à la certification gardées lisibles, règles communes du thème sombre appliquées aux
+    onglets des fiches.
+  - Focus clavier net sur les boutons, liens et champs de la rubrique.
+
+- **Accessibilité de la rubrique « Réglementaire et vie privée »** (issue #1072, suite de #663, niveau
+  AA du RGAA 4.1 et des WCAG 2.2) : registre des traitements, demandes d'exercice des droits,
+  violations de données, transferts hors EEE, sous-traitants ultérieurs, contacts officiels,
+  obligations et calendrier de conformité, expositions à des fuites, et leurs fiches.
+  - Ordre des titres : sous le titre de la page, les cartes et les sections des fiches commencent au
+    niveau 2 (fiches traitement, violation de données, demande d'exercice des droits, évaluation de
+    transfert, sous-traitant ultérieur ; points à traiter des transferts ; mois du calendrier),
+    apparence inchangée.
+  - Contrastes en thème clair : boutons « contour » jaunes, orange ou rouges de la palette par défaut
+    de GLPI assombris dans la même teinte (« Imprimer le registre », « Créer un ticket de suivi »,
+    « Mettre à la corbeille »...) ; champs en lecture seule des expositions à des fuites écrits dans
+    la couleur du texte.
+  - Contrastes en thème sombre : aides des champs, cases à cocher et boutons des fiches éclaircis
+    comme le reste du plugin ; points à compléter d'une violation de données et « À vérifier » des
+    contacts officiels lisibles ; filtre actif du calendrier de conformité plus contrasté.
+  - Calendrier de conformité : le filtre actif (« Toutes les échéances » ou « Mes échéances ») est
+    annoncé aux lecteurs d'écran, et le bouton « Copier » du lien d'abonnement a un nom.
+  - Focus clavier net sur les boutons, liens et champs de la rubrique, en clair comme en sombre.
+  - Contrôle en CI : dix-sept pages de la rubrique ajoutées au test axe-core, contraste vérifié sur
+    tout leur contenu, en clair et en sombre, et ordre des titres contrôlé hors formulaires génériques
+    (en-tête et sections fixés par GLPI 11).
+
+- **Accessibilité de la rubrique « Personnes et accès »** (issue #1073, suite de #663, niveau AA du
+  RGAA 4.1 et des WCAG 2.2) : revues des accès (campagnes, « Mes revues d'accès », comptes des
+  contrôleurs de serveurs et des plateformes de conteneurs), revues périodiques, hygiène des comptes,
+  couverture MFA, partages de fichiers, audit de l'Active Directory, conformité du personnel
+  (arrivées et départs), formations, questionnaires et statistiques par question, hameçonnage,
+  fonctions et compétences, fuites de données.
+  - Ordre des titres : cartes de `h3` ou `h4` à `h2` sous le titre de la page, sous-titres en `h3`
+    (apparence inchangée) ; sections des fiches fonction, compétence et campagne d'hameçonnage au
+    niveau 2 ; colonnes sans titre nommées pour les lecteurs d'écran.
+  - Thème clair : boutons « contour » et « fantôme » (Rapport PDF, Préremplir avec les suggestions,
+    Avertir le responsable, Créer le risque, Statistiques par question) assombris dans leur teinte,
+    la palette par défaut les rendant illisibles sur blanc ; boutons « Clore la revue » et
+    « Activer » sur un vert plus foncé ; « Proposer une formation de rattrapage » écrit en noir ;
+    champs en lecture seule d'une exposition à une fuite opaques.
+  - Thème sombre : textes de couleur hors badges éclaircis, encadré des règles de suggestion d'une
+    revue des accès lisible, bouton « Ouvrir un nouveau cycle » plus contrasté ; règles communes du
+    thème sombre appliquées aux formulaires et aux onglets des fiches.
+  - Questionnaires : la règle des questions à plusieurs réponses est lue avec la question, cases à
+    cocher et boutons de décision d'une revue des accès entourés d'un focus clavier net ; groupe des
+    décisions de chaque compte nommé, tableau des comptes à revoir joignable au clavier ; boutons
+    d'envoi et de retrait d'une copie de questionnaire nommés.
+
+- **Accessibilité de la rubrique « Parc et sécurité technique »** (issue #1074, suite de #663, niveau
+  AA du RGAA 4.1 et des WCAG 2.2) : page d'accueil de Parc > Sécurité du parc et ses écrans
+  (vulnérabilités du parc, logiciels à surveiller, fin de vie, correctifs, licences, contrôles
+  techniques, conformité de configuration et des postes, cloud, chiffrement, journalisation,
+  supervision, sauvegardes, messagerie, surface d'attaque, flux réseau, sécurité physique,
+  développement et code), import EDR, fiches et onglets de fiche (Sécurité 360°...).
+  - Ordre des titres : sous le titre de la page, les cartes commencent au niveau 2 et les sections
+    des fiches (flux réseau, évaluation de sécurité physique) aussi, apparence inchangée.
+  - En-têtes de tableau : colonnes d'actions et colonnes d'icônes (chiffrement des disques) nommées
+    pour les lecteurs d'écran ; colonne d'état de l'aperçu d'import des flux titrée.
+  - Contrastes en thème clair : boutons « contour » jaunes, orange, rouges et verts de la palette
+    par défaut de GLPI assombris dans la même teinte, bouton « Surveiller » et chiffres clés verts,
+    orange ou rouges lisibles ; badge GitHub de la sécurité du code plus contrasté.
+  - Contrastes en thème sombre : messages rouges (« En panne depuis... », serveur injoignable),
+    aides des champs, boutons des fiches et case « Sous-entités » éclaircis.
+  - Focus clavier net sur les boutons, liens et champs de la rubrique, en clair comme en sombre ;
+    liens survolés lisibles (la couleur de survol de GLPI est trop pâle).
+  - Plus de lien vide pour un modèle de matériel sans nom (fin de vie constructeur).
+  - Contrôle en CI : vingt-six pages de la rubrique ajoutées au test axe-core, contraste vérifié
+    sur tout leur contenu, en clair et en sombre, et ordre des titres contrôlé.
+
+- **Accessibilité de la rubrique « Assistance : incidents de sécurité et crise »** (issue #1075, suite
+  de #663, niveau AA du RGAA 4.1 et des WCAG 2.2) : accueil « Crise et continuité », scénarios et
+  exercices de crise, salle de crise et bilan d'exercice, programme des tests de reprise, état des
+  services, modèles de messages de crise, procédures de remédiation et onglets de la fiche d'un
+  incident de sécurité (classification, remédiation, communication de crise, cellule de crise,
+  rapport post-incident, MITRE ATT&CK, journal des actions, contacts officiels, effet domino).
+  - Ordre des titres : cartes et sections de `h3` ou `h4` à `h2` sous le titre de la page, sous-titres
+    en `h3` (apparence inchangée) ; sections de la fiche d'un scénario de crise au niveau 2 ;
+    colonnes d'actions de la salle de crise et du bilan nommées pour les lecteurs d'écran.
+  - Thème clair : boutons « contour » (Rapport PDF, Ajouter les scénarios types, Changer l'état,
+    Marquer la liste comme revue, Ajouter) assombris dans leur teinte ; boutons « Valider le
+    bilan », « Lancer l'exercice » et « Activer la cellule de crise » sur un vert ou un rouge plus
+    foncé ; textes verts, rouges et orange plus contrastés ; pastilles de la phase en cours et des
+    tactiques MITRE ATT&CK observées plus foncées.
+  - Thème sombre : textes de couleur, libellés des champs de la fiche d'un incident, aides des
+    formulaires et boutons pleins éclaircis ou contrastés.
+  - Focus clavier net sur les boutons, liens et champs ; liens des aides soulignés ; lien PDF du
+    journal des actions annoncé comme indisponible quand le journal est vide ; chaîne d'attaque MITRE
+    ATT&CK conforme à ARIA (éléments de liste).
+
 ## [2.107.0] - 2026-12-09
 
 ### Added

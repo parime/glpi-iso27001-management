@@ -12660,9 +12660,6 @@ msgstr "Ver el riesgo de proveedor"
 msgid "View the obligation"
 msgstr "Ver la obligación"
 
-msgid "View the non-conformity"
-msgstr "Ver la no conformidad"
-
 msgid "View the supplier risk (Security watch tab)"
 msgstr "Ver el riesgo de proveedor (pestaña Vigilancia de seguridad)"
 
@@ -53199,3 +53196,1563 @@ msgstr "no configurado"
 
 msgid "Not checked yet"
 msgstr "Aún no comprobado"
+
+msgid "Upload the copy"
+msgstr "Subir la copia"
+
+msgid "%1$d risk(s), probability %2$s, impact %3$s, level %4$s"
+msgstr "%1$d riesgo(s), probabilidad %2$s, impacto %3$s, nivel %4$s"
+
+msgid "Filter: %s"
+msgstr "Filtrar: %s"
+
+msgid "Deadlines shown"
+msgstr "Plazos mostrados"
+
+msgid "Check a CVE"
+msgstr "Verificar una CVE"
+
+msgid "CVE identifiers"
+msgstr "Identificadores CVE"
+
+#, php-format
+msgid ""
+"Is the fleet affected? Enter up to %d CVE identifiers, separated by spaces "
+"or commas. A product affected in your fleet can receive a ticket for the CVE."
+msgstr ""
+"¿Está afectado el parque? Introduzca hasta %d identificadores CVE, separados "
+"por espacios o comas. Un producto afectado en su parque puede recibir un "
+"ticket para la CVE."
+
+#, php-format
+msgid "Not a CVE identifier, ignored: %s"
+msgstr "No es un identificador CVE, ignorado: %s"
+
+#, php-format
+msgid "Only the first %d identifiers were checked."
+msgstr "Solo se verificaron los %d primeros identificadores."
+
+msgid "Not found in NVD."
+msgstr "No encontrada en NVD."
+
+msgid ""
+"No NVD record yet: the details are shown once NVD enrichment has read it."
+msgstr ""
+"Aún no hay ficha NVD: los detalles se muestran cuando el enriquecimiento NVD "
+"la haya leído."
+
+msgid "Create the ticket for this CVE"
+msgstr "Crear el ticket de esta CVE"
+
+msgid ""
+"Assets matched by the inventory, for information: the fleet check does not "
+"list this CVE yet, so no ticket can be created from here."
+msgstr ""
+"Activos señalados por la correlación del inventario, a título informativo: "
+"la verificación del parque aún no incluye esta CVE, por lo que no se puede "
+"crear ningún ticket desde aquí."
+
+#, php-format
+msgid "%1$d of %2$d shown."
+msgstr "%1$d de %2$d mostrados."
+
+msgid ""
+"None of your watched software is affected, according to the last check of "
+"the fleet."
+msgstr ""
+"Ninguno de sus programas vigilados está afectado, según la última "
+"verificación del parque."
+
+msgid "%d subscriber"
+msgid_plural "%d subscribers"
+msgstr[0] "%d suscriptor"
+msgstr[1] "%d suscriptores"
+
+msgid "%d subscription"
+msgid_plural "%d subscriptions"
+msgstr[0] "%d suscripción"
+msgstr[1] "%d suscripciones"
+
+msgid "Back to operational"
+msgstr "Vuelta al estado operativo"
+
+msgid ""
+"Be told by e-mail when a service you use changes state: outage, degraded "
+"service, maintenance, and when it is back to normal. You only see the "
+"services of your entities."
+msgstr ""
+"Reciba un correo cuando un servicio que utiliza cambie de estado: caída, "
+"servicio degradado, mantenimiento, y cuando vuelva a la normalidad. Solo ve "
+"los servicios de sus entidades."
+
+msgid "Change of state of a service"
+msgstr "Cambio de estado de un servicio"
+
+msgid ""
+"Click \"Notify me of changes\" next to the services you follow. You can "
+"unsubscribe at any time from this page, from the banner of the home page or "
+"from your preferences."
+msgstr ""
+"Haga clic en «Avisarme de los cambios» junto a los servicios que sigue. "
+"Puede darse de baja en cualquier momento desde esta página, desde el banner "
+"de la página de inicio o desde sus preferencias."
+
+msgid ""
+"Disabled by default. The subscribers receive an e-mail at each change of "
+"state through the GLPI notification \"Change of state of a service\" (Setup "
+"> Notifications), sent by the GLPI e-mail queue. No other channel is used."
+msgstr ""
+"Desactivado por defecto. Los suscriptores reciben un correo en cada cambio "
+"de estado mediante la notificación de GLPI «Cambio de estado de un servicio» "
+"(Configuración > Notificaciones), enviada por la cola de correos de GLPI. No "
+"se utiliza ningún otro canal."
+
+msgid "How to unsubscribe"
+msgstr "Cómo darse de baja"
+
+msgid "Let the users subscribe to the services"
+msgstr "Permitir a los usuarios suscribirse a los servicios"
+
+msgid "My service subscriptions"
+msgstr "Mis suscripciones a servicios"
+
+msgid "My service subscriptions page URL"
+msgstr "URL de la página Mis suscripciones a servicios"
+
+msgid "No service is shown in your entities for the moment."
+msgstr "Por el momento no se muestra ningún servicio en sus entidades."
+
+msgid "Nobody has subscribed to this service yet."
+msgstr "Nadie se ha suscrito todavía a este servicio."
+
+msgid "Notify me of changes"
+msgstr "Avisarme de los cambios"
+
+msgid "Previous state"
+msgstr "Estado anterior"
+
+msgid "Service subscription"
+msgid_plural "Service subscriptions"
+msgstr[0] "Suscripción a un servicio"
+msgstr[1] "Suscripciones a servicios"
+
+msgid ""
+"Subscribe to a service to receive an e-mail at each change of its state: "
+"outage, degraded service, maintenance, and when it is back to normal."
+msgstr ""
+"Suscríbase a un servicio para recibir un correo en cada cambio de estado: "
+"caída, servicio degradado, mantenimiento, y cuando vuelva a la normalidad."
+
+msgid "Subscribed"
+msgstr "Suscrito"
+
+msgid "Subscribers of the service"
+msgstr "Suscriptores del servicio"
+
+msgid "Subscription"
+msgstr "Suscripción"
+
+msgid ""
+"The subscriptions to the service status are not enabled. Ask your "
+"administrator if you want to be told about outages by e-mail."
+msgstr ""
+"Las suscripciones al estado de los servicios no están activadas. Pregunte a "
+"su administrador si desea recibir avisos de caídas por correo."
+
+msgid ""
+"They receive an e-mail at each change of state (GLPI notification \"Change "
+"of state of a service\")."
+msgstr ""
+"Reciben un correo en cada cambio de estado (notificación de GLPI «Cambio de "
+"estado de un servicio»)."
+
+msgid "Unsubscribe"
+msgstr "Darse de baja"
+
+msgid ""
+"You receive this message because you subscribed to this service. You can "
+"unsubscribe at any time from your service subscriptions."
+msgstr ""
+"Recibe este mensaje porque está suscrito a este servicio. Puede darse de "
+"baja en cualquier momento desde sus suscripciones a servicios."
+
+msgid "You will no longer receive e-mails about this service."
+msgstr "Ya no recibirá correos sobre este servicio."
+
+msgid "You will receive an e-mail at each change of state of this service."
+msgstr "Recibirá un correo en cada cambio de estado de este servicio."
+
+#, php-format
+msgid ""
+"Add the Defender vulnerabilities to the fleet vulnerability tracking (%s): "
+"deadlines, tickets and KEV"
+msgstr ""
+"Incorporar las vulnerabilidades de Defender al seguimiento de "
+"vulnerabilidades del parque (%s): plazos, tickets y KEV"
+
+msgid "Detected on the computers (SentinelOne, Defender for Endpoint)"
+msgstr "Detectadas en los ordenadores (SentinelOne, Defender for Endpoint)"
+
+msgid ""
+"Vulnerabilities seen by SentinelOne or Microsoft Defender for Endpoint on "
+"your computers, one line per computer and CVE. A CVE reported by several "
+"tools, or also found by the software watch on the same computer, stays on "
+"one line with all its sources. A vulnerability that no tool reports anymore "
+"is marked as fixed."
+msgstr ""
+"Vulnerabilidades vistas por SentinelOne o Microsoft Defender for Endpoint en "
+"sus ordenadores, una línea por ordenador y CVE. Una CVE señalada por varias "
+"herramientas, o encontrada también por la vigilancia de software en el mismo "
+"ordenador, sigue siendo una sola línea con todas sus fuentes. Una "
+"vulnerabilidad que ninguna herramienta señala ya se marca como corregida."
+
+msgid ""
+"No open vulnerability reported by SentinelOne or Defender for Endpoint on "
+"your computers."
+msgstr ""
+"Ninguna vulnerabilidad abierta señalada por SentinelOne o Defender for "
+"Endpoint en sus ordenadores."
+
+#, php-format
+msgid ""
+"Vulnerability detected on %d computer(s) by the security tools, above the "
+"ticket thresholds of the fleet vulnerabilities. The computers are linked to "
+"this ticket. Fix it before the deadline, or request a waiver if it cannot be "
+"fixed in time."
+msgstr ""
+"Vulnerabilidad detectada en %d ordenador(es) por las herramientas de "
+"seguridad, por encima de los umbrales de tickets de las vulnerabilidades del "
+"parque. Los ordenadores están vinculados a este ticket. Corríjala antes del "
+"plazo o solicite una excepción si no puede corregirse a tiempo."
+
+msgid "Annex A controls of your Statement of Applicability"
+msgstr "Controles del Anexo A de su declaración de aplicabilidad"
+
+msgid "Arrivals, moves and departures of staff"
+msgstr "Incorporaciones, cambios y salidas del personal"
+
+msgid "Classification and labelling of information"
+msgstr "Clasificación y etiquetado de la información"
+
+msgid "Crisis communication and external communication of the ISMS"
+msgstr "Comunicación de crisis y comunicación externa del SGSI"
+
+msgid "Data protection impact assessment"
+msgstr "Evaluación de impacto relativa a la protección de datos"
+
+msgid "Definition of the ISMS scope"
+msgstr "Definición del alcance del SGSI"
+
+#, php-format
+msgid "GDPR art. %s"
+msgstr "RGPD art. %s"
+
+msgid "GDPR articles"
+msgstr "Artículos del RGPD"
+
+msgid "Handling of physical security incidents"
+msgstr "Gestión de incidentes de seguridad física"
+
+msgid "Informing the data subjects of a breach"
+msgstr "Comunicación de una violación a los interesados"
+
+msgid "Maintenance of the Statement of Applicability"
+msgstr "Mantenimiento de la declaración de aplicabilidad"
+
+msgid "Management of ISMS documents and records"
+msgstr "Gestión de los documentos y registros del SGSI"
+
+msgid "Monitoring of legal, regulatory and standard requirements"
+msgstr "Vigilancia de los requisitos legales, reglamentarios y normativos"
+
+msgid "Notification of personal data breaches"
+msgstr "Notificación de violaciones de datos personales"
+
+msgid "Notifying a breach to the supervisory authority"
+msgstr "Notificación de una violación a la autoridad de control"
+
+msgid ""
+"Optional: the requirements of the standard (for example 9.2.2), the controls "
+"of your Statement of Applicability and the GDPR articles that this activity "
+"covers."
+msgstr ""
+"Opcional: los requisitos de la norma (por ejemplo 9.2.2), los controles de "
+"su declaración de aplicabilidad y los artículos del RGPD que cubre esta "
+"actividad."
+
+msgid "Penetration tests and security assessments"
+msgstr "Pruebas de intrusión y evaluaciones de seguridad"
+
+msgid "Planning of the internal audit programme"
+msgstr "Planificación del programa de auditoría interna"
+
+msgid "Related requirements and controls"
+msgstr "Requisitos y controles relacionados"
+
+msgid "Requirements of the standard (clauses 4 to 10)"
+msgstr "Requisitos de la norma (cláusulas 4 a 10)"
+
+msgid "Security of processing"
+msgstr "Seguridad del tratamiento"
+
+#, php-format
+msgid "%1$d%% acknowledged (%2$d of %3$d people)"
+msgstr "%1$d %% confirmado (%2$d de %3$d personas)"
+
+msgid "Acknowledge my responsibilities"
+msgstr "Confirmar mis responsabilidades"
+
+#, php-format
+msgid "Acknowledged on %s"
+msgstr "Confirmado el %s"
+
+msgid "Acknowledged"
+msgstr "Confirmado"
+
+msgid "Acknowledgement by the people assigned"
+msgstr "Confirmación por las personas asignadas"
+
+msgid ""
+"Activities of the information security management system have been assigned "
+"to you, directly or through one of your groups. Read the list of your "
+"activities and roles in My GRC space, then confirm that you have taken note "
+"of them."
+msgstr ""
+"Se le han asignado actividades del sistema de gestión de la seguridad de la "
+"información, directamente o a través de uno de sus grupos. Lea la lista de "
+"sus actividades y roles en Mi espacio GRC y confirme que ha tomado "
+"conocimiento de ellas."
+
+msgid "Directly"
+msgstr "Directamente"
+
+msgid "How it is assigned to you"
+msgstr "Cómo se le asigna"
+
+msgid "Changed since your last confirmation"
+msgstr "Modificadas desde su última confirmación"
+
+msgid ""
+"Each person assigned to an activity, directly or through a group, finds the "
+"list of their activities and roles in My GRC space and confirms that they "
+"have taken note of it. A change in their assignments asks them to confirm "
+"again. Each confirmation is kept with its date and the assignments confirmed."
+msgstr ""
+"Cada persona asignada a una actividad, directamente o a través de un grupo, "
+"encuentra la lista de sus actividades y roles en Mi espacio GRC y confirma "
+"que ha tomado conocimiento. Un cambio en sus asignaciones le pide confirmar "
+"de nuevo. Cada confirmación se conserva con su fecha y las asignaciones "
+"confirmadas."
+
+msgid "Enable the reminder e-mail"
+msgstr "Activar el correo de recordatorio"
+
+msgid "Every person assigned has acknowledged their current responsibilities."
+msgstr "Cada persona asignada ha confirmado sus responsabilidades actuales."
+
+msgid "I have read my responsibilities listed above and I take note of them."
+msgstr ""
+"He leído mis responsabilidades indicadas arriba y tomo conocimiento de ellas."
+
+msgid "Last confirmation"
+msgstr "Última confirmación"
+
+msgid "Link text"
+msgstr "Texto del enlace"
+
+msgid "My responsibilities in the ISMS"
+msgstr "Mis responsabilidades en el SGSI"
+
+msgid "My role"
+msgstr "Mi rol"
+
+msgid "No active user is assigned to these activities yet."
+msgstr "Todavía no hay ningún usuario activo asignado a estas actividades."
+
+msgid "Nobody assigned yet"
+msgstr "Nadie asignado todavía"
+
+msgid "People who have not acknowledged their responsibilities"
+msgstr "Personas que no han confirmado sus responsabilidades"
+
+msgid "Please acknowledge your ISMS responsibilities"
+msgstr "Confirme sus responsabilidades en el SGSI"
+
+msgid "Read and acknowledge my responsibilities"
+msgstr "Leer y confirmar mis responsabilidades"
+
+msgid "Reminder e-mail disabled"
+msgstr "Correo de recordatorio desactivado"
+
+msgid ""
+"Reminders are sent by the notification \"Responsibilities to acknowledge\", "
+"which is disabled by default."
+msgstr ""
+"Los recordatorios se envían con la notificación «Responsabilidades por "
+"confirmar», desactivada por defecto."
+
+msgid "Responsibilities to acknowledge"
+msgstr "Responsabilidades por confirmar"
+
+msgid ""
+"The reminder notification is disabled: an administrator must enable it in "
+"Setup > Notifications."
+msgstr ""
+"La notificación de recordatorio está desactivada: un administrador debe "
+"activarla en Configuración > Notificaciones."
+
+msgid ""
+"These are the activities of the information security management system that "
+"are assigned to you, directly or through one of your groups. Read them, then "
+"confirm that you have taken note of them: your confirmation is kept as "
+"evidence that your responsibilities have been communicated to you. To change "
+"an assignment, contact the person in charge of the responsibility matrix."
+msgstr ""
+"Estas son las actividades del sistema de gestión de la seguridad de la "
+"información que se le han asignado, directamente o a través de uno de sus "
+"grupos. Léalas y confirme que ha tomado conocimiento: su confirmación se "
+"conserva como prueba de que se le han comunicado sus responsabilidades. Para "
+"cambiar una asignación, contacte con la persona a cargo de la matriz de "
+"responsabilidades."
+
+#, php-format
+msgid "Through the group %s"
+msgstr "A través del grupo %s"
+
+msgid "Tick the box to confirm that you have read your responsibilities."
+msgstr "Marque la casilla para confirmar que ha leído sus responsabilidades."
+
+msgid "To acknowledge"
+msgstr "Por confirmar"
+
+msgid "To confirm again (assignments changed)"
+msgstr "Por confirmar de nuevo (asignaciones modificadas)"
+
+msgid "Waiting for confirmation"
+msgstr "Pendiente de confirmación"
+
+msgid "You have no responsibility to acknowledge."
+msgstr "No tiene ninguna responsabilidad por confirmar."
+
+msgid "Your assignments have changed since your last confirmation."
+msgstr "Sus asignaciones han cambiado desde su última confirmación."
+
+msgid ""
+"Your responsibilities have changed since this page was displayed: read them "
+"again, then confirm."
+msgstr ""
+"Sus responsabilidades han cambiado desde que se mostró esta página: vuelva a "
+"leerlas y confirme."
+
+msgid "Acknowledgement of responsibilities"
+msgid_plural "Acknowledgements of responsibilities"
+msgstr[0] "Confirmación de responsabilidades"
+msgstr[1] "Confirmaciones de responsabilidades"
+
+#, php-format
+msgid "Remind %d person"
+msgid_plural "Remind %d people"
+msgstr[0] "Recordar a %d persona"
+msgstr[1] "Recordar a %d personas"
+
+msgid "Approval and revision history"
+msgstr "Aprobación e historial de revisiones"
+
+msgid "Approval of the responsibility matrix"
+msgstr "Aprobación de la matriz de responsabilidades"
+
+msgid "Approved version"
+msgstr "Versión aprobada"
+
+msgid ""
+"Approved version of the matrix, changes since, review due date, alerts and "
+"acknowledgement by the people assigned."
+msgstr ""
+"Versión aprobada de la matriz, cambios desde entonces, fecha de revisión, "
+"alertas y toma de conocimiento por las personas asignadas."
+
+msgid "Author of the revision"
+msgstr "Autor de la revisión"
+
+#, php-format
+msgid "Changes since approved version %d"
+msgstr "Cambios desde la versión aprobada %d"
+
+msgid "Changes since the approved version"
+msgstr "Cambios desde la versión aprobada"
+
+msgid "Download as CSV"
+msgstr "Descargar en CSV"
+
+msgid "Example: annual review, arrival of a new IT manager"
+msgstr "Ejemplo: revisión anual, llegada de un nuevo responsable de TI"
+
+msgid "First version"
+msgstr "Primera versión"
+
+msgid ""
+"Freezes the current matrix (activities and who performs, approves, is "
+"consulted or informed) with its fingerprint, then sends it to the chosen "
+"approvers. Each approves from their own GLPI session. Any later change to "
+"the matrix will require a new version. Do it at least once a year, even "
+"without change: this is the review of the matrix."
+msgstr ""
+"Congela la matriz actual (actividades y quién realiza, aprueba, es "
+"consultado o informado) con su huella y la envía a los aprobadores elegidos. "
+"Cada uno aprueba desde su propia sesión de GLPI. Cualquier cambio posterior "
+"de la matriz requerirá una nueva versión. Hágalo al menos una vez al año, "
+"incluso sin cambios: es la revisión de la matriz."
+
+#, php-format
+msgid "Frozen on %s"
+msgstr "Congelada el %s"
+
+msgid "Give the reason for this revision of the matrix."
+msgstr "Indique el motivo de esta revisión de la matriz."
+
+msgid "Have the matrix approved by management"
+msgstr "Hacer aprobar la matriz por la dirección"
+
+msgid ""
+"Have the matrix approved by management after each change to the "
+"organisation, and at least once a year. The author of a revision cannot "
+"approve it."
+msgstr ""
+"Haga aprobar la matriz por la dirección después de cada cambio en la "
+"organización y al menos una vez al año. El autor de una revisión no puede "
+"aprobarla."
+
+#, php-format
+msgid "ISMS responsibility matrix - version %d"
+msgstr "Matriz de responsabilidades del SGSI - versión %d"
+
+msgid "ISO 27001, clauses 5.3, 7.5 and 9.3"
+msgstr "ISO 27001, cláusulas 5.3, 7.5 y 9.3"
+
+msgid ""
+"Keeps the approved versions of the responsibility matrix: who approved it "
+"and when, why it was revised, and which assignments were added or removed "
+"since the approved version."
+msgstr ""
+"Conserva las versiones aprobadas de la matriz de responsabilidades: quién la "
+"aprobó y cuándo, por qué se revisó y qué asignaciones se añadieron o "
+"retiraron desde la versión aprobada."
+
+msgid "Matrix approval"
+msgstr "Aprobación de la matriz"
+
+msgid "Matrix approved"
+msgstr "Matriz aprobada"
+
+msgid "Matrix changed"
+msgstr "Matriz modificada"
+
+msgid "Next review of the matrix"
+msgstr "Próxima revisión de la matriz"
+
+#, php-format
+msgid "No change since version %d"
+msgstr "Ningún cambio desde la versión %d"
+
+msgid "No version of the matrix has been approved by management yet."
+msgstr "Ninguna versión de la matriz ha sido aprobada aún por la dirección."
+
+msgid "One year by default."
+msgstr "Un año por defecto."
+
+msgid "Organisation alerts"
+msgstr "Alertas de organización"
+
+msgid "Reason for the revision"
+msgstr "Motivo de la revisión"
+
+msgid "Responsibilities"
+msgstr "Responsabilidades"
+
+msgid "Responsibility matrix to approve"
+msgstr "Matriz de responsabilidades por aprobar"
+
+msgid "Responsibility matrix to review"
+msgstr "Matriz de responsabilidades por revisar"
+
+#, php-format
+msgid "Responsibility matrix, version %d"
+msgstr "Matriz de responsabilidades, versión %d"
+
+#, php-format
+msgid "Review due on %s"
+msgstr "Revisión prevista el %s"
+
+#, php-format
+msgid "Review overdue since %s"
+msgstr "Revisión vencida desde el %s"
+
+msgid "Review proposed"
+msgstr "Revisión propuesta"
+
+msgid "Review soon"
+msgstr "Revisión próxima"
+
+msgid "Review the matrix first"
+msgstr "Revisar primero la matriz"
+
+msgid "Review the matrix, fix what must be fixed, then have it approved again."
+msgstr "Revise la matriz, corrija lo necesario y vuelva a hacerla aprobar."
+
+msgid "Revision"
+msgstr "Revisión"
+
+msgid "Revision history"
+msgstr "Historial de revisiones"
+
+msgid "The matrix has no activity yet: there is nothing to approve."
+msgstr "La matriz aún no tiene ninguna actividad: no hay nada que aprobar."
+
+#, php-format
+msgid "Version %1$d approved on %2$s; the matrix has not changed since."
+msgstr ""
+"Versión %1$d aprobada el %2$s; la matriz no ha cambiado desde entonces."
+
+#, php-format
+msgid "Version %1$d, on %2$s"
+msgstr "Versión %1$d, el %2$s"
+
+#, php-format
+msgid "Version %d of the responsibility matrix is awaiting your approval"
+msgstr "La versión %d de la matriz de responsabilidades espera su aprobación"
+
+msgid ""
+"Versions of the matrix approved by management, revision history and annual "
+"review."
+msgstr ""
+"Versiones de la matriz aprobadas por la dirección, historial de revisiones y "
+"revisión anual."
+
+msgid "activity"
+msgstr "actividad"
+
+#, php-format
+msgid "%1$d change since approved version %2$d: a new approval is required."
+msgid_plural ""
+"%1$d changes since approved version %2$d: a new approval is required."
+msgstr[0] ""
+"%1$d cambio desde la versión aprobada %2$d: se requiere una nueva aprobación."
+msgstr[1] ""
+"%1$d cambios desde la versión aprobada %2$d: se requiere una nueva "
+"aprobación."
+
+#, php-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] "%d cambio"
+msgstr[1] "%d cambios"
+
+#, php-format
+msgid ""
+"%d organisation alert (disabled user, group without active member or "
+"activity without approver)."
+msgid_plural ""
+"%d organisation alerts (disabled user, group without active member or "
+"activity without approver)."
+msgstr[0] ""
+"%d alerta de organización (usuario desactivado, grupo sin miembro activo o "
+"actividad sin aprobador)."
+msgstr[1] ""
+"%d alertas de organización (usuario desactivado, grupo sin miembro activo o "
+"actividad sin aprobador)."
+
+#, php-format
+msgid "Approved version of the responsibility matrix"
+msgid_plural "Approved versions of the responsibility matrix"
+msgstr[0] "Versión aprobada de la matriz de responsabilidades"
+msgstr[1] "Versiones aprobadas de la matriz de responsabilidades"
+
+msgid ""
+"A rate is shown only from %d respondents (setting of the plugin): below, it "
+"could identify a person."
+msgstr ""
+"Una tasa solo se muestra a partir de %d participantes (ajuste del plugin): "
+"por debajo, podría identificar a una persona."
+
+msgid "Attendance"
+msgstr "Asistencia"
+
+msgid "Between %1$d (always show) and %2$d. Default: %3$d."
+msgstr "Entre %1$d (mostrar siempre) y %2$d. Por defecto: %3$d."
+
+msgid "Minimum number of respondents"
+msgstr "Número mínimo de participantes"
+
+msgid "Not enough respondents to show a rate"
+msgstr "No hay suficientes participantes para mostrar una tasa"
+
+msgid "Read the results by person (trainings)"
+msgstr "Leer los resultados por persona (formaciones)"
+
+msgid ""
+"The score and result of each participant are hidden: your profile does not "
+"have the right \"Read the results by person (trainings)\"."
+msgstr ""
+"La nota y el resultado de cada participante están ocultos: su perfil no "
+"tiene el derecho «Leer los resultados por persona (formaciones)»."
+
+msgid ""
+"The score and result of each participant are shown only to the profiles with "
+"the right \"Read the results by person (trainings)\" (Administration > "
+"Profiles > GRC Manager tab). Everyone always sees their own results in \"My "
+"trainings\"."
+msgstr ""
+"La nota y el resultado de cada participante solo se muestran a los perfiles "
+"con el derecho «Leer los resultados por persona (formaciones)» "
+"(Administración > Perfiles > pestaña GRC Manager). Cada persona ve siempre "
+"sus propios resultados en «Mis formaciones»."
+
+msgid "Training pass rate, all sessions: %s"
+msgstr "Tasa de aprobados de la formación, todas las sesiones: %s"
+
+msgid "Trainings: confidentiality of the results"
+msgstr "Formaciones: confidencialidad de los resultados"
+
+msgid ""
+"With very few respondents, a pass rate can reveal the result of one person. "
+"Below this number of respondents, the pass rates and the statistics per "
+"question of a session or a training are replaced by \"Not enough respondents "
+"to show a rate\" in the pages, the dashboard and the PDF and CSV exports."
+msgstr ""
+"Con muy pocos participantes, una tasa de aprobados puede revelar el "
+"resultado de una persona. Por debajo de este número de participantes, las "
+"tasas de aprobados y las estadísticas por pregunta de una sesión o de una "
+"formación se sustituyen por «No hay suficientes participantes para mostrar "
+"una tasa» en las páginas, el panel y las exportaciones PDF y CSV."
+
+msgid ""
+"%1$d person sent the quiz for this selection, fewer than the minimum of %2$d "
+"set in the configuration of the plugin: the rates are hidden so that nobody "
+"can be recognised. Widen the period or the sessions."
+msgid_plural ""
+"%1$d people sent the quiz for this selection, fewer than the minimum of %2$d "
+"set in the configuration of the plugin: the rates are hidden so that nobody "
+"can be recognised. Widen the period or the sessions."
+msgstr[0] ""
+"%1$d persona envió el cuestionario para esta selección, menos que el mínimo "
+"de %2$d definido en la configuración del plugin: las tasas se ocultan para "
+"que nadie pueda ser reconocido. Amplíe el periodo o las sesiones."
+msgstr[1] ""
+"%1$d personas enviaron el cuestionario para esta selección, menos que el "
+"mínimo de %2$d definido en la configuración del plugin: las tasas se ocultan "
+"para que nadie pueda ser reconocido. Amplíe el periodo o las sesiones."
+
+msgid ""
+"A block reserved to an entity is shown to the readers of that entity (and of "
+"its sub-entities if the box is ticked); with \"NOT\", to the readers of "
+"every other entity."
+msgstr ""
+"Un bloque reservado a una entidad se muestra a los lectores de esa entidad "
+"(y de sus subentidades si la casilla está marcada); con «NO», a los lectores "
+"de todas las demás entidades."
+
+msgid "Depends on the entity of the reader"
+msgstr "Depende de la entidad del lector"
+
+msgid "GRC modules (settings of the plugin)"
+msgstr "Módulos GRC (ajustes del plugin)"
+
+msgid "Include its sub-entities"
+msgstr "Incluir sus subentidades"
+
+msgid "Module"
+msgstr "Módulo"
+
+msgid "No block hidden"
+msgstr "Ningún bloque oculto"
+
+msgid "No conditional block in the text: every reader receives the whole text."
+msgstr ""
+"Ningún bloque condicional en el texto: cada lector recibe el texto completo."
+
+#, php-format
+msgid "Paragraph for every entity except: %s"
+msgstr "Párrafo para todas las entidades excepto: %s"
+
+#, php-format
+msgid "Paragraph only for: %s"
+msgstr "Párrafo solo para: %s"
+
+msgid "Preview for the entity"
+msgstr "Vista previa para la entidad"
+
+msgid "Text not saved yet"
+msgstr "Texto aún no guardado"
+
+msgid "The chosen entity is concerned."
+msgstr "La entidad elegida está afectada."
+
+msgid "The chosen entity is not concerned."
+msgstr "La entidad elegida no está afectada."
+
+msgid "The module is disabled."
+msgstr "El módulo está desactivado."
+
+msgid "The module is enabled."
+msgstr "El módulo está activado."
+
+msgid ""
+"Updated as you type, with the current frameworks, connectors and modules, as "
+"a reader of the chosen entity will see it. Nothing is saved until you save "
+"the policy."
+msgstr ""
+"Se actualiza mientras escribe, con los marcos, conectores y módulos "
+"actuales, tal como lo verá un lector de la entidad elegida. Nada se guarda "
+"hasta que guarde la política."
+
+#, php-format
+msgid "%d conditional block"
+msgid_plural "%d conditional blocks"
+msgstr[0] "%d bloque condicional"
+msgstr[1] "%d bloques condicionales"
+
+#, php-format
+msgid "%d block hidden by its condition"
+msgid_plural "%d blocks hidden by their condition"
+msgstr[0] "%d bloque oculto por su condición"
+msgstr[1] "%d bloques ocultos por su condición"
+
+#, php-format
+msgid ""
+"Adapted version: %d conditional block is hidden by its condition (framework, "
+"connector or module)."
+msgid_plural ""
+"Adapted version: %d conditional blocks are hidden by their condition "
+"(framework, connector or module)."
+msgstr[0] ""
+"Versión adaptada: %d bloque condicional está oculto por su condición (marco, "
+"conector o módulo)."
+msgstr[1] ""
+"Versión adaptada: %d bloques condicionales están ocultos por su condición "
+"(marco, conector o módulo)."
+
+msgid "Controls cited but not selected by the imported profile:"
+msgstr "Controles citados pero no seleccionados por el perfil importado:"
+
+#, php-format
+msgid ""
+"A profile that imports other profiles: select it together with the profiles "
+"it imports (%d files at most). The catalog is the chosen framework."
+msgstr ""
+"Un perfil que importa otros perfiles: selecciónelo junto con los perfiles "
+"que importa (%d archivos como máximo). El catálogo es el marco elegido."
+
+#, php-format
+msgid "Catalog sent: %s, the profile is applied to the chosen framework"
+msgstr "Catálogo enviado: %s, el perfil se aplica al marco elegido"
+
+msgid "Catalog: the chosen framework"
+msgstr "Catálogo: el marco elegido"
+
+msgid "Choose a CSV or OSCAL (JSON, XML or YAML) file of 2 MB at most."
+msgstr "Elija un archivo CSV u OSCAL (JSON, XML o YAML) de 2 MB como máximo."
+
+#, php-format
+msgid ""
+"Choose the OSCAL profile and the profiles it imports: %d files of 2 MB at "
+"most."
+msgstr ""
+"Elija el perfil OSCAL y los perfiles que importa: %d archivos de 2 MB como "
+"máximo."
+
+msgid "Imports of the profile (no address is opened):"
+msgstr "Importaciones del perfil (no se abre ninguna dirección):"
+
+msgid "OSCAL catalog (JSON, XML or YAML)"
+msgstr "Catálogo OSCAL (JSON, XML o YAML)"
+
+msgid "OSCAL profile (JSON, XML or YAML)"
+msgstr "Perfil OSCAL (JSON, XML o YAML)"
+
+#, php-format
+msgid "Profile sent: %s"
+msgstr "Perfil enviado: %s"
+
+#, php-format
+msgid "Profiles imported over more than %s levels."
+msgstr "Perfiles importados en más de %s niveles."
+
+#, php-format
+msgid ""
+"Several profiles are imported by no other one (%s): send only one profile "
+"and those it imports."
+msgstr ""
+"Varios perfiles no son importados por ningún otro (%s): envíe un solo perfil "
+"y los que importa."
+
+msgid "The file is not valid XML."
+msgstr "El archivo no es un XML válido."
+
+msgid "The file is not valid YAML."
+msgstr "El archivo no es un YAML válido."
+
+#, php-format
+msgid "The profile imports itself, directly or through another profile: %s"
+msgstr ""
+"El perfil se importa a sí mismo, directamente o a través de otro perfil: %s"
+
+msgid ""
+"The three official OSCAL formats are accepted, recognised from the content "
+"of the file."
+msgstr ""
+"Se aceptan los tres formatos oficiales de OSCAL, reconocidos por el "
+"contenido del archivo."
+
+msgid ""
+"XML files with a DOCTYPE or entity declaration are refused (protection "
+"against external entities)."
+msgstr ""
+"Se rechazan los archivos XML con una declaración DOCTYPE o de entidad "
+"(protección contra entidades externas)."
+
+msgid "Audits (programme, audits, findings and their corrective actions)"
+msgstr ""
+"Auditorías (programa, auditorías, hallazgos y sus acciones correctivas)"
+
+msgid "Suppliers (criticality, assessments, review dates, external posture)"
+msgstr ""
+"Proveedores (criticidad, evaluaciones, fechas de revisión, postura externa)"
+
+msgid "Business continuity (impact analysis, plans, recovery tests)"
+msgstr ""
+"Continuidad del negocio (análisis de impacto, planes, pruebas de "
+"recuperación)"
+
+msgid ""
+"An AI assistant of your choice (installed on your computer or provided by a "
+"service you trust) can read your risks, your statement of applicability, the "
+"list of your evidence, your security incidents, your audits and findings, "
+"your suppliers and your business continuity, to answer questions such as "
+"\"which high risks have no treatment?\". It uses the MCP protocol (Model "
+"Context Protocol)."
+msgstr ""
+"Un asistente de IA de su elección (instalado en su equipo o proporcionado "
+"por un servicio de confianza) puede leer sus riesgos, su declaración de "
+"aplicabilidad, la lista de sus evidencias, sus incidentes de seguridad, sus "
+"auditorías y hallazgos, sus proveedores y su continuidad del negocio, para "
+"responder a preguntas como \"¿qué riesgos altos no tienen tratamiento?\". "
+"Utiliza el protocolo MCP (Model Context Protocol)."
+
+msgid ""
+"\"Check now\" uses the last value recorded for the indicator; the daily "
+"automatic action measures it first."
+msgstr ""
+"«Comprobar ahora» usa el último valor registrado del indicador; la acción "
+"automática diaria lo mide primero."
+
+msgid "%1$d automated test(s) checked, %2$d failed."
+msgstr "%1$d prueba(s) automática(s) comprobada(s), %2$d fallida(s)."
+
+msgid "%d%% passed"
+msgstr "%d %% superadas"
+
+msgid "Add an automated test"
+msgstr "Añadir una prueba automática"
+
+msgid "Add the test"
+msgstr "Añadir la prueba"
+
+msgid ""
+"An automated test checks this control every day with a risk indicator (KRI): "
+"a GLPI saved search, data from a connector or a value entered by hand. Each "
+"day, the result (passed or failed) is kept below as evidence that the "
+"control is monitored."
+msgstr ""
+"Una prueba automática verifica este control cada día con un indicador de "
+"riesgo (KRI): una búsqueda guardada de GLPI, datos de un conector o un valor "
+"introducido a mano. Cada día, el resultado (superada o fallida) se conserva "
+"abajo como evidencia de que el control se supervisa."
+
+msgid ""
+"Analyse the cause and decide on the actions that will make the test pass "
+"again, then record them in this ticket. Nothing was corrected automatically."
+msgstr ""
+"Analice la causa y decida las acciones que harán que la prueba vuelva a "
+"superarse; regístrelas en este ticket. No se ha corregido nada "
+"automáticamente."
+
+msgid "Automated test %d"
+msgstr "Prueba automática %d"
+
+msgid "Automated test added."
+msgstr "Prueba automática añadida."
+
+msgid "Automated test checked."
+msgstr "Prueba automática comprobada."
+
+msgid "Automated test failed on control %1$s: %2$s"
+msgstr "Prueba automática fallida en el control %1$s: %2$s"
+
+msgid "Automated test of a control failed"
+msgstr "Prueba automática de un control fallida"
+
+msgid "Automated test of a control still failing"
+msgstr "Prueba automática de un control todavía fallida"
+
+msgid "Automated test saved."
+msgstr "Prueba automática guardada."
+
+msgid "Automated test settings saved."
+msgstr "Ajustes de las pruebas automáticas guardados."
+
+msgid ""
+"Automated tests are added on each control (\"Automated tests\" tab). When a "
+"test fails, the owner of its test plan is warned at once; if it is still "
+"failing after the number of days below, the CISO group is warned too. 0 "
+"never warns the CISO group."
+msgstr ""
+"Las pruebas automáticas se añaden en cada control (pestaña «Pruebas "
+"automáticas»). Cuando una prueba falla, se avisa enseguida al responsable de "
+"su plan de pruebas; si sigue fallando tras el número de días indicado abajo, "
+"también se avisa al grupo CISO. 0 no avisa nunca al grupo CISO."
+
+msgid "Automated tests of the controls"
+msgstr "Pruebas automáticas de los controles"
+
+msgid "Change the test"
+msgstr "Modificar la prueba"
+
+msgid "Checked by"
+msgstr "Comprobado por"
+
+msgid "Checks the automated tests of the controls and warns when one fails"
+msgstr ""
+"Comprueba las pruebas automáticas de los controles y avisa cuando una falla"
+
+msgid "Choose an indicator you can see, in the entity of the control."
+msgstr "Elija un indicador que pueda ver, en la entidad del control."
+
+msgid "Create a risk indicator"
+msgstr "Crear un indicador de riesgo"
+
+msgid "Days of failure"
+msgstr "Días de fallo"
+
+msgid "Delete the test"
+msgstr "Eliminar la prueba"
+
+msgid ""
+"Delete this automated test and its history? To keep the evidence, pause it "
+"instead."
+msgstr ""
+"¿Eliminar esta prueba automática y su historial? Para conservar la "
+"evidencia, póngala en pausa."
+
+msgid "Enter the threshold of the test."
+msgstr "Introduzca el umbral de la prueba."
+
+msgid "Escalate to the CISO group after (days of failure)"
+msgstr "Escalar al grupo CISO tras (días de fallo)"
+
+msgid "Escalated to the CISO group"
+msgstr "Escalado al grupo CISO"
+
+msgid "Example: every laptop is encrypted"
+msgstr "Ejemplo: todos los portátiles están cifrados"
+
+msgid "Failing since"
+msgstr "Fallida desde"
+
+msgid "Fix the cause, then check the test again, or open a corrective action."
+msgstr ""
+"Corrija la causa y vuelva a comprobar la prueba, o abra una acción "
+"correctiva."
+
+msgid "History (evidence of monitoring)"
+msgstr "Historial (evidencia de supervisión)"
+
+msgid "Indicator read"
+msgstr "Indicador leído"
+
+msgid "Indicator reserved to the people who can see it"
+msgstr "Indicador reservado a las personas que pueden verlo"
+
+msgid "No automated test on this control yet."
+msgstr "Todavía no hay ninguna prueba automática en este control."
+
+msgid "No check recorded yet."
+msgstr "Todavía no hay ninguna comprobación registrada."
+
+msgid ""
+"No indicator you can see in the entity of this control. An automated test "
+"reads a risk indicator (KRI): create one first, from a saved search, a "
+"connector or values entered by hand."
+msgstr ""
+"No hay ningún indicador visible para usted en la entidad de este control. "
+"Una prueba automática lee un indicador de riesgo (KRI): cree uno primero, a "
+"partir de una búsqueda guardada, un conector o valores introducidos a mano."
+
+msgid ""
+"No owner of the test plan yet: choose one in the \"Effectiveness tests\" tab."
+msgstr ""
+"Todavía no hay responsable del plan de pruebas: elija uno en la pestaña "
+"«Pruebas de eficacia»."
+
+msgid ""
+"Not measured: the indicator has no value yet, or no threshold for this "
+"condition. Record a value or set its orange and red thresholds on the "
+"indicator."
+msgstr ""
+"No medida: el indicador todavía no tiene valor, o no tiene umbral para esta "
+"condición. Registre un valor o defina sus umbrales naranja y rojo en el "
+"indicador."
+
+msgid ""
+"Nothing is corrected automatically: a ticket or a corrective action is only "
+"created when you click."
+msgstr ""
+"No se corrige nada automáticamente: un ticket o una acción correctiva solo "
+"se crea cuando usted hace clic."
+
+msgid ""
+"Nothing was corrected automatically. Open the \"Automated tests\" tab of the "
+"control to see the history, then create a ticket or a non-conformity if "
+"needed."
+msgstr ""
+"No se ha corregido nada automáticamente. Abra la pestaña «Pruebas "
+"automáticas» del control para ver el historial y, si es necesario, cree un "
+"ticket o una no conformidad."
+
+msgid "Open a non-conformity (corrective action)"
+msgstr "Abrir una no conformidad (acción correctiva)"
+
+msgid "Open ticket"
+msgstr "Ticket abierto"
+
+msgid "Owner of the test plan: %s"
+msgstr "Responsable del plan de pruebas: %s"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "See the risk indicators"
+msgstr "Ver los indicadores de riesgo"
+
+msgid "The automated test \"%1$s\" of control %2$s (%3$s) is failing."
+msgstr "La prueba automática «%1$s» del control %2$s (%3$s) está fallando."
+
+msgid ""
+"The automated test \"%1$s\" of control %2$s has been failing since %3$s "
+"(condition: %4$s)."
+msgstr ""
+"La prueba automática «%1$s» del control %2$s falla desde el %3$s (condición: "
+"%4$s)."
+
+msgid "The automated test has been failing since %s."
+msgstr "La prueba automática falla desde el %s."
+
+msgid "The automated test is not failing: no non-conformity was opened."
+msgstr ""
+"La prueba automática no está fallando: no se ha abierto ninguna no "
+"conformidad."
+
+msgid "The automated test is not failing: no ticket was created."
+msgstr "La prueba automática no está fallando: no se ha creado ningún ticket."
+
+msgid "The indicator is in the red"
+msgstr "El indicador está en rojo"
+
+msgid "The indicator is orange or red"
+msgstr "El indicador está en naranja o en rojo"
+
+msgid "The indicator no longer exists: delete this test or create a new one."
+msgstr "El indicador ya no existe: elimine esta prueba o cree una nueva."
+
+msgid ""
+"The red and orange levels are the thresholds of the indicator. A threshold "
+"of its own applies in the direction of the indicator and is reached from "
+"equality. The list shows the indicators you can see in the entity of the "
+"control and its sub-entities."
+msgstr ""
+"Los niveles rojo y naranja son los umbrales del indicador. Un umbral propio "
+"se aplica en el sentido del indicador y se alcanza desde la igualdad. La "
+"lista muestra los indicadores que puede ver en la entidad del control y sus "
+"subentidades."
+
+msgid "The test fails when"
+msgstr "La prueba falla cuando"
+
+msgid "The value reaches %s"
+msgstr "El valor alcanza %s"
+
+msgid "The value reaches a threshold of its own"
+msgstr "El valor alcanza un umbral propio de la prueba"
+
+msgid "Threshold of the test"
+msgstr "Umbral de la prueba"
+
+msgid "Value of"
+msgstr "Valor del"
+
+msgid "Value: %s"
+msgstr "Valor: %s"
+
+msgid "What the test checks"
+msgstr "Lo que comprueba la prueba"
+
+msgid "When a test fails, the owner of the test plan is warned."
+msgstr "Cuando una prueba falla, se avisa al responsable del plan de pruebas."
+
+msgid ""
+"When a test fails, the owner of the test plan is warned; if it still fails "
+"after %d days, the CISO group is warned too."
+msgstr ""
+"Cuando una prueba falla, se avisa al responsable del plan de pruebas; si "
+"sigue fallando tras %d días, también al grupo CISO."
+
+msgid "Automated test"
+msgid_plural "Automated tests"
+msgstr[0] "Prueba automática"
+msgstr[1] "Pruebas automáticas"
+
+msgid "%d ESET PROTECT detections waiting to be reviewed for this computer."
+msgstr ""
+"%d detecciones de ESET PROTECT pendientes de revisión para este equipo."
+
+msgid "%d computer(s) with a critical problem (attention required)"
+msgstr "%d equipo(s) con un problema crítico (intervención necesaria)"
+
+msgid "%d computer(s) with a problem to fix (attention recommended)"
+msgstr "%d equipo(s) con un problema que corregir (intervención recomendada)"
+
+msgid "%d device(s) known but not managed (enrollment pending or failed)"
+msgstr ""
+"%d dispositivo(s) conocido(s) pero no gestionado(s) (inscripción pendiente o "
+"fallida)"
+
+msgid ""
+"A computer counts as covered when it is enrolled and has synchronized with "
+"ESET PROTECT in the last %d days. The detections read this way do not carry "
+"any MITRE ATT&CK technique (ESET does not provide them in this list): add "
+"them on the incident if needed."
+msgstr ""
+"Un equipo se considera cubierto cuando está inscrito y se ha sincronizado "
+"con ESET PROTECT en los últimos %d días. Las detecciones leídas así no "
+"incluyen ninguna técnica MITRE ATT&CK (ESET no las da en esta lista): "
+"añádalas en el incidente si es necesario."
+
+msgid "Canada (CA)"
+msgstr "Canadá (CA)"
+
+msgid "Choose the region of your ESET PROTECT account."
+msgstr "Elija la región de su cuenta de ESET PROTECT."
+
+msgid ""
+"Choose the region where your ESET PROTECT console is hosted, enter the email "
+"and the password of this user, save, then click \"Test the connection\"."
+msgstr ""
+"Elija la región donde está alojada su consola de ESET PROTECT, introduzca el "
+"correo electrónico y la contraseña de este usuario, guarde y haga clic en "
+"«Probar la conexión»."
+
+msgid "Computer name in ESET PROTECT"
+msgstr "Nombre del equipo en ESET PROTECT"
+
+msgid ""
+"Connection to ESET PROTECT succeeded: %1$s managed computer(s) and %2$s "
+"detection(s) visible."
+msgstr ""
+"Conexión con ESET PROTECT correcta: %1$s equipo(s) gestionado(s) y %2$s "
+"detección(es) visibles."
+
+msgid "Detections"
+msgstr "Detecciones"
+
+msgid ""
+"ESET Connect could not be reached: check the outgoing connections of the "
+"GLPI server (HTTPS, port 443) and its proxy."
+msgstr ""
+"No se puede contactar con ESET Connect: compruebe las conexiones salientes "
+"del servidor GLPI (HTTPS, puerto 443) y su proxy."
+
+msgid "ESET Connect is still preparing the answer: the next run tries again."
+msgstr ""
+"ESET Connect aún está preparando la respuesta: la próxima ejecución lo "
+"intentará de nuevo."
+
+msgid ""
+"ESET Connect is unavailable or under maintenance: the next run tries again."
+msgstr ""
+"ESET Connect no está disponible o está en mantenimiento: la próxima "
+"ejecución lo intentará de nuevo."
+
+msgid ""
+"ESET Connect limits the number of requests (429): the next run resumes where "
+"this one stopped."
+msgstr ""
+"ESET Connect limita el número de solicitudes (429): la próxima ejecución "
+"continuará donde se detuvo esta."
+
+msgid "ESET Connect returned an error."
+msgstr "ESET Connect devolvió un error."
+
+msgid "ESET Connect sent an unexpected answer."
+msgstr "ESET Connect envió una respuesta inesperada."
+
+msgid "ESET PROTECT connector"
+msgstr "Conector de ESET PROTECT"
+
+msgid "ESET PROTECT coverage"
+msgstr "Cobertura de ESET PROTECT"
+
+msgid "ESET PROTECT detections to review"
+msgstr "Detecciones de ESET PROTECT por revisar"
+
+msgid "ESET PROTECT detections"
+msgstr "Detecciones de ESET PROTECT"
+
+msgid ""
+"ESET PROTECT knows this computer but does not manage it (enrollment not "
+"finished)."
+msgstr ""
+"ESET PROTECT conoce este equipo pero no lo gestiona (inscripción no "
+"terminada)."
+
+msgid ""
+"ESET PROTECT read: %1$d new detection(s) to review, %2$d managed computer(s)."
+msgstr ""
+"Lectura de ESET PROTECT: %1$d detección(es) nueva(s) por revisar, %2$d "
+"equipo(s) gestionado(s)."
+
+msgid "ESET PROTECT reports %d problem(s) on this computer."
+msgstr "ESET PROTECT indica %d problema(s) en este equipo."
+
+msgid "ESET PROTECT settings saved."
+msgstr "Ajustes de ESET PROTECT guardados."
+
+msgid ""
+"ESET PROTECT: reads the managed computers and new detections (read only)"
+msgstr ""
+"ESET PROTECT: lee los equipos gestionados y las nuevas detecciones (solo "
+"lectura)"
+
+msgid "ESET components: %s"
+msgstr "Componentes de ESET: %s"
+
+msgid ""
+"ESET refused the API user (401): check the email, the password, the region "
+"and that Integrations is turned on for this user."
+msgstr ""
+"ESET rechazó el usuario de la API (401): compruebe el correo electrónico, la "
+"contraseña, la región y que «Integrations» esté activado para este usuario."
+
+msgid "Email of the API user"
+msgstr "Correo electrónico del usuario de la API"
+
+msgid ""
+"Encrypted with the GLPI key, sent only to the ESET sign-in service of the "
+"region to get a one-hour token, never displayed again nor logged."
+msgstr ""
+"Cifrada con la clave de GLPI, enviada solo al servicio de inicio de sesión "
+"de ESET de la región para obtener un token de una hora, nunca se vuelve a "
+"mostrar ni se registra."
+
+msgid "Endpoint protection (ESET PROTECT)"
+msgstr "Protección del puesto (ESET PROTECT)"
+
+msgid "Enter the email and the password of the ESET API user first."
+msgstr ""
+"Introduzca primero el correo electrónico y la contraseña del usuario de la "
+"API de ESET."
+
+msgid "Entity of the detections whose computer is not found in GLPI"
+msgstr "Entidad de las detecciones cuyo equipo no se encuentra en GLPI"
+
+msgid "Europe (EU)"
+msgstr "Europa (EU)"
+
+msgid ""
+"Every hour, the detections of ESET PROTECT (malware, blocked attacks, "
+"suspicious activity...) are fetched through ESET Connect and proposed as "
+"security incidents on the EDR import screen: nothing is created without your "
+"validation. The managed computers are matched with the GLPI computers "
+"(serial number, then exact name), with their status. Nothing is ever sent to "
+"ESET (no task, no isolation, no detection resolved)."
+msgstr ""
+"Cada hora, las detecciones de ESET PROTECT (software malicioso, ataques "
+"bloqueados, actividad sospechosa...) se leen a través de ESET Connect y se "
+"proponen como incidentes de seguridad en la pantalla de importación EDR: "
+"nada se crea sin su validación. Los equipos gestionados se asocian con los "
+"equipos de GLPI (número de serie y luego nombre exacto), con su estado. "
+"Nunca se envía nada a ESET (ni tareas, ni aislamiento, ni detecciones "
+"resueltas)."
+
+msgid "Fetch automatically from ESET PROTECT"
+msgstr "Leer automáticamente ESET PROTECT"
+
+msgid ""
+"From the last reading of ESET PROTECT: a computer is covered when a device "
+"enrolled and synchronized recently is matched with it (serial number or "
+"exact name)."
+msgstr ""
+"Según la última lectura de ESET PROTECT: un equipo está cubierto cuando se "
+"le asocia un dispositivo inscrito y sincronizado recientemente (número de "
+"serie o nombre exacto)."
+
+msgid "Germany (DE)"
+msgstr "Alemania (DE)"
+
+msgid ""
+"Give this user read access only, as shown below. The new user accepts the "
+"invitation and signs in to ESET PROTECT Hub once before the API answers."
+msgstr ""
+"Dé a este usuario acceso de solo lectura, como se indica abajo. El nuevo "
+"usuario acepta la invitación e inicia sesión una vez en ESET PROTECT Hub "
+"antes de que la API responda."
+
+msgid ""
+"In ESET PROTECT Hub (or ESET Business Account), a superuser adds a dedicated "
+"user for the API and turns on \"Integrations\" for it. The superuser account "
+"itself cannot be used."
+msgstr ""
+"En ESET PROTECT Hub (o ESET Business Account), un superusuario añade un "
+"usuario dedicado a la API y activa «Integrations» para él. La propia cuenta "
+"de superusuario no puede usarse."
+
+msgid "Japan (JPN)"
+msgstr "Japón (JPN)"
+
+msgid "Location of your ESET PROTECT console."
+msgstr "Ubicación de su consola de ESET PROTECT."
+
+msgid "Managed by ESET PROTECT, no problem reported, no detection waiting."
+msgstr ""
+"Gestionado por ESET PROTECT, sin problemas indicados, sin detecciones "
+"pendientes."
+
+msgid "Managed computers"
+msgstr "Equipos gestionados"
+
+msgid "Match the managed computers with GLPI and follow their status"
+msgstr "Asociar los equipos gestionados con GLPI y seguir su estado"
+
+msgid "No ESET PROTECT computer matched this computer."
+msgstr "Ningún equipo de ESET PROTECT se ha asociado con este equipo."
+
+msgid "No ESET PROTECT detection waiting for review."
+msgstr "Ninguna detección de ESET PROTECT pendiente de revisión."
+
+msgid "Not available for this ESET account"
+msgstr "No disponible para esta cuenta de ESET"
+
+msgid "Permission of the API user"
+msgstr "Permiso del usuario de la API"
+
+msgid "Propose the detections as security incidents"
+msgstr "Proponer las detecciones como incidentes de seguridad"
+
+msgid "Region"
+msgstr "Región"
+
+msgid "Right missing: give this permission to the API user"
+msgstr "Falta un permiso: dé este permiso al usuario de la API"
+
+msgid "Sign in to ESET Connect with the API user"
+msgstr "Iniciar sesión en ESET Connect con el usuario de la API"
+
+msgid ""
+"The ESET API user is not allowed to read this information (403): give it "
+"read access to the computers (Groups & Computers: Read)."
+msgstr ""
+"El usuario de la API de ESET no tiene permiso para leer esta información "
+"(403): dele acceso de lectura a los equipos (Groups & Computers: Read)."
+
+msgid ""
+"The address of ESET Connect was refused as an internal address: check the "
+"DNS of the GLPI server."
+msgstr ""
+"La dirección de ESET Connect se rechazó como dirección interna: compruebe el "
+"DNS del servidor GLPI."
+
+msgid "The dedicated user with \"Integrations\" turned on."
+msgstr "El usuario dedicado, con «Integrations» activado."
+
+msgid ""
+"The detections read from ESET PROTECT are reviewed, and a reading can be "
+"started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr ""
+"Las detecciones leídas de ESET PROTECT se revisan, y una lectura puede "
+"lanzarse en cualquier momento, en Asistencia > Incidentes de seguridad > "
+"Importación de alertas EDR."
+
+msgid ""
+"This computer has not synchronized with ESET PROTECT recently: it may no "
+"longer be protected."
+msgstr ""
+"Este equipo no se ha sincronizado con ESET PROTECT recientemente: puede que "
+"ya no esté protegido."
+
+msgid "This information is not available for this ESET account (404)."
+msgstr "Esta información no está disponible para esta cuenta de ESET (404)."
+
+msgid ""
+"Tick the detections that deserve a security incident: each one becomes an "
+"incident with its computer and its category. ESET does not give any MITRE "
+"ATT&CK technique in this list: add it on the incident if needed. The others "
+"can be set aside. Nothing is changed in ESET PROTECT."
+msgstr ""
+"Marque las detecciones que merecen un incidente de seguridad: cada una se "
+"convierte en un incidente con su equipo y su categoría. ESET no da ninguna "
+"técnica MITRE ATT&CK en esta lista: añádala en el incidente si es necesario. "
+"Las demás pueden descartarse. No se modifica nada en ESET PROTECT."
+
+msgid ""
+"Turns on the automatic action that reads ESET PROTECT every hour. Off by "
+"default."
+msgstr ""
+"Activa la acción automática que lee ESET PROTECT cada hora. Desactivada por "
+"defecto."
+
+msgid "United States (US)"
+msgstr "Estados Unidos (US)"
+
+msgid "Set a service back to operational when its linked problem is solved"
+msgstr ""
+"Volver a poner un servicio en operativo cuando se resuelve su problema "
+"vinculado"
+
+msgid ""
+"Disabled by default: the page then only proposes it. When enabled, solving "
+"or closing the GLPI problem linked to a service turns it green at once, "
+"empties its message and warns its subscribers. The history shows it as "
+"automatic."
+msgstr ""
+"Desactivado por defecto: la página solo lo propone. Si se activa, resolver o "
+"cerrar el problema de GLPI vinculado a un servicio lo pone en verde de "
+"inmediato, vacía su mensaje y avisa a sus suscriptores. El historial lo "
+"indica como automático."
+
+msgid ""
+"Set back to operational automatically when the linked problem was solved."
+msgstr ""
+"Vuelto a operativo automáticamente al resolverse el problema vinculado."
+
+msgid ""
+"Automatic return is enabled: when the linked problem is solved, this service "
+"goes back to operational and its subscribers are warned."
+msgstr ""
+"La vuelta automática está activada: cuando se resuelve el problema "
+"vinculado, este servicio vuelve a operativo y se avisa a sus suscriptores."
+
+msgid ""
+"As soon as an outage is confirmed, set the state of the service, write a "
+"short message and link the GLPI problem that follows the outage. When the "
+"problem is solved, the page proposes to set the service back to operational, "
+"or does it alone and warns the subscribers if the automatic return is "
+"enabled in the settings. The availability measured by Uptime Kuma or Zabbix "
+"only suggests a state: nothing is changed without you."
+msgstr ""
+"En cuanto se confirme una avería, indique el estado del servicio, escriba un "
+"mensaje corto y vincule el problema de GLPI que sigue la avería. Cuando el "
+"problema se resuelve, la página propone volver a poner el servicio en "
+"operativo, o lo hace sola y avisa a los suscriptores si la vuelta automática "
+"está activada en los ajustes. La disponibilidad medida por Uptime Kuma o "
+"Zabbix solo sugiere un estado: no se cambia nada sin usted."
+
+msgid "View the non-conformity"
+msgstr "Ver la no conformidad"
