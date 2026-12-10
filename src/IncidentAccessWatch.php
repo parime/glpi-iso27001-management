@@ -142,7 +142,7 @@ class IncidentAccessWatch extends CommonGLPI
 
     public static function cronAccesswatch(CronTask $task): int
     {
-        $changes = self::check();
+        $changes = self::checkSource();
         $task->addVolume(count($changes));
 
         return $changes === [] ? 0 : 1;

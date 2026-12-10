@@ -60,7 +60,7 @@ if (isset($_POST['save_source'])) {
 } elseif (isset($_POST['check_source'])) {
     $source = new EvidenceSource();
     if ($source->getFromDBByCrit(['plugin_grcmanager_evidences_id' => $evidence->getID()])) {
-        $proposed = EvidenceSource::check($source->getID());
+        $proposed = EvidenceSource::checkSource($source->getID());
         $source->getFromDB($source->getID());
         $error = EvidenceSource::errorMessage((string) $source->fields['last_error']);
         if ($error !== '') {

@@ -117,7 +117,7 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
         $fileTime = (int) strtotime('2026-03-04 10:00:00');
         $this->drop('backups/monthly', 'backup-march.pdf', $fileTime);
         $this->drop('backups/monthly', 'run.php', $fileTime + 3600);
-        $this->assertTrue(EvidenceSource::check((int) $row['id']));
+        $this->assertTrue(EvidenceSource::checkSource((int) $row['id']));
 
         $row = $this->sourceRow($evidence);
         $this->assertSame('backup-march.pdf', $row['proposed_name']);
@@ -136,9 +136,9 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
         $this->assertNull($row['proposed_date']);
 
         // Le même fichier n'est plus proposé ; un fichier plus récent l'est, puis peut être écarté.
-        $this->assertFalse(EvidenceSource::check((int) $row['id']));
+        $this->assertFalse(EvidenceSource::checkSource((int) $row['id']));
         $this->drop('backups/monthly', 'backup-april.pdf', (int) strtotime('2026-04-04 10:00:00'));
-        $this->assertTrue(EvidenceSource::check((int) $row['id']));
+        $this->assertTrue(EvidenceSource::checkSource((int) $row['id']));
         $this->assertTrue(EvidenceSource::dismiss($evidence));
         $evidence->getFromDB($evidence->getID());
         $this->assertSame('2026-06-02', $evidence->fields['valid_until'], 'Écarter ne change pas la preuve.');

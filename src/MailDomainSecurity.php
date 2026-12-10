@@ -522,7 +522,7 @@ class MailDomainSecurity extends CommonGLPI
         }
         $count = 0;
         foreach (array_slice(self::domains(), 0, self::MAX_CHECK_ALL) as $row) {
-            if (self::check((int) $row['id'], $reader)) {
+            if (self::checkSource((int) $row['id'], $reader)) {
                 $count++;
             }
         }

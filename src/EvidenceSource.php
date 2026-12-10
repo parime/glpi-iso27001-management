@@ -278,7 +278,7 @@ class EvidenceSource extends CommonDBTM
      *
      * @param (\Closure(): ?EntraGraphClient)|null $client
      */
-    public static function check(int $sourceId, ?\Closure $client = null): bool
+    public static function checkSource(int $sourceId, ?\Closure $client = null): bool
     {
         $source = new self();
         if (!$source->getFromDB($sourceId)) {
@@ -582,7 +582,7 @@ class EvidenceSource extends CommonDBTM
             ]) as $row
         ) {
             $run['sources']++;
-            if (self::check((int) $row['id'], $shared)) {
+            if (self::checkSource((int) $row['id'], $shared)) {
                 $run['proposals']++;
             }
             $source = new self();
