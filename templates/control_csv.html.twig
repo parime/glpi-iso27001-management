@@ -48,7 +48,7 @@
 {% if can_edit %}
   <form method="post" action="{{ path('/plugins/grcmanager/front/control.csv.php') }}" enctype="multipart/form-data" class="card">
     <div class="card-body">
-      <h3 class="card-title">{{ __('Import a modified CSV', 'grcmanager') }}</h3>
+      <h2 class="card-title">{{ __('Import a modified CSV', 'grcmanager') }}</h2>
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <input type="file" name="soa_file" accept=".csv" class="form-control mb-2" required aria-label="{{ __('CSV file', 'grcmanager') }}" aria-describedby="grc-soa-csv-hint">
       <small class="form-hint d-block mb-2" id="grc-soa-csv-hint">

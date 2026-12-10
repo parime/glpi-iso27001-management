@@ -114,6 +114,39 @@ CORE += ['input.input.form-control:not([name])']
 # contenu aussi, l'encadré lui-même étant dans le périmètre du contraste ci-dessus.
 CORE += ['.alert:has(.disable-dashboard-demo)', '.alert:has(.disable-dashboard-demo) > *']
 
+# Issue #1072 : rubrique « Réglementaire et vie privée » (registres, calendrier de conformité, transferts
+# et formulaires de création), ajoutée en fin de PAGES. Le contraste y est vérifié sur tout le contenu
+# du plugin (classe grcmanager-regpriv, et cartes des formulaires génériques qui la portent), et
+# l'ordre des titres (heading-order, règle « moderate » pour axe-core) y est contrôlé.
+REGPRIV_PAGES = [
+    'officialcontact.php', 'processingactivity.php', 'complianceobligation.php', 'databreach.php',
+    'datasubjectrequest.php', 'breachexposure.php', 'complianceevent.php', 'compliancecalendar.php',
+    'transferassessment.php', 'subprocessor.php', 'processingactivity.form.php', 'datasubjectrequest.form.php',
+    'databreach.form.php', 'complianceobligation.form.php', 'complianceevent.form.php',
+    'transferassessment.form.php', 'subprocessor.form.php',
+]
+PAGES += REGPRIV_PAGES
+CONTRAST_SCOPE += ['.grcmanager-regpriv', 'main#page:has(.grcmanager-regpriv) .card-body']
+# Champ de date flatpickr de GLPI 11 : déjà exclu ci-dessus (CORE, #1066).
+# Ordre des titres : pas sur les formulaires génériques, dont l'en-tête (h3) et les sections
+# (fields.smallTitle, toujours h4) viennent du cœur de GLPI 11 ; ni sur les titres d'alerte h4 du cœur.
+HEADING_PAGES_1072 = [n for n in REGPRIV_PAGES if not n.endswith('.form.php')]
+HEADINGS_RUN = """async (core) => {
+  const r = await axe.run({exclude: core.concat(['h4.alert-title']).map(s => [s])}, {
+    runOnly: {type: 'rule', values: ['heading-order']}, resultTypes: ['violations']});
+  return r.violations.map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
+}"""
+
+# Issue #1070 : rubrique « Mesures et SoA ». Pages de la rubrique en plus, contraste vérifié sur tout
+# le contenu marqué grcmanager-controls (boutons compris, en clair comme en sombre) et taille des
+# cibles (WCAG 2.5.8) dans ce même contenu.
+PAGES += [
+    'doraregister.php', 'controltest.php', 'evidence.php', 'controlblocker.php', 'coveragerule.php',
+    'soaapproval.php', 'customframework.php',
+]
+CONTRAST_SCOPE += ['.grcmanager-controls']
+SCOPED_RULES = {'target-size': ['.grcmanager-controls']}
+
 
 def axe_source():
     with urllib.request.urlopen(AXE_URL, timeout=60) as resp:
@@ -123,14 +156,22 @@ def axe_source():
     return data.decode('utf-8')
 
 
-RUN = """async ([core, rules, scope, extra]) => {
+RUN = """async ([core, rules, scope, extra, scoped]) => {
   const headings = document.querySelectorAll('h1').length;
   const structural = await axe.run({exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: rules.concat(extra)}, resultTypes: ['violations']});
   const present = scope.filter(s => document.querySelector(s));
   const contrast = present.length ? await axe.run({include: present.map(s => [s]), exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: ['color-contrast']}, resultTypes: ['violations']}) : {violations: []};
-  const found = structural.violations.concat(contrast.violations)
+  let scopedFound = [];
+  for (const [rule, sels] of Object.entries(scoped)) {
+    const where = sels.filter(s => document.querySelector(s));
+    if (where.length) {
+      scopedFound = scopedFound.concat((await axe.run({include: where.map(s => [s]), exclude: core.map(s => [s])}, {
+        runOnly: {type: 'rule', values: [rule]}, resultTypes: ['violations']})).violations);
+    }
+  }
+  const found = structural.violations.concat(contrast.violations, scopedFound)
     .filter(v => v.impact === 'serious' || v.impact === 'critical' || extra.includes(v.id))
     .map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
   if (headings !== 1) {
@@ -168,9 +209,13 @@ def main():
             page.add_script_tag(content=axe)
             scope = CONTRAST_SCOPE + (DARK_SCOPE if THEME != 'default' else [])
             extra = ['heading-order'] if name in HEADING_PAGES else []
-            for v in page.evaluate(RUN, [CORE, RULES, scope, extra]):
+            for v in page.evaluate(RUN, [CORE, RULES, scope, extra, SCOPED_RULES]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
+            # Issue #1072 : ordre des titres sur les pages de la rubrique « Réglementaire et vie privée ».
+            if name in HEADING_PAGES_1072:
+                for v in page.evaluate(HEADINGS_RUN, CORE):
+                    failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
         browser.close()
     for line in failures:
         print('::error::accessibilité, thème %s : %s' % (THEME, line))

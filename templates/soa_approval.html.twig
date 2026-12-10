@@ -15,7 +15,7 @@
 {# Issue #112 : approbation de la Déclaration d'Applicabilité par la direction. #}
 
 {% if can_read %}
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-controls">
   <div class="card-body d-flex align-items-center gap-3">
     {% if state == 'up_to_date' %}
       <span class="badge bg-green-lt fs-5"><i class="ti ti-circle-check me-1"></i>{{ __('SoA approved', 'grcmanager') }}</span>
@@ -36,7 +36,7 @@
 
 {% for version in my_pending %}
   <div class="card mb-3 border-primary">
-    <div class="card-header"><h3 class="card-title"><i class="ti ti-signature me-2"></i>{{ __('Version %d is awaiting your approval', 'grcmanager')|format(version.version) }}</h3>
+    <div class="card-header"><h2 class="card-title"><i class="ti ti-signature me-2"></i>{{ __('Version %d is awaiting your approval', 'grcmanager')|format(version.version) }}</h2>
       {% if version.on_behalf_of %}<div class="ms-auto">{{ include('@grcmanager/_delegation_on_behalf.html.twig', {name: version.on_behalf_name, until: version.absent_until}) }}</div>{% endif %}</div>
     <div class="card-body">
       <p>{{ __('Requested by %s.', 'grcmanager')|format(version.requested_by) }} {{ version.comment }}</p>
@@ -59,7 +59,7 @@
 
 {% if can_request %}
   <div class="card mb-3">
-    <div class="card-header"><h3 class="card-title"><i class="ti ti-send me-2"></i>{{ __('Have the SoA approved by management', 'grcmanager') }}</h3></div>
+    <div class="card-header"><h2 class="card-title"><i class="ti ti-send me-2"></i>{{ __('Have the SoA approved by management', 'grcmanager') }}</h2></div>
     <div class="card-body">
       <p class="text-muted">{{ __('Freezes the current SoA into a dated PDF (kept in GLPI documents with its SHA-256 fingerprint), then sends it to the chosen approvers. Each approves from their own GLPI session; the PDF also includes a handwritten signature block. Any later change to the SoA will require a new version.', 'grcmanager') }}</p>
       <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/soaapproval.php">
@@ -81,7 +81,7 @@
 
 {% if can_read %}
 <div class="card">
-  <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Version history', 'grcmanager') }}</h3></div>
+  <div class="card-header"><h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Version history', 'grcmanager') }}</h2></div>
   <div class="card-body p-0">
     {% if history is empty %}
       <p class="text-muted p-3 mb-0">{{ __('No version yet.', 'grcmanager') }}</p>
