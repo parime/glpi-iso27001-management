@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d application(s) analysed (%2$d project(s) out of %3$d)"
+msgstr "%1$d applicazione/i analizzata/e (%2$d progetto/i su %3$d)"
+
+msgid "%1$d findings: the %2$d most urgent are shown."
+msgstr "%1$d risultati: sono mostrati i %2$d più urgenti."
+
+msgid "%1$d medium, %2$d low"
+msgstr "%1$d medie, %2$d basse"
+
+msgid "%1$d project(s) read, %2$d not linked to an application yet."
+msgstr "%1$d progetto/i letto/i, %2$d non ancora collegato/i a un'applicazione."
+
+msgid "%d blocking policy violation(s)"
+msgstr "%d violazione/i bloccante/i delle regole"
+
+msgid "%d blocking violation(s)"
+msgstr "%d violazione/i bloccante/i"
+
+msgid "%d known exploited (KEV)"
+msgstr "%d sfruttata/e nota/e (KEV)"
+
+msgid "%d not analysed"
+msgstr "%d non analizzato/i"
+
+msgid "%d open critical or high finding(s)"
+msgstr "%d risultato/i critico/i o alto/i aperto/i"
+
+msgid "%d open finding(s)"
+msgstr "%d risultato/i aperto/i"
+
+msgid "%d project(s) not linked to an application"
+msgstr "%d progetto/i non collegato/i a un'applicazione"
+
+msgid "%d violation(s)"
+msgstr "%d violazione/i"
+
+msgid "Address not found: enter the address of the API server (the one that serves /api/version)."
+msgstr "Indirizzo non trovato: inserisci l'indirizzo del server API (quello che risponde a /api/version)."
+
+msgid "Address of the API server"
+msgstr "Indirizzo del server API"
+
+msgid "Address refused: enter an https:// address without user name, parameters or fragment (http:// only for a declared test laboratory)."
+msgstr "Indirizzo rifiutato: inserisci un indirizzo https:// senza nome utente, parametri né frammento (http:// solo per un laboratorio di test dichiarato)."
+
+msgid "Analysis in Dependency-Track"
+msgstr "Analisi in Dependency-Track"
+
+msgid "Applications (Dependency-Track)"
+msgstr "Applicazioni (Dependency-Track)"
+
+msgid "Ask your developers and suppliers for the SBOM of each delivered version and load it into Dependency-Track: the analysis then covers the code you did not write."
+msgstr "Chiedi ai tuoi sviluppatori e fornitori lo SBOM di ogni versione consegnata e caricalo in Dependency-Track: l'analisi copre allora il codice che non hai scritto tu."
+
+msgid "Blocking"
+msgstr "Bloccante"
+
+msgid "Broken policies"
+msgstr "Regole violate"
+
+msgid "Click \"Read now\" to fetch the list of projects."
+msgstr "Fai clic su «Leggi ora» per recuperare l'elenco dei progetti."
+
+msgid "Connection to Dependency-Track %1$s succeeded: %2$s active project(s) visible."
+msgstr "Connessione a Dependency-Track %1$s riuscita: %2$s progetto/i attivo/i visibile/i."
+
+msgid "Dependency-Track analyses the software bills of materials (SBOM) of your applications and finds their vulnerable components. Once a day, the plugin reads the projects, their findings with the analysis decisions and EPSS, and the policy violations. Each project is then linked to a GLPI application, in its \"SBOM and VEX\" tab. Nothing is ever sent to Dependency-Track (no analysis, no suppression, no upload)."
+msgstr "Dependency-Track analizza le distinte base del software (SBOM) delle tue applicazioni e ne trova i componenti vulnerabili. Una volta al giorno, il plugin legge i progetti, i loro risultati con le decisioni di analisi e l'EPSS, e le violazioni delle regole. Ogni progetto viene poi collegato a un'applicazione GLPI, nella sua scheda «SBOM e VEX». Nulla viene mai inviato a Dependency-Track (nessuna analisi, soppressione o caricamento)."
+
+msgid "Dependency-Track analysis"
+msgstr "Analisi Dependency-Track"
+
+msgid "Dependency-Track answered with an unexpected error."
+msgstr "Dependency-Track ha risposto con un errore imprevisto."
+
+msgid "Dependency-Track asked to slow down: the reading will resume later."
+msgstr "Dependency-Track ha chiesto di rallentare: la lettura riprenderà più tardi."
+
+msgid "Dependency-Track could not be reached: check the address, the proxy of GLPI and the certificate."
+msgstr "Dependency-Track non è raggiungibile: verifica l'indirizzo, il proxy di GLPI e il certificato."
+
+msgid "Dependency-Track is temporarily unavailable: try again later."
+msgstr "Dependency-Track è temporaneamente non disponibile: riprova più tardi."
+
+msgid "Dependency-Track project linked."
+msgstr "Progetto Dependency-Track collegato."
+
+msgid "Dependency-Track project unlinked."
+msgstr "Progetto Dependency-Track scollegato."
+
+msgid "Dependency-Track read: %1$d project(s), %2$d finding(s), %3$d policy violation(s)."
+msgstr "Lettura di Dependency-Track: %1$d progetto/i, %2$d risultato/i, %3$d violazione/i delle regole."
+
+msgid "Dependency-Track refused the API key: check it, or create a new one for the team."
+msgstr "Dependency-Track ha rifiutato la chiave API: verificala o creane una nuova per il team."
+
+msgid "Dependency-Track settings saved."
+msgstr "Impostazioni di Dependency-Track salvate."
+
+msgid "Dependency-Track: reads the projects, findings and policy violations (read only)"
+msgstr "Dependency-Track: legge i progetti, i risultati e le violazioni delle regole (sola lettura)"
+
+msgid "Encrypted with the GLPI key, sent only in the X-Api-Key header to this server, never displayed again nor logged."
+msgstr "Cifrata con la chiave di GLPI, inviata solo nell'intestazione X-Api-Key a questo server, mai più mostrata né registrata."
+
+msgid "Enter the address of the API server (the one that answers /api/version), paste the key, save, then click \"Test the connection\"."
+msgstr "Inserisci l'indirizzo del server API (quello che risponde a /api/version), incolla la chiave, salva, poi fai clic su «Prova la connessione»."
+
+msgid "Enter the address of the Dependency-Track API server and an API key first."
+msgstr "Inserisci prima l'indirizzo del server API di Dependency-Track e una chiave API."
+
+msgid "Exploitable"
+msgstr "Sfruttabile"
+
+msgid "Generate an API key for this team and copy it at once: Dependency-Track does not show it again."
+msgstr "Genera una chiave API per questo team e copiala subito: Dependency-Track non la mostra più."
+
+msgid "HTTPS only. With the \"bundled\" image, it is the address of the web interface."
+msgstr "Solo HTTPS. Con l'immagine «bundled», è l'indirizzo dell'interfaccia web."
+
+msgid "In Dependency-Track, Administration > Access Management > Teams: create a team for GLPI and give it only the three read permissions below."
+msgstr "In Dependency-Track, Administration > Access Management > Teams: crea un team per GLPI e assegnagli solo i tre permessi di lettura qui sotto."
+
+msgid "In triage"
+msgstr "In valutazione"
+
+msgid "Latest version: %s"
+msgstr "Ultima versione: %s"
+
+msgid "Link a Dependency-Track project"
+msgstr "Collega un progetto Dependency-Track"
+
+msgid "Link each project to its application, and start a reading at any time, in the \"SBOM and VEX\" tab of the application. The open findings also appear on the \"Fleet vulnerabilities\" page."
+msgstr "Collega ogni progetto alla sua applicazione, e avvia una lettura in qualsiasi momento, nella scheda «SBOM e VEX» dell'applicazione. I risultati aperti compaiono anche nella pagina «Vulnerabilità del parco»."
+
+msgid "List the projects and their metrics"
+msgstr "Elencare i progetti e le loro metriche"
+
+msgid "No Dependency-Track project is linked to this application."
+msgstr "Nessun progetto Dependency-Track è collegato a questa applicazione."
+
+msgid "No finding for the linked projects."
+msgstr "Nessun risultato per i progetti collegati."
+
+msgid "No open finding for the applications linked to a Dependency-Track project."
+msgstr "Nessun risultato aperto per le applicazioni collegate a un progetto Dependency-Track."
+
+msgid "Not analysed"
+msgstr "Non analizzato"
+
+msgid "Not available on this server"
+msgstr "Non disponibile su questo server"
+
+msgid "Not read yet"
+msgstr "Non ancora letto"
+
+msgid "OWASP Dependency-Track connector"
+msgstr "Connettore OWASP Dependency-Track"
+
+msgid "Open in Dependency-Track"
+msgstr "Apri in Dependency-Track"
+
+msgid "Permission missing: give it to the team of the key"
+msgstr "Permesso mancante: assegnalo al team della chiave"
+
+msgid "Permission of the team"
+msgstr "Permesso del team"
+
+msgid "Project"
+msgstr "Progetto"
+
+msgid "Projects of Dependency-Track linked to this application: their components are analysed there continuously. The findings, their analysis decisions and the broken policies are shown here as read; change them in Dependency-Track."
+msgstr "Progetti di Dependency-Track collegati a questa applicazione: i loro componenti vi sono analizzati in continuo. I risultati, le loro decisioni di analisi e le regole violate sono mostrati qui così come letti; modificali in Dependency-Track."
+
+msgid "Read Dependency-Track automatically"
+msgstr "Leggi Dependency-Track automaticamente"
+
+msgid "Read the findings and the analysis decisions"
+msgstr "Leggere i risultati e le decisioni di analisi"
+
+msgid "Read the policy violations"
+msgstr "Leggere le violazioni delle regole"
+
+msgid "SBOM received on %s"
+msgstr "SBOM ricevuto il %s"
+
+msgid "Software composition analysis (Dependency-Track)"
+msgstr "Analisi della composizione del software (Dependency-Track)"
+
+msgid "Suppressed"
+msgstr "Soppresso"
+
+msgid "Team of the key: %s"
+msgstr "Team della chiave: %s"
+
+msgid "Test laboratory: also accept an http:// address"
+msgstr "Laboratorio di test: accetta anche un indirizzo http://"
+
+msgid "The address is on an internal network: allow internal addresses in the General tab of the plugin settings."
+msgstr "L'indirizzo è su una rete interna: autorizza gli indirizzi interni nella scheda Generale delle impostazioni del plugin."
+
+msgid "The answer of Dependency-Track could not be read."
+msgstr "Impossibile leggere la risposta di Dependency-Track."
+
+msgid "The key can also change Dependency-Track: give its team the read permissions only."
+msgstr "La chiave consente anche di modificare Dependency-Track: assegna al suo team solo i permessi di lettura."
+
+msgid "The project with the same name as the application is proposed."
+msgstr "Viene proposto il progetto con lo stesso nome dell'applicazione."
+
+msgid "The team of the API key lacks a permission: see the table of prerequisites."
+msgstr "Al team della chiave API manca un permesso: vedi la tabella dei prerequisiti."
+
+msgid "This key can also change Dependency-Track (%s). The plugin never uses these permissions: remove them from the team."
+msgstr "Questa chiave consente anche di modificare Dependency-Track (%s). Il plugin non usa mai questi permessi: toglili al team."
+
+msgid "This project is already linked to another application: unlink it there first."
+msgstr "Questo progetto è già collegato a un'altra applicazione: scollegalo prima lì."
+
+msgid "Turns on the automatic action that reads Dependency-Track once a day. Off by default."
+msgstr "Attiva l'azione automatica che legge Dependency-Track una volta al giorno. Disattivata per impostazione predefinita."
+
+msgid "Vulnerability %1$s in %2$s (%3$s)"
+msgstr "Vulnerabilità %1$s in %2$s (%3$s)"
+
+msgid "Vulnerable component found by Dependency-Track in the software bill of materials of the application %s. Update the component, or record the analysis decision in Dependency-Track."
+msgstr "Componente vulnerabile trovato da Dependency-Track nella distinta base del software dell'applicazione %s. Aggiorna il componente o registra la decisione di analisi in Dependency-Track."
+
+msgid "Vulnerable components of your applications, found by Dependency-Track in their SBOM. Fixed, false positive or not affected findings are hidden. Read only: the analysis decisions are taken in Dependency-Track."
+msgstr "Componenti vulnerabili delle tue applicazioni, trovati da Dependency-Track nel loro SBOM. I risultati corretti, falsi positivi o non interessati sono nascosti. Sola lettura: le decisioni di analisi si prendono in Dependency-Track."
+
+msgid "Without HTTPS the key travels unencrypted. Only for a test server on an isolated network, never in production."
+msgstr "Senza HTTPS la chiave viaggia in chiaro. Solo per un server di test su una rete isolata, mai in produzione."

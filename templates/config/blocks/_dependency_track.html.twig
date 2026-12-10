@@ -1,0 +1,149 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1442 : connecteur OWASP Dependency-Track en lecture seule (voir DependencyTrackBlock,
+   DependencyTrack). La clé d'API n'est jamais renvoyée au navigateur : le champ reste vide, un
+   badge indique si elle est enregistrée. Réglages seulement : la lecture à la demande et les
+   résultats sont dans l'onglet « SBOM et VEX » des applications et dans « Vulnérabilités du parc ». #}
+{% set dt = dtrack %}
+{% set disabled = can_edit_config ? '' : 'disabled' %}
+<div class="card mb-3" id="grc-dependency-track-config">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-radar-2"></i>{{ __('OWASP Dependency-Track connector', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if dt.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+      {% if dt.server.version %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(dt.server.version) }}</span>
+      {% endif %}
+    </h4>
+    <p class="text-muted">
+      {{ __('Dependency-Track analyses the software bills of materials (SBOM) of your applications and finds their vulnerable components. Once a day, the plugin reads the projects, their findings with the analysis decisions and EPSS, and the policy violations. Each project is then linked to a GLPI application, in its "SBOM and VEX" tab. Nothing is ever sent to Dependency-Track (no analysis, no suppression, no upload).', 'grcmanager') }}
+    </p>
+    <p class="small mb-1"><strong>{{ __('Before you start', 'grcmanager') }}</strong></p>
+    <ol class="small text-muted">
+      <li>{{ __('In Dependency-Track, Administration > Access Management > Teams: create a team for GLPI and give it only the three read permissions below.', 'grcmanager') }}</li>
+      <li>{{ __('Generate an API key for this team and copy it at once: Dependency-Track does not show it again.', 'grcmanager') }}</li>
+      <li>{{ __('Enter the address of the API server (the one that answers /api/version), paste the key, save, then click "Test the connection".', 'grcmanager') }}</li>
+    </ol>
+    {% set check_labels = {
+      'projects': __('List the projects and their metrics', 'grcmanager'),
+      'findings': __('Read the findings and the analysis decisions', 'grcmanager'),
+      'violations': __('Read the policy violations', 'grcmanager'),
+    } %}
+    <div class="table-responsive mb-3">
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: dt.checks,
+        check_labels: check_labels,
+        hint_id: 'grc-dtrack-checks-hint',
+        permission_header: __('Permission of the team', 'grcmanager'),
+        missing_label: __('Permission missing: give it to the team of the key', 'grcmanager'),
+        unavailable_label: __('Not available on this server', 'grcmanager'),
+      }, with_context = false) }}
+      {% if dt.server.team %}
+        <p class="form-hint mb-1"><i class="ti ti-users me-1"></i>{{ __('Team of the key: %s', 'grcmanager')|format(dt.server.team) }}</p>
+      {% endif %}
+      {% if dt.server.extra is not empty %}
+        <div class="alert alert-warning small py-2 mb-1">
+          <i class="ti ti-alert-triangle me-1"></i>{{ __('This key can also change Dependency-Track (%s). The plugin never uses these permissions: remove them from the team.', 'grcmanager')|format(dt.server.extra|join(', ')) }}
+        </div>
+      {% endif %}
+    </div>
+    {% if not dt.allow_private %}
+      <div class="alert alert-info small py-2">
+        <i class="ti ti-info-circle me-1"></i>{{ __('A server on an internal address (private network) is refused by default: an administrator can allow internal addresses in the plugin configuration.', 'grcmanager') }}
+        <a href="#grc-outgoing-http">{{ __('Outgoing connections', 'grcmanager') }}</a>
+      </div>
+    {% endif %}
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-2">
+        <input type="hidden" name="dtrack_enabled" value="0">
+        <input type="checkbox" class="form-check-input" role="switch" id="grc-dtrack-enabled" name="dtrack_enabled" value="1" {{ dt.enabled ? 'checked' }} {{ disabled }}>
+        <label class="form-check-label" for="grc-dtrack-enabled">{{ __('Read Dependency-Track automatically', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Turns on the automatic action that reads Dependency-Track once a day. Off by default.', 'grcmanager') }}</div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label" for="grc-dtrack-url"><i class="ti ti-world me-1"></i>{{ __('Address of the API server', 'grcmanager') }}</label>
+          <input type="url" class="form-control" id="grc-dtrack-url" name="dtrack_url" value="{{ dt.url }}" maxlength="255" placeholder="https://dtrack.example.test" autocomplete="off" {{ disabled }}>
+          <div class="form-hint">{{ __('HTTPS only. With the "bundled" image, it is the address of the web interface.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="grc-dtrack-key"><i class="ti ti-key me-1"></i>{{ __('API key', 'grcmanager') }}</label>
+          <input type="password" class="form-control" id="grc-dtrack-key" name="dtrack_api_key" value="" autocomplete="new-password" placeholder="{{ dt.has_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}>
+          <div class="form-hint">
+            {% if dt.has_key %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Key saved', 'grcmanager') }}</span>{% endif %}
+            {{ __('Encrypted with the GLPI key, sent only in the X-Api-Key header to this server, never displayed again nor logged.', 'grcmanager') }}
+          </div>
+          {% if dt.has_key %}
+            <div class="form-check mt-1">
+              <input type="checkbox" class="form-check-input" id="grc-dtrack-clear" name="dtrack_clear_key" value="1" {{ disabled }}>
+              <label class="form-check-label" for="grc-dtrack-clear">{{ __('Delete the saved key', 'grcmanager') }}</label>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="form-check mt-2">
+        <input type="checkbox" class="form-check-input" id="grc-dtrack-http" name="dtrack_allow_http" value="1" {{ dt.allow_http ? 'checked' }} {{ disabled }}>
+        <label class="form-check-label" for="grc-dtrack-http">{{ __('Test laboratory: also accept an http:// address', 'grcmanager') }}</label>
+        <div class="form-hint text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Without HTTPS the key travels unencrypted. Only for a test server on an isolated network, never in production.', 'grcmanager') }}</div>
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        <label class="form-label" for="grc-dtrack-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-dtrack-timeout" name="dtrack_timeout" value="{{ dt.timeout }}" min="{{ dt.timeout_min }}" max="{{ dt.timeout_max }}" step="1" required {{ disabled }}>
+        <div class="form-hint">{{ __('How long to wait for each answer before giving up (%1$d seconds by default, from %2$d to %3$d).', 'grcmanager')|format(dt.timeout_default, dt.timeout_min, dt.timeout_max) }}</div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button type="submit" name="save_dtrack" class="btn btn-primary">{{ __('Save') }}</button>
+          {% if dt.configured %}
+            <button type="submit" name="test_dtrack" class="btn btn-outline-secondary"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+
+    {% if dt.cron_url %}
+      <div class="form-hint mt-2">
+        <i class="ti ti-clock me-1"></i>{{ __('Automatic action', 'grcmanager') }} :
+        {% if dt.cron_active %}
+          <span class="badge bg-success-subtle text-success-emphasis">{{ __('active', 'grcmanager') }}</span>
+        {% else %}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('disabled', 'grcmanager') }}</span>
+        {% endif %}
+        <a href="{{ dt.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+      </div>
+    {% endif %}
+
+    {% if dt.last_run %}
+      <p class="mt-3 mb-1">
+        <i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(dt.last_run.date) }}
+        {% if dt.last_run.steps.error is empty %}
+          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
+        {% else %}
+          <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ dt.error_labels[dt.last_run.steps.error] ?? dt.last_run.steps.error }}</span>
+        {% endif %}
+      </p>
+      <p class="small text-muted mb-1">{{ __('%1$d project(s) read, %2$d not linked to an application yet.', 'grcmanager')|format(dt.projects, dt.unlinked) }}</p>
+    {% endif %}
+    <p class="form-hint mt-2 mb-0">
+      <i class="ti ti-info-circle me-1"></i>{{ __('Link each project to its application, and start a reading at any time, in the "SBOM and VEX" tab of the application. The open findings also appear on the "Fleet vulnerabilities" page.', 'grcmanager') }}
+    </p>
+  </div>
+</div>

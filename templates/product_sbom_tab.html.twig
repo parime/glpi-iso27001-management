@@ -30,6 +30,11 @@
       <a href="{{ register_url }}">{{ __('Open the register', 'grcmanager') }}</a>
    </p>
 
+   {# Issue #1442 : projets Dependency-Track rattachés, constats et règles enfreintes. #}
+   {% if dtrack is defined and dtrack is not null %}
+      {% include '@grcmanager/_dependency_track_application.html.twig' %}
+   {% endif %}
+
    {% if can_edit %}
       <div class="row g-3 mb-3">
          <div class="col-lg-6">

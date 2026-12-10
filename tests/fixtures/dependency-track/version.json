@@ -1,0 +1,13 @@
+{
+  "version": "4.14.8",
+  "timestamp": "2026-12-09T22:19:36Z",
+  "framework": {
+    "name": "Alpine",
+    "version": "3.11.0",
+    "timestamp": "2026-12-09T21:33:43Z",
+    "uuid": "74a99a0c-3a9d-4394-a1b2-e5e927ad9991"
+  },
+  "application": "Dependency-Track",
+  "uuid": "38c7ca1b-6f5b-4fa2-a745-3e18bcc53b2d",
+  "systemUuid": "1e6f1e5d-f6b9-41d2-b689-4aa9a304b37e"
+}

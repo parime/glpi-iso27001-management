@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1442 : preuves Dependency-Track sur les mesures A.8.28 (codage sécurisé) et A.8.30
+   (développement externalisé). Reçoit evidence (DependencyTrack::evidence()). #}
+<div id="grc-dependency-track-evidence">
+   <span class="badge {{ evidence.linked > 0 ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis' }} me-1"><i class="ti ti-apps me-1"></i>{{ __('%1$d application(s) analysed (%2$d project(s) out of %3$d)', 'grcmanager')|format(evidence.applications, evidence.linked, evidence.projects) }}</span>
+   <span class="badge {{ evidence.critical > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-alert-octagon me-1"></i>{{ __('%d open critical or high finding(s)', 'grcmanager')|format(evidence.critical) }}</span>
+   <span class="badge {{ evidence.unanalysed > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-help-hexagon me-1"></i>{{ __('%d not analysed', 'grcmanager')|format(evidence.unanalysed) }}</span>
+   {% if evidence.kev > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis me-1"><i class="ti ti-flame me-1"></i>{{ __('%d known exploited (KEV)', 'grcmanager')|format(evidence.kev) }}</span>{% endif %}
+   <span class="badge {{ evidence.fail > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-gavel me-1"></i>{{ __('%d blocking policy violation(s)', 'grcmanager')|format(evidence.fail) }}</span>
+   {% if evidence.code == 'A.8.30' %}
+      <div class="small text-muted mt-1">{{ __('Ask your developers and suppliers for the SBOM of each delivered version and load it into Dependency-Track: the analysis then covers the code you did not write.', 'grcmanager') }}</div>
+   {% endif %}
+   <span class="small text-muted me-2">{{ evidence.last_run ? __('Last read: %s', 'grcmanager')|format(evidence.last_run) : __('Not read yet', 'grcmanager') }}</span>
+   <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>

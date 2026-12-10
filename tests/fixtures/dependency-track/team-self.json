@@ -1,0 +1,18 @@
+{
+  "uuid": "6eab18fe-41cc-4e7d-a3cc-2e8ac4a65bbb",
+  "name": "Equipe GLPI lecture seule",
+  "permissions": [
+    {
+      "name": "VIEW_POLICY_VIOLATION",
+      "description": "Provides the ability to view policy violations"
+    },
+    {
+      "name": "VIEW_PORTFOLIO",
+      "description": "Provides the ability to view the portfolio of projects, components, and licenses"
+    },
+    {
+      "name": "VIEW_VULNERABILITY",
+      "description": "Provides the ability to view the vulnerabilities projects are affected by"
+    }
+  ]
+}
