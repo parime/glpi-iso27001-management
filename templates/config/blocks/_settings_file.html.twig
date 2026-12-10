@@ -30,7 +30,7 @@
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <div class="fw-bold mb-1">{{ __('Export', 'grcmanager') }}</div>
           <p class="small text-muted mb-2">{{ __('Passwords, tokens and keys are replaced by a marker: importing the file keeps the value in place.', 'grcmanager') }}</p>
-          <button type="submit" name="export_settings" value="1" class="btn btn-outline-primary">
+          <button type="submit" name="export_settings_file" value="1" class="btn btn-outline-primary">
             <i class="ti ti-download me-1"></i>{{ __('Export the settings', 'grcmanager') }}
           </button>
         </form>
@@ -42,7 +42,7 @@
           <p class="small text-muted mb-2">{{ __('Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied.', 'grcmanager') }}</p>
           <div class="input-group" style="max-width: 36rem">
             <input type="file" id="grc-settings-file-input" name="settings_file" accept=".yaml,.yml,text/yaml" class="form-control" required>
-            <button type="submit" name="preview_settings" value="1" class="btn btn-primary">
+            <button type="submit" name="preview_settings_file" value="1" class="btn btn-primary">
               <i class="ti ti-file-search me-1"></i>{{ __('Show the differences', 'grcmanager') }}
             </button>
           </div>

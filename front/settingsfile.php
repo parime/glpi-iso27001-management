@@ -32,7 +32,7 @@ $configUrl = ConfigTabs::anchorUrl(SettingsFileBlock::ANCHOR);
 $pageUrl = SettingsFileBlock::pageUrl();
 $errors = SettingsFileStore::errorLabels();
 
-if (isset($_POST['export_settings'])) {
+if (isset($_POST['export_settings_file'])) {
     $yaml = SettingsFileStore::export();
     header('Content-Type: application/yaml; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . SettingsFileStore::fileName() . '"');
@@ -42,7 +42,7 @@ if (isset($_POST['export_settings'])) {
     exit;
 }
 
-if (isset($_POST['preview_settings'])) {
+if (isset($_POST['preview_settings_file'])) {
     unset($_SESSION[SettingsFileStore::SESSION_KEY]);
     $file = $_FILES['settings_file'] ?? null;
     $tooLarge = is_array($file) && in_array($file['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
@@ -72,12 +72,12 @@ if (isset($_POST['preview_settings'])) {
     Html::redirect($pageUrl);
 }
 
-if (isset($_POST['cancel_settings'])) {
+if (isset($_POST['cancel_settings_file'])) {
     unset($_SESSION[SettingsFileStore::SESSION_KEY]);
     Html::redirect($configUrl);
 }
 
-if (isset($_POST['apply_settings'])) {
+if (isset($_POST['apply_settings_file'])) {
     $pending = $_SESSION[SettingsFileStore::SESSION_KEY]['document'] ?? null;
     if (!SettingsFileStore::canApply()) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();

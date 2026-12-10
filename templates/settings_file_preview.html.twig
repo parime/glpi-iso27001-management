@@ -117,11 +117,11 @@
 
     <div class="d-flex flex-wrap gap-2">
       {% if can_apply and changes|length %}
-        <button type="submit" name="apply_settings" value="1" class="btn btn-primary">
+        <button type="submit" name="apply_settings_file" value="1" class="btn btn-primary">
           <i class="ti ti-check me-1"></i>{{ __('Apply the ticked lines', 'grcmanager') }}
         </button>
       {% endif %}
-      <button type="submit" name="cancel_settings" value="1" class="btn btn-outline-secondary" formnovalidate>
+      <button type="submit" name="cancel_settings_file" value="1" class="btn btn-outline-secondary" formnovalidate>
         <i class="ti ti-x me-1"></i>{{ __('Cancel the import', 'grcmanager') }}
       </button>
     </div>

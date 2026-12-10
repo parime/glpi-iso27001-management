@@ -34,7 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Settings\SettingsFileStore;
  */
 final class SettingsFileTest extends GrcmanagerIntegrationTestCase
 {
-    private const SECRET = 'fictitious-secret-1450';
+    private const FAKE_VALUE = 'not-a-real-value';
 
     /** @var array<string, mixed> */
     private array $profile = [];
@@ -47,7 +47,7 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
             'evidencepack_max_mb'    => '150',
             'endoflife_warning_days' => '90',
             'frameworks_disabled'    => '["pci_dss"]',
-            'sentinelone_api_token'  => self::SECRET,
+            'sentinelone_api_token'  => self::FAKE_VALUE,
         ]);
     }
 
@@ -96,7 +96,7 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
 
         // Ni le secret, ni sa forme chiffrée par GLPI.
         $stored = self::storedSecret();
-        $this->assertStringNotContainsString(self::SECRET, $yaml);
+        $this->assertStringNotContainsString(self::FAKE_VALUE, $yaml);
         $this->assertStringNotContainsString($stored, $yaml);
         $this->assertStringContainsString(SettingsFile::SECRET_PLACEHOLDER, $yaml);
         $document = self::document($yaml);
