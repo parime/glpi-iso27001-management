@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #776 : registre des scénarios de crise sécurité de l'information (A.5.29) : couverture des
    processus critiques, scénarios jamais exercés, manques de chaque scénario. Voir
    GlpiPlugin\\Grcmanager\\CrisisScenario::showRegister(). #}
@@ -57,7 +60,7 @@
 
 <div class="card mb-3">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-building-factory-2 me-1"></i>{{ __('Critical processes without security crisis scenario', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-building-factory-2 me-1"></i>{{ __('Critical processes without security crisis scenario', 'grcmanager') }}</h2>
    </div>
    <div class="card-body">
       <p class="text-secondary">{{ __('A process is critical when its recovery time objective (RTO) is %d hours or less. Each one should be impacted by at least one active scenario.', 'grcmanager')|format(critical_rto) }}</p>
@@ -77,7 +80,7 @@
 
 <div class="card">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-urgent me-1"></i>{{ _n('Security crisis scenario', 'Security crisis scenarios', 2, 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-urgent me-1"></i>{{ _n('Security crisis scenario', 'Security crisis scenarios', 2, 'grcmanager') }}</h2>
       {% if exercise_url %}
          <a href="{{ exercise_url }}" class="ms-auto small"><i class="ti ti-alarm me-1"></i>{{ __('Launch a crisis exercise', 'grcmanager') }}</a>
       {% endif %}

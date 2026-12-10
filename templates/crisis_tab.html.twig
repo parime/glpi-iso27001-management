@@ -12,11 +12,14 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #185 : onglet « Cellule de crise » d'un incident de sécurité #}
 <div class="container-fluid">
    {% if cell %}
       <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
-         <h4 class="mb-0"><i class="ti ti-alarm me-1 text-danger"></i>{{ cell.exercise.scenario }}</h4>
+         <h2 class="h4 mb-0"><i class="ti ti-alarm me-1 text-danger"></i>{{ cell.exercise.scenario }}</h2>
          {% if cell.exercise.ended %}
             <span class="badge bg-green-lt"><i class="ti ti-flag-check me-1"></i>{{ __('Completed', 'grcmanager') }} - {{ cell.exercise.duration }} min</span>
          {% else %}

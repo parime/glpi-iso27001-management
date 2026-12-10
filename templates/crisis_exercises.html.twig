@@ -12,14 +12,17 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #168 : choix du scénario et historique des exercices de crise #}
 <div class="container-fluid">
-   <h3 class="mt-2"><i class="ti ti-player-play me-1"></i>{{ __('Start a crisis exercise', 'grcmanager') }}</h3>
+   <h2 class="h3 mt-2"><i class="ti ti-player-play me-1"></i>{{ __('Start a crisis exercise', 'grcmanager') }}</h2>
    <div class="row g-3 mb-4">
       {% for s in scenarios %}
          <div class="col-lg-4">
             <div class="card h-100">
-               <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-alarm me-1 text-danger"></i>{{ s.label }}</h4></div>
+               <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-alarm me-1 text-danger"></i>{{ s.label }}</h3></div>
                <div class="card-body">
                   <p>{{ s.description }}</p>
                   <ol class="small mb-0">
@@ -50,7 +53,7 @@
       {% endfor %}
    </div>
 
-   <h3><i class="ti ti-history me-1"></i>{{ __('Exercises carried out', 'grcmanager') }}</h3>
+   <h2 class="h3"><i class="ti ti-history me-1"></i>{{ __('Exercises carried out', 'grcmanager') }}</h2>
    {% if history is empty %}
       <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('No exercise yet. The standard requires testing continuity plans at planned intervals: start a first exercise above.', 'grcmanager') }}</div>
    {% else %}

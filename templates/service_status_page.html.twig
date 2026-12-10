@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #862 : état des services (« météo des services ») : état, message, Problème et incident liés,
    suggestion de la disponibilité mesurée, retour à l'état opérationnel proposé, historique. #}
 {% macro badge(info) %}
@@ -26,7 +29,7 @@
 <div id="grc-service-status">
    {% if not enabled %}
       <div class="alert alert-warning" id="grc-service-status-off">
-         <h4 class="alert-title"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('The service status is disabled', 'grcmanager') }}</h4>
+         <h2 class="alert-title"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('The service status is disabled', 'grcmanager') }}</h2>
          <div class="text-secondary">{{ __('Nothing is shown to the users. An administrator enables it and chooses the services in the plugin settings.', 'grcmanager') }}
             {% if can_config %}<a href="{{ settings_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}</div>
       </div>
@@ -49,7 +52,7 @@
 
       <div class="card mb-3">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-traffic-lights me-2" aria-hidden="true"></i>{{ __('Services', 'grcmanager') }}</h2>
             {# Issue #1398 : page de ses abonnements (aussi onglet des préférences et lien du bandeau). #}
             {% if subscriptions %}
                <div class="card-actions"><a href="{{ subscribe_url }}" class="btn btn-sm btn-outline-secondary" id="grc-service-subscriptions-link"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('My service subscriptions', 'grcmanager') }}</a></div>

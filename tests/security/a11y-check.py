@@ -19,6 +19,9 @@ Issue #1069 : sur les pages de la rubrique « Risques », le contraste est véri
 du plugin (classe grcmanager-risks), et l'ordre des titres (heading-order) y est contrôlé.
 Issue #1073 : sur les pages de la rubrique « Personnes et accès », le contraste est vérifié sur tout
 le contenu du plugin (repère grcmanager-people), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1075 : sur les pages de la rubrique « Assistance : incidents de sécurité et crise », le contraste
+est vérifié sur tout le contenu du plugin (repère grcmanager-assistance), et l'ordre des titres
+(heading-order) y est contrôlé hors formulaires génériques.
 Issue #1068 : sur les pages de la rubrique « Gouvernance » (classe grcmanager-governance), le contraste
 est vérifié sur tout le contenu des cartes et sur tous les boutons.
 Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
@@ -195,6 +198,22 @@ CONTRAST_SCOPE += ['main#page:has(.grcmanager-parc)']
 # (flux réseau, évaluation de sécurité physique, produit du catalogue) n'y sont pas : sous GLPI 11, leur
 # en-tête (h3), leurs titres de section et leurs champs de date viennent du cœur de GLPI.
 HEADING_PAGES += [page for page in PARC_PAGES + ['diskencryption.php', 'physicalsecurity.php'] if page not in HEADING_PAGES]
+
+# Issue #1075 : rubrique « Assistance : incidents de sécurité et crise » (accueil « Crise et continuité »,
+# scénarios, exercices, incidents de sécurité, modèles de messages, programme des tests de reprise,
+# procédures de remédiation, état des services) et formulaires de création, ajoutés en fin de PAGES.
+ASSISTANCE_PAGES = [
+    'crisiscontinuity.php', 'crisisscenario.php', 'crisisexercise.php', 'securityincident.php',
+    'crisismessagetemplate.php', 'recoveryprogramme.php', 'playbook.php', 'servicestatus.php',
+]
+PAGES += [page for page in ASSISTANCE_PAGES + [
+    'crisisscenario.form.php', 'crisismessagetemplate.form.php', 'playbook.form.php',
+] if page not in PAGES]
+# Contraste sur tout le contenu de ces pages (hors listes de GLPI).
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-assistance) :is(.container-fluid, .card, .alert):not(.search-card, .search-card *)']
+# Ordre des titres (règle « moderate » pour axe-core) : pas sur les formulaires génériques, dont l'en-tête
+# et les titres de section viennent du cœur de GLPI 11.
+HEADING_PAGES += [page for page in ASSISTANCE_PAGES if page not in HEADING_PAGES]
 
 
 def axe_source():

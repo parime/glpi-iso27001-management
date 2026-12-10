@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Champs de conformité ISO/IEC 27001:2022 Annexe A A.5.24-27, fusionnés depuis l'ancien registre
    léger PluginGrcmanagerSecurityIncident (CommonDBTM, issue #29) directement sur l'objet ITIL
    absorbé de glpi-security-incidents (ROADMAP.md "Version 2.0") : voir
@@ -23,7 +26,7 @@
 {# Issue #372 : sections à bandeau (icône + titre) dans la classification. #}
 {% macro band(icon, title) %}
    <div class="col-12 mt-3 mb-1">
-      <h4 class="d-flex align-items-center gap-2 border-bottom pb-1 mb-0 text-secondary"><i class="ti {{ icon }}"></i>{{ title }}</h4>
+      <h2 class="h4 d-flex align-items-center gap-2 border-bottom pb-1 mb-0 text-secondary"><i class="ti {{ icon }}" aria-hidden="true"></i>{{ title }}</h2>
    </div>
 {% endmacro %}
 

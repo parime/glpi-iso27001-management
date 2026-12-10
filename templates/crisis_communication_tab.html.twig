@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #616 : onglet « Communication de crise » d'un incident de sécurité ou d'une violation de
    données, voir GlpiPlugin\\Grcmanager\\CrisisCommunication::displayTabContentForItem().
    Tout le texte vient de la base ou de l'incident : il est échappé par Twig, jamais marqué sûr. #}
@@ -23,7 +26,7 @@
       <div class="alert alert-warning"><i class="ti ti-alarm me-1"></i>{{ __('Exercise incident: use the templates to train, and say clearly in the message that it is an exercise.', 'grcmanager') }}</div>
    {% endif %}
 
-   <h4 class="mt-2"><i class="ti ti-pencil me-1"></i>{{ __('Prepare a message', 'grcmanager') }}</h4>
+   <h2 class="h4 mt-2"><i class="ti ti-pencil me-1"></i>{{ __('Prepare a message', 'grcmanager') }}</h2>
    {% if messages is empty %}
       <p class="text-muted">{{ __('No active message template.', 'grcmanager') }}
          {% if library_url %}<a href="{{ library_url }}">{{ __('Open the message templates', 'grcmanager') }}</a>{% endif %}
@@ -113,7 +116,7 @@
       {% endfor %}
    {% endif %}
 
-   <h4 class="mt-4"><i class="ti ti-history me-1"></i>{{ __('Communications made', 'grcmanager') }}</h4>
+   <h2 class="h4 mt-4"><i class="ti ti-history me-1"></i>{{ __('Communications made', 'grcmanager') }}</h2>
    {% if history is empty %}
       <p class="text-muted">{{ __('No communication recorded yet.', 'grcmanager') }}</p>
    {% else %}
