@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Responsibility\DefaultActivities;
 use GlpiPlugin\Grcmanager\Services\Responsibility\ResponsibilityRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Risk\RiskRegisterCsv;
 use Group;
 use Html;
 use Log;
@@ -954,8 +955,9 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
      */
     public static function showMatrix(): void
     {
+        $matrix = self::matrix();
         TemplateRenderer::getInstance()->display('@grcmanager/responsibility_matrix.html.twig', [
-            'matrix'      => self::matrix(),
+            'matrix'      => $matrix,
             'roles'       => self::getRoles(),
             'role_styles' => self::roleStyles(),
             'can_create'  => self::canCreate(),
@@ -974,6 +976,9 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'ack_action'       => ResponsibilityAcknowledgement::getFormURL(),
             'ack_can_remind'   => ResponsibilityAcknowledgement::canRemind(),
             'ack_notification' => ResponsibilityAcknowledgement::notificationUrl(),
+            // Issue #1415 : version approuvée par la direction, échéance de revue, revue proposée.
+            'version_status'   => ResponsibilityVersion::status(null, $matrix),
+            'csv_url'          => self::exportUrl() . '?format=csv',
         ]);
     }
 
@@ -985,10 +990,57 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
     }
 
     /**
+     * Issue #1415 : matrice en tableur (une ligne par activité et par affectation), pour l'entité
+     * active ; les cellules qui commencent comme une formule sont neutralisées.
+     */
+    public static function renderCsv(): string
+    {
+        $matrix = self::matrix();
+        $roles = self::getRoles();
+        $columns = [];
+        foreach ($matrix['columns'] as $column) {
+            $columns[$column['key']] = $column;
+        }
+        $rows = [];
+        foreach ($matrix['rows'] as $row) {
+            $codes = implode(', ', array_column($row['codes'], 'label'));
+            $alerts = implode(' ', array_column($row['alerts'], 'message'));
+            $base = [$row['label'], $row['is_sensitive'] ? __('Yes') : __('No'), $codes];
+            if ($row['cells'] === []) {
+                $rows[] = array_merge($base, ['', '', '', $alerts]);
+                continue;
+            }
+            foreach ($row['cells'] as $key => $cellRoles) {
+                $column = $columns[$key] ?? ['itemtype' => '', 'label' => ''];
+                foreach ($cellRoles as $role) {
+                    $rows[] = array_merge($base, [
+                        $column['label'],
+                        $column['itemtype'] === 'Group' ? Group::getTypeName(1) : User::getTypeName(1),
+                        $roles[$role] ?? $role,
+                        $alerts,
+                    ]);
+                }
+            }
+        }
+
+        return RiskRegisterCsv::build([
+            __('Activity', 'grcmanager'),
+            __('Sensitive activity', 'grcmanager'),
+            __('References', 'grcmanager'),
+            __('User or group', 'grcmanager'),
+            __('Type'),
+            __('Role', 'grcmanager'),
+            __('Alerts', 'grcmanager'),
+        ], $rows);
+    }
+
+    /**
      * Matrice en PDF (activités et rôles, alertes), pour l'entité active.
      */
     public static function renderPdf(): string
     {
+        $matrix = self::matrix();
+
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/responsibility_matrix.html.twig', [
             'report_title'       => __('ISMS responsibility matrix', 'grcmanager'),
             'generated_at_label' => sprintf(
@@ -997,10 +1049,12 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             ),
             'generated_by'       => getUserName((int) Session::getLoginUserID()),
             'perimeter'          => Dropdown::getDropdownName(Entity::getTable(), Session::getActiveEntity()),
-            'matrix'             => self::matrix(),
+            'matrix'             => $matrix,
             'roles'              => self::getRoles(),
             'isms_roles'         => IsmsRoles::summary(),
             'acknowledgement'    => ResponsibilityAcknowledgement::tracking(),
+            // Issue #1415 : version approuvée par la direction et échéance de revue.
+            'version_status'     => ResponsibilityVersion::status(null, $matrix),
         ]);
     }
 }

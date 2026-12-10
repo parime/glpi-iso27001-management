@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Approval and revision history"
+msgstr "Zatwierdzenie i historia zmian"
+
+msgid "Approval of the responsibility matrix"
+msgstr "Zatwierdzenie macierzy odpowiedzialności"
+
+msgid "Approved version"
+msgstr "Zatwierdzona wersja"
+
+msgid "Approved version of the matrix, changes since, review due date, alerts and acknowledgement by the people assigned."
+msgstr "Zatwierdzona wersja macierzy, zmiany od tego czasu, termin przeglądu, alerty i zapoznanie się przez przypisane osoby."
+
+msgid "Author of the revision"
+msgstr "Autor zmiany"
+
+#, php-format
+msgid "Changes since approved version %d"
+msgstr "Zmiany od zatwierdzonej wersji %d"
+
+msgid "Changes since the approved version"
+msgstr "Zmiany od zatwierdzonej wersji"
+
+msgid "Download as CSV"
+msgstr "Pobierz jako CSV"
+
+msgid "Example: annual review, arrival of a new IT manager"
+msgstr "Przykład: przegląd roczny, nowy kierownik IT"
+
+msgid "First version"
+msgstr "Pierwsza wersja"
+
+msgid "Freezes the current matrix (activities and who performs, approves, is consulted or informed) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change to the matrix will require a new version. Do it at least once a year, even without change: this is the review of the matrix."
+msgstr "Zamraża bieżącą macierz (działania oraz kto wykonuje, zatwierdza, jest konsultowany lub informowany) wraz z jej odciskiem, a następnie wysyła ją do wybranych zatwierdzających. Każdy zatwierdza we własnej sesji GLPI. Każda późniejsza zmiana macierzy będzie wymagać nowej wersji. Rób to co najmniej raz w roku, nawet bez zmian: to jest przegląd macierzy."
+
+#, php-format
+msgid "Frozen on %s"
+msgstr "Zamrożona %s"
+
+msgid "Give the reason for this revision of the matrix."
+msgstr "Podaj powód tej zmiany macierzy."
+
+msgid "Have the matrix approved by management"
+msgstr "Przekaż macierz do zatwierdzenia kierownictwu"
+
+msgid "Have the matrix approved by management after each change to the organisation, and at least once a year. The author of a revision cannot approve it."
+msgstr "Przekaż macierz do zatwierdzenia kierownictwu po każdej zmianie w organizacji i co najmniej raz w roku. Autor zmiany nie może jej zatwierdzić."
+
+#, php-format
+msgid "ISMS responsibility matrix - version %d"
+msgstr "Macierz odpowiedzialności SZBI - wersja %d"
+
+msgid "ISO 27001, clauses 5.3, 7.5 and 9.3"
+msgstr "ISO 27001, punkty 5.3, 7.5 i 9.3"
+
+msgid "Keeps the approved versions of the responsibility matrix: who approved it and when, why it was revised, and which assignments were added or removed since the approved version."
+msgstr "Przechowuje zatwierdzone wersje macierzy odpowiedzialności: kto i kiedy ją zatwierdził, dlaczego została zmieniona oraz jakie przypisania dodano lub usunięto od zatwierdzonej wersji."
+
+msgid "Matrix approval"
+msgstr "Zatwierdzenie macierzy"
+
+msgid "Matrix approved"
+msgstr "Macierz zatwierdzona"
+
+msgid "Matrix changed"
+msgstr "Macierz zmieniona"
+
+msgid "Next review of the matrix"
+msgstr "Następny przegląd macierzy"
+
+#, php-format
+msgid "No change since version %d"
+msgstr "Brak zmian od wersji %d"
+
+msgid "No version of the matrix has been approved by management yet."
+msgstr "Żadna wersja macierzy nie została jeszcze zatwierdzona przez kierownictwo."
+
+msgid "One year by default."
+msgstr "Domyślnie jeden rok."
+
+msgid "Organisation alerts"
+msgstr "Alerty organizacyjne"
+
+msgid "Reason for the revision"
+msgstr "Powód zmiany"
+
+msgid "Responsibilities"
+msgstr "Odpowiedzialności"
+
+msgid "Responsibility matrix to approve"
+msgstr "Macierz odpowiedzialności do zatwierdzenia"
+
+msgid "Responsibility matrix to review"
+msgstr "Macierz odpowiedzialności do przeglądu"
+
+#, php-format
+msgid "Responsibility matrix, version %d"
+msgstr "Macierz odpowiedzialności, wersja %d"
+
+#, php-format
+msgid "Review due on %s"
+msgstr "Przegląd przypada na %s"
+
+#, php-format
+msgid "Review overdue since %s"
+msgstr "Przegląd zaległy od %s"
+
+msgid "Review proposed"
+msgstr "Proponowany przegląd"
+
+msgid "Review soon"
+msgstr "Przegląd wkrótce"
+
+msgid "Review the matrix first"
+msgstr "Najpierw przejrzyj macierz"
+
+msgid "Review the matrix, fix what must be fixed, then have it approved again."
+msgstr "Przejrzyj macierz, popraw to, co trzeba, a następnie ponownie przekaż ją do zatwierdzenia."
+
+msgid "Revision"
+msgstr "Zmiana"
+
+msgid "Revision history"
+msgstr "Historia zmian"
+
+msgid "The matrix has no activity yet: there is nothing to approve."
+msgstr "Macierz nie ma jeszcze żadnego działania: nie ma czego zatwierdzać."
+
+#, php-format
+msgid "Version %1$d approved on %2$s; the matrix has not changed since."
+msgstr "Wersja %1$d zatwierdzona %2$s; macierz od tego czasu się nie zmieniła."
+
+#, php-format
+msgid "Version %1$d, on %2$s"
+msgstr "Wersja %1$d, %2$s"
+
+#, php-format
+msgid "Version %d of the responsibility matrix is awaiting your approval"
+msgstr "Wersja %d macierzy odpowiedzialności czeka na Twoje zatwierdzenie"
+
+msgid "Versions of the matrix approved by management, revision history and annual review."
+msgstr "Wersje macierzy zatwierdzone przez kierownictwo, historia zmian i przegląd roczny."
+
+msgid "activity"
+msgstr "działanie"
+
+#, php-format
+msgid "%1$d change since approved version %2$d: a new approval is required."
+msgid_plural "%1$d changes since approved version %2$d: a new approval is required."
+msgstr[0] "%1$d zmiana od zatwierdzonej wersji %2$d: wymagane jest nowe zatwierdzenie."
+msgstr[1] "%1$d zmiany od zatwierdzonej wersji %2$d: wymagane jest nowe zatwierdzenie."
+msgstr[2] "%1$d zmian od zatwierdzonej wersji %2$d: wymagane jest nowe zatwierdzenie."
+
+#, php-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] "%d zmiana"
+msgstr[1] "%d zmiany"
+msgstr[2] "%d zmian"
+
+#, php-format
+msgid "%d organisation alert (disabled user, group without active member or activity without approver)."
+msgid_plural "%d organisation alerts (disabled user, group without active member or activity without approver)."
+msgstr[0] "%d alert organizacyjny (wyłączony użytkownik, grupa bez aktywnego członka lub działanie bez zatwierdzającego)."
+msgstr[1] "%d alerty organizacyjne (wyłączony użytkownik, grupa bez aktywnego członka lub działanie bez zatwierdzającego)."
+msgstr[2] "%d alertów organizacyjnych (wyłączony użytkownik, grupa bez aktywnego członka lub działanie bez zatwierdzającego)."
+
+#, php-format
+msgid "Approved version of the responsibility matrix"
+msgid_plural "Approved versions of the responsibility matrix"
+msgstr[0] "Zatwierdzona wersja macierzy odpowiedzialności"
+msgstr[1] "Zatwierdzone wersje macierzy odpowiedzialności"
+msgstr[2] "Zatwierdzonych wersji macierzy odpowiedzialności"

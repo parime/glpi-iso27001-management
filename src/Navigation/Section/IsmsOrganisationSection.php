@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\OfficialContact;
 use GlpiPlugin\Grcmanager\PersonnelCompliance;
 use GlpiPlugin\Grcmanager\ResponsibilityActivity;
+use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 
 /**
  * Issue #1038 : l'organisation du SMSI (clauses 4 à 10) : exigences, contexte, responsabilités,
@@ -74,7 +75,12 @@ final class IsmsOrganisationSection extends AbstractSection
         return [
             IsmsRequirement::class,
             // Issue #612 : matrice des responsabilités du SMSI (article 5.3, mesure A.5.3).
-            ResponsibilityActivity::class,
+            // Issue #1415 : repliée avec son approbation sous un onglet « Responsabilités » (barre de 7
+            // onglets au plus).
+            ResponsibilityActivity::class => [
+                'tab_group'      => ResponsibilityVersion::tabGroup(),
+                'tab_group_icon' => 'ti ti-users-group',
+            ],
             // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire.
             Delegation::class,
             // Issue #771 : registre des contacts officiels (A.5.5, A.5.6).

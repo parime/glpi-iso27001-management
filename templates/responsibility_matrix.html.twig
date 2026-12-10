@@ -37,6 +37,7 @@
          </form>
       {% endif %}
       <a href="{{ export_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Download as PDF', 'grcmanager') }}</a>
+      <a href="{{ csv_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Download as CSV', 'grcmanager') }}</a>
       {% if can_update %}
          <form method="post" action="{{ page_url }}" class="d-inline">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -47,6 +48,9 @@
       {% endif %}
    </div>
 </div>
+
+{# Issue #1415 : version approuvée par la direction, échéance de revue, revue proposée. #}
+{{ include('@grcmanager/_responsibility_version_status.html.twig', {'status': version_status, 'with_link': true}) }}
 
 {# Issue #1054 : rôles du SMSI (mesure A.5.2), choisis dans la configuration du plugin. #}
 <div class="card mb-3" id="grc-isms-roles">
