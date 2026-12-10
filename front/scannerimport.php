@@ -15,12 +15,14 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\PentestFindings;
 use GlpiPlugin\Grcmanager\ScannerImport;
 
 // Issue #543 : rapports de scanners de vulnérabilités (Greenbone / OpenVAS ; Nessus, Qualys et
 // InsightVM, issue #841), Parc > Sécurité du parc > Vulnérabilités. Droit du plugin et lecture native
 // des ordinateurs ; imports des entités de la session seulement. Le jeton CSRF est contrôlé par GLPI
-// sur tout POST. Le fichier reçu n'est jamais conservé.
+// sur tout POST. Le fichier reçu n'est jamais conservé. Issue #1439 : tests d'intrusion et analyses
+// applicatives (ZAP, Nuclei, Nmap, Burp, CSV générique), saisie manuelle et contre-test daté.
 Session::checkRight(ScannerImport::RIGHTNAME, READ);
 Session::checkRight(Computer::$rightname, READ);
 
@@ -31,6 +33,11 @@ if (isset($_GET['example'])) {
         'nessus'    => 'nessus',
         'qualys'    => 'qualys',
         'insightvm' => 'insightvm',
+        'zap'       => 'zap',
+        'nuclei'    => 'nuclei',
+        'nmap'      => 'nmap',
+        'burp'      => 'burp',
+        'csv'       => 'csv',
         default     => 'openvas',
     });
     if ($example === null) {
@@ -58,8 +65,8 @@ if (isset($_POST['import_scanner'])) {
     $extension = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
     if (!in_array($extension, ScannerImport::extensions(), true)) {
         Session::addMessageAfterRedirect(htmlescape(__(
-            'Choose a report exported from the scanner: XML (Greenbone, Qualys), .nessus (Nessus) '
-                . 'or CSV (InsightVM).',
+            'Choose a report exported from the tool: XML (Greenbone, Qualys, ZAP, Nmap, Burp Suite), '
+                . '.nessus (Nessus), CSV (InsightVM, generic file), JSON (ZAP, Nuclei) or JSONL (Nuclei).',
             'grcmanager'
         )), false, ERROR);
         Html::redirect($page);
@@ -124,6 +131,49 @@ if (isset($_POST['delete_scanner_import'])) {
     Html::redirect($page . '#grc-scanner-history');
 }
 
+if (isset($_POST['add_manual_finding'])) {
+    Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
+    if (PentestFindings::addManual($_POST) <= 0) {
+        Session::addMessageAfterRedirect(htmlescape(__(
+            'Not saved: give the host, the title and the severity, and a date that is not in the future.',
+            'grcmanager'
+        )), false, ERROR);
+    } else {
+        Session::addMessageAfterRedirect(htmlescape(__('Finding added.', 'grcmanager')));
+    }
+    Html::redirect($page . '?source=pentest#grc-scanner-findings');
+}
+
+if (isset($_POST['scanner_retest'])) {
+    Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
+    if (ScannerImport::getFinding((int) ($_POST['finding'] ?? 0)) === null) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    $saved = PentestFindings::recordRetest(
+        (int) $_POST['finding'],
+        (string) ($_POST['retest_date'] ?? ''),
+        (string) ($_POST['retest_result'] ?? ''),
+        (string) ($_POST['retest_comment'] ?? '')
+    );
+    Session::addMessageAfterRedirect(
+        htmlescape($saved
+            ? __('Retest recorded.', 'grcmanager')
+            : __('Not saved: choose the result and a date between the first detection and today.', 'grcmanager')),
+        false,
+        $saved ? INFO : ERROR
+    );
+    Html::redirect($page . '#grc-scanner-findings');
+}
+
+if (isset($_POST['delete_manual_finding'])) {
+    Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
+    if (!PentestFindings::deleteManual((int) ($_POST['finding'] ?? 0))) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    Session::addMessageAfterRedirect(htmlescape(__('Finding deleted.', 'grcmanager')));
+    Html::redirect($page . '#grc-scanner-findings');
+}
+
 if (isset($_POST['scanner_ticket'])) {
     Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
     Session::checkRight(Ticket::$rightname, CREATE);
@@ -149,6 +199,7 @@ ScannerImport::showPage([
     'status'       => is_string($_GET['status'] ?? null) ? $_GET['status'] : 'open',
     'severity'     => is_string($_GET['severity'] ?? null) ? $_GET['severity'] : '',
     'computers_id' => (int) ($_GET['computers_id'] ?? 0),
+    'source'       => is_string($_GET['source'] ?? null) ? $_GET['source'] : '',
 ]);
 
 Html::footer();

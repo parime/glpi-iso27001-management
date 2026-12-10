@@ -20,6 +20,7 @@
       <span class="badge bg-{{ n > 0 ? info.color : 'success' }}-subtle text-{{ n > 0 ? info.color : 'success' }}-emphasis me-1"><i class="ti ti-bug me-1"></i>{{ __('Open findings: %s', 'grcmanager')|format(info.label) }} {{ n }}</span>
    {% endfor %}
    {% if evidence.counts.unmatched > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis me-1"><i class="ti ti-link-off me-1"></i>{{ __('Hosts not matched to a computer', 'grcmanager') }} {{ evidence.counts.unmatched }}</span>{% endif %}
-   <span class="small text-muted me-2">{{ __('Last scan imported: %s', 'grcmanager')|format(evidence.last_scan) }}</span>
+   {% if evidence.pentest > 0 %}<span class="badge bg-primary-subtle text-primary-emphasis me-1"><i class="ti ti-shield-search me-1"></i>{{ __('Including open security test findings: %d', 'grcmanager')|format(evidence.pentest) }}</span>{% endif %}
+   {% if evidence.last_scan %}<span class="small text-muted me-2">{{ __('Last scan imported: %s', 'grcmanager')|format(evidence.last_scan) }}</span>{% endif %}
    <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
 </div>

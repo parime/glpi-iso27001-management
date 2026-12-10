@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- Fictitious example (documentation addresses 192.0.2.0/24). -->
+<nmaprun scanner="nmap" args="nmap -sV -oX nmap-example.xml 192.0.2.50-51" start="1772446500" startstr="Mon Mar  2 10:15:00 2026" version="7.98" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1000" services="1-1000"/>
+<host starttime="1772446501" endtime="1772446530"><status state="up" reason="syn-ack" reason_ttl="0"/>
+<address addr="192.0.2.50" addrtype="ipv4"/>
+<hostnames>
+<hostname name="srv-app01.example.test" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="997">
+<extrareasons reason="reset" count="997" proto="tcp" ports="1-21,23-79,81-442,444-1000"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache httpd" version="2.4.49" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="443"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="https" method="table" conf="3"/></port>
+</ports>
+<times srtt="120" rttvar="80" to="100000"/>
+</host>
+<host starttime="1772446501" endtime="1772446540"><status state="up" reason="syn-ack" reason_ttl="0"/>
+<address addr="192.0.2.51" addrtype="ipv4"/>
+<hostnames>
+<hostname name="srv-files01.example.test" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="999">
+<extrareasons reason="reset" count="999" proto="tcp" ports="1-444,446-1000"/>
+</extraports>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="microsoft-ds" method="table" conf="3"/></port>
+</ports>
+</host>
+<runstats><finished time="1772446560" timestr="Mon Mar  2 10:16:00 2026" summary="Nmap done at Mon Mar  2 10:16:00 2026; 2 IP addresses (2 hosts up) scanned in 60.00 seconds" elapsed="60.00" exit="success"/><hosts up="2" down="0" total="2"/>
+</runstats>
+</nmaprun>

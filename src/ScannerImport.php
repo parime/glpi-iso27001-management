@@ -53,6 +53,10 @@ use Ticket;
  *   (veille des logiciels, EDR) ou vues par un autre scanner signalés, et non recomptés dans la
  *   Sécurité 360°.
  *
+ * - Issue #1439 : tests d'intrusion et analyses applicatives (ZAP, Nuclei, Nmap, Burp, CSV générique,
+ *   saisie manuelle) dans la même page, avec adresse, confiance et contre-test daté de chaque constat
+ *   (voir PentestFindings) ; ticket proposé aussi pour un constat applicatif sans ordinateur.
+ *
  * Contenu des rapports non fiable : il n'est affiché que par Twig (échappement automatique) et le
  * fichier lui-même n'est pas conservé. Droits : droit du plugin et lecture native des ordinateurs,
  * imports des entités de la session ; modification du plugin pour importer, rattacher et supprimer.
@@ -81,6 +85,22 @@ class ScannerImport extends CommonGLPI
         ],
         'insightvm' => [
             'file' => 'insightvm-example.csv', 'mime' => 'text/csv', 'name' => 'report-insightvm-example.test.csv',
+        ],
+        // Issue #1439 : tests d'intrusion et analyses applicatives.
+        'zap'       => [
+            'file' => 'zap-example.json', 'mime' => 'application/json', 'name' => 'report-zap-example.test.json',
+        ],
+        'nuclei'    => [
+            'file' => 'nuclei-example.jsonl', 'mime' => 'application/jsonl', 'name' => 'nuclei-example.test.jsonl',
+        ],
+        'nmap'      => [
+            'file' => 'nmap-example.xml', 'mime' => 'application/xml', 'name' => 'nmap-example.test.xml',
+        ],
+        'burp'      => [
+            'file' => 'burp-example.xml', 'mime' => 'application/xml', 'name' => 'burp-issues-example.test.xml',
+        ],
+        'csv'       => [
+            'file' => 'pentest-example.csv', 'mime' => 'text/csv', 'name' => 'pentest-findings-example.test.csv',
         ],
     ];
 
@@ -158,7 +178,9 @@ class ScannerImport extends CommonGLPI
             ),
             Reports::ERROR_UNKNOWN_FORMAT => __(
                 'Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus .nessus file, '
-                    . 'a Qualys XML scan report or a Rapid7 InsightVM CSV export.',
+                    . 'a Qualys XML scan report, a Rapid7 InsightVM CSV export, a ZAP JSON or XML report, '
+                    . 'a Nuclei JSONL file, an Nmap XML output, a Burp Suite XML issues export or the generic '
+                    . 'CSV file of the plugin.',
                 'grcmanager'
             ),
             'rights'                      => __('You do not have the right to import.', 'grcmanager'),
@@ -239,9 +261,11 @@ class ScannerImport extends CommonGLPI
             $stored[self::storeFinding($finding, $key, $scanner, $entity, $importId, $scanDate, $computerId)]++;
         }
 
-        // Constat absent d'une analyse plus récente du même hôte : corrigé.
+        // Constat absent d'une analyse plus récente du même hôte : corrigé. Issue #1439 : pour un test
+        // d'intrusion, seulement si le réglage n'exige pas un contre-test daté.
         $resolved = 0;
-        foreach (array_keys($parsed['hosts']) as $host) {
+        $autoResolve = !Reports::isApplication($scanner) || !PentestFindings::retestRequired();
+        foreach ($autoResolve ? array_keys($parsed['hosts']) : [] as $host) {
             $where = [
                 'entities_id' => $entity,
                 'scanner'     => $scanner,
@@ -325,6 +349,9 @@ class ScannerImport extends CommonGLPI
             'cves'          => implode(',', $finding['cves']),
             'solution_type' => (string) $finding['solution_type'],
             'solution'      => (string) $finding['solution'],
+            // Issue #1439 : adresse et confiance (outils applicatifs).
+            'location'      => mb_substr((string) ($finding['location'] ?? ''), 0, 255),
+            'confidence'    => (string) ($finding['confidence'] ?? ''),
         ];
         $current = $DB->request([
             'FROM'  => Tables::FINDINGS,
@@ -722,7 +749,7 @@ class ScannerImport extends CommonGLPI
             $flag = $flags[$row['id']] ?? null;
             $row['park_cves'] = $flag['park'] ?? [];
             $row['other_scanners'] = array_map(
-                static fn (string $scanner): string => Reports::label($scanner),
+                static fn (string $scanner): string => self::scannerLabel($scanner),
                 $flag['scanners'] ?? []
             );
         }
@@ -783,9 +810,11 @@ class ScannerImport extends CommonGLPI
         global $DB;
 
         $finding = self::getFinding($findingId);
+        // Issue #1439 : un constat applicatif (site web, application) peut ne viser aucun ordinateur.
+        $application = $finding !== null && Reports::isApplication((string) $finding['scanner']);
         if (
             $finding === null || !self::canManage() || !(bool) Session::haveRight(Ticket::$rightname, CREATE)
-            || $finding['computers_id'] === 0 || (int) $finding['is_resolved'] === 1
+            || ($finding['computers_id'] === 0 && !$application) || (int) $finding['is_resolved'] === 1
         ) {
             return 0;
         }
@@ -794,26 +823,39 @@ class ScannerImport extends CommonGLPI
             return (int) $finding['tickets_id'];
         }
         $computer = new Computer();
-        if (!$computer->getFromDB($finding['computers_id']) || !$computer->canViewItem()) {
+        if (
+            $finding['computers_id'] > 0
+            && (!$computer->getFromDB($finding['computers_id']) || !$computer->canViewItem())
+        ) {
             return 0;
         }
+        $target = $finding['computers_id'] > 0 ? (string) $computer->fields['name'] : (string) $finding['host'];
         $ticketId = (int) (new Ticket())->add([
             'name'        => mb_substr(sprintf(
-                __('Vulnerability found by the scanner: %1$s on %2$s', 'grcmanager'),
+                $application
+                    ? __('Security test finding: %1$s on %2$s', 'grcmanager')
+                    : __('Vulnerability found by the scanner: %1$s on %2$s', 'grcmanager'),
                 (string) $finding['name'],
-                (string) $computer->fields['name']
+                $target
             ), 0, 255),
             'content'     => TemplateRenderer::getInstance()->render('@grcmanager/scanner_import_ticket.html.twig', [
                 'finding'   => $finding,
-                'scanner'   => Reports::label((string) $finding['scanner']),
+                'scanner'   => self::scannerLabel((string) $finding['scanner']),
                 'levels'    => self::severityLabels(),
                 'last_seen' => (string) Html::convDateTime((string) $finding['last_seen']),
             ]),
             'type'        => Ticket::INCIDENT_TYPE,
-            'entities_id' => (int) $computer->fields['entities_id'],
+            'entities_id' => $finding['computers_id'] > 0
+                ? (int) $computer->fields['entities_id']
+                : (int) $finding['entities_id'],
         ]);
         if ($ticketId <= 0) {
             return 0;
+        }
+        if ($finding['computers_id'] === 0) {
+            $DB->update(Tables::FINDINGS, ['tickets_id' => $ticketId], ['id' => $findingId]);
+
+            return $ticketId;
         }
         (new Item_Ticket())->add([
             'itemtype'      => Computer::class,
@@ -840,6 +882,15 @@ class ScannerImport extends CommonGLPI
             $where['is_resolved'] = $status === 'resolved' ? 1 : 0;
         }
         $severity = in_array($filters['severity'] ?? '', Reports::SEVERITIES, true) ? $filters['severity'] : '';
+        // Issue #1439 : scanners d'infrastructure, ou tests d'intrusion et analyses applicatives.
+        $source = in_array($filters['source'] ?? '', ['network', 'pentest'], true) ? $filters['source'] : '';
+        if ($source !== '') {
+            if ($source === 'pentest') {
+                $where['scanner'] = Reports::APPLICATION_SCANNERS;
+            } else {
+                $where['NOT'] = ['scanner' => Reports::APPLICATION_SCANNERS];
+            }
+        }
         $computerId = (int) ($filters['computers_id'] ?? 0);
         $computerName = '';
         if ($computerId > 0) {
@@ -866,7 +917,11 @@ class ScannerImport extends CommonGLPI
             $row['computer_url'] = $id > 0 ? Computer::getFormURLWithID($id) : '';
             $row['ticket_url'] = (int) $row['tickets_id'] > 0 ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '';
             $row['last_seen_label'] = (string) Html::convDateTime((string) $row['last_seen']);
-            $row['scanner_label'] = Reports::label((string) $row['scanner']);
+            $row['scanner_label'] = self::scannerLabel((string) $row['scanner']);
+            $row['is_application'] = Reports::isApplication((string) $row['scanner']);
+            $row['retest_label'] = (string) ($row['retest_date'] ?? '') !== ''
+                ? (string) Html::convDate((string) $row['retest_date'])
+                : '';
         }
         unset($row);
         $rows = self::annotate($rows);
@@ -882,7 +937,7 @@ class ScannerImport extends CommonGLPI
             }
             $import['trend'] = $older === null ? null : (int) $import['finding_count'] - (int) $older['finding_count'];
             $import['scan_label'] = (string) Html::convDateTime((string) $import['scan_start']);
-            $import['scanner_label'] = Reports::label((string) $import['scanner']);
+            $import['scanner_label'] = self::scannerLabel((string) $import['scanner']);
         }
         unset($import);
 
@@ -892,7 +947,11 @@ class ScannerImport extends CommonGLPI
             'rows'          => $rows,
             'imports'       => $imports,
             'unmatched'     => self::unmatchedHosts(),
-            'filters'       => ['status' => $status, 'severity' => $severity, 'computers_id' => $computerId],
+            'filters'       => [
+                'status' => $status, 'severity' => $severity, 'computers_id' => $computerId, 'source' => $source,
+            ],
+            // Issue #1439 : saisie manuelle, contre-test, libellés de confiance.
+            'pentest'       => PentestFindings::pageData(),
             'computer_name' => $computerName,
             'can_manage'    => self::canManage(),
             'can_ticket'    => self::canManage() && (bool) Session::haveRight(Ticket::$rightname, CREATE),
@@ -908,6 +967,14 @@ class ScannerImport extends CommonGLPI
     }
 
     /**
+     * Nom affiché d'un outil ; saisie manuelle traduite (issue #1439).
+     */
+    public static function scannerLabel(string $scanner): string
+    {
+        return $scanner === Reports::MANUAL ? __('Manual entry', 'grcmanager') : Reports::label($scanner);
+    }
+
+    /**
      * Formats lus, avec leur fichier d'exemple fictif (issue #841).
      *
      * @return list<array{scanner: string, label: string, extensions: list<string>, example_url: string}>
@@ -919,6 +986,7 @@ class ScannerImport extends CommonGLPI
             $formats[] = [
                 'scanner'     => $parser::scanner(),
                 'label'       => $parser::label(),
+                'application' => Reports::isApplication($parser::scanner()),
                 'extensions'  => array_map(static fn (string $ext): string => '.' . $ext, $parser::extensions()),
                 'example_url' => isset(self::EXAMPLES[$parser::scanner()])
                     ? self::getSearchURL() . '?example=' . $parser::scanner()
@@ -978,15 +1046,22 @@ class ScannerImport extends CommonGLPI
             return null;
         }
         $imports = self::imports();
-        if ($imports === []) {
+        // Issue #1439 : constats de tests d'intrusion ouverts, dont ceux saisis à la main (sans import).
+        $pentest = count(self::findings(
+            ['scanner' => Reports::APPLICATION_SCANNERS, 'is_resolved' => 0],
+            null,
+            Reports::MAX_FINDINGS
+        ));
+        if ($imports === [] && $pentest === 0) {
             return null;
         }
 
         return [
             'counts'    => self::openCounts(),
             'levels'    => self::severityLabels(),
-            'last_scan' => (string) Html::convDateTime((string) $imports[0]['scan_start']),
+            'last_scan' => $imports === [] ? '' : (string) Html::convDateTime((string) $imports[0]['scan_start']),
             'imports'   => count($imports),
+            'pentest'   => $pentest,
             'url'       => self::getSearchURL(),
         ];
     }
