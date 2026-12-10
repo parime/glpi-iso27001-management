@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #139 : copies de quiz des participants, lisibles par le participant, le formateur et le groupe RSSI. #}
 <p class="text-muted grcmanager-governance">{{ __('Each copy can only be read by its participant, the session\'s trainer and the CISO group.', 'grcmanager') }}</p>
 {% if rows is empty %}
@@ -49,9 +52,10 @@
                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="participations_id" value="{{ row.id }}">
                 <input type="file" name="quiz" class="form-control form-control-sm" aria-label="{{ __('Quiz copy', 'grcmanager') }} - {{ row.name }}">
+                <button type="submit" name="upload" class="btn btn-sm btn-primary" title="{{ __('Import', 'grcmanager') }}" aria-label="{{ __('Import', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-upload" aria-hidden="true"></i></button>
                 <button type="submit" name="upload" class="btn btn-sm btn-primary" title="{{ __('Upload the copy', 'grcmanager') }}"><i class="ti ti-upload" aria-hidden="true"></i><span class="visually-hidden">{{ __('Upload the copy', 'grcmanager') }} - {{ row.name }}</span></button>
                 {% if row.has_copy %}
-                  <button type="submit" name="remove" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the copy', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                  <button type="submit" name="remove" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the copy', 'grcmanager') }}" aria-label="{{ __('Remove the copy', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                 {% endif %}
               </form>
             </td>

@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #139 : « Mes formations », dans les préférences de l'utilisateur connecté. #}
 {# Issue #883 : quiz en ligne tiré de la banque de la formation, et échéance du cycle. #}
 {% if rows is empty %}
@@ -74,21 +77,24 @@
     {% set quiz = row.quiz %}
     <div class="card mt-3" id="grc-quiz-{{ quiz.attempt_id }}">
       <div class="card-header">
-        <h4 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Quiz: %s', 'grcmanager')|format(row.title) }}</h4>
+        <h2 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Quiz: %s', 'grcmanager')|format(row.title) }}</h2>
       </div>
       <div class="card-body">
         <form method="post" action="{{ quiz_action }}">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="attempts_id" value="{{ quiz.attempt_id }}">
           {% for q in quiz.questions %}
-            <fieldset class="mb-3">
+            {# Issue #1073 : la règle des questions à plusieurs réponses est reliée au groupe de cases à
+               cocher, pour être lue avec la question par les lecteurs d'écran (WCAG 1.3.1, RGAA 11.5). #}
+            {% set hint_id = 'grc-answer-hint-' ~ quiz.attempt_id ~ '-' ~ q.id %}
+            <fieldset class="mb-3"{% if q.multiple %} aria-describedby="{{ hint_id }}"{% endif %}>
               <legend class="fs-4 fw-bold">
                 {{ loop.index }}. {{ q.question }}
                 {% if q.theme %}<span class="badge bg-azure-lt ms-1">{{ q.theme }}</span>{% endif %}
               </legend>
               {# Issue #1384 : plusieurs bonnes réponses = cases à cocher, règle rappelée au participant. #}
               {% if q.multiple %}
-                <div class="form-hint mb-1"><span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-checks me-1" aria-hidden="true"></i>{{ __('Several right answers', 'grcmanager') }}</span>
+                <div class="form-hint mb-1" id="{{ hint_id }}"><span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-checks me-1" aria-hidden="true"></i>{{ __('Several right answers', 'grcmanager') }}</span>
                   {{ __('Tick every right answer: the question counts as right only with all the right answers and no wrong one.', 'grcmanager') }}</div>
               {% endif %}
               {% for choice in q.choices %}

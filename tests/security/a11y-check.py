@@ -17,6 +17,8 @@ Issue #1071 : sur les pages de la rubrique « Audits et amélioration », le con
 le contenu du plugin (classe grcmanager-audits), et l'ordre des titres (heading-order) y est contrôlé.
 Issue #1069 : sur les pages de la rubrique « Risques », le contraste est vérifié sur tout le contenu
 du plugin (classe grcmanager-risks), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1073 : sur les pages de la rubrique « Personnes et accès », le contraste est vérifié sur tout
+le contenu du plugin (repère grcmanager-people), et l'ordre des titres (heading-order) y est contrôlé.
 Issue #1068 : sur les pages de la rubrique « Gouvernance » (classe grcmanager-governance), le contraste
 est vérifié sur tout le contenu des cartes et sur tous les boutons.
 Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
@@ -160,6 +162,20 @@ HEADING_PAGES += [
     'approvedapplication.php', 'causalgraph.php', 'risktreatmentaction.php', 'waiver.php',
 ]
 CONTRAST_SCOPE += ['.grcmanager-risks', '.grcmanager-heatmap-table']
+
+# Issue #1073 : rubrique « Personnes et accès ». Pages de la rubrique en plus (celles déjà listées par
+# une autre rubrique ne sont pas reprises), contraste vérifié sur tout leur contenu (hors listes de
+# GLPI) et ordre des titres contrôlé.
+PAGES += [page for page in [
+    'accessreview.php', 'accessreview.mine.php', 'periodicreview.php', 'accounthygiene.php', 'mfacoverage.php',
+    'shareaccess.php', 'adsecurityaudit.php', 'personnelcompliance.php', 'training.php', 'phishingcampaign.php',
+    'ismsfunction.php', 'breachexposure.php',
+] if page not in PAGES]
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-people) :is(.container-fluid, .card, .alert):not(.search-card, .search-card *)']
+HEADING_PAGES += [
+    'accessreview.mine.php', 'periodicreview.php', 'accounthygiene.php', 'mfacoverage.php', 'shareaccess.php',
+    'adsecurityaudit.php', 'personnelcompliance.php', 'phishingcampaign.php', 'ismsfunction.php',
+]
 
 
 def axe_source():
