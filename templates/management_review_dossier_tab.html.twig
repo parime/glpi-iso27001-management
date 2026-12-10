@@ -46,6 +46,28 @@
                   </div>
                   <small class="form-hint d-block mt-1">{{ __('Proposed period: since the previous management review (or the last twelve months) up to the date of this review. Figures follow your rights and active entities.', 'grcmanager') }}</small>
                </form>
+               {# Issue #1451 : diaporama 16:9 de la revue, sur la période choisie ci-dessus, téléchargé sans
+                  être archivé. Formulaire GET à part : la page ne se recharge pas après un téléchargement. #}
+               <form method="get" action="{{ dossier_action }}" class="mb-3 d-flex flex-wrap align-items-center gap-2" id="grc-dossier-pptx">
+                  <input type="hidden" name="id" value="{{ review_id }}">
+                  <input type="hidden" name="pptx" value="1">
+                  <input type="hidden" name="period_start" value="{{ period.start }}" data-grc-period="grc-dossier-start">
+                  <input type="hidden" name="period_end" value="{{ period.end }}" data-grc-period="grc-dossier-end">
+                  <button type="submit" class="btn btn-outline-primary">
+                     <i class="ti ti-presentation me-1"></i>{{ __('Download as PowerPoint', 'grcmanager') }}
+                  </button>
+                  <small class="text-secondary">{{ __('Slides for the meeting (16:9), same period and same figures as the PDF: key figures, objectives, risk map, overdue actions and decisions expected. Not archived on the review.', 'grcmanager') }}</small>
+               </form>
+               <script>
+                  document.getElementById('grc-dossier-pptx').addEventListener('submit', function () {
+                     this.querySelectorAll('[data-grc-period]').forEach(function (hidden) {
+                        var field = document.getElementById(hidden.dataset.grcPeriod);
+                        if (field) {
+                           hidden.value = field.value;
+                        }
+                     });
+                  });
+               </script>
             {% else %}
                <div class="alert alert-info">{{ __('You need the right to update this review to generate its preparatory file.', 'grcmanager') }}</div>
             {% endif %}
