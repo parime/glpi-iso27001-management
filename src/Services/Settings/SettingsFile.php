@@ -39,8 +39,8 @@ use Symfony\Component\Yaml\Yaml;
  * À l'import, seules les clés déjà connues de l'instance sont acceptées (jamais une clé nouvelle,
  * jamais un autre contexte que celui du plugin) ; une valeur doit garder la nature de la valeur en
  * place (liste ou table, nombre, indicateur 0/1, texte). Le YAML est lu sans objets PHP, sans
- * constantes ni balises personnalisées, sans ancres ni alias, avec une taille, une profondeur et un
- * nombre de nœuds bornés.
+ * constantes ni balises personnalisées, avec une taille, une profondeur, un nombre de nœuds et
+ * d'alias bornés.
  */
 final class SettingsFile
 {
@@ -77,7 +77,6 @@ final class SettingsFile
     public const ERROR_SIZE = 'size';
     public const ERROR_EMPTY = 'empty';
     public const ERROR_YAML = 'yaml';
-    public const ERROR_ALIAS = 'alias';
     public const ERROR_TOO_DEEP = 'too_deep';
     public const ERROR_FORMAT = 'format';
 
@@ -194,13 +193,10 @@ final class SettingsFile
         if (!mb_check_encoding($content, 'UTF-8')) {
             return $fail(self::ERROR_YAML);
         }
-        // Ancres et alias refusés : un alias recopié en cascade ferait exploser la mémoire.
-        if (preg_match('/(?:^|[\s\[{,:\-])[&*][^\s\[\]{},]/m', $content) === 1) {
-            return $fail(self::ERROR_ALIAS);
-        }
         try {
             // Aucun drapeau PARSE_OBJECT, PARSE_OBJECT_FOR_MAP, PARSE_CONSTANT ni PARSE_CUSTOM_TAGS : une
-            // balise « !php/object » ou « !php/const » est refusée, aucune classe n'est instanciée.
+            // balise « !php/object » ou « !php/const » est refusée, aucune classe n'est instanciée. Les
+            // alias en cascade (« billion laughs ») sont bornés par Symfony YAML (ParseException).
             $document = Yaml::parse($content, Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE);
         } catch (ParseException) {
             return $fail(self::ERROR_YAML);

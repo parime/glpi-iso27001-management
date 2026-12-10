@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d setting changed (see the audit log)."
+msgid_plural "%d settings changed (see the audit log)."
+msgstr[0] "%d Einstellung geändert (siehe Audit-Protokoll)."
+msgstr[1] "%d Einstellungen geändert (siehe Audit-Protokoll)."
+
+msgid "Apply the ticked lines"
+msgstr "Angekreuzte Zeilen anwenden"
+
+msgid "Back to the configuration"
+msgstr "Zurück zur Konfiguration"
+
+msgid "Cancel the import"
+msgstr "Import abbrechen"
+
+msgid "Changes proposed"
+msgstr "Vorgeschlagene Änderungen"
+
+msgid "Changes proposed: %d"
+msgstr "Vorgeschlagene Änderungen: %d"
+
+msgid "Check the differences"
+msgstr "Unterschiede prüfen"
+
+msgid "Choose a settings file (.yaml) exported by GRC Manager."
+msgstr "Wählen Sie eine von GRC Manager exportierte Einstellungsdatei (.yaml)."
+
+msgid "Differences shown before applying"
+msgstr "Unterschiede vor dem Anwenden angezeigt"
+
+msgid "Each change in the audit log"
+msgstr "Jede Änderung im Audit-Protokoll"
+
+msgid "Export the settings"
+msgstr "Einstellungen exportieren"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Identical settings: %d"
+msgstr "Identische Einstellungen: %d"
+
+msgid "Import a settings file"
+msgstr "Einstellungsdatei importieren"
+
+msgid "Invalid value for this setting"
+msgstr "Ungültiger Wert für diese Einstellung"
+
+msgid "Lines refused (never applied)"
+msgstr "Abgelehnte Zeilen (nie angewendet)"
+
+msgid "Lines refused: %d"
+msgstr "Abgelehnte Zeilen: %d"
+
+msgid "No file is waiting. Send a settings file from the General tab of the configuration."
+msgstr "Keine Datei wartet. Senden Sie eine Einstellungsdatei über die Registerkarte Allgemein der Konfiguration."
+
+msgid "No secret in the file"
+msgstr "Kein Geheimnis in der Datei"
+
+msgid "Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied."
+msgstr "Beim Senden der Datei wird nichts geändert: Zuerst werden die Unterschiede Zeile für Zeile angezeigt, und nur die angekreuzten Zeilen werden angewendet."
+
+msgid "Other matrix size: change it with the dedicated screen first"
+msgstr "Andere Matrixgröße: zuerst über die dafür vorgesehene Seite ändern"
+
+msgid "Passwords, tokens and keys are replaced by a marker: importing the file keeps the value in place."
+msgstr "Passwörter, Token und Schlüssel werden durch einen Platzhalter ersetzt: Beim Import der Datei bleibt der vorhandene Wert erhalten."
+
+msgid "Save the settings of GRC Manager in a readable file, to keep their versions, have them reviewed or copy them from a test instance to production. The file covers the risk matrix, delays and thresholds, enabled modules and connector settings."
+msgstr "Speichern Sie die Einstellungen von GRC Manager in einer lesbaren Datei, um ihre Versionen aufzubewahren, sie prüfen zu lassen oder sie von einer Testinstanz in die Produktion zu übertragen. Die Datei umfasst die Risikomatrix, Fristen und Schwellenwerte, aktivierte Module und die Einstellungen der Konnektoren."
+
+msgid "Secret: enter it in its own screen, never in a file"
+msgstr "Geheimnis: auf der zugehörigen Seite eingeben, nie in einer Datei"
+
+msgid "Secrets kept: %d"
+msgstr "Beibehaltene Geheimnisse: %d"
+
+msgid "Send the file"
+msgstr "Datei senden"
+
+msgid "Setting"
+msgstr "Einstellung"
+
+msgid "Settings file (YAML)"
+msgstr "Einstellungsdatei (YAML)"
+
+msgid "Show the differences"
+msgstr "Unterschiede anzeigen"
+
+msgid "Technical state kept by the plugin, not a setting"
+msgstr "Vom Plugin geführter technischer Zustand, keine Einstellung"
+
+msgid "The file holds the same settings as this instance: nothing to apply."
+msgstr "Die Datei enthält dieselben Einstellungen wie diese Instanz: nichts anzuwenden."
+
+msgid "The file is larger than %d KB."
+msgstr "Die Datei ist größer als %d KB."
+
+msgid "The file is too large or too deeply nested."
+msgstr "Die Datei ist zu groß oder zu tief verschachtelt."
+
+msgid "The group or entity does not exist on this instance"
+msgstr "Die Gruppe oder Entität existiert in dieser Instanz nicht"
+
+msgid "This is not a GRC Manager settings file (format 1)."
+msgstr "Dies ist keine Einstellungsdatei von GRC Manager (Format 1)."
+
+msgid "Unknown key: it is not a setting of this instance"
+msgstr "Unbekannter Schlüssel: keine Einstellung dieser Instanz"
+
+msgid "Value in the file"
+msgstr "Wert in der Datei"
+
+msgid "YAML file of %d KB at most, exported by GRC Manager."
+msgstr "YAML-Datei von höchstens %d KB, von GRC Manager exportiert."
+
+msgid "You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers."
+msgstr "Sie können die Unterschiede ansehen, zum Anwenden sind aber auch die Rechte zum Ändern der allgemeinen GLPI-Konfiguration und der sensiblen Register erforderlich."

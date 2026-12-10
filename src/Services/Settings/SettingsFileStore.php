@@ -99,10 +99,14 @@ final class SettingsFileStore
     }
 
     /**
-     * Fichier YAML des réglages, sans aucun secret. L'export est journalisé.
+     * Fichier YAML des réglages, sans aucun secret. L'export est journalisé. Sans le droit de
+     * modifier la configuration du plugin : rien.
      */
     public static function export(): string
     {
+        if (!self::canUse()) {
+            return '';
+        }
         $document = SettingsFile::document(self::settings(), self::securedKeys(), self::risk());
         $header = 'GRC Manager settings (format ' . SettingsFile::FORMAT_VERSION . '), plugin version '
             . (defined('PLUGIN_GRCMANAGER_VERSION') ? PLUGIN_GRCMANAGER_VERSION : '') . "\n"
@@ -124,6 +128,9 @@ final class SettingsFileStore
      */
     public static function preview(string $content): array
     {
+        if (!self::canUse()) {
+            return ['error' => 'upload', 'document' => [], 'diff' => self::emptyDiff()];
+        }
         $parsed = SettingsFile::parse($content);
         if ($parsed['error'] !== '') {
             return ['error' => $parsed['error'], 'document' => [], 'diff' => self::emptyDiff()];
@@ -216,7 +223,6 @@ final class SettingsFileStore
             ),
             SettingsFile::ERROR_EMPTY    => __('The file is empty.', 'grcmanager'),
             SettingsFile::ERROR_YAML     => __('The file is not valid YAML.', 'grcmanager'),
-            SettingsFile::ERROR_ALIAS    => __('YAML anchors and aliases are not accepted.', 'grcmanager'),
             SettingsFile::ERROR_TOO_DEEP => __('The file is too large or too deeply nested.', 'grcmanager'),
             SettingsFile::ERROR_FORMAT   => __('This is not a GRC Manager settings file (format 1).', 'grcmanager'),
             'upload'                     => __('Choose a settings file (.yaml) exported by GRC Manager.', 'grcmanager'),

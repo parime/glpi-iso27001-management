@@ -238,7 +238,6 @@ final class SettingsFileTest extends TestCase
             SettingsFile::ERROR_EMPTY    => "  \n",
             SettingsFile::ERROR_SIZE     => str_repeat('#', SettingsFile::MAX_BYTES + 1),
             SettingsFile::ERROR_YAML     => $head . "settings: !php/object 'O:8:\"stdClass\":0:{}'\n",
-            SettingsFile::ERROR_ALIAS    => $head . "a: &x [1, 2]\nb: *x\n",
             SettingsFile::ERROR_FORMAT   => "format: other\nformat_version: 1\n",
             SettingsFile::ERROR_TOO_DEEP => $head . 'deep: ' . str_repeat('[', 20) . str_repeat(']', 20) . "\n",
         ];
@@ -247,7 +246,14 @@ final class SettingsFileTest extends TestCase
         }
         $constant = SettingsFile::parse($head . "settings:\n  x: !php/const PHP_VERSION\n");
         $this->assertNotSame('', $constant['error']);
-        // Une esperluette dans un texte n'est pas une ancre.
+        // Alias en cascade (« billion laughs ») : refusés sans tout développer en mémoire.
+        $laughs = $head . "a0: &a0 [x, x, x, x, x, x, x, x, x, x]\n";
+        for ($i = 1; $i < 12; $i++) {
+            $laughs .= "a$i: &a$i [" . implode(', ', array_fill(0, 10, '*a' . ($i - 1))) . "]\n";
+        }
+        $this->assertContains(SettingsFile::parse($laughs)['error'], [SettingsFile::ERROR_YAML, SettingsFile::ERROR_TOO_DEEP]);
+        // Un alias simple et une esperluette dans un texte restent du YAML valide.
+        $this->assertSame('', SettingsFile::parse($head . "a: &x [1, 2]\nb: *x\n")['error']);
         $this->assertSame('', SettingsFile::parse($head . "settings:\n  title: 'Security & trust'\n")['error']);
     }
 }
