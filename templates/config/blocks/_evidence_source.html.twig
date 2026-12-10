@@ -1,0 +1,87 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1449 : sources surveillées des preuves (dossier du serveur, bibliothèques SharePoint en
+   lecture seule) ; tâche automatique désactivée par défaut. #}
+{% set s = evidence_source %}
+{% set disabled = s.can_edit ? '' : 'disabled' %}
+<div class="card mb-3" id="grc-evidence-sources">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-folder-search"></i>{{ __('Evidence: watched sources', 'grcmanager') }}
+      {% if s.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Automatic check enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Automatic check disabled', 'grcmanager') }}</span>
+      {% endif %}
+      {% if s.relative and not s.found %}
+        <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-folder-x me-1"></i>{{ __('Folder not found', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="small mb-2">{{ __('An evidence can follow a folder of the server or a SharePoint library. When a newer file is dropped there, GRC proposes to renew its validity date in the "Evidence validities" tab of the item; the date only changes when someone accepts it, and the decision is kept in the audit log. Nothing is written in the folder or in SharePoint, and files are never opened: only their name, size and date are read.', 'grcmanager') }}</p>
+    <p class="small mb-2">
+      {% if s.last_date %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last run: %s', 'grcmanager')|format(s.last_date) }}</span>
+        <span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-folders me-1"></i>{{ __('%d source(s) checked', 'grcmanager')|format(s.last.sources) }}</span>
+        <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-calendar-plus me-1"></i>{{ __('%d renewal(s) proposed', 'grcmanager')|format(s.last.proposals) }}</span>
+        {% if s.last.errors > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis me-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d source(s) unreadable', 'grcmanager')|format(s.last.errors) }}</span>{% endif %}
+      {% else %}
+        {{ __('No run yet.', 'grcmanager') }}
+      {% endif %}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-3 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-8">
+        <label class="form-label" for="grc-evidence-source-dir"><i class="ti ti-server me-1"></i>{{ __('Evidence folder, relative to the GLPI files folder', 'grcmanager') }}</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="ti ti-folder me-1"></i>GLPI_VAR_DIR/</span>
+          <input type="text" class="form-control" id="grc-evidence-source-dir" name="evidence_source_dir" value="{{ s.relative }}" placeholder="{{ s.default }}" maxlength="200" {{ disabled }}>
+        </div>
+        <div class="form-hint">{{ __('Each evidence then chooses a sub-folder of this folder. Simple names separated by /, without "..": the folder always stays inside the GLPI files folder. It is created if missing. Leave empty to allow no server folder.', 'grcmanager') }}</div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="grc-evidence-source-max">{{ __('Maximum file size (MB)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-evidence-source-max" name="evidence_source_max_mb" value="{{ s.max_mb }}" min="1" max="{{ s.max_max_mb }}" {{ disabled }}>
+      </div>
+      <div class="col-12">
+        <div class="form-hint"><i class="ti ti-file-check me-1"></i>{{ __('Files taken into account: %s. Other files (scripts, programs, archives, web pages, hidden files, links) are ignored.', 'grcmanager')|format(s.extensions) }}</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="grc-evidence-source-libraries"><i class="ti ti-cloud me-1"></i>{{ __('Allowed SharePoint libraries', 'grcmanager') }}
+          {% if s.graph_ready %}
+            <span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-plug-connected me-1"></i>{{ __('Microsoft Graph connection ready', 'grcmanager') }}</span>
+          {% else %}
+            <span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-plug-x me-1"></i>{{ __('Microsoft Graph connection not configured', 'grcmanager') }}</span>
+          {% endif %}
+        </label>
+        <textarea class="form-control font-monospace" id="grc-evidence-source-libraries" name="evidence_source_libraries" rows="3" placeholder="https://tenant.sharepoint.com/sites/Quality | Documents" {{ disabled }}>{{ s.libraries }}</textarea>
+        <div class="form-hint">{{ __('One library per line: the address of the site, a vertical bar, then the name of the library as shown in SharePoint. Only these libraries can be chosen on an evidence. They are read with the Microsoft Entra ID connection (application permissions Sites.Read.All and Files.Read.All), never written.', 'grcmanager') }}
+          {% if not s.graph_ready %}<a href="{{ s.graph_url }}"><i class="ti ti-settings me-1"></i>{{ __('Configure the Microsoft Entra ID connection', 'grcmanager') }}</a>{% endif %}
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="form-check form-switch">
+          <input type="checkbox" class="form-check-input" role="switch" id="grc-evidence-source-enabled" name="evidence_source_enabled" value="1" {{ s.enabled ? 'checked' }} {{ disabled }}>
+          <label class="form-check-label" for="grc-evidence-source-enabled">{{ __('Check the sources automatically every day (automatic action "evidencesourcewatch")', 'grcmanager') }}</label>
+        </div>
+        <div class="form-hint">{{ __('Without it, a source is only checked when someone clicks "Check now" on the evidence.', 'grcmanager') }}</div>
+      </div>
+      <div class="col-12 d-flex flex-wrap gap-2">
+        {% if s.can_edit %}
+          <button type="submit" class="btn btn-primary" name="save_evidence_sources" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>

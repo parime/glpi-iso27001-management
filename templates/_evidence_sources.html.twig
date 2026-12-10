@@ -1,0 +1,125 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1449 : sources surveillées des preuves de l'élément (dossier du serveur ou bibliothèque
+   SharePoint) et renouvellements proposés, acceptés sur clic. Reçoit « evidence_sources »,
+   « can_edit », « itemtype » et « items_id ». #}
+{% set es = evidence_sources %}
+{% set can_configure = es.folder_available or es.libraries is not empty %}
+<h3 class="h4 mt-4 d-flex align-items-center gap-2"><i class="ti ti-folder-search"></i>{{ __('Renewal from a watched source', 'grcmanager') }}</h3>
+<div class="mb-2 text-muted small">{{ __('Link an evidence to a folder of the server or to a SharePoint library: when a newer file is dropped there, a renewal of the validity date is proposed here (file date + validity duration). Nothing changes until you accept it, and each decision is kept in the audit log.', 'grcmanager') }}</div>
+
+{% if es.sources is empty %}
+   <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('First save a validity for a document in the table above.', 'grcmanager') }}</div>
+{% elseif not can_configure and not es.has_sources %}
+   <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('No evidence folder and no SharePoint library is allowed yet: an administrator sets them in the plugin configuration, Connectors tab.', 'grcmanager') }}
+      {% if es.config_url %}<a href="{{ es.config_url }}"><i class="ti ti-settings me-1"></i>{{ __('Open the setting', 'grcmanager') }}</a>{% endif %}
+   </div>
+{% else %}
+   <table class="table table-sm align-middle">
+      <thead><tr><th>{{ __('Document', 'grcmanager') }}</th><th>{{ __('Watched source', 'grcmanager') }}</th><th>{{ __('Validity duration', 'grcmanager') }}</th><th>{{ __('State', 'grcmanager') }}</th><th></th></tr></thead>
+      <tbody>
+         {% for src in es.sources %}
+            {% set form_id = 'grcmanager-evidence-source-' ~ src.documents_id %}
+            <tr>
+               <td>{{ src.name }}</td>
+               {% if can_edit %}
+                  <td>
+                     <select class="form-select form-select-sm mb-1" name="source_type" form="{{ form_id }}" aria-label="{{ __('Watched source', 'grcmanager') }} - {{ src.name }}">
+                        <option value="">{{ __('None', 'grcmanager') }}</option>
+                        {% if es.folder_available or src.type == 'folder' %}<option value="folder"{% if src.type == 'folder' %} selected{% endif %}>{{ __('Server folder', 'grcmanager') }}</option>{% endif %}
+                        {% if es.libraries is not empty or src.type == 'sharepoint' %}<option value="sharepoint"{% if src.type == 'sharepoint' %} selected{% endif %}>{{ __('SharePoint library', 'grcmanager') }}</option>{% endif %}
+                     </select>
+                     {% if es.folder_available or src.type == 'folder' %}
+                        <div class="input-group input-group-sm mb-1">
+                           <span class="input-group-text" title="{{ __('Evidence folder', 'grcmanager') }}"><i class="ti ti-folder me-1"></i>{{ es.base_relative }}/</span>
+                           <input type="text" class="form-control" name="folder" form="{{ form_id }}" value="{{ src.folder }}" maxlength="200" placeholder="{{ __('sub-folder, for example backups/monthly', 'grcmanager') }}" aria-label="{{ __('Server folder', 'grcmanager') }} - {{ src.name }}">
+                        </div>
+                     {% endif %}
+                     {% if es.libraries is not empty or src.type == 'sharepoint' %}
+                        <div class="d-flex flex-wrap gap-1">
+                           <select class="form-select form-select-sm w-auto" name="library_key" form="{{ form_id }}" aria-label="{{ __('SharePoint library', 'grcmanager') }} - {{ src.name }}">
+                              {% for lib in es.libraries %}
+                                 <option value="{{ lib.key }}"{% if lib.key == src.library_key %} selected{% endif %}>{{ lib.library }} ({{ lib.site }})</option>
+                              {% endfor %}
+                           </select>
+                           <input type="text" class="form-control form-control-sm w-auto" name="library_folder" form="{{ form_id }}" value="{{ src.library_folder }}" maxlength="255" placeholder="{{ __('folder in the library (optional)', 'grcmanager') }}" aria-label="{{ __('Folder in the SharePoint library', 'grcmanager') }} - {{ src.name }}">
+                        </div>
+                     {% endif %}
+                  </td>
+                  <td>
+                     <div class="input-group input-group-sm" style="max-width: 10em">
+                        <input type="number" class="form-control" min="1" max="{{ es.max_validity }}" name="validity_days" form="{{ form_id }}" value="{{ src.validity_days }}" aria-label="{{ __('Validity duration', 'grcmanager') }} - {{ src.name }}">
+                        <span class="input-group-text">{{ __('days', 'grcmanager') }}</span>
+                     </div>
+                  </td>
+               {% else %}
+                  <td>
+                     {% if src.type == 'folder' %}
+                        <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-server me-1"></i>{{ __('Server folder', 'grcmanager') }}</span> <code>{{ es.base_relative }}/{{ src.folder }}</code>
+                     {% elseif src.type == 'sharepoint' %}
+                        <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-cloud me-1"></i>{{ __('SharePoint library', 'grcmanager') }}</span> {{ src.library }}{% if src.library_folder %} / {{ src.library_folder }}{% endif %}
+                     {% else %}
+                        <span class="text-muted">{{ __('None', 'grcmanager') }}</span>
+                     {% endif %}
+                  </td>
+                  <td>{% if src.type %}{{ __('%d days', 'grcmanager')|format(src.validity_days) }}{% endif %}</td>
+               {% endif %}
+               <td>
+                  {% if src.proposed %}
+                     <div class="alert alert-warning py-1 px-2 mb-1 small">
+                        <i class="ti ti-file-plus me-1"></i>{{ __('New file: %1$s (%2$s, %3$s)', 'grcmanager')|format(src.proposed.name, src.proposed.date, src.proposed.size) }}
+                        <div class="fw-bold">{{ __('Proposed validity: until %s', 'grcmanager')|format(src.proposed.valid_until|formatted_date) }}</div>
+                     </div>
+                  {% elseif src.type and src.last_check and not src.error %}
+                     <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('No new file', 'grcmanager') }}</span>
+                  {% elseif src.type and not src.last_check %}
+                     <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock-pause me-1"></i>{{ __('Not checked yet', 'grcmanager') }}</span>
+                  {% endif %}
+                  {% if src.error %}
+                     <div class="small text-danger-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ src.error }}</div>
+                  {% endif %}
+                  {% if src.last_check %}
+                     <div class="small text-muted"><i class="ti ti-clock me-1"></i>{{ __('Last check: %s', 'grcmanager')|format(src.last_check) }}</div>
+                  {% endif %}
+                  {% if src.ignored > 0 %}
+                     <div class="small text-muted"><i class="ti ti-file-off me-1"></i>{{ __('%d file(s) ignored (type or size)', 'grcmanager')|format(src.ignored) }}</div>
+                  {% endif %}
+               </td>
+               <td class="text-nowrap">
+                  {% if can_edit %}
+                     <form method="post" action="{{ es.action }}" id="{{ form_id }}" class="d-flex flex-wrap gap-1">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="itemtype" value="{{ itemtype }}">
+                        <input type="hidden" name="items_id" value="{{ items_id }}">
+                        <input type="hidden" name="documents_id" value="{{ src.documents_id }}">
+                        <button type="submit" name="save_source" value="1" class="btn btn-sm btn-primary" title="{{ __('Save') }}" aria-label="{{ __('Save') }}"><i class="ti ti-device-floppy"></i></button>
+                        {% if src.type %}
+                           <button type="submit" name="check_source" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-refresh me-1"></i>{{ __('Check now', 'grcmanager') }}</button>
+                        {% endif %}
+                        {% if src.proposed %}
+                           <button type="submit" name="accept_renewal" value="1" class="btn btn-sm btn-success"><i class="ti ti-calendar-check me-1"></i>{{ __('Renew the validity', 'grcmanager') }}</button>
+                           <button type="submit" name="dismiss_renewal" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-x me-1"></i>{{ __('Ignore this file', 'grcmanager') }}</button>
+                        {% endif %}
+                     </form>
+                  {% endif %}
+               </td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+   <div class="small text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Files taken into account: %1$s, %2$d MB at most.', 'grcmanager')|format(es.extensions, es.max_mb) }}
+      {% if es.auto_enabled %}{{ __('Sources are also checked automatically every day.', 'grcmanager') }}{% else %}{{ __('The automatic daily check is disabled: use "Check now".', 'grcmanager') }}{% endif %}
+   </div>
+{% endif %}

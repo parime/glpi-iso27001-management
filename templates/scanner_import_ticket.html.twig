@@ -13,12 +13,18 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #543 : contenu du ticket proposé pour un constat de scanner (texte du rapport échappé). #}
+{# Issue #1439 : constat d'un test d'intrusion ou d'une analyse applicative, parfois sans ordinateur. #}
+{% if finding.computers_id > 0 %}
 <p>{{ __('Vulnerability found by %s, to fix on the computer linked to this ticket.', 'grcmanager')|format(scanner) }}</p>
+{% else %}
+<p>{{ __('Finding of a security test (%s), to fix on the host or application below.', 'grcmanager')|format(scanner) }}</p>
+{% endif %}
 <ul>
    <li>{{ __('Vulnerability', 'grcmanager') }} : {{ finding.name }}</li>
    <li>{{ __('Severity', 'grcmanager') }} : {{ (levels[finding.level].label ?? finding.level) }} ({{ finding.severity|number_format(1) }})</li>
    <li>{{ __('Host in the report', 'grcmanager') }} : {{ finding.host }}{% if finding.hostname %} ({{ finding.hostname }}){% endif %}</li>
    <li>{{ __('Port', 'grcmanager') }} : {{ finding.port }}</li>
+   {% if finding.location %}<li>{{ __('Address', 'grcmanager') }} : {{ finding.location }}</li>{% endif %}
    {% if finding.cve_list is not empty %}<li>CVE : {{ finding.cve_list|join(', ') }}</li>{% endif %}
    {% if finding.test_id %}<li>{{ __('Test', 'grcmanager') }} : {{ finding.test_id }}</li>{% endif %}
    <li>{{ __('Last seen', 'grcmanager') }} : {{ last_seen }}</li>

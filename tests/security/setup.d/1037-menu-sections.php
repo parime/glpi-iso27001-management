@@ -20,6 +20,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('recyf', true);
 // Issue #1255 : même chose pour le registre NIS2 Portugal (setup.d/1255-nis2-portugal.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
+// Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
+\Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
 Sections::reset();
 

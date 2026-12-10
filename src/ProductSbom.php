@@ -158,6 +158,8 @@ final class ProductSbom extends CommonGLPI
             'detailed'        => self::DETAILED_SBOMS,
             'listed'          => self::LISTED_COMPONENTS,
             'register_url'    => SecureDevelopment::getPageURL(),
+            // Issue #1442 : projets Dependency-Track rattachés à l'application (null sans connecteur).
+            'dtrack'          => DependencyTrack::applicationData($appliance),
         ];
     }
 

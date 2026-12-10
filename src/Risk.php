@@ -1035,7 +1035,9 @@ class Risk extends RiskBase
             'indicators'          => $isNew ? [] : RiskIndicator::forRisk((int) $ID),
         ] + $this->effectivenessFormData($isNew) + $this->taxonomyFormData($isNew)
             // Issue #885 : modification de cotation soumise à validation.
-            + RiskRatingRequest::formData($this, $isNew));
+            + RiskRatingRequest::formData($this, $isNew)
+            // Issue #1444 : cotation résiduelle proposée et alerte « mesure en échec ».
+            + RiskResidualSuggestion::formData($this, $isNew));
 
         // Issue #31 : le plan de traitement est un vrai enfant (ajout, statut, suppression par
         // ligne) qui poste vers front/risktreatmentaction.form.php, donc hors du formulaire du risque.

@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1450 : export et import des réglages du plugin en YAML (front/settingsfile.php). #}
+<div class="card mb-3" id="grc-settings-file">
+  <div class="card-body">
+    <h4><i class="ti ti-file-settings me-1"></i>{{ __('Settings file (YAML)', 'grcmanager') }}</h4>
+    <p class="text-muted mb-3">
+      {{ __('Save the settings of GRC Manager in a readable file, to keep their versions, have them reviewed or copy them from a test instance to production. The file covers the risk matrix, delays and thresholds, enabled modules and connector settings.', 'grcmanager') }}
+    </p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-lock me-1"></i>{{ __('No secret in the file', 'grcmanager') }}</span>
+      <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Differences shown before applying', 'grcmanager') }}</span>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-history me-1"></i>{{ __('Each change in the audit log', 'grcmanager') }}</span>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <form method="post" action="{{ settings_file_url }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <div class="fw-bold mb-1">{{ __('Export', 'grcmanager') }}</div>
+          <p class="small text-muted mb-2">{{ __('Passwords, tokens and keys are replaced by a marker: importing the file keeps the value in place.', 'grcmanager') }}</p>
+          <button type="submit" name="export_settings_file" value="1" class="btn btn-outline-primary">
+            <i class="ti ti-download me-1"></i>{{ __('Export the settings', 'grcmanager') }}
+          </button>
+        </form>
+      </div>
+      <div class="col-lg-7">
+        <form method="post" action="{{ settings_file_url }}" enctype="multipart/form-data">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <label class="fw-bold mb-1" for="grc-settings-file-input">{{ __('Import', 'grcmanager') }}</label>
+          <p class="small text-muted mb-2">{{ __('Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied.', 'grcmanager') }}</p>
+          <div class="input-group" style="max-width: 36rem">
+            <input type="file" id="grc-settings-file-input" name="settings_file" accept=".yaml,.yml,text/yaml" class="form-control" required>
+            <button type="submit" name="preview_settings_file" value="1" class="btn btn-primary">
+              <i class="ti ti-file-search me-1"></i>{{ __('Show the differences', 'grcmanager') }}
+            </button>
+          </div>
+          <small class="form-hint d-block mt-1">
+            {{ __('YAML file of %d KB at most, exported by GRC Manager.', 'grcmanager')|format(settings_file_max_kb) }}
+            <a href="{{ settings_file_url }}" class="ms-1"><i class="ti ti-list-check me-1"></i>{{ __('Import page, step by step', 'grcmanager') }}</a>
+          </small>
+          {% if not settings_file_can_apply %}
+            <div class="small text-warning-emphasis mt-1">
+              <i class="ti ti-alert-triangle me-1"></i>{{ __('You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers.', 'grcmanager') }}
+            </div>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

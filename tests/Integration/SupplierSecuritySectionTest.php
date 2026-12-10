@@ -53,7 +53,11 @@ final class SupplierSecuritySectionTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('management', SupplierSecuritySection::sector());
         $this->assertSame(['management', SupplierRisk::class], Menu::sectorPath(SupplierRisk::class));
         $pages = array_keys(Sections::pages(SupplierRisk::class));
-        $this->assertSame([SupplierQuestionnaireTemplate::class, DoraRegister::class], $pages);
+        // Issue #1445 : signalements des fournisseurs, après les questionnaires (montrés si activés).
+        $this->assertSame(
+            [SupplierQuestionnaireTemplate::class, \GlpiPlugin\Grcmanager\SupplierReport::class, DoraRegister::class],
+            $pages
+        );
         $this->assertLessThanOrEqual(Sections::MAX_PAGES, count($pages));
         foreach ($pages as $page) {
             $this->assertSame(['management', SupplierRisk::class, $page], Menu::sectorPath($page), $page);

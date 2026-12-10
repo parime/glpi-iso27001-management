@@ -504,6 +504,10 @@
    {% if endpoint %}
       {% include '@grcmanager/_endpoint_vulnerabilities.html.twig' %}
    {% endif %}
+   {# Issue #1442 : applications analysées par Dependency-Track (constats ouverts, KEV, EPSS, analyse). #}
+   {% if dependency_track is defined and dependency_track is not null %}
+      {% include '@grcmanager/_dependency_track_park.html.twig' %}
+   {% endif %}
    {# Docker Inventory #10 : images de conteneurs déployées et vulnérables, d'après les analyses Harbor. #}
    {% if docker_images %}
    <div class="card mt-3" id="grc-docker-vulnerabilities">

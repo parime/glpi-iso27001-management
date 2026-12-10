@@ -57,6 +57,23 @@ final class ScannerReports
     public const SCORE_TOOL = 'tool';
     /** Aucun score : convention du plugin, gravité inconnue traitée comme moyenne (RemediationRules). */
     public const SCORE_UNKNOWN = 'unknown';
+    /**
+     * Issue #1439 : port ouvert relevé par Nmap, sans gravité donnée par l'outil : niveau faible par
+     * convention du plugin, à revoir (service attendu ou non).
+     */
+    public const SCORE_EXPOSURE = 'exposure';
+
+    /**
+     * Issue #1439 : outils de tests d'intrusion et d'analyses applicatives (mesure A.8.29), à côté des
+     * scanners de vulnérabilités d'infrastructure ; « manual » : constat saisi à la main.
+     */
+    public const APPLICATION_SCANNERS = [
+        ZapReport::SCANNER, NucleiReport::SCANNER, NmapReport::SCANNER, BurpReport::SCANNER,
+        GenericCsvReport::SCANNER, self::MANUAL,
+    ];
+
+    /** Issue #1439 : constat saisi à la main (test d'intrusion, audit de code...). */
+    public const MANUAL = 'manual';
 
     /**
      * Plus petit score CVSS de chaque niveau, seuils de la spécification CVSS v3.1
@@ -79,6 +96,23 @@ final class ScannerReports
     private const ALLOWED_DOCTYPE = '~<!DOCTYPE\s+ASSET_DATA_REPORT\s+SYSTEM\s+'
         . '"https://[a-z0-9.-]+/asset_data_report\.dtd"\s*>~i';
 
+    /**
+     * Issue #1439 : déclaration nue que Nmap écrit en tête de sa sortie XML, sans DTD externe ni
+     * sous-ensemble interne (« <!DOCTYPE nmaprun> », https://nmap.org/book/output-formats-xml-output.html).
+     */
+    private const NMAP_DOCTYPE = '~<!DOCTYPE\s+nmaprun\s*>~';
+
+    /**
+     * Issue #1439 : DTD interne de l'export XML des problèmes de Burp Suite (« The XML file includes an
+     * internal Document Type Definition (DTD) »,
+     * https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings ; DTD
+     * publiée avec la version 1.2.17, faite seulement de déclarations ELEMENT et ATTLIST :
+     * https://portswigger.net/burp/releases/professional-1-2-17). Admise seulement si son sous-ensemble
+     * interne, entier dans le début du fichier, ne contient que des déclarations ELEMENT ou ATTLIST et des
+     * commentaires : ni entité (générale ou paramètre), ni notation, ni référence externe.
+     */
+    private const BURP_DOCTYPE = '~<!DOCTYPE\s+issues\s*\[(.*?)\]\s*>~s';
+
     /** Niveaux, du plus grave au moins grave. */
     public const SEVERITIES = [
         self::SEVERITY_CRITICAL, self::SEVERITY_HIGH, self::SEVERITY_MEDIUM, self::SEVERITY_LOW,
@@ -89,7 +123,11 @@ final class ScannerReports
      */
     public static function parsers(): array
     {
-        return [OpenVasReport::class, NessusReport::class, QualysReport::class, InsightVmReport::class];
+        return [
+            OpenVasReport::class, NessusReport::class, QualysReport::class, InsightVmReport::class,
+            // Issue #1439 : tests d'intrusion et analyses applicatives ; le CSV générique en dernier.
+            ZapReport::class, NucleiReport::class, NmapReport::class, BurpReport::class, GenericCsvReport::class,
+        ];
     }
 
     /**
@@ -157,8 +195,35 @@ final class ScannerReports
             return true;
         }
         $rest = (string) preg_replace(self::ALLOWED_DOCTYPE, '', $head, 1);
+        $rest = (string) preg_replace(self::NMAP_DOCTYPE, '', $rest, 1);
+        if (preg_match(self::BURP_DOCTYPE, $rest, $match) === 1 && self::declarationsOnly($match[1])) {
+            $rest = str_replace($match[0], '', $rest);
+        }
 
         return stripos($rest, '<!DOCTYPE') !== false;
+    }
+
+    /**
+     * Issue #1439 : vrai si un sous-ensemble interne de DTD ne contient que des déclarations ELEMENT
+     * ou ATTLIST et des commentaires, sans entité paramètre (%), notation ni référence externe.
+     */
+    public static function declarationsOnly(string $subset): bool
+    {
+        if (preg_match('/%|<!ENTITY|<!NOTATION|\bSYSTEM\b|\bPUBLIC\b|<\?/i', $subset) === 1) {
+            return false;
+        }
+        $rest = (string) preg_replace('/<!--.*?-->/s', '', $subset);
+        $rest = (string) preg_replace('/<!(ELEMENT|ATTLIST)\s[^<>]*>/', '', $rest);
+
+        return trim($rest) === '';
+    }
+
+    /**
+     * Issue #1439 : vrai pour un outil de tests d'intrusion ou d'analyses applicatives.
+     */
+    public static function isApplication(string $scanner): bool
+    {
+        return in_array($scanner, self::APPLICATION_SCANNERS, true);
     }
 
     /**

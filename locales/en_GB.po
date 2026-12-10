@@ -41344,9 +41344,6 @@ msgid ""
 msgstr ""
 "Risk created from the report. Complete its owner, likelihood and impact."
 
-msgid "Send my report"
-msgstr "Send my report"
-
 msgid "Serious: could cause major damage"
 msgstr "Serious: could cause major damage"
 
@@ -57775,6 +57772,2233 @@ msgstr ""
 
 msgid "View the non-conformity"
 msgstr "View the non-conformity"
+
+msgid "Add a finding by hand"
+msgstr "Add a finding by hand"
+
+msgid "Add the finding"
+msgstr "Add the finding"
+
+msgid "Address or page concerned"
+msgstr "Address or page concerned"
+
+msgid "All sources"
+msgstr "All sources"
+
+msgid ""
+"Brings the results of your network vulnerability scanner (Greenbone / "
+"OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) and of your "
+"penetration tests and application scans (ZAP, Nuclei, Nmap, Burp Suite, "
+"generic CSV file or entry by hand) into the ISMS: each finding is matched to "
+"a GLPI computer, kept from one scan to the next and closed when a later scan "
+"of the same host no longer reports it or when a dated retest shows it fixed."
+msgstr ""
+"Brings the results of your network vulnerability scanner (Greenbone / "
+"OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) and of your "
+"penetration tests and application scans (ZAP, Nuclei, Nmap, Burp Suite, "
+"generic CSV file or entry by hand) into the ISMS: each finding is matched to "
+"a GLPI computer, kept from one scan to the next and closed when a later scan "
+"of the same host no longer reports it or when a dated retest shows it fixed."
+
+msgid "Certain"
+msgstr "Certain"
+
+msgid "Change this setting"
+msgstr "Change this setting"
+
+msgid ""
+"Choose a report exported from the tool: XML (Greenbone, Qualys, ZAP, Nmap, "
+"Burp Suite), .nessus (Nessus), CSV (InsightVM, generic file), JSON (ZAP, "
+"Nuclei) or JSONL (Nuclei)."
+msgstr ""
+"Choose a report exported from the tool: XML (Greenbone, Qualys, ZAP, Nmap, "
+"Burp Suite), .nessus (Nessus), CSV (InsightVM, generic file), JSON (ZAP, "
+"Nuclei) or JSONL (Nuclei)."
+
+msgid "Close a security test finding only after a dated retest"
+msgstr "Close a security test finding only after a dated retest"
+
+msgid "Closed by a dated retest only"
+msgstr "Closed by a dated retest only"
+
+msgid "Closed by a later report or a retest"
+msgstr "Closed by a later report or a retest"
+
+msgid "Computer (optional)"
+msgstr "Computer (optional)"
+
+msgid "Confidence given by the tool"
+msgstr "Confidence given by the tool"
+
+msgid ""
+"Creates a ticket with the finding and its solution. Nothing is created "
+"without this click."
+msgstr ""
+"Creates a ticket with the finding and its solution. Nothing is created "
+"without this click."
+
+msgid "Date found"
+msgstr "Date found"
+
+msgid "Delete this finding entered by hand?"
+msgstr "Delete this finding entered by hand?"
+
+msgid "Finding added."
+msgstr "Finding added."
+
+msgid "Finding deleted."
+msgstr "Finding deleted."
+
+#, php-format
+msgid ""
+"Finding of a security test (%s), to fix on the host or application below."
+msgstr ""
+"Finding of a security test (%s), to fix on the host or application below."
+
+msgid ""
+"Findings imported from ZAP, Nuclei, Nmap, Burp Suite or the generic CSV "
+"file, or entered by hand, follow the remediation deadlines by severity set "
+"above. By default a finding is closed when a later report of the same tool "
+"on the same host no longer shows it, or when a retest marks it fixed."
+msgstr ""
+"Findings imported from ZAP, Nuclei, Nmap, Burp Suite or the generic CSV "
+"file, or entered by hand, follow the remediation deadlines by severity set "
+"above. By default a finding is closed when a later report of the same tool "
+"on the same host no longer shows it, or when a retest marks it fixed."
+
+msgid "Firm"
+msgstr "Firm"
+
+#, php-format
+msgid "Fixed: %d"
+msgstr "Fixed: %d"
+
+msgid ""
+"For a finding of a penetration test report delivered as a document, or of a "
+"code review. It follows the same deadlines and can be closed by a retest."
+msgstr ""
+"For a finding of a penetration test report delivered as a document, or of a "
+"code review. It follows the same deadlines and can be closed by a retest."
+
+msgid ""
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
+"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
+"Burp Suite XML issues export or the generic CSV file of the plugin."
+msgstr ""
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
+"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
+"Burp Suite XML issues export or the generic CSV file of the plugin."
+
+msgid "GLPI never runs a scan: it only reads the files you import."
+msgstr "GLPI never runs a scan: it only reads the files you import."
+
+msgid "High confidence"
+msgstr "High confidence"
+
+msgid "Host or web address"
+msgstr "Host or web address"
+
+msgid "ISO/IEC 27001, controls A.8.8 and A.8.29"
+msgstr "ISO/IEC 27001, controls A.8.8 and A.8.29"
+
+#, php-format
+msgid "Including open security test findings: %d"
+msgstr "Including open security test findings: %d"
+
+msgid "Low confidence"
+msgstr "Low confidence"
+
+msgid "Medium confidence"
+msgstr "Medium confidence"
+
+msgid ""
+"Not saved: choose the result and a date between the first detection and "
+"today."
+msgstr ""
+"Not saved: choose the result and a date between the first detection and "
+"today."
+
+msgid ""
+"Not saved: give the host, the title and the severity, and a date that is not "
+"in the future."
+msgstr ""
+"Not saved: give the host, the title and the severity, and a date that is not "
+"in the future."
+
+msgid ""
+"Open port found by Nmap, which gives no severity: low by convention of the "
+"plugin. Check that this service is expected."
+msgstr ""
+"Open port found by Nmap, which gives no severity: low by convention of the "
+"plugin. Check that this service is expected."
+
+msgid "Open port: check that this service is expected"
+msgstr "Open port: check that this service is expected"
+
+#, php-format
+msgid "Past their remediation deadline: %d"
+msgstr "Past their remediation deadline: %d"
+
+msgid "Penetration tests and application scans"
+msgstr "Penetration tests and application scans"
+
+msgid ""
+"Recommended when the tests are done by a provider: the finding stays open "
+"until someone records the retest that shows it fixed, with its date."
+msgstr ""
+"Recommended when the tests are done by a provider: the finding stays open "
+"until someone records the retest that shows it fixed, with its date."
+
+msgid "Record a retest"
+msgstr "Record a retest"
+
+msgid "Retest date"
+msgstr "Retest date"
+
+#, php-format
+msgid "Retest of %s: fixed"
+msgstr "Retest of %s: fixed"
+
+#, php-format
+msgid "Retest of %s: still present"
+msgstr "Retest of %s: still present"
+
+msgid "Retest recorded."
+msgstr "Retest recorded."
+
+#, php-format
+msgid "Retests in the last 12 months: %d"
+msgstr "Retests in the last 12 months: %d"
+
+#, php-format
+msgid "Security test finding: %1$s on %2$s"
+msgstr "Security test finding: %1$s on %2$s"
+
+msgid "Security test findings are closed only by a dated retest."
+msgstr "Security test findings are closed only by a dated retest."
+
+msgid "Security test settings saved."
+msgstr "Security test settings saved."
+
+msgid "Tentative"
+msgstr "Tentative"
+
+msgid "Title of the finding"
+msgstr "Title of the finding"
+
+msgid "Tool or provider"
+msgstr "Tool or provider"
+
+msgid "Vulnerability scanners"
+msgstr "Vulnerability scanners"
+
+msgid ""
+"any other tool or the report of a provider: columns host, name and severity, "
+"and optionally port, test_id, cve, solution, location, tool and date (see "
+"the example file)."
+msgstr ""
+"any other tool or the report of a provider: columns host, name and severity, "
+"and optionally port, test_id, cve, solution, location, tool and date (see "
+"the example file)."
+
+msgid ""
+"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
+"(Report menu, or the -J or -x option of the packaged scans)."
+msgstr ""
+"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
+"(Report menu, or the -J or -x option of the packaged scans)."
+
+msgid ""
+"run the scan with the -jsonl -o results.jsonl options (or -json-export "
+"results.json)."
+msgstr ""
+"run the scan with the -jsonl -o results.jsonl options (or -json-export "
+"results.json)."
+
+msgid ""
+"run the scan with the -oX results.xml option: each open port becomes a low "
+"finding to review."
+msgstr ""
+"run the scan with the -oX results.xml option: each open port becomes a low "
+"finding to review."
+
+msgid "select the issues, then Report issues, the XML format."
+msgstr "select the issues, then Report issues, the XML format."
+
+msgid ""
+"A few words, for example \"Shared passwords in the accounting department\"."
+msgstr ""
+"A few words, for example \"Shared passwords in the accounting department\"."
+
+msgid ""
+"A public page served by GLPI where anyone (staff, former staff, "
+"suppliers...) can report a breach without an account and without giving "
+"their name. The author receives a follow-up code to read your answers and "
+"write again. When this setting is off, the page answers \"not found\"."
+msgstr ""
+"A public page served by GLPI where anyone (staff, former staff, "
+"suppliers...) can report a breach without an account and without giving "
+"their name. The author receives a follow-up code to read your answers and "
+"write again. When this setting is off, the page answers \"not found\"."
+
+msgid ""
+"Acknowledge each report within 7 days, then give the author feedback on the "
+"follow-up within 3 months: the badges show the deadlines on time or overdue. "
+"If needed, create a security incident or a risk from the report: you check "
+"the text before anything is created. Only the people with the dedicated "
+"right see this register."
+msgstr ""
+"Acknowledge each report within 7 days, then give the author feedback on the "
+"follow-up within 3 months: the badges show the deadlines on time or overdue. "
+"If needed, create a security incident or a risk from the report: you check "
+"the text before anything is created. Only the people with the dedicated "
+"right see this register."
+
+msgid "Acknowledge receipt"
+msgstr "Acknowledge receipt"
+
+msgid "Acknowledged by %s"
+msgstr "Acknowledged by %s"
+
+msgid "Acknowledged, being handled"
+msgstr "Acknowledged, being handled"
+
+msgid "Acknowledged: your report is being handled"
+msgstr "Acknowledged: your report is being handled"
+
+msgid "Acknowledgement (7 days)"
+msgstr "Acknowledgement (7 days)"
+
+msgid "Acknowledgement of receipt (7 days)"
+msgstr "Acknowledgement of receipt (7 days)"
+
+msgid "Acknowledgement of receipt due by"
+msgstr "Acknowledgement of receipt due by"
+
+msgid ""
+"Acknowledgement of receipt recorded: the author sees it with their code."
+msgstr ""
+"Acknowledgement of receipt recorded: the author sees it with their code."
+
+msgid "Add information or answer a question"
+msgstr "Add information or answer a question"
+
+msgid "Address to share"
+msgstr "Address to share"
+
+msgid ""
+"After sending, you receive a follow-up code: write it down. It is the only "
+"way to read the answers, and it cannot be recovered."
+msgstr ""
+"After sending, you receive a follow-up code: write it down. It is the only "
+"way to read the answers, and it cannot be recovered."
+
+msgid "Alert channel reports (anonymous whistleblowing)"
+msgstr "Alert channel reports (anonymous whistleblowing)"
+
+msgid "Alert report"
+msgid_plural "Alert reports"
+msgstr[0] "Alert report"
+msgstr[1] "Alert reports"
+
+msgid "Alert report no. %d"
+msgstr "Alert report no. %d"
+
+msgid ""
+"An acknowledgement of receipt is due within 7 days, and feedback on the "
+"follow-up within 3 months. Come back to this page with your code to read "
+"them."
+msgstr ""
+"An acknowledgement of receipt is due within 7 days, and feedback on the "
+"follow-up within 3 months. Come back to this page with your code to read "
+"them."
+
+msgid "Anonymity: what GLPI keeps and what your web server keeps"
+msgstr "Anonymity: what GLPI keeps and what your web server keeps"
+
+msgid "Anonymous alert channel"
+msgstr "Anonymous alert channel"
+
+msgid "Anonymous reporter"
+msgstr "Anonymous reporter"
+
+msgid "Answer the author"
+msgstr "Answer the author"
+
+msgid ""
+"Attachments are not accepted: the properties of a document or a photo can "
+"reveal its author."
+msgstr ""
+"Attachments are not accepted: the properties of a document or a photo can "
+"reveal its author."
+
+msgid "Back to the list of reports"
+msgstr "Back to the list of reports"
+
+msgid "Channel closed: no new report can be sent"
+msgstr "Channel closed: no new report can be sent"
+
+msgid "Channel open"
+msgstr "Channel open"
+
+msgid ""
+"Check the text and remove any detail that could identify the author before "
+"creating the incident. The messages are not copied."
+msgstr ""
+"Check the text and remove any detail that could identify the author before "
+"creating the incident. The messages are not copied."
+
+msgid ""
+"Check the text and remove any detail that could identify the author before "
+"creating the risk, to be completed afterwards (owner, likelihood, impact)."
+msgstr ""
+"Check the text and remove any detail that could identify the author before "
+"creating the risk, to be completed afterwards (owner, likelihood, impact)."
+
+msgid "Choose an entity you have access to."
+msgstr "Choose an entity you have access to."
+
+msgid "Choose what your report is about."
+msgstr "Choose what your report is about."
+
+msgid "Close the report"
+msgstr "Close the report"
+
+msgid ""
+"Close this page when you are done: the code is not kept by your browser."
+msgstr ""
+"Close this page when you are done: the code is not kept by your browser."
+
+msgid "Closed: the handling of your report is over"
+msgstr "Closed: the handling of your report is over"
+
+msgid "Confidentiality notice"
+msgstr "Confidentiality notice"
+
+msgid "Create a risk"
+msgstr "Create a risk"
+
+msgid "Create a security incident"
+msgstr "Create a security incident"
+
+msgid "Create the incident"
+msgstr "Create the incident"
+
+msgid "Create the risk"
+msgstr "Create the risk"
+
+msgid ""
+"Created from alert report no. %d. The identity of the reporter is not known."
+msgstr ""
+"Created from alert report no. %d. The identity of the reporter is not known."
+
+msgid ""
+"Dates written by the author keep only the day, never the time: an exact time "
+"could be matched with the logs of the web server or of the network and point "
+"to the author."
+msgstr ""
+"Dates written by the author keep only the day, never the time: an exact time "
+"could be matched with the logs of the web server or of the network and point "
+"to the author."
+
+msgid ""
+"Do not write your name or details that only you could know, unless you "
+"choose to."
+msgstr ""
+"Do not write your name or details that only you could know, unless you "
+"choose to."
+
+msgid "Done late"
+msgstr "Done late"
+
+msgid "Done on time"
+msgstr "Done on time"
+
+msgid ""
+"Enter the follow-up code you received to read the answers and write again."
+msgstr ""
+"Enter the follow-up code you received to read the answers and write again."
+
+msgid "Entity that receives the reports"
+msgstr "Entity that receives the reports"
+
+msgid "Feedback (3 months)"
+msgstr "Feedback (3 months)"
+
+msgid "Feedback on the follow-up"
+msgstr "Feedback on the follow-up"
+
+msgid "Feedback to the author (3 months)"
+msgstr "Feedback to the author (3 months)"
+
+msgid "Follow my report"
+msgstr "Follow my report"
+
+msgid "Follow-up code"
+msgstr "Follow-up code"
+
+msgid ""
+"For confidentiality, this message does not contain the report. Open it in "
+"GLPI with your account."
+msgstr ""
+"For confidentiality, this message does not contain the report. Open it in "
+"GLPI with your account."
+
+msgid ""
+"For example who handles the reports, the protection of the authors and the "
+"external channels (authorities) they can also use."
+msgstr ""
+"For example who handles the reports, the protection of the authors and the "
+"external channels (authorities) they can also use."
+
+msgid "Fraud, corruption or conflict of interest"
+msgstr "Fraud, corruption or conflict of interest"
+
+msgid "Give your report a short subject."
+msgstr "Give your report a short subject."
+
+msgid "Harassment or discrimination"
+msgstr "Harassment or discrimination"
+
+msgid "Health, safety or environment"
+msgstr "Health, safety or environment"
+
+msgid "ISO/IEC 27001, control A.6.8; Directive (EU) 2019/1937, article 9"
+msgstr "ISO/IEC 27001, control A.6.8; Directive (EU) 2019/1937, article 9"
+
+msgid "Information security (data leak, intrusion, misuse of access)"
+msgstr "Information security (data leak, intrusion, misuse of access)"
+
+msgid ""
+"Keep a closed report only as long as necessary, then delete it with its "
+"messages."
+msgstr ""
+"Keep a closed report only as long as necessary, then delete it with its "
+"messages."
+
+msgid "Last message to the author (counts as feedback)"
+msgstr "Last message to the author (counts as feedback)"
+
+msgid "Make a report"
+msgstr "Make a report"
+
+msgid "Message sent: the author reads it with their code."
+msgstr "Message sent: the author reads it with their code."
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Messages with the author"
+msgstr "Messages with the author"
+
+msgid "New alert report received"
+msgstr "New alert report received"
+
+msgid "New message from the author of an alert report"
+msgstr "New message from the author of an alert report"
+
+msgid ""
+"No file can be attached: the properties of a document or a photo can reveal "
+"its author. Describe what you saw instead."
+msgstr ""
+"No file can be attached: the properties of a document or a photo can reveal "
+"its author. Describe what you saw instead."
+
+msgid "No message yet."
+msgstr "No message yet."
+
+msgid ""
+"No profile can read the reports by default, not even Super-Admin. Give the "
+"right \"Alert channel reports\" only to the people in charge of handling "
+"them (Administration > Profiles > GRC Manager tab); they are informed of "
+"each new report by an internal email that contains only a link."
+msgstr ""
+"No profile can read the reports by default, not even Super-Admin. Give the "
+"right \"Alert channel reports\" only to the people in charge of handling "
+"them (Administration > Profiles > GRC Manager tab); they are informed of "
+"each new report by an internal email that contains only a link."
+
+msgid "No."
+msgstr "No."
+
+msgid "Not substantiated"
+msgstr "Not substantiated"
+
+msgid "Open the anonymous alert channel"
+msgstr "Open the anonymous alert channel"
+
+msgid "Other breach of a law or of an internal rule"
+msgstr "Other breach of a law or of an internal rule"
+
+msgid "Outside the scope of the channel"
+msgstr "Outside the scope of the channel"
+
+msgid "Overdue deadlines: %d"
+msgstr "Overdue deadlines: %d"
+
+msgid "People who handle alert reports (dedicated right)"
+msgstr "People who handle alert reports (dedicated right)"
+
+msgid "Personal data protection"
+msgstr "Personal data protection"
+
+msgid ""
+"Prefer a personal device and connection rather than those of your employer: "
+"the network of your organisation may keep a trace of the visit."
+msgstr ""
+"Prefer a personal device and connection rather than those of your employer: "
+"the network of your organisation may keep a trace of the visit."
+
+msgid "Public address of the channel:"
+msgstr "Public address of the channel:"
+
+msgid ""
+"Publish it on your intranet or in your internal rules, with the rules of the "
+"channel."
+msgstr ""
+"Publish it on your intranet or in your internal rules, with the rules of the "
+"channel."
+
+msgid ""
+"Read only: handling a report requires the right to update the alert channel "
+"reports."
+msgstr ""
+"Read only: handling a report requires the right to update the alert channel "
+"reports."
+
+msgid "Received on %s"
+msgstr "Received on %s"
+
+msgid "Received, to acknowledge"
+msgstr "Received, to acknowledge"
+
+msgid "Received, waiting for the acknowledgement of receipt"
+msgstr "Received, waiting for the acknowledgement of receipt"
+
+msgid ""
+"Register of the reports received by the anonymous alert channel: anyone can "
+"report a breach (security, fraud, harassment...) without an account and "
+"without giving their name, then follow the answers with the code they "
+"received."
+msgstr ""
+"Register of the reports received by the anonymous alert channel: anyone can "
+"report a breach (security, fraud, harassment...) without an account and "
+"without giving their name, then follow the answers with the code they "
+"received."
+
+msgid "Report closed."
+msgstr "Report closed."
+
+msgid "Report deleted with its messages."
+msgstr "Report deleted with its messages."
+
+msgid "Report number"
+msgstr "Report number"
+
+msgid "Saved."
+msgstr "Saved."
+
+msgid "Security incident created from the report."
+msgstr "Security incident created from the report."
+
+msgid "Security incident no. %d"
+msgstr "Security incident no. %d"
+
+msgid "See my report"
+msgstr "See my report"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Substantiated: action taken"
+msgstr "Substantiated: action taken"
+
+msgid "Team in charge of reports"
+msgstr "Team in charge of reports"
+
+msgid "Text shown at the top of the public page (optional)"
+msgstr "Text shown at the top of the public page (optional)"
+
+msgid "Thank you: your report was sent."
+msgstr "Thank you: your report was sent."
+
+msgid ""
+"The author reads your messages with their follow-up code; your name is not "
+"shown to them. Never ask for their identity."
+msgstr ""
+"The author reads your messages with their follow-up code; your name is not "
+"shown to them. Never ask for their identity."
+
+msgid ""
+"The follow-up code never appears in an address: it is sent by a form, so it "
+"is not written in the logs of the web server."
+msgstr ""
+"The follow-up code never appears in an address: it is sent by a form, so it "
+"is not written in the logs of the web server."
+
+msgid ""
+"The plugin stores neither the IP address, nor the browser, nor a GLPI "
+"account or session of the author, and does not write the report in the "
+"history of GLPI. Only a fingerprint of the follow-up code is kept."
+msgstr ""
+"The plugin stores neither the IP address, nor the browser, nor a GLPI "
+"account or session of the author, and does not write the report in the "
+"history of GLPI. Only a fingerprint of the follow-up code is kept."
+
+msgid ""
+"The reports are visible to the people who have the right on this entity. Its "
+"name is never shown on the public page."
+msgstr ""
+"The reports are visible to the people who have the right on this entity. Its "
+"name is never shown on the public page."
+
+msgid "The subject is too long (255 characters at most)."
+msgstr "The subject is too long (255 characters at most)."
+
+msgid "The text is too long (%d characters at most)."
+msgstr "The text is too long (%d characters at most)."
+
+msgid "This action is not possible on this report."
+msgstr "This action is not possible on this report."
+
+msgid "This code is not valid. Check that you copied it in full."
+msgstr "This code is not valid. Check that you copied it in full."
+
+msgid ""
+"This message informs the author of the action taken (feedback within 3 "
+"months)"
+msgstr ""
+"This message informs the author of the action taken (feedback within 3 "
+"months)"
+
+msgid "This page does not exist or is not available."
+msgstr "This page does not exist or is not available."
+
+msgid "This report is closed (%s)."
+msgstr "This report is closed (%s)."
+
+msgid "This report is closed: no more messages can be added."
+msgstr "This report is closed: no more messages can be added."
+
+msgid "This request is not valid. Go back to the page and try again."
+msgstr "This request is not valid. Go back to the page and try again."
+
+msgid "To stay anonymous"
+msgstr "To stay anonymous"
+
+msgid "Too many requests: wait a while (up to one hour), then try again."
+msgstr "Too many requests: wait a while (up to one hour), then try again."
+
+msgid "What happened?"
+msgstr "What happened?"
+
+msgid "What is it about?"
+msgstr "What is it about?"
+
+msgid "What the author wrote"
+msgstr "What the author wrote"
+
+msgid "What, where, when, who is involved, since when. %d characters at most."
+msgstr "What, where, when, who is involved, since when. %d characters at most."
+
+msgid ""
+"Write it down now and keep it in a safe place: it is shown only once and "
+"nobody can give it to you again, not even the people who handle the reports."
+msgstr ""
+"Write it down now and keep it in a safe place: it is shown only once and "
+"nobody can give it to you again, not even the people who handle the reports."
+
+msgid "Write your message."
+msgstr "Write your message."
+
+msgid "You"
+msgstr "You"
+
+msgid ""
+"You can report here, without an account and without giving your name, a "
+"breach you witnessed: information security, fraud, corruption, harassment, "
+"personal data, safety... Your report is read only by the people in charge of "
+"handling them."
+msgstr ""
+"You can report here, without an account and without giving your name, a "
+"breach you witnessed: information security, fraud, corruption, harassment, "
+"personal data, safety... Your report is read only by the people in charge of "
+"handling them."
+
+msgid "Your follow-up code"
+msgstr "Your follow-up code"
+
+msgid "Your message was sent."
+msgstr "Your message was sent."
+
+msgid ""
+"Your web server, reverse proxy or firewall may log the IP address and the "
+"browser of each visit: this is outside the control of GLPI. Disable the "
+"access log for the address of this page, or keep it as short as possible."
+msgstr ""
+"Your web server, reverse proxy or firewall may log the IP address and the "
+"browser of each visit: this is outside the control of GLPI. Disable the "
+"access log for the address of this page, or keep it as short as possible."
+
+msgid "%1$d application(s) analysed (%2$d project(s) out of %3$d)"
+msgstr "%1$d application(s) analysed (%2$d project(s) out of %3$d)"
+
+msgid "%1$d findings: the %2$d most urgent are shown."
+msgstr "%1$d findings: the %2$d most urgent are shown."
+
+msgid "%1$d medium, %2$d low"
+msgstr "%1$d medium, %2$d low"
+
+msgid "%1$d project(s) read, %2$d not linked to an application yet."
+msgstr "%1$d project(s) read, %2$d not linked to an application yet."
+
+msgid "%d blocking policy violation(s)"
+msgstr "%d blocking policy violation(s)"
+
+msgid "%d blocking violation(s)"
+msgstr "%d blocking violation(s)"
+
+msgid "%d known exploited (KEV)"
+msgstr "%d known exploited (KEV)"
+
+msgid "%d not analysed"
+msgstr "%d not analysed"
+
+msgid "%d open critical or high finding(s)"
+msgstr "%d open critical or high finding(s)"
+
+msgid "%d open finding(s)"
+msgstr "%d open finding(s)"
+
+msgid "%d project(s) not linked to an application"
+msgstr "%d project(s) not linked to an application"
+
+msgid "%d violation(s)"
+msgstr "%d violation(s)"
+
+msgid ""
+"Address not found: enter the address of the API server (the one that serves /"
+"api/version)."
+msgstr ""
+"Address not found: enter the address of the API server (the one that serves /"
+"api/version)."
+
+msgid "Address of the API server"
+msgstr "Address of the API server"
+
+msgid ""
+"Address refused: enter an https:// address without user name, parameters or "
+"fragment (http:// only for a declared test laboratory)."
+msgstr ""
+"Address refused: enter an https:// address without user name, parameters or "
+"fragment (http:// only for a declared test laboratory)."
+
+msgid "Analysis in Dependency-Track"
+msgstr "Analysis in Dependency-Track"
+
+msgid "Applications (Dependency-Track)"
+msgstr "Applications (Dependency-Track)"
+
+msgid ""
+"Ask your developers and suppliers for the SBOM of each delivered version and "
+"load it into Dependency-Track: the analysis then covers the code you did not "
+"write."
+msgstr ""
+"Ask your developers and suppliers for the SBOM of each delivered version and "
+"load it into Dependency-Track: the analysis then covers the code you did not "
+"write."
+
+msgid "Blocking"
+msgstr "Blocking"
+
+msgid "Broken policies"
+msgstr "Broken policies"
+
+msgid "Click \"Read now\" to fetch the list of projects."
+msgstr "Click \"Read now\" to fetch the list of projects."
+
+msgid ""
+"Connection to Dependency-Track %1$s succeeded: %2$s active project(s) "
+"visible."
+msgstr ""
+"Connection to Dependency-Track %1$s succeeded: %2$s active project(s) "
+"visible."
+
+msgid ""
+"Dependency-Track analyses the software bills of materials (SBOM) of your "
+"applications and finds their vulnerable components. Once a day, the plugin "
+"reads the projects, their findings with the analysis decisions and EPSS, and "
+"the policy violations. Each project is then linked to a GLPI application, in "
+"its \"SBOM and VEX\" tab. Nothing is ever sent to Dependency-Track (no "
+"analysis, no suppression, no upload)."
+msgstr ""
+"Dependency-Track analyses the software bills of materials (SBOM) of your "
+"applications and finds their vulnerable components. Once a day, the plugin "
+"reads the projects, their findings with the analysis decisions and EPSS, and "
+"the policy violations. Each project is then linked to a GLPI application, in "
+"its \"SBOM and VEX\" tab. Nothing is ever sent to Dependency-Track (no "
+"analysis, no suppression, no upload)."
+
+msgid "Dependency-Track analysis"
+msgstr "Dependency-Track analysis"
+
+msgid "Dependency-Track answered with an unexpected error."
+msgstr "Dependency-Track answered with an unexpected error."
+
+msgid "Dependency-Track asked to slow down: the reading will resume later."
+msgstr "Dependency-Track asked to slow down: the reading will resume later."
+
+msgid ""
+"Dependency-Track could not be reached: check the address, the proxy of GLPI "
+"and the certificate."
+msgstr ""
+"Dependency-Track could not be reached: check the address, the proxy of GLPI "
+"and the certificate."
+
+msgid "Dependency-Track is temporarily unavailable: try again later."
+msgstr "Dependency-Track is temporarily unavailable: try again later."
+
+msgid "Dependency-Track project linked."
+msgstr "Dependency-Track project linked."
+
+msgid "Dependency-Track project unlinked."
+msgstr "Dependency-Track project unlinked."
+
+msgid ""
+"Dependency-Track read: %1$d project(s), %2$d finding(s), %3$d policy "
+"violation(s)."
+msgstr ""
+"Dependency-Track read: %1$d project(s), %2$d finding(s), %3$d policy "
+"violation(s)."
+
+msgid ""
+"Dependency-Track refused the API key: check it, or create a new one for the "
+"team."
+msgstr ""
+"Dependency-Track refused the API key: check it, or create a new one for the "
+"team."
+
+msgid "Dependency-Track settings saved."
+msgstr "Dependency-Track settings saved."
+
+msgid ""
+"Dependency-Track: reads the projects, findings and policy violations (read "
+"only)"
+msgstr ""
+"Dependency-Track: reads the projects, findings and policy violations (read "
+"only)"
+
+msgid ""
+"Encrypted with the GLPI key, sent only in the X-Api-Key header to this "
+"server, never displayed again nor logged."
+msgstr ""
+"Encrypted with the GLPI key, sent only in the X-Api-Key header to this "
+"server, never displayed again nor logged."
+
+msgid ""
+"Enter the address of the API server (the one that answers /api/version), "
+"paste the key, save, then click \"Test the connection\"."
+msgstr ""
+"Enter the address of the API server (the one that answers /api/version), "
+"paste the key, save, then click \"Test the connection\"."
+
+msgid ""
+"Enter the address of the Dependency-Track API server and an API key first."
+msgstr ""
+"Enter the address of the Dependency-Track API server and an API key first."
+
+msgid "Exploitable"
+msgstr "Exploitable"
+
+msgid ""
+"Generate an API key for this team and copy it at once: Dependency-Track does "
+"not show it again."
+msgstr ""
+"Generate an API key for this team and copy it at once: Dependency-Track does "
+"not show it again."
+
+msgid ""
+"HTTPS only. With the \"bundled\" image, it is the address of the web "
+"interface."
+msgstr ""
+"HTTPS only. With the \"bundled\" image, it is the address of the web "
+"interface."
+
+msgid ""
+"In Dependency-Track, Administration > Access Management > Teams: create a "
+"team for GLPI and give it only the three read permissions below."
+msgstr ""
+"In Dependency-Track, Administration > Access Management > Teams: create a "
+"team for GLPI and give it only the three read permissions below."
+
+msgid "In triage"
+msgstr "In triage"
+
+msgid "Latest version: %s"
+msgstr "Latest version: %s"
+
+msgid "Link a Dependency-Track project"
+msgstr "Link a Dependency-Track project"
+
+msgid ""
+"Link each project to its application, and start a reading at any time, in "
+"the \"SBOM and VEX\" tab of the application. The open findings also appear "
+"on the \"Fleet vulnerabilities\" page."
+msgstr ""
+"Link each project to its application, and start a reading at any time, in "
+"the \"SBOM and VEX\" tab of the application. The open findings also appear "
+"on the \"Fleet vulnerabilities\" page."
+
+msgid "List the projects and their metrics"
+msgstr "List the projects and their metrics"
+
+msgid "No Dependency-Track project is linked to this application."
+msgstr "No Dependency-Track project is linked to this application."
+
+msgid "No finding for the linked projects."
+msgstr "No finding for the linked projects."
+
+msgid ""
+"No open finding for the applications linked to a Dependency-Track project."
+msgstr ""
+"No open finding for the applications linked to a Dependency-Track project."
+
+msgid "Not analysed"
+msgstr "Not analysed"
+
+msgid "Not available on this server"
+msgstr "Not available on this server"
+
+msgid "Not read yet"
+msgstr "Not read yet"
+
+msgid "OWASP Dependency-Track connector"
+msgstr "OWASP Dependency-Track connector"
+
+msgid "Open in Dependency-Track"
+msgstr "Open in Dependency-Track"
+
+msgid "Permission missing: give it to the team of the key"
+msgstr "Permission missing: give it to the team of the key"
+
+msgid "Permission of the team"
+msgstr "Permission of the team"
+
+msgid "Project"
+msgstr "Project"
+
+msgid ""
+"Projects of Dependency-Track linked to this application: their components "
+"are analysed there continuously. The findings, their analysis decisions and "
+"the broken policies are shown here as read; change them in Dependency-Track."
+msgstr ""
+"Projects of Dependency-Track linked to this application: their components "
+"are analysed there continuously. The findings, their analysis decisions and "
+"the broken policies are shown here as read; change them in Dependency-Track."
+
+msgid "Read Dependency-Track automatically"
+msgstr "Read Dependency-Track automatically"
+
+msgid "Read the findings and the analysis decisions"
+msgstr "Read the findings and the analysis decisions"
+
+msgid "Read the policy violations"
+msgstr "Read the policy violations"
+
+msgid "SBOM received on %s"
+msgstr "SBOM received on %s"
+
+msgid "Software composition analysis (Dependency-Track)"
+msgstr "Software composition analysis (Dependency-Track)"
+
+msgid "Suppressed"
+msgstr "Suppressed"
+
+msgid "Team of the key: %s"
+msgstr "Team of the key: %s"
+
+msgid "Test laboratory: also accept an http:// address"
+msgstr "Test laboratory: also accept an http:// address"
+
+msgid ""
+"The address is on an internal network: allow internal addresses in the "
+"General tab of the plugin settings."
+msgstr ""
+"The address is on an internal network: allow internal addresses in the "
+"General tab of the plugin settings."
+
+msgid "The answer of Dependency-Track could not be read."
+msgstr "The answer of Dependency-Track could not be read."
+
+msgid ""
+"The key can also change Dependency-Track: give its team the read permissions "
+"only."
+msgstr ""
+"The key can also change Dependency-Track: give its team the read permissions "
+"only."
+
+msgid "The project with the same name as the application is proposed."
+msgstr "The project with the same name as the application is proposed."
+
+msgid ""
+"The team of the API key lacks a permission: see the table of prerequisites."
+msgstr ""
+"The team of the API key lacks a permission: see the table of prerequisites."
+
+msgid ""
+"This key can also change Dependency-Track (%s). The plugin never uses these "
+"permissions: remove them from the team."
+msgstr ""
+"This key can also change Dependency-Track (%s). The plugin never uses these "
+"permissions: remove them from the team."
+
+msgid ""
+"This project is already linked to another application: unlink it there first."
+msgstr ""
+"This project is already linked to another application: unlink it there first."
+
+msgid ""
+"Turns on the automatic action that reads Dependency-Track once a day. Off by "
+"default."
+msgstr ""
+"Turns on the automatic action that reads Dependency-Track once a day. Off by "
+"default."
+
+msgid "Vulnerability %1$s in %2$s (%3$s)"
+msgstr "Vulnerability %1$s in %2$s (%3$s)"
+
+msgid ""
+"Vulnerable component found by Dependency-Track in the software bill of "
+"materials of the application %s. Update the component, or record the "
+"analysis decision in Dependency-Track."
+msgstr ""
+"Vulnerable component found by Dependency-Track in the software bill of "
+"materials of the application %s. Update the component, or record the "
+"analysis decision in Dependency-Track."
+
+msgid ""
+"Vulnerable components of your applications, found by Dependency-Track in "
+"their SBOM. Fixed, false positive or not affected findings are hidden. Read "
+"only: the analysis decisions are taken in Dependency-Track."
+msgstr ""
+"Vulnerable components of your applications, found by Dependency-Track in "
+"their SBOM. Fixed, false positive or not affected findings are hidden. Read "
+"only: the analysis decisions are taken in Dependency-Track."
+
+msgid ""
+"Without HTTPS the key travels unencrypted. Only for a test server on an "
+"isolated network, never in production."
+msgstr ""
+"Without HTTPS the key travels unencrypted. Only for a test server on an "
+"isolated network, never in production."
+
+msgid ""
+"This control is now failing while it protects a risk judged acceptable: "
+"review %s (tab \"Suggested residual risk\")."
+msgid_plural ""
+"This control is now failing while it protects risks judged acceptable: "
+"review %s (tab \"Suggested residual risk\")."
+msgstr[0] ""
+"This control is now failing while it protects a risk judged acceptable: "
+"review %s (tab \"Suggested residual risk\")."
+msgstr[1] ""
+"This control is now failing while it protects risks judged acceptable: "
+"review %s (tab \"Suggested residual risk\")."
+
+msgid "Suggested residual risk"
+msgstr "Suggested residual risk"
+
+msgid "Suggested residual risk accepted (linked controls and treatment plan)."
+msgstr "Suggested residual risk accepted (linked controls and treatment plan)."
+
+msgid "Acceptable risks with a failing control"
+msgstr "Acceptable risks with a failing control"
+
+msgid "Limited by its latest test"
+msgstr "Limited by its latest test"
+
+msgid "Limited by its maturity"
+msgstr "Limited by its maturity"
+
+msgid "Limited by its implementation status"
+msgstr "Limited by its implementation status"
+
+msgid "Suggested residual risk settings saved."
+msgstr "Suggested residual risk settings saved."
+
+msgid "Suggested residual rating applied."
+msgstr "Suggested residual rating applied."
+
+msgid "The suggestion has changed since it was displayed: check it again."
+msgstr "The suggestion has changed since it was displayed: check it again."
+
+msgid "The suggested residual rating was not applied."
+msgstr "The suggested residual rating was not applied."
+
+msgid ""
+"%d linked control is failing (latest test ineffective) while this risk was "
+"judged acceptable. Review the residual rating and the treatment decision."
+msgid_plural ""
+"%d linked controls are failing (latest test ineffective) while this risk was "
+"judged acceptable. Review the residual rating and the treatment decision."
+msgstr[0] ""
+"%d linked control is failing (latest test ineffective) while this risk was "
+"judged acceptable. Review the residual rating and the treatment decision."
+msgstr[1] ""
+"%d linked controls are failing (latest test ineffective) while this risk was "
+"judged acceptable. Review the residual rating and the treatment decision."
+
+msgid "Initial probability (%2$s) lowered by %1$d level"
+msgid_plural "Initial probability (%2$s) lowered by %1$d levels"
+msgstr[0] "Initial probability (%2$s) lowered by %1$d level"
+msgstr[1] "Initial probability (%2$s) lowered by %1$d levels"
+
+msgid ""
+"ISO 27001, 6.1.3 and 8.3: the treatment must stay effective for the residual "
+"risk to remain acceptable."
+msgstr ""
+"ISO 27001, 6.1.3 and 8.3: the treatment must stay effective for the residual "
+"risk to remain acceptable."
+
+msgid ""
+"The suggested residual risk is turned off in the plugin configuration (tab "
+"\"Risks\")."
+msgstr ""
+"The suggested residual risk is turned off in the plugin configuration (tab "
+"\"Risks\")."
+
+msgid ""
+"A suggestion only, computed from the linked controls and the treatment plan. "
+"Nothing changes until the risk owner accepts it."
+msgstr ""
+"A suggestion only, computed from the linked controls and the treatment plan. "
+"Nothing changes until the risk owner accepts it."
+
+msgid "Current residual risk"
+msgstr "Current residual risk"
+
+msgid "Coverage of the risk"
+msgstr "Coverage of the risk"
+
+msgid "No linked control and no treatment action"
+msgstr "No linked control and no treatment action"
+
+msgid "Probability: %1$s, impact: %2$s"
+msgstr "Probability: %1$s, impact: %2$s"
+
+msgid "No suggestion"
+msgstr "No suggestion"
+
+msgid ""
+"Link controls to this risk, or add actions to its treatment plan, to get a "
+"suggested residual rating."
+msgstr ""
+"Link controls to this risk, or add actions to its treatment plan, to get a "
+"suggested residual rating."
+
+msgid "Linked controls"
+msgstr "Linked controls"
+
+msgid "Latest test"
+msgstr "Latest test"
+
+msgid "Maturity"
+msgstr "Maturity"
+
+msgid "Effect"
+msgstr "Effect"
+
+msgid "No test"
+msgstr "No test"
+
+msgid "No applicable control is linked to this risk."
+msgstr "No applicable control is linked to this risk."
+
+msgid "Treatment plan"
+msgstr "Treatment plan"
+
+msgid "%1$d of %2$d actions completed"
+msgstr "%1$d of %2$d actions completed"
+
+msgid "No treatment action."
+msgstr "No treatment action."
+
+msgid ""
+"A rating change is already awaiting validation: the suggestion can be "
+"accepted once it is closed."
+msgstr ""
+"A rating change is already awaiting validation: the suggestion can be "
+"accepted once it is closed."
+
+msgid "Accept the suggested residual rating"
+msgstr "Accept the suggested residual rating"
+
+msgid "The change will be sent for validation before being applied."
+msgstr "The change will be sent for validation before being applied."
+
+msgid ""
+"The residual probability and impact of the risk will be replaced, and the "
+"change recorded in its history."
+msgstr ""
+"The residual probability and impact of the risk will be replaced, and the "
+"change recorded in its history."
+
+msgid "Only the risk owner can accept the suggestion."
+msgstr "Only the risk owner can accept the suggestion."
+
+msgid "Accepting the suggestion requires the right to update this risk."
+msgstr "Accepting the suggestion requires the right to update this risk."
+
+msgid "See the details"
+msgstr "See the details"
+
+msgid "Failing control"
+msgstr "Failing control"
+
+msgid "Differs from the current residual rating"
+msgstr "Differs from the current residual rating"
+
+msgid "Matches the current residual rating"
+msgstr "Matches the current residual rating"
+
+msgid ""
+"Suggestion only, from the linked controls and the treatment plan: nothing "
+"changes until the risk owner accepts it."
+msgstr ""
+"Suggestion only, from the linked controls and the treatment plan: nothing "
+"changes until the risk owner accepts it."
+
+msgid "See the explanation"
+msgstr "See the explanation"
+
+msgid "How is the suggestion calculated?"
+msgstr "How is the suggestion calculated?"
+
+msgid ""
+"Each applicable linked control gets an effect from 0 to 100%%, the weakest "
+"of three signals: its implementation status (not started 0%%, in progress 25%"
+"%, implemented 75%%, verified 100%%), its latest effectiveness test "
+"(effective 100%%, partially effective 50%%, ineffective 0%%; no test: no "
+"limit) and its maturity in the latest campaign (level / 5; not assessed: no "
+"limit)."
+msgstr ""
+"Each applicable linked control gets an effect from 0 to 100%%, the weakest "
+"of three signals: its implementation status (not started 0%%, in progress 25%"
+"%, implemented 75%%, verified 100%%), its latest effectiveness test "
+"(effective 100%%, partially effective 50%%, ineffective 0%%; no test: no "
+"limit) and its maturity in the latest campaign (level / 5; not assessed: no "
+"limit)."
+
+msgid ""
+"The coverage of the risk is the average of the mean effect of the controls "
+"and of the share of completed actions of the treatment plan (only what "
+"exists; with neither control nor action, there is no suggestion)."
+msgstr ""
+"The coverage of the risk is the average of the mean effect of the controls "
+"and of the share of completed actions of the treatment plan (only what "
+"exists; with neither control nor action, there is no suggestion)."
+
+msgid ""
+"The suggested residual probability is the initial probability lowered by "
+"coverage × %d levels, rounded to the nearest level, never below the lowest "
+"one. Controls mainly reduce the likelihood: the suggested impact is the "
+"residual impact already assessed, otherwise the initial impact."
+msgstr ""
+"The suggested residual probability is the initial probability lowered by "
+"coverage × %d levels, rounded to the nearest level, never below the lowest "
+"one. Controls mainly reduce the likelihood: the suggested impact is the "
+"residual impact already assessed, otherwise the initial impact."
+
+msgid ""
+"A control whose latest test is ineffective is failing: if the risk was "
+"judged acceptable (accepted, or within the appetite), an alert asks to "
+"review it."
+msgstr ""
+"A control whose latest test is ineffective is failing: if the risk was "
+"judged acceptable (accepted, or within the appetite), an alert asks to "
+"review it."
+
+msgid ""
+"On the risk form, the plugin suggests a residual rating from the state of "
+"the linked controls and of the treatment plan. It is only a suggestion: "
+"nothing changes until the risk owner accepts it, through the validation of "
+"rating changes when it is enabled."
+msgstr ""
+"On the risk form, the plugin suggests a residual rating from the state of "
+"the linked controls and of the treatment plan. It is only a suggestion: "
+"nothing changes until the risk owner accepts it, through the validation of "
+"rating changes when it is enabled."
+
+msgid "Show the suggested residual risk on the risk form"
+msgstr "Show the suggested residual risk on the risk form"
+
+msgid "Maximum reduction of the probability (levels)"
+msgstr "Maximum reduction of the probability (levels)"
+
+msgid ""
+"Reduction reached when every linked control is fully effective and every "
+"action of the plan is completed."
+msgstr ""
+"Reduction reached when every linked control is fully effective and every "
+"action of the plan is completed."
+
+msgid "Supplier report"
+msgid_plural "Supplier reports"
+msgstr[0] "Supplier report"
+msgstr[1] "Supplier reports"
+
+msgid "Supplier risk created"
+msgstr "Supplier risk created"
+
+msgid "Security incident created"
+msgstr "Security incident created"
+
+msgid "Linked to an existing supplier risk"
+msgstr "Linked to an existing supplier risk"
+
+msgid "Choose whether you report a risk or an incident."
+msgstr "Choose whether you report a risk or an incident."
+
+msgid "The description is too long (%d characters at most)."
+msgstr "The description is too long (%d characters at most)."
+
+msgid "The contact is too long (255 characters at most)."
+msgstr "The contact is too long (255 characters at most)."
+
+msgid "Choose the existing supplier risk to link this report to."
+msgstr "Choose the existing supplier risk to link this report to."
+
+msgid "Contact given by the supplier: %s"
+msgstr "Contact given by the supplier: %s"
+
+msgid ""
+"Declared by the supplier through its secure link on %1$s (supplier report "
+"#%2$d): a statement to be checked, not evidence."
+msgstr ""
+"Declared by the supplier through its secure link on %1$s (supplier report "
+"#%2$d): a statement to be checked, not evidence."
+
+msgid ""
+"Risks and incidents reported by your suppliers through their secure link, to "
+"triage."
+msgstr ""
+"Risks and incidents reported by your suppliers through their secure link, to "
+"triage."
+
+msgid ""
+"Triage of the risks and incidents reported by your suppliers and partners "
+"through their secure link. A report is a statement to check: it is never "
+"evidence and nothing is created or changed until you decide."
+msgstr ""
+"Triage of the risks and incidents reported by your suppliers and partners "
+"through their secure link. A report is a statement to check: it is never "
+"evidence and nothing is created or changed until you decide."
+
+msgid ""
+"For each new report, create a supplier risk or a security incident (both "
+"linked to the supplier, to be completed), link it to an existing risk of "
+"this supplier, or reject it with a reason. Links are created on the supplier "
+"record, tab \"Supplier reports\"."
+msgstr ""
+"For each new report, create a supplier risk or a security incident (both "
+"linked to the supplier, to be completed), link it to an existing risk of "
+"this supplier, or reject it with a reason. Links are created on the supplier "
+"record, tab \"Supplier reports\"."
+
+msgid "ISO/IEC 27001, clause 6.1.2 and controls A.5.19 to A.5.22"
+msgstr "ISO/IEC 27001, clause 6.1.2 and controls A.5.19 to A.5.22"
+
+msgid ""
+"Link created. Copy it now and send it to the supplier: it is shown only once."
+msgstr ""
+"Link created. Copy it now and send it to the supplier: it is shown only once."
+
+msgid "Link revoked: it no longer opens the page."
+msgstr "Link revoked: it no longer opens the page."
+
+msgid ""
+"Supplier risk created from the report. Check it and complete its owner, "
+"likelihood and impact."
+msgstr ""
+"Supplier risk created from the report. Check it and complete its owner, "
+"likelihood and impact."
+
+msgid ""
+"Security incident created from the report. Check it and qualify its severity."
+msgstr ""
+"Security incident created from the report. Check it and qualify its severity."
+
+msgid "Report a risk or an incident"
+msgstr "Report a risk or an incident"
+
+msgid ""
+"Your customer gave you this personal link so that you can tell them about a "
+"security risk or incident that could affect them: a vulnerability in your "
+"product, an outage, a data leak, a compromised account... Describe what you "
+"know; the security officer of your customer reads each report and gets back "
+"to you if needed."
+msgstr ""
+"Your customer gave you this personal link so that you can tell them about a "
+"security risk or incident that could affect them: a vulnerability in your "
+"product, an outage, a data leak, a compromised account... Describe what you "
+"know; the security officer of your customer reads each report and gets back "
+"to you if needed."
+
+msgid "What do you want to report?"
+msgstr "What do you want to report?"
+
+msgid "A risk: something that could happen and affect my customer"
+msgstr "A risk: something that could happen and affect my customer"
+
+msgid "An incident: something that has happened or is happening"
+msgstr "An incident: something that has happened or is happening"
+
+msgid ""
+"In a few words, for example \"Vulnerability in our remote access gateway\"."
+msgstr ""
+"In a few words, for example \"Vulnerability in our remote access gateway\"."
+
+msgid ""
+"What happened or could happen, since when, which services or data of your "
+"customer are concerned, what you have already done. At most %d characters; "
+"do not send passwords or personal data that are not needed."
+msgstr ""
+"What happened or could happen, since when, which services or data of your "
+"customer are concerned, what you have already done. At most %d characters; "
+"do not send passwords or personal data that are not needed."
+
+msgid "How serious do you think it is?"
+msgstr "How serious do you think it is?"
+
+msgid "Who can we contact? (optional)"
+msgstr "Who can we contact? (optional)"
+
+msgid ""
+"Name and e-mail address or phone number of the person to contact about this "
+"report."
+msgstr ""
+"Name and e-mail address or phone number of the person to contact about this "
+"report."
+
+msgid ""
+"Thank you: your report was sent. The security officer of your customer will "
+"read it and get back to you if needed; you can close this page."
+msgstr ""
+"Thank you: your report was sent. The security officer of your customer will "
+"read it and get back to you if needed; you can close this page."
+
+msgid "All suppliers"
+msgstr "All suppliers"
+
+msgid ""
+"To let a supplier report, open its record in Management > Suppliers, tab "
+"\"Supplier reports\", and send it the link created there."
+msgstr ""
+"To let a supplier report, open its record in Management > Suppliers, tab "
+"\"Supplier reports\", and send it the link created there."
+
+msgid "Open the suppliers"
+msgstr "Open the suppliers"
+
+msgid ""
+"Read only: triaging requires the right to create and update supplier risks."
+msgstr ""
+"Read only: triaging requires the right to create and update supplier risks."
+
+msgid "Seriousness as felt by the supplier"
+msgstr "Seriousness as felt by the supplier"
+
+msgid "Statement sent by the supplier: to be checked, it is not evidence."
+msgstr "Statement sent by the supplier: to be checked, it is not evidence."
+
+msgid "Create a supplier risk"
+msgstr "Create a supplier risk"
+
+msgid ""
+"Adds a risk on this supplier with this title and description, to be "
+"completed (owner, likelihood, impact)."
+msgstr ""
+"Adds a risk on this supplier with this title and description, to be "
+"completed (owner, likelihood, impact)."
+
+msgid "Internal note (optional)"
+msgstr "Internal note (optional)"
+
+msgid ""
+"Opens a security incident linked to this supplier, with this title and "
+"description, to be qualified."
+msgstr ""
+"Opens a security incident linked to this supplier, with this title and "
+"description, to be qualified."
+
+msgid "Requires the right to create security incidents."
+msgstr "Requires the right to create security incidents."
+
+msgid "Link to an existing supplier risk"
+msgstr "Link to an existing supplier risk"
+
+msgid ""
+"The risk is already known: the report is kept as a trace, the risk is not "
+"changed."
+msgstr ""
+"The risk is already known: the report is kept as a trace, the risk is not "
+"changed."
+
+msgid "No open risk for this supplier."
+msgstr "No open risk for this supplier."
+
+msgid ""
+"Out of scope, duplicate or unfounded. The reason is kept for the audit; the "
+"supplier is not informed."
+msgstr ""
+"Out of scope, duplicate or unfounded. The reason is kept for the audit; the "
+"supplier is not informed."
+
+msgid "Supplier deleted"
+msgstr "Supplier deleted"
+
+msgid "Risk and incident reports from this supplier"
+msgstr "Risk and incident reports from this supplier"
+
+msgid "Triage the reports"
+msgstr "Triage the reports"
+
+msgid ""
+"Send this supplier a personal link to a page served by GLPI, where it can "
+"report a risk or an incident that concerns you, without a GLPI account. The "
+"page is tied to this supplier only and shows nothing about you. The link "
+"expires, can be used a limited number of times and can be revoked at any "
+"time. Each report waits for your triage: you turn it into a supplier risk or "
+"a security incident, link it to an existing risk, or reject it."
+msgstr ""
+"Send this supplier a personal link to a page served by GLPI, where it can "
+"report a risk or an incident that concerns you, without a GLPI account. The "
+"page is tied to this supplier only and shows nothing about you. The link "
+"expires, can be used a limited number of times and can be revoked at any "
+"time. Each report waits for your triage: you turn it into a supplier risk or "
+"a security incident, link it to an existing risk, or reject it."
+
+msgid "Links sent to this supplier"
+msgstr "Links sent to this supplier"
+
+msgid "Latest reports received"
+msgstr "Latest reports received"
+
+msgid "No report received from this supplier."
+msgstr "No report received from this supplier."
+
+msgid ""
+"The creation of a link, each opening, each report received, each revocation "
+"and each decision are recorded in the security audit log."
+msgstr ""
+"The creation of a link, each opening, each report received, each revocation "
+"and each decision are recorded in the security audit log."
+
+msgid "Risk and incident reports from suppliers"
+msgstr "Risk and incident reports from suppliers"
+
+msgid ""
+"Lets a supplier or a partner report a risk or an incident that concerns you, "
+"on a page served by GLPI, without a GLPI account, from a personal link "
+"created on its record (Management > Suppliers, tab \"Supplier reports\"). "
+"Enable it only if this GLPI can be reached by your suppliers. The link "
+"belongs to one supplier, expires, can be used a limited number of times and "
+"can be revoked. What the supplier sends is a statement to triage: nothing is "
+"created or changed until you decide."
+msgstr ""
+"Lets a supplier or a partner report a risk or an incident that concerns you, "
+"on a page served by GLPI, without a GLPI account, from a personal link "
+"created on its record (Management > Suppliers, tab \"Supplier reports\"). "
+"Enable it only if this GLPI can be reached by your suppliers. The link "
+"belongs to one supplier, expires, can be used a limited number of times and "
+"can be revoked. What the supplier sends is a statement to triage: nothing is "
+"created or changed until you decide."
+
+msgid "Allow suppliers to report risks and incidents by secure link"
+msgstr "Allow suppliers to report risks and incidents by secure link"
+
+msgid "Evidence source"
+msgid_plural "Evidence sources"
+msgstr[0] "Evidence source"
+msgstr[1] "Evidence sources"
+
+msgid ""
+"Give a folder made of simple names (letters, digits, dot, dash, underscore) "
+"separated by /, without \"..\"."
+msgstr ""
+"Give a folder made of simple names (letters, digits, dot, dash, underscore) "
+"separated by /, without \"..\"."
+
+msgid "You do not have the right to change this evidence."
+msgstr "You do not have the right to change this evidence."
+
+msgid "No evidence folder is set in the plugin configuration (Connectors tab)."
+msgstr ""
+"No evidence folder is set in the plugin configuration (Connectors tab)."
+
+msgid "The folder cannot be found or created inside the evidence folder."
+msgstr "The folder cannot be found or created inside the evidence folder."
+
+msgid ""
+"This SharePoint library is not among the libraries allowed in the plugin "
+"configuration."
+msgstr ""
+"This SharePoint library is not among the libraries allowed in the plugin "
+"configuration."
+
+msgid "The Microsoft Entra ID connection (Microsoft Graph) is not configured."
+msgstr "The Microsoft Entra ID connection (Microsoft Graph) is not configured."
+
+msgid "The library or the folder cannot be found on this SharePoint site."
+msgstr "The library or the folder cannot be found on this SharePoint site."
+
+msgid ""
+"Microsoft Graph refused the reading: check the Sites.Read.All and "
+"Files.Read.All application permissions."
+msgstr ""
+"Microsoft Graph refused the reading: check the Sites.Read.All and "
+"Files.Read.All application permissions."
+
+msgid "The SharePoint site cannot be found."
+msgstr "The SharePoint site cannot be found."
+
+msgid "The source could not be read. Try again later."
+msgstr "The source could not be read. Try again later."
+
+msgid ""
+"Evidence: proposes to renew the validity when a new file is found in its "
+"watched source"
+msgstr ""
+"Evidence: proposes to renew the validity when a new file is found in its "
+"watched source"
+
+msgid ""
+"Set the evidence folder or at least one SharePoint library before enabling "
+"the automatic check."
+msgstr ""
+"Set the evidence folder or at least one SharePoint library before enabling "
+"the automatic check."
+
+msgid ""
+"%d SharePoint line(s) ignored: write one library per line as \"https://"
+"tenant.sharepoint.com/sites/Site | Library\"."
+msgstr ""
+"%d SharePoint line(s) ignored: write one library per line as \"https://"
+"tenant.sharepoint.com/sites/Site | Library\"."
+
+msgid "Evidence source settings saved."
+msgstr "Evidence source settings saved."
+
+msgid "Evidence renewal from a watched source"
+msgstr "Evidence renewal from a watched source"
+
+msgid "Watched source saved."
+msgstr "Watched source saved."
+
+msgid "A newer file was found: a renewal of the validity is proposed."
+msgstr "A newer file was found: a renewal of the validity is proposed."
+
+msgid "No new file in the watched source."
+msgstr "No new file in the watched source."
+
+msgid "Validity renewed until %s."
+msgstr "Validity renewed until %s."
+
+msgid "Renewal from a watched source"
+msgstr "Renewal from a watched source"
+
+msgid ""
+"Link an evidence to a folder of the server or to a SharePoint library: when "
+"a newer file is dropped there, a renewal of the validity date is proposed "
+"here (file date + validity duration). Nothing changes until you accept it, "
+"and each decision is kept in the audit log."
+msgstr ""
+"Link an evidence to a folder of the server or to a SharePoint library: when "
+"a newer file is dropped there, a renewal of the validity date is proposed "
+"here (file date + validity duration). Nothing changes until you accept it, "
+"and each decision is kept in the audit log."
+
+msgid "First save a validity for a document in the table above."
+msgstr "First save a validity for a document in the table above."
+
+msgid ""
+"No evidence folder and no SharePoint library is allowed yet: an "
+"administrator sets them in the plugin configuration, Connectors tab."
+msgstr ""
+"No evidence folder and no SharePoint library is allowed yet: an "
+"administrator sets them in the plugin configuration, Connectors tab."
+
+msgid "Watched source"
+msgstr "Watched source"
+
+msgid "Validity duration"
+msgstr "Validity duration"
+
+msgid "Server folder"
+msgstr "Server folder"
+
+msgid "SharePoint library"
+msgstr "SharePoint library"
+
+msgid "Evidence folder"
+msgstr "Evidence folder"
+
+msgid "sub-folder, for example backups/monthly"
+msgstr "sub-folder, for example backups/monthly"
+
+msgid "folder in the library (optional)"
+msgstr "folder in the library (optional)"
+
+msgid "Folder in the SharePoint library"
+msgstr "Folder in the SharePoint library"
+
+msgid "New file: %1$s (%2$s, %3$s)"
+msgstr "New file: %1$s (%2$s, %3$s)"
+
+msgid "Proposed validity: until %s"
+msgstr "Proposed validity: until %s"
+
+msgid "No new file"
+msgstr "No new file"
+
+msgid "%d file(s) ignored (type or size)"
+msgstr "%d file(s) ignored (type or size)"
+
+msgid "Renew the validity"
+msgstr "Renew the validity"
+
+msgid "Ignore this file"
+msgstr "Ignore this file"
+
+msgid "Files taken into account: %1$s, %2$d MB at most."
+msgstr "Files taken into account: %1$s, %2$d MB at most."
+
+msgid "Sources are also checked automatically every day."
+msgstr "Sources are also checked automatically every day."
+
+msgid "The automatic daily check is disabled: use \"Check now\"."
+msgstr "The automatic daily check is disabled: use \"Check now\"."
+
+msgid "Evidence: watched sources"
+msgstr "Evidence: watched sources"
+
+msgid "Automatic check enabled"
+msgstr "Automatic check enabled"
+
+msgid "Automatic check disabled"
+msgstr "Automatic check disabled"
+
+msgid ""
+"An evidence can follow a folder of the server or a SharePoint library. When "
+"a newer file is dropped there, GRC proposes to renew its validity date in "
+"the \"Evidence validities\" tab of the item; the date only changes when "
+"someone accepts it, and the decision is kept in the audit log. Nothing is "
+"written in the folder or in SharePoint, and files are never opened: only "
+"their name, size and date are read."
+msgstr ""
+"An evidence can follow a folder of the server or a SharePoint library. When "
+"a newer file is dropped there, GRC proposes to renew its validity date in "
+"the \"Evidence validities\" tab of the item; the date only changes when "
+"someone accepts it, and the decision is kept in the audit log. Nothing is "
+"written in the folder or in SharePoint, and files are never opened: only "
+"their name, size and date are read."
+
+msgid "%d source(s) checked"
+msgstr "%d source(s) checked"
+
+msgid "%d renewal(s) proposed"
+msgstr "%d renewal(s) proposed"
+
+msgid "%d source(s) unreadable"
+msgstr "%d source(s) unreadable"
+
+msgid "Evidence folder, relative to the GLPI files folder"
+msgstr "Evidence folder, relative to the GLPI files folder"
+
+msgid ""
+"Each evidence then chooses a sub-folder of this folder. Simple names "
+"separated by /, without \"..\": the folder always stays inside the GLPI "
+"files folder. It is created if missing. Leave empty to allow no server "
+"folder."
+msgstr ""
+"Each evidence then chooses a sub-folder of this folder. Simple names "
+"separated by /, without \"..\": the folder always stays inside the GLPI "
+"files folder. It is created if missing. Leave empty to allow no server "
+"folder."
+
+msgid "Maximum file size (MB)"
+msgstr "Maximum file size (MB)"
+
+msgid ""
+"Files taken into account: %s. Other files (scripts, programs, archives, web "
+"pages, hidden files, links) are ignored."
+msgstr ""
+"Files taken into account: %s. Other files (scripts, programs, archives, web "
+"pages, hidden files, links) are ignored."
+
+msgid "Allowed SharePoint libraries"
+msgstr "Allowed SharePoint libraries"
+
+msgid "Microsoft Graph connection ready"
+msgstr "Microsoft Graph connection ready"
+
+msgid "Microsoft Graph connection not configured"
+msgstr "Microsoft Graph connection not configured"
+
+msgid ""
+"One library per line: the address of the site, a vertical bar, then the name "
+"of the library as shown in SharePoint. Only these libraries can be chosen on "
+"an evidence. They are read with the Microsoft Entra ID connection "
+"(application permissions Sites.Read.All and Files.Read.All), never written."
+msgstr ""
+"One library per line: the address of the site, a vertical bar, then the name "
+"of the library as shown in SharePoint. Only these libraries can be chosen on "
+"an evidence. They are read with the Microsoft Entra ID connection "
+"(application permissions Sites.Read.All and Files.Read.All), never written."
+
+msgid "Configure the Microsoft Entra ID connection"
+msgstr "Configure the Microsoft Entra ID connection"
+
+msgid ""
+"Check the sources automatically every day (automatic action "
+"\"evidencesourcewatch\")"
+msgstr ""
+"Check the sources automatically every day (automatic action "
+"\"evidencesourcewatch\")"
+
+msgid ""
+"Without it, a source is only checked when someone clicks \"Check now\" on "
+"the evidence."
+msgstr ""
+"Without it, a source is only checked when someone clicks \"Check now\" on "
+"the evidence."
+
+msgid "%d setting changed (see the audit log)."
+msgid_plural "%d settings changed (see the audit log)."
+msgstr[0] "%d setting changed (see the audit log)."
+msgstr[1] "%d settings changed (see the audit log)."
+
+msgid "Apply the ticked lines"
+msgstr "Apply the ticked lines"
+
+msgid "Back to the configuration"
+msgstr "Back to the configuration"
+
+msgid "Cancel the import"
+msgstr "Cancel the import"
+
+msgid "Changes proposed"
+msgstr "Changes proposed"
+
+msgid "Changes proposed: %d"
+msgstr "Changes proposed: %d"
+
+msgid "Check the differences"
+msgstr "Check the differences"
+
+msgid "Choose a settings file (.yaml) exported by GRC Manager."
+msgstr "Choose a settings file (.yaml) exported by GRC Manager."
+
+msgid "Differences shown before applying"
+msgstr "Differences shown before applying"
+
+msgid "Each change in the audit log"
+msgstr "Each change in the audit log"
+
+msgid "Export the settings"
+msgstr "Export the settings"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Identical settings: %d"
+msgstr "Identical settings: %d"
+
+msgid "Import a settings file"
+msgstr "Import a settings file"
+
+msgid "Invalid value for this setting"
+msgstr "Invalid value for this setting"
+
+msgid "Lines refused (never applied)"
+msgstr "Lines refused (never applied)"
+
+msgid "Lines refused: %d"
+msgstr "Lines refused: %d"
+
+msgid "Import page, step by step"
+msgstr "Import page, step by step"
+
+msgid "No secret in the file"
+msgstr "No secret in the file"
+
+msgid ""
+"Nothing is changed when the file is sent: the differences are shown first, "
+"line by line, and only the lines you tick are applied."
+msgstr ""
+"Nothing is changed when the file is sent: the differences are shown first, "
+"line by line, and only the lines you tick are applied."
+
+msgid "Other matrix size: change it with the dedicated screen first"
+msgstr "Other matrix size: change it with the dedicated screen first"
+
+msgid ""
+"Passwords, tokens and keys are replaced by a marker: importing the file "
+"keeps the value in place."
+msgstr ""
+"Passwords, tokens and keys are replaced by a marker: importing the file "
+"keeps the value in place."
+
+msgid ""
+"Save the settings of GRC Manager in a readable file, to keep their versions, "
+"have them reviewed or copy them from a test instance to production. The file "
+"covers the risk matrix, delays and thresholds, enabled modules and connector "
+"settings."
+msgstr ""
+"Save the settings of GRC Manager in a readable file, to keep their versions, "
+"have them reviewed or copy them from a test instance to production. The file "
+"covers the risk matrix, delays and thresholds, enabled modules and connector "
+"settings."
+
+msgid "Secret: enter it in its own screen, never in a file"
+msgstr "Secret: enter it in its own screen, never in a file"
+
+msgid "Secrets kept: %d"
+msgstr "Secrets kept: %d"
+
+msgid "Send the file"
+msgstr "Send the file"
+
+msgid "Setting"
+msgstr "Setting"
+
+msgid "Settings file (YAML)"
+msgstr "Settings file (YAML)"
+
+msgid "Show the differences"
+msgstr "Show the differences"
+
+msgid "Technical state kept by the plugin, not a setting"
+msgstr "Technical state kept by the plugin, not a setting"
+
+msgid "The file holds the same settings as this instance: nothing to apply."
+msgstr "The file holds the same settings as this instance: nothing to apply."
+
+msgid "The file is larger than %d KB."
+msgstr "The file is larger than %d KB."
+
+msgid "The file is too large or too deeply nested."
+msgstr "The file is too large or too deeply nested."
+
+msgid "The group or entity does not exist on this instance"
+msgstr "The group or entity does not exist on this instance"
+
+msgid "This is not a GRC Manager settings file (format 1)."
+msgstr "This is not a GRC Manager settings file (format 1)."
+
+msgid "Unknown key: it is not a setting of this instance"
+msgstr "Unknown key: it is not a setting of this instance"
+
+msgid "Value in the file"
+msgstr "Value in the file"
+
+msgid "YAML file of %d KB at most, exported by GRC Manager."
+msgstr "YAML file of %d KB at most, exported by GRC Manager."
+
+msgid ""
+"You can view the differences, but applying them also requires the rights to "
+"update the general configuration of GLPI and the sensitive registers."
+msgstr ""
+"You can view the differences, but applying them also requires the rights to "
+"update the general configuration of GLPI and the sensitive registers."
+
+#, php-format
+msgid "%1$s: %2$d more open risk(s) than the previous quarter."
+msgstr "%1$s: %2$d more open risk(s) than the previous quarter."
+
+#, php-format
+msgid ""
+"%1$s: confirm the treatment or the acceptance of %2$d high or critical "
+"risk(s)."
+msgstr ""
+"%1$s: confirm the treatment or the acceptance of %2$d high or critical "
+"risk(s)."
+
+#, php-format
+msgid "%d identified during the period"
+msgstr "%d identified during the period"
+
+#, php-format
+msgid "%d in orange"
+msgstr "%d in orange"
+
+#, php-format
+msgid "%d indicator(s) in total"
+msgstr "%d indicator(s) in total"
+
+#, php-format
+msgid "%d overdue action(s) from previous reviews"
+msgstr "%d overdue action(s) from previous reviews"
+
+#, php-format
+msgid "%d overdue corrective action(s)"
+msgstr "%d overdue corrective action(s)"
+
+#, php-format
+msgid "%d overdue risk treatment action(s)"
+msgstr "%d overdue risk treatment action(s)"
+
+#, php-format
+msgid "%d still open"
+msgstr "%d still open"
+
+#, php-format
+msgid "(%1$d of %2$d)"
+msgstr "(%1$d of %2$d)"
+
+msgid "Actions from previous reviews done"
+msgstr "Actions from previous reviews done"
+
+#, php-format
+msgid "Adjust %d objective(s) at risk or missed."
+msgstr "Adjust %d objective(s) at risk or missed."
+
+msgid ""
+"Approve the Statement of Applicability, changed since its last approval."
+msgstr ""
+"Approve the Statement of Applicability, changed since its last approval."
+
+#, php-format
+msgid "Assign a treatment plan to %d risk(s)."
+msgstr "Assign a treatment plan to %d risk(s)."
+
+#, php-format
+msgid "Decide on the response to %d indicator(s) in red."
+msgstr "Decide on the response to %d indicator(s) in red."
+
+#, php-format
+msgid "Decide on the treatment or the acceptance of %d risk(s) above appetite."
+msgstr ""
+"Decide on the treatment or the acceptance of %d risk(s) above appetite."
+
+msgid "Decisions already recorded on this review"
+msgstr "Decisions already recorded on this review"
+
+msgid "Decisions expected from the committee"
+msgstr "Decisions expected from the committee"
+
+msgid "Decisions expected from top management"
+msgstr "Decisions expected from top management"
+
+msgid "Download as PowerPoint"
+msgstr "Download as PowerPoint"
+
+#, php-format
+msgid "Have %d consistency gap(s) fixed."
+msgstr "Have %d consistency gap(s) fixed."
+
+msgid "High or critical risks"
+msgstr "High or critical risks"
+
+msgid "Indicators in orange"
+msgstr "Indicators in orange"
+
+msgid "Indicators in red"
+msgstr "Indicators in red"
+
+msgid "Key figures"
+msgstr "Key figures"
+
+msgid "Last measurement"
+msgstr "Last measurement"
+
+msgid "Management review (ISO 27001, clause 9.3)"
+msgstr "Management review (ISO 27001, clause 9.3)"
+
+msgid "No objective in this perimeter."
+msgstr "No objective in this perimeter."
+
+msgid "No overdue action."
+msgstr "No overdue action."
+
+msgid "No register of this report is readable with your rights."
+msgstr "No register of this report is readable with your rights."
+
+msgid "Open nonconformities"
+msgstr "Open nonconformities"
+
+msgid "Overdue actions"
+msgstr "Overdue actions"
+
+msgid "Overdue corrective actions"
+msgstr "Overdue corrective actions"
+
+msgid ""
+"Past quarter: the list of actions is only available for the current quarter."
+msgstr ""
+"Past quarter: the list of actions is only available for the current quarter."
+
+#, php-format
+msgid "Period from %1$s to %2$s"
+msgstr "Period from %1$s to %2$s"
+
+#, php-format
+msgid "Re-plan or reassign %d overdue action(s)."
+msgstr "Re-plan or reassign %d overdue action(s)."
+
+#, php-format
+msgid "Re-plan or reassign %d overdue risk treatment action(s)."
+msgstr "Re-plan or reassign %d overdue risk treatment action(s)."
+
+#, php-format
+msgid "Review %d indicator(s) that got worse since the previous quarter."
+msgstr "Review %d indicator(s) that got worse since the previous quarter."
+
+msgid "Risk map"
+msgstr "Risk map"
+
+msgid "Risks above appetite"
+msgstr "Risks above appetite"
+
+msgid "Security incidents in the period"
+msgstr "Security incidents in the period"
+
+msgid ""
+"Slides for the meeting (16:9), same period and same figures as the PDF: key "
+"figures, objectives, risk map, overdue actions and decisions expected. Not "
+"archived on the review."
+msgstr ""
+"Slides for the meeting (16:9), same period and same figures as the PDF: key "
+"figures, objectives, risk map, overdue actions and decisions expected. Not "
+"archived on the review."
+
+msgid ""
+"Slides for the meeting: key figures, risk map, overdue actions and decisions "
+"expected."
+msgstr ""
+"Slides for the meeting: key figures, risk map, overdue actions and decisions "
+"expected."
+
+#, php-format
+msgid "The %d oldest are listed below."
+msgstr "The %d oldest are listed below."
+
+msgid "The figures of this report call for no particular decision."
+msgstr "The figures of this report call for no particular decision."
+
+msgid "Without treatment plan"
+msgstr "Without treatment plan"
+
+msgid "You cannot read the risk register."
+msgstr "You cannot read the risk register."
+
+msgid "You cannot read the risk treatment plan."
+msgstr "You cannot read the risk treatment plan."
+
+msgid "Send my report"
+msgstr "Send my report"
 
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"

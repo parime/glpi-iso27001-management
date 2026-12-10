@@ -1,0 +1,48 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1444 : cotation résiduelle proposée d'après les mesures liées et les actions terminées. #}
+<div class="card mb-3" id="grc-risk-residual-suggestion-config">
+  <div class="card-body">
+    <h4><i class="ti ti-wand me-1" aria-hidden="true"></i>{{ __('Suggested residual risk', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('On the risk form, the plugin suggests a residual rating from the state of the linked controls and of the treatment plan. It is only a suggestion: nothing changes until the risk owner accepts it, through the validation of rating changes when it is enabled.', 'grcmanager') }}
+    </p>
+    {{ include('@grcmanager/_residual_suggestion_formula.html.twig', {'max_steps': risk_residual_suggestion.max_steps}, with_context = false) }}
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-3">
+        <input type="hidden" name="risk_residual_suggestion_enabled" value="0">
+        <input class="form-check-input" type="checkbox" role="switch" id="grc-risk-residual-suggestion-enabled" name="risk_residual_suggestion_enabled" value="1" {{ risk_residual_suggestion.enabled ? 'checked' : '' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-risk-residual-suggestion-enabled">{{ __('Show the suggested residual risk on the risk form', 'grcmanager') }}</label>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-risk-residual-suggestion-steps">{{ __('Maximum reduction of the probability (levels)', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-risk-residual-suggestion-steps" name="risk_residual_suggestion_max_steps" {{ can_edit_config ? '' : 'disabled' }}>
+            {% for n in risk_residual_suggestion.choices %}
+              <option value="{{ n }}" {{ n == risk_residual_suggestion.max_steps ? 'selected' : '' }}>{{ n }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-hint">{{ __('Reduction reached when every linked control is fully effective and every action of the plan is completed.', 'grcmanager') }}</div>
+        </div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" name="update_risk_residual_suggestion" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

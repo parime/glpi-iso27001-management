@@ -38287,9 +38287,6 @@ msgstr ""
 "Risiko aus der Meldung angelegt. Ergänzen Sie Verantwortlichen, "
 "Wahrscheinlichkeit und Auswirkung."
 
-msgid "Send my report"
-msgstr "Meldung senden"
-
 msgid "Serious: could cause major damage"
 msgstr "Schwerwiegend: könnte großen Schaden verursachen"
 
@@ -55327,3 +55324,2322 @@ msgstr ""
 
 msgid "View the non-conformity"
 msgstr "Nichtkonformität anzeigen"
+
+msgid "Add a finding by hand"
+msgstr "Befund manuell hinzufügen"
+
+msgid "Add the finding"
+msgstr "Befund hinzufügen"
+
+msgid "Address or page concerned"
+msgstr "Betroffene Adresse oder Seite"
+
+msgid "All sources"
+msgstr "Alle Quellen"
+
+msgid ""
+"Brings the results of your network vulnerability scanner (Greenbone / "
+"OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) and of your "
+"penetration tests and application scans (ZAP, Nuclei, Nmap, Burp Suite, "
+"generic CSV file or entry by hand) into the ISMS: each finding is matched to "
+"a GLPI computer, kept from one scan to the next and closed when a later scan "
+"of the same host no longer reports it or when a dated retest shows it fixed."
+msgstr ""
+"Überführt die Ergebnisse Ihres Netzwerk-Schwachstellenscanners (Greenbone / "
+"OpenVAS, Tenable Nessus, Qualys VM oder Rapid7 InsightVM) und Ihrer "
+"Penetrationstests und Anwendungsscans (ZAP, Nuclei, Nmap, Burp Suite, "
+"generische CSV-Datei oder manuelle Eingabe) in das ISMS: Jeder Befund wird "
+"einem GLPI-Computer zugeordnet, von einem Scan zum nächsten fortgeführt und "
+"geschlossen, wenn ein späterer Scan desselben Hosts ihn nicht mehr meldet "
+"oder ein datierter Nachtest ihn als behoben zeigt."
+
+msgid "Certain"
+msgstr "Sicher"
+
+msgid "Change this setting"
+msgstr "Diese Einstellung ändern"
+
+msgid ""
+"Choose a report exported from the tool: XML (Greenbone, Qualys, ZAP, Nmap, "
+"Burp Suite), .nessus (Nessus), CSV (InsightVM, generic file), JSON (ZAP, "
+"Nuclei) or JSONL (Nuclei)."
+msgstr ""
+"Wählen Sie einen aus dem Werkzeug exportierten Bericht: XML (Greenbone, "
+"Qualys, ZAP, Nmap, Burp Suite), .nessus (Nessus), CSV (InsightVM, generische "
+"Datei), JSON (ZAP, Nuclei) oder JSONL (Nuclei)."
+
+msgid "Close a security test finding only after a dated retest"
+msgstr ""
+"Einen Sicherheitstest-Befund nur nach einem datierten Nachtest schließen"
+
+msgid "Closed by a dated retest only"
+msgstr "Nur durch einen datierten Nachtest geschlossen"
+
+msgid "Closed by a later report or a retest"
+msgstr "Durch einen späteren Bericht oder einen Nachtest geschlossen"
+
+msgid "Computer (optional)"
+msgstr "Computer (optional)"
+
+msgid "Confidence given by the tool"
+msgstr "Vom Werkzeug angegebene Zuverlässigkeit"
+
+msgid ""
+"Creates a ticket with the finding and its solution. Nothing is created "
+"without this click."
+msgstr ""
+"Erstellt ein Ticket mit dem Befund und seiner Lösung. Ohne diesen Klick wird "
+"nichts erstellt."
+
+msgid "Date found"
+msgstr "Feststellungsdatum"
+
+msgid "Delete this finding entered by hand?"
+msgstr "Diesen manuell eingegebenen Befund löschen?"
+
+msgid "Finding added."
+msgstr "Befund hinzugefügt."
+
+msgid "Finding deleted."
+msgstr "Befund gelöscht."
+
+#, php-format
+msgid ""
+"Finding of a security test (%s), to fix on the host or application below."
+msgstr ""
+"Befund eines Sicherheitstests (%s), auf dem Host oder der Anwendung unten zu "
+"beheben."
+
+msgid ""
+"Findings imported from ZAP, Nuclei, Nmap, Burp Suite or the generic CSV "
+"file, or entered by hand, follow the remediation deadlines by severity set "
+"above. By default a finding is closed when a later report of the same tool "
+"on the same host no longer shows it, or when a retest marks it fixed."
+msgstr ""
+"Aus ZAP, Nuclei, Nmap, Burp Suite oder der generischen CSV-Datei importierte "
+"oder manuell eingegebene Befunde folgen den oben festgelegten "
+"Behebungsfristen nach Schweregrad. Standardmäßig wird ein Befund "
+"geschlossen, wenn ein späterer Bericht desselben Werkzeugs auf demselben "
+"Host ihn nicht mehr zeigt oder ein Nachtest ihn als behoben markiert."
+
+msgid "Firm"
+msgstr "Fest"
+
+#, php-format
+msgid "Fixed: %d"
+msgstr "Behoben: %d"
+
+msgid ""
+"For a finding of a penetration test report delivered as a document, or of a "
+"code review. It follows the same deadlines and can be closed by a retest."
+msgstr ""
+"Für einen Befund aus einem als Dokument gelieferten Penetrationstest-Bericht "
+"oder aus einer Code-Prüfung. Er folgt denselben Fristen und kann durch einen "
+"Nachtest geschlossen werden."
+
+msgid ""
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
+"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
+"Burp Suite XML issues export or the generic CSV file of the plugin."
+msgstr ""
+"Format nicht erkannt: Importieren Sie einen XML-Bericht von Greenbone "
+"(OpenVAS), eine Nessus-.nessus-Datei, einen Qualys-XML-Scanbericht, einen "
+"CSV-Export von Rapid7 InsightVM, einen JSON- oder XML-Bericht von ZAP, eine "
+"JSONL-Datei von Nuclei, eine XML-Ausgabe von Nmap, einen XML-Export der Burp-"
+"Suite-Probleme oder die generische CSV-Datei des Plugins."
+
+msgid "GLPI never runs a scan: it only reads the files you import."
+msgstr ""
+"GLPI startet nie einen Scan: Es liest nur die Dateien, die Sie importieren."
+
+msgid "High confidence"
+msgstr "Hohe Zuverlässigkeit"
+
+msgid "Host or web address"
+msgstr "Host oder Webadresse"
+
+msgid "ISO/IEC 27001, controls A.8.8 and A.8.29"
+msgstr "ISO/IEC 27001, Maßnahmen A.8.8 und A.8.29"
+
+#, php-format
+msgid "Including open security test findings: %d"
+msgstr "Davon offene Sicherheitstest-Befunde: %d"
+
+msgid "Low confidence"
+msgstr "Geringe Zuverlässigkeit"
+
+msgid "Medium confidence"
+msgstr "Mittlere Zuverlässigkeit"
+
+msgid ""
+"Not saved: choose the result and a date between the first detection and "
+"today."
+msgstr ""
+"Nicht gespeichert: Wählen Sie das Ergebnis und ein Datum zwischen der ersten "
+"Erkennung und heute."
+
+msgid ""
+"Not saved: give the host, the title and the severity, and a date that is not "
+"in the future."
+msgstr ""
+"Nicht gespeichert: Geben Sie Host, Titel und Schweregrad an sowie ein Datum, "
+"das nicht in der Zukunft liegt."
+
+msgid ""
+"Open port found by Nmap, which gives no severity: low by convention of the "
+"plugin. Check that this service is expected."
+msgstr ""
+"Von Nmap gefundener offener Port, Nmap gibt keinen Schweregrad an: nach "
+"Konvention des Plugins niedrig. Prüfen Sie, ob dieser Dienst erwartet wird."
+
+msgid "Open port: check that this service is expected"
+msgstr "Offener Port: prüfen, ob dieser Dienst erwartet wird"
+
+#, php-format
+msgid "Past their remediation deadline: %d"
+msgstr "Behebungsfrist überschritten: %d"
+
+msgid "Penetration tests and application scans"
+msgstr "Penetrationstests und Anwendungsscans"
+
+msgid ""
+"Recommended when the tests are done by a provider: the finding stays open "
+"until someone records the retest that shows it fixed, with its date."
+msgstr ""
+"Empfohlen, wenn die Tests von einem Dienstleister durchgeführt werden: Der "
+"Befund bleibt offen, bis jemand den Nachtest, der ihn als behoben zeigt, mit "
+"seinem Datum erfasst."
+
+msgid "Record a retest"
+msgstr "Nachtest erfassen"
+
+msgid "Retest date"
+msgstr "Datum des Nachtests"
+
+#, php-format
+msgid "Retest of %s: fixed"
+msgstr "Nachtest vom %s: behoben"
+
+#, php-format
+msgid "Retest of %s: still present"
+msgstr "Nachtest vom %s: weiterhin vorhanden"
+
+msgid "Retest recorded."
+msgstr "Nachtest erfasst."
+
+#, php-format
+msgid "Retests in the last 12 months: %d"
+msgstr "Nachtests der letzten 12 Monate: %d"
+
+#, php-format
+msgid "Security test finding: %1$s on %2$s"
+msgstr "Sicherheitstest-Befund: %1$s auf %2$s"
+
+msgid "Security test findings are closed only by a dated retest."
+msgstr ""
+"Sicherheitstest-Befunde werden nur durch einen datierten Nachtest "
+"geschlossen."
+
+msgid "Security test settings saved."
+msgstr "Einstellungen der Sicherheitstests gespeichert."
+
+msgid "Tentative"
+msgstr "Unsicher"
+
+msgid "Title of the finding"
+msgstr "Titel des Befunds"
+
+msgid "Tool or provider"
+msgstr "Werkzeug oder Dienstleister"
+
+msgid "Vulnerability scanners"
+msgstr "Schwachstellenscanner"
+
+msgid ""
+"any other tool or the report of a provider: columns host, name and severity, "
+"and optionally port, test_id, cve, solution, location, tool and date (see "
+"the example file)."
+msgstr ""
+"jedes andere Werkzeug oder der Bericht eines Dienstleisters: Spalten host, "
+"name und severity, optional port, test_id, cve, solution, location, tool und "
+"date (siehe Beispieldatei)."
+
+msgid ""
+"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
+"(Report menu, or the -J or -x option of the packaged scans)."
+msgstr ""
+"den Bericht „Traditional JSON Report“ oder „Traditional XML Report“ erzeugen "
+"(Menü Report oder Option -J bzw. -x der vorgefertigten Scans)."
+
+msgid ""
+"run the scan with the -jsonl -o results.jsonl options (or -json-export "
+"results.json)."
+msgstr ""
+"den Scan mit den Optionen -jsonl -o results.jsonl starten (oder -json-export "
+"results.json)."
+
+msgid ""
+"run the scan with the -oX results.xml option: each open port becomes a low "
+"finding to review."
+msgstr ""
+"den Scan mit der Option -oX results.xml starten: Jeder offene Port wird zu "
+"einem niedrigen, zu prüfenden Befund."
+
+msgid "select the issues, then Report issues, the XML format."
+msgstr "die Probleme auswählen, dann Report issues und das XML-Format."
+
+msgid ""
+"A few words, for example \"Shared passwords in the accounting department\"."
+msgstr "Ein paar Worte, zum Beispiel „Geteilte Passwörter in der Buchhaltung“."
+
+msgid ""
+"A public page served by GLPI where anyone (staff, former staff, "
+"suppliers...) can report a breach without an account and without giving "
+"their name. The author receives a follow-up code to read your answers and "
+"write again. When this setting is off, the page answers \"not found\"."
+msgstr ""
+"Eine von GLPI bereitgestellte öffentliche Seite, auf der jede Person "
+"(Beschäftigte, ehemalige Beschäftigte, Lieferanten...) ohne Konto und ohne "
+"Namensangabe einen Verstoß melden kann. Die meldende Person erhält einen "
+"Folgecode, um Ihre Antworten zu lesen und erneut zu schreiben. Ist diese "
+"Einstellung aus, antwortet die Seite mit „nicht gefunden“."
+
+msgid ""
+"Acknowledge each report within 7 days, then give the author feedback on the "
+"follow-up within 3 months: the badges show the deadlines on time or overdue. "
+"If needed, create a security incident or a risk from the report: you check "
+"the text before anything is created. Only the people with the dedicated "
+"right see this register."
+msgstr ""
+"Bestätigen Sie jede Meldung innerhalb von 7 Tagen und geben Sie der "
+"meldenden Person innerhalb von 3 Monaten Rückmeldung zu den Folgemaßnahmen: "
+"Die Badges zeigen pünktliche oder überfällige Fristen. Bei Bedarf erstellen "
+"Sie aus der Meldung einen Sicherheitsvorfall oder ein Risiko: Sie prüfen den "
+"Text, bevor etwas erstellt wird. Nur Personen mit dem eigenen Recht sehen "
+"dieses Register."
+
+msgid "Acknowledge receipt"
+msgstr "Eingang bestätigen"
+
+msgid "Acknowledged by %s"
+msgstr "Eingang bestätigt von %s"
+
+msgid "Acknowledged, being handled"
+msgstr "Bestätigt, in Bearbeitung"
+
+msgid "Acknowledged: your report is being handled"
+msgstr "Bestätigt: Ihre Meldung wird bearbeitet"
+
+msgid "Acknowledgement (7 days)"
+msgstr "Eingangsbestätigung (7 Tage)"
+
+msgid "Acknowledgement of receipt (7 days)"
+msgstr "Eingangsbestätigung (7 Tage)"
+
+msgid "Acknowledgement of receipt due by"
+msgstr "Eingangsbestätigung fällig bis"
+
+msgid ""
+"Acknowledgement of receipt recorded: the author sees it with their code."
+msgstr ""
+"Eingangsbestätigung gespeichert: Die meldende Person sieht sie mit ihrem "
+"Code."
+
+msgid "Add information or answer a question"
+msgstr "Informationen ergänzen oder eine Frage beantworten"
+
+msgid "Address to share"
+msgstr "Weiterzugebende Adresse"
+
+msgid ""
+"After sending, you receive a follow-up code: write it down. It is the only "
+"way to read the answers, and it cannot be recovered."
+msgstr ""
+"Nach dem Senden erhalten Sie einen Folgecode: Notieren Sie ihn. Er ist die "
+"einzige Möglichkeit, die Antworten zu lesen, und kann nicht "
+"wiederhergestellt werden."
+
+msgid "Alert channel reports (anonymous whistleblowing)"
+msgstr "Meldungen des Hinweisgebersystems (anonym)"
+
+msgid "Alert report"
+msgid_plural "Alert reports"
+msgstr[0] "Hinweismeldung"
+msgstr[1] "Hinweismeldungen"
+
+msgid "Alert report no. %d"
+msgstr "Hinweismeldung Nr. %d"
+
+msgid ""
+"An acknowledgement of receipt is due within 7 days, and feedback on the "
+"follow-up within 3 months. Come back to this page with your code to read "
+"them."
+msgstr ""
+"Eine Eingangsbestätigung erhalten Sie innerhalb von 7 Tagen und eine "
+"Rückmeldung zu den Folgemaßnahmen innerhalb von 3 Monaten. Kommen Sie mit "
+"Ihrem Code auf diese Seite zurück, um sie zu lesen."
+
+msgid "Anonymity: what GLPI keeps and what your web server keeps"
+msgstr "Anonymität: was GLPI speichert und was Ihr Webserver speichert"
+
+msgid "Anonymous alert channel"
+msgstr "Anonymes Hinweisgebersystem"
+
+msgid "Anonymous reporter"
+msgstr "Anonyme meldende Person"
+
+msgid "Answer the author"
+msgstr "Der meldenden Person antworten"
+
+msgid ""
+"Attachments are not accepted: the properties of a document or a photo can "
+"reveal its author."
+msgstr ""
+"Anhänge werden nicht angenommen: Die Eigenschaften eines Dokuments oder "
+"Fotos können seine Urheberin oder seinen Urheber verraten."
+
+msgid "Back to the list of reports"
+msgstr "Zurück zur Liste der Meldungen"
+
+msgid "Channel closed: no new report can be sent"
+msgstr "Kanal geschlossen: Es können keine neuen Meldungen gesendet werden"
+
+msgid "Channel open"
+msgstr "Kanal offen"
+
+msgid ""
+"Check the text and remove any detail that could identify the author before "
+"creating the incident. The messages are not copied."
+msgstr ""
+"Prüfen Sie den Text und entfernen Sie jedes Detail, das die meldende Person "
+"identifizieren könnte, bevor Sie den Vorfall erstellen. Die Nachrichten "
+"werden nicht übernommen."
+
+msgid ""
+"Check the text and remove any detail that could identify the author before "
+"creating the risk, to be completed afterwards (owner, likelihood, impact)."
+msgstr ""
+"Prüfen Sie den Text und entfernen Sie jedes Detail, das die meldende Person "
+"identifizieren könnte, bevor Sie das Risiko erstellen; es wird danach "
+"ergänzt (Verantwortliche, Wahrscheinlichkeit, Auswirkung)."
+
+msgid "Choose an entity you have access to."
+msgstr "Wählen Sie eine Entität, auf die Sie Zugriff haben."
+
+msgid "Choose what your report is about."
+msgstr "Wählen Sie, worum es in Ihrer Meldung geht."
+
+msgid "Close the report"
+msgstr "Meldung abschließen"
+
+msgid ""
+"Close this page when you are done: the code is not kept by your browser."
+msgstr ""
+"Schließen Sie diese Seite, wenn Sie fertig sind: Der Code wird von Ihrem "
+"Browser nicht gespeichert."
+
+msgid "Closed: the handling of your report is over"
+msgstr "Abgeschlossen: Die Bearbeitung Ihrer Meldung ist beendet"
+
+msgid "Confidentiality notice"
+msgstr "Vertraulichkeitshinweis"
+
+msgid "Create a risk"
+msgstr "Risiko erstellen"
+
+msgid "Create a security incident"
+msgstr "Sicherheitsvorfall erstellen"
+
+msgid "Create the incident"
+msgstr "Vorfall erstellen"
+
+msgid "Create the risk"
+msgstr "Risiko erstellen"
+
+msgid ""
+"Created from alert report no. %d. The identity of the reporter is not known."
+msgstr ""
+"Erstellt aus der Hinweismeldung Nr. %d. Die Identität der meldenden Person "
+"ist nicht bekannt."
+
+msgid ""
+"Dates written by the author keep only the day, never the time: an exact time "
+"could be matched with the logs of the web server or of the network and point "
+"to the author."
+msgstr ""
+"Von der meldenden Person geschriebene Daten (Eingang, Nachrichten) behalten "
+"nur den Tag, nie die Uhrzeit: Eine genaue Uhrzeit könnte mit den Protokollen "
+"des Webservers oder des Netzwerks abgeglichen werden und die Person verraten."
+
+msgid ""
+"Do not write your name or details that only you could know, unless you "
+"choose to."
+msgstr ""
+"Schreiben Sie weder Ihren Namen noch Details, die nur Sie kennen können, "
+"außer Sie möchten es."
+
+msgid "Done late"
+msgstr "Verspätet erledigt"
+
+msgid "Done on time"
+msgstr "Rechtzeitig erledigt"
+
+msgid ""
+"Enter the follow-up code you received to read the answers and write again."
+msgstr ""
+"Geben Sie den erhaltenen Folgecode ein, um die Antworten zu lesen und erneut "
+"zu schreiben."
+
+msgid "Entity that receives the reports"
+msgstr "Entität, die die Meldungen erhält"
+
+msgid "Feedback (3 months)"
+msgstr "Rückmeldung (3 Monate)"
+
+msgid "Feedback on the follow-up"
+msgstr "Rückmeldung zu den Folgemaßnahmen"
+
+msgid "Feedback to the author (3 months)"
+msgstr "Rückmeldung an die meldende Person (3 Monate)"
+
+msgid "Follow my report"
+msgstr "Meine Meldung verfolgen"
+
+msgid "Follow-up code"
+msgstr "Folgecode"
+
+msgid ""
+"For confidentiality, this message does not contain the report. Open it in "
+"GLPI with your account."
+msgstr ""
+"Aus Gründen der Vertraulichkeit enthält diese Nachricht die Meldung nicht. "
+"Öffnen Sie sie in GLPI mit Ihrem Konto."
+
+msgid ""
+"For example who handles the reports, the protection of the authors and the "
+"external channels (authorities) they can also use."
+msgstr ""
+"Zum Beispiel, wer die Meldungen bearbeitet, den Schutz der meldenden "
+"Personen und die externen Meldekanäle (Behörden), die sie ebenfalls nutzen "
+"können."
+
+msgid "Fraud, corruption or conflict of interest"
+msgstr "Betrug, Korruption oder Interessenkonflikt"
+
+msgid "Give your report a short subject."
+msgstr "Geben Sie Ihrer Meldung einen kurzen Betreff."
+
+msgid "Harassment or discrimination"
+msgstr "Belästigung oder Diskriminierung"
+
+msgid "Health, safety or environment"
+msgstr "Gesundheit, Arbeitssicherheit oder Umwelt"
+
+msgid "ISO/IEC 27001, control A.6.8; Directive (EU) 2019/1937, article 9"
+msgstr "ISO/IEC 27001, Maßnahme A.6.8; Richtlinie (EU) 2019/1937, Artikel 9"
+
+msgid "Information security (data leak, intrusion, misuse of access)"
+msgstr "Informationssicherheit (Datenleck, Einbruch, Missbrauch von Zugriffen)"
+
+msgid ""
+"Keep a closed report only as long as necessary, then delete it with its "
+"messages."
+msgstr ""
+"Bewahren Sie eine abgeschlossene Meldung nur so lange wie nötig auf und "
+"löschen Sie sie dann mit ihren Nachrichten."
+
+msgid "Last message to the author (counts as feedback)"
+msgstr "Letzte Nachricht an die meldende Person (gilt als Rückmeldung)"
+
+msgid "Make a report"
+msgstr "Meldung abgeben"
+
+msgid "Message sent: the author reads it with their code."
+msgstr "Nachricht gesendet: Die meldende Person liest sie mit ihrem Code."
+
+msgid "Messages"
+msgstr "Nachrichten"
+
+msgid "Messages with the author"
+msgstr "Nachrichten mit der meldenden Person"
+
+msgid "New alert report received"
+msgstr "Neue Hinweismeldung eingegangen"
+
+msgid "New message from the author of an alert report"
+msgstr "Neue Nachricht der meldenden Person einer Hinweismeldung"
+
+msgid ""
+"No file can be attached: the properties of a document or a photo can reveal "
+"its author. Describe what you saw instead."
+msgstr ""
+"Es können keine Dateien angehängt werden: Die Eigenschaften eines Dokuments "
+"oder Fotos können seine Urheberin oder seinen Urheber verraten. Beschreiben "
+"Sie stattdessen, was Sie gesehen haben."
+
+msgid "No message yet."
+msgstr "Noch keine Nachricht."
+
+msgid ""
+"No profile can read the reports by default, not even Super-Admin. Give the "
+"right \"Alert channel reports\" only to the people in charge of handling "
+"them (Administration > Profiles > GRC Manager tab); they are informed of "
+"each new report by an internal email that contains only a link."
+msgstr ""
+"Standardmäßig kann kein Profil die Meldungen lesen, nicht einmal Super-"
+"Admin. Geben Sie das Recht „Meldungen des Hinweisgebersystems“ nur den "
+"Personen, die sie bearbeiten (Verwaltung > Profile > Reiter GRC Manager); "
+"sie werden über jede neue Meldung per interner E-Mail benachrichtigt, die "
+"nur einen Link enthält."
+
+msgid "No."
+msgstr "Nr."
+
+msgid "Not substantiated"
+msgstr "Nicht begründet"
+
+msgid "Open the anonymous alert channel"
+msgstr "Anonymes Hinweisgebersystem öffnen"
+
+msgid "Other breach of a law or of an internal rule"
+msgstr "Sonstiger Verstoß gegen ein Gesetz oder eine interne Regel"
+
+msgid "Outside the scope of the channel"
+msgstr "Außerhalb des Anwendungsbereichs des Kanals"
+
+msgid "Overdue deadlines: %d"
+msgstr "Überfällige Fristen: %d"
+
+msgid "People who handle alert reports (dedicated right)"
+msgstr "Personen, die Hinweismeldungen bearbeiten (eigenes Recht)"
+
+msgid "Personal data protection"
+msgstr "Schutz personenbezogener Daten"
+
+msgid ""
+"Prefer a personal device and connection rather than those of your employer: "
+"the network of your organisation may keep a trace of the visit."
+msgstr ""
+"Nutzen Sie lieber ein privates Gerät und eine private Verbindung statt jener "
+"Ihres Arbeitgebers: Das Netzwerk Ihrer Organisation kann eine Spur des "
+"Besuchs speichern."
+
+msgid "Public address of the channel:"
+msgstr "Öffentliche Adresse des Kanals:"
+
+msgid ""
+"Publish it on your intranet or in your internal rules, with the rules of the "
+"channel."
+msgstr ""
+"Veröffentlichen Sie sie in Ihrem Intranet oder in Ihren internen Regeln, "
+"zusammen mit den Regeln des Kanals."
+
+msgid ""
+"Read only: handling a report requires the right to update the alert channel "
+"reports."
+msgstr ""
+"Nur Lesen: Zum Bearbeiten einer Meldung ist das Recht zum Ändern der "
+"Meldungen des Hinweisgebersystems erforderlich."
+
+msgid "Received on %s"
+msgstr "Eingegangen am %s"
+
+msgid "Received, to acknowledge"
+msgstr "Eingegangen, zu bestätigen"
+
+msgid "Received, waiting for the acknowledgement of receipt"
+msgstr "Eingegangen, Eingangsbestätigung ausstehend"
+
+msgid ""
+"Register of the reports received by the anonymous alert channel: anyone can "
+"report a breach (security, fraud, harassment...) without an account and "
+"without giving their name, then follow the answers with the code they "
+"received."
+msgstr ""
+"Register der über das anonyme Hinweisgebersystem eingegangenen Meldungen: "
+"Jede Person kann ohne Konto und ohne Namensangabe einen Verstoß melden "
+"(Sicherheit, Betrug, Belästigung...) und die Antworten mit dem erhaltenen "
+"Code verfolgen."
+
+msgid "Report closed."
+msgstr "Meldung abgeschlossen."
+
+msgid "Report deleted with its messages."
+msgstr "Meldung mit ihren Nachrichten gelöscht."
+
+msgid "Report number"
+msgstr "Nummer der Meldung"
+
+msgid "Saved."
+msgstr "Gespeichert."
+
+msgid "Security incident created from the report."
+msgstr "Sicherheitsvorfall aus der Meldung erstellt."
+
+msgid "Security incident no. %d"
+msgstr "Sicherheitsvorfall Nr. %d"
+
+msgid "See my report"
+msgstr "Meine Meldung ansehen"
+
+msgid "Send"
+msgstr "Senden"
+
+msgid "Substantiated: action taken"
+msgstr "Begründet: Maßnahmen ergriffen"
+
+msgid "Team in charge of reports"
+msgstr "Für Meldungen zuständiges Team"
+
+msgid "Text shown at the top of the public page (optional)"
+msgstr "Text oben auf der öffentlichen Seite (optional)"
+
+msgid "Thank you: your report was sent."
+msgstr "Danke: Ihre Meldung wurde gesendet."
+
+msgid ""
+"The author reads your messages with their follow-up code; your name is not "
+"shown to them. Never ask for their identity."
+msgstr ""
+"Die meldende Person liest Ihre Nachrichten mit ihrem Folgecode; Ihr Name "
+"wird ihr nicht angezeigt. Fragen Sie niemals nach ihrer Identität."
+
+msgid ""
+"The follow-up code never appears in an address: it is sent by a form, so it "
+"is not written in the logs of the web server."
+msgstr ""
+"Der Folgecode erscheint nie in einer Adresse: Er wird per Formular gesendet "
+"und daher nicht in die Protokolle des Webservers geschrieben."
+
+msgid ""
+"The plugin stores neither the IP address, nor the browser, nor a GLPI "
+"account or session of the author, and does not write the report in the "
+"history of GLPI. Only a fingerprint of the follow-up code is kept."
+msgstr ""
+"Das Plugin speichert weder die IP-Adresse noch den Browser noch ein GLPI-"
+"Konto oder eine Sitzung der meldenden Person und schreibt die Meldung nicht "
+"in die GLPI-Historie. Nur ein Fingerabdruck des Folgecodes wird gespeichert."
+
+msgid ""
+"The reports are visible to the people who have the right on this entity. Its "
+"name is never shown on the public page."
+msgstr ""
+"Die Meldungen sind für Personen sichtbar, die das Recht auf dieser Entität "
+"haben. Ihr Name wird auf der öffentlichen Seite nie angezeigt."
+
+msgid "The subject is too long (255 characters at most)."
+msgstr "Der Betreff ist zu lang (höchstens 255 Zeichen)."
+
+msgid "The text is too long (%d characters at most)."
+msgstr "Der Text ist zu lang (höchstens %d Zeichen)."
+
+msgid "This action is not possible on this report."
+msgstr "Diese Aktion ist bei dieser Meldung nicht möglich."
+
+msgid "This code is not valid. Check that you copied it in full."
+msgstr ""
+"Dieser Code ist ungültig. Prüfen Sie, ob Sie ihn vollständig übernommen "
+"haben."
+
+msgid ""
+"This message informs the author of the action taken (feedback within 3 "
+"months)"
+msgstr ""
+"Diese Nachricht informiert die meldende Person über die ergriffenen "
+"Maßnahmen (Rückmeldung innerhalb von 3 Monaten)"
+
+msgid "This page does not exist or is not available."
+msgstr "Diese Seite existiert nicht oder ist nicht verfügbar."
+
+msgid "This report is closed (%s)."
+msgstr "Diese Meldung ist abgeschlossen (%s)."
+
+msgid "This report is closed: no more messages can be added."
+msgstr ""
+"Diese Meldung ist abgeschlossen: Es können keine Nachrichten mehr "
+"hinzugefügt werden."
+
+msgid "This request is not valid. Go back to the page and try again."
+msgstr ""
+"Diese Anfrage ist ungültig. Kehren Sie zur Seite zurück und versuchen Sie es "
+"erneut."
+
+msgid "To stay anonymous"
+msgstr "Um anonym zu bleiben"
+
+msgid "Too many requests: wait a while (up to one hour), then try again."
+msgstr ""
+"Zu viele Anfragen: Warten Sie eine Weile (bis zu einer Stunde) und versuchen "
+"Sie es dann erneut."
+
+msgid "What happened?"
+msgstr "Was ist passiert?"
+
+msgid "What is it about?"
+msgstr "Worum geht es?"
+
+msgid "What the author wrote"
+msgstr "Was die meldende Person geschrieben hat"
+
+msgid "What, where, when, who is involved, since when. %d characters at most."
+msgstr "Was, wo, wann, wer beteiligt ist, seit wann. Höchstens %d Zeichen."
+
+msgid ""
+"Write it down now and keep it in a safe place: it is shown only once and "
+"nobody can give it to you again, not even the people who handle the reports."
+msgstr ""
+"Notieren Sie ihn jetzt und bewahren Sie ihn sicher auf: Er wird nur einmal "
+"angezeigt und niemand kann ihn Ihnen erneut geben, auch nicht die Personen, "
+"die die Meldungen bearbeiten."
+
+msgid "Write your message."
+msgstr "Schreiben Sie Ihre Nachricht."
+
+msgid "You"
+msgstr "Sie"
+
+msgid ""
+"You can report here, without an account and without giving your name, a "
+"breach you witnessed: information security, fraud, corruption, harassment, "
+"personal data, safety... Your report is read only by the people in charge of "
+"handling them."
+msgstr ""
+"Hier können Sie ohne Konto und ohne Namensangabe einen beobachteten Verstoß "
+"melden: Informationssicherheit, Betrug, Korruption, Belästigung, "
+"personenbezogene Daten, Arbeitssicherheit... Ihre Meldung wird nur von den "
+"zuständigen Personen gelesen."
+
+msgid "Your follow-up code"
+msgstr "Ihr Folgecode"
+
+msgid "Your message was sent."
+msgstr "Ihre Nachricht wurde gesendet."
+
+msgid ""
+"Your web server, reverse proxy or firewall may log the IP address and the "
+"browser of each visit: this is outside the control of GLPI. Disable the "
+"access log for the address of this page, or keep it as short as possible."
+msgstr ""
+"Ihr Webserver, Reverse-Proxy oder Ihre Firewall können die IP-Adresse und "
+"den Browser jedes Besuchs protokollieren: Das liegt außerhalb der Kontrolle "
+"von GLPI. Deaktivieren Sie das Zugriffsprotokoll für die Adresse dieser "
+"Seite oder bewahren Sie es so kurz wie möglich auf."
+
+msgid "%1$d application(s) analysed (%2$d project(s) out of %3$d)"
+msgstr "%1$d Anwendung(en) analysiert (%2$d von %3$d Projekt(en))"
+
+msgid "%1$d findings: the %2$d most urgent are shown."
+msgstr "%1$d Befunde: die %2$d dringendsten werden angezeigt."
+
+msgid "%1$d medium, %2$d low"
+msgstr "%1$d mittel, %2$d niedrig"
+
+msgid "%1$d project(s) read, %2$d not linked to an application yet."
+msgstr "%1$d Projekt(e) gelesen, %2$d noch keiner Anwendung zugeordnet."
+
+msgid "%d blocking policy violation(s)"
+msgstr "%d blockierende Richtlinienverletzung(en)"
+
+msgid "%d blocking violation(s)"
+msgstr "%d blockierende Verletzung(en)"
+
+msgid "%d known exploited (KEV)"
+msgstr "%d bekannt ausgenutzt (KEV)"
+
+msgid "%d not analysed"
+msgstr "%d nicht analysiert"
+
+msgid "%d open critical or high finding(s)"
+msgstr "%d offene kritische oder hohe Befund(e)"
+
+msgid "%d open finding(s)"
+msgstr "%d offene Befund(e)"
+
+msgid "%d project(s) not linked to an application"
+msgstr "%d Projekt(e) keiner Anwendung zugeordnet"
+
+msgid "%d violation(s)"
+msgstr "%d Verletzung(en)"
+
+msgid ""
+"Address not found: enter the address of the API server (the one that serves /"
+"api/version)."
+msgstr ""
+"Adresse nicht gefunden: Geben Sie die Adresse des API-Servers ein (der auf /"
+"api/version antwortet)."
+
+msgid "Address of the API server"
+msgstr "Adresse des API-Servers"
+
+msgid ""
+"Address refused: enter an https:// address without user name, parameters or "
+"fragment (http:// only for a declared test laboratory)."
+msgstr ""
+"Adresse abgelehnt: Geben Sie eine Adresse mit https:// ohne Benutzernamen, "
+"Parameter oder Fragment ein (http:// nur für ein ausgewiesenes Testlabor)."
+
+msgid "Analysis in Dependency-Track"
+msgstr "Analyse in Dependency-Track"
+
+msgid "Applications (Dependency-Track)"
+msgstr "Anwendungen (Dependency-Track)"
+
+msgid ""
+"Ask your developers and suppliers for the SBOM of each delivered version and "
+"load it into Dependency-Track: the analysis then covers the code you did not "
+"write."
+msgstr ""
+"Verlangen Sie von Ihren Entwicklern und Lieferanten die SBOM jeder "
+"gelieferten Version und laden Sie sie in Dependency-Track: Die Analyse deckt "
+"dann auch den Code ab, den Sie nicht selbst geschrieben haben."
+
+msgid "Blocking"
+msgstr "Blockierend"
+
+msgid "Broken policies"
+msgstr "Verletzte Richtlinien"
+
+msgid "Click \"Read now\" to fetch the list of projects."
+msgstr "Klicken Sie auf „Jetzt lesen“, um die Liste der Projekte abzurufen."
+
+msgid ""
+"Connection to Dependency-Track %1$s succeeded: %2$s active project(s) "
+"visible."
+msgstr ""
+"Verbindung zu Dependency-Track %1$s erfolgreich: %2$s aktive(s) Projekt(e) "
+"sichtbar."
+
+msgid ""
+"Dependency-Track analyses the software bills of materials (SBOM) of your "
+"applications and finds their vulnerable components. Once a day, the plugin "
+"reads the projects, their findings with the analysis decisions and EPSS, and "
+"the policy violations. Each project is then linked to a GLPI application, in "
+"its \"SBOM and VEX\" tab. Nothing is ever sent to Dependency-Track (no "
+"analysis, no suppression, no upload)."
+msgstr ""
+"Dependency-Track analysiert die Software-Stücklisten (SBOM) Ihrer "
+"Anwendungen und findet ihre verwundbaren Komponenten. Einmal täglich liest "
+"das Plugin die Projekte, ihre Befunde mit den Analyseentscheidungen und dem "
+"EPSS sowie die Richtlinienverletzungen. Jedes Projekt wird dann im Reiter "
+"„SBOM und VEX“ einer GLPI-Anwendung zugeordnet. An Dependency-Track wird nie "
+"etwas gesendet (keine Analyse, keine Unterdrückung, kein Hochladen)."
+
+msgid "Dependency-Track analysis"
+msgstr "Dependency-Track-Analyse"
+
+msgid "Dependency-Track answered with an unexpected error."
+msgstr "Dependency-Track hat mit einem unerwarteten Fehler geantwortet."
+
+msgid "Dependency-Track asked to slow down: the reading will resume later."
+msgstr ""
+"Dependency-Track hat um Verlangsamung gebeten: Das Lesen wird später "
+"fortgesetzt."
+
+msgid ""
+"Dependency-Track could not be reached: check the address, the proxy of GLPI "
+"and the certificate."
+msgstr ""
+"Dependency-Track ist nicht erreichbar: Prüfen Sie die Adresse, den Proxy von "
+"GLPI und das Zertifikat."
+
+msgid "Dependency-Track is temporarily unavailable: try again later."
+msgstr ""
+"Dependency-Track ist vorübergehend nicht verfügbar: Versuchen Sie es später "
+"erneut."
+
+msgid "Dependency-Track project linked."
+msgstr "Dependency-Track-Projekt zugeordnet."
+
+msgid "Dependency-Track project unlinked."
+msgstr "Zuordnung des Dependency-Track-Projekts aufgehoben."
+
+msgid ""
+"Dependency-Track read: %1$d project(s), %2$d finding(s), %3$d policy "
+"violation(s)."
+msgstr ""
+"Dependency-Track gelesen: %1$d Projekt(e), %2$d Befund(e), %3$d "
+"Richtlinienverletzung(en)."
+
+msgid ""
+"Dependency-Track refused the API key: check it, or create a new one for the "
+"team."
+msgstr ""
+"Dependency-Track hat den API-Schlüssel abgelehnt: Prüfen Sie ihn oder "
+"erstellen Sie einen neuen für das Team."
+
+msgid "Dependency-Track settings saved."
+msgstr "Dependency-Track-Einstellungen gespeichert."
+
+msgid ""
+"Dependency-Track: reads the projects, findings and policy violations (read "
+"only)"
+msgstr ""
+"Dependency-Track: liest Projekte, Befunde und Richtlinienverletzungen (nur "
+"lesend)"
+
+msgid ""
+"Encrypted with the GLPI key, sent only in the X-Api-Key header to this "
+"server, never displayed again nor logged."
+msgstr ""
+"Mit dem GLPI-Schlüssel verschlüsselt, nur im Header X-Api-Key an diesen "
+"Server gesendet, nie wieder angezeigt oder protokolliert."
+
+msgid ""
+"Enter the address of the API server (the one that answers /api/version), "
+"paste the key, save, then click \"Test the connection\"."
+msgstr ""
+"Geben Sie die Adresse des API-Servers ein (der auf /api/version antwortet), "
+"fügen Sie den Schlüssel ein, speichern Sie und klicken Sie dann auf "
+"„Verbindung testen“."
+
+msgid ""
+"Enter the address of the Dependency-Track API server and an API key first."
+msgstr ""
+"Geben Sie zuerst die Adresse des Dependency-Track-API-Servers und einen API-"
+"Schlüssel ein."
+
+msgid "Exploitable"
+msgstr "Ausnutzbar"
+
+msgid ""
+"Generate an API key for this team and copy it at once: Dependency-Track does "
+"not show it again."
+msgstr ""
+"Erzeugen Sie einen API-Schlüssel für dieses Team und kopieren Sie ihn "
+"sofort: Dependency-Track zeigt ihn nicht erneut an."
+
+msgid ""
+"HTTPS only. With the \"bundled\" image, it is the address of the web "
+"interface."
+msgstr "Nur HTTPS. Beim Image „bundled“ ist es die Adresse der Weboberfläche."
+
+msgid ""
+"In Dependency-Track, Administration > Access Management > Teams: create a "
+"team for GLPI and give it only the three read permissions below."
+msgstr ""
+"In Dependency-Track unter Administration > Access Management > Teams: Legen "
+"Sie ein Team für GLPI an und geben Sie ihm nur die drei Leserechte unten."
+
+msgid "In triage"
+msgstr "In Sichtung"
+
+msgid "Latest version: %s"
+msgstr "Neueste Version: %s"
+
+msgid "Link a Dependency-Track project"
+msgstr "Ein Dependency-Track-Projekt zuordnen"
+
+msgid ""
+"Link each project to its application, and start a reading at any time, in "
+"the \"SBOM and VEX\" tab of the application. The open findings also appear "
+"on the \"Fleet vulnerabilities\" page."
+msgstr ""
+"Ordnen Sie jedes Projekt im Reiter „SBOM und VEX“ seiner Anwendung zu und "
+"starten Sie dort jederzeit ein Lesen. Die offenen Befunde erscheinen auch "
+"auf der Seite „Schwachstellen im Bestand“."
+
+msgid "List the projects and their metrics"
+msgstr "Projekte und ihre Kennzahlen auflisten"
+
+msgid "No Dependency-Track project is linked to this application."
+msgstr "Dieser Anwendung ist kein Dependency-Track-Projekt zugeordnet."
+
+msgid "No finding for the linked projects."
+msgstr "Kein Befund für die zugeordneten Projekte."
+
+msgid ""
+"No open finding for the applications linked to a Dependency-Track project."
+msgstr ""
+"Kein offener Befund für die Anwendungen, die einem Dependency-Track-Projekt "
+"zugeordnet sind."
+
+msgid "Not analysed"
+msgstr "Nicht analysiert"
+
+msgid "Not available on this server"
+msgstr "Auf diesem Server nicht verfügbar"
+
+msgid "Not read yet"
+msgstr "Noch nicht gelesen"
+
+msgid "OWASP Dependency-Track connector"
+msgstr "OWASP-Dependency-Track-Konnektor"
+
+msgid "Open in Dependency-Track"
+msgstr "In Dependency-Track öffnen"
+
+msgid "Permission missing: give it to the team of the key"
+msgstr "Recht fehlt: Geben Sie es dem Team des Schlüssels"
+
+msgid "Permission of the team"
+msgstr "Recht des Teams"
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid ""
+"Projects of Dependency-Track linked to this application: their components "
+"are analysed there continuously. The findings, their analysis decisions and "
+"the broken policies are shown here as read; change them in Dependency-Track."
+msgstr ""
+"Dieser Anwendung zugeordnete Dependency-Track-Projekte: Ihre Komponenten "
+"werden dort laufend analysiert. Die Befunde, ihre Analyseentscheidungen und "
+"die verletzten Richtlinien werden hier so angezeigt, wie sie gelesen wurden; "
+"ändern Sie sie in Dependency-Track."
+
+msgid "Read Dependency-Track automatically"
+msgstr "Dependency-Track automatisch lesen"
+
+msgid "Read the findings and the analysis decisions"
+msgstr "Befunde und Analyseentscheidungen lesen"
+
+msgid "Read the policy violations"
+msgstr "Richtlinienverletzungen lesen"
+
+msgid "SBOM received on %s"
+msgstr "SBOM erhalten am %s"
+
+msgid "Software composition analysis (Dependency-Track)"
+msgstr "Software-Kompositionsanalyse (Dependency-Track)"
+
+msgid "Suppressed"
+msgstr "Unterdrückt"
+
+msgid "Team of the key: %s"
+msgstr "Team des Schlüssels: %s"
+
+msgid "Test laboratory: also accept an http:// address"
+msgstr "Testlabor: auch eine Adresse mit http:// akzeptieren"
+
+msgid ""
+"The address is on an internal network: allow internal addresses in the "
+"General tab of the plugin settings."
+msgstr ""
+"Die Adresse liegt in einem internen Netz: Erlauben Sie interne Adressen im "
+"Reiter Allgemein der Plugin-Einstellungen."
+
+msgid "The answer of Dependency-Track could not be read."
+msgstr "Die Antwort von Dependency-Track konnte nicht gelesen werden."
+
+msgid ""
+"The key can also change Dependency-Track: give its team the read permissions "
+"only."
+msgstr ""
+"Der Schlüssel kann Dependency-Track auch ändern: Geben Sie seinem Team nur "
+"die Leserechte."
+
+msgid "The project with the same name as the application is proposed."
+msgstr "Das Projekt mit demselben Namen wie die Anwendung wird vorgeschlagen."
+
+msgid ""
+"The team of the API key lacks a permission: see the table of prerequisites."
+msgstr ""
+"Dem Team des API-Schlüssels fehlt ein Recht: siehe Tabelle der "
+"Voraussetzungen."
+
+msgid ""
+"This key can also change Dependency-Track (%s). The plugin never uses these "
+"permissions: remove them from the team."
+msgstr ""
+"Dieser Schlüssel kann Dependency-Track auch ändern (%s). Das Plugin nutzt "
+"diese Rechte nie: Entziehen Sie sie dem Team."
+
+msgid ""
+"This project is already linked to another application: unlink it there first."
+msgstr ""
+"Dieses Projekt ist bereits einer anderen Anwendung zugeordnet: Heben Sie die "
+"Zuordnung dort zuerst auf."
+
+msgid ""
+"Turns on the automatic action that reads Dependency-Track once a day. Off by "
+"default."
+msgstr ""
+"Aktiviert die automatische Aktion, die Dependency-Track einmal täglich "
+"liest. Standardmäßig aus."
+
+msgid "Vulnerability %1$s in %2$s (%3$s)"
+msgstr "Schwachstelle %1$s in %2$s (%3$s)"
+
+msgid ""
+"Vulnerable component found by Dependency-Track in the software bill of "
+"materials of the application %s. Update the component, or record the "
+"analysis decision in Dependency-Track."
+msgstr ""
+"Verwundbare Komponente, von Dependency-Track in der Software-Stückliste der "
+"Anwendung %s gefunden. Aktualisieren Sie die Komponente oder erfassen Sie "
+"die Analyseentscheidung in Dependency-Track."
+
+msgid ""
+"Vulnerable components of your applications, found by Dependency-Track in "
+"their SBOM. Fixed, false positive or not affected findings are hidden. Read "
+"only: the analysis decisions are taken in Dependency-Track."
+msgstr ""
+"Verwundbare Komponenten Ihrer Anwendungen, von Dependency-Track in ihrer "
+"SBOM gefunden. Behobene, falsch positive oder nicht betroffene Befunde sind "
+"ausgeblendet. Nur lesend: Die Analyseentscheidungen werden in Dependency-"
+"Track getroffen."
+
+msgid ""
+"Without HTTPS the key travels unencrypted. Only for a test server on an "
+"isolated network, never in production."
+msgstr ""
+"Ohne HTTPS wird der Schlüssel unverschlüsselt übertragen. Nur für einen "
+"Testserver in einem isolierten Netz, nie in der Produktion."
+
+msgid ""
+"This control is now failing while it protects a risk judged acceptable: "
+"review %s (tab \"Suggested residual risk\")."
+msgid_plural ""
+"This control is now failing while it protects risks judged acceptable: "
+"review %s (tab \"Suggested residual risk\")."
+msgstr[0] ""
+"Diese Maßnahme ist jetzt fehlgeschlagen, obwohl sie ein als akzeptabel "
+"bewertetes Risiko schützt: Prüfen Sie %s (Registerkarte „Vorgeschlagenes "
+"Restrisiko“)."
+msgstr[1] ""
+"Diese Maßnahme ist jetzt fehlgeschlagen, obwohl sie als akzeptabel bewertete "
+"Risiken schützt: Prüfen Sie %s (Registerkarte „Vorgeschlagenes Restrisiko“)."
+
+msgid "Suggested residual risk"
+msgstr "Vorgeschlagenes Restrisiko"
+
+msgid "Suggested residual risk accepted (linked controls and treatment plan)."
+msgstr ""
+"Vorgeschlagenes Restrisiko angenommen (verknüpfte Maßnahmen und "
+"Behandlungsplan)."
+
+msgid "Acceptable risks with a failing control"
+msgstr "Akzeptable Risiken mit fehlgeschlagener Maßnahme"
+
+msgid "Limited by its latest test"
+msgstr "Durch den letzten Test begrenzt"
+
+msgid "Limited by its maturity"
+msgstr "Durch den Reifegrad begrenzt"
+
+msgid "Limited by its implementation status"
+msgstr "Durch den Umsetzungsstatus begrenzt"
+
+msgid "Suggested residual risk settings saved."
+msgstr "Einstellungen des vorgeschlagenen Restrisikos gespeichert."
+
+msgid "Suggested residual rating applied."
+msgstr "Vorgeschlagene Restbewertung übernommen."
+
+msgid "The suggestion has changed since it was displayed: check it again."
+msgstr ""
+"Der Vorschlag hat sich seit der Anzeige geändert: Prüfen Sie ihn erneut."
+
+msgid "The suggested residual rating was not applied."
+msgstr "Die vorgeschlagene Restbewertung wurde nicht übernommen."
+
+msgid ""
+"%d linked control is failing (latest test ineffective) while this risk was "
+"judged acceptable. Review the residual rating and the treatment decision."
+msgid_plural ""
+"%d linked controls are failing (latest test ineffective) while this risk was "
+"judged acceptable. Review the residual rating and the treatment decision."
+msgstr[0] ""
+"%d verknüpfte Maßnahme ist fehlgeschlagen (letzter Test unwirksam), obwohl "
+"dieses Risiko als akzeptabel bewertet wurde. Prüfen Sie die Restbewertung "
+"und die Behandlungsentscheidung."
+msgstr[1] ""
+"%d verknüpfte Maßnahmen sind fehlgeschlagen (letzter Test unwirksam), obwohl "
+"dieses Risiko als akzeptabel bewertet wurde. Prüfen Sie die Restbewertung "
+"und die Behandlungsentscheidung."
+
+msgid "Initial probability (%2$s) lowered by %1$d level"
+msgid_plural "Initial probability (%2$s) lowered by %1$d levels"
+msgstr[0] "Anfängliche Wahrscheinlichkeit (%2$s) um %1$d Stufe gesenkt"
+msgstr[1] "Anfängliche Wahrscheinlichkeit (%2$s) um %1$d Stufen gesenkt"
+
+msgid ""
+"ISO 27001, 6.1.3 and 8.3: the treatment must stay effective for the residual "
+"risk to remain acceptable."
+msgstr ""
+"ISO 27001, 6.1.3 und 8.3: Die Behandlung muss wirksam bleiben, damit das "
+"Restrisiko akzeptabel bleibt."
+
+msgid ""
+"The suggested residual risk is turned off in the plugin configuration (tab "
+"\"Risks\")."
+msgstr ""
+"Das vorgeschlagene Restrisiko ist in der Plugin-Konfiguration deaktiviert "
+"(Registerkarte „Risiken“)."
+
+msgid ""
+"A suggestion only, computed from the linked controls and the treatment plan. "
+"Nothing changes until the risk owner accepts it."
+msgstr ""
+"Nur ein Vorschlag, berechnet aus den verknüpften Maßnahmen und dem "
+"Behandlungsplan. Nichts ändert sich, bis der Risikoeigner ihn annimmt."
+
+msgid "Current residual risk"
+msgstr "Aktuelles Restrisiko"
+
+msgid "Coverage of the risk"
+msgstr "Abdeckung des Risikos"
+
+msgid "No linked control and no treatment action"
+msgstr "Keine verknüpfte Maßnahme und keine Behandlungsaktion"
+
+msgid "Probability: %1$s, impact: %2$s"
+msgstr "Wahrscheinlichkeit: %1$s, Auswirkung: %2$s"
+
+msgid "No suggestion"
+msgstr "Kein Vorschlag"
+
+msgid ""
+"Link controls to this risk, or add actions to its treatment plan, to get a "
+"suggested residual rating."
+msgstr ""
+"Verknüpfen Sie Maßnahmen mit diesem Risiko oder fügen Sie seinem "
+"Behandlungsplan Aktionen hinzu, um eine vorgeschlagene Restbewertung zu "
+"erhalten."
+
+msgid "Linked controls"
+msgstr "Verknüpfte Maßnahmen"
+
+msgid "Latest test"
+msgstr "Letzter Test"
+
+msgid "Maturity"
+msgstr "Reifegrad"
+
+msgid "Effect"
+msgstr "Wirkung"
+
+msgid "No test"
+msgstr "Kein Test"
+
+msgid "No applicable control is linked to this risk."
+msgstr "Mit diesem Risiko ist keine anwendbare Maßnahme verknüpft."
+
+msgid "Treatment plan"
+msgstr "Behandlungsplan"
+
+msgid "%1$d of %2$d actions completed"
+msgstr "%1$d von %2$d Aktionen abgeschlossen"
+
+msgid "No treatment action."
+msgstr "Keine Behandlungsaktion."
+
+msgid ""
+"A rating change is already awaiting validation: the suggestion can be "
+"accepted once it is closed."
+msgstr ""
+"Eine Bewertungsänderung wartet bereits auf Freigabe: Der Vorschlag kann "
+"angenommen werden, sobald sie abgeschlossen ist."
+
+msgid "Accept the suggested residual rating"
+msgstr "Vorgeschlagene Restbewertung annehmen"
+
+msgid "The change will be sent for validation before being applied."
+msgstr "Die Änderung wird vor der Übernahme zur Freigabe gesendet."
+
+msgid ""
+"The residual probability and impact of the risk will be replaced, and the "
+"change recorded in its history."
+msgstr ""
+"Restwahrscheinlichkeit und Restauswirkung des Risikos werden ersetzt und die "
+"Änderung in seiner Historie erfasst."
+
+msgid "Only the risk owner can accept the suggestion."
+msgstr "Nur der Risikoeigner kann den Vorschlag annehmen."
+
+msgid "Accepting the suggestion requires the right to update this risk."
+msgstr ""
+"Zum Annehmen des Vorschlags ist das Recht erforderlich, dieses Risiko zu "
+"ändern."
+
+msgid "See the details"
+msgstr "Details anzeigen"
+
+msgid "Failing control"
+msgstr "Fehlgeschlagene Maßnahme"
+
+msgid "Differs from the current residual rating"
+msgstr "Weicht von der aktuellen Restbewertung ab"
+
+msgid "Matches the current residual rating"
+msgstr "Entspricht der aktuellen Restbewertung"
+
+msgid ""
+"Suggestion only, from the linked controls and the treatment plan: nothing "
+"changes until the risk owner accepts it."
+msgstr ""
+"Nur ein Vorschlag aus den verknüpften Maßnahmen und dem Behandlungsplan: "
+"Nichts ändert sich, bis der Risikoeigner ihn annimmt."
+
+msgid "See the explanation"
+msgstr "Erklärung anzeigen"
+
+msgid "How is the suggestion calculated?"
+msgstr "Wie wird der Vorschlag berechnet?"
+
+msgid ""
+"Each applicable linked control gets an effect from 0 to 100%%, the weakest "
+"of three signals: its implementation status (not started 0%%, in progress 25%"
+"%, implemented 75%%, verified 100%%), its latest effectiveness test "
+"(effective 100%%, partially effective 50%%, ineffective 0%%; no test: no "
+"limit) and its maturity in the latest campaign (level / 5; not assessed: no "
+"limit)."
+msgstr ""
+"Jede anwendbare verknüpfte Maßnahme erhält eine Wirkung von 0 bis 100 %%, "
+"den schwächsten von drei Werten: ihren Umsetzungsstatus (nicht begonnen 0 %"
+"%, in Bearbeitung 25 %%, umgesetzt 75 %%, verifiziert 100 %%), ihren letzten "
+"Wirksamkeitstest (wirksam 100 %%, teilweise wirksam 50 %%, unwirksam 0 %%; "
+"kein Test: keine Begrenzung) und ihren Reifegrad in der letzten Kampagne "
+"(Stufe / 5; nicht bewertet: keine Begrenzung)."
+
+msgid ""
+"The coverage of the risk is the average of the mean effect of the controls "
+"and of the share of completed actions of the treatment plan (only what "
+"exists; with neither control nor action, there is no suggestion)."
+msgstr ""
+"Die Abdeckung des Risikos ist der Mittelwert aus der durchschnittlichen "
+"Wirkung der Maßnahmen und dem Anteil abgeschlossener Aktionen des "
+"Behandlungsplans (nur was vorhanden ist; ohne Maßnahme und Aktion gibt es "
+"keinen Vorschlag)."
+
+msgid ""
+"The suggested residual probability is the initial probability lowered by "
+"coverage × %d levels, rounded to the nearest level, never below the lowest "
+"one. Controls mainly reduce the likelihood: the suggested impact is the "
+"residual impact already assessed, otherwise the initial impact."
+msgstr ""
+"Die vorgeschlagene Restwahrscheinlichkeit ist die anfängliche "
+"Wahrscheinlichkeit, gesenkt um Abdeckung × %d Stufen, auf die nächste Stufe "
+"gerundet, nie unter die niedrigste. Maßnahmen senken vor allem die "
+"Wahrscheinlichkeit: Die vorgeschlagene Auswirkung ist die bereits bewertete "
+"Restauswirkung, sonst die anfängliche Auswirkung."
+
+msgid ""
+"A control whose latest test is ineffective is failing: if the risk was "
+"judged acceptable (accepted, or within the appetite), an alert asks to "
+"review it."
+msgstr ""
+"Eine Maßnahme, deren letzter Test unwirksam ist, ist fehlgeschlagen: Wurde "
+"das Risiko als akzeptabel bewertet (akzeptiert oder innerhalb des "
+"Risikoappetits), fordert eine Warnung zur Überprüfung auf."
+
+msgid ""
+"On the risk form, the plugin suggests a residual rating from the state of "
+"the linked controls and of the treatment plan. It is only a suggestion: "
+"nothing changes until the risk owner accepts it, through the validation of "
+"rating changes when it is enabled."
+msgstr ""
+"Auf dem Risikoformular schlägt das Plugin eine Restbewertung aus dem Zustand "
+"der verknüpften Maßnahmen und des Behandlungsplans vor. Es ist nur ein "
+"Vorschlag: Nichts ändert sich, bis der Risikoeigner ihn annimmt, über die "
+"Freigabe von Bewertungsänderungen, wenn diese aktiviert ist."
+
+msgid "Show the suggested residual risk on the risk form"
+msgstr "Vorgeschlagenes Restrisiko auf dem Risikoformular anzeigen"
+
+msgid "Maximum reduction of the probability (levels)"
+msgstr "Maximale Senkung der Wahrscheinlichkeit (Stufen)"
+
+msgid ""
+"Reduction reached when every linked control is fully effective and every "
+"action of the plan is completed."
+msgstr ""
+"Senkung, die erreicht wird, wenn alle verknüpften Maßnahmen voll wirksam und "
+"alle Aktionen des Plans abgeschlossen sind."
+
+msgid "Supplier report"
+msgid_plural "Supplier reports"
+msgstr[0] "Lieferantenmeldung"
+msgstr[1] "Lieferantenmeldungen"
+
+msgid "Supplier risk created"
+msgstr "Lieferantenrisiko erstellt"
+
+msgid "Security incident created"
+msgstr "Sicherheitsvorfall erstellt"
+
+msgid "Linked to an existing supplier risk"
+msgstr "Mit einem bestehenden Lieferantenrisiko verknüpft"
+
+msgid "Choose whether you report a risk or an incident."
+msgstr "Wählen Sie, ob Sie ein Risiko oder einen Vorfall melden."
+
+msgid "The description is too long (%d characters at most)."
+msgstr "Die Beschreibung ist zu lang (höchstens %d Zeichen)."
+
+msgid "The contact is too long (255 characters at most)."
+msgstr "Der Kontakt ist zu lang (höchstens 255 Zeichen)."
+
+msgid "Choose the existing supplier risk to link this report to."
+msgstr ""
+"Wählen Sie das bestehende Lieferantenrisiko, mit dem diese Meldung verknüpft "
+"werden soll."
+
+msgid "Contact given by the supplier: %s"
+msgstr "Vom Lieferanten angegebener Kontakt: %s"
+
+msgid ""
+"Declared by the supplier through its secure link on %1$s (supplier report "
+"#%2$d): a statement to be checked, not evidence."
+msgstr ""
+"Vom Lieferanten über seinen sicheren Link am %1$s gemeldet "
+"(Lieferantenmeldung Nr. %2$d): eine zu prüfende Angabe, kein Nachweis."
+
+msgid ""
+"Risks and incidents reported by your suppliers through their secure link, to "
+"triage."
+msgstr ""
+"Von Ihren Lieferanten über ihren sicheren Link gemeldete Risiken und "
+"Vorfälle, zu sichten."
+
+msgid ""
+"Triage of the risks and incidents reported by your suppliers and partners "
+"through their secure link. A report is a statement to check: it is never "
+"evidence and nothing is created or changed until you decide."
+msgstr ""
+"Sichtung der Risiken und Vorfälle, die Ihre Lieferanten und Partner über "
+"ihren sicheren Link melden. Eine Meldung ist eine zu prüfende Angabe: Sie "
+"ist nie ein Nachweis, und nichts wird erstellt oder geändert, bevor Sie "
+"entscheiden."
+
+msgid ""
+"For each new report, create a supplier risk or a security incident (both "
+"linked to the supplier, to be completed), link it to an existing risk of "
+"this supplier, or reject it with a reason. Links are created on the supplier "
+"record, tab \"Supplier reports\"."
+msgstr ""
+"Erstellen Sie für jede neue Meldung ein Lieferantenrisiko oder einen "
+"Sicherheitsvorfall (beide mit dem Lieferanten verknüpft, zu "
+"vervollständigen), verknüpfen Sie sie mit einem bestehenden Risiko dieses "
+"Lieferanten oder lehnen Sie sie mit Begründung ab. Links werden im "
+"Lieferantendatensatz erstellt, Registerkarte „Lieferantenmeldungen“."
+
+msgid "ISO/IEC 27001, clause 6.1.2 and controls A.5.19 to A.5.22"
+msgstr "ISO/IEC 27001, Abschnitt 6.1.2 und Maßnahmen A.5.19 bis A.5.22"
+
+msgid ""
+"Link created. Copy it now and send it to the supplier: it is shown only once."
+msgstr ""
+"Link erstellt. Kopieren Sie ihn jetzt und senden Sie ihn an den Lieferanten: "
+"Er wird nur einmal angezeigt."
+
+msgid "Link revoked: it no longer opens the page."
+msgstr "Link widerrufen: Er öffnet die Seite nicht mehr."
+
+msgid ""
+"Supplier risk created from the report. Check it and complete its owner, "
+"likelihood and impact."
+msgstr ""
+"Lieferantenrisiko aus der Meldung erstellt. Prüfen Sie es und ergänzen Sie "
+"Verantwortlichen, Wahrscheinlichkeit und Auswirkung."
+
+msgid ""
+"Security incident created from the report. Check it and qualify its severity."
+msgstr ""
+"Sicherheitsvorfall aus der Meldung erstellt. Prüfen Sie ihn und bewerten Sie "
+"seinen Schweregrad."
+
+msgid "Report a risk or an incident"
+msgstr "Ein Risiko oder einen Vorfall melden"
+
+msgid ""
+"Your customer gave you this personal link so that you can tell them about a "
+"security risk or incident that could affect them: a vulnerability in your "
+"product, an outage, a data leak, a compromised account... Describe what you "
+"know; the security officer of your customer reads each report and gets back "
+"to you if needed."
+msgstr ""
+"Ihr Kunde hat Ihnen diesen persönlichen Link gegeben, damit Sie ihm ein "
+"Sicherheitsrisiko oder einen Sicherheitsvorfall melden können, der ihn "
+"betreffen könnte: eine Schwachstelle in Ihrem Produkt, ein Ausfall, ein "
+"Datenleck, ein kompromittiertes Konto... Beschreiben Sie, was Sie wissen; "
+"der Sicherheitsverantwortliche Ihres Kunden liest jede Meldung und meldet "
+"sich bei Bedarf bei Ihnen."
+
+msgid "What do you want to report?"
+msgstr "Was möchten Sie melden?"
+
+msgid "A risk: something that could happen and affect my customer"
+msgstr "Ein Risiko: etwas, das passieren und meinen Kunden betreffen könnte"
+
+msgid "An incident: something that has happened or is happening"
+msgstr "Einen Vorfall: etwas, das passiert ist oder gerade passiert"
+
+msgid ""
+"In a few words, for example \"Vulnerability in our remote access gateway\"."
+msgstr ""
+"In wenigen Worten, zum Beispiel „Schwachstelle in unserem Fernzugriffs-"
+"Gateway“."
+
+msgid ""
+"What happened or could happen, since when, which services or data of your "
+"customer are concerned, what you have already done. At most %d characters; "
+"do not send passwords or personal data that are not needed."
+msgstr ""
+"Was passiert ist oder passieren könnte, seit wann, welche Dienste oder Daten "
+"Ihres Kunden betroffen sind, was Sie bereits unternommen haben. Höchstens %d "
+"Zeichen; senden Sie keine Passwörter oder unnötige personenbezogene Daten."
+
+msgid "How serious do you think it is?"
+msgstr "Wie schwerwiegend schätzen Sie es ein?"
+
+msgid "Who can we contact? (optional)"
+msgstr "Wen können wir kontaktieren? (optional)"
+
+msgid ""
+"Name and e-mail address or phone number of the person to contact about this "
+"report."
+msgstr ""
+"Name und E-Mail-Adresse oder Telefonnummer der Person, die zu dieser Meldung "
+"kontaktiert werden kann."
+
+msgid ""
+"Thank you: your report was sent. The security officer of your customer will "
+"read it and get back to you if needed; you can close this page."
+msgstr ""
+"Danke: Ihre Meldung wurde gesendet. Der Sicherheitsverantwortliche Ihres "
+"Kunden wird sie lesen und sich bei Bedarf bei Ihnen melden; Sie können diese "
+"Seite schließen."
+
+msgid "All suppliers"
+msgstr "Alle Lieferanten"
+
+msgid ""
+"To let a supplier report, open its record in Management > Suppliers, tab "
+"\"Supplier reports\", and send it the link created there."
+msgstr ""
+"Damit ein Lieferant melden kann, öffnen Sie seinen Datensatz unter "
+"Verwaltung > Lieferanten, Registerkarte „Lieferantenmeldungen“, und senden "
+"Sie ihm den dort erstellten Link."
+
+msgid "Open the suppliers"
+msgstr "Lieferanten öffnen"
+
+msgid ""
+"Read only: triaging requires the right to create and update supplier risks."
+msgstr ""
+"Nur Lesen: Zum Sichten ist das Recht erforderlich, Lieferantenrisiken zu "
+"erstellen und zu ändern."
+
+msgid "Seriousness as felt by the supplier"
+msgstr "Vom Lieferanten empfundener Schweregrad"
+
+msgid "Statement sent by the supplier: to be checked, it is not evidence."
+msgstr "Vom Lieferanten gesendete Angabe: zu prüfen, kein Nachweis."
+
+msgid "Create a supplier risk"
+msgstr "Ein Lieferantenrisiko erstellen"
+
+msgid ""
+"Adds a risk on this supplier with this title and description, to be "
+"completed (owner, likelihood, impact)."
+msgstr ""
+"Fügt diesem Lieferanten ein Risiko mit diesem Titel und dieser Beschreibung "
+"hinzu, zu vervollständigen (Verantwortlicher, Wahrscheinlichkeit, "
+"Auswirkung)."
+
+msgid "Internal note (optional)"
+msgstr "Interne Notiz (optional)"
+
+msgid ""
+"Opens a security incident linked to this supplier, with this title and "
+"description, to be qualified."
+msgstr ""
+"Eröffnet einen mit diesem Lieferanten verknüpften Sicherheitsvorfall mit "
+"diesem Titel und dieser Beschreibung, zu bewerten."
+
+msgid "Requires the right to create security incidents."
+msgstr "Erfordert das Recht, Sicherheitsvorfälle zu erstellen."
+
+msgid "Link to an existing supplier risk"
+msgstr "Mit einem bestehenden Lieferantenrisiko verknüpfen"
+
+msgid ""
+"The risk is already known: the report is kept as a trace, the risk is not "
+"changed."
+msgstr ""
+"Das Risiko ist bereits bekannt: Die Meldung wird als Nachweisspur behalten, "
+"das Risiko wird nicht geändert."
+
+msgid "No open risk for this supplier."
+msgstr "Kein offenes Risiko für diesen Lieferanten."
+
+msgid ""
+"Out of scope, duplicate or unfounded. The reason is kept for the audit; the "
+"supplier is not informed."
+msgstr ""
+"Außerhalb des Geltungsbereichs, doppelt oder unbegründet. Die Begründung "
+"wird für das Audit aufbewahrt; der Lieferant wird nicht informiert."
+
+msgid "Supplier deleted"
+msgstr "Lieferant gelöscht"
+
+msgid "Risk and incident reports from this supplier"
+msgstr "Von diesem Lieferanten gemeldete Risiken und Vorfälle"
+
+msgid "Triage the reports"
+msgstr "Meldungen sichten"
+
+msgid ""
+"Send this supplier a personal link to a page served by GLPI, where it can "
+"report a risk or an incident that concerns you, without a GLPI account. The "
+"page is tied to this supplier only and shows nothing about you. The link "
+"expires, can be used a limited number of times and can be revoked at any "
+"time. Each report waits for your triage: you turn it into a supplier risk or "
+"a security incident, link it to an existing risk, or reject it."
+msgstr ""
+"Senden Sie diesem Lieferanten einen persönlichen Link zu einer von GLPI "
+"bereitgestellten Seite, auf der er Ihnen ohne GLPI-Konto ein Risiko oder "
+"einen Vorfall melden kann, der Sie betrifft. Die Seite ist nur an diesen "
+"Lieferanten gebunden und zeigt nichts über Sie. Der Link läuft ab, kann "
+"begrenzt oft verwendet und jederzeit widerrufen werden. Jede Meldung wartet "
+"auf Ihre Sichtung: Sie machen daraus ein Lieferantenrisiko oder einen "
+"Sicherheitsvorfall, verknüpfen sie mit einem bestehenden Risiko oder lehnen "
+"sie ab."
+
+msgid "Links sent to this supplier"
+msgstr "An diesen Lieferanten gesendete Links"
+
+msgid "Latest reports received"
+msgstr "Zuletzt eingegangene Meldungen"
+
+msgid "No report received from this supplier."
+msgstr "Keine Meldung von diesem Lieferanten eingegangen."
+
+msgid ""
+"The creation of a link, each opening, each report received, each revocation "
+"and each decision are recorded in the security audit log."
+msgstr ""
+"Die Erstellung eines Links, jedes Öffnen, jede eingegangene Meldung, jeder "
+"Widerruf und jede Entscheidung werden im Sicherheits-Auditprotokoll erfasst."
+
+msgid "Risk and incident reports from suppliers"
+msgstr "Meldung von Risiken und Vorfällen durch Lieferanten"
+
+msgid ""
+"Lets a supplier or a partner report a risk or an incident that concerns you, "
+"on a page served by GLPI, without a GLPI account, from a personal link "
+"created on its record (Management > Suppliers, tab \"Supplier reports\"). "
+"Enable it only if this GLPI can be reached by your suppliers. The link "
+"belongs to one supplier, expires, can be used a limited number of times and "
+"can be revoked. What the supplier sends is a statement to triage: nothing is "
+"created or changed until you decide."
+msgstr ""
+"Ermöglicht einem Lieferanten oder Partner, Ihnen auf einer von GLPI "
+"bereitgestellten Seite ohne GLPI-Konto ein Risiko oder einen Vorfall zu "
+"melden, der Sie betrifft, über einen persönlichen Link, der in seinem "
+"Datensatz erstellt wird (Verwaltung > Lieferanten, Registerkarte "
+"„Lieferantenmeldungen“). Aktivieren Sie dies nur, wenn Ihre Lieferanten "
+"dieses GLPI erreichen können. Der Link gehört zu einem einzigen Lieferanten, "
+"läuft ab, kann begrenzt oft verwendet und widerrufen werden. Was der "
+"Lieferant sendet, ist eine zu sichtende Angabe: Nichts wird erstellt oder "
+"geändert, bevor Sie entscheiden."
+
+msgid "Allow suppliers to report risks and incidents by secure link"
+msgstr ""
+"Lieferanten erlauben, Risiken und Vorfälle über einen sicheren Link zu melden"
+
+msgid "Evidence source"
+msgid_plural "Evidence sources"
+msgstr[0] "Nachweisquelle"
+msgstr[1] "Nachweisquellen"
+
+msgid ""
+"Give a folder made of simple names (letters, digits, dot, dash, underscore) "
+"separated by /, without \"..\"."
+msgstr ""
+"Geben Sie einen Ordner aus einfachen Namen (Buchstaben, Ziffern, Punkt, "
+"Bindestrich, Unterstrich) an, getrennt durch /, ohne „..“."
+
+msgid "You do not have the right to change this evidence."
+msgstr "Sie haben nicht das Recht, diesen Nachweis zu ändern."
+
+msgid "No evidence folder is set in the plugin configuration (Connectors tab)."
+msgstr ""
+"In der Plugin-Konfiguration ist kein Nachweisordner festgelegt "
+"(Registerkarte Konnektoren)."
+
+msgid "The folder cannot be found or created inside the evidence folder."
+msgstr "Der Ordner kann im Nachweisordner nicht gefunden oder angelegt werden."
+
+msgid ""
+"This SharePoint library is not among the libraries allowed in the plugin "
+"configuration."
+msgstr ""
+"Diese SharePoint-Bibliothek gehört nicht zu den in der Plugin-Konfiguration "
+"erlaubten Bibliotheken."
+
+msgid "The Microsoft Entra ID connection (Microsoft Graph) is not configured."
+msgstr ""
+"Die Verbindung zu Microsoft Entra ID (Microsoft Graph) ist nicht "
+"konfiguriert."
+
+msgid "The library or the folder cannot be found on this SharePoint site."
+msgstr ""
+"Die Bibliothek oder der Ordner wurde auf dieser SharePoint-Website nicht "
+"gefunden."
+
+msgid ""
+"Microsoft Graph refused the reading: check the Sites.Read.All and "
+"Files.Read.All application permissions."
+msgstr ""
+"Microsoft Graph hat das Lesen verweigert: Prüfen Sie die "
+"Anwendungsberechtigungen Sites.Read.All und Files.Read.All."
+
+msgid "The SharePoint site cannot be found."
+msgstr "Die SharePoint-Website wurde nicht gefunden."
+
+msgid "The source could not be read. Try again later."
+msgstr ""
+"Die Quelle konnte nicht gelesen werden. Versuchen Sie es später erneut."
+
+msgid ""
+"Evidence: proposes to renew the validity when a new file is found in its "
+"watched source"
+msgstr ""
+"Nachweise: schlägt die Verlängerung der Gültigkeit vor, wenn in der "
+"überwachten Quelle eine neue Datei erscheint"
+
+msgid ""
+"Set the evidence folder or at least one SharePoint library before enabling "
+"the automatic check."
+msgstr ""
+"Legen Sie den Nachweisordner oder mindestens eine SharePoint-Bibliothek "
+"fest, bevor Sie die automatische Prüfung aktivieren."
+
+msgid ""
+"%d SharePoint line(s) ignored: write one library per line as \"https://"
+"tenant.sharepoint.com/sites/Site | Library\"."
+msgstr ""
+"%d SharePoint-Zeile(n) ignoriert: Schreiben Sie eine Bibliothek pro Zeile in "
+"der Form „https://tenant.sharepoint.com/sites/Site | Bibliothek“."
+
+msgid "Evidence source settings saved."
+msgstr "Einstellungen der Nachweisquellen gespeichert."
+
+msgid "Evidence renewal from a watched source"
+msgstr "Verlängerung eines Nachweises aus einer überwachten Quelle"
+
+msgid "Watched source saved."
+msgstr "Überwachte Quelle gespeichert."
+
+msgid "A newer file was found: a renewal of the validity is proposed."
+msgstr ""
+"Eine neuere Datei wurde gefunden: Eine Verlängerung der Gültigkeit wird "
+"vorgeschlagen."
+
+msgid "No new file in the watched source."
+msgstr "Keine neue Datei in der überwachten Quelle."
+
+msgid "Validity renewed until %s."
+msgstr "Gültigkeit bis %s verlängert."
+
+msgid "Renewal from a watched source"
+msgstr "Verlängerung aus einer überwachten Quelle"
+
+msgid ""
+"Link an evidence to a folder of the server or to a SharePoint library: when "
+"a newer file is dropped there, a renewal of the validity date is proposed "
+"here (file date + validity duration). Nothing changes until you accept it, "
+"and each decision is kept in the audit log."
+msgstr ""
+"Verknüpfen Sie einen Nachweis mit einem Ordner des Servers oder einer "
+"SharePoint-Bibliothek: Wird dort eine neuere Datei abgelegt, wird hier eine "
+"Verlängerung des Gültigkeitsdatums vorgeschlagen (Dateidatum + "
+"Gültigkeitsdauer). Nichts ändert sich, bevor Sie zustimmen, und jede "
+"Entscheidung wird im Audit-Protokoll festgehalten."
+
+msgid "First save a validity for a document in the table above."
+msgstr ""
+"Speichern Sie zuerst eine Gültigkeit für ein Dokument in der Tabelle oben."
+
+msgid ""
+"No evidence folder and no SharePoint library is allowed yet: an "
+"administrator sets them in the plugin configuration, Connectors tab."
+msgstr ""
+"Noch ist kein Nachweisordner und keine SharePoint-Bibliothek erlaubt: Ein "
+"Administrator legt sie in der Plugin-Konfiguration fest, Registerkarte "
+"Konnektoren."
+
+msgid "Watched source"
+msgstr "Überwachte Quelle"
+
+msgid "Validity duration"
+msgstr "Gültigkeitsdauer"
+
+msgid "Server folder"
+msgstr "Serverordner"
+
+msgid "SharePoint library"
+msgstr "SharePoint-Bibliothek"
+
+msgid "Evidence folder"
+msgstr "Nachweisordner"
+
+msgid "sub-folder, for example backups/monthly"
+msgstr "Unterordner, zum Beispiel backups/monatlich"
+
+msgid "folder in the library (optional)"
+msgstr "Ordner in der Bibliothek (optional)"
+
+msgid "Folder in the SharePoint library"
+msgstr "Ordner in der SharePoint-Bibliothek"
+
+msgid "New file: %1$s (%2$s, %3$s)"
+msgstr "Neue Datei: %1$s (%2$s, %3$s)"
+
+msgid "Proposed validity: until %s"
+msgstr "Vorgeschlagene Gültigkeit: bis %s"
+
+msgid "No new file"
+msgstr "Keine neue Datei"
+
+msgid "%d file(s) ignored (type or size)"
+msgstr "%d Datei(en) ignoriert (Typ oder Größe)"
+
+msgid "Renew the validity"
+msgstr "Gültigkeit verlängern"
+
+msgid "Ignore this file"
+msgstr "Diese Datei ignorieren"
+
+msgid "Files taken into account: %1$s, %2$d MB at most."
+msgstr "Berücksichtigte Dateien: %1$s, höchstens %2$d MB."
+
+msgid "Sources are also checked automatically every day."
+msgstr "Die Quellen werden außerdem täglich automatisch geprüft."
+
+msgid "The automatic daily check is disabled: use \"Check now\"."
+msgstr ""
+"Die automatische tägliche Prüfung ist deaktiviert: Verwenden Sie „Jetzt "
+"prüfen“."
+
+msgid "Evidence: watched sources"
+msgstr "Nachweise: überwachte Quellen"
+
+msgid "Automatic check enabled"
+msgstr "Automatische Prüfung aktiviert"
+
+msgid "Automatic check disabled"
+msgstr "Automatische Prüfung deaktiviert"
+
+msgid ""
+"An evidence can follow a folder of the server or a SharePoint library. When "
+"a newer file is dropped there, GRC proposes to renew its validity date in "
+"the \"Evidence validities\" tab of the item; the date only changes when "
+"someone accepts it, and the decision is kept in the audit log. Nothing is "
+"written in the folder or in SharePoint, and files are never opened: only "
+"their name, size and date are read."
+msgstr ""
+"Ein Nachweis kann einem Ordner des Servers oder einer SharePoint-Bibliothek "
+"folgen. Wird dort eine neuere Datei abgelegt, schlägt GRC in der "
+"Registerkarte „Gültigkeit der Nachweise“ des Elements vor, das "
+"Gültigkeitsdatum zu verlängern; das Datum ändert sich nur, wenn jemand "
+"zustimmt, und die Entscheidung wird im Audit-Protokoll festgehalten. Weder "
+"in den Ordner noch in SharePoint wird geschrieben, und Dateien werden nie "
+"geöffnet: Nur Name, Größe und Datum werden gelesen."
+
+msgid "%d source(s) checked"
+msgstr "%d Quelle(n) geprüft"
+
+msgid "%d renewal(s) proposed"
+msgstr "%d Verlängerung(en) vorgeschlagen"
+
+msgid "%d source(s) unreadable"
+msgstr "%d Quelle(n) nicht lesbar"
+
+msgid "Evidence folder, relative to the GLPI files folder"
+msgstr "Nachweisordner, relativ zum GLPI-Dateiordner"
+
+msgid ""
+"Each evidence then chooses a sub-folder of this folder. Simple names "
+"separated by /, without \"..\": the folder always stays inside the GLPI "
+"files folder. It is created if missing. Leave empty to allow no server "
+"folder."
+msgstr ""
+"Jeder Nachweis wählt dann einen Unterordner dieses Ordners. Einfache Namen "
+"getrennt durch /, ohne „..“: Der Ordner bleibt immer im GLPI-Dateiordner. Er "
+"wird angelegt, wenn er fehlt. Leer lassen, um keinen Serverordner zu "
+"erlauben."
+
+msgid "Maximum file size (MB)"
+msgstr "Maximale Dateigröße (MB)"
+
+msgid ""
+"Files taken into account: %s. Other files (scripts, programs, archives, web "
+"pages, hidden files, links) are ignored."
+msgstr ""
+"Berücksichtigte Dateien: %s. Andere Dateien (Skripte, Programme, Archive, "
+"Webseiten, versteckte Dateien, Verknüpfungen) werden ignoriert."
+
+msgid "Allowed SharePoint libraries"
+msgstr "Erlaubte SharePoint-Bibliotheken"
+
+msgid "Microsoft Graph connection ready"
+msgstr "Microsoft-Graph-Verbindung bereit"
+
+msgid "Microsoft Graph connection not configured"
+msgstr "Microsoft-Graph-Verbindung nicht konfiguriert"
+
+msgid ""
+"One library per line: the address of the site, a vertical bar, then the name "
+"of the library as shown in SharePoint. Only these libraries can be chosen on "
+"an evidence. They are read with the Microsoft Entra ID connection "
+"(application permissions Sites.Read.All and Files.Read.All), never written."
+msgstr ""
+"Eine Bibliothek pro Zeile: die Adresse der Website, ein senkrechter Strich, "
+"dann der Name der Bibliothek, wie er in SharePoint angezeigt wird. Nur diese "
+"Bibliotheken können für einen Nachweis gewählt werden. Sie werden mit der "
+"Microsoft-Entra-ID-Verbindung gelesen (Anwendungsberechtigungen "
+"Sites.Read.All und Files.Read.All), nie beschrieben."
+
+msgid "Configure the Microsoft Entra ID connection"
+msgstr "Microsoft-Entra-ID-Verbindung konfigurieren"
+
+msgid ""
+"Check the sources automatically every day (automatic action "
+"\"evidencesourcewatch\")"
+msgstr ""
+"Quellen täglich automatisch prüfen (automatische Aktion "
+"„evidencesourcewatch“)"
+
+msgid ""
+"Without it, a source is only checked when someone clicks \"Check now\" on "
+"the evidence."
+msgstr ""
+"Ohne sie wird eine Quelle nur geprüft, wenn jemand beim Nachweis auf „Jetzt "
+"prüfen“ klickt."
+
+msgid "%d setting changed (see the audit log)."
+msgid_plural "%d settings changed (see the audit log)."
+msgstr[0] "%d Einstellung geändert (siehe Audit-Protokoll)."
+msgstr[1] "%d Einstellungen geändert (siehe Audit-Protokoll)."
+
+msgid "Apply the ticked lines"
+msgstr "Angekreuzte Zeilen anwenden"
+
+msgid "Back to the configuration"
+msgstr "Zurück zur Konfiguration"
+
+msgid "Cancel the import"
+msgstr "Import abbrechen"
+
+msgid "Changes proposed"
+msgstr "Vorgeschlagene Änderungen"
+
+msgid "Changes proposed: %d"
+msgstr "Vorgeschlagene Änderungen: %d"
+
+msgid "Check the differences"
+msgstr "Unterschiede prüfen"
+
+msgid "Choose a settings file (.yaml) exported by GRC Manager."
+msgstr "Wählen Sie eine von GRC Manager exportierte Einstellungsdatei (.yaml)."
+
+msgid "Differences shown before applying"
+msgstr "Unterschiede vor dem Anwenden angezeigt"
+
+msgid "Each change in the audit log"
+msgstr "Jede Änderung im Audit-Protokoll"
+
+msgid "Export the settings"
+msgstr "Einstellungen exportieren"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Identical settings: %d"
+msgstr "Identische Einstellungen: %d"
+
+msgid "Import a settings file"
+msgstr "Einstellungsdatei importieren"
+
+msgid "Invalid value for this setting"
+msgstr "Ungültiger Wert für diese Einstellung"
+
+msgid "Lines refused (never applied)"
+msgstr "Abgelehnte Zeilen (nie angewendet)"
+
+msgid "Lines refused: %d"
+msgstr "Abgelehnte Zeilen: %d"
+
+msgid "Import page, step by step"
+msgstr "Importseite, Schritt für Schritt"
+
+msgid "No secret in the file"
+msgstr "Kein Geheimnis in der Datei"
+
+msgid ""
+"Nothing is changed when the file is sent: the differences are shown first, "
+"line by line, and only the lines you tick are applied."
+msgstr ""
+"Beim Senden der Datei wird nichts geändert: Zuerst werden die Unterschiede "
+"Zeile für Zeile angezeigt, und nur die angekreuzten Zeilen werden angewendet."
+
+msgid "Other matrix size: change it with the dedicated screen first"
+msgstr "Andere Matrixgröße: zuerst über die dafür vorgesehene Seite ändern"
+
+msgid ""
+"Passwords, tokens and keys are replaced by a marker: importing the file "
+"keeps the value in place."
+msgstr ""
+"Passwörter, Token und Schlüssel werden durch einen Platzhalter ersetzt: Beim "
+"Import der Datei bleibt der vorhandene Wert erhalten."
+
+msgid ""
+"Save the settings of GRC Manager in a readable file, to keep their versions, "
+"have them reviewed or copy them from a test instance to production. The file "
+"covers the risk matrix, delays and thresholds, enabled modules and connector "
+"settings."
+msgstr ""
+"Speichern Sie die Einstellungen von GRC Manager in einer lesbaren Datei, um "
+"ihre Versionen aufzubewahren, sie prüfen zu lassen oder sie von einer "
+"Testinstanz in die Produktion zu übertragen. Die Datei umfasst die "
+"Risikomatrix, Fristen und Schwellenwerte, aktivierte Module und die "
+"Einstellungen der Konnektoren."
+
+msgid "Secret: enter it in its own screen, never in a file"
+msgstr "Geheimnis: auf der zugehörigen Seite eingeben, nie in einer Datei"
+
+msgid "Secrets kept: %d"
+msgstr "Beibehaltene Geheimnisse: %d"
+
+msgid "Send the file"
+msgstr "Datei senden"
+
+msgid "Setting"
+msgstr "Einstellung"
+
+msgid "Settings file (YAML)"
+msgstr "Einstellungsdatei (YAML)"
+
+msgid "Show the differences"
+msgstr "Unterschiede anzeigen"
+
+msgid "Technical state kept by the plugin, not a setting"
+msgstr "Vom Plugin geführter technischer Zustand, keine Einstellung"
+
+msgid "The file holds the same settings as this instance: nothing to apply."
+msgstr ""
+"Die Datei enthält dieselben Einstellungen wie diese Instanz: nichts "
+"anzuwenden."
+
+msgid "The file is larger than %d KB."
+msgstr "Die Datei ist größer als %d KB."
+
+msgid "The file is too large or too deeply nested."
+msgstr "Die Datei ist zu groß oder zu tief verschachtelt."
+
+msgid "The group or entity does not exist on this instance"
+msgstr "Die Gruppe oder Entität existiert in dieser Instanz nicht"
+
+msgid "This is not a GRC Manager settings file (format 1)."
+msgstr "Dies ist keine Einstellungsdatei von GRC Manager (Format 1)."
+
+msgid "Unknown key: it is not a setting of this instance"
+msgstr "Unbekannter Schlüssel: keine Einstellung dieser Instanz"
+
+msgid "Value in the file"
+msgstr "Wert in der Datei"
+
+msgid "YAML file of %d KB at most, exported by GRC Manager."
+msgstr "YAML-Datei von höchstens %d KB, von GRC Manager exportiert."
+
+msgid ""
+"You can view the differences, but applying them also requires the rights to "
+"update the general configuration of GLPI and the sensitive registers."
+msgstr ""
+"Sie können die Unterschiede ansehen, zum Anwenden sind aber auch die Rechte "
+"zum Ändern der allgemeinen GLPI-Konfiguration und der sensiblen Register "
+"erforderlich."
+
+#, php-format
+msgid "%1$s: %2$d more open risk(s) than the previous quarter."
+msgstr "%1$s: %2$d offene(s) Risiko/Risiken mehr als im Vorquartal."
+
+#, php-format
+msgid ""
+"%1$s: confirm the treatment or the acceptance of %2$d high or critical "
+"risk(s)."
+msgstr ""
+"%1$s: Behandlung oder Akzeptanz von %2$d hohen oder kritischen Risiko/"
+"Risiken bestätigen."
+
+#, php-format
+msgid "%d identified during the period"
+msgstr "%d im Zeitraum identifiziert"
+
+#, php-format
+msgid "%d in orange"
+msgstr "%d auf Orange"
+
+#, php-format
+msgid "%d indicator(s) in total"
+msgstr "%d Indikator(en) insgesamt"
+
+#, php-format
+msgid "%d overdue action(s) from previous reviews"
+msgstr "%d überfällige Maßnahme(n) aus früheren Reviews"
+
+#, php-format
+msgid "%d overdue corrective action(s)"
+msgstr "%d überfällige Korrekturmaßnahme(n)"
+
+#, php-format
+msgid "%d overdue risk treatment action(s)"
+msgstr "%d überfällige Risikobehandlungsmaßnahme(n)"
+
+#, php-format
+msgid "%d still open"
+msgstr "%d noch offen"
+
+#, php-format
+msgid "(%1$d of %2$d)"
+msgstr "(%1$d von %2$d)"
+
+msgid "Actions from previous reviews done"
+msgstr "Erledigte Maßnahmen früherer Reviews"
+
+#, php-format
+msgid "Adjust %d objective(s) at risk or missed."
+msgstr "%d gefährdete(s) oder verfehlte(s) Ziel(e) anpassen."
+
+msgid ""
+"Approve the Statement of Applicability, changed since its last approval."
+msgstr ""
+"Die Erklärung zur Anwendbarkeit genehmigen, die seit ihrer letzten "
+"Genehmigung geändert wurde."
+
+#, php-format
+msgid "Assign a treatment plan to %d risk(s)."
+msgstr "%d Risiko/Risiken einen Behandlungsplan zuweisen."
+
+#, php-format
+msgid "Decide on the response to %d indicator(s) in red."
+msgstr "Über die Reaktion auf %d Indikator(en) auf Rot entscheiden."
+
+#, php-format
+msgid "Decide on the treatment or the acceptance of %d risk(s) above appetite."
+msgstr ""
+"Über Behandlung oder Akzeptanz von %d Risiko/Risiken über dem Risikoappetit "
+"entscheiden."
+
+msgid "Decisions already recorded on this review"
+msgstr "Bereits in diesem Review festgehaltene Entscheidungen"
+
+msgid "Decisions expected from the committee"
+msgstr "Vom Ausschuss erwartete Entscheidungen"
+
+msgid "Decisions expected from top management"
+msgstr "Von der obersten Leitung erwartete Entscheidungen"
+
+msgid "Download as PowerPoint"
+msgstr "Als PowerPoint herunterladen"
+
+#, php-format
+msgid "Have %d consistency gap(s) fixed."
+msgstr "%d Konsistenzabweichung(en) beheben lassen."
+
+msgid "High or critical risks"
+msgstr "Hohe oder kritische Risiken"
+
+msgid "Indicators in orange"
+msgstr "Indikatoren auf Orange"
+
+msgid "Indicators in red"
+msgstr "Indikatoren auf Rot"
+
+msgid "Key figures"
+msgstr "Kennzahlen"
+
+msgid "Last measurement"
+msgstr "Letzte Messung"
+
+msgid "Management review (ISO 27001, clause 9.3)"
+msgstr "Managementbewertung (ISO 27001, Abschnitt 9.3)"
+
+msgid "No objective in this perimeter."
+msgstr "Kein Ziel in diesem Bereich."
+
+msgid "No overdue action."
+msgstr "Keine überfällige Maßnahme."
+
+msgid "No register of this report is readable with your rights."
+msgstr "Mit Ihren Rechten ist kein Register dieses Berichts lesbar."
+
+msgid "Open nonconformities"
+msgstr "Offene Nichtkonformitäten"
+
+msgid "Overdue actions"
+msgstr "Überfällige Maßnahmen"
+
+msgid "Overdue corrective actions"
+msgstr "Überfällige Korrekturmaßnahmen"
+
+msgid ""
+"Past quarter: the list of actions is only available for the current quarter."
+msgstr ""
+"Vergangenes Quartal: Die Liste der Maßnahmen gibt es nur für das laufende "
+"Quartal."
+
+#, php-format
+msgid "Period from %1$s to %2$s"
+msgstr "Zeitraum vom %1$s bis %2$s"
+
+#, php-format
+msgid "Re-plan or reassign %d overdue action(s)."
+msgstr "%d überfällige Maßnahme(n) neu planen oder neu zuweisen."
+
+#, php-format
+msgid "Re-plan or reassign %d overdue risk treatment action(s)."
+msgstr ""
+"%d überfällige Risikobehandlungsmaßnahme(n) neu planen oder neu zuweisen."
+
+#, php-format
+msgid "Review %d indicator(s) that got worse since the previous quarter."
+msgstr "%d seit dem Vorquartal verschlechterte(n) Indikator(en) prüfen."
+
+msgid "Risk map"
+msgstr "Risikokarte"
+
+msgid "Risks above appetite"
+msgstr "Risiken über dem Risikoappetit"
+
+msgid "Security incidents in the period"
+msgstr "Sicherheitsvorfälle im Zeitraum"
+
+msgid ""
+"Slides for the meeting (16:9), same period and same figures as the PDF: key "
+"figures, objectives, risk map, overdue actions and decisions expected. Not "
+"archived on the review."
+msgstr ""
+"Folien für die Sitzung (16:9), gleicher Zeitraum und gleiche Zahlen wie das "
+"PDF: Kennzahlen, Ziele, Risikokarte, überfällige Maßnahmen und erwartete "
+"Entscheidungen. Nicht im Review archiviert."
+
+msgid ""
+"Slides for the meeting: key figures, risk map, overdue actions and decisions "
+"expected."
+msgstr ""
+"Folien für die Sitzung: Kennzahlen, Risikokarte, überfällige Maßnahmen und "
+"erwartete Entscheidungen."
+
+#, php-format
+msgid "The %d oldest are listed below."
+msgstr "Die %d ältesten sind unten aufgeführt."
+
+msgid "The figures of this report call for no particular decision."
+msgstr "Die Zahlen dieses Berichts erfordern keine besondere Entscheidung."
+
+msgid "Without treatment plan"
+msgstr "Ohne Behandlungsplan"
+
+msgid "You cannot read the risk register."
+msgstr "Sie können das Risikoregister nicht lesen."
+
+msgid "You cannot read the risk treatment plan."
+msgstr "Sie können den Risikobehandlungsplan nicht lesen."
+
+msgid "Send my report"
+msgstr "Meine Meldung senden"

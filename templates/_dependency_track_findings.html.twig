@@ -1,0 +1,83 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1442 : tableau des constats Dependency-Track (onglet « SBOM et VEX » et « Vulnérabilités du
+   parc »). Reçoit rows, labels, can_ticket, action, show_application. Valeurs lues dans
+   Dependency-Track échappées par Twig. #}
+<div class="table-responsive">
+   <table class="table table-vcenter card-table table-sm">
+      <thead>
+         <tr>
+            <th>{{ __('Vulnerability', 'grcmanager') }}</th>
+            <th>{{ __('Component', 'grcmanager') }}</th>
+            {% if show_application %}<th>{{ __('Application', 'grcmanager') }}</th>{% endif %}
+            <th>{{ __('Severity', 'grcmanager') }}</th>
+            <th class="text-end">EPSS</th>
+            <th>{{ __('Analysis in Dependency-Track', 'grcmanager') }}</th>
+            {% if can_ticket %}<th>{{ __('Ticket') }}</th>{% endif %}
+         </tr>
+      </thead>
+      <tbody>
+      {% for f in rows %}
+         <tr{% if not f.is_open %} class="text-muted"{% endif %}>
+            <td>
+               {% if f.is_kev %}<span class="badge bg-red text-white me-1" title="{{ __('CISA catalog of known exploited vulnerabilities', 'grcmanager') }}"><i class="ti ti-flame me-1"></i>KEV</span>{% endif %}
+               <code>{{ f.vuln_id }}</code>
+               {% if f.cve_id and f.cve_id != f.vuln_id %}<div class="small text-muted">{{ f.cve_id }}</div>{% endif %}
+               {% if f.title %}<div class="small">{{ f.title }}</div>{% endif %}
+            </td>
+            <td>
+               {{ f.component_name }} <span class="text-muted">{{ f.component_version }}</span>
+               {% if f.latest_version and f.latest_version != f.component_version %}
+                  <div class="small text-muted"><i class="ti ti-arrow-up-circle me-1"></i>{{ __('Latest version: %s', 'grcmanager')|format(f.latest_version) }}</div>
+               {% endif %}
+            </td>
+            {% if show_application %}
+               <td>
+                  {% if f.appliance_url %}<a href="{{ f.appliance_url }}">{{ f.appliance_name }}</a>{% endif %}
+                  <div class="small text-muted">{{ f.project_name }} {{ f.project_version }}</div>
+               </td>
+            {% endif %}
+            <td>
+               {% set color = labels.severity_colors[f.severity] ?? 'secondary' %}
+               <span class="badge bg-{{ color }}-lt">{{ labels.severity[f.severity] ?? f.severity }}</span>
+               {% if f.cvss is not null %}<div class="small text-muted">CVSS {{ f.cvss|number_format(1) }}</div>{% endif %}
+            </td>
+            <td class="text-end">
+               {% if f.epss_value is not null %}{{ (f.epss_value * 100)|number_format(1) }} %{% else %}<span class="text-muted">-</span>{% endif %}
+            </td>
+            <td>
+               {% set state = f.analysis_state %}
+               {% set ac = labels.analysis_colors[state] ?? 'secondary' %}
+               <span class="badge bg-{{ ac }}-subtle text-{{ ac }}-emphasis"><i class="ti {{ labels.analysis_icons[state] ?? 'ti-help-hexagon' }} me-1"></i>{{ labels.analysis[state] ?? state }}</span>
+               {% if f.is_suppressed %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1"></i>{{ __('Suppressed', 'grcmanager') }}</span>{% endif %}
+            </td>
+            {% if can_ticket %}
+               <td>
+                  {% if f.ticket_url %}
+                     <a href="{{ f.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket', 'grcmanager') }}</a>
+                  {% elseif f.is_open %}
+                     <form method="post" action="{{ action }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="finding_id" value="{{ f.id }}">
+                        <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'grcmanager') }}</button>
+                     </form>
+                  {% endif %}
+               </td>
+            {% endif %}
+         </tr>
+      {% endfor %}
+      </tbody>
+   </table>
+</div>

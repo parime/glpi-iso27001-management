@@ -17,7 +17,10 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\Pptx\PptxWriter;
+use GlpiPlugin\Grcmanager\Pptx\RiskCommitteeDeck;
 use GlpiPlugin\Grcmanager\RiskCommitteeReport;
+use GlpiPlugin\Grcmanager\RiskIndicator;
 
 // Issue #1184 : rapport trimestriel des risques au comité de direction, pour l'entité active et ses
 // sous-entités. Lecture seule (aucune action qui modifie) ; l'export PDF est tracé comme les autres
@@ -48,6 +51,24 @@ if (($_GET['pdf'] ?? '') === '1') {
     exit;
 }
 
+// Issue #1451 : même rapport en PowerPoint (16:9), mêmes données et mêmes droits que le PDF.
+if (($_GET['pptx'] ?? '') === '1') {
+    \GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification::logExport(
+        RiskCommitteeReport::class,
+        RiskCommitteeReport::getTypeName() . ' ' . $report['quarter_label'] . ' (PowerPoint)'
+    );
+    // Liste des actions en retard : trimestre en cours seulement (un trimestre passé n'a que son nombre).
+    $overdue = $report['is_live'] && is_array($report['risks'])
+        ? RiskCommitteeDeck::overdueActions(['entities_id' => RiskIndicator::perimeter($entitiesId)], $today)
+        : null;
+    $pptx = RiskCommitteeDeck::build($report, $overdue)->render();
+    header('Content-Type: ' . PptxWriter::MIME);
+    header('Content-Disposition: attachment; filename="rapport-comite-risques-' . $quarter . '.pptx"');
+    header('Content-Length: ' . strlen($pptx));
+    echo $pptx;
+    exit;
+}
+
 \GlpiPlugin\Grcmanager\Menu::header(
     RiskCommitteeReport::class,
     RiskCommitteeReport::getTypeName(),
@@ -59,6 +80,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/risk_committee_report.html
     'quarters'  => $quarters,
     'page_url'  => RiskCommitteeReport::getSearchURL(),
     'pdf_url'   => RiskCommitteeReport::getSearchURL() . '?' . http_build_query(['quarter' => $quarter, 'pdf' => 1]),
+    'pptx_url'  => RiskCommitteeReport::getSearchURL() . '?' . http_build_query(['quarter' => $quarter, 'pptx' => 1]),
     'kri_url'   => \GlpiPlugin\Grcmanager\RiskIndicator::getSearchURL(),
     'risk_url'  => \GlpiPlugin\Grcmanager\Risk::getSearchURL(),
 ]);

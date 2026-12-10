@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.108.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.109.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -93,11 +93,25 @@ function plugin_init_grcmanager(): void
         '#^/front/supplierportal\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
+    // Issue #1445 : signalement d'un risque ou d'un incident par un fournisseur, sans compte GLPI ; la
+    // page s'autorise par le jeton du lien (SupplierReport) et la fonction est désactivée par défaut.
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/supplierreport\.public\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
     // Issue #874 : page de confiance publique, sans session ; désactivée par défaut, elle ne montre que
     // les éléments publiés et s'autorise par le jeton d'accès pour les éléments réservés (TrustCenterToken).
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
         'grcmanager',
         '#^/front/trustcenter\.public\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+    // Issue #1441 : canal de signalement anonyme, sans session ; désactivé par défaut, il ne garde ni
+    // adresse IP, ni navigateur, ni compte de l'auteur (WhistleblowChannel), débit limité, jeton CSRF.
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/whistleblowing\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
     // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut), déclaré sans
@@ -330,7 +344,9 @@ function plugin_init_grcmanager(): void
         // Issue #1225 : secret du client de l'API publique de Mantra (sensibilisation).
         \GlpiPlugin\Grcmanager\Services\Training\MantraConfig::SECURED,
         // Issue #840 : secret du jeton Proxmox VE et mot de passe du compte vCenter (lecture seule).
-        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::SECURED
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::SECURED,
+        // Issue #1442 : clé d'API de l'équipe Dependency-Track (lecture seule).
+        \GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig::SECURED
     );
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).
@@ -443,6 +459,9 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+    // Issue #1445 : onglet « Signalements du fournisseur » (lien sécurisé et déclarations reçues),
+    // montré seulement quand la fonction est activée.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierReport::class, ['addtabon' => [Supplier::class]]);
 
     // Issue #875 : onglet « Posture externe » de l'évaluation d'un fournisseur (lecture passive).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierPosture::class, [
@@ -542,6 +561,10 @@ function plugin_init_grcmanager(): void
     ]);
     // Issue #885 : onglet « Validation de la cotation » du risque (validation active ou historique).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskRatingRequest::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
+    ]);
+    // Issue #1444 : onglet « Risque résiduel proposé » du risque.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskResidualSuggestion::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
     // Issue #604 : « Mes simulations d'hameçonnage » dans les préférences (ses propres résultats).

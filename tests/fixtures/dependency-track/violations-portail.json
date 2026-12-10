@@ -1,0 +1,315 @@
+[
+  {
+    "type": "SECURITY",
+    "project": {
+      "authors": [],
+      "name": "portail-demo",
+      "version": "1.4.0",
+      "classifier": "APPLICATION",
+      "collectionLogic": "NONE",
+      "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "properties": [],
+      "tags": [],
+      "lastBomImport": 1796864030179,
+      "lastBomImportFormat": "CycloneDX 1.5",
+      "lastInheritedRiskScore": 632.0,
+      "lastVulnerabilityAnalysis": 1796864130309,
+      "active": true,
+      "isLatest": false
+    },
+    "component": {
+      "authors": [],
+      "name": "pillow",
+      "version": "8.1.0",
+      "classifier": "LIBRARY",
+      "purl": "pkg:pypi/pillow@8.1.0",
+      "purlCoordinates": "pkg:pypi/pillow@8.1.0",
+      "resolvedLicense": {
+        "uuid": "3a9a02e1-27d6-4e3f-8f10-7cc89852a18c",
+        "name": "Historical Permission Notice and Disclaimer",
+        "licenseId": "HPND",
+        "isOsiApproved": true,
+        "isFsfLibre": true,
+        "isDeprecatedLicenseId": false,
+        "isCustomLicense": false
+      },
+      "project": {
+        "authors": [],
+        "name": "portail-demo",
+        "version": "1.4.0",
+        "classifier": "APPLICATION",
+        "collectionLogic": "NONE",
+        "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+        "properties": [],
+        "tags": [],
+        "lastBomImport": 1796864030179,
+        "lastBomImportFormat": "CycloneDX 1.5",
+        "lastInheritedRiskScore": 632.0,
+        "lastVulnerabilityAnalysis": 1796864130309,
+        "active": true,
+        "isLatest": false
+      },
+      "lastInheritedRiskScore": 354.0,
+      "uuid": "e5340057-4d31-4a1d-ab8c-baec12556e2c",
+      "expandDependencyGraph": false,
+      "isInternal": false
+    },
+    "policyCondition": {
+      "policy": {
+        "name": "Aucune vulnerabilite critique",
+        "operator": "ANY",
+        "violationState": "FAIL",
+        "uuid": "e655a2de-ccf3-4854-b7e9-9b31076393ef",
+        "includeChildren": false,
+        "onlyLatestProjectVersion": false,
+        "global": true
+      },
+      "operator": "IS",
+      "subject": "SEVERITY",
+      "value": "CRITICAL",
+      "uuid": "b3c624ad-9432-4783-bdcc-432b554e62b2"
+    },
+    "timestamp": 1796864130501,
+    "uuid": "de48d41d-ed4f-4e9a-b0b3-99cb0d8443e3"
+  },
+  {
+    "type": "LICENSE",
+    "project": {
+      "authors": [],
+      "name": "portail-demo",
+      "version": "1.4.0",
+      "classifier": "APPLICATION",
+      "collectionLogic": "NONE",
+      "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "properties": [],
+      "tags": [],
+      "lastBomImport": 1796864030179,
+      "lastBomImportFormat": "CycloneDX 1.5",
+      "lastInheritedRiskScore": 632.0,
+      "lastVulnerabilityAnalysis": 1796864130309,
+      "active": true,
+      "isLatest": false
+    },
+    "component": {
+      "authors": [],
+      "name": "chardet",
+      "version": "3.0.4",
+      "classifier": "LIBRARY",
+      "purl": "pkg:pypi/chardet@3.0.4",
+      "purlCoordinates": "pkg:pypi/chardet@3.0.4",
+      "resolvedLicense": {
+        "uuid": "e97444b4-7af8-4e7b-9c27-7362f9706a17",
+        "name": "GNU Lesser General Public License v2.1 only",
+        "licenseId": "LGPL-2.1-only",
+        "isOsiApproved": true,
+        "isFsfLibre": true,
+        "isDeprecatedLicenseId": false,
+        "isCustomLicense": false
+      },
+      "project": {
+        "authors": [],
+        "name": "portail-demo",
+        "version": "1.4.0",
+        "classifier": "APPLICATION",
+        "collectionLogic": "NONE",
+        "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+        "properties": [],
+        "tags": [],
+        "lastBomImport": 1796864030179,
+        "lastBomImportFormat": "CycloneDX 1.5",
+        "lastInheritedRiskScore": 632.0,
+        "lastVulnerabilityAnalysis": 1796864130309,
+        "active": true,
+        "isLatest": false
+      },
+      "lastInheritedRiskScore": 0.0,
+      "uuid": "43f459d1-508d-46f5-aedc-a2a6a8a79546",
+      "expandDependencyGraph": false,
+      "isInternal": false
+    },
+    "policyCondition": {
+      "policy": {
+        "name": "Licences copyleft a verifier",
+        "operator": "ANY",
+        "violationState": "WARN",
+        "uuid": "3b90bd8d-8e83-4da5-8d2a-f8d48ad7377b",
+        "includeChildren": false,
+        "onlyLatestProjectVersion": false,
+        "global": true
+      },
+      "operator": "IS",
+      "subject": "LICENSE",
+      "value": "e97444b4-7af8-4e7b-9c27-7362f9706a17",
+      "uuid": "d8bdc187-3e5e-4a78-aab9-41f2f393225c"
+    },
+    "timestamp": 1796864130315,
+    "uuid": "23135bb0-9cf5-435f-b9f6-90801a970acc"
+  },
+  {
+    "type": "SECURITY",
+    "project": {
+      "authors": [],
+      "name": "portail-demo",
+      "version": "1.4.0",
+      "classifier": "APPLICATION",
+      "collectionLogic": "NONE",
+      "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "properties": [],
+      "tags": [],
+      "lastBomImport": 1796864030179,
+      "lastBomImportFormat": "CycloneDX 1.5",
+      "lastInheritedRiskScore": 632.0,
+      "lastVulnerabilityAnalysis": 1796864130309,
+      "active": true,
+      "isLatest": false
+    },
+    "component": {
+      "authors": [],
+      "name": "django",
+      "version": "3.2.0",
+      "classifier": "LIBRARY",
+      "purl": "pkg:pypi/django@3.2.0",
+      "purlCoordinates": "pkg:pypi/django@3.2.0",
+      "resolvedLicense": {
+        "uuid": "63d57e57-a46e-4696-827c-e20f8a697fa4",
+        "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+        "licenseId": "BSD-3-Clause",
+        "isOsiApproved": true,
+        "isFsfLibre": true,
+        "isDeprecatedLicenseId": false,
+        "isCustomLicense": false
+      },
+      "project": {
+        "authors": [],
+        "name": "portail-demo",
+        "version": "1.4.0",
+        "classifier": "APPLICATION",
+        "collectionLogic": "NONE",
+        "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+        "properties": [],
+        "tags": [],
+        "lastBomImport": 1796864030179,
+        "lastBomImportFormat": "CycloneDX 1.5",
+        "lastInheritedRiskScore": 632.0,
+        "lastVulnerabilityAnalysis": 1796864130309,
+        "active": true,
+        "isLatest": false
+      },
+      "lastInheritedRiskScore": 182.0,
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "expandDependencyGraph": false,
+      "isInternal": false
+    },
+    "policyCondition": {
+      "policy": {
+        "name": "Aucune vulnerabilite critique",
+        "operator": "ANY",
+        "violationState": "FAIL",
+        "uuid": "e655a2de-ccf3-4854-b7e9-9b31076393ef",
+        "includeChildren": false,
+        "onlyLatestProjectVersion": false,
+        "global": true
+      },
+      "operator": "IS",
+      "subject": "SEVERITY",
+      "value": "CRITICAL",
+      "uuid": "b3c624ad-9432-4783-bdcc-432b554e62b2"
+    },
+    "timestamp": 1796864030687,
+    "uuid": "2d16feec-7106-4347-9ce0-f24e84a714a0"
+  },
+  {
+    "type": "SECURITY",
+    "project": {
+      "authors": [],
+      "name": "portail-demo",
+      "version": "1.4.0",
+      "classifier": "APPLICATION",
+      "collectionLogic": "NONE",
+      "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "properties": [],
+      "tags": [],
+      "lastBomImport": 1796864030179,
+      "lastBomImportFormat": "CycloneDX 1.5",
+      "lastInheritedRiskScore": 632.0,
+      "lastVulnerabilityAnalysis": 1796864130309,
+      "active": true,
+      "isLatest": false
+    },
+    "component": {
+      "authors": [],
+      "name": "pyyaml",
+      "version": "5.3",
+      "classifier": "LIBRARY",
+      "purl": "pkg:pypi/pyyaml@5.3",
+      "purlCoordinates": "pkg:pypi/pyyaml@5.3",
+      "resolvedLicense": {
+        "uuid": "9864808d-67c3-45ba-a268-17e48ec419aa",
+        "name": "MIT License",
+        "licenseId": "MIT",
+        "isOsiApproved": true,
+        "isFsfLibre": true,
+        "isDeprecatedLicenseId": false,
+        "isCustomLicense": false
+      },
+      "project": {
+        "authors": [],
+        "name": "portail-demo",
+        "version": "1.4.0",
+        "classifier": "APPLICATION",
+        "collectionLogic": "NONE",
+        "uuid": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+        "properties": [],
+        "tags": [],
+        "lastBomImport": 1796864030179,
+        "lastBomImportFormat": "CycloneDX 1.5",
+        "lastInheritedRiskScore": 632.0,
+        "lastVulnerabilityAnalysis": 1796864130309,
+        "active": true,
+        "isLatest": false
+      },
+      "lastInheritedRiskScore": 20.0,
+      "uuid": "0804ee02-4286-4596-854d-371d6e7fe474",
+      "expandDependencyGraph": false,
+      "isInternal": false
+    },
+    "policyCondition": {
+      "policy": {
+        "name": "Aucune vulnerabilite critique",
+        "operator": "ANY",
+        "violationState": "FAIL",
+        "uuid": "e655a2de-ccf3-4854-b7e9-9b31076393ef",
+        "includeChildren": false,
+        "onlyLatestProjectVersion": false,
+        "global": true
+      },
+      "operator": "IS",
+      "subject": "SEVERITY",
+      "value": "CRITICAL",
+      "uuid": "b3c624ad-9432-4783-bdcc-432b554e62b2"
+    },
+    "timestamp": 1796864030654,
+    "analysis": {
+      "analysisState": "APPROVED",
+      "analysisComments": [
+        {
+          "timestamp": 1796864122513,
+          "comment": "NOT_SET → APPROVED",
+          "commenter": "analyste"
+        },
+        {
+          "timestamp": 1796864122516,
+          "comment": "Suppressed",
+          "commenter": "analyste"
+        },
+        {
+          "timestamp": 1796864122519,
+          "comment": "Labo",
+          "commenter": "analyste"
+        }
+      ],
+      "isSuppressed": true
+    },
+    "uuid": "a7578b55-affd-4cb5-ae22-7be559e3bc9d"
+  }
+]

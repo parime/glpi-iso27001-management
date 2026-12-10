@@ -1287,6 +1287,9 @@ class UptimeKumaMonitoring extends CommonGLPI
             'flows_url'       => NetworkFlow::getSearchURL(),
             'kri_url'         => RiskIndicator::getSearchURL(),
             'audit_url'       => ComplianceAudit::getSearchURL(),
+            // Services exposés et surface d'attaque externe se lisent ensemble : lien stable vers
+            // la page, même quand l'analyse périodique est désactivée (elle sort alors du menu).
+            'attack_surface_url' => ExternalAttackSurface::canView() ? ExternalAttackSurface::getSearchURL() : '',
         ];
     }
 

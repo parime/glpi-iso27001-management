@@ -1,0 +1,51 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1444 : résumé de la cotation résiduelle proposée et alerte « mesure en échec », inclus par
+   risk_form.html.twig sous la cotation. Le détail et l'acceptation sont dans l'onglet « Risque
+   résiduel proposé » (formulaire séparé : pas de formulaire imbriqué dans celui du risque). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% if residual_suggestion %}
+   {% set rs = residual_suggestion %}
+   {% if rs.alert %}
+      {% set rs_alert_html %}
+         <div class="alert alert-danger mb-0" role="alert" id="grc-risk-failing-control-alert">
+            <i class="ti ti-shield-x me-1" aria-hidden="true"></i>
+            {{ _n('%d linked control is failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision.', '%d linked controls are failing (latest test ineffective) while this risk was judged acceptable. Review the residual rating and the treatment decision.', rs.failing, 'grcmanager')|format(rs.failing) }}
+            <a href="{{ rs.tab_url }}">{{ __('See the details', 'grcmanager') }}</a>
+         </div>
+      {% endset %}
+      {{ fields.htmlField('', rs_alert_html, __('Failing control', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+   {% if rs.enabled %}
+      {% set rs_html %}
+         <div id="grc-risk-residual-suggestion-summary">
+         {% if rs.suggestion %}
+            {{ include('@grcmanager/_badge.html.twig', rs.suggestion.badge, with_context = false) }}
+            <span class="ms-1">{{ __('Probability: %1$s, impact: %2$s', 'grcmanager')|format(rs.suggestion.probability_label, rs.suggestion.impact_label) }}</span>
+            {% if rs.differs %}
+               <span class="badge bg-blue-lt ms-1"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('Differs from the current residual rating', 'grcmanager') }}</span>
+            {% else %}
+               <span class="badge bg-green-lt ms-1"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Matches the current residual rating', 'grcmanager') }}</span>
+            {% endif %}
+            <div class="form-hint">{{ __('Suggestion only, from the linked controls and the treatment plan: nothing changes until the risk owner accepts it.', 'grcmanager') }} <a href="{{ rs.tab_url }}">{{ __('See the explanation', 'grcmanager') }}</a></div>
+         {% else %}
+            <span class="badge bg-secondary-lt"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No suggestion', 'grcmanager') }}</span>
+            <div class="form-hint">{{ __('Link controls to this risk, or add actions to its treatment plan, to get a suggested residual rating.', 'grcmanager') }}</div>
+         {% endif %}
+         </div>
+      {% endset %}
+      {{ fields.htmlField('', rs_html, __('Suggested residual risk', 'grcmanager')) }}
+   {% endif %}
+{% endif %}

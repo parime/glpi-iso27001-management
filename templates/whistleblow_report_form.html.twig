@@ -1,0 +1,190 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1441 : fiche d'un signalement du canal d'alerte anonyme : texte de l'auteur, échéances,
+   échanges, actions du gestionnaire. Passage en incident ou en risque sur clic, avec un texte relu
+   et modifiable avant création : rien n'y désigne l'auteur. #}
+{% set r = report %}
+<div class="container-fluid my-2" id="grc-wb-report">
+   <div class="mb-2"><a href="{{ list_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the list of reports', 'grcmanager') }}</a></div>
+   <div class="card mb-3">
+      <div class="card-header">
+         <div>
+            <h3 class="card-title mb-1"><i class="ti ti-speakerphone me-2"></i>{{ __('Alert report no. %d', 'grcmanager')|format(r.id) }} : {{ r.name }}</h3>
+            <div class="text-muted small">
+               <i class="ti ti-tag me-1"></i>{{ r.category }} · <i class="ti ti-calendar me-1"></i>{{ r.received }} · <i class="ti ti-building me-1"></i>{{ r.entity }}
+               {% if r.handler %} · <i class="ti ti-user-check me-1"></i>{{ __('Acknowledged by %s', 'grcmanager')|format(r.handler) }}{% endif %}
+            </div>
+         </div>
+         <div class="card-actions d-flex flex-wrap gap-1">
+            <span class="badge {{ r.status_class }}" id="grc-wb-status"><i class="ti {{ r.status_icon }} me-1"></i>{{ r.status_label }}</span>
+            {% if r.outcome %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-flag me-1"></i>{{ r.outcome }}</span>{% endif %}
+         </div>
+      </div>
+      <div class="card-body">
+         <div class="row g-3 mb-3">
+            <div class="col-md-6">
+               <div class="border rounded p-2 h-100">
+                  <div class="fw-bold mb-1"><i class="ti ti-mail-check me-1"></i>{{ __('Acknowledgement of receipt (7 days)', 'grcmanager') }}</div>
+                  <span class="badge {{ r.ack.class }}" id="grc-wb-ack-badge"><i class="ti {{ r.ack.icon }} me-1"></i>{{ r.ack.label }}</span>
+                  <span class="small text-muted ms-1">{{ __('Due by %s', 'grcmanager')|format(r.ack_due) }}</span>
+                  {% if r.acknowledged %}<div class="small mt-1">{{ __('Done on %s', 'grcmanager')|format(r.acknowledged) }}</div>{% endif %}
+               </div>
+            </div>
+            <div class="col-md-6">
+               <div class="border rounded p-2 h-100">
+                  <div class="fw-bold mb-1"><i class="ti ti-flag-check me-1"></i>{{ __('Feedback to the author (3 months)', 'grcmanager') }}</div>
+                  <span class="badge {{ r.feedback.class }}" id="grc-wb-feedback-badge"><i class="ti {{ r.feedback.icon }} me-1"></i>{{ r.feedback.label }}</span>
+                  <span class="small text-muted ms-1">{{ __('Due by %s', 'grcmanager')|format(r.feedback_due) }}</span>
+                  {% if r.feedback_at %}<div class="small mt-1">{{ __('Done on %s', 'grcmanager')|format(r.feedback_at) }}</div>{% endif %}
+               </div>
+            </div>
+         </div>
+         <h4><i class="ti ti-file-text me-1"></i>{{ __('What the author wrote', 'grcmanager') }}</h4>
+         <div class="border rounded p-2 bg-light" id="grc-wb-content">{{ r.content|nl2br }}</div>
+         {% if incident or risk %}
+            <div class="mt-3 d-flex flex-wrap gap-2">
+               {% if incident %}
+                  <span class="badge bg-red-subtle text-red-emphasis fs-5"><i class="ti ti-shield-exclamation me-1"></i>{% if incident.url %}<a href="{{ incident.url }}">{{ __('Security incident no. %d', 'grcmanager')|format(incident.id) }}</a>{% else %}{{ __('Security incident no. %d', 'grcmanager')|format(incident.id) }}{% endif %}</span>
+               {% endif %}
+               {% if risk %}
+                  <span class="badge bg-orange-subtle text-orange-emphasis fs-5"><i class="ti ti-alert-triangle me-1"></i>{% if risk.url %}<a href="{{ risk.url }}">{{ __('Risk no. %d', 'grcmanager')|format(risk.id) }}</a>{% else %}{{ __('Risk no. %d', 'grcmanager')|format(risk.id) }}{% endif %}</span>
+               {% endif %}
+            </div>
+         {% endif %}
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-messages me-2"></i>{{ __('Messages with the author', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         <p class="text-muted small"><i class="ti ti-eye-off me-1"></i>{{ __('The author reads your messages with their follow-up code; your name is not shown to them. Never ask for their identity.', 'grcmanager') }}</p>
+         {% for message in messages %}
+            <div class="card mb-2 {{ message.from_reporter ? 'me-5' : 'ms-5 border-primary' }}">
+               <div class="card-body py-2">
+                  <div class="small text-muted mb-1">
+                     <i class="ti {{ message.from_reporter ? 'ti-user-question' : 'ti-user-shield' }} me-1"></i>{{ message.author }} - {{ message.date }}
+                     {% if message.is_feedback %}<span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-flag-check me-1"></i>{{ __('Feedback on the follow-up', 'grcmanager') }}</span>{% endif %}
+                  </div>
+                  <div>{{ message.content|nl2br }}</div>
+               </div>
+            </div>
+         {% else %}
+            <p class="text-muted" id="grc-wb-no-message">{{ __('No message yet.', 'grcmanager') }}</p>
+         {% endfor %}
+      </div>
+   </div>
+
+   {% if can_handle %}
+      <div class="row g-3">
+         {% if r.is_received %}
+            <div class="col-lg-6">
+               <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-ack-form">
+                  <div class="card-body">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ r.id }}">
+                     <h4><i class="ti ti-mail-check text-info me-1"></i>{{ __('Acknowledge receipt', 'grcmanager') }}</h4>
+                     <label class="form-label" for="grc-wb-ack-message">{{ __('Message to the author (optional)', 'grcmanager') }}</label>
+                     <textarea class="form-control mb-2" id="grc-wb-ack-message" name="message" rows="3" maxlength="{{ max_text }}"></textarea>
+                     <button type="submit" name="acknowledge" value="1" class="btn btn-info"><i class="ti ti-mail-check me-1"></i>{{ __('Acknowledge receipt', 'grcmanager') }}</button>
+                  </div>
+               </form>
+            </div>
+         {% endif %}
+         <div class="col-lg-6">
+            <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-reply-form">
+               <div class="card-body">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="id" value="{{ r.id }}">
+                  <h4><i class="ti ti-send text-primary me-1"></i>{{ __('Answer the author', 'grcmanager') }}</h4>
+                  <label class="form-label" for="grc-wb-reply-message">{{ __('Message', 'grcmanager') }}</label>
+                  <textarea class="form-control mb-2" id="grc-wb-reply-message" name="message" rows="3" maxlength="{{ max_text }}" required></textarea>
+                  <div class="form-check mb-2">
+                     <input class="form-check-input" type="checkbox" id="grc-wb-is-feedback" name="is_feedback" value="1">
+                     <label class="form-check-label" for="grc-wb-is-feedback">{{ __('This message informs the author of the action taken (feedback within 3 months)', 'grcmanager') }}</label>
+                  </div>
+                  <button type="submit" name="reply" value="1" class="btn btn-primary"><i class="ti ti-send me-1"></i>{{ __('Send', 'grcmanager') }}</button>
+               </div>
+            </form>
+         </div>
+         <div class="col-lg-6">
+            <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-close-form">
+               <div class="card-body">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="id" value="{{ r.id }}">
+                  <h4><i class="ti ti-circle-check text-success me-1"></i>{{ __('Close the report', 'grcmanager') }}</h4>
+                  <label class="form-label" for="grc-wb-outcome">{{ __('Outcome', 'grcmanager') }}</label>
+                  <select class="form-select mb-2" id="grc-wb-outcome" name="outcome" required>
+                     <option value="">-</option>
+                     {% for key, label in outcomes %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                  </select>
+                  <label class="form-label" for="grc-wb-close-message">{{ __('Last message to the author (counts as feedback)', 'grcmanager') }}</label>
+                  <textarea class="form-control mb-2" id="grc-wb-close-message" name="message" rows="3" maxlength="{{ max_text }}" required></textarea>
+                  <button type="submit" name="close" value="1" class="btn btn-success"><i class="ti ti-circle-check me-1"></i>{{ __('Close the report', 'grcmanager') }}</button>
+               </div>
+            </form>
+         </div>
+         {% if can_incident %}
+            <div class="col-lg-6">
+               <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-incident-form">
+                  <div class="card-body">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ r.id }}">
+                     <h4><i class="ti ti-shield-exclamation text-danger me-1"></i>{{ __('Create a security incident', 'grcmanager') }}</h4>
+                     <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied.', 'grcmanager') }}</p>
+                     <label class="form-label" for="grc-wb-incident-name">{{ __('Title', 'grcmanager') }}</label>
+                     <input type="text" class="form-control mb-2" id="grc-wb-incident-name" name="name" maxlength="255" required value="{{ prefill_name }}">
+                     <label class="form-label" for="grc-wb-incident-content">{{ __('Description', 'grcmanager') }}</label>
+                     <textarea class="form-control mb-2" id="grc-wb-incident-content" name="content" rows="4" maxlength="{{ max_text }}" required>{{ prefill_content }}</textarea>
+                     <button type="submit" name="create_incident" value="1" class="btn btn-danger"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Create the incident', 'grcmanager') }}</button>
+                  </div>
+               </form>
+            </div>
+         {% endif %}
+         {% if can_risk %}
+            <div class="col-lg-6">
+               <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-risk-form">
+                  <div class="card-body">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ r.id }}">
+                     <h4><i class="ti ti-alert-triangle text-orange me-1"></i>{{ __('Create a risk', 'grcmanager') }}</h4>
+                     <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact).', 'grcmanager') }}</p>
+                     <label class="form-label" for="grc-wb-risk-name">{{ __('Title', 'grcmanager') }}</label>
+                     <input type="text" class="form-control mb-2" id="grc-wb-risk-name" name="name" maxlength="255" required value="{{ prefill_name }}">
+                     <label class="form-label" for="grc-wb-risk-category">{{ __('Category', 'grcmanager') }}</label>
+                     <select class="form-select mb-2" id="grc-wb-risk-category" name="category">
+                        {% for key, label in risk_categories %}<option value="{{ key }}"{% if key == 'process' %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                     </select>
+                     <label class="form-label" for="grc-wb-risk-content">{{ __('Description', 'grcmanager') }}</label>
+                     <textarea class="form-control mb-2" id="grc-wb-risk-content" name="content" rows="4" maxlength="{{ max_text }}" required>{{ prefill_content }}</textarea>
+                     <button type="submit" name="create_risk" value="1" class="btn btn-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('Create the risk', 'grcmanager') }}</button>
+                  </div>
+               </form>
+            </div>
+         {% endif %}
+      </div>
+   {% elseif r.closed %}
+      <div class="alert alert-secondary"><i class="ti ti-lock me-1"></i>{{ __('This report is closed (%s).', 'grcmanager')|format(r.closed_at) }}</div>
+   {% else %}
+      <p class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Read only: handling a report requires the right to update the alert channel reports.', 'grcmanager') }}</p>
+   {% endif %}
+   {% if can_purge %}
+      <form method="post" action="{{ action }}" class="mt-3" id="grc-wb-purge-form">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="id" value="{{ r.id }}">
+         <p class="text-muted small"><i class="ti ti-trash me-1"></i>{{ __('Keep a closed report only as long as necessary, then delete it with its messages.', 'grcmanager') }}</p>
+         <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}</button>
+      </form>
+   {% endif %}
+</div>
