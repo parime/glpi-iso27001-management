@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
+
+msgid "Supplier report"
+msgid_plural "Supplier reports"
+msgstr[0] "Supplier report"
+msgstr[1] "Supplier reports"
+
+msgid "Supplier risk created"
+msgstr "Supplier risk created"
+
+msgid "Security incident created"
+msgstr "Security incident created"
+
+msgid "Linked to an existing supplier risk"
+msgstr "Linked to an existing supplier risk"
+
+msgid "Choose whether you report a risk or an incident."
+msgstr "Choose whether you report a risk or an incident."
+
+msgid "The description is too long (%d characters at most)."
+msgstr "The description is too long (%d characters at most)."
+
+msgid "The contact is too long (255 characters at most)."
+msgstr "The contact is too long (255 characters at most)."
+
+msgid "Choose the existing supplier risk to link this report to."
+msgstr "Choose the existing supplier risk to link this report to."
+
+msgid "Contact given by the supplier: %s"
+msgstr "Contact given by the supplier: %s"
+
+msgid "Declared by the supplier through its secure link on %1$s (supplier report #%2$d): a statement to be checked, not evidence."
+msgstr "Declared by the supplier through its secure link on %1$s (supplier report #%2$d): a statement to be checked, not evidence."
+
+msgid "Risks and incidents reported by your suppliers through their secure link, to triage."
+msgstr "Risks and incidents reported by your suppliers through their secure link, to triage."
+
+msgid "Triage of the risks and incidents reported by your suppliers and partners through their secure link. A report is a statement to check: it is never evidence and nothing is created or changed until you decide."
+msgstr "Triage of the risks and incidents reported by your suppliers and partners through their secure link. A report is a statement to check: it is never evidence and nothing is created or changed until you decide."
+
+msgid "For each new report, create a supplier risk or a security incident (both linked to the supplier, to be completed), link it to an existing risk of this supplier, or reject it with a reason. Links are created on the supplier record, tab \"Supplier reports\"."
+msgstr "For each new report, create a supplier risk or a security incident (both linked to the supplier, to be completed), link it to an existing risk of this supplier, or reject it with a reason. Links are created on the supplier record, tab \"Supplier reports\"."
+
+msgid "ISO/IEC 27001, clause 6.1.2 and controls A.5.19 to A.5.22"
+msgstr "ISO/IEC 27001, clause 6.1.2 and controls A.5.19 to A.5.22"
+
+msgid "Link created. Copy it now and send it to the supplier: it is shown only once."
+msgstr "Link created. Copy it now and send it to the supplier: it is shown only once."
+
+msgid "Link revoked: it no longer opens the page."
+msgstr "Link revoked: it no longer opens the page."
+
+msgid "Supplier risk created from the report. Check it and complete its owner, likelihood and impact."
+msgstr "Supplier risk created from the report. Check it and complete its owner, likelihood and impact."
+
+msgid "Security incident created from the report. Check it and qualify its severity."
+msgstr "Security incident created from the report. Check it and qualify its severity."
+
+msgid "Report a risk or an incident"
+msgstr "Report a risk or an incident"
+
+msgid "Your customer gave you this personal link so that you can tell them about a security risk or incident that could affect them: a vulnerability in your product, an outage, a data leak, a compromised account... Describe what you know; the security officer of your customer reads each report and gets back to you if needed."
+msgstr "Your customer gave you this personal link so that you can tell them about a security risk or incident that could affect them: a vulnerability in your product, an outage, a data leak, a compromised account... Describe what you know; the security officer of your customer reads each report and gets back to you if needed."
+
+msgid "What do you want to report?"
+msgstr "What do you want to report?"
+
+msgid "A risk: something that could happen and affect my customer"
+msgstr "A risk: something that could happen and affect my customer"
+
+msgid "An incident: something that has happened or is happening"
+msgstr "An incident: something that has happened or is happening"
+
+msgid "In a few words, for example \"Vulnerability in our remote access gateway\"."
+msgstr "In a few words, for example \"Vulnerability in our remote access gateway\"."
+
+msgid "What happened or could happen, since when, which services or data of your customer are concerned, what you have already done. At most %d characters; do not send passwords or personal data that are not needed."
+msgstr "What happened or could happen, since when, which services or data of your customer are concerned, what you have already done. At most %d characters; do not send passwords or personal data that are not needed."
+
+msgid "How serious do you think it is?"
+msgstr "How serious do you think it is?"
+
+msgid "Who can we contact? (optional)"
+msgstr "Who can we contact? (optional)"
+
+msgid "Name and e-mail address or phone number of the person to contact about this report."
+msgstr "Name and e-mail address or phone number of the person to contact about this report."
+
+msgid "Thank you: your report was sent. The security officer of your customer will read it and get back to you if needed; you can close this page."
+msgstr "Thank you: your report was sent. The security officer of your customer will read it and get back to you if needed; you can close this page."
+
+msgid "All suppliers"
+msgstr "All suppliers"
+
+msgid "To let a supplier report, open its record in Management > Suppliers, tab \"Supplier reports\", and send it the link created there."
+msgstr "To let a supplier report, open its record in Management > Suppliers, tab \"Supplier reports\", and send it the link created there."
+
+msgid "Open the suppliers"
+msgstr "Open the suppliers"
+
+msgid "Read only: triaging requires the right to create and update supplier risks."
+msgstr "Read only: triaging requires the right to create and update supplier risks."
+
+msgid "Seriousness as felt by the supplier"
+msgstr "Seriousness as felt by the supplier"
+
+msgid "Statement sent by the supplier: to be checked, it is not evidence."
+msgstr "Statement sent by the supplier: to be checked, it is not evidence."
+
+msgid "Create a supplier risk"
+msgstr "Create a supplier risk"
+
+msgid "Adds a risk on this supplier with this title and description, to be completed (owner, likelihood, impact)."
+msgstr "Adds a risk on this supplier with this title and description, to be completed (owner, likelihood, impact)."
+
+msgid "Internal note (optional)"
+msgstr "Internal note (optional)"
+
+msgid "Create the risk"
+msgstr "Create the risk"
+
+msgid "Create a security incident"
+msgstr "Create a security incident"
+
+msgid "Opens a security incident linked to this supplier, with this title and description, to be qualified."
+msgstr "Opens a security incident linked to this supplier, with this title and description, to be qualified."
+
+msgid "Create the incident"
+msgstr "Create the incident"
+
+msgid "Requires the right to create security incidents."
+msgstr "Requires the right to create security incidents."
+
+msgid "Link to an existing supplier risk"
+msgstr "Link to an existing supplier risk"
+
+msgid "The risk is already known: the report is kept as a trace, the risk is not changed."
+msgstr "The risk is already known: the report is kept as a trace, the risk is not changed."
+
+msgid "No open risk for this supplier."
+msgstr "No open risk for this supplier."
+
+msgid "Out of scope, duplicate or unfounded. The reason is kept for the audit; the supplier is not informed."
+msgstr "Out of scope, duplicate or unfounded. The reason is kept for the audit; the supplier is not informed."
+
+msgid "Supplier deleted"
+msgstr "Supplier deleted"
+
+msgid "Risk and incident reports from this supplier"
+msgstr "Risk and incident reports from this supplier"
+
+msgid "Triage the reports"
+msgstr "Triage the reports"
+
+msgid "Send this supplier a personal link to a page served by GLPI, where it can report a risk or an incident that concerns you, without a GLPI account. The page is tied to this supplier only and shows nothing about you. The link expires, can be used a limited number of times and can be revoked at any time. Each report waits for your triage: you turn it into a supplier risk or a security incident, link it to an existing risk, or reject it."
+msgstr "Send this supplier a personal link to a page served by GLPI, where it can report a risk or an incident that concerns you, without a GLPI account. The page is tied to this supplier only and shows nothing about you. The link expires, can be used a limited number of times and can be revoked at any time. Each report waits for your triage: you turn it into a supplier risk or a security incident, link it to an existing risk, or reject it."
+
+msgid "Links sent to this supplier"
+msgstr "Links sent to this supplier"
+
+msgid "Latest reports received"
+msgstr "Latest reports received"
+
+msgid "No report received from this supplier."
+msgstr "No report received from this supplier."
+
+msgid "The creation of a link, each opening, each report received, each revocation and each decision are recorded in the security audit log."
+msgstr "The creation of a link, each opening, each report received, each revocation and each decision are recorded in the security audit log."
+
+msgid "Risk and incident reports from suppliers"
+msgstr "Risk and incident reports from suppliers"
+
+msgid "Lets a supplier or a partner report a risk or an incident that concerns you, on a page served by GLPI, without a GLPI account, from a personal link created on its record (Management > Suppliers, tab \"Supplier reports\"). Enable it only if this GLPI can be reached by your suppliers. The link belongs to one supplier, expires, can be used a limited number of times and can be revoked. What the supplier sends is a statement to triage: nothing is created or changed until you decide."
+msgstr "Lets a supplier or a partner report a risk or an incident that concerns you, on a page served by GLPI, without a GLPI account, from a personal link created on its record (Management > Suppliers, tab \"Supplier reports\"). Enable it only if this GLPI can be reached by your suppliers. The link belongs to one supplier, expires, can be used a limited number of times and can be revoked. What the supplier sends is a statement to triage: nothing is created or changed until you decide."
+
+msgid "Allow suppliers to report risks and incidents by secure link"
+msgstr "Allow suppliers to report risks and incidents by secure link"
