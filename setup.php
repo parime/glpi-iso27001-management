@@ -100,6 +100,13 @@ function plugin_init_grcmanager(): void
         '#^/front/trustcenter\.public\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
+    // Issue #1441 : canal de signalement anonyme, sans session ; désactivé par défaut, il ne garde ni
+    // adresse IP, ni navigateur, ni compte de l'auteur (WhistleblowChannel), débit limité, jeton CSRF.
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/whistleblowing\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
     // Issue #876 : serveur MCP pour un assistant IA (lecture seule, désactivé par défaut), déclaré sans
     // état dans plugin_grcmanager_boot() ; la page s'authentifie par le jeton personnel MCP (McpToken).
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(

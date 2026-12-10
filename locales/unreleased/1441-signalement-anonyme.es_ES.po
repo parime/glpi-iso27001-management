@@ -1,0 +1,375 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A few words, for example \"Shared passwords in the accounting department\"."
+msgstr "Unas pocas palabras, por ejemplo \"Contraseñas compartidas en contabilidad\"."
+
+msgid "A public page served by GLPI where anyone (staff, former staff, suppliers...) can report a breach without an account and without giving their name. The author receives a follow-up code to read your answers and write again. When this setting is off, the page answers \"not found\"."
+msgstr "Una página pública servida por GLPI donde cualquier persona (empleados, antiguos empleados, proveedores...) puede denunciar un incumplimiento sin cuenta y sin dar su nombre. El autor recibe un código de seguimiento para leer sus respuestas y volver a escribir. Cuando este ajuste está desactivado, la página responde \"no encontrada\"."
+
+msgid "Acknowledge each report within 7 days, then give the author feedback on the follow-up within 3 months: the badges show the deadlines on time or overdue. If needed, create a security incident or a risk from the report: you check the text before anything is created. Only the people with the dedicated right see this register."
+msgstr "Acuse recibo de cada denuncia en 7 días y luego informe al autor del seguimiento en 3 meses: las insignias muestran los plazos a tiempo o vencidos. Si es necesario, cree un incidente de seguridad o un riesgo a partir de la denuncia: usted revisa el texto antes de crear nada. Solo las personas con el derecho dedicado ven este registro."
+
+msgid "Acknowledge receipt"
+msgstr "Acusar recibo"
+
+msgid "Acknowledged by %s"
+msgstr "Recibo acusado por %s"
+
+msgid "Acknowledged, being handled"
+msgstr "Recibo acusado, en tratamiento"
+
+msgid "Acknowledged: your report is being handled"
+msgstr "Recibo acusado: su denuncia está en tratamiento"
+
+msgid "Acknowledgement (7 days)"
+msgstr "Acuse de recibo (7 días)"
+
+msgid "Acknowledgement of receipt (7 days)"
+msgstr "Acuse de recibo (7 días)"
+
+msgid "Acknowledgement of receipt due by"
+msgstr "Acuse de recibo a más tardar el"
+
+msgid "Acknowledgement of receipt recorded: the author sees it with their code."
+msgstr "Acuse de recibo registrado: el autor lo ve con su código."
+
+msgid "Add information or answer a question"
+msgstr "Añadir información o responder a una pregunta"
+
+msgid "Address to share"
+msgstr "Dirección para compartir"
+
+msgid "After sending, you receive a follow-up code: write it down. It is the only way to read the answers, and it cannot be recovered."
+msgstr "Tras el envío, recibe un código de seguimiento: anótelo. Es la única forma de leer las respuestas y no se puede recuperar."
+
+msgid "Alert channel reports (anonymous whistleblowing)"
+msgstr "Denuncias del canal de alerta (denunciantes anónimos)"
+
+msgid "Alert report"
+msgid_plural "Alert reports"
+msgstr[0] "Denuncia"
+msgstr[1] "Denuncias"
+
+msgid "Alert report no. %d"
+msgstr "Denuncia n.º %d"
+
+msgid "An acknowledgement of receipt is due within 7 days, and feedback on the follow-up within 3 months. Come back to this page with your code to read them."
+msgstr "Se le debe un acuse de recibo en 7 días y una respuesta sobre el seguimiento en 3 meses. Vuelva a esta página con su código para leerlos."
+
+msgid "Anonymity: what GLPI keeps and what your web server keeps"
+msgstr "Anonimato: lo que guarda GLPI y lo que guarda su servidor web"
+
+msgid "Anonymous alert channel"
+msgstr "Canal de alerta anónimo"
+
+msgid "Anonymous reporter"
+msgstr "Autor anónimo"
+
+msgid "Answer the author"
+msgstr "Responder al autor"
+
+msgid "Attachments are not accepted: the properties of a document or a photo can reveal its author."
+msgstr "No se aceptan archivos adjuntos: las propiedades de un documento o de una foto pueden revelar a su autor."
+
+msgid "Back to the list of reports"
+msgstr "Volver a la lista de denuncias"
+
+msgid "Channel closed: no new report can be sent"
+msgstr "Canal cerrado: no se pueden enviar nuevas denuncias"
+
+msgid "Channel open"
+msgstr "Canal abierto"
+
+msgid "Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied."
+msgstr "Revise el texto y elimine cualquier detalle que pueda identificar al autor antes de crear el incidente. Los mensajes no se copian."
+
+msgid "Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact)."
+msgstr "Revise el texto y elimine cualquier detalle que pueda identificar al autor antes de crear el riesgo, que se completará después (propietario, probabilidad, impacto)."
+
+msgid "Choose an entity you have access to."
+msgstr "Elija una entidad a la que tenga acceso."
+
+msgid "Choose what your report is about."
+msgstr "Elija de qué trata su denuncia."
+
+msgid "Close the report"
+msgstr "Cerrar la denuncia"
+
+msgid "Close this page when you are done: the code is not kept by your browser."
+msgstr "Cierre esta página cuando termine: su navegador no guarda el código."
+
+msgid "Closed: the handling of your report is over"
+msgstr "Cerrada: el tratamiento de su denuncia ha terminado"
+
+msgid "Confidentiality notice"
+msgstr "Aviso de confidencialidad"
+
+msgid "Create a risk"
+msgstr "Crear un riesgo"
+
+msgid "Create a security incident"
+msgstr "Crear un incidente de seguridad"
+
+msgid "Create the incident"
+msgstr "Crear el incidente"
+
+msgid "Create the risk"
+msgstr "Crear el riesgo"
+
+msgid "Created from alert report no. %d. The identity of the reporter is not known."
+msgstr "Creado a partir de la denuncia n.º %d. La identidad del autor no se conoce."
+
+msgid "Dates written by the author keep only the day, never the time: an exact time could be matched with the logs of the web server or of the network and point to the author."
+msgstr "Las fechas escritas por el autor (recepción, mensajes) solo guardan el día, nunca la hora: una hora exacta podría cotejarse con los registros del servidor web o de la red y señalar al autor."
+
+msgid "Do not write your name or details that only you could know, unless you choose to."
+msgstr "No escriba su nombre ni detalles que solo usted pueda conocer, salvo que así lo decida."
+
+msgid "Done late"
+msgstr "Hecho con retraso"
+
+msgid "Done on time"
+msgstr "Hecho a tiempo"
+
+msgid "Enter the follow-up code you received to read the answers and write again."
+msgstr "Introduzca el código de seguimiento recibido para leer las respuestas y volver a escribir."
+
+msgid "Entity that receives the reports"
+msgstr "Entidad que recibe las denuncias"
+
+msgid "Feedback (3 months)"
+msgstr "Respuesta (3 meses)"
+
+msgid "Feedback on the follow-up"
+msgstr "Respuesta sobre el seguimiento"
+
+msgid "Feedback to the author (3 months)"
+msgstr "Respuesta al autor (3 meses)"
+
+msgid "Follow my report"
+msgstr "Seguir mi denuncia"
+
+msgid "Follow-up code"
+msgstr "Código de seguimiento"
+
+msgid "For confidentiality, this message does not contain the report. Open it in GLPI with your account."
+msgstr "Por confidencialidad, este mensaje no contiene la denuncia. Ábrala en GLPI con su cuenta."
+
+msgid "For example who handles the reports, the protection of the authors and the external channels (authorities) they can also use."
+msgstr "Por ejemplo, quién trata las denuncias, la protección de los autores y los canales externos (autoridades) que también pueden usar."
+
+msgid "Fraud, corruption or conflict of interest"
+msgstr "Fraude, corrupción o conflicto de intereses"
+
+msgid "Give your report a short subject."
+msgstr "Dé a su denuncia un asunto breve."
+
+msgid "Harassment or discrimination"
+msgstr "Acoso o discriminación"
+
+msgid "Health, safety or environment"
+msgstr "Salud, seguridad o medio ambiente"
+
+msgid "ISO/IEC 27001, control A.6.8; Directive (EU) 2019/1937, article 9"
+msgstr "ISO/IEC 27001, control A.6.8; Directiva (UE) 2019/1937, artículo 9"
+
+msgid "Information security (data leak, intrusion, misuse of access)"
+msgstr "Seguridad de la información (fuga de datos, intrusión, abuso de accesos)"
+
+msgid "Keep a closed report only as long as necessary, then delete it with its messages."
+msgstr "Conserve una denuncia cerrada solo el tiempo necesario y luego elimínela con sus mensajes."
+
+msgid "Last message to the author (counts as feedback)"
+msgstr "Último mensaje al autor (vale como respuesta)"
+
+msgid "Make a report"
+msgstr "Hacer una denuncia"
+
+msgid "Message sent: the author reads it with their code."
+msgstr "Mensaje enviado: el autor lo lee con su código."
+
+msgid "Messages"
+msgstr "Mensajes"
+
+msgid "Messages with the author"
+msgstr "Mensajes con el autor"
+
+msgid "New alert report received"
+msgstr "Nueva denuncia recibida"
+
+msgid "New message from the author of an alert report"
+msgstr "Nuevo mensaje del autor de una denuncia"
+
+msgid "No file can be attached: the properties of a document or a photo can reveal its author. Describe what you saw instead."
+msgstr "No se puede adjuntar ningún archivo: las propiedades de un documento o de una foto pueden revelar a su autor. Describa en su lugar lo que vio."
+
+msgid "No message yet."
+msgstr "Todavía no hay mensajes."
+
+msgid "No profile can read the reports by default, not even Super-Admin. Give the right \"Alert channel reports\" only to the people in charge of handling them (Administration > Profiles > GRC Manager tab); they are informed of each new report by an internal email that contains only a link."
+msgstr "Ningún perfil puede leer las denuncias por defecto, ni siquiera Super-Admin. Conceda el derecho \"Denuncias del canal de alerta\" solo a las personas encargadas de tratarlas (Administración > Perfiles > pestaña GRC Manager); se les avisa de cada nueva denuncia mediante un correo interno que solo contiene un enlace."
+
+msgid "No."
+msgstr "N.º"
+
+msgid "Not substantiated"
+msgstr "No fundada"
+
+msgid "Open the anonymous alert channel"
+msgstr "Abrir el canal de alerta anónimo"
+
+msgid "Other breach of a law or of an internal rule"
+msgstr "Otro incumplimiento de una ley o de una norma interna"
+
+msgid "Outside the scope of the channel"
+msgstr "Fuera del ámbito del canal"
+
+msgid "Overdue deadlines: %d"
+msgstr "Plazos vencidos: %d"
+
+msgid "People who handle alert reports (dedicated right)"
+msgstr "Personas que tratan las denuncias (derecho dedicado)"
+
+msgid "Personal data protection"
+msgstr "Protección de datos personales"
+
+msgid "Prefer a personal device and connection rather than those of your employer: the network of your organisation may keep a trace of the visit."
+msgstr "Prefiera un dispositivo y una conexión personales en lugar de los de su empleador: la red de su organización puede guardar un rastro de la visita."
+
+msgid "Public address of the channel:"
+msgstr "Dirección pública del canal:"
+
+msgid "Publish it on your intranet or in your internal rules, with the rules of the channel."
+msgstr "Publíquela en su intranet o en su reglamento interno, con las reglas del canal."
+
+msgid "Read only: handling a report requires the right to update the alert channel reports."
+msgstr "Solo lectura: tratar una denuncia requiere el derecho de modificar las denuncias del canal de alerta."
+
+msgid "Received on %s"
+msgstr "Recibida el %s"
+
+msgid "Received, to acknowledge"
+msgstr "Recibida, por acusar recibo"
+
+msgid "Received, waiting for the acknowledgement of receipt"
+msgstr "Recibida, a la espera del acuse de recibo"
+
+msgid "Register of the reports received by the anonymous alert channel: anyone can report a breach (security, fraud, harassment...) without an account and without giving their name, then follow the answers with the code they received."
+msgstr "Registro de las denuncias recibidas por el canal de alerta anónimo: cualquier persona puede denunciar un incumplimiento (seguridad, fraude, acoso...) sin cuenta y sin dar su nombre, y seguir las respuestas con el código recibido."
+
+msgid "Report closed."
+msgstr "Denuncia cerrada."
+
+msgid "Report deleted with its messages."
+msgstr "Denuncia eliminada con sus mensajes."
+
+msgid "Report number"
+msgstr "Número de la denuncia"
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "Security incident created from the report."
+msgstr "Incidente de seguridad creado a partir de la denuncia."
+
+msgid "Security incident no. %d"
+msgstr "Incidente de seguridad n.º %d"
+
+msgid "See my report"
+msgstr "Ver mi denuncia"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Substantiated: action taken"
+msgstr "Fundada: se han tomado medidas"
+
+msgid "Team in charge of reports"
+msgstr "Equipo encargado de las denuncias"
+
+msgid "Text shown at the top of the public page (optional)"
+msgstr "Texto mostrado en la parte superior de la página pública (opcional)"
+
+msgid "Thank you: your report was sent."
+msgstr "Gracias: su denuncia se ha enviado."
+
+msgid "The author reads your messages with their follow-up code; your name is not shown to them. Never ask for their identity."
+msgstr "El autor lee sus mensajes con su código de seguimiento; su nombre no se le muestra. No pida nunca su identidad."
+
+msgid "The follow-up code never appears in an address: it is sent by a form, so it is not written in the logs of the web server."
+msgstr "El código de seguimiento nunca aparece en una dirección: se envía mediante un formulario, por lo que no se escribe en los registros del servidor web."
+
+msgid "The plugin stores neither the IP address, nor the browser, nor a GLPI account or session of the author, and does not write the report in the history of GLPI. Only a fingerprint of the follow-up code is kept."
+msgstr "El plugin no guarda ni la dirección IP, ni el navegador, ni una cuenta o sesión GLPI del autor, y no escribe la denuncia en el historial de GLPI. Solo se guarda una huella del código de seguimiento."
+
+msgid "The reports are visible to the people who have the right on this entity. Its name is never shown on the public page."
+msgstr "Las denuncias son visibles para las personas que tienen el derecho en esta entidad. Su nombre nunca se muestra en la página pública."
+
+msgid "The subject is too long (255 characters at most)."
+msgstr "El asunto es demasiado largo (255 caracteres como máximo)."
+
+msgid "The text is too long (%d characters at most)."
+msgstr "El texto es demasiado largo (%d caracteres como máximo)."
+
+msgid "This action is not possible on this report."
+msgstr "Esta acción no es posible en esta denuncia."
+
+msgid "This code is not valid. Check that you copied it in full."
+msgstr "Este código no es válido. Compruebe que lo ha copiado completo."
+
+msgid "This message informs the author of the action taken (feedback within 3 months)"
+msgstr "Este mensaje informa al autor de las medidas tomadas (respuesta en 3 meses)"
+
+msgid "This page does not exist or is not available."
+msgstr "Esta página no existe o no está disponible."
+
+msgid "This report is closed (%s)."
+msgstr "Esta denuncia está cerrada (%s)."
+
+msgid "This report is closed: no more messages can be added."
+msgstr "Esta denuncia está cerrada: ya no se pueden añadir mensajes."
+
+msgid "This request is not valid. Go back to the page and try again."
+msgstr "Esta solicitud no es válida. Vuelva a la página e inténtelo de nuevo."
+
+msgid "To stay anonymous"
+msgstr "Para seguir en el anonimato"
+
+msgid "Too many requests: wait a while (up to one hour), then try again."
+msgstr "Demasiadas solicitudes: espere un rato (hasta una hora) y vuelva a intentarlo."
+
+msgid "What happened?"
+msgstr "¿Qué ha ocurrido?"
+
+msgid "What is it about?"
+msgstr "¿De qué se trata?"
+
+msgid "What the author wrote"
+msgstr "Lo que escribió el autor"
+
+msgid "What, where, when, who is involved, since when. %d characters at most."
+msgstr "Qué, dónde, cuándo, quién está implicado, desde cuándo. %d caracteres como máximo."
+
+msgid "Write it down now and keep it in a safe place: it is shown only once and nobody can give it to you again, not even the people who handle the reports."
+msgstr "Anótelo ahora y guárdelo en un lugar seguro: solo se muestra una vez y nadie puede volver a dárselo, ni siquiera las personas que tratan las denuncias."
+
+msgid "Write your message."
+msgstr "Escriba su mensaje."
+
+msgid "You"
+msgstr "Usted"
+
+msgid "You can report here, without an account and without giving your name, a breach you witnessed: information security, fraud, corruption, harassment, personal data, safety... Your report is read only by the people in charge of handling them."
+msgstr "Aquí puede denunciar, sin cuenta y sin dar su nombre, un incumplimiento que haya presenciado: seguridad de la información, fraude, corrupción, acoso, datos personales, seguridad... Su denuncia solo la leen las personas encargadas de tratarlas."
+
+msgid "Your follow-up code"
+msgstr "Su código de seguimiento"
+
+msgid "Your message was sent."
+msgstr "Su mensaje se ha enviado."
+
+msgid "Your web server, reverse proxy or firewall may log the IP address and the browser of each visit: this is outside the control of GLPI. Disable the access log for the address of this page, or keep it as short as possible."
+msgstr "Su servidor web, su proxy inverso o su cortafuegos pueden registrar la dirección IP y el navegador de cada visita: esto escapa al control de GLPI. Desactive el registro de acceso para la dirección de esta página o consérvelo el menor tiempo posible."

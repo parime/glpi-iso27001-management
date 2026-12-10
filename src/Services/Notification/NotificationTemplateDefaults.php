@@ -78,6 +78,9 @@ use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingCycle;
 use GlpiPlugin\Grcmanager\VulnerabilityDigest;
 use GlpiPlugin\Grcmanager\Waiver;
+use GlpiPlugin\Grcmanager\WhistleblowChannel;
+use GlpiPlugin\Grcmanager\WhistleblowReport;
+use GlpiPlugin\Grcmanager\NotificationTargetWhistleblowReport;
 use Notification;
 
 /**
@@ -570,6 +573,19 @@ final class NotificationTemplateDefaults
                 ReportedRisk::class, ReportedRisk::DECIDED_EVENT, 'Your risk report has been examined', '',
                 [NotificationTargetReportedRisk::TARGET_AUTHOR],
                 'Votre signalement de risque a été examiné', '',
+            ],
+            // Issue #1441 : canal d'alerte anonyme. Courriel interne aux gestionnaires (droit dédié) : numéro,
+            // échéance et lien seulement, jamais le contenu du signalement.
+            'whistleblow_received' => [
+                WhistleblowReport::class, WhistleblowChannel::RECEIVED_EVENT, 'New alert report received', '',
+                [NotificationTargetWhistleblowReport::TARGET_HANDLERS],
+                'Nouveau signalement d\'alerte reçu', '',
+            ],
+            'whistleblow_message' => [
+                WhistleblowReport::class, WhistleblowChannel::MESSAGE_EVENT,
+                'New message from the author of an alert report', '',
+                [NotificationTargetWhistleblowReport::TARGET_HANDLERS],
+                'Nouveau message de l\'auteur d\'un signalement d\'alerte', '',
             ],
             // Issue #1196 : plan de traitement terminé sans atteindre le risque cible (règle de l'issue #1182).
             'risk_target_not_reached' => [
@@ -1222,6 +1238,15 @@ final class NotificationTemplateDefaults
                     . $line('Answer from the person in charge of risks', '##reportedrisk.comment##') . "\n\n"
                     . $t('Thank you for your report: every report helps protect the organisation.') . "\n\n"
                     . $line('My risk reports', '##reportedrisk.mineurl##'));
+
+            case 'whistleblow_received':
+            case 'whistleblow_message':
+                $title = $head('##whistleblow.action##', '##whistleblow.id##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Acknowledgement of receipt due by', '##whistleblow.ackdue##') . "\n\n"
+                    . "##whistleblow.notice##\n\n"
+                    . $line('URL', '##whistleblow.url##'));
 
             case 'risk_target_not_reached':
                 $title = $head('##risk.action##', '##risk.title##');

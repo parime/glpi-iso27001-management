@@ -1,0 +1,375 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A few words, for example \"Shared passwords in the accounting department\"."
+msgstr "A few words, for example \"Shared passwords in the accounting department\"."
+
+msgid "A public page served by GLPI where anyone (staff, former staff, suppliers...) can report a breach without an account and without giving their name. The author receives a follow-up code to read your answers and write again. When this setting is off, the page answers \"not found\"."
+msgstr "A public page served by GLPI where anyone (staff, former staff, suppliers...) can report a breach without an account and without giving their name. The author receives a follow-up code to read your answers and write again. When this setting is off, the page answers \"not found\"."
+
+msgid "Acknowledge each report within 7 days, then give the author feedback on the follow-up within 3 months: the badges show the deadlines on time or overdue. If needed, create a security incident or a risk from the report: you check the text before anything is created. Only the people with the dedicated right see this register."
+msgstr "Acknowledge each report within 7 days, then give the author feedback on the follow-up within 3 months: the badges show the deadlines on time or overdue. If needed, create a security incident or a risk from the report: you check the text before anything is created. Only the people with the dedicated right see this register."
+
+msgid "Acknowledge receipt"
+msgstr "Acknowledge receipt"
+
+msgid "Acknowledged by %s"
+msgstr "Acknowledged by %s"
+
+msgid "Acknowledged, being handled"
+msgstr "Acknowledged, being handled"
+
+msgid "Acknowledged: your report is being handled"
+msgstr "Acknowledged: your report is being handled"
+
+msgid "Acknowledgement (7 days)"
+msgstr "Acknowledgement (7 days)"
+
+msgid "Acknowledgement of receipt (7 days)"
+msgstr "Acknowledgement of receipt (7 days)"
+
+msgid "Acknowledgement of receipt due by"
+msgstr "Acknowledgement of receipt due by"
+
+msgid "Acknowledgement of receipt recorded: the author sees it with their code."
+msgstr "Acknowledgement of receipt recorded: the author sees it with their code."
+
+msgid "Add information or answer a question"
+msgstr "Add information or answer a question"
+
+msgid "Address to share"
+msgstr "Address to share"
+
+msgid "After sending, you receive a follow-up code: write it down. It is the only way to read the answers, and it cannot be recovered."
+msgstr "After sending, you receive a follow-up code: write it down. It is the only way to read the answers, and it cannot be recovered."
+
+msgid "Alert channel reports (anonymous whistleblowing)"
+msgstr "Alert channel reports (anonymous whistleblowing)"
+
+msgid "Alert report"
+msgid_plural "Alert reports"
+msgstr[0] "Alert report"
+msgstr[1] "Alert reports"
+
+msgid "Alert report no. %d"
+msgstr "Alert report no. %d"
+
+msgid "An acknowledgement of receipt is due within 7 days, and feedback on the follow-up within 3 months. Come back to this page with your code to read them."
+msgstr "An acknowledgement of receipt is due within 7 days, and feedback on the follow-up within 3 months. Come back to this page with your code to read them."
+
+msgid "Anonymity: what GLPI keeps and what your web server keeps"
+msgstr "Anonymity: what GLPI keeps and what your web server keeps"
+
+msgid "Anonymous alert channel"
+msgstr "Anonymous alert channel"
+
+msgid "Anonymous reporter"
+msgstr "Anonymous reporter"
+
+msgid "Answer the author"
+msgstr "Answer the author"
+
+msgid "Attachments are not accepted: the properties of a document or a photo can reveal its author."
+msgstr "Attachments are not accepted: the properties of a document or a photo can reveal its author."
+
+msgid "Back to the list of reports"
+msgstr "Back to the list of reports"
+
+msgid "Channel closed: no new report can be sent"
+msgstr "Channel closed: no new report can be sent"
+
+msgid "Channel open"
+msgstr "Channel open"
+
+msgid "Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied."
+msgstr "Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied."
+
+msgid "Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact)."
+msgstr "Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact)."
+
+msgid "Choose an entity you have access to."
+msgstr "Choose an entity you have access to."
+
+msgid "Choose what your report is about."
+msgstr "Choose what your report is about."
+
+msgid "Close the report"
+msgstr "Close the report"
+
+msgid "Close this page when you are done: the code is not kept by your browser."
+msgstr "Close this page when you are done: the code is not kept by your browser."
+
+msgid "Closed: the handling of your report is over"
+msgstr "Closed: the handling of your report is over"
+
+msgid "Confidentiality notice"
+msgstr "Confidentiality notice"
+
+msgid "Create a risk"
+msgstr "Create a risk"
+
+msgid "Create a security incident"
+msgstr "Create a security incident"
+
+msgid "Create the incident"
+msgstr "Create the incident"
+
+msgid "Create the risk"
+msgstr "Create the risk"
+
+msgid "Created from alert report no. %d. The identity of the reporter is not known."
+msgstr "Created from alert report no. %d. The identity of the reporter is not known."
+
+msgid "Dates written by the author keep only the day, never the time: an exact time could be matched with the logs of the web server or of the network and point to the author."
+msgstr "Dates written by the author keep only the day, never the time: an exact time could be matched with the logs of the web server or of the network and point to the author."
+
+msgid "Do not write your name or details that only you could know, unless you choose to."
+msgstr "Do not write your name or details that only you could know, unless you choose to."
+
+msgid "Done late"
+msgstr "Done late"
+
+msgid "Done on time"
+msgstr "Done on time"
+
+msgid "Enter the follow-up code you received to read the answers and write again."
+msgstr "Enter the follow-up code you received to read the answers and write again."
+
+msgid "Entity that receives the reports"
+msgstr "Entity that receives the reports"
+
+msgid "Feedback (3 months)"
+msgstr "Feedback (3 months)"
+
+msgid "Feedback on the follow-up"
+msgstr "Feedback on the follow-up"
+
+msgid "Feedback to the author (3 months)"
+msgstr "Feedback to the author (3 months)"
+
+msgid "Follow my report"
+msgstr "Follow my report"
+
+msgid "Follow-up code"
+msgstr "Follow-up code"
+
+msgid "For confidentiality, this message does not contain the report. Open it in GLPI with your account."
+msgstr "For confidentiality, this message does not contain the report. Open it in GLPI with your account."
+
+msgid "For example who handles the reports, the protection of the authors and the external channels (authorities) they can also use."
+msgstr "For example who handles the reports, the protection of the authors and the external channels (authorities) they can also use."
+
+msgid "Fraud, corruption or conflict of interest"
+msgstr "Fraud, corruption or conflict of interest"
+
+msgid "Give your report a short subject."
+msgstr "Give your report a short subject."
+
+msgid "Harassment or discrimination"
+msgstr "Harassment or discrimination"
+
+msgid "Health, safety or environment"
+msgstr "Health, safety or environment"
+
+msgid "ISO/IEC 27001, control A.6.8; Directive (EU) 2019/1937, article 9"
+msgstr "ISO/IEC 27001, control A.6.8; Directive (EU) 2019/1937, article 9"
+
+msgid "Information security (data leak, intrusion, misuse of access)"
+msgstr "Information security (data leak, intrusion, misuse of access)"
+
+msgid "Keep a closed report only as long as necessary, then delete it with its messages."
+msgstr "Keep a closed report only as long as necessary, then delete it with its messages."
+
+msgid "Last message to the author (counts as feedback)"
+msgstr "Last message to the author (counts as feedback)"
+
+msgid "Make a report"
+msgstr "Make a report"
+
+msgid "Message sent: the author reads it with their code."
+msgstr "Message sent: the author reads it with their code."
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Messages with the author"
+msgstr "Messages with the author"
+
+msgid "New alert report received"
+msgstr "New alert report received"
+
+msgid "New message from the author of an alert report"
+msgstr "New message from the author of an alert report"
+
+msgid "No file can be attached: the properties of a document or a photo can reveal its author. Describe what you saw instead."
+msgstr "No file can be attached: the properties of a document or a photo can reveal its author. Describe what you saw instead."
+
+msgid "No message yet."
+msgstr "No message yet."
+
+msgid "No profile can read the reports by default, not even Super-Admin. Give the right \"Alert channel reports\" only to the people in charge of handling them (Administration > Profiles > GRC Manager tab); they are informed of each new report by an internal email that contains only a link."
+msgstr "No profile can read the reports by default, not even Super-Admin. Give the right \"Alert channel reports\" only to the people in charge of handling them (Administration > Profiles > GRC Manager tab); they are informed of each new report by an internal email that contains only a link."
+
+msgid "No."
+msgstr "No."
+
+msgid "Not substantiated"
+msgstr "Not substantiated"
+
+msgid "Open the anonymous alert channel"
+msgstr "Open the anonymous alert channel"
+
+msgid "Other breach of a law or of an internal rule"
+msgstr "Other breach of a law or of an internal rule"
+
+msgid "Outside the scope of the channel"
+msgstr "Outside the scope of the channel"
+
+msgid "Overdue deadlines: %d"
+msgstr "Overdue deadlines: %d"
+
+msgid "People who handle alert reports (dedicated right)"
+msgstr "People who handle alert reports (dedicated right)"
+
+msgid "Personal data protection"
+msgstr "Personal data protection"
+
+msgid "Prefer a personal device and connection rather than those of your employer: the network of your organisation may keep a trace of the visit."
+msgstr "Prefer a personal device and connection rather than those of your employer: the network of your organisation may keep a trace of the visit."
+
+msgid "Public address of the channel:"
+msgstr "Public address of the channel:"
+
+msgid "Publish it on your intranet or in your internal rules, with the rules of the channel."
+msgstr "Publish it on your intranet or in your internal rules, with the rules of the channel."
+
+msgid "Read only: handling a report requires the right to update the alert channel reports."
+msgstr "Read only: handling a report requires the right to update the alert channel reports."
+
+msgid "Received on %s"
+msgstr "Received on %s"
+
+msgid "Received, to acknowledge"
+msgstr "Received, to acknowledge"
+
+msgid "Received, waiting for the acknowledgement of receipt"
+msgstr "Received, waiting for the acknowledgement of receipt"
+
+msgid "Register of the reports received by the anonymous alert channel: anyone can report a breach (security, fraud, harassment...) without an account and without giving their name, then follow the answers with the code they received."
+msgstr "Register of the reports received by the anonymous alert channel: anyone can report a breach (security, fraud, harassment...) without an account and without giving their name, then follow the answers with the code they received."
+
+msgid "Report closed."
+msgstr "Report closed."
+
+msgid "Report deleted with its messages."
+msgstr "Report deleted with its messages."
+
+msgid "Report number"
+msgstr "Report number"
+
+msgid "Saved."
+msgstr "Saved."
+
+msgid "Security incident created from the report."
+msgstr "Security incident created from the report."
+
+msgid "Security incident no. %d"
+msgstr "Security incident no. %d"
+
+msgid "See my report"
+msgstr "See my report"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Substantiated: action taken"
+msgstr "Substantiated: action taken"
+
+msgid "Team in charge of reports"
+msgstr "Team in charge of reports"
+
+msgid "Text shown at the top of the public page (optional)"
+msgstr "Text shown at the top of the public page (optional)"
+
+msgid "Thank you: your report was sent."
+msgstr "Thank you: your report was sent."
+
+msgid "The author reads your messages with their follow-up code; your name is not shown to them. Never ask for their identity."
+msgstr "The author reads your messages with their follow-up code; your name is not shown to them. Never ask for their identity."
+
+msgid "The follow-up code never appears in an address: it is sent by a form, so it is not written in the logs of the web server."
+msgstr "The follow-up code never appears in an address: it is sent by a form, so it is not written in the logs of the web server."
+
+msgid "The plugin stores neither the IP address, nor the browser, nor a GLPI account or session of the author, and does not write the report in the history of GLPI. Only a fingerprint of the follow-up code is kept."
+msgstr "The plugin stores neither the IP address, nor the browser, nor a GLPI account or session of the author, and does not write the report in the history of GLPI. Only a fingerprint of the follow-up code is kept."
+
+msgid "The reports are visible to the people who have the right on this entity. Its name is never shown on the public page."
+msgstr "The reports are visible to the people who have the right on this entity. Its name is never shown on the public page."
+
+msgid "The subject is too long (255 characters at most)."
+msgstr "The subject is too long (255 characters at most)."
+
+msgid "The text is too long (%d characters at most)."
+msgstr "The text is too long (%d characters at most)."
+
+msgid "This action is not possible on this report."
+msgstr "This action is not possible on this report."
+
+msgid "This code is not valid. Check that you copied it in full."
+msgstr "This code is not valid. Check that you copied it in full."
+
+msgid "This message informs the author of the action taken (feedback within 3 months)"
+msgstr "This message informs the author of the action taken (feedback within 3 months)"
+
+msgid "This page does not exist or is not available."
+msgstr "This page does not exist or is not available."
+
+msgid "This report is closed (%s)."
+msgstr "This report is closed (%s)."
+
+msgid "This report is closed: no more messages can be added."
+msgstr "This report is closed: no more messages can be added."
+
+msgid "This request is not valid. Go back to the page and try again."
+msgstr "This request is not valid. Go back to the page and try again."
+
+msgid "To stay anonymous"
+msgstr "To stay anonymous"
+
+msgid "Too many requests: wait a while (up to one hour), then try again."
+msgstr "Too many requests: wait a while (up to one hour), then try again."
+
+msgid "What happened?"
+msgstr "What happened?"
+
+msgid "What is it about?"
+msgstr "What is it about?"
+
+msgid "What the author wrote"
+msgstr "What the author wrote"
+
+msgid "What, where, when, who is involved, since when. %d characters at most."
+msgstr "What, where, when, who is involved, since when. %d characters at most."
+
+msgid "Write it down now and keep it in a safe place: it is shown only once and nobody can give it to you again, not even the people who handle the reports."
+msgstr "Write it down now and keep it in a safe place: it is shown only once and nobody can give it to you again, not even the people who handle the reports."
+
+msgid "Write your message."
+msgstr "Write your message."
+
+msgid "You"
+msgstr "You"
+
+msgid "You can report here, without an account and without giving your name, a breach you witnessed: information security, fraud, corruption, harassment, personal data, safety... Your report is read only by the people in charge of handling them."
+msgstr "You can report here, without an account and without giving your name, a breach you witnessed: information security, fraud, corruption, harassment, personal data, safety... Your report is read only by the people in charge of handling them."
+
+msgid "Your follow-up code"
+msgstr "Your follow-up code"
+
+msgid "Your message was sent."
+msgstr "Your message was sent."
+
+msgid "Your web server, reverse proxy or firewall may log the IP address and the browser of each visit: this is outside the control of GLPI. Disable the access log for the address of this page, or keep it as short as possible."
+msgstr "Your web server, reverse proxy or firewall may log the IP address and the browser of each visit: this is outside the control of GLPI. Disable the access log for the address of this page, or keep it as short as possible."
