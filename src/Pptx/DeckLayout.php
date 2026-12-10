@@ -57,6 +57,12 @@ final class DeckLayout
     ) {
     }
 
+    /** Pouces en EMU (PptxWriter::inch()). */
+    private static function in(float $inches): int
+    {
+        return PptxWriter::inch($inches);
+    }
+
     public function writer(): PptxWriter
     {
         return $this->writer;
@@ -70,18 +76,18 @@ final class DeckLayout
     public function titleSlide(string $title, string $subtitle, array $lines): void
     {
         $slide = $this->writer->newSlide(self::DARK);
-        $slide->rect(PptxWriter::inch(0.6), PptxWriter::inch(2.0), PptxWriter::inch(1.2), PptxWriter::inch(0.08), self::ACCENT);
-        $slide->text(PptxWriter::inch(0.6), PptxWriter::inch(2.2), PptxWriter::inch(12.1), PptxWriter::inch(1.4), [
+        $slide->rect(self::in(0.6), self::in(2.0), self::in(1.2), self::in(0.08), self::ACCENT);
+        $slide->text(self::in(0.6), self::in(2.2), self::in(12.1), self::in(1.4), [
             ['text' => $title, 'size' => 40, 'bold' => true, 'color' => 'FFFFFF'],
         ], ['anchor' => 'b']);
-        $slide->text(PptxWriter::inch(0.6), PptxWriter::inch(3.7), PptxWriter::inch(12.1), PptxWriter::inch(0.7), [
+        $slide->text(self::in(0.6), self::in(3.7), self::in(12.1), self::in(0.7), [
             ['text' => $subtitle, 'size' => 24, 'color' => 'D6E4F5'],
         ]);
         $paragraphs = [];
         foreach ($lines as $line) {
             $paragraphs[] = ['text' => $line, 'size' => 16, 'color' => 'B8C4D6'];
         }
-        $slide->text(PptxWriter::inch(0.6), PptxWriter::inch(4.6), PptxWriter::inch(12.1), PptxWriter::inch(2.3), $paragraphs);
+        $slide->text(self::in(0.6), self::in(4.6), self::in(12.1), self::in(2.3), $paragraphs);
     }
 
     /**
@@ -91,19 +97,19 @@ final class DeckLayout
     public function contentSlide(string $title, string $subtitle = ''): PptxSlide
     {
         $slide = $this->writer->newSlide();
-        $slide->text(PptxWriter::inch(0.5), PptxWriter::inch(0.3), PptxWriter::inch(12.33), PptxWriter::inch(0.75), [
+        $slide->text(self::in(0.5), self::in(0.3), self::in(12.33), self::in(0.75), [
             ['text' => $title, 'size' => 28, 'bold' => true, 'color' => self::DARK],
         ], ['anchor' => 'b']);
-        $slide->rect(PptxWriter::inch(0.5), PptxWriter::inch(1.08), PptxWriter::inch(12.33), PptxWriter::inch(0.04), self::ACCENT);
+        $slide->rect(self::in(0.5), self::in(1.08), self::in(12.33), self::in(0.04), self::ACCENT);
         if ($subtitle !== '') {
-            $slide->text(PptxWriter::inch(0.5), PptxWriter::inch(1.13), PptxWriter::inch(12.33), PptxWriter::inch(0.35), [
+            $slide->text(self::in(0.5), self::in(1.13), self::in(12.33), self::in(0.35), [
                 ['text' => $subtitle, 'size' => 12, 'color' => self::MUTED],
             ]);
         }
-        $slide->text(PptxWriter::inch(0.5), PptxWriter::inch(7.0), PptxWriter::inch(10.5), PptxWriter::inch(0.35), [
+        $slide->text(self::in(0.5), self::in(7.0), self::in(10.5), self::in(0.35), [
             ['text' => $this->footer, 'size' => 10, 'color' => self::MUTED],
         ]);
-        $slide->text(PptxWriter::inch(11.0), PptxWriter::inch(7.0), PptxWriter::inch(1.83), PptxWriter::inch(0.35), [
+        $slide->text(self::in(11.0), self::in(7.0), self::in(1.83), self::in(0.35), [
             ['text' => (string) $this->writer->count(), 'size' => 10, 'color' => self::MUTED, 'align' => 'r'],
         ]);
 
@@ -132,10 +138,10 @@ final class DeckLayout
                 $paragraphs[] = ['text' => $tile['hint'], 'size' => 11, 'color' => self::MUTED, 'align' => 'ctr'];
             }
             $slide->text(
-                PptxWriter::inch($x),
-                PptxWriter::inch($y),
-                PptxWriter::inch($width),
-                PptxWriter::inch($height),
+                self::in($x),
+                self::in($y),
+                self::in($width),
+                self::in($height),
                 $paragraphs,
                 ['fill' => $fill, 'anchor' => 'ctr', 'round' => true]
             );
@@ -161,7 +167,7 @@ final class DeckLayout
         array $notes = []
     ): void {
         $total = array_sum($widths) ?: 1;
-        $columns = array_map(static fn (float $w): int => PptxWriter::inch(12.33 * $w / $total), $widths);
+        $columns = array_map(static fn (float $w): int => self::in(12.33 * $w / $total), $widths);
         $pages = $rows === [] ? [[]] : array_chunk($rows, self::ROWS_PER_SLIDE);
         $count = count($pages);
         foreach ($pages as $index => $page) {
@@ -175,12 +181,12 @@ final class DeckLayout
                 $top += 0.3 * count($notes) + 0.3;
             }
             if ($page === []) {
-                $slide->text(PptxWriter::inch(0.5), PptxWriter::inch($top), PptxWriter::inch(12.33), PptxWriter::inch(0.8), [
+                $slide->text(self::in(0.5), self::in($top), self::in(12.33), self::in(0.8), [
                     ['text' => $empty, 'size' => 18, 'color' => self::MUTED],
                 ], ['fill' => self::TONES['neutral'][0], 'anchor' => 'ctr', 'round' => true]);
                 continue;
             }
-            $slide->table(PptxWriter::inch(0.5), PptxWriter::inch($top), $columns, array_merge([$header], $page), PptxWriter::inch(0.48), 13);
+            $slide->table(self::in(0.5), self::in($top), $columns, array_merge([$header], $page), self::in(0.48), 13);
         }
     }
 
@@ -193,9 +199,10 @@ final class DeckLayout
     {
         $paragraphs = [];
         foreach ($items as $item) {
-            $paragraphs[] = (is_array($item) ? $item : ['text' => $item]) + ['size' => $size, 'bullet' => true, 'color' => self::DARK];
+            $paragraphs[] = (is_array($item) ? $item : ['text' => $item])
+                + ['size' => $size, 'bullet' => true, 'color' => self::DARK];
         }
-        $slide->text(PptxWriter::inch(0.5), PptxWriter::inch($top), PptxWriter::inch(12.33), PptxWriter::inch($height), $paragraphs);
+        $slide->text(self::in(0.5), self::in($top), self::in(12.33), self::in($height), $paragraphs);
     }
 
     /**
@@ -218,10 +225,10 @@ final class DeckLayout
         $columns = count($impacts) + 1;
         $first = $width * 0.24;
         $other = ($width - $first) / max(1, $columns - 1);
-        $widths = [PptxWriter::inch($first)];
+        $widths = [self::in($first)];
         $header = [['text' => $corner, 'size' => 11]];
         foreach ($impacts as $label) {
-            $widths[] = PptxWriter::inch($other);
+            $widths[] = self::in($other);
             $header[] = ['text' => $label, 'align' => 'ctr', 'size' => 11];
         }
         $rows = [$header];
@@ -242,7 +249,7 @@ final class DeckLayout
             $rows[] = $row;
         }
         $rowHeight = min(0.85, 5.0 / max(1, count($rows)));
-        $slide->table(PptxWriter::inch($left), PptxWriter::inch($top), $widths, $rows, PptxWriter::inch($rowHeight), 12);
+        $slide->table(self::in($left), self::in($top), $widths, $rows, self::in($rowHeight), 12);
     }
 
     /**

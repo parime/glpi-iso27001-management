@@ -49,7 +49,11 @@ final class ManagementReviewDeck
             $sections[$section['key']] = $section['included'] ? $section['data'] : null;
         }
         $title = (string) $data['review']['title'];
-        $period = sprintf(__('Period from %1$s to %2$s', 'grcmanager'), $data['period']['start'], $data['period']['end']);
+        $period = sprintf(
+            __('Period from %1$s to %2$s', 'grcmanager'),
+            $data['period']['start'],
+            $data['period']['end']
+        );
         $writer = new PptxWriter(
             ManagementReview::getTypeName(1) . ' - ' . $title,
             (string) $data['author'],
@@ -101,7 +105,8 @@ final class ManagementReviewDeck
         if (is_array($risks = $sections['risks'] ?? null)) {
             $tiles[] = ['label' => __('Open risks', 'grcmanager'), 'value' => (string) $risks['open'],
                 'hint' => sprintf(__('%d identified during the period', 'grcmanager'), (int) $risks['identified'])];
-            $tiles[] = ['label' => __('Risks above appetite', 'grcmanager'), 'value' => (string) $risks['above_appetite'],
+            $tiles[] = ['label' => __('Risks above appetite', 'grcmanager'),
+                'value' => (string) $risks['above_appetite'],
                 'tone' => DeckLayout::badWhenPositive((int) $risks['above_appetite'])];
         }
         if (is_array($nc = $sections['nonconformities'] ?? null)) {
@@ -120,7 +125,10 @@ final class ManagementReviewDeck
                 $red = self::kriCount($measurement['kri'], KriRules::RED);
                 $tiles[] = ['label' => __('Indicators in red', 'grcmanager'), 'value' => (string) $red,
                     'tone' => DeckLayout::badWhenPositive($red),
-                    'hint' => sprintf(__('%d in orange', 'grcmanager'), self::kriCount($measurement['kri'], KriRules::ORANGE))];
+                    'hint' => sprintf(
+                        __('%d in orange', 'grcmanager'),
+                        self::kriCount($measurement['kri'], KriRules::ORANGE)
+                    )];
             }
         }
         if (is_array($improvement = $sections['improvement'] ?? null)) {
@@ -162,7 +170,8 @@ final class ManagementReviewDeck
         $layout->tableSlides(
             __('Information security objectives', 'grcmanager'),
             $period,
-            [Objective::getTypeName(1), __('Status', 'grcmanager'), ['text' => __('Target', 'grcmanager'), 'align' => 'ctr'],
+            [Objective::getTypeName(1), __('Status', 'grcmanager'),
+                ['text' => __('Target', 'grcmanager'), 'align' => 'ctr'],
                 ['text' => __('Last measurement', 'grcmanager'), 'align' => 'ctr'],
                 ['text' => __('Target date', 'grcmanager'), 'align' => 'ctr']],
             $rows,
@@ -176,7 +185,10 @@ final class ManagementReviewDeck
      */
     private static function riskMapSlide(DeckLayout $layout, ?array $risks, string $period): void
     {
-        $slide = $layout->contentSlide(__('Risk map', 'grcmanager'), __('Open risks by probability and impact.', 'grcmanager'));
+        $slide = $layout->contentSlide(
+            __('Risk map', 'grcmanager'),
+            __('Open risks by probability and impact.', 'grcmanager')
+        );
         if ($risks === null) {
             $layout->bullets($slide, [__('You cannot read the risk register.', 'grcmanager')]);
 
@@ -192,13 +204,16 @@ final class ManagementReviewDeck
         $rows = [[__('Level', 'grcmanager'), ['text' => __('Open risks', 'grcmanager'), 'align' => 'ctr']]];
         foreach ($risks['by_level'] as $level) {
             $rows[] = [
-                ['text' => (string) $level['label'], 'bold' => true, 'fill' => DeckLayout::LEVEL_FILLS[$level['key']] ?? 'FFFFFF'],
+                ['text' => (string) $level['label'], 'bold' => true,
+                    'fill' => DeckLayout::LEVEL_FILLS[$level['key']] ?? 'FFFFFF'],
                 ['text' => (string) $level['number'], 'align' => 'ctr', 'bold' => true, 'size' => 16],
             ];
         }
         $rows[] = [__('Above appetite', 'grcmanager'), ['text' => (string) $risks['above_appetite'], 'align' => 'ctr']];
-        $rows[] = [__('Above tolerance', 'grcmanager'), ['text' => (string) $risks['above_tolerance'], 'align' => 'ctr']];
-        $rows[] = [__('Without treatment plan', 'grcmanager'), ['text' => (string) $risks['without_plan'], 'align' => 'ctr']];
+        $rows[] = [__('Above tolerance', 'grcmanager'),
+            ['text' => (string) $risks['above_tolerance'], 'align' => 'ctr']];
+        $rows[] = [__('Without treatment plan', 'grcmanager'),
+            ['text' => (string) $risks['without_plan'], 'align' => 'ctr']];
         $slide->table(
             PptxWriter::inch(8.7),
             PptxWriter::inch(1.6),
@@ -249,7 +264,10 @@ final class ManagementReviewDeck
         $rows = [];
         $previous = $sections['previous_actions'] ?? null;
         if (is_array($previous)) {
-            $notes[] = sprintf(__('%d overdue action(s) from previous reviews', 'grcmanager'), (int) $previous['summary']['overdue']);
+            $notes[] = sprintf(
+                __('%d overdue action(s) from previous reviews', 'grcmanager'),
+                (int) $previous['summary']['overdue']
+            );
             foreach ($previous['actions'] as $action) {
                 if (!$action['overdue']) {
                     continue;
@@ -263,11 +281,17 @@ final class ManagementReviewDeck
             }
         }
         if (is_array($sections['nonconformities'] ?? null)) {
-            $notes[] = sprintf(__('%d overdue corrective action(s)', 'grcmanager'), (int) $sections['nonconformities']['overdue']);
+            $notes[] = sprintf(
+                __('%d overdue corrective action(s)', 'grcmanager'),
+                (int) $sections['nonconformities']['overdue']
+            );
         }
         $risks = $sections['risks'] ?? null;
         if (is_array($risks) && RiskTreatmentAction::canView()) {
-            $notes[] = sprintf(__('%d overdue risk treatment action(s)', 'grcmanager'), (int) $risks['overdue_actions']);
+            $notes[] = sprintf(
+                __('%d overdue risk treatment action(s)', 'grcmanager'),
+                (int) $risks['overdue_actions']
+            );
             $listed = RiskCommitteeDeck::overdueActions(
                 EntityPerimeter::criteria(RiskTreatmentAction::getTable()),
                 date('Y-m-d')
@@ -315,7 +339,10 @@ final class ManagementReviewDeck
                 );
             }
             if ((int) $risks['without_plan'] > 0) {
-                $items[] = sprintf(__('Assign a treatment plan to %d risk(s).', 'grcmanager'), (int) $risks['without_plan']);
+                $items[] = sprintf(
+                    __('Assign a treatment plan to %d risk(s).', 'grcmanager'),
+                    (int) $risks['without_plan']
+                );
             }
         }
         $overdue = (int) ($sections['previous_actions']['summary']['overdue'] ?? 0)
@@ -324,7 +351,9 @@ final class ManagementReviewDeck
         if ($overdue > 0) {
             $items[] = sprintf(__('Re-plan or reassign %d overdue action(s).', 'grcmanager'), $overdue);
         }
-        if (is_array($kri = $sections['measurement']['kri'] ?? null) && ($red = self::kriCount($kri, KriRules::RED)) > 0) {
+        $kri = $sections['measurement']['kri'] ?? null;
+        $red = is_array($kri) ? self::kriCount($kri, KriRules::RED) : 0;
+        if ($red > 0) {
             $items[] = sprintf(__('Decide on the response to %d indicator(s) in red.', 'grcmanager'), $red);
         }
         if (is_array($sections['objectives'] ?? null)) {
@@ -350,7 +379,8 @@ final class ManagementReviewDeck
         }
         $lines = Rules::decisionLines($recorded);
         if ($lines !== []) {
-            $items[] = ['text' => __('Decisions already recorded on this review', 'grcmanager'), 'bullet' => false, 'bold' => true];
+            $items[] = ['text' => __('Decisions already recorded on this review', 'grcmanager'),
+                'bullet' => false, 'bold' => true];
             foreach (array_slice($lines, 0, 6) as $line) {
                 $items[] = RiskCommitteeDeck::shorten($line);
             }

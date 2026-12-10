@@ -42,9 +42,10 @@ final class PptxWriterTest extends TestCase
         ]);
         $rows = [];
         for ($i = 1; $i <= 20; $i++) {
-            $rows[] = ['Action fictive ' . $i, ['text' => '2026-01-' . sprintf('%02d', $i), 'align' => 'ctr', 'fill' => 'FBD9D3']];
+            $due = '2026-01-' . sprintf('%02d', $i);
+            $rows[] = ['Action fictive ' . $i, ['text' => $due, 'align' => 'ctr', 'fill' => 'FBD9D3']];
         }
-        $layout->tableSlides('Actions en retard', '', ['Action', 'Échéance'], $rows, [3.0, 1.0], 'Aucune', ['Note fictive']);
+        $layout->tableSlides('Actions en retard', '', ['Action', 'Échéance'], $rows, [3.0, 1.0], 'Aucune', ['Note']);
         $layout->tableSlides('Tableau vide', '', ['A', 'B'], [], [1.0, 1.0], 'Rien à montrer');
         $map = $layout->contentSlide('Carte des risques');
         $layout->heatmap(
@@ -53,8 +54,14 @@ final class PptxWriterTest extends TestCase
             ['rare' => 'Rare', 'likely' => 'Probable'],
             ['minor' => 'Mineur', 'major' => 'Majeur'],
             [
-                'rare'   => ['minor' => ['level' => 'low', 'count' => 0], 'major' => ['level' => 'medium', 'count' => 2]],
-                'likely' => ['minor' => ['level' => 'high', 'count' => 1], 'major' => ['level' => 'critical', 'count' => 4]],
+                'rare'   => [
+                    'minor' => ['level' => 'low', 'count' => 0],
+                    'major' => ['level' => 'medium', 'count' => 2],
+                ],
+                'likely' => [
+                    'minor' => ['level' => 'high', 'count' => 1],
+                    'major' => ['level' => 'critical', 'count' => 4],
+                ],
             ]
         );
         $decisions = $layout->contentSlide('Décisions attendues');

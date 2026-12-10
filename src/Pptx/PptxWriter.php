@@ -97,7 +97,8 @@ final class PptxWriter
     public static function escape(string $text): string
     {
         $text = mb_scrub($text, 'UTF-8');
-        $text = (string) preg_replace('/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', $text);
+        $allowed = '\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}';
+        $text = (string) preg_replace('/[^' . $allowed . ']/u', '', $text);
 
         return htmlspecialchars($text, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     }
@@ -121,7 +122,8 @@ final class PptxWriter
             '/ppt/viewProps.xml'                      => self::PML . 'viewProps+xml',
             '/ppt/tableStyles.xml'                    => self::PML . 'tableStyles+xml',
             '/docProps/core.xml'                      => 'application/vnd.openxmlformats-package.core-properties+xml',
-            '/docProps/app.xml'                       => 'application/vnd.openxmlformats-officedocument.extended-properties+xml',
+            '/docProps/app.xml'                       => 'application/vnd.openxmlformats-officedocument.'
+                . 'extended-properties+xml',
         ];
         for ($i = 1; $i <= $count; $i++) {
             $overrides['/ppt/slides/slide' . $i . '.xml'] = self::PML . 'slide+xml';
@@ -151,7 +153,10 @@ final class PptxWriter
             '[Content_Types].xml' => self::XML_HEADER . $types,
             '_rels/.rels'         => self::rels([
                 'rId1' => ['officeDocument', 'ppt/presentation.xml'],
-                'rId2' => ['http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties', 'docProps/core.xml'],
+                'rId2' => [
+                    'http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties',
+                    'docProps/core.xml',
+                ],
                 'rId3' => ['extended-properties', 'docProps/app.xml'],
             ]),
             'docProps/core.xml'   => $this->coreXml(),
@@ -249,7 +254,8 @@ final class PptxWriter
      */
     private static function rels(array $relations): string
     {
-        $xml = self::XML_HEADER . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+        $xml = self::XML_HEADER
+            . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
         foreach ($relations as $id => [$type, $target]) {
             $type = str_starts_with($type, 'http') ? $type : self::REL . $type;
             $xml .= '<Relationship Id="' . $id . '" Type="' . $type . '" Target="' . $target . '"/>';
@@ -271,9 +277,11 @@ final class PptxWriter
             . '<a:latin typeface="+%s-lt"/></a:defRPr></a:lvl1pPr>';
 
         return self::XML_HEADER . '<p:sldMaster ' . self::NAMESPACES . '>'
-            . '<p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>' . self::emptyTree() . '</p:cSld>'
+            . '<p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>'
+            . self::emptyTree() . '</p:cSld>'
             . '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" '
-            . 'accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'
+            . 'accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" '
+            . 'hlink="hlink" folHlink="folHlink"/>'
             . '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>'
             . '<p:txStyles>'
             . '<p:titleStyle>' . sprintf($level, 3200, 'mj') . '</p:titleStyle>'

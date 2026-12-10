@@ -51,7 +51,8 @@ final class PptxSlide
             ? '<a:solidFill><a:srgbClr val="' . self::color($options['fill']) . '"/></a:solidFill>'
             : '<a:noFill/>';
         $line = isset($options['border']) && $options['border'] !== null
-            ? '<a:ln w="12700"><a:solidFill><a:srgbClr val="' . self::color($options['border']) . '"/></a:solidFill></a:ln>'
+            ? '<a:ln w="12700"><a:solidFill><a:srgbClr val="' . self::color($options['border'])
+                . '"/></a:solidFill></a:ln>'
             : '<a:ln><a:noFill/></a:ln>';
         $geometry = ($options['round'] ?? false) ? 'roundRect' : 'rect';
         $anchor = in_array($options['anchor'] ?? 't', ['t', 'ctr', 'b'], true) ? ($options['anchor'] ?? 't') : 't';
@@ -120,7 +121,8 @@ final class PptxSlide
         }
 
         $this->shapes[] = '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="' . $id . '" name="Table ' . $id . '"/>'
-            . '<p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
+            . '<p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr>'
+            . '<p:nvPr/></p:nvGraphicFramePr>'
             . '<p:xfrm><a:off x="' . $x . '" y="' . $y . '"/><a:ext cx="' . $width . '" cy="'
             . ($rowHeight * max(1, count($rows))) . '"/></p:xfrm>'
             . '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">'
@@ -176,7 +178,8 @@ final class PptxSlide
         $size = (int) round(100 * (float) ($p['size'] ?? 18));
         $rPr = ' lang="' . $this->lang . '" sz="' . max(100, min(400000, $size)) . '"'
             . (!empty($p['bold']) ? ' b="1"' : ' b="0"') . ' dirty="0"';
-        $color = '<a:solidFill><a:srgbClr val="' . self::color((string) ($p['color'] ?? '1F2A44')) . '"/></a:solidFill>';
+        $color = '<a:solidFill><a:srgbClr val="' . self::color((string) ($p['color'] ?? '1F2A44'))
+            . '"/></a:solidFill>';
         $text = PptxWriter::escape((string) ($p['text'] ?? ''));
         if ($text === '') {
             return '<a:p>' . $pPr . '<a:endParaRPr' . $rPr . '/></a:p>';
