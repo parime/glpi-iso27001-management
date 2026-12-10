@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "%1$d risk(s), probability %2$s, impact %3$s, level %4$s"
-msgstr "Ryzyka: %1$d, prawdopodobieństwo %2$s, wpływ %3$s, poziom %4$s"
