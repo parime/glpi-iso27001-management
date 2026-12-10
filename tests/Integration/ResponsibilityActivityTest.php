@@ -183,8 +183,8 @@ final class ResponsibilityActivityTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $activity = $this->activity(['name' => 'PHPUnit approbation des changements', 'is_sensitive' => 1]);
-        $this->assertStringContainsString('PHPUnit approbation des changements', ResponsibilityActivity::renderPdf());
+        $activity = $this->activity(['name' => 'PHPUnit activite sensible archivee', 'is_sensitive' => 1]);
+        $this->assertStringContainsString('PHPUnit activite sensible archivee', ResponsibilityActivity::renderPdf());
 
         $documentId = ResponsibilityExport::archive();
         try {
