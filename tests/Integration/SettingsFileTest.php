@@ -67,6 +67,15 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         return $parsed['document'];
     }
 
+    /** Valeur enregistrée du secret (chiffrée par GLPI ou non selon la version). */
+    private static function storedSecret(): string
+    {
+        return (string) Config::getConfigurationValues(
+            SettingsFileStore::CONTEXT,
+            ['sentinelone_api_token']
+        )['sentinelone_api_token'];
+    }
+
     private static function auditRows(): int
     {
         return countElementsInTable(AuditLog::getTable(), ['action' => 'config_change']);
@@ -85,7 +94,10 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
     {
         $yaml = SettingsFileStore::export();
 
+        // Ni le secret, ni sa forme chiffrée par GLPI.
+        $stored = self::storedSecret();
         $this->assertStringNotContainsString(self::SECRET, $yaml);
+        $this->assertStringNotContainsString($stored, $yaml);
         $this->assertStringContainsString(SettingsFile::SECRET_PLACEHOLDER, $yaml);
         $document = self::document($yaml);
         $this->assertSame(150, $document['settings']['evidencepack_max_mb']);
@@ -97,17 +109,12 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThanOrEqual(1, $diff['secrets_kept']);
         $this->assertSame(0, SettingsFileStore::apply($document, ['settings.evidencepack_max_mb']));
         $this->assertSame($before, self::auditRows());
-        $this->assertSame(
-            self::SECRET,
-            Config::getConfigurationValues(
-                SettingsFileStore::CONTEXT,
-                ['sentinelone_api_token']
-            )['sentinelone_api_token']
-        );
+        $this->assertSame(self::storedSecret(), $stored);
     }
 
     public function testOnlyTickedLinesAreAppliedAndEachChangeIsLogged(): void
     {
+        $secret = self::storedSecret();
         $document = self::document(SettingsFileStore::export());
         $document['settings']['evidencepack_max_mb'] = 175;
         $document['settings']['endoflife_warning_days'] = 60;
@@ -130,7 +137,7 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('175', $values['evidencepack_max_mb']);
         $this->assertSame('90', $values['endoflife_warning_days']);
         $this->assertSame(['pci_dss', 'hds'], json_decode($values['frameworks_disabled'], true));
-        $this->assertSame(self::SECRET, $values['sentinelone_api_token']);
+        $this->assertSame($secret, $values['sentinelone_api_token']);
         $this->assertSame($before + 2, self::auditRows());
 
         global $DB;
