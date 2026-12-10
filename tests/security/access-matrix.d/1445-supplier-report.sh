@@ -51,12 +51,12 @@ if [ "$ROLE" = admin ]; then
   rbody() { curl -s -c "$RJAR" -b "$RJAR" "$@"; }
   rtoken() { rbody "$S?t=$1" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//'; }
   zeros=$(printf '0%.0s' $(seq 64))
-  token_a=$(id report_token_A)
+  token_a=$(id portal_token_report_A)
   expect "signalement public : sans jeton" 404 "$(rcode "$S")"
   expect "signalement public : jeton mal forme" 404 "$(rcode "$S?t=abc")"
   expect "signalement public : jeton inconnu au bon format" 404 "$(rcode "$S?t=$zeros")"
-  expect "signalement public : jeton expire" 410 "$(rcode "$S?t=$(id report_token_expired)")"
-  expect "signalement public : jeton revoque" 410 "$(rcode "$S?t=$(id report_token_revoked)")"
+  expect "signalement public : jeton expire" 410 "$(rcode "$S?t=$(id portal_token_report_expired)")"
+  expect "signalement public : jeton revoque" 410 "$(rcode "$S?t=$(id portal_token_report_revoked)")"
   headers=$(curl -s -D - -o /dev/null -c "$RJAR" -b "$RJAR" "$S?t=$token_a")
   contains "signalement public : politique de securite du contenu" "default-src 'none'" oui "$headers"
   contains "signalement public : pas de cache" "no-store" oui "$headers"
@@ -94,7 +94,7 @@ if [ "$ROLE" = admin ]; then
   code -d "update_supplier_report_config=1&supplier_report_enabled=1&_glpi_csrf_token=$(csrf)" "$P/config.php" > /dev/null
   # Limitation de debit par jeton (dernier test : ce lien reste ensuite bloque pour la fenetre).
   last=""
-  for _ in $(seq 1 45); do last=$(rcode "$S?t=$(id report_token_rate)"); done
+  for _ in $(seq 1 45); do last=$(rcode "$S?t=$(id portal_token_report_rate)"); done
   expect "signalement public : limitation de debit par jeton" 429 "$last"
   rm -f "$RJAR"
 fi
