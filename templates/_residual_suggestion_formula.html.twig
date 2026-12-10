@@ -1,0 +1,25 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1444 : formule de la cotation résiduelle proposée (ResidualSuggestionRules), rappelée dans
+   l'onglet du risque et dans la configuration. Variable : max_steps. #}
+<details class="mb-3" data-grc-residual-formula>
+  <summary class="text-primary"><i class="ti ti-help-circle me-1" aria-hidden="true"></i>{{ __('How is the suggestion calculated?', 'grcmanager') }}</summary>
+  <ol class="mt-2 mb-0 small">
+    <li>{{ __('Each applicable linked control gets an effect from 0 to 100%, the weakest of three signals: its implementation status (not started 0%, in progress 25%, implemented 75%, verified 100%), its latest effectiveness test (effective 100%, partially effective 50%, ineffective 0%; no test: no limit) and its maturity in the latest campaign (level / 5; not assessed: no limit).', 'grcmanager') }}</li>
+    <li>{{ __('The coverage of the risk is the average of the mean effect of the controls and of the share of completed actions of the treatment plan (only what exists; with neither control nor action, there is no suggestion).', 'grcmanager') }}</li>
+    <li>{{ __('The suggested residual probability is the initial probability lowered by coverage × %d levels, rounded to the nearest level, never below the lowest one. Controls mainly reduce the likelihood: the suggested impact is the residual impact already assessed, otherwise the initial impact.', 'grcmanager')|format(max_steps) }}</li>
+    <li>{{ __('A control whose latest test is ineffective is failing: if the risk was judged acceptable (accepted, or within the appetite), an alert asks to review it.', 'grcmanager') }}</li>
+  </ol>
+</details>
