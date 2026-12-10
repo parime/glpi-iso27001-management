@@ -66,6 +66,15 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
             ->current()['id'] ?? 0);
     }
 
+    private function findingId(string $vulnId): int
+    {
+        global $DB;
+
+        $row = $DB->request(['FROM' => Tables::FINDINGS, 'WHERE' => ['vuln_id' => $vulnId]])->current();
+
+        return (int) ($row['id'] ?? 0);
+    }
+
     private function appliance(string $name): Appliance
     {
         $appliance = new Appliance();
@@ -87,7 +96,9 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
             'vuln_id' => 'GHSA-2gwj-7jmv-h26r', 'cve_id' => 'CVE-2022-28346', 'analysis_state' => 'EXPLOITABLE',
         ]));
         self::assertSame(2, countElementsInTable(Tables::FINDINGS, ['is_suppressed' => 1]));
-        self::assertSame(1, countElementsInTable(Tables::VIOLATIONS, ['type' => 'LICENSE', 'violation_state' => 'WARN']));
+        self::assertSame(1, countElementsInTable(Tables::VIOLATIONS, [
+            'type' => 'LICENSE', 'violation_state' => 'WARN',
+        ]));
         self::assertSame(['GET'], array_values(array_unique(array_column($this->mock->calls, 'method'))));
         self::assertSame('', DependencyTrackConfig::lastRun()['steps']['error'] ?? 'absent');
     }
@@ -97,15 +108,14 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         DependencyTrack::synchronize($this->client());
-        $finding = $DB->request(['FROM' => Tables::FINDINGS, 'WHERE' => ['vuln_id' => 'GHSA-2gwj-7jmv-h26r']])->current();
-        $DB->update(Tables::FINDINGS, ['tickets_id' => 4242], ['id' => (int) $finding['id']]);
+        $finding = $this->findingId('GHSA-2gwj-7jmv-h26r');
+        $DB->update(Tables::FINDINGS, ['tickets_id' => 4242], ['id' => $finding]);
         $DB->insert(Tables::PROJECTS, ['uuid' => '00000000-0000-4000-8000-000000000999', 'name' => 'Projet disparu']);
 
         DependencyTrack::synchronize($this->client());
 
         self::assertSame(13, countElementsInTable(Tables::FINDINGS));
-        self::assertSame(4242, (int) $DB->request(['FROM' => Tables::FINDINGS, 'WHERE' => ['id' => (int) $finding['id']]])
-            ->current()['tickets_id']);
+        self::assertSame(1, countElementsInTable(Tables::FINDINGS, ['id' => $finding, 'tickets_id' => 4242]));
         self::assertSame(3, countElementsInTable(Tables::PROJECTS));
     }
 
@@ -120,7 +130,9 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertSame(10, countElementsInTable(Tables::FINDINGS, [
             'plugin_grcmanager_dependencytrackprojects_id' => $this->projectId(MockDependencyTrack::PORTAIL),
         ]));
-        self::assertSame(1, countElementsInTable(Tables::PROJECTS, ['findings_error' => DependencyTrackClient::ERROR_UNAVAILABLE]));
+        self::assertSame(1, countElementsInTable(Tables::PROJECTS, [
+            'findings_error' => DependencyTrackClient::ERROR_UNAVAILABLE,
+        ]));
     }
 
     public function testWrongKeyStopsTheReadAndStoresNothing(): void
@@ -169,15 +181,13 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
 
     public function testTicketIsCreatedOnlyOnRequestAndOnlyOnce(): void
     {
-        global $DB;
-
         DependencyTrack::synchronize($this->client());
         $appliance = $this->appliance('portail-demo');
         DependencyTrack::link($this->projectId(MockDependencyTrack::PORTAIL), (int) $appliance->getID());
         $tickets = countElementsInTable(Ticket::getTable());
         self::assertSame($tickets, countElementsInTable(Ticket::getTable()), 'aucun ticket sans clic');
 
-        $finding = (int) $DB->request(['FROM' => Tables::FINDINGS, 'WHERE' => ['vuln_id' => 'GHSA-2gwj-7jmv-h26r']])->current()['id'];
+        $finding = $this->findingId('GHSA-2gwj-7jmv-h26r');
         $ticketId = DependencyTrack::createTicket($finding);
 
         self::assertGreaterThan(0, $ticketId);
@@ -190,12 +200,10 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
 
     public function testProfileWithoutRightsCreatesNothing(): void
     {
-        global $DB;
-
         DependencyTrack::synchronize($this->client());
         $appliance = $this->appliance('portail-demo');
         DependencyTrack::link($this->projectId(MockDependencyTrack::PORTAIL), (int) $appliance->getID());
-        $finding = (int) $DB->request(['FROM' => Tables::FINDINGS, 'WHERE' => ['vuln_id' => 'GHSA-2gwj-7jmv-h26r']])->current()['id'];
+        $finding = $this->findingId('GHSA-2gwj-7jmv-h26r');
         $tickets = countElementsInTable(Ticket::getTable());
         $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
         try {
@@ -215,7 +223,8 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
 
     public function testSettingsKeepTheKeyEncryptedAndRefuseHttpOutsideALaboratory(): void
     {
-        $result = DependencyTrackConfig::save(false, 'http://dtrack.example.test', MockDependencyTrack::KEY, false, false, '20');
+        $key = MockDependencyTrack::KEY;
+        $result = DependencyTrackConfig::save(false, 'http://dtrack.example.test', $key, false, false, '20');
         self::assertSame(['url'], $result['invalid']);
         self::assertFalse(DependencyTrackConfig::isConfigured());
 

@@ -70,7 +70,10 @@ final class MockDependencyTrack
         if ($path === '/api/v1/team/self') {
             $team = json_decode(self::fixture('team-self.json'), true);
             if ($this->permissions !== null) {
-                $team['permissions'] = array_map(static fn (string $name): array => ['name' => $name], $this->permissions);
+                $team['permissions'] = array_map(
+                    static fn (string $name): array => ['name' => $name],
+                    $this->permissions
+                );
             }
 
             return self::answer(200, (string) json_encode($team));

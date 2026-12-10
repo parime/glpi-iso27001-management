@@ -48,7 +48,10 @@ final class DependencyTrackParserTest extends TestCase
         self::assertGreaterThan(0, $portail['critical']);
         self::assertSame(2, $portail['findings_audited'] > 0 ? 2 : 0);
         self::assertGreaterThan(0, $portail['policy_fail']);
-        self::assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', (string) $portail['last_bom_import']);
+        self::assertMatchesRegularExpression(
+            '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/',
+            (string) $portail['last_bom_import']
+        );
         self::assertIsFloat($portail['risk_score']);
     }
 
@@ -115,7 +118,10 @@ final class DependencyTrackParserTest extends TestCase
         $team = Parser::team(MockDependencyTrack::fixture('team-self.json'));
 
         self::assertNotNull($team);
-        self::assertEqualsCanonicalizing(['VIEW_POLICY_VIOLATION', 'VIEW_PORTFOLIO', 'VIEW_VULNERABILITY'], $team['permissions']);
+        self::assertEqualsCanonicalizing(
+            ['VIEW_POLICY_VIOLATION', 'VIEW_PORTFOLIO', 'VIEW_VULNERABILITY'],
+            $team['permissions']
+        );
         self::assertSame([], Parser::writePermissions($team['permissions']));
         self::assertSame(['BOM_UPLOAD'], Parser::writePermissions(['VIEW_PORTFOLIO', 'BOM_UPLOAD']));
         self::assertSame('4.14.8', Parser::version(MockDependencyTrack::fixture('version.json')));

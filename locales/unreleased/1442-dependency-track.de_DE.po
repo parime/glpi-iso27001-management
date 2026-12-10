@@ -45,7 +45,7 @@ msgid "Address of the API server"
 msgstr "Adresse des API-Servers"
 
 msgid "Address refused: enter an https:// address without user name, parameters or fragment (http:// only for a declared test laboratory)."
-msgstr "Adresse abgelehnt: Geben Sie eine https://-Adresse ohne Benutzernamen, Parameter oder Fragment ein (http:// nur für ein ausgewiesenes Testlabor)."
+msgstr "Adresse abgelehnt: Geben Sie eine Adresse mit https:// ohne Benutzernamen, Parameter oder Fragment ein (http:// nur für ein ausgewiesenes Testlabor)."
 
 msgid "Analysis in Dependency-Track"
 msgstr "Analyse in Dependency-Track"
@@ -198,7 +198,7 @@ msgid "Team of the key: %s"
 msgstr "Team des Schlüssels: %s"
 
 msgid "Test laboratory: also accept an http:// address"
-msgstr "Testlabor: auch eine http://-Adresse akzeptieren"
+msgstr "Testlabor: auch eine Adresse mit http:// akzeptieren"
 
 msgid "The address is on an internal network: allow internal addresses in the General tab of the plugin settings."
 msgstr "Die Adresse liegt in einem internen Netz: Erlauben Sie interne Adressen im Reiter Allgemein der Plugin-Einstellungen."
