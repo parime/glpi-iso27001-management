@@ -156,11 +156,22 @@ final class ScannerImportTables implements FeatureTables
             return;
         }
         $keySign = \DBConnection::getDefaultPrimaryKeySignOption();
-        $migration->addField(self::FINDINGS, 'location', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'tickets_id']);
-        $migration->addField(self::FINDINGS, 'confidence', "varchar(16) NOT NULL DEFAULT ''", ['after' => 'location']);
-        $migration->addField(self::FINDINGS, 'retest_date', 'date DEFAULT NULL', ['after' => 'confidence']);
+        // Mêmes commentaires que dans le CREATE : une base mise à jour doit égaler une installation neuve.
+        $migration->addField(self::FINDINGS, 'location', "varchar(255) NOT NULL DEFAULT ''", [
+            'after'   => 'tickets_id',
+            'comment' => 'Adresse ou chemin concerne',
+        ]);
+        $migration->addField(self::FINDINGS, 'confidence', "varchar(16) NOT NULL DEFAULT ''", [
+            'after'   => 'location',
+            'comment' => 'Confiance donnee par l outil',
+        ]);
+        $migration->addField(self::FINDINGS, 'retest_date', 'date DEFAULT NULL', [
+            'after'   => 'confidence',
+            'comment' => 'Dernier contre-test',
+        ]);
         $migration->addField(self::FINDINGS, 'retest_result', "varchar(16) NOT NULL DEFAULT ''", [
-            'after' => 'retest_date',
+            'after'   => 'retest_date',
+            'comment' => 'fixed ou present',
         ]);
         $migration->addField(self::FINDINGS, 'retest_comment', 'text', ['after' => 'retest_result']);
         $migration->addField(self::FINDINGS, 'retest_users_id', "int {$keySign} NOT NULL DEFAULT 0", [
