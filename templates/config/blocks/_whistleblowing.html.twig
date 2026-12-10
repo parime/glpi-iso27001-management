@@ -58,8 +58,8 @@
           <div class="form-hint">{{ __('The reports are visible to the people who have the right on this entity. Its name is never shown on the public page.', 'grcmanager') }}</div>
         </div>
         <div class="col-md-6">
-          <label class="form-label" for="grc-whistleblowing-url">{{ __('Address to share', 'grcmanager') }}</label>
-          <input type="text" class="form-control" id="grc-whistleblowing-url" value="{{ wb.public_url }}" readonly>
+          <div class="form-label">{{ __('Address to share', 'grcmanager') }}</div>
+          <div class="form-control-plaintext text-break user-select-all" id="grc-whistleblowing-url"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ wb.public_url }}</div>
           <div class="form-hint">{{ __('Publish it on your intranet or in your internal rules, with the rules of the channel.', 'grcmanager') }}</div>
         </div>
         <div class="col-12">
