@@ -63,6 +63,15 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         );
         // Issue #874 : page de confiance, sous-page de « Organisation du SMSI » une fois activée.
         \GlpiPlugin\Grcmanager\TrustCenter::saveSettings([\GlpiPlugin\Grcmanager\TrustCenter::ENABLED_KEY => 1]);
+        // Issue #1441 : registre des signalements, sous-page de « Organisation du SMSI » une fois le canal
+        // ouvert, pour un profil qui a le droit dédié (accordé à aucun profil par défaut).
+        \GlpiPlugin\Grcmanager\WhistleblowChannel::saveSettings([
+            \GlpiPlugin\Grcmanager\WhistleblowChannel::ENABLED_KEY => 1,
+            \GlpiPlugin\Grcmanager\WhistleblowChannel::ENTITY_KEY  => 0,
+        ]);
+        $wbRight = \GlpiPlugin\Grcmanager\WhistleblowReport::RIGHTNAME;
+        $savedWbRight = (int) ($_SESSION['glpiactiveprofile'][$wbRight] ?? 0);
+        $_SESSION['glpiactiveprofile'][$wbRight] = READ;
         // Issue #862 : état des services, sous-page de « Crise et continuité » une fois activé.
         \GlpiPlugin\Grcmanager\ServiceStatus::saveSettings(['enabled' => '1']);
         // Issue #840 : virtualisation, sous-page de « Sécurité du parc » une fois un hyperviseur configuré.
@@ -104,6 +113,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             'Automated technical checks',
             \GlpiPlugin\Grcmanager\ComplianceAudit::getTypeName()
         );
+        $_SESSION['glpiactiveprofile'][$wbRight] = $savedWbRight;
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
     }
 

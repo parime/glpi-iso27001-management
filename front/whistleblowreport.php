@@ -16,7 +16,6 @@
  */
 
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\WhistleblowReport;
 
 /**
@@ -31,7 +30,7 @@ Menu::header(
     WhistleblowReport::getSearchURL()
 );
 Menu::showSection(WhistleblowReport::class);
-PageHelp::show('whistleblowreport');
+\GlpiPlugin\Grcmanager\PageHelp::show('whistleblowreport');
 $filter = (string) ($_GET['filter'] ?? 'open');
 WhistleblowReport::showList(in_array($filter, ['open', 'closed', 'all'], true) ? $filter : 'open');
 Html::footer();
