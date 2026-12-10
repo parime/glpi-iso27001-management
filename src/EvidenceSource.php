@@ -93,7 +93,11 @@ class EvidenceSource extends CommonDBTM
         }
         $evidence = new Evidence();
         if (
-            !$evidence->getFromDBByCrit(['itemtype' => $itemtype, 'items_id' => $itemsId, 'documents_id' => $documentsId])
+            !$evidence->getFromDBByCrit([
+                'itemtype'     => $itemtype,
+                'items_id'     => $itemsId,
+                'documents_id' => $documentsId,
+            ])
         ) {
             return null;
         }
@@ -450,7 +454,10 @@ class EvidenceSource extends CommonDBTM
             'folder_available' => Settings::directory() !== null,
             'libraries'        => Settings::libraries(),
             'max_mb'           => Settings::maxMb(),
-            'extensions'       => implode(', ', array_map(static fn (string $e): string => '.' . $e, Rules::EXTENSIONS)),
+            'extensions'       => implode(', ', array_map(
+                static fn (string $e): string => '.' . $e,
+                Rules::EXTENSIONS
+            )),
             'max_validity'     => Rules::MAX_VALIDITY_DAYS,
             'auto_enabled'     => Settings::isEnabled(),
             'config_url'       => Settings::canEdit()
@@ -559,7 +566,12 @@ class EvidenceSource extends CommonDBTM
 
             return $graph;
         };
-        $run = ['date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s'), 'sources' => 0, 'proposals' => 0, 'errors' => 0];
+        $run = [
+            'date'      => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+            'sources'   => 0,
+            'proposals' => 0,
+            'errors'    => 0,
+        ];
         foreach (
             $DB->request([
                 'SELECT' => ['id'],

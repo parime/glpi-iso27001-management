@@ -124,6 +124,7 @@ final class EvidenceSourceSettings
      */
     public static function save(string $relative, string $libraries, int $maxMb, bool $enabled): array
     {
+        $invalid = 0;
         $normalized = EvidenceSourceFolder::normalize($relative);
         if ($normalized === null) {
             return ['saved' => false, 'error' => 'path', 'invalid' => 0, 'changes' => []];
@@ -149,7 +150,12 @@ final class EvidenceSourceSettings
         ];
         Config::setConfigurationValues(self::CONTEXT, $after);
 
-        return ['saved' => true, 'error' => '', 'invalid' => (int) $invalid, 'changes' => array_diff_assoc($after, $before)];
+        return [
+            'saved'   => true,
+            'error'   => '',
+            'invalid' => (int) $invalid,
+            'changes' => array_diff_assoc($after, $before),
+        ];
     }
 
     /**

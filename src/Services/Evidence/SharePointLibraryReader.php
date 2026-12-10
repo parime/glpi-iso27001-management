@@ -60,7 +60,8 @@ final class SharePointLibraryReader
         $out = ['files' => [], 'ignored' => 0, 'error' => ''];
         $siteRequest = EvidenceSourceRules::siteRequest($site);
         $library = EvidenceSourceRules::normalizeLibrary($library);
-        if ($siteRequest === null || $library === null || EvidenceSourceRules::normalizeLibraryFolder($folder) === null) {
+        $folderOk = EvidenceSourceRules::normalizeLibraryFolder($folder) !== null;
+        if ($siteRequest === null || $library === null || !$folderOk) {
             return ['error' => EntraGraphClient::ERROR_INVALID] + $out;
         }
         $siteEntity = $this->client->fetchEntity(EntraGraphClient::V1 . $siteRequest);

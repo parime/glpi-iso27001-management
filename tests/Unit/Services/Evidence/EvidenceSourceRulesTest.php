@@ -33,7 +33,8 @@ final class EvidenceSourceRulesTest extends TestCase
         $this->assertTrue(R::acceptedFile('backup-report.PDF', 1000, 2000));
         $this->assertTrue(R::acceptedFile('review.xlsx', 2000, 2000));
         $this->assertFalse(R::acceptedFile('review.xlsx', 2001, 2000), 'Trop gros.');
-        foreach (['run.php', 'run.sh', 'setup.exe', 'page.html', 'img.svg', 'archive.zip', 'macro.xlsm', 'noext'] as $name) {
+        $refused = ['run.php', 'run.sh', 'setup.exe', 'page.html', 'img.svg', 'archive.zip', 'macro.xlsm', 'noext'];
+        foreach ($refused as $name) {
             $this->assertFalse(R::acceptedFile($name, 10, 2000), $name);
         }
         $this->assertFalse(R::acceptedFile('.hidden.pdf', 10, 2000));
@@ -65,9 +66,13 @@ final class EvidenceSourceRulesTest extends TestCase
 
     public function testSharePointSiteAndLibraryAreValidated(): void
     {
-        $this->assertSame('https://contoso.sharepoint.com/sites/Quality', R::normalizeSiteUrl(' https://CONTOSO.sharepoint.com/sites/Quality/ '));
+        $this->assertSame(
+            'https://contoso.sharepoint.com/sites/Quality',
+            R::normalizeSiteUrl(' https://CONTOSO.sharepoint.com/sites/Quality/ ')
+        );
         $this->assertSame('https://contoso.sharepoint.com', R::normalizeSiteUrl('https://contoso.sharepoint.com'));
-        foreach ([
+        foreach (
+            [
             'http://contoso.sharepoint.com/sites/Q',
             'https://evil.example.com/sites/Q',
             'https://contoso.sharepoint.com.evil.com/sites/Q',
@@ -75,7 +80,8 @@ final class EvidenceSourceRulesTest extends TestCase
             'https://contoso.sharepoint.com/sites/../admin',
             'https://contoso.sharepoint.com/sites/Q?x=1',
             'https://contoso.sharepoint.com:8443/sites/Q',
-        ] as $url) {
+            ] as $url
+        ) {
             $this->assertNull(R::normalizeSiteUrl($url), $url);
         }
         $this->assertSame('Documents partagés', R::normalizeLibrary(' Documents partagés '));
@@ -100,7 +106,8 @@ final class EvidenceSourceRulesTest extends TestCase
         $this->assertSame(1, $invalid);
         $this->assertCount(2, $libraries, 'Doublon ignoré (casse).');
         $this->assertSame('Documents', $libraries[0]['library']);
-        $this->assertSame(R::libraryKey('https://contoso.sharepoint.com/sites/Quality', 'Documents'), $libraries[0]['key']);
+        $key = R::libraryKey('https://contoso.sharepoint.com/sites/Quality', 'Documents');
+        $this->assertSame($key, $libraries[0]['key']);
         $this->assertStringContainsString(' | Evidence', R::formatLibraries($libraries));
     }
 
@@ -110,15 +117,18 @@ final class EvidenceSourceRulesTest extends TestCase
             'sites/contoso.sharepoint.com:/sites/Quality?$select=id,webUrl',
             R::siteRequest('https://contoso.sharepoint.com/sites/Quality')
         );
-        $this->assertSame('sites/contoso.sharepoint.com?$select=id,webUrl', R::siteRequest('https://contoso.sharepoint.com'));
+        $root = R::siteRequest('https://contoso.sharepoint.com');
+        $this->assertSame('sites/contoso.sharepoint.com?$select=id,webUrl', $root);
         $this->assertSame(
-            'drives/b!abc_-1/root:/Audits/Rapport%202026:/children?$select=id,name,size,lastModifiedDateTime,file,folder&$top=200',
+            'drives/b!abc_-1/root:/Audits/Rapport%202026:/children'
+                . '?$select=id,name,size,lastModifiedDateTime,file,folder&$top=200',
             R::childrenRequest('b!abc_-1', 'Audits/Rapport 2026')
         );
         $this->assertStringStartsWith('drives/b!x/root/children?', (string) R::childrenRequest('b!x', ''));
         $this->assertNull(R::childrenRequest('b!x/../y', ''));
         $this->assertNull(R::childrenRequest('', ''));
         $this->assertSame('', R::fromIso(''));
-        $this->assertMatchesRegularExpression('/^2026-03-0[45] \d{2}:\d{2}:\d{2}$/', R::fromIso('2026-03-04T23:30:00Z'));
+        $local = R::fromIso('2026-03-04T23:30:00Z');
+        $this->assertMatchesRegularExpression('/^2026-03-0[45] \d{2}:\d{2}:\d{2}$/', $local);
     }
 }

@@ -258,6 +258,7 @@ final class EvidenceSourceRules
      * Bibliothèques autorisées par l'administrateur : une par ligne, « adresse du site | bibliothèque ».
      * Les lignes invalides sont écartées (et signalées par $invalid), les doublons ignorés.
      *
+     * @param-out int $invalid
      * @return list<array{key: string, site: string, library: string}>
      */
     public static function parseLibraries(string $text, ?int &$invalid = null): array

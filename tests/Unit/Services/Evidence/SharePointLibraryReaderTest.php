@@ -64,16 +64,28 @@ final class SharePointLibraryReaderTest extends TestCase
         return ['status' => 200, 'body' => (string) json_encode($data)];
     }
 
+    /**
+     * @param array<string, mixed> $facet
+     * @return array<string, mixed>
+     */
+    private static function item(string $name, int $size, string $day, array $facet): array
+    {
+        return ['name' => $name, 'size' => $size, 'lastModifiedDateTime' => $day . 'T10:00:00Z'] + $facet;
+    }
+
     public function testReadsOnlyFilesOfTheAllowedLibraryFolder(): void
     {
         $result = $this->reader([
-            self::ok(['id' => 'contoso.sharepoint.com,aaa,bbb', 'webUrl' => 'https://contoso.sharepoint.com/sites/Quality']),
-            self::ok(['value' => [['id' => 'b!other', 'name' => 'Archives'], ['id' => 'b!docs', 'name' => 'Documents']]]),
+            self::ok(['id' => 'contoso.sharepoint.com,aaa,bbb']),
             self::ok(['value' => [
-                ['name' => 'Backup report.pdf', 'size' => 1200, 'lastModifiedDateTime' => '2026-03-04T10:00:00Z', 'file' => []],
-                ['name' => 'Sub', 'size' => 0, 'lastModifiedDateTime' => '2026-03-06T10:00:00Z', 'folder' => ['childCount' => 1]],
-                ['name' => 'tool.exe', 'size' => 10, 'lastModifiedDateTime' => '2026-03-05T10:00:00Z', 'file' => []],
-                ['name' => 'big.pdf', 'size' => 999999, 'lastModifiedDateTime' => '2026-03-05T10:00:00Z', 'file' => []],
+                ['id' => 'b!other', 'name' => 'Archives'],
+                ['id' => 'b!docs', 'name' => 'Documents'],
+            ]]),
+            self::ok(['value' => [
+                self::item('Backup report.pdf', 1200, '2026-03-04', ['file' => []]),
+                self::item('Sub', 0, '2026-03-06', ['folder' => ['childCount' => 1]]),
+                self::item('tool.exe', 10, '2026-03-05', ['file' => []]),
+                self::item('big.pdf', 999999, '2026-03-05', ['file' => []]),
             ]]),
         ])->read('https://contoso.sharepoint.com/sites/Quality', 'documents', 'Audits/2026', 5000);
 

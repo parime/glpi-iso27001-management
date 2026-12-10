@@ -92,14 +92,15 @@ final class EvidenceSourceFolderTest extends TestCase
         file_put_contents($dir . DIRECTORY_SEPARATOR . 'script.php', '<?php echo 1;');
         file_put_contents($dir . DIRECTORY_SEPARATOR . '.hidden.pdf', 'x');
         mkdir($dir . DIRECTORY_SEPARATOR . 'sub.pdf');
-        @symlink($this->base . DIRECTORY_SEPARATOR . 'outside' . DIRECTORY_SEPARATOR . 'secret.pdf', $dir . DIRECTORY_SEPARATOR . 'link.pdf');
+        $secret = $this->base . DIRECTORY_SEPARATOR . 'outside' . DIRECTORY_SEPARATOR . 'secret.pdf';
+        @symlink($secret, $dir . DIRECTORY_SEPARATOR . 'link.pdf');
         touch($dir . DIRECTORY_SEPARATOR . 'report-march.pdf', 1772611200);
 
         $scan = F::scan($dir, 100);
         $this->assertSame(['report-march.pdf'], array_column($scan['files'], 'name'));
         $this->assertSame(10, $scan['files'][0]['size']);
         $this->assertSame(date('Y-m-d H:i:s', 1772611200), $scan['files'][0]['date']);
-        $this->assertSame(2, $scan['ignored'], 'Trop gros et script ; lien, dossier et fichier caché ne comptent pas.');
+        $this->assertSame(2, $scan['ignored'], 'Trop gros, script ; ni lien, ni dossier, ni fichier caché.');
         $this->assertSame(['files' => [], 'ignored' => 0], F::scan($this->base . DIRECTORY_SEPARATOR . 'missing', 100));
     }
 }

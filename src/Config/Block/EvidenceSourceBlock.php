@@ -147,7 +147,8 @@ final class EvidenceSourceBlock extends ConfigBlock
         if ($saved['invalid'] > 0) {
             Session::addMessageAfterRedirect(htmlescape(sprintf(
                 __(
-                    '%d SharePoint line(s) ignored: write one library per line as "https://tenant.sharepoint.com/sites/Site | Library".',
+                    '%d SharePoint line(s) ignored: write one library per line as '
+                        . '"https://tenant.sharepoint.com/sites/Site | Library".',
                     'grcmanager'
                 ),
                 $saved['invalid']
