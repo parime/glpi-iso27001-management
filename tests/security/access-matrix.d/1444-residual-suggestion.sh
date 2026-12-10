@@ -51,3 +51,11 @@ case $ROLE in
     expect "front/riskresidualsuggestion.form.php : sans acceptation, retour au registre" 302 \
       "$(code "$P/riskresidualsuggestion.form.php")" ;;
 esac
+
+# Lien direct de la configuration (onglet Connecteurs) vers la page de la surface d'attaque externe,
+# masquée du menu tant que la recherche est désactivée.
+case $ROLE in
+  admin)
+    contains "configuration, onglet connectors : lien vers la surface d'attaque externe" \
+      'id="grc-attack-surface-page-link"' oui "$(body "$P/config.php?tab=connectors")" ;;
+esac

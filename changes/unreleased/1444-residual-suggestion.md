@@ -14,3 +14,9 @@
   échec** les compte sur le tableau de bord. Réglages dans l'onglet **Risques** de la
   configuration : affichage de la proposition (actif par défaut) et baisse maximale de la
   probabilité (2 crans par défaut). Aucune table ajoutée.
+
+### Changed
+
+- **Surface d'attaque externe** : dans l'onglet **Connecteurs** de la configuration, la mention
+  « Résultats : Parc > Sécurité du parc > Surface d'attaque externe » est maintenant un lien vers la
+  page, que le menu masque tant que la recherche est désactivée.
