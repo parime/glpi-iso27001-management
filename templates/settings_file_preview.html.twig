@@ -1,0 +1,129 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1450 : aperçu des différences d'un fichier de réglages (front/settingsfile.php). Rien n'est
+   écrit avant « Appliquer les lignes cochées » ; les lignes refusées sont listées avec leur raison. #}
+{% set changes = diff ? diff.lines|filter(l => l.status == status_change) : [] %}
+{% set refused = diff ? diff.lines|filter(l => l.status != status_change) : [] %}
+
+<div class="card mb-3" id="grc-settings-file-preview">
+  <div class="card-body">
+    <h2 class="card-title"><i class="ti ti-file-settings me-1"></i>{{ title }}</h2>
+    <ol class="list-inline mb-0">
+      <li class="list-inline-item">
+        <span class="badge bg-secondary-lt">1</span> {{ __('Send the file', 'grcmanager') }}
+      </li>
+      <li class="list-inline-item ms-3">
+        <span class="badge {{ diff ? 'bg-primary text-white' : 'bg-secondary-lt' }}">2</span>
+        {{ __('Check the differences', 'grcmanager') }}
+      </li>
+      <li class="list-inline-item ms-3">
+        <span class="badge bg-secondary-lt">3</span> {{ __('Apply the ticked lines', 'grcmanager') }}
+      </li>
+    </ol>
+  </div>
+</div>
+
+{% if diff is null %}
+  <div class="alert alert-info">
+    <i class="ti ti-info-circle me-1"></i>{{ __('No file is waiting. Send a settings file from the General tab of the configuration.', 'grcmanager') }}
+  </div>
+  <a href="{{ config_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the configuration', 'grcmanager') }}</a>
+{% else %}
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <span class="badge bg-primary-subtle text-primary-emphasis"><i class="ti ti-pencil me-1"></i>{{ __('Changes proposed: %d', 'grcmanager')|format(changes|length) }}</span>
+    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Identical settings: %d', 'grcmanager')|format(diff.unchanged) }}</span>
+    <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Secrets kept: %d', 'grcmanager')|format(diff.secrets_kept) }}</span>
+    <span class="badge {{ refused|length ? 'bg-danger-subtle text-danger-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-ban me-1"></i>{{ __('Lines refused: %d', 'grcmanager')|format(refused|length) }}</span>
+  </div>
+
+  <form method="post" action="{{ page_url }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-arrows-diff me-1"></i>{{ __('Changes proposed', 'grcmanager') }}</h3></div>
+      {% if changes|length %}
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter card-table" id="grc-settings-file-changes">
+            <thead>
+              <tr>
+                <th class="w-1"><span class="visually-hidden">{{ __('Apply', 'grcmanager') }}</span></th>
+                <th>{{ __('Setting', 'grcmanager') }}</th>
+                <th>{{ __('Current value', 'grcmanager') }}</th>
+                <th>{{ __('Value in the file', 'grcmanager') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for line in changes %}
+                <tr>
+                  <td>
+                    <input type="checkbox" class="form-check-input" name="keys[]" value="{{ line.key }}" id="grc-sf-{{ loop.index }}" checked {{ can_apply ? '' : 'disabled' }}>
+                  </td>
+                  <td><label for="grc-sf-{{ loop.index }}"><code>{{ line.key }}</code></label></td>
+                  <td><span class="badge bg-danger-subtle text-danger-emphasis text-wrap text-start"><i class="ti ti-minus me-1"></i>{{ line.old is same as('') ? __('(empty)', 'grcmanager') : line.old }}</span></td>
+                  <td><span class="badge bg-success-subtle text-success-emphasis text-wrap text-start"><i class="ti ti-plus me-1"></i>{{ line.new is same as('') ? __('(empty)', 'grcmanager') : line.new }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="card-body text-muted"><i class="ti ti-circle-check me-1"></i>{{ __('The file holds the same settings as this instance: nothing to apply.', 'grcmanager') }}</div>
+      {% endif %}
+    </div>
+
+    {% if refused|length %}
+      <div class="card mb-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-ban me-1"></i>{{ __('Lines refused (never applied)', 'grcmanager') }}</h3></div>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter card-table" id="grc-settings-file-refused">
+            <thead>
+              <tr>
+                <th>{{ __('Setting', 'grcmanager') }}</th>
+                <th>{{ __('Reason', 'grcmanager') }}</th>
+                <th>{{ __('Value in the file', 'grcmanager') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for line in refused %}
+                <tr>
+                  <td><code>{{ line.key }}</code></td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis text-wrap text-start"><i class="ti ti-alert-triangle me-1"></i>{{ reasons[line.reason] ?? line.reason }}</span></td>
+                  <td class="small text-muted text-break">{{ line.new }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if not can_apply %}
+      <div class="alert alert-warning">
+        <i class="ti ti-alert-triangle me-1"></i>{{ __('You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers.', 'grcmanager') }}
+      </div>
+    {% endif %}
+
+    <div class="d-flex flex-wrap gap-2">
+      {% if can_apply and changes|length %}
+        <button type="submit" name="apply_settings_file" value="1" class="btn btn-primary">
+          <i class="ti ti-check me-1"></i>{{ __('Apply the ticked lines', 'grcmanager') }}
+        </button>
+      {% endif %}
+      <button type="submit" name="cancel_settings_file" value="1" class="btn btn-outline-secondary" formnovalidate>
+        <i class="ti ti-x me-1"></i>{{ __('Cancel the import', 'grcmanager') }}
+      </button>
+    </div>
+  </form>
+{% endif %}
