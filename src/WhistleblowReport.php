@@ -295,10 +295,12 @@ class WhistleblowReport extends WhistleblowReportBase
         return [
             'report'          => self::line($row, $now) + [
                 'content'      => (string) $row['content'],
-                'acknowledged' => $row['date_acknowledged'] !== null ? (string) Html::convDateTime($row['date_acknowledged']) : '',
-                'feedback_at'  => $row['date_feedback'] !== null ? (string) Html::convDateTime($row['date_feedback']) : '',
-                'closed_at'    => $row['date_closed'] !== null ? (string) Html::convDateTime($row['date_closed']) : '',
-                'handler'      => (int) $row['users_id_handler'] > 0 ? (string) getUserName((int) $row['users_id_handler']) : '',
+                'acknowledged' => self::dateText($row['date_acknowledged']),
+                'feedback_at'  => self::dateText($row['date_feedback']),
+                'closed_at'    => self::dateText($row['date_closed']),
+                'handler'      => (int) $row['users_id_handler'] > 0
+                    ? (string) getUserName((int) $row['users_id_handler'])
+                    : '',
                 'is_received'  => $row['status'] === Rules::STATUS_RECEIVED,
             ],
             'messages'        => $messages,
@@ -415,7 +417,9 @@ class WhistleblowReport extends WhistleblowReportBase
             'date_acknowledged' => $this->fields['date_acknowledged'] ?? $now,
             'date_feedback'     => $this->fields['date_feedback'] ?? $now,
         ]);
-        AuditLog::record('update', self::class, $this->getID(), 0, 'success', ['action' => 'close', 'outcome' => $normalized]);
+        AuditLog::record('update', self::class, $this->getID(), 0, 'success', [
+            'action' => 'close', 'outcome' => $normalized,
+        ]);
 
         return null;
     }
@@ -453,7 +457,9 @@ class WhistleblowReport extends WhistleblowReportBase
         $incidentId = (int) $incident->add($input);
         if ($incidentId > 0) {
             $this->update(['id' => $this->getID(), 'plugin_grcmanager_securityincidents_id' => $incidentId]);
-            AuditLog::record('update', self::class, $this->getID(), $incidentId, 'success', ['action' => 'create_incident']);
+            AuditLog::record('update', self::class, $this->getID(), $incidentId, 'success', [
+                'action' => 'create_incident',
+            ]);
         }
 
         return $incidentId;
@@ -489,7 +495,9 @@ class WhistleblowReport extends WhistleblowReportBase
         $riskId = (int) $risk->add($input);
         if ($riskId > 0) {
             $this->update(['id' => $this->getID(), 'plugin_grcmanager_risks_id' => $riskId]);
-            AuditLog::record('update', self::class, $this->getID(), 0, 'success', ['action' => 'create_risk', 'risk' => $riskId]);
+            AuditLog::record('update', self::class, $this->getID(), 0, 'success', [
+                'action' => 'create_risk', 'risk' => $riskId,
+            ]);
         }
 
         return $riskId;
@@ -511,6 +519,11 @@ class WhistleblowReport extends WhistleblowReportBase
         return $deleted;
     }
 
+    private static function dateText(mixed $date): string
+    {
+        return is_string($date) && $date !== '' ? (string) Html::convDateTime($date) : '';
+    }
+
     private function insertHandlerMessage(string $text, bool $isFeedback): void
     {
         global $DB;
@@ -527,7 +540,10 @@ class WhistleblowReport extends WhistleblowReportBase
 
     public static function showList(string $filter): void
     {
-        TemplateRenderer::getInstance()->display('@grcmanager/whistleblow_report_list.html.twig', self::listData($filter));
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/whistleblow_report_list.html.twig',
+            self::listData($filter)
+        );
     }
 
     public function showDetail(): void

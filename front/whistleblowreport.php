@@ -25,7 +25,11 @@ use GlpiPlugin\Grcmanager\WhistleblowReport;
  */
 Session::checkRight(WhistleblowReport::RIGHTNAME, READ);
 
-Menu::header(WhistleblowReport::class, WhistleblowReport::getTypeName(Session::getPluralNumber()), WhistleblowReport::getSearchURL());
+Menu::header(
+    WhistleblowReport::class,
+    WhistleblowReport::getTypeName(Session::getPluralNumber()),
+    WhistleblowReport::getSearchURL()
+);
 Menu::showSection(WhistleblowReport::class);
 PageHelp::show('whistleblowreport');
 $filter = (string) ($_GET['filter'] ?? 'open');

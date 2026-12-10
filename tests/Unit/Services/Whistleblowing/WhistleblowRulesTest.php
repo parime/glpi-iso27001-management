@@ -80,7 +80,10 @@ final class WhistleblowRulesTest extends TestCase
         $this->assertSame('2026-06-08 10:00:00', Rules::feedbackDue('2026-03-01 10:00:00', null));
         // Accusé tardif : il ne repousse pas l'échéance.
         $this->assertSame('2026-06-08 10:00:00', Rules::feedbackDue('2026-03-01 10:00:00', '2026-03-20 10:00:00'));
-        $row = ['date_creation' => '2026-03-01 10:00:00', 'date_acknowledged' => '2026-03-02 10:00:00', 'date_feedback' => null];
+        $row = [
+            'date_creation' => '2026-03-01 10:00:00', 'date_acknowledged' => '2026-03-02 10:00:00',
+            'date_feedback' => null,
+        ];
         $this->assertSame(Rules::DEADLINE_ON_TIME, Rules::deadlines($row, '2026-04-01 10:00:00')['feedback_state']);
         $this->assertSame(Rules::DEADLINE_SOON, Rules::deadlines($row, '2026-05-25 10:00:00')['feedback_state']);
         $this->assertSame(Rules::DEADLINE_OVERDUE, Rules::deadlines($row, '2026-06-03 10:00:00')['feedback_state']);
@@ -93,7 +96,10 @@ final class WhistleblowRulesTest extends TestCase
         $now = '2026-03-20 10:00:00';
         $rows = Rules::sortForHandlers([
             ['id' => 1, 'status' => 'closed', 'date_creation' => '2026-01-01 10:00:00'],
-            ['id' => 2, 'status' => 'acknowledged', 'date_creation' => '2026-03-15 10:00:00', 'date_acknowledged' => '2026-03-16 10:00:00'],
+            [
+                'id' => 2, 'status' => 'acknowledged', 'date_creation' => '2026-03-15 10:00:00',
+                'date_acknowledged' => '2026-03-16 10:00:00',
+            ],
             ['id' => 3, 'status' => 'received', 'date_creation' => '2026-03-01 10:00:00'],
             ['id' => 4, 'status' => 'received', 'date_creation' => '2026-03-18 10:00:00'],
         ], $now);

@@ -135,7 +135,10 @@ final class WhistleblowChannel
     public static function categoryLabels(): array
     {
         return [
-            Rules::CATEGORY_SECURITY   => __('Information security (data leak, intrusion, misuse of access)', 'grcmanager'),
+            Rules::CATEGORY_SECURITY   => __(
+                'Information security (data leak, intrusion, misuse of access)',
+                'grcmanager'
+            ),
             Rules::CATEGORY_FRAUD      => __('Fraud, corruption or conflict of interest', 'grcmanager'),
             Rules::CATEGORY_HARASSMENT => __('Harassment or discrimination', 'grcmanager'),
             Rules::CATEGORY_PRIVACY    => __('Personal data protection', 'grcmanager'),
@@ -202,7 +205,10 @@ final class WhistleblowChannel
 
         $now = date('Y-m-d H:i:s');
         $row = $DB->request(['FROM' => Tables::SALTS, 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
-        if (is_array($row) && !Rules::saltExpired((string) $row['window_start'], $now) && strlen((string) $row['salt']) === 64) {
+        if (
+            is_array($row) && strlen((string) $row['salt']) === 64
+            && !Rules::saltExpired((string) $row['window_start'], $now)
+        ) {
             return (string) $row['salt'];
         }
         $salt = bin2hex(random_bytes(32));

@@ -56,7 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($incidentId <= 0) {
             $error = 'denied';
         } else {
-            Session::addMessageAfterRedirect(htmlescape(__('Security incident created from the report.', 'grcmanager')));
+            Session::addMessageAfterRedirect(htmlescape(
+                __('Security incident created from the report.', 'grcmanager')
+            ));
             Html::redirect(PluginGrcmanagerSecurityIncident::getFormURLWithID($incidentId));
         }
     } elseif (isset($_POST['create_risk'])) {

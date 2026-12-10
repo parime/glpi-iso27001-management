@@ -216,7 +216,9 @@ final class WhistleblowRules
             return self::DEADLINE_OVERDUE;
         }
 
-        return strtotime($now) > strtotime($due . ' -' . $soonDays . ' days') ? self::DEADLINE_SOON : self::DEADLINE_ON_TIME;
+        $soon = strtotime($now) > strtotime($due . ' -' . $soonDays . ' days');
+
+        return $soon ? self::DEADLINE_SOON : self::DEADLINE_ON_TIME;
     }
 
     /**
@@ -255,7 +257,9 @@ final class WhistleblowRules
             }
             $deadlines = self::deadlines($row, $now);
 
-            return in_array(self::DEADLINE_OVERDUE, [$deadlines['ack_state'], $deadlines['feedback_state']], true) ? 0 : 1;
+            $states = [$deadlines['ack_state'], $deadlines['feedback_state']];
+
+            return in_array(self::DEADLINE_OVERDUE, $states, true) ? 0 : 1;
         };
         usort($rows, static function (array $a, array $b) use ($rank): int {
             return [$rank($a), (string) ($a['date_creation'] ?? ''), (int) ($a['id'] ?? 0)]
