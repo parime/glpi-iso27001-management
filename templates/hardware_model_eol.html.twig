@@ -12,13 +12,16 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #1039 : saisie groupée de la fin de vie déclarée par le constructeur des modèles de matériel
    (issue #782, lot 2), sortie de la configuration : modèles en service dans les entités de la
    personne, et ceux déjà datés. Chaque modèle a aussi un onglet « Fin de vie constructeur ». #}
 {% set heol = hardware_eol %}
 <div class="card mb-3" id="grc-hardware-eol">
   <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-calendar-x me-2" aria-hidden="true"></i>{{ __('Manufacturer end of life of hardware models', 'grcmanager') }}</h3>
+    <h2 class="card-title h3"><i class="ti ti-calendar-x me-2" aria-hidden="true"></i>{{ __('Manufacturer end of life of hardware models', 'grcmanager') }}</h2>
     <div class="card-actions">
       <span class="badge bg-info-subtle text-info-emphasis" title="{{ __('Same threshold as the end of support of software, set in the plugin configuration.', 'grcmanager') }}"><i class="ti ti-bell me-1" aria-hidden="true"></i>{{ __('"End of life soon": within %d days.', 'grcmanager')|format(warning_days) }}</span>
     </div>
@@ -47,7 +50,7 @@
               <tr>
                 <td><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ model.type }}</span></td>
                 <td>{{ model.manufacturer }}</td>
-                <td>{% if model.url is defined and model.url %}<a href="{{ model.url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}</td>
+                <td>{% if model.url is defined and model.url and model.name is not empty %}<a href="{{ model.url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}</td>
                 <td class="text-end">{{ model.assets }}</td>
                 <td><input type="date" class="form-control form-control-sm" name="hardware_eol[{{ model.field }}]" value="{{ model.date }}" aria-label="{{ __('Manufacturer end of life date', 'grcmanager') }} {{ model.name }}" {{ can_edit ? '' : 'disabled' }}></td>
               </tr>

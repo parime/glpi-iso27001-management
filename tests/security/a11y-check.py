@@ -177,6 +177,25 @@ HEADING_PAGES += [
     'adsecurityaudit.php', 'personnelcompliance.php', 'phishingcampaign.php', 'ismsfunction.php',
 ]
 
+# Issue #1074 : rubrique « Parc et sécurité technique » (Parc > Sécurité du parc, import EDR et fiches),
+# ajoutée en fin de PAGES par un bloc à part. Le contraste y est vérifié sur tout le contenu de la page
+# (repère grcmanager-parc posé sur les gabarits de la rubrique), et l'ordre des titres y est contrôlé.
+PARC_PAGES = [
+    'assetsecurity.php', 'parkvulnerability.php', 'parkmachines.php', 'softwarewatch.php', 'scannerimport.php',
+    'hardwaremodeleol.php', 'patchcompliance.php', 'softwarelicensecompliance.php', 'complianceaudit.php',
+    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php',
+    'zabbixmonitoring.php', 'uptimekuma.php', 'virtualization.php', 'servermanagement.php', 'backupcoverage.php',
+    'maildomainsecurity.php', 'attacksurface.php', 'networkflow.matrix.php', 'networkflow.import.php',
+    'securedevelopment.php', 'codesecurity.php', 'productsbom.php', 'securityincidentedrimport.php',
+]
+PAGES += [page for page in PARC_PAGES if page not in PAGES]
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-parc)']
+# Pages où l'ordre des titres (heading-order, règle « moderate » pour axe-core) est aussi contrôlé.
+# Les formulaires génériques de la rubrique
+# (flux réseau, évaluation de sécurité physique, produit du catalogue) n'y sont pas : sous GLPI 11, leur
+# en-tête (h3), leurs titres de section et leurs champs de date viennent du cœur de GLPI.
+HEADING_PAGES += [page for page in PARC_PAGES + ['diskencryption.php', 'physicalsecurity.php'] if page not in HEADING_PAGES]
+
 
 def axe_source():
     with urllib.request.urlopen(AXE_URL, timeout=60) as resp:

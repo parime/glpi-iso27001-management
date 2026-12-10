@@ -19,6 +19,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css). #}
+   <div class="grcmanager-parc" hidden></div>
    {% if summary is not null %}
       <div class="col-12 mb-3" id="grc-physical-summary">
          <div class="d-flex flex-wrap gap-2 align-items-center">
@@ -36,7 +39,7 @@
       </div>
    {% endif %}
 
-   {{ fields.smallTitle(__('Site', 'grcmanager'), 'ti ti-building') }}
+   {{ fields.smallTitle(__('Site', 'grcmanager'), 'ti ti-building', '', '', 2) }}
    {% if item.isNewItem() %}
       {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], __('Site', 'grcmanager'), {
          'entity': item.fields['entities_id'],
@@ -61,7 +64,7 @@
       'add_field_html': hints.hint(__('Filled in automatically %d months after the assessment date when the assessment is completed.', 'grcmanager')|format(months)),
    }) }}
 
-   {{ fields.smallTitle(__('Physical and environmental security policy', 'grcmanager'), 'ti ti-file-certificate') }}
+   {{ fields.smallTitle(__('Physical and environmental security policy', 'grcmanager'), 'ti ti-file-certificate', '', '', 2) }}
    {{ fields.dropdownArrayField('plugin_grcmanager_policies_id', item.fields['plugin_grcmanager_policies_id'], policies, __('Policy', 'grcmanager'), {
       'add_field_html': policy_url
          ? '<div class="form-hint"><a href="' ~ policy_url|e('html_attr') ~ '"><i class="ti ti-external-link me-1"></i>' ~ __('Open the policy', 'grcmanager')|e ~ '</a></div>'

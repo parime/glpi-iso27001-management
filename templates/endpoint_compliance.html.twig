@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #839 : conformité des postes lue dans Microsoft Intune et Defender for Endpoint (A.8.1, A.8.7, A.8.8,
    A.8.24), ordinateurs des entités de la personne. Lecture seule : rien n'est lancé ni modifié dans Intune ou
    Defender ; aucun secret n'est réaffiché. #}
@@ -132,7 +135,7 @@
    {# Postes à traiter. #}
    <div class="card mb-3" id="grc-endpoint-issues">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-alert-triangle me-2"></i>{{ __('Workstations to deal with', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-alert-triangle me-2"></i>{{ __('Workstations to deal with', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_issues }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Not compliant, not encrypted, not synchronised for a long time, highly exposed, with a critical vulnerability, inactive sensor, or missing from GLPI. A device is matched with a GLPI computer by its serial number, then by its name; a Defender machine also through the Entra ID device of Intune.', 'grcmanager') }}</div>
@@ -147,7 +150,7 @@
    {% for list in unmanaged %}
       <div class="card mb-3" id="grc-endpoint-unmanaged-{{ list.key }}">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-device-desktop-off me-2"></i>{{ __('GLPI computers missing from %s', 'grcmanager')|format(list.name) }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-device-desktop-off me-2"></i>{{ __('GLPI computers missing from %s', 'grcmanager')|format(list.name) }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ list.total }}</span></div>
          </div>
          <div class="card-body small pb-0 text-muted">{{ __('No device read matches these computers. Servers and machines that do not need this tool may appear here: put them in a status excluded from the compliance audit to remove them from the list.', 'grcmanager') }}</div>
@@ -168,7 +171,7 @@
    {% if devices is not empty %}
       <div class="card mb-3" id="grc-endpoint-devices">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('All devices read', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-list me-2"></i>{{ __('All devices read', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_devices }}</span></div>
          </div>
          {{ _self.device_table('grc-endpoint-devices-table', devices, compliance_infos, exposure_infos) }}
@@ -179,7 +182,7 @@
    {# Lectures. #}
    <div class="card mb-3" id="grc-endpoint-readings">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug me-2"></i>{{ __('Readings', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-plug me-2"></i>{{ __('Readings', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          {% for src in sources %}

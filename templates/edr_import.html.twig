@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #370 : import d'un export CSV d'EDR / XDR, en trois étapes (fichier, correspondance,
    résultat), voir front/securityincidentedrimport.php. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -30,7 +33,7 @@
 
 <div class="card">
   <div class="card-header">
-    <h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import an EDR / XDR export', 'grcmanager') }}</h3>
+    <h2 class="card-title h3"><i class="ti ti-file-import me-2"></i>{{ __('Import an EDR / XDR export', 'grcmanager') }}</h2>
     <ul class="steps steps-counter grcmanager-steps ms-auto mb-0" style="max-width: 28rem">
       <li class="step-item {{ step == 'upload' ? 'active' : '' }}">{{ __('File', 'grcmanager') }}</li>
       <li class="step-item {{ step == 'mapping' ? 'active' : '' }}">{{ __('Columns', 'grcmanager') }}</li>
@@ -59,7 +62,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <p><i class="ti ti-file-text me-1"></i><strong>{{ file_name }}</strong> : {{ row_count }} {{ __('line(s)', 'grcmanager') }}{% if truncated %} <span class="badge bg-orange-lt">{{ __('truncated to the first %d lines', 'grcmanager')|format(max_rows) }}</span>{% endif %}</p>
 
-      <h4>{{ __('Column of each field', 'grcmanager') }}</h4>
+      <h3 class="h4">{{ __('Column of each field', 'grcmanager') }}</h3>
       <div class="row g-2 mb-3">
         {% for field, label in field_labels %}
           <div class="col-md-3">
@@ -96,7 +99,7 @@
         </div>
       </div>
 
-      <h4>{{ __('Preview', 'grcmanager') }}</h4>
+      <h3 class="h4">{{ __('Preview', 'grcmanager') }}</h3>
       <div class="table-responsive mb-3">
         <table class="table table-sm table-vcenter small">
           <thead><tr>{% for header in headers %}<th>{{ header }}</th>{% endfor %}</tr></thead>

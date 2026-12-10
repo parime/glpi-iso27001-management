@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #855 : sécurité de la messagerie et des domaines (A.5.14, A.8.21), domaines des entités de la
    personne. Lecture DNS publique sur clic seulement : aucun e-mail envoyé, rien n'est modifié. #}
 {% macro badge(b) %}<span class="badge bg-{{ b.color }}-subtle text-{{ b.color }}-emphasis"{% if b.title %} title="{{ b.title }}"{% endif %}><i class="{{ b.icon }} me-1"></i>{{ b.text }}</span>{% endmacro %}
@@ -43,7 +46,7 @@
    {# Domaines suivis. #}
    <div class="card mb-3" id="grc-mail-domains">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-world me-2"></i>{{ __('Domains of the organisation', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-world me-2"></i>{{ __('Domains of the organisation', 'grcmanager') }}</h2>
          {% if can_manage and domains is not empty %}
             <div class="card-actions">
                <form method="post" action="{{ action }}" class="d-inline">
@@ -113,7 +116,7 @@
    {% if gaps is not empty %}
       <div class="card mb-3" id="grc-mail-gaps">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('What to do', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-list-check me-2"></i>{{ __('What to do', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ gaps|length }}</span></div>
          </div>
          <div class="table-responsive">
@@ -144,7 +147,7 @@
       {% set e = editing %}
       <div class="card mb-3" id="grc-mail-domain-form">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti {{ e ? 'ti-pencil' : 'ti-plus' }} me-2"></i>{{ e ? __('Edit the domain %s', 'grcmanager')|format(e.name) : __('Add a domain', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti {{ e ? 'ti-pencil' : 'ti-plus' }} me-2"></i>{{ e ? __('Edit the domain %s', 'grcmanager')|format(e.name) : __('Add a domain', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <form method="post" action="{{ action }}">
@@ -205,7 +208,7 @@
    {# Les protections en quelques mots. #}
    <div class="card mb-3" id="grc-mail-glossary">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-book me-2"></i>{{ __('The protections in a few words', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-book me-2"></i>{{ __('The protections in a few words', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <dl class="row mb-0 small">
