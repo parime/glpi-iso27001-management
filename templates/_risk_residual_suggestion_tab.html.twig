@@ -56,7 +56,7 @@
             <div class="text-muted small">{{ __('Suggested residual risk', 'grcmanager') }}</div>
             {% if rs.suggestion %}
               {{ include('@grcmanager/_badge.html.twig', rs.suggestion.badge, with_context = false) }}
-              <div class="small">{{ __('%1$s probability, %2$s impact', 'grcmanager')|format(rs.suggestion.probability_label, rs.suggestion.impact_label) }}</div>
+              <div class="small">{{ __('Probability: %1$s, impact: %2$s', 'grcmanager')|format(rs.suggestion.probability_label, rs.suggestion.impact_label) }}</div>
               <div class="small text-muted">{{ _n('Initial probability (%2$s) lowered by %1$d level', 'Initial probability (%2$s) lowered by %1$d levels', rs.suggestion.steps, 'grcmanager')|format(rs.suggestion.steps, rs.initial_probability) }}</div>
             {% else %}
               <span class="badge bg-secondary-lt"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No suggestion', 'grcmanager') }}</span>
@@ -96,7 +96,7 @@
         <p class="text-muted">{{ __('No applicable control is linked to this risk.', 'grcmanager') }}</p>
       {% endif %}
 
-      <h4><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Treatment plan', 'grcmanager') }}</h4>
+      <h4 class="mt-3"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Treatment plan', 'grcmanager') }}</h4>
       <p>
         {% if rs.actions_total > 0 %}
           {{ __('%1$d of %2$d actions completed', 'grcmanager')|format(rs.actions_done, rs.actions_total) }}

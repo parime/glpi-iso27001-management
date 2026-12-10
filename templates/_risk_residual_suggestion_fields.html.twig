@@ -26,14 +26,14 @@
             <a href="{{ rs.tab_url }}">{{ __('See the details', 'grcmanager') }}</a>
          </div>
       {% endset %}
-      {{ fields.htmlField('', rs_alert_html, __('Failing control', 'grcmanager')) }}
+      {{ fields.htmlField('', rs_alert_html, __('Failing control', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
    {% if rs.enabled %}
       {% set rs_html %}
          <div id="grc-risk-residual-suggestion-summary">
          {% if rs.suggestion %}
             {{ include('@grcmanager/_badge.html.twig', rs.suggestion.badge, with_context = false) }}
-            <span class="ms-1">{{ __('%1$s probability, %2$s impact', 'grcmanager')|format(rs.suggestion.probability_label, rs.suggestion.impact_label) }}</span>
+            <span class="ms-1">{{ __('Probability: %1$s, impact: %2$s', 'grcmanager')|format(rs.suggestion.probability_label, rs.suggestion.impact_label) }}</span>
             {% if rs.differs %}
                <span class="badge bg-blue-lt ms-1"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('Differs from the current residual rating', 'grcmanager') }}</span>
             {% else %}

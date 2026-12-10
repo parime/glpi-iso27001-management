@@ -66,8 +66,8 @@ msgstr "Abdeckung des Risikos"
 msgid "No linked control and no treatment action"
 msgstr "Keine verknüpfte Maßnahme und keine Behandlungsaktion"
 
-msgid "%1$s probability, %2$s impact"
-msgstr "Wahrscheinlichkeit %1$s, Auswirkung %2$s"
+msgid "Probability: %1$s, impact: %2$s"
+msgstr "Wahrscheinlichkeit: %1$s, Auswirkung: %2$s"
 
 msgid "No suggestion"
 msgstr "Kein Vorschlag"
