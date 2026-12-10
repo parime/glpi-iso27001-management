@@ -344,7 +344,9 @@ function plugin_init_grcmanager(): void
         // Issue #1225 : secret du client de l'API publique de Mantra (sensibilisation).
         \GlpiPlugin\Grcmanager\Services\Training\MantraConfig::SECURED,
         // Issue #840 : secret du jeton Proxmox VE et mot de passe du compte vCenter (lecture seule).
-        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::SECURED
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::SECURED,
+        // Issue #1442 : clé d'API de l'équipe Dependency-Track (lecture seule).
+        \GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig::SECURED
     );
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).

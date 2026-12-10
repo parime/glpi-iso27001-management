@@ -1,0 +1,111 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1442 : partie « Dependency-Track » de l'onglet « SBOM et VEX » d'une application : projets
+   rattachés (métriques), constats et règles enfreintes, rattachement et lecture sur clic. Reçoit
+   dtrack (DependencyTrack::applicationData()) et appliances_id. #}
+{% set dt = dtrack %}
+<div class="card mb-3" id="grc-dependency-track">
+   <div class="card-header">
+      <h4 class="card-title mb-0"><i class="ti ti-radar-2 me-1"></i>{{ __('Dependency-Track analysis', 'grcmanager') }}</h4>
+      <div class="card-actions d-flex align-items-center gap-2">
+         <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+         {% if dt.last_run %}<span class="small text-muted">{{ __('Last read: %s', 'grcmanager')|format(dt.last_run) }}</span>{% endif %}
+         {% if dt.can_manage and dt.configured %}
+            <form method="post" action="{{ dt.action }}" class="d-inline">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <button type="submit" name="read_now" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
+            </form>
+         {% endif %}
+      </div>
+   </div>
+   <div class="card-body">
+      <p class="text-muted small mb-2">
+         {{- __('Projects of Dependency-Track linked to this application: their components are analysed there continuously. The findings, their analysis decisions and the broken policies are shown here as read; change them in Dependency-Track.', 'grcmanager') -}}
+      </p>
+      {% if dt.projects is empty %}
+         <div class="alert alert-info small py-2 mb-2">
+            <i class="ti ti-link-off me-1"></i>{{ __('No Dependency-Track project is linked to this application.', 'grcmanager') }}
+            {% if dt.choices is empty and dt.can_manage %}{{ __('Click "Read now" to fetch the list of projects.', 'grcmanager') }}{% endif %}
+         </div>
+      {% endif %}
+      {% for p in dt.projects %}
+         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <strong><i class="ti ti-package me-1"></i>{{ p.name }} {{ p.version }}</strong>
+            {% if p.critical > 0 %}<span class="badge bg-red text-white">{{ __('%d critical', 'grcmanager')|format(p.critical) }}</span>{% endif %}
+            {% if p.high > 0 %}<span class="badge bg-orange text-white">{{ __('%d high', 'grcmanager')|format(p.high) }}</span>{% endif %}
+            <span class="badge bg-secondary-lt">{{ __('%1$d medium, %2$d low', 'grcmanager')|format(p.medium, p.low) }}</span>
+            <span class="badge {{ p.unaudited > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-help-hexagon me-1"></i>{{ __('%d not analysed', 'grcmanager')|format(p.unaudited) }}</span>
+            {% if p.policy_fail > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-gavel me-1"></i>{{ __('%d blocking violation(s)', 'grcmanager')|format(p.policy_fail) }}</span>{% endif %}
+            {% if p.findings_error %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Last reading failed', 'grcmanager') }}</span>{% endif %}
+            {% if p.last_bom_label %}<span class="small text-muted">{{ __('SBOM received on %s', 'grcmanager')|format(p.last_bom_label) }}</span>{% endif %}
+            {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="small"><i class="ti ti-external-link me-1"></i>{{ __('Open in Dependency-Track', 'grcmanager') }}</a>{% endif %}
+            {% if dt.can_manage %}
+               <form method="post" action="{{ dt.action }}" class="d-inline">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="project_id" value="{{ p.id }}">
+                  <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                  <button type="submit" name="unlink_project" value="1" class="btn btn-sm btn-ghost-danger"><i class="ti ti-unlink me-1"></i>{{ __('Unlink', 'grcmanager') }}</button>
+               </form>
+            {% endif %}
+         </div>
+      {% endfor %}
+      {% if dt.can_manage and dt.choices is not empty %}
+         <form method="post" action="{{ dt.action }}" class="row g-2 align-items-end mt-1">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+            <div class="col-md-6">
+               <label class="form-label" for="grc-dtrack-project">{{ __('Link a Dependency-Track project', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-dtrack-project" name="project_id" required>
+                  <option value="">-----</option>
+                  {% for id, label in dt.choices %}
+                     <option value="{{ id }}" {{ id == dt.suggested ? 'selected' }}>{{ label }}</option>
+                  {% endfor %}
+               </select>
+               {% if dt.suggested %}<div class="form-hint">{{ __('The project with the same name as the application is proposed.', 'grcmanager') }}</div>{% endif %}
+            </div>
+            <div class="col-md-3">
+               <button type="submit" name="link_project" value="1" class="btn btn-primary"><i class="ti ti-link me-1"></i>{{ __('Link', 'grcmanager') }}</button>
+            </div>
+         </form>
+      {% endif %}
+   </div>
+   {% if dt.projects is not empty %}
+      {% if dt.rules is not empty %}
+         <div class="card-body border-top">
+            <h5 class="mb-2"><i class="ti ti-gavel me-1"></i>{{ __('Broken policies', 'grcmanager') }}</h5>
+            <ul class="list-unstyled mb-0">
+               {% for r in dt.rules %}
+                  {% set rc = dt.labels.rule_colors[r.state] ?? 'secondary' %}
+                  <li class="mb-1">
+                     <span class="badge bg-{{ rc }}-subtle text-{{ rc }}-emphasis">{{ dt.labels.rule_state[r.state] ?? r.state }}</span>
+                     <strong>{{ r.policy }}</strong>
+                     <span class="text-muted small">({{ dt.labels.rule_type[r.type] ?? r.type }}, {{ __('%d violation(s)', 'grcmanager')|format(r.count) }})</span>
+                     {% if r.components is not empty %}<div class="small text-muted">{{ r.components|slice(0, 10)|join(', ') }}</div>{% endif %}
+                  </li>
+               {% endfor %}
+            </ul>
+         </div>
+      {% endif %}
+      {% if dt.findings is empty %}
+         <div class="card-body border-top text-muted">
+            <i class="ti ti-circle-check me-1 text-green"></i>{{ __('No finding for the linked projects.', 'grcmanager') }}
+         </div>
+      {% else %}
+         {{ include('@grcmanager/_dependency_track_findings.html.twig', {
+            rows: dt.findings, labels: dt.labels, can_ticket: dt.can_ticket, action: dt.action, show_application: false,
+         }) }}
+      {% endif %}
+   {% endif %}
+</div>

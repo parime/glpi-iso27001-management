@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1442 : contenu du ticket d'un constat Dependency-Track, créé sur clic. Valeurs lues dans
+   Dependency-Track échappées par Twig. #}
+<p>{{ __('Vulnerable component found by Dependency-Track in the software bill of materials of the application %s. Update the component, or record the analysis decision in Dependency-Track.', 'grcmanager')|format(appliance) }}</p>
+<ul>
+   <li>{{ __('Vulnerability', 'grcmanager') }} : {{ row.vuln_id }}{% if row.title %} ({{ row.title }}){% endif %}</li>
+   {% if row.cve_id %}<li>CVE : <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id|url_encode }}">{{ row.cve_id }}</a></li>{% endif %}
+   <li>{{ __('Component', 'grcmanager') }} : {{ row.component_name }} {{ row.component_version }}{% if row.purl %} ({{ row.purl }}){% endif %}</li>
+   {% if row.latest_version %}<li>{{ __('Latest version: %s', 'grcmanager')|format(row.latest_version) }}</li>{% endif %}
+   <li>{{ __('Severity', 'grcmanager') }} : {{ labels.severity[row.severity] ?? row.severity }}{% if row.cvss is not null %} (CVSS {{ row.cvss|number_format(1) }}){% endif %}</li>
+   {% if row.epss_value is not null %}<li>EPSS : {{ (row.epss_value * 100)|number_format(1) }} %</li>{% endif %}
+   {% if row.is_kev %}<li>{{ __('CISA catalog of known exploited vulnerabilities', 'grcmanager') }} : KEV</li>{% endif %}
+   <li>{{ __('Analysis in Dependency-Track', 'grcmanager') }} : {{ labels.analysis[row.analysis_state] ?? row.analysis_state }}</li>
+   <li>{{ __('Project', 'grcmanager') }} : {{ row.project_name }} {{ row.project_version }}</li>
+</ul>
+{% if project_url %}<p><a href="{{ project_url }}">{{ __('Open in Dependency-Track', 'grcmanager') }}</a></p>{% endif %}

@@ -1,0 +1,122 @@
+[
+  {
+    "component": {
+      "uuid": "5a7cbb29-616f-49d4-ae7f-4c7f0500ace1",
+      "name": "tomcat-embed-core",
+      "group": "org.apache.tomcat.embed",
+      "version": "9.0.80",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@9.0.80",
+      "cpe": "cpe:2.3:a:apache:tomcat:9.0.80:*:*:*:*:*:*:*",
+      "project": "682082dc-0364-4d50-a159-b41cc89b53bd",
+      "latestVersion": "11.0.30"
+    },
+    "vulnerability": {
+      "uuid": "52b1c263-8bec-4824-91da-6bc8f327cbf8",
+      "source": "NVD",
+      "vulnId": "CVE-2026-24733",
+      "description": "Improper Input Validation vulnerability in Apache Tomcat.\n\n\nTomcat did not limit HTTP/0.9 requests to the GET method. If",
+      "cvssV3BaseScore": 3.7,
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "LOW",
+      "severityRank": 3,
+      "cweId": 20,
+      "cweName": "Improper Input Validation",
+      "cwes": [
+        {
+          "cweId": 20,
+          "name": "Improper Input Validation"
+        }
+      ],
+      "published": 1771356116820,
+      "aliases": []
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864698312
+    },
+    "matrix": "682082dc-0364-4d50-a159-b41cc89b53bd:5a7cbb29-616f-49d4-ae7f-4c7f0500ace1:52b1c263-8bec-4824-91da-6bc8f327cbf8"
+  },
+  {
+    "component": {
+      "uuid": "5a7cbb29-616f-49d4-ae7f-4c7f0500ace1",
+      "name": "tomcat-embed-core",
+      "group": "org.apache.tomcat.embed",
+      "version": "9.0.80",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@9.0.80",
+      "cpe": "cpe:2.3:a:apache:tomcat:9.0.80:*:*:*:*:*:*:*",
+      "project": "682082dc-0364-4d50-a159-b41cc89b53bd",
+      "latestVersion": "11.0.30"
+    },
+    "vulnerability": {
+      "uuid": "5ce6ccd1-3fe5-4991-b7d0-e0ac7013a4d7",
+      "source": "NVD",
+      "vulnId": "CVE-2026-24880",
+      "description": "Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling') vulnerability in Apache Tomcat via inva",
+      "cvssV3BaseScore": 7.5,
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "severity": "HIGH",
+      "severityRank": 1,
+      "cweId": 444,
+      "cweName": "Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling')",
+      "cwes": [
+        {
+          "cweId": 444,
+          "name": "Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling')"
+        }
+      ],
+      "published": 1775765784060,
+      "aliases": []
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864698320
+    },
+    "matrix": "682082dc-0364-4d50-a159-b41cc89b53bd:5a7cbb29-616f-49d4-ae7f-4c7f0500ace1:5ce6ccd1-3fe5-4991-b7d0-e0ac7013a4d7"
+  },
+  {
+    "component": {
+      "uuid": "5a7cbb29-616f-49d4-ae7f-4c7f0500ace1",
+      "name": "tomcat-embed-core",
+      "group": "org.apache.tomcat.embed",
+      "version": "9.0.80",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@9.0.80",
+      "cpe": "cpe:2.3:a:apache:tomcat:9.0.80:*:*:*:*:*:*:*",
+      "project": "682082dc-0364-4d50-a159-b41cc89b53bd",
+      "latestVersion": "11.0.30"
+    },
+    "vulnerability": {
+      "uuid": "e355e26a-7c4d-4356-8ee6-929cdd6dd1d8",
+      "source": "NVD",
+      "vulnId": "CVE-2026-25854",
+      "description": "Occasional URL redirection to untrusted Site ('Open Redirect') vulnerability in Apache Tomcat via the LoadBalancerDraini",
+      "cvssV3BaseScore": 6.1,
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "severity": "MEDIUM",
+      "severityRank": 2,
+      "cweId": 601,
+      "cweName": "URL Redirection to Untrusted Site ('Open Redirect')",
+      "cwes": [
+        {
+          "cweId": 601,
+          "name": "URL Redirection to Untrusted Site ('Open Redirect')"
+        }
+      ],
+      "published": 1775765784207,
+      "aliases": []
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864698322
+    },
+    "matrix": "682082dc-0364-4d50-a159-b41cc89b53bd:5a7cbb29-616f-49d4-ae7f-4c7f0500ace1:e355e26a-7c4d-4356-8ee6-929cdd6dd1d8"
+  }
+]
