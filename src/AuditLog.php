@@ -89,6 +89,8 @@ class AuditLog extends CommonGLPI
             'approval_decision' => __('Approval decision', 'grcmanager'),
             // Issue #775, lot 2 : revue périodique tracée d'une procédure d'exploitation.
             'review'            => __('Periodic review recorded', 'grcmanager'),
+            // Issue #1449 : renouvellement d'une preuve proposé par sa source surveillée, accepté ou écarté.
+            'evidence_renewal'  => __('Evidence renewal from a watched source', 'grcmanager'),
         ];
     }
 
