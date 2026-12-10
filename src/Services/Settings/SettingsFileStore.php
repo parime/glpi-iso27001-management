@@ -110,7 +110,8 @@ final class SettingsFileStore
         $document = SettingsFile::document(self::settings(), self::securedKeys(), self::risk());
         $header = 'GRC Manager settings (format ' . SettingsFile::FORMAT_VERSION . '), plugin version '
             . (defined('PLUGIN_GRCMANAGER_VERSION') ? PLUGIN_GRCMANAGER_VERSION : '') . "\n"
-            . 'Secrets are replaced by "' . SettingsFile::SECRET_PLACEHOLDER . '": the value in place is kept on import.' . "\n"
+            . 'Secrets are replaced by "' . SettingsFile::SECRET_PLACEHOLDER
+            . '": the value in place is kept on import.' . "\n"
             . 'Identifiers (groups, entities, processes...) refer to objects of the instance that exported the file.';
         AuditLog::record('export', 'Config', 0, 0, 'success', [
             'source'   => 'settings_file',
@@ -207,9 +208,18 @@ final class SettingsFileStore
             SettingsFile::REASON_UNKNOWN      => __('Unknown key: it is not a setting of this instance', 'grcmanager'),
             SettingsFile::REASON_STATE        => __('Technical state kept by the plugin, not a setting', 'grcmanager'),
             SettingsFile::REASON_INVALID      => __('Invalid value for this setting', 'grcmanager'),
-            SettingsFile::REASON_SECRET       => __('Secret: enter it in its own screen, never in a file', 'grcmanager'),
-            SettingsFile::REASON_SCALE_SIZE   => __('Other matrix size: change it with the dedicated screen first', 'grcmanager'),
-            SettingsFile::REASON_MISSING_ITEM => __('The group or entity does not exist on this instance', 'grcmanager'),
+            SettingsFile::REASON_SECRET       => __(
+                'Secret: enter it in its own screen, never in a file',
+                'grcmanager'
+            ),
+            SettingsFile::REASON_SCALE_SIZE   => __(
+                'Other matrix size: change it with the dedicated screen first',
+                'grcmanager'
+            ),
+            SettingsFile::REASON_MISSING_ITEM => __(
+                'The group or entity does not exist on this instance',
+                'grcmanager'
+            ),
         ];
     }
 

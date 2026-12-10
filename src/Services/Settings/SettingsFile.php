@@ -304,7 +304,12 @@ final class SettingsFile
     ): void {
         $name = self::SECTION_SETTINGS . '.' . $key;
         if (preg_match('/^[a-z0-9_]{1,100}$/', $key) !== 1) {
-            $result['lines'][] = self::refused(self::SECTION_SETTINGS, mb_substr($key, 0, 100), self::REASON_UNKNOWN, $value);
+            $result['lines'][] = self::refused(
+                self::SECTION_SETTINGS,
+                mb_substr($key, 0, 100),
+                self::REASON_UNKNOWN,
+                $value
+            );
 
             return;
         }
@@ -336,6 +341,13 @@ final class SettingsFile
 
             return;
         }
+        $before = self::exportValue($current);
+        if (self::canonical($before) === self::canonical($value)) {
+            // Valeur identique : rien à écrire, même si elle désigne un objet disparu depuis.
+            $result['unchanged']++;
+
+            return;
+        }
         if ($itemExists !== null && !is_array($value)) {
             foreach (self::ITEM_PATTERNS as $itemtype => $pattern) {
                 $id = (int) self::scalarText($value);
@@ -345,12 +357,6 @@ final class SettingsFile
                     return;
                 }
             }
-        }
-        $before = self::exportValue($current);
-        if (self::canonical($before) === self::canonical($value)) {
-            $result['unchanged']++;
-
-            return;
         }
         $result['lines'][] = [
             'key'     => $name,
@@ -384,14 +390,22 @@ final class SettingsFile
                     $result['unchanged']++;
                 }
             } elseif (!in_array($key, ['matrix', 'labels'], true)) {
-                $result['lines'][] = self::refused(self::SECTION_RISK, mb_substr($key, 0, 100), self::REASON_UNKNOWN, $value);
+                $result['lines'][] = self::refused(
+                    self::SECTION_RISK,
+                    mb_substr($key, 0, 100),
+                    self::REASON_UNKNOWN,
+                    $value
+                );
             }
         }
         if (array_key_exists('matrix', $content)) {
             $matrix = $content['matrix'];
             if (!$sizeOk) {
                 $result['lines'][] = self::refused(self::SECTION_RISK, 'matrix', self::REASON_SCALE_SIZE, $matrix);
-            } elseif (!is_array($matrix) || self::sorted(RiskScale::normalizeMatrix($matrix, $size)) !== self::sorted($matrix)) {
+            } elseif (
+                !is_array($matrix)
+                || self::sorted(RiskScale::normalizeMatrix($matrix, $size)) !== self::sorted($matrix)
+            ) {
                 $result['lines'][] = self::refused(self::SECTION_RISK, 'matrix', self::REASON_INVALID, $matrix);
             } else {
                 self::riskLine($result, 'matrix', $risk['matrix'], $matrix);

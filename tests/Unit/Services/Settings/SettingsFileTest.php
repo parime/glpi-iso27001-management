@@ -64,7 +64,9 @@ final class SettingsFileTest extends TestCase
 
     private static function export(): string
     {
-        return SettingsFile::dump(SettingsFile::document(self::settings(), self::SECURED, self::risk()), "Fictitious\nheader");
+        $document = SettingsFile::document(self::settings(), self::SECURED, self::risk());
+
+        return SettingsFile::dump($document, "Fictitious\nheader");
     }
 
     /**
@@ -150,7 +152,10 @@ final class SettingsFileTest extends TestCase
         $this->assertSame('10', SettingsFile::storeValue($lines['settings.park_sla_days_kev']['value']));
         $this->assertSame('0', SettingsFile::storeValue($lines['settings.vendor_enabled']['value']));
         $this->assertSame('["hds"]', SettingsFile::storeValue($lines['settings.frameworks_disabled']['value']));
-        $this->assertSame(['impact' => ['low' => 'Minor'], 'probability' => ['rare' => 'Almost never']], $lines['risk_matrix.labels']['value']);
+        $this->assertSame(
+            ['impact' => ['low' => 'Minor'], 'probability' => ['rare' => 'Almost never']],
+            $lines['risk_matrix.labels']['value']
+        );
     }
 
     public function testUnknownStateAndInvalidKeysAreRefused(): void
@@ -206,7 +211,8 @@ final class SettingsFileTest extends TestCase
     {
         $document = self::parsed(self::export());
         $document['risk_matrix']['matrix']['rare']['low'] = 'huge';
-        $this->assertSame(SettingsFile::REASON_INVALID, self::byKey(self::compare($document))['risk_matrix.matrix']['reason']);
+        $line = self::byKey(self::compare($document))['risk_matrix.matrix'];
+        $this->assertSame(SettingsFile::REASON_INVALID, $line['reason']);
 
         $document = self::parsed(self::export());
         $document['risk_matrix']['size'] = 5;
@@ -251,7 +257,10 @@ final class SettingsFileTest extends TestCase
         for ($i = 1; $i < 12; $i++) {
             $laughs .= "a$i: &a$i [" . implode(', ', array_fill(0, 10, '*a' . ($i - 1))) . "]\n";
         }
-        $this->assertContains(SettingsFile::parse($laughs)['error'], [SettingsFile::ERROR_YAML, SettingsFile::ERROR_TOO_DEEP]);
+        $this->assertContains(
+            SettingsFile::parse($laughs)['error'],
+            [SettingsFile::ERROR_YAML, SettingsFile::ERROR_TOO_DEEP]
+        );
         // Un alias simple et une esperluette dans un texte restent du YAML valide.
         $this->assertSame('', SettingsFile::parse($head . "a: &x [1, 2]\nb: *x\n")['error']);
         $this->assertSame('', SettingsFile::parse($head . "settings:\n  title: 'Security & trust'\n")['error']);

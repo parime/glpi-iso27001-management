@@ -50,7 +50,8 @@ if (isset($_POST['preview_settings'])) {
         !is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
         || !is_string($file['tmp_name'] ?? null) || !is_uploaded_file($file['tmp_name'])
     ) {
-        Session::addMessageAfterRedirect(htmlescape($errors[$tooLarge ? SettingsFile::ERROR_SIZE : 'upload']), false, ERROR);
+        $error = $errors[$tooLarge ? SettingsFile::ERROR_SIZE : 'upload'];
+        Session::addMessageAfterRedirect(htmlescape($error), false, ERROR);
         Html::redirect($configUrl);
     }
     if ((int) $file['size'] > SettingsFile::MAX_BYTES) {
@@ -91,7 +92,12 @@ if (isset($_POST['apply_settings'])) {
     $changed = SettingsFileStore::apply($pending, $keys);
     unset($_SESSION[SettingsFileStore::SESSION_KEY]);
     Session::addMessageAfterRedirect(htmlescape(sprintf(
-        _n('%d setting changed (see the audit log).', '%d settings changed (see the audit log).', $changed, 'grcmanager'),
+        _n(
+            '%d setting changed (see the audit log).',
+            '%d settings changed (see the audit log).',
+            $changed,
+            'grcmanager'
+        ),
         $changed
     )));
     Html::redirect($configUrl);

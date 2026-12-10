@@ -99,7 +99,10 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($before, self::auditRows());
         $this->assertSame(
             self::SECRET,
-            Config::getConfigurationValues(SettingsFileStore::CONTEXT, ['sentinelone_api_token'])['sentinelone_api_token']
+            Config::getConfigurationValues(
+                SettingsFileStore::CONTEXT,
+                ['sentinelone_api_token']
+            )['sentinelone_api_token']
         );
     }
 
@@ -118,7 +121,8 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         );
 
         $before = self::auditRows();
-        $this->assertSame(2, SettingsFileStore::apply($document, ['settings.evidencepack_max_mb', 'settings.frameworks_disabled']));
+        $ticked = ['settings.evidencepack_max_mb', 'settings.frameworks_disabled'];
+        $this->assertSame(2, SettingsFileStore::apply($document, $ticked));
         $values = Config::getConfigurationValues(
             SettingsFileStore::CONTEXT,
             ['evidencepack_max_mb', 'endoflife_warning_days', 'frameworks_disabled', 'sentinelone_api_token']
@@ -162,7 +166,10 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(SettingsFile::REASON_INVALID, $lines['settings.evidencepack_max_mb']['reason']);
 
         $this->assertSame(0, SettingsFileStore::apply($document, array_keys($lines)));
-        $this->assertSame([], Config::getConfigurationValues(SettingsFileStore::CONTEXT, ['not_a_setting_1450', 'url_rewriting']));
+        $this->assertSame(
+            [],
+            Config::getConfigurationValues(SettingsFileStore::CONTEXT, ['not_a_setting_1450', 'url_rewriting'])
+        );
         $this->assertSame(
             '150',
             Config::getConfigurationValues(SettingsFileStore::CONTEXT, ['evidencepack_max_mb'])['evidencepack_max_mb']
@@ -179,7 +186,8 @@ final class SettingsFileTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
         $this->assertFalse(SettingsFileStore::canUse());
         $this->assertSame('', SettingsFileStore::export());
-        $this->assertNotSame('', SettingsFileStore::preview("format: grcmanager-settings\nformat_version: 1\n")['error']);
+        $empty = "format: grcmanager-settings\nformat_version: 1\n";
+        $this->assertNotSame('', SettingsFileStore::preview($empty)['error']);
         $this->assertSame(0, SettingsFileStore::apply($document, ['settings.evidencepack_max_mb']));
 
         // Avec ce droit mais sans celui de la configuration générale de GLPI : aperçu seulement.
