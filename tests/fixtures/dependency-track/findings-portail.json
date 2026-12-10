@@ -1,0 +1,470 @@
+[
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "d2827624-db35-4bf6-ad1d-abe5e25c7fd5",
+      "source": "GITHUB",
+      "vulnId": "GHSA-2gwj-7jmv-h26r",
+      "title": "SQL Injection in Django",
+      "description": "An issue was discovered in Django 2.2 before 2.2.28, 3.2 before 3.2.13, and 4.0 before 4.0.4. `QuerySet.annotate()`, `ag",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "CRITICAL",
+      "severityRank": 0,
+      "cweId": 89,
+      "cweName": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+      "cwes": [
+        {
+          "cweId": 89,
+          "name": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+        }
+      ],
+      "published": 1649808033000,
+      "aliases": [
+        {
+          "cveId": "CVE-2022-28346",
+          "ghsaId": "GHSA-2gwj-7jmv-h26r",
+          "osvId": "PYSEC-2022-190"
+        }
+      ]
+    },
+    "analysis": {
+      "state": "EXPLOITABLE",
+      "isSuppressed": false,
+      "detail": "Analyse fictive"
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030231
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:d2827624-db35-4bf6-ad1d-abe5e25c7fd5"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "0687c4b3-a3ab-48f8-bb6e-8108941e3f05",
+      "source": "GITHUB",
+      "vulnId": "GHSA-68w8-qjq3-2gfm",
+      "title": "Path Traversal in Django",
+      "description": "Django before 2.2.24, 3.x before 3.1.12, and 3.2.x before 3.2.4 has a potential directory traversal via django.contrib.a",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "MEDIUM",
+      "severityRank": 2,
+      "cweId": 22,
+      "cweName": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+      "cwes": [
+        {
+          "cweId": 22,
+          "name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+        }
+      ],
+      "published": 1623345660000,
+      "aliases": [
+        {
+          "cveId": "CVE-2021-33203",
+          "ghsaId": "GHSA-68w8-qjq3-2gfm",
+          "osvId": "PYSEC-2021-98"
+        }
+      ]
+    },
+    "analysis": {
+      "state": "NOT_AFFECTED",
+      "isSuppressed": true,
+      "detail": "Analyse fictive"
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030276
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:0687c4b3-a3ab-48f8-bb6e-8108941e3f05"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "9c0f3c4f-fc17-43ff-8fbd-83615f606aa3",
+      "source": "GITHUB",
+      "vulnId": "GHSA-jrh2-hc4r-7jwx",
+      "title": "Directory-traversal in Django",
+      "description": "Storage.save in Django 2.2 before 2.2.26, 3.2 before 3.2.11, and 4.0 before 4.0.1 allows directory traversal if crafted ",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "MEDIUM",
+      "severityRank": 2,
+      "cweId": 22,
+      "cweName": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+      "cwes": [
+        {
+          "cweId": 22,
+          "name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+        }
+      ],
+      "published": 1642015264000,
+      "aliases": [
+        {
+          "cveId": "CVE-2021-45452",
+          "ghsaId": "GHSA-jrh2-hc4r-7jwx",
+          "osvId": "PYSEC-2022-3"
+        }
+      ]
+    },
+    "analysis": {
+      "state": "IN_TRIAGE",
+      "isSuppressed": false,
+      "detail": "Analyse fictive"
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030319
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:9c0f3c4f-fc17-43ff-8fbd-83615f606aa3"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "87743d84-7826-4187-a990-bb0422159fab",
+      "source": "GITHUB",
+      "vulnId": "GHSA-h8gc-pgj2-vjm3",
+      "title": "Django Denial-of-service in django.utils.text.Truncator",
+      "description": "In Django 3.2 before 3.2.22, 4.1 before 4.1.12, and 4.2 before 4.2.6, the django.utils.text.Truncator chars() and words(",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "HIGH",
+      "severityRank": 1,
+      "cweId": 1284,
+      "cweName": "Improper Validation of Specified Quantity in Input",
+      "cwes": [
+        {
+          "cweId": 1284,
+          "name": "Improper Validation of Specified Quantity in Input"
+        },
+        {
+          "cweId": 400,
+          "name": "Uncontrolled Resource Consumption"
+        }
+      ],
+      "published": 1698993390000,
+      "aliases": [
+        {
+          "cveId": "CVE-2023-43665",
+          "ghsaId": "GHSA-h8gc-pgj2-vjm3",
+          "osvId": "PYSEC-2023-226"
+        }
+      ]
+    },
+    "analysis": {
+      "state": "FALSE_POSITIVE",
+      "isSuppressed": true,
+      "detail": "Analyse fictive"
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030376
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:87743d84-7826-4187-a990-bb0422159fab"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "df696e83-2cf2-478e-9ee8-16e16048bc31",
+      "source": "GITHUB",
+      "vulnId": "GHSA-qm57-vhq3-3fwf",
+      "title": "Header injection possible in Django",
+      "description": "In Django 2.2 before 2.2.22, 3.1 before 3.1.10, and 3.2 before 3.2.2 (with Python 3.9.5+), URLValidator does not prohibi",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+      "severity": "MEDIUM",
+      "severityRank": 2,
+      "cweId": 79,
+      "cweName": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+      "cwes": [
+        {
+          "cweId": 79,
+          "name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+        },
+        {
+          "cweId": 88,
+          "name": "Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')"
+        }
+      ],
+      "published": 1623258891000,
+      "aliases": [
+        {
+          "cveId": "CVE-2021-32052",
+          "ghsaId": "GHSA-qm57-vhq3-3fwf",
+          "osvId": "PYSEC-2021-8"
+        }
+      ]
+    },
+    "analysis": {
+      "state": "RESOLVED",
+      "isSuppressed": false,
+      "detail": "Analyse fictive"
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030440
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:df696e83-2cf2-478e-9ee8-16e16048bc31"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "428bbe70-092f-428c-a5d4-e81ddd07d851",
+      "source": "GITHUB",
+      "vulnId": "GHSA-w24h-v9qh-8gxj",
+      "title": "SQL Injection in Django",
+      "description": "A SQL injection issue was discovered in `QuerySet.explain()` in Django 2.2 before 2.2.28, 3.2 before 3.2.13, and 4.0 bef",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "CRITICAL",
+      "severityRank": 0,
+      "cweId": 89,
+      "cweName": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+      "cwes": [
+        {
+          "cweId": 89,
+          "name": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+        }
+      ],
+      "published": 1649808033000,
+      "aliases": [
+        {
+          "cveId": "CVE-2022-28347",
+          "ghsaId": "GHSA-w24h-v9qh-8gxj",
+          "osvId": "PYSEC-2022-191"
+        }
+      ]
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030234
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:428bbe70-092f-428c-a5d4-e81ddd07d851"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "56255cec-6c57-4fad-a530-ba1f946c88d6",
+      "source": "GITHUB",
+      "vulnId": "GHSA-2hrw-hx67-34x6",
+      "title": "Resource exhaustion in Django",
+      "description": "An issue was discovered in the Multipart Request Parser in Django 3.2 before 3.2.18, 4.0 before 4.0.10, and 4.1 before 4",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "HIGH",
+      "severityRank": 1,
+      "cweId": 400,
+      "cweName": "Uncontrolled Resource Consumption",
+      "cwes": [
+        {
+          "cweId": 400,
+          "name": "Uncontrolled Resource Consumption"
+        }
+      ],
+      "published": 1676431847000,
+      "aliases": [
+        {
+          "cveId": "CVE-2023-24580",
+          "ghsaId": "GHSA-2hrw-hx67-34x6",
+          "osvId": "PYSEC-2023-13"
+        }
+      ]
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030240
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:56255cec-6c57-4fad-a530-ba1f946c88d6"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "9d8d67d5-295c-4bc1-ae7d-84f10df886ea",
+      "source": "GITHUB",
+      "vulnId": "GHSA-3h9f-r86x-qvjx",
+      "title": "Django: cache middleware may expose private responses when unrelated request cookies are present",
+      "description": "An issue was discovered in Django 6.0 before 6.0.7 and 5.2 before 5.2.16.\n`UpdateCacheMiddleware` and the `cache_page()`",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "LOW",
+      "severityRank": 3,
+      "cweId": 524,
+      "cweName": "Use of Cache Containing Sensitive Information",
+      "cwes": [
+        {
+          "cweId": 524,
+          "name": "Use of Cache Containing Sensitive Information"
+        }
+      ],
+      "published": 1783438377000,
+      "aliases": [
+        {
+          "cveId": "CVE-2026-48588",
+          "ghsaId": "GHSA-3h9f-r86x-qvjx",
+          "osvId": "PYSEC-2026-2090"
+        }
+      ]
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030252
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:9d8d67d5-295c-4bc1-ae7d-84f10df886ea"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "b64bc34b-9ec1-4e96-a395-944afd2da7c8",
+      "source": "GITHUB",
+      "vulnId": "GHSA-8qcx-xf44-272x",
+      "title": "Django: DomainNameValidator permits newline characters that may enable HTTP header injection",
+      "description": "An issue was discovered in Django 6.0 before 6.0.7 and 5.2 before 5.2.16.\n`DomainNameValidator` does not prohibit newlin",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+      "severity": "MEDIUM",
+      "severityRank": 2,
+      "cweId": 144,
+      "cweName": "Improper Neutralization of Line Delimiters",
+      "cwes": [
+        {
+          "cweId": 144,
+          "name": "Improper Neutralization of Line Delimiters"
+        }
+      ],
+      "published": 1783438377000,
+      "aliases": [
+        {
+          "cveId": "CVE-2026-53878",
+          "ghsaId": "GHSA-8qcx-xf44-272x",
+          "osvId": "PYSEC-2026-2092"
+        }
+      ]
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030256
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:b64bc34b-9ec1-4e96-a395-944afd2da7c8"
+  },
+  {
+    "component": {
+      "uuid": "9eda87ff-7650-4c3b-bcab-c85b0aab8939",
+      "name": "django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "project": "faae79e2-5cc8-4d28-ba3e-e138a21009fb",
+      "latestVersion": "6.1.4"
+    },
+    "vulnerability": {
+      "uuid": "c3d7dbc0-b732-44e6-a57a-0719596fb05c",
+      "source": "GITHUB",
+      "vulnId": "GHSA-crhf-3pfg-w68w",
+      "title": " Django: GDALRaster may over-read heap memory when constructed from bytes",
+      "description": "An issue was discovered in Django 6.0 before 6.0.7 and 5.2 before 5.2.16.\n`django.contrib.gis.gdal.GDALRaster` over-read",
+      "cvssV3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L",
+      "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "severity": "MEDIUM",
+      "severityRank": 2,
+      "cweId": 805,
+      "cweName": "Buffer Access with Incorrect Length Value",
+      "cwes": [
+        {
+          "cweId": 805,
+          "name": "Buffer Access with Incorrect Length Value"
+        }
+      ],
+      "published": 1783438377000,
+      "aliases": [
+        {
+          "cveId": "CVE-2026-53877",
+          "ghsaId": "GHSA-crhf-3pfg-w68w",
+          "osvId": "PYSEC-2026-2091"
+        }
+      ]
+    },
+    "analysis": {
+      "isSuppressed": false
+    },
+    "attribution": {
+      "analyzerIdentity": "INTERNAL_ANALYZER",
+      "attributedOn": 1796864030260
+    },
+    "matrix": "faae79e2-5cc8-4d28-ba3e-e138a21009fb:9eda87ff-7650-4c3b-bcab-c85b0aab8939:c3d7dbc0-b732-44e6-a57a-0719596fb05c"
+  }
+]

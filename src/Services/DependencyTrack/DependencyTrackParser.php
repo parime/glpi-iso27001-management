@@ -26,7 +26,11 @@ namespace GlpiPlugin\Grcmanager\Services\DependencyTrack;
  * ProjectMetrics, PolicyViolation, PolicyCondition, Policy, ViolationAnalysis), et pour les constats
  * (schéma Finding, dont component, vulnerability, analysis et attribution sont des objets libres
  * dans la spécification) les clés relevées dans les réponses réelles d'un serveur 4.14.8 du
- * laboratoire (tests/fixtures/dependency-track/). Aucun champ deviné : un champ absent reste vide.
+ * laboratoire (tests/fixtures/dependency-track/). epssScore et epssPercentile, absents des réponses
+ * du laboratoire (miroir EPSS non chargé), sont les clés posées par le serveur lui-même dans la
+ * classe officielle Finding :
+ * https://github.com/DependencyTrack/dependency-track/blob/4.14.x/src/main/java/org/dependencytrack/model/Finding.java
+ * Aucun champ deviné : un champ absent reste vide.
  * Dates : nombres de millisecondes depuis l'époque UNIX (« UNIX epoch timestamp in milliseconds »).
  * États d'analyse : https://docs.dependencytrack.org/triage/analysis-states/ (et RESOLVED, valeur
  * de l'énumération analysisState de la spécification).
