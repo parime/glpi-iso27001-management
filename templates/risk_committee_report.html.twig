@@ -31,9 +31,14 @@
          <div class="col-auto">
             <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'grcmanager') }}</button>
          </div>
-         <div class="col-auto ms-auto">
+         <div class="col-auto ms-auto d-flex flex-wrap gap-2">
             <a href="{{ pdf_url }}" class="btn btn-outline-secondary" id="grc-committee-pdf">
                <i class="ti ti-file-type-pdf me-1"></i>{{ __('Download the report (PDF)', 'grcmanager') }}
+            </a>
+            {# Issue #1451 : le même rapport en diaporama 16:9 pour la séance du comité. #}
+            <a href="{{ pptx_url }}" class="btn btn-outline-secondary" id="grc-committee-pptx"
+               title="{{ __('Slides for the meeting: key figures, risk map, overdue actions and decisions expected.', 'grcmanager') }}">
+               <i class="ti ti-presentation me-1"></i>{{ __('Download as PowerPoint', 'grcmanager') }}
             </a>
          </div>
       </div>
