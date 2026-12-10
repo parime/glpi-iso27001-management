@@ -170,7 +170,8 @@ final class WhistleblowChannel
     {
         global $DB;
 
-        $now = date('Y-m-d H:i:s');
+        // Fenêtres calées sur l'heure ronde : un compteur ne garde jamais la minute d'une visite.
+        $now = date('Y-m-d H:00:00');
         $bucket = Rules::bucketHash($key);
         $row = $DB->request(['FROM' => Tables::THROTTLES, 'WHERE' => ['bucket' => $bucket], 'LIMIT' => 1])->current();
         $next = Rules::throttle(is_array($row) ? $row : null, $now, $limit);
@@ -203,7 +204,7 @@ final class WhistleblowChannel
     {
         global $DB;
 
-        $now = date('Y-m-d H:i:s');
+        $now = date('Y-m-d H:00:00');
         $row = $DB->request(['FROM' => Tables::SALTS, 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
         if (
             is_array($row) && strlen((string) $row['salt']) === 64
@@ -237,7 +238,9 @@ final class WhistleblowChannel
         if ($error !== null) {
             return ['code' => '', 'error' => $error];
         }
-        $now = date('Y-m-d H:i:s');
+        // Jour seul, sans heure : rien à rapprocher des journaux du serveur web (date_mod reste vide
+        // jusqu'à la première action d'un gestionnaire).
+        $today = Rules::publicDate();
         for ($attempt = 0; $attempt < 3; $attempt++) {
             $code = Rules::generateCode();
             $hash = Rules::hashCode($code);
@@ -251,8 +254,7 @@ final class WhistleblowChannel
                 'content'       => $content,
                 'code_hash'     => $hash,
                 'status'        => Rules::STATUS_RECEIVED,
-                'date_creation' => $now,
-                'date_mod'      => $now,
+                'date_creation' => $today,
             ]);
             $id = (int) $DB->insertId();
             if ($id > 0) {
@@ -311,9 +313,8 @@ final class WhistleblowChannel
             'content'         => $content,
             'is_feedback'     => 0,
             'users_id'        => 0,
-            'date_creation'   => date('Y-m-d H:i:s'),
+            'date_creation'   => Rules::publicDate(),
         ]);
-        $DB->update(Tables::REPORTS, ['date_mod' => date('Y-m-d H:i:s')], ['id' => $reportId]);
         self::notify($reportId, self::MESSAGE_EVENT);
 
         return null;

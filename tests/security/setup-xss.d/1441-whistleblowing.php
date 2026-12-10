@@ -19,7 +19,7 @@ foreach (['reporter', 'handler'] as $direction) {
     $insert('whistleblowmessages', [
         'plugin_grcmanager_whistleblowreports_id' => (int) $ids['whistleblow_A'],
         'direction' => $direction, 'content' => $canary, 'is_feedback' => 0, 'users_id' => 0,
-        'date_creation' => date('Y-m-d H:i:s'),
+        'date_creation' => date('Y-m-d'),
     ]);
 }
 $out['whistleblow_A'] = (int) $ids['whistleblow_A'];

@@ -50,7 +50,7 @@ foreach ($wbReports as $key => [$name, $entity, $status]) {
         'users_id_handler'  => 0,
         'plugin_grcmanager_securityincidents_id' => 0,
         'plugin_grcmanager_risks_id'             => 0,
-        'date_creation'     => date('Y-m-d H:i:s', strtotime('-2 days')),
+        'date_creation'     => date('Y-m-d', strtotime('-2 days')),
         'date_mod'          => date('Y-m-d H:i:s'),
     ], ['id' => $ids[$key]]);
     $DB->delete('glpi_plugin_grcmanager_whistleblowmessages', [

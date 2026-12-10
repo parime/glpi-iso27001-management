@@ -9,7 +9,9 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
    reports**, write a welcome text if needed (who handles the reports, protection of the authors,
    external channels of the authorities), tick **Open the anonymous alert channel** and save.
 2. On the web server, disable the access log for the address of the page, or keep it as short as
-   possible: it is the only place where the IP address of a visitor can remain.
+   possible: it is the only place where the IP address of a visitor can remain. The plugin keeps only
+   the **day** of the report and of the author's messages, never the time: an exact time would be
+   enough to find the visit in these logs.
 3. In **Administration > Profiles**, **GRC Manager** tab, give the right **Alert channel reports**
    only to the people in charge of handling them (read, update, purge). No profile has it by
    default, not even Super-Admin.

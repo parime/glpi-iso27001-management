@@ -243,7 +243,7 @@ class WhistleblowReport extends WhistleblowReportBase
             'name'           => (string) $row['name'],
             'category'       => WhistleblowChannel::categoryLabels()[(string) $row['category']] ?? '',
             'entity'         => (string) \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
-            'received'       => (string) Html::convDateTime($row['date_creation']),
+            'received'       => (string) Html::convDate($row['date_creation']),
             'status_label'   => $status['label'],
             'status_class'   => $status['class'],
             'status_icon'    => $status['icon'],
@@ -280,7 +280,7 @@ class WhistleblowReport extends WhistleblowReportBase
                 'author'        => $fromReporter
                     ? __('Anonymous reporter', 'grcmanager')
                     : (string) getUserName((int) $message['users_id']),
-                'date'          => (string) Html::convDateTime($message['date_creation']),
+                'date'          => (string) Html::convDate($message['date_creation']),
                 'content'       => (string) $message['content'],
                 'is_feedback'   => (bool) $message['is_feedback'],
             ];
@@ -534,7 +534,8 @@ class WhistleblowReport extends WhistleblowReportBase
             'content'         => $text,
             'is_feedback'     => $isFeedback ? 1 : 0,
             'users_id'        => (int) Session::getLoginUserID(),
-            'date_creation'   => date('Y-m-d H:i:s'),
+            // Colonne au jour, comme les messages de l'auteur : l'heure exacte est au journal d'audit.
+            'date_creation'   => Rules::publicDate(),
         ]);
     }
 

@@ -7,7 +7,8 @@
   aléatoire (160 bits), montré une seule fois, pour lire les réponses et écrire de nouveau ; seule
   son empreinte est gardée et il ne passe jamais dans une adresse. Rien ne désigne l'auteur : ni
   adresse IP, ni navigateur, ni cookie, ni session ou compte GLPI, ni historique ; aucune pièce
-  jointe (leurs propriétés peuvent révéler l'auteur). Débit limité par heure sans adresse IP en
+  jointe (leurs propriétés peuvent révéler l'auteur) ; la réception et les messages de l'auteur ne
+  gardent que le jour, jamais l'heure, pour ne pas être rapprochés des journaux du serveur web. Débit limité par heure sans adresse IP en
   clair (compteur global et empreinte salée dont le sel est effacé chaque heure), tailles maximales,
   jeton CSRF. Désactivé par défaut : **Configuration > Plugins > GRC Manager**, onglet **Général**,
   bloc **Canal d'alerte anonyme** (entité qui reçoit les signalements, texte d'accueil, adresse à

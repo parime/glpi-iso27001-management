@@ -66,7 +66,7 @@ final class WhistleblowingTables implements FeatureTables
                 `users_id_handler` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Gestionnaire (jamais l auteur)',
                 `plugin_grcmanager_securityincidents_id` int {$keySign} NOT NULL DEFAULT 0,
                 `plugin_grcmanager_risks_id` int {$keySign} NOT NULL DEFAULT 0,
-                `date_creation` timestamp NULL DEFAULT NULL,
+                `date_creation` date DEFAULT NULL COMMENT 'Jour de reception, sans heure (anonymat)',
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `code_hash` (`code_hash`),
@@ -86,7 +86,7 @@ final class WhistleblowingTables implements FeatureTables
                 `content` text,
                 `is_feedback` tinyint NOT NULL DEFAULT 0 COMMENT 'Retour d information de la directive',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Gestionnaire ; toujours 0 pour l auteur',
-                `date_creation` timestamp NULL DEFAULT NULL,
+                `date_creation` date DEFAULT NULL COMMENT 'Jour du message, sans heure (anonymat)',
                 PRIMARY KEY (`id`),
                 KEY `" . self::REPORT_FK . "` (`" . self::REPORT_FK . "`),
                 KEY `users_id` (`users_id`)
@@ -113,10 +113,25 @@ final class WhistleblowingTables implements FeatureTables
         }
     }
 
-    /** Droit créé une seule fois, à 0 pour tous les profils (aucun n'est choisi à la place de l'administrateur). */
+    /**
+     * Droit créé une seule fois, à 0 pour tous les profils (aucun n'est choisi à la place de l'administrateur).
+     * Les dates écrites par la page publique sont au jour : une table créée avant ce choix (branche de
+     * développement) perd l'heure de ses dates.
+     */
     public static function migrate(Migration $migration): void
     {
         global $DB;
+
+        foreach ([self::REPORTS, self::MESSAGES] as $table) {
+            if (!$DB->tableExists($table)) {
+                continue;
+            }
+            $field = $DB->listFields($table)['date_creation'] ?? null;
+            if (is_array($field) && stripos((string) $field['Type'], 'timestamp') === 0) {
+                $migration->changeField($table, 'date_creation', 'date_creation', 'date', ['null' => true]);
+                $migration->migrationOneTable($table);
+            }
+        }
 
         if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::RIGHT]])->count() === 0) {
             ProfileRight::addProfileRights([self::RIGHT]);

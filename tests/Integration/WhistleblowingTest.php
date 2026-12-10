@@ -114,10 +114,24 @@ final class WhistleblowingTest extends GrcmanagerIntegrationTestCase
             }
         }
         $this->assertSame(0, (int) $report['users_id_handler']);
+        // Issue #1441 : jour seul, sans aucune composante horaire (colonne DATE), ni date de modification ;
+        // les compteurs ne gardent que l'heure ronde, jamais la minute d'une visite.
+        $dayOnly = '/^\d{4}-\d{2}-\d{2}$/';
+        $this->assertMatchesRegularExpression($dayOnly, (string) $report['date_creation']);
+        $this->assertNull($report['date_mod']);
+        foreach ([Tables::REPORTS, Tables::MESSAGES] as $table) {
+            $this->assertSame('date', strtolower((string) $DB->listFields($table)['date_creation']['Type']), $table);
+        }
+        foreach ([Tables::THROTTLES, Tables::SALTS] as $table) {
+            foreach ($this->rowsOf($table) as $row) {
+                $this->assertStringEndsWith(':00:00', (string) $row['window_start'], $table);
+            }
+        }
         $this->assertSame(Rules::hashCode($sent['code']), (string) $report['code_hash']);
         $this->assertNotSame($sent['code'], (string) $report['code_hash']);
         foreach ($this->rowsOf(Tables::MESSAGES, [Tables::REPORT_FK => $sent['id']]) as $message) {
             $this->assertSame(0, (int) $message['users_id'], 'message de l\'auteur sans identifiant');
+            $this->assertMatchesRegularExpression($dayOnly, (string) $message['date_creation'], 'jour seul');
             $this->assertStringNotContainsString($userName, (string) $message['content']);
         }
         // Ni historique de GLPI, ni journal d'audit du plugin (qui garde l'adresse IP).

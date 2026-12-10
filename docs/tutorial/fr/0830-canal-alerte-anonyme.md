@@ -10,7 +10,9 @@ pas ouvert.
    signalements**, écrit si besoin un texte d'accueil (qui traite les signalements, protection des
    auteurs, canaux externes des autorités), coche **Ouvrir le canal d'alerte anonyme** et enregistre.
 2. Côté serveur web, désactivez le journal d'accès pour l'adresse de la page, ou gardez-le le moins
-   longtemps possible : c'est le seul endroit où l'adresse IP d'un visiteur peut rester.
+   longtemps possible : c'est le seul endroit où l'adresse IP d'un visiteur peut rester. Le plugin,
+   lui, ne garde que le **jour** de réception et des messages de l'auteur, jamais l'heure : une heure
+   exacte suffirait à retrouver la visite dans ces journaux.
 3. Dans **Administration > Profils**, onglet **GRC Manager**, donnez le droit **Signalements du canal
    d'alerte** aux seules personnes chargées de les traiter (lecture, modification, suppression).
    Aucun profil ne l'a par défaut, pas même Super-Admin.

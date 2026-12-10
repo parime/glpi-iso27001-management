@@ -187,21 +187,47 @@ final class WhistleblowRules
         return mb_strlen($text) > self::MAX_TEXT ? self::ERROR_TEXT_TOO_LONG : null;
     }
 
-    /** Date limite de l'accusé de réception (Y-m-d H:i:s). */
-    public static function acknowledgementDue(string $received): string
+    /**
+     * Date du jour (Y-m-d), sans heure : seule date écrite par la page publique (réception, messages de
+     * l'auteur). Une heure à la minute se rapprocherait des journaux du serveur web, du proxy ou du
+     * réseau de l'organisation, et désignerait l'auteur ; le jour suffit aux délais de la directive.
+     */
+    public static function publicDate(?int $time = null): string
     {
-        return date('Y-m-d H:i:s', (int) strtotime($received . ' +' . self::ACK_DAYS . ' days'));
+        return date('Y-m-d', $time ?? time());
     }
 
-    /** Date limite du retour d'information (Y-m-d H:i:s). */
+    /**
+     * Date limite de l'accusé de réception : fin du 7e jour après le jour de réception (Y-m-d H:i:s).
+     * Les délais se comptent en jours : la réception n'a pas d'heure.
+     */
+    public static function acknowledgementDue(string $received): string
+    {
+        return self::endOfDay(self::dayOf($received), '+' . self::ACK_DAYS . ' days');
+    }
+
+    /**
+     * Date limite du retour d'information : fin du jour, 3 mois après l'accusé de réception, ou après la
+     * fin du délai de 7 jours si l'accusé est tardif ou absent (Y-m-d H:i:s).
+     */
     public static function feedbackDue(string $received, ?string $acknowledged): string
     {
-        $start = self::acknowledgementDue($received);
-        if ($acknowledged !== null && $acknowledged !== '' && strtotime($acknowledged) < strtotime($start)) {
-            $start = $acknowledged;
+        $start = date('Y-m-d', (int) strtotime(self::dayOf($received) . ' +' . self::ACK_DAYS . ' days'));
+        if ($acknowledged !== null && $acknowledged !== '' && self::dayOf($acknowledged) < $start) {
+            $start = self::dayOf($acknowledged);
         }
 
-        return date('Y-m-d H:i:s', (int) strtotime($start . ' +' . self::FEEDBACK_MONTHS . ' months'));
+        return self::endOfDay($start, '+' . self::FEEDBACK_MONTHS . ' months');
+    }
+
+    private static function dayOf(string $date): string
+    {
+        return date('Y-m-d', (int) strtotime($date));
+    }
+
+    private static function endOfDay(string $day, string $shift): string
+    {
+        return date('Y-m-d', (int) strtotime($day . ' ' . $shift)) . ' 23:59:59';
     }
 
     /**

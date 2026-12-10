@@ -61,12 +61,17 @@ final class WhistleblowRulesTest extends TestCase
 
     public function testAcknowledgementIsDueWithinSevenDays(): void
     {
-        $this->assertSame('2026-03-08 10:00:00', Rules::acknowledgementDue('2026-03-01 10:00:00'));
-        $row = ['date_creation' => '2026-03-01 10:00:00', 'date_acknowledged' => null, 'date_feedback' => null];
+        // Réception au jour, sans heure : l'échéance est la fin du 7e jour.
+        $this->assertSame('2026-03-08 23:59:59', Rules::acknowledgementDue('2026-03-01'));
+        $this->assertSame('2026-03-08 23:59:59', Rules::acknowledgementDue('2026-03-01 10:00:00'));
+        $row = ['date_creation' => '2026-03-01', 'date_acknowledged' => null, 'date_feedback' => null];
         $this->assertSame(Rules::DEADLINE_ON_TIME, Rules::deadlines($row, '2026-03-02 10:00:00')['ack_state']);
         $this->assertSame(Rules::DEADLINE_SOON, Rules::deadlines($row, '2026-03-07 10:00:00')['ack_state']);
-        $this->assertSame(Rules::DEADLINE_OVERDUE, Rules::deadlines($row, '2026-03-09 10:00:00')['ack_state']);
+        $this->assertSame(Rules::DEADLINE_SOON, Rules::deadlines($row, '2026-03-08 22:00:00')['ack_state']);
+        $this->assertSame(Rules::DEADLINE_OVERDUE, Rules::deadlines($row, '2026-03-09 00:00:01')['ack_state']);
         $row['date_acknowledged'] = '2026-03-03 10:00:00';
+        $this->assertSame(Rules::DEADLINE_DONE, Rules::deadlines($row, '2026-03-20 10:00:00')['ack_state']);
+        $row['date_acknowledged'] = '2026-03-08 18:00:00';
         $this->assertSame(Rules::DEADLINE_DONE, Rules::deadlines($row, '2026-03-20 10:00:00')['ack_state']);
         $row['date_acknowledged'] = '2026-03-10 10:00:00';
         $this->assertSame(Rules::DEADLINE_DONE_LATE, Rules::deadlines($row, '2026-03-20 10:00:00')['ack_state']);
@@ -75,13 +80,13 @@ final class WhistleblowRulesTest extends TestCase
     public function testFeedbackIsDueThreeMonthsAfterTheAcknowledgementOrTheSevenDays(): void
     {
         // Accusé envoyé : 3 mois après lui.
-        $this->assertSame('2026-06-03 09:00:00', Rules::feedbackDue('2026-03-01 10:00:00', '2026-03-03 09:00:00'));
+        $this->assertSame('2026-06-03 23:59:59', Rules::feedbackDue('2026-03-01', '2026-03-03 09:00:00'));
         // Pas d'accusé : 3 mois après la fin du délai de 7 jours.
-        $this->assertSame('2026-06-08 10:00:00', Rules::feedbackDue('2026-03-01 10:00:00', null));
+        $this->assertSame('2026-06-08 23:59:59', Rules::feedbackDue('2026-03-01', null));
         // Accusé tardif : il ne repousse pas l'échéance.
-        $this->assertSame('2026-06-08 10:00:00', Rules::feedbackDue('2026-03-01 10:00:00', '2026-03-20 10:00:00'));
+        $this->assertSame('2026-06-08 23:59:59', Rules::feedbackDue('2026-03-01', '2026-03-20 10:00:00'));
         $row = [
-            'date_creation' => '2026-03-01 10:00:00', 'date_acknowledged' => '2026-03-02 10:00:00',
+            'date_creation' => '2026-03-01', 'date_acknowledged' => '2026-03-02 10:00:00',
             'date_feedback' => null,
         ];
         $this->assertSame(Rules::DEADLINE_ON_TIME, Rules::deadlines($row, '2026-04-01 10:00:00')['feedback_state']);
@@ -89,6 +94,12 @@ final class WhistleblowRulesTest extends TestCase
         $this->assertSame(Rules::DEADLINE_OVERDUE, Rules::deadlines($row, '2026-06-03 10:00:00')['feedback_state']);
         $row['date_feedback'] = '2026-05-01 10:00:00';
         $this->assertSame(Rules::DEADLINE_DONE, Rules::deadlines($row, '2026-07-01 10:00:00')['feedback_state']);
+    }
+
+    public function testPublicDateHasNoTimeOfDay(): void
+    {
+        $this->assertSame('2026-03-01', Rules::publicDate((int) strtotime('2026-03-01 14:37:12')));
+        $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', Rules::publicDate());
     }
 
     public function testOverdueOpenReportsComeFirstAndClosedLast(): void

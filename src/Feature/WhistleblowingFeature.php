@@ -55,6 +55,10 @@ final class WhistleblowingFeature implements MenuPagesProvider, PageHelpProvider
                         . '(security, fraud, harassment...) without an account and without giving their name, '
                         . 'then follow the answers with the code they received.',
                     'grcmanager'
+                ) . ' ' . __(
+                    'Dates written by the author keep only the day, never the time: an exact time could be '
+                        . 'matched with the logs of the web server or of the network and point to the author.',
+                    'grcmanager'
                 ),
                 'expected'  => __(
                     'Acknowledge each report within 7 days, then give the author feedback on the follow-up within '

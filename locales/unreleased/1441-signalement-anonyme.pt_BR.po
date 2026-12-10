@@ -122,6 +122,9 @@ msgstr "Criar o risco"
 msgid "Created from alert report no. %d. The identity of the reporter is not known."
 msgstr "Criado a partir da denúncia n.º %d. A identidade do autor não é conhecida."
 
+msgid "Dates written by the author keep only the day, never the time: an exact time could be matched with the logs of the web server or of the network and point to the author."
+msgstr "As datas escritas pelo autor (recebimento, mensagens) guardam apenas o dia, nunca a hora: uma hora exata poderia ser cruzada com os registros do servidor web ou da rede e apontar o autor."
+
 msgid "Do not write your name or details that only you could know, unless you choose to."
 msgstr "Não escreva seu nome nem detalhes que só você poderia saber, a menos que escolha fazê-lo."
 
