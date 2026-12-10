@@ -135,6 +135,8 @@ parameters:
         - src/Services/Incident/SophosCentralConfig.php
         # Issue #850 : réglages du connecteur ESET PROTECT (Config, GLPIKey), même raison.
         - src/Services/Incident/EsetProtectConfig.php
+        # Issue #1442 : réglages du connecteur Dependency-Track (Config, GLPIKey), même raison.
+        - src/Services/DependencyTrack/DependencyTrackConfig.php
         # Issue #850 : rapprochement des postes EDR (classe Computer du cœur) et circuit commun des
         # propositions (trait utilisé par les classes CommonDBTM des connecteurs), même raison.
         - src/Services/Incident/Edr/EdrComputerMatcher.php
