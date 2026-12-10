@@ -72,8 +72,6 @@ final class AttackSurfaceBlock extends ConfigBlock
                 'service_url'  => ExternalAttackSurface::SERVICE_URL,
                 'domains'      => ExternalAttackSurface::domainRows(),
                 'can_edit'     => (bool) Session::haveRight('config', UPDATE),
-                // Issue #1444 : page des résultats, ouverte d'ici même quand le menu la masque.
-                'page_url'     => ExternalAttackSurface::canView() ? ExternalAttackSurface::getSearchURL() : '',
             ],
         ];
     }

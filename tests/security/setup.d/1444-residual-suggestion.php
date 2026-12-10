@@ -4,7 +4,7 @@
  * Issue #1444 : cotation résiduelle proposée. Fragment inclus par tests/security/setup.php (jeu de
  * données).
  *
- * - un risque accepté dans A, sans propriétaire, lié à la mesure A.7.14 de la SoA de son entité dont
+ * - un risque accepté dans A, sans propriétaire, lié à la mesure A.8.20 de la SoA de son entité dont
  *   le dernier test est inefficace : alerte « mesure en échec » et proposition à accepter ;
  * - le même dans B, jamais montré aux profils de A.
  */
@@ -12,9 +12,11 @@
 // SoA créées plus tôt dans le jeu de données : relire la liste des entités qui ont la leur.
 \GlpiPlugin\Grcmanager\EntityPerimeter::reset();
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
-    // Mesure A.7.14 de la SoA qui s'applique à l'entité (la sienne, sinon celle de la racine), avec un
-    // dernier test inefficace.
-    $suggestionControl = \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode((int) $entity)['A.7.14'] ?? 0;
+    // Mesure A.8.20 de la SoA qui s'applique à l'entité (la sienne, sinon celle de la racine), avec un
+    // dernier test inefficace. A.8.20 porte aussi la preuve de la surface d'attaque (#856) : la fiche de
+    // la mesure, atteinte depuis l'onglet du risque, garde le lien vers front/attacksurface.php pour le
+    // parcours des pages (5 variantes au plus par page).
+    $suggestionControl = \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode((int) $entity)['A.8.20'] ?? 0;
     if ($suggestionControl > 0) {
         $insertOnce('glpi_plugin_grcmanager_controltests', [
             'plugin_grcmanager_controls_id' => $suggestionControl, 'test_date' => '2026-11-02',
