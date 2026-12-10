@@ -47,10 +47,10 @@ final class PptxSlide
     public function text(int $x, int $y, int $width, int $height, array $paragraphs, array $options = []): self
     {
         $id = $this->nextId++;
-        $fill = isset($options['fill']) && $options['fill'] !== null
+        $fill = isset($options['fill'])
             ? '<a:solidFill><a:srgbClr val="' . self::color($options['fill']) . '"/></a:solidFill>'
             : '<a:noFill/>';
-        $line = isset($options['border']) && $options['border'] !== null
+        $line = isset($options['border'])
             ? '<a:ln w="12700"><a:solidFill><a:srgbClr val="' . self::color($options['border'])
                 . '"/></a:solidFill></a:ln>'
             : '<a:ln><a:noFill/></a:ln>';

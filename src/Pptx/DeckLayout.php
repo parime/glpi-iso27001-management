@@ -29,7 +29,7 @@ final class DeckLayout
 {
     /** Teintes des cartes et des cases : fond, texte. */
     public const TONES = [
-        'neutral' => ['EEF2F7', '1F2A44'],
+        'secondary' => ['EEF2F7', '1F2A44'],
         'success' => ['D4F4E2', '1E6B34'],
         'warning' => ['FDF0CF', '7A4E00'],
         'danger'  => ['FBD9D3', '9B1C1C'],
@@ -127,7 +127,7 @@ final class DeckLayout
         $gap = 0.25;
         $width = (12.33 - ($perRow - 1) * $gap) / $perRow;
         foreach (array_values($tiles) as $i => $tile) {
-            [$fill, $color] = self::TONES[$tile['tone'] ?? 'neutral'] ?? self::TONES['neutral'];
+            [$fill, $color] = self::TONES[$tile['tone'] ?? 'secondary'] ?? self::TONES['secondary'];
             $x = 0.5 + ($i % $perRow) * ($width + $gap);
             $y = $top + intdiv($i, $perRow) * ($height + $gap);
             $paragraphs = [
@@ -183,7 +183,7 @@ final class DeckLayout
             if ($page === []) {
                 $slide->text(self::in(0.5), self::in($top), self::in(12.33), self::in(0.8), [
                     ['text' => $empty, 'size' => 18, 'color' => self::MUTED],
-                ], ['fill' => self::TONES['neutral'][0], 'anchor' => 'ctr', 'round' => true]);
+                ], ['fill' => self::TONES['secondary'][0], 'anchor' => 'ctr', 'round' => true]);
                 continue;
             }
             $slide->table(self::in(0.5), self::in($top), $columns, array_merge([$header], $page), self::in(0.48), 13);

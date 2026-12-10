@@ -70,21 +70,21 @@ final class PptxExportTest extends GrcmanagerIntegrationTestCase
         $today = date('Y-m-d');
         $riskId = $this->risk('Risque fictif 1451 comite', 'certain', 'critical');
         $this->assertGreaterThan(0, (int) (new RiskTreatmentAction())->add([
-            'plugin_grcmanager_risks_id' => $riskId, 'description' => 'Action fictive 1451 en retard',
+            'plugin_grcmanager_risks_id' => $riskId, 'description' => 'Action fictive 1451 a replanifier',
             'status' => 'planned', 'due_date' => date('Y-m-d', strtotime('-3 days')),
         ]));
 
         $quarter = RiskCommitteeRules::quarterOf($today);
         $report = RiskCommitteeReport::report(0, $quarter, $today);
         $overdue = RiskCommitteeDeck::overdueActions(['entities_id' => RiskIndicator::perimeter(0)], $today);
-        $this->assertContains('Action fictive 1451 en retard', array_column($overdue, 'description'));
+        $this->assertContains('Action fictive 1451 a replanifier', array_column($overdue, 'description'));
 
         $writer = RiskCommitteeDeck::build($report, $overdue);
         $slides = $this->slides($writer);
         // Titre, chiffres clés, KRI, deux cartes (risques SI et fournisseurs), actions, décisions.
         $this->assertGreaterThanOrEqual(7, count($slides));
         $this->assertStringContainsString((string) $report['entity'], $slides[0]);
-        $this->assertStringContainsString('Action fictive 1451 en retard', implode("\n", $slides));
+        $this->assertStringContainsString('Action fictive 1451 a replanifier', implode("\n", $slides));
         $this->assertStringContainsString('Risque fictif 1451 comite', implode("\n", $slides));
     }
 

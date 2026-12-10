@@ -116,7 +116,7 @@ final class RiskCommitteeDeck
             $tiles[] = [
                 'label' => __('Open risks', 'grcmanager'),
                 'value' => (string) $data['open']['value'],
-                'tone'  => 'neutral',
+                'tone'  => 'secondary',
                 'hint'  => $registerTitle . self::deltaText($data['open'], $report),
             ];
             $severe = self::severe($data);
@@ -164,7 +164,7 @@ final class RiskCommitteeDeck
         foreach ($report['kris'] as $kri) {
             $status = (string) ($kri['status']['class'] ?? '');
             $tone = str_contains($status, 'red') ? 'danger' : (str_contains($status, 'orange') ? 'warning'
-                : (str_contains($status, 'green') ? 'success' : 'neutral'));
+                : (str_contains($status, 'green') ? 'success' : 'secondary'));
             $rows[] = [
                 (string) $kri['name'],
                 ['text' => self::value($kri['value'], (string) $kri['unit']), 'align' => 'r'],

@@ -156,7 +156,7 @@ final class ManagementReviewDeck
         $tones = ['on_track' => 'success', 'achieved' => 'success', 'at_risk' => 'warning', 'missed' => 'danger'];
         $rows = [];
         foreach ($objectives['objectives'] as $objective) {
-            $tone = $tones[$objective['status']] ?? 'neutral';
+            $tone = $tones[$objective['status']] ?? 'secondary';
             $rows[] = [
                 (string) $objective['title'],
                 ['text' => (string) $objective['status_label'], 'bold' => true,
