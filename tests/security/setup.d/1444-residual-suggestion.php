@@ -4,20 +4,24 @@
  * Issue #1444 : cotation résiduelle proposée. Fragment inclus par tests/security/setup.php (jeu de
  * données).
  *
- * - un risque accepté dans A, sans propriétaire, lié à la mesure A.7.14 de la SoA racine dont le
- *   dernier test est inefficace : alerte « mesure en échec » et proposition à accepter ;
+ * - un risque accepté dans A, sans propriétaire, lié à la mesure A.7.14 de la SoA de son entité dont
+ *   le dernier test est inefficace : alerte « mesure en échec » et proposition à accepter ;
  * - le même dans B, jamais montré aux profils de A.
  */
 
-$suggestionControl = \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode(0)['A.7.14'] ?? 0;
-if ($suggestionControl > 0) {
-    $insertOnce('glpi_plugin_grcmanager_controltests', [
-        'plugin_grcmanager_controls_id' => $suggestionControl, 'test_date' => '2026-11-02',
-        'method' => 'inspection', 'result' => 'ineffective', 'users_id' => 2, 'users_id_recorder' => 2,
-        'review_status' => '', 'comment' => 'Test securite echec 1444', 'date_creation' => '2026-11-02 10:00:00',
-    ]);
-}
+// SoA créées plus tôt dans le jeu de données : relire la liste des entités qui ont la leur.
+\GlpiPlugin\Grcmanager\EntityPerimeter::reset();
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    // Mesure A.7.14 de la SoA qui s'applique à l'entité (la sienne, sinon celle de la racine), avec un
+    // dernier test inefficace.
+    $suggestionControl = \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode((int) $entity)['A.7.14'] ?? 0;
+    if ($suggestionControl > 0) {
+        $insertOnce('glpi_plugin_grcmanager_controltests', [
+            'plugin_grcmanager_controls_id' => $suggestionControl, 'test_date' => '2026-11-02',
+            'method' => 'inspection', 'result' => 'ineffective', 'users_id' => 2, 'users_id_recorder' => 2,
+            'review_status' => '', 'comment' => 'Test securite echec 1444', 'date_creation' => '2026-11-02 10:00:00',
+        ]);
+    }
     $riskKey = 'suggestion_risk_' . $suffix;
     $ids[$riskKey] = $add(new \GlpiPlugin\Grcmanager\Risk(), [
         'title'       => 'Risque propose securite ' . $suffix,
