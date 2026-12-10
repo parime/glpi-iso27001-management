@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d setting changed (see the audit log)."
+msgid_plural "%d settings changed (see the audit log)."
+msgstr[0] "%d setting changed (see the audit log)."
+msgstr[1] "%d settings changed (see the audit log)."
+
+msgid "Apply the ticked lines"
+msgstr "Apply the ticked lines"
+
+msgid "Back to the configuration"
+msgstr "Back to the configuration"
+
+msgid "Cancel the import"
+msgstr "Cancel the import"
+
+msgid "Changes proposed"
+msgstr "Changes proposed"
+
+msgid "Changes proposed: %d"
+msgstr "Changes proposed: %d"
+
+msgid "Check the differences"
+msgstr "Check the differences"
+
+msgid "Choose a settings file (.yaml) exported by GRC Manager."
+msgstr "Choose a settings file (.yaml) exported by GRC Manager."
+
+msgid "Differences shown before applying"
+msgstr "Differences shown before applying"
+
+msgid "Each change in the audit log"
+msgstr "Each change in the audit log"
+
+msgid "Export the settings"
+msgstr "Export the settings"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Identical settings: %d"
+msgstr "Identical settings: %d"
+
+msgid "Import a settings file"
+msgstr "Import a settings file"
+
+msgid "Invalid value for this setting"
+msgstr "Invalid value for this setting"
+
+msgid "Lines refused (never applied)"
+msgstr "Lines refused (never applied)"
+
+msgid "Lines refused: %d"
+msgstr "Lines refused: %d"
+
+msgid "Import page, step by step"
+msgstr "Import page, step by step"
+
+msgid "No secret in the file"
+msgstr "No secret in the file"
+
+msgid "Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied."
+msgstr "Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied."
+
+msgid "Other matrix size: change it with the dedicated screen first"
+msgstr "Other matrix size: change it with the dedicated screen first"
+
+msgid "Passwords, tokens and keys are replaced by a marker: importing the file keeps the value in place."
+msgstr "Passwords, tokens and keys are replaced by a marker: importing the file keeps the value in place."
+
+msgid "Save the settings of GRC Manager in a readable file, to keep their versions, have them reviewed or copy them from a test instance to production. The file covers the risk matrix, delays and thresholds, enabled modules and connector settings."
+msgstr "Save the settings of GRC Manager in a readable file, to keep their versions, have them reviewed or copy them from a test instance to production. The file covers the risk matrix, delays and thresholds, enabled modules and connector settings."
+
+msgid "Secret: enter it in its own screen, never in a file"
+msgstr "Secret: enter it in its own screen, never in a file"
+
+msgid "Secrets kept: %d"
+msgstr "Secrets kept: %d"
+
+msgid "Send the file"
+msgstr "Send the file"
+
+msgid "Setting"
+msgstr "Setting"
+
+msgid "Settings file (YAML)"
+msgstr "Settings file (YAML)"
+
+msgid "Show the differences"
+msgstr "Show the differences"
+
+msgid "Technical state kept by the plugin, not a setting"
+msgstr "Technical state kept by the plugin, not a setting"
+
+msgid "The file holds the same settings as this instance: nothing to apply."
+msgstr "The file holds the same settings as this instance: nothing to apply."
+
+msgid "The file is larger than %d KB."
+msgstr "The file is larger than %d KB."
+
+msgid "The file is too large or too deeply nested."
+msgstr "The file is too large or too deeply nested."
+
+msgid "The group or entity does not exist on this instance"
+msgstr "The group or entity does not exist on this instance"
+
+msgid "This is not a GRC Manager settings file (format 1)."
+msgstr "This is not a GRC Manager settings file (format 1)."
+
+msgid "Unknown key: it is not a setting of this instance"
+msgstr "Unknown key: it is not a setting of this instance"
+
+msgid "Value in the file"
+msgstr "Value in the file"
+
+msgid "YAML file of %d KB at most, exported by GRC Manager."
+msgstr "YAML file of %d KB at most, exported by GRC Manager."
+
+msgid "You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers."
+msgstr "You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers."

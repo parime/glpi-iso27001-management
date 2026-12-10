@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%d setting changed (see the audit log)."
+msgid_plural "%d settings changed (see the audit log)."
+msgstr[0] "%d ustawienie zmienione (zob. dziennik audytu)."
+msgstr[1] "%d ustawienia zmienione (zob. dziennik audytu)."
+msgstr[2] "%d ustawień zmienionych (zob. dziennik audytu)."
+
+msgid "Apply the ticked lines"
+msgstr "Zastosuj zaznaczone wiersze"
+
+msgid "Back to the configuration"
+msgstr "Powrót do konfiguracji"
+
+msgid "Cancel the import"
+msgstr "Anuluj import"
+
+msgid "Changes proposed"
+msgstr "Proponowane zmiany"
+
+msgid "Changes proposed: %d"
+msgstr "Proponowane zmiany: %d"
+
+msgid "Check the differences"
+msgstr "Sprawdź różnice"
+
+msgid "Choose a settings file (.yaml) exported by GRC Manager."
+msgstr "Wybierz plik ustawień (.yaml) wyeksportowany przez GRC Manager."
+
+msgid "Differences shown before applying"
+msgstr "Różnice pokazywane przed zastosowaniem"
+
+msgid "Each change in the audit log"
+msgstr "Każda zmiana w dzienniku audytu"
+
+msgid "Export the settings"
+msgstr "Eksportuj ustawienia"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "Identical settings: %d"
+msgstr "Identyczne ustawienia: %d"
+
+msgid "Import a settings file"
+msgstr "Importuj plik ustawień"
+
+msgid "Invalid value for this setting"
+msgstr "Nieprawidłowa wartość tego ustawienia"
+
+msgid "Lines refused (never applied)"
+msgstr "Odrzucone wiersze (nigdy nie stosowane)"
+
+msgid "Lines refused: %d"
+msgstr "Odrzucone wiersze: %d"
+
+msgid "Import page, step by step"
+msgstr "Strona importu, krok po kroku"
+
+msgid "No secret in the file"
+msgstr "Brak sekretów w pliku"
+
+msgid "Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied."
+msgstr "Wysłanie pliku niczego nie zmienia: najpierw pokazywane są różnice, wiersz po wierszu, a stosowane są tylko zaznaczone wiersze."
+
+msgid "Other matrix size: change it with the dedicated screen first"
+msgstr "Inny rozmiar macierzy: najpierw zmień go na dedykowanym ekranie"
+
+msgid "Passwords, tokens and keys are replaced by a marker: importing the file keeps the value in place."
+msgstr "Hasła, tokeny i klucze są zastępowane znacznikiem: import pliku zachowuje obecną wartość."
+
+msgid "Save the settings of GRC Manager in a readable file, to keep their versions, have them reviewed or copy them from a test instance to production. The file covers the risk matrix, delays and thresholds, enabled modules and connector settings."
+msgstr "Zapisz ustawienia GRC Manager w czytelnym pliku, aby przechowywać ich wersje, zlecić ich przegląd lub skopiować je z instancji testowej do produkcyjnej. Plik obejmuje macierz ryzyka, terminy i progi, włączone moduły oraz ustawienia konektorów."
+
+msgid "Secret: enter it in its own screen, never in a file"
+msgstr "Sekret: wpisz go na jego ekranie, nigdy w pliku"
+
+msgid "Secrets kept: %d"
+msgstr "Zachowane sekrety: %d"
+
+msgid "Send the file"
+msgstr "Wyślij plik"
+
+msgid "Setting"
+msgstr "Ustawienie"
+
+msgid "Settings file (YAML)"
+msgstr "Plik ustawień (YAML)"
+
+msgid "Show the differences"
+msgstr "Pokaż różnice"
+
+msgid "Technical state kept by the plugin, not a setting"
+msgstr "Stan techniczny prowadzony przez wtyczkę, nie ustawienie"
+
+msgid "The file holds the same settings as this instance: nothing to apply."
+msgstr "Plik zawiera te same ustawienia co ta instancja: nie ma nic do zastosowania."
+
+msgid "The file is larger than %d KB."
+msgstr "Plik jest większy niż %d KB."
+
+msgid "The file is too large or too deeply nested."
+msgstr "Plik jest zbyt duży lub zbyt głęboko zagnieżdżony."
+
+msgid "The group or entity does not exist on this instance"
+msgstr "Grupa lub jednostka nie istnieje w tej instancji"
+
+msgid "This is not a GRC Manager settings file (format 1)."
+msgstr "To nie jest plik ustawień GRC Manager (format 1)."
+
+msgid "Unknown key: it is not a setting of this instance"
+msgstr "Nieznany klucz: to nie jest ustawienie tej instancji"
+
+msgid "Value in the file"
+msgstr "Wartość w pliku"
+
+msgid "YAML file of %d KB at most, exported by GRC Manager."
+msgstr "Plik YAML o rozmiarze najwyżej %d KB, wyeksportowany przez GRC Manager."
+
+msgid "You can view the differences, but applying them also requires the rights to update the general configuration of GLPI and the sensitive registers."
+msgstr "Możesz zobaczyć różnice, ale ich zastosowanie wymaga także uprawnień do zmiany ogólnej konfiguracji GLPI i rejestrów wrażliwych."
