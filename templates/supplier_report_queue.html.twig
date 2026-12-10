@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1445 : file de tri des signalements des fournisseurs. Pour chaque déclaration nouvelle :
+   créer un risque fournisseur, créer un incident de sécurité, la rattacher à un risque fournisseur
+   existant (non modifié) ou la rejeter avec un motif. Rien n'est créé sans un de ces clics. #}
+<div class="container-fluid my-2">
+   <div class="card mb-3">
+      <div class="card-header">
+         <h2 class="card-title"><i class="ti ti-speakerphone me-2"></i>{{ _n('Supplier report', 'Supplier reports', 2, 'grcmanager') }}{% if supplier_name %} : {{ supplier_name }}{% endif %}</h2>
+         <div class="card-actions">
+            {% if suppliers_id > 0 %}
+               <a class="btn btn-sm btn-outline-secondary" href="{{ action }}"><i class="ti ti-list me-1"></i>{{ __('All suppliers', 'grcmanager') }}</a>
+            {% endif %}
+         </div>
+      </div>
+      <div class="card-body">
+         <div class="d-flex flex-wrap gap-2" id="grc-supplierreport-filters">
+            {% set extra = suppliers_id > 0 ? '&suppliers_id=' ~ suppliers_id : '' %}
+            {% for f in filters %}
+               <a href="{{ action }}?status={{ f.key }}{{ extra }}" class="badge {{ f.class }} text-decoration-none fs-5{% if filter == f.key %} border border-2{% endif %}"><i class="ti {{ f.icon }} me-1"></i>{{ f.label }} : {{ f.count }}</a>
+            {% endfor %}
+            <a href="{{ action }}?status=all{{ extra }}" class="badge bg-secondary-subtle text-secondary-emphasis text-decoration-none fs-5{% if filter == 'all' %} border border-2{% endif %}"><i class="ti ti-list me-1"></i>{{ __('All', 'grcmanager') }} : {{ total }}</a>
+         </div>
+         <p class="text-muted small mt-3 mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('To let a supplier report, open its record in Management > Suppliers, tab "Supplier reports", and send it the link created there.', 'grcmanager') }} <a href="{{ suppliers_url }}">{{ __('Open the suppliers', 'grcmanager') }}</a></p>
+         {% if not can_triage %}
+            <p class="text-muted small mt-2 mb-0"><i class="ti ti-lock me-1"></i>{{ __('Read only: triaging requires the right to create and update supplier risks.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if rows is empty %}
+      <div class="alert alert-success" id="grc-supplierreport-empty"><i class="ti ti-circle-check me-1"></i>{{ __('No report in this list.', 'grcmanager') }}</div>
+   {% endif %}
+   {% for row in rows %}
+      <div class="card mb-3 grc-supplierreport-row" id="grc-supplierreport-{{ row.id }}">
+         <div class="card-header">
+            <div>
+               <h2 class="card-title mb-1"><i class="ti {{ row.kind_icon }} me-2"></i>{{ row.name }}</h2>
+               <div class="text-muted small">
+                  <i class="ti ti-truck me-1"></i><a href="{{ row.supplier_url }}">{{ row.supplier }}</a> · <i class="ti ti-calendar me-1"></i>{{ row.date_text }} · <i class="ti ti-building me-1"></i>{{ row.entity }}
+                  {% if row.contact %} · <i class="ti ti-address-book me-1"></i>{{ row.contact }}{% endif %}
+               </div>
+            </div>
+            <div class="card-actions d-flex flex-wrap gap-1">
+               <span class="badge {{ row.kind_class }}"><i class="ti {{ row.kind_icon }} me-1"></i>{{ row.kind_label }}</span>
+               <span class="badge {{ row.severity_class }}" title="{{ __('Seriousness as felt by the supplier', 'grcmanager') }}"><i class="ti ti-gauge me-1"></i>{{ row.severity_label }}</span>
+               <span class="badge {{ row.status_class }}"><i class="ti {{ row.status_icon }} me-1"></i>{{ row.status_label }}</span>
+            </div>
+         </div>
+         <div class="card-body">
+            <div class="alert alert-warning py-2 small"><i class="ti ti-alert-circle me-1"></i>{{ __('Statement sent by the supplier: to be checked, it is not evidence.', 'grcmanager') }}</div>
+            <p class="grc-supplierreport-description">{{ row.description|nl2br }}</p>
+            {% if not row.is_new %}
+               <div class="border-top pt-2 small">
+                  <i class="ti ti-gavel me-1"></i>{{ __('Decided by %1$s on %2$s', 'grcmanager')|format(row.decider, row.decision_text) }}
+                  {% if row.result %} · <i class="ti ti-external-link me-1"></i><a href="{{ row.result.url }}">{{ row.result.name }}</a>{% endif %}
+                  {% if row.comment %}<div class="mt-1"><i class="ti ti-message-circle me-1"></i>{{ row.comment|nl2br }}</div>{% endif %}
+               </div>
+            {% elseif can_triage %}
+               <div class="row g-3 border-top pt-3">
+                  <form method="post" action="{{ action }}" class="col-lg-3">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ row.id }}">
+                     <h3 class="h4"><i class="ti ti-truck text-success me-1"></i>{{ __('Create a supplier risk', 'grcmanager') }}</h3>
+                     <p class="text-muted small">{{ __('Adds a risk on this supplier with this title and description, to be completed (owner, likelihood, impact).', 'grcmanager') }}</p>
+                     <label class="form-label" for="grc-sr-risk-note-{{ row.id }}">{{ __('Internal note (optional)', 'grcmanager') }}</label>
+                     <textarea class="form-control mb-2" id="grc-sr-risk-note-{{ row.id }}" name="decision_comment" rows="2" maxlength="{{ reason_max }}"></textarea>
+                     <button type="submit" name="decide" value="risk_created" class="btn btn-success"><i class="ti ti-truck me-1"></i>{{ __('Create the risk', 'grcmanager') }}</button>
+                  </form>
+                  <form method="post" action="{{ action }}" class="col-lg-3">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ row.id }}">
+                     <h3 class="h4"><i class="ti ti-flame text-orange me-1"></i>{{ __('Create a security incident', 'grcmanager') }}</h3>
+                     <p class="text-muted small">{{ __('Opens a security incident linked to this supplier, with this title and description, to be qualified.', 'grcmanager') }}</p>
+                     {% if can_create_incident %}
+                        <label class="form-label" for="grc-sr-inc-note-{{ row.id }}">{{ __('Internal note (optional)', 'grcmanager') }}</label>
+                        <textarea class="form-control mb-2" id="grc-sr-inc-note-{{ row.id }}" name="decision_comment" rows="2" maxlength="{{ reason_max }}"></textarea>
+                        <button type="submit" name="decide" value="incident_created" class="btn btn-danger"><i class="ti ti-flame me-1"></i>{{ __('Create the incident', 'grcmanager') }}</button>
+                     {% else %}
+                        <p class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Requires the right to create security incidents.', 'grcmanager') }}</p>
+                     {% endif %}
+                  </form>
+                  <form method="post" action="{{ action }}" class="col-lg-3">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ row.id }}">
+                     <h3 class="h4"><i class="ti ti-git-merge text-info me-1"></i>{{ __('Link to an existing supplier risk', 'grcmanager') }}</h3>
+                     <p class="text-muted small">{{ __('The risk is already known: the report is kept as a trace, the risk is not changed.', 'grcmanager') }}</p>
+                     {% if row.targets is empty %}
+                        <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('No open risk for this supplier.', 'grcmanager') }}</p>
+                     {% else %}
+                        <label class="form-label" for="grc-sr-target-{{ row.id }}">{{ __('Existing risk', 'grcmanager') }}</label>
+                        <select class="form-select mb-2" id="grc-sr-target-{{ row.id }}" name="plugin_grcmanager_supplierrisks_id" required>
+                           <option value="">{{ __('Choose a risk', 'grcmanager') }}</option>
+                           {% for id, title in row.targets %}<option value="{{ id }}">{{ title }}</option>{% endfor %}
+                        </select>
+                        <label class="form-label" for="grc-sr-merge-note-{{ row.id }}">{{ __('Internal note (optional)', 'grcmanager') }}</label>
+                        <textarea class="form-control mb-2" id="grc-sr-merge-note-{{ row.id }}" name="decision_comment" rows="2" maxlength="{{ reason_max }}"></textarea>
+                        <button type="submit" name="decide" value="merged" class="btn btn-info"><i class="ti ti-git-merge me-1"></i>{{ __('Link', 'grcmanager') }}</button>
+                     {% endif %}
+                  </form>
+                  <form method="post" action="{{ action }}" class="col-lg-3">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="id" value="{{ row.id }}">
+                     <h3 class="h4"><i class="ti ti-circle-x text-danger me-1"></i>{{ __('Reject', 'grcmanager') }}</h3>
+                     <p class="text-muted small">{{ __('Out of scope, duplicate or unfounded. The reason is kept for the audit; the supplier is not informed.', 'grcmanager') }}</p>
+                     <label class="form-label required" for="grc-sr-rej-{{ row.id }}">{{ __('Reason for the rejection', 'grcmanager') }}</label>
+                     <textarea class="form-control mb-2" id="grc-sr-rej-{{ row.id }}" name="decision_comment" rows="2" maxlength="{{ reason_max }}" required></textarea>
+                     <button type="submit" name="decide" value="rejected" class="btn btn-outline-danger"><i class="ti ti-circle-x me-1"></i>{{ __('Reject', 'grcmanager') }}</button>
+                  </form>
+               </div>
+            {% endif %}
+         </div>
+      </div>
+   {% endfor %}
+</div>

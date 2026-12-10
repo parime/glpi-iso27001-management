@@ -1,0 +1,98 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1445 : page publique du signalement par un fournisseur (front/supplierreport.public.php),
+   sans session GLPI ni script. Elle ne montre ni entité, ni utilisateur, ni nom du fournisseur ; le
+   rattachement au fournisseur vient du lien, jamais du formulaire. Aucune pièce jointe. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex, nofollow">
+   <title>{{ __('Report a risk or an incident', 'grcmanager') }}</title>
+   <link rel="stylesheet" href="{{ css_path('lib/base.css') }}">
+   <link rel="stylesheet" href="{{ css_path('lib/tabler.css') }}">
+</head>
+<body class="bg-light">
+<main class="container py-4" style="max-width: 860px;" id="grc-supplier-report-portal">
+   <h1 class="h2 mb-3"><i class="ti ti-speakerphone me-2"></i>{{ __('Report a risk or an incident', 'grcmanager') }}</h1>
+   {% if state == 'form' %}
+      <div class="alert alert-info">
+         <h2 class="h4 alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this page for?', 'grcmanager') }}</h2>
+         <div>{{ __('Your customer gave you this personal link so that you can tell them about a security risk or incident that could affect them: a vulnerability in your product, an outage, a data leak, a compromised account... Describe what you know; the security officer of your customer reads each report and gets back to you if needed.', 'grcmanager') }}</div>
+         <div class="mt-2 small">
+            <span class="badge bg-blue-subtle text-blue-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Link valid until %s', 'grcmanager')|format(date_expiration) }}</span>
+            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-send me-1"></i>{{ __('Sendings left: %d', 'grcmanager')|format(remaining) }}</span>
+         </div>
+      </div>
+      {% if errors is not empty %}
+         <div class="alert alert-danger" id="grc-report-errors">
+            <h2 class="h4 alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Nothing was sent yet', 'grcmanager') }}</h2>
+            <ul class="mb-0">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+         </div>
+      {% endif %}
+      <form method="post" id="grc-report-form" class="card">
+         <div class="card-body">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="t" value="{{ token }}">
+            <fieldset class="mb-3">
+               <legend class="form-label required">{{ __('What do you want to report?', 'grcmanager') }}</legend>
+               <div class="form-check">
+                  <input class="form-check-input" type="radio" name="kind" id="grc-report-kind-risk" value="risk" required {{ values.kind == 'risk' ? 'checked' }}>
+                  <label class="form-check-label" for="grc-report-kind-risk"><i class="ti ti-alert-triangle text-warning me-1"></i>{{ __('A risk: something that could happen and affect my customer', 'grcmanager') }}</label>
+               </div>
+               <div class="form-check">
+                  <input class="form-check-input" type="radio" name="kind" id="grc-report-kind-incident" value="incident" {{ values.kind == 'incident' ? 'checked' }}>
+                  <label class="form-check-label" for="grc-report-kind-incident"><i class="ti ti-flame text-danger me-1"></i>{{ __('An incident: something that has happened or is happening', 'grcmanager') }}</label>
+               </div>
+            </fieldset>
+            <div class="mb-3">
+               <label class="form-label required" for="grc-report-name">{{ __('Title', 'grcmanager') }}</label>
+               <input type="text" class="form-control" id="grc-report-name" name="name" maxlength="{{ name_max }}" required value="{{ values.name }}">
+               <div class="form-hint">{{ __('In a few words, for example "Vulnerability in our remote access gateway".', 'grcmanager') }}</div>
+            </div>
+            <div class="mb-3">
+               <label class="form-label required" for="grc-report-description">{{ __('Description', 'grcmanager') }}</label>
+               <textarea class="form-control" id="grc-report-description" name="description" rows="8" maxlength="{{ description_max }}" required>{{ values.description }}</textarea>
+               <div class="form-hint">{{ __('What happened or could happen, since when, which services or data of your customer are concerned, what you have already done. At most %d characters; do not send passwords or personal data that are not needed.', 'grcmanager')|format(description_max) }}</div>
+            </div>
+            <div class="mb-3">
+               <label class="form-label" for="grc-report-severity">{{ __('How serious do you think it is?', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-report-severity" name="severity">
+                  {% for key, label in severities %}
+                     <option value="{{ key }}" {{ values.severity == key ? 'selected' }}>{{ label }}</option>
+                  {% endfor %}
+               </select>
+            </div>
+            <div class="mb-3">
+               <label class="form-label" for="grc-report-contact">{{ __('Who can we contact? (optional)', 'grcmanager') }}</label>
+               <input type="text" class="form-control" id="grc-report-contact" name="contact" maxlength="{{ contact_max }}" value="{{ values.contact }}">
+               <div class="form-hint">{{ __('Name and e-mail address or phone number of the person to contact about this report.', 'grcmanager') }}</div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="grc-report-send"><i class="ti ti-send me-1"></i>{{ __('Send my report', 'grcmanager') }}</button>
+         </div>
+      </form>
+   {% elseif state == 'sent' %}
+      <div class="alert alert-success" id="grc-report-sent"><i class="ti ti-circle-check me-2"></i>{{ __('Thank you: your report was sent. The security officer of your customer will read it and get back to you if needed; you can close this page.', 'grcmanager') }}</div>
+   {% elseif state == 'limit' %}
+      <div class="alert alert-warning" id="grc-report-limit"><i class="ti ti-hourglass me-2"></i>{{ __('Too many requests: wait a few minutes, then try again.', 'grcmanager') }}</div>
+   {% elseif state == 'closed' %}
+      <div class="alert alert-warning" id="grc-report-closed"><i class="ti ti-link-off me-2"></i>{{ __('This link can no longer be used: it has expired, was revoked or was already used. Ask your contact for a new link.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="alert alert-danger" id="grc-report-invalid"><i class="ti ti-link-off me-2"></i>{{ __('This link is not valid. Check that you copied it in full, or ask your contact for a new link.', 'grcmanager') }}</div>
+   {% endif %}
+</main>
+</body>
+</html>

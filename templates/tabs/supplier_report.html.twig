@@ -1,0 +1,122 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1445 : onglet « Signalements du fournisseur » de la fiche Fournisseur de GLPI : lien propre
+   à ce fournisseur (création, état, révocation) et dernières déclarations reçues, triées dans la
+   rubrique Sécurité des fournisseurs. #}
+{% set status_badges = {
+   'active':  ['bg-green-subtle text-green-emphasis', 'ti-link', __('Active', 'grcmanager')],
+   'expired': ['bg-secondary-subtle text-secondary-emphasis', 'ti-clock-off', __('Expired', 'grcmanager')],
+   'revoked': ['bg-red-subtle text-red-emphasis', 'ti-link-off', __('Revoked', 'grcmanager')],
+   'used':    ['bg-blue-subtle text-blue-emphasis', 'ti-checks', __('All sendings used', 'grcmanager')],
+   'closed':  ['bg-secondary-subtle text-secondary-emphasis', 'ti-lock', __('Supplier deleted', 'grcmanager')],
+} %}
+<div class="card" id="grc-supplier-report-tab">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-speakerphone me-1"></i>{{ __('Risk and incident reports from this supplier', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         <a class="btn btn-sm btn-outline-primary" href="{{ queue_url }}" id="grc-supplier-report-queue-link"><i class="ti ti-list-check me-1"></i>{{ __('Triage the reports', 'grcmanager') }}
+            {% if summary.new > 0 %}<span class="badge bg-warning text-warning-fg ms-1">{{ summary.new }}</span>{% endif %}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info">
+         <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h4>
+         <div class="text-secondary">{{ __('Send this supplier a personal link to a page served by GLPI, where it can report a risk or an incident that concerns you, without a GLPI account. The page is tied to this supplier only and shows nothing about you. The link expires, can be used a limited number of times and can be revoked at any time. Each report waits for your triage: you turn it into a supplier risk or a security incident, link it to an existing risk, or reject it.', 'grcmanager') }}</div>
+      </div>
+
+      {% if new_url %}
+         <div class="alert alert-success" id="grc-supplier-report-new">
+            <h4 class="alert-title"><i class="ti ti-copy me-1"></i>{{ __('Link to send to the supplier', 'grcmanager') }}</h4>
+            <input type="text" class="form-control font-monospace" readonly value="{{ new_url }}" id="grc-supplier-report-url" aria-label="{{ __('Link to send to the supplier', 'grcmanager') }}">
+            <div class="form-hint">{{ __('Copy it now: it is shown only once (GLPI keeps only a fingerprint of it). Send it by the means of your choice.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+
+      {% if can_manage %}
+         <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3" id="grc-supplier-report-create">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="suppliers_id" value="{{ suppliers_id }}">
+            <div class="col-auto">
+               <label class="form-label" for="grc-supplier-report-days">{{ __('Valid for (days)', 'grcmanager') }}</label>
+               <input type="number" class="form-control" id="grc-supplier-report-days" name="days" min="1" max="{{ max_days }}" value="{{ default_days }}">
+            </div>
+            <div class="col-auto">
+               <label class="form-label" for="grc-supplier-report-uses">{{ __('Sendings allowed', 'grcmanager') }}</label>
+               <input type="number" class="form-control" id="grc-supplier-report-uses" name="max_uses" min="1" max="{{ max_uses }}" value="{{ default_uses }}">
+            </div>
+            <div class="col-auto">
+               <button type="submit" name="create_link" value="1" class="btn btn-primary"><i class="ti ti-link-plus me-1"></i>{{ __('Create a link', 'grcmanager') }}</button>
+            </div>
+         </form>
+      {% endif %}
+
+      {% if links is not empty %}
+         <h4><i class="ti ti-link me-1"></i>{{ __('Links sent to this supplier', 'grcmanager') }}</h4>
+         <div class="table-responsive mb-3">
+            <table class="table table-sm table-vcenter card-table" id="grc-supplier-report-links">
+               <thead><tr>
+                  <th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Created', 'grcmanager') }}</th><th>{{ __('Expires', 'grcmanager') }}</th>
+                  <th>{{ __('Sendings', 'grcmanager') }}</th><th>{{ __('Openings', 'grcmanager') }}</th><th>{{ __('Created by', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>
+               </tr></thead>
+               <tbody>
+               {% for link in links %}
+                  {% set badge = status_badges[link.status] %}
+                  <tr>
+                     <td><span class="badge {{ badge[0] }}"><i class="ti {{ badge[1] }} me-1"></i>{{ badge[2] }}</span></td>
+                     <td>{{ link.date_creation|formatted_datetime }}</td>
+                     <td>{{ link.date_expiration|formatted_datetime }}</td>
+                     <td>{{ link.uses }} / {{ link.max_uses }}</td>
+                     <td>{{ link.access_count }}{% if link.date_last_access %} <span class="text-muted small">({{ link.date_last_access|formatted_datetime }})</span>{% endif %}</td>
+                     <td>{{ link.author }}</td>
+                     <td class="text-end">
+                        {% if can_manage and link.status == 'active' %}
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="link_id" value="{{ link.id }}">
+                              <button type="submit" name="revoke_link" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-link-off me-1"></i>{{ __('Revoke', 'grcmanager') }}</button>
+                           </form>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+
+      <h4><i class="ti ti-inbox me-1"></i>{{ __('Latest reports received', 'grcmanager') }}</h4>
+      {% if reports is empty %}
+         <p class="text-muted" id="grc-supplier-report-none"><i class="ti ti-circle-check me-1"></i>{{ __('No report received from this supplier.', 'grcmanager') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table" id="grc-supplier-report-list">
+               <thead><tr><th>{{ __('Received on', 'grcmanager') }}</th><th>{{ __('Type', 'grcmanager') }}</th><th>{{ __('Title', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th></tr></thead>
+               <tbody>
+               {% for row in reports %}
+                  <tr>
+                     <td>{{ row.date_text }}</td>
+                     <td><span class="badge {{ row.kind_class }}"><i class="ti {{ row.kind_icon }} me-1"></i>{{ row.kind_label }}</span></td>
+                     <td>{{ row.name }}</td>
+                     <td><span class="badge {{ row.status_class }}"><i class="ti {{ row.status_icon }} me-1"></i>{{ row.status_label }}</span>
+                        {% if row.result %} <a href="{{ row.result.url }}" class="small">{{ row.result.name }}</a>{% endif %}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      <p class="text-muted small mt-3 mb-0"><i class="ti ti-history me-1"></i>{{ __('The creation of a link, each opening, each report received, each revocation and each decision are recorded in the security audit log.', 'grcmanager') }}</p>
+   </div>
+</div>

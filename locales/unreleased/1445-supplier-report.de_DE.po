@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Supplier report"
+msgid_plural "Supplier reports"
+msgstr[0] "Lieferantenmeldung"
+msgstr[1] "Lieferantenmeldungen"
+
+msgid "Supplier risk created"
+msgstr "Lieferantenrisiko erstellt"
+
+msgid "Security incident created"
+msgstr "Sicherheitsvorfall erstellt"
+
+msgid "Linked to an existing supplier risk"
+msgstr "Mit einem bestehenden Lieferantenrisiko verknüpft"
+
+msgid "Choose whether you report a risk or an incident."
+msgstr "Wählen Sie, ob Sie ein Risiko oder einen Vorfall melden."
+
+msgid "The description is too long (%d characters at most)."
+msgstr "Die Beschreibung ist zu lang (höchstens %d Zeichen)."
+
+msgid "The contact is too long (255 characters at most)."
+msgstr "Der Kontakt ist zu lang (höchstens 255 Zeichen)."
+
+msgid "Choose the existing supplier risk to link this report to."
+msgstr "Wählen Sie das bestehende Lieferantenrisiko, mit dem diese Meldung verknüpft werden soll."
+
+msgid "Contact given by the supplier: %s"
+msgstr "Vom Lieferanten angegebener Kontakt: %s"
+
+msgid "Declared by the supplier through its secure link on %1$s (supplier report #%2$d): a statement to be checked, not evidence."
+msgstr "Vom Lieferanten über seinen sicheren Link am %1$s gemeldet (Lieferantenmeldung Nr. %2$d): eine zu prüfende Angabe, kein Nachweis."
+
+msgid "Risks and incidents reported by your suppliers through their secure link, to triage."
+msgstr "Von Ihren Lieferanten über ihren sicheren Link gemeldete Risiken und Vorfälle, zu sichten."
+
+msgid "Triage of the risks and incidents reported by your suppliers and partners through their secure link. A report is a statement to check: it is never evidence and nothing is created or changed until you decide."
+msgstr "Sichtung der Risiken und Vorfälle, die Ihre Lieferanten und Partner über ihren sicheren Link melden. Eine Meldung ist eine zu prüfende Angabe: Sie ist nie ein Nachweis, und nichts wird erstellt oder geändert, bevor Sie entscheiden."
+
+msgid "For each new report, create a supplier risk or a security incident (both linked to the supplier, to be completed), link it to an existing risk of this supplier, or reject it with a reason. Links are created on the supplier record, tab \"Supplier reports\"."
+msgstr "Erstellen Sie für jede neue Meldung ein Lieferantenrisiko oder einen Sicherheitsvorfall (beide mit dem Lieferanten verknüpft, zu vervollständigen), verknüpfen Sie sie mit einem bestehenden Risiko dieses Lieferanten oder lehnen Sie sie mit Begründung ab. Links werden im Lieferantendatensatz erstellt, Registerkarte „Lieferantenmeldungen“."
+
+msgid "ISO/IEC 27001, clause 6.1.2 and controls A.5.19 to A.5.22"
+msgstr "ISO/IEC 27001, Abschnitt 6.1.2 und Maßnahmen A.5.19 bis A.5.22"
+
+msgid "Link created. Copy it now and send it to the supplier: it is shown only once."
+msgstr "Link erstellt. Kopieren Sie ihn jetzt und senden Sie ihn an den Lieferanten: Er wird nur einmal angezeigt."
+
+msgid "Link revoked: it no longer opens the page."
+msgstr "Link widerrufen: Er öffnet die Seite nicht mehr."
+
+msgid "Supplier risk created from the report. Check it and complete its owner, likelihood and impact."
+msgstr "Lieferantenrisiko aus der Meldung erstellt. Prüfen Sie es und ergänzen Sie Verantwortlichen, Wahrscheinlichkeit und Auswirkung."
+
+msgid "Security incident created from the report. Check it and qualify its severity."
+msgstr "Sicherheitsvorfall aus der Meldung erstellt. Prüfen Sie ihn und bewerten Sie seinen Schweregrad."
+
+msgid "Report a risk or an incident"
+msgstr "Ein Risiko oder einen Vorfall melden"
+
+msgid "Your customer gave you this personal link so that you can tell them about a security risk or incident that could affect them: a vulnerability in your product, an outage, a data leak, a compromised account... Describe what you know; the security officer of your customer reads each report and gets back to you if needed."
+msgstr "Ihr Kunde hat Ihnen diesen persönlichen Link gegeben, damit Sie ihm ein Sicherheitsrisiko oder einen Sicherheitsvorfall melden können, der ihn betreffen könnte: eine Schwachstelle in Ihrem Produkt, ein Ausfall, ein Datenleck, ein kompromittiertes Konto... Beschreiben Sie, was Sie wissen; der Sicherheitsverantwortliche Ihres Kunden liest jede Meldung und meldet sich bei Bedarf bei Ihnen."
+
+msgid "What do you want to report?"
+msgstr "Was möchten Sie melden?"
+
+msgid "A risk: something that could happen and affect my customer"
+msgstr "Ein Risiko: etwas, das passieren und meinen Kunden betreffen könnte"
+
+msgid "An incident: something that has happened or is happening"
+msgstr "Einen Vorfall: etwas, das passiert ist oder gerade passiert"
+
+msgid "In a few words, for example \"Vulnerability in our remote access gateway\"."
+msgstr "In wenigen Worten, zum Beispiel „Schwachstelle in unserem Fernzugriffs-Gateway“."
+
+msgid "What happened or could happen, since when, which services or data of your customer are concerned, what you have already done. At most %d characters; do not send passwords or personal data that are not needed."
+msgstr "Was passiert ist oder passieren könnte, seit wann, welche Dienste oder Daten Ihres Kunden betroffen sind, was Sie bereits unternommen haben. Höchstens %d Zeichen; senden Sie keine Passwörter oder unnötige personenbezogene Daten."
+
+msgid "How serious do you think it is?"
+msgstr "Wie schwerwiegend schätzen Sie es ein?"
+
+msgid "Who can we contact? (optional)"
+msgstr "Wen können wir kontaktieren? (optional)"
+
+msgid "Name and e-mail address or phone number of the person to contact about this report."
+msgstr "Name und E-Mail-Adresse oder Telefonnummer der Person, die zu dieser Meldung kontaktiert werden kann."
+
+msgid "Thank you: your report was sent. The security officer of your customer will read it and get back to you if needed; you can close this page."
+msgstr "Danke: Ihre Meldung wurde gesendet. Der Sicherheitsverantwortliche Ihres Kunden wird sie lesen und sich bei Bedarf bei Ihnen melden; Sie können diese Seite schließen."
+
+msgid "All suppliers"
+msgstr "Alle Lieferanten"
+
+msgid "To let a supplier report, open its record in Management > Suppliers, tab \"Supplier reports\", and send it the link created there."
+msgstr "Damit ein Lieferant melden kann, öffnen Sie seinen Datensatz unter Verwaltung > Lieferanten, Registerkarte „Lieferantenmeldungen“, und senden Sie ihm den dort erstellten Link."
+
+msgid "Open the suppliers"
+msgstr "Lieferanten öffnen"
+
+msgid "Read only: triaging requires the right to create and update supplier risks."
+msgstr "Nur Lesen: Zum Sichten ist das Recht erforderlich, Lieferantenrisiken zu erstellen und zu ändern."
+
+msgid "Seriousness as felt by the supplier"
+msgstr "Vom Lieferanten empfundener Schweregrad"
+
+msgid "Statement sent by the supplier: to be checked, it is not evidence."
+msgstr "Vom Lieferanten gesendete Angabe: zu prüfen, kein Nachweis."
+
+msgid "Create a supplier risk"
+msgstr "Ein Lieferantenrisiko erstellen"
+
+msgid "Adds a risk on this supplier with this title and description, to be completed (owner, likelihood, impact)."
+msgstr "Fügt diesem Lieferanten ein Risiko mit diesem Titel und dieser Beschreibung hinzu, zu vervollständigen (Verantwortlicher, Wahrscheinlichkeit, Auswirkung)."
+
+msgid "Internal note (optional)"
+msgstr "Interne Notiz (optional)"
+
+msgid "Create the risk"
+msgstr "Risiko erstellen"
+
+msgid "Create a security incident"
+msgstr "Einen Sicherheitsvorfall erstellen"
+
+msgid "Opens a security incident linked to this supplier, with this title and description, to be qualified."
+msgstr "Eröffnet einen mit diesem Lieferanten verknüpften Sicherheitsvorfall mit diesem Titel und dieser Beschreibung, zu bewerten."
+
+msgid "Create the incident"
+msgstr "Vorfall erstellen"
+
+msgid "Requires the right to create security incidents."
+msgstr "Erfordert das Recht, Sicherheitsvorfälle zu erstellen."
+
+msgid "Link to an existing supplier risk"
+msgstr "Mit einem bestehenden Lieferantenrisiko verknüpfen"
+
+msgid "The risk is already known: the report is kept as a trace, the risk is not changed."
+msgstr "Das Risiko ist bereits bekannt: Die Meldung wird als Nachweisspur behalten, das Risiko wird nicht geändert."
+
+msgid "No open risk for this supplier."
+msgstr "Kein offenes Risiko für diesen Lieferanten."
+
+msgid "Out of scope, duplicate or unfounded. The reason is kept for the audit; the supplier is not informed."
+msgstr "Außerhalb des Geltungsbereichs, doppelt oder unbegründet. Die Begründung wird für das Audit aufbewahrt; der Lieferant wird nicht informiert."
+
+msgid "Supplier deleted"
+msgstr "Lieferant gelöscht"
+
+msgid "Risk and incident reports from this supplier"
+msgstr "Von diesem Lieferanten gemeldete Risiken und Vorfälle"
+
+msgid "Triage the reports"
+msgstr "Meldungen sichten"
+
+msgid "Send this supplier a personal link to a page served by GLPI, where it can report a risk or an incident that concerns you, without a GLPI account. The page is tied to this supplier only and shows nothing about you. The link expires, can be used a limited number of times and can be revoked at any time. Each report waits for your triage: you turn it into a supplier risk or a security incident, link it to an existing risk, or reject it."
+msgstr "Senden Sie diesem Lieferanten einen persönlichen Link zu einer von GLPI bereitgestellten Seite, auf der er Ihnen ohne GLPI-Konto ein Risiko oder einen Vorfall melden kann, der Sie betrifft. Die Seite ist nur an diesen Lieferanten gebunden und zeigt nichts über Sie. Der Link läuft ab, kann begrenzt oft verwendet und jederzeit widerrufen werden. Jede Meldung wartet auf Ihre Sichtung: Sie machen daraus ein Lieferantenrisiko oder einen Sicherheitsvorfall, verknüpfen sie mit einem bestehenden Risiko oder lehnen sie ab."
+
+msgid "Links sent to this supplier"
+msgstr "An diesen Lieferanten gesendete Links"
+
+msgid "Latest reports received"
+msgstr "Zuletzt eingegangene Meldungen"
+
+msgid "No report received from this supplier."
+msgstr "Keine Meldung von diesem Lieferanten eingegangen."
+
+msgid "The creation of a link, each opening, each report received, each revocation and each decision are recorded in the security audit log."
+msgstr "Die Erstellung eines Links, jedes Öffnen, jede eingegangene Meldung, jeder Widerruf und jede Entscheidung werden im Sicherheits-Auditprotokoll erfasst."
+
+msgid "Risk and incident reports from suppliers"
+msgstr "Meldung von Risiken und Vorfällen durch Lieferanten"
+
+msgid "Lets a supplier or a partner report a risk or an incident that concerns you, on a page served by GLPI, without a GLPI account, from a personal link created on its record (Management > Suppliers, tab \"Supplier reports\"). Enable it only if this GLPI can be reached by your suppliers. The link belongs to one supplier, expires, can be used a limited number of times and can be revoked. What the supplier sends is a statement to triage: nothing is created or changed until you decide."
+msgstr "Ermöglicht einem Lieferanten oder Partner, Ihnen auf einer von GLPI bereitgestellten Seite ohne GLPI-Konto ein Risiko oder einen Vorfall zu melden, der Sie betrifft, über einen persönlichen Link, der in seinem Datensatz erstellt wird (Verwaltung > Lieferanten, Registerkarte „Lieferantenmeldungen“). Aktivieren Sie dies nur, wenn Ihre Lieferanten dieses GLPI erreichen können. Der Link gehört zu einem einzigen Lieferanten, läuft ab, kann begrenzt oft verwendet und widerrufen werden. Was der Lieferant sendet, ist eine zu sichtende Angabe: Nichts wird erstellt oder geändert, bevor Sie entscheiden."
+
+msgid "Allow suppliers to report risks and incidents by secure link"
+msgstr "Lieferanten erlauben, Risiken und Vorfälle über einen sicheren Link zu melden"
+
+msgid "Send my report"
+msgstr "Meine Meldung senden"

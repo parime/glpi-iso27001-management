@@ -93,6 +93,13 @@ function plugin_init_grcmanager(): void
         '#^/front/supplierportal\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
+    // Issue #1445 : signalement d'un risque ou d'un incident par un fournisseur, sans compte GLPI ; la
+    // page s'autorise par le jeton du lien (SupplierReport) et la fonction est désactivée par défaut.
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'grcmanager',
+        '#^/front/supplierreport\.public\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
     // Issue #874 : page de confiance publique, sans session ; désactivée par défaut, elle ne montre que
     // les éléments publiés et s'autorise par le jeton d'accès pour les éléments réservés (TrustCenterToken).
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
@@ -450,6 +457,9 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+    // Issue #1445 : onglet « Signalements du fournisseur » (lien sécurisé et déclarations reçues),
+    // montré seulement quand la fonction est activée.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierReport::class, ['addtabon' => [Supplier::class]]);
 
     // Issue #875 : onglet « Posture externe » de l'évaluation d'un fournisseur (lecture passive).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierPosture::class, [
