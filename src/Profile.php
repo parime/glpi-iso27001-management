@@ -143,6 +143,17 @@ class Profile extends CommonGLPI
                 'field'    => TrainingResultsPrivacy::RIGHT,
             ],
             [
+                // Issue #1441 : registre du canal d'alerte anonyme. Accordé à aucun profil par défaut,
+                // Super-Admin compris : seulement aux personnes chargées de traiter les signalements.
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
+                ],
+                'label'    => __('Alert channel reports (anonymous whistleblowing)', 'grcmanager'),
+                'field'    => WhistleblowReport::RIGHTNAME,
+            ],
+            [
                 'itemtype' => PluginGrcmanagerSecurityIncident::class,
                 'label'    => PluginGrcmanagerSecurityIncident::getTypeName(Session::getPluralNumber()),
                 'field'    => Installer::SECURITY_INCIDENT_RIGHT,

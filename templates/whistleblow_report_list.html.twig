@@ -1,0 +1,81 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1441 : registre des signalements du canal d'alerte anonyme. Ouverts d'abord, échéances de
+   la directive (UE) 2019/1937 en badges : accusé de réception sous 7 jours, retour sous 3 mois. #}
+<div class="container-fluid my-2">
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-speakerphone me-2"></i>{{ _n('Alert report', 'Alert reports', 2, 'grcmanager') }}</h3>
+         <div class="card-actions">
+            {% if enabled %}
+               <span class="badge bg-success-subtle text-success-emphasis" id="grc-wb-channel-open"><i class="ti ti-plug-connected me-1"></i>{{ __('Channel open', 'grcmanager') }}</span>
+            {% else %}
+               <span class="badge bg-secondary-subtle text-secondary-emphasis" id="grc-wb-channel-closed"><i class="ti ti-plug-off me-1"></i>{{ __('Channel closed: no new report can be sent', 'grcmanager') }}</span>
+            {% endif %}
+         </div>
+      </div>
+      <div class="card-body">
+         <div class="d-flex flex-wrap gap-2" id="grc-wb-filters">
+            <a href="{{ list_url }}?filter=open" class="badge bg-warning-subtle text-warning-emphasis text-decoration-none fs-5{% if filter == 'open' %} border border-2{% endif %}"><i class="ti ti-inbox me-1"></i>{{ __('Open', 'grcmanager') }} : {{ summary.open }}</a>
+            <a href="{{ list_url }}?filter=closed" class="badge bg-success-subtle text-success-emphasis text-decoration-none fs-5{% if filter == 'closed' %} border border-2{% endif %}"><i class="ti ti-circle-check me-1"></i>{{ __('Closed', 'grcmanager') }} : {{ summary.closed }}</a>
+            <a href="{{ list_url }}?filter=all" class="badge bg-secondary-subtle text-secondary-emphasis text-decoration-none fs-5{% if filter == 'all' %} border border-2{% endif %}"><i class="ti ti-list me-1"></i>{{ __('All', 'grcmanager') }} : {{ summary.open + summary.closed }}</a>
+            {% if summary.overdue > 0 %}
+               <span class="badge bg-danger-subtle text-danger-emphasis fs-5" id="grc-wb-overdue-count"><i class="ti ti-alert-triangle me-1"></i>{{ __('Overdue deadlines: %d', 'grcmanager')|format(summary.overdue) }}</span>
+            {% endif %}
+         </div>
+         {% if enabled %}
+            <p class="text-muted small mt-3 mb-0"><i class="ti ti-link me-1"></i>{{ __('Public address of the channel:', 'grcmanager') }} <span class="user-select-all">{{ public_url }}</span></p>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if rows is empty %}
+      <div class="alert alert-success" id="grc-wb-empty"><i class="ti ti-circle-check me-1"></i>{{ __('No report in this list.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="card">
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table" id="grc-wb-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('No.', 'grcmanager') }}</th>
+                     <th>{{ __('Subject', 'grcmanager') }}</th>
+                     <th>{{ __('Received on', 'grcmanager') }}</th>
+                     <th>{{ __('Status') }}</th>
+                     <th>{{ __('Acknowledgement (7 days)', 'grcmanager') }}</th>
+                     <th>{{ __('Feedback (3 months)', 'grcmanager') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr class="grc-wb-row" id="grc-wb-row-{{ row.id }}">
+                        <td>{{ row.id }}</td>
+                        <td><a href="{{ row.url }}">{{ row.name }}</a><div class="text-muted small">{{ row.category }}</div></td>
+                        <td>{{ row.received }}</td>
+                        <td>
+                           <span class="badge {{ row.status_class }}"><i class="ti {{ row.status_icon }} me-1"></i>{{ row.status_label }}</span>
+                           {% if row.outcome %}<div class="small text-muted mt-1">{{ row.outcome }}</div>{% endif %}
+                        </td>
+                        <td><span class="badge {{ row.ack.class }} grc-wb-ack-{{ row.ack_state }}"><i class="ti {{ row.ack.icon }} me-1"></i>{{ row.ack.label }}</span><div class="small text-muted mt-1">{{ row.ack_due }}</div></td>
+                        <td><span class="badge {{ row.feedback.class }} grc-wb-feedback-{{ row.feedback_state }}"><i class="ti {{ row.feedback.icon }} me-1"></i>{{ row.feedback.label }}</span><div class="small text-muted mt-1">{{ row.feedback_due }}</div></td>
+                        <td>{{ row.entity }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+</div>
