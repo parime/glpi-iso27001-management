@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1440 : escalade des tests automatiques des mesures. #}
+<div class="card mb-3" id="grc-controlautotest-settings">
+  <div class="card-body">
+    <h4><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('Automated tests of the controls', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Automated tests are added on each control ("Automated tests" tab). When a test fails, the owner of its test plan is warned at once; if it is still failing after the number of days below, the CISO group is warned too. 0 never warns the CISO group.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-4">
+        <label class="form-label" for="grc-controlautotest-days">{{ __('Escalate to the CISO group after (days of failure)', 'grcmanager') }}</label>
+        <input type="number" id="grc-controlautotest-days" name="controlautotest_escalation_days" class="form-control" min="0" max="{{ controlautotest_max_days }}" value="{{ controlautotest_escalation_days }}" {{ can_edit_config ? '' : 'disabled' }}>
+      </div>
+      {% if can_edit_config %}
+        <div class="col-md-2">
+          <button type="submit" name="update_controlautotest_settings" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

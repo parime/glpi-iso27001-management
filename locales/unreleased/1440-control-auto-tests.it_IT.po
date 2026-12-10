@@ -1,0 +1,204 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"Check now\" uses the last value recorded for the indicator; the daily automatic action measures it first."
+msgstr "«Verifica ora» usa l'ultimo valore registrato dell'indicatore; l'azione automatica giornaliera lo misura prima."
+
+msgid "%1$d automated test(s) checked, %2$d failed."
+msgstr "%1$d test automatico/i verificato/i, %2$d non superato/i."
+
+msgid "%d%% passed"
+msgstr "%d%% superati"
+
+msgid "Add an automated test"
+msgstr "Aggiungi un test automatico"
+
+msgid "Add the test"
+msgstr "Aggiungi il test"
+
+msgid "An automated test checks this control every day with a risk indicator (KRI): a GLPI saved search, data from a connector or a value entered by hand. Each day, the result (passed or failed) is kept below as evidence that the control is monitored."
+msgstr "Un test automatico verifica questo controllo ogni giorno con un indicatore di rischio (KRI): una ricerca salvata di GLPI, dati di un connettore o un valore inserito a mano. Ogni giorno il risultato (superato o non superato) viene conservato qui sotto come prova che il controllo è monitorato."
+
+msgid "Analyse the cause and decide on the actions that will make the test pass again, then record them in this ticket. Nothing was corrected automatically."
+msgstr "Analizzare la causa e decidere le azioni che faranno superare di nuovo il test, poi registrarle in questo ticket. Nulla è stato corretto automaticamente."
+
+msgid "Automated test %d"
+msgstr "Test automatico %d"
+
+msgid "Automated test added."
+msgstr "Test automatico aggiunto."
+
+msgid "Automated test checked."
+msgstr "Test automatico verificato."
+
+msgid "Automated test failed on control %1$s: %2$s"
+msgstr "Test automatico non superato sul controllo %1$s: %2$s"
+
+msgid "Automated test of a control failed"
+msgstr "Test automatico di un controllo non superato"
+
+msgid "Automated test of a control still failing"
+msgstr "Test automatico di un controllo ancora non superato"
+
+msgid "Automated test saved."
+msgstr "Test automatico salvato."
+
+msgid "Automated test settings saved."
+msgstr "Impostazioni dei test automatici salvate."
+
+msgid "Automated tests are added on each control (\"Automated tests\" tab). When a test fails, the owner of its test plan is warned at once; if it is still failing after the number of days below, the CISO group is warned too. 0 never warns the CISO group."
+msgstr "I test automatici si aggiungono su ogni controllo (scheda «Test automatici»). Quando un test non è superato, il responsabile del suo piano di test viene avvisato subito; se non è ancora superato dopo il numero di giorni indicato sotto, viene avvisato anche il gruppo CISO. 0 non avvisa mai il gruppo CISO."
+
+msgid "Automated tests of the controls"
+msgstr "Test automatici dei controlli"
+
+msgid "Change the test"
+msgstr "Modifica il test"
+
+msgid "Checked by"
+msgstr "Verificato da"
+
+msgid "Checks the automated tests of the controls and warns when one fails"
+msgstr "Verifica i test automatici dei controlli e avvisa quando uno non è superato"
+
+msgid "Choose an indicator you can see, in the entity of the control."
+msgstr "Scegliere un indicatore visibile, nell'entità del controllo."
+
+msgid "Create a risk indicator"
+msgstr "Crea un indicatore di rischio"
+
+msgid "Days of failure"
+msgstr "Giorni di mancato superamento"
+
+msgid "Delete the test"
+msgstr "Elimina il test"
+
+msgid "Delete this automated test and its history? To keep the evidence, pause it instead."
+msgstr "Eliminare questo test automatico e la sua cronologia? Per conservare la prova, metterlo invece in pausa."
+
+msgid "Enter the threshold of the test."
+msgstr "Inserire la soglia del test."
+
+msgid "Escalate to the CISO group after (days of failure)"
+msgstr "Inoltrare al gruppo CISO dopo (giorni di mancato superamento)"
+
+msgid "Escalated to the CISO group"
+msgstr "Inoltrato al gruppo CISO"
+
+msgid "Example: every laptop is encrypted"
+msgstr "Esempio: ogni portatile è cifrato"
+
+msgid "Failing since"
+msgstr "Non superato dal"
+
+msgid "Fix the cause, then check the test again, or open a corrective action."
+msgstr "Correggere la causa e verificare di nuovo il test, oppure aprire un'azione correttiva."
+
+msgid "History (evidence of monitoring)"
+msgstr "Cronologia (prova di monitoraggio)"
+
+msgid "Indicator read"
+msgstr "Indicatore letto"
+
+msgid "Indicator reserved to the people who can see it"
+msgstr "Indicatore riservato alle persone che possono vederlo"
+
+msgid "No automated test on this control yet."
+msgstr "Ancora nessun test automatico su questo controllo."
+
+msgid "No check recorded yet."
+msgstr "Ancora nessuna verifica registrata."
+
+msgid "No indicator you can see in the entity of this control. An automated test reads a risk indicator (KRI): create one first, from a saved search, a connector or values entered by hand."
+msgstr "Nessun indicatore visibile nell'entità di questo controllo. Un test automatico legge un indicatore di rischio (KRI): crearne prima uno, da una ricerca salvata, un connettore o valori inseriti a mano."
+
+msgid "No owner of the test plan yet: choose one in the \"Effectiveness tests\" tab."
+msgstr "Ancora nessun responsabile del piano di test: sceglierne uno nella scheda «Test di efficacia»."
+
+msgid "Not measured: the indicator has no value yet, or no threshold for this condition. Record a value or set its orange and red thresholds on the indicator."
+msgstr "Non misurato: l'indicatore non ha ancora un valore, o non ha una soglia per questa condizione. Registrare un valore o impostare le soglie arancione e rossa sull'indicatore."
+
+msgid "Nothing is corrected automatically: a ticket or a corrective action is only created when you click."
+msgstr "Nulla viene corretto automaticamente: un ticket o un'azione correttiva viene creato solo quando si fa clic."
+
+msgid "Nothing was corrected automatically. Open the \"Automated tests\" tab of the control to see the history, then create a ticket or a non-conformity if needed."
+msgstr "Nulla è stato corretto automaticamente. Aprire la scheda «Test automatici» del controllo per vedere la cronologia, poi creare un ticket o una non conformità se necessario."
+
+msgid "Open a non-conformity (corrective action)"
+msgstr "Apri una non conformità (azione correttiva)"
+
+msgid "Open ticket"
+msgstr "Ticket aperto"
+
+msgid "Owner of the test plan: %s"
+msgstr "Responsabile del piano di test: %s"
+
+msgid "Paused"
+msgstr "In pausa"
+
+msgid "See the risk indicators"
+msgstr "Vedi gli indicatori di rischio"
+
+msgid "The automated test \"%1$s\" of control %2$s (%3$s) is failing."
+msgstr "Il test automatico «%1$s» del controllo %2$s (%3$s) non è superato."
+
+msgid "The automated test \"%1$s\" of control %2$s has been failing since %3$s (condition: %4$s)."
+msgstr "Il test automatico «%1$s» del controllo %2$s non è superato dal %3$s (condizione: %4$s)."
+
+msgid "The automated test has been failing since %s."
+msgstr "Il test automatico non è superato dal %s."
+
+msgid "The automated test is not failing: no non-conformity was opened."
+msgstr "Il test automatico è superato: nessuna non conformità è stata aperta."
+
+msgid "The automated test is not failing: no ticket was created."
+msgstr "Il test automatico è superato: nessun ticket è stato creato."
+
+msgid "The indicator is in the red"
+msgstr "L'indicatore è rosso"
+
+msgid "The indicator is orange or red"
+msgstr "L'indicatore è arancione o rosso"
+
+msgid "The indicator no longer exists: delete this test or create a new one."
+msgstr "L'indicatore non esiste più: eliminare questo test o crearne uno nuovo."
+
+msgid "The red and orange levels are the thresholds of the indicator. A threshold of its own applies in the direction of the indicator and is reached from equality. The list shows the indicators you can see in the entity of the control and its sub-entities."
+msgstr "I livelli rosso e arancione sono le soglie dell'indicatore. Una soglia propria si applica nel verso dell'indicatore ed è raggiunta dall'uguaglianza. L'elenco mostra gli indicatori visibili nell'entità del controllo e nelle sue sotto-entità."
+
+msgid "The test fails when"
+msgstr "Il test non è superato quando"
+
+msgid "The value reaches %s"
+msgstr "Il valore raggiunge %s"
+
+msgid "The value reaches a threshold of its own"
+msgstr "Il valore raggiunge una soglia propria del test"
+
+msgid "Threshold of the test"
+msgstr "Soglia del test"
+
+msgid "Value of"
+msgstr "Valore del"
+
+msgid "Value: %s"
+msgstr "Valore: %s"
+
+msgid "View the non-conformity"
+msgstr "Vedi la non conformità"
+
+msgid "What the test checks"
+msgstr "Cosa verifica il test"
+
+msgid "When a test fails, the owner of the test plan is warned."
+msgstr "Quando un test non è superato, il responsabile del piano di test viene avvisato."
+
+msgid "When a test fails, the owner of the test plan is warned; if it still fails after %d days, the CISO group is warned too."
+msgstr "Quando un test non è superato, il responsabile del piano di test viene avvisato; se non è ancora superato dopo %d giorni, viene avvisato anche il gruppo CISO."
+
+msgid "Automated test"
+msgid_plural "Automated tests"
+msgstr[0] "Test automatico"
+msgstr[1] "Test automatici"

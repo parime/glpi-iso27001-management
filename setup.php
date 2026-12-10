@@ -464,6 +464,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ControlTest::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Control::class],
     ]);
+    // Issue #1440 : onglet « Tests automatiques » des mesures (règle sur un indicateur, historique).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ControlAutoTest::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Control::class],
+    ]);
 
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Evidence::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\Services\Evidence\EvidenceValidity::ITEMTYPES,

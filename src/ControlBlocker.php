@@ -22,6 +22,7 @@ use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceAuditScore;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Control\ControlAutoTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\SentinelOneEvidenceProvider;
@@ -177,6 +178,7 @@ class ControlBlocker extends CommonGLPI
         self::addPolicies($byCode, $add);
         self::addTechnicalChecks($byCode, $applicable, $add);
         self::addCoverage($byCode, $applicable, $add);
+        self::addAutoTests(array_values(array_filter(array_keys($controls), $applicable)), $add);
 
         foreach ($controls as $id => $entry) {
             $controls[$id]['blockers'] = Rules::sortBlockers($entry['blockers']);
@@ -497,6 +499,46 @@ class ControlBlocker extends CommonGLPI
                     __('Fix the items listed by the automated check.', 'grcmanager')
                 ));
             }
+        }
+    }
+
+    /**
+     * Issue #1440 : tests automatiques actifs en échec (dernier relevé). Ni la valeur ni le nom de
+     * l'indicateur : la personne lit la mesure, pas forcément l'indicateur.
+     *
+     * @param list<int> $controlIds mesures applicables
+     */
+    private static function addAutoTests(array $controlIds, callable $add): void
+    {
+        global $DB;
+
+        if ($controlIds === [] || !$DB->tableExists(ControlAutoTest::getTable())) {
+            return;
+        }
+        foreach (
+            $DB->request([
+                'FROM'  => ControlAutoTest::getTable(),
+                'WHERE' => [
+                    'plugin_grcmanager_controls_id' => $controlIds,
+                    'is_active'                     => 1,
+                    'last_result'                   => ControlAutoTestRules::FAILED,
+                ],
+            ]) as $row
+        ) {
+            $test = new ControlAutoTest();
+            $test->getFromResultSet($row);
+            $controlsId = (int) $row['plugin_grcmanager_controls_id'];
+            $add([$controlsId], self::blocker(
+                Rules::CATEGORY_TECHNICAL,
+                ConsistencyRules::SEVERITY_HIGH,
+                $test->label(),
+                sprintf(
+                    __('The automated test has been failing since %s.', 'grcmanager'),
+                    Html::convDate((string) ($row['failing_since'] ?? $row['last_check_date'] ?? ''))
+                ),
+                ControlAutoTest::getControlTabURL($controlsId),
+                __('Fix the cause, then check the test again, or open a corrective action.', 'grcmanager')
+            ));
         }
     }
 
