@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d risk(s), probability %2$s, impact %3$s, level %4$s"
+msgstr "%1$d Risiko/Risiken, Wahrscheinlichkeit %2$s, Auswirkung %3$s, Stufe %4$s"

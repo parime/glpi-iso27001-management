@@ -17,11 +17,11 @@
    Issue #1200 : un élément du plan peut être un projet GLPI, une politique ou une procédure
    d'exploitation ; son statut suit alors l'élément lié (link_kinds, link_dropdowns, a.item). #}
 {% if not saved %}
-   <div class="alert alert-info mt-3">{{ __('Save this risk first to be able to fill in its treatment plan.', 'grcmanager') }}</div>
+   <div class="alert alert-info mt-3 grcmanager-risks">{{ __('Save this risk first to be able to fill in its treatment plan.', 'grcmanager') }}</div>
 {% else %}
    {% set linkable = link_kinds is defined and link_kinds is not empty %}
-   <div class="card mt-3"><div class="card-body">
-      <h3>{{ __('Risk treatment plan', 'grcmanager') }}</h3>
+   <div class="card mt-3 grcmanager-risks"><div class="card-body">
+      <h2 class="h3">{{ __('Risk treatment plan', 'grcmanager') }}</h2>
       <small class="form-hint d-block mb-2">{{ __('Concrete actions implementing the treatment decision (ISO 27001 clause 8.3/6.1.3): each has its own owner, its own due date and its own status.', 'grcmanager') }}</small>
       {% if linkable %}
          <small class="form-hint d-block mb-2"><i class="ti ti-link me-1"></i>{{ __('An item of the plan can also be a GLPI project, a policy or an operating procedure: its status then follows the linked item (progress of the project, approval of the text).', 'grcmanager') }}</small>

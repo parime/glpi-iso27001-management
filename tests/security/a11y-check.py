@@ -15,6 +15,8 @@ des rubriques (règles de la section 6 de public/css/grcmanager-a11y.css).
 
 Issue #1071 : sur les pages de la rubrique « Audits et amélioration », le contraste est vérifié sur tout
 le contenu du plugin (classe grcmanager-audits), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1069 : sur les pages de la rubrique « Risques », le contraste est vérifié sur tout le contenu
+du plugin (classe grcmanager-risks), et l'ordre des titres (heading-order) y est contrôlé.
 Issue #1068 : sur les pages de la rubrique « Gouvernance » (classe grcmanager-governance), le contraste
 est vérifié sur tout le contenu des cartes et sur tous les boutons.
 Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
@@ -146,6 +148,18 @@ PAGES += [
 ]
 CONTRAST_SCOPE += ['.grcmanager-controls']
 SCOPED_RULES = {'target-size': ['.grcmanager-controls']}
+
+# Issue #1069 : rubrique « Risques ». Pages de la rubrique en plus, contraste vérifié sur tout leur
+# contenu (classe grcmanager-risks, et tableau de la cartographie) et ordre des titres contrôlé.
+PAGES += [
+    'riskimport.php', 'reportedrisk.php', 'riskheatmap.php', 'riskappetite.php', 'riskcatalog.php',
+    'approvedapplication.php', 'causalgraph.php', 'risktreatmentaction.php', 'waiver.php',
+]
+HEADING_PAGES += [
+    'risk.php', 'riskimport.php', 'reportedrisk.php', 'riskheatmap.php', 'riskappetite.php', 'riskcatalog.php',
+    'approvedapplication.php', 'causalgraph.php', 'risktreatmentaction.php', 'waiver.php',
+]
+CONTRAST_SCOPE += ['.grcmanager-risks', '.grcmanager-heatmap-table']
 
 
 def axe_source():
