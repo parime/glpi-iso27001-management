@@ -229,7 +229,8 @@ final class PptxWriter
 
             return $bytes;
         } finally {
-            @unlink($path);
+            // Fichier temporaire créé ci-dessus par tempnam(), jamais un chemin reçu.
+            @unlink($path); // nosemgrep: php.lang.security.unlink-use.unlink-use
         }
     }
 
