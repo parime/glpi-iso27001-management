@@ -28,7 +28,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Mock;
 final class MockDependencyTrack
 {
     public const BASE = 'https://dtrack.example.test';
-    public const KEY = 'odt_cleFictiveDeTest0123456789';
+    public const KEY = 'cle-de-test';
     public const PORTAIL = 'faae79e2-5cc8-4d28-ba3e-e138a21009fb';
     public const INTRANET = '682082dc-0364-4d50-a159-b41cc89b53bd';
     public const OUTIL = 'd5ea1178-bd51-4e2f-84ad-4a903d12e03c';
