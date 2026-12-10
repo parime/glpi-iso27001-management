@@ -393,6 +393,8 @@ class Evidence extends EvidenceBase
             'action'       => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/evidence.form.php',
             'itemtype'     => $parent->getType(),
             'items_id'     => $parent->getID(),
+            // Issue #1449 : sources surveillées et renouvellements proposés.
+            'evidence_sources' => EvidenceSource::tabData($all),
         ]);
     }
 
@@ -536,6 +538,8 @@ class Evidence extends EvidenceBase
     public function cleanDBonPurge()
     {
         EvidenceRecurrence::purgeFor($this->getID());
+        // Issue #1449 : la source surveillée aussi.
+        EvidenceSource::purgeFor($this->getID());
     }
 
     public function getDocumentName(): string
