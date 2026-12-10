@@ -203,7 +203,10 @@ class SupplierReport extends CommonGLPI
             Rules::ERROR_ALREADY_DECIDED      => __('This report has already been triaged.', 'grcmanager'),
             Rules::ERROR_REASON_REQUIRED      => __('Give the reason for the rejection.', 'grcmanager'),
             Rules::ERROR_REASON_TOO_LONG      => __('The message is too long.', 'grcmanager'),
-            Rules::ERROR_RISK_REQUIRED        => __('Choose the existing supplier risk to link this report to.', 'grcmanager'),
+            Rules::ERROR_RISK_REQUIRED        => __(
+                'Choose the existing supplier risk to link this report to.',
+                'grcmanager'
+            ),
             default                           => __('You cannot do this on this report.', 'grcmanager'),
         };
     }
@@ -386,7 +389,9 @@ class SupplierReport extends CommonGLPI
             if (!SupplierEvaluationLink::hit('report-bad|' . $ip, self::LIMIT_BAD_TOKEN)) {
                 return ['status' => 429, 'data' => ['state' => 'limit']];
             }
-            AuditLog::record('access_denied', self::class, 0, 0, 'denied', ['reason' => 'unknown_token', 'public' => 1]);
+            AuditLog::record('access_denied', self::class, 0, 0, 'denied', [
+                'reason' => 'unknown_token', 'public' => 1,
+            ]);
 
             return ['status' => 404, 'data' => []];
         }
@@ -452,7 +457,9 @@ class SupplierReport extends CommonGLPI
         return [
             'state'           => 'form',
             'token'           => $token,
-            'values'          => $values + ['kind' => '', 'name' => '', 'description' => '', 'severity' => '', 'contact' => ''],
+            'values'          => $values + [
+                'kind' => '', 'name' => '', 'description' => '', 'severity' => '', 'contact' => '',
+            ],
             'errors'          => $errors,
             'severities'      => $severities,
             'date_expiration' => Html::convDateTime((string) $link['date_expiration']),
@@ -712,7 +719,10 @@ class SupplierReport extends CommonGLPI
             if ($riskId > 0 && SupplierRisk::canView()) {
                 $risk = new SupplierRisk();
                 if ($risk->can($riskId, READ)) {
-                    $result = ['url' => SupplierRisk::getFormURLWithID($riskId), 'name' => (string) $risk->fields['title']];
+                    $result = [
+                        'url'  => SupplierRisk::getFormURLWithID($riskId),
+                        'name' => (string) $risk->fields['title'],
+                    ];
                 }
             } elseif ($incidentId > 0) {
                 $incident = new PluginGrcmanagerSecurityIncident();
@@ -743,8 +753,10 @@ class SupplierReport extends CommonGLPI
                 'severity_label' => $severity['label'],
                 'severity_class' => $severity['class'],
                 'comment'        => (string) ($row['decision_comment'] ?? ''),
-                'decider'        => (int) $row['users_id_decision'] > 0 ? (string) getUserName((int) $row['users_id_decision']) : '',
-                'decision_text'  => $row['date_decision'] !== null ? (string) Html::convDateTime((string) $row['date_decision']) : '',
+                'decider'        => (int) $row['users_id_decision'] > 0
+                    ? (string) getUserName((int) $row['users_id_decision']) : '',
+                'decision_text'  => $row['date_decision'] !== null
+                    ? (string) Html::convDateTime((string) $row['date_decision']) : '',
                 'result'         => $result,
                 'targets'        => $withTargets && $isNew
                     ? self::mergeTargets($suppliersId, (int) $row['entities_id']) : [],
@@ -783,7 +795,8 @@ class SupplierReport extends CommonGLPI
             'total'               => count($all),
             'action'              => self::getSearchURL(),
             'suppliers_id'        => $suppliersId,
-            'supplier_name'       => $suppliersId > 0 ? (string) \Dropdown::getDropdownName('glpi_suppliers', $suppliersId) : '',
+            'supplier_name'       => $suppliersId > 0
+                ? (string) \Dropdown::getDropdownName('glpi_suppliers', $suppliersId) : '',
             'can_triage'          => $canTriage,
             'can_create_incident' => PluginGrcmanagerSecurityIncident::canCreate(),
             'suppliers_url'       => Supplier::getSearchURL(),
