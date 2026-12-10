@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$s: %2$d more open risk(s) than the previous quarter."
+msgstr "%1$s: otwartych ryzyk więcej niż w poprzednim kwartale: %2$d."
+
+#, php-format
+msgid "%1$s: confirm the treatment or the acceptance of %2$d high or critical risk(s)."
+msgstr "%1$s: potwierdzić postępowanie z ryzykami wysokimi lub krytycznymi albo ich akceptację (liczba: %2$d)."
+
+#, php-format
+msgid "%d identified during the period"
+msgstr "Zidentyfikowane w okresie: %d"
+
+#, php-format
+msgid "%d in orange"
+msgstr "Pomarańczowe: %d"
+
+#, php-format
+msgid "%d indicator(s) in total"
+msgstr "Wskaźników łącznie: %d"
+
+#, php-format
+msgid "%d overdue action(s) from previous reviews"
+msgstr "Zaległe działania z poprzednich przeglądów: %d"
+
+#, php-format
+msgid "%d overdue corrective action(s)"
+msgstr "Zaległe działania korygujące: %d"
+
+#, php-format
+msgid "%d overdue risk treatment action(s)"
+msgstr "Zaległe działania postępowania z ryzykiem: %d"
+
+#, php-format
+msgid "%d still open"
+msgstr "Nadal otwarte: %d"
+
+#, php-format
+msgid "(%1$d of %2$d)"
+msgstr "(%1$d z %2$d)"
+
+msgid "Actions from previous reviews done"
+msgstr "Wykonane działania z poprzednich przeglądów"
+
+#, php-format
+msgid "Adjust %d objective(s) at risk or missed."
+msgstr "Skorygować zagrożone lub nieosiągnięte cele (liczba: %d)."
+
+msgid "Approve the Statement of Applicability, changed since its last approval."
+msgstr "Zatwierdzić deklarację stosowania, zmienioną od ostatniego zatwierdzenia."
+
+#, php-format
+msgid "Assign a treatment plan to %d risk(s)."
+msgstr "Przypisać plan postępowania ryzykom bez planu (liczba: %d)."
+
+#, php-format
+msgid "Decide on the response to %d indicator(s) in red."
+msgstr "Zdecydować o reakcji na czerwone wskaźniki (liczba: %d)."
+
+#, php-format
+msgid "Decide on the treatment or the acceptance of %d risk(s) above appetite."
+msgstr "Zdecydować o postępowaniu z ryzykami powyżej apetytu lub ich akceptacji (liczba: %d)."
+
+msgid "Decisions already recorded on this review"
+msgstr "Decyzje już zapisane w tym przeglądzie"
+
+msgid "Decisions expected from the committee"
+msgstr "Decyzje oczekiwane od komitetu"
+
+msgid "Decisions expected from top management"
+msgstr "Decyzje oczekiwane od najwyższego kierownictwa"
+
+msgid "Download as PowerPoint"
+msgstr "Pobierz jako PowerPoint"
+
+#, php-format
+msgid "Have %d consistency gap(s) fixed."
+msgstr "Zlecić usunięcie niespójności (liczba: %d)."
+
+msgid "High or critical risks"
+msgstr "Ryzyka wysokie lub krytyczne"
+
+msgid "Indicators in orange"
+msgstr "Wskaźniki pomarańczowe"
+
+msgid "Indicators in red"
+msgstr "Wskaźniki czerwone"
+
+msgid "Key figures"
+msgstr "Kluczowe liczby"
+
+msgid "Last measurement"
+msgstr "Ostatni pomiar"
+
+msgid "Management review (ISO 27001, clause 9.3)"
+msgstr "Przegląd zarządzania (ISO 27001, punkt 9.3)"
+
+msgid "No objective in this perimeter."
+msgstr "Brak celów w tym zakresie."
+
+msgid "No overdue action."
+msgstr "Brak zaległych działań."
+
+msgid "No register of this report is readable with your rights."
+msgstr "Żaden rejestr tego raportu nie jest dostępny przy Twoich uprawnieniach."
+
+msgid "Open nonconformities"
+msgstr "Otwarte niezgodności"
+
+msgid "Overdue actions"
+msgstr "Zaległe działania"
+
+msgid "Overdue corrective actions"
+msgstr "Zaległe działania korygujące"
+
+msgid "Past quarter: the list of actions is only available for the current quarter."
+msgstr "Miniony kwartał: lista działań jest dostępna tylko dla bieżącego kwartału."
+
+#, php-format
+msgid "Period from %1$s to %2$s"
+msgstr "Okres od %1$s do %2$s"
+
+#, php-format
+msgid "Re-plan or reassign %d overdue action(s)."
+msgstr "Zaplanować ponownie lub przydzielić zaległe działania (liczba: %d)."
+
+#, php-format
+msgid "Re-plan or reassign %d overdue risk treatment action(s)."
+msgstr "Zaplanować ponownie lub przydzielić zaległe działania postępowania z ryzykiem (liczba: %d)."
+
+#, php-format
+msgid "Review %d indicator(s) that got worse since the previous quarter."
+msgstr "Przeanalizować wskaźniki, które pogorszyły się od poprzedniego kwartału (liczba: %d)."
+
+msgid "Risk map"
+msgstr "Mapa ryzyk"
+
+msgid "Risks above appetite"
+msgstr "Ryzyka powyżej apetytu"
+
+msgid "Security incidents in the period"
+msgstr "Incydenty bezpieczeństwa w okresie"
+
+msgid "Slides for the meeting (16:9), same period and same figures as the PDF: key figures, objectives, risk map, overdue actions and decisions expected. Not archived on the review."
+msgstr "Slajdy na posiedzenie (16:9), ten sam okres i te same liczby co w PDF: kluczowe liczby, cele, mapa ryzyk, zaległe działania i oczekiwane decyzje. Nie są archiwizowane w przeglądzie."
+
+msgid "Slides for the meeting: key figures, risk map, overdue actions and decisions expected."
+msgstr "Slajdy na posiedzenie: kluczowe liczby, mapa ryzyk, zaległe działania i oczekiwane decyzje."
+
+#, php-format
+msgid "The %d oldest are listed below."
+msgstr "Poniżej wymieniono najstarsze (liczba: %d)."
+
+msgid "The figures of this report call for no particular decision."
+msgstr "Liczby w tym raporcie nie wymagają żadnej szczególnej decyzji."
+
+msgid "Without treatment plan"
+msgstr "Bez planu postępowania"
+
+msgid "You cannot read the risk register."
+msgstr "Nie możesz odczytać rejestru ryzyk."
+
+msgid "You cannot read the risk treatment plan."
+msgstr "Nie możesz odczytać planu postępowania z ryzykiem."
