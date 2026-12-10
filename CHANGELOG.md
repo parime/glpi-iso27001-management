@@ -7,6 +7,163 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.109.0] - 2026-12-10
+
+### Added
+
+- **Tests d'intrusion et analyses applicatives : constats importés, contre-tests et échéances**
+  (issue #1439, mesures A.8.29 et A.8.8). La page **Parc > Sécurité du parc > Rapports des scanners
+  de vulnérabilités** lit aussi les rapports JSON ou XML de **ZAP**, les fichiers JSONL (ou JSON) de
+  **Nuclei**, la sortie XML de **Nmap** (chaque port ouvert devient un constat faible, à revoir),
+  l'export XML des problèmes de **Burp Suite** et un **CSV générique** décrit dans le tutoriel, avec
+  un fichier d'exemple fictif par format. Un constat peut aussi être **saisi à la main** (rapport
+  d'un prestataire, revue de code). Chaque constat garde l'adresse concernée et la confiance donnée
+  par l'outil, suit les délais de correction par gravité de la politique du plugin et se clôt par un
+  **contre-test daté** (corrigé ou toujours présent, avec un commentaire). Filtre « Source » pour ne
+  voir que les tests de sécurité ; ticket proposé sur clic, même sans ordinateur rattaché (site
+  web, application). Preuve sur la mesure A.8.29 (constats ouverts par gravité, en retard,
+  corrigés, contre-tests des douze derniers mois) et mention dans celle de la mesure A.8.8. Réglage
+  dans **Configuration > Parc** : ne clore un constat de test de sécurité qu'après un contre-test
+  daté. GLPI ne lance aucune analyse : il lit seulement les fichiers importés. Formats lus d'après
+  la documentation officielle de chaque outil, citée dans le code ; Burp Suite Professional, payant,
+  d'après la seule documentation de PortSwigger.
+
+- **Canal de signalement anonyme (alerte éthique et sécurité)** (issue #1441, mesure A.6.8,
+  directive (UE) 2019/1937). Une page publique servie par GLPI, sans compte, permet à toute personne
+  de signaler un manquement (sécurité de l'information, fraude, corruption, harcèlement, données
+  personnelles, sécurité des personnes) sans donner son nom. L'auteur reçoit un **code de suivi**
+  aléatoire (160 bits), montré une seule fois, pour lire les réponses et écrire de nouveau ; seule
+  son empreinte est gardée et il ne passe jamais dans une adresse. Rien ne désigne l'auteur : ni
+  adresse IP, ni navigateur, ni cookie, ni session ou compte GLPI, ni historique ; aucune pièce
+  jointe (leurs propriétés peuvent révéler l'auteur) ; la réception et les messages de l'auteur ne
+  gardent que le jour, jamais l'heure, pour ne pas être rapprochés des journaux du serveur web. Débit limité par heure sans adresse IP en
+  clair (compteur global et empreinte salée dont le sel est effacé chaque heure), tailles maximales,
+  jeton CSRF. Désactivé par défaut : **Configuration > Plugins > GRC Manager**, onglet **Général**,
+  bloc **Canal d'alerte anonyme** (entité qui reçoit les signalements, texte d'accueil, adresse à
+  communiquer, avertissement sur les journaux du serveur web).
+- **Registre des signalements d'alerte** : **GRC > Organisation du SMSI > Signalements d'alerte**,
+  réservé à un **droit dédié** accordé à aucun profil par défaut (pas même Super-Admin), limité aux
+  entités de la session. Badges des délais de la directive : accusé de réception sous 7 jours,
+  retour d'information sous 3 mois, à l'heure, proches ou dépassés. Accuser réception, répondre,
+  clore avec son issue, supprimer un signalement clos ; chaque consultation et action est tracée au
+  nom du gestionnaire. Sur clic, un signalement devient un **incident de sécurité** ou un **risque**,
+  avec un texte relu et expurgable avant la création. Les gestionnaires sont prévenus par un
+  courriel interne (file d'envoi de GLPI) qui ne contient que le numéro, l'échéance et un lien.
+
+- **Connecteur OWASP Dependency-Track en lecture seule** (issue #1442, mesures A.8.28 et A.8.30). Réglage dans Configuration > Plugins > GRC Manager > Connecteurs : adresse du serveur d'API (HTTPS ; HTTP seulement en cochant « laboratoire de test »), clé d'API d'une équipe chiffrée par GLPI, délai, « Tester la connexion » qui affiche la version du serveur, l'équipe et l'état des trois droits de lecture (VIEW_PORTFOLIO, VIEW_VULNERABILITY, VIEW_POLICY_VIOLATION), et signale une clé qui pourrait modifier Dependency-Track. Une fois par jour si on l'active (tâche automatique désactivée par défaut), ou sur « Lire maintenant » : projets actifs et leurs métriques, constats avec l'état d'analyse, la suppression, le CVSS et l'EPSS, violations des règles. Chaque projet se rattache sur clic à son application, dans l'onglet « SBOM et VEX » (projet de même nom proposé), qui montre ensuite ses constats et ses règles enfreintes. Les constats ouverts des applications rattachées figurent dans « Vulnérabilités du parc » avec KEV et EPSS de la veille. Ticket sur clic, un seul par constat, lié à l'application. Cadre de preuve sur A.8.28 et A.8.30. Uniquement des requêtes GET avec l'en-tête X-Api-Key : rien n'est jamais écrit dans Dependency-Track. Écrit d'après docs.dependencytrack.org et la spécification OpenAPI 4.14, testé contre un vrai serveur du laboratoire.
+
+- **Risque résiduel proposé d'après les mesures liées et le plan de traitement** (issue #1444,
+  exigences 6.1.3 et 8.3). Sur la fiche du risque, sous la cotation, une ligne **Risque résiduel
+  proposé** donne la cotation résiduelle suggérée et indique si elle diffère de la cotation
+  actuelle ; le nouvel onglet **Risque résiduel proposé** l'explique mesure par mesure (état de
+  mise en œuvre, dernier test d'efficacité, maturité de la dernière campagne, effet retenu),
+  avec l'avancement du plan de traitement et la formule. Une proposition seulement : le
+  propriétaire du risque (ou, sans propriétaire, une personne qui peut le modifier) l'accepte d'un
+  clic, et la modification passe par la validation des modifications de cotation (#885) quand
+  elle est active ; sinon rien ne change. Une **alerte** s'affiche quand une mesure liée échoue à
+  son test alors que le risque était jugé acceptable (accepté ou dans l'appétence), un message
+  prévient à l'enregistrement du test, et la carte **Risques acceptables avec une mesure en
+  échec** les compte sur le tableau de bord. Réglages dans l'onglet **Risques** de la
+  configuration : affichage de la proposition (actif par défaut) et baisse maximale de la
+  probabilité (2 crans par défaut). Aucune table ajoutée.
+
+- **Signalement de risques et d'incidents par les fournisseurs et les partenaires** (issue #1445,
+  article 6.1.2, mesures A.5.19 à A.5.22). Nouveau réglage **Signalement de risques et d'incidents
+  par les fournisseurs** (désactivé par défaut) dans l'onglet **Général** de la configuration,
+  après le lien des questionnaires. Activé, l'onglet **Signalements des fournisseurs** de la fiche
+  Fournisseur de GLPI crée un lien personnel propre à ce fournisseur (jeton aléatoire dont seule
+  l'empreinte est gardée, 90 jours par défaut et 365 au plus, 10 envois par défaut et 50 au plus,
+  révocable). Sa page publique, sans compte GLPI, demande seulement le type (risque ou incident),
+  un titre, une description bornée à 5 000 caractères, une gravité ressentie et un contact
+  facultatif ; aucune pièce jointe ; le fournisseur et l'entité viennent du lien, jamais du
+  formulaire. Les signalements se trient dans **Gestion > Sécurité des fournisseurs > Signalements
+  des fournisseurs** : sur clic, risque fournisseur créé, incident de sécurité créé (source
+  « Fournisseur ou partenaire », lié au fournisseur), rattachement à un risque fournisseur
+  existant sans le modifier, ou rejet motivé. Rien n'est créé automatiquement et un signalement
+  n'est jamais une preuve. Tables `glpi_plugin_grcmanager_supplierreportlinks` et
+  `glpi_plugin_grcmanager_supplierreports` ajoutées.
+
+- **Preuves tirées d'un dossier surveillé ou d'une bibliothèque SharePoint** (issue #1449, suite de
+  #145, #886 et #933). Dans l'onglet **Validités des preuves** d'une mesure, d'un risque fournisseur,
+  d'un audit ou d'une politique, chaque preuve datée peut suivre une source :
+  - un sous-dossier du **dossier des preuves**, lui-même sous le dossier des fichiers de GLPI ;
+  - un dossier d'une **bibliothèque SharePoint** autorisée par l'administrateur, lue par la connexion
+    Microsoft Entra ID existante (Microsoft Graph, permissions d'application Sites.Read.All et
+    Files.Read.All), seulement en lecture (GET).
+  - Quand un fichier plus récent y apparaît, GRC **propose** une nouvelle date de validité (date du
+    fichier + durée de validité de la source, 365 jours par défaut) ; une validité déjà plus longue
+    n'est jamais raccourcie. La preuve ne change que sur clic (« Renouveler la validité » ou
+    « Ignorer ce fichier ») ; la décision est inscrite au journal d'audit (maîtrise des informations
+    documentées, clause 7.5.3). Une preuve à rythme récurrent (#886) prend la date du fichier comme
+    dernière collecte.
+  - Vérification sur clic (« Vérifier maintenant ») ou par l'action automatique quotidienne
+    `evidencesourcewatch`, **désactivée par défaut**.
+  - Réglages dans **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc
+    **Preuves : sources surveillées** : dossier des preuves, bibliothèques SharePoint autorisées (une
+    par ligne, « adresse du site | bibliothèque »), taille maximale d'un fichier, interrupteur de la
+    vérification automatique. Aucune nouvelle entrée de menu.
+
+- **Réglages en fichier (YAML)** (issue #1450, clause 7.5.3) : nouveau cadre « Réglages en fichier
+  (YAML) » dans l'onglet **Général** de la configuration du plugin, pour versionner les réglages,
+  les faire relire ou les recopier d'une instance de test vers la production.
+  - **Export** : un fichier YAML lisible et trié (matrice des risques avec ses libellés, délais et
+    seuils, modules et référentiels activés, réglages des connecteurs). Aucun secret : mots de
+    passe, jetons et clés (configurations chiffrées par GLPI, ou dont le nom désigne un secret)
+    sont remplacés par le repère `<secret not exported>`. L'état technique tenu par le plugin
+    (dates de dernière lecture, curseurs, marqueurs de migration) n'est pas exporté.
+  - **Import** : le fichier envoyé n'est appliqué qu'après un aperçu des différences, ligne par
+    ligne (valeur actuelle, valeur du fichier) ; seules les lignes cochées sont appliquées, et
+    chaque changement est inscrit au journal d'audit (avant, après). Le repère d'un secret garde la
+    valeur en place ; un secret ne se saisit jamais depuis un fichier.
+  - Refusés et listés avec leur raison : clé inconnue de l'instance (l'import n'écrit que des
+    réglages déjà présents du plugin, jamais la configuration de GLPI), état technique, valeur
+    d'une autre nature que celle en place, groupe ou entité absent, autre taille de matrice (elle
+    change par son écran dédié).
+  - Fichier de 256 Ko au plus, lu sans objets PHP, constantes ni balises personnalisées, avec une
+    profondeur et un nombre de nœuds bornés.
+  - Droits : export et aperçu avec le droit de modifier la configuration du plugin ; l'application
+    exige aussi les droits de modifier la configuration générale de GLPI et les registres
+    sensibles, comme les écrans des réglages concernés.
+
+- **Revue de direction et rapport au comité des risques en PowerPoint** (issue #1451). Un bouton
+  « Télécharger en PowerPoint », à côté du bouton PDF (onglet « Dossier préparatoire » de la revue,
+  page du rapport au comité), produit un diaporama 16:9 : page de titre, chiffres clés, KRI ou
+  objectifs, cartographie des risques en tableau coloré par niveau, actions en retard et décisions
+  attendues (propositions tirées des chiffres). Mêmes données, même période et mêmes droits que le
+  PDF ; chaque téléchargement est tracé dans le journal des événements. Fichier généré sur le
+  serveur (Office Open XML par ZipArchive, sans bibliothèque ni service externe), vérifié dans
+  LibreOffice Impress.
+
+### Changed
+
+- **Surface d'attaque externe** : la page **Services exposés (Uptime Kuma)** propose un
+  lien vers la page de la surface d'attaque externe, que le menu masque tant que la recherche est
+  désactivée.
+
+### Security
+
+- **Lecture des rapports de tests d'intrusion** (issue #1439) : XML lu sans réseau ni chargement
+  de DTD ni entité ; seules la déclaration nue `<!DOCTYPE nmaprun>` de Nmap et la DTD interne de
+  Burp Suite faite uniquement de déclarations ELEMENT et ATTLIST sont admises (toute entité, entité
+  paramètre, notation ou référence externe est refusée). JSON décodé avec une taille plafonnée,
+  lignes JSONL bornées, CSV lu de façon stricte. Saisie manuelle et contre-test réservés au droit
+  de modification du plugin, jeton CSRF sur chaque formulaire.
+
+- La page publique du signalement par les fournisseurs (`front/supplierreport.public.php`) répond
+  404 tant que la fonction est désactivée ; elle reprend les protections du lien des
+  questionnaires : jeton CSRF, limitation de débit par adresse IP, par jeton et pour les jetons
+  faux, en-têtes CSP, `no-store`, `noindex`, `X-Frame-Options: DENY`, `Referrer-Policy:
+  no-referrer`. Création, ouverture, envoi, révocation et décision sont inscrits dans le journal
+  d'audit sécurité.
+
+- Sources des preuves (issue #1449) : chemins normalisés, sans « .. » ni chemin absolu, et vérifiés
+  sur le chemin réel (un lien symbolique qui sortirait du dossier des preuves est refusé) ; seuls les
+  fichiers ordinaires du dossier aux extensions de documents, tableaux, images et exports texte, sous
+  la taille maximale, sont retenus (ni scripts, ni programmes, ni archives, ni pages web, ni fichiers
+  cachés). Aucun fichier n'est ouvert, déplacé ni écrit ; rien n'est écrit dans SharePoint. Seules
+  les bibliothèques listées par un administrateur (droit de modifier la configuration de GLPI)
+  peuvent être choisies, et une adresse hors de `*.sharepoint.com` est refusée.
+
 ## [2.108.0] - 2026-12-10
 
 ### Added
