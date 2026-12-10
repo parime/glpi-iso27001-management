@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css). #}
+   <div class="grcmanager-parc" hidden></div>
    {{ fields.textField('manufacturer', item.fields['manufacturer'], __('Vendor / manufacturer', 'grcmanager'), {
       'add_field_html': hints.hint(__('Short name, e.g. "Apache", "Microsoft" - used only as a label, never for matching.', 'grcmanager')),
    }) }}

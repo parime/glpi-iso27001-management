@@ -29,6 +29,15 @@
   <tr><td>{{ __('Alerts to fix', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ matrix.counts.high }}</td></tr>
   <tr><td>{{ __('Points to check', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ matrix.counts.medium }}</td></tr>
   <tr><td>{{ __('Exported by', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ generated_by }}</td></tr>
+  {# Issue #1415 : version approuvée par la direction et échéance de revue. #}
+  {% if version_status is defined %}
+    <tr><td>{{ __('Approved version', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">
+      {% if version_status.approved is null %}{{ __('Never approved', 'grcmanager') }}{% else %}{{ __('Version %1$d, on %2$s', 'grcmanager')|format(version_status.approved.version, version_status.approved.date) }}{% if version_status.state == 'changed' %} ({{ __('Matrix changed', 'grcmanager') }}){% endif %}{% endif %}
+    </td></tr>
+    {% if version_status.next_review is not empty %}
+      <tr><td>{{ __('Next review of the matrix', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version_status.next_review }}</td></tr>
+    {% endif %}
+  {% endif %}
 </table>
 
 {# Issue #1054 : rôles du SMSI (mesure A.5.2), groupe, membres et adresse générique. #}

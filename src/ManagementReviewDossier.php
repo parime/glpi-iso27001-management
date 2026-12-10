@@ -128,6 +128,14 @@ class ManagementReviewDossier extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'responsibilities' => [
+                'title'   => __('Responsibility matrix', 'grcmanager'),
+                'summary' => __(
+                    'Approved version of the matrix, changes since, review due date, alerts and acknowledgement '
+                        . 'by the people assigned.',
+                    'grcmanager'
+                ),
+            ],
             'improvement'      => [
                 'title'   => __('Opportunities for improvement', 'grcmanager'),
                 'summary' => __('Maturity score over the period and consistency gaps still to fix.', 'grcmanager'),
@@ -248,6 +256,7 @@ class ManagementReviewDossier extends CommonGLPI
             'objectives'       => static fn (): ?array => self::objectives($review, $start, $end),
             'risks'            => static fn (): ?array => self::risks($start, $end),
             'soa'              => static fn (): ?array => self::soa(),
+            'responsibilities' => static fn (): ?array => ResponsibilityVersion::managementReviewSummary(),
             'improvement'      => static fn (): ?array => self::improvement($start, $end),
         ];
         $sections = [];

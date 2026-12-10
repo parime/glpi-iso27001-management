@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #776, lot 2 : onglet « Préparation » d'un scénario de crise sécurité (A.5.29) : exercices et
    bilan (#732), tests de reprise des processus (#733), communication de crise (#616, #800) et
    contacts officiels (#771). Voir GlpiPlugin\Grcmanager\CrisisScenarioReadiness. #}
@@ -26,7 +29,7 @@
 {# ----- Exercices de crise et bilan (#732) ----- #}
 <div class="card mb-3" id="grc-crisis-readiness-exercises">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-alarm me-2"></i>{{ __('Crisis exercises and review', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-alarm me-2"></i>{{ __('Crisis exercises and review', 'grcmanager') }}</h2>
       {% if can_launch %}
          <form method="post" action="{{ exercises_url }}" class="ms-auto">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -90,7 +93,7 @@
 {# ----- Tests de reprise des processus impactés (#733) ----- #}
 <div class="card mb-3" id="grc-crisis-readiness-recovery">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-refresh-alert me-2"></i>{{ __('Recovery tests of the impacted processes', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-refresh-alert me-2"></i>{{ __('Recovery tests of the impacted processes', 'grcmanager') }}</h2>
    </div>
    {% if not can_processes %}
       <div class="card-body text-secondary"><i class="ti ti-lock me-1"></i>{{ __('The business processes are visible only with the right of the business continuity.', 'grcmanager') }}</div>
@@ -132,7 +135,7 @@
 {# ----- Communication de crise (#616, #800) ----- #}
 <div class="card mb-3" id="grc-crisis-readiness-communication">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-speakerphone me-2"></i>{{ __('Crisis communication', 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-speakerphone me-2"></i>{{ __('Crisis communication', 'grcmanager') }}</h2>
       {% if templates_url %}<a href="{{ templates_url }}" class="ms-auto small"><i class="ti ti-link me-1"></i>{{ __('Open the message templates', 'grcmanager') }}</a>{% endif %}
    </div>
    <div class="card-body">
@@ -166,7 +169,7 @@
 {# ----- Contacts officiels (#771) ----- #}
 <div class="card mb-3" id="grc-crisis-readiness-contacts">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-address-book me-2"></i>{{ _n('Official contact', 'Official contacts', 2, 'grcmanager') }}</h3>
+      <h2 class="card-title"><i class="ti ti-address-book me-2"></i>{{ _n('Official contact', 'Official contacts', 2, 'grcmanager') }}</h2>
       {% if contacts_url %}<a href="{{ contacts_url }}" class="ms-auto small"><i class="ti ti-link me-1"></i>{{ __('Open the register', 'grcmanager') }}</a>{% endif %}
    </div>
    {% if not can_contacts %}

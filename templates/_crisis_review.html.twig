@@ -53,7 +53,7 @@
    <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('No objective defined. Objectives say what the exercise must demonstrate (for example: "the crisis team is convened within 45 minutes"); they are evaluated when the exercise is finished.', 'grcmanager') }}</div>
 {% else %}
    <table class="table table-vcenter card-table">
-      <thead><tr><th>#</th><th>{{ __('Objective', 'grcmanager') }}</th><th>{{ __('Outcome', 'grcmanager') }}</th><th>{{ __('Comment', 'grcmanager') }}</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>{{ __('Objective', 'grcmanager') }}</th><th>{{ __('Outcome', 'grcmanager') }}</th><th>{{ __('Comment', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
       <tbody>
          {% for o in review.objectives %}
             <tr>
@@ -111,7 +111,7 @@
    <p class="text-muted">{{ __('No finding yet. Record each gap observed during or after the exercise (delay, missing contact, unusable procedure…).', 'grcmanager') }}</p>
 {% else %}
    <table class="table table-vcenter card-table">
-      <thead><tr><th>{{ __('Finding', 'grcmanager') }}</th><th>{{ __('Severity', 'grcmanager') }}</th><th>{{ __('Improvement action', 'grcmanager') }}</th><th></th></tr></thead>
+      <thead><tr><th>{{ __('Finding', 'grcmanager') }}</th><th>{{ __('Severity', 'grcmanager') }}</th><th>{{ __('Improvement action', 'grcmanager') }}</th><th><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
       <tbody>
          {% for f in review.findings %}
             <tr>

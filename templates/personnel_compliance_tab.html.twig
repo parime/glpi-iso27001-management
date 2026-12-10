@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #546 : onglet « Conformité sécurité » d'un utilisateur (et « Ma conformité sécurité » de ses préférences). #}
 {% import '@grcmanager/_personnel_compliance.html.twig' as pc %}
 {% if row is null %}
@@ -73,7 +76,7 @@
 
    {% if can_edit %}
       <div class="card mb-3">
-         <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-pencil me-1"></i>{{ __('Screening and confidentiality agreement', 'grcmanager') }}</h4></div>
+         <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-pencil me-1"></i>{{ __('Screening and confidentiality agreement', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Only the status and the dates are recorded here. The supporting documents stay with HR: do not attach them.', 'grcmanager') }}</p>
             <form method="post" action="{{ form_url }}">

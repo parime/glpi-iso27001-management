@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\ControlAutoTest;
 use GlpiPlugin\Grcmanager\ControlTestReminder;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\IncidentAccessWatch;
@@ -334,6 +335,18 @@ final class NotificationTemplateDefaults
                 'Test d\'efficacité à réaliser',
                 $legacyByTask . 'lorsqu\'un test d\'efficacité d\'une mesure de l\'Annexe A est en retard ou à '
                     . 'réaliser dans les 30 jours.',
+            ],
+            // Issue #1440 : test automatique d'une mesure en échec, puis escaladé au groupe RSSI.
+            'controlautotest_failed' => [
+                // Textes repris du code (événements de NotificationTargetControl).
+                Control::class, ControlAutoTest::EVENT_FAILED, 'Automated test of a control failed', '',
+                [NotificationTargetControl::TARGET_TESTER],
+                'Test automatique d\'une mesure en échec', '',
+            ],
+            'controlautotest_escalated' => [
+                Control::class, ControlAutoTest::EVENT_ESCALATED, 'Automated test of a control still failing', '',
+                [NotificationTargetControl::TARGET_TESTER, NotificationTargetControl::TARGET_CISO_GROUP],
+                'Test automatique d\'une mesure toujours en échec', '',
             ],
             'kri_alert' => [
                 RiskIndicator::class, KriAlert::EVENT_ALERT, 'Risk indicator in alert',
@@ -790,6 +803,50 @@ final class NotificationTemplateDefaults
                         ['tag' => '##controltest.withdrawn##', 'if_tag' => 'controltest.withdrawn'],
                         [$advice],
                         ['url' => '##controltest.url##', 'text' => $t('View the control')]
+                    ),
+                ];
+
+            case 'controlautotest_failed':
+            case 'controlautotest_escalated':
+                // Conseil fourni par NotificationTargetControl (texte du code, traduit par langue).
+                $advice = '##controlautotest.advice##';
+                $title = $head('##controlautotest.action##', '##controlautotest.control##');
+                $text = $title . "
+
+"
+                    . $line('Automated test', '##controlautotest.name##') . "
+"
+                    . $line('The test fails when', '##controlautotest.condition##') . "
+"
+                    . $line('Failing since', '##controlautotest.failingsince##') . "
+"
+                    . $line('Days of failure', '##controlautotest.failingdays##') . "
+"
+                    . $line('Test plan owner', '##controlautotest.tester##') . "
+
+"
+                    . $advice . "
+
+"
+                    . $line('View the control', '##controlautotest.url##');
+
+                return [
+                    'subject'      => $title,
+                    'content_text' => $text,
+                    'content_html' => NotificationHtml::renderBranded(
+                        '##controlautotest.brandcolor##',
+                        $title,
+                        '##controlautotest.action##',
+                        self::rows($t, [
+                            'Automated test'      => '##controlautotest.name##',
+                            'The test fails when' => '##controlautotest.condition##',
+                            'Failing since'       => '##controlautotest.failingsince##',
+                            'Days of failure'     => '##controlautotest.failingdays##',
+                            'Test plan owner'     => '##controlautotest.tester##',
+                        ]),
+                        null,
+                        [$advice],
+                        ['url' => '##controlautotest.url##', 'text' => $t('View the control')]
                     ),
                 ];
 

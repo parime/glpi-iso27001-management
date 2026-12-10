@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #842 : services exposés lus dans Uptime Kuma (A.8.16, A.5.30, A.8.24), actifs des entités de la
    personne. Lecture seule : rien n'est modifié dans Uptime Kuma ; la clé d'API n'est jamais réaffichée. #}
 {% macro stat_card(id, icon, color, value, title, help) %}
@@ -61,7 +64,7 @@
    {# Sondes : en panne d'abord, critiques en tête. #}
    <div class="card mb-3" id="grc-kuma-monitors">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-heart-rate-monitor me-2"></i>{{ __('Monitored services', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-heart-rate-monitor me-2"></i>{{ __('Monitored services', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_monitors }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Each monitor of Uptime Kuma is matched with a GLPI asset (computer, network device or appliance) by the monitored host name or by its name. The availability is computed from the status readings of the last %1$d days (each reading of GLPI, and the history of the status pages). An outage of %2$d minutes or more can be turned into a security incident: it is only created when you click.', 'grcmanager')|format(summary.period_days, summary.outage_minutes) }}</div>
@@ -164,7 +167,7 @@
    {# Certificats TLS : expirés et proches de l'échéance d'abord. #}
    <div class="card mb-3" id="grc-kuma-certificates">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-certificate me-2"></i>{{ __('TLS certificates', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-certificate me-2"></i>{{ __('TLS certificates', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ certificates|length }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Expiry dates read by Uptime Kuma on the HTTPS monitors. A certificate is flagged %d days before it expires; GLPI never renews a certificate. To be warned, create a risk indicator "TLS certificates to renew (Uptime Kuma)" with an alert threshold.', 'grcmanager')|format(summary.cert_days) }} <a href="{{ kri_url }}">{{ __('Risk indicators', 'grcmanager') }}</a></div>
@@ -193,7 +196,7 @@
    {# Actifs publiés sur Internet sans sonde. #}
    <div class="card mb-3" id="grc-kuma-exposed">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-world-off me-2"></i>{{ __('Assets published on the Internet without a monitor', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-world-off me-2"></i>{{ __('Assets published on the Internet without a monitor', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_exposed }}</span></div>
       </div>
       <div class="card-body small pb-0 text-muted">{{ __('Assets that receive an "Internet publication" flow in the network flow matrix, but that no Uptime Kuma monitor watches: an outage would only be noticed by the users.', 'grcmanager') }} <a href="{{ flows_url }}">{{ __('Network flow matrix', 'grcmanager') }}</a></div>
@@ -220,7 +223,7 @@
    {# Dernière lecture et lecture sur clic ; la connexion se règle dans la configuration (issue #1042). #}
    <div class="card mb-3" id="grc-kuma-connection">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to Uptime Kuma (read only)', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-plug-connected me-2"></i>{{ __('Connection to Uptime Kuma (read only)', 'grcmanager') }}</h2>
          <div class="card-actions">
             {% if connection.configured %}
                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>

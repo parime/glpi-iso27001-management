@@ -13,6 +13,9 @@
  # -------------------------------------------------------------------------
 {# Issue #856 : surface d'attaque externe passive (A.5.9, A.8.20, A.8.22), noms des entités de la
    personne. Recherche sur clic seulement, import d'un export déjà réalisé ; rien n'est modifié. #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {% macro badge(color, icon, text, title) %}<span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis text-nowrap"{% if title %} title="{{ title }}"{% endif %}><i class="{{ icon }} me-1" aria-hidden="true"></i>{{ text }}</span>{% endmacro %}
 
 <div id="grc-attack-surface">
@@ -52,7 +55,7 @@
    {# Domaines surveillés. #}
    <div class="card mb-3" id="grc-attack-surface-domains">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-world me-2" aria-hidden="true"></i>{{ __('Watched domains', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-world me-2" aria-hidden="true"></i>{{ __('Watched domains', 'grcmanager') }}</h2>
          {% if settings_url %}
             <div class="card-actions"><a href="{{ settings_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Manage the domains', 'grcmanager') }}</a></div>
          {% endif %}
@@ -108,7 +111,7 @@
    {# Noms publiés et rapprochement avec l'inventaire. #}
    <div class="card mb-3" id="grc-attack-surface-hosts">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-world-www me-2" aria-hidden="true"></i>{{ __('Published names', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-world-www me-2" aria-hidden="true"></i>{{ __('Published names', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ hosts|length }}</span></div>
       </div>
       {% if hosts is empty %}
@@ -193,7 +196,7 @@
    {# Services exposés importés. #}
    <div class="card mb-3" id="grc-attack-surface-services">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-plug me-2" aria-hidden="true"></i>{{ __('Exposed services (imported exports)', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-plug me-2" aria-hidden="true"></i>{{ __('Exposed services (imported exports)', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ services|length }}</span></div>
       </div>
       {% if services is empty %}
@@ -244,7 +247,7 @@
    {% if can_manage %}
       <div class="card mb-3" id="grc-attack-surface-import">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-file-import me-2" aria-hidden="true"></i>{{ __('Import an export from Shodan or Censys', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-file-import me-2" aria-hidden="true"></i>{{ __('Import an export from Shodan or Censys', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <p class="text-muted small"><i class="ti ti-lock-access me-1" aria-hidden="true"></i>{{ __('Optional. GLPI never queries Shodan or Censys: choose a file your team has already downloaded. The file is read then forgotten; importing it again updates the same lines, without duplicates.', 'grcmanager') }}</p>

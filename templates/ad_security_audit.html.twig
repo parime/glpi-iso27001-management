@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #835 : audit de sécurité de l'Active Directory (rapports PingCastle et Purple Knight importés)
    et configuration d'Entra ID et de Microsoft 365 (Maester, ScubaGear), registre sensible, imports des
    entités de la personne. Rien n'est créé ni modifié sans clic. #}
@@ -73,12 +76,12 @@
       {% set a = detail.audit %}
       <div class="card mb-3" id="grc-ad-detail">
          <div class="card-header">
-            <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+            <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
                <i class="ti ti-report-analytics"></i>{{ __('%1$s report of %2$s, %3$s', 'grcmanager')|format(a.tool_label, a.domain, a.date) }}
                {% if a.is_cloud and a.netbios %}<span class="text-muted small">{{ a.netbios }}</span>{% endif %}
                {{ helpers.score_badge(a.score, a.level, levels, 'grc-ad-score') }}
                {{ helpers.trend_badge(a.trend) }}
-            </h3>
+            </h2>
          </div>
          <div class="card-body">
             {% if not a.has_scores %}
@@ -149,7 +152,7 @@
 
       <div class="card mb-3" id="grc-ad-rules">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ a.tool == 'pingcastle' ? __('Rules triggered', 'grcmanager') : __('Checks failed', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-list-details me-2"></i>{{ a.tool == 'pingcastle' ? __('Rules triggered', 'grcmanager') : __('Checks failed', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ detail.rows|length }}</span></div>
          </div>
          {% if detail.rows is empty %}
@@ -209,7 +212,7 @@
       {% if detail.resolved is not empty %}
          <div class="card mb-3" id="grc-ad-resolved">
             <div class="card-header">
-               <h3 class="card-title"><i class="ti ti-circle-check me-2 text-success"></i>{{ __('Rules resolved since the previous report', 'grcmanager') }}</h3>
+               <h2 class="card-title"><i class="ti ti-circle-check me-2 text-success"></i>{{ __('Rules resolved since the previous report', 'grcmanager') }}</h2>
             </div>
             <div class="card-body">
                {% for r in detail.resolved %}
@@ -224,7 +227,7 @@
    {% if history is not empty %}
       <div class="card mb-3" id="grc-ad-history">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Imported reports', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Imported reports', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ history|length }}</span></div>
          </div>
          <div class="table-responsive">
@@ -237,7 +240,7 @@
                   <th>{{ __('Score', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Rules', 'grcmanager') }}</th>
                   <th>{{ __('Imported on', 'grcmanager') }}</th>
-                  <th></th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                {% for h in history %}
@@ -269,10 +272,10 @@
    {# Import d'un rapport. #}
    <div class="card mb-3" id="grc-ad-import">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
             <i class="ti ti-file-import"></i>{{ __('Import a report', 'grcmanager') }}
             <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('GLPI never runs these tools and never queries the directory or the tenant: it reads the file that your team produced. The type of file is recognised automatically and the report is stored in the current entity.', 'grcmanager') }}</p>

@@ -19,6 +19,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1069 : repère de la rubrique « Risques » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-risks" hidden></div>
    {% if not item.isNewItem() %}
       {% set badge = badges[item.fields['domain']] ?? badges['other'] %}
       <div class="col-12 mb-3" id="grc-template-summary">

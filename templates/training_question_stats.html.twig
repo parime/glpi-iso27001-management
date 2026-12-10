@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1073 : repère de la rubrique « Personnes et accès » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-people" hidden></div>
 {# Issue #1384 : statistiques par question de la banque d'une formation (taux agrégés seulement). #}
 {% set levels = {
   'good':   {'class': 'bg-green-subtle text-green-emphasis', 'icon': 'ti-circle-check', 'label': __('Well understood', 'grcmanager')},

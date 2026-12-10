@@ -15,7 +15,7 @@
 {# Issue #703 : carte NIS2 Italia - ACN de la page Référentiels, avec l'accès au registre. #}
 <div class="card mb-3" id="grcmanager-ref-acn">
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <h3 class="card-title mb-0"><i class="ti ti-flag me-1"></i>{{ __('NIS2 Italy: ACN basic security measures (determination %s)', 'grcmanager')|format(acn.determination) }}</h3>
+    <h2 class="card-title mb-0"><i class="ti ti-flag me-1"></i>{{ __('NIS2 Italy: ACN basic security measures (determination %s)', 'grcmanager')|format(acn.determination) }}</h2>
     <div class="d-flex flex-wrap gap-2">
       {% if acn.has_register %}
         <a class="btn btn-primary btn-sm" href="{{ acn.register_url }}"><i class="ti ti-list-check me-1"></i>{{ __('Open the NIS2 Italy register', 'grcmanager') }}</a>

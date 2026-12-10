@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #778 : sécurité physique des sites : dernière évaluation de chaque site côte à côte, mesure
    par mesure (A.7.1 à A.7.14), score et échéance de réévaluation. #}
 <div class="container-fluid">
@@ -33,7 +36,7 @@
 
 <div class="card">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-columns me-1"></i>{{ __('Comparison of the sites (last assessment of each site)', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-columns me-1"></i>{{ __('Comparison of the sites (last assessment of each site)', 'grcmanager') }}</h2>
    </div>
    {% if sites is empty %}
       <div class="card-body">

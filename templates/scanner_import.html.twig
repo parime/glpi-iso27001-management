@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #543 : rapports de scanners de vulnérabilités importés (A.8.8), dans les entités de la
    personne. Le contenu des rapports est non fiable : il n'est affiché qu'échappé par Twig.
    Issue #841 : formats Nessus, Qualys et InsightVM, suivi d'un import à l'autre, délai de correction
@@ -44,7 +47,7 @@
    {# Import d'un rapport. #}
    {% if can_manage %}
       <div class="card mb-3" id="grc-scanner-upload">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-upload me-2"></i>{{ __('Import a scanner report', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-file-upload me-2"></i>{{ __('Import a scanner report', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="small mb-2">{{ __('Export the report of a finished scan from your scanner, then import the file here. Each finding is matched to the GLPI computer of the same name or IP address. Importing the same report again updates it without creating duplicates; a finding missing from a later scan of the same host is marked fixed.', 'grcmanager') }}</p>
             <ul class="small mb-2 ps-3">
@@ -72,7 +75,7 @@
    {# Constats. #}
    <div class="card mb-3" id="grc-scanner-findings">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-         <h3 class="card-title me-auto"><i class="ti ti-bug me-2"></i>{{ __('Findings', 'grcmanager') }}{% if computer_name %} <span class="badge bg-primary-subtle text-primary-emphasis ms-1"><i class="ti ti-device-desktop me-1"></i>{{ computer_name }}</span>{% endif %}</h3>
+         <h2 class="card-title me-auto h3"><i class="ti ti-bug me-2"></i>{{ __('Findings', 'grcmanager') }}{% if computer_name %} <span class="badge bg-primary-subtle text-primary-emphasis ms-1"><i class="ti ti-device-desktop me-1"></i>{{ computer_name }}</span>{% endif %}</h2>
          <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
             {% if filters.computers_id > 0 %}<input type="hidden" name="computers_id" value="{{ filters.computers_id }}">{% endif %}
             <select name="status" class="form-select form-select-sm w-auto" aria-label="{{ __('Status', 'grcmanager') }}">
@@ -156,7 +159,7 @@
    {# Hôtes non rapprochés. #}
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-scanner-unmatched">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-link-off me-2 text-warning"></i>{{ __('Scanned hosts not matched to a computer', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-link-off me-2 text-warning"></i>{{ __('Scanned hosts not matched to a computer', 'grcmanager') }}</h2></div>
          <div class="card-body small text-muted pb-0">{{ __('No computer you can see bears this name or this IP address, or several do. Check the computer in GLPI, or choose it here: the next imports will reuse this choice.', 'grcmanager') }}</div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">
@@ -192,7 +195,7 @@
 
    {# Historique des imports. #}
    <div class="card mb-3" id="grc-scanner-history">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Import history', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-history me-2"></i>{{ __('Import history', 'grcmanager') }}</h2></div>
       {% if imports is empty %}
          <div class="card-body text-muted small">{{ __('No report imported yet.', 'grcmanager') }}</div>
       {% else %}
@@ -208,7 +211,7 @@
                   <th class="text-end">{{ __('New or reappeared', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Still present', 'grcmanager') }}</th>
                   <th class="text-end">{{ __('Fixed since the previous scan', 'grcmanager') }}</th>
-                  {% if can_manage %}<th></th>{% endif %}
+                  {% if can_manage %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
                </tr></thead>
                <tbody>
                {% for import in imports %}

@@ -15,6 +15,13 @@ des rubriques (règles de la section 6 de public/css/grcmanager-a11y.css).
 
 Issue #1071 : sur les pages de la rubrique « Audits et amélioration », le contraste est vérifié sur tout
 le contenu du plugin (classe grcmanager-audits), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1069 : sur les pages de la rubrique « Risques », le contraste est vérifié sur tout le contenu
+du plugin (classe grcmanager-risks), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1073 : sur les pages de la rubrique « Personnes et accès », le contraste est vérifié sur tout
+le contenu du plugin (repère grcmanager-people), et l'ordre des titres (heading-order) y est contrôlé.
+Issue #1075 : sur les pages de la rubrique « Assistance : incidents de sécurité et crise », le contraste
+est vérifié sur tout le contenu du plugin (repère grcmanager-assistance), et l'ordre des titres
+(heading-order) y est contrôlé hors formulaires génériques.
 Issue #1068 : sur les pages de la rubrique « Gouvernance » (classe grcmanager-governance), le contraste
 est vérifié sur tout le contenu des cartes et sur tous les boutons.
 Issue #1067 : sur les pages de « Mon espace », le contraste est vérifié sur tout le contenu des cartes.
@@ -114,6 +121,100 @@ CORE += ['input.input.form-control:not([name])']
 # contenu aussi, l'encadré lui-même étant dans le périmètre du contraste ci-dessus.
 CORE += ['.alert:has(.disable-dashboard-demo)', '.alert:has(.disable-dashboard-demo) > *']
 
+# Issue #1072 : rubrique « Réglementaire et vie privée » (registres, calendrier de conformité, transferts
+# et formulaires de création), ajoutée en fin de PAGES. Le contraste y est vérifié sur tout le contenu
+# du plugin (classe grcmanager-regpriv, et cartes des formulaires génériques qui la portent), et
+# l'ordre des titres (heading-order, règle « moderate » pour axe-core) y est contrôlé.
+REGPRIV_PAGES = [
+    'officialcontact.php', 'processingactivity.php', 'complianceobligation.php', 'databreach.php',
+    'datasubjectrequest.php', 'breachexposure.php', 'complianceevent.php', 'compliancecalendar.php',
+    'transferassessment.php', 'subprocessor.php', 'processingactivity.form.php', 'datasubjectrequest.form.php',
+    'databreach.form.php', 'complianceobligation.form.php', 'complianceevent.form.php',
+    'transferassessment.form.php', 'subprocessor.form.php',
+]
+PAGES += REGPRIV_PAGES
+CONTRAST_SCOPE += ['.grcmanager-regpriv', 'main#page:has(.grcmanager-regpriv) .card-body']
+# Champ de date flatpickr de GLPI 11 : déjà exclu ci-dessus (CORE, #1066).
+# Ordre des titres : pas sur les formulaires génériques, dont l'en-tête (h3) et les sections
+# (fields.smallTitle, toujours h4) viennent du cœur de GLPI 11 ; ni sur les titres d'alerte h4 du cœur.
+HEADING_PAGES_1072 = [n for n in REGPRIV_PAGES if not n.endswith('.form.php')]
+HEADINGS_RUN = """async (core) => {
+  const r = await axe.run({exclude: core.concat(['h4.alert-title']).map(s => [s])}, {
+    runOnly: {type: 'rule', values: ['heading-order']}, resultTypes: ['violations']});
+  return r.violations.map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
+}"""
+
+# Issue #1070 : rubrique « Mesures et SoA ». Pages de la rubrique en plus, contraste vérifié sur tout
+# le contenu marqué grcmanager-controls (boutons compris, en clair comme en sombre) et taille des
+# cibles (WCAG 2.5.8) dans ce même contenu.
+PAGES += [
+    'doraregister.php', 'controltest.php', 'evidence.php', 'controlblocker.php', 'coveragerule.php',
+    'soaapproval.php', 'customframework.php',
+]
+CONTRAST_SCOPE += ['.grcmanager-controls']
+SCOPED_RULES = {'target-size': ['.grcmanager-controls']}
+
+# Issue #1069 : rubrique « Risques ». Pages de la rubrique en plus, contraste vérifié sur tout leur
+# contenu (classe grcmanager-risks, et tableau de la cartographie) et ordre des titres contrôlé.
+PAGES += [
+    'riskimport.php', 'reportedrisk.php', 'riskheatmap.php', 'riskappetite.php', 'riskcatalog.php',
+    'approvedapplication.php', 'causalgraph.php', 'risktreatmentaction.php', 'waiver.php',
+]
+HEADING_PAGES += [
+    'risk.php', 'riskimport.php', 'reportedrisk.php', 'riskheatmap.php', 'riskappetite.php', 'riskcatalog.php',
+    'approvedapplication.php', 'causalgraph.php', 'risktreatmentaction.php', 'waiver.php',
+]
+CONTRAST_SCOPE += ['.grcmanager-risks', '.grcmanager-heatmap-table']
+
+# Issue #1073 : rubrique « Personnes et accès ». Pages de la rubrique en plus (celles déjà listées par
+# une autre rubrique ne sont pas reprises), contraste vérifié sur tout leur contenu (hors listes de
+# GLPI) et ordre des titres contrôlé.
+PAGES += [page for page in [
+    'accessreview.php', 'accessreview.mine.php', 'periodicreview.php', 'accounthygiene.php', 'mfacoverage.php',
+    'shareaccess.php', 'adsecurityaudit.php', 'personnelcompliance.php', 'training.php', 'phishingcampaign.php',
+    'ismsfunction.php', 'breachexposure.php',
+] if page not in PAGES]
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-people) :is(.container-fluid, .card, .alert):not(.search-card, .search-card *)']
+HEADING_PAGES += [
+    'accessreview.mine.php', 'periodicreview.php', 'accounthygiene.php', 'mfacoverage.php', 'shareaccess.php',
+    'adsecurityaudit.php', 'personnelcompliance.php', 'phishingcampaign.php', 'ismsfunction.php',
+]
+
+# Issue #1074 : rubrique « Parc et sécurité technique » (Parc > Sécurité du parc, import EDR et fiches),
+# ajoutée en fin de PAGES par un bloc à part. Le contraste y est vérifié sur tout le contenu de la page
+# (repère grcmanager-parc posé sur les gabarits de la rubrique), et l'ordre des titres y est contrôlé.
+PARC_PAGES = [
+    'assetsecurity.php', 'parkvulnerability.php', 'parkmachines.php', 'softwarewatch.php', 'scannerimport.php',
+    'hardwaremodeleol.php', 'patchcompliance.php', 'softwarelicensecompliance.php', 'complianceaudit.php',
+    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php',
+    'zabbixmonitoring.php', 'uptimekuma.php', 'virtualization.php', 'servermanagement.php', 'backupcoverage.php',
+    'maildomainsecurity.php', 'attacksurface.php', 'networkflow.matrix.php', 'networkflow.import.php',
+    'securedevelopment.php', 'codesecurity.php', 'productsbom.php', 'securityincidentedrimport.php',
+]
+PAGES += [page for page in PARC_PAGES if page not in PAGES]
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-parc)']
+# Pages où l'ordre des titres (heading-order, règle « moderate » pour axe-core) est aussi contrôlé.
+# Les formulaires génériques de la rubrique
+# (flux réseau, évaluation de sécurité physique, produit du catalogue) n'y sont pas : sous GLPI 11, leur
+# en-tête (h3), leurs titres de section et leurs champs de date viennent du cœur de GLPI.
+HEADING_PAGES += [page for page in PARC_PAGES + ['diskencryption.php', 'physicalsecurity.php'] if page not in HEADING_PAGES]
+
+# Issue #1075 : rubrique « Assistance : incidents de sécurité et crise » (accueil « Crise et continuité »,
+# scénarios, exercices, incidents de sécurité, modèles de messages, programme des tests de reprise,
+# procédures de remédiation, état des services) et formulaires de création, ajoutés en fin de PAGES.
+ASSISTANCE_PAGES = [
+    'crisiscontinuity.php', 'crisisscenario.php', 'crisisexercise.php', 'securityincident.php',
+    'crisismessagetemplate.php', 'recoveryprogramme.php', 'playbook.php', 'servicestatus.php',
+]
+PAGES += [page for page in ASSISTANCE_PAGES + [
+    'crisisscenario.form.php', 'crisismessagetemplate.form.php', 'playbook.form.php',
+] if page not in PAGES]
+# Contraste sur tout le contenu de ces pages (hors listes de GLPI).
+CONTRAST_SCOPE += ['main#page:has(.grcmanager-assistance) :is(.container-fluid, .card, .alert):not(.search-card, .search-card *)']
+# Ordre des titres (règle « moderate » pour axe-core) : pas sur les formulaires génériques, dont l'en-tête
+# et les titres de section viennent du cœur de GLPI 11.
+HEADING_PAGES += [page for page in ASSISTANCE_PAGES if page not in HEADING_PAGES]
+
 
 def axe_source():
     with urllib.request.urlopen(AXE_URL, timeout=60) as resp:
@@ -123,14 +224,22 @@ def axe_source():
     return data.decode('utf-8')
 
 
-RUN = """async ([core, rules, scope, extra]) => {
+RUN = """async ([core, rules, scope, extra, scoped]) => {
   const headings = document.querySelectorAll('h1').length;
   const structural = await axe.run({exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: rules.concat(extra)}, resultTypes: ['violations']});
   const present = scope.filter(s => document.querySelector(s));
   const contrast = present.length ? await axe.run({include: present.map(s => [s]), exclude: core.map(s => [s])}, {
     runOnly: {type: 'rule', values: ['color-contrast']}, resultTypes: ['violations']}) : {violations: []};
-  const found = structural.violations.concat(contrast.violations)
+  let scopedFound = [];
+  for (const [rule, sels] of Object.entries(scoped)) {
+    const where = sels.filter(s => document.querySelector(s));
+    if (where.length) {
+      scopedFound = scopedFound.concat((await axe.run({include: where.map(s => [s]), exclude: core.map(s => [s])}, {
+        runOnly: {type: 'rule', values: [rule]}, resultTypes: ['violations']})).violations);
+    }
+  }
+  const found = structural.violations.concat(contrast.violations, scopedFound)
     .filter(v => v.impact === 'serious' || v.impact === 'critical' || extra.includes(v.id))
     .map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
   if (headings !== 1) {
@@ -168,9 +277,13 @@ def main():
             page.add_script_tag(content=axe)
             scope = CONTRAST_SCOPE + (DARK_SCOPE if THEME != 'default' else [])
             extra = ['heading-order'] if name in HEADING_PAGES else []
-            for v in page.evaluate(RUN, [CORE, RULES, scope, extra]):
+            for v in page.evaluate(RUN, [CORE, RULES, scope, extra, SCOPED_RULES]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
+            # Issue #1072 : ordre des titres sur les pages de la rubrique « Réglementaire et vie privée ».
+            if name in HEADING_PAGES_1072:
+                for v in page.evaluate(HEADINGS_RUN, CORE):
+                    failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
         browser.close()
     for line in failures:
         print('::error::accessibilité, thème %s : %s' % (THEME, line))

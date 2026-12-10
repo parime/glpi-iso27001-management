@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Approval and revision history"
+msgstr "Approval and revision history"
+
+msgid "Approval of the responsibility matrix"
+msgstr "Approval of the responsibility matrix"
+
+msgid "Approved version"
+msgstr "Approved version"
+
+msgid "Approved version of the matrix, changes since, review due date, alerts and acknowledgement by the people assigned."
+msgstr "Approved version of the matrix, changes since, review due date, alerts and acknowledgement by the people assigned."
+
+msgid "Author of the revision"
+msgstr "Author of the revision"
+
+#, php-format
+msgid "Changes since approved version %d"
+msgstr "Changes since approved version %d"
+
+msgid "Changes since the approved version"
+msgstr "Changes since the approved version"
+
+msgid "Download as CSV"
+msgstr "Download as CSV"
+
+msgid "Example: annual review, arrival of a new IT manager"
+msgstr "Example: annual review, arrival of a new IT manager"
+
+msgid "First version"
+msgstr "First version"
+
+msgid "Freezes the current matrix (activities and who performs, approves, is consulted or informed) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change to the matrix will require a new version. Do it at least once a year, even without change: this is the review of the matrix."
+msgstr "Freezes the current matrix (activities and who performs, approves, is consulted or informed) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change to the matrix will require a new version. Do it at least once a year, even without change: this is the review of the matrix."
+
+#, php-format
+msgid "Frozen on %s"
+msgstr "Frozen on %s"
+
+msgid "Give the reason for this revision of the matrix."
+msgstr "Give the reason for this revision of the matrix."
+
+msgid "Have the matrix approved by management"
+msgstr "Have the matrix approved by management"
+
+msgid "Have the matrix approved by management after each change to the organisation, and at least once a year. The author of a revision cannot approve it."
+msgstr "Have the matrix approved by management after each change to the organisation, and at least once a year. The author of a revision cannot approve it."
+
+#, php-format
+msgid "ISMS responsibility matrix - version %d"
+msgstr "ISMS responsibility matrix - version %d"
+
+msgid "ISO 27001, clauses 5.3, 7.5 and 9.3"
+msgstr "ISO 27001, clauses 5.3, 7.5 and 9.3"
+
+msgid "Keeps the approved versions of the responsibility matrix: who approved it and when, why it was revised, and which assignments were added or removed since the approved version."
+msgstr "Keeps the approved versions of the responsibility matrix: who approved it and when, why it was revised, and which assignments were added or removed since the approved version."
+
+msgid "Matrix approval"
+msgstr "Matrix approval"
+
+msgid "Matrix approved"
+msgstr "Matrix approved"
+
+msgid "Matrix changed"
+msgstr "Matrix changed"
+
+msgid "Next review of the matrix"
+msgstr "Next review of the matrix"
+
+#, php-format
+msgid "No change since version %d"
+msgstr "No change since version %d"
+
+msgid "No version of the matrix has been approved by management yet."
+msgstr "No version of the matrix has been approved by management yet."
+
+msgid "One year by default."
+msgstr "One year by default."
+
+msgid "Organisation alerts"
+msgstr "Organisation alerts"
+
+msgid "Reason for the revision"
+msgstr "Reason for the revision"
+
+msgid "Responsibilities"
+msgstr "Responsibilities"
+
+msgid "Responsibility matrix to approve"
+msgstr "Responsibility matrix to approve"
+
+msgid "Responsibility matrix to review"
+msgstr "Responsibility matrix to review"
+
+#, php-format
+msgid "Responsibility matrix, version %d"
+msgstr "Responsibility matrix, version %d"
+
+#, php-format
+msgid "Review due on %s"
+msgstr "Review due on %s"
+
+#, php-format
+msgid "Review overdue since %s"
+msgstr "Review overdue since %s"
+
+msgid "Review proposed"
+msgstr "Review proposed"
+
+msgid "Review soon"
+msgstr "Review soon"
+
+msgid "Review the matrix first"
+msgstr "Review the matrix first"
+
+msgid "Review the matrix, fix what must be fixed, then have it approved again."
+msgstr "Review the matrix, fix what must be fixed, then have it approved again."
+
+msgid "Revision"
+msgstr "Revision"
+
+msgid "Revision history"
+msgstr "Revision history"
+
+msgid "The matrix has no activity yet: there is nothing to approve."
+msgstr "The matrix has no activity yet: there is nothing to approve."
+
+#, php-format
+msgid "Version %1$d approved on %2$s; the matrix has not changed since."
+msgstr "Version %1$d approved on %2$s; the matrix has not changed since."
+
+#, php-format
+msgid "Version %1$d, on %2$s"
+msgstr "Version %1$d, on %2$s"
+
+#, php-format
+msgid "Version %d of the responsibility matrix is awaiting your approval"
+msgstr "Version %d of the responsibility matrix is awaiting your approval"
+
+msgid "Versions of the matrix approved by management, revision history and annual review."
+msgstr "Versions of the matrix approved by management, revision history and annual review."
+
+msgid "activity"
+msgstr "activity"
+
+#, php-format
+msgid "%1$d change since approved version %2$d: a new approval is required."
+msgid_plural "%1$d changes since approved version %2$d: a new approval is required."
+msgstr[0] "%1$d change since approved version %2$d: a new approval is required."
+msgstr[1] "%1$d changes since approved version %2$d: a new approval is required."
+
+#, php-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] "%d change"
+msgstr[1] "%d changes"
+
+#, php-format
+msgid "%d organisation alert (disabled user, group without active member or activity without approver)."
+msgid_plural "%d organisation alerts (disabled user, group without active member or activity without approver)."
+msgstr[0] "%d organisation alert (disabled user, group without active member or activity without approver)."
+msgstr[1] "%d organisation alerts (disabled user, group without active member or activity without approver)."
+
+#, php-format
+msgid "Approved version of the responsibility matrix"
+msgid_plural "Approved versions of the responsibility matrix"
+msgstr[0] "Approved version of the responsibility matrix"
+msgstr[1] "Approved versions of the responsibility matrix"

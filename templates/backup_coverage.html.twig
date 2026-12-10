@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #838 : couverture des sauvegardes (A.8.13, A.5.30), dans les entités de la personne. Le
    plugin lit seulement : aucune sauvegarde n'est lancée, rien n'est modifié dans l'outil. #}
 {% macro rate_color(rate) %}{{ rate is null ? 'secondary' : (rate >= 95 ? 'success' : (rate >= 80 ? 'warning' : 'danger')) }}{% endmacro %}
@@ -83,7 +86,7 @@
    {# Réglages : ils se règlent dans la configuration (issue #1042) ; ici, leur rappel. #}
    <div class="card mb-3" id="grc-backup-settings">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ __('Which assets must be backed up, and how often?', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-adjustments me-2"></i>{{ __('Which assets must be backed up, and how often?', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ scopes[settings.scope] }} · {{ __('Maximum age without RPO: %s', 'grcmanager')|format(max_age_label) }} · {{ _n('Restore test expected every %d month', 'Restore test expected every %d months', settings.restore_months, 'grcmanager')|format(settings.restore_months) }}</p>
@@ -95,7 +98,7 @@
    {# Connecteur Veeam : lecture sur clic ; la connexion se règle dans la configuration (issue #1042). #}
    <div class="card mb-3" id="grc-backup-veeam">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2 h3">
             <i class="ti ti-plug"></i>{{ __('Read Veeam Backup & Replication directly', 'grcmanager') }}
             <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
             {% if veeam.configured %}
@@ -103,7 +106,7 @@
             {% else %}
                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
             {% endif %}
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('When you click the button, GLPI reads from the REST API of Veeam the restore points of the last %d days (so the last successful backup of each machine) and the last result of each job. The result replaces the Veeam import of the current entity. No backup is ever started, nothing is changed in Veeam and nothing runs automatically.', 'grcmanager')|format(veeam.lookback) }}</p>
@@ -122,7 +125,7 @@
    {# Outils de sauvegarde : imports CSV et lecture de Veeam. #}
    <div class="card mb-3" id="grc-backup-import">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-database-import me-2"></i>{{ __('Backup tools', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-database-import me-2"></i>{{ __('Backup tools', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('For the other tools, export the list of protected machines with the date of their last backup, then import the CSV file here. A new import of the same tool replaces the previous one in the current entity. Only machine names, addresses, jobs, dates and results are kept, never the content of a backup.', 'grcmanager') }}</p>
@@ -194,7 +197,7 @@
    {% if jobs is not empty %}
       <div class="card mb-3" id="grc-backup-jobs">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Backup jobs', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-list-check me-2"></i>{{ __('Backup jobs', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ jobs|length }}</span></div>
          </div>
          <div class="table-responsive">
@@ -220,7 +223,7 @@
    {# Actifs concernés : aucune sauvegarde d'abord, puis trop ancienne, puis échec. #}
    <div class="card mb-3" id="grc-backup-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Assets that must be backed up', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-list-details me-2"></i>{{ __('Assets that must be backed up', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       {% if rows is empty %}
@@ -282,7 +285,7 @@
    {% if unmatched is not empty %}
       <div class="card mb-3" id="grc-backup-unmatched">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-question-mark me-2"></i>{{ __('Backed up machines not found in GLPI', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-question-mark me-2"></i>{{ __('Backed up machines not found in GLPI', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_unmatched }}</span></div>
          </div>
          <div class="card-body small pb-0">{{ __('Check the name of the asset in GLPI, or add the asset to the inventory: an unknown machine may be an asset missing from the inventory.', 'grcmanager') }}</div>

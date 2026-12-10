@@ -22,7 +22,7 @@
 {% set show_ipsec = tech in ['', 'ipsec'] %}
 {% set show_tls = tech in ['', 'openvpn', 'sslvpn'] %}
 {% set show_algos = tech in ['', 'ipsec', 'openvpn', 'sslvpn'] %}
-{{ fields.smallTitle(__('VPN', 'grcmanager'), 'ti ti-lock-square') }}
+{{ fields.smallTitle(__('VPN', 'grcmanager'), 'ti ti-lock-square', '', '', 2) }}
 <input type="hidden" name="_vpn[present]" value="1">
 <div class="col-12 mb-3" id="grc-networkflow-vpn-help">
    <div class="alert alert-info d-flex align-items-start mb-0">

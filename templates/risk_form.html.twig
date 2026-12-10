@@ -18,6 +18,9 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
 {% block form_fields %}
+   {# Issue #1069 : repère de la rubrique « Risques » pour les règles d'accessibilité
+      (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
+   <div class="grcmanager-risks" hidden></div>
    {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true}) }}
    {{ fields.textField('external_ref', item.fields['external_ref']|default(''), __('External reference', 'grcmanager'), {
       'maxlength': 100,
@@ -134,7 +137,7 @@
    {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {'full_width': true}) }}
 
    {# Issue #25 : une sélection multiple par type d'actif liable (seulement les types qui ont des actifs visibles). #}
-   {{ fields.smallTitle(__('Linked assets (CMDB)', 'grcmanager'), 'ti ti-device-desktop') }}
+   {{ fields.smallTitle(__('Linked assets (CMDB)', 'grcmanager'), 'ti ti-device-desktop', '', '', 2) }}
    {% for group in asset_groups %}
       {{ fields.dropdownArrayField(group.field, null, group.options, group.label, {
          'multiple': true,
@@ -145,7 +148,7 @@
 
    {# Issue #1095 : fournisseurs GLPI concernés par ce risque (affiché seulement avec le droit de lecture des fournisseurs). #}
    {% if supplier_groups is not empty %}
-      {{ fields.smallTitle(__('Linked suppliers', 'grcmanager'), 'ti ti-truck') }}
+      {{ fields.smallTitle(__('Linked suppliers', 'grcmanager'), 'ti ti-truck', '', '', 2) }}
       {% for group in supplier_groups %}
          {{ fields.dropdownArrayField(group.field, null, group.options, group.label, {
             'multiple': true,
@@ -158,7 +161,7 @@
 
    {# Issue #1329 : données métier concernées par ce risque (affiché seulement avec le droit de la continuité). #}
    {% if data_groups is not empty %}
-      {{ fields.smallTitle(__('Linked business data', 'grcmanager'), 'ti ti-file-database') }}
+      {{ fields.smallTitle(__('Linked business data', 'grcmanager'), 'ti ti-file-database', '', '', 2) }}
       {% for group in data_groups %}
          {{ fields.dropdownArrayField(group.field, null, group.options, group.label, {
             'multiple': true,

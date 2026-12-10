@@ -12,13 +12,16 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité
+   (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
 {# Issue #847 : chiffrement des disques du parc (A.8.24, A.8.1), d'après l'inventaire de GLPI, dans
    les entités de la personne. Aucune clé de récupération n'est lue ni stockée. #}
 {% macro rate_color(rate) %}{{ rate is null ? 'secondary' : (rate >= 95 ? 'success' : (rate >= 80 ? 'warning' : 'danger')) }}{% endmacro %}
 {% macro breakdown(title, icon, groups, empty_label) %}
    {% import _self as helpers %}
    <div class="card h-100">
-      <div class="card-header"><h3 class="card-title"><i class="{{ icon }} me-2"></i>{{ title }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="{{ icon }} me-2"></i>{{ title }}</h2></div>
       {% if groups is empty %}
          <div class="card-body text-muted small">{{ __('No computer concerned.', 'grcmanager') }}</div>
       {% else %}
@@ -26,10 +29,10 @@
             <table class="table table-sm table-vcenter card-table">
                <thead><tr>
                   <th>{{ title }}</th>
-                  <th class="text-end" title="{{ __('Fully encrypted', 'grcmanager') }}"><i class="ti ti-lock text-success"></i></th>
-                  <th class="text-end" title="{{ __('Partially encrypted', 'grcmanager') }}"><i class="ti ti-lock-half text-warning"></i></th>
-                  <th class="text-end" title="{{ __('Not encrypted', 'grcmanager') }}"><i class="ti ti-lock-open text-danger"></i></th>
-                  <th class="text-end" title="{{ __('Unknown', 'grcmanager') }}"><i class="ti ti-help-circle text-secondary"></i></th>
+                  <th class="text-end" title="{{ __('Fully encrypted', 'grcmanager') }}"><i class="ti ti-lock text-success" aria-hidden="true"></i><span class="visually-hidden">{{ __('Fully encrypted', 'grcmanager') }}</span></th>
+                  <th class="text-end" title="{{ __('Partially encrypted', 'grcmanager') }}"><i class="ti ti-lock-half text-warning" aria-hidden="true"></i><span class="visually-hidden">{{ __('Partially encrypted', 'grcmanager') }}</span></th>
+                  <th class="text-end" title="{{ __('Not encrypted', 'grcmanager') }}"><i class="ti ti-lock-open text-danger" aria-hidden="true"></i><span class="visually-hidden">{{ __('Not encrypted', 'grcmanager') }}</span></th>
+                  <th class="text-end" title="{{ __('Unknown', 'grcmanager') }}"><i class="ti ti-help-circle text-secondary" aria-hidden="true"></i><span class="visually-hidden">{{ __('Unknown', 'grcmanager') }}</span></th>
                   <th class="text-end">{{ __('Rate', 'grcmanager') }}</th>
                </tr></thead>
                <tbody>
@@ -106,7 +109,7 @@
    {# Règle « doit être chiffré ». #}
    <div class="card mb-3" id="grc-encryption-rule">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ __('Which computers must be encrypted?', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-adjustments me-2"></i>{{ __('Which computers must be encrypted?', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ rule_summary }}</p>
@@ -128,7 +131,7 @@
    {# Ordinateurs concernés : écarts d'abord, puis états inconnus. #}
    <div class="card mb-3" id="grc-encryption-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Computers that must be encrypted', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-list-details me-2"></i>{{ __('Computers that must be encrypted', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
       </div>
       {% if rows is empty %}

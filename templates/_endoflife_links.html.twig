@@ -149,7 +149,7 @@
           <th>{{ __('Kind of item', 'grcmanager') }}</th>
           <th>{{ __('Name in GLPI', 'grcmanager') }}</th>
           <th>{{ __('endoflife.date product', 'grcmanager') }}</th>
-          {% if can_edit_config %}<th></th>{% endif %}
+          {% if can_edit_config %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
         </tr></thead>
         <tbody>
           {% for row in eol.mappings %}

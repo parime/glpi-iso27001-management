@@ -18,7 +18,7 @@
 {% if analysis %}
   <div class="card mb-3 border-primary" id="grc-risk-import-analysis">
     <div class="card-header">
-      <h3 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Analysis of the file "%s"', 'grcmanager')|format(analysis.file) }}</h3>
+      <h2 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Analysis of the file "%s"', 'grcmanager')|format(analysis.file) }}</h2>
     </div>
     <div class="card-body">
       <div class="d-flex flex-wrap gap-2 mb-3">
@@ -29,7 +29,7 @@
       </div>
 
       <div class="alert alert-info d-block">
-        <h4 class="alert-title"><i class="ti ti-shield-check me-1"></i>{{ __('Nothing has been saved yet', 'grcmanager') }}</h4>
+        <h3 class="alert-title"><i class="ti ti-shield-check me-1"></i>{{ __('Nothing has been saved yet', 'grcmanager') }}</h3>
         <ul class="mb-0">
           <li>{{ __('An empty cell, or a column missing from the file, keeps the value already saved in GLPI.', 'grcmanager') }}</li>
           <li>{{ __('The risk level is computed by the risk matrix of the plugin, never taken from the file.', 'grcmanager') }}</li>
@@ -47,7 +47,7 @@
 
       {% if analysis.errors is not empty %}
         <div class="alert alert-warning d-block" id="grc-risk-import-rejected">
-          <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h4>
+          <h3 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h3>
           <div class="text-secondary mb-2">{{ __('These lines will not be imported. Correct them in your file and analyse it again, or import the valid lines now.', 'grcmanager') }}</div>
           <table class="table table-sm mb-0">
             <thead><tr><th>{{ __('Line', 'grcmanager') }}</th><th>{{ __('Reference', 'grcmanager') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
@@ -104,9 +104,9 @@
   </div>
 {% endif %}
 
-<div class="card mb-3">
+<div class="card mb-3 grcmanager-risks">
   <div class="card-header">
-    <h3 class="card-title mb-0"><i class="ti ti-file-export me-1"></i>{{ __('Export the register', 'grcmanager') }}</h3>
+    <h2 class="card-title mb-0"><i class="ti ti-file-export me-1"></i>{{ __('Export the register', 'grcmanager') }}</h2>
   </div>
   <div class="card-body">
     <p class="mb-2">{{ __('Download every risk of the register in the import format: edit it in your spreadsheet, then import it again to update the risks. The risk levels are added at the end of each line for information; they are recomputed at import.', 'grcmanager') }}</p>
@@ -120,7 +120,7 @@
 {% if not analysis and can_import %}
   <div class="card mb-3">
     <div class="card-header">
-      <h3 class="card-title mb-0"><i class="ti ti-file-import me-1"></i>{{ __('Import a risk register from a file', 'grcmanager') }}</h3>
+      <h2 class="card-title mb-0"><i class="ti ti-file-import me-1"></i>{{ __('Import a risk register from a file', 'grcmanager') }}</h2>
     </div>
     <div class="card-body">
       <p>{{ __('Your risk register is kept in a spreadsheet? Save it as CSV and import it here instead of entering each risk again. Each risk keeps its reference: importing the file again updates the risks already imported, without creating duplicates.', 'grcmanager') }}</p>

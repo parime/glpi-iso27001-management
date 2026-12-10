@@ -12,6 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #1075 : repère de la rubrique « Assistance : incidents de sécurité et crise » pour les règles
+   d'accessibilité (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
+<div class="grcmanager-assistance" hidden></div>
 {# Issue #169 : aperçu du rapport post-incident et génération du PDF #}
 {% set outcomes = {'met': ['bg-green-lt', __('Met', 'grcmanager')], 'late': ['bg-red-lt', __('Overdue', 'grcmanager')], 'missing': ['bg-orange-lt', __('Not notified', 'grcmanager')], 'not_required': ['bg-secondary-lt', __('Not notified (decision recorded)', 'grcmanager')], 'waiting': ['bg-purple-lt', __('Waiting for the corrective measure', 'grcmanager')], 'not_applicable': ['bg-secondary-lt', __('Not applicable', 'grcmanager')]} %}
 <div class="container-fluid">
@@ -20,7 +23,7 @@
    {% endif %}
    <div class="row g-3">
       <div class="col-lg-6">
-         <h4><i class="ti ti-timeline me-1"></i>{{ __('Timeline', 'grcmanager') }} ({{ timeline|length }})</h4>
+         <h2 class="h4"><i class="ti ti-timeline me-1"></i>{{ __('Timeline', 'grcmanager') }} ({{ timeline|length }})</h2>
          <ul class="list-unstyled small">
             {% for e in timeline|slice(0, 12) %}
                <li class="mb-1"><i class="ti {{ e.icon }} me-1 text-muted"></i><span class="text-muted">{{ e.date|formatted_datetime }}</span> - <strong>{{ e.kind }}</strong> : {{ e.text|u.truncate(120, '…') }}</li>
@@ -29,7 +32,7 @@
          </ul>
       </div>
       <div class="col-lg-6">
-         <h4><i class="ti ti-list-check me-1"></i>{{ __('Report contents', 'grcmanager') }}</h4>
+         <h2 class="h4"><i class="ti ti-list-check me-1"></i>{{ __('Report contents', 'grcmanager') }}</h2>
          <ul class="list-unstyled">
             <li>{{ __('Affected items', 'grcmanager') }} : <strong>{{ assets|length }}</strong> ; CVE : <strong>{{ cves|length }}</strong> ; {{ __('Total cost', 'grcmanager') }} : <strong>{{ cost|number_format(2, ',', ' ') }}</strong></li>
             {% for d in deadlines %}
