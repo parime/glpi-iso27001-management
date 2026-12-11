@@ -14,6 +14,9 @@
  *   php plugins/grcmanager/tests/security/setup.php risk-links <risk>   liens actifs du risque, JSON
  *   php plugins/grcmanager/tests/security/setup.php soa-approvers       approbateurs de la dernière
  *                                                                       version de SoA, JSON
+ *   php plugins/grcmanager/tests/security/setup.php crons-off           désactive les tâches planifiées
+ *                                                                       (#1472), JSON des ids
+ *   php plugins/grcmanager/tests/security/setup.php crons-on '<json>'   les remet en attente
  */
 
 require dirname(__DIR__, 4) . '/vendor/autoload.php';
@@ -619,6 +622,63 @@ if ($mode === 'counts') {
     }
     ksort($counts);
     echo json_encode($counts), "\n";
+    exit(0);
+}
+
+if ($mode === 'crons-off') {
+    // Issue #1472 : pendant le comptage des lignes, aucune tâche planifiée ne doit tourner. Le
+    // conteneur GLPI lance les tâches (cron système de l'image, ou cron interne au chargement d'une
+    // page) : une ligne écrite par l'une d'elles (alerte « competencegaps », photo de maturité...)
+    // était imputée au profil en cours de test. Désactive les tâches en attente et attend la fin de
+    // celles qui tournent : une tâche en cours remet son état « en attente » en finissant
+    // (CronTask::end()), d'où la boucle. Affiche les ids désactivés (JSON), pour crons-on.
+    $table    = CronTask::getTable();
+    $disabled = [];
+    $deadline = time() + 600;
+    while (true) {
+        $waiting = $DB->request(['SELECT' => 'id', 'FROM' => $table, 'WHERE' => ['state' => CronTask::STATE_WAITING]]);
+        foreach ($waiting as $row) {
+            $DB->update(
+                $table,
+                ['state' => CronTask::STATE_DISABLE],
+                ['id' => (int) $row['id'], 'state' => CronTask::STATE_WAITING]
+            );
+            $disabled[(int) $row['id']] = (int) $row['id'];
+        }
+        $running = [];
+        foreach ($DB->request(['SELECT' => 'name', 'FROM' => $table, 'WHERE' => ['state' => CronTask::STATE_RUNNING]]) as $row) {
+            $running[] = $row['name'];
+        }
+        if ($running === []) {
+            break;
+        }
+        if (time() > $deadline) {
+            fwrite(STDERR, 'Tâches planifiées toujours en cours : ' . implode(', ', $running) . "\n");
+            exit(1);
+        }
+        sleep(2);
+    }
+    sort($disabled);
+    echo json_encode(array_values($disabled)), "\n";
+    exit(0);
+}
+
+if ($mode === 'crons-on') {
+    // Issue #1472 : remet en attente les tâches désactivées par crons-off (JSON de leurs ids).
+    $ids = json_decode((string) ($argv[2] ?? ''), true);
+    if (!is_array($ids)) {
+        fwrite(STDERR, "Usage : setup.php crons-on '<json de crons-off>'\n");
+        exit(1);
+    }
+    $ids = array_values(array_filter(array_map('intval', $ids)));
+    if ($ids !== []) {
+        $DB->update(
+            CronTask::getTable(),
+            ['state' => CronTask::STATE_WAITING],
+            ['id' => $ids, 'state' => CronTask::STATE_DISABLE]
+        );
+    }
+    echo json_encode(['restored' => count($ids)]), "\n";
     exit(0);
 }
 
