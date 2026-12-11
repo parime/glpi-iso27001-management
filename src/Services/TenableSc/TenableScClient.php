@@ -132,7 +132,10 @@ final class TenableScClient
             string $url,
             array $headers,
             ?string $body
-        ) use ($seconds, $verifyTls): array {
+        ) use (
+            $seconds,
+            $verifyTls
+        ): array {
             $error = null;
             $response = Http::send($method, $url, $headers, $error, $seconds, $body, $verifyTls);
 

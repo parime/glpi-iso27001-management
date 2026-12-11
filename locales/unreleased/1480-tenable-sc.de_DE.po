@@ -27,7 +27,7 @@ msgid "Address of Tenable Security Center"
 msgstr "Adresse von Tenable Security Center"
 
 msgid "Address refused: enter an https:// address without user name, parameters or fragment."
-msgstr "Adresse abgelehnt: Geben Sie eine https://-Adresse ohne Benutzernamen, Parameter oder Fragment ein."
+msgstr "Adresse abgelehnt: Geben Sie eine Adresse mit https:// ohne Benutzernamen, Parameter oder Fragment ein."
 
 msgid "All hosts are in GLPI"
 msgstr "Alle Hosts sind in GLPI"
