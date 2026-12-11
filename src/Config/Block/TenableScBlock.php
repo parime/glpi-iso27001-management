@@ -138,7 +138,10 @@ final class TenableScBlock extends ConfigBlock
             return;
         }
         $message = sprintf(
-            __('Connection to Tenable Security Center succeeded: %1$s vulnerability(ies) visible to the account %2$s.', 'grcmanager'),
+            __(
+                'Connection to Tenable Security Center succeeded: %1$s vulnerability(ies) visible to the account %2$s.',
+                'grcmanager'
+            ),
             $test['vulnerabilities'] === null ? '?' : (string) $test['vulnerabilities'],
             $test['user']
         );

@@ -322,7 +322,8 @@ final class TenableScConfig
                 'tenablesc_enabled'      => $before['enabled'] !== self::isEnabled() ? (int) self::isEnabled() : null,
                 'tenablesc_url'          => $before['url'] !== self::url() ? self::url() : null,
                 'tenablesc_keys'         => $keysChanged ? 'changed' : null,
-                'tenablesc_verify_tls'   => $before['verify_tls'] !== self::verifyTls() ? (int) self::verifyTls() : null,
+                'tenablesc_verify_tls'   => $before['verify_tls'] !== self::verifyTls()
+                    ? (int) self::verifyTls() : null,
                 'tenablesc_timeout'      => $before['timeout'] !== self::timeout() ? self::timeout() : null,
                 'tenablesc_entities_id'  => $before['entity'] !== self::entity() ? self::entity() : null,
                 'tenablesc_repositories' => $before['repositories'] !== self::repositories()

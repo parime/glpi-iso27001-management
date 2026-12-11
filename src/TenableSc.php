@@ -273,10 +273,11 @@ class TenableSc extends CommonGLPI
         $seen = [];
         $matched = 0;
         foreach (array_slice($hosts, 0, self::MAX_HOSTS) as $host) {
-            $address = (string) $host['ip'] !== '' ? (string) $host['ip'] : Reports::normalizeHost((string) $host['name']);
+            $name = Reports::normalizeHost((string) $host['name']);
+            $address = (string) $host['ip'] !== '' ? (string) $host['ip'] : $name;
             $computerId = $address === ''
                 ? 0
-                : ScannerImport::matchHost($address, Reports::normalizeHost((string) $host['name']), $entity, $scope);
+                : ScannerImport::matchHost($address, $name, $entity, $scope);
             $matched += $computerId > 0 ? 1 : 0;
             $DB->updateOrInsert(Tables::HOSTS, [
                 'entities_id'  => $entity,
@@ -322,7 +323,8 @@ class TenableSc extends CommonGLPI
         $steps = self::synchronize(Config::client());
         $message = sprintf(
             __(
-                'Tenable Security Center read: %1$d vulnerability finding(s), %2$d host(s) of which %3$d matched to a computer.',
+                'Tenable Security Center read: %1$d vulnerability finding(s), %2$d host(s) of which %3$d matched '
+                    . 'to a computer.',
                 'grcmanager'
             ),
             $steps['findings'],
@@ -369,7 +371,8 @@ class TenableSc extends CommonGLPI
                 'ip'        => (string) $row['ip'],
                 'os'        => (string) $row['os'],
                 'netbios'   => (string) $row['netbios'],
-                'last_seen' => (string) $row['last_seen'] !== '' ? (string) Html::convDateTime((string) $row['last_seen']) : '',
+                'last_seen' => (string) $row['last_seen'] !== ''
+                    ? (string) Html::convDateTime((string) $row['last_seen']) : '',
             ];
         }
         $run = Config::lastRun();
@@ -435,7 +438,8 @@ class TenableSc extends CommonGLPI
 
     public static function errorLabel(string $error): string
     {
-        return self::errorLabels()[$error] ?? __('Tenable Security Center answered with an unexpected error.', 'grcmanager');
+        return self::errorLabels()[$error]
+            ?? __('Tenable Security Center answered with an unexpected error.', 'grcmanager');
     }
 
     /** @return array<string, string> */
@@ -478,7 +482,10 @@ class TenableSc extends CommonGLPI
                 'Tenable Security Center refused the request (error in its answer).',
                 'grcmanager'
             ),
-            Client::ERROR_STATUS       => __('Tenable Security Center answered with an unexpected error.', 'grcmanager'),
+            Client::ERROR_STATUS       => __(
+                'Tenable Security Center answered with an unexpected error.',
+                'grcmanager'
+            ),
             Client::ERROR_UNAVAILABLE  => __(
                 'Tenable Security Center is temporarily unavailable: try again later.',
                 'grcmanager'

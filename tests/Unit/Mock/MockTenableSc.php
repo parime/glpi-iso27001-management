@@ -132,7 +132,10 @@ final class MockTenableSc
         foreach ((array) ($query['filters'] ?? []) as $filter) {
             if (($filter['filterName'] ?? '') === 'severity') {
                 $levels = array_map('intval', explode(',', (string) $filter['value']));
-                $rows = array_filter($rows, static fn (array $r): bool => in_array((int) $r['severity']['id'], $levels, true));
+                $rows = array_filter(
+                    $rows,
+                    static fn (array $r): bool => in_array((int) $r['severity']['id'], $levels, true)
+                );
             }
             if (($filter['filterName'] ?? '') === 'repository') {
                 $id = (string) ($filter['value']['id'] ?? '');
