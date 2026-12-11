@@ -7,6 +7,23 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.110.0] - 2026-12-11
+
+### Added
+
+- **Droits par rubrique, premier lot : Personnel et sensibilisation** (issue #1478, clause 7.2). Dans
+  l'onglet **GRC Manager** des profils, une nouvelle ligne **Personnel et sensibilisation** (lecture,
+  création, modification, corbeille, suppression) ouvre les formations, les simulations
+  d'hameçonnage, les compétences et fonctions du SMSI, la conformité du personnel et la
+  sensibilisation Mantra, et rien d'autre du plugin : un profil qui n'a que cette ligne ne voit dans
+  le menu que cette rubrique, et toute autre page lui est refusée. Les cartes du tableau de bord sur
+  les formations suivent ce droit. Un encadré explique ce que chaque ligne de la matrice ouvre. À la
+  mise à jour, chaque profil existant reçoit pour cette ligne les cases qu'il avait pour
+  **Gouvernance de la sécurité (SMSI)** : personne ne gagne ni ne perd un accès. Les autres
+  rubriques suivront.
+
+- **Connecteur Tenable Security Center en lecture seule** (issue #1480, mesures A.8.8 et A.5.9). Réglage dans Configuration > Plugins > GRC Manager > Connecteurs : adresse (HTTPS), clé d'accès et clé secrète de l'API chiffrées par GLPI et jamais réaffichées, vérification du certificat active par défaut (à couper seulement pour un certificat auto-signé), délai, entité des constats, choix des dépôts à lire, « Tester la connexion » qui affiche la version, le compte et son rôle, et l'état de chaque lecture. Une fois par jour si on l'active (tâche automatique désactivée par défaut), ou sur « Lire maintenant » dans la page des rapports de scanners de vulnérabilités : les vulnérabilités de gravité faible à critique deviennent des constats de l'outil « Tenable Security Center » à côté des rapports importés (Nessus, OpenVAS, Qualys...), rattachés à l'ordinateur GLPI de même nom ou de même adresse IP, avec la date de première détection de Security Center, le suivi apparu, persistant, corrigé, le délai de correction, le ticket sur clic, l'onglet Sécurité 360° et la preuve de la mesure A.8.8 ; une lecture complète marque corrigé ce que Security Center ne voit plus, une lecture incomplète ou en échec ne change rien. Les hôtes connus de Security Center sont rapprochés des ordinateurs et ceux qui manquent à l'inventaire sont listés. Rien n'est jamais écrit dans Security Center : des requêtes GET, et la seule requête d'analyse POST /rest/analysis, documentée par Tenable comme la seule façon de lire les vulnérabilités. Écrit d'après la documentation officielle de l'API de Tenable (docs.tenable.com) et testé contre un serveur simulé bâti sur elle, faute d'instance.
+
 ## [2.109.0] - 2026-12-10
 
 ### Added
