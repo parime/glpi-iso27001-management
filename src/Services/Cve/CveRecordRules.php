@@ -180,7 +180,12 @@ final class CveRecordRules
      * @param list<array{cve: string, key: string, status: string, fetched_at: string}> $rows
      * @return list<array{cve: string, key: string}>
      */
-    public static function fetchPlan(array $rows, string $cutoff, int $budget, int $maxNew = self::MAX_NEW_RECORDS): array
+    public static function fetchPlan(
+        array $rows,
+        string $cutoff,
+        int $budget,
+        int $maxNew = self::MAX_NEW_RECORDS
+    ): array
     {
         $new = [];
         $rereads = [];
