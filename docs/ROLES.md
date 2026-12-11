@@ -32,10 +32,14 @@ l'organisation. Compter une demi-heure.
    [Installation](../README.md#installation)), puis **Configuration > Plugins**, ligne « GLPI GRC
    Manager », boutons **Installer** puis **Activer**. Le menu **GRC & Conformité** apparaît.
 2. **Donner les droits** : **Administration > Profils**, ouvrir un profil, onglet **GRC Manager**.
-   Cinq droits, à donner séparément :
+   Six droits, à donner séparément :
    - **Gouvernance de la sécurité (SMSI)** : le droit général (SoA, audits, politiques, preuves...) ;
      sa case **Décider des mises en production** (validation sécurité d'un changement) est à donner
      à la DSI et au RSSI seulement ;
+   - **Personnel et sensibilisation** (formations, hameçonnage, compétences, conformité du
+     personnel) : seulement cette rubrique, par exemple pour la personne chargée des formations
+     (avec la lecture des utilisateurs). Depuis l'issue #1478, chaque rubrique reçoit peu à peu son
+     propre droit ; à la mise à jour, il reprend les cases du droit général ;
    - **Registres sensibles** (risques, indicateurs de risque, vulnérabilités, flux réseau) : au RSSI
      et aux propriétaires de risques seulement, car ces registres décrivent les points faibles de
      l'organisation ;
