@@ -1,0 +1,48 @@
+{
+    "type": "regular",
+    "response": [
+        {
+            "id": "154",
+            "uuid": "68262460-941b-4762-906e-47298f79911e",
+            "tenableUUID": "58bd0909-f66d-4248-8c20-2501b208bb65",
+            "name": "srv-web-tsc.example.test",
+            "ipAddress": "192.0.2.10",
+            "os": "Linux",
+            "firstSeen": "1760000000",
+            "lastSeen": "1765300000",
+            "macAddress": "00:00:5e:00:53:01",
+            "netBios": "",
+            "systemType": "general-purpose"
+        },
+        {
+            "id": "47",
+            "uuid": "e9344880-c32f-458c-b78e-211ce81d10cb",
+            "tenableUUID": "dce3a590-70f0-4530-9843-5d3c83666f75",
+            "name": "poste-compta-tsc",
+            "ipAddress": "192.0.2.20",
+            "os": "Windows 11",
+            "firstSeen": "1760000000",
+            "lastSeen": "1765300000",
+            "macAddress": "00:00:5e:00:53:02",
+            "netBios": "WORKGROUP\\POSTE-COMPTA-TSC",
+            "systemType": "general-purpose"
+        },
+        {
+            "id": "95",
+            "uuid": "c2953a1a-c19c-4128-b518-8b0ccc33cb3d",
+            "tenableUUID": null,
+            "name": "198.51.100.30",
+            "ipAddress": "198.51.100.30",
+            "os": "Embedded",
+            "firstSeen": "1760000000",
+            "lastSeen": "1765200000",
+            "macAddress": null,
+            "netBios": null,
+            "systemType": "embedded"
+        }
+    ],
+    "error_code": 0,
+    "error_msg": "",
+    "warnings": [],
+    "timestamp": 1765404982
+}

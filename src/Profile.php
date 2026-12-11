@@ -51,20 +51,61 @@ class Profile extends CommonGLPI
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/profile_rights.html.twig', [
-            'item'   => $item,
-            'rights' => self::getRightsMatrix(),
+            'item'     => $item,
+            'rights'   => self::getRightsMatrix(),
+            // Issue #1478 : rubriques qui ont leur propre ligne, citées dans l'encadré d'aide.
+            'sections' => array_values(SectionRights::all()),
         ]);
 
         return true;
     }
 
     /**
-     * Lignes de la matrice : le droit commun à tous les objets du SMSI, puis les droits propres
-     * aux incidents de sécurité (objet ITIL, avec « voir tous » / « voir les siens »).
+     * Lignes de la matrice : le droit commun du SMSI, puis les droits par rubrique (issue #1478), puis
+     * les droits dédiés, dont ceux des incidents de sécurité (objet ITIL, avec « voir tous » / « voir
+     * les siens »).
      *
      * @return list<array<string, mixed>>
      */
     public static function getRightsMatrix(): array
+    {
+        return array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows());
+    }
+
+    /**
+     * Issue #1478 : une ligne par rubrique qui a son propre droit (SectionRights), juste après le
+     * droit commun : lecture, modification, création, corbeille et suppression des écrans de la
+     * rubrique.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function sectionRows(): array
+    {
+        $rows = [];
+        foreach (SectionRights::all() as $field => $label) {
+            $rows[] = [
+                'rights' => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                    CREATE => __('Create'),
+                    DELETE => _x('button', 'Put in trashbin'),
+                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
+                ],
+                'label'  => $label,
+                'field'  => $field,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Droit commun du SMSI : toutes les rubriques qui n'ont pas encore leur propre ligne, et les
+     * réglages du plugin.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function generalRows(): array
     {
         return [
             [
@@ -88,6 +129,18 @@ class Profile extends CommonGLPI
                 'label'    => __('Security governance (ISMS)', 'grcmanager'),
                 'field'    => Installer::RIGHT_NAME,
             ],
+        ];
+    }
+
+    /**
+     * Registres et fonctions à droit dédié (registres sensibles, continuité, RGPD, résultats
+     * nominatifs, canal d'alerte, incidents de sécurité).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function dedicatedRows(): array
+    {
+        return [
             [
                 // Registres sensibles : registre des risques et risques fournisseurs, plans de
                 // traitement, analyse d'impact, effet domino, vulnérabilités du parc, matrice des flux.

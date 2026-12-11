@@ -29,11 +29,15 @@ organization. Allow half an hour.
 1. **Install and activate**: put the `grcmanager` folder in `plugins/` (see
    [Installation](../README.en.md#installation)), then **Setup > Plugins**, "GLPI GRC Manager" row,
    **Install** then **Enable**. The **GRC & Compliance** menu appears.
-2. **Grant rights**: **Administration > Profiles**, open a profile, **GRC Manager** tab. Five
+2. **Grant rights**: **Administration > Profiles**, open a profile, **GRC Manager** tab. Six
    rights, granted separately:
    - **Security governance (ISMS)**: the general right (SoA, audits, policies, evidence...); its
      **Decide on releases** box (security validation of a change) goes to the CIO and the CISO
      only;
+   - **People and awareness** (training, phishing, skills, staff compliance): this section only,
+     for example for the person in charge of training (with read access to users). Since issue
+     #1478, each section gradually gets its own right; on upgrade, it takes the boxes of the general
+     right;
    - **Sensitive registers** (risks, risk indicators, vulnerabilities, network flows): to the CISO
      and risk owners only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

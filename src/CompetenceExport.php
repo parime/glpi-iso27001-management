@@ -37,7 +37,7 @@ use Session;
  */
 class CompetenceExport extends CompetenceExportBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
 
     public static function getTable($classname = null)
     {

@@ -1,0 +1,20 @@
+{
+    "type": "regular",
+    "response": {
+        "id": "12",
+        "uuid": "00000000-0000-4000-8000-000000000012",
+        "username": "glpi-lecture",
+        "firstname": "GLPI",
+        "lastname": "Lecture",
+        "status": "0",
+        "role": {
+            "id": "7",
+            "name": "Auditeur Zeta",
+            "description": "Role fictif de lecture"
+        }
+    },
+    "error_code": 0,
+    "error_msg": "",
+    "warnings": [],
+    "timestamp": 1765404982
+}

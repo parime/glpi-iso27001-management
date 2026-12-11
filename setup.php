@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.109.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.110.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -346,7 +346,9 @@ function plugin_init_grcmanager(): void
         // Issue #840 : secret du jeton Proxmox VE et mot de passe du compte vCenter (lecture seule).
         \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::SECURED,
         // Issue #1442 : clé d'API de l'équipe Dependency-Track (lecture seule).
-        \GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig::SECURED
+        \GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig::SECURED,
+        // Issue #1480 : clé d'accès et clé secrète de l'API de Tenable Security Center (lecture seule).
+        \GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig::SECURED
     );
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 08:44+0000\n"
+"POT-Creation-Date: 2026-12-11 08:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -8773,6 +8773,29 @@ msgstr ""
 msgid "External posture settings saved."
 msgstr ""
 
+#: src/Config/Block/TenableScBlock.php:110
+msgid ""
+"Address refused: enter an https:// address without user name, parameters or "
+"fragment."
+msgstr ""
+
+#: src/Config/Block/TenableScBlock.php:116
+msgid ""
+"Keys refused: enter both the access key and the secret key, as shown by "
+"Tenable Security Center."
+msgstr ""
+
+#: src/Config/Block/TenableScBlock.php:121
+msgid "Tenable Security Center settings saved."
+msgstr ""
+
+#: src/Config/Block/TenableScBlock.php:142
+#, php-format
+msgid ""
+"Connection to Tenable Security Center succeeded: %1$s vulnerability(ies) "
+"visible to the account %2$s."
+msgstr ""
+
 #: src/Config/Block/UptimeKumaConnectorBlock.php:157
 msgid "Uptime Kuma settings saved."
 msgstr ""
@@ -12616,7 +12639,7 @@ msgid ""
 "and the certificate."
 msgstr ""
 
-#: src/DependencyTrack.php:881
+#: src/DependencyTrack.php:881 src/TenableSc.php:478
 msgid ""
 "The address is on an internal network: allow internal addresses in the "
 "General tab of the plugin settings."
@@ -13814,8 +13837,9 @@ msgid "Software"
 msgstr ""
 
 #: src/EndOfLife.php:329 templates/_park_cve_check.html.twig
-#: templates/park_item_tab.html.twig templates/park_vulnerabilities.html.twig
-#: templates/software_watch.html.twig templates/tabs/cve.html.twig
+#: templates/_tenable_sc_scanner.html.twig templates/park_item_tab.html.twig
+#: templates/park_vulnerabilities.html.twig templates/software_watch.html.twig
+#: templates/tabs/cve.html.twig
 msgid "Operating system"
 msgstr ""
 
@@ -24059,44 +24083,44 @@ msgstr ""
 msgid "Enter the product version described by the file."
 msgstr ""
 
-#: src/Profile.php:84
+#: src/Profile.php:125
 msgid "Decide on releases"
 msgstr ""
 
-#: src/Profile.php:85
+#: src/Profile.php:126
 msgid "Approve or reject the release of a change (security validation)"
 msgstr ""
 
-#: src/Profile.php:88 src/RiskProfiles.php:123
+#: src/Profile.php:129 src/RiskProfiles.php:123
 msgid "Security governance (ISMS)"
 msgstr ""
 
-#: src/Profile.php:102 src/RiskProfiles.php:125
+#: src/Profile.php:155 src/RiskProfiles.php:125
 msgid ""
 "Sensitive registers (risks, risk indicators, vulnerabilities, network flows)"
 msgstr ""
 
-#: src/Profile.php:116
+#: src/Profile.php:169
 msgid "Validate exercise reviews"
 msgstr ""
 
-#: src/Profile.php:117
+#: src/Profile.php:170
 msgid "Validate crisis exercise reviews and return them to draft"
 msgstr ""
 
-#: src/Profile.php:120
+#: src/Profile.php:173
 msgid "Business continuity (business processes, BIA)"
 msgstr ""
 
-#: src/Profile.php:132
+#: src/Profile.php:185
 msgid "Personal data protection (GDPR record of processing)"
 msgstr ""
 
-#: src/Profile.php:142
+#: src/Profile.php:195
 msgid "Read the results by person (trainings)"
 msgstr ""
 
-#: src/Profile.php:153
+#: src/Profile.php:206
 msgid "Alert channel reports (anonymous whistleblowing)"
 msgstr ""
 
@@ -25625,7 +25649,7 @@ msgstr[1] ""
 msgid "GLPI saved search (number of results)"
 msgstr ""
 
-#: src/RiskIndicator.php:224 src/ScannerImport.php:974
+#: src/RiskIndicator.php:224 src/ScannerImport.php:1046
 msgid "Manual entry"
 msgstr ""
 
@@ -26250,14 +26274,20 @@ msgstr ""
 msgid "The file could not be read as a scanner report."
 msgstr ""
 
-#: src/ScannerImport.php:836
+#: src/ScannerImport.php:906
 #, php-format
 msgid "Security test finding: %1$s on %2$s"
 msgstr ""
 
-#: src/ScannerImport.php:837
+#: src/ScannerImport.php:907
 #, php-format
 msgid "Vulnerability found by the scanner: %1$s on %2$s"
+msgstr ""
+
+#: src/SectionRights.php:50
+msgid ""
+"People and awareness (training, phishing simulations, skills, staff "
+"compliance)"
 msgstr ""
 
 #: src/SecureDevelopment.php:336
@@ -26480,8 +26510,8 @@ msgstr ""
 msgid "File name"
 msgstr ""
 
-#: src/SecurityIncidentEdrImport.php:82 templates/backup_coverage.html.twig
-#: templates/log_coverage.html.twig
+#: src/SecurityIncidentEdrImport.php:82 templates/_tenable_sc_scanner.html.twig
+#: templates/backup_coverage.html.twig templates/log_coverage.html.twig
 msgid "IP address"
 msgstr ""
 
@@ -27918,6 +27948,7 @@ msgstr ""
 
 #: src/Services/Workspace/MySpaceProvider.php:496
 #: templates/config/blocks/_dependency_track.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/my_policies_tab.html.twig
 #: templates/operating_procedure_register.html.twig
 #: templates/pdf/policy_approval_record.html.twig
@@ -29294,6 +29325,70 @@ msgstr ""
 msgid "Open the supplier risk"
 msgstr ""
 
+#: src/TenableSc.php:108
+msgid ""
+"Tenable Security Center: reads the vulnerabilities and the hosts (read only)"
+msgstr ""
+
+#: src/TenableSc.php:326
+#, php-format
+msgid ""
+"Tenable Security Center read: %1$d vulnerability finding(s), %2$d host(s) of "
+"which %3$d matched to a computer."
+msgstr ""
+
+#: src/TenableSc.php:444 src/TenableSc.php:488
+msgid "Tenable Security Center answered with an unexpected error."
+msgstr ""
+
+#: src/TenableSc.php:452
+msgid ""
+"Enter the address of Tenable Security Center, the access key and the secret "
+"key first."
+msgstr ""
+
+#: src/TenableSc.php:456
+msgid ""
+"Tenable Security Center refused the API keys: check them, check that API "
+"keys are allowed (System > Configuration > Security) and that the account "
+"can read the data."
+msgstr ""
+
+#: src/TenableSc.php:461
+msgid ""
+"The account of the API keys may not read these data: give it access to the "
+"repositories."
+msgstr ""
+
+#: src/TenableSc.php:465
+msgid ""
+"Address not found, or this reading does not exist in this version of Tenable "
+"Security Center."
+msgstr ""
+
+#: src/TenableSc.php:469
+msgid ""
+"Tenable Security Center asked to slow down: the reading will resume later."
+msgstr ""
+
+#: src/TenableSc.php:473
+msgid ""
+"Tenable Security Center could not be reached: check the address, the proxy "
+"of GLPI and the certificate."
+msgstr ""
+
+#: src/TenableSc.php:482
+msgid "The answer of Tenable Security Center could not be read."
+msgstr ""
+
+#: src/TenableSc.php:484
+msgid "Tenable Security Center refused the request (error in its answer)."
+msgstr ""
+
+#: src/TenableSc.php:492
+msgid "Tenable Security Center is temporarily unavailable: try again later."
+msgstr ""
+
 #: src/Training.php:92 src/Training.php:696
 msgid "In person"
 msgstr ""
@@ -30574,6 +30669,7 @@ msgstr ""
 
 #: templates/_ad_attack_paths.html.twig
 #: templates/_dependency_track_application.html.twig
+#: templates/_tenable_sc_scanner.html.twig
 #: templates/ad_security_audit.html.twig templates/backup_coverage.html.twig
 #: templates/config/blocks/_dependency_track.html.twig
 #: templates/config/blocks/_entra_graph_connector.html.twig
@@ -30585,6 +30681,7 @@ msgstr ""
 #: templates/config/blocks/_okta_mfa_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/log_coverage.html.twig templates/mfa_coverage.html.twig
 #: templates/privileged_vault.html.twig templates/share_access.html.twig
@@ -31593,10 +31690,12 @@ msgstr ""
 #: templates/_dependency_track_park.html.twig
 #: templates/_edr_vendor_review.html.twig
 #: templates/_endpoint_vulnerabilities.html.twig
+#: templates/_tenable_sc_scanner.html.twig
 #: templates/config/blocks/_dependency_track.html.twig
 #: templates/config/blocks/_eset_protect.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #, php-format
 msgid "Last read: %s"
 msgstr ""
@@ -31626,7 +31725,8 @@ msgid ""
 msgstr ""
 
 #: templates/_dependency_track_application.html.twig
-#: templates/_dependency_track_park.html.twig templates/code_security.html.twig
+#: templates/_dependency_track_park.html.twig
+#: templates/_tenable_sc_scanner.html.twig templates/code_security.html.twig
 #: templates/endpoint_compliance.html.twig templates/mfa_coverage.html.twig
 #: templates/server_management.html.twig templates/uptime_kuma.html.twig
 #: templates/virtualization.html.twig templates/zabbix_monitoring.html.twig
@@ -31895,6 +31995,7 @@ msgstr ""
 #: templates/config/blocks/_supplier_portal.html.twig
 #: templates/config/blocks/_supplier_posture.html.twig
 #: templates/config/blocks/_supplier_report.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_trust_center.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -31923,6 +32024,7 @@ msgstr ""
 #: templates/config/blocks/_supplier_portal.html.twig
 #: templates/config/blocks/_supplier_posture.html.twig
 #: templates/config/blocks/_supplier_report.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_trust_center.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -33235,6 +33337,7 @@ msgstr ""
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid "disabled"
 msgstr ""
 
@@ -34383,6 +34486,74 @@ msgid ""
 "From the last reading of Sophos Central: a computer is covered when a "
 "computer seen recently by Sophos Central is matched with it (serial number "
 "or exact name)."
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+#, php-format
+msgid "%d host(s) known"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+#, php-format
+msgid "%d host(s) without a computer in GLPI"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid "All hosts are in GLPI"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid "Connector settings"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig templates/cloud_security.html.twig
+#: templates/cloud_security_finding.html.twig
+#: templates/scanner_import.html.twig templates/scanner_import_ticket.html.twig
+#: templates/tabs/ioc.html.twig
+msgid "Last seen"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+#: templates/config/blocks/_dependency_track.html.twig
+#: templates/config/blocks/_eset_protect.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+#: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "No error"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid "Not read yet."
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+#, php-format
+msgid "Only the first %d hosts are shown, the most recently seen first."
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid "Read once a day"
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid ""
+"The connector is not set up: an administrator enters the address and the API "
+"keys in the Connectors tab of the plugin settings."
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid ""
+"The vulnerabilities read in Tenable Security Center appear in the findings "
+"above, with the scanner \"Tenable Security Center\". The hosts it knows are "
+"matched to the GLPI computer of the same name or IP address."
+msgstr ""
+
+#: templates/_tenable_sc_scanner.html.twig
+msgid ""
+"These machines are scanned by Tenable Security Center, but no computer of "
+"GLPI bears their name or IP address: add them to the inventory, or check "
+"their name. A machine outside the inventory is not followed (ISO 27001, "
+"measure A.5.9)."
 msgstr ""
 
 #: templates/_training_programme.html.twig
@@ -38920,13 +39091,6 @@ msgid "Last report"
 msgstr ""
 
 #: templates/cloud_security.html.twig
-#: templates/cloud_security_finding.html.twig
-#: templates/scanner_import.html.twig templates/scanner_import_ticket.html.twig
-#: templates/tabs/ioc.html.twig
-msgid "Last seen"
-msgstr ""
-
-#: templates/cloud_security.html.twig
 msgid "Muted in the tool"
 msgstr ""
 
@@ -39837,6 +40001,7 @@ msgstr ""
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/control_auto_test_tab.html.twig
 msgid "Automatic action"
 msgstr ""
@@ -39863,6 +40028,7 @@ msgstr ""
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid "Open the automatic action"
 msgstr ""
 
@@ -39877,6 +40043,7 @@ msgstr ""
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid "active"
 msgstr ""
 
@@ -40066,6 +40233,7 @@ msgstr ""
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -40139,6 +40307,7 @@ msgstr ""
 #: templates/config/blocks/_dependency_track.html.twig
 #: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_outgoing_http.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -40184,6 +40353,7 @@ msgstr ""
 #: templates/config/blocks/_okta_mfa_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_veeam_connector.html.twig
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -40266,6 +40436,7 @@ msgstr ""
 #: templates/config/blocks/_breach_monitoring.html.twig
 #: templates/config/blocks/_dependency_track.html.twig
 #: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #: templates/config/blocks/_uptime_kuma_connector.html.twig
 #: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Key saved (leave empty to keep it)"
@@ -40385,6 +40556,7 @@ msgstr ""
 
 #: templates/config/blocks/_code_hosting_connector.html.twig
 #: templates/config/blocks/_dependency_track.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid ""
 "A server on an internal address (private network) is refused by default: an "
 "administrator can allow internal addresses in the plugin configuration."
@@ -40924,6 +41096,7 @@ msgstr ""
 #: templates/config/blocks/_eset_protect.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid "Before you start"
 msgstr ""
 
@@ -40964,6 +41137,7 @@ msgstr ""
 #: templates/config/blocks/_dependency_track.html.twig
 #: templates/config/blocks/_eset_protect.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 #, php-format
 msgid ""
 "How long to wait for each answer before giving up (%1$d seconds by default, "
@@ -40995,13 +41169,7 @@ msgid "List the projects and their metrics"
 msgstr ""
 
 #: templates/config/blocks/_dependency_track.html.twig
-#: templates/config/blocks/_eset_protect.html.twig
-#: templates/config/blocks/_sentinelone.html.twig
-#: templates/config/blocks/_sophos_central.html.twig
-msgid "No error"
-msgstr ""
-
-#: templates/config/blocks/_dependency_track.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid "Not available on this server"
 msgstr ""
 
@@ -41034,6 +41202,7 @@ msgstr ""
 #: templates/config/blocks/_mantra_connector.html.twig
 #: templates/config/blocks/_sentinelone.html.twig
 #: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
 msgid "Request timeout (seconds)"
 msgstr ""
 
@@ -43935,6 +44104,174 @@ msgstr ""
 msgid "Risk and incident reports from suppliers"
 msgstr ""
 
+#: templates/config/blocks/_tenable_sc.html.twig
+#, php-format
+msgid ""
+"%1$d vulnerability finding(s), %2$d host(s) of which %3$d matched to a "
+"computer."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Access key"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Access refused: give the account access to these data"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+#, php-format
+msgid "Account of the keys: %1$s (role: %2$s)"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Address of Tenable Security Center"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"All the repositories the account can see are read. Test the connection to "
+"choose some of them."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Both keys go together. Encrypted with the GLPI key, sent only in the x-"
+"apikey header to this server, never displayed again nor logged."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Check the account of the keys"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+#: templates/config/blocks/_virtualization_connector.html.twig
+msgid ""
+"Check the certificate of the server (uncheck only for a self-signed "
+"certificate on a trusted network)"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Create a user for GLPI whose role can only view the data (no scan, no "
+"change), with access to the repositories to read."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Delete the saved keys"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Enter the address of Tenable Security Center, paste both keys, save, then "
+"click \"Test the connection\"."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Entity of the findings and hosts read"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Generate the API keys of this user and copy the access key and the secret "
+"key at once: Tenable Security Center does not show the secret key again."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "HTTPS only: the address of its web interface, without /rest."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Hosts are matched to the computers of this entity and of its sub-entities."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"In Tenable Security Center, an administrator allows API keys: System > "
+"Configuration > Security, \"Allow API Keys\" (version 5.13 or later)."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Keys saved"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "List the repositories"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Read Tenable Security Center automatically"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Read the hosts"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Read the vulnerabilities"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Repositories to read"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Request sent (read only)"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Secret key"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Tenable Security Center (formerly Tenable.sc) gathers the results of your "
+"Nessus scanners. Once a day, the plugin reads the vulnerabilities (low to "
+"critical) and the hosts it knows, and matches each host to the GLPI computer "
+"of the same name or IP address. The vulnerabilities appear with the other "
+"scanner reports, and the hosts unknown to GLPI are listed. Nothing is ever "
+"changed in Tenable Security Center (no scan, no accepted risk, no score)."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Tenable Security Center connector"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Tenable Security Center offers no GET request to read the vulnerabilities: "
+"they are read with its \"analysis\" query (POST /rest/analysis), which "
+"changes nothing. The plugin sends no other POST request."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Tenable documentation: API key authentication"
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"The certificate is not checked: another server could pose as Tenable "
+"Security Center and receive the keys."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"The vulnerabilities and the hosts unknown to GLPI appear on the page of the "
+"vulnerability scanner reports, where you can also start a reading at any "
+"time."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid "Tick nothing to read all the repositories the account can see."
+msgstr ""
+
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Turns on the automatic action that reads Tenable Security Center once a day. "
+"Off by default."
+msgstr ""
+
 #: templates/config/blocks/_training_reminders.html.twig
 #, php-format
 msgid "Between 0 (no reminder) and %d. Default: 3."
@@ -44170,12 +44507,6 @@ msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
 msgid "Address of vCenter"
-msgstr ""
-
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid ""
-"Check the certificate of the server (uncheck only for a self-signed "
-"certificate on a trusted network)"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -55874,6 +56205,31 @@ msgstr ""
 
 #: templates/product_sbom_tab.html.twig
 msgid "Whole product"
+msgstr ""
+
+#: templates/profile_rights.html.twig
+#, php-format
+msgid ""
+"%s: only this section. A profile that has only this line sees nothing else "
+"of the plugin."
+msgstr ""
+
+#: templates/profile_rights.html.twig
+msgid ""
+"Each line opens one part of GRC Manager for this profile. Tick only what the "
+"people of this profile need."
+msgstr ""
+
+#: templates/profile_rights.html.twig
+msgid ""
+"Security governance (ISMS): every section that has no line of its own below, "
+"and the plugin settings."
+msgstr ""
+
+#: templates/profile_rights.html.twig
+msgid ""
+"The other lines add access to a sensitive register or the right to take a "
+"decision."
 msgstr ""
 
 #: templates/questionnaire_answer_form.html.twig

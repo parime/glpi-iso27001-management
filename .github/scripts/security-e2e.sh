@@ -64,22 +64,29 @@ case $STEP in
       'index($b) != null and index($a) != null' <<< "$plinks" > /dev/null \
       || { echo "::error::enregistrer le traitement a modifie un lien vers un actif invisible pour l'utilisateur : $plinks"; exit 1; }
     echo "OK  liens du traitement conserves ($plinks)"
+    # Issue #1472 : aucune tache planifiee ne tourne pendant le passage des profils sans droit ou en
+    # lecture. Le conteneur GLPI les lance de lui-meme : l'alerte « competencegaps » ou la photo
+    # mensuelle de maturite, ecrites par une tache, etaient imputees au profil en cours. Les taches
+    # sont remises en attente a la fin, meme en cas d'echec.
+    crons=$(setup crons-off) || { echo "::error::impossible de suspendre les taches planifiees"; exit 1; }
+    trap 'setup crons-on "$crons" > /dev/null || true' EXIT
+    echo "Taches planifiees suspendues pendant le comptage : $crons"
     counts_before=$(setup counts)
     matrix none iso-sans-droit 'Secrev#2026' "$ids"
     matrix reader iso-lecteur 'Secrev#2026' "$ids"
     # Registres sensibles : droit general du SMSI sans le droit dedie.
     matrix general iso-general 'Secrev#2026' "$ids"
     counts_after=$(setup counts)
+    setup crons-on "$crons" > /dev/null; trap - EXIT
     # Issue #1079 : le fragment 877 tourne desormais pour ces profils ; chacun y regle son propre
     # recapitulatif par e-mail (une ligne par utilisateur dans personaldigests), ouvert a toute
     # session par conception (#877). Ce n'est pas une donnee du SMSI : la table est hors comparaison.
-    # 23/11 : la photo mensuelle de maturite (maturitysnapshots) est ecrite par la tache automatique
-    # « maturitysnapshot » de GLPI, que le mode cron interne lance au chargement de n'importe quelle page,
-    # meme par un profil sans droit : ce n'est pas une ecriture du profil, la table est hors comparaison.
+    # La photo mensuelle de maturite (maturitysnapshots), ecrite par la seule tache « maturitysnapshot »,
+    # est de nouveau comparee : les taches sont suspendues pendant le comptage (issue #1472).
     # Issue #876 : chaque appel au serveur MCP (front/mcp.php, fragment 876-mcp) compte les appels du
     # jeton et les echecs de l'adresse IP dans mcpthrottles : compteurs de limitation de debit, pas une
     # donnee du SMSI ; la table est hors comparaison.
-    own='del(.glpi_plugin_grcmanager_personaldigests) | del(.glpi_plugin_grcmanager_maturitysnapshots)'
+    own='del(.glpi_plugin_grcmanager_personaldigests)'
     own="$own | del(.glpi_plugin_grcmanager_mcpthrottles)"
     counts_before=$(jq -cS "$own" <<< "$counts_before"); counts_after=$(jq -cS "$own" <<< "$counts_after")
     [ "$counts_before" = "$counts_after" ] || { echo "::error::un profil sans droit ou en lecture seule a cree ou supprime des donnees"; echo "avant : $counts_before"; echo "apres : $counts_after"; exit 1; }

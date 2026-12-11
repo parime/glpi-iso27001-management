@@ -46,7 +46,7 @@ use UserTitle;
  */
 class IsmsFunction extends IsmsFunctionBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
 
     public const FK = 'plugin_grcmanager_ismsfunctions_id';
 

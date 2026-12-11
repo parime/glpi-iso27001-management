@@ -115,6 +115,11 @@ final class SecuredDashboardCards
             // plugin, entités de la session) ; jamais de nom.
             return \GlpiPlugin\Grcmanager\PhishingCampaign::canView();
         }
+        if (str_starts_with($name, 'training')) {
+            // Issue #1478 : participations, réussites et renouvellements des formations, sous le droit
+            // de la rubrique « Personnes et sensibilisation », pas le droit commun du SMSI.
+            return \GlpiPlugin\Grcmanager\Training::canView();
+        }
         if ($name === 'diskEncryptionRate') {
             // Issue #847 : chiffrement des disques, sous les droits de sa page (droit du plugin et
             // lecture des ordinateurs).
