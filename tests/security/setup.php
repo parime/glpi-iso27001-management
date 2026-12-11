@@ -631,12 +631,22 @@ if ($mode === 'crons-off') {
     // page) : une ligne écrite par l'une d'elles (alerte « competencegaps », photo de maturité...)
     // était imputée au profil en cours de test. Désactive les tâches en attente et attend la fin de
     // celles qui tournent : une tâche en cours remet son état « en attente » en finissant
-    // (CronTask::end()), d'où la boucle. Affiche les ids désactivés (JSON), pour crons-on.
+    // (CronTask::end()), d'où la boucle. Une tâche choisie par le cron juste avant d'être désactivée
+    // passe quand même « en cours » (CronTask::start() ne teste que l'état « en cours ») : la boucle
+    // ne s'arrête qu'après un passage, deux secondes plus tard, sans tâche en attente ni en cours.
+    // Affiche les ids désactivés (JSON), pour crons-on.
     $table    = CronTask::getTable();
     $disabled = [];
     $deadline = time() + 600;
+    $first    = true;
     while (true) {
-        $waiting = $DB->request(['SELECT' => 'id', 'FROM' => $table, 'WHERE' => ['state' => CronTask::STATE_WAITING]]);
+        if (!$first) {
+            sleep(2);
+        }
+        $waiting = iterator_to_array(
+            $DB->request(['SELECT' => 'id', 'FROM' => $table, 'WHERE' => ['state' => CronTask::STATE_WAITING]]),
+            false
+        );
         foreach ($waiting as $row) {
             $DB->update(
                 $table,
@@ -649,14 +659,14 @@ if ($mode === 'crons-off') {
         foreach ($DB->request(['SELECT' => 'name', 'FROM' => $table, 'WHERE' => ['state' => CronTask::STATE_RUNNING]]) as $row) {
             $running[] = $row['name'];
         }
-        if ($running === []) {
+        if (!$first && $waiting === [] && $running === []) {
             break;
         }
         if (time() > $deadline) {
             fwrite(STDERR, 'Tâches planifiées toujours en cours : ' . implode(', ', $running) . "\n");
             exit(1);
         }
-        sleep(2);
+        $first = false;
     }
     sort($disabled);
     echo json_encode(array_values($disabled)), "\n";
