@@ -51,7 +51,7 @@ final class TenableScParserTest extends TestCase
     {
         $envelope = TenableScParser::envelope(MockTenableSc::fixture('current-user.json'));
         $user = TenableScParser::user($envelope['response']);
-        self::assertSame(['username' => 'glpi-lecture', 'role' => 'Lecture seule'], $user);
+        self::assertSame(['username' => 'glpi-lecture', 'role' => 'Auditeur Zeta'], $user);
 
         $repositories = TenableScParser::repositories(
             TenableScParser::envelope(MockTenableSc::fixture('repositories.json'))['response']

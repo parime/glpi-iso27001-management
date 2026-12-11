@@ -182,7 +182,7 @@
     {% endif %}
     <p class="form-hint mt-2 mb-0">
       <i class="ti ti-info-circle me-1"></i>{{ __('The vulnerabilities and the hosts unknown to GLPI appear on the page of the vulnerability scanner reports, where you can also start a reading at any time.', 'grcmanager') }}
-      <a href="{{ tsc.scanner_url }}">{{ __('Open the vulnerability scanner reports', 'grcmanager') }}</a>
+      <span class="d-block text-secondary mt-1"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(tsc.page_path) }}</span>
     </p>
   </div>
 </div>

@@ -432,7 +432,9 @@ class TenableSc extends CommonGLPI
             'cron_url'        => $hasTask ? CronTask::getFormURLWithID($task->getID()) : '',
             'cron_active'     => $hasTask && (int) $task->fields['state'] !== CronTask::STATE_DISABLE,
             'error_labels'    => self::errorLabels(),
-            'scanner_url'     => ScannerImport::getSearchURL() . '#grc-tenable-sc',
+            // Charte, section 9 : la configuration n'est pas un point d'entrée vers l'exploitation,
+            // elle indique le chemin du menu.
+            'page_path'       => AssetSecurity::menuPath(ScannerImport::getTypeName(2)),
         ];
     }
 

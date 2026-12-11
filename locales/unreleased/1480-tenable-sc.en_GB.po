@@ -89,9 +89,6 @@ msgstr "Not read yet."
 msgid "Only the first %d hosts are shown, the most recently seen first."
 msgstr "Only the first %d hosts are shown, the most recently seen first."
 
-msgid "Open the vulnerability scanner reports"
-msgstr "Open the vulnerability scanner reports"
-
 msgid "Read Tenable Security Center automatically"
 msgstr "Read Tenable Security Center automatically"
 
