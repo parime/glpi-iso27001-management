@@ -72,7 +72,12 @@ final class SectionRightsTables implements FeatureTables
 
             return;
         }
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]) as $row) {
+        $superAdmins = $DB->request([
+            'SELECT' => ['id'],
+            'FROM'   => 'glpi_profiles',
+            'WHERE'  => ['name' => 'Super-Admin'],
+        ]);
+        foreach ($superAdmins as $row) {
             $DB->update(
                 'glpi_profilerights',
                 ['rights' => ALLSTANDARDRIGHT],

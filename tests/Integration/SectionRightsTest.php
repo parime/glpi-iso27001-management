@@ -76,7 +76,9 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
 
     private function profile(string $name, int $general): int
     {
-        $id = (int) (new Profile())->add(['name' => $name . '-1478-' . mt_rand(100000, 999999), 'interface' => 'central']);
+        $id = (int) (new Profile())->add([
+            'name' => $name . '-1478-' . mt_rand(100000, 999999), 'interface' => 'central',
+        ]);
         $this->assertGreaterThan(0, $id);
         ProfileRight::updateProfileRights($id, [Installer::RIGHT_NAME => $general]);
 
@@ -185,9 +187,15 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         }
         // Témoins : le lecteur lit sans écrire, le gestionnaire fait tout, le profil sans droit rien.
         $this->sessionOf($profiles['lecteur']);
-        $this->assertSame(['view' => true, 'create' => false, 'update' => false, 'delete' => false, 'purge' => false], self::access(Training::class));
+        $this->assertSame(
+            ['view' => true, 'create' => false, 'update' => false, 'delete' => false, 'purge' => false],
+            self::access(Training::class)
+        );
         $this->sessionOf($profiles['gestionnaire']);
-        $this->assertSame(['view' => true, 'create' => true, 'update' => true, 'delete' => true, 'purge' => true], self::access(Training::class));
+        $this->assertSame(
+            ['view' => true, 'create' => true, 'update' => true, 'delete' => true, 'purge' => true],
+            self::access(Training::class)
+        );
         $this->sessionOf($profiles['sans-droit']);
         $this->assertFalse((bool) Training::canView());
     }
@@ -253,7 +261,8 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
 
         // Droit commun sans celui de la rubrique : plus les formations.
         $_SESSION['glpiactiveprofile'] = [
-            'interface' => 'central', 'user' => READ, Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::PEOPLE => 0,
+            'interface' => 'central', 'user' => READ,
+            Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::PEOPLE => 0,
         ];
         $this->assertFalse((bool) Training::canView());
         $this->assertFalse(PersonnelCompliance::canView());
