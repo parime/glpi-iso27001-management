@@ -16,6 +16,20 @@
 {% extends 'pages/admin/profile/base_tab.html.twig' %}
 
 {% block content %}
+    {# Issue #1478 : ce que chaque ligne ouvre, pour régler un profil sans connaître le plugin. #}
+    <div class="alert alert-info d-flex align-items-start mx-3 mt-3" role="note">
+        <i class="ti ti-info-circle me-2 mt-1" aria-hidden="true"></i>
+        <div>
+            <p class="mb-1">{{ __('Each line opens one part of GRC Manager for this profile. Tick only what the people of this profile need.', 'grcmanager') }}</p>
+            <ul class="mb-1">
+                <li>{{ __('Security governance (ISMS): every section that has no line of its own below, and the plugin settings.', 'grcmanager') }}</li>
+                {% for label in sections %}
+                    <li>{{ __('%s: only this section. A profile that has only this line sees nothing else of the plugin.', 'grcmanager')|format(label) }}</li>
+                {% endfor %}
+            </ul>
+            <p class="mb-0">{{ __('The other lines open a register or a decision on top of the section that shows it.', 'grcmanager') }}</p>
+        </div>
+    </div>
     {% do item.displayRightsChoiceMatrix(rights, {
         canedit: can_edit,
         title: __('GRC Manager', 'grcmanager')

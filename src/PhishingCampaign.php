@@ -44,7 +44,7 @@ use Session;
  */
 class PhishingCampaign extends PhishingCampaignBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
 
     public const FK = 'plugin_grcmanager_phishingcampaigns_id';
 

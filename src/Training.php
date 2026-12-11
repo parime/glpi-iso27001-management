@@ -48,7 +48,7 @@ use User;
  */
 class Training extends TrainingBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
 
     public const PARTICIPANTS_TABLE = 'glpi_plugin_grcmanager_trainings_users';
 

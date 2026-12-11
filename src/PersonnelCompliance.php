@@ -52,7 +52,7 @@ use User;
  */
 class PersonnelCompliance extends PersonnelComplianceBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const DAYS_KEY = 'personnel_compliance_days';
     public const WEIGHTS_KEY = 'personnel_compliance_weights';
