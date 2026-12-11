@@ -4433,6 +4433,72 @@ désignent les objets de l'instance d'origine : vérifiez-les dans l'aperçu.
 Appliquer un fichier exige aussi les droits de modifier la configuration générale de GLPI et les
 registres sensibles, comme les cadres des réglages concernés.
 
+### Étape 156 : Relier Tenable Security Center (lecture seule) pour suivre les vulnérabilités du parc
+
+Tenable Security Center (anciennement Tenable.sc) rassemble les résultats de vos scanners Nessus.
+Le plugin lit ses vulnérabilités et ses hôtes, sans jamais rien y modifier, et les rattache aux
+ordinateurs de GLPI : plus besoin d'exporter les fichiers `.nessus` à la main.
+
+1. Dans Tenable Security Center (version 5.13 ou ultérieure), un administrateur autorise les clés
+   d'API : **System > Configuration > Security**, **Allow API Keys**
+   ([documentation de Tenable](https://docs.tenable.com/security-center/Content/APIKeyAuthentication.htm)).
+2. Créez pour GLPI un utilisateur dont le rôle ne peut que consulter les données (aucune analyse,
+   aucune modification), avec accès aux dépôts à lire. Générez ses clés d'API et copiez aussitôt la
+   **clé d'accès** et la **clé secrète**.
+3. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, carte **Connecteur Tenable
+   Security Center** : saisissez l'adresse (en HTTPS, sans `/rest`), collez les deux clés, choisissez
+   l'entité des constats, puis **Enregistrer**. Laissez **Vérifier le certificat du serveur** coché,
+   sauf pour un certificat auto-signé sur un réseau de confiance. Un serveur sur une adresse interne
+   demande d'autoriser les adresses internes (carte **Connexions sortantes**).
+4. Cliquez **Tester la connexion** : la version, le compte des clés et son rôle, et l'état de chaque
+   lecture s'affichent. La liste des dépôts apparaît : ne cochez rien pour tout lire, ou choisissez
+   les dépôts à suivre et enregistrez.
+5. Activez **Lire Tenable Security Center automatiquement** pour une lecture par jour, ou ouvrez
+   **Parc > Sécurité du parc**, carte **Vulnérabilités**, **Rapports des scanners de
+   vulnérabilités**, et cliquez **Lire maintenant** dans la carte **Tenable Security Center**.
+6. Les vulnérabilités (de faible à critique) apparaissent dans les **Constats** avec le scanner
+   **Tenable Security Center**, rattachées à l'ordinateur de même nom ou de même adresse IP, avec la
+   date de première détection, le délai de correction et **Créer un ticket**. Une vulnérabilité que
+   Security Center ne voit plus passe **corrigée** à la lecture suivante. La carte **Tenable Security
+   Center** liste les machines analysées qui n'ont aucun ordinateur dans GLPI : ajoutez-les à
+   l'inventaire (mesure A.5.9).
+
+Seules des lectures partent vers Tenable Security Center. Sa documentation ne connaît aucune
+requête GET pour les vulnérabilités : le plugin utilise sa requête d'analyse (`POST
+/rest/analysis`), qui ne modifie rien, et aucune autre requête POST.
+
+### Étape 157 : Donner à un profil l'accès à une seule rubrique : l'exemple des formations (clause 7.2)
+
+Une personne chargée des formations et de la sensibilisation n'a pas à voir les risques, les audits
+ni les mesures. Depuis cette version, la rubrique **Personnel et sensibilisation** a son propre
+droit : un profil qui n'a que lui ne voit rien d'autre du plugin.
+
+1. Ouvrez **Administration > Profils** et choisissez le profil à régler (ou créez-en un, interface
+   standard).
+2. Ouvrez l'onglet **GRC Manager**. Un encadré rappelle ce que chaque ligne ouvre :
+   - **Gouvernance de la sécurité (SMSI)** : toutes les rubriques qui n'ont pas encore leur propre
+     ligne, et les réglages du plugin ;
+   - **Personnel et sensibilisation (formations, simulations d'hameçonnage, compétences, conformité
+     du personnel)** : seulement cette rubrique ;
+   - les autres lignes ajoutent l'accès à un registre sensible (risques, continuité, RGPD...) ou le
+     droit de prendre une décision.
+3. Pour un profil « formations » : cochez seulement la ligne **Personnel et sensibilisation**, en
+   **Lecture** pour consulter, avec **Création**, **Modification**, **Mettre à la corbeille** et
+   **Supprimer définitivement** pour gérer les sessions, les campagnes et les compétences. Laissez
+   **Gouvernance de la sécurité (SMSI)** décochée.
+4. Dans l'onglet **Administration** du même profil, donnez la lecture des **Utilisateurs** : la
+   conformité de chaque personne et les compétences déclarées en ont besoin.
+5. Enregistrez. Les personnes de ce profil voient dans le menu **GRC & Conformité** la seule rubrique
+   **Personnel et sensibilisation** (formations, hameçonnage, compétences, conformité du personnel)
+   et ses cartes du tableau de bord ; toute autre page du plugin leur est refusée.
+
+Pour voir les notes et résultats de chaque participant, cochez aussi **Lire les résultats
+nominatifs (formations)** ; sans elle, seuls les taux d'ensemble sont affichés.
+
+Rien ne change à la mise à jour : chaque profil existant reçoit, pour la nouvelle ligne, les cases
+qu'il avait pour **Gouvernance de la sécurité (SMSI)**, et garde donc exactement les mêmes accès.
+Les autres rubriques recevront leur propre ligne dans les prochaines versions.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -8635,3 +8701,68 @@ processes refer to the objects of the source instance: check them in the preview
 
 Applying a file also requires the rights to update the general configuration of GLPI and the
 sensitive registers, like the boxes of the settings concerned.
+
+### Step 156: Connect Tenable Security Center (read only) to follow the vulnerabilities of the fleet
+
+Tenable Security Center (formerly Tenable.sc) gathers the results of your Nessus scanners. The
+plugin reads its vulnerabilities and its hosts, without ever changing anything there, and links them
+to the GLPI computers: no more exporting `.nessus` files by hand.
+
+1. In Tenable Security Center (version 5.13 or later), an administrator allows API keys:
+   **System > Configuration > Security**, **Allow API Keys**
+   ([Tenable documentation](https://docs.tenable.com/security-center/Content/APIKeyAuthentication.htm)).
+2. Create a user for GLPI whose role can only view the data (no scan, no change), with access to the
+   repositories to read. Generate its API keys and copy the **access key** and the **secret key** at
+   once.
+3. In Setup > Plugins > GRC Manager, **Connectors** tab, card **Tenable Security Center
+   connector**: enter the address (HTTPS, without `/rest`), paste both keys, choose the entity of the
+   findings, then **Save**. Keep **Check the certificate of the server** ticked, except for a
+   self-signed certificate on a trusted network. A server on an internal address requires allowing
+   internal addresses (card **Outgoing connections**).
+4. Click **Test the connection**: the version, the account of the keys and its role, and the status
+   of each reading are shown. The list of repositories appears: tick nothing to read them all, or
+   choose the repositories to follow and save.
+5. Turn on **Read Tenable Security Center automatically** for one reading a day, or open
+   **Assets > Asset security**, card **Vulnerabilities**, **Vulnerability scanner reports**, and click
+   **Read now** in the **Tenable Security Center** card.
+6. The vulnerabilities (low to critical) appear in the **Findings** with the scanner **Tenable
+   Security Center**, matched to the computer with the same name or IP address, with the date of
+   first detection, the remediation deadline and **Create a ticket**. A vulnerability that Security
+   Center no longer sees is marked **fixed** at the next reading. The **Tenable Security Center** card
+   lists the scanned machines that have no computer in GLPI: add them to the inventory (measure
+   A.5.9).
+
+Only readings are sent to Tenable Security Center. Its documentation has no GET request for the
+vulnerabilities: the plugin uses its analysis query (`POST /rest/analysis`), which changes nothing,
+and no other POST request.
+
+### Step 157: Giving a profile access to one section only: the training example (clause 7.2)
+
+A person in charge of training and awareness does not need to see the risks, the audits or the
+controls. From this version on, the **People and awareness** section has its own right: a profile
+that only has it sees nothing else of the plugin.
+
+1. Open **Administration > Profiles** and choose the profile to set up (or create one, standard
+   interface).
+2. Open the **GRC Manager** tab. A box reminds what each line opens:
+   - **Security governance (ISMS)**: every section that does not have a line of its own yet, and
+     the plugin settings;
+   - **People and awareness (training, phishing simulations, skills, staff compliance)**: only this
+     section;
+   - the other lines add access to a sensitive register (risks, continuity, GDPR...) or the right to
+     take a decision.
+3. For a "training" profile: tick only the **People and awareness** line, **Read** to consult, with
+   **Create**, **Update**, **Put in trashbin** and **Delete permanently** to manage the sessions,
+   campaigns and skills. Leave **Security governance (ISMS)** unticked.
+4. In the **Administration** tab of the same profile, give read access to **Users**: the compliance
+   of each person and the declared skills need it.
+5. Save. The people of this profile see in the **GRC & Compliance** menu the **People and
+   awareness** section only (training, phishing, skills, staff compliance) and its dashboard cards;
+   every other page of the plugin is refused to them.
+
+To see the score and result of each participant, also tick **Read the results by person
+(trainings)**; without it, only the overall rates are shown.
+
+Nothing changes on upgrade: each existing profile receives, for the new line, the boxes it had for
+**Security governance (ISMS)**, and so keeps exactly the same access. The other sections will get
+their own line in the next versions.
