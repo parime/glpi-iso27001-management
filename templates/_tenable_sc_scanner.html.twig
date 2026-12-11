@@ -1,0 +1,89 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1480 : carte du connecteur Tenable Security Center dans la page des rapports de scanners
+   (voir TenableSc::scannerCard()) : état de la dernière lecture, « Lire maintenant », hôtes vus par
+   Security Center sans ordinateur dans GLPI. Les vulnérabilités sont dans les constats de la page. #}
+<div class="card mb-3" id="grc-tenable-sc">
+   <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h2 class="card-title h3 me-auto"><i class="ti ti-radar-2 me-2"></i>Tenable Security Center</h2>
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if card.enabled %}
+         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Read once a day', 'grcmanager') }}</span>
+      {% endif %}
+   </div>
+   <div class="card-body">
+      <p class="small mb-2">{{ __('The vulnerabilities read in Tenable Security Center appear in the findings above, with the scanner "Tenable Security Center". The hosts it knows are matched to the GLPI computer of the same name or IP address.', 'grcmanager') }}</p>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+         {% if card.last_run %}
+            <span class="small"><i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(card.last_run.date) }}</span>
+            {% if card.last_run.error is empty %}
+               <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
+            {% else %}
+               <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ card.error_labels[card.last_run.error] ?? card.last_run.error }}</span>
+            {% endif %}
+         {% else %}
+            <span class="small text-muted"><i class="ti ti-history me-1"></i>{{ __('Not read yet.', 'grcmanager') }}</span>
+         {% endif %}
+         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-server me-1"></i>{{ __('%d host(s) known', 'grcmanager')|format(card.hosts) }}</span>
+         {% if card.unmatched_count > 0 %}
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-link-off me-1"></i>{{ __('%d host(s) without a computer in GLPI', 'grcmanager')|format(card.unmatched_count) }}</span>
+         {% elseif card.hosts > 0 %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-link me-1"></i>{{ __('All hosts are in GLPI', 'grcmanager') }}</span>
+         {% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+         {% if card.can_manage %}
+            <form method="post" action="{{ card.action }}" class="d-inline">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <button type="submit" name="read_now" value="1" class="btn btn-outline-primary"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
+            </form>
+         {% endif %}
+         {% if card.can_config %}
+            <a class="btn btn-ghost-secondary" href="{{ card.config_url }}"><i class="ti ti-settings me-1"></i>{{ __('Connector settings', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+      {% if not card.configured %}
+         <p class="small text-muted mt-2 mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('The connector is not set up: an administrator enters the address and the API keys in the Connectors tab of the plugin settings.', 'grcmanager') }}</p>
+      {% endif %}
+   </div>
+   {% if card.unmatched is not empty %}
+      <div class="card-body small text-muted pt-0 pb-0">
+         <i class="ti ti-help-circle me-1"></i>{{ __('These machines are scanned by Tenable Security Center, but no computer of GLPI bears their name or IP address: add them to the inventory, or check their name. A machine outside the inventory is not followed (ISO 27001, measure A.5.9).', 'grcmanager') }}
+      </div>
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table">
+            <thead><tr>
+               <th>{{ __('Name') }}</th>
+               <th>{{ __('IP address', 'grcmanager') }}</th>
+               <th>{{ __('Operating system', 'grcmanager') }}</th>
+               <th>{{ __('Last seen', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for host in card.unmatched %}
+               <tr>
+                  <td><i class="ti ti-device-desktop-question me-1 text-warning"></i>{{ host.name ?: host.netbios ?: '-' }}</td>
+                  <td>{{ host.ip ?: '-' }}</td>
+                  <td>{{ host.os ?: '-' }}</td>
+                  <td class="text-nowrap">{{ host.last_seen ?: '-' }}</td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if card.unmatched_count > card.unmatched|length %}
+         <div class="card-footer small text-muted">{{ __('Only the first %d hosts are shown, the most recently seen first.', 'grcmanager')|format(card.max_rows) }}</div>
+      {% endif %}
+   {% endif %}
+</div>

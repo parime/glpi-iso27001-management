@@ -198,8 +198,6 @@ class ScannerImport extends CommonGLPI
      */
     public static function importFile(string $path, string $fileName): array
     {
-        global $DB;
-
         $stats = [
             'error' => '', 'scanner' => '', 'findings' => 0, 'hosts' => 0, 'unmatched' => 0, 'resolved' => 0,
             'new' => 0, 'persistent' => 0, 'replayed' => false, 'truncated' => false, 'skipped' => 0, 'id' => 0,
@@ -214,13 +212,46 @@ class ScannerImport extends CommonGLPI
         if ($parsed['findings'] === [] && $parsed['hosts'] === []) {
             return ['error' => Reports::ERROR_INVALID] + $stats;
         }
-        $scanner = $parsed['scanner'];
-        $entity = (int) Session::getActiveEntity();
-        $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $sha = (string) hash_file('sha256', $path);
         $uuid = (string) ($parsed['report']['uuid'] ?? '');
-        $uuid = $uuid !== '' ? $uuid : $sha;
-        $scanDate = (string) ($parsed['report']['scan_start'] ?: ($parsed['report']['scan_end'] ?: $now));
+
+        return self::importParsed($parsed, [
+            'entity'    => (int) Session::getActiveEntity(),
+            'file_name' => mb_substr(basename($fileName), 0, 255),
+            'sha256'    => $sha,
+            'uuid'      => $uuid !== '' ? $uuid : $sha,
+        ]) + $stats;
+    }
+
+    /**
+     * Enregistre un rapport déjà lu (fichier importé, ou lecture d'un connecteur comme Tenable
+     * Security Center, #1480), sans contrôle de droits : l'appelant les vérifie.
+     *
+     * $meta : entity (entité des constats), file_name, sha256, uuid (identifiant du rapport, unique
+     * par entité et outil), scan_date (date de l'analyse, sinon celle du rapport), scope (entités où
+     * chercher l'ordinateur d'un hôte, sans le droit de la session : tâche automatique ; null : les
+     * ordinateurs que la personne voit), resolve : « hosts » (défaut : constat absent d'une analyse
+     * plus récente du même hôte corrigé), « all » (lecture complète d'un connecteur : tout constat
+     * ouvert de cet outil absent de la lecture passe « corrigé », même sur un hôte qui n'y figure
+     * plus) ou « none » (lecture incomplète : rien n'est corrigé).
+     *
+     * @param array<string, mixed> $parsed
+     * @param array{entity: int, file_name: string, sha256: string, uuid: string, scan_date?: string,
+     *     scope?: list<int>|null, resolve?: string} $meta
+     * @return array{error: string, scanner: string, findings: int, hosts: int, unmatched: int,
+     *     resolved: int, new: int, persistent: int, truncated: bool, skipped: int, id: int, replayed: bool}
+     */
+    public static function importParsed(array $parsed, array $meta): array
+    {
+        global $DB;
+
+        $scanner = (string) $parsed['scanner'];
+        $entity = (int) $meta['entity'];
+        $scope = $meta['scope'] ?? null;
+        $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
+        $uuid = (string) $meta['uuid'];
+        $scanDate = (string) (($meta['scan_date'] ?? '') ?: ($parsed['report']['scan_start'] ?: ''));
+        $scanDate = $scanDate !== '' ? $scanDate : (string) (($parsed['report']['scan_end'] ?? '') ?: $now);
 
         $existing = $DB->request([
             'SELECT' => ['id'],
@@ -228,13 +259,13 @@ class ScannerImport extends CommonGLPI
             'WHERE'  => ['entities_id' => $entity, 'scanner' => $scanner, 'report_uuid' => $uuid],
         ])->current();
         $importId = (int) ($existing['id'] ?? 0);
-        $stats['replayed'] = $importId > 0;
+        $replayed = $importId > 0;
         $row = [
             'task_name'   => (string) ($parsed['report']['task'] ?? ''),
             'scan_start'  => $scanDate,
             'scan_end'    => ($parsed['report']['scan_end'] ?? '') !== '' ? $parsed['report']['scan_end'] : null,
-            'file_name'   => mb_substr(basename($fileName), 0, 255),
-            'file_sha256' => $sha,
+            'file_name'   => mb_substr((string) $meta['file_name'], 0, 255),
+            'file_sha256' => (string) $meta['sha256'],
             'users_id'    => (int) Session::getLoginUserID(),
             'date_import' => $now,
         ];
@@ -250,7 +281,7 @@ class ScannerImport extends CommonGLPI
         // Ordinateur de chaque hôte analysé, cherché une seule fois.
         $computers = [];
         foreach ($parsed['hosts'] as $host => $hostname) {
-            $computers[(string) $host] = self::matchHost((string) $host, (string) $hostname, $entity);
+            $computers[(string) $host] = self::matchHost((string) $host, (string) $hostname, $entity, $scope);
         }
         $seenKeys = [];
         $stored = [Tracking::STORE_NEW => 0, Tracking::STORE_PERSISTENT => 0, Tracking::STORE_OLDER => 0];
@@ -264,7 +295,9 @@ class ScannerImport extends CommonGLPI
         // Constat absent d'une analyse plus récente du même hôte : corrigé. Issue #1439 : pour un test
         // d'intrusion, seulement si le réglage n'exige pas un contre-test daté.
         $resolved = 0;
-        $autoResolve = !Reports::isApplication($scanner) || !PentestFindings::retestRequired();
+        $resolve = (string) ($meta['resolve'] ?? 'hosts');
+        $autoResolve = $resolve !== 'none'
+            && (!Reports::isApplication($scanner) || !PentestFindings::retestRequired());
         foreach ($autoResolve ? array_keys($parsed['hosts']) : [] as $host) {
             $where = [
                 'entities_id' => $entity,
@@ -276,13 +309,16 @@ class ScannerImport extends CommonGLPI
             if (($seenKeys[$host] ?? []) !== []) {
                 $where[] = ['NOT' => ['finding_key' => $seenKeys[$host]]];
             }
-            $ids = array_column(iterator_to_array($DB->request([
-                'SELECT' => ['id'], 'FROM' => Tables::FINDINGS, 'WHERE' => $where,
-            ]), false), 'id');
-            if ($ids !== []) {
-                $DB->update(Tables::FINDINGS, ['is_resolved' => 1, 'date_resolved' => $scanDate], ['id' => $ids]);
-                $resolved += count($ids);
-            }
+            $resolved += self::resolveWhere($where, $scanDate);
+        }
+        // Issue #1480 : lecture complète d'un connecteur, un hôte sans plus aucun constat compris.
+        if ($resolve === 'all') {
+            $resolved += self::resolveWhere([
+                'entities_id' => $entity,
+                'scanner'     => $scanner,
+                'is_resolved' => 0,
+                'last_seen'   => ['<', $scanDate],
+            ], $scanDate);
         }
 
         $counts = Reports::countBySeverity($parsed['findings']);
@@ -303,10 +339,11 @@ class ScannerImport extends CommonGLPI
             'scanner'  => $scanner,
             'file'     => $row['file_name'],
             'findings' => $counts['total'],
-            'replayed' => $stats['replayed'],
+            'replayed' => $replayed,
         ]);
 
         return [
+            'error'     => '',
             'scanner'   => $scanner,
             'findings'  => $counts['total'],
             'hosts'     => count($parsed['hosts']),
@@ -317,7 +354,27 @@ class ScannerImport extends CommonGLPI
             'truncated' => (bool) $parsed['truncated'],
             'skipped'   => (int) $parsed['skipped'],
             'id'        => $importId,
-        ] + $stats;
+            'replayed'  => $replayed,
+        ];
+    }
+
+    /**
+     * Passe « corrigé » les constats ouverts qui répondent au critère ; rend leur nombre.
+     *
+     * @param array<int|string, mixed> $where
+     */
+    private static function resolveWhere(array $where, string $scanDate): int
+    {
+        global $DB;
+
+        $ids = array_column(iterator_to_array($DB->request([
+            'SELECT' => ['id'], 'FROM' => Tables::FINDINGS, 'WHERE' => $where,
+        ]), false), 'id');
+        if ($ids !== []) {
+            $DB->update(Tables::FINDINGS, ['is_resolved' => 1, 'date_resolved' => $scanDate], ['id' => $ids]);
+        }
+
+        return count($ids);
     }
 
     /**
@@ -353,6 +410,10 @@ class ScannerImport extends CommonGLPI
             'location'      => mb_substr((string) ($finding['location'] ?? ''), 0, 255),
             'confidence'    => (string) ($finding['confidence'] ?? ''),
         ];
+        // Issue #1480 : première détection donnée par l'outil (Tenable Security Center), jamais
+        // postérieure à l'analyse ; sinon la date de l'analyse.
+        $firstSeen = (string) ($finding['first_seen'] ?? '');
+        $firstSeen = $firstSeen !== '' && $firstSeen < $scanDate ? $firstSeen : $scanDate;
         $current = $DB->request([
             'FROM'  => Tables::FINDINGS,
             'WHERE' => ['entities_id' => $entity, 'finding_key' => $key],
@@ -364,7 +425,7 @@ class ScannerImport extends CommonGLPI
                 'finding_key'  => $key,
                 'host'         => (string) $finding['host'],
                 'computers_id' => $computerId,
-                'first_seen'   => $scanDate,
+                'first_seen'   => $firstSeen,
                 'last_seen'    => $scanDate,
                 Tables::FK     => $importId,
             ]);
@@ -376,8 +437,8 @@ class ScannerImport extends CommonGLPI
         if ((int) $current['computers_id'] === 0 && $computerId > 0) {
             $update['computers_id'] = $computerId;
         }
-        if ((string) $current['first_seen'] === '' || $scanDate < (string) $current['first_seen']) {
-            $update['first_seen'] = $scanDate;
+        if ((string) $current['first_seen'] === '' || $firstSeen < (string) $current['first_seen']) {
+            $update['first_seen'] = $firstSeen;
         }
         // Rapport plus ancien rejoué : le constat garde l'état de l'analyse la plus récente.
         if ($scanDate >= (string) $current['last_seen']) {
@@ -406,8 +467,13 @@ class ScannerImport extends CommonGLPI
      * Ordinateur d'un hôte analysé, parmi ceux que la personne voit : rattachement déjà fait pour cet
      * hôte dans l'entité, sinon nom exact ou nom court (jamais par ressemblance, aucun si plusieurs
      * ordinateurs portent le nom), sinon adresse IP portée par un seul ordinateur. 0 sinon.
+     *
+     * Issue #1480 : $scope (lecture d'un connecteur, tâche automatique sans session) : ordinateur
+     * retenu seulement s'il est dans l'une de ces entités, au lieu des droits de la session.
+     *
+     * @param list<int>|null $scope
      */
-    public static function matchHost(string $host, string $hostname, int $entity): int
+    public static function matchHost(string $host, string $hostname, int $entity, ?array $scope = null): int
     {
         global $DB;
 
@@ -430,7 +496,11 @@ class ScannerImport extends CommonGLPI
                 continue;
             }
             $computer = new Computer();
-            if ($computer->getFromDB($id) && $computer->canViewItem()) {
+            $visible = $computer->getFromDB($id) && ($scope === null
+                ? $computer->canViewItem()
+                : (int) $computer->fields['is_deleted'] === 0
+                    && in_array((int) $computer->fields['entities_id'], $scope, true));
+            if ($visible) {
                 return $id;
             }
 
@@ -952,6 +1022,8 @@ class ScannerImport extends CommonGLPI
             ],
             // Issue #1439 : saisie manuelle, contre-test, libellés de confiance.
             'pentest'       => PentestFindings::pageData(),
+            // Issue #1480 : connecteur Tenable Security Center.
+            'tenablesc'     => TenableSc::scannerCard(),
             'computer_name' => $computerName,
             'can_manage'    => self::canManage(),
             'can_ticket'    => self::canManage() && (bool) Session::haveRight(Ticket::$rightname, CREATE),

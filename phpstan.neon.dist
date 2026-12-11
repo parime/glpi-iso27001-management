@@ -139,6 +139,8 @@ parameters:
         - src/Services/Incident/EsetProtectConfig.php
         # Issue #1442 : réglages du connecteur Dependency-Track (Config, GLPIKey), même raison.
         - src/Services/DependencyTrack/DependencyTrackConfig.php
+        # Issue #1480 : réglages du connecteur Tenable Security Center (Config, GLPIKey), même raison.
+        - src/Services/TenableSc/TenableScConfig.php
         # Issue #850 : rapprochement des postes EDR (classe Computer du cœur) et circuit commun des
         # propositions (trait utilisé par les classes CommonDBTM des connecteurs), même raison.
         - src/Services/Incident/Edr/EdrComputerMatcher.php
