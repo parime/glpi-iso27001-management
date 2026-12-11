@@ -1,0 +1,15 @@
+{
+    "type": "regular",
+    "response": {
+        "version": "6.4.0",
+        "buildID": "202405150000",
+        "releaseID": "202405150000",
+        "uuid": "00000000-0000-4000-8000-000000000001",
+        "serverAuth": "any",
+        "sessionTimeout": "60"
+    },
+    "error_code": 0,
+    "error_msg": "",
+    "warnings": [],
+    "timestamp": 1765404982
+}

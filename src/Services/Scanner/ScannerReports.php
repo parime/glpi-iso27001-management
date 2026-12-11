@@ -76,6 +76,14 @@ final class ScannerReports
     public const MANUAL = 'manual';
 
     /**
+     * Issue #1480 : outils lus par un connecteur (API) et non par un fichier importé : identifiant
+     * enregistré => nom affiché.
+     */
+    public const CONNECTORS = [
+        'tenablesc' => 'Tenable Security Center',
+    ];
+
+    /**
      * Plus petit score CVSS de chaque niveau, seuils de la spécification CVSS v3.1
      * (https://www.first.org/cvss/v3.1/specification-document, section 5).
      */
@@ -135,6 +143,9 @@ final class ScannerReports
      */
     public static function label(string $scanner): string
     {
+        if (isset(self::CONNECTORS[$scanner])) {
+            return self::CONNECTORS[$scanner];
+        }
         foreach (self::parsers() as $parser) {
             if ($parser::scanner() === $scanner) {
                 return $parser::label();

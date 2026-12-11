@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d vulnerability finding(s), %2$d host(s) of which %3$d matched to a computer."
+msgstr "%1$d constat(s) de vulnérabilité, %2$d hôte(s) dont %3$d rapproché(s) d'un ordinateur."
+
+msgid "%d host(s) known"
+msgstr "%d hôte(s) connu(s)"
+
+msgid "%d host(s) without a computer in GLPI"
+msgstr "%d hôte(s) sans ordinateur dans GLPI"
+
+msgid "Access key"
+msgstr "Clé d'accès"
+
+msgid "Access refused: give the account access to these data"
+msgstr "Accès refusé : donnez au compte l'accès à ces données"
+
+msgid "Account of the keys: %1$s (role: %2$s)"
+msgstr "Compte des clés : %1$s (rôle : %2$s)"
+
+msgid "Address not found, or this reading does not exist in this version of Tenable Security Center."
+msgstr "Adresse introuvable, ou cette lecture n'existe pas dans cette version de Tenable Security Center."
+
+msgid "Address of Tenable Security Center"
+msgstr "Adresse de Tenable Security Center"
+
+msgid "Address refused: enter an https:// address without user name, parameters or fragment."
+msgstr "Adresse refusée : saisissez une adresse https:// sans nom d'utilisateur, paramètres ni fragment."
+
+msgid "All hosts are in GLPI"
+msgstr "Tous les hôtes sont dans GLPI"
+
+msgid "All the repositories the account can see are read. Test the connection to choose some of them."
+msgstr "Tous les dépôts que voit le compte sont lus. Testez la connexion pour en choisir certains."
+
+msgid "Both keys go together. Encrypted with the GLPI key, sent only in the x-apikey header to this server, never displayed again nor logged."
+msgstr "Les deux clés vont ensemble. Chiffrées avec la clé de GLPI, envoyées seulement dans l'en-tête x-apikey à ce serveur, jamais réaffichées ni journalisées."
+
+msgid "Check the account of the keys"
+msgstr "Vérifier le compte des clés"
+
+msgid "Connection to Tenable Security Center succeeded: %1$s vulnerability(ies) visible to the account %2$s."
+msgstr "Connexion à Tenable Security Center réussie : %1$s vulnérabilité(s) visible(s) par le compte %2$s."
+
+msgid "Connector settings"
+msgstr "Réglages du connecteur"
+
+msgid "Create a user for GLPI whose role can only view the data (no scan, no change), with access to the repositories to read."
+msgstr "Créez pour GLPI un utilisateur dont le rôle ne peut que consulter les données (aucune analyse, aucune modification), avec accès aux dépôts à lire."
+
+msgid "Delete the saved keys"
+msgstr "Supprimer les clés enregistrées"
+
+msgid "Enter the address of Tenable Security Center, paste both keys, save, then click \"Test the connection\"."
+msgstr "Saisissez l'adresse de Tenable Security Center, collez les deux clés, enregistrez, puis cliquez sur \"Tester la connexion\"."
+
+msgid "Enter the address of Tenable Security Center, the access key and the secret key first."
+msgstr "Saisissez d'abord l'adresse de Tenable Security Center, la clé d'accès et la clé secrète."
+
+msgid "Entity of the findings and hosts read"
+msgstr "Entité des constats et des hôtes lus"
+
+msgid "Generate the API keys of this user and copy the access key and the secret key at once: Tenable Security Center does not show the secret key again."
+msgstr "Générez les clés d'API de cet utilisateur et copiez aussitôt la clé d'accès et la clé secrète : Tenable Security Center ne réaffiche pas la clé secrète."
+
+msgid "HTTPS only: the address of its web interface, without /rest."
+msgstr "HTTPS seulement : l'adresse de son interface web, sans /rest."
+
+msgid "Hosts are matched to the computers of this entity and of its sub-entities."
+msgstr "Les hôtes sont rapprochés des ordinateurs de cette entité et de ses sous-entités."
+
+msgid "In Tenable Security Center, an administrator allows API keys: System > Configuration > Security, \"Allow API Keys\" (version 5.13 or later)."
+msgstr "Dans Tenable Security Center, un administrateur autorise les clés d'API : System > Configuration > Security, \"Allow API Keys\" (version 5.13 ou ultérieure)."
+
+msgid "Keys refused: enter both the access key and the secret key, as shown by Tenable Security Center."
+msgstr "Clés refusées : saisissez la clé d'accès et la clé secrète, telles que les affiche Tenable Security Center."
+
+msgid "Keys saved"
+msgstr "Clés enregistrées"
+
+msgid "List the repositories"
+msgstr "Lister les dépôts"
+
+msgid "Not read yet."
+msgstr "Pas encore lu."
+
+msgid "Only the first %d hosts are shown, the most recently seen first."
+msgstr "Seuls les %d premiers hôtes sont affichés, les plus récemment vus d'abord."
+
+msgid "Read Tenable Security Center automatically"
+msgstr "Lire Tenable Security Center automatiquement"
+
+msgid "Read once a day"
+msgstr "Lu une fois par jour"
+
+msgid "Read the hosts"
+msgstr "Lire les hôtes"
+
+msgid "Read the vulnerabilities"
+msgstr "Lire les vulnérabilités"
+
+msgid "Repositories to read"
+msgstr "Dépôts à lire"
+
+msgid "Request sent (read only)"
+msgstr "Requête envoyée (lecture seule)"
+
+msgid "Secret key"
+msgstr "Clé secrète"
+
+msgid "Tenable Security Center (formerly Tenable.sc) gathers the results of your Nessus scanners. Once a day, the plugin reads the vulnerabilities (low to critical) and the hosts it knows, and matches each host to the GLPI computer of the same name or IP address. The vulnerabilities appear with the other scanner reports, and the hosts unknown to GLPI are listed. Nothing is ever changed in Tenable Security Center (no scan, no accepted risk, no score)."
+msgstr "Tenable Security Center (anciennement Tenable.sc) rassemble les résultats de vos scanners Nessus. Une fois par jour, le plugin lit les vulnérabilités (de faible à critique) et les hôtes qu'il connaît, et rapproche chaque hôte de l'ordinateur GLPI de même nom ou de même adresse IP. Les vulnérabilités apparaissent avec les autres rapports de scanners, et les hôtes inconnus de GLPI sont listés. Rien n'est jamais modifié dans Tenable Security Center (aucune analyse, aucun risque accepté, aucun score)."
+
+msgid "Tenable Security Center answered with an unexpected error."
+msgstr "Tenable Security Center a répondu par une erreur inattendue."
+
+msgid "Tenable Security Center asked to slow down: the reading will resume later."
+msgstr "Tenable Security Center a demandé de ralentir : la lecture reprendra plus tard."
+
+msgid "Tenable Security Center connector"
+msgstr "Connecteur Tenable Security Center"
+
+msgid "Tenable Security Center could not be reached: check the address, the proxy of GLPI and the certificate."
+msgstr "Tenable Security Center est injoignable : vérifiez l'adresse, le proxy de GLPI et le certificat."
+
+msgid "Tenable Security Center is temporarily unavailable: try again later."
+msgstr "Tenable Security Center est momentanément indisponible : réessayez plus tard."
+
+msgid "Tenable Security Center offers no GET request to read the vulnerabilities: they are read with its \"analysis\" query (POST /rest/analysis), which changes nothing. The plugin sends no other POST request."
+msgstr "Tenable Security Center ne propose aucune requête GET pour lire les vulnérabilités : elles sont lues par sa requête d'\"analyse\" (POST /rest/analysis), qui ne modifie rien. Le plugin n'envoie aucune autre requête POST."
+
+msgid "Tenable Security Center read: %1$d vulnerability finding(s), %2$d host(s) of which %3$d matched to a computer."
+msgstr "Lecture de Tenable Security Center : %1$d constat(s) de vulnérabilité, %2$d hôte(s) dont %3$d rapproché(s) d'un ordinateur."
+
+msgid "Tenable Security Center refused the API keys: check them, check that API keys are allowed (System > Configuration > Security) and that the account can read the data."
+msgstr "Tenable Security Center a refusé les clés d'API : vérifiez-les, vérifiez que les clés d'API sont autorisées (System > Configuration > Security) et que le compte peut lire les données."
+
+msgid "Tenable Security Center refused the request (error in its answer)."
+msgstr "Tenable Security Center a refusé la requête (erreur dans sa réponse)."
+
+msgid "Tenable Security Center settings saved."
+msgstr "Réglages de Tenable Security Center enregistrés."
+
+msgid "Tenable Security Center: reads the vulnerabilities and the hosts (read only)"
+msgstr "Tenable Security Center : lit les vulnérabilités et les hôtes (lecture seule)"
+
+msgid "Tenable documentation: API key authentication"
+msgstr "Documentation de Tenable : authentification par clés d'API"
+
+msgid "The account of the API keys may not read these data: give it access to the repositories."
+msgstr "Le compte des clés d'API ne peut pas lire ces données : donnez-lui accès aux dépôts."
+
+msgid "The answer of Tenable Security Center could not be read."
+msgstr "La réponse de Tenable Security Center n'a pas pu être lue."
+
+msgid "The certificate is not checked: another server could pose as Tenable Security Center and receive the keys."
+msgstr "Le certificat n'est pas vérifié : un autre serveur pourrait se faire passer pour Tenable Security Center et recevoir les clés."
+
+msgid "The connector is not set up: an administrator enters the address and the API keys in the Connectors tab of the plugin settings."
+msgstr "Le connecteur n'est pas réglé : un administrateur saisit l'adresse et les clés d'API dans l'onglet Connecteurs des réglages du plugin."
+
+msgid "The vulnerabilities and the hosts unknown to GLPI appear on the page of the vulnerability scanner reports, where you can also start a reading at any time."
+msgstr "Les vulnérabilités et les hôtes inconnus de GLPI apparaissent dans la page des rapports des scanners de vulnérabilités, où vous pouvez aussi lancer une lecture à tout moment."
+
+msgid "The vulnerabilities read in Tenable Security Center appear in the findings above, with the scanner \"Tenable Security Center\". The hosts it knows are matched to the GLPI computer of the same name or IP address."
+msgstr "Les vulnérabilités lues dans Tenable Security Center apparaissent dans les constats ci-dessus, avec le scanner \"Tenable Security Center\". Les hôtes qu'il connaît sont rapprochés de l'ordinateur GLPI de même nom ou de même adresse IP."
+
+msgid "These machines are scanned by Tenable Security Center, but no computer of GLPI bears their name or IP address: add them to the inventory, or check their name. A machine outside the inventory is not followed (ISO 27001, measure A.5.9)."
+msgstr "Ces machines sont analysées par Tenable Security Center, mais aucun ordinateur de GLPI ne porte leur nom ni leur adresse IP : ajoutez-les à l'inventaire, ou vérifiez leur nom. Une machine hors de l'inventaire n'est pas suivie (ISO 27001, mesure A.5.9)."
+
+msgid "Tick nothing to read all the repositories the account can see."
+msgstr "Ne cochez rien pour lire tous les dépôts que voit le compte."
+
+msgid "Turns on the automatic action that reads Tenable Security Center once a day. Off by default."
+msgstr "Active l'action automatique qui lit Tenable Security Center une fois par jour. Désactivée par défaut."
