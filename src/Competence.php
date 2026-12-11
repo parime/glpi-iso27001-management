@@ -37,7 +37,7 @@ use Session;
  */
 class Competence extends CompetenceBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
 
     public const FK = 'plugin_grcmanager_competences_id';
 

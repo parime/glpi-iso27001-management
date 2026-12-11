@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "People and awareness (training, phishing simulations, skills, staff compliance)"
+msgstr "Ludzie i świadomość (szkolenia, symulacje phishingu, kompetencje, zgodność personelu)"
+
+msgid "Each line opens one part of GRC Manager for this profile. Tick only what the people of this profile need."
+msgstr "Każdy wiersz otwiera temu profilowi część GRC Manager. Zaznacz tylko to, czego potrzebują osoby z tego profilu."
+
+msgid "Security governance (ISMS): every section that has no line of its own below, and the plugin settings."
+msgstr "Zarządzanie bezpieczeństwem (SZBI): wszystkie sekcje, które nie mają poniżej własnego wiersza, oraz ustawienia wtyczki."
+
+#, php-format
+msgid "%s: only this section. A profile that has only this line sees nothing else of the plugin."
+msgstr "%s: tylko ta sekcja. Profil, który ma tylko ten wiersz, nie widzi niczego innego we wtyczce."
+
+msgid "The other lines add access to a sensitive register or the right to take a decision."
+msgstr "Pozostałe wiersze dodają dostęp do wrażliwego rejestru lub prawo do podjęcia decyzji."

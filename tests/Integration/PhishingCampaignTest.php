@@ -207,7 +207,7 @@ final class PhishingCampaignTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('a1.phish@example.org', $html);
         $this->assertStringNotContainsString('name="phishing_file"', $html);
 
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $_SESSION['glpiactiveprofile'][\GlpiPlugin\Grcmanager\SectionRights::PEOPLE] = 0;
         ob_start();
         $shown = PhishingResult::displayTabContentForItem($campaign);
         ob_end_clean();
@@ -440,7 +440,7 @@ final class PhishingCampaignTest extends GrcmanagerIntegrationTestCase
         $this->assertNotEmpty($card['data']['labels']);
         $this->assertContains(20.0, $card['data']['series'][0]['data']);
 
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $_SESSION['glpiactiveprofile'][\GlpiPlugin\Grcmanager\SectionRights::PEOPLE] = 0;
         $this->assertFalse(SecuredDashboardCards::canShow('phishingTrend'));
     }
 }

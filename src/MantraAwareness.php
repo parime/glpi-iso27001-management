@@ -60,7 +60,7 @@ use User;
  */
 class MantraAwareness extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PEOPLE;
 
     public const CRON_NAME = 'mantrasync';
 
