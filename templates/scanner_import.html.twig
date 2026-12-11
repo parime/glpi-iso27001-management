@@ -303,6 +303,11 @@
       </div>
    {% endif %}
 
+   {# Issue #1480 : connecteur Tenable Security Center (lecture seule). #}
+   {% if tenablesc %}
+      {{ include('@grcmanager/_tenable_sc_scanner.html.twig', {card: tenablesc}) }}
+   {% endif %}
+
    {# Historique des imports. #}
    <div class="card mb-3" id="grc-scanner-history">
       <div class="card-header"><h2 class="card-title h3"><i class="ti ti-history me-2"></i>{{ __('Import history', 'grcmanager') }}</h2></div>

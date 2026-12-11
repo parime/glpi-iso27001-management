@@ -1,0 +1,27 @@
+{
+    "type": "regular",
+    "response": [
+        {
+            "id": "1",
+            "uuid": "00000000-0000-4000-8000-000000000101",
+            "name": "Serveurs",
+            "type": "Local",
+            "dataFormat": "IPv4",
+            "vulnCount": "4",
+            "lastVulnUpdate": "1765300000"
+        },
+        {
+            "id": "2",
+            "uuid": "00000000-0000-4000-8000-000000000102",
+            "name": "Postes",
+            "type": "Local",
+            "dataFormat": "universal",
+            "vulnCount": "3",
+            "lastVulnUpdate": "1765300000"
+        }
+    ],
+    "error_code": 0,
+    "error_msg": "",
+    "warnings": [],
+    "timestamp": 1765404982
+}
