@@ -656,7 +656,12 @@ if ($mode === 'crons-off') {
             $disabled[(int) $row['id']] = (int) $row['id'];
         }
         $running = [];
-        foreach ($DB->request(['SELECT' => 'name', 'FROM' => $table, 'WHERE' => ['state' => CronTask::STATE_RUNNING]]) as $row) {
+        $inProgress = $DB->request([
+            'SELECT' => 'name',
+            'FROM'   => $table,
+            'WHERE'  => ['state' => CronTask::STATE_RUNNING],
+        ]);
+        foreach ($inProgress as $row) {
             $running[] = $row['name'];
         }
         if (!$first && $waiting === [] && $running === []) {
