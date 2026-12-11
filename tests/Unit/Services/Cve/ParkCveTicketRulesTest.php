@@ -192,4 +192,21 @@ final class ParkCveTicketRulesTest extends TestCase
     {
         $this->assertSame($due, ParkCveTicketRules::resolvedNoticeDue($origin, $seen));
     }
+
+    /**
+     * Issue #1492 : « aucun logiciel touché » seulement avec des versions touchées connues.
+     */
+    public function testCheckVerdictNeverReassuresWithoutVersionData(): void
+    {
+        $this->assertSame(ParkCveTicketRules::VERDICT_AFFECTED, ParkCveTicketRules::checkVerdict(true, true, true, true));
+        $this->assertSame(ParkCveTicketRules::VERDICT_ASSETS, ParkCveTicketRules::checkVerdict(false, true, true, true));
+        $this->assertSame(ParkCveTicketRules::VERDICT_CLEAR, ParkCveTicketRules::checkVerdict(false, false, true, true));
+        // Enregistrement du CNA sans fiche NVD : versions connues, conclusion possible.
+        $this->assertSame(ParkCveTicketRules::VERDICT_CLEAR, ParkCveTicketRules::checkVerdict(false, false, false, true));
+        $this->assertSame(
+            ParkCveTicketRules::VERDICT_NO_VERSIONS,
+            ParkCveTicketRules::checkVerdict(false, false, true, false)
+        );
+        $this->assertSame(ParkCveTicketRules::VERDICT_ABSENT, ParkCveTicketRules::checkVerdict(false, false, false, false));
+    }
 }

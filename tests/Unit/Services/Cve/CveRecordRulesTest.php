@@ -181,6 +181,165 @@ JSON;
     }
 
     /**
+     * Issue #1492, enregistrement réel CVE-2026-125690 (CNA TeamViewer, CVSS 10, réduit à
+     * cveMetadata et containers.cna.affected, tests/fixtures/cve-records/) : éditeur à part, un
+     * produit par édition et par plateforme, correctif principal 15.84.7, ligne de maintenance
+     * Windows 7 et 8 corrigée en 15.64.12, lignes 14.7 et 13.2 corrigées à part.
+     */
+    public function testTeamViewerEditionsAreMatchedByVendorAndProduct(): void
+    {
+        $matches = CveRecordRules::matchingProducts(
+            $this->fixture('CVE-2026-125690'),
+            'teamviewer',
+            'CVE-2026-125690'
+        );
+        $names = array_map(static fn (array $m): string => (string) $m['product']['product'], $matches);
+        // Les éditions du poste (client, hôte, assistance rapide, portable), lignes comprises.
+        $this->assertContains('Full Client', $names);
+        $this->assertContains('Host', $names);
+        $this->assertContains('Quick Support', $names);
+        $this->assertContains('Portable', $names);
+        $this->assertContains('Full Client v15.64 (Windows 7 & 8)', $names);
+        $this->assertContains('Host v13.2', $names);
+        // Ni la réalité augmentée ni le kit de développement Android.
+        $this->assertNotContains('Assist AR (Pilot)', $names);
+        $this->assertNotContains('Android TeamViewerSDK', $names);
+        $this->assertCount(23, $matches);
+        // « Host » seul ne désigne TeamViewer qu'avec l'éditeur TeamViewer.
+        $other = $this->fixture('CVE-2026-125690');
+        $other['containers']['cna']['affected'] = [
+            ['vendor' => 'Autre éditeur', 'product' => 'Host', 'defaultStatus' => 'unaffected',
+                'versions' => [['version' => '0', 'lessThan' => '99', 'status' => 'affected']]],
+        ];
+        $this->assertSame([], CveRecordRules::matchingProducts($other, 'teamviewer', 'CVE-2026-125690'));
+    }
+
+    public function testEditionNameDropsLineVendorAndPlatformDetails(): void
+    {
+        $this->assertSame('fullclient', CveRecordRules::editionName('Full Client v15.64 (Windows 7 & 8)'));
+        $this->assertSame('quicksupport', CveRecordRules::editionName('Quick Support v13.2'));
+        $this->assertSame('host', CveRecordRules::editionName('TeamViewer Host', ['teamviewer']));
+        $this->assertSame('teamviewer', CveRecordRules::editionName('TeamViewer', ['teamviewer']));
+        $this->assertSame('fullclient', CveRecordRules::editionName('Full Client (Win7/8)'));
+        $this->assertSame('7zip', CveRecordRules::editionName('7-Zip', ['7zip']));
+    }
+
+    public function testTeamViewerMaintenanceLineIsNotDeclaredAffected(): void
+    {
+        $matches = CveRecordRules::matchingProducts(
+            $this->fixture('CVE-2026-125690'),
+            'teamviewer',
+            'CVE-2026-125690'
+        );
+        $affected = static fn (string $v): string => CveRecordRules::evaluate($matches, $v)['status'];
+        // Branche principale : touchée jusqu'au correctif 15.84.7.
+        $this->assertSame(CveRecordRules::AFFECTED, $affected('15.84.6'));
+        $this->assertSame(CveRecordRules::AFFECTED, $affected('15.70.3'));
+        $this->assertSame(CveRecordRules::UNAFFECTED, $affected('15.84.7'));
+        $this->assertSame(CveRecordRules::UNAFFECTED, $affected('15.85.1'));
+        // Ligne de maintenance Windows 7 et 8 : son propre correctif 15.64.12, pas le 15.84.7.
+        $this->assertSame(CveRecordRules::AFFECTED, $affected('15.64.11'));
+        $this->assertSame(CveRecordRules::UNAFFECTED, $affected('15.64.12'));
+        $this->assertSame(CveRecordRules::UNAFFECTED, $affected('15.64.20'));
+        // Lignes 14.7 et 13.2 (correctif Windows ; les numéros Linux et macOS sont écartés).
+        $this->assertSame(CveRecordRules::AFFECTED, $affected('14.7.48882'));
+        $this->assertSame(CveRecordRules::UNAFFECTED, $affected('14.7.48883'));
+        $this->assertSame(CveRecordRules::AFFECTED, $affected('13.2.36232'));
+        $this->assertSame(CveRecordRules::UNAFFECTED, $affected('13.2.36233'));
+    }
+
+    public function testLineFixesKeepTheLowestFixOfEachLine(): void
+    {
+        $products = array_map(
+            static fn (array $m): array => $m['product'],
+            CveRecordRules::matchingProducts($this->fixture('CVE-2026-125690'), 'teamviewer', 'CVE-2026-125690')
+        );
+        // Sans le tri par plateforme, la ligne 15.84 a quatre correctifs (Windows, Android, iOS) :
+        // le plus bas est gardé.
+        $this->assertSame('15.84.7', CveRecordRules::lineFixes($products)['15.84']);
+        $this->assertSame('13.2.36233', CveRecordRules::lineFixes($products)['13.2']);
+        $windows = CveRecordRules::windowsLines($products);
+        $this->assertSame(
+            ['13.2' => '13.2.36233', '14.7' => '14.7.48883', '15.64' => '15.64.12', '15.84' => '15.84.7'],
+            CveRecordRules::lineFixes($windows)
+        );
+        // Les lignes réservées à Linux, macOS, Android ou iOS sont écartées.
+        foreach ($windows as $product) {
+            $this->assertContains('Windows', $product['platforms']);
+        }
+        // Sans ligne Windows, rien n'est écarté ; un produit sans plateforme est toujours gardé.
+        $linux = [['platforms' => ['Linux'], 'versions' => []], ['versions' => []]];
+        $this->assertSame($linux, CveRecordRules::windowsLines($linux));
+        $mixed = [['platforms' => ['Windows'], 'versions' => []], ['versions' => []], ['platforms' => ['MacOS']]];
+        $this->assertCount(2, CveRecordRules::windowsLines($mixed));
+    }
+
+    /**
+     * Enregistrement réel plus ancien, CVE-2025-36537 : produits « Full Client » et
+     * « Full Client (Win7/8) », ligne de maintenance corrigée en 15.64.5 face au correctif 15.67.
+     */
+    public function testOlderTeamViewerRecordWithMaintenanceLine(): void
+    {
+        $matches = CveRecordRules::matchingProducts(
+            $this->fixture('CVE-2025-36537'),
+            'teamviewer',
+            'CVE-2025-36537'
+        );
+        $this->assertCount(4, $matches);
+        $this->assertSame(CveRecordRules::AFFECTED, CveRecordRules::evaluate($matches, '15.66.1')['status']);
+        $this->assertSame(CveRecordRules::AFFECTED, CveRecordRules::evaluate($matches, '15.64.4')['status']);
+        $this->assertSame(CveRecordRules::UNAFFECTED, CveRecordRules::evaluate($matches, '15.64.5')['status']);
+        $this->assertSame(CveRecordRules::UNAFFECTED, CveRecordRules::evaluate($matches, '15.67')['status']);
+    }
+
+    public function testRangeThatRestartsAfterTheFixStaysAffected(): void
+    {
+        // Régression déclarée par le CNA : corrigée en 1.2.5, de nouveau touchée de 1.2.8 à 1.3.0.
+        $product = ['defaultStatus' => 'unaffected', 'versions' => [
+            ['version' => '1.2.0', 'lessThan' => '1.2.5', 'status' => 'affected', 'versionType' => 'custom'],
+            ['version' => '1.2.8', 'lessThan' => '1.3.0', 'status' => 'affected', 'versionType' => 'custom'],
+        ]];
+        $matches = [['provider' => 'democna', 'container' => 'cna', 'product' => $product]];
+        $this->assertSame(CveRecordRules::AFFECTED, CveRecordRules::evaluate($matches, '1.2.9')['status']);
+        $this->assertSame(CveRecordRules::UNAFFECTED, CveRecordRules::evaluate($matches, '1.2.6')['status']);
+        $this->assertFalse(CveRecordRules::fixedOnItsOwnLine([$product], '1.2.9'));
+    }
+
+    public function testFetchPlanReadsNewRecordsAtOnceMostRecentFirst(): void
+    {
+        $cutoff = '2026-12-05 00:00:00';
+        $rows = [
+            ['cve' => 'CVE-2025-36537', 'key' => 'teamviewer', 'status' => '', 'fetched_at' => ''],
+            ['cve' => 'CVE-2024-7479', 'key' => 'teamviewer', 'status' => 'ok', 'fetched_at' => '2026-11-01 10:00:00'],
+            ['cve' => 'CVE-2026-125690', 'key' => 'teamviewer', 'status' => '', 'fetched_at' => ''],
+            ['cve' => 'CVE-2026-9001', 'key' => 'curl', 'status' => '', 'fetched_at' => ''],
+            ['cve' => 'CVE-2025-0065', 'key' => 'teamviewer', 'status' => 'error', 'fetched_at' => '2026-12-10 10:00:00'],
+            ['cve' => 'CVE-2024-1000', 'key' => 'curl', 'status' => 'ok', 'fetched_at' => '2026-12-10 10:00:00'],
+            ['cve' => 'CVE-2023-1000', 'key' => 'curl', 'status' => 'none', 'fetched_at' => '2026-10-01 10:00:00'],
+            ['cve' => 'not-a-cve', 'key' => 'curl', 'status' => '', 'fetched_at' => ''],
+        ];
+        // Budget de relecture de 1 : les trois nouvelles passent quand même, la plus récente
+        // d'abord ; une seule relecture, celle en erreur (jamais lue avec succès).
+        $this->assertSame(
+            ['CVE-2026-125690', 'CVE-2026-9001', 'CVE-2025-36537', 'CVE-2025-0065'],
+            array_column(CveRecordRules::fetchPlan($rows, $cutoff, 1), 'cve')
+        );
+        // Sans budget, seulement les nouvelles ; une lecture récente n'est jamais relue.
+        $this->assertSame(
+            ['CVE-2026-125690', 'CVE-2026-9001', 'CVE-2025-36537'],
+            array_column(CveRecordRules::fetchPlan($rows, $cutoff, 0), 'cve')
+        );
+        $plan = CveRecordRules::fetchPlan($rows, $cutoff, 10);
+        $this->assertSame(
+            ['CVE-2025-0065', 'CVE-2023-1000', 'CVE-2024-7479'],
+            array_column(array_slice($plan, 3), 'cve')
+        );
+        $this->assertNotContains('CVE-2024-1000', array_column($plan, 'cve'));
+        // Garde-fou des nouvelles.
+        $this->assertSame(['CVE-2026-125690'], array_column(CveRecordRules::fetchPlan($rows, $cutoff, 0, 1), 'cve'));
+    }
+
+    /**
      * Produit à une seule version touchée.
      *
      * @return array<mixed>
@@ -200,6 +359,21 @@ JSON;
         return [['nodes' => [['cpeMatch' => [
             ['vulnerable' => true, 'criteria' => $criteria, 'versionEndExcluding' => '24.09'],
         ]]]]];
+    }
+
+    /**
+     * Enregistrement réel réduit de tests/fixtures/cve-records/.
+     *
+     * @return array<mixed>
+     */
+    private function fixture(string $cveId): array
+    {
+        $raw = file_get_contents(__DIR__ . '/../../../fixtures/cve-records/' . $cveId . '.json');
+        $this->assertIsString($raw);
+        $decoded = json_decode($raw, true);
+        $this->assertIsArray($decoded);
+
+        return $decoded;
     }
 
     /**
