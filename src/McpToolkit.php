@@ -110,7 +110,7 @@ abstract class McpToolkit implements McpToolProvider
      * écarter la ligne).
      *
      * @param class-string<CommonDBTM> $itemtype
-     * @param array<string, mixed> $where
+     * @param array<int|string, mixed> $where critères GLPI (clés numériques pour les AND/OR anonymes)
      * @param array<string, mixed> $args
      */
     protected function page(
