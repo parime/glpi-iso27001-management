@@ -24,6 +24,7 @@ use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskBase;
+use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 use Html;
 use GlpiPlugin\Grcmanager\Services\Classification\ClassificationLevels;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
@@ -1065,7 +1066,7 @@ class Risk extends RiskBase
                 }
             }
             $canEdit = Session::haveRight(self::$rightname, UPDATE);
-            $ownerRand = mt_rand();
+            $ownerRand = SecureRandom::domSuffix();
             TemplateRenderer::getInstance()->display('@grcmanager/risk_treatment_plan.html.twig', [
                 'saved'           => !$isNew,
                 'risk_id'         => (int) $ID,
