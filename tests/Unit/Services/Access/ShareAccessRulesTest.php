@@ -122,6 +122,17 @@ final class ShareAccessRulesTest extends TestCase
         $this->assertNotSame(R::fingerprint($row), R::fingerprint(['is_deny' => true] + $row));
     }
 
+    public function testFingerprintKeepsTheStoredFormat(): void
+    {
+        // Issue #1498 : l'empreinte est rapprochée des lignes déjà importées (colonne fingerprint) ;
+        // changer d'algorithme ferait voir tous les droits comme retirés puis ajoutés.
+        $row = ['server' => 'FS01', 'share' => 'Compta', 'identity' => 'EXEMPLE\\GG_Compta', 'level' => 'read'];
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{40}$/', R::fingerprint($row));
+        // Le SID, quand il est connu, prime sur le nom affiché (renommage d'un compte sans effet).
+        $sid = ['sid' => 'S-1-5-21-1'] + $row;
+        $this->assertSame(R::fingerprint($sid), R::fingerprint(['identity' => 'EXEMPLE\\Renamed'] + $sid));
+    }
+
     public function testAceGaps(): void
     {
         $this->assertSame([R::GAP_BROAD_WRITE], R::aceGaps(['kind' => R::KIND_BROAD, 'level' => R::LEVEL_MODIFY]));
