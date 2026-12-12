@@ -1,0 +1,30 @@
+# Analyse SonarQube Cloud (fiabilité, sécurité, maintenabilité, doublons, couverture des tests
+# unitaires mesurée avec pcov) par le workflow commun de parime/glpi-plugin-security (issue #62).
+# Réglages : sonar-project.properties. Sans secret SONAR_TOKEN (avant la configuration, PR d'un
+# fork, Dependabot), le job passe en vert avec un avis, sans analyse.
+name: SonarQube Cloud
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sonar:
+    # Commit de parime/glpi-plugin-security#63, à remplacer par l'étiquette v1.14.0 une fois publiée.
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@b64a924fbf5aca3d323548766353cc29ffb0dd42
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      php-version: '8.2'
+      # Les notifications par langue lisent les .mo, non versionnés (#985) : même préparation que ci.yml.
+      setup-command: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext && python3 tools/build_locales.py
+      unit-command: vendor/bin/phpunit --testsuite unit

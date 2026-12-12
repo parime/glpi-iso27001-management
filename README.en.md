@@ -8,6 +8,11 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/parime/glpi-iso27001-management?label=version)](https://github.com/parime/glpi-iso27001-management/releases/latest)
 [![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](docs/design/DEVELOPMENT_PLAN.md)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
+[![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
+[![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
+[![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
 
 [🇫🇷 Français](README.md) | 🇬🇧 **English**
 
