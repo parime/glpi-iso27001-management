@@ -166,6 +166,8 @@
                <a href="{{ watch_url }}?filter=exposed">{{ __('See exposed software', 'grcmanager') }}</a>
             {% else %}
                <i class="ti ti-circle-check me-1 text-green"></i>{{ __('No known vulnerability for the versions already checked.', 'grcmanager') }}
+               {# Issue #1492 : « 0 CVE » ne veut pas dire « sûr ». #}
+               <div class="small mt-1"><i class="ti ti-info-circle me-1"></i>{{ __('0 CVE does not mean safe: only CVEs described with affected versions can be compared with the installed versions.', 'grcmanager') }}</div>
             {% endif %}
          </div>
       {% else %}
