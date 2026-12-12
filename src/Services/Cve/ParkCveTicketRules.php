@@ -34,6 +34,17 @@ final class ParkCveTicketRules
     /** Étape 3 : identifiants vérifiés au plus par demande (« Vérifier une CVE »). */
     public const MAX_CHECK = 5;
 
+    /** Issue #1492 : verdicts de « Vérifier une CVE » (checkVerdict()). */
+    public const VERDICT_AFFECTED = 'affected';
+
+    public const VERDICT_ASSETS = 'assets';
+
+    public const VERDICT_CLEAR = 'clear';
+
+    public const VERDICT_NO_VERSIONS = 'no_versions';
+
+    public const VERDICT_ABSENT = 'absent';
+
     /** Ticket par CVE créé par la tâche planifiée. */
     public const ORIGIN_AUTO = 'auto';
 
@@ -152,6 +163,29 @@ final class ParkCveTicketRules
         }
 
         return ['ids' => $ids, 'invalid' => $invalid, 'truncated' => $truncated];
+    }
+
+    /**
+     * Issue #1492 : verdict de « Vérifier une CVE ». « Aucun logiciel touché » (clear) seulement
+     * si l'on a des versions touchées pour cette CVE (critères CPE de NVD, ou enregistrement du
+     * CNA lu pour un logiciel de la liste fixe) ; sinon pas de conclusion rassurante : CVE connue
+     * sans versions touchées (no_versions) ou absente des données (absent).
+     *
+     * @param bool $known Fiche NVD lue.
+     */
+    public static function checkVerdict(bool $hasProducts, bool $hasAssets, bool $known, bool $hasVersionData): string
+    {
+        if ($hasProducts) {
+            return self::VERDICT_AFFECTED;
+        }
+        if ($hasAssets) {
+            return self::VERDICT_ASSETS;
+        }
+        if ($hasVersionData) {
+            return self::VERDICT_CLEAR;
+        }
+
+        return $known ? self::VERDICT_NO_VERSIONS : self::VERDICT_ABSENT;
     }
 
     /**

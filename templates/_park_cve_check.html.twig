@@ -12,7 +12,7 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1266, étape 3 : « Vérifier une CVE ». Le parc est-il touché ? Fiche NVD, signaux KEV et EPSS,
+{# Issue #1266, étape 3 : « Vérifier une CVE ». Issue #1492 : verdict (ParkCveTicketRules::checkVerdict()). Le parc est-il touché ? Fiche NVD, signaux KEV et EPSS,
    produits du parc touchés avec leur ticket (ou le bouton pour le créer) et, quand le parc n'a rien,
    les actifs que le rapprochement de l'inventaire désigne, pour information.
    Variables : cve_check (ParkCveCheck::run() ou null), cve_check_input, cve_check_max, action, can_ticket,
@@ -31,6 +31,7 @@
          <button type="submit" name="check_cve" value="1" class="btn btn-primary"><i class="ti ti-search me-1"></i>{{ __('Check', 'grcmanager') }}</button>
       </form>
       <p class="text-muted small mt-2 mb-0">{{ __('Is the fleet affected? Enter up to %d CVE identifiers, separated by spaces or commas. A product affected in your fleet can receive a ticket for the CVE.', 'grcmanager')|format(cve_check_max) }}</p>
+      <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('0 CVE does not mean safe: only CVEs described with affected versions can be compared with the installed versions.', 'grcmanager') }}</p>
 
       {% if cve_check %}
          {% if cve_check.invalid is not empty %}
@@ -120,8 +121,13 @@
                   {% if result.assets_total > result.assets|length %}
                      <p class="text-muted small mb-0">{{ __('%1$d of %2$d shown.', 'grcmanager')|format(result.assets|length, result.assets_total) }}</p>
                   {% endif %}
-               {% else %}
+               {% elseif result.verdict == 'clear' %}
                   <p class="small mb-0"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('None of your watched software is affected, according to the last check of the fleet.', 'grcmanager') }}</p>
+               {% elseif result.verdict == 'no_versions' %}
+                  {# Issue #1492 : pas de conclusion rassurante sans versions touchées. #}
+                  <p class="small mb-0 text-orange" data-grc-verdict="no_versions"><i class="ti ti-alert-triangle me-1"></i>{{ __('Known CVE, with no affected versions yet: the fleet cannot be compared. Check again later or look at the vendor advisory.', 'grcmanager') }}</p>
+               {% else %}
+                  <p class="small mb-0 text-orange" data-grc-verdict="absent"><i class="ti ti-alert-triangle me-1"></i>{{ __('CVE missing from the data: nothing allows to say whether the fleet is affected.', 'grcmanager') }}</p>
                {% endif %}
             </div>
          {% endfor %}
