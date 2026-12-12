@@ -47,9 +47,14 @@ final class NetworkFlowStormshield
     private const SIDE_UNKNOWN = 'unknown';
 
     /** Plages non routées sur Internet : privées, CGNAT, lien local, boucle locale. */
+    // Issue #1498 : plages normalisées servant au classement des règles, aucun hôte contacté.
     private const NON_PUBLIC_RANGES = [
-        ['10.0.0.0', 8], ['172.16.0.0', 12], ['192.168.0.0', 16], ['100.64.0.0', 10], ['169.254.0.0', 16],
-        ['127.0.0.0', 8],
+        ['10.0.0.0', 8], // NOSONAR : plage privée RFC 1918
+        ['172.16.0.0', 12], // NOSONAR : plage privée RFC 1918
+        ['192.168.0.0', 16], // NOSONAR : plage privée RFC 1918
+        ['100.64.0.0', 10], // NOSONAR : plage CGNAT RFC 6598
+        ['169.254.0.0', 16], // NOSONAR : lien local RFC 3927
+        ['127.0.0.0', 8], // NOSONAR : boucle locale RFC 1122
     ];
 
     /** Services prédéfinis de Stormshield (nom d'objet en minuscules) et leurs ports. */
