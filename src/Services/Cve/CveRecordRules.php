@@ -185,8 +185,7 @@ final class CveRecordRules
         string $cutoff,
         int $budget,
         int $maxNew = self::MAX_NEW_RECORDS
-    ): array
-    {
+    ): array {
         $new = [];
         $rereads = [];
         foreach ($rows as $row) {
