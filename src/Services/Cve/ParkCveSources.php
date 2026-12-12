@@ -237,7 +237,8 @@ final class ParkCveSources
 
     /**
      * Enregistrements CVE de la liste fixe : une recherche NVD par passage (le logiciel le moins
-     * récemment cherché), puis $recordBudget enregistrements cvelistV5 au plus.
+     * récemment cherché), puis les enregistrements cvelistV5 qu'elle vient de découvrir, et
+     * $recordBudget relectures au plus.
      */
     public static function refreshCveRecords(int $recordBudget, bool $nvdCalled = false): int
     {
@@ -313,26 +314,26 @@ final class ParkCveSources
     }
 
     /**
-     * Enregistrements cvelistV5 jamais lus, en erreur ou lus depuis plus de REFRESH_DAYS.
+     * Enregistrements cvelistV5 à lire (CveRecordRules::fetchPlan()) : tous les nouveaux, les plus
+     * récents d'abord (issue #1492), puis $budget relectures au plus (en erreur ou lues depuis
+     * plus de REFRESH_DAYS).
      */
     public static function fetchDueRecords(int $budget): int
     {
         global $DB;
 
-        if ($budget <= 0) {
-            return 0;
+        $rows = [];
+        foreach ($DB->request(['FROM' => Tables::CVE_RECORDS, 'ORDER' => 'id']) as $row) {
+            $rows[] = [
+                'cve'        => (string) $row['cve_id'],
+                'key'        => (string) $row['product_key'],
+                'status'     => (string) $row['status'],
+                'fetched_at' => (string) ($row['fetched_at'] ?? ''),
+            ];
         }
         $cutoff = date('Y-m-d H:i:s', strtotime('-' . self::REFRESH_DAYS . ' days'));
-        $due = [];
-        foreach ($DB->request(['FROM' => Tables::CVE_RECORDS, 'ORDER' => 'id']) as $row) {
-            $last = in_array($row['status'], ['', 'error'], true) ? '' : (string) $row['fetched_at'];
-            if ($last === '' || $last < $cutoff) {
-                $due[] = ['cve' => (string) $row['cve_id'], 'key' => (string) $row['product_key'], 'last' => $last];
-            }
-        }
-        usort($due, static fn (array $a, array $b): int => $a['last'] <=> $b['last']);
         $read = 0;
-        foreach (array_slice($due, 0, $budget) as $item) {
+        foreach (CveRecordRules::fetchPlan($rows, $cutoff, $budget) as $item) {
             self::fetchCveRecord($item['cve'], $item['key']);
             $read++;
         }
