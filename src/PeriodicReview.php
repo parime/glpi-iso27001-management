@@ -22,6 +22,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\PeriodicReviewBase;
 use GlpiPlugin\Grcmanager\Services\Review\PeriodicReviewCatalog;
+use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 use Group;
 use Profile;
 use Session;
@@ -542,7 +543,7 @@ class PeriodicReview extends PeriodicReviewBase
                 'right'         => 'own_ticket',
                 'addicon'       => false,
                 'width'         => '100%',
-                'rand'          => mt_rand(),
+                'rand'          => SecureRandom::domSuffix(),
                 'display'       => false,
                 'specific_tags' => ['form' => $form],
             ]) : '',
@@ -552,7 +553,7 @@ class PeriodicReview extends PeriodicReviewBase
                 'condition'     => ['is_assign' => 1],
                 'addicon'       => false,
                 'width'         => '100%',
-                'rand'          => mt_rand(),
+                'rand'          => SecureRandom::domSuffix(),
                 'display'       => false,
                 'specific_tags' => ['form' => $form],
             ]) : '',

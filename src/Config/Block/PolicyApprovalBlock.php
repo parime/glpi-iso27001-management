@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
+use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 
 /** Issue #611 : approbation des politiques par la direction. */
 final class PolicyApprovalBlock extends ConfigBlock
@@ -65,7 +66,7 @@ final class PolicyApprovalBlock extends ConfigBlock
                 'right'    => 'all',
                 'width'    => '100%',
                 'display'  => false,
-                'rand'     => mt_rand(),
+                'rand'     => SecureRandom::domSuffix(),
             ]),
             'policy_approval_group_dropdown' => \Group::dropdown([
                 'name'        => 'policy_approval_groups[]',
@@ -78,7 +79,7 @@ final class PolicyApprovalBlock extends ConfigBlock
                 'entity_sons' => true,
                 'width'       => '100%',
                 'display'     => false,
-                'rand'        => mt_rand(),
+                'rand'        => SecureRandom::domSuffix(),
             ]),
         ];
     }

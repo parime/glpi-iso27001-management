@@ -146,6 +146,24 @@ final class OscalCatalogImportTest extends TestCase
         self::assertSame([1, 2, 3], array_column($parsed['rows'], 'line'));
     }
 
+    public function testLabelIsReadOnlyFromTheNistNamespace(): void
+    {
+        // Issue #1498 : l'espace de noms est un identifiant comparé tel quel, jamais appelé.
+        $json = self::catalog([
+            self::control('x-1', 'No namespace', ['props' => [['name' => 'label', 'value' => 'X-1']]]),
+            self::control('x-2', 'NIST namespace', ['props' => [
+                ['name' => 'label', 'ns' => 'http://csrc.nist.gov/ns/oscal', 'value' => 'X-2'],
+            ]]),
+            self::control('x-3', 'Other namespace', ['props' => [
+                ['name' => 'label', 'ns' => 'https://example.org/ns/custom', 'value' => 'CUSTOM-3'],
+            ]]),
+        ]);
+        $parsed = OscalCatalogImport::parse($json, self::annexA());
+
+        self::assertSame([], $parsed['errors']);
+        self::assertSame(['X-1', 'X-2', 'x-3'], array_column($parsed['rows'], 'code'));
+    }
+
     public function testContentIsKeptAsPlainText(): void
     {
         $canary = '<script>alert(1)</script>';

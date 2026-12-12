@@ -127,6 +127,14 @@ final class CustomerQuestionnaireCsvTest extends TestCase
         $this->assertLessThanOrEqual(64, strlen(Csv::matchKey('', str_repeat('long ', 100))));
     }
 
+    public function testKeyWithoutCodeKeepsTheStoredFormat(): void
+    {
+        // Issue #1498 : la clé est rapprochée des questions déjà importées (colonne match_key) ;
+        // un autre format dupliquerait les questions au réimport.
+        $this->assertMatchesRegularExpression('/^q:[0-9a-f]{40}$/', Csv::matchKey('', 'Question A'));
+        $this->assertSame(Csv::matchKey('', "Question\tA"), Csv::matchKey('  ', 'Question A '));
+    }
+
     public function testExportKeepsTheFormatOfTheCustomerAndProtectsFormulas(): void
     {
         $content = Csv::build(['Id', 'Question', 'Answer'], 2, 'Our answer', [

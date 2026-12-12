@@ -104,7 +104,9 @@ class RiskSimulation extends CommonGLPI
         $entities = array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []));
         sort($entities);
 
-        return sha1(implode(',', $entities));
+        // Issue #1498 : clé du cache des simulations (colonne perimeter), ni secret ni preuve ;
+        // changer d'algorithme rendrait orphelines les simulations déjà enregistrées.
+        return sha1(implode(',', $entities)); // NOSONAR : clé de cache non sécuritaire
     }
 
     /**

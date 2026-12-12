@@ -386,7 +386,9 @@ final class ShareAccessRules
     {
         $who = trim((string) ($row['sid'] ?? '')) !== '' ? (string) $row['sid'] : (string) ($row['identity'] ?? '');
 
-        return sha1(mb_strtolower(implode('|', [
+        // Issue #1498 : empreinte de suivi d'un droit entre deux imports (colonne fingerprint),
+        // pas une preuve d'intégrité ; la changer ferait voir tous les droits comme nouveaux.
+        return sha1(mb_strtolower(implode('|', [ // NOSONAR : clé de rapprochement
             trim((string) ($row['server'] ?? '')),
             trim((string) ($row['share'] ?? '')),
             rtrim(str_replace('/', '\\', trim((string) ($row['folder'] ?? ''))), '\\'),
