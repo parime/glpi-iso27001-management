@@ -154,4 +154,24 @@ final class PeriodicReviewTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, (int) $recurrent->fields['is_active']);
         $this->assertNull($review->getNextCreationDate());
     }
+
+    /**
+     * Issue #1498 : listes « Attribué à » de chaque revue rendues avec un identifiant tiré par
+     * random_int(), différent d'une liste à l'autre.
+     */
+    public function testListOffersAssigneeDropdownsWithDistinctIds(): void
+    {
+        $review = $this->review('access_rights');
+        $this->assertTrue($review->activate(6, 0, 0));
+
+        ob_start();
+        \GlpiPlugin\Grcmanager\PeriodicReview::showList();
+        $html = (string) ob_get_clean();
+
+        $this->assertMatchesRegularExpression('/dropdown_users_id_assign\d+/', $html);
+        $this->assertMatchesRegularExpression('/dropdown_groups_id_assign\d+/', $html);
+        preg_match_all('/id="(dropdown_users_id_assign\d+)"/', $html, $ids);
+        $this->assertSame($ids[1], array_values(array_unique($ids[1])));
+        $review->deactivate();
+    }
 }
