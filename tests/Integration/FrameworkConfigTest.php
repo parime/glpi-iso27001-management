@@ -201,4 +201,34 @@ final class FrameworkConfigTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(!is_array($menu) || !empty($menu['parent_hidden']), 'Page des référentiels masquée.');
         $this->assertArrayNotHasKey('section_page', is_array($menu) ? $menu : []);
     }
+
+    /**
+     * Issue #1513 : l'écran de configuration explique chaque référentiel activable (texte d'aide
+     * pour chacun, ni plus ni moins), et l'activation d'un seul référentiel ne touche pas aux autres.
+     */
+    public function testEveryFrameworkHasAHelpTextAndCanBeToggledAlone(): void
+    {
+        $help = FrameworkConfig::helpTexts();
+        $this->assertEqualsCanonicalizing(FrameworkConfig::keys(), array_keys($help));
+        foreach ($help as $key => $text) {
+            $this->assertNotSame('', trim($text), $key);
+        }
+
+        FrameworkConfig::save(array_keys(FrameworkSelection::FRAMEWORKS));
+        FrameworkConfig::setEnabled(FrameworkSelection::NIST_CSF, false);
+        $this->assertFalse(FrameworkConfig::isEnabled(FrameworkSelection::NIST_CSF));
+        $this->assertTrue(FrameworkConfig::isEnabled(FrameworkSelection::ANSSI));
+        $this->assertNotContains(FrameworkSelection::NIST_CSF, FrameworkConfig::enabled());
+        FrameworkConfig::setEnabled(FrameworkSelection::NIST_CSF, true);
+        $this->assertTrue(FrameworkConfig::isEnabled(FrameworkSelection::NIST_CSF));
+
+        // Déclinaison nationale de NIS2 : cochée mais inactive tant que NIS2 est désactivé.
+        FrameworkConfig::setEnabled(FrameworkSelection::RECYF, true);
+        FrameworkConfig::setEnabled(FrameworkSelection::NIS2, false);
+        $this->assertContains(FrameworkSelection::RECYF, FrameworkConfig::storedEnabled());
+        $this->assertFalse(FrameworkConfig::isEnabled(FrameworkSelection::RECYF));
+        $this->assertNotContains(FrameworkSelection::RECYF, FrameworkConfig::enabled());
+        $this->expectException(AccessDeniedHttpException::class);
+        FrameworkConfig::checkEnabled(FrameworkSelection::RECYF);
+    }
 }
