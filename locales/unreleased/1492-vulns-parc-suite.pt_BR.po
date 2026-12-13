@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Known CVE, with no affected versions yet: the fleet cannot be compared. Check again later or look at the vendor advisory."
+msgstr "CVE conhecida, ainda sem versões afetadas: o parque não pode ser comparado. Verifique novamente mais tarde ou consulte o aviso do fabricante."
+
+msgid "CVE missing from the data: nothing allows to say whether the fleet is affected."
+msgstr "CVE ausente dos dados: nada permite dizer se o parque está afetado."
+
+msgid "0 CVE does not mean safe: only CVEs described with affected versions can be compared with the installed versions."
+msgstr "0 CVE não significa seguro: apenas as CVE descritas com versões afetadas podem ser comparadas com as versões instaladas."
