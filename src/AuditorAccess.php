@@ -389,8 +389,8 @@ class AuditorAccess extends CommonGLPI
             return '/front/auditevidencerequest.mine.php';
         }
 
-        // Issue #872 : sinon, toute personne peut signaler un risque.
-        return '/front/reportedrisk.mine.php';
+        // Issue #1511: risk reporting is available only to profiles granted its dedicated right.
+        return ReportedRisk::canReportRisk() ? '/front/reportedrisk.mine.php' : null;
     }
 
     public static function showSpace(Audit $audit, int $usersId): void

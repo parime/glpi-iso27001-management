@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\ReportedRisk;
  * contrôlé par GLPI sur tout POST.
  */
 Session::checkLoginUser();
+Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::REPORT_RISK_RIGHT, READ);
 $usersId = (int) Session::getLoginUserID();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

@@ -142,6 +142,11 @@ class Profile extends CommonGLPI
     {
         return [
             [
+                'rights' => [READ => __('Read')],
+                'label'  => __('Submit and view own self-service risk reports', 'grcmanager'),
+                'field'  => Installer::REPORT_RISK_RIGHT,
+            ],
+            [
                 // Registres sensibles : registre des risques et risques fournisseurs, plans de
                 // traitement, analyse d'impact, effet domino, vulnérabilités du parc, matrice des flux.
                 'rights'   => [

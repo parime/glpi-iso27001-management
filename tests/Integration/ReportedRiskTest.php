@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Profile;
 use GlpiPlugin\Grcmanager\ReportedRisk;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\Services\Notification\NotificationTemplateDefaults;
@@ -55,14 +57,40 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
         }
     }
 
-    public function testAnyoneReportsAndOnlySeesTheirOwnReports(): void
+    /** @param callable(): void $test */
+    private function withReportRight(int $rights, callable $test): void
     {
+        $saved = $_SESSION['glpiactiveprofile'][Installer::REPORT_RISK_RIGHT] ?? 0;
+        $_SESSION['glpiactiveprofile'][Installer::REPORT_RISK_RIGHT] = $rights;
+        try {
+            $test();
+        } finally {
+            $_SESSION['glpiactiveprofile'][Installer::REPORT_RISK_RIGHT] = $saved;
+        }
+    }
+
+    public function testProfileWithReportingRightCanReportAndOnlySeeOwnReports(): void
+    {
+        $this->assertTrue(ReportedRisk::canReportRisk());
         $this->assertSame(
             Rules::ERROR_NAME_REQUIRED,
             ReportedRisk::submit(2, ['name' => ' ', 'description' => 'x'])['error']
         );
         $mineId = $this->report('Signalement fictif 872 A');
-        $otherId = $this->report('Signalement fictif 872 B', 999999);
+        $this->assertSame('denied', ReportedRisk::submit(999999, [
+            'name' => 'Rapport soumis sous une autre identité',
+            'description' => 'Ce rapport ne doit pas être enregistré.',
+        ])['error']);
+        global $DB;
+        $otherId = (int) $DB->insert(ReportedRisk::getTable(), [
+            'entities_id' => 0,
+            'name' => 'Signalement fictif 872 B',
+            'description' => 'Auteur distinct',
+            'severity' => 'low',
+            'users_id' => 999999,
+            'status' => Rules::STATUS_NEW,
+            'date_creation' => date('Y-m-d H:i:s'),
+        ]);
 
         $report = new ReportedRisk();
         $this->assertTrue($report->getFromDB($mineId));
@@ -74,6 +102,31 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
         $this->assertContains($mineId, $mine);
         $this->assertNotContains($otherId, $mine);
         $this->assertSame([], ReportedRisk::mine(0));
+    }
+
+    public function testProfileWithoutReportingRightCannotOpenOrSubmitReports(): void
+    {
+        $this->withReportRight(0, function (): void {
+            $this->assertFalse(ReportedRisk::canReportRisk());
+            $this->assertSame('denied', ReportedRisk::submit(2, [
+                'name' => 'Signalement fictif sans droit',
+                'description' => 'Ce signalement ne doit pas être enregistré.',
+            ])['error']);
+            $this->assertSame([], ReportedRisk::mine(2));
+            $this->assertSame('', (new ReportedRisk())->getTabNameForItem(new \Preference()));
+        });
+    }
+
+    public function testReportingRightIsAvailableInTheProfileRightsMatrix(): void
+    {
+        $rows = Profile::getRightsMatrix();
+        $reportingRows = array_values(array_filter($rows, static fn (array $row): bool =>
+            ($row['field'] ?? null) === Installer::REPORT_RISK_RIGHT
+        ));
+
+        $this->assertCount(1, $reportingRows);
+        $reportingRow = $reportingRows[0];
+        $this->assertSame([READ => __('Read')], $reportingRow['rights']);
     }
 
     public function testAcceptCreatesAnIdentifiedRiskAndKeepsTheTrace(): void

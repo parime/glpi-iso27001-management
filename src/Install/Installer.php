@@ -75,6 +75,9 @@ final class Installer
     // séparée du droit général du SMSI pour ne la donner qu'au RSSI et aux propriétaires de risques.
     public const SENSITIVE_RIGHT = 'plugin_grcmanager_sensitive';
 
+    /** Issue #1511: allows a profile to submit and view its own self-service risk reports. */
+    public const REPORT_RISK_RIGHT = 'plugin_grcmanager_report_risk';
+
     // Issue #375 : registre des traitements de données personnelles (RGPD). Droit à part des
     // registres sensibles : le DPO n'a pas à voir les risques ni la matrice des flux, et le RSSI
     // n'a pas d'office accès à la description des traitements.
@@ -3976,6 +3979,18 @@ final class Installer
         if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::RIGHT_NAME]])->count() === 0) {
             ProfileRight::addProfileRights([self::RIGHT_NAME]);
         }
+        // Self-service reporting is opt-in per profile. Super-Admin can configure the right
+        // immediately; other profiles retain the secure GLPI default (no access) until granted.
+        $reportRiskRows = $DB->request([
+            'FROM'  => 'glpi_profilerights',
+            'WHERE' => ['name' => self::REPORT_RISK_RIGHT],
+        ]);
+        if ($reportRiskRows->count() === 0) {
+            ProfileRight::addProfileRights([self::REPORT_RISK_RIGHT]);
+            foreach ($DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]) as $profileRow) {
+                ProfileRight::updateProfileRights((int) $profileRow['id'], [self::REPORT_RISK_RIGHT => READ]);
+            }
+        }
         // Registres sensibles : à sa création, le droit reprend pour chaque profil la valeur du droit
         // général (READ à PURGE) ; rien ne change pour personne tant que l'administrateur ne le
         // restreint pas dans l'onglet GRC Manager des profils.
@@ -6320,6 +6335,7 @@ final class Installer
 
         ProfileRight::deleteProfileRights([
             self::RIGHT_NAME, self::SENSITIVE_RIGHT, self::CONTINUITY_RIGHT, self::GDPR_RIGHT,
+            self::REPORT_RISK_RIGHT,
         ]);
         ProfileRight::deleteProfileRights([self::SECURITY_INCIDENT_RIGHT, self::SECURITY_INCIDENT_RULE_RIGHT]);
 

@@ -1,0 +1,7 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/Profile.php
+msgid "Submit and view own self-service risk reports"
+msgstr "Déposer des signalements de risques et consulter les siens en libre-service"

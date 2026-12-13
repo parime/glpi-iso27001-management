@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ReportedRiskBase;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\ReportedRiskTables;
 use GlpiPlugin\Grcmanager\Services\Risk\ReportedRiskRules as Rules;
 use Html;
@@ -90,6 +91,13 @@ class ReportedRisk extends ReportedRiskBase
     public static function canViewQueue(): bool
     {
         return (bool) Session::haveRight(self::RIGHTNAME, READ);
+    }
+
+    /** Self-service reporting is a dedicated GLPI profile right, separate from the risk register. */
+    public static function canReportRisk(): bool
+    {
+        return Session::getLoginUserID() > 0
+            && (bool) Session::haveRight(Installer::REPORT_RISK_RIGHT, READ);
     }
 
     /** Trier : créer un risque ou en modifier un, en plus de lire le registre. */
@@ -204,7 +212,7 @@ class ReportedRisk extends ReportedRiskBase
         $name = trim((string) ($input['name'] ?? ''));
         $description = trim((string) ($input['description'] ?? ''));
         $error = Rules::reportError($name, $description);
-        if ($usersId <= 0) {
+        if ($usersId <= 0 || $usersId !== (int) Session::getLoginUserID() || !self::canReportRisk()) {
             $error = 'denied';
         }
         if ($error !== null) {
@@ -231,14 +239,19 @@ class ReportedRisk extends ReportedRiskBase
     {
         global $DB;
 
-        if ($usersId <= 0) {
+        if (
+            $usersId <= 0
+            || $usersId !== (int) Session::getLoginUserID()
+            || !self::canReportRisk()
+        ) {
             return [];
         }
+        $where = array_merge(['users_id' => $usersId], EntityPerimeter::criteria(self::getTable()));
         $rows = [];
         foreach (
             $DB->request([
                 'FROM'  => self::getTable(),
-                'WHERE' => ['users_id' => $usersId],
+                'WHERE' => $where,
                 'ORDER' => ['date_creation DESC', 'id DESC'],
             ]) as $row
         ) {
@@ -537,7 +550,9 @@ class ReportedRisk extends ReportedRiskBase
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if ($item instanceof Preference) {
-            return self::createTabEntry(__('My risk reports', 'grcmanager'), 0, null, self::getIcon());
+            return self::canReportRisk()
+                ? self::createTabEntry(__('My risk reports', 'grcmanager'), 0, null, self::getIcon())
+                : '';
         }
         if ($item instanceof Risk && !$item->isNewItem() && self::canViewQueue()) {
             $count = $_SESSION['glpishow_count_on_tabs'] ? count(self::forRisk($item->getID())) : 0;
@@ -551,6 +566,9 @@ class ReportedRisk extends ReportedRiskBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         if ($item instanceof Preference) {
+            if (!self::canReportRisk()) {
+                return false;
+            }
             self::showMine((int) Session::getLoginUserID());
 
             return true;
