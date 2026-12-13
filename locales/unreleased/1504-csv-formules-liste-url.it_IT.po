@@ -1,0 +1,7 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "The outgoing request to %s was refused: the address is not allowed by the GLPI server-side URL allowlist (constant GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). By default this list refuses an address with an explicit port."
+msgstr "La richiesta in uscita verso %s è stata rifiutata: l'indirizzo non è consentito dall'elenco degli URL autorizzati lato server di GLPI (costante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). Per impostazione predefinita, questo elenco rifiuta un indirizzo con una porta esplicita."
