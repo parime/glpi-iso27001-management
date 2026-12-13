@@ -3235,7 +3235,7 @@ final class Installer
             $migration->addField(
                 'glpi_entities',
                 'plugingrcmanagersecurityincidenttemplates_id',
-                'integer',
+                'fkey',
                 ['value' => 0, 'after' => 'plugingrcmanagersecurityincidenttemplates_strategy']
             );
         }
@@ -3243,7 +3243,7 @@ final class Installer
             $migration->addField(
                 'glpi_itilcategories',
                 'plugingrcmanagersecurityincidenttemplates_id',
-                'integer',
+                'fkey',
                 ['value' => 0, 'after' => 'problemtemplates_id']
             );
             $migration->addKey('glpi_itilcategories', 'plugingrcmanagersecurityincidenttemplates_id');
@@ -3252,10 +3252,49 @@ final class Installer
             $migration->addField(
                 'glpi_profiles',
                 'plugingrcmanagersecurityincidenttemplates_id',
-                'integer',
+                'fkey',
                 ['value' => 0, 'after' => 'problemtemplates_id']
             );
             $migration->addKey('glpi_profiles', 'plugingrcmanagersecurityincidenttemplates_id');
+        }
+
+        // Compatibility migration: earlier releases created these plugin-owned foreign-key
+        // columns as signed integers although their referenced template IDs are unsigned. The
+        // schema lookup avoids issuing ALTER TABLE on every plugin update. Negative values cannot
+        // reference a template and must be reviewed explicitly instead of being truncated by the
+        // signed-to-unsigned conversion.
+        foreach ([
+            'glpi_entities',
+            'glpi_itilcategories',
+            'glpi_profiles',
+        ] as $table) {
+            $field = 'plugingrcmanagersecurityincidenttemplates_id';
+            $definition = $DB->getField($table, $field, false);
+            if (
+                $definition !== null
+                && !str_contains(strtolower((string) ($definition['Type'] ?? '')), 'unsigned')
+            ) {
+                $negativeReferences = $DB->request([
+                    'FROM'  => $table,
+                    'WHERE' => [$field => ['<', 0]],
+                ])->count();
+                if ($negativeReferences > 0) {
+                    throw new \RuntimeException(sprintf(
+                        'Cannot migrate %s.%s to an unsigned foreign key: negative values were found.',
+                        $table,
+                        $field
+                    ));
+                }
+
+                $migration->changeField(
+                    $table,
+                    $field,
+                    $field,
+                    'fkey',
+                    ['value' => 0]
+                );
+            }
+            $migration->migrationOneTable($table);
         }
 
         // Issue #128 : délais de notification réglementaires (NIS2, RGPD) et qualification d'un
