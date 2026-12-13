@@ -44,6 +44,9 @@ final class WazuhEvidenceProviderTest extends GrcmanagerIntegrationTestCase
     /** @var list<string>|null liste des plugins actifs de GLPI, rendue dans tearDown() */
     private ?array $savedActive = null;
 
+    /** @var array{0: mixed, 1: mixed}|null entités actives de la session, rendues dans tearDown() */
+    private ?array $savedEntities = null;
+
     private int $mine = 0;
     private int $first = 0;
     private int $second = 0;
@@ -104,6 +107,10 @@ final class WazuhEvidenceProviderTest extends GrcmanagerIntegrationTestCase
 
         global $DB;
 
+        $this->savedEntities = [
+            $_SESSION['glpiactiveentities'] ?? null,
+            $_SESSION['glpiactiveentities_string'] ?? null,
+        ];
         $suffix = bin2hex(random_bytes(3));
         $this->mine = $this->createTestEntity(0, 'PHPUnit Wazuh ' . $suffix);
         $other = $this->createTestEntity(0, 'PHPUnit Wazuh autre ' . $suffix);
@@ -149,6 +156,11 @@ final class WazuhEvidenceProviderTest extends GrcmanagerIntegrationTestCase
 
     protected function tearDown(): void
     {
+        if ($this->savedEntities !== null) {
+            // Les entités de test disparaissent avec le rollback : la session retrouve les siennes.
+            [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']] = $this->savedEntities;
+            $this->savedEntities = null;
+        }
         if ($this->savedActive !== null) {
             $this->setWazuhActive(false);
         }

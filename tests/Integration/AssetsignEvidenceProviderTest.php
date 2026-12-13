@@ -37,6 +37,9 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
     /** @var list<string>|null */
     private ?array $savedActive = null;
 
+    /** @var array{0: mixed, 1: mixed}|null entités actives de la session, rendues dans tearDown() */
+    private ?array $savedEntities = null;
+
     private int $mine = 0;
     private int $other = 0;
 
@@ -86,6 +89,10 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
         $this->savedActive = (array) $property->getValue();
         $property->setValue(null, array_merge($this->savedActive, [AssetsignEvidence::PLUGIN_KEY]));
 
+        $this->savedEntities = [
+            $_SESSION['glpiactiveentities'] ?? null,
+            $_SESSION['glpiactiveentities_string'] ?? null,
+        ];
         $suffix = bin2hex(random_bytes(3));
         $this->mine = $this->createTestEntity(0, 'PHPUnit assetsign ' . $suffix);
         $this->other = $this->createTestEntity(0, 'PHPUnit assetsign autre ' . $suffix);
@@ -95,6 +102,11 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
 
     protected function tearDown(): void
     {
+        if ($this->savedEntities !== null) {
+            // Les entités de test disparaissent avec le rollback : la session retrouve les siennes.
+            [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']] = $this->savedEntities;
+            $this->savedEntities = null;
+        }
         if ($this->savedActive !== null) {
             (new \ReflectionProperty(\Plugin::class, 'activated_plugins'))->setValue(null, $this->savedActive);
             $this->savedActive = null;
