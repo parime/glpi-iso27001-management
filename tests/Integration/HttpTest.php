@@ -83,37 +83,40 @@ final class HttpTest extends GrcmanagerIntegrationTestCase
         self::assertTrue(Http::allowsPrivateNetworks());
     }
 
-    public function testAddressOutsideGlpiAllowlistIsRefusedBeforeAnyNetworkCall(): void
+    public function testGlpiAllowlistControlsSchemeAndHostButNotThePort(): void
     {
         if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
             self::markTestSkipped('GLPI 12: no server-side URL allowlist (Toolbox::isUrlSafe() removed).');
         }
-        // Hôte fictif refusé par la liste du bootstrap, et port explicite refusé par la liste par
-        // défaut du cœur : refusé dans les deux cas, même avec les adresses internes permises.
-        $url = 'https://allowlist-refused.example.test:8443/fictif?apikey=PHPUnit';
-        self::assertFalse(\Toolbox::isUrlSafe($url));
-        Http::setAllowPrivateNetworks(true);
+        // Aucun appel réseau : seul le contrôle de la liste est exercé.
+        self::assertSame(
+            'https://allowlist.example.test/x?a=1',
+            Http::normalizeForAllowlist('https://user:secret@allowlist.example.test:8443/x?a=1#frag')
+        );
+        self::assertSame('http://[2001:db8::1]/x', Http::normalizeForAllowlist('http://[2001:db8::1]:8080/x'));
+        self::assertNull(Http::normalizeForAllowlist('pas une adresse'));
 
-        $error = null;
-        $response = Http::request($url, [], $error);
-        self::assertSame(0, $response['status']);
-        self::assertSame(Http::ERROR_ALLOWLIST, $error);
-        self::assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl($url, false, true));
-        self::assertFalse(Http::isAllowedByGlpi($url));
-        self::assertSame('', Http::getContent($url));
-        // Le message ne cite que l'hôte, jamais le chemin ni la requête (clé d'API).
-        self::assertStringContainsString('allowlist-refused.example.test', Http::allowlistMessage($url));
-        self::assertStringNotContainsString('apikey', Http::allowlistMessage($url));
-
-        // Une adresse de la liste passe ce contrôle (puis les autres, inchangés).
-        $port = $this->startServer();
-        $allowed = "http://127.0.0.1:$port/ok";
-        if (!\Toolbox::isUrlSafe($allowed)) {
-            self::markTestSkipped('The test instance allowlist refuses local test servers.');
+        // Liste par défaut du cœur : un port explicite sur un hôte permis ne bloque pas le connecteur.
+        if (Http::isAllowedByGlpi('https://allowlist.example.test/x')) {
+            self::assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test:8443/x'));
+            self::assertNotSame(
+                Http::ERROR_ALLOWLIST,
+                Http::checkUrl('https://allowlist.example.test:8443/x', false, true)
+            );
         }
-        self::assertTrue(Http::isAllowedByGlpi($allowed));
-        self::assertNotSame(Http::ERROR_ALLOWLIST, Http::checkUrl($allowed, false, true));
-        self::assertSame([], $this->requests(), 'Aucune requête pour l\'adresse refusée.');
+
+        // Liste restreinte par l'administrateur : un autre hôte est refusé, avec ou sans port.
+        $only = ['#^https://only\.example\.test/#'];
+        self::assertTrue(Http::isAllowedByGlpi('https://only.example.test/api', $only));
+        self::assertTrue(Http::isAllowedByGlpi('https://only.example.test:9443/api', $only));
+        self::assertFalse(Http::isAllowedByGlpi('https://other.example.test/api', $only));
+        self::assertFalse(Http::isAllowedByGlpi('https://other.example.test:9443/api', $only));
+        self::assertFalse(Http::isAllowedByGlpi('http://only.example.test/api', $only), 'protocole contrôlé');
+
+        // Le message ne cite que l'hôte, jamais le chemin ni la requête (clé d'API).
+        $url = 'https://other.example.test:9443/fictif?apikey=PHPUnit';
+        self::assertStringContainsString('other.example.test', Http::allowlistMessage($url));
+        self::assertStringNotContainsString('apikey', Http::allowlistMessage($url));
     }
 
     public function testRedirectIsNotFollowedAndGlpiTokensAreNeverSent(): void

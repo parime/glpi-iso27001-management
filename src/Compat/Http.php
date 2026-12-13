@@ -35,7 +35,8 @@ use GlpiPlugin\Grcmanager\Menu;
  * - Schémas http et https seulement.
  * - Liste d'adresses autorisées de GLPI 11 (constante GLPI_SERVERSIDE_URL_ALLOWLIST, appliquée par le
  *   cœur aux webhooks, flux RSS et calendriers externes) : Toolbox::isUrlSafe() est exigé en plus
- *   de tous les autres contrôles, avant toute résolution DNS. GLPI 12 n'a plus cette liste : son
+ *   de tous les autres contrôles, avant toute résolution DNS, sur le protocole et l'hôte (le port
+ *   n'est pas contrôlé, pour ne pas couper les connecteurs existants). GLPI 12 n'a plus cette liste : son
  *   client applique GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS.
  * - Adresses internes refusées (boucle locale, réseaux privés, lien local dont les métadonnées
  *   cloud 169.254.169.254, adresses réservées, IPv4 dans IPv6, écritures numériques) : le nom est
@@ -333,15 +334,48 @@ final class Http
      * GLPI 11 : l'adresse figure-t-elle dans la liste des adresses que le serveur GLPI peut appeler
      * (GLPI_SERVERSIDE_URL_ALLOWLIST, Toolbox::isUrlSafe()) ? Toujours vrai en GLPI 12, qui n'a plus
      * cette liste (son client applique sa propre règle des réseaux privés, voir sendWithGlpi12()).
-     * La liste par défaut du cœur refuse une adresse avec un port explicite ou des identifiants.
+     * La liste contrôle le protocole et l'hôte : elle reçoit l'adresse sans port ni identifiants
+     * (normalizeForAllowlist()), pour ne pas couper un connecteur configuré sur un port explicite
+     * que la liste par défaut du cœur refuserait. L'appel réel garde l'adresse complète.
+     *
+     * @param list<string>|null $allowlist null : la constante GLPI_SERVERSIDE_URL_ALLOWLIST.
      */
-    public static function isAllowedByGlpi(string $url): bool
+    public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool
     {
-        if (!defined('GLPI_SERVERSIDE_URL_ALLOWLIST') || !method_exists(\Toolbox::class, 'isUrlSafe')) {
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
             return true;
         }
+        if ($allowlist === null && !defined('GLPI_SERVERSIDE_URL_ALLOWLIST')) {
+            return true;
+        }
+        $normalized = self::normalizeForAllowlist($url);
+        if ($normalized === null) {
+            return false;
+        }
 
-        return \Toolbox::isUrlSafe($url);
+        return $allowlist === null
+            ? \Toolbox::isUrlSafe($normalized)
+            : \Toolbox::isUrlSafe($normalized, $allowlist);
+    }
+
+    /**
+     * Copie de l'adresse soumise à la liste de GLPI : schema://hôte[/chemin][?requête], sans port ni
+     * identifiants (crochets d'une adresse IPv6 conservés). Null si l'adresse est illisible.
+     */
+    public static function normalizeForAllowlist(string $url): ?string
+    {
+        $parts = parse_url(trim($url));
+        if (!is_array($parts) || !isset($parts['scheme'], $parts['host']) || $parts['host'] === '') {
+            return null;
+        }
+        $host = (string) $parts['host'];
+        if (str_contains($host, ':') && !str_starts_with($host, '[')) {
+            $host = '[' . $host . ']';
+        }
+
+        return strtolower((string) $parts['scheme']) . '://' . $host
+            . (string) ($parts['path'] ?? '')
+            . (isset($parts['query']) ? '?' . $parts['query'] : '');
     }
 
     /**
@@ -353,8 +387,7 @@ final class Http
         return sprintf(
             __(
                 'The outgoing request to %s was refused: the address is not allowed by the GLPI '
-                    . 'server-side URL allowlist (constant GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). '
-                    . 'By default this list refuses an address with an explicit port.',
+                    . 'server-side URL allowlist (constant GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php).',
                 'grcmanager'
             ),
             (string) parse_url(trim($url), PHP_URL_HOST)
