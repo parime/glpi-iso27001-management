@@ -214,10 +214,10 @@ final class RiskFormRulesTest extends GrcmanagerIntegrationTestCase
 
     public function testTheFormShowsOnlyVisibleLinksAndTheTreatmentPlan(): void
     {
-        $outside = $this->createTestEntity(0, 'PHPUnit entité du formulaire');
-        $visible = (int) (new Computer())->add(['name' => 'PHPUnit poste du formulaire', 'entities_id' => 0]);
-        $hidden = (int) (new Computer())->add(['name' => 'PHPUnit poste secret', 'entities_id' => $outside]);
-        $id = $this->risk('PHPUnit formulaire du risque', ['treatment' => 'mitigate']);
+        $outside = $this->createTestEntity(0, 'PHPU-1513-ENT-FORM');
+        $visible = (int) (new Computer())->add(['name' => 'PHPU-1513-PC-VISIBLE', 'entities_id' => 0]);
+        $hidden = (int) (new Computer())->add(['name' => 'PHPU-1513-PC-SECRET', 'entities_id' => $outside]);
+        $id = $this->risk('PHPU-1513-FORM', ['treatment' => 'mitigate']);
         Risk::syncImportedAssets($id, [
             ['itemtype' => Computer::class, 'items_id' => $visible],
             ['itemtype' => Computer::class, 'items_id' => $hidden],
@@ -228,15 +228,15 @@ final class RiskFormRulesTest extends GrcmanagerIntegrationTestCase
         ob_start();
         $risk->showForm($id);
         $html = (string) ob_get_clean();
-        $this->assertStringContainsString('PHPUnit formulaire du risque', $html);
-        $this->assertStringContainsString('PHPUnit poste du formulaire', $html);
-        $this->assertStringNotContainsString('PHPUnit poste secret', $html);
+        $this->assertStringContainsString('PHPU-1513-FORM', $html);
+        $this->assertStringContainsString('PHPU-1513-PC-VISIBLE', $html);
+        $this->assertStringNotContainsString('PHPU-1513-PC-SECRET', $html);
 
         // Nouveau risque : le formulaire s'affiche vide, sans lien.
         ob_start();
         (new Risk())->showForm(0);
         $new = (string) ob_get_clean();
-        $this->assertStringNotContainsString('PHPUnit formulaire du risque', $new);
+        $this->assertStringNotContainsString('PHPU-1513-FORM', $new);
         $this->assertStringContainsString('name="title"', $new);
     }
 }

@@ -153,14 +153,14 @@ final class RiskTrajectoryTabTest extends GrcmanagerIntegrationTestCase
     public function testRegisterCardListsTreatedRisksOfTheSessionEntitiesLateFirst(): void
     {
         $other = $this->createTestEntity(0, 'PHPUnit filiale trajectoire');
-        $late = $this->risk('PHPUnit registre en retard');
+        $late = $this->risk('PHPU-1513-REG-LATE');
         $this->action($late, 'PHPUnit échue', date('Y-m-d', strtotime('-3 days')));
-        $ahead = $this->risk('PHPUnit registre en avance');
+        $ahead = $this->risk('PHPU-1513-REG-AHEAD');
         $this->action($ahead, 'PHPUnit faite en avance', date('Y-m-d', strtotime('+20 days')), 'done');
         $this->action($ahead, 'PHPUnit à venir', date('Y-m-d', strtotime('+40 days')));
-        $accepted = $this->risk('PHPUnit registre accepté', ['treatment' => 'accept', 'status' => 'accepted']);
+        $accepted = $this->risk('PHPU-1513-REG-ACCEPT', ['treatment' => 'accept', 'status' => 'accepted']);
         $this->action($accepted, 'PHPUnit action hors plan', date('Y-m-d', strtotime('-3 days')));
-        $elsewhere = $this->risk('PHPUnit registre autre entité', [], $other);
+        $elsewhere = $this->risk('PHPU-1513-REG-OTHER', [], $other);
         $this->action($elsewhere, 'PHPUnit autre entité', date('Y-m-d', strtotime('-3 days')));
 
         $_SESSION['glpiactiveentities'] = [0];
@@ -168,15 +168,15 @@ final class RiskTrajectoryTabTest extends GrcmanagerIntegrationTestCase
 
         $data = RiskTrajectory::registerData();
         $names = array_column($data['rows'], 'name');
-        $this->assertContains('PHPUnit registre en retard', $names);
-        $this->assertContains('PHPUnit registre en avance', $names);
-        $this->assertNotContains('PHPUnit registre accepté', $names, 'risque accepté : pas de plan à suivre');
-        $this->assertNotContains('PHPUnit registre autre entité', $names, 'entité hors session');
+        $this->assertContains('PHPU-1513-REG-LATE', $names);
+        $this->assertContains('PHPU-1513-REG-AHEAD', $names);
+        $this->assertNotContains('PHPU-1513-REG-ACCEPT', $names, 'risque accepté : pas de plan à suivre');
+        $this->assertNotContains('PHPU-1513-REG-OTHER', $names, 'entité hors session');
         // Les plans en retard d'abord.
         $this->assertSame(0, $data['rows'][0]['sort']);
         $this->assertLessThan(
-            array_search('PHPUnit registre en avance', $names, true),
-            array_search('PHPUnit registre en retard', $names, true)
+            array_search('PHPU-1513-REG-AHEAD', $names, true),
+            array_search('PHPU-1513-REG-LATE', $names, true)
         );
         $this->assertGreaterThanOrEqual(1, $data['counts'][Rules::STATE_LATE]);
         $this->assertGreaterThanOrEqual(1, $data['counts'][Rules::STATE_AHEAD]);
@@ -189,7 +189,7 @@ final class RiskTrajectoryTabTest extends GrcmanagerIntegrationTestCase
     {
         $id = $this->risk('PHPUnit onglet trajectoire');
         $due = date('Y-m-d', strtotime('+15 days'));
-        $this->action($id, 'PHPUnit jalon fictif', $due);
+        $this->action($id, 'PHPU-1513-MILESTONE', $due);
         $risk = Risk::getById($id);
 
         $this->assertNotSame('', (new RiskTrajectory())->getTabNameForItem($risk));
@@ -199,7 +199,7 @@ final class RiskTrajectoryTabTest extends GrcmanagerIntegrationTestCase
         $shown = RiskTrajectory::displayTabContentForItem($risk);
         $html = (string) ob_get_clean();
         $this->assertTrue($shown);
-        $this->assertStringContainsString('PHPUnit jalon fictif', $html);
+        $this->assertStringContainsString('PHPU-1513-MILESTONE', $html);
 
         $_SESSION['glpiactiveprofile'][Risk::$rightname] = 0;
         $this->assertFalse(RiskTrajectory::canView());
