@@ -9,7 +9,7 @@
             <directory>tests/Integration</directory>
         </testsuite>
     </testsuites>
-    <!-- Périmètre de la couverture (--coverage-clover, job « Installation reelle sur GLPI (Docker) »,
+    <!-- Périmètre de la couverture (rapport clover du job « Installation reelle sur GLPI (Docker) »,
          transmise à SonarQube Cloud) : même code que sonar.sources, hors front/ (pages HTTP). -->
     <source>
         <include>
