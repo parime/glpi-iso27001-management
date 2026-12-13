@@ -10,7 +10,7 @@
         </testsuite>
     </testsuites>
     <!-- Périmètre de la couverture (rapport clover du job « Installation reelle sur GLPI (Docker) »,
-         transmise à SonarQube Cloud) : même code que sonar.sources, hors front/ (pages HTTP). -->
+         transmis à SonarQube Cloud) : même code que sonar.sources, hors front/ (pages HTTP). -->
     <source>
         <include>
             <directory>src</directory>
