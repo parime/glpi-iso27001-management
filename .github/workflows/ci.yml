@@ -615,7 +615,7 @@ jobs:
   sonar:
     needs: real-glpi-install
     if: ${{ !cancelled() }}
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.14.0 # meme version que security.yml
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.0 # meme version que security.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
