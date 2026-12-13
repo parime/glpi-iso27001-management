@@ -236,4 +236,26 @@ final class DelegationTest extends GrcmanagerIntegrationTestCase
         DelegationConfig::save([Rules::TYPE_ACCESS_REVIEW]);
         $this->assertSame([], PolicyVersion::pendingOnBehalf($this->substitute));
     }
+
+    /**
+     * Issue #1513 : chaque type délégable a un libellé, une explication et une icône pour l'écran de
+     * configuration ; un type inconnu envoyé par le formulaire est ignoré.
+     */
+    public function testDelegableTypesAreDescribedAndUnknownTypesIgnored(): void
+    {
+        $infos = DelegationConfig::typeInfos();
+        $this->assertEqualsCanonicalizing(Rules::TYPES, array_keys($infos));
+        foreach ($infos as $type => $info) {
+            $this->assertNotSame('', trim($info['label']), $type);
+            $this->assertNotSame('', trim($info['help']), $type);
+            $this->assertStringStartsWith('ti-', $info['icon'], $type);
+        }
+
+        DelegationConfig::save([Rules::TYPE_SOA_APPROVAL, 'delete_everything', 42]);
+        $this->assertSame([Rules::TYPE_SOA_APPROVAL], DelegationConfig::types());
+        $this->assertTrue(DelegationConfig::isDelegable(Rules::TYPE_SOA_APPROVAL));
+        $this->assertFalse(DelegationConfig::isDelegable(Rules::TYPE_ACCESS_REVIEW));
+        DelegationConfig::save('pas une liste');
+        $this->assertSame([], DelegationConfig::types());
+    }
 }
