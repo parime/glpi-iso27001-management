@@ -325,4 +325,22 @@ final class PolicyApprovalTest extends GrcmanagerIntegrationTestCase
         PolicyVersion::answer($version->getID(), $alice, true, '');
         $this->assertSame('1.1', PolicyAcknowledgement::getCurrentCampaign($policy->getID())['version']);
     }
+
+    /**
+     * Issue #1498 : onglet « Approbation » d'une politique, listes des approbateurs (personnes et
+     * groupes) rendues avec leur identifiant tiré par random_int().
+     */
+    public function testApprovalTabOffersApproverDropdowns(): void
+    {
+        $this->enable();
+        $policy = $this->policy();
+
+        ob_start();
+        $shown = PolicyVersion::displayTabContentForItem($policy);
+        $html = (string) ob_get_clean();
+
+        $this->assertTrue($shown);
+        $this->assertMatchesRegularExpression('/dropdown_approver_users__\d+/', $html);
+        $this->assertMatchesRegularExpression('/dropdown_approver_groups__\d+/', $html);
+    }
 }

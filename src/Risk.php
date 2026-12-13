@@ -1065,7 +1065,7 @@ class Risk extends RiskBase
                 }
             }
             $canEdit = Session::haveRight(self::$rightname, UPDATE);
-            $ownerRand = mt_rand();
+            $ownerRand = random_int(1, mt_getrandmax());
             TemplateRenderer::getInstance()->display('@grcmanager/risk_treatment_plan.html.twig', [
                 'saved'           => !$isNew,
                 'risk_id'         => (int) $ID,
