@@ -96,7 +96,10 @@ final class ScannerImportActionsTest extends GrcmanagerIntegrationTestCase
 
     private static function audits(string $action, string $itemtype, int $id): int
     {
-        return countElementsInTable(AuditLog::getTable(), ['action' => $action, 'itemtype' => $itemtype, 'items_id' => $id]);
+        return countElementsInTable(
+            AuditLog::getTable(),
+            ['action' => $action, 'itemtype' => $itemtype, 'items_id' => $id]
+        );
     }
 
     public function testAFileDeclaringEntitiesIsRefusedBeforeAnyParsing(): void

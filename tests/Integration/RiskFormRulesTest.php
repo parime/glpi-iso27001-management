@@ -105,7 +105,10 @@ final class RiskFormRulesTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('closed', (string) Risk::getById($id)->fields['status']);
 
         // Un risque accepté se clôt sans plan.
-        $accepted = $this->risk('PHPUnit accepté', ['treatment' => 'accept', 'justification' => 'Coût disproportionné']);
+        $accepted = $this->risk(
+            'PHPUnit accepté',
+            ['treatment' => 'accept', 'justification' => 'Coût disproportionné']
+        );
         $risk->getFromDB($accepted);
         $this->assertTrue($risk->update(['id' => $accepted, 'status' => 'closed']));
     }
@@ -119,7 +122,9 @@ final class RiskFormRulesTest extends GrcmanagerIntegrationTestCase
 
         $risk = new Risk();
         $risk->getFromDB($id);
-        $this->assertTrue($risk->update(['id' => $id, 'entities_id' => $outside, 'title' => 'PHPUnit déplacement refusé']));
+        $this->assertTrue($risk->update([
+            'id' => $id, 'entities_id' => $outside, 'title' => 'PHPUnit déplacement refusé',
+        ]));
         $after = Risk::getById($id);
         $this->assertSame(0, (int) $after->fields['entities_id'], 'entité hors session ignorée');
         $this->assertSame('PHPUnit déplacement refusé', (string) $after->fields['title'], 'le reste est enregistré');
@@ -202,7 +207,8 @@ final class RiskFormRulesTest extends GrcmanagerIntegrationTestCase
 
         // Filtres de recherche : une vraie liste pour les niveaux résiduels et le risque cible.
         foreach (['residual_level', 'target_level', 'risk_level'] as $field) {
-            $this->assertStringContainsString('<select', (string) Risk::getSpecificValueToSelect($field, 'filtre', 'high'));
+            $select = (string) Risk::getSpecificValueToSelect($field, 'filtre', 'high');
+            $this->assertStringContainsString('<select', $select);
         }
     }
 

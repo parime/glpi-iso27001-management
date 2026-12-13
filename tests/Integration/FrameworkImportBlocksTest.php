@@ -413,7 +413,9 @@ final class FrameworkImportBlocksTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([], self::auditEntries('custom_framework_profile_import', $id));
 
         // Annulation : l'analyse disparaît.
-        $_SESSION[self::PROFILE_KEY] = ['token' => 't', 'framework' => $id, 'profile' => $foreign, 'view' => ['x' => 1]];
+        $_SESSION[self::PROFILE_KEY] = [
+            'token' => 't', 'framework' => $id, 'profile' => $foreign, 'view' => ['x' => 1],
+        ];
         $this->assertSame(['x' => 1], OscalProfileImportBlock::data()['profile_import']['analysis']);
         $_POST = ['cancel_oscal_profile' => 1];
         $this->assertNotNull(self::handleProfile());

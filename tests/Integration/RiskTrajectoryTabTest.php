@@ -130,13 +130,17 @@ final class RiskTrajectoryTabTest extends GrcmanagerIntegrationTestCase
             RiskTrajectory::forRisk(Risk::getById($noActions)->fields, [])['state']
         );
         // Cible au même niveau que le risque : aucune réduction à tracer.
-        $flat = $this->risk('PHPUnit sans réduction', ['residual_probability' => 'probable', 'residual_impact' => 'high']);
+        $flat = $this->risk(
+            'PHPUnit sans réduction',
+            ['residual_probability' => 'probable', 'residual_impact' => 'high']
+        );
         $this->assertSame(
             Rules::STATE_NO_REDUCTION,
             RiskTrajectory::forRisk(Risk::getById($flat)->fields, [])['state']
         );
 
-        foreach ([Rules::STATE_NO_TARGET, Rules::STATE_NO_REDUCTION, Rules::STATE_NO_ACTIONS, Rules::STATE_DONE] as $state) {
+        $states = [Rules::STATE_NO_TARGET, Rules::STATE_NO_REDUCTION, Rules::STATE_NO_ACTIONS, Rules::STATE_DONE];
+        foreach ($states as $state) {
             $style = RiskTrajectory::stateStyle($state);
             $this->assertStringStartsWith('bg-', $style['class']);
             $this->assertStringStartsWith('ti-', $style['icon']);
