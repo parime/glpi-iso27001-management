@@ -342,6 +342,8 @@ final class Http
      */
     public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool
     {
+        // GLPI 12 n'a plus Toolbox::isUrlSafe() ; l'analyse contre GLPI 11 voit la méthode présente.
+        // @phpstan-ignore function.alreadyNarrowedType
         if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
             return true;
         }
