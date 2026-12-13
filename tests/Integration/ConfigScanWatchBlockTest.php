@@ -120,6 +120,8 @@ final class ConfigScanWatchBlockTest extends GrcmanagerIntegrationTestCase
 
     public function testAValidFolderIsSavedAndAudited(): void
     {
+        // Point de départ connu : aucun dossier, import désactivé (réglage annulé avec la transaction).
+        $this->assertTrue(ConfigScanWatchSettings::save('', false)['saved']);
         $changes = self::configChanges();
         $this->assertTrue(self::submit(ConfigScanFolder::DEFAULT_RELATIVE, true));
         $this->assertSame([], $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? []);
