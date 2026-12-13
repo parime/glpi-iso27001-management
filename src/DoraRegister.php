@@ -34,7 +34,6 @@ use GlpiPlugin\Grcmanager\Services\Dora\RegisterCompleteness;
 use GlpiPlugin\Grcmanager\Services\Dora\RegisterCsv;
 use GlpiPlugin\Grcmanager\Services\Dora\RegisterRules;
 use GlpiPlugin\Grcmanager\Services\Dora\RegisterTemplates;
-use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 use Session;
 use Supplier;
 
@@ -1139,7 +1138,7 @@ class DoraRegister extends CommonGLPI
                 'display' => false,
                 'used'    => $functionIds,
                 'width'   => '100%',
-                'rand'    => SecureRandom::domSuffix(),
+                'rand'    => random_int(1, mt_getrandmax()),
             ]) : '',
             'chain'            => $chain,
             'recipients'       => $recipients,
@@ -1148,7 +1147,7 @@ class DoraRegister extends CommonGLPI
                 'display' => false,
                 'used'    => array_merge($subIds, $provider > 0 ? [$provider] : []),
                 'width'   => '100%',
-                'rand'    => SecureRandom::domSuffix(),
+                'rand'    => random_int(1, mt_getrandmax()),
             ]),
             'is_critical'      => $critical,
             'issues'           => self::issuesFor('arrangement', $id),

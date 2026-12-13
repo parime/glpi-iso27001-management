@@ -28,7 +28,6 @@ use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditionalText;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
-use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 use Group;
 use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
 use Html;
@@ -1166,7 +1165,7 @@ class PolicyVersion extends PolicyVersionBase
                 'width'    => '100%',
                 'right'    => 'all',
                 'display'  => false,
-                'rand'     => SecureRandom::domSuffix(),
+                'rand'     => random_int(1, mt_getrandmax()),
             ]) : '',
             'group_dropdown'   => $canUpdate ? Group::dropdown([
                 'name'     => 'approver_groups[]',
@@ -1176,7 +1175,7 @@ class PolicyVersion extends PolicyVersionBase
                 'entity'   => 0,
                 'entity_sons' => true,
                 'display'  => false,
-                'rand'     => SecureRandom::domSuffix(),
+                'rand'     => random_int(1, mt_getrandmax()),
             ]) : '',
         ]);
     }

@@ -47,7 +47,8 @@ if (!isset($_POST['upload']) || !is_array($file) || ($file['error'] ?? UPLOAD_ER
 
 // Même convention que l'envoi de fichiers du cœur : préfixe unique dans GLPI_TMP_DIR, retiré du
 // nom affiché par Document::add() ; le type de fichier est contrôlé par GLPI (types autorisés).
-$prefix = \GlpiPlugin\Grcmanager\Services\Security\SecureRandom::uploadPrefix();
+// Issue #1498 : préfixe imprévisible tiré par le cœur (Toolbox::getRandomString(), random_int()).
+$prefix = Toolbox::getRandomString(32);
 $tmpName = $prefix . preg_replace('/[^A-Za-z0-9._-]/', '_', basename((string) $file['name']));
 if (!move_uploaded_file((string) $file['tmp_name'], GLPI_TMP_DIR . '/' . $tmpName)) {
     Html::back();

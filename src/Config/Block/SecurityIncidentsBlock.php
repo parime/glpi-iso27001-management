@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
-use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 
 /** Module des incidents de sécurité, groupe sécurité (issue #371) et signalement CRA (issue #600). */
 final class SecurityIncidentsBlock extends ConfigBlock
@@ -49,7 +48,7 @@ final class SecurityIncidentsBlock extends ConfigBlock
 
     public static function data(): array
     {
-        $rand = SecureRandom::domSuffix();
+        $rand = random_int(1, mt_getrandmax());
 
         return [
             'securityincident_modules' => SecurityIncidentModuleConfig::load(),

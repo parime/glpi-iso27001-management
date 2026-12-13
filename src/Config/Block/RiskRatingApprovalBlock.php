@@ -24,7 +24,6 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalSettings;
-use GlpiPlugin\Grcmanager\Services\Security\SecureRandom;
 use Html;
 use Session;
 
@@ -69,7 +68,7 @@ final class RiskRatingApprovalBlock extends ConfigBlock
         $groups = $settings['groups'];
         $steps = [];
         for ($step = 1; $step <= RatingApprovalRules::MAX_STEPS; $step++) {
-            $rand = SecureRandom::domSuffix();
+            $rand = random_int(1, mt_getrandmax());
             $label = sprintf(__('Validating group of step %d', 'grcmanager'), $step);
             $steps[] = [
                 'number'   => $step,
