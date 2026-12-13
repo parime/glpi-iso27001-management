@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Risk;
 
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 /**
  * Issue #602 : lecture du fichier CSV d'un registre des risques tenu dans un tableur, sans dépendance
@@ -221,7 +222,7 @@ final class RiskRegisterCsv
             foreach ($fields as $position => $value) {
                 $column = $columns[$position] ?? '';
                 if ($column !== '' && !in_array($column, self::COMPUTED_COLUMNS, true)) {
-                    $cells[$column] = self::restoreFormula(trim((string) $value));
+                    $cells[$column] = Csv::restoreCell(trim((string) $value));
                 }
             }
             if (implode('', $cells) === '') {
@@ -511,23 +512,10 @@ final class RiskRegisterCsv
     {
         $lines = [self::csvLine($header)];
         foreach ($rows as $row) {
-            $lines[] = self::csvLine(array_map([self::class, 'neutralizeFormula'], $row));
+            $lines[] = self::csvLine($row);
         }
 
         return "\xEF\xBB\xBF" . implode("\r\n", $lines) . "\r\n";
-    }
-
-    public static function neutralizeFormula(string $value): string
-    {
-        return preg_match('/^[=+\-@\t\r]/', $value) === 1 ? "'" . $value : $value;
-    }
-
-    /**
-     * L'apostrophe ajoutée par neutralizeFormula() est retirée à la relecture (aller-retour exact).
-     */
-    public static function restoreFormula(string $value): string
-    {
-        return preg_match("/^'[=+\\-@\t\r]/", $value) === 1 ? substr($value, 1) : $value;
     }
 
     /**
@@ -536,7 +524,7 @@ final class RiskRegisterCsv
     private static function csvLine(array $values): string
     {
         $cells = [];
-        foreach ($values as $value) {
+        foreach (Csv::neutralizeRow($values) as $value) {
             $cells[] = preg_match('/[;"\r\n]/', $value) === 1
                 ? '"' . str_replace('"', '""', $value) . '"'
                 : $value;

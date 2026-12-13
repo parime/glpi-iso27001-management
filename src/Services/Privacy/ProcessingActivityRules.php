@@ -248,17 +248,6 @@ final class ProcessingActivityRules
     }
 
     /**
-     * Cellule d'export CSV : un texte saisi commençant par = + - @ (ou tabulation, retour) serait
-     * exécuté comme formule par le tableur ; il est préfixé d'une apostrophe.
-     */
-    public static function csvCell(mixed $value): string
-    {
-        $text = (string) $value;
-
-        return preg_match('/^[=+\-@\t\r]/', $text) === 1 ? "'" . $text : $text;
-    }
-
-    /**
      * @param list<string> $allowed
      */
     private static function oneOf(mixed $value, array $allowed, string $default): string

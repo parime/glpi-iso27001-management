@@ -26,6 +26,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Capa\GapStockRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use Html;
 use Session;
 
@@ -469,7 +470,7 @@ class GapStockReport extends CommonGLPI
             }
             $row = self::decorate($row, $today);
             $end = $row['closed'] ?? $today;
-            $lines[] = array_map([Rules::class, 'csvCell'], [
+            $lines[] = Csv::neutralizeRow([
                 (string) $row['kind_label'], (string) $row['id'], (string) $row['title'],
                 (string) $row['origin_label'], (string) $row['severity_label'], (string) $row['entity'],
                 (string) $row['owner'], (string) $row['status'], (string) $row['created'],

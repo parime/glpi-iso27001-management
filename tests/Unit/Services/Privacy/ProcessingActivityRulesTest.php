@@ -119,15 +119,4 @@ final class ProcessingActivityRulesTest extends TestCase
         self::assertSame([], Rules::checks(['status' => 'draft'] + $fields, '2026-11-03'));
         self::assertSame([], Rules::checks(['status' => 'archived'], '2026-11-03'));
     }
-
-    public function testCsvCellNeutralisesFormulas(): void
-    {
-        $formula = '=HYPERLINK("http://example.invalid")';
-        self::assertSame("'" . $formula, Rules::csvCell($formula));
-        self::assertSame("'+33 1 00 00 00 00", Rules::csvCell('+33 1 00 00 00 00'));
-        self::assertSame("'-1", Rules::csvCell('-1'));
-        self::assertSame("'@SUM(A1)", Rules::csvCell('@SUM(A1)'));
-        self::assertSame('Gestion de la paie', Rules::csvCell('Gestion de la paie'));
-        self::assertSame('', Rules::csvCell(null));
-    }
 }

@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Questionnaire;
 
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Risk\SupplierAnswerFile;
 use GlpiPlugin\Grcmanager\Services\Risk\WeightedQuestionnaire;
 
@@ -34,7 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Risk\WeightedQuestionnaire;
  *
  * Export : le fichier du client tel qu'il est arrivé, la colonne de réponse remplie (ajoutée en
  * dernière colonne s'il n'en avait pas). Les cellules qui commencent par = + - @ ou une tabulation
- * sont neutralisées comme dans le questionnaire fournisseur (SupplierAnswerFile::protectCell()).
+ * sont neutralisées par Services\Export\Csv, comme dans tous les exports du plugin.
  */
 final class CustomerQuestionnaireCsv
 {
@@ -290,7 +291,7 @@ final class CustomerQuestionnaireCsv
             $width++;
         }
         $write = static function (array $cells) use ($stream): void {
-            fputcsv($stream, array_map([SupplierAnswerFile::class, 'protectCell'], $cells), ';', '"', '');
+            fputcsv($stream, Csv::neutralizeRow($cells), ';', '"', '');
         };
         fwrite($stream, "\u{FEFF}");
         $write(array_values($header));
@@ -309,12 +310,7 @@ final class CustomerQuestionnaireCsv
     /** Apostrophe de protection retirée (fichier exporté par ce plugin puis réimporté). */
     public static function unprotect(string $value): string
     {
-        $value = trim($value);
-        if (strlen($value) > 1 && $value[0] === "'" && strpbrk($value[1], "=+-@\t\r") !== false) {
-            $value = substr($value, 1);
-        }
-
-        return $value;
+        return Csv::restoreCell(trim($value));
     }
 
     /**

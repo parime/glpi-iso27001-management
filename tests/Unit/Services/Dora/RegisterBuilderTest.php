@@ -199,7 +199,7 @@ final class RegisterBuilderTest extends TestCase
         $functions = array_column($rows['B_06.01'], null, 'c0010');
         self::assertSame(['F5', 'F6'], array_keys($functions));
         self::assertSame('Yes', $functions['F5']['c0060']);
-        self::assertSame("'=Interruption bloquante", $functions['F5']['c0070'], 'formule neutralisée');
+        self::assertSame('=Interruption bloquante', $functions['F5']['c0070'], 'brut, neutralisé par RegisterCsv');
         self::assertSame(
             ['4', '1', 'High'],
             [$functions['F5']['c0090'], $functions['F5']['c0100'], $functions['F5']['c0110']]
@@ -316,6 +316,7 @@ final class RegisterBuilderTest extends TestCase
             $files['b_05.01.csv'],
             'virgule entourée de guillemets'
         );
+        self::assertStringContainsString("'=Interruption bloquante", $files['b_06.01.csv'], 'formule neutralisée');
         self::assertSame('', RegisterCsv::render('B_00.00', []));
     }
 }

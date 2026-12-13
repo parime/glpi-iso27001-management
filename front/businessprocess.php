@@ -17,6 +17,7 @@
 
 use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\Services\DefaultSearchColumns;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #377 : registre des processus métier et export pour le plan de continuité.
 Session::checkRight(\GlpiPlugin\Grcmanager\BusinessProcess::$rightname, READ);
@@ -30,10 +31,7 @@ if (($_GET['export'] ?? '') === 'csv') {
     fwrite($out, "\xEF\xBB\xBF");
     foreach (\GlpiPlugin\Grcmanager\BusinessProcess::continuityRows() as $line) {
         // Une cellule commençant par = + - @ serait interprétée comme une formule par le tableur.
-        fputcsv($out, array_map(
-            static fn (string $cell): string => preg_match('/^[=+\-@\t\r]/', $cell) === 1 ? "'" . $cell : $cell,
-            $line
-        ), ';', '"', '');
+        fputcsv($out, Csv::neutralizeRow($line), ';', '"', '');
     }
     fclose($out);
     exit;

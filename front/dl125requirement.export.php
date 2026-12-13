@@ -18,6 +18,7 @@
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #1255 : export de conformité du registre NIS2 Portugal (CSV ou PDF), à la demande, jamais
 // enregistré. Même entité que l'écran du registre (registres de la session seulement).
@@ -45,7 +46,7 @@ header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (Dl125Requirement::csvRows($entityId) as $line) {
-    fputcsv($out, $line, ';');
+    fputcsv($out, Csv::neutralizeRow($line), ';');
 }
 fclose($out);
 exit;

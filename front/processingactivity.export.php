@@ -19,8 +19,8 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
-use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules;
 
 // Issue #375 : export du registre des traitements (article 30), à la demande et jamais persisté.
 // Seules les fiches des entités de la session ; les éléments liés que la personne ne peut pas lire
@@ -44,14 +44,14 @@ if ($format === 'csv') {
     header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-    fputcsv($out, array_values($columns), ';', '"', '');
+    fputcsv($out, Csv::neutralizeRow(array_values($columns)), ';', '"', '');
     foreach ($rows as $row) {
-        // Textes saisis librement : neutralisés contre l'injection de formules (= + - @).
+        // Textes saisis librement : neutralisés contre l'injection de formules par Csv::neutralizeRow().
         $cells = [];
         foreach (array_keys($columns) as $key) {
-            $cells[] = ProcessingActivityRules::csvCell($row[$key] ?? '');
+            $cells[] = $row[$key] ?? '';
         }
-        fputcsv($out, $cells, ';', '"', '');
+        fputcsv($out, Csv::neutralizeRow($cells), ';', '"', '');
     }
     fclose($out);
     exit;

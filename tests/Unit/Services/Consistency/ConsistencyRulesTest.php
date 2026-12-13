@@ -272,8 +272,5 @@ final class ConsistencyRulesTest extends TestCase
         self::assertTrue(R::matches('risk_without_owner', ['area' => '', 'severity' => 'high', 'rule' => '']));
         self::assertFalse(R::matches('risk_review_overdue', ['area' => '', 'severity' => 'high', 'rule' => '']));
         self::assertFalse(R::matches('unknown', ['area' => '', 'severity' => '', 'rule' => '']));
-
-        self::assertSame("'=SUM(A1)", R::csvCell('=SUM(A1)'));
-        self::assertSame('Politique fictive', R::csvCell('Politique fictive'));
     }
 }

@@ -83,6 +83,42 @@ final class HttpTest extends GrcmanagerIntegrationTestCase
         self::assertTrue(Http::allowsPrivateNetworks());
     }
 
+    public function testGlpiAllowlistControlsSchemeAndHostButNotThePort(): void
+    {
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            self::markTestSkipped('GLPI 12: no server-side URL allowlist (Toolbox::isUrlSafe() removed).');
+        }
+        // Aucun appel réseau : seul le contrôle de la liste est exercé.
+        self::assertSame(
+            'https://allowlist.example.test/x?a=1',
+            Http::normalizeForAllowlist('https://user:secret@allowlist.example.test:8443/x?a=1#frag')
+        );
+        self::assertSame('http://[2001:db8::1]/x', Http::normalizeForAllowlist('http://[2001:db8::1]:8080/x'));
+        self::assertNull(Http::normalizeForAllowlist('pas une adresse'));
+
+        // Liste par défaut du cœur : un port explicite sur un hôte permis ne bloque pas le connecteur.
+        if (Http::isAllowedByGlpi('https://allowlist.example.test/x')) {
+            self::assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test:8443/x'));
+            self::assertNotSame(
+                Http::ERROR_ALLOWLIST,
+                Http::checkUrl('https://allowlist.example.test:8443/x', false, true)
+            );
+        }
+
+        // Liste restreinte par l'administrateur : un autre hôte est refusé, avec ou sans port.
+        $only = ['#^https://only\.example\.test/#'];
+        self::assertTrue(Http::isAllowedByGlpi('https://only.example.test/api', $only));
+        self::assertTrue(Http::isAllowedByGlpi('https://only.example.test:9443/api', $only));
+        self::assertFalse(Http::isAllowedByGlpi('https://other.example.test/api', $only));
+        self::assertFalse(Http::isAllowedByGlpi('https://other.example.test:9443/api', $only));
+        self::assertFalse(Http::isAllowedByGlpi('http://only.example.test/api', $only), 'protocole contrôlé');
+
+        // Le message ne cite que l'hôte, jamais le chemin ni la requête (clé d'API).
+        $url = 'https://other.example.test:9443/fictif?apikey=PHPUnit';
+        self::assertStringContainsString('other.example.test', Http::allowlistMessage($url));
+        self::assertStringNotContainsString('apikey', Http::allowlistMessage($url));
+    }
+
     public function testRedirectIsNotFollowedAndGlpiTokensAreNeverSent(): void
     {
         $port = $this->startServer();

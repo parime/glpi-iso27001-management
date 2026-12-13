@@ -267,12 +267,4 @@ final class AcknowledgementRules
         return ($acknowledgedAt === null || $acknowledgedAt === '')
             && AccessReviewLogic::isReminderDue($dueDate, $lastReminder, $today);
     }
-
-    /** Cellule CSV neutralisée contre l'injection de formules (= + - @). */
-    public static function csvCell(mixed $value): string
-    {
-        $text = (string) $value;
-
-        return preg_match('/^[=+\-@\t\r]/', $text) === 1 ? "'" . $text : $text;
-    }
 }

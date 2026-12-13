@@ -33,6 +33,11 @@ use GlpiPlugin\Grcmanager\Menu;
  * - Redirections jamais suivies : une réponse 3xx est un échec (une redirection pourrait mener vers
  *   une adresse interne après le contrôle).
  * - Schémas http et https seulement.
+ * - Liste d'adresses autorisées de GLPI 11 (constante GLPI_SERVERSIDE_URL_ALLOWLIST, appliquée par le
+ *   cœur aux webhooks, flux RSS et calendriers externes) : Toolbox::isUrlSafe() est exigé en plus
+ *   de tous les autres contrôles, avant toute résolution DNS, sur le protocole et l'hôte (le port
+ *   n'est pas contrôlé, pour ne pas couper les connecteurs existants). GLPI 12 n'a plus cette liste : son
+ *   client applique GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS.
  * - Adresses internes refusées (boucle locale, réseaux privés, lien local dont les métadonnées
  *   cloud 169.254.169.254, adresses réservées, IPv4 dans IPv6, écritures numériques) : le nom est
  *   résolu, chaque adresse obtenue est contrôlée, et la connexion est épinglée sur l'adresse
@@ -63,6 +68,7 @@ final class Http
     public const ERROR_REDIRECT = 'redirect_refused';
     public const ERROR_STATUS = 'http_status';
     public const ERROR_TRANSPORT = 'transport_error';
+    public const ERROR_ALLOWLIST = 'url_not_in_allowlist';
 
     /** En-têtes jamais envoyés hors de GLPI. */
     private const FORBIDDEN_HEADER_PATTERN = '/^(session-token|app-token|x-glpi-.*|cookie)$/i';
@@ -140,6 +146,9 @@ final class Http
         if ($host === '' || preg_match('/[^a-z0-9.:_-]/', $host) === 1) {
             return self::ERROR_HOST;
         }
+        if (!self::isAllowedByGlpi(trim($url))) {
+            return self::ERROR_ALLOWLIST;
+        }
         $allowPrivate ??= self::allowsPrivateNetworks();
 
         if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
@@ -215,6 +224,9 @@ final class Http
         $refusal = self::checkUrl($url, true, $allowPrivate, $pinnedIp);
         if ($refusal !== null) {
             $error = $refusal;
+            if ($refusal === self::ERROR_ALLOWLIST) {
+                self::reportAllowlistRefusal($url);
+            }
 
             return $failed;
         }
@@ -316,6 +328,90 @@ final class Http
             ),
             self::CONTEXT
         );
+    }
+
+    /**
+     * GLPI 11 : l'adresse figure-t-elle dans la liste des adresses que le serveur GLPI peut appeler
+     * (GLPI_SERVERSIDE_URL_ALLOWLIST, Toolbox::isUrlSafe()) ? Toujours vrai en GLPI 12, qui n'a plus
+     * cette liste (son client applique sa propre règle des réseaux privés, voir sendWithGlpi12()).
+     * La liste contrôle le protocole et l'hôte : elle reçoit l'adresse sans port ni identifiants
+     * (normalizeForAllowlist()), pour ne pas couper un connecteur configuré sur un port explicite
+     * que la liste par défaut du cœur refuserait. L'appel réel garde l'adresse complète.
+     *
+     * @param list<string>|null $allowlist null : la constante GLPI_SERVERSIDE_URL_ALLOWLIST.
+     */
+    public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool
+    {
+        // GLPI 12 n'a plus Toolbox::isUrlSafe() ; l'analyse contre GLPI 11 voit la méthode présente.
+        // @phpstan-ignore function.alreadyNarrowedType
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            return true;
+        }
+        if ($allowlist === null && !defined('GLPI_SERVERSIDE_URL_ALLOWLIST')) {
+            return true;
+        }
+        $normalized = self::normalizeForAllowlist($url);
+        if ($normalized === null) {
+            return false;
+        }
+
+        return $allowlist === null
+            ? \Toolbox::isUrlSafe($normalized)
+            : \Toolbox::isUrlSafe($normalized, $allowlist);
+    }
+
+    /**
+     * Copie de l'adresse soumise à la liste de GLPI : schema://hôte[/chemin][?requête], sans port ni
+     * identifiants (crochets d'une adresse IPv6 conservés). Null si l'adresse est illisible.
+     */
+    public static function normalizeForAllowlist(string $url): ?string
+    {
+        $parts = parse_url(trim($url));
+        if (!is_array($parts) || !isset($parts['scheme'], $parts['host']) || $parts['host'] === '') {
+            return null;
+        }
+        $host = (string) $parts['host'];
+        if (str_contains($host, ':') && !str_starts_with($host, '[')) {
+            $host = '[' . $host . ']';
+        }
+
+        return strtolower((string) $parts['scheme']) . '://' . $host
+            . (string) ($parts['path'] ?? '')
+            . (isset($parts['query']) ? '?' . $parts['query'] : '');
+    }
+
+    /**
+     * Message traduit d'un refus par la liste d'adresses autorisées de GLPI (code ERROR_ALLOWLIST),
+     * avec le seul nom d'hôte : le chemin et la requête peuvent porter une clé d'API.
+     */
+    public static function allowlistMessage(string $url): string
+    {
+        return sprintf(
+            __(
+                'The outgoing request to %s was refused: the address is not allowed by the GLPI '
+                    . 'server-side URL allowlist (constant GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php).',
+                'grcmanager'
+            ),
+            (string) parse_url(trim($url), PHP_URL_HOST)
+        );
+    }
+
+    /**
+     * Refus par la liste de GLPI : message affiché à la personne qui a déclenché l'appel (test
+     * d'une connexion, lecture à la demande), une fois par adresse et par requête ; rien en ligne
+     * de commande ni sans session (tâches automatiques : le code d'erreur suffit).
+     */
+    private static function reportAllowlistRefusal(string $url): void
+    {
+        static $reported = [];
+        $host = strtolower((string) parse_url(trim($url), PHP_URL_HOST));
+        if (isset($reported[$host]) || PHP_SAPI === 'cli' || !class_exists(\Session::class)) {
+            return;
+        }
+        $reported[$host] = true;
+        if ((int) ($_SESSION['glpiID'] ?? 0) > 0) {
+            \Session::addMessageAfterRedirect(htmlescape(self::allowlistMessage($url)), false, ERROR);
+        }
     }
 
     /**

@@ -21,6 +21,7 @@ use GlpiPlugin\Grcmanager\Cartography;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Cartography\DependencyWalker;
 use GlpiPlugin\Grcmanager\Services\Cartography\Layers;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #1082 : cartographie du SI par couches, du switch au processus métier.
 Session::checkRight(Cartography::RIGHTNAME, READ);
@@ -77,10 +78,7 @@ if ($map !== null && $export === 'csv') {
     fwrite($out, "\xEF\xBB\xBF");
     foreach (Cartography::exportRows($map) as $line) {
         // Une cellule commençant par = + - @ serait interprétée comme une formule par le tableur.
-        fputcsv($out, array_map(
-            static fn (string $cell): string => preg_match('/^[=+\-@\t\r]/', $cell) === 1 ? "'" . $cell : $cell,
-            $line
-        ), ';', '"', '');
+        fputcsv($out, Csv::neutralizeRow($line), ';', '"', '');
     }
     fclose($out);
     exit;

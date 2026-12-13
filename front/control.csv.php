@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\Services\Control\ControlCsvImportService;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // ROADMAP.md "Version 1.5" (import/export de la SoA au format standard) : contrairement au CSV
 // natif de Search::showList() (colonne "Contrôle" combinant code+intitulé, libellés non pensés
@@ -35,7 +36,7 @@ if (($_GET['action'] ?? '') === 'export') {
     // Issue #536 : SoA suivie par l'entité active. Issue #609 : lignes construites par
     // Control::csvExportRows(), testée avec la base.
     foreach (\GlpiPlugin\Grcmanager\Control::csvExportRows() as $line) {
-        fputcsv($out, $line, ';');
+        fputcsv($out, Csv::neutralizeRow($line), ';');
     }
 
     fclose($out);
