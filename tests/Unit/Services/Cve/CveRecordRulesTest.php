@@ -363,6 +363,41 @@ JSON;
     }
 
     /**
+     * Issue #1492 : entrées inexploitables écartées du calcul des correctifs par ligne (statut
+     * autre que « affected », plage git, borne absente), correctif lu dans `changes`, correctif
+     * d'une seule composante sans ligne, plateformes mal formées ignorées.
+     */
+    public function testLineFixesSkipUnusableEntriesAndReadUnaffectedChanges(): void
+    {
+        $products = [[
+            'platforms' => [42, '  ', 'Linux'],
+            'versions'  => [
+                ['version' => '2.4.0', 'lessThan' => '2.4.1', 'status' => 'unaffected'],
+                ['version' => 'a1b2c3', 'lessThan' => 'd4e5f6', 'status' => 'affected', 'versionType' => 'git'],
+                ['version' => '2.4.0', 'status' => 'affected'],
+                'pas-une-entree',
+                ['version' => '2.4.0', 'lessThanOrEqual' => '2.4.9', 'status' => 'affected',
+                    'versionType' => 'custom', 'changes' => [
+                        ['at' => '2.4.3', 'status' => 'unaffected'],
+                        ['at' => '2.4.x', 'status' => 'unaffected'],
+                        ['at' => '2.4.2', 'status' => 'affected'],
+                        'pas-un-changement',
+                    ]],
+                ['version' => '0', 'lessThan' => '7', 'status' => 'affected', 'versionType' => 'custom'],
+            ],
+        ]];
+
+        // Seul le changement vers « unaffected » au numéro simple compte ; « 7 » n'a pas de ligne.
+        $this->assertSame(['2.4' => '2.4.3'], CveRecordRules::lineFixes($products));
+        // Plateformes sans Windows (valeurs non textuelles ou vides ignorées) : rien n'est écarté.
+        $this->assertSame($products, CveRecordRules::windowsLines($products));
+        // Version installée qui n'est pas un numéro simple : pas de ligne, donc pas de correctif propre.
+        $this->assertFalse(CveRecordRules::fixedOnItsOwnLine($products, '2.4.5-rc1'));
+        // La plage touchée finit sur la même ligne que le correctif : la version reste à juger par status().
+        $this->assertFalse(CveRecordRules::fixedOnItsOwnLine($products, '2.4.4'));
+    }
+
+    /**
      * Enregistrement réel réduit de tests/fixtures/cve-records/.
      *
      * @return array<mixed>
