@@ -115,15 +115,4 @@ final class ContextItemRulesTest extends TestCase
         $this->assertNull(Rules::linkFieldFor(['risk']));
         $this->assertNull(Rules::linkFieldFor(null));
     }
-
-    public function testCsvCellNeutralizesFormulas(): void
-    {
-        $this->assertSame("'=SUM(A1:A2)", Rules::csvCell('=SUM(A1:A2)'));
-        $this->assertSame("'+33 1 00 00 00 00", Rules::csvCell('+33 1 00 00 00 00'));
-        $this->assertSame("'-x", Rules::csvCell('-x'));
-        $this->assertSame("'@cmd", Rules::csvCell('@cmd'));
-        $this->assertSame('Clients fictifs PHPUnit', Rules::csvCell('Clients fictifs PHPUnit'));
-        $this->assertSame('12', Rules::csvCell(12));
-        $this->assertSame('', Rules::csvCell(null));
-    }
 }

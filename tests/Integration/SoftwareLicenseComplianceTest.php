@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\ConsistencyCheck;
-use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\License\LicenseComplianceRules as Rules;
 use GlpiPlugin\Grcmanager\Services\License\LicenseInventory;
 use GlpiPlugin\Grcmanager\SoftwareLicenseCompliance;
@@ -419,6 +419,6 @@ final class SoftwareLicenseComplianceTest extends GrcmanagerIntegrationTestCase
             fn (array $r): bool => str_ends_with($r[3], ' ' . $this->suffix)
         ));
         $this->assertCount(1, $rows);
-        $this->assertStringStartsWith("'=", ConsistencyRules::csvCell($rows[0][3]));
+        $this->assertStringStartsWith("'=", Csv::neutralizeCell($rows[0][3]));
     }
 }

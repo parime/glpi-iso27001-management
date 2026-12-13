@@ -39,6 +39,18 @@ if (is_file(__DIR__ . '/../vendor/autoload.php')) {
     require __DIR__ . '/../vendor/autoload.php';
 }
 
+// Liste d'adresses que le serveur GLPI 11 peut appeler (Compat\Http l'exige, comme le cœur) : les
+// tests appellent de petits serveurs locaux sur un port choisi au hasard, que la liste par défaut
+// refuse (port explicite). Liste de test : toute adresse http(s) sauf l'hôte fictif
+// allowlist-refused.example.test, qui prouve le refus (HttpTest). Sans effet si l'instance de
+// test définit déjà la constante (config/local_define.php), ni en GLPI 12 (constante supprimée).
+if (!defined('GLPI_SERVERSIDE_URL_ALLOWLIST')) {
+    define(
+        'GLPI_SERVERSIDE_URL_ALLOWLIST',
+        ['~^https?://(?!allowlist-refused\.example\.test(?:[:/?#]|$))[^\s/?#@]+(?:[/?#]\S*)?$~i']
+    );
+}
+
 $kernel = new \Glpi\Kernel\Kernel('production');
 // A plain local variable here never becomes a real PHP global (this bootstrap is include_once'd
 // from inside a method, not run at top-level script scope): GLPI's own legacy code (e.g.

@@ -26,6 +26,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\PersonnelComplianceBase;
 use GlpiPlugin\Grcmanager\Services\Access\AccountHygieneRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\People\PersonnelComplianceProvider as Provider;
 use GlpiPlugin\Grcmanager\Services\People\PersonnelComplianceRules as Rules;
 use Html;
@@ -759,7 +760,7 @@ class PersonnelCompliance extends PersonnelComplianceBase
         ]];
         foreach ($rows as $row) {
             foreach ($row['components'] as $component) {
-                $lines[] = array_map([self::class, 'csvCell'], [
+                $lines[] = Csv::neutralizeRow([
                     $row['fullname'], $row['name'], $row['arrival_text'], $row['state']['label'],
                     $row['score'] === null ? '' : $row['score'] . ' %', $component['label'], $component['reference'],
                     $component['state']['label'], $component['detail'], $component['deadline_text'],
@@ -769,14 +770,6 @@ class PersonnelCompliance extends PersonnelComplianceBase
         }
 
         return $lines;
-    }
-
-    /** Neutralise les formules dans un tableur (cellule commençant par =, +, -, @). */
-    public static function csvCell(mixed $value): string
-    {
-        $text = (string) $value;
-
-        return preg_match('/^[=+\-@\t\r]/', $text) === 1 ? "'" . $text : $text;
     }
 
     // ------------------------------------------------------------------ Saisie.

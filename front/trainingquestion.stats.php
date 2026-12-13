@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Training\QuestionStatsRules;
 use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingQuestion;
@@ -52,7 +53,7 @@ if (($_GET['export'] ?? '') === 'csv') {
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
     foreach (TrainingQuestionStats::csvRows($report) as $line) {
-        fputcsv($out, $line, ';');
+        fputcsv($out, Csv::neutralizeRow($line), ';');
     }
     fclose($out);
     exit;

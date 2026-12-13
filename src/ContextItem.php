@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Context\ContextItemRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Context\OfficialContactRules as ContactRules;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Risk\ReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use Group;
@@ -870,7 +871,7 @@ class ContextItem extends ContextItemBase
             Entity::getTypeName(1),
         ]];
         foreach (self::exportLines() as $line) {
-            $rows[] = array_map(Rules::csvCell(...), [
+            $rows[] = Csv::neutralizeRow([
                 $line['kind'], $line['name'], $line['nature'], $line['category'], $line['party_type'],
                 $line['expectations'], $line['requirements'], $line['effect'], $line['relevance'],
                 $line['justification'], implode(' | ', $line['risks']), implode(' | ', $line['obligations']),

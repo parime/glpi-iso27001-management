@@ -83,6 +83,39 @@ final class HttpTest extends GrcmanagerIntegrationTestCase
         self::assertTrue(Http::allowsPrivateNetworks());
     }
 
+    public function testAddressOutsideGlpiAllowlistIsRefusedBeforeAnyNetworkCall(): void
+    {
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            self::markTestSkipped('GLPI 12: no server-side URL allowlist (Toolbox::isUrlSafe() removed).');
+        }
+        // Hôte fictif refusé par la liste du bootstrap, et port explicite refusé par la liste par
+        // défaut du cœur : refusé dans les deux cas, même avec les adresses internes permises.
+        $url = 'https://allowlist-refused.example.test:8443/fictif?apikey=PHPUnit';
+        self::assertFalse(\Toolbox::isUrlSafe($url));
+        Http::setAllowPrivateNetworks(true);
+
+        $error = null;
+        $response = Http::request($url, [], $error);
+        self::assertSame(0, $response['status']);
+        self::assertSame(Http::ERROR_ALLOWLIST, $error);
+        self::assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl($url, false, true));
+        self::assertFalse(Http::isAllowedByGlpi($url));
+        self::assertSame('', Http::getContent($url));
+        // Le message ne cite que l'hôte, jamais le chemin ni la requête (clé d'API).
+        self::assertStringContainsString('allowlist-refused.example.test', Http::allowlistMessage($url));
+        self::assertStringNotContainsString('apikey', Http::allowlistMessage($url));
+
+        // Une adresse de la liste passe ce contrôle (puis les autres, inchangés).
+        $port = $this->startServer();
+        $allowed = "http://127.0.0.1:$port/ok";
+        if (!\Toolbox::isUrlSafe($allowed)) {
+            self::markTestSkipped('The test instance allowlist refuses local test servers.');
+        }
+        self::assertTrue(Http::isAllowedByGlpi($allowed));
+        self::assertNotSame(Http::ERROR_ALLOWLIST, Http::checkUrl($allowed, false, true));
+        self::assertSame([], $this->requests(), 'Aucune requête pour l\'adresse refusée.');
+    }
+
     public function testRedirectIsNotFollowedAndGlpiTokensAreNeverSent(): void
     {
         $port = $this->startServer();
