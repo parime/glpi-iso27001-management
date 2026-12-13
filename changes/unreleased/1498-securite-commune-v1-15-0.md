@@ -1,0 +1,1 @@
+- CI : contrôles de sécurité communs v1.15.0 (exports CSV neutralisés, liste d'adresses autorisées de GLPI pour les appels HTTP, analyse SonarQube Cloud).
