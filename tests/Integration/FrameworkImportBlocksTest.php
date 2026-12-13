@@ -42,6 +42,8 @@ use GlpiPlugin\Grcmanager\Services\Oscal\OscalProfileImport;
  */
 final class FrameworkImportBlocksTest extends GrcmanagerIntegrationTestCase
 {
+    use ValidLoginSession;
+
     private const CUSTOM_KEY = 'grcmanager_customframework_import';
     private const PROFILE_KEY = 'grcmanager_oscal_profile_import';
 
@@ -61,6 +63,7 @@ final class FrameworkImportBlocksTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         $this->savedProfile = $_SESSION['glpiactiveprofile'];
+        $this->openValidLoginSession();
         $_POST = [];
         $_GET = [];
         $_FILES = [];
@@ -70,6 +73,7 @@ final class FrameworkImportBlocksTest extends GrcmanagerIntegrationTestCase
 
     protected function tearDown(): void
     {
+        $this->restoreLoginSession();
         $_SESSION['glpiactiveprofile'] = $this->savedProfile;
         $_POST = [];
         $_GET = [];

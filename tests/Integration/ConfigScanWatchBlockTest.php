@@ -34,6 +34,8 @@ use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
  */
 final class ConfigScanWatchBlockTest extends GrcmanagerIntegrationTestCase
 {
+    use ValidLoginSession;
+
     /** @var array<string, mixed> */
     private array $savedProfile = [];
 
@@ -41,12 +43,14 @@ final class ConfigScanWatchBlockTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         $this->savedProfile = $_SESSION['glpiactiveprofile'];
+        $this->openValidLoginSession();
         $_POST = [];
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
     }
 
     protected function tearDown(): void
     {
+        $this->restoreLoginSession();
         $_SESSION['glpiactiveprofile'] = $this->savedProfile;
         $_POST = [];
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
@@ -83,8 +87,9 @@ final class ConfigScanWatchBlockTest extends GrcmanagerIntegrationTestCase
     public function testEachRequiredRightIsChecked(): void
     {
         $before = ConfigScanWatchSettings::relativeDir();
+        $profile = $_SESSION['glpiactiveprofile'];
         foreach (['plugin_grcmanager' => READ, 'computer' => 0, 'config' => READ] as $right => $value) {
-            $_SESSION['glpiactiveprofile'] = $this->savedProfile;
+            $_SESSION['glpiactiveprofile'] = $profile;
             $_SESSION['glpiactiveprofile'][$right] = $value;
             try {
                 self::submit(ConfigScanFolder::DEFAULT_RELATIVE, true);
