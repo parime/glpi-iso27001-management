@@ -47,11 +47,14 @@ final class PrivilegedVaultConfig
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
 
+    /** Serveurs Bitwarden acceptés. */
+    private const SERVERS = [BitwardenClient::SERVER_US, BitwardenClient::SERVER_EU, BitwardenClient::SERVER_SELF];
+
     public static function server(): string
     {
         $server = (string) (self::values()[self::SERVER_KEY] ?? BitwardenClient::SERVER_US);
 
-        return in_array($server, [BitwardenClient::SERVER_US, BitwardenClient::SERVER_EU, BitwardenClient::SERVER_SELF], true)
+        return in_array($server, self::SERVERS, true)
             ? $server : BitwardenClient::SERVER_US;
     }
 
@@ -80,7 +83,9 @@ final class PrivilegedVaultConfig
 
     public static function isConfigured(): bool
     {
-        return self::endpoints()['api'] !== '' && BitwardenClient::isValidClientId(self::clientId()) && self::hasSecret();
+        return self::endpoints()['api'] !== ''
+            && BitwardenClient::isValidClientId(self::clientId())
+            && self::hasSecret();
     }
 
     public static function client(): BitwardenClient
@@ -110,12 +115,15 @@ final class PrivilegedVaultConfig
         #[\SensitiveParameter] string $secret,
         bool $clearSecret
     ): array {
-        $server = in_array($server, [BitwardenClient::SERVER_US, BitwardenClient::SERVER_EU, BitwardenClient::SERVER_SELF], true)
+        $server = in_array($server, self::SERVERS, true)
             ? $server : BitwardenClient::SERVER_US;
         $url = trim($url);
         $clientId = trim($clientId);
         if (
-            ($server === BitwardenClient::SERVER_SELF && BitwardenClient::normalizeBaseUrl($url, Http::allowsPrivateNetworks()) === null)
+            (
+                $server === BitwardenClient::SERVER_SELF
+                && BitwardenClient::normalizeBaseUrl($url, Http::allowsPrivateNetworks()) === null
+            )
             || ($clientId !== '' && !BitwardenClient::isValidClientId($clientId))
         ) {
             return ['saved' => false, 'changes' => []];
