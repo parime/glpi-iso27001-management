@@ -9,6 +9,16 @@
             <directory>tests/Integration</directory>
         </testsuite>
     </testsuites>
+    <!-- Périmètre de la couverture (--coverage-clover, job « Installation reelle sur GLPI (Docker) »,
+         transmise à SonarQube Cloud) : même code que sonar.sources, hors front/ (pages HTTP). -->
+    <source>
+        <include>
+            <directory>src</directory>
+            <directory>inc</directory>
+            <file>setup.php</file>
+            <file>hook.php</file>
+        </include>
+    </source>
     <!-- La suite approchait la limite de 256 Mo de PHP en CLI (247 Mo sur GLPI 12) : 1 Go, comme la
          suite lancée par les contrôles de sécurité (security.yml). -->
     <php>
