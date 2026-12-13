@@ -58,7 +58,9 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
                 `status` int NOT NULL DEFAULT 0',
         ];
         foreach ($tables as $table => $columns) {
-            $DB->doQuery("CREATE TABLE `$table` (`id` int unsigned NOT NULL AUTO_INCREMENT, $columns, PRIMARY KEY (`id`))");
+            $DB->doQuery(
+                "CREATE TABLE `$table` (`id` int unsigned NOT NULL AUTO_INCREMENT, $columns, PRIMARY KEY (`id`))"
+            );
             self::$created[] = $table;
         }
     }
@@ -148,12 +150,13 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
             }
         };
         $signed = AssetsignEvidence::ATTESTATION_SIGNED;
-        $campaign($this->mine, 'Charte 2025', '2025-01-10 09:00:00', AssetsignEvidence::CAMPAIGN_TYPE_CHARTER, [$signed]);
-        $campaign($this->mine, 'Charte 2026', '2026-01-10 09:00:00', AssetsignEvidence::CAMPAIGN_TYPE_CHARTER, [
+        $charter = AssetsignEvidence::CAMPAIGN_TYPE_CHARTER;
+        $campaign($this->mine, 'Charte 2025', '2025-01-10 09:00:00', $charter, [$signed]);
+        $campaign($this->mine, 'Charte 2026', '2026-01-10 09:00:00', $charter, [
             $signed, $signed, $signed, 0,
         ]);
         $campaign($this->mine, 'Autre campagne', '2026-02-01 09:00:00', 0, [$signed]);
-        $campaign($this->other, 'Charte autre entité', '2026-03-01 09:00:00', AssetsignEvidence::CAMPAIGN_TYPE_CHARTER, [0]);
+        $campaign($this->other, 'Charte autre entité', '2026-03-01 09:00:00', $charter, [0]);
 
         $charter = AssetsignEvidenceProvider::fetchCharterSummary();
         self::assertSame([[
@@ -171,7 +174,10 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
         $saved = $_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME] ?? null;
         try {
             $_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME] = READ;
-            self::assertStringEndsWith('/plugins/assetsign/front/campaign.php', (string) AssetsignEvidenceProvider::campaignsUrl());
+            self::assertStringEndsWith(
+                '/plugins/assetsign/front/campaign.php',
+                (string) AssetsignEvidenceProvider::campaignsUrl()
+            );
             $url = (string) AssetsignEvidenceProvider::listUrl(AssetsignEvidence::TYPE_RETURN);
             self::assertStringContainsString('/plugins/assetsign/front/assetsign.php?', $url);
             parse_str((string) parse_url($url, PHP_URL_QUERY), $query);

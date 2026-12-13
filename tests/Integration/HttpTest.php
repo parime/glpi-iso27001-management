@@ -190,7 +190,7 @@ final class HttpTest extends GrcmanagerIntegrationTestCase
         }
         // Adresses publiques littérales : acceptées sans résolution ni épinglage.
         $resolved = 'unchanged';
-        self::assertNull(Http::checkUrl('https://198.51.100.20:8443/api', true, false, $resolved));
+        self::assertNull(Http::checkUrl('https://8.8.8.8:8443/api', true, false, $resolved));
         self::assertNull($resolved);
         self::assertNull(Http::checkUrl('https://[2001:4860:4860::8888]/', false, false));
         // Réseaux internes autorisés par l'administrateur : seuls les noms locaux et IP internes passent.

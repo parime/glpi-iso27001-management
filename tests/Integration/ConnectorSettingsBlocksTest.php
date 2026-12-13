@@ -74,8 +74,12 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
             $this->savedSession[$key] = $_SESSION[$key] ?? null;
         }
         $this->savedSession['profile_id'] = $_SESSION['glpiactiveprofile']['id'] ?? null;
+        $this->savedSession['rights_update'] = $_SESSION['glpiactiveprofile']['last_rights_update'] ?? null;
         $_SESSION['valid_id'] = session_id();
         $_SESSION['glpiactiveprofile']['id'] ??= 4;
+        // Profil déjà à jour : checkValidSessionId() ne recharge pas les droits depuis la base, ce qui
+        // effacerait les droits réduits posés par un test.
+        $_SESSION['glpiactiveprofile']['last_rights_update'] = '2999-12-31 00:00:00';
         if ($DB->tableExists('glpi_users_sessions')) {
             $uid = 'phpunit-' . bin2hex(random_bytes(8));
             $DB->insert('glpi_users_sessions', [
@@ -106,6 +110,11 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         if ($this->savedSession['profile_id'] === null) {
             unset($_SESSION['glpiactiveprofile']['id']);
         }
+        if ($this->savedSession['rights_update'] === null) {
+            unset($_SESSION['glpiactiveprofile']['last_rights_update']);
+        } else {
+            $_SESSION['glpiactiveprofile']['last_rights_update'] = $this->savedSession['rights_update'];
+        }
         parent::tearDown();
     }
 
@@ -123,15 +132,16 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
         $_SESSION['glpiactiveprofile'][SectionRights::PEOPLE] = READ;
         try {
+            $secret = 'phpunit-secret';
             $posts = [
-                MantraConnectorBlock::class         => ['save_mantra' => '1', 'mantra_client_secret' => 'phpunit-secret'],
-                ZabbixConnectorBlock::class         => ['save_zabbix' => '1', 'zabbix_api_token' => 'phpunit-secret'],
-                UptimeKumaConnectorBlock::class     => ['save_uptimekuma' => '1', 'uptimekuma_api_key' => 'phpunit-secret'],
-                VirtualizationConnectorBlock::class => ['save_proxmox' => '1', 'proxmox_token_secret' => 'phpunit-secret'],
+                MantraConnectorBlock::class         => ['save_mantra' => '1', 'mantra_client_secret' => $secret],
+                ZabbixConnectorBlock::class         => ['save_zabbix' => '1', 'zabbix_api_token' => $secret],
+                UptimeKumaConnectorBlock::class     => ['save_uptimekuma' => '1', 'uptimekuma_api_key' => $secret],
+                VirtualizationConnectorBlock::class => ['save_proxmox' => '1', 'proxmox_token_secret' => $secret],
                 LogApiConnectorBlock::class         => ['save_logapi' => '1', 'logapi_platform' => 'graylog'],
                 CodeHostingConnectorBlock::class    => ['save_codesecurity' => '1', 'codesecurity_github_token' => 'x'],
-                BitwardenConnectorBlock::class      => ['save_bitwarden' => '1', 'bitwarden_secret' => 'phpunit-secret'],
-                VeeamConnectorBlock::class          => ['save_veeam' => '1', 'veeam_password' => 'phpunit-secret'],
+                BitwardenConnectorBlock::class      => ['save_bitwarden' => '1', 'bitwarden_secret' => $secret],
+                VeeamConnectorBlock::class          => ['save_veeam' => '1', 'veeam_password' => $secret],
                 MailDnsConnectorBlock::class        => ['save_dns_server' => '1', 'dns_server' => '192.0.2.53'],
                 MfaRemoteAccessBlock::class         => ['save_mfa_remote' => '1', 'mfa_remote_groups' => [1]],
             ];
@@ -184,7 +194,8 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         self::assertSame('phpunit-client', MantraConfig::clientId());
 
         // Effacement explicite du secret.
-        $this->submit(MantraConnectorBlock::class, ['mantra_clear_secret' => '1', 'mantra_client_secret' => ''] + $post);
+        $clear = ['mantra_clear_secret' => '1', 'mantra_client_secret' => ''];
+        $this->submit(MantraConnectorBlock::class, $clear + $post);
         self::assertFalse(MantraConfig::hasSecret());
         self::assertFalse(MantraConfig::isConfigured());
     }
@@ -209,11 +220,11 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         self::assertStringContainsString('name="save_zabbix"', $html);
         self::assertStringNotContainsString('zabbix-jeton-fictif', $html);
 
-        // Outil inconnu ou adresse interne : refusés, la connexion enregistrée reste.
+        // Outil inconnu, ou http:// sans adresses internes autorisées : refusés, la connexion reste.
         foreach (
             [
                 ['zabbix_nms_type' => 'unknown-tool', 'zabbix_url_host' => 'other.example.test'],
-                ['zabbix_nms_type' => 'zabbix', 'zabbix_url_host' => '127.0.0.1'],
+                ['zabbix_nms_type' => 'zabbix', 'zabbix_url_host' => 'zabbix.example.test', 'zabbix_url_http' => '1'],
             ] as $refused
         ) {
             $result = $this->submit(ZabbixConnectorBlock::class, ['save_zabbix' => '1'] + $refused);
@@ -242,7 +253,7 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         self::assertStringNotContainsString('kuma-cle-fictive', $html);
 
         $result = $this->submit(UptimeKumaConnectorBlock::class, [
-            'save_uptimekuma' => '1', 'uptimekuma_url_host' => 'localhost',
+            'save_uptimekuma' => '1', 'uptimekuma_url_host' => 'status.example.test', 'uptimekuma_url_http' => '1',
         ]);
         self::assertSame(1, $result['errors']);
         self::assertSame('https://status.example.test', UptimeKumaConfig::rawUrl());
@@ -351,7 +362,9 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         $this->submit(LogApiConnectorBlock::class, ['save_logapi_lookback' => '1', 'logapi_lookback_days' => '14']);
         self::assertSame(14, LogApiConfig::lookbackDays());
 
-        LogApiConfig::saveLastRead('elastic', ['date' => '2026-01-15 10:00:00', 'error' => '', 'hosts' => 3, 'entity' => 0]);
+        LogApiConfig::saveLastRead('elastic', [
+            'date' => '2026-01-15 10:00:00', 'error' => '', 'hosts' => 3, 'entity' => 0,
+        ]);
         self::assertSame(3, LogApiConfig::lastRead('elastic')['hosts']);
         self::assertSame('', LogApiConfig::lastRead('graylog')['date']);
 
@@ -364,7 +377,7 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         ])['saved']);
         self::assertFalse(LogApiConfig::hasSecret('elastic'));
         self::assertFalse(LogApiConfig::save('splunk', 'https://splunk.example.test', '', false, [
-            'index' => 'index avec espaces',
+            'index' => 'main;drop',
         ])['saved']);
     }
 
@@ -386,7 +399,8 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         self::assertStringNotContainsString('github-jeton-fictif', $html);
         self::assertStringNotContainsString('gitlab-jeton-fictif', $html);
         $refused = $this->submit(CodeHostingConnectorBlock::class, [
-            'save_codesecurity' => '1', 'codesecurity_gitlab_url_host' => '10.0.0.5',
+            'save_codesecurity' => '1', 'codesecurity_gitlab_url_host' => 'gitlab.example.test',
+            'codesecurity_gitlab_url_http' => '1',
         ]);
         self::assertSame(1, $refused['errors']);
         self::assertSame('https://gitlab.example.test', CodeSecurityConfig::rawGitlabUrl());
@@ -412,7 +426,8 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
                 ['bitwarden_server' => 'self', 'bitwarden_client_id' => $clientId, 'bitwarden_url_host' => ''],
             ] as $post
         ) {
-            self::assertSame(1, $this->submit(BitwardenConnectorBlock::class, ['save_bitwarden' => '1'] + $post)['errors']);
+            $result = $this->submit(BitwardenConnectorBlock::class, ['save_bitwarden' => '1'] + $post);
+            self::assertSame(1, $result['errors']);
         }
         self::assertSame('eu', PrivilegedVaultConfig::server());
         self::assertSame(['us', 'eu', 'self'], array_keys(BitwardenConnectorBlock::servers()));
@@ -445,7 +460,9 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         $result = $this->submit(MailDnsConnectorBlock::class, ['save_dns_server' => '1', 'dns_server' => '192.0.2.53']);
         self::assertSame(0, $result['errors']);
         self::assertSame('192.0.2.53', MailDomainSecurity::dnsServer());
-        $result = $this->submit(MailDnsConnectorBlock::class, ['save_dns_server' => '1', 'dns_server' => 'dns.example.test']);
+        $result = $this->submit(MailDnsConnectorBlock::class, [
+            'save_dns_server' => '1', 'dns_server' => 'dns.example.test',
+        ]);
         self::assertSame(1, $result['errors']);
         self::assertSame('192.0.2.53', MailDomainSecurity::dnsServer());
 

@@ -76,7 +76,9 @@ final class WazuhEvidenceProviderTest extends GrcmanagerIntegrationTestCase
                 `rule` text, `source_timestamp` timestamp NULL DEFAULT NULL, `is_deleted` tinyint NOT NULL DEFAULT 0',
         ];
         foreach ($tables as $table => $columns) {
-            $DB->doQuery("CREATE TABLE `$table` (`id` int unsigned NOT NULL AUTO_INCREMENT, $columns, PRIMARY KEY (`id`))");
+            $DB->doQuery(
+                "CREATE TABLE `$table` (`id` int unsigned NOT NULL AUTO_INCREMENT, $columns, PRIMARY KEY (`id`))"
+            );
             self::$created[] = $table;
         }
     }
@@ -96,7 +98,7 @@ final class WazuhEvidenceProviderTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         if (self::$created === []) {
-            $this->markTestSkipped('Le plugin Wazuh est installé sur cette instance : ses tables ne sont pas modifiées.');
+            $this->markTestSkipped('Le plugin Wazuh est installé sur cette instance : tables non modifiées.');
         }
         $this->setWazuhActive(true);
 
@@ -246,7 +248,8 @@ final class WazuhEvidenceProviderTest extends GrcmanagerIntegrationTestCase
     {
         $now = $this->freezeClock();
         $rule = static fn (int $level, string $id, array $mitre = []): string => (string) json_encode(
-            ['level' => $level, 'description' => 'phpunit rule ' . $id, 'id' => $id] + ($mitre === [] ? [] : ['mitre' => ['id' => $mitre]])
+            ['level' => $level, 'description' => 'phpunit rule ' . $id, 'id' => $id]
+                + ($mitre === [] ? [] : ['mitre' => ['id' => $mitre]])
         );
         $alert = fn (int $computer, string $date, string $json, int $deleted = 0): int
             => $this->insert(WazuhEvidence::ALERT_TABLES[0], [
