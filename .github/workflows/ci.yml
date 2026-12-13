@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:
           repository: parime/glpi-plugin-security
-          ref: v1.13.0 # meme version que security.yml
+          ref: v1.14.0 # meme version que security.yml
           path: .glpi-plugin-security
       - name: Controles lourds necessaires (fichiers modifies)
         id: heavy
@@ -367,18 +367,46 @@ jobs:
           docker exec glpi php bin/console plugin:install grcmanager --force --no-interaction
           docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
 
-      - name: Suite d'integration sur GLPI 11
+      # Issue #1501 : couverture de la suite d'integration pour SonarQube Cloud, mesuree ici seulement
+      # (GLPI 11, version principale) et pas sur GLPI 12 : meme code, un seul rapport suffit. pcov
+      # (pas Xdebug) : compile en quelques secondes par pecl avec la chaine deja presente dans
+      # l'image, et ne ralentit presque pas la suite. Charge par -d extension=pcov.so pour PHPUnit
+      # seulement : Apache et bin/console tournent sans, comme en production.
+      - name: Installe pcov (couverture de code)
+        run: docker exec -u root glpi sh -c "pecl install pcov"
+
+      - name: Suite d'integration sur GLPI 11 (avec couverture)
         # Jusqu'au 8 octobre 2026, la suite d'integration ne tournait que sur GLPI 12 : la version
         # principale du plugin n'etait verifiee que par le cycle installation/desinstallation
         # ci-dessus. Dependances de dev installees APRES les commandes console, meme precaution que
         # le job GLPI 12 (collision possible avec la symfony/console de GLPI).
+        # pcov limite au dossier du plugin, sans vendor/ ni tests/ ; perimetre du rapport : balise
+        # <source> de phpunit-integration.xml.dist. memory_limit 3G (au lieu du 1G de ce fichier) :
+        # le rapport clover de tout src/ s'ajoute a la memoire de la suite.
         run: |
           docker exec glpi sh -c '
             export COMPOSER_HOME=/tmp/composer-home
             cd /var/www/glpi/plugins/grcmanager
             php /tmp/composer.phar install --no-interaction --prefer-dist
-            php vendor/bin/phpunit -c phpunit-integration.xml.dist
+            php -d extension=pcov.so -d pcov.enabled=1 \
+              -d pcov.directory=/var/www/glpi/plugins/grcmanager \
+              -d "pcov.exclude=~/(vendor|tests)/~" \
+              vendor/bin/phpunit -c phpunit-integration.xml.dist -d memory_limit=3G \
+              --coverage-clover /tmp/grcmanager-clover.xml
           '
+
+      - name: Recupere le rapport de couverture (clover)
+        if: ${{ !cancelled() }}
+        run: docker cp glpi:/tmp/grcmanager-clover.xml coverage-clover.xml || echo "::warning::rapport de couverture absent"
+
+      - name: Publie le rapport de couverture pour SonarQube Cloud
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
+        with:
+          name: coverage-integration-grcmanager
+          path: coverage-clover.xml
+          if-no-files-found: ignore
+          retention-days: 3
 
       # Issue #146 : PHPStan sur TOUT le plugin (inc/, front/, src/), avec les sources de GLPI de
       # ce conteneur ; le job « PHP quality » n'analyse que les services en PHP pur. Sans base
@@ -575,3 +603,26 @@ jobs:
       - name: Logs GLPI (en cas d'echec)
         if: failure()
         run: docker logs glpi --tail 200
+
+  # Analyse SonarQube Cloud (parime/glpi-plugin-security#62) : fiabilite, securite, maintenabilite,
+  # doublons et couverture. Couverture : tests unitaires (lances par le workflow commun, pcov) et
+  # suite d'integration du job real-glpi-install (vrai GLPI 11, pcov), rapport clover transmis en
+  # artefact de la meme execution, d'ou ce job dans ci.yml plutot que dans un workflow a part
+  # (issue #1501). Reglages : sonar-project.properties. Sans secret SONAR_TOKEN (avant la
+  # configuration, PR d'un fork, Dependabot), le job passe en vert avec un avis, sans analyse.
+  # Job real-glpi-install saute (PR de documentation seule) : analyse sans couverture
+  # d'integration, sans effet sur le nouveau code (aucune ligne de code modifiee).
+  sonar:
+    needs: real-glpi-install
+    if: ${{ !cancelled() }}
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.14.0 # meme version que security.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      php-version: '8.2'
+      # Les notifications par langue lisent les .mo, non versionnes (#985) : meme preparation que
+      # le job tests.
+      setup-command: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext && python3 tools/build_locales.py
+      unit-command: vendor/bin/phpunit --testsuite unit
+      coverage-artifacts: coverage-integration-*
+      coverage-source-root: /var/www/glpi/plugins/grcmanager

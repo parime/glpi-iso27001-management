@@ -346,7 +346,9 @@ class SentinelOneAlert extends SentinelOneAlertBase
                 if ($finding === null) {
                     continue;
                 }
-                $key = sha1(implode('|', [
+                // Issue #1498 : clé d'unicité des vulnérabilités déjà importées (colonne unicity),
+                // pas une empreinte de sécurité ; la changer dupliquerait les lignes existantes.
+                $key = sha1(implode('|', [ // NOSONAR : clé de dédoublonnage
                     $finding['cve'], $finding['endpoint_id'], $finding['endpoint_name'],
                     $finding['application'], $finding['version'],
                 ]));

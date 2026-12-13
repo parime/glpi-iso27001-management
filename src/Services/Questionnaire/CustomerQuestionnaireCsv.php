@@ -262,7 +262,11 @@ final class CustomerQuestionnaireCsv
             return 'c:' . mb_substr($code, 0, self::MAX_CODE_LENGTH);
         }
 
-        return 'q:' . sha1(trim((string) preg_replace('/\s+/u', ' ', AnswerLibraryRules::fold($question))));
+        $text = trim((string) preg_replace('/\s+/u', ' ', AnswerLibraryRules::fold($question)));
+
+        // Issue #1498 : clé de réimport d'une question (colonne match_key), pas une empreinte de
+        // sécurité ; la changer dupliquerait les questions des questionnaires déjà importés.
+        return 'q:' . sha1($text); // NOSONAR : clé de rapprochement non sécuritaire
     }
 
     /**
