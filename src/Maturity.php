@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use CronTask;
+use Glpi\DBAL\QuerySubQuery;
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
@@ -137,7 +138,11 @@ class Maturity extends CommonGLPI
         global $DB;
 
         $today = date('Y-m-d');
-        $byTheme = self::soaByTheme();
+        // Issue #1559 : chaque composante suit le droit de sa rubrique et les entités de la session ;
+        // une composante que la personne ne lit pas est écartée (son poids est réparti sur les autres)
+        // et une pénalité qu'elle ne lit pas compte pour zéro. Hors session (tâche planifiée), tout.
+        $soaReadable = self::readable((bool) Control::canView());
+        $byTheme = $soaReadable ? self::soaByTheme() : [];
         $soa = [];
         $themes = [];
         foreach ($byTheme as $theme => $statuses) {
@@ -163,46 +168,67 @@ class Maturity extends CommonGLPI
             $isms[$key] = ($isms[$key] ?? 0) + (int) $row['c'];
         }
 
-        $evidenceTotal = countElementsInTable('glpi_plugin_grcmanager_evidences');
-        $evidenceValid = countElementsInTable('glpi_plugin_grcmanager_evidences', ['OR' => [
-            ['valid_until' => null],
-            ['valid_until' => ['>=', $today]],
-        ]]);
+        $evidenceReadable = self::readable((bool) Evidence::canView());
+        $evidenceTable = Evidence::getTable();
+        $evidenceTotal = $evidenceReadable
+            ? countElementsInTable($evidenceTable, EntityPerimeter::criteria($evidenceTable)) : 0;
+        $evidenceValid = $evidenceReadable ? countElementsInTable($evidenceTable, array_merge([
+            'OR' => [
+                ['valid_until' => null],
+                ['valid_until' => ['>=', $today]],
+            ],
+        ], EntityPerimeter::criteria($evidenceTable))) : 0;
         // Issue #536 : audits et non-conformités des entités de la session.
-        $recentAudits = countElementsInTable(Audit::getTable(), array_merge([
+        $auditReadable = self::readable((bool) Audit::canView());
+        $recentAudits = $auditReadable ? countElementsInTable(Audit::getTable(), array_merge([
             'status'      => 'completed',
             'actual_date' => ['>=', date('Y-m-d', strtotime('-12 months'))],
-        ], EntityPerimeter::criteria(Audit::getTable())));
-        $trainingEligible = countElementsInTable('glpi_plugin_grcmanager_trainings_users', [
+        ], EntityPerimeter::criteria(Audit::getTable()))) : 0;
+        $trainingReadable = self::readable((bool) Training::canView());
+        // Participations aux formations des entités de la session.
+        $trainings = ['plugin_grcmanager_trainings_id' => new QuerySubQuery([
+            'SELECT' => 'id',
+            'FROM'   => Training::getTable(),
+            'WHERE'  => EntityPerimeter::criteria(Training::getTable()),
+        ])];
+        $trainingEligible = $trainingReadable ? countElementsInTable('glpi_plugin_grcmanager_trainings_users', [
             'completion_status' => ['<>', 'exempted'],
-        ]);
-        $trainingDone = countElementsInTable('glpi_plugin_grcmanager_trainings_users', [
+        ] + $trainings) : 0;
+        $trainingDone = $trainingReadable ? countElementsInTable('glpi_plugin_grcmanager_trainings_users', [
             'completion_status' => 'completed',
-        ]);
-        $capaOverdue = countElementsInTable(Nonconformity::getTable(), array_merge([
-            'NOT'      => ['status' => Nonconformity::CLOSED_STATUSES],
-            'due_date' => ['<', $today],
-        ], EntityPerimeter::criteria(Nonconformity::getTable())));
-        $incidentsOpen = countElementsInTable(PluginGrcmanagerSecurityIncident::getTable(), [
+        ] + $trainings) : 0;
+        $capaOverdue = self::readable((bool) Nonconformity::canView())
+            ? countElementsInTable(Nonconformity::getTable(), array_merge([
+                'NOT'      => ['status' => Nonconformity::CLOSED_STATUSES],
+                'due_date' => ['<', $today],
+            ], EntityPerimeter::criteria(Nonconformity::getTable())))
+            : 0;
+        // Incidents : lecture de tous les incidents (pas seulement les siens) et entités de la session.
+        $incidentTable = PluginGrcmanagerSecurityIncident::getTable();
+        $allIncidents = (bool) Session::haveRight(
+            PluginGrcmanagerSecurityIncident::$rightname,
+            PluginGrcmanagerSecurityIncident::READALL
+        );
+        $incidentsOpen = self::readable($allIncidents) ? countElementsInTable($incidentTable, array_merge([
             'is_deleted'  => 0,
             'is_exercise' => 0,
             'NOT'         => ['status' => array_merge(
                 PluginGrcmanagerSecurityIncident::getSolvedStatusArray(),
                 PluginGrcmanagerSecurityIncident::getClosedStatusArray()
             )],
-        ]);
+        ], EntityPerimeter::criteria($incidentTable))) : 0;
 
         return [
             'components' => [
-                'soa'      => MaturityScore::implementationRate($soa),
+                'soa'      => $soaReadable ? MaturityScore::implementationRate($soa) : null,
                 // Issue #403 : sans ISO 27001, composante écartée (son poids est réparti sur les autres).
                 'isms'     => FrameworkConfig::isEnabled(FrameworkSelection::ISO27001)
                     ? MaturityScore::implementationRate($isms)
                     : null,
-                'evidence' => MaturityScore::rate($evidenceValid, $evidenceTotal),
+                'evidence' => $evidenceReadable ? MaturityScore::rate($evidenceValid, $evidenceTotal) : null,
                 // L'audit interne est une exigence (9.2) : son absence compte pour zéro.
-                'audit'    => $recentAudits > 0 ? 100.0 : 0.0,
-                'training' => MaturityScore::rate($trainingDone, $trainingEligible),
+                'audit'    => $auditReadable ? ($recentAudits > 0 ? 100.0 : 0.0) : null,
+                'training' => $trainingReadable ? MaturityScore::rate($trainingDone, $trainingEligible) : null,
             ],
             'penalties'  => ['capa_overdue' => $capaOverdue, 'incidents_open' => $incidentsOpen],
             'themes'     => $themes,
@@ -216,6 +242,15 @@ class Maturity extends CommonGLPI
                 'training_done'   => $trainingDone,
             ],
         ];
+    }
+
+    /**
+     * Issue #1559 : une donnée d'une rubrique n'entre dans le calcul que si la personne connectée la
+     * lit ; hors session (tâche planifiée), tout est compté.
+     */
+    private static function readable(bool $right): bool
+    {
+        return !EntityPerimeter::hasSession() || $right;
     }
 
     /**

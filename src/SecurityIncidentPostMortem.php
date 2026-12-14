@@ -159,7 +159,8 @@ class SecurityIncidentPostMortem extends CommonGLPI
         foreach ((new PluginGrcmanagerSecurityIncident_Item())->find($byIncident) as $row) {
             $itemtype = (string) $row['itemtype'];
             $item = is_a($itemtype, CommonDBTM::class, true) ? new $itemtype() : null;
-            if ($item !== null && $item->getFromDB((int) $row['items_id']) && $item->canViewItem()) {
+            // Issue #1559 : droit de lecture du type (can()) et entité, pas la seule entité.
+            if ($item !== null && $item->can((int) $row['items_id'], READ)) {
                 $assets[] = $itemtype::getTypeName(1) . ' ' . $item->getName();
             }
         }
