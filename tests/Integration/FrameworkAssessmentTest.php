@@ -179,6 +179,28 @@ final class FrameworkAssessmentTest extends GrcmanagerIntegrationTestCase
     }
 
     /**
+     * Issue #1500 : « Conforme + » est enregistré tel quel et compte comme conforme.
+     */
+    public function testCompliantPlusIsKeptAndCountsAsCompliant(): void
+    {
+        $key = $this->customFramework('PHPUnit maturité démo', [
+            'DEMO-01' => CustomRequirement::STATUS_COMPLIANT_PLUS,
+            'DEMO-02' => CustomRequirement::STATUS_COMPLIANT,
+            'DEMO-03' => CustomRequirement::STATUS_NON_COMPLIANT,
+            'DEMO-04' => CustomRequirement::STATUS_NOT_APPLICABLE,
+        ]);
+        $id = (int) substr($key, strlen(CustomFrameworkCatalog::KEY_PREFIX));
+        $saved = array_column(CustomFramework::getRequirements($id), 'status', 'code');
+        $this->assertSame(CustomRequirement::STATUS_COMPLIANT_PLUS, $saved['DEMO-01']);
+
+        $assessment = FrameworkAssessment::assessAll(FrameworkAssessment::controls(date('Y-m-d')))
+            ['PHPUnit maturité démo'];
+        $this->assertSame(3, $assessment['applicable']);
+        $this->assertSame(2, $assessment['compliant'], 'Conforme + et Conforme.');
+        $this->assertSame(['DEMO-03'], array_column($assessment['gaps'], 'code'));
+    }
+
+    /**
      * Issue #789 : NIS2 est évalué sur ses propres exigences (articles 20, 21 et 23), leur état
      * déduit des mesures de l'Annexe A reliées, tant qu'ISO 27001 est activé.
      */

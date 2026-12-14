@@ -150,7 +150,6 @@ foreach (PilotageCards::customFrameworkFilters() as [$filterKey, $covers]) {
 }
 $active = array_sum($counts);
 $assessed = $active - $counts[CustomRequirement::STATUS_NONE];
-$applicable = $active - $counts[CustomRequirement::STATUS_NOT_APPLICABLE] - $counts[CustomRequirement::STATUS_NONE];
 
 // Issue #1047 : l'auto-évaluation des exigences est rangée avec l'évaluation par référentiel
 // (Réglementations) ; la création et l'import sont dans la configuration.
@@ -170,10 +169,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/custom_framework_form.html
     'counts'          => $counts,
     'active'          => $active,
     'assessed'        => $assessed,
-    'self_rate'       => $applicable > 0
-        ? (int) round(100 * ($counts[CustomRequirement::STATUS_COMPLIANT]
-            + 0.5 * $counts[CustomRequirement::STATUS_PARTIAL]) / $applicable)
-        : null,
+    'self_rate'       => FrameworkAssessmentRules::customSelfRate($counts),
     'assessment'      => $assessment,
     'imported'        => $framework->fields['date_import'] !== null
         ? Html::convDateTime((string) $framework->fields['date_import']) : '',
