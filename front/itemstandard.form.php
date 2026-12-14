@@ -28,9 +28,10 @@ $itemtype = (string) ($_POST['itemtype'] ?? '');
 if (!isset($_POST['update_standards']) || !in_array($itemtype, ItemStandard::ITEMTYPES, true)) {
     throw new BadRequestHttpException();
 }
-$item = new $itemtype();
+// Type limité aux classes communes ci-dessus ; objet construit par GLPI.
+$item = getItemForItemtype($itemtype);
 $id = (int) ($_POST['items_id'] ?? 0);
-if (!$item->getFromDB($id) || !$item->canUpdateItem() || !$item::canUpdate()) {
+if (!$item instanceof CommonDBTM || !$item->getFromDB($id) || !$item->canUpdateItem() || !$item::canUpdate()) {
     throw new AccessDeniedHttpException();
 }
 if (ItemStandardTab::save($item, array_map('strval', (array) ($_POST['standards'] ?? [])))) {

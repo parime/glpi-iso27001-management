@@ -30,7 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  * coche les normes auxquelles elle a accès ; les autres normes de l'objet sont affichées sans être
  * modifiables (ItemStandardRules). Enregistré par front/itemstandard.form.php.
  */
-final class ItemStandardTab extends CommonGLPI
+class ItemStandardTab extends CommonGLPI
 {
     public static function getTypeName($nb = 0)
     {
@@ -44,7 +44,7 @@ final class ItemStandardTab extends CommonGLPI
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!self::concerns($item) || StandardRights::granted() === []) {
+        if (!$item instanceof CommonDBTM || !self::concerns($item) || StandardRights::granted() === []) {
             return '';
         }
         $count = (bool) ($_SESSION['glpishow_count_on_tabs'] ?? false)
@@ -59,7 +59,7 @@ final class ItemStandardTab extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!self::concerns($item) || !$item->canViewItem()) {
+        if (!$item instanceof CommonDBTM || !self::concerns($item) || !$item->canViewItem()) {
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/item_standards.html.twig', self::tabData($item));
@@ -68,10 +68,9 @@ final class ItemStandardTab extends CommonGLPI
     }
 
     /** Objet commun déjà enregistré. */
-    private static function concerns(CommonGLPI $item): bool
+    private static function concerns(CommonDBTM $item): bool
     {
-        return $item instanceof CommonDBTM
-            && in_array($item::class, ItemStandard::ITEMTYPES, true)
+        return in_array($item::class, ItemStandard::ITEMTYPES, true)
             && !$item->isNewItem();
     }
 

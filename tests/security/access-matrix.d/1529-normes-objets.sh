@@ -5,6 +5,7 @@
 #   montre que le sien ; il ne peut pas rattacher un audit a une norme qu'il n'a pas ;
 # - iso-smsi (audits + SMSI) : l'inverse ;
 # - iso-dpo (RGPD seul) : registre des traitements ouvert, audits refuses.
+# Enregistrement des normes : front/itemstandard.form.php (session, CSRF, droit de modifier l'objet).
 # Le reglage du jeu de donnees (SMSI et RGPD) est remis a la fin.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
 # shellcheck source=../section-only-profile.sh
