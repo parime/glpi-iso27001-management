@@ -91,6 +91,13 @@ final class SectionRights
     public const CONTROL = 'plugin_grcmanager_control';
 
     /**
+     * Issue #1481 : rubrique « Réglementations » : page des référentiels, évaluation des autres
+     * référentiels, registres ReCyF, ACN et DL 125/2025, référentiels personnalisés et leurs
+     * exigences. Repris du droit commun du SMSI.
+     */
+    public const REGULATION = 'plugin_grcmanager_regulation';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -128,6 +135,10 @@ final class SectionRights
                 'Security controls (SoA, control tests and blockers, waivers, control evidence, DORA register)',
                 'grcmanager'
             ),
+            self::REGULATION => __(
+                'Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -140,7 +151,7 @@ final class SectionRights
     {
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
-            self::CONTROL,
+            self::CONTROL, self::REGULATION,
         ];
     }
 
