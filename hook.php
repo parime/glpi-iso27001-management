@@ -902,6 +902,13 @@ function plugin_grcmanager_restricted_documents_where(array $params): array
         return [$params[0], \GlpiPlugin\Grcmanager\SecurityIncidentTeam::restrictSearch((array) $params[1])];
     }
 
+    // Issue #1529 : objets communs filtrés par les normes de la session.
+    if (in_array($params[0] ?? '', \GlpiPlugin\Grcmanager\ItemStandard::ITEMTYPES, true)) {
+        $itemtype = (string) $params[0];
+
+        return [$itemtype, \GlpiPlugin\Grcmanager\ItemStandard::restrictSearch($itemtype, (array) $params[1])];
+    }
+
     return \GlpiPlugin\Grcmanager\RestrictedDocument::addDefaultWhere($params);
 }
 

@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Html;
 use KnowbaseItem_Item;
 use Session;
@@ -54,6 +55,9 @@ use Session;
  */
 class Policy extends PolicyBase
 {
+    // Issue #1529 : filtré par les normes de la session (ItemStandard).
+    use StandardFilteredTrait;
+
     public const RIGHTNAME = SectionRights::POLICY;
 
     /** Issue #775, lot 2 : bouton « Enregistrer la revue » d'une procédure d'exploitation. */
@@ -653,6 +657,8 @@ class Policy extends PolicyBase
 
     public function cleanDBonPurge()
     {
+        // Issue #1529 : rattachements aux normes.
+        ItemStandard::forget(static::class, (int) $this->getID());
         PolicyAcknowledgement::purgePolicy($this->getID());
         PolicyVersion::purgePolicy($this->getID());
         // Issue #703 : plus citée par le registre NIS2 Italia - ACN.

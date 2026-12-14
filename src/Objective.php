@@ -22,6 +22,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ObjectiveBase;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Session;
 
 /**
@@ -55,6 +56,9 @@ use Session;
  */
 class Objective extends ObjectiveBase
 {
+    // Issue #1529 : filtré par les normes de la session (ItemStandard).
+    use StandardFilteredTrait;
+
     public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     public static function getTable($classname = null)
