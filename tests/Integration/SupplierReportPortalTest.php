@@ -212,10 +212,12 @@ final class SupplierReportPortalTest extends GrcmanagerIntegrationTestCase
         foreach (Rules::KINDS as $kind) {
             $this->assertArrayHasKey($kind, SupplierReport::kindStyles());
         }
-        foreach ([
+        foreach (
+            [
             Rules::STATUS_NEW, Rules::STATUS_RISK_CREATED, Rules::STATUS_INCIDENT_CREATED, Rules::STATUS_MERGED,
             Rules::STATUS_REJECTED,
-        ] as $status) {
+            ] as $status
+        ) {
             $this->assertArrayHasKey($status, SupplierReport::statusStyles());
         }
 
