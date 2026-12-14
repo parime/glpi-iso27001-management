@@ -76,6 +76,13 @@ final class SectionRights
     public const IMPROVEMENT = 'plugin_grcmanager_improvement';
 
     /**
+     * Issue #1481 : rubrique « Politiques et procédures » : politiques, modèles, versions et
+     * approbations, campagnes de prise de connaissance, procédures d'exploitation, couverture des
+     * mesures par les politiques, applications approuvées. Repris du droit commun du SMSI.
+     */
+    public const POLICY = 'plugin_grcmanager_policy';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -104,6 +111,11 @@ final class SectionRights
                     . 'management reviews)',
                 'grcmanager'
             ),
+            self::POLICY => __(
+                'Policies and procedures (policies, templates, approvals, acknowledgements, operating procedures, '
+                    . 'approved applications)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -114,7 +126,7 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT];
+        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY];
     }
 
     /**
