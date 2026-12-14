@@ -501,6 +501,49 @@ class ProcessingActivity extends ProcessingActivityBase
     }
 
     /**
+     * Issue #1494 : relie à une fiche des éléments repris d'un autre registre (ajout seulement, aucun
+     * lien retiré). Il faut pouvoir modifier la fiche et lire chaque élément ; un type hors de la
+     * liste des éléments reliables est ignoré. Renvoie le nombre de liens créés.
+     *
+     * @param list<array{itemtype: string, items_id: int}> $items
+     */
+    public static function addLinkedItems(int $activityId, array $items): int
+    {
+        global $DB;
+
+        $activity = new self();
+        if ($items === [] || !$activity->can($activityId, UPDATE)) {
+            return 0;
+        }
+        $existing = [];
+        foreach (self::getLinks($activityId) as $link) {
+            $existing[$link['itemtype'] . ':' . $link['items_id']] = true;
+        }
+        $added = 0;
+        foreach ($items as $item) {
+            $itemtype = $item['itemtype'];
+            $itemsId = $item['items_id'];
+            $key = $itemtype . ':' . $itemsId;
+            if (
+                isset($existing[$key]) || !in_array($itemtype, self::getLinkableItemtypes(), true)
+                || !self::canSeeLinkedItem($itemtype, $itemsId)
+            ) {
+                continue;
+            }
+            $DB->insert(self::ITEMS_TABLE, [
+                'plugin_grcmanager_processingactivities_id' => $activityId,
+                'itemtype'                                  => $itemtype,
+                'items_id'                                  => $itemsId,
+                'date_creation'                             => date('Y-m-d H:i:s'),
+            ]);
+            $existing[$key] = true;
+            $added++;
+        }
+
+        return $added;
+    }
+
+    /**
      * Éléments liés que l'utilisateur peut lire, avec leur nom ; le nombre des autres.
      *
      * @return array{visible: list<array{itemtype: string, type: string, name: string, url: string}>, hidden: int}
