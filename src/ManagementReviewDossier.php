@@ -400,7 +400,8 @@ class ManagementReviewDossier extends CommonGLPI
             return null;
         }
         $table = Nonconformity::getTable();
-        $scope = EntityPerimeter::criteria($table);
+        // Issue #1592 : constats des entités et des normes de la session.
+        $scope = ItemStandard::perimeter(Nonconformity::class, $table);
         $raised = [];
         foreach (Nonconformity::getFindingTypes() as $type => $label) {
             $raised[] = ['label' => $label, 'number' => countElementsInTable($table, array_merge([
@@ -468,7 +469,7 @@ class ManagementReviewDossier extends CommonGLPI
                 'WHERE'  => array_merge([
                     'status'      => 'completed',
                     'actual_date' => ['>=', $start],
-                ], [['actual_date' => ['<=', $end]]], EntityPerimeter::criteria(Audit::getTable())),
+                ], [['actual_date' => ['<=', $end]]], ItemStandard::perimeter(Audit::class, Audit::getTable())),
                 'ORDER'  => 'actual_date ASC',
             ]) as $row
         ) {
@@ -513,11 +514,11 @@ class ManagementReviewDossier extends CommonGLPI
         $statuses = Objective::getStatuses();
         $discussed = ManagementReview::getLinkedObjectiveIds((int) $review->getID());
         $objectives = [];
-        // Issue #536, lot 3 : objectifs des entités de la session.
+        // Issues #536 (lot 3) et #1592 : objectifs des entités et des normes de la session.
         foreach (
             $DB->request([
                 'FROM'  => Objective::getTable(),
-                'WHERE' => EntityPerimeter::criteria(Objective::getTable()),
+                'WHERE' => ItemStandard::perimeter(Objective::class, Objective::getTable()),
                 'ORDER' => 'title ASC',
             ]) as $row
         ) {

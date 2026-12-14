@@ -943,7 +943,8 @@ class AuditProgramme extends CommonGLPI
                 'WHERE'  => array_merge(
                     ['NOT' => ['status' => 'cancelled']],
                     self::internalCriteria(),
-                    EntityPerimeter::criteria($table)
+                    // Issue #1592 : audits des entités et des normes de la session.
+                    ItemStandard::perimeter(Audit::class, $table)
                 ),
                 'ORDER'  => 'id',
             ]) as $row

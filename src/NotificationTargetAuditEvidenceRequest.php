@@ -110,6 +110,30 @@ class NotificationTargetAuditEvidenceRequest extends NotificationTarget
         }
     }
 
+    /**
+     * Issue #1592 : la preuve déposée pour un audit rattaché à des normes ne prévient que les
+     * personnes qui ont accès à l'une d'elles. Les demandes adressées à la personne qui fournit la
+     * preuve, souvent sans droit sur le plugin, ne changent pas.
+     */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        if (
+            $event === AuditEvidenceRequest::SUBMITTED_EVENT
+            && !ItemStandard::canReceive(
+                Audit::class,
+                (int) ($this->requestFields()['plugin_grcmanager_audits_id'] ?? 0),
+                (int) ($infos['users_id'] ?? 0),
+                0,
+                true
+            )
+        ) {
+            return false;
+        }
+
+        return parent::validateSendTo($event, $infos, $notify_me, $emitter);
+    }
+
     #[Override]
     public function addDataForTemplate($event, $options = [])
     {

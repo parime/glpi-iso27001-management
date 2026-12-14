@@ -135,6 +135,11 @@ abstract class McpToolkit implements McpToolProvider
         if ($readItem && $DB->fieldExists($table, 'entities_id')) {
             $criteria[] = getEntitiesRestrictCriteria($table, '', '', $DB->fieldExists($table, 'is_recursive'));
         }
+        if (in_array($itemtype, ItemStandard::ITEMTYPES, true)) {
+            // Issue #1592 : objets communs des normes de la session, filtrés dès la requête pour
+            // que les pages restent pleines (can() les écarterait un à un).
+            $criteria[] = ItemStandard::criteria($itemtype, $table);
+        }
         $items = [];
         $scanned = 0;
         $lastId = $before;

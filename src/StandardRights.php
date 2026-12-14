@@ -99,6 +99,38 @@ final class StandardRights
     }
 
     /**
+     * Issue #1592 : normes actives auxquelles le profil $profileId donne accès, hors session
+     * (destinataires des notifications), dans l'ordre de StandardRules::KNOWN.
+     *
+     * @return list<string>
+     */
+    public static function grantedToProfile(int $profileId): array
+    {
+        global $DB;
+
+        $names = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['name'],
+                'FROM'   => 'glpi_profilerights',
+                'WHERE'  => [
+                    'profiles_id' => $profileId,
+                    'name'        => array_values(self::RIGHTS),
+                    'rights'      => ['&', READ],
+                ],
+            ]) as $row
+        ) {
+            $names[] = (string) $row['name'];
+        }
+
+        return array_values(array_filter(
+            StandardRules::KNOWN,
+            static fn (string $standard): bool => in_array(self::rightOf($standard), $names, true)
+                && ActiveStandards::isActive($standard)
+        ));
+    }
+
+    /**
      * Lignes de l'onglet des profils : une case « Accès » par norme. Les normes inactives sont
      * retirées par ActiveStandards::filterRightsRows(), comme le RGPD (issue #1531).
      *
