@@ -348,6 +348,23 @@ class AssetClassification extends AssetClassificationBase
     }
 
     /**
+     * Issue #1556 : le nombre de flux de publication vers Internet vient de la matrice des flux
+     * (registre sensible) : sans le droit de la matrice, il n'est pas montré. L'exposition retenue
+     * pour l'actif (qui règle le niveau de ses vulnérabilités) reste affichée.
+     *
+     * @param array{environment: string, exposure: string, flows: int, exposed: bool} $context
+     * @return array{environment: string, exposure: string, flows: int, exposed: bool}
+     */
+    public static function visibleContext(array $context): array
+    {
+        if (!(bool) NetworkFlow::canView()) {
+            $context['flows'] = 0;
+        }
+
+        return $context;
+    }
+
+    /**
      * Read-only summary of the asset's current C/I/D classification (or an explicit empty state if
      * it has never been classified), followed by a plain 3-dropdown edit form: same "HTML/PHP
      * manual, no JS-heavy widget" convention as every other form in this plugin (see TECH_DEBT.md).
@@ -381,11 +398,11 @@ class AssetClassification extends AssetClassificationBase
             // Issue #887 : environnement et exposition, pour le niveau des vulnérabilités.
             'environments'   => VulnerabilityContext::getEnvironmentLabels(),
             'exposures'      => VulnerabilityContext::getExposureLabels(),
-            'context'        => VulnerabilityContext::forItem(
+            'context'        => self::visibleContext(VulnerabilityContext::forItem(
                 $item->getType(),
                 (int) $item->getID(),
                 $classification ?? []
-            ),
+            )),
             'flows_url'      => Session::haveRight(NetworkFlow::RIGHTNAME, READ) ? NetworkFlow::getSearchURL() : '',
             'can_edit'       => Session::haveRight(self::$rightname, UPDATE),
             'action'         => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/assetclassification.form.php',
