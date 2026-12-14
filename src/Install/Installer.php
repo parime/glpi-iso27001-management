@@ -75,6 +75,11 @@ final class Installer
     // séparée du droit général du SMSI pour ne la donner qu'au RSSI et aux propriétaires de risques.
     public const SENSITIVE_RIGHT = 'plugin_grcmanager_sensitive';
 
+    // Issue #1511 : signalement de risques en libre-service (lecture : ses propres signalements ;
+    // création : en déposer un). Créé une seule fois par Install\ReportedRiskTables, avec lecture et
+    // création pour chaque profil existant (rien ne change pour personne), puis réglé par profil.
+    public const REPORT_RISK_RIGHT = 'plugin_grcmanager_report_risk';
+
     // Issue #375 : registre des traitements de données personnelles (RGPD). Droit à part des
     // registres sensibles : le DPO n'a pas à voir les risques ni la matrice des flux, et le RSSI
     // n'a pas d'office accès à la description des traitements.
