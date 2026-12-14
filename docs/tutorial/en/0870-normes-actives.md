@@ -43,3 +43,7 @@ for example.
 Audits, nonconformities, objectives, management reviews and policies are shared by several
 standards. An item linked to a standard is only visible to the profiles that can access it; an item
 without any link is visible to every profile that can access at least one standard.
+
+To link one of these items, open its **Standards** tab, tick the standards concerned among those you
+can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
+at least one standard.

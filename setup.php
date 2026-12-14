@@ -461,6 +461,11 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+    // Issue #1529 (lot C) : onglet « Normes » des objets communs à plusieurs normes.
+    Plugin::registerClass(
+        \GlpiPlugin\Grcmanager\ItemStandardTab::class,
+        ['addtabon' => \GlpiPlugin\Grcmanager\ItemStandard::ITEMTYPES]
+    );
     // Issue #1445 : onglet « Signalements du fournisseur » (lien sécurisé et déclarations reçues),
     // montré seulement quand la fonction est activée.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierReport::class, ['addtabon' => [Supplier::class]]);
