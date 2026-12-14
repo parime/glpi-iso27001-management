@@ -5,8 +5,3 @@ msgstr ""
 msgid "Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)"
 msgstr "Risiken (Register, gemeldete Risiken, Risikobereitschaft, Risikoindikatoren, Risikoanalysen, EBIOS RM, Schadensereignisse)"
 
-msgid "Sensitive registers (supplier risks, vulnerabilities, network flows, Active Directory audit)"
-msgstr "Sensible Register (Lieferantenrisiken, Schwachstellen, Netzwerkflüsse, Active-Directory-Audit)"
-
-msgid "Changing the size requires the right to update the plugin configuration, the risks and the sensitive registers."
-msgstr "Zum Ändern der Größe ist das Recht erforderlich, die Plugin-Konfiguration, die Risiken und die sensiblen Register zu ändern."

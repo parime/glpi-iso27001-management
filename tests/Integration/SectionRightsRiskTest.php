@@ -225,7 +225,7 @@ final class SectionRightsRiskTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central',
             Installer::RIGHT_NAME => ALLSTANDARDRIGHT, Installer::SENSITIVE_RIGHT => ALLSTANDARDRIGHT,
-            SectionRights::RISK => 0,
+            SectionRights::SUPPLIER => ALLSTANDARDRIGHT, SectionRights::RISK => 0,
         ];
         foreach (self::RISK_CLASSES as $class) {
             $this->assertFalse((bool) $class::canView(), $class);
