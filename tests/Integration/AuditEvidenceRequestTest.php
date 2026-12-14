@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\DocumentAccess;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\NotificationTargetAuditEvidenceRequest;
 use GlpiPlugin\Grcmanager\RestrictedDocument;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Audit\EvidenceRequestRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Workspace\MySpaceProvider;
 use GlpiPlugin\Grcmanager\TrainingQuiz;
@@ -489,17 +490,17 @@ final class AuditEvidenceRequestTest extends GrcmanagerIntegrationTestCase
         AuditEvidenceRequest::submit($request->getID(), $this->ids['alice']);
         $this->assertTrue($request->canUpdateItem());
 
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::AUDIT];
+        $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = READ;
         try {
             $this->assertTrue($request->canViewItem());
             $this->assertFalse($request->canUpdateItem(), 'lecture seule');
             $this->assertNotSame('', AuditEvidenceRequest::review($request->getID(), 2, Rules::DECISION_ACCEPT, ''));
             $this->assertSame(Rules::STATUS_SUBMITTED, $this->requestStatus($request->getID()));
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = 0;
             $this->assertFalse($request->canViewItem(), 'sans droit sur les audits');
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = $rights;
         }
     }
 

@@ -45,7 +45,7 @@ use Session;
  */
 class PolicyCoverage extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::POLICY;
 
     public static function getTypeName($nb = 0)
     {

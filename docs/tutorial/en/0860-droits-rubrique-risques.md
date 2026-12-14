@@ -1,4 +1,4 @@
-### Give a profile access to the risks or the suppliers only (clauses 6.1.2, 8.2 and control A.5.19)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities or the policies only (clauses 5.2, 6.1.2, 8.2, 9.2, 10 and control A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -25,3 +25,21 @@ the supplier risks, the assessments, the questionnaires, the posture and the sup
 well as the security tab of the supplier form. Also give them, in the **Management** tab of the
 profile, read access to the **Suppliers**. On upgrade, this line also takes the boxes of the
 **Sensitive registers**.
+
+For an internal auditor, the **Audits** line opens the audits, the audit programme, the auditors'
+evidence requests and the certification sampling; the certification findings also need
+**Nonconformities and improvement**, and the evidence of the controls **Security governance
+(ISMS)**. Without the **People and
+awareness** line, the audit programme shows the qualification of each auditor, without the details
+of their training. On upgrade, this line takes the boxes of **Security governance (ISMS)**.
+
+For the quality manager, the **Nonconformities and improvement** line opens the nonconformities
+and their corrective actions, the gap stock, the security objectives and the management reviews.
+Without it, the findings of an audit and the nonconformities linked to a checklist, a physical
+check or a control test are no longer shown elsewhere either. On upgrade, this line takes the boxes
+of **Security governance (ISMS)**.
+
+For the policy writer, the **Policies and procedures** line opens the policies, their templates
+and approvals, the acknowledgement campaigns, the operating procedures and the approved
+applications. Approvers and people asked to acknowledge a policy do not need it. On upgrade, this
+line takes the boxes of **Security governance (ISMS)**.

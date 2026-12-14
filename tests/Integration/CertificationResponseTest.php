@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\CertificationReadiness;
 use GlpiPlugin\Grcmanager\CertificationResponse;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules as AuditRules;
 
@@ -210,16 +211,16 @@ final class CertificationResponseTest extends GrcmanagerIntegrationTestCase
             $_SESSION['glpiparententities'] = $parents;
         }
 
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::AUDIT];
         try {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = 0;
             $this->assertFalse(CertificationResponse::canView());
             $this->assertSame('', (new CertificationResponse())->getTabNameForItem($auditA));
             ob_start();
             $this->assertFalse(CertificationResponse::displayTabContentForItem($auditA));
             ob_end_clean();
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = $rights;
         }
     }
 

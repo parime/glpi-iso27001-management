@@ -25,6 +25,10 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 // export PDF à remettre à l'auditeur à l'ouverture de l'audit suivant. Lecture seule ; audits et
 // constats des entités de la session.
 Session::checkRight(CertificationFinding::RIGHTNAME, READ);
+// Issue #1481 : les constats sont aussi des non-conformités (rubrique « Amélioration »).
+if (!CertificationFinding::canView()) {
+    throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+}
 
 $auditId = max(0, (int) ($_GET['audit'] ?? 0));
 $openOnly = !empty($_GET['open']);

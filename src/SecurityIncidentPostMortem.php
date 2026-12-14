@@ -179,9 +179,10 @@ class SecurityIncidentPostMortem extends CommonGLPI
         }
 
         $actions = [];
-        // Issue #536 : non-conformités des entités de la session.
+        // Issue #536 : non-conformités des entités de la session ; issue #1481 : sous le droit de
+        // leur rubrique.
         $findingsOf = array_merge($byIncident, EntityPerimeter::criteria(Nonconformity::getTable()));
-        foreach ((new Nonconformity())->find($findingsOf) as $row) {
+        foreach (Nonconformity::canView() ? (new Nonconformity())->find($findingsOf) : [] as $row) {
             $actions[] = [
                 'title'  => (string) $row['title'],
                 'status' => Nonconformity::getStatuses()[$row['status']] ?? $row['status'],

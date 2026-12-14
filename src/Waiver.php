@@ -170,7 +170,7 @@ class Waiver extends WaiverBase
             ),
             'groups'   => $groups,
             'controls' => AccessReview::getControlChoices(),
-            'policies' => self::getPolicyChoices(),
+            'policies' => self::getPolicyChoices((int) ($this->fields['plugin_grcmanager_policies_id'] ?? 0)),
             'approver' => (int) ($this->fields['users_id_approver'] ?? 0) > 0
                 ? getUserName((int) $this->fields['users_id_approver']) : '',
             'requester' => (int) ($this->fields['users_id_requester'] ?? 0) > 0
@@ -186,13 +186,23 @@ class Waiver extends WaiverBase
     }
 
     /**
+     * Issue #1481 : sans le droit des politiques, aucun titre ; la politique déjà liée reste choisie,
+     * désignée par son identifiant, pour qu'un enregistrement ne la retire pas.
+     *
      * @return array<int, string>
      */
-    public static function getPolicyChoices(): array
+    public static function getPolicyChoices(int $current = 0): array
     {
         global $DB;
 
         $choices = [0 => Dropdown::EMPTY_VALUE];
+        if (!Policy::canView()) {
+            if ($current > 0) {
+                $choices[$current] = sprintf(__('%1$s (ID %2$d)', 'grcmanager'), Policy::getTypeName(1), $current);
+            }
+
+            return $choices;
+        }
         foreach ($DB->request(['SELECT' => ['id', 'title'], 'FROM' => Policy::getTable()]) as $row) {
             $choices[(int) $row['id']] = (string) $row['title'];
         }
@@ -513,10 +523,13 @@ class Waiver extends WaiverBase
             'id' => 6, 'table' => Control::getTable(), 'field' => 'code',
             'name' => _x('measure', 'Annex A control', 'grcmanager'), 'datatype' => 'dropdown',
         ];
-        $tab[] = [
-            'id' => 7, 'table' => Policy::getTable(), 'field' => 'title',
-            'name' => __('Policy', 'grcmanager'), 'datatype' => 'dropdown',
-        ];
+        // Issue #1481 : titre de la politique, sous le droit de sa rubrique.
+        if (Policy::canView()) {
+            $tab[] = [
+                'id' => 7, 'table' => Policy::getTable(), 'field' => 'title',
+                'name' => __('Policy', 'grcmanager'), 'datatype' => 'dropdown',
+            ];
+        }
         $tab[] = [
             'id' => 8, 'table' => self::getTable(), 'field' => 'date_begin', 'name' => __('Start date', 'grcmanager'),
             'datatype' => 'date',

@@ -8,6 +8,7 @@ use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Install\PolicyCoverageTables;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyCoverage;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyCoverageRules as Rules;
 
 /**
@@ -136,15 +137,18 @@ final class PolicyCoverageTest extends GrcmanagerIntegrationTestCase
 
         $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'] ?? 0;
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = READ;
         try {
             $this->assertFalse(PolicyCoverage::canEditLinks());
             $this->assertSame(0, PolicyCoverage::addLinks([$ids['approved']], [$ids['a85']], ''));
             $this->assertFalse(PolicyCoverage::removeLink($linkId));
             $this->assertNotEmpty(PolicyCoverage::collect($ids['a51'])[$ids['a51']]['texts'], 'lecture permise');
             $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+            $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = 0;
             $this->assertSame([], PolicyCoverage::collect($ids['a51']));
         } finally {
             $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = $right;
         }
         $this->assertTrue(PolicyCoverage::removeLink($linkId));
         $this->assertSame([], PolicyCoverage::policyLinks($ids['approved']));

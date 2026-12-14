@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\CertificationReadiness;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules as Rules;
 use Location;
 use Supplier;
@@ -235,16 +236,16 @@ final class CertificationFindingTest extends GrcmanagerIntegrationTestCase
             $_SESSION['glpiparententities'] = $parents;
         }
 
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::AUDIT];
         try {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = READ;
             $this->assertTrue(CertificationFinding::canView());
             $this->assertFalse(Audit::canCreate(), 'lecture seule : aucun audit créé depuis la vue');
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = 0;
             $this->assertFalse(CertificationFinding::canView());
             $this->assertFalse(CertificationFinding::getMenuContent());
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = $rights;
         }
         $this->assertContains(CertificationFinding::class, Menu::sections()[Audit::class]);
     }

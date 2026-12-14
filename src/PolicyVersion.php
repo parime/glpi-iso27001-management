@@ -58,7 +58,7 @@ use User;
  */
 class PolicyVersion extends PolicyVersionBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::POLICY;
 
     public const APPROVERS_TABLE = 'glpi_plugin_grcmanager_policyversions_users';
     public const DESIGNATED_TABLE = 'glpi_plugin_grcmanager_policyapprovers';
