@@ -208,6 +208,17 @@ final class ActiveStandards
         return $rows;
     }
 
+    /**
+     * Libellé du droit commun du plugin (onglet des profils, profils prêts à l'emploi) : celui du
+     * SMSI quand ISO 27001 est active, un nom neutre sinon (ISO 9001 seule, par exemple).
+     */
+    public static function commonRightLabel(): string
+    {
+        return self::isActive(StandardRules::ISO27001)
+            ? __('Security governance (ISMS)', 'grcmanager')
+            : __('Governance, risks and compliance (common right)', 'grcmanager');
+    }
+
     /** Libellé d'une norme connue ('' sinon). */
     public static function label(string $standard): string
     {

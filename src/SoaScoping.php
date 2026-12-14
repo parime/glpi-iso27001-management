@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Install\SoaScopingTables;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
 
@@ -55,14 +56,20 @@ class SoaScoping extends CommonGLPI
         return 'ti ti-message-question';
     }
 
+    /** Issue #1531 : cadrage de la SoA, propre à ISO 27001 (ActiveStandards::checkFor()). */
+    public static function activeStandard(): string
+    {
+        return StandardRules::ISO27001;
+    }
+
     public static function canView(): bool
     {
-        return Control::canView();
+        return ActiveStandards::isActive(self::activeStandard()) && Control::canView();
     }
 
     public static function canDecide(): bool
     {
-        return Control::canView() && (bool) Session::haveRight(Control::RIGHTNAME, UPDATE);
+        return self::canView() && (bool) Session::haveRight(Control::RIGHTNAME, UPDATE);
     }
 
     public static function getSearchURL($full = true)

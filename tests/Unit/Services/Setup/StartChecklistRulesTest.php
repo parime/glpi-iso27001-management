@@ -51,6 +51,18 @@ final class StartChecklistRulesTest extends TestCase
         $this->assertCount(6, $summary['steps'], 'An unknown key adds no step.');
     }
 
+    /** Issue #1531 : sans ISO 27001, l'étape du cadrage de la SoA n'est pas proposée. */
+    public function testASkippedStepIsNeitherListedNorCounted(): void
+    {
+        $done = array_fill_keys(StartChecklistRules::STEPS, true);
+        $done['soa_scope'] = false;
+        $summary = StartChecklistRules::summarize($done, ['soa_scope']);
+        $this->assertSame(100, $summary['percent']);
+        $this->assertTrue($summary['complete']);
+        $this->assertSame(5, $summary['total']);
+        $this->assertNotContains('soa_scope', array_column($summary['steps'], 'key'));
+    }
+
     public function testTheMatrixIsValidatedOnceSavedOrChangedFromTheDefaultGrid(): void
     {
         $grid = ['rare' => ['low' => 'low']];
