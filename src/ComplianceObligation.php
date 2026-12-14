@@ -55,7 +55,7 @@ use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
  */
 class ComplianceObligation extends ComplianceObligationBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     /**
      * GLPI notification event name (see inc/notificationtargetcomplianceobligation.class.php and
