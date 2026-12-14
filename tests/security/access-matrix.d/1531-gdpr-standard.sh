@@ -11,7 +11,8 @@ case $ROLE in
       code -d "$data" "$P/config.php"
     }
     expect "normes actives : SMSI seul" 302 "$(standards iso27001)"
-    for page in processingactivity.php datasubjectrequest.php databreach.php transferassessment.php subprocessor.php \
+    for page in processingactivity.php processingactivity.import.php datasubjectrequest.php databreach.php \
+      transferassessment.php subprocessor.php \
       "processingactivity.form.php?id=$(id processing_A)"; do
       expect "RGPD inactif : $page refusee" 403 "$(code "$P/$page")"
     done

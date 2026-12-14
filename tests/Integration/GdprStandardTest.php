@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
+use GlpiPlugin\Grcmanager\Config\Block\PrivacyRegisterActorsBlock;
 use GlpiPlugin\Grcmanager\DataBreach;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Dpia;
@@ -94,6 +95,7 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
             $this->assertSame(StandardRules::GDPR, $class::activeStandard(), $class);
         }
         $this->assertNotEmpty(ProcessingActivity::getMenuContent());
+        $this->assertTrue(PrivacyRegisterActorsBlock::canView());
         $this->assertContains(Installer::GDPR_RIGHT, $this->rightFields());
         ActiveStandards::checkFor(ProcessingActivity::class);
         ActiveStandards::checkActive(StandardRules::GDPR);
@@ -121,6 +123,7 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
         }
         // Plus d'entrée de menu ni de droit dans l'onglet des profils ; le reste du plugin est intact.
         $this->assertEmpty(ProcessingActivity::getMenuContent());
+        $this->assertFalse(PrivacyRegisterActorsBlock::canView());
         $this->assertNotContains(Installer::GDPR_RIGHT, $this->rightFields());
         $this->assertContains(Installer::RIGHT_NAME, $this->rightFields());
         $this->assertSame(ProcessingActivity::class, PrivacySection::parent());

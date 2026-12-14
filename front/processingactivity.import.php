@@ -20,6 +20,9 @@ use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Export\OdsReader;
 use GlpiPlugin\Grcmanager\Services\PrivacyRegister\CnilRegisterImport;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(ProcessingActivity::class);
+
 // Issue #1494 : import d'un registre au format du modèle de la CNIL (classeur ODS). Envoi du fichier,
 // aperçu ligne par ligne, application des lignes cochées. Droit de modifier le registre des
 // traitements ; entité choisie parmi celles de la session, vérifiée à l'aperçu et à l'application.
