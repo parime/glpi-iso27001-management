@@ -44,8 +44,15 @@ TemplateRenderer::getInstance()->display('@grcmanager/dashboard_views.html.twig'
 $key = $views[$view]['key'];
 if ($view === 'perimeters') {
     // Issue #536 : consolidé de l'entité active, par entité enfant (entités de la session seules).
+    $perimeterRows = \GlpiPlugin\Grcmanager\EntityPerimeter::consolidation();
     TemplateRenderer::getInstance()->display('@grcmanager/dashboard_perimeters.html.twig', [
-        'rows'       => \GlpiPlugin\Grcmanager\EntityPerimeter::consolidation(),
+        'rows'       => $perimeterRows,
+        // Issue #1500 : taux d'auto-évaluation des référentiels personnalisés, par entité.
+        'custom_rates' => Session::haveRight(\GlpiPlugin\Grcmanager\CustomFramework::RIGHTNAME, READ)
+            ? array_filter(\GlpiPlugin\Grcmanager\CustomAssessment::perimeterRates(
+                array_map('intval', array_column($perimeterRows, 'entities_id'))
+            ))
+            : [],
         'can_risks'  => \GlpiPlugin\Grcmanager\Risk::canView(),
         'levels'     => \GlpiPlugin\Grcmanager\Risk::getRiskLevels(),
         'soa_url'    => \GlpiPlugin\Grcmanager\Control::getSearchURL(),
