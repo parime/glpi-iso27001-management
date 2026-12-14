@@ -23,6 +23,7 @@ use Appliance;
 use Computer;
 use GlpiPlugin\Grcmanager\ApprovedApplication;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\ApprovedApplication\ApprovedApplicationRules as Rules;
 use Item_SoftwareVersion;
 use Preference;
@@ -134,6 +135,7 @@ final class ApprovedApplicationTest extends GrcmanagerIntegrationTestCase
 
         $saved = $_SESSION['glpiactiveprofile'];
         $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = 0;
         $_SESSION['glpiactiveprofile'][Appliance::$rightname] = 0;
         $_SESSION['glpiactiveentities'] = array_values(array_diff($_SESSION['glpiactiveentities'], [$other]));
         $_SESSION['glpiactiveentities_string'] = self::entitiesString($_SESSION['glpiactiveentities']);
@@ -179,6 +181,7 @@ final class ApprovedApplicationTest extends GrcmanagerIntegrationTestCase
 
         $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
         $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = READ;
         try {
             ob_start();
             ApprovedApplication::displayTabContentForItem($appliance);
@@ -186,6 +189,7 @@ final class ApprovedApplicationTest extends GrcmanagerIntegrationTestCase
             $this->assertStringNotContainsString("name='status'", $html);
         } finally {
             $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = $saved;
         }
     }
 
@@ -244,6 +248,7 @@ final class ApprovedApplicationTest extends GrcmanagerIntegrationTestCase
         $savedEntities = $_SESSION['glpiactiveentities'];
         $savedActive = $_SESSION['glpiactive_entity'];
         $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = READ;
         $_SESSION['glpiactiveprofile'][Appliance::$rightname] = READ;
         $_SESSION['glpiactiveprofile'][Software::$rightname] = READ;
         $_SESSION['glpiactiveentities'] = [$entity];

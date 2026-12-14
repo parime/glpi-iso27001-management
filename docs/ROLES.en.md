@@ -52,6 +52,10 @@ organization. Allow half an hour.
      objectives, management reviews): to the quality manager or the continual improvement lead; the
      findings of an audit and the nonconformities shown by other screens also need it (issue #1481;
      on upgrade, it takes the boxes of the general right);
+   - **Policies and procedures** (policies, templates, approvals, acknowledgements, operating
+     procedures, approved applications): to the policy writer or the document manager; approvers
+     and people asked to acknowledge a policy do not need it (issue #1481; on upgrade, it takes the
+     boxes of the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

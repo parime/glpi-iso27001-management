@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques, fournisseurs, audits ou non-conformités (clauses 6.1.2, 8.2, 9.2, 10 et mesure A.5.19)
+### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités ou politiques (clauses 5.2, 6.1.2, 8.2, 9.2, 10 et mesure A.5.19)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -40,3 +40,9 @@ non-conformités et leurs actions correctives, le stock d'écarts, les objectifs
 revues de direction. Sans elle, les constats d'un audit et les non-conformités rattachées à une
 liste de contrôle, à un contrôle physique ou à un test de mesure ne sont plus montrés ailleurs non
 plus. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité (SMSI)**.
+
+Pour le rédacteur des politiques, la ligne **Politiques et procédures** ouvre les politiques,
+leurs modèles et leurs approbations, les campagnes de prise de connaissance, les procédures
+d'exploitation et les applications approuvées. Les approbateurs et les personnes invitées à prendre
+connaissance d'une politique n'en ont pas besoin. À la mise à jour, cette ligne reprend les cases
+de **Gouvernance de la sécurité (SMSI)**.

@@ -56,6 +56,10 @@ l'organisation. Compter une demi-heure.
      objectifs, revues de direction) : au responsable qualité ou au pilote de l'amélioration
      continue ; les constats d'un audit et les non-conformités montrées par d'autres écrans le
      demandent aussi (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Politiques et procédures** (politiques, modèles, approbations, prises de connaissance,
+     procédures d'exploitation, applications approuvées) : au rédacteur des politiques ou au
+     responsable documentaire ; les approbateurs et les personnes invitées à prendre connaissance
+     n'en ont pas besoin (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;
