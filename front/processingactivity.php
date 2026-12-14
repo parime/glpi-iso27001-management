@@ -33,7 +33,7 @@ Session::checkRight(ProcessingActivity::$rightname, READ);
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('processingactivity');
 
-// Export du registre pour l'autorité de contrôle (PDF) et pour un tableur (CSV).
+// Export du registre pour l'autorité de contrôle (PDF), pour un tableur (CSV) et au format CNIL (ODS).
 TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', [
     'buttons' => [
         [
@@ -46,6 +46,12 @@ TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', 
             'url'   => ProcessingActivity::getExportURL('csv'),
             'icon'  => 'ti-file-type-csv',
             'label' => __('Export CSV', 'grcmanager'),
+        ],
+        // Issue #1494 : registre au format du modèle de la CNIL (classeur ODS).
+        [
+            'url'   => ProcessingActivity::getExportURL('ods'),
+            'icon'  => 'ti-file-spreadsheet',
+            'label' => __('Export in the CNIL format (ODS)', 'grcmanager'),
         ],
     ],
 ]);

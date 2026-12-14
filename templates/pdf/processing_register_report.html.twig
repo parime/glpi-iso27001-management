@@ -25,6 +25,22 @@
   <tr><td>{{ __('Processing activities in the register', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ rows|length }}</td></tr>
 </table>
 
+{# Issue #1494 : responsable, représentant et DPO, en tête du registre comme dans le modèle de la CNIL. #}
+{% for role, label in actor_roles|default({}) %}
+  {% set actor = actors[role]|default({}) %}
+  {% set filled = actor|filter(v => v is not empty) %}
+  {% if filled is not empty %}
+    <h3>{{ label }}</h3>
+    <table class="grcmanager-pdf-summary">
+      {% for field, field_label in actor_fields %}
+        {% if actor[field] is not empty %}
+          <tr><td>{{ field_label }}</td><td>{{ actor[field]|nl2br }}</td></tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endfor %}
+
 {% for row in rows %}
   <h2>{{ row.reference ? row.reference ~ ' - ' : '' }}{{ row.name }}</h2>
   <table class="grcmanager-pdf-table">
