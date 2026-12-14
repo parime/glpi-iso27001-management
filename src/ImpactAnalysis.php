@@ -40,9 +40,9 @@ use Session;
  */
 class ImpactAnalysis extends CommonGLPI
 {
-    // Carte des dépendances et des points de défaillance : registre sensible, voir
-    // Installer::SENSITIVE_RIGHT.
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    // Carte des dépendances et des points de défaillance : droit de la rubrique
+    // « Risques » (issue #1481, repris du droit des registres sensibles).
+    public const RIGHTNAME = SectionRights::RISK;
 
     public static function getTypeName($nb = 0)
     {

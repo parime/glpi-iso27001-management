@@ -575,6 +575,13 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CompetenceMatrix::class, [
         'addtabon' => [User::class, Preference::class],
     ]);
+    // Issue #1511 : le droit de signalement en libre-service vaut aussi pour les profils de
+    // l'interface simplifiée. Sans cette déclaration, GLPI (Profile::cleanProfile()) retire de leur
+    // session tout droit qui n'est pas dans sa liste : un profil Self-Service ne pourrait jamais
+    // signaler, même avec le droit coché.
+    if (!in_array(\GlpiPlugin\Grcmanager\Install\Installer::REPORT_RISK_RIGHT, Profile::$helpdesk_rights, true)) {
+        Profile::$helpdesk_rights[] = \GlpiPlugin\Grcmanager\Install\Installer::REPORT_RISK_RIGHT;
+    }
     // Issue #538 : dans l'interface simplifiée, une entrée « GRC Manager » mène l'auditeur à son
     // espace (accès en vigueur à un audit), ou la personne à ses demandes de preuves en attente.
     if (Session::getCurrentInterface() === 'helpdesk') {

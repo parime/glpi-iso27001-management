@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\InstallCycle;
 
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -114,6 +115,11 @@ final class InstallCycleTest extends TestCase
         // installation sont d'ordinaire deux requêtes, ici un seul processus.
         global $DB;
         $DB->clearSchemaCache();
+
+        // Une requête qui démarre entre la désinstallation et la réinstallation (tâche planifiée de
+        // GLPI) initialise le plugin sans ses tables : une exception ferait désactiver le plugin.
+        $this->assertSame(SecurityIncidentModuleConfig::DEFAULTS, SecurityIncidentModuleConfig::load());
+        plugin_init_grcmanager();
 
         $this->assertTrue(plugin_grcmanager_install());
         $this->assertSame($tables, self::tables());

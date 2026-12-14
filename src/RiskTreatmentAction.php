@@ -58,8 +58,8 @@ use Session;
  */
 class RiskTreatmentAction extends RiskTreatmentActionBase
 {
-    // Registre sensible : droit dédié, voir Installer::SENSITIVE_RIGHT.
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    // Issue #1481 : droit de la rubrique « Risques » (repris du droit des registres sensibles).
+    public const RIGHTNAME = SectionRights::RISK;
 
     /**
      * GLPI notification event name (see inc/notificationtargetrisktreatmentaction.class.php and

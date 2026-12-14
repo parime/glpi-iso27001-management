@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Dashboard;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Nis2Readiness;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Readiness\CertificationReadinessRules as Base;
@@ -124,8 +125,8 @@ final class Nis2ReadinessTest extends GrcmanagerIntegrationTestCase
 
     public function testCriteriaOutsideTheRightsAreLockedAndNotCounted(): void
     {
-        $sensitive = $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] ?? 0;
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = 0;
+        $sensitive = $_SESSION['glpiactiveprofile'][SectionRights::RISK] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $report = Nis2Readiness::report();
             $criteria = array_column($report['steps'], null, 'key');
@@ -137,7 +138,7 @@ final class Nis2ReadinessTest extends GrcmanagerIntegrationTestCase
             );
             $this->assertNotSame('risk', $report['summary']['next']['key'] ?? null);
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = $sensitive;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $sensitive;
         }
     }
 

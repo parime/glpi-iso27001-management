@@ -41,7 +41,7 @@ use Session;
  */
 class RiskTrajectory extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     private const SORT_ORDER = [Rules::STATE_LATE => 0, Rules::STATE_ON_TRACK => 1, Rules::STATE_AHEAD => 2];
 

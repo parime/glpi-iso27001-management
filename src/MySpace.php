@@ -74,7 +74,9 @@ class MySpace extends CommonGLPI
             return false;
         }
         $hasRight = (bool) Session::haveRight('plugin_grcmanager', READ)
-            || (bool) Session::haveRight('plugin_grcmanager_sensitive', READ);
+            || (bool) Session::haveRight('plugin_grcmanager_sensitive', READ)
+            // Issue #1481 : le registre des risques a son propre droit.
+            || (bool) Session::haveRight(SectionRights::RISK, READ);
         if (!$hasRight && self::pendingCount() === 0) {
             return false;
         }
@@ -193,8 +195,8 @@ class MySpace extends CommonGLPI
             'rows'         => $rows,
             'summary'      => MySpaceRules::summary($items),
             'horizon_days' => MySpaceRules::HORIZON_DAYS,
-            // Issue #872 : signaler un risque, ouvert à toute personne.
-            'report_url'   => ReportedRisk::getMineURL(),
+            // Issue #872 : signaler un risque (issue #1511 : avec le droit de signalement seulement).
+            'report_url'   => ReportedRisk::canReportRisk() ? ReportedRisk::getMineURL() : '',
             // Issue #618 : absences en cours où la personne décide pour le compte d'un titulaire.
             'delegations'  => Delegation::activeFor($usersId),
             // Issue #1414 : activités et rôles de la personne dans la matrice, à confirmer.

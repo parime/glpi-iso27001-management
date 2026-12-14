@@ -50,9 +50,13 @@ class Profile extends CommonGLPI
         if (!self::canManage($item)) {
             return false;
         }
+        $helpdesk = ($item->fields['interface'] ?? '') === 'helpdesk';
         TemplateRenderer::getInstance()->display('@grcmanager/profile_rights.html.twig', [
             'item'     => $item,
-            'rights'   => self::getRightsMatrix(),
+            // Issue #1511 : un profil de l'interface simplifiée ne reçoit que le droit de signalement
+            // (GLPI retire de sa session tout autre droit du plugin).
+            'rights'   => $helpdesk ? self::getHelpdeskRightsMatrix() : self::getRightsMatrix(),
+            'helpdesk' => $helpdesk,
             // Issue #1478 : rubriques qui ont leur propre ligne, citées dans l'encadré d'aide.
             'sections' => array_values(SectionRights::all()),
         ]);
@@ -70,6 +74,16 @@ class Profile extends CommonGLPI
     public static function getRightsMatrix(): array
     {
         return array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows());
+    }
+
+    /**
+     * Issue #1511 : lignes proposées à un profil de l'interface simplifiée.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function getHelpdeskRightsMatrix(): array
+    {
+        return [self::reportRiskRow()];
     }
 
     /**
@@ -133,6 +147,21 @@ class Profile extends CommonGLPI
     }
 
     /**
+     * Issue #1511 : signalement de risques en libre-service. Lecture : ouvrir « Mes signalements de
+     * risques » ; création : en envoyer un. Seule ligne proposée aux profils de l'interface simplifiée.
+     *
+     * @return array<string, mixed>
+     */
+    private static function reportRiskRow(): array
+    {
+        return [
+            'rights' => [READ => __('Read'), CREATE => __('Create')],
+            'label'  => __('Submit and view own self-service risk reports', 'grcmanager'),
+            'field'  => Installer::REPORT_RISK_RIGHT,
+        ];
+    }
+
+    /**
      * Registres et fonctions à droit dédié (registres sensibles, continuité, RGPD, résultats
      * nominatifs, canal d'alerte, incidents de sécurité).
      *
@@ -141,9 +170,12 @@ class Profile extends CommonGLPI
     private static function dedicatedRows(): array
     {
         return [
+            self::reportRiskRow(),
             [
-                // Registres sensibles : registre des risques et risques fournisseurs, plans de
-                // traitement, analyse d'impact, effet domino, vulnérabilités du parc, matrice des flux.
+                // Registres sensibles : risques fournisseurs, vulnérabilités du parc, matrice des flux,
+                // audit de l'Active Directory, journal d'audit. Issue #1481 : le registre des risques,
+                // ses plans de traitement, l'analyse d'impact et l'effet domino ont le droit de la
+                // rubrique « Risques » (SectionRights::RISK).
                 'rights'   => [
                     READ   => __('Read'),
                     UPDATE => __('Update'),
@@ -152,7 +184,7 @@ class Profile extends CommonGLPI
                     PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
                 ],
                 'label'    => __(
-                    'Sensitive registers (risks, risk indicators, vulnerabilities, network flows)',
+                    'Sensitive registers (supplier risks, vulnerabilities, network flows, Active Directory audit)',
                     'grcmanager'
                 ),
                 'field'    => Installer::SENSITIVE_RIGHT,
@@ -227,8 +259,9 @@ class Profile extends CommonGLPI
     private static function canManage(CommonGLPI $item): bool
     {
         // GlpiProfile : le profil du cœur et son droit « profile », pas cette classe (même nom court).
+        // Issue #1511 : aussi les profils de l'interface simplifiée, pour le seul droit de signalement.
         return $item instanceof GlpiProfile && !$item->isNewItem()
-            && ($item->fields['interface'] ?? '') === 'central'
+            && in_array($item->fields['interface'] ?? '', ['central', 'helpdesk'], true)
             && GlpiProfile::canView()
             && Session::haveRight(Installer::RIGHT_NAME, READ);
     }
