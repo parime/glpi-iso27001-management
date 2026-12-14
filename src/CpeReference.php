@@ -31,7 +31,7 @@ use Session;
  */
 class CpeReference extends CpeReferenceBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public static function getTable($classname = null)
     {

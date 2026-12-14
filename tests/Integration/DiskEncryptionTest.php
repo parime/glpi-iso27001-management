@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\ComplianceAudit;
 use GlpiPlugin\Grcmanager\DiskEncryption;
 use GlpiPlugin\Grcmanager\Install\DiskEncryptionTables;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Compliance\DiskEncryptionRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
 
@@ -215,12 +216,12 @@ final class DiskEncryptionTest extends GrcmanagerIntegrationTestCase
         );
         $this->assertFalse(DiskEncryption::declareKey(999999999, true, '2026-01-15'));
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertFalse(DiskEncryption::declareKey($this->pc['laptop_clear'], true, ''), 'Lecture seule.');
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
         global $DB;
         $columns = array_keys($DB->listFields(DiskEncryptionTables::KEYS));

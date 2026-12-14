@@ -53,7 +53,7 @@ use Supplier;
  */
 class CloudSecurity extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Constats listés au plus sur la page. */
     public const MAX_ROWS = 500;

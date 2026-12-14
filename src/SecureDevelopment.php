@@ -25,7 +25,6 @@ use Change_Item;
 use CommonGLPI;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SecureDevelopmentTables;
 use GlpiPlugin\Grcmanager\Services\SecureDevelopment\SecureDevelopmentRules as Rules;
 use Session;
@@ -64,7 +63,7 @@ class SecureDevelopment extends CommonGLPI
 
     public static function canView(): bool
     {
-        return (bool) Session::haveRight(Installer::RIGHT_NAME, READ);
+        return SectionRights::can(SectionRights::ASSET);
     }
 
     public static function canViewApplications(): bool

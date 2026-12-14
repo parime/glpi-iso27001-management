@@ -65,7 +65,7 @@ use Session;
  */
 class EndpointCompliance extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const CRON_NAME = 'endpointcompliance';
 

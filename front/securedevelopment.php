@@ -15,13 +15,13 @@
  * -------------------------------------------------------------------------
  */
 
-use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\SecureDevelopment;
 
 // Issue #777 : registre des applications, mises en production et indicateurs du développement
 // sécurisé (A.8.25 à A.8.31). Droit général du plugin ; applications et changements avec leurs
 // droits natifs et les entités de la session (SecureDevelopment::applications()/releases()).
-Session::checkRight(Installer::RIGHT_NAME, READ);
+Session::checkRight(SectionRights::ASSET, READ);
 
 \GlpiPlugin\Grcmanager\Menu::header(
     SecureDevelopment::class,

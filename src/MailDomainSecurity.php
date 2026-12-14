@@ -47,7 +47,7 @@ use Session;
  */
 class MailDomainSecurity extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Mesures dont la fiche affiche la preuve. */
     public const CONTROLS = ['A.5.14', 'A.8.21'];

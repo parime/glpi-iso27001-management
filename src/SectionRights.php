@@ -105,6 +105,16 @@ final class SectionRights
     public const ACCESS = 'plugin_grcmanager_access';
 
     /**
+     * Issue #1481 : rubrique « Sécurité du parc » : page de la rubrique et vue sécurité de chaque
+     * équipement, produits et références CPE, rapports de scanners, fin de vie, correctifs, licences,
+     * durcissement, cloud, postes, journalisation, supervision, virtualisation, sauvegardes,
+     * messagerie, surface d'attaque, sécurité physique, développement sécurisé (et décision de mise en
+     * production), sécurité du code. Repris du droit commun du SMSI. Les vulnérabilités du parc et
+     * les flux réseau restent des registres sensibles.
+     */
+    public const ASSET = 'plugin_grcmanager_asset';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -152,6 +162,11 @@ final class SectionRights
                     . 'privileged vault)',
                 'grcmanager'
             ),
+            self::ASSET => __(
+                'Asset security (products, scanner reports, end of life, patches, hardening, monitoring, backups, '
+                    . 'attack surface, physical security, secure development, release decisions)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -164,7 +179,7 @@ final class SectionRights
     {
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
-            self::CONTROL, self::REGULATION, self::ACCESS,
+            self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET,
         ];
     }
 
@@ -197,10 +212,15 @@ final class SectionRights
     /**
      * Issue #1481 : bits que le droit de la rubrique reprend du droit source et propose dans l'onglet
      * des profils. Les audits ont des notes de travail (issue #140) : leur droit garde la lecture et
-     * la modification des notes, que le droit commun portait.
+     * la modification des notes, que le droit commun portait. Le parc garde la décision de mise en
+     * production (issue #777).
      */
     public static function bits(string $right): int
     {
-        return $right === self::AUDIT ? ALLSTANDARDRIGHT | READNOTE | UPDATENOTE : ALLSTANDARDRIGHT;
+        return match ($right) {
+            self::AUDIT => ALLSTANDARDRIGHT | READNOTE | UPDATENOTE,
+            self::ASSET => ALLSTANDARDRIGHT | ReleaseValidation::DECIDE,
+            default     => ALLSTANDARDRIGHT,
+        };
     }
 }

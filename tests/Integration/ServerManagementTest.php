@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Install\ServerManagementTables as Tables;
 use GlpiPlugin\Grcmanager\NetworkFlow;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\ServerManagement;
 use GlpiPlugin\Grcmanager\Services\ServerManagement\BmcRules as Rules;
 use GlpiPlugin\Grcmanager\Services\ServerManagement\RedfishClient;
@@ -327,14 +328,14 @@ final class ServerManagementTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('not_found', ServerManagement::read($hiddenId)['error']);
 
         $id = $this->declare();
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertSame('rights', ServerManagement::read($id)['error']);
             $this->assertFalse(ServerManagement::deleteController($id));
             $this->assertSame(['rights'], ServerManagement::importCsv("name\nx\n")['errors']);
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $rights;
         }
         $this->assertTrue(ServerManagement::deleteController($id));
     }

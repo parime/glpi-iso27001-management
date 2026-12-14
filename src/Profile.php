@@ -96,16 +96,23 @@ class Profile extends CommonGLPI
     }
 
     /**
-     * Colonnes des notes de travail (issue #140), proposées sur les droits qui les portent.
+     * Colonnes des bits propres à certains droits, proposées sur les droits qui les portent : notes
+     * de travail des audits (issue #140), décision de mise en production (issue #777).
      *
      * @return array<int, array{short: string, long: string}>
      */
-    private static function noteColumns(): array
+    private static function extraColumns(int $bits): array
     {
-        return [
+        $columns = [
             READNOTE   => ['short' => __('Read notes'), 'long' => __('Read the item\'s notes')],
             UPDATENOTE => ['short' => __('Update notes'), 'long' => __('Update the item\'s notes')],
+            ReleaseValidation::DECIDE => [
+                'short' => __('Decide on releases', 'grcmanager'),
+                'long'  => __('Approve or reject the release of a change (security validation)', 'grcmanager'),
+            ],
         ];
+
+        return array_filter($columns, static fn (int $bit): bool => ($bits & $bit) !== 0, ARRAY_FILTER_USE_KEY);
     }
 
     /**
@@ -125,11 +132,7 @@ class Profile extends CommonGLPI
                 CREATE => __('Create'),
                 DELETE => _x('button', 'Put in trashbin'),
                 PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
-            ];
-            // Issue #1481 : notes de travail des audits (issue #140), reprises du droit commun.
-            if ((SectionRights::bits($field) & READNOTE) !== 0) {
-                $rights += self::noteColumns();
-            }
+            ] + self::extraColumns(SectionRights::bits($field));
             $rows[] = ['rights' => $rights, 'label' => $label, 'field' => $field];
         }
 
@@ -154,13 +157,7 @@ class Profile extends CommonGLPI
                     CREATE => __('Create'),
                     DELETE => _x('button', 'Put in trashbin'),
                     PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
-                ] + self::noteColumns() + [
-                    // Issue #777 : décision de mise en production (DSI ou RSSI).
-                    ReleaseValidation::DECIDE => [
-                        'short' => __('Decide on releases', 'grcmanager'),
-                        'long'  => __('Approve or reject the release of a change (security validation)', 'grcmanager'),
-                    ],
-                ],
+                ] + self::extraColumns(READNOTE | UPDATENOTE),
                 // Issue #1531 : nom neutre quand ISO 27001 n'est pas active.
                 'label'    => ActiveStandards::commonRightLabel(),
                 'field'    => Installer::RIGHT_NAME,

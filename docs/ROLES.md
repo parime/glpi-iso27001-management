@@ -33,9 +33,8 @@ l'organisation. Compter une demi-heure.
    Manager », boutons **Installer** puis **Activer**. Le menu **GRC & Conformité** apparaît.
 2. **Donner les droits** : **Administration > Profils**, ouvrir un profil, onglet **GRC Manager**.
    Six droits, à donner séparément :
-   - **Gouvernance de la sécurité (SMSI)** : le droit général (SoA, audits, politiques, preuves...) ;
-     sa case **Décider des mises en production** (validation sécurité d'un changement) est à donner
-     à la DSI et au RSSI seulement ;
+   - **Gouvernance de la sécurité (SMSI)** : le droit général (rubriques qui n'ont pas encore leur
+     propre ligne, réglages du plugin) ;
    - **Personnel et sensibilisation** (formations, hameçonnage, compétences, conformité du
      personnel) : seulement cette rubrique, par exemple pour la personne chargée des formations
      (avec la lecture des utilisateurs). Depuis l'issue #1478, chaque rubrique reçoit peu à peu son
@@ -70,6 +69,12 @@ l'organisation. Compter une demi-heure.
      MFA, partages de fichiers, coffre des comptes à privilèges) : à l'administrateur des identités ;
      les comptes demandent aussi la lecture des utilisateurs, les partages le droit des registres
      sensibles (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Sécurité du parc** (produits, rapports de scanners, fin de vie, correctifs, durcissement,
+     supervision, sauvegardes, surface d'attaque, sécurité physique, développement sécurisé) : à la
+     DSI et aux administrateurs ; sa case **Décider des mises en production** (validation sécurité
+     d'un changement) est à donner à la DSI et au RSSI seulement ; les écrans demandent aussi
+     la lecture des ordinateurs, des applications ou des changements (issue #1481 ; à la mise à
+     jour, il reprend les cases du droit général, décision de mise en production comprise) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;

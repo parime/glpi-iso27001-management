@@ -1,8 +1,8 @@
 ### Frame secure development and releases (controls A.8.25 to A.8.31)
 
 The plugin relies on the **appliances** of GLPI (Assets > Appliances) and on the **changes**
-(Assistance > Changes): it creates no other object. You need the general right of the plugin; to
-approve a release, the **Decide on releases** right (GRC Manager tab of the profile, given to
+(Assistance > Changes): it creates no other object. You need the **Asset security** right; to
+approve a release, its **Decide on releases** box (GRC Manager tab of the profile, given to
 Super-Admin at installation).
 
 1. Open a fictitious in-house application, for instance "HR portal", then the **Secure

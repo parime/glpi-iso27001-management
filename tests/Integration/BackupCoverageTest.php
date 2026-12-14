@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\BusinessProcessItem;
 use GlpiPlugin\Grcmanager\BusinessProcessRecovery;
 use GlpiPlugin\Grcmanager\Install\BackupCoverageTables;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Backup\BackupCoverageRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamClient;
 
@@ -279,8 +280,8 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(100.0, BackupCoverage::criticalWithoutRecentBackup([$this->entity]), 'RPO de 4 h dépassé.');
         $this->assertNull(BackupCoverage::criticalWithoutRecentBackup([]));
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertTrue(BackupCoverage::canView());
             $refused = BackupCoverage::import('commvault', $this->csv());
@@ -288,7 +289,7 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
             $this->assertSame('rights', BackupCoverage::importFromVeeam()['error']);
             $this->assertFalse(BackupCoverage::clear('commvault'));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
 
         $right = $_SESSION['glpiactiveprofile']['computer'];

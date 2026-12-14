@@ -51,7 +51,7 @@ use Session;
  */
 class CodeSecurity extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const CRON_NAME = 'codesecurity';
 

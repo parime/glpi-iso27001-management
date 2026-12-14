@@ -21,7 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use CronTask;
 use GlpiPlugin\Grcmanager\DependencyTrack;
-use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackClient as Client;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig as Config;
 use Ticket;
@@ -57,11 +57,11 @@ final class DependencyTrackSettingsTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(DependencyTrack::canManage());
         $this->assertFalse(DependencyTrack::canTicket(), 'pas de ticket sans le droit de créer');
 
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         $this->assertTrue(DependencyTrack::canView());
         $this->assertFalse(DependencyTrack::canManage(), 'lecture seule : ni rattachement ni lecture manuelle');
 
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
         $this->assertFalse(DependencyTrack::canView());
     }
 

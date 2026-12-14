@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\BusinessProcessItem;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Monitoring\AvailabilityRules;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
@@ -366,8 +367,8 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(1, $tab['assets']);
         $this->assertCount(2, $tab['problems']);
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         ZabbixMonitoring::reset();
         try {
             $this->assertFalse(ZabbixMonitoring::canManage());
@@ -375,7 +376,7 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
             $this->assertFalse(ZabbixMonitoring::clear());
             $this->assertFalse(ZabbixMonitoring::linkService(1, $this->process));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
 
         $computerRight = $_SESSION['glpiactiveprofile']['computer'];
@@ -477,8 +478,8 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         ZabbixMonitoring::reset();
         try {
             $before = countElementsInTable(ZabbixTables::HOSTS);
@@ -489,7 +490,7 @@ final class ZabbixMonitoringTest extends GrcmanagerIntegrationTestCase
             ZabbixMonitoring::readinessFact();
             $this->assertSame($before, countElementsInTable(ZabbixTables::HOSTS));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
         $this->assertTrue($DB->fieldExists(ZabbixTables::HOSTS, 'measured_availability'));
     }

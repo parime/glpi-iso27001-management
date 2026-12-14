@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\EndpointVulnerability;
 use GlpiPlugin\Grcmanager\Install\ScannerImportTables as Tables;
 use GlpiPlugin\Grcmanager\ScannerImport;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerReports as Reports;
 use Item_Ticket;
 use Ticket;
@@ -207,12 +208,12 @@ final class ScannerImportActionsTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(ScannerImport::deleteImport(0));
         $this->assertFalse(ScannerImport::deleteImport(999999999));
 
-        $saved = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertFalse(ScannerImport::deleteImport($importId), 'lecture seule');
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $saved;
         }
         $this->assertSame(1, countElementsInTable(Tables::IMPORTS));
 

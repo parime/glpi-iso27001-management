@@ -21,9 +21,9 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Computer;
 use GlpiPlugin\Grcmanager\EndpointVulnerability;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\ScannerImportTables as Tables;
 use GlpiPlugin\Grcmanager\ScannerImport;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Cve\RemediationRules;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerTracking;
 
@@ -211,8 +211,8 @@ final class ScannerImportCommercialTest extends GrcmanagerIntegrationTestCase
 
     public function testReadOnlyProfileWritesNothing(): void
     {
-        $right = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] ?? 0;
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $path = $this->file(self::nessus('Mon Mar 02 10:00:00 2026', [['5001', 3, '']]));
 
@@ -223,7 +223,7 @@ final class ScannerImportCommercialTest extends GrcmanagerIntegrationTestCase
             // La lecture reste possible.
             $this->assertTrue(ScannerImport::canView());
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
     }
 }

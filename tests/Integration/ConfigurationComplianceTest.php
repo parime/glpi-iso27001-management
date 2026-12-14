@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use GlpiPlugin\Grcmanager\Install\ConfigScanTables;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Compliance\XccdfParser;
 
 /**
@@ -234,13 +235,13 @@ final class ConfigurationComplianceTest extends GrcmanagerIntegrationTestCase
             $_SESSION['glpiactiveprofile']['computer'] = $right;
         }
 
-        $plugin = $_SESSION['glpiactiveprofile']['plugin_grcmanager'] ?? 0;
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $plugin = $_SESSION['glpiactiveprofile'][SectionRights::ASSET] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertFalse(ConfigurationCompliance::canManage());
             $this->assertSame('rights', ConfigurationCompliance::importFile($this->file([]), 'x.xml')['error']);
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $plugin;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $plugin;
         }
     }
 }

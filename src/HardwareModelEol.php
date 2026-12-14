@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\EndOfLifeStore;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\HardwareModelEolStore;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\HardwareWarrantyInventory;
@@ -45,7 +44,7 @@ use Session;
  */
 class HardwareModelEol extends CommonGLPI
 {
-    public const RIGHTNAME = Installer::RIGHT_NAME;
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Ancien identifiant du bloc de la configuration, redirigé vers la saisie groupée. */
     public const OLD_ANCHOR = 'grc-hardware-eol-config';

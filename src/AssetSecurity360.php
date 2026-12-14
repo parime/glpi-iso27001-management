@@ -46,7 +46,7 @@ use Throwable;
  */
 class AssetSecurity360 extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const ITEMTYPES = [Computer::class, NetworkEquipment::class];
 

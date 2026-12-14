@@ -29,7 +29,6 @@ use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\DiskEncryption;
 use GlpiPlugin\Grcmanager\HardwareModelEol;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\LogCoverage;
 use GlpiPlugin\Grcmanager\MailDomainSecurity;
 use GlpiPlugin\Grcmanager\Menu;
@@ -39,6 +38,7 @@ use GlpiPlugin\Grcmanager\ParkVulnerability;
 use GlpiPlugin\Grcmanager\PatchCompliance;
 use GlpiPlugin\Grcmanager\PhysicalSecurity;
 use GlpiPlugin\Grcmanager\ScannerImport;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\SecureDevelopment;
 use GlpiPlugin\Grcmanager\ServerManagement;
 use GlpiPlugin\Grcmanager\SoftwareLicenseCompliance;
@@ -67,7 +67,7 @@ final class AssetSecuritySection extends AbstractSection
 
     public static function right(): string
     {
-        return Installer::RIGHT_NAME;
+        return SectionRights::ASSET;
     }
 
     /**

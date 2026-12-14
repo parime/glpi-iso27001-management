@@ -22,8 +22,8 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use GlpiPlugin\Grcmanager\CloudSecurity;
 use GlpiPlugin\Grcmanager\Feature\CloudSecurityFeature;
 use GlpiPlugin\Grcmanager\Install\CloudSecurityTables as Tables;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Security360\Security360Rules;
 
 /**
@@ -51,7 +51,7 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
             'glpiactiveentities'        => $_SESSION['glpiactiveentities'],
             'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
             'glpiactive_entity'         => $_SESSION['glpiactive_entity'],
-            'rights'                    => $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] ?? null,
+            'rights'                    => $_SESSION['glpiactiveprofile'][SectionRights::ASSET] ?? null,
         ];
         $this->suffix = (string) random_int(1000, 9999);
         $this->entity = $this->createTestEntity(0, 'PhpUnitDemo Cloud ' . $this->suffix);
@@ -68,7 +68,7 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveentities'] = $this->savedSession['glpiactiveentities'];
         $_SESSION['glpiactiveentities_string'] = $this->savedSession['glpiactiveentities_string'];
         $_SESSION['glpiactive_entity'] = $this->savedSession['glpiactive_entity'];
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $this->savedSession['rights'];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $this->savedSession['rights'];
         parent::tearDown();
     }
 
@@ -273,7 +273,7 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
         $import = CloudSecurity::imports()[0];
         $finding = CloudSecurity::findings()[0];
 
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         $this->assertTrue(CloudSecurity::canView());
         $this->assertFalse(CloudSecurity::canManage());
         $this->assertSame('rights', CloudSecurity::importFile($this->prowlerFile(1764700000), 'x.ocsf.json')['error']);
@@ -289,7 +289,7 @@ final class CloudSecurityTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', CloudSecurity::getFinding($finding['id'])['itemtype']);
 
         // Sans le droit du plugin : rien n'est lu.
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
         $this->assertSame([], CloudSecurity::accounts());
         $this->assertNull(CloudSecurity::evidence('A.5.23'));
     }

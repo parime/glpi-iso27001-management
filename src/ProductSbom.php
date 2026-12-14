@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager;
 use Appliance;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SbomTables;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Sbom\SbomParser;
@@ -83,12 +82,12 @@ final class ProductSbom extends CommonGLPI
 
     public static function canView(): bool
     {
-        return (bool) Session::haveRight(Installer::RIGHT_NAME, READ) && Appliance::canView();
+        return SectionRights::can(SectionRights::ASSET) && Appliance::canView();
     }
 
     public static function canEdit(): bool
     {
-        return self::canView() && (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE);
+        return self::canView() && SectionRights::can(SectionRights::ASSET, UPDATE);
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
