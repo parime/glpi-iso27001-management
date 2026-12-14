@@ -92,6 +92,20 @@ class SecurityIncidentTicket extends CommonGLPI
         return $ids;
     }
 
+    /**
+     * Issue #1559 : tickets que la personne connectée peut lire (droit et entité).
+     *
+     * @param list<int> $ticketIds
+     * @return list<int>
+     */
+    public static function readableTicketIds(array $ticketIds): array
+    {
+        return array_values(array_filter(
+            $ticketIds,
+            static fn (int $id): bool => (new Ticket())->can($id, READ)
+        ));
+    }
+
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if (!PluginGrcmanagerSecurityIncident::canView()) {
@@ -112,7 +126,8 @@ class SecurityIncidentTicket extends CommonGLPI
             return self::createTabEntry(self::getTypeName(1), $count, null, $icon);
         }
         if ($item instanceof PluginGrcmanagerSecurityIncident) {
-            $count = count(self::getTicketIdsForIncident((int) $item->getID()));
+            // Issue #1559 : seuls les tickets lisibles sont comptés, comme dans le contenu de l'onglet.
+            $count = count(self::readableTicketIds(self::getTicketIdsForIncident((int) $item->getID())));
 
             return self::createTabEntry(__('Linked tickets', 'grcmanager'), $count, null, Ticket::getIcon());
         }

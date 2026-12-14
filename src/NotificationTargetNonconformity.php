@@ -69,9 +69,7 @@ class NotificationTargetNonconformity extends NotificationTarget
         $this->data['##nc.title##']    = $nc->fields['title'] ?? '';
         $this->data['##nc.severity##'] = $severities[$nc->fields['severity'] ?? ''] ?? '';
         $this->data['##nc.duedate##']  = Html::convDate($nc->fields['due_date'] ?? null);
-        $this->data['##nc.audit##']    = Nonconformity::getAuditTitle(
-            (int) ($nc->fields['plugin_grcmanager_audits_id'] ?? 0)
-        );
+        $this->data['##nc.audit##']    = self::auditReference((int) ($nc->fields['plugin_grcmanager_audits_id'] ?? 0));
         $this->data['##nc.url##']      = $this->formatURL(
             $options['additionnaloption']['usertype'] ?? self::GLPI_USER,
             Nonconformity::class . '_' . $nc->getID()
@@ -83,6 +81,19 @@ class NotificationTargetNonconformity extends NotificationTarget
                 $this->data[$tag] = $values['label'];
             }
         }
+    }
+
+    /**
+     * Issue #1559 : référence neutre de l'audit d'origine (« #12 »), jamais son titre. Les données
+     * du message sont les mêmes pour tous les destinataires, qui n'ont pas forcément le droit des
+     * audits (responsable de la non-conformité, cibles ajoutées) ; le lien de la non-conformité
+     * mène à l'audit pour qui peut le lire.
+     */
+    public static function auditReference(int $auditId): string
+    {
+        return $auditId > 0 && countElementsInTable(Audit::getTable(), ['id' => $auditId]) > 0
+            ? '#' . $auditId
+            : '';
     }
 
     #[Override]
