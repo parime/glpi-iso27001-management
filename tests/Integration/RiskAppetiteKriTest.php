@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskAppetite;
 use GlpiPlugin\Grcmanager\RiskIndicator;
 use GlpiPlugin\Grcmanager\RiskIndicatorValue;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\SecurityCategoryLink;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
 use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
@@ -103,12 +104,12 @@ final class RiskAppetiteKriTest extends GrcmanagerIntegrationTestCase
 
     public function testSavingRequiresTheSensitiveUpdateRight(): void
     {
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = READ;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::RISK];
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = READ;
         try {
             $this->setAppetite('technical', 'low', 'medium');
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $rights;
         }
         $this->assertSame([], RiskAppetite::all());
     }
@@ -561,14 +562,14 @@ final class RiskAppetiteKriTest extends GrcmanagerIntegrationTestCase
         $this->kri()->recordValue(20, date('Y-m-d'));
         $card = SecuredDashboardCards::riskIndicatorsRedCount();
         $this->assertGreaterThanOrEqual(1, $card['number']);
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = 0;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::RISK];
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $this->assertSame(0, SecuredDashboardCards::riskIndicatorsRedCount()['number']);
             $this->assertSame([], SecuredDashboardCards::riskIndicatorsByStatus()['data']);
             $this->assertSame(0, SecuredDashboardCards::risksAboveToleranceCount()['number']);
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $rights;
         }
     }
 
