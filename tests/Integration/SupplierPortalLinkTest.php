@@ -280,7 +280,7 @@ final class SupplierPortalLinkTest extends GrcmanagerIntegrationTestCase
 
     public function testAnAccessIsCountedAndThePublicPageOnlyShowsTheQuestions(): void
     {
-        $evaluation = $this->evaluation('PHPU-1513 confidential supplier risk');
+        $evaluation = $this->evaluation('PHPU-1513-CONFIDENTIAL-SRK');
         $token = SupplierEvaluationLink::create($evaluation, 7, 1);
         $link = SupplierEvaluationLink::findByToken($token);
 
@@ -304,7 +304,7 @@ final class SupplierPortalLinkTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('no', $data['questions'][1]['answer'], 'saisie gardée après une erreur');
         $this->assertSame(1, $data['remaining']);
         $encoded = (string) json_encode($data);
-        $this->assertStringNotContainsString('confidential supplier risk', $encoded, 'aucun nom du risque');
+        $this->assertStringNotContainsString('CONFIDENTIAL-SRK', $encoded, 'aucun nom du risque');
         $this->assertStringNotContainsString('PHPU-1513 provider', $encoded, 'aucun nom du fournisseur');
     }
 
