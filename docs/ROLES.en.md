@@ -45,9 +45,13 @@ organization. Allow half an hour.
      reports): to the buyer or the third-party manager, with read access to the GLPI suppliers
      (issue #1481; on upgrade, it takes the boxes of the sensitive registers);
    - **Audits** (audits, audit programme, evidence requests, certification findings and sampling):
-     to the internal auditor or the audit manager; the findings also need the general right, and the
-     evidence of the controls stays under the general right (issue #1481; on upgrade, it takes the
-     boxes of the general right);
+     to the internal auditor or the audit manager; the findings also need the nonconformities right,
+     and the evidence of the controls stays under the general right (issue #1481; on upgrade, it
+     takes the boxes of the general right);
+   - **Nonconformities and improvement** (nonconformities, corrective actions, gap stock,
+     objectives, management reviews): to the quality manager or the continual improvement lead; the
+     findings of an audit and the nonconformities shown by other screens also need it (issue #1481;
+     on upgrade, it takes the boxes of the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

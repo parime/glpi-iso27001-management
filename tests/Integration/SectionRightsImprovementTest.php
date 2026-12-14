@@ -203,6 +203,15 @@ final class SectionRightsImprovementTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue((bool) \GlpiPlugin\Grcmanager\Control::canView());
     }
 
+    /** @return list<int> identifiants des options de recherche des tests de mesures */
+    private static function searchIds(): array
+    {
+        return array_values(array_filter(array_map(
+            static fn (array $option): int => (int) ($option['id'] ?? 0),
+            (new ControlTest())->rawSearchOptions()
+        )));
+    }
+
     public function testFindingsShownElsewhereFollowTheSectionRight(): void
     {
         $auditId = (int) (new Audit())->add(['title' => 'Audit 1481i', 'entities_id' => 0, 'status' => 'in_progress']);
@@ -217,15 +226,19 @@ final class SectionRightsImprovementTest extends GrcmanagerIntegrationTestCase
         ]);
         $this->assertGreaterThan(0, $findingId);
         $ids = static fn (array $findings): array => array_map(static fn (array $f): int => $f['id'], $findings);
-        $this->assertContains($findingId, $ids(Audit::getFindings($auditId)));
+        $audit = new Audit();
+        $this->assertTrue($audit->getFromDB($auditId));
+        $this->assertStringContainsString('Constat 1481i', Audit::renderReport($audit));
         $this->assertArrayHasKey($findingId, AuditChecklist::auditFindings($auditId));
-        $this->assertArrayHasKey(8, (new ControlTest())->searchOptions());
+        $this->assertContains(8, self::searchIds());
 
         // Audits et droit commun, sans la rubrique : l'audit reste, ses constats disparaissent.
         $_SESSION['glpiactiveprofile'][SectionRights::IMPROVEMENT] = 0;
         $this->assertTrue((bool) Audit::canView());
-        $this->assertSame([], Audit::getFindings($auditId));
+        $this->assertStringNotContainsString('Constat 1481i', Audit::renderReport($audit));
+        // L'espace de l'auditeur externe garde ses constats : il dépend de son accès à l'audit.
+        $this->assertContains($findingId, $ids(Audit::getFindings($auditId)));
         $this->assertSame([], AuditChecklist::auditFindings($auditId));
-        $this->assertArrayNotHasKey(8, (new ControlTest())->searchOptions());
+        $this->assertNotContains(8, self::searchIds());
     }
 }
