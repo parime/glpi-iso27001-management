@@ -45,8 +45,9 @@ class SupplierRisk extends SupplierRiskBase
 {
     use RiskAssessmentTrait;
 
-    // Registre sensible : droit dédié, voir Installer::SENSITIVE_RIGHT.
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    // Issue #1481 : droit de la rubrique « Sécurité des fournisseurs » (repris du droit des registres
+    // sensibles).
+    public const RIGHTNAME = SectionRights::SUPPLIER;
 
     /** Issue #1198 : date de création, pour la liste des risques identifiés pendant un trimestre. */
     public const CREATION_SEARCH_OPTION = 121;

@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Supplier security (supplier risks, assessments, questionnaires, posture, supplier reports)"
+msgstr "Sécurité des fournisseurs (risques fournisseurs, évaluations, questionnaires, posture, signalements des fournisseurs)"
+
+msgid "Sensitive registers (vulnerabilities, network flows, Active Directory audit)"
+msgstr "Registres sensibles (vulnérabilités, flux réseau, audit de l'Active Directory)"
+
+msgid "Changing the size requires the right to update the plugin configuration, the risks and the supplier risks."
+msgstr "Changer la taille exige le droit de modifier la configuration du plugin, les risques et les risques fournisseurs."
