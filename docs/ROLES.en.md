@@ -44,6 +44,10 @@ organization. Allow half an hour.
    - **Supplier security** (supplier risks, assessments, questionnaires, posture, supplier
      reports): to the buyer or the third-party manager, with read access to the GLPI suppliers
      (issue #1481; on upgrade, it takes the boxes of the sensitive registers);
+   - **Audits** (audits, audit programme, evidence requests, certification findings and sampling):
+     to the internal auditor or the audit manager; the findings also need the general right, and the
+     evidence of the controls stays under the general right (issue #1481; on upgrade, it takes the
+     boxes of the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

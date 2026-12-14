@@ -60,6 +60,15 @@ final class SectionRights
     public const SUPPLIER = 'plugin_grcmanager_supplier';
 
     /**
+     * Issue #1481 : audits de la rubrique « Audits et preuves » : audits, programme d'audit, équipe,
+     * demandes de preuves des auditeurs, constats, réponses et échantillonnage de certification.
+     * Repris du droit commun du SMSI. Les preuves des mesures (Evidence, dossiers de preuves, règles
+     * de couverture) suivent l'élément qui les porte et restent sous le droit commun jusqu'au lot des
+     * mesures de sécurité.
+     */
+    public const AUDIT = 'plugin_grcmanager_audit';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -79,6 +88,10 @@ final class SectionRights
                 'Supplier security (supplier risks, assessments, questionnaires, posture, supplier reports)',
                 'grcmanager'
             ),
+            self::AUDIT => __(
+                'Audits (audits, audit programme, evidence requests, certification findings and sampling)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -89,7 +102,7 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE, self::RISK, self::SUPPLIER];
+        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT];
     }
 
     /**

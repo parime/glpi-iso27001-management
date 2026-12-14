@@ -48,6 +48,10 @@ l'organisation. Compter une demi-heure.
      signalements des fournisseurs) : à l'acheteur ou au responsable des tiers, avec la lecture des
      fournisseurs de GLPI (issue #1481 ; à la mise à jour, il reprend les cases des registres
      sensibles) ;
+   - **Audits** (audits, programme d'audit, demandes de preuves, constats et échantillonnage de
+     certification) : à l'auditeur interne ou au responsable des audits ; les constats demandent
+     aussi le droit général, et les preuves des mesures restent sous le droit général (issue #1481 ;
+     à la mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;
