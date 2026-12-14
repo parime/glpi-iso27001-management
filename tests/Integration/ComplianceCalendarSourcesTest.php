@@ -165,7 +165,8 @@ final class ComplianceCalendarSourcesTest extends GrcmanagerIntegrationTestCase
             ComplianceEvent::getSpecificValueToDisplay('event_type', 'pentest')
         );
         $this->assertSame('', ComplianceEvent::getSpecificValueToDisplay('status', ['status' => '<x>']));
-        $this->assertStringContainsString('<select', ComplianceEvent::getSpecificValueToSelect('status', 's', 'planned'));
+        $select = ComplianceEvent::getSpecificValueToSelect('status', 's', 'planned');
+        $this->assertStringContainsString('<select', $select);
         ob_start();
         $this->assertTrue($event->showForm($eventId));
         ob_end_clean();

@@ -179,7 +179,8 @@ final class AccessReviewScreensTest extends GrcmanagerIntegrationTestCase
             AccessReview::getSpecificValueToDisplay('status', AccessReviewLogic::STATUS_OPEN)
         );
         $this->assertSame('&lt;b&gt;', AccessReview::getSpecificValueToDisplay('frequency', ['frequency' => '<b>']));
-        $this->assertStringContainsString('quarterly', AccessReview::getSpecificValueToSelect('frequency', 'f', 'quarterly'));
+        $select = AccessReview::getSpecificValueToSelect('frequency', 'f', 'quarterly');
+        $this->assertStringContainsString('quarterly', $select);
         $this->assertStringContainsString(
             AccessReviewLogic::STATUS_CLOSED,
             AccessReview::getSpecificValueToSelect('status', 's', ['status' => AccessReviewLogic::STATUS_CLOSED])
