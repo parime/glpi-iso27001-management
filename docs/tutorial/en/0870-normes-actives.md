@@ -39,3 +39,7 @@ keeps its **Personal data protection** line.
 On update, each profile that already had access to the module receives access to the ISMS; no other
 standard is granted, except to the Super-Admin. Tick the ISO 9001 access for your quality manager,
 for example.
+
+Audits, nonconformities, objectives, management reviews and policies are shared by several
+standards. An item linked to a standard is only visible to the profiles that can access it; an item
+without any link is visible to every profile that can access at least one standard.

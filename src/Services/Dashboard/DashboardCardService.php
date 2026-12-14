@@ -393,7 +393,13 @@ final class DashboardCardService
             'WHERE' => array_merge([
                 'status'       => ['open', 'in_progress'],
                 'finding_type' => 'nonconformity',
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities')),
+            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities'), [
+                // Issue #1529 : non-conformités des normes de la session.
+                \GlpiPlugin\Grcmanager\ItemStandard::criteria(
+                    \GlpiPlugin\Grcmanager\Nonconformity::class,
+                    'glpi_plugin_grcmanager_nonconformities'
+                ),
+            ]),
         ])->current()['c'];
 
         return [
@@ -420,7 +426,13 @@ final class DashboardCardService
                 'status' => ['NOT IN', ['closed', 'verified']],
                 new QueryExpression('due_date IS NOT NULL'),
                 new QueryExpression('due_date < CURDATE()'),
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities')),
+            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities'), [
+                // Issue #1529 : non-conformités des normes de la session.
+                \GlpiPlugin\Grcmanager\ItemStandard::criteria(
+                    \GlpiPlugin\Grcmanager\Nonconformity::class,
+                    'glpi_plugin_grcmanager_nonconformities'
+                ),
+            ]),
         ])->current()['c'];
 
         return [
@@ -443,7 +455,13 @@ final class DashboardCardService
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_audits',
             // Issue #536 : audits des entités de la session.
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_audits'),
+            // Issue #1529 : audits des normes de la session.
+            'WHERE' => array_merge(\GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_audits'), [
+                \GlpiPlugin\Grcmanager\ItemStandard::criteria(
+                    \GlpiPlugin\Grcmanager\Audit::class,
+                    'glpi_plugin_grcmanager_audits'
+                ),
+            ]),
             'GROUPBY' => 'status',
         ]);
 

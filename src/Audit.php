@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\AuditBase;
 use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Html;
 use Log;
 use Notepad;
@@ -46,6 +47,9 @@ use Session;
  */
 class Audit extends AuditBase
 {
+    // Issue #1529 : filtré par les normes de la session (ItemStandard).
+    use StandardFilteredTrait;
+
     public const RIGHTNAME = SectionRights::AUDIT;
 
     private const LINK_TABLE = 'glpi_plugin_grcmanager_audits_controls';
@@ -522,6 +526,8 @@ class Audit extends AuditBase
      */
     public function cleanDBonPurge()
     {
+        // Issue #1529 : rattachements aux normes.
+        ItemStandard::forget(static::class, (int) $this->getID());
         AuditTeam::purgeAudit($this->getID());
         DocumentAccess::purgeItem(self::class, $this->getID());
         // Issue #538 : demandes de preuves, pièces et accès des auditeurs.
