@@ -8,6 +8,7 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
 use GlpiPlugin\Grcmanager\RestrictedDocument;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Workspace\MySpaceProvider;
 use Profile_User;
@@ -311,6 +312,7 @@ final class PolicyAcknowledgementTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(PolicyAcknowledgement::canReadReport((int) $campaign['id']));
         $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager'] ?? 0;
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = 0;
         try {
             $this->assertFalse(
                 PolicyAcknowledgement::canReadReport((int) $campaign['id']),
@@ -318,6 +320,7 @@ final class PolicyAcknowledgementTest extends GrcmanagerIntegrationTestCase
             );
         } finally {
             $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = $rights;
         }
     }
 

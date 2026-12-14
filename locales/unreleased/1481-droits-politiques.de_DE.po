@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Policies and procedures (policies, templates, approvals, acknowledgements, operating procedures, approved applications)"
+msgstr "Richtlinien und Verfahren (Richtlinien, Vorlagen, Genehmigungen, Kenntnisnahmen, Betriebsverfahren, genehmigte Anwendungen)"

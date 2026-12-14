@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers, the audits or the nonconformities only (clauses 6.1.2, 8.2, 9.2, 10 and control A.5.19)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities or the policies only (clauses 5.2, 6.1.2, 8.2, 9.2, 10 and control A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -38,3 +38,8 @@ and their corrective actions, the gap stock, the security objectives and the man
 Without it, the findings of an audit and the nonconformities linked to a checklist, a physical
 check or a control test are no longer shown elsewhere either. On upgrade, this line takes the boxes
 of **Security governance (ISMS)**.
+
+For the policy writer, the **Policies and procedures** line opens the policies, their templates
+and approvals, the acknowledgement campaigns, the operating procedures and the approved
+applications. Approvers and people asked to acknowledge a policy do not need it. On upgrade, this
+line takes the boxes of **Security governance (ISMS)**.

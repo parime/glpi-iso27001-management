@@ -124,6 +124,10 @@ final class SecuredDashboardCards
             // « Non-conformités et amélioration ».
             return (bool) \GlpiPlugin\Grcmanager\Nonconformity::canView();
         }
+        if (in_array($name, ['policiesPendingReviewCount', 'policiesByStatus'], true)) {
+            // Issue #1481 : politiques, sous le droit de la rubrique « Politiques et procédures ».
+            return (bool) \GlpiPlugin\Grcmanager\Policy::canView();
+        }
         if ($name === 'objectivesByStatus') {
             return (bool) \GlpiPlugin\Grcmanager\Objective::canView();
         }

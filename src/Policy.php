@@ -54,7 +54,7 @@ use Session;
  */
 class Policy extends PolicyBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::POLICY;
 
     /** Issue #775, lot 2 : bouton « Enregistrer la revue » d'une procédure d'exploitation. */
     public const REVIEW_MARKER = '_record_procedure_review';

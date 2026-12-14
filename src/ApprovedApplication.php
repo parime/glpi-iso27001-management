@@ -28,7 +28,6 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ApprovedApplicationBase;
 use GlpiPlugin\Grcmanager\Install\ApprovedApplicationTables;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\ApprovedApplication\ApprovedApplicationRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 use Html;
@@ -63,7 +62,7 @@ use User;
  */
 class ApprovedApplication extends ApprovedApplicationBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::POLICY;
 
     public const CRON_NAME = 'approvedappreview';
 
@@ -104,7 +103,7 @@ class ApprovedApplication extends ApprovedApplicationBase
 
     public static function canView(): bool
     {
-        return (bool) Session::haveRight(Installer::RIGHT_NAME, READ);
+        return (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
     public static function canViewRegister(): bool
@@ -113,7 +112,8 @@ class ApprovedApplication extends ApprovedApplicationBase
     }
 
     /**
-     * Sous-page de la rubrique « Risques » (Menu::sections()), avec le droit général du plugin.
+     * Sous-page de la rubrique « Politiques et procédures » (Menu::sections()), avec son droit
+     * (issue #1481).
      *
      * @return array<string, mixed>|false
      */
