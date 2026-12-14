@@ -61,8 +61,11 @@ final class CnilRegisterImport
         'name', 'reference', 'role', 'controller_name', 'purpose', 'sub_purposes', 'data_subjects',
         'data_categories', 'sensitive_data', 'data_details', 'recipients', 'transfers_outside_eu',
         'transfer_countries', 'transfer_safeguards', 'transfer_documentation', 'retention_period',
-        'security_measures',
+        'security_measures', 'legal_basis_detail',
     ];
+
+    /** Sources journalisées : fichier au modèle CNIL, plugins de registre repris (#1494). */
+    public const SOURCE_FILE = 'cnil_register_ods';
 
     private const LIST_FIELDS = [
         'data_subjects'   => Rules::DATA_SUBJECTS,
@@ -117,6 +120,8 @@ final class CnilRegisterImport
             'transfer_documentation' => __('Documentation of the transfer safeguards', 'grcmanager'),
             'retention_period'       => __('Retention period', 'grcmanager'),
             'security_measures'      => __('Security measures', 'grcmanager'),
+            'legal_basis_detail'     => __('Legal basis details', 'grcmanager'),
+            '_items'                 => __('Applications, assets and suppliers', 'grcmanager'),
         ];
     }
 
@@ -184,6 +189,14 @@ final class CnilRegisterImport
                     'new'   => self::display($field, $new),
                 ];
             }
+        }
+        $newItems = self::newItems($record, $id);
+        if ($newItems !== []) {
+            $changes[] = [
+                'field' => $labels['_items'],
+                'old'   => '',
+                'new'   => implode(', ', array_column($newItems, 'name')),
+            ];
         }
         if ($existing === null) {
             $action = ProcessingActivity::canCreate() ? self::ACTION_CREATE : self::ACTION_REFUSED;
@@ -281,7 +294,7 @@ final class CnilRegisterImport
      * @param list<string> $keys
      * @return array{created: int, updated: int, actors: int}
      */
-    public static function apply(array $document, int $entityId, array $keys): array
+    public static function apply(array $document, int $entityId, array $keys, string $source = self::SOURCE_FILE): array
     {
         $done = ['created' => 0, 'updated' => 0, 'actors' => 0];
         $records = [];
@@ -306,12 +319,18 @@ final class CnilRegisterImport
                 $done['actors']++;
                 continue;
             }
-            $input = self::input($records[$line['key']] ?? []);
+            $record = $records[$line['key']] ?? [];
+            $input = self::input($record);
             $activity = new ProcessingActivity();
+            $id = $line['id'];
             if ($line['action'] === self::ACTION_CREATE) {
-                $done['created'] += (int) ($activity->add($input + ['entities_id' => $entityId]) > 0);
-            } elseif ($activity->update(['id' => $line['id']] + $input)) {
+                $id = (int) $activity->add($input + ['entities_id' => $entityId]);
+                $done['created'] += (int) ($id > 0);
+            } elseif ($activity->update(['id' => $id] + $input)) {
                 $done['updated']++;
+            }
+            if ($id > 0) {
+                ProcessingActivity::addLinkedItems($id, self::newItems($record, $id));
             }
         }
         if ($actorsChanged) {
@@ -319,7 +338,7 @@ final class CnilRegisterImport
         }
         AuditLog::record('import', ProcessingActivity::class, 0, 0, 'success', $done + [
             'entities_id' => $entityId,
-            'source'      => 'cnil_register_ods',
+            'source'      => $source,
         ]);
 
         return $done;
@@ -345,6 +364,44 @@ final class CnilRegisterImport
         }
 
         return $input;
+    }
+
+    /**
+     * Éléments GLPI cités par la fiche lue (logiciels, fournisseurs d'un plugin repris), lisibles par
+     * la personne et pas encore reliés à la fiche GRC.
+     *
+     * @param array<string, mixed> $record
+     * @return list<array{itemtype: string, items_id: int, name: string}>
+     */
+    private static function newItems(array $record, int $activityId): array
+    {
+        $items = is_array($record['_items'] ?? null) ? $record['_items'] : [];
+        if ($items === []) {
+            return [];
+        }
+        $linked = [];
+        foreach ($activityId > 0 ? ProcessingActivity::getLinks($activityId) : [] as $link) {
+            $linked[$link['itemtype'] . ':' . $link['items_id']] = true;
+        }
+        $new = [];
+        foreach ($items as $item) {
+            $itemtype = is_array($item) ? (string) ($item['itemtype'] ?? '') : '';
+            $itemsId = is_array($item) ? (int) ($item['items_id'] ?? 0) : 0;
+            if (
+                isset($linked[$itemtype . ':' . $itemsId])
+                || !in_array($itemtype, ProcessingActivity::getLinkableItemtypes(), true)
+                || !ProcessingActivity::canSeeLinkedItem($itemtype, $itemsId)
+            ) {
+                continue;
+            }
+            $new[] = [
+                'itemtype' => $itemtype,
+                'items_id' => $itemsId,
+                'name'     => Dropdown::getDropdownName(getTableForItemType($itemtype), $itemsId),
+            ];
+        }
+
+        return $new;
     }
 
     /** Nom de l'entité choisie, pour l'aperçu. */
