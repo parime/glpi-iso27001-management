@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Install\LogCoverageTables;
 use GlpiPlugin\Grcmanager\LogCoverage;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Logging\LogApiClient;
 use GlpiPlugin\Grcmanager\Services\Logging\LogApiConfig;
 use GlpiPlugin\Grcmanager\Services\Logging\LogCoverageRules as Rules;
@@ -274,15 +275,15 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
         LogCoverage::clear('splunk');
         $this->assertSame(100.0, LogCoverage::criticalWithoutLogging([$this->entity]), 'Plus aucun journal.');
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertTrue(LogCoverage::canView());
             $this->assertSame(['rights'], LogCoverage::import('splunk', $this->csv())['errors'], 'Lecture seule.');
             $this->assertFalse(LogCoverage::declarePlatform(['platform' => 'splunk', 'retention_days' => '1']));
             $this->assertFalse(LogCoverage::clear('splunk'));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
 
         $right = $_SESSION['glpiactiveprofile']['computer'];
@@ -411,8 +412,8 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
         // Lecture seule : rien n'est écrit, ni hôte ni bilan de lecture.
         $before = countElementsInTable(LogCoverageTables::HOSTS);
         $lastRead = LogApiConfig::lastRead('graylog');
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $denied = LogCoverage::importFromApi('graylog', $this->graylog(['x.example.test']));
             $this->assertSame('rights', $denied['error']);
@@ -420,7 +421,7 @@ final class LogCoverageTest extends GrcmanagerIntegrationTestCase
             LogCoverage::criticalWithoutLogsCard();
             LogCoverage::readinessFact();
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
         $this->assertSame($before, countElementsInTable(LogCoverageTables::HOSTS));
         $this->assertSame($lastRead, LogApiConfig::lastRead('graylog'));

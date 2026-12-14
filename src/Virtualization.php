@@ -55,7 +55,7 @@ use Session;
  */
 class Virtualization extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const CRON_NAME = 'virtualization';
 

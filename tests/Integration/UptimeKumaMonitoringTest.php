@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\BusinessProcessItem;
 use GlpiPlugin\Grcmanager\Feature\UptimeKumaMonitoringFeature;
 use GlpiPlugin\Grcmanager\Install\UptimeKumaTables;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaRules as Rules;
@@ -337,8 +338,8 @@ final class UptimeKumaMonitoringTest extends GrcmanagerIntegrationTestCase
         $other->getFromDB($this->computers['exposed']);
         $this->assertNull(UptimeKumaMonitoringFeature::assetSource($other));
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         UptimeKumaMonitoring::reset();
         try {
             $this->assertFalse(UptimeKumaMonitoring::canManage());
@@ -346,7 +347,7 @@ final class UptimeKumaMonitoringTest extends GrcmanagerIntegrationTestCase
             $this->assertFalse(UptimeKumaMonitoring::clear());
             $this->assertFalse(UptimeKumaMonitoring::linkProcess(1, $this->process));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
 
         $computerRight = $_SESSION['glpiactiveprofile']['computer'];

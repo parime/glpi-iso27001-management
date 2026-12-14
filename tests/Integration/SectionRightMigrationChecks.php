@@ -36,19 +36,23 @@ trait SectionRightMigrationChecks
 {
     /**
      * @param callable(): array<array-key, mixed> $access accès mesurés avec la session courante
+     * @param array<string, int> $native droits de GLPI donnés à chaque profil (lecture des
+     *                                   ordinateurs, des applications...), que des écrans exigent aussi
      */
-    private function assertMigrationKeepsAccess(string $right, callable $access): void
+    private function assertMigrationKeepsAccess(string $right, callable $access, array $native = []): void
     {
         global $DB;
 
         $source = SectionRights::source($right);
         $profiles = [];
-        foreach ([0, READ, READ | UPDATE, READ | CREATE | PURGE, ALLSTANDARDRIGHT] as $value) {
+        // Bits propres au droit (notes des audits, décision de mise en production) : repris aussi.
+        $values = [0, READ, READ | UPDATE, READ | CREATE | PURGE, ALLSTANDARDRIGHT, SectionRights::bits($right)];
+        foreach ($values as $value) {
             $id = (int) (new Profile())->add([
                 'name' => sprintf('1481 %s %d %d', $right, $value, mt_rand()), 'interface' => 'central',
             ]);
             $this->assertGreaterThan(0, $id);
-            ProfileRight::updateProfileRights($id, [$source => $value]);
+            ProfileRight::updateProfileRights($id, [$source => $value] + $native);
             $profiles[$id] = $value;
         }
         $DB->delete('glpi_profilerights', ['name' => $right]);
@@ -69,7 +73,8 @@ trait SectionRightMigrationChecks
                 'FROM'   => 'glpi_profilerights',
                 'WHERE'  => ['profiles_id' => $id, 'name' => $right],
             ])->current();
-            $this->assertSame($value & ALLSTANDARDRIGHT, (int) ($row['rights'] ?? -1), $right . ' ' . $value);
+            $copied = (int) ($row['rights'] ?? -1);
+            $this->assertSame($value & SectionRights::bits($right), $copied, $right . ' ' . $value);
             $_SESSION['glpiactiveprofile'] = self::sessionRightsOf($id);
             $this->assertSame($before[$id], $access(), $right . ' ' . $value);
         }

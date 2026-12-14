@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Config\Block\ConfigScanImportBlock;
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use GlpiPlugin\Grcmanager\Install\ConfigScanTables;
 use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 
@@ -173,7 +174,9 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
     public function testReadOnlyProfileWritesNothing(): void
     {
         $count = countElementsInTable(ConfigScanTables::REPORTS);
-        $plugin = $_SESSION['glpiactiveprofile']['plugin_grcmanager'] ?? 0;
+        $saved = $_SESSION['glpiactiveprofile'];
+        // Import : droit de la rubrique « Sécurité du parc » ; réglage du bloc : droit commun.
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
         try {
             $this->assertSame('rights', ConfigurationCompliance::importFile(
@@ -184,7 +187,7 @@ final class ConfigScanLynisTest extends GrcmanagerIntegrationTestCase
             $this->assertTrue(ConfigScanImportBlock::canView());
             $this->assertFalse(ConfigScanImportBlock::data()['config_scan_watch']['can_edit']);
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $plugin;
+            $_SESSION['glpiactiveprofile'] = $saved;
         }
         $this->assertSame($count, countElementsInTable(ConfigScanTables::REPORTS));
 

@@ -24,7 +24,6 @@ use CommonGLPI;
 use CronTask;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\DependencyTrackTables as Tables;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackClient as Client;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig as Config;
@@ -107,7 +106,7 @@ class DependencyTrack extends CommonGLPI
     /** Rattacher un projet, lire maintenant. */
     public static function canManage(): bool
     {
-        return self::canView() && (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE);
+        return self::canView() && SectionRights::can(SectionRights::ASSET, UPDATE);
     }
 
     public static function canTicket(): bool

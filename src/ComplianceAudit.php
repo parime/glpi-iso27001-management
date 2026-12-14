@@ -60,7 +60,7 @@ class ComplianceAudit extends CommonGLPI
      */
     private static array $checkCache = [];
 
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const TICKETS_TABLE = 'glpi_plugin_grcmanager_complianceaudittickets';
 

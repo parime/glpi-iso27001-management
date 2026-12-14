@@ -36,7 +36,7 @@ use Session;
  */
 class ProductAlias extends ProductAliasBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public static function getTable($classname = null)
     {

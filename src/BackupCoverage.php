@@ -55,7 +55,7 @@ use Session;
  */
 class BackupCoverage extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const SETTINGS_KEY = 'backup_coverage_settings';
 

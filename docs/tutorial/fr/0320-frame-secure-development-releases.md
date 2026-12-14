@@ -1,9 +1,9 @@
 ### Encadrer le développement sécurisé et les mises en production (mesures A.8.25 à A.8.31)
 
 Le plugin s'appuie sur les **applications** de GLPI (Parc > Applications) et sur les
-**changements** (Assistance > Changements) : il n'en crée pas d'autres. Il faut le droit général du
-plugin ; pour valider une mise en production, le droit **Décider des mises en production** (onglet
-GRC Manager du profil, attribué au Super-Admin à l'installation).
+**changements** (Assistance > Changements) : il n'en crée pas d'autres. Il faut le droit **Sécurité du
+parc** ; pour valider une mise en production, sa case **Décider des mises en production** (onglet
+GRC Manager du profil, attribuée au Super-Admin à l'installation).
 
 1. Ouvrez une application fictive développée en interne, par exemple « Portail RH », puis l'onglet
    **Développement sécurisé**. Renseignez le responsable (vide : le responsable technique de
