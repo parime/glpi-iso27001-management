@@ -56,7 +56,7 @@ use Supplier;
  */
 class ContextItem extends ContextItemBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const REVIEW_DUE_EVENT = 'review_due';
 

@@ -43,7 +43,7 @@ use Session;
  */
 class TrustCenter extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'trust_center_enabled';
     public const PUBLIC_URL_KEY = 'trust_center_public_url';

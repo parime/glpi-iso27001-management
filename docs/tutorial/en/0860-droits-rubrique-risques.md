@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts or the assets only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets or the ISMS organisation only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -66,3 +66,9 @@ Also give them read access to the **Computers**, the **Appliances** or the **Cha
 on the screens. The fleet vulnerabilities and the network flows also need the **Sensitive
 registers**. On upgrade, this line takes the boxes of **Security governance (ISMS)**, release
 decisions included.
+
+For the ISMS manager, the **ISMS organisation** line opens the context, the requirements of
+clauses 4 to 10, the responsibility matrix, the delegation log, the official contacts, the
+obligations and the trust center. The official contacts shown in the continuity plans and the
+crisis scenarios also follow this line. On upgrade, it takes the boxes of **Security governance
+(ISMS)**.

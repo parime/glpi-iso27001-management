@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "ISMS organisation (context, clause requirements, responsibilities, delegations, official contacts, obligations, trust center)"
+msgstr "Organización del SGSI (contexto, requisitos de las cláusulas, responsabilidades, delegaciones, contactos oficiales, obligaciones, centro de confianza)"

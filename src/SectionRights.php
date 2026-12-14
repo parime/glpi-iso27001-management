@@ -115,6 +115,14 @@ final class SectionRights
     public const ASSET = 'plugin_grcmanager_asset';
 
     /**
+     * Issue #1481 : rubrique « Organisation du SMSI » : contexte et parties intéressées, exigences
+     * des clauses 4 à 10, matrice des responsabilités et ses versions, délégations, contacts
+     * officiels, obligations, centre de confiance. Repris du droit commun du SMSI. Les signalements
+     * (lanceurs d'alerte) gardent leur droit dédié.
+     */
+    public const ORGANISATION = 'plugin_grcmanager_organisation';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -167,6 +175,11 @@ final class SectionRights
                     . 'attack surface, physical security, secure development, release decisions)',
                 'grcmanager'
             ),
+            self::ORGANISATION => __(
+                'ISMS organisation (context, clause requirements, responsibilities, delegations, official contacts, '
+                    . 'obligations, trust center)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -179,7 +192,7 @@ final class SectionRights
     {
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
-            self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET,
+            self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
         ];
     }
 
