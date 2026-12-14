@@ -72,7 +72,12 @@ final class NetworkFlowPfsense
     public const ALL_NETWORKS = 'Tous';
 
     /** Plages privées (RFC 1918) : « tout sauf elles » désigne Internet. */
-    private const PRIVATE_RANGES = [['10.0.0.0', 8], ['172.16.0.0', 12], ['192.168.0.0', 16]];
+    // Issue #1498 : plages normalisées servant au classement des règles, aucun hôte contacté.
+    private const PRIVATE_RANGES = [
+        ['10.0.0.0', 8], // NOSONAR : plage privée RFC 1918
+        ['172.16.0.0', 12], // NOSONAR : plage privée RFC 1918
+        ['192.168.0.0', 16], // NOSONAR : plage privée RFC 1918
+    ];
 
     /**
      * @param string $outside interface côté Internet (clé pfSense : wan, lan, optN) ; vide : déduite

@@ -24,6 +24,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\SoaScopingTables;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use Html;
 use Session;
@@ -473,14 +474,8 @@ class SoaScoping extends CommonGLPI
             ];
         }
 
-        // Neutralise les formules des tableurs (une cellule commençant par = + - @).
-        return array_map(
-            static fn (array $line): array => array_map(
-                static fn (string $cell): string => preg_match('/^[=+\-@]/', $cell) === 1 ? "'" . $cell : $cell,
-                $line
-            ),
-            $lines
-        );
+        // Formules des tableurs neutralisées (= + - @, tabulation, retour chariot en tête).
+        return Csv::neutralizeRows($lines);
     }
 
     /**

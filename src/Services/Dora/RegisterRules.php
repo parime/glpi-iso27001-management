@@ -220,12 +220,4 @@ final class RegisterRules
             default => 3,
         };
     }
-
-    /**
-     * Texte libre neutralisé contre l'injection de formules à l'ouverture dans un tableur.
-     */
-    public static function csvText(string $text): string
-    {
-        return preg_match('/^[=+\-@\t\r]/', $text) === 1 ? "'" . $text : $text;
-    }
 }

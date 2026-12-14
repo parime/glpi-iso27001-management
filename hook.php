@@ -716,7 +716,7 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
     }
 
     $renderer = Glpi\Application\View\TemplateRenderer::getInstance();
-    $rand     = mt_rand();
+    $rand     = random_int(1, mt_getrandmax());
 
     $renderer->display('@grcmanager/itil_analysis_section.html.twig', [
         'item' => $item,

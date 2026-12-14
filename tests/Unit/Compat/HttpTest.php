@@ -67,6 +67,17 @@ final class HttpTest extends TestCase
         self::assertNull(Http::checkUrl('https://10.0.0.5/feed', false, true));
     }
 
+    public function testAllowlistCopyHasNoPortNorCredentials(): void
+    {
+        self::assertSame(
+            'https://allowlist.example.test/x?a=1',
+            Http::normalizeForAllowlist('HTTPS://user:secret@allowlist.example.test:8443/x?a=1#frag')
+        );
+        self::assertSame('http://[2001:db8::1]', Http::normalizeForAllowlist('http://[2001:db8::1]:8080'));
+        self::assertNull(Http::normalizeForAllowlist('pas une adresse'));
+        self::assertNull(Http::normalizeForAllowlist('file:///etc/passwd'));
+    }
+
     public function testIsInternalIp(): void
     {
         $internal = [

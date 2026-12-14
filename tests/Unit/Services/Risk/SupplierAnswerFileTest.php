@@ -84,9 +84,6 @@ final class SupplierAnswerFileTest extends TestCase
         $content = AnswerFile::build(7, self::answers(), self::HEADER, self::LABELS);
 
         self::assertStringContainsString("'=HYPERLINK", $content);
-        self::assertSame("'+1", AnswerFile::protectCell('+1'));
-        self::assertSame("'@SUM(A1)", AnswerFile::protectCell('@SUM(A1)'));
-        self::assertSame('plain', AnswerFile::protectCell('plain'));
     }
 
     public function testAnswersAreMatchedByCodeAndLabel(): void

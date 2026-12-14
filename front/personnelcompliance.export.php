@@ -18,6 +18,7 @@
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\PersonnelCompliance;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #546 : export pour l'auditeur, en CSV ou en PDF, de la liste filtrée ou de la fiche d'une
 // personne, calculé à la demande avec les droits et les entités de la personne qui l'exporte.
@@ -50,7 +51,7 @@ header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (PersonnelCompliance::csvLines($rows) as $line) {
-    fputcsv($out, $line, ';', '"', '');
+    fputcsv($out, Csv::neutralizeRow($line), ';', '"', '');
 }
 fclose($out);
 exit;

@@ -293,10 +293,4 @@ final class GapStockRules
 
         return ['set' => false, 'value' => null];
     }
-
-    /** Cellule CSV neutralisée (formules d'un tableur). */
-    public static function csvCell(string $value): string
-    {
-        return $value !== '' && strpbrk($value[0], "=+-@\t\r") !== false ? "'" . $value : $value;
-    }
 }

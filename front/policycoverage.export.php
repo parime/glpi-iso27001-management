@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\PolicyCoverage;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyCoverageRules;
 
 // Issue #879 : rapport de couverture des mesures par les politiques, en CSV ou en PDF, calculé à la
@@ -43,7 +44,7 @@ header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (PolicyCoverage::csvRows($report) as $line) {
-    fputcsv($out, $line, ';', '"', '');
+    fputcsv($out, Csv::neutralizeRow($line), ';', '"', '');
 }
 fclose($out);
 exit;

@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #608, lot 2 : registre du contexte de l'organisation pour l'auditeur (CSV ou PDF), à la
 // demande, jamais enregistré. Droit général du plugin ; fiches des entités de la session seulement,
@@ -38,7 +39,7 @@ header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (ContextItem::csvRows() as $line) {
-    fputcsv($out, $line, ';');
+    fputcsv($out, Csv::neutralizeRow($line), ';');
 }
 fclose($out);
 exit;

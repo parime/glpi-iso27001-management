@@ -19,7 +19,7 @@ use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
-use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #535 : liste des retardataires d'une campagne (CSV) ou rapport complet (PDF), à la demande,
 // jamais persisté. Lignes des entités de la session seulement.
@@ -43,21 +43,21 @@ if ($format === 'csv') {
     header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-    fputcsv($out, [
+    fputcsv($out, Csv::neutralizeRow([
         __('Person', 'grcmanager'),
         __('Entity', 'grcmanager'),
         __('Version', 'grcmanager'),
         __('Deadline', 'grcmanager'),
         __('Last reminder', 'grcmanager'),
-    ], ';', '"', '');
+    ]), ';', '"', '');
     foreach ($summary['latecomers'] as $line) {
-        fputcsv($out, [
-            AcknowledgementRules::csvCell($line['user_name']),
-            AcknowledgementRules::csvCell($line['entity']),
-            AcknowledgementRules::csvCell($campaign['version']),
+        fputcsv($out, Csv::neutralizeRow([
+            $line['user_name'],
+            $line['entity'],
+            $campaign['version'],
             Html::convDate($campaign['due_date']),
             $line['date_reminder'] !== null ? Html::convDateTime($line['date_reminder']) : '',
-        ], ';', '"', '');
+        ]), ';', '"', '');
     }
     fclose($out);
     exit;

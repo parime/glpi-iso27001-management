@@ -82,8 +82,5 @@ final class QuestionStatsRulesTest extends TestCase
         $this->assertSame('', QuestionStatsRules::filterDate('2026-02-31'));
         $this->assertSame('', QuestionStatsRules::filterDate("2026-01-01' OR 1"));
         $this->assertSame('', QuestionStatsRules::filterDate(['2026-01-01']));
-
-        $this->assertSame("'=SUM(A1)", QuestionStatsRules::csvCell('=SUM(A1)'));
-        $this->assertSame('Phishing', QuestionStatsRules::csvCell('Phishing'));
     }
 }

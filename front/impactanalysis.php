@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #177 : points de défaillance uniques, et création du risque correspondant à la demande.
 Session::checkRight(\GlpiPlugin\Grcmanager\ImpactAnalysis::RIGHTNAME, READ);
@@ -54,10 +55,7 @@ if (($_GET['export'] ?? '') === 'continuity') {
     fwrite($out, "\xEF\xBB\xBF");
     foreach (\GlpiPlugin\Grcmanager\ImpactAnalysis::continuityRows() as $line) {
         // Une cellule commençant par = + - @ serait interprétée comme une formule par le tableur.
-        fputcsv($out, array_map(
-            static fn (string $cell): string => preg_match('/^[=+\-@\t\r]/', $cell) === 1 ? "'" . $cell : $cell,
-            $line
-        ), ';', '"', '');
+        fputcsv($out, Csv::neutralizeRow($line), ';', '"', '');
     }
     fclose($out);
     exit;
