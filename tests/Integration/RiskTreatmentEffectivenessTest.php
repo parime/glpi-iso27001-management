@@ -267,6 +267,9 @@ final class RiskTreatmentEffectivenessTest extends GrcmanagerIntegrationTestCase
         }
         $this->assertSame(READ, $rights[SectionRights::RISK]);
         $this->assertSame(READ, $rights[Installer::RIGHT_NAME]);
+        // Issue #1481 : les rubriques sorties du droit commun restent lisibles.
+        $this->assertSame(READ, $rights[SectionRights::CONTROL]);
+        $this->assertSame(READ, $rights[SectionRights::AUDIT]);
         // Aucun accès au parc, à l'assistance ni à l'administration.
         foreach (['computer', 'software', 'networking', 'ticket', 'user', 'config', 'profile'] as $core) {
             $this->assertSame(0, $rights[$core] ?? 0, $core);

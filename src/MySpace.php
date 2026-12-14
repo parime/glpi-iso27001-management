@@ -80,7 +80,8 @@ class MySpace extends CommonGLPI
             || (bool) Session::haveRight(SectionRights::SUPPLIER, READ)
             || (bool) Session::haveRight(SectionRights::AUDIT, READ)
             || (bool) Session::haveRight(SectionRights::IMPROVEMENT, READ)
-            || (bool) Session::haveRight(SectionRights::POLICY, READ);
+            || (bool) Session::haveRight(SectionRights::POLICY, READ)
+            || SectionRights::can(SectionRights::CONTROL);
         if (!$hasRight && self::pendingCount() === 0) {
             return false;
         }

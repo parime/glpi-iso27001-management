@@ -143,7 +143,11 @@ final class SecurityReviewTest extends GrcmanagerIntegrationTestCase
         ]);
         $this->assertGreaterThan(0, $waiverId);
 
-        $gestionnaire = ['plugin_grcmanager' => ALLSTANDARDRIGHT, 'computer' => READ];
+        // Issue #1481 : les dérogations relèvent de la rubrique des mesures.
+        $gestionnaire = [
+            'plugin_grcmanager' => ALLSTANDARDRIGHT, 'computer' => READ,
+            \GlpiPlugin\Grcmanager\SectionRights::CONTROL => ALLSTANDARDRIGHT,
+        ];
         $this->asProfile($gestionnaire, [$a], static fn () => (new \GlpiPlugin\Grcmanager\Waiver())->update([
             'id' => $waiverId, $field => [$inA, $inB + 100000],
         ]));

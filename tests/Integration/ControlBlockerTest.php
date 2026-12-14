@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Policy;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules;
 
 /**
@@ -158,12 +159,12 @@ final class ControlBlockerTest extends GrcmanagerIntegrationTestCase
         $after = $DB->request(['FROM' => Control::getTable(), 'WHERE' => ['id' => $ids['control']]])->current();
         $this->assertSame($before, $after);
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'] ?? 0;
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = 0;
         try {
             $this->assertSame([], ControlBlocker::collect($ids['control']));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = $right;
         }
     }
 
