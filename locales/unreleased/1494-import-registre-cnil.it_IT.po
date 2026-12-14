@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Back to the register"
+msgstr "Torna al registro"
+
+msgid "Identical"
+msgstr "Identico"
+
+msgid "Import a register in the CNIL format"
+msgstr "Importa un registro nel formato CNIL"
+
+#, php-format
+msgid "Import done: %1$d activities created, %2$d updated, %3$d contact details saved."
+msgstr "Importazione completata: %1$d attività create, %2$d aggiornate, %3$d dati di contatto salvati."
+
+msgid "Line of the file"
+msgstr "Riga del file"
+
+msgid "Lines marked \"Not allowed\" need the right to create processing activities, or to update the existing record, and are never applied."
+msgstr "Le righe contrassegnate \"Non consentito\" richiedono il diritto di creare attività di trattamento o di modificare la scheda esistente, e non vengono mai applicate."
+
+msgid "No file was received."
+msgstr "Nessun file ricevuto."
+
+msgid "No processing activity and no contact details were recognised in this file."
+msgstr "Nessuna attività di trattamento e nessun dato di contatto riconosciuti in questo file."
+
+msgid "Not allowed"
+msgstr "Non consentito"
+
+msgid "Nothing to change"
+msgstr "Nulla da modificare"
+
+#, php-format
+msgid "OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet."
+msgstr "Foglio di calcolo OpenDocument (.ods) di %d MB al massimo. Con Excel: File > Salva con nome > Foglio di calcolo OpenDocument."
+
+msgid "Send the CNIL record template you filled in (file \"registre-traitement-simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)\". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record."
+msgstr "Inviate il modello di registro della CNIL compilato (file \"registre-traitement-simplifie.ods\") oppure un file esportato con \"Esporta nel formato CNIL (ODS)\". L'invio non modifica nulla: ogni attività di trattamento viene prima mostrata e solo le righe spuntate vengono applicate. Un campo vuoto nel file non svuota mai una scheda."
+
+msgid "The file is not an OpenDocument spreadsheet (.ods)."
+msgstr "Il file non è un foglio di calcolo OpenDocument (.ods)."
+
+#, php-format
+msgid "The file is too large (%d MB at most)."
+msgstr "Il file è troppo grande (%d MB al massimo)."
+
+msgid "The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name."
+msgstr "Le attività di trattamento vengono create in questa entità; quelle esistenti vi sono ritrovate tramite il riferimento, altrimenti tramite il nome."
+
+msgid "The spreadsheet contains content that is not accepted."
+msgstr "Il foglio di calcolo contiene contenuti non ammessi."
+
+msgid "The spreadsheet could not be read: damaged or oversized file."
+msgstr "Impossibile leggere il foglio di calcolo: file danneggiato o troppo grande."
+
+msgid "The spreadsheet has too many sheets or rows."
+msgstr "Il foglio di calcolo ha troppi fogli o righe."
