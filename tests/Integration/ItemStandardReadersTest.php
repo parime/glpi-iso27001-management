@@ -21,9 +21,17 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Audit;
+use GlpiPlugin\Grcmanager\AuditEvidenceRequest;
+use GlpiPlugin\Grcmanager\AuditProgramme;
+use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\ManagementReview;
+use GlpiPlugin\Grcmanager\ManagementReviewDossier;
 use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\NotificationTargetAuditEvidenceRequest;
+use GlpiPlugin\Grcmanager\NotificationTargetNonconformity;
+use GlpiPlugin\Grcmanager\NotificationTargetPolicy;
 use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeReport;
@@ -239,5 +247,82 @@ final class ItemStandardReadersTest extends GrcmanagerIntegrationTestCase
         // Norme inactive : son droit ne suffit plus.
         $this->assertTrue(ActiveStandards::save([StandardRules::ISO9001]));
         $this->assertFalse(ItemStandard::canReceiveItem(Nonconformity::class, $fields($linked), $isms));
+    }
+
+    /** @return list<string> noms des échéances du calendrier de conformité des 30 prochains jours */
+    private function calendar(): array
+    {
+        return array_column(ComplianceEvent::collect(date('Y-m-d'), date('Y-m-d', strtotime('+30 days'))), 'name');
+    }
+
+    private function dossier(ManagementReview $review): string
+    {
+        $from = date('Y-m-d', strtotime('-1 month'));
+
+        return (string) json_encode(ManagementReviewDossier::collect($review, $from, date('Y-m-d')));
+    }
+
+    public function testCalendarProgrammeAndReviewDossierFollowTheStandardsOfTheSession(): void
+    {
+        $planned = date('Y-m-d', strtotime('+10 days'));
+        $done = date('Y-m-d', strtotime('-5 days'));
+        foreach ([[StandardRules::ISO27001, 'SMSI'], [StandardRules::ISO9001, 'qualite']] as [$standard, $label]) {
+            $this->item(Audit::class, [
+                'title' => 'PHPU-1592 prevu ' . $label, 'status' => 'planned', 'planned_date' => $planned,
+            ], [$standard]);
+            $this->item(Audit::class, [
+                'title' => 'PHPU-1592 fait ' . $label, 'status' => 'completed', 'actual_date' => $done,
+            ], [$standard]);
+            $this->item(ManagementReview::class, [
+                'title' => 'PHPU-1592 revue ' . $label, 'status' => 'planned', 'review_date' => $planned,
+            ], [$standard]);
+        }
+        $review = new ManagementReview();
+        $this->assertTrue($review->getFromDB($this->item(ManagementReview::class, [
+            'title' => 'PHPU-1592 revue du dossier', 'status' => 'planned', 'review_date' => $planned,
+        ], [])));
+
+        $this->sessionWith(StandardRights::ISO9001);
+        $calendar = $this->calendar();
+        $this->assertNotContains('PHPU-1592 prevu SMSI', $calendar);
+        $this->assertNotContains('PHPU-1592 revue SMSI', $calendar);
+        $programme = (string) json_encode(AuditProgramme::programme(AuditProgramme::cycleStart(null)));
+        $this->assertStringNotContainsString('PHPU-1592 prevu SMSI', $programme);
+        $dossier = $this->dossier($review);
+        $this->assertStringNotContainsString('PHPU-1592 fait SMSI', $dossier);
+
+        $this->sessionWith(StandardRights::ISO27001);
+        $calendar = $this->calendar();
+        $this->assertNotContains('PHPU-1592 prevu qualite', $calendar);
+        $this->assertNotContains('PHPU-1592 revue qualite', $calendar);
+        $dossier = $this->dossier($review);
+        $this->assertStringNotContainsString('PHPU-1592 fait qualite', $dossier);
+    }
+
+    public function testNotificationTargetsDropRecipientsWithoutTheStandards(): void
+    {
+        [, $quality] = $this->recipient(StandardRights::ISO9001);
+        $infos = ['users_id' => $quality, 'email' => 'phpu-1592@example.com', 'language' => 'en_GB'];
+
+        $finding = new Nonconformity();
+        $this->assertTrue($finding->getFromDB($this->item(Nonconformity::class, [
+            'title' => 'PHPU-1592 constat en retard',
+        ], [StandardRules::ISO27001])));
+        $target = new NotificationTargetNonconformity(0, Nonconformity::CAPA_OVERDUE_EVENT, $finding);
+        $this->assertFalse($target->validateSendTo(Nonconformity::CAPA_OVERDUE_EVENT, $infos));
+
+        $policy = new Policy();
+        $this->assertTrue($policy->getFromDB($this->item(Policy::class, [
+            'title' => 'PHPU-1592 politique a revoir', 'status' => 'draft',
+        ], [StandardRules::ISO27001])));
+        $target = new NotificationTargetPolicy(0, Policy::REVIEW_DUE_EVENT, $policy);
+        $this->assertFalse($target->validateSendTo(Policy::REVIEW_DUE_EVENT, $infos));
+
+        $request = new AuditEvidenceRequest();
+        $request->fields = ['id' => 0, 'plugin_grcmanager_audits_id' => $this->item(Audit::class, [
+            'title' => 'PHPU-1592 audit des preuves',
+        ], [StandardRules::ISO27001])];
+        $target = new NotificationTargetAuditEvidenceRequest(0, AuditEvidenceRequest::SUBMITTED_EVENT, $request);
+        $this->assertFalse($target->validateSendTo(AuditEvidenceRequest::SUBMITTED_EVENT, $infos));
     }
 }

@@ -1347,7 +1347,10 @@ class CertificationReadiness extends CommonGLPI
                     'audit_type'   => CertificationAuditRules::externalTypes(),
                     'status'       => ['planned', 'in_progress'],
                     'planned_date' => ['>=', $today],
-                ], self::entityCriteria(Audit::class)),
+                ], self::entityCriteria(Audit::class), [
+                    // Issue #1592 : audits des normes de la session.
+                    ItemStandard::criteria(Audit::class, Audit::getTable()),
+                ]),
             ]);
             foreach ($rows as $row) {
                 $planned[] = [
