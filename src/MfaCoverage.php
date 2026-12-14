@@ -63,7 +63,7 @@ use User;
  */
 class MfaCoverage extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     public const REMOTE_GROUPS_KEY = 'mfa_remote_groups';
 

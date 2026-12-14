@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Config\Block\EntraGraphConnectorBlock;
 use GlpiPlugin\Grcmanager\Install\MfaCoverageTables;
 use GlpiPlugin\Grcmanager\MfaCoverage;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphClient;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Access\MfaCoverageRules as Rules;
@@ -293,14 +294,14 @@ final class MfaCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('name="import_mfa"', $html);
         MfaCoverage::clear('okta');
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ACCESS];
+        $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
         try {
             $this->assertFalse(MfaCoverage::canManage());
             $this->assertSame(['rights'], MfaCoverage::import('okta', $this->csv())['errors'], 'Lecture seule.');
             $this->assertFalse(MfaCoverage::clear('okta'));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = $right;
         }
 
         $userRight = $_SESSION['glpiactiveprofile']['user'];

@@ -62,6 +62,10 @@ organization. Allow half an hour.
    - **Regulations** (frameworks, framework assessments, national NIS2 registers, custom
      frameworks, AI systems, accreditations): to the lawyer or the compliance officer, without the state of the SoA (issue
      #1481; on upgrade, it takes the boxes of the general right);
+   - **Access and accounts** (access reviews, periodic reviews, account hygiene, MFA coverage, file
+     shares, privileged vault): to the identity administrator; the accounts also need read access to
+     the users, the file shares the sensitive registers right (issue #1481; on upgrade, it takes the
+     boxes of the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

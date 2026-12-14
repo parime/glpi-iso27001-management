@@ -39,7 +39,7 @@ use User;
  */
 class AccountHygiene extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     public static function getTypeName($nb = 0)
     {
