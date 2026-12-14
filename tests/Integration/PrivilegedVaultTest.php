@@ -316,7 +316,7 @@ final class PrivilegedVaultTest extends GrcmanagerIntegrationTestCase
 
         // Onglet d'une revue des accès de l'entité : seulement les lignes en écart.
         $review = new \GlpiPlugin\Grcmanager\AccessReview();
-        $reviewId = (int) $review->add(['name' => 'PHPU-1513 vault review', 'entities_id' => $this->entity]);
+        $reviewId = (int) $review->add(['name' => 'PHPU-1513-VLT-REV', 'entities_id' => $this->entity]);
         $this->assertGreaterThan(0, $reviewId);
         $review->getFromDB($reviewId);
         $this->assertNotSame('', (new PrivilegedVault())->getTabNameForItem($review));

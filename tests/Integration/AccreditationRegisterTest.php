@@ -120,14 +120,14 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $processId = (int) (new BusinessProcess())->add(['name' => 'PHPU-1513 payroll', 'entities_id' => 0]);
+        $processId = (int) (new BusinessProcess())->add(['name' => 'PHPU-1513-PAYROLL', 'entities_id' => 0]);
         $this->assertGreaterThan(0, $processId);
-        $processRisk = $this->risk('PHPU-1513 process risk', 0, ['treatment' => 'accept']);
+        $processRisk = $this->risk('PHPU-1513-PROCESS-RSK', 0, ['treatment' => 'accept']);
         $this->assertGreaterThan(0, (int) (new BusinessProcessRisk())->add([
             'plugin_grcmanager_businessprocesses_id' => $processId,
             'plugin_grcmanager_risks_id'             => $processRisk,
         ]));
-        $chosen = $this->risk('PHPU-1513 chosen risk', 0, ['treatment' => 'mitigate']);
+        $chosen = $this->risk('PHPU-1513-CHOSEN-RSK', 0, ['treatment' => 'mitigate']);
         $control = $DB->request([
             'FROM' => Control::getTable(), 'WHERE' => ['entities_id' => 0], 'ORDER' => 'id', 'LIMIT' => 1,
         ])->current();
@@ -136,14 +136,14 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
             'plugin_grcmanager_risks_id'    => $chosen,
         ]);
         $waiverId = (int) (new Waiver())->add([
-            'name'        => 'PHPU-1513 legacy protocol',
+            'name'        => 'PHPU-1513-LEGACY-PROTOCOL',
             'entities_id' => 0,
             'date_end'    => date('Y-m-d', strtotime('+30 days')),
         ]);
         $this->assertGreaterThan(0, $waiverId);
 
         $item = $this->dossier([
-            'name'                                   => 'PHPU-1513 payroll system',
+            'name'                                   => 'PHPU-1513-PAYROLL-SYSTEM',
             'plugin_grcmanager_businessprocesses_id' => $processId,
             Accreditation::LINKS_MARKER              => 1,
             '_risks'                                 => [$chosen, $chosen, 0, -4],
@@ -155,19 +155,19 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(['process'], $sources[$processRisk]);
 
         $dossier = $item->dossier();
-        $this->assertSame('PHPU-1513 payroll', $dossier['process']['name']);
+        $this->assertSame('PHPU-1513-PAYROLL', $dossier['process']['name']);
         $this->assertEqualsCanonicalizing([$chosen, $processRisk], array_column($dossier['risks'], 'id'));
         $this->assertSame([$processRisk], array_column($dossier['accepted'], 'id'), 'risque accepté seulement');
         $this->assertSame([(string) $control['code']], array_column($dossier['measures'], 'code'));
-        $this->assertSame(['PHPU-1513 chosen risk'], $dossier['measures'][0]['risks']);
-        $this->assertSame(['PHPU-1513 legacy protocol'], array_column($dossier['waivers'], 'name'));
+        $this->assertSame(['PHPU-1513-CHOSEN-RSK'], $dossier['measures'][0]['risks']);
+        $this->assertSame(['PHPU-1513-LEGACY-PROTOCOL'], array_column($dossier['waivers'], 'name'));
         $this->assertSame(0, $dossier['hidden']);
 
         // Le PDF reprend le contenu du dossier.
         $html = $item->renderDossier();
-        $this->assertStringContainsString('PHPU-1513 payroll system', $html);
-        $this->assertStringContainsString('PHPU-1513 chosen risk', $html);
-        $this->assertStringContainsString('PHPU-1513 legacy protocol', $html);
+        $this->assertStringContainsString('PHPU-1513-PAYROLL-SYSTEM', $html);
+        $this->assertStringContainsString('PHPU-1513-CHOSEN-RSK', $html);
+        $this->assertStringContainsString('PHPU-1513-LEGACY-PROTOCOL', $html);
 
         // Purge : les liens du dossier disparaissent avec lui.
         $this->assertTrue($item->delete(['id' => $item->getID()], true));
@@ -178,14 +178,14 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
 
     public function testItemsOfAnotherEntityAreNeitherLinkedNorShown(): void
     {
-        $north = $this->createTestEntity(0, 'PHPU-1513 North');
-        $south = $this->createTestEntity(0, 'PHPU-1513 South');
+        $north = $this->createTestEntity(0, 'PHPU-1513-NORTH');
+        $south = $this->createTestEntity(0, 'PHPU-1513-SOUTH');
         EntityPerimeter::reset();
-        $southRisk = $this->risk('PHPU-1513 south risk', $south);
-        $northRisk = $this->risk('PHPU-1513 north risk', $north);
-        $southAppliance = (int) (new Appliance())->add(['name' => 'PHPU-1513 south app', 'entities_id' => $south]);
+        $southRisk = $this->risk('PHPU-1513-SOUTH-RSK', $south);
+        $northRisk = $this->risk('PHPU-1513-NORTH-RSK', $north);
+        $southAppliance = (int) (new Appliance())->add(['name' => 'PHPU-1513-SOUTH-APP', 'entities_id' => $south]);
         $item = $this->dossier([
-            'name' => 'PHPU-1513 north dossier', 'entities_id' => $north, 'appliances_id' => $southAppliance,
+            'name' => 'PHPU-1513-NORTH-DOSSIER', 'entities_id' => $north, 'appliances_id' => $southAppliance,
             Accreditation::LINKS_MARKER => 1, '_risks' => [$northRisk, $southRisk],
         ]);
         $this->assertEqualsCanonicalizing(
@@ -200,10 +200,10 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([$northRisk], array_column($dossier['risks'], 'id'));
         $this->assertNull($dossier['appliance']);
         $this->assertSame(2, $dossier['hidden']);
-        $this->assertStringNotContainsString('PHPU-1513 south risk', $item->renderDossier());
+        $this->assertStringNotContainsString('PHPU-1513-SOUTH-RSK', $item->renderDossier());
 
         // Une saisie du Nord ne peut ni retirer ni ajouter un risque qu'elle ne voit pas.
-        $other = $this->risk('PHPU-1513 north second', $north);
+        $other = $this->risk('PHPU-1513-NORTH-SECOND', $north);
         $this->assertTrue($item->update([
             'id' => $item->getID(), Accreditation::LINKS_MARKER => 1, '_risks' => [$other],
         ]));
@@ -222,10 +222,10 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
 
     public function testListAndTabsAreClosedWithoutTheRight(): void
     {
-        $applianceId = (int) (new Appliance())->add(['name' => 'PHPU-1513 app', 'entities_id' => 0]);
+        $applianceId = (int) (new Appliance())->add(['name' => 'PHPU-1513-APP', 'entities_id' => 0]);
         $appliance = new Appliance();
         $appliance->getFromDB($applianceId);
-        $item = $this->dossier(['name' => 'PHPU-1513 app dossier', 'appliances_id' => $applianceId]);
+        $item = $this->dossier(['name' => 'PHPU-1513-APP-DOSSIER', 'appliances_id' => $applianceId]);
 
         // Avec le droit : onglets du dossier, onglet de l'application, liste, encadré.
         $tabs = (new Accreditation())->getTabNameForItem($item);
@@ -238,22 +238,22 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
         }
         ob_start();
         $this->assertTrue(Accreditation::displayTabContentForItem($appliance));
-        $this->assertStringContainsString('PHPU-1513 app dossier', (string) ob_get_clean());
+        $this->assertStringContainsString('PHPU-1513-APP-DOSSIER', (string) ob_get_clean());
         ob_start();
         Accreditation::showOverview();
         $this->assertNotSame('', (string) ob_get_clean());
         ob_start();
         $this->assertTrue($item->showForm($item->getID()));
-        $this->assertStringContainsString('PHPU-1513 app dossier', (string) ob_get_clean());
+        $this->assertStringContainsString('PHPU-1513-APP-DOSSIER', (string) ob_get_clean());
         $rows = Accreditation::rows(Accreditation::dossiers(['id' => $item->getID()]));
         $this->assertSame(Rules::STATE_DRAFT, $rows[0]['state']['key']);
-        $this->assertSame('PHPU-1513 app', $rows[0]['appliance']);
+        $this->assertSame('PHPU-1513-APP', $rows[0]['appliance']);
         $this->assertIsArray(Accreditation::getMenuContent());
 
         // Nouveau dossier ouvert depuis l'application : application et nom proposés.
         ob_start();
         (new Accreditation())->showForm(0, ['appliances_id' => $applianceId]);
-        $this->assertStringContainsString('PHPU-1513 app', (string) ob_get_clean());
+        $this->assertStringContainsString('PHPU-1513-APP', (string) ob_get_clean());
 
         // Sans le droit du plugin : rien.
         $_SESSION['glpiactiveprofile'][Accreditation::RIGHTNAME] = 0;

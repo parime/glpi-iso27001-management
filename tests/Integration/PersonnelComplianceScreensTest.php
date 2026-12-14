@@ -81,10 +81,10 @@ final class PersonnelComplianceScreensTest extends GrcmanagerIntegrationTestCase
 
     public function testOnlyTheSupervisorOrAnAuthorisedManagerSeesAnotherPerson(): void
     {
-        $entity = $this->createTestEntity(0, 'PHPU-1513 people ' . random_int(1000, 9999));
-        $manager = $this->userIn($entity, 'Manager');
-        $person = $this->userIn($entity, 'Person', ['users_id_supervisor' => $manager]);
-        $colleague = $this->userIn($entity, 'Colleague');
+        $entity = $this->createTestEntity(0, 'PHPU-1513-PPL' . random_int(1000, 9999));
+        $manager = $this->userIn($entity, 'PHPU1513Mgr');
+        $person = $this->userIn($entity, 'PHPU1513Prs', ['users_id_supervisor' => $manager]);
+        $colleague = $this->userIn($entity, 'PHPU1513Colleague');
 
         // Gestionnaire du plugin : fiche et onglet de la personne, saisie possible.
         $this->assertTrue(PersonnelCompliance::canViewFor($person, false));
@@ -120,28 +120,28 @@ final class PersonnelComplianceScreensTest extends GrcmanagerIntegrationTestCase
 
     public function testTheListAndTheExportsStayWithinTheSessionEntities(): void
     {
-        $visible = $this->createTestEntity(0, 'PHPU-1513 visible ' . random_int(1000, 9999));
-        $hidden = $this->createTestEntity(0, 'PHPU-1513 hidden ' . random_int(1000, 9999));
-        $mine = $this->userIn($visible, 'Visible person');
-        $other = $this->userIn($hidden, 'Hidden person');
+        $visible = $this->createTestEntity(0, 'PHPU-1513-VIS' . random_int(1000, 9999));
+        $hidden = $this->createTestEntity(0, 'PHPU-1513-HID' . random_int(1000, 9999));
+        $mine = $this->userIn($visible, 'PHPU1513Vis');
+        $other = $this->userIn($hidden, 'PHPU1513Hid');
         $_SESSION['glpiactiveentities'] = [$visible];
         $_SESSION['glpiactiveentities_string'] = self::entitiesString([$visible]);
 
         $html = $this->render(fn () => PersonnelCompliance::showList(PersonnelCompliance::filters([])));
-        $this->assertStringContainsString('Visible person', $html);
-        $this->assertStringNotContainsString('Hidden person', $html);
+        $this->assertStringContainsString('PHPU1513Vis', $html);
+        $this->assertStringNotContainsString('PHPU1513Hid', $html);
         // Filtre sur une entité hors session : ignoré, aucune donnée de cette entité.
         $html = $this->render(fn () => PersonnelCompliance::showList(
             PersonnelCompliance::filters(['entities_id' => $hidden, 'page' => 99])
         ));
-        $this->assertStringNotContainsString('Hidden person', $html);
+        $this->assertStringNotContainsString('PHPU1513Hid', $html);
 
         $rows = PersonnelCompliance::exportRows(PersonnelCompliance::filters([]));
         $this->assertContains($mine, array_column($rows, 'id'));
         $this->assertNotContains($other, array_column($rows, 'id'));
         $pdf = PersonnelCompliance::renderPdf($rows);
-        $this->assertStringContainsString('Visible person', $pdf);
-        $this->assertStringNotContainsString('Hidden person', $pdf);
+        $this->assertStringContainsString('PHPU1513Vis', $pdf);
+        $this->assertStringNotContainsString('PHPU1513Hid', $pdf);
 
         // Filtres fermés : valeur inconnue ignorée.
         $filters = PersonnelCompliance::filters([
@@ -160,8 +160,8 @@ final class PersonnelComplianceScreensTest extends GrcmanagerIntegrationTestCase
 
     public function testEveryComponentOfARowHasADetail(): void
     {
-        $entity = $this->createTestEntity(0, 'PHPU-1513 detail ' . random_int(1000, 9999));
-        $person = $this->userIn($entity, 'Detail', [
+        $entity = $this->createTestEntity(0, 'PHPU-1513-DTL' . random_int(1000, 9999));
+        $person = $this->userIn($entity, 'PHPU1513Dtl', [
             'begin_date' => date('Y-m-d H:i:s', strtotime('-400 days')),
         ]);
         $this->assertTrue(PersonnelCompliance::saveRecord($person, [
@@ -193,13 +193,13 @@ final class PersonnelComplianceScreensTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $entity = $this->createTestEntity(0, 'PHPU-1513 alert ' . random_int(1000, 9999));
-        $manager = $this->userIn($entity, 'Boss');
+        $entity = $this->createTestEntity(0, 'PHPU-1513-ALR' . random_int(1000, 9999));
+        $manager = $this->userIn($entity, 'PHPU1513Boss');
         $longAgo = date('Y-m-d H:i:s', strtotime('-400 days'));
-        $late = $this->userIn($entity, 'Late person', [
+        $late = $this->userIn($entity, 'PHPU1513Lat', [
             'users_id_supervisor' => $manager, 'begin_date' => $longAgo, 'date_creation' => $longAgo,
         ]);
-        $alone = $this->userIn($entity, 'No manager', ['begin_date' => $longAgo, 'date_creation' => $longAgo]);
+        $alone = $this->userIn($entity, 'PHPU1513Nmg', ['begin_date' => $longAgo, 'date_creation' => $longAgo]);
 
         // Personne sans responsable : rien à prévenir, aucune ligne créée.
         $this->assertFalse(PersonnelCompliance::notifyManager($alone));
