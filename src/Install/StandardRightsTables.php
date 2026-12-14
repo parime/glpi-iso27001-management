@@ -57,7 +57,11 @@ final class StandardRightsTables implements FeatureTables
             return;
         }
         $granted = $right === StandardRights::ISO27001 ? self::profilesWithAccess() : [];
-        $superAdmins = $DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]);
+        $superAdmins = $DB->request([
+            'SELECT' => ['id'],
+            'FROM'   => 'glpi_profiles',
+            'WHERE'  => ['name' => 'Super-Admin'],
+        ]);
         foreach ($superAdmins as $row) {
             $granted[] = (int) $row['id'];
         }
