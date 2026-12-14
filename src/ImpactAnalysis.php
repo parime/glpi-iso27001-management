@@ -116,6 +116,10 @@ class ImpactAnalysis extends CommonGLPI
         global $DB;
 
         $keys = [];
+        // Issue #1558 : la disponibilité vient de la classification des actifs (son droit).
+        if (!self::canReadClassification()) {
+            return [];
+        }
         $where = ['availability' => ClassificationLevels::HIGH];
         foreach ($DB->request(['FROM' => AssetClassification::getTable(), 'WHERE' => $where]) as $row) {
             $keys[] = ImpactGraph::key((string) $row['itemtype'], (int) $row['items_id']);
@@ -130,13 +134,8 @@ class ImpactAnalysis extends CommonGLPI
     public static function describe(string $key): array
     {
         [$itemtype, $itemsId] = ImpactGraph::split($key);
-        $classification = AssetClassification::getByItem($itemtype, $itemsId);
-        $base = [
-            'availability' => (string) ($classification['availability'] ?? ''),
-            // Issue #177, phase 2 : objectifs de reprise, en heures (0 : non définis).
-            'rto'          => (int) ($classification['rto_hours'] ?? 0),
-            'rpo'          => (int) ($classification['rpo_hours'] ?? 0),
-        ];
+        // Issue #1558 : aucune donnée de classification pour un élément que la personne ne lit pas.
+        $base = ['availability' => '', 'rto' => 0, 'rpo' => 0];
         if (!is_a($itemtype, CommonDBTM::class, true)) {
             return ['label' => $itemtype, 'url' => '', 'visible' => false] + $base;
         }
@@ -151,7 +150,36 @@ class ImpactAnalysis extends CommonGLPI
             // Issue #1317 : la fiche ouverte sur l'onglet « Impact d'une panne ».
             'impact_url' => TabLink::url($item->getLinkURL(), self::class),
             'visible' => true,
-        ] + $base;
+        ] + self::classificationOf($itemtype, $itemsId);
+    }
+
+    /**
+     * Issue #1558 : la classification des actifs (droit commun du SMSI) se lit avec son droit, même
+     * depuis un écran d'une autre rubrique (analyse d'impact : rubrique Risques).
+     */
+    public static function canReadClassification(): bool
+    {
+        return (bool) AssetClassification::canView();
+    }
+
+    /**
+     * Disponibilité et objectifs de reprise (issue #177, phase 2 : en heures, 0 : non définis) d'un
+     * élément lisible, vides sans le droit de la classification.
+     *
+     * @return array{availability: string, rto: int, rpo: int}
+     */
+    private static function classificationOf(string $itemtype, int $itemsId): array
+    {
+        if (!self::canReadClassification()) {
+            return ['availability' => '', 'rto' => 0, 'rpo' => 0];
+        }
+        $classification = AssetClassification::getByItem($itemtype, $itemsId);
+
+        return [
+            'availability' => (string) ($classification['availability'] ?? ''),
+            'rto'          => (int) ($classification['rto_hours'] ?? 0),
+            'rpo'          => (int) ($classification['rpo_hours'] ?? 0),
+        ];
     }
 
     /**
@@ -164,6 +192,9 @@ class ImpactAnalysis extends CommonGLPI
         global $DB;
 
         $rto = [];
+        if (!self::canReadClassification()) {
+            return $rto;
+        }
         foreach (
             $DB->request([
                 'SELECT' => ['itemtype', 'items_id', 'rto_hours'],
@@ -232,7 +263,7 @@ class ImpactAnalysis extends CommonGLPI
         }
         $levels = AssetClassification::getLevels();
         $labels = AssetClassification::getRecoveryOptions();
-        $rows = [[
+        $header = [
             __('Item', 'grcmanager'),
             __('Availability', 'grcmanager'),
             'RTO',
@@ -241,7 +272,12 @@ class ImpactAnalysis extends CommonGLPI
             __('Items affected by a failure', 'grcmanager'),
             __('Single point of failure for', 'grcmanager'),
             __('Linked risks', 'grcmanager'),
-        ]];
+        ];
+        // Issue #1558 : export de la classification des actifs, sous son droit.
+        if (!self::canReadClassification()) {
+            return [$header];
+        }
+        $rows = [$header];
         foreach (
             $DB->request([
                 'FROM'  => AssetClassification::getTable(),
@@ -257,6 +293,8 @@ class ImpactAnalysis extends CommonGLPI
                 static fn (string $k): string => self::describe($k)['label'],
                 $keys
             ));
+            // Points de défaillance unique : seulement les éléments lisibles.
+            $spofKeys = self::visibleKeys($spof[$key] ?? []);
             $rows[] = [
                 $node['label'],
                 $levels[$node['availability']] ?? '',
@@ -264,7 +302,7 @@ class ImpactAnalysis extends CommonGLPI
                 $labels[$node['rpo']] ?? '',
                 $names($sources[$key] ?? []),
                 (string) count(ImpactGraph::downstream($edges, $key)),
-                $names($spof[$key] ?? []),
+                $names($spofKeys),
                 (string) count(Risk::getRisksLinkedToItem(
                     (string) $row['itemtype'],
                     (int) $row['items_id']
@@ -304,8 +342,10 @@ class ImpactAnalysis extends CommonGLPI
 
         $spofFor = [];
         foreach (ImpactGraph::singlePointsOfFailure($edges, self::criticalKeys()) as $point) {
-            if ($point['source'] === $start) {
-                $spofFor[] = self::describe($point['critical']);
+            $critical = self::describe($point['critical']);
+            // Issue #1558 : un élément critique que la personne ne lit pas n'est pas annoncé.
+            if ($point['source'] === $start && $critical['visible']) {
+                $spofFor[] = $critical;
             }
         }
         $hasRelations = false;
@@ -319,11 +359,14 @@ class ImpactAnalysis extends CommonGLPI
         // Issue #177, phase 2 : objectifs de reprise incohérents autour de cet élément.
         $recovery = [];
         foreach (RecoveryObjectives::inconsistencies($edges, self::rtoByKey()) as $issue) {
-            if ($issue['source'] === $start || $issue['impacted'] === $start) {
-                $recovery[] = $issue + [
-                    'source_node'   => self::describe($issue['source']),
-                    'impacted_node' => self::describe($issue['impacted']),
-                ];
+            if ($issue['source'] !== $start && $issue['impacted'] !== $start) {
+                continue;
+            }
+            $sourceNode = self::describe($issue['source']);
+            $impactedNode = self::describe($issue['impacted']);
+            // Issue #1558 : jamais l'objectif de reprise d'un élément que la personne ne lit pas.
+            if ($sourceNode['visible'] && $impactedNode['visible']) {
+                $recovery[] = $issue + ['source_node' => $sourceNode, 'impacted_node' => $impactedNode];
             }
         }
 
@@ -338,6 +381,17 @@ class ImpactAnalysis extends CommonGLPI
     }
 
     /**
+     * Issue #1558 : clés des éléments que la personne peut lire.
+     *
+     * @param list<string> $keys
+     * @return list<string>
+     */
+    private static function visibleKeys(array $keys): array
+    {
+        return array_values(array_filter($keys, static fn (string $k): bool => self::describe($k)['visible']));
+    }
+
+    /**
      * Points de défaillance uniques de toute l'instance, regroupés par source.
      *
      * @return list<array{source: array<string, mixed>, critical: list<array<string, mixed>>, key: string}>
@@ -346,7 +400,11 @@ class ImpactAnalysis extends CommonGLPI
     {
         $bySource = [];
         foreach (ImpactGraph::singlePointsOfFailure(self::loadEdges(), self::criticalKeys()) as $point) {
-            $bySource[$point['source']][] = self::describe($point['critical']);
+            $critical = self::describe($point['critical']);
+            // Issue #1558 : seuls les éléments critiques lisibles sont annoncés.
+            if ($critical['visible']) {
+                $bySource[$point['source']][] = $critical;
+            }
         }
         $result = [];
         foreach ($bySource as $source => $critical) {
