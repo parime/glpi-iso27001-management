@@ -32,3 +32,17 @@ Rules to know:
   template;
 - a category of data subjects unknown to GRC is filed under **Other**;
 - the file is checked before reading (size, type, content) and is never stored.
+
+#### Take over the register kept in another plugin
+
+If your record is kept in the **DPO Register** (dporegister) or **GDPR Records of Processing
+Activities** (gdprropa) plugin, the same page takes it over without a file: in **Take over the
+register of another plugin**, choose the entity and the plugin, then **Show the differences**. You
+also need the read right of that plugin. Its tables are only read, never modified.
+
+The processing activities of the entity (not in the trash) are taken over with their purpose, legal
+bases, data categories (sensitive ones included), retention periods, recipients, transfers outside
+the EU, categories of data subjects, security measures and joint controllers, as well as the linked
+software and suppliers, and the DPO, the representative and the company name of the entity. A
+category without an equivalent in GRC is filed under **Other**, its name staying in the data
+details.
