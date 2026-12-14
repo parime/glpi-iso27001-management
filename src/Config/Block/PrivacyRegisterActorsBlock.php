@@ -127,7 +127,7 @@ final class PrivacyRegisterActorsBlock extends ConfigBlock
                 false,
                 ERROR
             );
-            Html::redirect(self::url(Session::getActiveEntity()));
+            self::redirect(Session::getActiveEntity());
 
             return true;
         }
@@ -149,9 +149,15 @@ final class PrivacyRegisterActorsBlock extends ConfigBlock
         if ($result['invalid'] === []) {
             Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
         }
-        Html::redirect(self::url($entityId));
+        self::redirect($entityId);
 
         return true;
+    }
+
+    /** Retour sur le bloc, entité choisie affichée (comme MovedSettings::redirect()). */
+    public static function redirect(int $entityId): void
+    {
+        Html::redirect(self::url($entityId));
     }
 
     /** Onglet de la configuration, entité choisie, puis le bloc. */
