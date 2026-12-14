@@ -168,7 +168,11 @@ final class SupplierPortalLinkTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(1, $links);
         $link = $links[0];
         $this->assertSame(Rules::hashToken($token), $link['token_hash']);
-        $this->assertSame(0, countElementsInTable(Portal::LINKS, ['token_hash' => $token]), 'jeton en clair jamais gardé');
+        $this->assertSame(
+            0,
+            countElementsInTable(Portal::LINKS, ['token_hash' => $token]),
+            'jeton en clair jamais gardé'
+        );
         // Durée et nombre d'envois bornés.
         $this->assertSame(Rules::MAX_USES, (int) $link['max_uses']);
         $this->assertLessThanOrEqual(
@@ -375,7 +379,9 @@ final class SupplierPortalLinkTest extends GrcmanagerIntegrationTestCase
         }
         global $DB;
         $DB->update(Portal::DRAFTS, ['files' => json_encode([
-            $ids['Q01'] => ['stored' => $stored, 'name' => 'Q01-certificate.pdf', 'sha256' => hash_file('sha256', $path)],
+            $ids['Q01'] => [
+                'stored' => $stored, 'name' => 'Q01-certificate.pdf', 'sha256' => hash_file('sha256', $path),
+            ],
         ])], ['id' => $draftId]);
 
         $draft = SupplierEvaluationLink::draft($evaluation, $draftId);
@@ -436,7 +442,9 @@ final class SupplierPortalLinkTest extends GrcmanagerIntegrationTestCase
             $ids['Q02'] => ['answer' => 'no', 'comment' => ''],
         ], []);
         $this->assertTrue($evaluation->complete());
-        $this->assertNull(SupplierEvaluationLink::apply($evaluation, SupplierEvaluationLink::draft($evaluation, $second)));
+        $pending = SupplierEvaluationLink::draft($evaluation, $second);
+        $this->assertIsArray($pending);
+        $this->assertNull(SupplierEvaluationLink::apply($evaluation, $pending));
         $this->assertSame('', (string) SupplierEvaluationAnswer::getAnswers($evaluation->getID())[1]['answer']);
     }
 

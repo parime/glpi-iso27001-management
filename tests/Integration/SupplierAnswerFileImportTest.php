@@ -194,7 +194,8 @@ final class SupplierAnswerFileImportTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($before + 1, $this->historyCount($evaluation), 'export tracé dans l\'historique');
 
         $name = SupplierEvaluationFile::fileName($evaluation);
-        $this->assertMatchesRegularExpression('/^questionnaire-' . $evaluation->getID() . '-[A-Za-z0-9_-]*\.csv$/', $name);
+        $pattern = '/^questionnaire-' . $evaluation->getID() . '-[A-Za-z0-9_-]*\.csv$/';
+        $this->assertMatchesRegularExpression($pattern, $name);
         $this->assertCount(AnswerFile::COLUMN_COUNT, SupplierEvaluationFile::header());
     }
 
@@ -284,7 +285,10 @@ final class SupplierAnswerFileImportTest extends GrcmanagerIntegrationTestCase
         );
 
         // Fichiers qui ne sont pas un questionnaire : refusés sans être interprétés.
-        $this->assertSame(AnswerFile::ERROR_BINARY, SupplierEvaluationFile::analyse($evaluation, "PK\x03\x04zip")['error']);
+        $this->assertSame(
+            AnswerFile::ERROR_BINARY,
+            SupplierEvaluationFile::analyse($evaluation, "PK\x03\x04zip")['error']
+        );
         $this->assertSame(AnswerFile::ERROR_EMPTY, SupplierEvaluationFile::analyse($evaluation, "\u{FEFF}  ")['error']);
         $this->assertSame(
             AnswerFile::ERROR_NOT_QUESTIONNAIRE,
@@ -369,7 +373,9 @@ final class SupplierAnswerFileImportTest extends GrcmanagerIntegrationTestCase
             'name' => 'PHPU-1513 hosting contract', 'entities_id' => 0, 'begin_date' => '2026-01-01', 'duration' => 12,
         ]);
         $foreign = (int) $contract->add(['name' => 'PHPU-1513 unrelated contract', 'entities_id' => 0]);
-        (new \Contract_Supplier())->add(['contracts_id' => $mine, 'suppliers_id' => (int) $risk->fields['suppliers_id']]);
+        (new \Contract_Supplier())->add([
+            'contracts_id' => $mine, 'suppliers_id' => (int) $risk->fields['suppliers_id'],
+        ]);
 
         ob_start();
         SupplierAssessment::displayTabContentForItem($risk, 2);
