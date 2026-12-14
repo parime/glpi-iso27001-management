@@ -38,15 +38,21 @@ $archivedDocument = static function (string $name, string $file) use ($add, $a):
     ]);
 };
 
-$requirement1554 = new IsmsRequirement();
-$requirement1554->getFromDBByCrit(['code' => '10.1']);
+// Première exigence 10.1 (plusieurs lignes peuvent porter ce code, getFromDBByCrit() n'en lit aucune).
+$requirement1554 = (int) ($DB->request([
+    'SELECT' => ['id'],
+    'FROM'   => IsmsRequirement::getTable(),
+    'WHERE'  => ['code' => '10.1'],
+    'ORDER'  => 'id',
+    'LIMIT'  => 1,
+])->current()['id'] ?? 0);
 $ids['archived_gapstock'] = $archivedDocument('Stock ecarts archive securite', 'stock-ecarts-securite-1554.pdf');
 $add(new Document_Item(), [
     'documents_id' => $ids['archived_gapstock'],
     'itemtype'     => IsmsRequirement::class,
-    'items_id'     => (int) $requirement1554->getID(),
+    'items_id'     => $requirement1554,
 ]);
-RestrictedDocument::registerFor($ids['archived_gapstock'], GapStockReport::class, (int) $requirement1554->getID());
+RestrictedDocument::registerFor($ids['archived_gapstock'], GapStockReport::class, $requirement1554);
 
 $ids['archived_dossier'] = $archivedDocument('Dossier revue archive securite', 'dossier-revue-securite-1554.pdf');
 $add(new Document_Item(), [
