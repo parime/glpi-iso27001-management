@@ -1,0 +1,21 @@
+### Give a profile access to the risks only (clauses 6.1.2 and 8.2)
+
+A risk owner or a risk committee does not need to see the audits, the training or the fleet
+vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
+section.
+
+1. Open **Administration > Profiles**, choose the profile, then the **GRC Manager** tab.
+2. Tick the line **Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS
+   RM, loss events)**: **Read** to consult; **Create** and **Update** to assess and treat the risks;
+   **Put in trashbin** and **Delete permanently** for the risk manager.
+3. Leave **Security governance (ISMS)** and **Sensitive registers** unticked if the profile must see
+   the risks only: the sensitive registers open the supplier risks, the fleet vulnerabilities, the
+   network flows and the Active Directory audit.
+4. Save. The people of this profile see the **Risks** and **Risk analyses** sections, **My space**
+   and the risk cards of the dashboard in the menu; any other page of the plugin is refused. They
+   must log in again for the change to apply.
+
+Nothing changes on upgrade: each profile receives, for the **Risks** line, the boxes it had for
+**Sensitive registers**, which the risk register required until now. The ready-made risk management
+profiles (Setup > Plugins > GRC Manager, Risks tab) receive this line instead of the sensitive
+registers.
