@@ -1,0 +1,64 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1493 : postes d'un logiciel surveillé (version, architecture, adresse IP de l'agent avec le
+   droit de lecture des ordinateurs, dernier inventaire), avec les exports CSV et PDF. #}
+<div class="grcmanager-parc" hidden></div>
+<div class="container-fluid">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h2 class="mb-0"><i class="ti ti-device-desktop me-1" aria-hidden="true"></i>{{ __('Computers with %s', 'grcmanager')|format(product) }}</h2>
+      <a class="btn btn-outline-secondary ms-auto" href="{{ back_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Fleet vulnerabilities', 'grcmanager') }}</a>
+      <a class="btn btn-outline-secondary" href="{{ csv_url }}" id="grc-software-machines-csv"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export to CSV', 'grcmanager') }}</a>
+      <a class="btn btn-outline-secondary" href="{{ pdf_url }}" id="grc-software-machines-pdf"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Export to PDF', 'grcmanager') }}</a>
+   </div>
+   {% if versions is not empty %}
+      <p class="text-muted">{{ __('Versions:', 'grcmanager') }} {% for version in versions %}<span class="badge bg-azure-lt me-1">{{ version }}</span>{% endfor %}</p>
+   {% endif %}
+   <div class="card" id="grc-software-machines">
+      {% if rows is empty %}
+         <div class="card-body text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No computer of your entities has this software.', 'grcmanager') }}</div>
+      {% else %}
+         {% if rows|length >= max_rows %}
+            <div class="card-body border-bottom py-2 small">{{ __('The first %d computers are shown.', 'grcmanager')|format(max_rows) }}</div>
+         {% endif %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Computer', 'grcmanager') }}</th>
+                     {% if multi %}<th>{{ __('Entity', 'grcmanager') }}</th>{% endif %}
+                     <th>{{ __('Installed version', 'grcmanager') }}</th>
+                     <th>{{ __('Architecture', 'grcmanager') }}</th>
+                     {% if with_ip %}<th>{{ __('IP address', 'grcmanager') }}</th>{% endif %}
+                     <th>{{ __('Last inventory', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}"><i class="ti ti-device-desktop me-1" aria-hidden="true"></i>{{ row.name }}</a></td>
+                     {% if multi %}<td>{{ row.entity }}</td>{% endif %}
+                     <td><span class="badge bg-azure-lt">{{ row.version }}</span></td>
+                     <td>{{ row.arch ?: '-' }}</td>
+                     {% if with_ip %}<td class="text-nowrap">{{ row.ip ?: '-' }}</td>{% endif %}
+                     <td class="text-nowrap">{{ row.last_inventory ? row.last_inventory|formatted_datetime : '-' }}</td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      <div class="card-footer text-muted small"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ with_ip ? __('IP address: contact address of the inventory agent.', 'grcmanager') : __('The IP address column needs the right to read computers.', 'grcmanager') }}</div>
+   </div>
+</div>

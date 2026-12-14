@@ -54,12 +54,39 @@
           </button>
         </form>
       {% endif %}
-      {% if can_update %}<a href="{{ new_version_url }}" class="btn btn-outline-primary"><i class="ti ti-refresh me-1"></i>{{ __('Import a new version', 'grcmanager') }}</a>{% endif %}
-      {% if can_update %}<a href="{{ profile_url }}" class="btn btn-outline-primary"><i class="ti ti-filter-check me-1"></i>{{ __('Apply an OSCAL profile', 'grcmanager') }}</a>{% endif %}
+      {% if can_edit_framework %}<a href="{{ new_version_url }}" class="btn btn-outline-primary"><i class="ti ti-refresh me-1"></i>{{ __('Import a new version', 'grcmanager') }}</a>{% endif %}
+      {% if can_edit_framework %}<a href="{{ profile_url }}" class="btn btn-outline-primary"><i class="ti ti-filter-check me-1"></i>{{ __('Apply an OSCAL profile', 'grcmanager') }}</a>{% endif %}
       <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('All custom frameworks', 'grcmanager') }}</a>
     </div>
   </div>
   <div class="card-body">
+    {# Issue #1500 : évaluation par entité, sur le modèle de la SoA. #}
+    {% if perimeter %}
+      <div class="alert alert-secondary d-flex flex-wrap align-items-center justify-content-between gap-2 py-2" id="grcmanager-cf-perimeter">
+        <div>
+          {% if perimeter.own %}
+            <span class="badge bg-green-subtle text-green-emphasis me-1"><i class="ti ti-building me-1"></i>{{ __('Own assessment', 'grcmanager') }}</span>
+            {{ __('Self-assessment of the entity "%s".', 'grcmanager')|format(perimeter.entity) }}
+          {% else %}
+            <span class="badge bg-azure-subtle text-azure-emphasis me-1"><i class="ti ti-arrow-up-right me-1"></i>{{ __('Inherited assessment', 'grcmanager') }}</span>
+            {{ __('The entity "%1$s" follows the self-assessment of the entity "%2$s".', 'grcmanager')|format(perimeter.entity, perimeter.followed) }}
+          {% endif %}
+          {% if not can_update and can_edit_framework %}
+            <span class="d-block small text-secondary mt-1"><i class="ti ti-lock me-1"></i>{{ __('You do not have access to this entity: the assessment is read-only.', 'grcmanager') }}</span>
+          {% endif %}
+        </div>
+        {% if perimeter.can_create %}
+          <form method="post" action="{{ form_url }}" class="m-0"
+                data-grc-confirm="{{ __('Create a separate self-assessment of this framework for this entity? Not applicable requirements and their justification are taken over, every other requirement has to be assessed again in this entity.', 'grcmanager') }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="id" value="{{ framework.id }}">
+            <button type="submit" name="create_assessment" value="1" class="btn btn-outline-primary btn-sm">
+              <i class="ti ti-copy-plus me-1"></i>{{ __('Create the assessment of this entity', 'grcmanager') }}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
     {% if not enabled %}
       <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('This framework is disabled: enable it to show it on the Reference frameworks screen, on the controls and in the dashboard rates.', 'grcmanager') }}</div>
     {% else %}
@@ -182,7 +209,7 @@
   </div>
 {% endif %}
 
-{% if can_update %}
+{% if can_edit_framework %}
   <div class="card mb-3 grcmanager-controls">
     <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-pencil me-1"></i>{{ __('Description of the framework', 'grcmanager') }}</h2></div>
     <div class="card-body">
@@ -207,6 +234,8 @@
     <input type="hidden" name="id" value="{{ framework.id }}">
     <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete the framework', 'grcmanager') }}</button>
   </form>
+{% endif %}
+{% if can_purge or (perimeter and perimeter.can_create) %}
   {% include '@grcmanager/_confirm_forms.html.twig' %}
 {% endif %}
 

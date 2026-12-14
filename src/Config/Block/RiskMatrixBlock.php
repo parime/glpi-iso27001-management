@@ -58,11 +58,12 @@ final class RiskMatrixBlock extends ConfigBlock
             'risk_default_probabilities' => \GlpiPlugin\Grcmanager\Risk::getDefaultProbabilityLabels(),
             'risk_default_impacts'       => \GlpiPlugin\Grcmanager\Risk::getDefaultImpactLabels(),
             'risk_label_max_length'      => \GlpiPlugin\Grcmanager\Services\Risk\RiskScale::LABEL_MAX_LENGTH,
-            // Issue #1481 : changer la taille réécrit les risques, droit de leur rubrique exigé.
+            // Issue #1481 : changer la taille réécrit les risques et les risques fournisseurs, droits de
+            // leurs rubriques exigés.
             'can_edit_risks'             => (bool) \Session::haveRight(
                 \GlpiPlugin\Grcmanager\SectionRights::RISK,
                 UPDATE
-            ),
+            ) && (bool) \Session::haveRight(\GlpiPlugin\Grcmanager\SectionRights::SUPPLIER, UPDATE),
         ];
     }
 }

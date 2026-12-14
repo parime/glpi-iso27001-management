@@ -410,7 +410,9 @@ class LossEvent extends LossEventBase
             $this->fields['event_type'] = Rules::TYPE_LOSS;
             $this->fields['event_date'] = date('Y-m-d');
             $preset = self::presetFromIncident((int) ($options['from_incident'] ?? 0));
-            $riskId = (int) ($options['plugin_grcmanager_risks_id'] ?? 0);
+            // Issue #1534 : risque reçu dans l'URL repris seulement s'il est lisible dans la session.
+            FormPreset::forget($this, ['plugin_grcmanager_risks_id']);
+            $riskId = FormPreset::readableId(Risk::class, (int) ($options['plugin_grcmanager_risks_id'] ?? 0));
             if ($riskId > 0) {
                 $preset['plugin_grcmanager_risks_id'] = $riskId;
             }

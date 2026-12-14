@@ -46,6 +46,9 @@
                   {% if can_findings %}
                      <th id="grcmanager-perimeters-findings">{{ __('Open non-conformities', 'grcmanager') }}</th>
                   {% endif %}
+                  {% if custom_rates is not empty %}
+                     <th id="grcmanager-perimeters-custom">{{ __('Custom frameworks (self-assessment)', 'grcmanager') }}</th>
+                  {% endif %}
                </tr>
             </thead>
             <tbody>
@@ -115,6 +118,23 @@
                                  {% endif %}
                               {% endfor %}
                            {% endif %}
+                        </td>
+                     {% endif %}
+                     {% if custom_rates is not empty %}
+                        <td>
+                           {% for framework in custom_rates[row.entities_id]|default([]) %}
+                              <div class="text-nowrap">
+                                 <a href="{{ framework.url }}">{{ framework.name }}</a>
+                                 {% if framework.rate is null %}
+                                    <span class="badge bg-secondary-lt">{{ __('Not assessed', 'grcmanager') }}</span>
+                                 {% else %}
+                                    <span class="badge {{ framework.rate >= 80 ? 'bg-green-lt' : (framework.rate >= 50 ? 'bg-yellow-lt' : 'bg-red-lt') }}">{{ framework.rate }}%</span>
+                                 {% endif %}
+                                 {% if not framework.own %}
+                                    <i class="ti ti-arrow-up-right text-secondary" role="img" title="{{ __('Inherited assessment', 'grcmanager') }}" aria-label="{{ __('Inherited assessment', 'grcmanager') }}"></i>
+                                 {% endif %}
+                              </div>
+                           {% endfor %}
                         </td>
                      {% endif %}
                   </tr>
