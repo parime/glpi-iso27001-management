@@ -57,7 +57,10 @@ final class ActiveStandardsTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $DB->delete('glpi_configs', ['context' => ActiveStandards::CONFIG_CONTEXT, 'name' => ActiveStandards::CONFIG_KEY]);
+        $DB->delete('glpi_configs', [
+            'context' => ActiveStandards::CONFIG_CONTEXT,
+            'name'    => ActiveStandards::CONFIG_KEY,
+        ]);
         ActiveStandards::reset();
     }
 
@@ -165,7 +168,11 @@ final class ActiveStandardsTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(ActiveStandards::save([StandardRules::ISO9001]));
         $render = fn (bool $edit): string => TemplateRenderer::getInstance()->render(
             ActiveStandardsBlock::template(),
-            ActiveStandardsBlock::data() + ['csrf_token' => 'token', 'can_edit_config' => $edit, 'can_edit_sensitive' => $edit]
+            ActiveStandardsBlock::data() + [
+                'csrf_token'         => 'token',
+                'can_edit_config'    => $edit,
+                'can_edit_sensitive' => $edit,
+            ]
         );
         $html = $render(true);
         $this->assertStringContainsString('id="' . ActiveStandardsBlock::ANCHOR . '"', $html);

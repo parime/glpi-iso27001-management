@@ -181,17 +181,27 @@ final class ActiveStandards
             ],
             StandardRules::ISO45001 => [
                 __('ISO 45001: occupational health and safety', 'grcmanager'),
-                __('Occupational health and safety management system. Its own registers will come in later versions.', 'grcmanager'),
+                __(
+                    'Occupational health and safety management system. Its own registers will come in later '
+                        . 'versions.',
+                    'grcmanager'
+                ),
                 'ti-helmet',
             ],
             StandardRules::TAPA => [
                 __('TAPA: supply chain security', 'grcmanager'),
-                __('Security of goods in storage and transport. Its own requirements will come in later versions.', 'grcmanager'),
+                __(
+                    'Security of goods in storage and transport. Its own requirements will come in later versions.',
+                    'grcmanager'
+                ),
                 'ti-truck',
             ],
             StandardRules::GDPR => [
                 __('GDPR: personal data protection', 'grcmanager'),
-                __('Record of processing activities, data subject requests, data breaches and impact assessments.', 'grcmanager'),
+                __(
+                    'Record of processing activities, data subject requests, data breaches and impact assessments.',
+                    'grcmanager'
+                ),
                 'ti-lock-square',
             ],
         ];
