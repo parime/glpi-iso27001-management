@@ -75,7 +75,13 @@ class Profile extends CommonGLPI
     {
         // Issue #1531 : les droits d'une norme inactive ne sont pas proposés (ni modifiés).
         return ActiveStandards::filterRightsRows(
-            array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows())
+            // Issue #1529 : accès à chaque norme, juste après le droit commun et les rubriques.
+            array_merge(
+                self::generalRows(),
+                self::sectionRows(),
+                StandardRights::profileRows(),
+                self::dedicatedRows()
+            )
         );
     }
 

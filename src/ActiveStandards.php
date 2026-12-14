@@ -49,10 +49,6 @@ final class ActiveStandards
     ];
 
     /** Droits de profil propres à chaque norme : masqués dans l'onglet des profils si elle est inactive. */
-    private const RIGHTS = [
-        StandardRules::GDPR => [Installer::GDPR_RIGHT],
-    ];
-
     /** @var list<string>|null */
     private static ?array $active = null;
 
@@ -130,12 +126,31 @@ final class ActiveStandards
     /**
      * Page dont l'objet $itemtype est propre à une norme (StandardScopedTrait) : refusée avec le
      * même message si cette norme est inactive. Sans effet pour un objet commun.
+     *
+     * Issue #1529 : refusée aussi, avec un message qui nomme la norme, si la session n'a pas accès à
+     * la norme active (StandardRights).
      */
     public static function checkFor(string $itemtype): void
     {
-        if (method_exists($itemtype, 'activeStandard')) {
-            self::checkActive((string) $itemtype::activeStandard());
+        if (!method_exists($itemtype, 'activeStandard')) {
+            return;
         }
+        $standard = (string) $itemtype::activeStandard();
+        self::checkActive($standard);
+        if (StandardRights::has($standard)) {
+            return;
+        }
+        $exception = new AccessDeniedHttpException();
+        $exception->setMessageToDisplay(sprintf(
+            __(
+                'Your profile has no access to the standard "%s". An administrator can grant it in the '
+                    . 'GRC Manager tab of the profiles.',
+                'grcmanager'
+            ),
+            self::label($standard)
+        ));
+
+        throw $exception;
     }
 
     /**
@@ -174,9 +189,10 @@ final class ActiveStandards
     public static function filterRightsRows(array $rows): array
     {
         $hidden = [];
-        foreach (self::RIGHTS as $standard => $rights) {
+        // Issue #1529 : le droit de chaque norme (StandardRights), dont celui du RGPD.
+        foreach (StandardRules::KNOWN as $standard) {
             if (!self::isActive($standard)) {
-                $hidden = array_merge($hidden, $rights);
+                $hidden[] = StandardRights::rightOf($standard);
             }
         }
 

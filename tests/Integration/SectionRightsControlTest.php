@@ -39,6 +39,7 @@ use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
 use GlpiPlugin\Grcmanager\SoaScoping;
 use GlpiPlugin\Grcmanager\SoaVersion;
+use GlpiPlugin\Grcmanager\StandardRights;
 use GlpiPlugin\Grcmanager\Waiver;
 
 /**
@@ -113,7 +114,10 @@ final class SectionRightsControlTest extends GrcmanagerIntegrationTestCase
             $this->assertSame(SectionRights::CONTROL, $class::RIGHTNAME, $class);
         }
 
-        $_SESSION['glpiactiveprofile'] = ['interface' => 'central', SectionRights::CONTROL => READ | UPDATE];
+        // Issue #1529 : la SoA demande aussi l'accès au SMSI.
+        $_SESSION['glpiactiveprofile'] = [
+            'interface' => 'central', SectionRights::CONTROL => READ | UPDATE, StandardRights::ISO27001 => READ,
+        ];
         $this->assertTrue((bool) Control::canView());
         $this->assertTrue(SoaScoping::canDecide());
         $this->assertTrue(EvidencePack::canGenerate());

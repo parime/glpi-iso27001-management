@@ -34,6 +34,7 @@ use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\ObjectiveMeasurement;
 use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
+use GlpiPlugin\Grcmanager\StandardRights;
 use Profile;
 use ProfileRight;
 
@@ -172,7 +173,10 @@ final class SectionRightsImprovementTest extends GrcmanagerIntegrationTestCase
         $this->assertArrayHasKey(SectionRights::IMPROVEMENT, SectionRights::all());
 
         // Droit de la rubrique seul : ses écrans et ses cartes, rien d'autre du plugin.
-        $_SESSION['glpiactiveprofile'] = ['interface' => 'central', SectionRights::IMPROVEMENT => READ];
+        // Issue #1529 : avec l'accès au SMSI, la norme des données de test.
+        $_SESSION['glpiactiveprofile'] = [
+            'interface' => 'central', SectionRights::IMPROVEMENT => READ, StandardRights::ISO27001 => READ,
+        ];
         foreach (self::IMPROVEMENT_CLASSES as $class) {
             $this->assertTrue((bool) $class::canView(), $class);
         }
@@ -191,7 +195,8 @@ final class SectionRightsImprovementTest extends GrcmanagerIntegrationTestCase
 
         // Droit commun sans celui de la rubrique : plus aucune non-conformité, objectif ni revue.
         $_SESSION['glpiactiveprofile'] = [
-            'interface' => 'central', Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::IMPROVEMENT => 0,
+            'interface' => 'central', StandardRights::ISO27001 => READ,
+            Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::IMPROVEMENT => 0,
             // Issue #1481 : les mesures de sécurité ont leur propre droit.
             SectionRights::CONTROL => ALLSTANDARDRIGHT,
         ];

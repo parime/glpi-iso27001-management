@@ -64,7 +64,8 @@ class SoaScoping extends CommonGLPI
 
     public static function canView(): bool
     {
-        return ActiveStandards::isActive(self::activeStandard()) && Control::canView();
+        // Issue #1529 : accès au SMSI, en plus de la norme active et du droit des mesures.
+        return StandardRights::has(self::activeStandard()) && Control::canView();
     }
 
     public static function canDecide(): bool

@@ -19,13 +19,15 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Traits;
 
-use GlpiPlugin\Grcmanager\ActiveStandards;
+use GlpiPlugin\Grcmanager\StandardRights;
 
 /**
  * Issue #1531 : objet propre à une norme. Tant que sa norme n'est pas active (réglage « Normes
  * actives »), personne ne peut le voir ni le modifier : il disparaît des menus, des onglets d'autres
  * objets, des recherches et des tableaux de bord, qui passent tous par canView(). Les données sont
  * gardées et réapparaissent avec la norme.
+ *
+ * Issue #1529 : il faut aussi l'accès à sa norme (StandardRights), en plus du droit de l'écran.
  */
 trait StandardScopedTrait
 {
@@ -34,26 +36,26 @@ trait StandardScopedTrait
 
     public static function canView(): bool
     {
-        return ActiveStandards::isActive(static::activeStandard()) && (bool) parent::canView();
+        return StandardRights::has(static::activeStandard()) && (bool) parent::canView();
     }
 
     public static function canCreate(): bool
     {
-        return ActiveStandards::isActive(static::activeStandard()) && (bool) parent::canCreate();
+        return StandardRights::has(static::activeStandard()) && (bool) parent::canCreate();
     }
 
     public static function canUpdate(): bool
     {
-        return ActiveStandards::isActive(static::activeStandard()) && (bool) parent::canUpdate();
+        return StandardRights::has(static::activeStandard()) && (bool) parent::canUpdate();
     }
 
     public static function canDelete(): bool
     {
-        return ActiveStandards::isActive(static::activeStandard()) && (bool) parent::canDelete();
+        return StandardRights::has(static::activeStandard()) && (bool) parent::canDelete();
     }
 
     public static function canPurge(): bool
     {
-        return ActiveStandards::isActive(static::activeStandard()) && (bool) parent::canPurge();
+        return StandardRights::has(static::activeStandard()) && (bool) parent::canPurge();
     }
 }

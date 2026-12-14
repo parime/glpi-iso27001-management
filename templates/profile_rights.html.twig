@@ -30,6 +30,8 @@
                 {% for label in sections %}
                     <li>{{ __('%s: only this section. A profile that has only this line sees nothing else of the plugin.', 'grcmanager')|format(label) }}</li>
                 {% endfor %}
+                {# Issue #1529 #}
+                <li>{{ __('Standard: Access limits the profile to the screens and data of the standards it can access. What it can do there still follows the section lines.', 'grcmanager') }}</li>
                 {# Issue #1511 #}
                 <li>{{ __('Self-service risk reports: Read opens "My risk reports", Create lets people send a report. It gives no access to the risk register.', 'grcmanager') }}</li>
             </ul>

@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/StandardRights.php
+msgid "Access the screens and data of this standard (actions follow the section rights)"
+msgstr "Accéder aux écrans et aux données de cette norme (les actions suivent les droits des rubriques)"
+
+#: src/StandardRights.php
+#, php-format
+msgid "Standard: %s"
+msgstr "Norme : %s"
+
+#: templates/profile_rights.html.twig
+msgid "Standard: Access limits the profile to the screens and data of the standards it can access. What it can do there still follows the section lines."
+msgstr "Norme : l'accès limite le profil aux écrans et aux données des normes auxquelles il a accès. Ce qu'il peut y faire suit toujours les lignes des rubriques."
+
+#: src/ActiveStandards.php
+#, php-format
+msgid "Your profile has no access to the standard \"%s\". An administrator can grant it in the GRC Manager tab of the profiles."
+msgstr "Votre profil n'a pas accès à la norme « %s ». Un administrateur peut le lui donner dans l'onglet GRC Manager des profils."

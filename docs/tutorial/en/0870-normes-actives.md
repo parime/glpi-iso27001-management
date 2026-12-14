@@ -26,3 +26,16 @@ of Applicability are no longer offered, the start checklist no longer asks to sc
 the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
+
+## Granting access to a standard
+
+In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
+**Standard: ...** with a single **Access** box. It limits the profile to the screens and data of the
+ticked standards; what it can do there (read, create, update, delete) still follows the section
+lines. For example, a profile that has the **Security controls (SoA)** section without access to the
+ISMS sees the controls, but not the Statement of Applicability, which belongs to ISO/IEC 27001. GDPR
+keeps its **Personal data protection** line.
+
+On update, each profile that already had access to the module receives access to the ISMS; no other
+standard is granted, except to the Super-Admin. Tick the ISO 9001 access for your quality manager,
+for example.
