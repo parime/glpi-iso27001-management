@@ -74,7 +74,10 @@ final class ParkCveSignalsTest extends GrcmanagerIntegrationTestCase
         $second = $this->signal('CVE-2099-15132');
         $this->assertSame('2099-03-01', (string) $second['kev_due_date']);
         $this->assertSame(1, (int) $second['kev_ransomware']);
-        $this->assertSame(1, countElementsInTable(ParkVulnerabilitySync::SIGNALS_TABLE, ['cve_id' => 'CVE-2099-15132']));
+        $this->assertSame(
+            1,
+            countElementsInTable(ParkVulnerabilitySync::SIGNALS_TABLE, ['cve_id' => 'CVE-2099-15132'])
+        );
     }
 
     public function testTheKevCatalogueIsNotReadAgainBeforeItsDelay(): void
@@ -87,7 +90,10 @@ final class ParkCveSignalsTest extends GrcmanagerIntegrationTestCase
 
     public function testSearchKeywordsDropVersionsAndArchitecture(): void
     {
-        $this->assertSame('Mozilla Firefox ESR', ParkVulnerabilitySync::searchKeywords('Mozilla Firefox ESR 115.6.0 (x64 fr)'));
+        $this->assertSame(
+            'Mozilla Firefox ESR',
+            ParkVulnerabilitySync::searchKeywords('Mozilla Firefox ESR 115.6.0 (x64 fr)')
+        );
         $this->assertSame('7-Zip', ParkVulnerabilitySync::searchKeywords('7-Zip 24.08 (x64)'));
         $this->assertSame([], ParkVulnerabilitySync::suggestCpes('  24.08  '), 'rien à chercher : aucun appel');
     }
@@ -111,7 +117,8 @@ final class ParkCveSignalsTest extends GrcmanagerIntegrationTestCase
             'CVE-2099-15135' => $cve('CVE-2099-15135'),
         ]);
         $rows = [];
-        foreach ($DB->request(['FROM' => Tables::CVE_RECORDS, 'WHERE' => ['product_key' => 'putty'], 'ORDER' => 'cve_id']) as $row) {
+        $request = ['FROM' => Tables::CVE_RECORDS, 'WHERE' => ['product_key' => 'putty'], 'ORDER' => 'cve_id'];
+        foreach ($DB->request($request) as $row) {
             $rows[(string) $row['cve_id']] = (string) $row['status'];
         }
         $this->assertSame(['CVE-2099-15133' => 'ok', 'CVE-2099-15135' => ''], $rows);

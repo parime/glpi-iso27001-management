@@ -162,7 +162,10 @@ final class EvidenceSourceLibraryTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($evidence->getID(), $editable->getID());
 
         $otherDocument = (int) (new \Document())->add(['name' => 'PHPU-1513 unrelated', 'entities_id' => 0]);
-        $this->assertNull(EvidenceSource::editableEvidence(Policy::class, $itemsId, $otherDocument), 'document non lié');
+        $this->assertNull(
+            EvidenceSource::editableEvidence(Policy::class, $itemsId, $otherDocument),
+            'document non lié'
+        );
         $this->assertNull(EvidenceSource::editableEvidence(Policy::class, 0, $documentsId));
 
         $_SESSION['glpiactiveprofile'][EvidenceSource::RIGHTNAME] = READ;

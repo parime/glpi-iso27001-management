@@ -89,7 +89,10 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
             ],
             'SentinelOne' => [
                 SentinelOneAlert::class,
-                [SentinelOneConfig::URL_KEY => 'https://phpu-1513.sentinelone.net', SentinelOneConfig::TOKEN_KEY => '*'],
+                [
+                    SentinelOneConfig::URL_KEY   => 'https://phpu-1513.sentinelone.net',
+                    SentinelOneConfig::TOKEN_KEY => '*',
+                ],
                 [
                     SentinelOneConfig::URL_KEY => '', SentinelOneConfig::TOKEN_KEY => '',
                     SentinelOneConfig::ENABLED_KEY => '1',
