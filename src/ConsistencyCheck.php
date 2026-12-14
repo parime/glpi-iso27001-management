@@ -717,12 +717,14 @@ class ConsistencyCheck extends CommonGLPI
         $total = 0;
         $gaps = [];
         foreach ($rows as $row) {
-            if (!$candidate($row)) {
+            // Issue #1585 : une ligne que la personne ne peut pas lire ne compte ni dans le total ni
+            // dans les écarts (le score et l'historique ne reflètent que ce qu'elle voit).
+            if (!$candidate($row) || !self::canRead($itemtype, (int) $row['id'], $row)) {
                 continue;
             }
             $total++;
             $text = $detail($row);
-            if ($text !== null && self::canRead($itemtype, (int) $row['id'], $row)) {
+            if ($text !== null) {
                 $gaps[] = self::gap($itemtype, (int) $row['id'], $name($row), $text);
             }
         }

@@ -107,9 +107,11 @@ class RiskIndicator extends RiskIndicatorBase
         'exploited_vulnerabilities' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE, 'rights' => ['software' => READ], 'global' => false,
         ],
+        // Issue #1585 : mesurée sur le périmètre du KRI (entité et sous-entités), plus sur toutes
+        // les entités : vue seulement par qui voit tout ce périmètre.
         'overdue_corrective_actions' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
-            'rights' => [Nonconformity::RIGHTNAME => READ], 'global' => true,
+            'rights' => [Nonconformity::RIGHTNAME => READ], 'global' => false,
         ],
         'overdue_control_tests' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
@@ -752,7 +754,7 @@ class RiskIndicator extends RiskIndicatorBase
                 ),
                 static fn (array $row): bool => (bool) $row['is_kev']
             )),
-            'overdue_corrective_actions' => (float) DashboardCardService::overdueCapaCount()['number'],
+            'overdue_corrective_actions' => (float) self::overdueCorrectiveActions($perimeter),
             'overdue_control_tests'     => (float) PilotageCards::overdueControlTests()['number'],
             'overdue_periodic_reviews'  => (float) self::overduePeriodicReviews($perimeter),
             'phishing_click_rate'       => PhishingCampaign::lastClickRate($perimeter),
@@ -797,6 +799,32 @@ class RiskIndicator extends RiskIndicatorBase
         }
 
         return $count;
+    }
+
+    /**
+     * Issue #1585 : actions correctives en retard (non-conformités ni closes ni vérifiées, échéance
+     * passée) dans le périmètre du KRI, sans dépendre de la session : la tâche planifiée relève
+     * sans utilisateur connecté, et la valeur ne couvre plus les entités hors du périmètre.
+     *
+     * @param list<int> $perimeter
+     */
+    public static function overdueCorrectiveActions(array $perimeter): int
+    {
+        global $DB;
+
+        if ($perimeter === []) {
+            return 0;
+        }
+
+        return (int) $DB->request([
+            'COUNT' => 'c',
+            'FROM'  => Nonconformity::getTable(),
+            'WHERE' => [
+                'entities_id' => $perimeter,
+                'status'      => ['NOT IN', ['closed', 'verified']],
+                'due_date'    => ['<', date('Y-m-d')],
+            ],
+        ])->current()['c'];
     }
 
     /**
