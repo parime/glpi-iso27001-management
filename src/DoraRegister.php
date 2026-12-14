@@ -108,15 +108,6 @@ class DoraRegister extends CommonGLPI
         return self::getRegisterURL() . '?export=' . ($template === '' ? 'zip' : rawurlencode($template));
     }
 
-    /**
-     * Issue #1481 : la page du registre déclare sa garde, comme son menu : référentiel DORA activé et
-     * lecture des mesures de sécurité.
-     */
-    public static function canView(): bool
-    {
-        return self::isAvailable();
-    }
-
     /** Le référentiel DORA est activé et la personne lit les mesures de sécurité. */
     public static function isAvailable(): bool
     {
