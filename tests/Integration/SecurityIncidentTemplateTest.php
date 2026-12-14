@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Install\Installer;
+use Migration;
 use PluginGrcmanagerSecurityIncidentTemplate;
 use PluginGrcmanagerSecurityIncidentTemplatePredefinedField;
 
@@ -29,6 +31,104 @@ use PluginGrcmanagerSecurityIncidentTemplatePredefinedField;
  */
 final class SecurityIncidentTemplateTest extends GrcmanagerIntegrationTestCase
 {
+    private const FIELD = 'plugingrcmanagersecurityincidenttemplates_id';
+
+    /** Tables jetables de l'issue #1512 : une conversion modifie la structure (ALTER TABLE). */
+    private const SIGNED_TABLE = 'glpi_plugin_grcmanager_test1512_signed';
+    private const NEGATIVE_TABLE = 'glpi_plugin_grcmanager_test1512_negative';
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+
+        global $DB;
+        foreach ([self::SIGNED_TABLE => 7, self::NEGATIVE_TABLE => -1] as $table => $value) {
+            $DB->doQuery("DROP TABLE IF EXISTS `$table`");
+            $DB->doQuery(
+                "CREATE TABLE `$table` (`id` int unsigned NOT NULL AUTO_INCREMENT,
+                `" . self::FIELD . "` int NOT NULL DEFAULT 0, PRIMARY KEY (`id`))"
+            );
+            $DB->insert($table, [self::FIELD => $value]);
+        }
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        global $DB;
+        foreach ([self::SIGNED_TABLE, self::NEGATIVE_TABLE] as $table) {
+            $DB->doQuery("DROP TABLE IF EXISTS `$table`");
+        }
+        parent::tearDownAfterClass();
+    }
+
+    /**
+     * Issue #1512 : après installation ou mise à jour, les trois références des tables GLPI sont des
+     * clés étrangères non signées, comme les identifiants des modèles.
+     */
+    public function testTemplateReferencesInGlpiTablesAreUnsigned(): void
+    {
+        global $DB;
+
+        foreach (['glpi_entities', 'glpi_itilcategories', 'glpi_profiles'] as $table) {
+            $definition = $DB->getField($table, self::FIELD, false);
+            $this->assertNotNull($definition, $table);
+            $this->assertStringContainsString('unsigned', strtolower((string) $definition['Type']), $table);
+        }
+    }
+
+    /**
+     * Issue #1512 : une colonne signée est convertie sans perdre sa valeur, et une seconde mise à
+     * jour la laisse telle quelle.
+     */
+    public function testSignedReferenceIsConvertedOnceAndKeepsItsValue(): void
+    {
+        global $DB;
+
+        $this->migrateReferences([self::SIGNED_TABLE]);
+        $definition = $DB->getField(self::SIGNED_TABLE, self::FIELD, false);
+        $this->assertStringContainsString('unsigned', strtolower((string) $definition['Type']));
+        $this->assertSame(7, $this->firstValue(self::SIGNED_TABLE));
+
+        $this->migrateReferences([self::SIGNED_TABLE]);
+        $this->assertSame($definition, $DB->getField(self::SIGNED_TABLE, self::FIELD, false));
+        $this->assertSame(7, $this->firstValue(self::SIGNED_TABLE));
+    }
+
+    /**
+     * Issue #1512 : une valeur négative arrête la mise à jour au lieu d'être tronquée, et la
+     * colonne n'est pas modifiée.
+     */
+    public function testNegativeReferenceStopsTheMigration(): void
+    {
+        global $DB;
+
+        try {
+            $this->migrateReferences([self::NEGATIVE_TABLE]);
+            $this->fail('Une valeur négative doit arrêter la migration.');
+        } catch (\RuntimeException $exception) {
+            $this->assertStringContainsString(self::NEGATIVE_TABLE, $exception->getMessage());
+        }
+        $definition = $DB->getField(self::NEGATIVE_TABLE, self::FIELD, false);
+        $this->assertStringNotContainsString('unsigned', strtolower((string) $definition['Type']));
+        $this->assertSame(-1, $this->firstValue(self::NEGATIVE_TABLE));
+    }
+
+    /** @param list<string> $tables */
+    private function migrateReferences(array $tables): void
+    {
+        $installer = new Installer();
+        $method = new \ReflectionMethod($installer, 'migrateSecurityIncidentTemplateReferences');
+        $method->invoke($installer, new Migration(PLUGIN_GRCMANAGER_VERSION), $tables);
+    }
+
+    private function firstValue(string $table): int
+    {
+        global $DB;
+        $row = $DB->request(['FROM' => $table, 'LIMIT' => 1])->current();
+
+        return (int) ($row[self::FIELD] ?? 0);
+    }
+
     public function testTemplateWithPredefinedFieldsLoads(): void
     {
         $template = new PluginGrcmanagerSecurityIncidentTemplate();
