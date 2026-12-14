@@ -166,6 +166,23 @@ final class ItemStandard
     }
 
     /**
+     * Issue #1598 : critère des normes de la session pour les calculs agrégés (maturité, préparation,
+     * cohérence, stock des écarts), à fusionner (array_merge) avec leur critère d'entité. Liste vide
+     * pour une classe qui n'est pas commune à plusieurs normes, et hors session (tâche automatique),
+     * comme ItemStandard::perimeter().
+     *
+     * @return list<array<int|string, mixed>>
+     */
+    public static function sessionCriteria(string $itemtype, ?string $table = null): array
+    {
+        if (!EntityPerimeter::hasSession() || !in_array($itemtype, self::ITEMTYPES, true)) {
+            return [];
+        }
+
+        return [self::criteria($itemtype, $table ?? $itemtype::getTable())];
+    }
+
+    /**
      * Issue #1592 : un destinataire de notification n'est prévenu d'un objet rattaché que si l'un de
      * ses profils dans l'entité de l'objet donne accès à l'une de ses normes. Un objet sans
      * rattachement ne change rien : les destinataires désignés restent prévenus comme avant.
