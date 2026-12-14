@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "GRC plugin administration (settings)"
+msgstr "Administração do plugin GRC (configurações)"
+
+msgid "GRC plugin administration (settings): the plugin settings, and the screens that have no line of their own below (C/I/A classification, customer questionnaires, remediation playbooks)."
+msgstr "Administração do plugin GRC (configurações): as configurações do plugin e as telas sem linha própria abaixo (classificação C/I/D, questionários de clientes, playbooks de remediação)."
+
+msgid "Crisis message templates (messages and distribution lists)"
+msgstr "Modelos de mensagens de crise (mensagens e listas de distribuição)"
