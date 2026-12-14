@@ -1,0 +1,59 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1529 (lot C) : normes auxquelles l'objet commun est rattaché. #}
+<div class="card mb-3" id="grc-item-standards">
+  <div class="card-body">
+    <h4><i class="ti ti-certificate me-1" aria-hidden="true"></i>{{ __('Standards of this item', 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('An item linked to standards is only visible to the profiles that can access one of them. An item without any standard is visible to every profile that can access at least one standard. You can only tick the standards your profile can access.', 'grcmanager') }}
+    </p>
+    {% if not linked %}
+      <p><span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-world me-1" aria-hidden="true"></i>{{ __('Not linked to any standard: visible to every profile that can access a standard', 'grcmanager') }}</span></p>
+    {% endif %}
+    <form method="post" action="{{ action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="itemtype" value="{{ itemtype }}">
+      <input type="hidden" name="items_id" value="{{ items_id }}">
+      <fieldset {{ can_edit ? '' : 'disabled' }}>
+        <legend class="form-label">{{ __('Standards you can access', 'grcmanager') }}</legend>
+        <div class="row g-2">
+          {% for row in editable %}
+            <div class="col-md-6">
+              <label class="form-selectgroup-item flex-fill w-100" for="grc-item-standard-{{ row.key }}">
+                <input type="checkbox" class="form-selectgroup-input" id="grc-item-standard-{{ row.key }}"
+                       name="standards[]" value="{{ row.key }}" {{ row.checked ? 'checked' : '' }}>
+                <span class="form-selectgroup-label d-flex align-items-center p-3 text-start">
+                  <i class="ti {{ row.icon }} fs-2 me-2" aria-hidden="true"></i>
+                  <strong>{{ row.label }}</strong>
+                </span>
+              </label>
+            </div>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% if readonly is not empty %}
+        <p class="mt-3 mb-1">{{ __('Also linked to standards your profile cannot access (kept as they are):', 'grcmanager') }}</p>
+        {% for row in readonly %}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ row.label }}</span>
+        {% endfor %}
+      {% endif %}
+      {% if can_edit %}
+        <div class="mt-3">
+          <button type="submit" name="update_standards" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

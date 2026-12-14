@@ -1,0 +1,36 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/ItemStandardTab.php
+msgctxt "item standards tab"
+msgid "Standards"
+msgstr "Norme"
+
+#: templates/tabs/item_standards.html.twig
+msgid "Standards of this item"
+msgstr "Norme di questo elemento"
+
+#: templates/tabs/item_standards.html.twig
+msgid "An item linked to standards is only visible to the profiles that can access one of them. An item without any standard is visible to every profile that can access at least one standard. You can only tick the standards your profile can access."
+msgstr "Un elemento collegato a norme è visibile solo ai profili che hanno accesso a una di esse. Un elemento senza norma è visibile a ogni profilo che ha accesso ad almeno una norma. Può spuntare solo le norme a cui il suo profilo ha accesso."
+
+#: templates/tabs/item_standards.html.twig
+msgid "Not linked to any standard: visible to every profile that can access a standard"
+msgstr "Non collegato ad alcuna norma: visibile a ogni profilo con accesso a una norma"
+
+#: templates/tabs/item_standards.html.twig
+msgid "Standards you can access"
+msgstr "Norme a cui ha accesso"
+
+#: templates/tabs/item_standards.html.twig
+msgid "Also linked to standards your profile cannot access (kept as they are):"
+msgstr "Collegato anche a norme a cui il suo profilo non ha accesso (mantenute così come sono):"
+
+#: front/itemstandard.form.php
+msgid "Standards saved."
+msgstr "Norme salvate."
+
+#: front/itemstandard.form.php
+msgid "An item linked to standards must keep at least one: without any, it would be visible to every profile. Nothing was changed."
+msgstr "Un elemento collegato a norme deve conservarne almeno una: senza, sarebbe visibile a tutti i profili. Non è stato modificato nulla."

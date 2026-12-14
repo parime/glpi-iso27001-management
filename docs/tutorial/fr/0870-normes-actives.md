@@ -45,3 +45,7 @@ qualité, par exemple.
 Les audits, non-conformités, objectifs, revues de direction et politiques sont communs à plusieurs
 normes. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
 rattachement est visible de tout profil qui a accès à au moins une norme.
+
+Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
+celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
+restent rattachées. Un objet rattaché garde toujours au moins une norme.
