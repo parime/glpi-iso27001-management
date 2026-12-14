@@ -422,9 +422,13 @@ class Cartography extends CommonGLPI
         if ($item !== null && $item->can($itemsId, READ)) {
             $type = (string) $itemtype::getTypeName(1);
             $name = (string) $item->getName();
-            $rto = $item instanceof BusinessProcess
-                ? (int) $item->fields['rto_hours']
-                : (int) (AssetClassification::getByItem($itemtype, $itemsId)['rto_hours'] ?? 0);
+            // Issue #1558 : le RTO d'un actif vient de sa classification, lue avec son droit.
+            $rto = 0;
+            if ($item instanceof BusinessProcess) {
+                $rto = (int) $item->fields['rto_hours'];
+            } elseif (ImpactAnalysis::canReadClassification()) {
+                $rto = (int) (AssetClassification::getByItem($itemtype, $itemsId)['rto_hours'] ?? 0);
+            }
             $durations = BusinessProcess::getDurationOptions();
             // Lot 3 : environnement GLPI de l'application (production, recette, préproduction...).
             $environment = $item instanceof \Appliance ? (int) ($item->fields['applianceenvironments_id'] ?? 0) : 0;
