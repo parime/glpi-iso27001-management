@@ -150,7 +150,8 @@ final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
     public function testTheAuditSectionFollowsItsOwnRightOnly(): void
     {
         $this->assertSame(SectionRights::AUDIT, AuditSection::right());
-        foreach ([Audit::class, AuditEvidenceRequest::class, CertificationFinding::class] as $class) {
+        $classes = [Audit::class, AuditEvidenceRequest::class, AuditProgramme::class, CertificationFinding::class];
+        foreach ($classes as $class) {
             $this->assertSame(SectionRights::AUDIT, constant($class . '::RIGHTNAME'), $class);
         }
         $this->assertArrayHasKey(SectionRights::AUDIT, SectionRights::all());

@@ -48,6 +48,9 @@ use User;
  */
 class AuditProgramme extends CommonGLPI
 {
+    /** Issue #1481 : droit de la rubrique « Audits », comme les audits (canView()). */
+    public const RIGHTNAME = SectionRights::AUDIT;
+
     public const PROCESSES_TABLE = 'glpi_plugin_grcmanager_audits_processes';
     public const WAIVERS_TABLE = 'glpi_plugin_grcmanager_auditindependencewaivers';
     public const DELIVERIES_TABLE = 'glpi_plugin_grcmanager_auditreportdeliveries';
