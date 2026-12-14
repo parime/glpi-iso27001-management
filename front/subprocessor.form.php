@@ -17,6 +17,9 @@
 
 use GlpiPlugin\Grcmanager\SubProcessor;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(SubProcessor::class);
+
 // Issue #615 : fiche d'un sous-traitant ultérieur. Droit ET entité de l'élément visé (check) pour
 // chaque écriture ; jeton CSRF vérifié par GLPI.
 $item = new SubProcessor();

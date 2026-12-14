@@ -25,6 +25,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ProcessingActivityBase;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use Session;
@@ -42,6 +43,9 @@ use Session;
  */
 class ProcessingActivity extends ProcessingActivityBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = 'plugin_grcmanager_gdpr';
 
     public const ITEMS_TABLE = 'glpi_plugin_grcmanager_processingactivities_items';

@@ -18,6 +18,9 @@
 use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\TransferAssessment;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(TransferAssessment::class);
+
 // Issue #615 : évaluations des transferts hors EEE (rubrique Vie privée), avec le droit du registre
 // des traitements, dans les entités de la session.
 Session::checkRight(TransferAssessment::RIGHTNAME, READ);

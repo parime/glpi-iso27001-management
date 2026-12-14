@@ -73,7 +73,10 @@ class Profile extends CommonGLPI
      */
     public static function getRightsMatrix(): array
     {
-        return array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows());
+        // Issue #1531 : les droits d'une norme inactive ne sont pas proposés (ni modifiés).
+        return ActiveStandards::filterRightsRows(
+            array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows())
+        );
     }
 
     /**

@@ -16,3 +16,9 @@ normes que vous activez.
 Le réglage vaut pour toute l'installation. Désactiver une norme ne supprime aucune donnée : la
 réactiver retrouve toutes ses fiches. Après une mise à jour, rien ne change : le SMSI reste actif,
 et le RGPD aussi dès que son registre contient une fiche.
+
+Quand le RGPD n'est pas actif, la rubrique **Vie privée (RGPD)** disparaît du menu, avec ses écrans
+et ses onglets sur les autres fiches ; une ancienne adresse d'une de ses pages affiche un message
+qui nomme la norme et indique où l'activer. Le droit **Protection des données personnelles** n'est
+plus affiché dans l'onglet **GRC Manager** des profils, sans être modifié. Les autres personnes
+voient le nouveau menu à leur prochaine connexion.

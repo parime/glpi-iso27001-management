@@ -27,6 +27,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\TransferAssessmentBase;
 use GlpiPlugin\Grcmanager\Install\DataTransferTables;
 use GlpiPlugin\Grcmanager\Services\Privacy\TransferRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use Session;
@@ -50,6 +51,9 @@ use Supplier;
  */
 class TransferAssessment extends TransferAssessmentBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public const ACTIVITY_FK = 'plugin_grcmanager_processingactivities_id';

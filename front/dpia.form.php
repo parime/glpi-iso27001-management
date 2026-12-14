@@ -18,6 +18,9 @@
 use GlpiPlugin\Grcmanager\Dpia;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(Dpia::class);
+
 // Issue #375 : AIPD d'une fiche du registre des traitements. Droits et entité de la fiche (check() du
 // cœur) ; le jeton CSRF est contrôlé par GLPI sur tout POST.
 Session::checkRight(Dpia::RIGHTNAME, UPDATE);

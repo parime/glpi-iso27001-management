@@ -14,3 +14,9 @@ the GDPR or quality (ISO 9001). The plugin only shows the standards you activate
 The setting applies to the whole installation. Deactivating a standard deletes no data: activating
 it again brings back all its records. After an update nothing changes: the ISMS stays active, and
 the GDPR too as soon as its register holds a record.
+
+When the GDPR is not active, the **Privacy (GDPR)** section leaves the menu, with its screens and
+its tabs on other records; an old address of one of its pages shows a message that names the
+standard and says where to activate it. The **Personal data protection** right is no longer shown
+in the **GRC Manager** tab of the profiles, and is not changed. Other people see the new menu at
+their next login.

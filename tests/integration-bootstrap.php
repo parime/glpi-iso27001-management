@@ -60,3 +60,10 @@ if (!\Plugin::isPluginActive('grcmanager')) {
     );
     exit(1);
 }
+
+// Issue #1531 : normes actives des tests, le SMSI et le RGPD (une installation neuve n'active que le
+// SMSI). Les tests des normes inactives changent ce réglage dans leur transaction.
+\GlpiPlugin\Grcmanager\ActiveStandards::save([
+    \GlpiPlugin\Grcmanager\Services\Standard\StandardRules::ISO27001,
+    \GlpiPlugin\Grcmanager\Services\Standard\StandardRules::GDPR,
+]);

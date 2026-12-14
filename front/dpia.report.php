@@ -21,6 +21,9 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(Dpia::class);
+
 // Issue #375 : rapport PDF de l'AIPD d'une fiche, à la demande et jamais persisté.
 Session::checkRight(Dpia::RIGHTNAME, READ);
 
