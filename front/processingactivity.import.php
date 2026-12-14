@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Export\OdsReader;
 use GlpiPlugin\Grcmanager\Services\PrivacyRegister\CnilRegisterImport;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\LegacyRegisterSource;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(ProcessingActivity::class);
@@ -27,7 +28,8 @@ use GlpiPlugin\Grcmanager\Services\PrivacyRegister\CnilRegisterImport;
 // aperçu ligne par ligne, application des lignes cochées. Droit de modifier le registre des
 // traitements ; entité choisie parmi celles de la session, vérifiée à l'aperçu et à l'application.
 // Jeton CSRF des formulaires vérifié par GLPI. Le fichier reçu n'est jamais gardé : seul le registre
-// lu (borné) reste en session jusqu'à l'application ou l'annulation.
+// lu (borné) reste en session jusqu'à l'application ou l'annulation. Même aperçu pour la reprise
+// du registre de dporegister ou de gdprropa, lu en lecture seule dans leurs tables.
 Session::checkRight(ProcessingActivity::$rightname, UPDATE);
 
 $pageUrl = ProcessingActivity::getImportURL();
@@ -46,6 +48,7 @@ $errors = [
         'grcmanager'
     ),
     'entity'                 => __('You do not have access to this entity.', 'grcmanager'),
+    'legacy'                 => __('No processing activity was found in this plugin for this entity.', 'grcmanager'),
 ];
 $fail = static function (string $code) use ($errors, $pageUrl): void {
     Session::addMessageAfterRedirect(htmlescape($errors[$code] ?? $errors['upload']), false, ERROR);
@@ -80,6 +83,27 @@ if (isset($_POST['preview_cnil_register'])) {
     Html::redirect($pageUrl);
 }
 
+if (isset($_POST['preview_legacy_register'])) {
+    unset($_SESSION[CnilRegisterImport::SESSION_KEY]);
+    $entityId = (int) ($_POST['entities_id'] ?? -1);
+    if ($entityId < 0 || !Session::haveAccessToEntity($entityId)) {
+        $fail('entity');
+    }
+    $source = (string) ($_POST['source'] ?? '');
+    $document = in_array($source, LegacyRegisterSource::available(), true)
+        ? LegacyRegisterSource::read($source, $entityId)
+        : null;
+    if ($document === null) {
+        $fail('legacy');
+    }
+    $_SESSION[CnilRegisterImport::SESSION_KEY] = [
+        'entities_id' => $entityId,
+        'document'    => $document,
+        'source'      => $source,
+    ];
+    Html::redirect($pageUrl);
+}
+
 if (isset($_POST['cancel_cnil_register'])) {
     unset($_SESSION[CnilRegisterImport::SESSION_KEY]);
     Html::redirect(ProcessingActivity::getSearchURL());
@@ -97,7 +121,14 @@ if (isset($_POST['apply_cnil_register'])) {
         Html::redirect($pageUrl);
     }
     $keys = array_values(array_filter(is_array($_POST['keys'] ?? null) ? $_POST['keys'] : [], 'is_string'));
-    $done = CnilRegisterImport::apply($pending['document'], $pendingEntity, $keys);
+    $source = (string) ($pending['source'] ?? '');
+    $allowedSources = [LegacyRegisterSource::DPOREGISTER, LegacyRegisterSource::GDPRROPA];
+    $done = CnilRegisterImport::apply(
+        $pending['document'],
+        $pendingEntity,
+        $keys,
+        in_array($source, $allowedSources, true) ? $source : CnilRegisterImport::SOURCE_FILE
+    );
     unset($_SESSION[CnilRegisterImport::SESSION_KEY]);
     Session::addMessageAfterRedirect(htmlescape(sprintf(
         __('Import done: %1$d activities created, %2$d updated, %3$d contact details saved.', 'grcmanager'),
@@ -118,6 +149,10 @@ TemplateRenderer::getInstance()->display('@grcmanager/processing_activity_import
     'entity_name'  => is_array($pending) ? CnilRegisterImport::entityName($pendingEntity) : '',
     'entity_id'    => Session::getActiveEntity(),
     'max_mb'       => intdiv(OdsReader::MAX_FILE_BYTES, 1048576),
+    'sources'      => array_combine(
+        LegacyRegisterSource::available(),
+        array_map(LegacyRegisterSource::label(...), LegacyRegisterSource::available())
+    ),
     'actions'      => [
         CnilRegisterImport::ACTION_CREATE    => __('New', 'grcmanager'),
         CnilRegisterImport::ACTION_UPDATE    => __('To complete', 'grcmanager'),

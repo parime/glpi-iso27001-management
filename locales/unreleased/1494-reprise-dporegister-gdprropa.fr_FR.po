@@ -1,0 +1,36 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%d day(s)"
+msgstr "%d jour(s)"
+
+#, php-format
+msgid "%d month(s)"
+msgstr "%d mois"
+
+#, php-format
+msgid "%d year(s)"
+msgstr "%d an(s)"
+
+msgid "No other register plugin was found (DPO Register or GDPR Records of Processing Activities), or you cannot read it."
+msgstr "Aucun autre plugin de registre n'a été trouvé (DPO Register ou GDPR Records of Processing Activities), ou vous ne pouvez pas le lire."
+
+msgid "No processing activity was found in this plugin for this entity."
+msgstr "Aucun traitement n'a été trouvé dans ce plugin pour cette entité."
+
+msgid "Plugin"
+msgstr "Plugin"
+
+msgid "Take over the register of another plugin"
+msgstr "Reprendre le registre d'un autre plugin"
+
+msgid "The processing activities of the chosen entity are read in the tables of the other plugin, which are never modified. They are shown first, as for a file."
+msgstr "Les traitements de l'entité choisie sont lus dans les tables de l'autre plugin, qui ne sont jamais modifiées. Ils sont d'abord affichés, comme pour un fichier."
+
+msgid "after the end of the contract"
+msgstr "après la fin du contrat"
+
+msgid "for the duration of the contract"
+msgstr "pendant la durée du contrat"

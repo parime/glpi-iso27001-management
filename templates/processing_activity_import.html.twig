@@ -57,6 +57,35 @@
       </form>
     </div>
   </div>
+  <div class="card mb-3" id="grc-legacy-register-import">
+    <div class="card-body">
+      <h3 class="card-title"><i class="ti ti-database-import me-1" aria-hidden="true"></i>{{ __('Take over the register of another plugin', 'grcmanager') }}</h3>
+      {% if sources is empty %}
+        <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No other register plugin was found (DPO Register or GDPR Records of Processing Activities), or you cannot read it.', 'grcmanager') }}</p>
+      {% else %}
+        <form method="post" action="{{ page_url }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <p class="text-muted">{{ __('The processing activities of the chosen entity are read in the tables of the other plugin, which are never modified. They are shown first, as for a file.', 'grcmanager') }}</p>
+          <div class="row g-3 align-items-end" style="max-width: 48rem">
+            <div class="col-md-6">
+              {{ fields.dropdownField('Entity', 'entities_id', entity_id, _n('Entity', 'Entities', 1), {'full_width': true, 'rand': 'legacy'}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="grc-legacy-register-source">{{ __('Plugin', 'grcmanager') }}</label>
+              <select id="grc-legacy-register-source" name="source" class="form-select">
+                {% for key, label in sources %}
+                  <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <button type="submit" name="preview_legacy_register" value="1" class="btn btn-primary mt-3">
+            <i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('Show the differences', 'grcmanager') }}
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
   <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the register', 'grcmanager') }}</a>
 {% else %}
   <p><i class="ti ti-building me-1" aria-hidden="true"></i>{{ __('Entity', 'grcmanager') }} : <strong>{{ entity_name }}</strong></p>
