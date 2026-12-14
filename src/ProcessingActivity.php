@@ -588,6 +588,11 @@ class ProcessingActivity extends ProcessingActivityBase
             'datatype' => 'text'];
         $tab[] = ['id' => 17, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'itemlink',
             'itemtype' => self::class];
+        // Issue #1494 : champs du modèle de registre de la CNIL.
+        $tab[] = ['id' => 18, 'table' => $table, 'field' => 'sub_purposes', 'name' => __('Sub-purposes', 'grcmanager'),
+            'datatype' => 'text'];
+        $tab[] = ['id' => 19, 'table' => $table, 'field' => 'transfer_documentation',
+            'name' => __('Documentation of the transfer safeguards', 'grcmanager'), 'datatype' => 'text'];
         $tab[] = ['id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
             'datatype' => 'dropdown', 'massiveaction' => false];
 
@@ -1016,6 +1021,7 @@ class ProcessingActivity extends ProcessingActivityBase
                 'controller_name'   => (string) $row['controller_name'],
                 'owner'             => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'purpose'           => (string) $row['purpose'],
+                'sub_purposes'      => (string) ($row['sub_purposes'] ?? ''),
                 'legal_basis'       => trim((self::getLegalBases()[(string) $row['legal_basis']] ?? '')
                     . ((string) $row['legal_basis_detail'] !== '' ? ' - ' . $row['legal_basis_detail'] : '')),
                 'data_subjects'     => implode(', ', self::listLabels('data_subjects', $row['data_subjects'])),
@@ -1024,6 +1030,7 @@ class ProcessingActivity extends ProcessingActivityBase
                 'data_details'      => (string) $row['data_details'],
                 'recipients'        => (string) $row['recipients'],
                 'transfers'         => $transfer,
+                'transfer_documentation' => (string) ($row['transfer_documentation'] ?? ''),
                 'retention_period'  => (string) $row['retention_period'],
                 'security_measures' => trim((string) $row['security_measures']
                     . ($controls !== [] ? "\n" . implode("\n", $controls) : '')),
@@ -1063,6 +1070,7 @@ class ProcessingActivity extends ProcessingActivityBase
             'controller_name'   => __('Controller or joint controller', 'grcmanager'),
             'owner'             => _x('owner', 'Owner', 'grcmanager'),
             'purpose'           => __('Purpose', 'grcmanager'),
+            'sub_purposes'      => __('Sub-purposes', 'grcmanager'),
             'legal_basis'       => __('Legal basis', 'grcmanager'),
             'data_subjects'     => __('Data subjects', 'grcmanager'),
             'data_categories'   => __('Categories of personal data', 'grcmanager'),
@@ -1070,6 +1078,7 @@ class ProcessingActivity extends ProcessingActivityBase
             'data_details'      => __('Details of the data', 'grcmanager'),
             'recipients'        => __('Recipients', 'grcmanager'),
             'transfers'         => __('Transfers outside the EU', 'grcmanager'),
+            'transfer_documentation' => __('Documentation of the transfer safeguards', 'grcmanager'),
             'retention_period'  => __('Retention period', 'grcmanager'),
             'security_measures' => __('Security measures', 'grcmanager'),
             'items'             => __('Applications, assets and suppliers', 'grcmanager'),

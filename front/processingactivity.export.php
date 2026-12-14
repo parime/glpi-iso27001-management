@@ -20,6 +20,9 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
+use GlpiPlugin\Grcmanager\Services\Export\OdsWriter;
+use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterExport;
+use GlpiPlugin\Grcmanager\Services\Privacy\RegisterActors;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 
 // Issue #375 : export du registre des traitements (article 30), à la demande et jamais persisté.
@@ -27,13 +30,31 @@ use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 // ne sont pas nommés.
 Session::checkRight(ProcessingActivity::$rightname, READ);
 
-$format = ($_GET['format'] ?? 'pdf') === 'csv' ? 'csv' : 'pdf';
+// Issue #1494 : « ods », registre au format du modèle de la CNIL.
+$format = in_array($_GET['format'] ?? 'pdf', ['csv', 'ods'], true) ? (string) $_GET['format'] : 'pdf';
 // Donnée sensible : chaque export est tracé (Administration > Journaux, et journal d'audit).
 SensitiveNotification::logExport(
     ProcessingActivity::class,
     ProcessingActivity::getTypeName(2) . ' (' . strtoupper($format) . ')'
 );
 AuditLog::record('export', ProcessingActivity::class, 0, 0, 'success', ['format' => $format]);
+
+if ($format === 'ods') {
+    if (!class_exists(\ZipArchive::class)) {
+        Session::addMessageAfterRedirect(
+            htmlescape(__('The PHP zip extension is required to create this file.', 'grcmanager')),
+            false,
+            ERROR
+        );
+        Html::back();
+    }
+    $ods = CnilRegisterExport::workbook()->render();
+    header('Content-Type: ' . OdsWriter::MIME);
+    header('Content-Disposition: attachment; filename="registre-traitements-cnil-' . date('Y-m-d') . '.ods"');
+    header('Content-Length: ' . strlen($ods));
+    echo $ods;
+    exit;
+}
 
 $rows = ProcessingActivity::registerRows();
 $columns = ProcessingActivity::registerColumns();
@@ -74,6 +95,10 @@ $html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/processing_regi
         'phone'   => (string) ($entity->fields['phonenumber'] ?? ''),
         'dpo'     => ProcessingActivity::dpoContact(),
     ],
+    // Issue #1494 : responsable, représentant et DPO de la fiche de l'entité (modèle de la CNIL).
+    'actors'             => RegisterActors::effective(Session::getActiveEntity()),
+    'actor_roles'        => RegisterActors::roleLabels(),
+    'actor_fields'       => RegisterActors::fieldLabels(),
     'columns'            => $columns,
     'rows'               => $rows,
 ]);
