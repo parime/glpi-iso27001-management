@@ -39,6 +39,15 @@ class Referentials extends CommonGLPI
         return 'ti ti-books';
     }
 
+    /**
+     * Issue #1481 : la page des référentiels suit le droit des mesures (celui de la SoA, qu'elle
+     * vérifie) et n'a rien à montrer sans référentiel actif (issue #403).
+     */
+    public static function canView(): bool
+    {
+        return (bool) Session::haveRight(Control::$rightname, READ) && FrameworkConfig::enabled() !== [];
+    }
+
     /** Issue #1038 : entrée de la rubrique « Réglementations » (src/Navigation/Section/). */
     public static function getMenuContent()
     {
@@ -50,8 +59,7 @@ class Referentials extends CommonGLPI
      */
     private static function ownMenuContent()
     {
-        // Issue #403 : sans aucun référentiel actif, la page n'a plus rien à montrer.
-        if (!Session::haveRight(Control::$rightname, READ) || FrameworkConfig::enabled() === []) {
+        if (!self::canView()) {
             return false;
         }
 
