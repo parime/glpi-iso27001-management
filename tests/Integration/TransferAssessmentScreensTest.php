@@ -156,7 +156,8 @@ final class TransferAssessmentScreensTest extends GrcmanagerIntegrationTestCase
         $form = (string) ob_get_clean();
         $this->assertStringNotContainsString('PHPU-1513-TIA-HIDDEN', $form);
         $this->assertStringContainsString('PHPU-1513-TIA-S', $form);
-        $this->assertStringNotContainsString('PHPU-1513-TIA-HIDDEN', TransferAssessment::getById($tiaId)->renderReport());
+        $report = TransferAssessment::getById($tiaId)->renderReport();
+        $this->assertStringNotContainsString('PHPU-1513-TIA-HIDDEN', $report);
 
         // Onglet du traitement : visible avec le droit, fermé sans.
         $this->assertNotSame('', (new TransferAssessment())->getTabNameForItem($southActivity));
@@ -173,7 +174,10 @@ final class TransferAssessmentScreensTest extends GrcmanagerIntegrationTestCase
     public function testSearchValuesAndTheOverviewPage(): void
     {
         $this->activity(0, 'PHPU-1513-TIA-FLAG');
-        $this->assertSame('', TransferAssessment::getSpecificValueToDisplay('transfer_tool', ['transfer_tool' => 'zz']));
+        $this->assertSame(
+            '',
+            TransferAssessment::getSpecificValueToDisplay('transfer_tool', ['transfer_tool' => 'zz'])
+        );
         $this->assertSame(
             htmlescape(TransferAssessment::getTools()['scc']),
             TransferAssessment::getSpecificValueToDisplay('transfer_tool', ['transfer_tool' => 'scc'])
@@ -182,7 +186,10 @@ final class TransferAssessmentScreensTest extends GrcmanagerIntegrationTestCase
             htmlescape(TransferAssessment::countryName('IN')),
             TransferAssessment::getSpecificValueToDisplay('destination_country', ['destination_country' => 'IN'])
         );
-        $this->assertNotSame('', TransferAssessment::getSpecificValueToDisplay('conclusion', ['conclusion' => 'bogus']));
+        $this->assertNotSame(
+            '',
+            TransferAssessment::getSpecificValueToDisplay('conclusion', ['conclusion' => 'bogus'])
+        );
         foreach (['destination_country', 'transfer_tool', 'conclusion', 'access_risk'] as $field) {
             $this->assertStringContainsString('<select', TransferAssessment::getSpecificValueToSelect($field, 'x'));
         }
