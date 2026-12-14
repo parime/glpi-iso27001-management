@@ -50,7 +50,8 @@ if ($export === 'csv' || $export === 'pdf') {
     );
     if ($export === 'csv') {
         header('Content-Type: text/csv; charset=UTF-8');
-        header('Content-Disposition: attachment; filename="' . ParkSoftwareMachines::filename($canonicalId, 'csv') . '"');
+        $filename = ParkSoftwareMachines::filename($canonicalId, 'csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
         $out = fopen('php://output', 'w');
         fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
         foreach (ParkSoftwareMachines::csvRows($rows, $withIp) as $line) {

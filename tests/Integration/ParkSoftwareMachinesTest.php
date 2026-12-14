@@ -78,7 +78,10 @@ final class ParkSoftwareMachinesTest extends GrcmanagerIntegrationTestCase
                 'last_inventory_update' => '2026-12-01 08:30:00',
             ]);
             (new \Item_SoftwareVersion())->add([
-                'items_id' => $id, 'itemtype' => \Computer::class, 'softwareversions_id' => $versionId, 'entities_id' => $entity,
+                'items_id'            => $id,
+                'itemtype'            => \Computer::class,
+                'softwareversions_id' => $versionId,
+                'entities_id'         => $entity,
             ]);
 
             return $id;
@@ -114,7 +117,8 @@ final class ParkSoftwareMachinesTest extends GrcmanagerIntegrationTestCase
         $this->assertNotSame('', $rows[0]['entity']);
         $this->assertStringContainsString('id=' . $ids['visible'], $rows[0]['url']);
 
-        $this->assertSame([$ids['other']], array_column(ParkSoftwareMachines::rows($ids['product'], ['2.0'], true), 'computers_id'));
+        $onlyTwo = ParkSoftwareMachines::rows($ids['product'], ['2.0'], true);
+        $this->assertSame([$ids['other']], array_column($onlyTwo, 'computers_id'));
         $this->assertSame(['', ''], array_column(ParkSoftwareMachines::rows($ids['product'], [], false), 'ip'));
         $this->assertSame([], ParkSoftwareMachines::rows(999999999));
         $this->assertNull(ParkSoftwareMachines::productLabel(999999999));
