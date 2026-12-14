@@ -17,9 +17,20 @@
 <div class="grcmanager-parc" hidden></div>
 {# Issue #160, phase 2 : vulnérabilités connues des logiciels installés sur cet élément #}
 <div class="container-fluid">
+   {# Issue #1492 : « aucune vulnérabilité connue » en vert seulement si toutes les versions
+      surveillées installées ici ont été vérifiées (ParkVulnerabilityRules::coverageVerdict()). #}
+   {% set verdict = coverage.verdict|default('clear') %}
    {% if rows is empty %}
-      <div class="text-muted"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('No known vulnerability for the watched software installed here.', 'grcmanager') }}
-         <a href="{{ park_url }}">{{ __('Fleet vulnerabilities', 'grcmanager') }}</a></div>
+      {% if verdict == 'unwatched' %}
+         <div class="text-orange" data-grc-verdict="unwatched"><i class="ti ti-alert-triangle me-1"></i>{{ __('None of the software installed here is watched: this tab cannot say whether it is affected.', 'grcmanager') }}
+            <a href="{{ park_url }}">{{ __('Fleet vulnerabilities', 'grcmanager') }}</a></div>
+      {% elseif verdict == 'unchecked' %}
+         <div class="text-orange" data-grc-verdict="unchecked"><i class="ti ti-alert-triangle me-1"></i>{{ __('The watched software installed here has not been checked yet: no conclusion is possible for now.', 'grcmanager') }}
+            <a href="{{ park_url }}">{{ __('Fleet vulnerabilities', 'grcmanager') }}</a></div>
+      {% else %}
+         <div class="text-muted" data-grc-verdict="{{ verdict }}"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('No known vulnerability for the watched software installed here.', 'grcmanager') }}
+            <a href="{{ park_url }}">{{ __('Fleet vulnerabilities', 'grcmanager') }}</a></div>
+      {% endif %}
    {% else %}
       <table class="table table-card">
          <thead><tr><th>CVE</th><th>{{ __('Software', 'grcmanager') }}</th><th>CVSS</th><th>EPSS</th><th>{{ __('Exploited', 'grcmanager') }}</th><th>{{ __('Ticket', 'grcmanager') }}</th></tr></thead>
@@ -43,5 +54,11 @@
          <div class="text-muted small">{{ __('%1$d of %2$d vulnerabilities shown, most severe first.', 'grcmanager')|format(rows|length, total) }}
             <a href="{{ park_url }}">{{ __('Fleet vulnerabilities', 'grcmanager') }}</a></div>
       {% endif %}
+   {% endif %}
+   {% if verdict == 'partial' %}
+      <div class="small text-orange mt-1" data-grc-verdict="partial"><i class="ti ti-progress me-1"></i>{{ __('%1$d of %2$d watched versions installed here have been checked: the others cannot be compared yet.', 'grcmanager')|format(coverage.checked, coverage.watched) }}</div>
+   {% endif %}
+   {% if verdict != 'unwatched' %}
+      <div class="small text-muted mt-1"><i class="ti ti-info-circle me-1"></i>{{ __('0 CVE does not mean safe: only CVEs described with affected versions can be compared with the installed versions.', 'grcmanager') }}</div>
    {% endif %}
 </div>
