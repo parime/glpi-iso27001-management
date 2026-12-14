@@ -74,7 +74,9 @@ class MySpace extends CommonGLPI
             return false;
         }
         $hasRight = (bool) Session::haveRight('plugin_grcmanager', READ)
-            || (bool) Session::haveRight('plugin_grcmanager_sensitive', READ);
+            || (bool) Session::haveRight('plugin_grcmanager_sensitive', READ)
+            // Issue #1481 : le registre des risques a son propre droit.
+            || (bool) Session::haveRight(SectionRights::RISK, READ);
         if (!$hasRight && self::pendingCount() === 0) {
             return false;
         }

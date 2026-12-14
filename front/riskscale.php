@@ -23,9 +23,11 @@ use GlpiPlugin\Grcmanager\Services\Risk\RiskScale;
 
 // Issue #706 : changement de taille de la matrice des risques (4x4 ou 5x5). L'écran réécrit les
 // registres des risques et des risques fournisseurs : droit de modifier la configuration du plugin
-// ET droit de modifier les registres sensibles. Jeton CSRF des formulaires vérifié par GLPI.
+// ET droit de modifier les registres sensibles (risques fournisseurs) ET, issue #1481, droit de
+// modifier les risques (rubrique « Risques »). Jeton CSRF des formulaires vérifié par GLPI.
 Session::checkRight(Installer::RIGHT_NAME, UPDATE);
 Session::checkRight(Installer::SENSITIVE_RIGHT, UPDATE);
+Session::checkRight(\GlpiPlugin\Grcmanager\SectionRights::RISK, UPDATE);
 
 // Issue #1046 : écran de réglage, rangé dans Configuration > Plugins (fil d'Ariane de la page de
 // configuration) ; le retour mène à l'onglet Risques, sur le bloc de la matrice.

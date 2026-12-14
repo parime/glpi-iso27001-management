@@ -65,8 +65,8 @@ class Risk extends RiskBase
         getCategories as private traitCategories;
     }
 
-    // Registre sensible : droit dédié, voir Installer::SENSITIVE_RIGHT.
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    // Issue #1481 : droit de la rubrique « Risques » (repris du droit des registres sensibles).
+    public const RIGHTNAME = SectionRights::RISK;
 
     /**
      * Issue #1198 : option de recherche « Nombre d'actions de traitement » (0 : aucun plan), ouverte

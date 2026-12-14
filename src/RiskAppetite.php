@@ -39,7 +39,7 @@ use Session;
  */
 class RiskAppetite extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     /** @var array<string, array<string, mixed>>|null */
     private static ?array $cache = null;

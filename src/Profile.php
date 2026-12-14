@@ -142,8 +142,10 @@ class Profile extends CommonGLPI
     {
         return [
             [
-                // Registres sensibles : registre des risques et risques fournisseurs, plans de
-                // traitement, analyse d'impact, effet domino, vulnérabilités du parc, matrice des flux.
+                // Registres sensibles : risques fournisseurs, vulnérabilités du parc, matrice des flux,
+                // audit de l'Active Directory, journal d'audit. Issue #1481 : le registre des risques,
+                // ses plans de traitement, l'analyse d'impact et l'effet domino ont le droit de la
+                // rubrique « Risques » (SectionRights::RISK).
                 'rights'   => [
                     READ   => __('Read'),
                     UPDATE => __('Update'),
@@ -152,7 +154,7 @@ class Profile extends CommonGLPI
                     PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
                 ],
                 'label'    => __(
-                    'Sensitive registers (risks, risk indicators, vulnerabilities, network flows)',
+                    'Sensitive registers (supplier risks, vulnerabilities, network flows, Active Directory audit)',
                     'grcmanager'
                 ),
                 'field'    => Installer::SENSITIVE_RIGHT,

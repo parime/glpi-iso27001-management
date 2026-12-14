@@ -56,7 +56,7 @@ use Ticket;
  */
 class RiskIndicator extends RiskIndicatorBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     public const SOURCE_MANUAL = 'manual';
 
