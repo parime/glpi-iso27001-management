@@ -140,7 +140,7 @@ final class ItemStandardTest extends GrcmanagerIntegrationTestCase
         // Norme sans la rubrique : rien non plus.
         $this->session([StandardRights::ISO9001 => READ]);
         $this->assertFalse((bool) Audit::canView());
-        $this->assertFalse($quality->canViewItem());
+        $this->assertFalse($quality->can((int) $quality->getID(), READ));
 
         // Rattachement à une norme inactive : invisible, même avec son droit.
         $this->assertTrue(ActiveStandards::save([StandardRules::ISO9001]));
