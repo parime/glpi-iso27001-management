@@ -450,19 +450,20 @@ class TransferAssessment extends TransferAssessmentBase
     public static function preset(array $options): array
     {
         $preset = [];
-        $activityId = (int) ($options[self::ACTIVITY_FK] ?? 0);
-        if ($activityId > 0 && self::canSee(ProcessingActivity::class, $activityId)) {
+        // Issue #1534 : objets reçus dans l'URL repris seulement s'ils sont lisibles dans la session.
+        $activityId = FormPreset::readableId(ProcessingActivity::class, (int) ($options[self::ACTIVITY_FK] ?? 0));
+        if ($activityId > 0) {
             $preset[self::ACTIVITY_FK] = $activityId;
         }
-        $suppliersId = (int) ($options['suppliers_id'] ?? 0);
-        if ($suppliersId > 0 && self::canSee(Supplier::class, $suppliersId)) {
+        $suppliersId = FormPreset::readableId(Supplier::class, (int) ($options['suppliers_id'] ?? 0));
+        if ($suppliersId > 0) {
             $preset['suppliers_id'] = $suppliersId;
         }
-        $subId = (int) ($options[self::SUBPROCESSOR_FK] ?? 0);
+        $subId = FormPreset::readableId(SubProcessor::class, (int) ($options[self::SUBPROCESSOR_FK] ?? 0));
         $sub = new SubProcessor();
-        if ($subId > 0 && $sub->getFromDB($subId) && $sub->canViewItem()) {
+        if ($subId > 0 && $sub->getFromDB($subId)) {
             $preset[self::SUBPROCESSOR_FK] = $subId;
-            $preset['suppliers_id'] = (int) $sub->fields['suppliers_id'];
+            $preset['suppliers_id'] = FormPreset::readableId(Supplier::class, (int) $sub->fields['suppliers_id']);
             // Pays à évaluer : celui du stockage s'il est hors EEE sans adéquation, sinon du traitement.
             $storage = (string) $sub->fields['storage_country'];
             $preset['destination_country'] = Rules::zone($storage) === Rules::ZONE_THIRD
@@ -483,6 +484,8 @@ class TransferAssessment extends TransferAssessmentBase
         if ($this->isNewItem()) {
             $this->fields['conclusion'] = Rules::DEFAULT_CONCLUSION;
             $this->fields['assessment_date'] = date('Y-m-d');
+            // Issue #1534 : seuls les objets lisibles reçus dans l'URL sont repris (preset()).
+            FormPreset::forget($this, [self::ACTIVITY_FK, self::SUBPROCESSOR_FK, 'suppliers_id']);
             foreach (self::preset($options) as $field => $value) {
                 $this->fields[$field] = $value;
             }
