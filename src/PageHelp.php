@@ -1190,6 +1190,19 @@ class PageHelp
                 ),
                 'reference' => __('ISO 27001, Annex A 8.8', 'grcmanager'),
             ],
+            // Issue #1493 : postes d'un logiciel surveillé.
+            'parksoftwaremachines' => [
+                'purpose'  => __(
+                    'The computers that have a watched software, with the installed version, the architecture, '
+                        . 'the contact IP address of the inventory agent and the date of the last inventory.',
+                    'grcmanager'
+                ),
+                'expected' => __(
+                    'Use it to plan the update with the teams; export it as CSV or PDF for the change file.',
+                    'grcmanager'
+                ),
+                'reference' => __('ISO 27001, Annex A 8.8', 'grcmanager'),
+            ],
             'canonicalproduct' => [
                 'purpose'  => __(
                     'The correlation catalogue: reference products, their CPEs and the names under which they '
