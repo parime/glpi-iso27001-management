@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 
@@ -34,12 +35,14 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
 
     private function withoutSensitiveRight(callable $test): void
     {
-        $saved = $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] ?? 0;
+        // Issue #1481 : les risques ont le droit de leur rubrique, retiré avec les registres sensibles.
+        $saved = $_SESSION['glpiactiveprofile'];
         $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $test();
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = $saved;
+            $_SESSION['glpiactiveprofile'] = $saved;
         }
     }
 
@@ -47,13 +50,20 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
     {
         foreach (
             [
-                \GlpiPlugin\Grcmanager\Risk::class, \GlpiPlugin\Grcmanager\SupplierRisk::class,
-                \GlpiPlugin\Grcmanager\RiskTreatmentAction::class, \GlpiPlugin\Grcmanager\ImpactAnalysis::class,
-                \GlpiPlugin\Grcmanager\CausalLink::class, \GlpiPlugin\Grcmanager\ParkVulnerability::class,
+                \GlpiPlugin\Grcmanager\SupplierRisk::class, \GlpiPlugin\Grcmanager\ParkVulnerability::class,
                 \GlpiPlugin\Grcmanager\NetworkFlow::class,
             ] as $class
         ) {
             $this->assertSame(Installer::SENSITIVE_RIGHT, constant($class . '::RIGHTNAME'), $class);
+        }
+        // Issue #1481 : le registre des risques et ses analyses ont le droit de la rubrique « Risques ».
+        foreach (
+            [
+                \GlpiPlugin\Grcmanager\Risk::class, \GlpiPlugin\Grcmanager\RiskTreatmentAction::class,
+                \GlpiPlugin\Grcmanager\ImpactAnalysis::class, \GlpiPlugin\Grcmanager\CausalLink::class,
+            ] as $class
+        ) {
+            $this->assertSame(SectionRights::RISK, constant($class . '::RIGHTNAME'), $class);
         }
         $this->assertSame(Installer::RIGHT_NAME, \GlpiPlugin\Grcmanager\Control::RIGHTNAME);
         $this->withoutSensitiveRight(function (): void {
@@ -98,6 +108,13 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(SecuredDashboardCards::isSensitiveCard('supplierRisksByLevel'));
         $this->assertTrue(SecuredDashboardCards::isSensitiveCard('monthlyTrend'));
         $this->assertFalse(SecuredDashboardCards::isSensitiveCard('soaReviewedCount'));
+        // Issue #1481 : cartes des risques sous le droit de leur rubrique, pas celles des fournisseurs.
+        foreach (['openRisksCount', 'monthlyTrend', 'overdueTreatmentActionsCount', 'riskIndicatorsTrend'] as $card) {
+            $this->assertTrue(SecuredDashboardCards::isRiskCard($card), $card);
+        }
+        foreach (['supplierRisksByLevel', 'suppliersWithHighRiskCount', 'soaReviewedCount'] as $card) {
+            $this->assertFalse(SecuredDashboardCards::isRiskCard($card), $card);
+        }
 
         $this->withoutSensitiveRight(function (): void {
             $this->assertSame(0, SecuredDashboardCards::openRisksCount()['number']);

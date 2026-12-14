@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Install;
 
 use Migration;
+use ProfileRight;
 
 /**
  * Issue #872 : risques signalés par les collaborateurs, puis triés par le responsable des risques.
@@ -29,6 +30,12 @@ use Migration;
  * Une ligne par signalement : l'auteur, l'entité active au moment du signalement, le titre, la
  * description, la gravité ressentie ; puis la décision du tri (acceptée, rattachée, rejetée), son
  * auteur, sa date, son motif et le risque du registre créé ou retenu.
+ *
+ * Issue #1511 : droit dédié au signalement en libre-service (Installer::REPORT_RISK_RIGHT), créé une
+ * seule fois (sa présence sert de repère, comme SectionRightsTables). À sa création, chaque profil
+ * existant, interface simplifiée comprise, reçoit la lecture et la création : la page était ouverte
+ * à toute session, personne ne perd donc l'accès. L'administrateur le retire ensuite aux profils qu'il
+ * veut exclure ; une mise à jour ne revient jamais sur ce réglage.
  */
 final class ReportedRiskTables implements FeatureTables
 {
@@ -68,6 +75,20 @@ final class ReportedRiskTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        self::createReportRight();
+    }
+
+    /** Crée le droit de signalement s'il n'existe pas : lecture et création pour chaque profil existant. */
+    public static function createReportRight(): void
+    {
+        global $DB;
+
+        $right = Installer::REPORT_RISK_RIGHT;
+        if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => $right]])->count() > 0) {
+            return;
+        }
+        ProfileRight::addProfileRights([$right]);
+        $DB->update('glpi_profilerights', ['rights' => READ | CREATE], ['name' => $right]);
     }
 
     /**
@@ -79,6 +100,7 @@ final class ReportedRiskTables implements FeatureTables
         global $DB;
 
         $migration->dropTable(self::REPORTS);
+        ProfileRight::deleteProfileRights([Installer::REPORT_RISK_RIGHT]);
         $itemtype = \GlpiPlugin\Grcmanager\ReportedRisk::class;
         $notification = new \Notification();
         foreach ($DB->request(['FROM' => 'glpi_notifications', 'WHERE' => ['itemtype' => $itemtype]]) as $row) {

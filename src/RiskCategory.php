@@ -42,7 +42,7 @@ use Session;
  */
 class RiskCategory extends RiskCategoryBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     /** @var array<int, array<string, mixed>>|null */
     private static ?array $cache = null;

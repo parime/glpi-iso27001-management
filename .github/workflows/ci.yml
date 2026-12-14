@@ -395,16 +395,34 @@ jobs:
               --coverage-clover /tmp/grcmanager-clover.xml
           '
 
+      # Issue #1501 : desinstallation puis installation completes par les fonctions de hook.php
+      # (suite install-cycle, apres la suite d'integration puisqu'elle vide les tables du plugin),
+      # avec couverture : l'installeur ne tourne sinon que dans bin/console, que pcov ne mesure pas.
+      - name: Cycle desinstallation et installation sur GLPI 11 (avec couverture)
+        run: |
+          docker exec glpi sh -c '
+            cd /var/www/glpi/plugins/grcmanager
+            php -d extension=pcov.so -d pcov.enabled=1 \
+              -d pcov.directory=/var/www/glpi/plugins/grcmanager \
+              -d "pcov.exclude=~/(vendor|tests)/~" \
+              vendor/bin/phpunit -c phpunit-integration.xml.dist --testsuite install-cycle -d memory_limit=3G \
+              --coverage-clover /tmp/grcmanager-install-clover.xml
+          '
+
       - name: Recupere le rapport de couverture (clover)
         if: ${{ !cancelled() }}
-        run: docker cp glpi:/tmp/grcmanager-clover.xml coverage-clover.xml || echo "::warning::rapport de couverture absent"
+        run: |
+          mkdir -p coverage
+          for report in grcmanager-clover grcmanager-install-clover; do
+            docker cp "glpi:/tmp/$report.xml" "coverage/$report.xml" || echo "::warning::rapport de couverture $report absent"
+          done
 
       - name: Publie le rapport de couverture pour SonarQube Cloud
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
         with:
           name: coverage-integration-grcmanager
-          path: coverage-clover.xml
+          path: coverage/*.xml
           if-no-files-found: ignore
           retention-days: 3
 
@@ -574,6 +592,10 @@ jobs:
             php /tmp/composer.phar install --no-interaction --prefer-dist
             php vendor/bin/phpunit -c phpunit-integration.xml.dist
           '
+
+      # Issue #1501 : meme cycle que sur GLPI 11, apres la suite d'integration (il vide les tables).
+      - name: Cycle desinstallation et installation sur GLPI 12
+        run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/grcmanager && php vendor/bin/phpunit -c phpunit-integration.xml.dist --testsuite install-cycle'
 
       - name: PHPStan contre les sources de GLPI 12 (méthodes du cœur supprimées)
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/grcmanager && php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'

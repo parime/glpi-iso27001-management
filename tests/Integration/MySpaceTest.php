@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
 use GlpiPlugin\Grcmanager\Services\Workspace\MySpaceProvider;
 
@@ -104,12 +105,12 @@ final class MySpaceTest extends GrcmanagerIntegrationTestCase
             $this->names($owner)
         );
 
-        $saved = $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] ?? 0;
-        $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = 0;
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::RISK] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $this->assertSame(['Non-conformité 539 visible'], $this->names($owner));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $saved;
         }
 
         $savedGeneral = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] ?? 0;

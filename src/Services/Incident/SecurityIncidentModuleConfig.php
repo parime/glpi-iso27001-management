@@ -58,6 +58,12 @@ final class SecurityIncidentModuleConfig
         global $DB;
 
         $flags = self::DEFAULTS;
+        // Lu par plugin_init_grcmanager() (menus) : une requête qui démarre pendant une
+        // désinstallation suivie d'une réinstallation (tâche planifiée de GLPI, cycle d'installation
+        // de la CI) ne trouve pas la table ; une exception ici fait désactiver le plugin par GLPI.
+        if (!$DB->tableExists(self::TABLE)) {
+            return $flags;
+        }
 
         foreach ($DB->request(['FROM' => self::TABLE]) as $row) {
             foreach (array_keys(self::DEFAULTS) as $key) {

@@ -28,7 +28,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\RiskIndicatorValueBase;
  */
 class RiskIndicatorValue extends RiskIndicatorValueBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     public static function getTable($classname = null)
     {
