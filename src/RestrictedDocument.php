@@ -202,6 +202,14 @@ class RestrictedDocument
         if ($itemtype === EvidencePack::class) {
             return EvidencePack::canRead($source['items_id']);
         }
+        // Issue #1554 : rapport du stock d'écarts archivé, avec le droit de la rubrique « Non-conformités
+        // et amélioration » ; dossier de revue de direction, avec le droit de chacune de ses parties.
+        if ($itemtype === GapStockReport::class) {
+            return GapStockReport::canReadArchive($source['items_id']);
+        }
+        if ($itemtype === ManagementReview::class) {
+            return ManagementReviewDossier::canReadArchive($documentsId, $source['items_id']);
+        }
         // Issue #835 : rapport d'audit de l'AD archivé, avec le droit du registre sensible dans
         // l'entité de l'import.
         if ($itemtype === AdSecurityAudit::class) {

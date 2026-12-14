@@ -55,7 +55,7 @@ use User;
  */
 class AccessReview extends AccessReviewBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     public const LINES_TABLE = 'glpi_plugin_grcmanager_accessreviews_users';
 

@@ -52,7 +52,7 @@ use Session;
  */
 class RecyfRequirement extends RecyfRequirementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     public const ENTITIES_TABLE = RecyfTables::ENTITIES;
 

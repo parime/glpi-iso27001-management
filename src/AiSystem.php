@@ -63,7 +63,7 @@ use User;
  */
 class AiSystem extends AiSystemBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Tâche automatique quotidienne : tickets de revue à l'échéance. */
     public const CRON_NAME = 'aisystemreview';

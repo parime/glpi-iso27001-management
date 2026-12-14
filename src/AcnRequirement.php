@@ -52,7 +52,7 @@ use Session;
  */
 class AcnRequirement extends AcnRequirementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     public const ENTITIES_TABLE = 'glpi_plugin_grcmanager_acnentities';
 

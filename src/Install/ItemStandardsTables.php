@@ -31,35 +31,49 @@ final class ItemStandardsTables implements FeatureTables
 {
     public const TABLE = 'glpi_plugin_grcmanager_items_standards';
 
+    /** Colonnes et index de la table, sans le moteur ni le jeu de caractères. */
+    private static function columns(string $keySign): string
+    {
+        return implode(",\n", [
+            "`id` int {$keySign} NOT NULL AUTO_INCREMENT",
+            "`itemtype` varchar(100) NOT NULL DEFAULT '' COMMENT 'Objet commun du plugin'",
+            "`items_id` int {$keySign} NOT NULL DEFAULT 0",
+            "`standard` varchar(20) NOT NULL DEFAULT '' COMMENT 'Cle de la norme (StandardRules)'",
+            'PRIMARY KEY (`id`)',
+            'UNIQUE KEY `unicity` (`itemtype`, `items_id`, `standard`)',
+            'KEY `standard` (`standard`)',
+        ]);
+    }
+
     public static function install(string $keySign, string $charset, string $collation): void
     {
         global $DB;
 
-        if (!$DB->tableExists(self::TABLE)) {
-            $DB->doQuery("CREATE TABLE `" . self::TABLE . "` (
-                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-                `itemtype` varchar(100) NOT NULL DEFAULT '' COMMENT 'Objet commun du plugin',
-                `items_id` int {$keySign} NOT NULL DEFAULT 0,
-                `standard` varchar(20) NOT NULL DEFAULT '' COMMENT 'Cle de la norme (StandardRules)',
-                PRIMARY KEY (`id`),
-                UNIQUE KEY `unicity` (`itemtype`, `items_id`, `standard`),
-                KEY `standard` (`standard`)
-            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        if ($DB->tableExists(self::TABLE)) {
+            return;
         }
+        $DB->doQuery(sprintf(
+            'CREATE TABLE `%s` (%s) ENGINE=InnoDB DEFAULT CHARSET=%s COLLATE=%s',
+            self::TABLE,
+            self::columns($keySign),
+            $charset,
+            $collation
+        ));
     }
 
+    /** Rien à reprendre : un objet sans rattachement reste visible de tout profil qui a une norme. */
     public static function migrate(Migration $migration): void
     {
-    }
-
-    public static function uninstall(Migration $migration): void
-    {
-        $migration->dropTable(self::TABLE);
     }
 
     /** @return list<class-string> */
     public static function pluginClasses(): array
     {
         return [];
+    }
+
+    public static function uninstall(Migration $migration): void
+    {
+        $migration->dropTable(self::TABLE);
     }
 }

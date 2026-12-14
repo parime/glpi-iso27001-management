@@ -54,7 +54,7 @@ use User;
  */
 class PrivilegedVault extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     /** Lignes listées au plus par tableau (écarts d'abord). */
     public const MAX_ROWS = 300;

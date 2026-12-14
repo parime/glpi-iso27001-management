@@ -164,7 +164,8 @@ final class SecurityReviewTest extends GrcmanagerIntegrationTestCase
     {
         $sub = $this->createTestEntity(0, 'PHPUnit sous-entité ' . random_int(1000, 9999));
         $rights = [
-            'plugin_grcmanager' => ALLSTANDARDRIGHT,
+            // Issue #1481 : revues périodiques sous le droit de la rubrique « Accès et comptes ».
+            \GlpiPlugin\Grcmanager\SectionRights::ACCESS => ALLSTANDARDRIGHT,
             'ticketrecurrent'   => ALLSTANDARDRIGHT,
             'itiltemplate'      => ALLSTANDARDRIGHT,
         ];

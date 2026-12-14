@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques ou mesures (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesure A.5.19)
+### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations ou comptes (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18 et A.5.19)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -49,6 +49,17 @@ de **Gouvernance de la sécurité (SMSI)**.
 Pour la personne qui tient la déclaration d'applicabilité, la ligne **Mesures de sécurité** ouvre
 les mesures de l'Annexe A, le cadrage et les versions de la SoA, les tests et les blocages des
 mesures, les dérogations, les preuves des mesures et le registre d'informations DORA, avec les
-cartes de la SoA du tableau de bord. La page des référentiels la suit encore, en attendant son
-propre droit. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
+cartes de la SoA du tableau de bord. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
 (SMSI)**.
+
+Pour le responsable de la conformité, la ligne **Réglementations** ouvre la page des référentiels,
+l'évaluation des autres référentiels, les registres nationaux de NIS2 (ReCyF, ACN, DL 125/2025) et
+les référentiels personnalisés, le registre des systèmes d'IA et les homologations, sans l'état
+de la SoA. À la mise à jour, cette ligne reprend les
+cases de **Gouvernance de la sécurité (SMSI)**.
+
+Pour l'administrateur des identités, la ligne **Accès et comptes** ouvre les revues des accès, les
+revues périodiques, l'hygiène des comptes, la couverture MFA et le coffre des comptes à privilèges ;
+donnez-lui aussi la lecture des **Utilisateurs**. Les accès aux partages de fichiers demandent en
+plus les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de **Gouvernance
+de la sécurité (SMSI)**.

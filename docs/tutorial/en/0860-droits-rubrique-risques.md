@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies or the controls only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and control A.5.19)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations or the accounts only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18 and A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -46,5 +46,15 @@ line takes the boxes of **Security governance (ISMS)**.
 For the person who keeps the Statement of Applicability, the **Security controls** line opens the
 Annex A controls, the scoping and the versions of the SoA, the control tests and blockers, the
 waivers, the evidence of the controls and the DORA register of information, with the SoA cards of
-the dashboard. The frameworks page still follows it, until it gets its own right. On upgrade, this
+the dashboard. On upgrade, this
 line takes the boxes of **Security governance (ISMS)**.
+
+For the compliance officer, the **Regulations** line opens the frameworks page, the assessment of
+the other frameworks, the national NIS2 registers (ReCyF, ACN, DL 125/2025) and the custom
+frameworks, the AI systems register and the accreditations, without the state of the SoA. On upgrade, this line takes the boxes of **Security
+governance (ISMS)**.
+
+For the identity administrator, the **Access and accounts** line opens the access reviews, the
+periodic reviews, the account hygiene, the MFA coverage and the privileged vault; also give them
+read access to the **Users**. The file share accesses also need the **Sensitive registers**. On
+upgrade, this line takes the boxes of **Security governance (ISMS)**.

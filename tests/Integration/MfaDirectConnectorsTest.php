@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Config\Block\GoogleMfaConnectorBlock;
 use GlpiPlugin\Grcmanager\Config\Block\OktaMfaConnectorBlock;
 use GlpiPlugin\Grcmanager\Install\MfaCoverageTables;
 use GlpiPlugin\Grcmanager\MfaCoverage;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig;
 use GlpiPlugin\Grcmanager\Services\Access\MfaDirectoryReader;
 use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
@@ -135,13 +136,13 @@ final class MfaDirectConnectorsTest extends GrcmanagerIntegrationTestCase
 
         // Profil en lecture seule : rien n'est écrit.
         MfaCoverage::clear('okta');
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ACCESS];
+        $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
         try {
             $this->assertSame(['rights'], MfaCoverage::importFromProvider($this->okta())['errors']);
             $this->assertSame(0, $this->storedRows('okta', $this->entity));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = $right;
         }
     }
 

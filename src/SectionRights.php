@@ -91,6 +91,20 @@ final class SectionRights
     public const CONTROL = 'plugin_grcmanager_control';
 
     /**
+     * Issue #1481 : rubrique « Réglementations » : page des référentiels, évaluation des autres
+     * référentiels, registres ReCyF, ACN et DL 125/2025, référentiels personnalisés et leurs
+     * exigences, registre des systèmes d'IA, homologations. Repris du droit commun du SMSI.
+     */
+    public const REGULATION = 'plugin_grcmanager_regulation';
+
+    /**
+     * Issue #1481 : rubrique « Accès et comptes » : revues des accès, revues périodiques, hygiène des
+     * comptes, couverture MFA, accès aux partages de fichiers, coffre des comptes à privilèges.
+     * Repris du droit commun du SMSI. L'audit de l'Active Directory reste un registre sensible.
+     */
+    public const ACCESS = 'plugin_grcmanager_access';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -128,6 +142,16 @@ final class SectionRights
                 'Security controls (SoA, control tests and blockers, waivers, control evidence, DORA register)',
                 'grcmanager'
             ),
+            self::REGULATION => __(
+                'Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks, '
+                    . 'AI systems, accreditations)',
+                'grcmanager'
+            ),
+            self::ACCESS => __(
+                'Access and accounts (access reviews, periodic reviews, account hygiene, MFA coverage, file shares, '
+                    . 'privileged vault)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -140,7 +164,7 @@ final class SectionRights
     {
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
-            self::CONTROL,
+            self::CONTROL, self::REGULATION, self::ACCESS,
         ];
     }
 

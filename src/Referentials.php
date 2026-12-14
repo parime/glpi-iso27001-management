@@ -19,7 +19,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
-use Session;
 
 /**
  * Simple ancre sans table ni CommonDBTM, même convention que Menu (voir son propre
@@ -40,12 +39,12 @@ class Referentials extends CommonGLPI
     }
 
     /**
-     * Issue #1481 : la page des référentiels suit le droit des mesures (celui de la SoA, qu'elle
-     * vérifie) et n'a rien à montrer sans référentiel actif (issue #403).
+     * Issue #1481 : la page des référentiels suit le droit de la rubrique « Réglementations » et n'a
+     * rien à montrer sans référentiel actif (issue #403).
      */
     public static function canView(): bool
     {
-        return (bool) Session::haveRight(Control::$rightname, READ) && FrameworkConfig::enabled() !== [];
+        return SectionRights::can(SectionRights::REGULATION) && FrameworkConfig::enabled() !== [];
     }
 
     /** Issue #1038 : entrée de la rubrique « Réglementations » (src/Navigation/Section/). */

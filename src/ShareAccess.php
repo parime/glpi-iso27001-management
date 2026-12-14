@@ -56,7 +56,7 @@ use User;
  */
 class ShareAccess extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     public const SOURCE_SMB = 'smb';
 

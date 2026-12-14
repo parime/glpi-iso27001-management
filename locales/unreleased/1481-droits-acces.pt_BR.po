@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Access and accounts (access reviews, periodic reviews, account hygiene, MFA coverage, file shares, privileged vault)"
+msgstr "Acessos e contas (revisões de acessos, revisões periódicas, higiene das contas, cobertura MFA, compartilhamentos de arquivos, cofre de contas privilegiadas)"
