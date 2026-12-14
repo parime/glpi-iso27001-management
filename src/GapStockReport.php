@@ -503,7 +503,10 @@ class GapStockReport extends CommonGLPI
      */
     public static function archive(array $filters): int
     {
-        if (!self::canArchive()) {
+        // Issue #1587 : exigences retrouvées avant de créer quoi que ce soit ; sans elles, aucun
+        // document (il ne serait rattaché à rien ni réservé par RestrictedDocument).
+        $requirementIds = self::clauseRequirementIds();
+        if (!self::canArchive() || $requirementIds === []) {
             return 0;
         }
         try {
@@ -532,23 +535,15 @@ class GapStockReport extends CommonGLPI
             '_tag_filename' => [$fileName],
         ]);
         if ($documentsId > 0) {
-            $source = 0;
-            foreach (self::CLAUSES as $code) {
-                $requirement = new IsmsRequirement();
-                if (!$requirement->getFromDBByCrit(['code' => $code])) {
-                    continue;
-                }
-                $source = $source ?: (int) $requirement->getID();
+            foreach ($requirementIds as $requirementId) {
                 (new Document_Item())->add([
                     'documents_id' => $documentsId,
                     'itemtype'     => IsmsRequirement::class,
-                    'items_id'     => (int) $requirement->getID(),
+                    'items_id'     => $requirementId,
                 ]);
             }
-            if ($source > 0) {
-                // Issue #1554 : source propre au rapport, lue avec le droit de la rubrique.
-                RestrictedDocument::registerFor($documentsId, self::class, $source);
-            }
+            // Issue #1554 : source propre au rapport, lue avec le droit de la rubrique.
+            RestrictedDocument::registerFor($documentsId, self::class, $requirementIds[0]);
             AuditLog::record('export', self::class, $documentsId, 0, 'success', [
                 'entities_id' => $entityId,
                 'from'        => $filters['from'],
@@ -558,6 +553,39 @@ class GapStockReport extends CommonGLPI
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
 
         return $documentsId;
+    }
+
+    /**
+     * Issue #1587 : identifiants des exigences 10.1 et 10.2, dans l'ordre de CLAUSES. Lus par
+     * identifiant, la plus ancienne ligne d'un code l'emporte : getFromDBByCrit() ne trouvait rien
+     * dès qu'un code était présent deux fois (ancienne base sans la clé d'unicité, reprise de
+     * données). Une exigence absente est sautée.
+     *
+     * @return list<int>
+     */
+    public static function clauseRequirementIds(): array
+    {
+        global $DB;
+
+        $byCode = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'code'],
+                'FROM'   => IsmsRequirement::getTable(),
+                'WHERE'  => ['code' => self::CLAUSES],
+                'ORDER'  => ['id ASC'],
+            ]) as $row
+        ) {
+            $byCode[(string) $row['code']] ??= (int) $row['id'];
+        }
+        $ids = [];
+        foreach (self::CLAUSES as $code) {
+            if (isset($byCode[$code])) {
+                $ids[] = $byCode[$code];
+            }
+        }
+
+        return $ids;
     }
 
     // ------------------------------------------------------------------ Preuve et tableau de bord.
