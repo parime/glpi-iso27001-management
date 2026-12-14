@@ -31,9 +31,8 @@ organization. Allow half an hour.
    **Install** then **Enable**. The **GRC & Compliance** menu appears.
 2. **Grant rights**: **Administration > Profiles**, open a profile, **GRC Manager** tab. Six
    rights, granted separately:
-   - **Security governance (ISMS)**: the general right (SoA, audits, policies, evidence...); its
-     **Decide on releases** box (security validation of a change) goes to the CIO and the CISO
-     only;
+   - **Security governance (ISMS)**: the general right (sections that do not have their own line
+     yet, plugin settings);
    - **People and awareness** (training, phishing, skills, staff compliance): this section only,
      for example for the person in charge of training (with read access to users). Since issue
      #1478, each section gradually gets its own right; on upgrade, it takes the boxes of the general
@@ -66,6 +65,12 @@ organization. Allow half an hour.
      shares, privileged vault): to the identity administrator; the accounts also need read access to
      the users, the file shares the sensitive registers right (issue #1481; on upgrade, it takes the
      boxes of the general right);
+   - **Asset security** (products, scanner reports, end of life, patches, hardening, monitoring,
+     backups, attack surface, physical security, secure development): to the IT department and the
+     administrators; its **Decide on releases** box (security validation of a change) goes to the
+     CIO and the CISO only; the screens also need read access to the computers, the
+     appliances or the changes (issue #1481; on upgrade, it takes the boxes of the general right,
+     release decisions included);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

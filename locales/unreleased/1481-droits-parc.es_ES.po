@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Asset security (products, scanner reports, end of life, patches, hardening, monitoring, backups, attack surface, physical security, secure development, release decisions)"
+msgstr "Seguridad del parque (productos, informes de escáneres, fin de vida, parches, bastionado, supervisión, copias de seguridad, superficie de ataque, seguridad física, desarrollo seguro, decisiones de puesta en producción)"

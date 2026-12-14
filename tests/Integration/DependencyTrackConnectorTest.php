@@ -23,7 +23,7 @@ use Appliance;
 use GlpiPlugin\Grcmanager\DependencyTrack;
 use GlpiPlugin\Grcmanager\Feature\DependencyTrackFeature;
 use GlpiPlugin\Grcmanager\Install\DependencyTrackTables as Tables;
-use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackClient;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig;
 use GlpiPlugin\Grcmanager\Tests\Mock\MockDependencyTrack;
@@ -205,18 +205,18 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
         DependencyTrack::link($this->projectId(MockDependencyTrack::PORTAIL), (int) $appliance->getID());
         $finding = $this->findingId('GHSA-2gwj-7jmv-h26r');
         $tickets = countElementsInTable(Ticket::getTable());
-        $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
         try {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
             self::assertFalse(DependencyTrack::canManage());
             self::assertSame(0, DependencyTrack::createTicket($finding));
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = 0;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
             self::assertNull(DependencyTrack::applicationData($appliance));
             self::assertNull(DependencyTrack::parkData());
             self::assertNull(DependencyTrackFeature::controlEvidence('A.8.28'));
             self::assertSame(0, DependencyTrack::createTicket($finding));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $saved;
         }
         self::assertSame($tickets, countElementsInTable(Ticket::getTable()));
     }

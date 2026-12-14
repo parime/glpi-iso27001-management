@@ -20,10 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Computer;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\ScannerImportTables;
 use GlpiPlugin\Grcmanager\Install\TenableScTables as Tables;
 use GlpiPlugin\Grcmanager\ScannerImport;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\TenableSc\TenableScClient;
 use GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig;
 use GlpiPlugin\Grcmanager\TenableSc;
@@ -244,13 +244,13 @@ final class TenableScConnectorTest extends GrcmanagerIntegrationTestCase
 
     public function testReadOnlyProfileCannotReadNow(): void
     {
-        $right = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] ?? 0;
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ASSET] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $this->assertTrue(TenableSc::canView());
             $this->assertFalse(TenableSc::canManage());
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $right;
         }
     }
 

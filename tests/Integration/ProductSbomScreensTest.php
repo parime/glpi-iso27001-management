@@ -21,8 +21,8 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Appliance;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\ProductSbom;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Sbom\SbomParser;
 
 /**
@@ -156,12 +156,12 @@ final class ProductSbomScreensTest extends GrcmanagerIntegrationTestCase
         $appliance = $this->appliance(0, 'PHPU-1513-APP-R');
         ProductSbom::importSbom($appliance->getID(), '1.0', self::cyclonedx('phpu1513-r'), 'r.cdx.json');
 
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         $this->assertTrue(ProductSbom::canView());
         $this->assertFalse(ProductSbom::canEdit(), 'lecture seule');
         $this->assertFalse(ProductSbom::tabData($appliance)['can_edit']);
 
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
         $this->assertSame('', (new ProductSbom())->getTabNameForItem($appliance));
         $this->assertSame([], ProductSbom::allSboms());
         $this->assertNull(ProductSbom::evidence('A.8.8'));
@@ -170,7 +170,7 @@ final class ProductSbomScreensTest extends GrcmanagerIntegrationTestCase
         ob_end_clean();
 
         // Droit du plugin sans droit sur les applications : fermé aussi.
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = ALLSTANDARDRIGHT;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = ALLSTANDARDRIGHT;
         $_SESSION['glpiactiveprofile']['appliance'] = 0;
         $this->assertFalse(ProductSbom::canView());
     }

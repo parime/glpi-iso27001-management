@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations ou comptes (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18 et A.5.19)
+### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes ou parc (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -63,3 +63,11 @@ revues périodiques, l'hygiène des comptes, la couverture MFA et le coffre des 
 donnez-lui aussi la lecture des **Utilisateurs**. Les accès aux partages de fichiers demandent en
 plus les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de **Gouvernance
 de la sécurité (SMSI)**.
+
+Pour la DSI et les administrateurs, la ligne **Sécurité du parc** ouvre la rubrique du même nom :
+produits, rapports de scanners, fin de vie, correctifs, durcissement, supervision, sauvegardes,
+surface d'attaque, sécurité physique et développement sécurisé, avec la case **Décider des mises
+en production**. Donnez-leur aussi la lecture des **Ordinateurs**, des **Applications** ou des
+**Changements** selon les écrans. Les vulnérabilités du parc et les flux réseau demandent en plus
+les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de **Gouvernance de
+la sécurité (SMSI)**, décision de mise en production comprise.

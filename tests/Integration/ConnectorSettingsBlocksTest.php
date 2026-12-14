@@ -131,8 +131,10 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         $saved = $_SESSION['glpiactiveprofile'];
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
         $_SESSION['glpiactiveprofile'][SectionRights::PEOPLE] = READ;
-        // Issue #1481 : coffre et MFA relèvent de la rubrique « Accès et comptes ».
+        // Issue #1481 : coffre et MFA relèvent de la rubrique « Accès et comptes », supervision et
+        // scanners de la rubrique « Sécurité du parc ».
         $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             $secret = 'phpunit-secret';
             $posts = [

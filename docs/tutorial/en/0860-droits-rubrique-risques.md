@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations or the accounts only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18 and A.5.19)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts or the assets only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -58,3 +58,11 @@ For the identity administrator, the **Access and accounts** line opens the acces
 periodic reviews, the account hygiene, the MFA coverage and the privileged vault; also give them
 read access to the **Users**. The file share accesses also need the **Sensitive registers**. On
 upgrade, this line takes the boxes of **Security governance (ISMS)**.
+
+For the IT department and the administrators, the **Asset security** line opens the section of
+the same name: products, scanner reports, end of life, patches, hardening, monitoring, backups,
+attack surface, physical security and secure development, with the **Decide on releases** box.
+Also give them read access to the **Computers**, the **Appliances** or the **Changes**, depending
+on the screens. The fleet vulnerabilities and the network flows also need the **Sensitive
+registers**. On upgrade, this line takes the boxes of **Security governance (ISMS)**, release
+decisions included.
