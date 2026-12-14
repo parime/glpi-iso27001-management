@@ -1,0 +1,209 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Grcmanager;
+
+use Config;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+
+/**
+ * Issue #1531 : normes actives de l'installation (réglage global de l'onglet « Général » de la
+ * configuration du plugin). Une norme inactive n'est plus proposée ; ses données sont gardées et
+ * réapparaissent quand elle est réactivée.
+ *
+ * Tant que rien n'est enregistré, les normes actives sont celles d'avant le réglage : le SMSI, et le
+ * RGPD si son registre est déjà utilisé. La mise à jour enregistre ce choix (ActiveStandardsTables).
+ */
+final class ActiveStandards
+{
+    public const CONFIG_CONTEXT = 'plugin:grcmanager';
+    public const CONFIG_KEY = 'active_standards';
+
+    /** Tables du RGPD : une ligne dans l'une d'elles, et le registre est « utilisé ». */
+    private const GDPR_TABLES = [
+        'glpi_plugin_grcmanager_processingactivities',
+        'glpi_plugin_grcmanager_datasubjectrequests',
+        'glpi_plugin_grcmanager_databreaches',
+        'glpi_plugin_grcmanager_dpias',
+    ];
+
+    /** @var list<string>|null */
+    private static ?array $active = null;
+
+    /**
+     * Normes actives, dans l'ordre de StandardRules::KNOWN (au moins une).
+     *
+     * @return list<string>
+     */
+    public static function all(): array
+    {
+        if (self::$active === null) {
+            $stored = self::stored();
+            self::$active = StandardRules::effective(
+                $stored,
+                $stored === null ? StandardRules::defaults(self::gdprRegisterInUse()) : StandardRules::DEFAULT
+            );
+        }
+
+        return self::$active;
+    }
+
+    /** La norme $standard (clé de StandardRules) est-elle active ? */
+    public static function isActive(string $standard): bool
+    {
+        return in_array($standard, self::all(), true);
+    }
+
+    /**
+     * Enregistre les normes cochées. Refusé (false, rien de changé) si aucune norme connue n'est
+     * cochée : au moins une norme reste active.
+     */
+    public static function save(mixed $submitted): bool
+    {
+        $active = StandardRules::normalize(is_array($submitted) ? $submitted : []);
+        if ($active === []) {
+            return false;
+        }
+        Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIG_KEY => StandardRules::encode($active)]);
+        self::reset();
+
+        return true;
+    }
+
+    /**
+     * Mise à jour : enregistre les normes d'avant le réglage si rien n'est encore choisi ; un choix
+     * déjà fait n'est jamais modifié.
+     */
+    public static function storeDefaultsIfMissing(): void
+    {
+        if (self::stored() !== null) {
+            return;
+        }
+        self::reset();
+        self::save(self::all());
+    }
+
+    /** Le registre RGPD (traitements, demandes, violations, AIPD) contient-il au moins une fiche ? */
+    public static function gdprRegisterInUse(): bool
+    {
+        global $DB;
+
+        foreach (self::GDPR_TABLES as $table) {
+            if ($DB->tableExists($table) && countElementsInTable($table) > 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Normes connues pour le formulaire : clé, libellé, description, icône et état.
+     *
+     * @return list<array{key: string, label: string, description: string, icon: string, active: bool}>
+     */
+    public static function describe(): array
+    {
+        $texts = self::texts();
+        $rows = [];
+        foreach (StandardRules::KNOWN as $key) {
+            $rows[] = [
+                'key'         => $key,
+                'label'       => $texts[$key][0],
+                'description' => $texts[$key][1],
+                'icon'        => $texts[$key][2],
+                'active'      => self::isActive($key),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /** Libellé d'une norme connue ('' sinon). */
+    public static function label(string $standard): string
+    {
+        return self::texts()[$standard][0] ?? '';
+    }
+
+    /** Vide le cache (après un enregistrement, et dans les tests). */
+    public static function reset(): void
+    {
+        self::$active = null;
+    }
+
+    /** Valeur enregistrée, ou null si le réglage n'a jamais été fait. */
+    private static function stored(): ?string
+    {
+        $values = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIG_KEY]);
+        $value = $values[self::CONFIG_KEY] ?? null;
+
+        return is_string($value) && $value !== '' ? $value : null;
+    }
+
+    /**
+     * Libellé, description et icône de chaque norme.
+     *
+     * @return array<string, array{0: string, 1: string, 2: string}>
+     */
+    private static function texts(): array
+    {
+        return [
+            StandardRules::ISO27001 => [
+                __('ISO/IEC 27001: information security (ISMS)', 'grcmanager'),
+                __('Risks, controls, Annex A and statement of applicability, security incidents.', 'grcmanager'),
+                'ti-shield-lock',
+            ],
+            StandardRules::ISO9001 => [
+                __('ISO 9001: quality', 'grcmanager'),
+                __('Quality management system. Its own registers will come in later versions.', 'grcmanager'),
+                'ti-rosette',
+            ],
+            StandardRules::ISO14001 => [
+                __('ISO 14001: environment', 'grcmanager'),
+                __('Environmental management system. Its own registers will come in later versions.', 'grcmanager'),
+                'ti-leaf',
+            ],
+            StandardRules::ISO45001 => [
+                __('ISO 45001: occupational health and safety', 'grcmanager'),
+                __(
+                    'Occupational health and safety management system. Its own registers will come in later '
+                        . 'versions.',
+                    'grcmanager'
+                ),
+                'ti-helmet',
+            ],
+            StandardRules::TAPA => [
+                __('TAPA: supply chain security', 'grcmanager'),
+                __(
+                    'Security of goods in storage and transport. Its own requirements will come in later versions.',
+                    'grcmanager'
+                ),
+                'ti-truck',
+            ],
+            StandardRules::GDPR => [
+                __('GDPR: personal data protection', 'grcmanager'),
+                __(
+                    'Record of processing activities, data subject requests, data breaches and impact assessments.',
+                    'grcmanager'
+                ),
+                'ti-lock-square',
+            ],
+        ];
+    }
+}
