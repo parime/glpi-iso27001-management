@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\SectionRights;
 
 /**
  * Issue #380 : tests d'efficacité des mesures (plan, enregistrement, preuve, non-conformité, état
@@ -206,6 +207,8 @@ final class ControlTestTest extends GrcmanagerIntegrationTestCase
     {
         $control = $this->control('A.8.8');
         $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ | UPDATE;
+        // Issue #1481 : les non-conformités ont le droit de leur rubrique.
+        $_SESSION['glpiactiveprofile'][SectionRights::IMPROVEMENT] = READ | UPDATE;
 
         $test = new ControlTest();
         $id = (int) $test->add([

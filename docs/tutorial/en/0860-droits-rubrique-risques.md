@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers or the audits only (clauses 6.1.2, 8.2, 9.2 and control A.5.19)
+### Give a profile access to the risks, the suppliers, the audits or the nonconformities only (clauses 6.1.2, 8.2, 9.2, 10 and control A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -27,7 +27,14 @@ profile, read access to the **Suppliers**. On upgrade, this line also takes the 
 **Sensitive registers**.
 
 For an internal auditor, the **Audits** line opens the audits, the audit programme, the auditors'
-evidence requests and the certification sampling; the certification findings and the evidence of
-the controls also need **Security governance (ISMS)**. Without the **People and
+evidence requests and the certification sampling; the certification findings also need
+**Nonconformities and improvement**, and the evidence of the controls **Security governance
+(ISMS)**. Without the **People and
 awareness** line, the audit programme shows the qualification of each auditor, without the details
 of their training. On upgrade, this line takes the boxes of **Security governance (ISMS)**.
+
+For the quality manager, the **Nonconformities and improvement** line opens the nonconformities
+and their corrective actions, the gap stock, the security objectives and the management reviews.
+Without it, the findings of an audit and the nonconformities linked to a checklist, a physical
+check or a control test are no longer shown elsewhere either. On upgrade, this line takes the boxes
+of **Security governance (ISMS)**.

@@ -69,6 +69,13 @@ final class SectionRights
     public const AUDIT = 'plugin_grcmanager_audit';
 
     /**
+     * Issue #1481 : rubrique « Non-conformités et amélioration » : non-conformités et actions
+     * correctives, stock d'écarts, objectifs de sécurité et leurs mesures, revues de direction et
+     * leurs actions. Repris du droit commun du SMSI.
+     */
+    public const IMPROVEMENT = 'plugin_grcmanager_improvement';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -92,6 +99,11 @@ final class SectionRights
                 'Audits (audits, audit programme, evidence requests, certification findings and sampling)',
                 'grcmanager'
             ),
+            self::IMPROVEMENT => __(
+                'Nonconformities and improvement (nonconformities, corrective actions, gap stock, objectives, '
+                    . 'management reviews)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -102,7 +114,7 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT];
+        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT];
     }
 
     /**

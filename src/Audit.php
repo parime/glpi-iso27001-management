@@ -602,7 +602,9 @@ class Audit extends AuditBase
     }
 
     /**
-     * Constats (non-conformités et observations) rattachés à l'audit.
+     * Constats (non-conformités et observations) rattachés à l'audit. Sans contrôle de droit : les
+     * écrans internes le demandent avec le droit des non-conformités (issue #1481), et l'espace de
+     * l'auditeur externe les montre selon son accès à l'audit.
      *
      * @return list<array<string, mixed>>
      */
@@ -662,7 +664,8 @@ class Audit extends AuditBase
                 self::splitRiskCategories((string) ($audit->fields['risk_categories'] ?? ''))
             ),
             'controls'           => array_values(self::getLinkedControls($audit->getID())),
-            'findings'           => self::getFindings($audit->getID()),
+            // Issue #1481 : les constats sont des non-conformités, sous le droit de leur rubrique.
+            'findings'           => Nonconformity::canView() ? self::getFindings($audit->getID()) : [],
             // Issue #538 : avancement et état des demandes de preuves.
             'evidence_progress'  => AuditEvidenceRequest::progressForAudit($audit->getID()),
             'evidence_requests'  => array_map(
