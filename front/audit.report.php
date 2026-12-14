@@ -16,72 +16,16 @@
  */
 
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
-use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
+use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeReport;
 
 // Export à la demande, jamais persisté (pas de Document GLPI créé) : ROADMAP.md "Version 1.5".
 Session::checkRight(\GlpiPlugin\Grcmanager\Audit::$rightname, READ);
 
-global $DB;
-
-$auditStatuses = \GlpiPlugin\Grcmanager\Audit::getStatuses();
-
-$audits = [];
-foreach (
-    $DB->request([
-        'FROM'  => \GlpiPlugin\Grcmanager\Audit::getTable(),
-        // Issue #536 : audits des entités de la session.
-        'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria(\GlpiPlugin\Grcmanager\Audit::getTable()),
-        'ORDER' => 'planned_date ASC',
-    ]) as $row
-) {
-    $audits[] = [
-        'title'        => $row['title'],
-        'auditor'      => $row['users_id'] ? getUserName((int) $row['users_id']) : '',
-        'status'       => $auditStatuses[$row['status']] ?? $row['status'],
-        'planned_date' => $row['planned_date'] ? Html::convDate($row['planned_date']) : '',
-        'actual_date'  => $row['actual_date'] ? Html::convDate($row['actual_date']) : '',
-    ];
-}
-
-$findingTypes = \GlpiPlugin\Grcmanager\Nonconformity::getFindingTypes();
-$severities   = \GlpiPlugin\Grcmanager\Nonconformity::getSeverities();
-$ncStatuses   = \GlpiPlugin\Grcmanager\Nonconformity::getStatuses();
-
-$findings = [];
-foreach (
-    $DB->request([
-        'FROM'  => \GlpiPlugin\Grcmanager\Nonconformity::getTable(),
-        // Issue #536 : non-conformités des entités de la session.
-        'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria(\GlpiPlugin\Grcmanager\Nonconformity::getTable()),
-        'ORDER' => 'due_date ASC',
-    ]) as $row
-) {
-    $findings[] = [
-        'title'        => $row['title'],
-        'finding_type' => $findingTypes[$row['finding_type']] ?? $row['finding_type'],
-        'severity'     => $severities[$row['severity']] ?? $row['severity'],
-        'status'       => $ncStatuses[$row['status']] ?? $row['status'],
-        'responsible'  => $row['users_id'] ? getUserName((int) $row['users_id']) : '',
-        'due_date'     => $row['due_date'] ? Html::convDate($row['due_date']) : '',
-    ];
-}
-
-$byStatus = DashboardCardService::auditsByStatus();
-foreach ($byStatus['data'] as &$entry) {
-    $entry['label'] = $auditStatuses[$entry['label']] ?? $entry['label'];
-}
-unset($entry);
-
+// Issue #1553 : non-conformités et actions correctives seulement avec le droit de leur rubrique.
 $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@grcmanager/pdf/audit_report.html.twig', [
-    'report_title'          => __('Internal audit program and CAPA', 'grcmanager'),
-    'generated_at_label'    => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s'))),
-    'audits'                => $audits,
-    'findings'              => $findings,
-    'by_status'             => $byStatus,
-    'open_nonconformities'  => DashboardCardService::openNonconformitiesCount(),
-    'overdue_capa'          => DashboardCardService::overdueCapaCount(),
-    'total_audits'          => count($audits),
-]);
+    'report_title'       => __('Internal audit program and CAPA', 'grcmanager'),
+    'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s'))),
+] + ProgrammeReport::data());
 
 $pdf = PdfRenderer::renderHtmlToPdf($html);
 
