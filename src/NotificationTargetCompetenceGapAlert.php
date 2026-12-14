@@ -28,8 +28,9 @@ use User;
  * Issue #774, lot 3 : écarts de compétence sans formation planifiée (CompetenceGapAlert::runAlerts()),
  * envoyés au responsable de la préparation à la certification et, au choix, au groupe RSSI.
  *
- * L'alerte cite des personnes de tout le SMSI : validateSendTo() n'accepte qu'un compte GLPI qui lit
- * le plugin et les utilisateurs sur toutes les entités, quelle que soit la cible.
+ * L'alerte cite des personnes de plusieurs entités : validateSendTo() n'accepte qu'un compte GLPI qui
+ * lit la rubrique « Personnes et sensibilisation » et les utilisateurs dans chacune des entités des
+ * fonctions concernées (issue #1557), quelle que soit la cible.
  */
 class NotificationTargetCompetenceGapAlert extends NotificationTarget
 {
@@ -66,7 +67,11 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
         $rights = [CompetenceGapAlert::RIGHTNAME => READ, User::$rightname => READ];
-        if (!NotificationSupport::canReceive((int) ($infos['users_id'] ?? 0), 0, true, $rights)) {
+        // Issue #1557 : les droits dans chacune des entités des personnes citées, pas dans une seule
+        // sous-entité (la récursivité depuis la racine acceptait un profil d'une seule filiale).
+        $perimeter = $this->obj instanceof CompetenceGapAlert ? $this->obj->perimeter() : [0];
+        $usersId = (int) ($infos['users_id'] ?? 0);
+        if (!NotificationSupport::canReceive($usersId, $perimeter[0], false, $rights, $perimeter)) {
             return false;
         }
 

@@ -34,9 +34,9 @@ use Session;
  * un écart n'est signalé qu'une fois (tant qu'il reste dans l'historique des dernières alertes).
  *
  * Droits : la tâche automatique calcule les écarts de toutes les entités (comme GLPI le fait pour
- * toute tâche) ; un destinataire ne reçoit l'alerte que s'il lit le plugin et les utilisateurs sur
- * toutes les entités (NotificationTargetCompetenceGapAlert::validateSendTo()), puisqu'elle cite
- * des personnes de tout le SMSI.
+ * toute tâche) ; un destinataire ne reçoit l'alerte que s'il lit la rubrique « Personnes et
+ * sensibilisation » et les utilisateurs dans chacune des entités des fonctions concernées
+ * (perimeter(), NotificationTargetCompetenceGapAlert::validateSendTo(), issue #1557).
  */
 class CompetenceGapAlert extends CompetenceGapAlertBase
 {
@@ -65,7 +65,10 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     /**
      * Écarts signalés dans l'alerte.
      *
-     * @return list<array{person: int, competence_id: int, level: int, trainings: list<int>}>
+     * Issue #1557 : « entities » (entités des fonctions qui exigent la compétence) est absent des
+     * alertes enregistrées avant cette version.
+     *
+     * @return list<array{person: int, competence_id: int, level: int, trainings: list<int>, entities?: list<int>}>
      */
     public function gaps(): array
     {
@@ -81,11 +84,53 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
                     'competence_id' => (int) $gap['competence_id'],
                     'level'         => Rules::normalizeLevel($gap['level']),
                     'trainings'     => array_values(array_map('intval', (array) ($gap['trainings'] ?? []))),
-                ];
+                ] + (isset($gap['entities']) && is_array($gap['entities'])
+                    ? ['entities' => array_values(array_map('intval', $gap['entities']))]
+                    : []);
             }
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1557 : entités où un destinataire doit lire les personnes de l'alerte, celles des fonctions
+     * de ses écarts. Une alerte enregistrée avant cette version ne les connaît pas : toutes les entités
+     * (la règle annoncée jusque-là, lire les personnes de tout le SMSI).
+     *
+     * @return non-empty-list<int>
+     */
+    public function perimeter(): array
+    {
+        $entities = [];
+        foreach ($this->gaps() as $gap) {
+            if (!isset($gap['entities']) || $gap['entities'] === []) {
+                return self::allEntities();
+            }
+            $entities = array_merge($entities, $gap['entities']);
+        }
+        $entities = array_values(array_unique($entities));
+        sort($entities);
+
+        return $entities === [] ? self::allEntities() : $entities;
+    }
+
+    /**
+     * @return non-empty-list<int>
+     */
+    private static function allEntities(): array
+    {
+        global $DB;
+
+        // Lecture directe : le cache des sous-entités de GLPI peut ignorer une entité toute neuve.
+        $entities = [0];
+        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_entities']) as $row) {
+            $entities[] = (int) $row['id'];
+        }
+        $entities = array_values(array_unique($entities));
+        sort($entities);
+
+        return $entities;
     }
 
     /**
@@ -136,6 +181,7 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
                 'competence_id' => (int) $gap['competence_id'],
                 'level'         => (int) $gap['level'],
                 'trainings'     => array_map(static fn (array $t): int => (int) $t['id'], $gap['trainings']),
+                'entities'      => array_values(array_map('intval', (array) ($gap['entities'] ?? []))),
             ];
         }
         $new = Rules::newGaps($unplanned, self::alertedKeys());

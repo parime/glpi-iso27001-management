@@ -499,6 +499,27 @@ class CompetenceMatrix extends CommonGLPI
     }
 
     /**
+     * Issue #1557 : entités des fonctions données, sans doublon, triées.
+     *
+     * @param list<int> $functionIds
+     * @param array<int, array<string, mixed>> $functions fonctions lues (id => ligne)
+     * @return list<int>
+     */
+    public static function functionEntities(array $functionIds, array $functions): array
+    {
+        $entities = [];
+        foreach ($functionIds as $functionId) {
+            if (isset($functions[$functionId])) {
+                $entities[] = (int) ($functions[$functionId]['entities_id'] ?? 0);
+            }
+        }
+        $entities = array_values(array_unique($entities));
+        sort($entities);
+
+        return $entities;
+    }
+
+    /**
      * Matrice personnes x compétences : toutes les personnes visibles qui tiennent une fonction des
      * entités de la session, ou la seule personne $userId.
      *
@@ -605,6 +626,9 @@ class CompetenceMatrix extends CommonGLPI
                 $gaps[] = [
                     'person'      => $person,
                     'name'        => $name,
+                    // Issue #1557 : entités des fonctions qui exigent la compétence (destinataires de
+                    // l'alerte des écarts).
+                    'entities'    => self::functionEntities($info['functions'], $functions),
                     'competence_id' => $competenceId,
                     'level'       => $info['level'],
                     'competence'  => $labels[$competenceId] ?? '',
