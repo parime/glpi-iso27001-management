@@ -828,7 +828,8 @@ class PolicyAcknowledgement extends CommonGLPI
                 'policies_id'  => $policyId,
                 'title'        => (string) $row['title'],
                 // Issue #1429 : paragraphes réservés à une entité résolus selon l'entité active du lecteur.
-                'description'  => Policy::publishedTextOf([
+                // Issue #1555 : texte figé à la dernière approbation, jamais un brouillon en cours.
+                'description'  => self::approvedTextOf([
                     'description'   => $row['description'],
                     'status'        => $row['policy_status'],
                     'approved_text' => $row['approved_text'],
@@ -843,6 +844,25 @@ class PolicyAcknowledgement extends CommonGLPI
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1555 : texte remis aux personnes d'une campagne de prise de connaissance (« Politiques à
+     * lire », ouvert sans droit sur le plugin). C'est le texte figé à la dernière approbation, même si
+     * la politique est repassée en brouillon pour préparer une nouvelle version : le brouillon reste
+     * réservé au droit « Politiques et procédures ». Une politique approuvée avant le texte figé
+     * (#882) garde son texte publié ; une politique jamais approuvée n'en remet aucun.
+     *
+     * @param array<string, mixed> $row ligne de la politique (description, status, approved_text, entities_id)
+     */
+    public static function approvedTextOf(array $row, ?int $entityId = null): string
+    {
+        if (($row['approved_text'] ?? null) === null) {
+            return ($row['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED
+                ? Policy::publishedTextOf($row, $entityId) : '';
+        }
+
+        return Policy::publishedTextOf(['status' => PolicyLifecycle::STATUS_APPROVED] + $row, $entityId);
     }
 
     /**
