@@ -55,7 +55,8 @@ final class ReportedRiskRightTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $rights = [];
-        foreach ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => Installer::REPORT_RISK_RIGHT]]) as $row) {
+        $rows = $DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => Installer::REPORT_RISK_RIGHT]]);
+        foreach ($rows as $row) {
             $rights[(int) $row['profiles_id']] = (int) $row['rights'];
         }
 

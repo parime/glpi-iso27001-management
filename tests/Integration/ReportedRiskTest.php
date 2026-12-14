@@ -82,7 +82,7 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
             'description' => 'Ce rapport ne doit pas être enregistré.',
         ])['error']);
         global $DB;
-        $otherId = (int) $DB->insert(ReportedRisk::getTable(), [
+        $DB->insert(ReportedRisk::getTable(), [
             'entities_id' => 0,
             'name' => 'Signalement fictif 872 B',
             'description' => 'Auteur distinct',
@@ -91,6 +91,8 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
             'status' => Rules::STATUS_NEW,
             'date_creation' => date('Y-m-d H:i:s'),
         ]);
+        $otherId = (int) $DB->insertId();
+        $this->assertGreaterThan(0, $otherId);
 
         $report = new ReportedRisk();
         $this->assertTrue($report->getFromDB($mineId));
@@ -145,7 +147,7 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
 
         $entity = (int) (new \Entity())->add(['name' => 'Entité fictive 1511', 'entities_id' => 0]);
         $this->assertGreaterThan(0, $entity);
-        $elsewhere = (int) $DB->insert(ReportedRisk::getTable(), [
+        $DB->insert(ReportedRisk::getTable(), [
             'entities_id'   => $entity,
             'name'          => 'Signalement fictif 1511 autre entité',
             'description'   => 'Déposé depuis une autre entité',
@@ -154,6 +156,8 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
             'status'        => Rules::STATUS_NEW,
             'date_creation' => date('Y-m-d H:i:s'),
         ]);
+        $elsewhere = (int) $DB->insertId();
+        $this->assertGreaterThan(0, $elsewhere);
         $saved = [
             $_SESSION['glpiactive_entity'],
             $_SESSION['glpiactiveentities'],

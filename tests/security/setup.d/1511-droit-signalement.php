@@ -20,7 +20,8 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 
 $withoutReport = 'Securite ISO - sans signalement';
 $helpdeskReport = 'Securite ISO - simplifiee signalement';
-foreach ($DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => ['LIKE', 'Securite ISO - %']]]) as $matrixProfile) {
+$matrixProfiles = $DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => ['LIKE', 'Securite ISO - %']]]);
+foreach ($matrixProfiles as $matrixProfile) {
     if (!in_array($matrixProfile['name'], [$withoutReport, $helpdeskReport], true)) {
         ProfileRight::updateProfileRights((int) $matrixProfile['id'], [Installer::REPORT_RISK_RIGHT => READ | CREATE]);
     }
