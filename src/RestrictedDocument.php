@@ -215,6 +215,11 @@ class RestrictedDocument
         if ($itemtype === AdSecurityAudit::class) {
             return AdSecurityAudit::canReadAudit($source['items_id']);
         }
+        // Issue #1552 : dossier d'homologation figé (risques, étude EBIOS RM), avec le droit de la
+        // rubrique Risques, ou à l'autorité d'homologation et à la personne qui l'a soumis.
+        if ($itemtype === Accreditation::class) {
+            return Accreditation::canReadFrozenDossier($source['items_id']);
+        }
         if (!is_a($itemtype, CommonDBTM::class, true)) {
             return false;
         }

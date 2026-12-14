@@ -24,6 +24,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\SubProcessorBase;
 use GlpiPlugin\Grcmanager\Install\DataTransferTables;
 use GlpiPlugin\Grcmanager\Services\Privacy\TransferRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Log;
 use Session;
 use Supplier;
@@ -40,6 +41,9 @@ use Supplier;
  */
 class SubProcessor extends SubProcessorBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public const PARENT_FK = 'plugin_grcmanager_subprocessors_id';
