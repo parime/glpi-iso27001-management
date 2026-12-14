@@ -64,11 +64,12 @@ final class SectionRightsNotesTest extends GrcmanagerIntegrationTestCase
 
         // Droit créé sans les notes : elles sont reprises une fois, puis plus jamais touchées.
         $DB->update('glpi_profilerights', ['rights' => ALLSTANDARDRIGHT], ['name' => SectionRights::AUDIT]);
-        $DB->update('glpi_profilerights', ['rights' => READ], ['name' => SectionRights::AUDIT, 'profiles_id' => $reader]);
+        $readerRow = ['name' => SectionRights::AUDIT, 'profiles_id' => $reader];
+        $DB->update('glpi_profilerights', ['rights' => READ], $readerRow);
         SectionRightsTables::restoreNotes(SectionRights::AUDIT);
         $this->assertSame(READ | READNOTE, self::auditRight($reader));
         $this->assertSame(ALLSTANDARDRIGHT | READNOTE | UPDATENOTE, self::auditRight($writer));
-        $DB->update('glpi_profilerights', ['rights' => READ], ['name' => SectionRights::AUDIT, 'profiles_id' => $reader]);
+        $DB->update('glpi_profilerights', ['rights' => READ], $readerRow);
         SectionRightsTables::restoreNotes(SectionRights::AUDIT);
         $this->assertSame(READ, self::auditRight($reader), 'Réglage de l\'administrateur gardé.');
         SectionRightsTables::restoreNotes(SectionRights::PEOPLE);
