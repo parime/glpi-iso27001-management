@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Accounts included in MFA tracking"
+msgstr "Konta objęte monitorowaniem MFA"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Allowed UPN domains"
+msgstr "Dozwolone domeny UPN"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "All accounts of the tenant"
+msgstr "Wszystkie konta dzierżawy"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Separate the domains with commas. Only the accounts whose UPN ends exactly with one of these domains are read and counted in the MFA indicators; a subdomain must be listed on its own. Accounts already imported from other domains are no longer counted. Leave empty to include every account of the tenant."
+msgstr "Oddziel domeny przecinkami. Odczytywane i liczone we wskaźnikach MFA są tylko konta, których UPN kończy się dokładnie jedną z tych domen; subdomenę należy podać osobno. Konta już zaimportowane z innych domen nie są już liczone. Pozostaw puste, aby uwzględnić wszystkie konta dzierżawy."
+
+#: src/Config/Block/EntraGraphConnectorBlock.php
+#, php-format
+msgid "Not saved: these allowed UPN domains are not domain names: %s"
+msgstr "Nie zapisano: te dozwolone domeny UPN nie są nazwami domen: %s"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#, php-format
+msgid "%d domain"
+msgid_plural "%d domains"
+msgstr[0] "%d domena"
+msgstr[1] "%d domeny"
+msgstr[2] "%d domen"
+
+#: front/mfacoverage.php
+#, php-format
+msgid "%d account outside the allowed UPN domains was not imported."
+msgid_plural "%d accounts outside the allowed UPN domains were not imported."
+msgstr[0] "%d konto spoza dozwolonych domen UPN nie zostało zaimportowane."
+msgstr[1] "%d konta spoza dozwolonych domen UPN nie zostały zaimportowane."
+msgstr[2] "%d kont spoza dozwolonych domen UPN nie zostało zaimportowanych."

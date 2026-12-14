@@ -143,6 +143,20 @@
         {% endif %}
       </div>
       {% include '@grcmanager/config/_mfa_schedule_fields.html.twig' with {s: g.schedule, disabled: disabled} only %}
+      {# #1544 : domaines UPN autorisés pour le suivi MFA (locataire partagé entre plusieurs sociétés). #}
+      <fieldset class="col-12 border rounded p-2" id="grc-mfa-graph-upn-domains">
+        <legend class="fs-5 float-none w-auto px-1 mb-0"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Accounts included in MFA tracking', 'grcmanager') }}</legend>
+        <label class="form-label" for="grc-mfa-graph-upn-domains-input">{{ __('Allowed UPN domains', 'grcmanager') }}</label>
+        <textarea class="form-control" id="grc-mfa-graph-upn-domains-input" name="mfa_graph_upn_domains" rows="2" placeholder="contoso.com, fabrikam.fr" {{ disabled }}>{{ g.upn_domains|join(', ') }}</textarea>
+        <div class="form-hint">
+          {% if g.upn_domains is empty %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-world me-1" aria-hidden="true"></i>{{ __('All accounts of the tenant', 'grcmanager') }}</span>
+          {% else %}
+            <span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-filter me-1" aria-hidden="true"></i>{{ _n('%d domain', '%d domains', g.upn_domains|length, 'grcmanager')|format(g.upn_domains|length) }}</span>
+          {% endif %}
+          {{ __('Separate the domains with commas. Only the accounts whose UPN ends exactly with one of these domains are read and counted in the MFA indicators; a subdomain must be listed on its own. Accounts already imported from other domains are no longer counted. Leave empty to include every account of the tenant.', 'grcmanager') }}
+        </div>
+      </fieldset>
       {# #839 : conformité des postes, lue avec la même application (rien n'est écrit dans Intune ni Defender). #}
       <fieldset class="col-12 border rounded p-2" id="grc-endpoint-settings">
         <legend class="fs-5 float-none w-auto px-1 mb-0"><i class="ti ti-device-laptop me-1"></i>{{ __('Workstation compliance', 'grcmanager') }}</legend>
