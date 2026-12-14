@@ -123,6 +123,14 @@ final class SectionRights
     public const ORGANISATION = 'plugin_grcmanager_organisation';
 
     /**
+     * Issue #1481 : rubrique « Pilotage » : maturité et campagnes de maturité, calendrier de
+     * conformité, contrôles de cohérence, préparation à la certification et à NIS2. Repris du droit
+     * commun du SMSI. La page du tableau de bord s'ouvre à tout profil qui a une rubrique, chaque
+     * carte restant sous le droit de ce qu'elle compte.
+     */
+    public const PILOTAGE = 'plugin_grcmanager_pilotage';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -180,6 +188,10 @@ final class SectionRights
                     . 'obligations, trust center)',
                 'grcmanager'
             ),
+            self::PILOTAGE => __(
+                'Steering (maturity, compliance calendar, consistency checks, certification and NIS2 readiness)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -193,6 +205,7 @@ final class SectionRights
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
             self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
+            self::PILOTAGE,
         ];
     }
 

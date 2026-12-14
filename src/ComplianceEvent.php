@@ -46,7 +46,7 @@ use Session;
  */
 class ComplianceEvent extends ComplianceEventBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     /** Issue #142 : événement de notification, voir inc/notificationtargetcomplianceevent.class.php. */
     public const REMINDER_EVENT = 'complianceevent_reminder';

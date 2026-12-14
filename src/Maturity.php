@@ -34,7 +34,7 @@ use Session;
  */
 class Maturity extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     public const SNAPSHOTS_TABLE = 'glpi_plugin_grcmanager_maturitysnapshots';
 
@@ -63,7 +63,7 @@ class Maturity extends CommonGLPI
     public static function getMenuContent()
     {
         // Pas d'entrée de menu vers une page qui refuserait l'accès.
-        if (!Session::haveRight('plugin_grcmanager', READ)) {
+        if (!self::canView()) {
             return false;
         }
 

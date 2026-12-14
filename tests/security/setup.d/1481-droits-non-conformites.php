@@ -14,6 +14,7 @@
  * Rien n'est créé au second passage : profils et compte sont retrouvés par leur nom.
  */
 
+use GlpiPlugin\Grcmanager\Dashboard;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\SectionRights;
@@ -93,7 +94,9 @@ foreach ($ids['menu_pages'] ?? [] as $menuPage) {
     $key = (string) $menuPage['key'];
     $improvementRightsPages[] = [
         'url'         => $menuPage['url'],
-        'improvement' => $improvementRightOf($key) === SectionRights::IMPROVEMENT && $improvementOnlyOpens($key),
+        'improvement' => $improvementRightOf($key) === SectionRights::IMPROVEMENT && $improvementOnlyOpens($key)
+            // Issue #1481 : le tableau de bord s'ouvre a tout profil qui a une rubrique.
+            || $key === Dashboard::class,
         'none'        => (bool) $menuPage['none'],
         'menu'        => !$menuPage['sub'] && !str_contains($key, '#'),
     ];

@@ -54,7 +54,7 @@ use User;
  */
 class CertificationReadiness extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
 

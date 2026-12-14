@@ -75,6 +75,10 @@ organization. Allow half an hour.
      contacts, obligations, trust center): to the CISO or the ISMS manager; the official contacts
      shown in continuity and crisis follow this right (issue #1481; on upgrade, it takes the boxes of
      the general right);
+   - **Steering** (maturity, compliance calendar, consistency checks, certification and NIS2
+     readiness): to the CISO and the management; the dashboard page opens to every profile that has
+     a section, with the cards of its sections only (issue #1481; on upgrade, it takes the boxes of
+     the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

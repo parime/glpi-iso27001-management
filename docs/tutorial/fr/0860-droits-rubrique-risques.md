@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc ou organisation du SMSI (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
+### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc, organisation du SMSI ou pilotage (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -77,3 +77,9 @@ des clauses 4 à 10, la matrice des responsabilités, le journal des délégatio
 officiels, les obligations et le centre de confiance. Les contacts officiels montrés dans les plans
 de continuité et les scénarios de crise suivent aussi cette ligne. À la mise à jour, elle reprend
 les cases de **Gouvernance de la sécurité (SMSI)**.
+
+Pour la direction, la ligne **Pilotage** ouvre la maturité, le calendrier de conformité, les
+contrôles de cohérence et la préparation à la certification et à NIS2. Le **Tableau de bord**
+s'ouvre à tout profil qui a au moins une ligne de rubrique : chacun n'y voit que les cartes de ses
+rubriques, et un message explique quand aucune carte ne lui est permise. À la mise à jour, la ligne
+**Pilotage** reprend les cases de **Gouvernance de la sécurité (SMSI)**.

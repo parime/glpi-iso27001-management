@@ -212,11 +212,37 @@ final class SecuredDashboardCards
             // rubrique « Sécurité des fournisseurs », pas le seul droit général du SMSI.
             return (bool) \GlpiPlugin\Grcmanager\SupplierRisk::canView();
         }
+        $pilotage = self::pilotageCardPage($name);
+        if ($pilotage !== null) {
+            // Issue #1481 : maturité, cohérence, préparation à la certification et échéances, sous
+            // le droit de la rubrique « Pilotage » ; obligations, sous celui de l'organisation.
+            return (bool) $pilotage::canView() && self::frameworkAvailable($name, FrameworkConfig::enabled());
+        }
         if (!Session::haveRight('plugin_grcmanager', READ)) {
             return false;
         }
 
         return self::frameworkAvailable($name, FrameworkConfig::enabled());
+    }
+
+    /**
+     * Issue #1481 : page dont la carte $name suit les droits, pour les cartes du pilotage et des
+     * obligations ; null pour les autres.
+     *
+     * @return class-string<\CommonGLPI>|null
+     */
+    private static function pilotageCardPage(string $name): ?string
+    {
+        if (str_starts_with($name, 'obligations')) {
+            return \GlpiPlugin\Grcmanager\ComplianceObligation::class;
+        }
+
+        return [
+            'maturityScore'               => \GlpiPlugin\Grcmanager\Maturity::class,
+            'ismsConsistencyGaps'         => \GlpiPlugin\Grcmanager\ConsistencyCheck::class,
+            'certificationReadinessScore' => \GlpiPlugin\Grcmanager\CertificationReadiness::class,
+            'upcomingComplianceDeadlines' => \GlpiPlugin\Grcmanager\ComplianceEvent::class,
+        ][$name] ?? null;
     }
 
     /**

@@ -260,7 +260,8 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse((bool) Training::canCreate());
         $this->assertTrue(SecuredDashboardCards::canShow('trainingCompletionRate'));
         $this->assertFalse(SecuredDashboardCards::canShow('soaReviewedCount'));
-        $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Dashboard::canView());
+        // Issue #1481 : le tableau de bord s'ouvre avec une rubrique, ses cartes restent filtrées.
+        $this->assertTrue(\GlpiPlugin\Grcmanager\Dashboard::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Control::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Audit::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Policy::canView());
