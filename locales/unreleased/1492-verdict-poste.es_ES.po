@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "No installed version of the watched software has been checked yet: no conclusion is possible for now."
+msgstr "Todavía no se ha comprobado ninguna versión instalada del software vigilado: por ahora no es posible ninguna conclusión."
+
+msgid "%1$d of %2$d versions checked"
+msgstr "%1$d de %2$d versiones comprobadas"
+
+msgid "None of the software installed here is watched: this tab cannot say whether it is affected."
+msgstr "Ningún software instalado aquí está vigilado: esta pestaña no puede decir si el equipo está afectado."
+
+msgid "The watched software installed here has not been checked yet: no conclusion is possible for now."
+msgstr "El software vigilado instalado aquí aún no se ha comprobado: por ahora no es posible ninguna conclusión."
+
+msgid "%1$d of %2$d watched versions installed here have been checked: the others cannot be compared yet."
+msgstr "Se han comprobado %1$d de %2$d versiones vigiladas instaladas aquí: las demás aún no se pueden comparar."
