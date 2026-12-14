@@ -349,16 +349,25 @@ class AssetClassification extends AssetClassificationBase
 
     /**
      * Issue #1556 : le nombre de flux de publication vers Internet vient de la matrice des flux
-     * (registre sensible) : sans le droit de la matrice, il n'est pas montré. L'exposition retenue
-     * pour l'actif (qui règle le niveau de ses vulnérabilités) reste affichée.
+     * (registre sensible) : sans le droit de la matrice, il n'est pas montré.
+     *
+     * Issue #1586 : sans exposition saisie sur l'actif, l'exposition retenue est déduite de ces flux ;
+     * sans le droit de la matrice, elle laisserait deviner un flux de publication (ou son absence) :
+     * elle est alors remplacée par « réservé » (« reserved »). Une exposition saisie sur l'actif
+     * (donnée de la classification) reste affichée.
      *
      * @param array{environment: string, exposure: string, flows: int, exposed: bool} $context
-     * @return array{environment: string, exposure: string, flows: int, exposed: bool}
+     * @return array{environment: string, exposure: string, flows: int, exposed: bool, reserved: bool}
      */
     public static function visibleContext(array $context): array
     {
+        $context['reserved'] = false;
         if (!(bool) NetworkFlow::canView()) {
             $context['flows'] = 0;
+            if ((string) $context['exposure'] === '') {
+                $context['exposed'] = false;
+                $context['reserved'] = true;
+            }
         }
 
         return $context;
