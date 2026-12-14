@@ -100,7 +100,8 @@ final class SectionRights
                 'grcmanager'
             ),
             self::IMPROVEMENT => __(
-                'Nonconformities and improvement (nonconformities, corrective actions, gap stock, objectives, management reviews)',
+                'Nonconformities and improvement (nonconformities, corrective actions, gap stock, objectives, '
+                    . 'management reviews)',
                 'grcmanager'
             ),
         ];
