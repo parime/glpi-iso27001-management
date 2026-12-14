@@ -21,6 +21,9 @@ use GlpiPlugin\Grcmanager\DataBreach;
 use GlpiPlugin\Grcmanager\Services\DefaultSearchColumns;
 use GlpiPlugin\Grcmanager\Services\Ui\SearchPage;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(DataBreach::class);
+
 // Issue #620 : registre des violations de données personnelles (RGPD, article 33.5). Droit dédié.
 Session::checkRight(DataBreach::$rightname, READ);
 

@@ -22,6 +22,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\DpiaBase;
 use GlpiPlugin\Grcmanager\Services\Privacy\DpiaRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use Session;
@@ -34,6 +35,9 @@ use Session;
  */
 class Dpia extends DpiaBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public const ACTIVITY_FK = 'plugin_grcmanager_processingactivities_id';

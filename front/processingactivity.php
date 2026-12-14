@@ -20,6 +20,9 @@ use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\DefaultSearchColumns;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(ProcessingActivity::class);
+
 // Issue #375 : registre des activités de traitement (RGPD, article 30). Donnée sensible : droit dédié.
 Session::checkRight(ProcessingActivity::$rightname, READ);
 

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use Dropdown;
 use Entity;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
@@ -28,6 +29,7 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterLayout;
 use GlpiPlugin\Grcmanager\Services\Privacy\RegisterActors;
 use GlpiPlugin\Grcmanager\Services\PrivacyRegister\RegisterActorsStore;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
 
@@ -70,7 +72,9 @@ final class PrivacyRegisterActorsBlock extends ConfigBlock
 
     public static function canView(): bool
     {
-        return parent::canView() && (bool) Session::haveRight(Installer::GDPR_RIGHT, READ);
+        // Issue #1531 : réglage du RGPD, proposé seulement quand la norme est active.
+        return parent::canView() && (bool) Session::haveRight(Installer::GDPR_RIGHT, READ)
+            && ActiveStandards::isActive(StandardRules::GDPR);
     }
 
     /** Entité demandée si la personne y a accès, sinon l'entité active. */

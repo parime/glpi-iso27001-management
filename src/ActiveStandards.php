@@ -20,7 +20,12 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use Config;
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
+use GlpiPlugin\Grcmanager\Config\ConfigTabs;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+use Session;
 
 /**
  * Issue #1531 : normes actives de l'installation (réglage global de l'onglet « Général » de la
@@ -41,6 +46,11 @@ final class ActiveStandards
         'glpi_plugin_grcmanager_datasubjectrequests',
         'glpi_plugin_grcmanager_databreaches',
         'glpi_plugin_grcmanager_dpias',
+    ];
+
+    /** Droits de profil propres à chaque norme : masqués dans l'onglet des profils si elle est inactive. */
+    private const RIGHTS = [
+        StandardRules::GDPR => [Installer::GDPR_RIGHT],
     ];
 
     /** @var list<string>|null */
@@ -82,8 +92,50 @@ final class ActiveStandards
         }
         Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIG_KEY => StandardRules::encode($active)]);
         self::reset();
+        // Menu gardé en session : recalculé à la page suivante pour qui vient de changer le réglage.
+        unset($_SESSION['glpimenu']);
 
         return true;
+    }
+
+    /**
+     * Page d'une norme inactive : refusée avec un message clair (quelle norme, où l'activer) et,
+     * pour qui peut modifier la configuration du plugin, un lien vers le réglage.
+     *
+     * @throws AccessDeniedHttpException
+     */
+    public static function checkActive(string $standard): void
+    {
+        if (self::isActive($standard)) {
+            return;
+        }
+        $exception = new AccessDeniedHttpException();
+        $exception->setMessageToDisplay(sprintf(
+            __(
+                'The standard "%s" is not active in GRC Manager. Its pages are not offered and its data is '
+                    . 'kept. An administrator can activate it in the plugin configuration, General tab, '
+                    . '"Active standards" box.',
+                'grcmanager'
+            ),
+            self::label($standard)
+        ));
+        if (Session::haveRight(Installer::RIGHT_NAME, UPDATE)) {
+            $exception->setLinkText(__('Active standards', 'grcmanager'));
+            $exception->setLinkUrl(ConfigTabs::anchorUrl(ActiveStandardsBlock::ANCHOR));
+        }
+
+        throw $exception;
+    }
+
+    /**
+     * Page dont l'objet $itemtype est propre à une norme (StandardScopedTrait) : refusée avec le
+     * même message si cette norme est inactive. Sans effet pour un objet commun.
+     */
+    public static function checkFor(string $itemtype): void
+    {
+        if (method_exists($itemtype, 'activeStandard')) {
+            self::checkActive((string) $itemtype::activeStandard());
+        }
     }
 
     /**
@@ -111,6 +163,27 @@ final class ActiveStandards
         }
 
         return false;
+    }
+
+    /**
+     * Lignes de la matrice des droits des profils, sans celles des normes inactives (clé « field »).
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    public static function filterRightsRows(array $rows): array
+    {
+        $hidden = [];
+        foreach (self::RIGHTS as $standard => $rights) {
+            if (!self::isActive($standard)) {
+                $hidden = array_merge($hidden, $rights);
+            }
+        }
+
+        return array_values(array_filter(
+            $rows,
+            static fn (array $row): bool => !in_array((string) ($row['field'] ?? ''), $hidden, true)
+        ));
     }
 
     /**
