@@ -8,6 +8,6 @@
   lecture de la revue : il faut aussi le droit de chacune des parties qu'il contient (risques et
   indicateurs de risque, audits, incidents de sécurité, mesures, contexte, responsabilités, maturité
   et cohérence) ; un dossier archivé avant cette version les exige toutes. Ses chiffres et ses listes
-  sont désormais limités au périmètre de la revue (son entité, et ses sous-entités si elle est
-  récursive) au lieu de toutes les entités de la session. Aucun accès n'est retiré à un profil qui a
+  sont désormais limités au périmètre de la revue (son entité et ses sous-entités) au lieu de toutes
+  les entités de la session : le dossier d'une filiale ne montre plus rien de sa mère ni de ses sœurs. Aucun accès n'est retiré à un profil qui a
   tous ces droits.

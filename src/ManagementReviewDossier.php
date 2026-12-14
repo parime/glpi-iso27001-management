@@ -47,7 +47,7 @@ use User;
  * période et son empreinte SHA-256, pour servir de preuve. Issue #1554 : il n'est lisible que par qui
  * peut lire la revue ET chacune des parties qu'il contient (risques, audits, incidents...), car il est
  * calculé avec les droits de la personne qui l'a généré ; ses chiffres sont limités au périmètre de
- * la revue (son entité, et ses sous-entités si elle est récursive).
+ * la revue (son entité et ses sous-entités).
  * Rien n'est modifié dans les registres : le dossier ne fait que lire.
  */
 class ManagementReviewDossier extends CommonGLPI
@@ -259,7 +259,9 @@ class ManagementReviewDossier extends CommonGLPI
 
     /**
      * Issue #1554 : appelle $callback avec les entités de la session limitées au périmètre de la
-     * revue (son entité, ses sous-entités si elle est récursive). La session est toujours rétablie.
+     * revue : son entité et ses sous-entités (une revue de l'entité racine couvre toute
+     * l'organisation, une revue d'une filiale ne voit ni sa mère ni ses sœurs). La session est
+     * toujours rétablie.
      *
      * @template T
      * @param callable(): T $callback
@@ -271,11 +273,16 @@ class ManagementReviewDossier extends CommonGLPI
             return $callback();
         }
         $entityId = (int) ($review->fields['entities_id'] ?? 0);
-        $perimeter = (bool) ($review->fields['is_recursive'] ?? false)
-            ? array_map('intval', array_values(getSonsOf(Entity::getTable(), $entityId)))
-            : [$entityId];
         $saved = [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string'] ?? null];
-        $scope = Rules::perimeterScope(array_map('intval', array_values((array) $saved[0])), $perimeter);
+        $active = array_map('intval', array_values((array) $saved[0]));
+        // Entités de la session situées dans le périmètre : la revue elle-même, ou une entité dont
+        // elle est un ancêtre.
+        $perimeter = array_values(array_filter(
+            $active,
+            static fn (int $id): bool => $id === $entityId
+                || in_array($entityId, array_map('intval', getAncestorsOf(Entity::getTable(), $id)), true)
+        ));
+        $scope = Rules::perimeterScope($active, $perimeter);
         $_SESSION['glpiactiveentities'] = array_combine($scope, $scope);
         $_SESSION['glpiactiveentities_string'] = "'" . implode("', '", $scope) . "'";
         try {
@@ -321,9 +328,10 @@ class ManagementReviewDossier extends CommonGLPI
                 'data'     => $data ?? [],
             ];
         }
-        // Issue #536, lot 3 : périmètre de la revue (son entité), non celui de la session.
+        // Issue #536, lot 3 : périmètre de la revue (son entité), non celui de la session. Issue #1554 :
+        // les sous-entités en font partie (withinReviewPerimeter()).
         $entityId = (int) ($review->fields['entities_id'] ?? EntityPerimeter::activeEntity());
-        $recursive = (bool) ($review->fields['is_recursive'] ?? false);
+        $recursive = countElementsInTable(Entity::getTable(), ['entities_id' => $entityId]) > 0;
 
         return [
             'review'    => [
