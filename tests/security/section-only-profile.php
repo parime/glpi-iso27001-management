@@ -43,6 +43,10 @@ return static function (
         'plugin_grcmanager_securityincident' => 0,
     ];
     $rights[$right] = READ;
+    // Issue #1481 : lecture des tableaux de bord de GLPI (droit natif « dashboard »), qu'un profil
+    // d'utilisateur a d'ordinaire : sans elle, GLPI ne montre pas le tableau de bord du plugin
+    // (Dashboard::canViewCurrent()), ni ses cartes.
+    $rights['dashboard'] = READ;
     $rights[StandardRights::ISO27001] = READ;
     $profile = (int) $profileId($profileName, $rights);
     $session = ['id' => $profile, 'interface' => 'central']
