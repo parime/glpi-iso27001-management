@@ -46,7 +46,7 @@ use Session;
  */
 class Audit extends AuditBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     private const LINK_TABLE = 'glpi_plugin_grcmanager_audits_controls';
 

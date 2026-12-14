@@ -115,6 +115,14 @@ final class SecuredDashboardCards
             // plugin, entités de la session) ; jamais de nom.
             return \GlpiPlugin\Grcmanager\PhishingCampaign::canView();
         }
+        if ($name === 'auditsByStatus') {
+            // Issue #1481 : audits par statut, sous le droit de la rubrique « Audits et preuves ».
+            return (bool) \GlpiPlugin\Grcmanager\Audit::canView();
+        }
+        if ($name === 'evidencesToRenewCount') {
+            // Issue #1481 : preuves à renouveler, sous le droit de la rubrique « Audits et preuves ».
+            return (bool) \GlpiPlugin\Grcmanager\Evidence::canView();
+        }
         if (str_starts_with($name, 'training')) {
             // Issue #1478 : participations, réussites et renouvellements des formations, sous le droit
             // de la rubrique « Personnes et sensibilisation », pas le droit commun du SMSI.

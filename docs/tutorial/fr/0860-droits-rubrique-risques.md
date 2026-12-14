@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques ou aux seuls fournisseurs (clauses 6.1.2, 8.2 et mesure A.5.19)
+### Donner à un profil l'accès aux seuls risques, fournisseurs ou audits (clauses 6.1.2, 8.2, 9.2 et mesure A.5.19)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -26,3 +26,9 @@ les risques fournisseurs, les évaluations, les questionnaires, la posture et le
 fournisseurs, ainsi que l'onglet sécurité de la fiche fournisseur. Donnez-lui aussi, dans l'onglet
 **Gestion** du profil, la lecture des **Fournisseurs**. À la mise à jour, cette ligne reprend
 également les cases des **Registres sensibles**.
+
+Pour un auditeur interne, la ligne **Audits et preuves** ouvre les audits, le programme d'audit, les
+demandes de preuves, les constats de certification et les preuves. Sans la ligne **Personnel et
+sensibilisation**, le programme d'audit montre la qualification de chaque auditeur, sans le détail
+de ses formations. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
+(SMSI)**.

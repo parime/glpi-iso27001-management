@@ -9,8 +9,8 @@ use GlpiPlugin\Grcmanager\Config\EvidenceSourceSettings;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\EvidenceRecurrence;
 use GlpiPlugin\Grcmanager\EvidenceSource;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Policy;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceRules as Rules;
 
 /**
@@ -185,8 +185,8 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
     public function testProfileWithoutRightCreatesNothing(): void
     {
         $evidence = $this->evidence();
-        $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::AUDIT];
+        $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = READ;
         try {
             $this->assertNull(EvidenceSource::editableEvidence(
                 (string) $evidence->fields['itemtype'],
@@ -200,7 +200,7 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
             $this->assertNull(EvidenceSource::accept($evidence));
             $this->assertFalse(EvidenceSource::dismiss($evidence));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = $saved;
         }
         $this->assertSame([], $this->sourceRow($evidence));
         $this->assertDirectoryDoesNotExist($this->root . '/reports');

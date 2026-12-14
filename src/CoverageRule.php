@@ -41,7 +41,7 @@ use Session;
  */
 class CoverageRule extends CoverageRuleBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     /** Actifs non couverts listés au plus. */
     private const MAX_UNCOVERED = 200;

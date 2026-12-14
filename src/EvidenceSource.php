@@ -45,7 +45,7 @@ use Toolbox;
  */
 class EvidenceSource extends CommonDBTM
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     /** Action du journal d'audit : renouvellement accepté ou écarté. */
     public const AUDIT_ACTION = 'evidence_renewal';

@@ -691,12 +691,18 @@ class AuditProgramme extends CommonGLPI
             }
         }
         $competences = [];
+        // Issue #1481 : le détail des formations (titres, dates, résultats) relève de la rubrique
+        // « Personnel et sensibilisation » ; sans son droit, seul l'état de qualification est donné.
+        $showTrainings = (bool) Training::canView();
         foreach ($rows as $userId => $trainingRows) {
             $competence = Rules::competence($trainingRows, $qualifying !== [], $today);
             foreach ($competence['trainings'] as &$training) {
                 $training['date_text'] = Html::convDate($training['completion_date']);
             }
             unset($training);
+            if (!$showTrainings) {
+                $competence['trainings'] = [];
+            }
             $competences[(int) $userId] = $competence;
         }
 

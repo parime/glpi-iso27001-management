@@ -54,7 +54,7 @@ use User;
  */
 class Evidence extends EvidenceBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     public const EXPIRING_EVENT = 'evidence_expiring';
 

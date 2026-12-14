@@ -60,7 +60,7 @@ use User;
  */
 class AuditEvidenceRequest extends AuditEvidenceRequestBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     public const PIECES_TABLE = 'glpi_plugin_grcmanager_auditevidencepieces';
 

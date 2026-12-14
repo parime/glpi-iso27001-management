@@ -1,4 +1,4 @@
-### Give a profile access to the risks or the suppliers only (clauses 6.1.2, 8.2 and control A.5.19)
+### Give a profile access to the risks, the suppliers or the audits only (clauses 6.1.2, 8.2, 9.2 and control A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -25,3 +25,8 @@ the supplier risks, the assessments, the questionnaires, the posture and the sup
 well as the security tab of the supplier form. Also give them, in the **Management** tab of the
 profile, read access to the **Suppliers**. On upgrade, this line also takes the boxes of the
 **Sensitive registers**.
+
+For an internal auditor, the **Audits and evidence** line opens the audits, the audit programme,
+the evidence requests, the certification findings and the evidence. Without the **People and
+awareness** line, the audit programme shows the qualification of each auditor, without the details
+of their training. On upgrade, this line takes the boxes of **Security governance (ISMS)**.

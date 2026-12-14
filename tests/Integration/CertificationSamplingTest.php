@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\CertificationSampling;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\ResponsibilityActivity;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules as Rules;
 use GlpiPlugin\Grcmanager\Services\DefaultSearchColumns;
 
@@ -229,14 +230,14 @@ final class CertificationSamplingTest extends GrcmanagerIntegrationTestCase
         }
 
         // Sans droit de lecture des audits : ni page ni onglet.
-        $rights = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::AUDIT];
+        $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = 0;
         try {
             $this->assertFalse(CertificationSampling::canView());
             $this->assertFalse(CertificationSampling::getMenuContent());
             $this->assertSame('', (new CertificationSampling())->getTabNameForItem($auditA));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::AUDIT] = $rights;
         }
         $this->assertNotSame('', (new CertificationSampling())->getTabNameForItem($auditA));
         $internal = $this->audit('Audit interne Exemple', 'internal', '2026-05-01');
