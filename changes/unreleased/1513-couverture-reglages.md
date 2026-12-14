@@ -1,0 +1,3 @@
+### Changed
+
+- **Qualité du code : tests de la page de configuration, des connecteurs de sécurité et des notifications** (issue #1513). Chaque onglet de la page de configuration est vérifié : tous ses blocs s'affichent, aucun secret enregistré n'y est réaffiché, un profil en lecture seule ne peut rien enregistrer, et un formulaire vide est traité sans erreur. Les connecteurs ESET, Sophos, Tenable, Dependency-Track, Okta, Google et Entra sont testés : valeurs invalides refusées, secrets chiffrés et effaçables, adresses internes refusées. Les destinataires des notifications de revue des accès et de surveillance des accès sont limités aux bonnes personnes. Aucun changement de comportement du plugin.
