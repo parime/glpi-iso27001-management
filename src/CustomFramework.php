@@ -37,7 +37,8 @@ use Session;
  * référentiels intégrés (clé « custom_<id> », FrameworkConfig), mesuré par les mesures de l'Annexe A
  * que ses exigences citent, et réimportable sans perdre les statuts saisis (CustomFrameworkSync).
  *
- * Registre global, comme la Déclaration d'applicabilité sur laquelle il s'appuie.
+ * Registre global ; l'auto-évaluation de ses exigences est tenue par entité (issue #1500,
+ * CustomAssessment).
  */
 class CustomFramework extends CustomFrameworkBase
 {
@@ -117,6 +118,11 @@ class CustomFramework extends CustomFrameworkBase
 
     public function cleanDBonPurge()
     {
+        // Issue #1500 : évaluations par entité des exigences, puis les exigences.
+        CustomAssessment::purgeRequirements(array_map(
+            static fn (array $row): int => (int) $row['id'],
+            self::getRequirements($this->getID())
+        ));
         (new CustomRequirement())->deleteByCriteria(['plugin_grcmanager_customframeworks_id' => $this->getID()]);
     }
 
@@ -345,7 +351,8 @@ class CustomFramework extends CustomFrameworkBase
     }
 
     /**
-     * Référentiels avec leur nombre d'exigences et d'exigences évaluées, pour la liste.
+     * Référentiels avec leur nombre d'exigences et d'exigences évaluées (évaluation que suit
+     * l'entité active, issue #1500), pour la liste.
      *
      * @return list<array<string, mixed>>
      */
@@ -374,6 +381,12 @@ class CustomFramework extends CustomFrameworkBase
         $list = [];
         foreach ($DB->request(['FROM' => self::getTable(), 'ORDER' => ['name', 'id']]) as $row) {
             $id = (int) $row['id'];
+            // Issue #1500 : exigences évaluées dans l'évaluation que suit l'entité active.
+            $followed = CustomAssessment::followedEntity($id);
+            if ($followed !== 0 && isset($counts[$id])) {
+                $byStatus = CustomAssessment::counts($id, $followed);
+                $counts[$id]['assessed'] = array_sum($byStatus) - $byStatus[CustomRequirement::STATUS_NONE];
+            }
             $key = CustomFrameworkCatalog::key($id);
             $list[] = $row + ($counts[$id] ?? ['active' => 0, 'removed' => 0, 'assessed' => 0]) + [
                 'key'     => $key,

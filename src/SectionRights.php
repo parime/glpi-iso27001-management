@@ -37,7 +37,8 @@ use GlpiPlugin\Grcmanager\Install\Installer;
  *
  * Issue #1481 : un droit peut reprendre un autre droit que le droit commun (source()) quand les
  * écrans de sa rubrique suivaient déjà un droit dédié : la rubrique « Risques » reprend le droit des
- * registres sensibles, que le registre des risques exigeait jusque-là.
+ * registres sensibles, que le registre des risques exigeait jusque-là ; de même pour la rubrique
+ * « Sécurité des fournisseurs ».
  */
 final class SectionRights
 {
@@ -50,6 +51,13 @@ final class SectionRights
      * analyses d'impact, événements de perte. Repris du droit des registres sensibles.
      */
     public const RISK = 'plugin_grcmanager_risk';
+
+    /**
+     * Issue #1481 : rubrique « Sécurité des fournisseurs » : risques fournisseurs, évaluations,
+     * questionnaires et leurs modèles, posture, signalements des fournisseurs. Repris du droit des
+     * registres sensibles.
+     */
+    public const SUPPLIER = 'plugin_grcmanager_supplier';
 
     /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
@@ -67,6 +75,10 @@ final class SectionRights
                 'Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)',
                 'grcmanager'
             ),
+            self::SUPPLIER => __(
+                'Supplier security (supplier risks, assessments, questionnaires, posture, supplier reports)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -77,7 +89,7 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE, self::RISK];
+        return [self::PEOPLE, self::RISK, self::SUPPLIER];
     }
 
     /**
@@ -88,7 +100,7 @@ final class SectionRights
     public static function source(string $right): string
     {
         return match ($right) {
-            self::RISK => Installer::SENSITIVE_RIGHT,
+            self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
             default    => Installer::RIGHT_NAME,
         };
     }

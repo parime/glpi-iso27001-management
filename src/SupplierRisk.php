@@ -45,8 +45,9 @@ class SupplierRisk extends SupplierRiskBase
 {
     use RiskAssessmentTrait;
 
-    // Registre sensible : droit dédié, voir Installer::SENSITIVE_RIGHT.
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    // Issue #1481 : droit de la rubrique « Sécurité des fournisseurs » (repris du droit des registres
+    // sensibles).
+    public const RIGHTNAME = SectionRights::SUPPLIER;
 
     /** Issue #1198 : date de création, pour la liste des risques identifiés pendant un trimestre. */
     public const CREATION_SEARCH_OPTION = 121;
@@ -340,8 +341,13 @@ class SupplierRisk extends SupplierRiskBase
     {
         $this->initForm($ID, $options);
         // Issue #1040 : « Évaluer ce fournisseur » depuis l'onglet Sécurité de sa fiche GLPI.
-        if ($this->isNewID($ID) && (int) ($options['suppliers_id'] ?? 0) > 0) {
-            $this->fields['suppliers_id'] = (int) $options['suppliers_id'];
+        // Issue #1534 : fournisseur reçu dans l'URL repris seulement s'il est lisible dans la session.
+        if ($this->isNewID($ID)) {
+            FormPreset::forget($this, ['suppliers_id']);
+            $suppliersId = FormPreset::readableId(Supplier::class, (int) ($options['suppliers_id'] ?? 0));
+            if ($suppliersId > 0) {
+                $this->fields['suppliers_id'] = $suppliersId;
+            }
         }
         $reviewTicket = (int) ($this->fields['review_tickets_id'] ?? 0);
 

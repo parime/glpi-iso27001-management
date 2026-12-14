@@ -19,3 +19,7 @@ as evidence for control A.8.8.
    deadline, then the software requiring an action or an update.
 7. The export is recorded in the action log of the plugin. Nothing is kept or sent: the report is
    computed on demand.
+8. On the page, the number of machines of a vulnerability or of an installed version opens the
+   list of the computers that have the software: version, architecture, contact IP address of the
+   inventory agent and date of the last inventory. The IP address only appears with the right to
+   read computers. **Export to CSV** and **Export to PDF** use the same columns.

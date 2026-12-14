@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Own assessment"
+msgstr "Avaliação própria"
+
+msgid "Inherited assessment"
+msgstr "Avaliação herdada"
+
+#, php-format
+msgid "Self-assessment of the entity \"%s\"."
+msgstr "Autoavaliação da entidade \"%s\"."
+
+#, php-format
+msgid "The entity \"%1$s\" follows the self-assessment of the entity \"%2$s\"."
+msgstr "A entidade \"%1$s\" segue a autoavaliação da entidade \"%2$s\"."
+
+msgid "You do not have access to this entity: the assessment is read-only."
+msgstr "Você não tem acesso a esta entidade: a avaliação é somente leitura."
+
+msgid "Create a separate self-assessment of this framework for this entity? Not applicable requirements and their justification are taken over, every other requirement has to be assessed again in this entity."
+msgstr "Criar uma autoavaliação própria deste framework para esta entidade? Os requisitos não aplicáveis e sua justificativa são mantidos; todos os outros requisitos devem ser avaliados novamente nesta entidade."
+
+msgid "Create the assessment of this entity"
+msgstr "Criar a avaliação desta entidade"
+
+msgid "Custom frameworks (self-assessment)"
+msgstr "Frameworks personalizados (autoavaliação)"

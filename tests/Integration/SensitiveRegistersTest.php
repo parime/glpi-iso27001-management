@@ -35,10 +35,12 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
 
     private function withoutSensitiveRight(callable $test): void
     {
-        // Issue #1481 : les risques ont le droit de leur rubrique, retiré avec les registres sensibles.
+        // Issue #1481 : les risques et les risques fournisseurs ont le droit de leur rubrique, retiré
+        // avec les registres sensibles.
         $saved = $_SESSION['glpiactiveprofile'];
         $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = 0;
         $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::SUPPLIER] = 0;
         try {
             $test();
         } finally {
@@ -50,8 +52,7 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
     {
         foreach (
             [
-                \GlpiPlugin\Grcmanager\SupplierRisk::class, \GlpiPlugin\Grcmanager\ParkVulnerability::class,
-                \GlpiPlugin\Grcmanager\NetworkFlow::class,
+                \GlpiPlugin\Grcmanager\ParkVulnerability::class, \GlpiPlugin\Grcmanager\NetworkFlow::class,
             ] as $class
         ) {
             $this->assertSame(Installer::SENSITIVE_RIGHT, constant($class . '::RIGHTNAME'), $class);
@@ -65,6 +66,7 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
         ) {
             $this->assertSame(SectionRights::RISK, constant($class . '::RIGHTNAME'), $class);
         }
+        $this->assertSame(SectionRights::SUPPLIER, \GlpiPlugin\Grcmanager\SupplierRisk::RIGHTNAME);
         $this->assertSame(Installer::RIGHT_NAME, \GlpiPlugin\Grcmanager\Control::RIGHTNAME);
         $this->withoutSensitiveRight(function (): void {
             $this->assertFalse(\GlpiPlugin\Grcmanager\ImpactAnalysis::canView());
