@@ -140,6 +140,29 @@ final class CartographyFlowRightsTest extends GrcmanagerIntegrationTestCase
         $this->grant(0, 0);
         $hidden = AssetClassification::visibleContext($context);
         $this->assertSame(0, $hidden['flows']);
-        $this->assertTrue($hidden['exposed'], "l'exposition retenue pour l'actif reste montrée");
+        // Issue #1586 : exposition déduite des flux, réservée au droit de la matrice.
+        $this->assertFalse($hidden['exposed']);
+        $this->assertTrue($hidden['reserved']);
+    }
+
+    /**
+     * Issue #1586 : une exposition saisie sur l'actif (classification) reste montrée sans le droit
+     * de la matrice des flux ; avec ce droit, l'exposition déduite des flux est montrée.
+     */
+    public function testDeclaredExposureStaysVisibleWithoutTheFlowMatrixRight(): void
+    {
+        $declared = ['environment' => '', 'exposure' => 'internet', 'flows' => 1, 'exposed' => true];
+
+        $this->grant(0, 0);
+        $shown = AssetClassification::visibleContext($declared);
+        $this->assertTrue($shown['exposed']);
+        $this->assertFalse($shown['reserved']);
+        $this->assertSame(0, $shown['flows']);
+
+        $this->grant(0, READ);
+        $deduced = ['environment' => '', 'exposure' => '', 'flows' => 1, 'exposed' => true];
+        $shown = AssetClassification::visibleContext($deduced);
+        $this->assertTrue($shown['exposed']);
+        $this->assertFalse($shown['reserved']);
     }
 }
