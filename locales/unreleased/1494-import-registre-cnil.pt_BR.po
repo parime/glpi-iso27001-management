@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Back to the register"
+msgstr "Voltar ao registro"
+
+msgid "Identical"
+msgstr "Idêntico"
+
+msgid "Import a register in the CNIL format"
+msgstr "Importar um registro no formato da CNIL"
+
+#, php-format
+msgid "Import done: %1$d activities created, %2$d updated, %3$d contact details saved."
+msgstr "Importação concluída: %1$d atividades criadas, %2$d atualizadas, %3$d dados de contato salvos."
+
+msgid "Line of the file"
+msgstr "Linha do arquivo"
+
+msgid "Lines marked \"Not allowed\" need the right to create processing activities, or to update the existing record, and are never applied."
+msgstr "As linhas marcadas \"Não permitido\" exigem o direito de criar atividades de tratamento ou de alterar a ficha existente, e nunca são aplicadas."
+
+msgid "No file was received."
+msgstr "Nenhum arquivo foi recebido."
+
+msgid "No processing activity and no contact details were recognised in this file."
+msgstr "Nenhuma atividade de tratamento e nenhum dado de contato foram reconhecidos neste arquivo."
+
+msgid "Not allowed"
+msgstr "Não permitido"
+
+msgid "Nothing to change"
+msgstr "Nada a alterar"
+
+#, php-format
+msgid "OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet."
+msgstr "Planilha OpenDocument (.ods) de no máximo %d MB. No Excel: Arquivo > Salvar como > Planilha OpenDocument."
+
+msgid "Send the CNIL record template you filled in (file \"registre-traitement-simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)\". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record."
+msgstr "Envie o modelo de registro da CNIL que você preencheu (arquivo \"registre-traitement-simplifie.ods\") ou um arquivo exportado com \"Exportar no formato da CNIL (ODS)\". O envio não altera nada: cada atividade de tratamento é mostrada primeiro, e somente as linhas marcadas são aplicadas. Um campo vazio no arquivo nunca esvazia uma ficha."
+
+msgid "The file is not an OpenDocument spreadsheet (.ods)."
+msgstr "O arquivo não é uma planilha OpenDocument (.ods)."
+
+#, php-format
+msgid "The file is too large (%d MB at most)."
+msgstr "O arquivo é grande demais (no máximo %d MB)."
+
+msgid "The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name."
+msgstr "As atividades de tratamento são criadas nesta entidade; as existentes são encontradas nela pela referência, ou então pelo nome."
+
+msgid "The spreadsheet contains content that is not accepted."
+msgstr "A planilha contém conteúdo não aceito."
+
+msgid "The spreadsheet could not be read: damaged or oversized file."
+msgstr "Não foi possível ler a planilha: arquivo danificado ou grande demais."
+
+msgid "The spreadsheet has too many sheets or rows."
+msgstr "A planilha tem abas ou linhas demais."
