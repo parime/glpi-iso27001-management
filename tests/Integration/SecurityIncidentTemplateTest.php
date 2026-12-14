@@ -116,9 +116,19 @@ final class SecurityIncidentTemplateTest extends GrcmanagerIntegrationTestCase
     /** @param list<string> $tables */
     private function migrateReferences(array $tables): void
     {
-        $installer = new Installer();
-        $method = new \ReflectionMethod($installer, 'migrateSecurityIncidentTemplateReferences');
-        $method->invoke($installer, new Migration(PLUGIN_GRCMANAGER_VERSION), $tables);
+        global $DB;
+
+        // GLPI refuse un ALTER TABLE dans une transaction (validation implicite) : la transaction
+        // ouverte par setUp() est refermée le temps de la migration, puis rouverte pour tearDown().
+        // Les tables jetables ne contiennent que les lignes de setUpBeforeClass().
+        $DB->rollBack();
+        try {
+            $installer = new Installer();
+            $method = new \ReflectionMethod($installer, 'migrateSecurityIncidentTemplateReferences');
+            $method->invoke($installer, new Migration(PLUGIN_GRCMANAGER_VERSION), $tables);
+        } finally {
+            $DB->beginTransaction();
+        }
     }
 
     private function firstValue(string $table): int
