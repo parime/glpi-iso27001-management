@@ -62,10 +62,10 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
     }
 
     /** @return array{id: int, code: string} */
-    private function submit(string $name = 'PHPU-1513 report'): array
+    private function submit(string $name = 'PHPU-1513-report-item'): array
     {
         $result = WhistleblowChannel::submit([
-            'category' => Rules::CATEGORY_FRAUD, 'name' => $name, 'content' => 'PHPU-1513 facts of the report',
+            'category' => Rules::CATEGORY_FRAUD, 'name' => $name, 'content' => 'PHPU-1513-facts-of-the-report-item',
         ]);
         $this->assertNull($result['error']);
 
@@ -104,7 +104,7 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $open = $this->submit('PHPU-1513 open');
+        $open = $this->submit('PHPU-1513-open-item');
         $late = $this->submit('PHPU-1513 late');
         $closed = $this->submit('PHPU-1513 closed');
         // Reçu il y a 30 jours sans accusé de réception : échéance de 7 jours dépassée.
@@ -149,7 +149,7 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
         ob_start();
         WhistleblowReport::showList('all');
         $html = (string) ob_get_clean();
-        $this->assertStringContainsString('PHPU-1513 open', $html);
+        $this->assertStringContainsString('PHPU-1513-open-item', $html);
         $this->assertStringNotContainsString('PHPU-1513 hidden', $html);
     }
 
@@ -195,7 +195,7 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
 
         ob_start();
         $report->showDetail();
-        $this->assertStringContainsString('PHPU-1513 facts of the report', (string) ob_get_clean());
+        $this->assertStringContainsString('PHPU-1513-facts-of-the-report-item', (string) ob_get_clean());
     }
 
     public function testAnIncidentIsCreatedOnlyOnClickOnlyOnceAndOnlyIfTheModuleIsOn(): void

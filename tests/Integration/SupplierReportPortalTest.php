@@ -195,7 +195,7 @@ final class SupplierReportPortalTest extends GrcmanagerIntegrationTestCase
     {
         $token = $this->link();
         $this->assertSame(200, SupplierReport::portalResponse('POST', $token, [
-            'kind' => Rules::KIND_RISK, 'name' => 'PHPU-1513 queued risk', 'description' => 'PHPU-1513 details',
+            'kind' => Rules::KIND_RISK, 'name' => 'PHPU-1513-queued-risk-item', 'description' => 'PHPU-1513 details',
             'severity' => 'high', 'contact' => 'PHPU-1513 contact',
         ], $this->ip)['status']);
         $this->assertSame(200, SupplierReport::portalResponse('POST', $token, [
@@ -203,7 +203,7 @@ final class SupplierReportPortalTest extends GrcmanagerIntegrationTestCase
             'severity' => 'low',
         ], $this->ip)['status']);
         $queue = array_column(SupplierReport::queue($this->supplierId), 'id', 'name');
-        $decision = SupplierReport::decide($queue['PHPU-1513 queued risk'], Rules::STATUS_RISK_CREATED, '');
+        $decision = SupplierReport::decide($queue['PHPU-1513-queued-risk-item'], Rules::STATUS_RISK_CREATED, '');
         $this->assertNull($decision['error']);
         $this->assertNull(
             SupplierReport::decide($queue['PHPU-1513 rejected one'], Rules::STATUS_REJECTED, 'PHPU-1513 why')['error']
@@ -224,7 +224,7 @@ final class SupplierReportPortalTest extends GrcmanagerIntegrationTestCase
         ob_start();
         SupplierReport::showQueue('all', $this->supplierId);
         $html = (string) ob_get_clean();
-        $this->assertStringContainsString('PHPU-1513 queued risk', $html);
+        $this->assertStringContainsString('PHPU-1513-queued-risk-item', $html);
         $this->assertStringContainsString('PHPU-1513 why', $html, 'motif du rejet affiché');
         $this->assertStringContainsString('supplierrisk.form.php?id=' . $decision['items_id'], $html);
 
@@ -232,6 +232,6 @@ final class SupplierReportPortalTest extends GrcmanagerIntegrationTestCase
         SupplierReport::showQueue(Rules::STATUS_REJECTED, $this->supplierId);
         $rejected = (string) ob_get_clean();
         $this->assertStringContainsString('PHPU-1513 rejected one', $rejected);
-        $this->assertStringNotContainsString('PHPU-1513 queued risk', $rejected);
+        $this->assertStringNotContainsString('PHPU-1513-queued-risk-item', $rejected);
     }
 }

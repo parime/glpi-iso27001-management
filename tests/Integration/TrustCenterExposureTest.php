@@ -187,7 +187,7 @@ final class TrustCenterExposureTest extends GrcmanagerIntegrationTestCase
     {
         $north = $this->createTestEntity(0, 'PHPU-1513 trust token north');
         $south = $this->createTestEntity(0, 'PHPU-1513 trust token south');
-        $documentId = $this->document('PHPU-1513 pentest report', $north);
+        $documentId = $this->document('PHPU-1513-pentest-report-item', $north);
         $id = $this->item([
             'kind' => Rules::KIND_DOCUMENT, 'documents_id' => $documentId, 'entities_id' => $north,
             'name' => 'PHPU-1513 pentest',
@@ -222,7 +222,7 @@ final class TrustCenterExposureTest extends GrcmanagerIntegrationTestCase
         $this->assertNotNull($download);
         ob_start();
         TrustCenter::send($download);
-        $this->assertSame('PHPU-1513 content of PHPU-1513 pentest report', (string) ob_get_clean());
+        $this->assertSame('PHPU-1513 content of PHPU-1513-pentest-report-item', (string) ob_get_clean());
 
         // Jeton révoqué : plus rien ne s'ouvre avec lui.
         (new TrustCenterToken())->update(['id' => (int) $northToken['id'], 'is_revoked' => 1]);
