@@ -32,3 +32,16 @@ Règles à connaître :
   remplie, comme dans le modèle ;
 - une catégorie de personnes inconnue de GRC est rangée dans **Autres** ;
 - le fichier est contrôlé avant lecture (taille, type, contenu) et n'est jamais conservé.
+
+#### Reprendre le registre tenu dans un autre plugin
+
+Si votre registre est tenu dans le plugin **DPO Register** (dporegister) ou **GDPR Records of
+Processing Activities** (gdprropa), la même page le reprend, sans fichier : cadre **Reprendre le
+registre d'un autre plugin**, choisissez l'entité et le plugin, puis **Montrer les différences**.
+Il faut aussi le droit de lecture de ce plugin. Ses tables sont seulement lues, jamais modifiées.
+
+Sont repris les traitements de l'entité (hors corbeille) avec leur finalité, leurs bases légales,
+catégories de données (sensibles comprises), durées de conservation, destinataires, transferts hors
+UE, catégories de personnes, mesures de sécurité et responsables conjoints, ainsi que les logiciels
+et fournisseurs reliés, et le DPO, le représentant et la raison sociale de l'entité. Une catégorie
+sans équivalent dans GRC est rangée dans **Autres**, son nom restant dans le détail des données.
