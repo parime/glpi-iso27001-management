@@ -116,14 +116,14 @@ final class ParkExecutiveReportRules
      * Les vulnérabilités les plus graves : les exploitées d'abord (échéance CISA la plus proche en
      * tête), puis CVSS, EPSS et nombre de postes.
      *
-     * @param list<array{cve_id: string, is_kev: bool, kev_due: string, cvss: ?float, epss: ?float, machines: int}> $rows
+     * @param list<array{cve_id: string, is_kev: bool, kev_due: string, cvss: ?float, epss: ?float,
+     *     machines: int}> $rows
      * @return list<array<string, mixed>>
      */
     public static function topVulnerabilities(array $rows, int $limit = self::TOP): array
     {
         usort($rows, static function (array $a, array $b): int {
-            return [$b['is_kev'], self::dueKey($a), $b['cvss'] ?? -1.0, $b['epss'] ?? -1.0, $b['machines'], $a['cve_id']]
-                <=> [$a['is_kev'], self::dueKey($b), $a['cvss'] ?? -1.0, $a['epss'] ?? -1.0, $a['machines'], $b['cve_id']];
+            return self::severityKey($b, $a) <=> self::severityKey($a, $b);
         });
 
         return array_slice($rows, 0, max(0, $limit));
@@ -215,7 +215,8 @@ final class ParkExecutiveReportRules
             $versionRows,
             static fn (array $row): bool => isset($order[$row['status']])
         ));
-        usort($rows, static fn (array $a, array $b): int => [$order[$a['status']], $b['machines'], $a['product'], $a['version']]
+        usort($rows, static fn (array $a, array $b): int
+            => [$order[$a['status']], $b['machines'], $a['product'], $a['version']]
             <=> [$order[$b['status']], $a['machines'], $b['product'], $b['version']]);
 
         return ['rows' => array_slice($rows, 0, max(0, $limit)), 'total' => count($rows)];
@@ -252,7 +253,8 @@ final class ParkExecutiveReportRules
                 if ($fixed !== null && str_starts_with($fixed, $month)) {
                     $history[$month]['fixed']++;
                 }
-                if ($seen !== '' && strcmp($seen, $line['end']) <= 0 && ($fixed === null || strcmp($fixed, $line['end']) > 0)) {
+                $openAtEnd = $fixed === null || strcmp($fixed, $line['end']) > 0;
+                if ($seen !== '' && strcmp($seen, $line['end']) <= 0 && $openAtEnd) {
                     $history[$month]['open']++;
                 }
             }
@@ -284,6 +286,26 @@ final class ParkExecutiveReportRules
             'versions'     => [],
             'priority'     => false,
             'reason'       => self::REASON_OTHER,
+        ];
+    }
+
+    /**
+     * Clé de tri des vulnérabilités les plus graves, du point de vue de $row face à $other : les
+     * valeurs décroissantes sont lues dans $row, les croissantes (échéance, identifiant) dans $other.
+     *
+     * @param array<string, mixed> $row
+     * @param array<string, mixed> $other
+     * @return list<mixed>
+     */
+    private static function severityKey(array $row, array $other): array
+    {
+        return [
+            $row['is_kev'],
+            self::dueKey($other),
+            $row['cvss'] ?? -1.0,
+            $row['epss'] ?? -1.0,
+            $row['machines'],
+            $other['cve_id'],
         ];
     }
 

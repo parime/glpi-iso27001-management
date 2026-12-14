@@ -46,6 +46,20 @@ final class ParkExecutiveReportRulesTest extends TestCase
         ];
     }
 
+    /**
+     * @return array{canonical_id: int, product: string, version: string, machines: int, status: string}
+     */
+    private static function version(int $product, string $version, int $machines, string $status): array
+    {
+        return [
+            'canonical_id' => $product,
+            'product'      => 'Produit ' . $product,
+            'version'      => $version,
+            'machines'     => $machines,
+            'status'       => $status,
+        ];
+    }
+
     public function testUpToDateCountsInstallationsAndIgnoresUnknown(): void
     {
         $result = Rules::upToDate([
@@ -119,27 +133,34 @@ final class ParkExecutiveReportRulesTest extends TestCase
             self::vuln('CVE-7', 5, ['cvss' => 6.0, 'priority' => true]),
         ];
         $versions = [
-            ['canonical_id' => 6, 'product' => 'Produit 6', 'version' => '1.0', 'machines' => 3, 'status' => 'action_required'],
-            ['canonical_id' => 6, 'product' => 'Produit 6', 'version' => '1.1', 'machines' => 2, 'status' => 'action_required'],
-            ['canonical_id' => 1, 'product' => 'Produit 1', 'version' => '2.0', 'machines' => 5, 'status' => 'action_required'],
-            ['canonical_id' => 7, 'product' => 'Produit 7', 'version' => '1.0', 'machines' => 8, 'status' => 'to_update'],
+            self::version(6, '1.0', 3, 'action_required'),
+            self::version(6, '1.1', 2, 'action_required'),
+            self::version(1, '2.0', 5, 'action_required'),
+            self::version(7, '1.0', 8, 'to_update'),
         ];
         $plan = Rules::actionPlan($rows, $versions);
 
         $this->assertSame([2, 4, 3, 1, 5, 6], array_column($plan, 'canonical_id'));
         $this->assertSame(
-            [Rules::REASON_KEV, Rules::REASON_OVERDUE, Rules::REASON_CRITICAL, Rules::REASON_OTHER, Rules::REASON_PRIORITY, Rules::REASON_VERSION],
+            [
+                Rules::REASON_KEV, Rules::REASON_OVERDUE, Rules::REASON_CRITICAL,
+                Rules::REASON_OTHER, Rules::REASON_PRIORITY, Rules::REASON_VERSION,
+            ],
             array_column($plan, 'reason')
         );
-        $this->assertSame(['kev' => 2, 'kev_due' => '2027-01-05', 'max_cvss' => 8.0, 'machines' => 2], [
-            'kev' => $plan[0]['kev'], 'kev_due' => $plan[0]['kev_due'], 'max_cvss' => $plan[0]['max_cvss'], 'machines' => $plan[0]['machines'],
-        ]);
-        $this->assertSame(['cves' => 2, 'tickets_id' => 42, 'machines' => 9, 'versions' => ['2.0']], [
-            'cves' => $plan[3]['cves'], 'tickets_id' => $plan[3]['tickets_id'], 'machines' => $plan[3]['machines'], 'versions' => $plan[3]['versions'],
-        ], 'Une version « action requise » d\'un logiciel déjà listé ne double pas ses postes.');
-        $this->assertSame(['cves' => 0, 'machines' => 5, 'versions' => ['1.0', '1.1']], [
-            'cves' => $plan[5]['cves'], 'machines' => $plan[5]['machines'], 'versions' => $plan[5]['versions'],
-        ]);
+        $this->assertSame(
+            ['machines' => 2, 'kev' => 2, 'max_cvss' => 8.0, 'kev_due' => '2027-01-05'],
+            array_intersect_key($plan[0], array_flip(['kev', 'kev_due', 'max_cvss', 'machines']))
+        );
+        $this->assertSame(
+            ['machines' => 9, 'cves' => 2, 'tickets_id' => 42, 'versions' => ['2.0']],
+            array_intersect_key($plan[3], array_flip(['cves', 'tickets_id', 'machines', 'versions'])),
+            'Une version « action requise » d\'un logiciel déjà listé ne double pas ses postes.'
+        );
+        $this->assertSame(
+            ['machines' => 5, 'cves' => 0, 'versions' => ['1.0', '1.1']],
+            array_intersect_key($plan[5], array_flip(['cves', 'machines', 'versions']))
+        );
         $this->assertArrayNotHasKey('priority', $plan[0]);
         $this->assertCount(3, Rules::actionPlan($rows, $versions, 3));
         $this->assertSame([], Rules::actionPlan([], []));
@@ -177,6 +198,10 @@ final class ParkExecutiveReportRulesTest extends TestCase
         $all = Rules::history($records, [], '2026-12-14', 1);
         $this->assertSame([['month' => '2026-12', 'detected' => 2, 'fixed' => 1, 'open' => 3]], $all);
         $this->assertCount(6, Rules::history([], [], '2026-03-31'));
-        $this->assertSame('2025-10', Rules::history([], [], '2026-03-31')[0]['month'], 'Fin de mois : pas de saut de mois.');
+        $this->assertSame(
+            '2025-10',
+            Rules::history([], [], '2026-03-31')[0]['month'],
+            'Fin de mois : pas de saut de mois.'
+        );
     }
 }
