@@ -42,6 +42,8 @@ final class PolicyAcknowledgementDraftTextTest extends GrcmanagerIntegrationTest
             'status'               => 'approved',
             'approval_date'        => date('Y-m-d'),
             'acknowledgement_days' => 15,
+            // Comme au terme du circuit d'approbation, quel que soit son réglage sur l'instance.
+            '_policy_approval'     => true,
         ]);
         $this->assertGreaterThan(0, $id);
         $this->assertTrue(PolicyAcknowledgement::addAudience($id, 'Group', $groupId));

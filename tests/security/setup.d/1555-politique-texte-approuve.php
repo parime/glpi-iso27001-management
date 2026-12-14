@@ -21,6 +21,8 @@ $draftPolicy = $add(new \GlpiPlugin\Grcmanager\Policy(), [
     'approval_date' => date('Y-m-d'),
     'entities_id'   => 0,
     'is_recursive'  => 1,
+    // Comme au terme du circuit d'approbation, quel que soit son réglage sur l'instance.
+    '_policy_approval' => true,
 ]);
 $ids['draft_policy'] = $draftPolicy;
 $ids['draft_policy_campaign'] = $insertOnce('glpi_plugin_grcmanager_policycampaigns', [
