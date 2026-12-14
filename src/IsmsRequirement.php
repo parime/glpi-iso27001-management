@@ -43,7 +43,7 @@ class IsmsRequirement extends IsmsRequirementBase
 {
     // Même droit que la SoA : ces deux écrans décrivent le même SMSI, aucune frontière d'accès
     // propre (même raisonnement que front/referentiels.php).
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public static function getTable($classname = null)
     {

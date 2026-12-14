@@ -71,6 +71,10 @@ organization. Allow half an hour.
      CIO and the CISO only; the screens also need read access to the computers, the
      appliances or the changes (issue #1481; on upgrade, it takes the boxes of the general right,
      release decisions included);
+   - **ISMS organisation** (context, clause requirements, responsibilities, delegations, official
+     contacts, obligations, trust center): to the CISO or the ISMS manager; the official contacts
+     shown in continuity and crisis follow this right (issue #1481; on upgrade, it takes the boxes of
+     the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

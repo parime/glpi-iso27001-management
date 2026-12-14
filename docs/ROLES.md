@@ -75,6 +75,10 @@ l'organisation. Compter une demi-heure.
      d'un changement) est à donner à la DSI et au RSSI seulement ; les écrans demandent aussi
      la lecture des ordinateurs, des applications ou des changements (issue #1481 ; à la mise à
      jour, il reprend les cases du droit général, décision de mise en production comprise) ;
+   - **Organisation du SMSI** (contexte, exigences des clauses, responsabilités, délégations,
+     contacts officiels, obligations, centre de confiance) : au RSSI ou au responsable du SMSI ; les
+     contacts officiels montrés dans la continuité et la crise suivent ce droit (issue #1481 ; à la
+     mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;
