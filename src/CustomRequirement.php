@@ -33,6 +33,8 @@ class CustomRequirement extends CustomRequirementBase
 
     public const STATUS_NONE = '';
     public const STATUS_COMPLIANT = 'compliant';
+    /** Issue #1500 : niveau 4 des référentiels de maturité, les mesures dépassent l'exigence. */
+    public const STATUS_COMPLIANT_PLUS = 'compliant_plus';
     public const STATUS_PARTIAL = 'partial';
     public const STATUS_NON_COMPLIANT = 'non_compliant';
     public const STATUS_NOT_APPLICABLE = 'not_applicable';
@@ -57,6 +59,8 @@ class CustomRequirement extends CustomRequirementBase
         return [
             self::STATUS_NONE           => ['label' => __('Not assessed', 'grcmanager'), 'class' => 'bg-secondary-lt',
                 'icon' => 'ti ti-circle-dashed'],
+            self::STATUS_COMPLIANT_PLUS => ['label' => __('Compliant +', 'grcmanager'), 'class' => 'bg-teal-lt',
+                'icon' => 'ti ti-rosette-discount-check'],
             self::STATUS_COMPLIANT      => ['label' => __('Compliant', 'grcmanager'), 'class' => 'bg-green-lt',
                 'icon' => 'ti ti-circle-check'],
             self::STATUS_PARTIAL        => ['label' => __('Partially compliant', 'grcmanager'),
