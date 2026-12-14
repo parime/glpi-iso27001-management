@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Exploited in the wild (CISA KEV)"
+msgstr "Aktiv ausgenutzt (CISA KEV)"
+
+msgid "Remediation deadline passed"
+msgstr "Behebungsfrist überschritten"
+
+msgid "Critical vulnerability (CVSS 9 or more)"
+msgstr "Kritische Schwachstelle (CVSS 9 oder mehr)"
+
+msgid "Priority vulnerability (EPSS)"
+msgstr "Vorrangige Schwachstelle (EPSS)"
+
+msgid "Version to update without delay"
+msgstr "Version ohne Verzögerung aktualisieren"
+
+msgid "State of the fleet"
+msgstr "Zustand des Bestands"
+
+msgid "Installations up to date"
+msgstr "Aktuelle Installationen"
+
+msgid "%1$d installations up to date, %2$d to update, %3$d without a reference version. Green from %4$d %%, orange from %5$d %%, red below."
+msgstr "%1$d Installationen aktuell, %2$d zu aktualisieren, %3$d ohne Referenzversion. Grün ab %4$d %%, orange ab %5$d %%, darunter rot."
+
+msgid "ISO/IEC 27001 control"
+msgstr "ISO/IEC 27001-Maßnahme"
+
+msgid "Exploited (CISA KEV)"
+msgstr "Ausgenutzt (CISA KEV)"
+
+msgid "NVD queries"
+msgstr "NVD-Abfragen"
+
+msgid "No history yet: the remediation follow-up records each vulnerability from its first detection."
+msgstr "Noch kein Verlauf: Die Behebungsverfolgung erfasst jede Schwachstelle ab ihrer ersten Erkennung."
+
+msgid "Detected"
+msgstr "Erkannt"
+
+msgid "Still open at the end of the month"
+msgstr "Am Monatsende noch offen"
+
+msgid "From the remediation follow-up: a vulnerability that is no longer found in the fleet counts as fixed."
+msgstr "Aus der Behebungsverfolgung: Eine Schwachstelle, die im Bestand nicht mehr gefunden wird, gilt als behoben."
+
+msgid "What to do first?"
+msgstr "Was zuerst tun?"
+
+msgid "Nothing to do first: no known vulnerability and no version requiring an action."
+msgstr "Nichts vorrangig zu tun: keine bekannte Schwachstelle und keine Version, die eine Maßnahme erfordert."
+
+msgid "CISA deadline"
+msgstr "CISA-Frist"
+
+msgid "CVSS up to %s"
+msgstr "CVSS bis %s"
+
+msgid "The 10 most severe vulnerabilities"
+msgstr "Die 10 schwerwiegendsten Schwachstellen"
+
+msgid "Exploited vulnerabilities first (closest CISA deadline first), then by CVSS score, exploitation probability (EPSS) and number of machines."
+msgstr "Zuerst ausgenutzte Schwachstellen (nächste CISA-Frist zuerst), dann nach CVSS-Wert, Ausnutzungswahrscheinlichkeit (EPSS) und Anzahl der Geräte."
+
+msgid "Software requiring an action"
+msgstr "Software, die eine Maßnahme erfordert"
+
+msgid "No installed version to update."
+msgstr "Keine installierte Version zu aktualisieren."
+
+msgid "%1$d versions: the %2$d most urgent are shown."
+msgstr "%1$d Versionen: Die %2$d dringendsten werden angezeigt."
+
+msgid "Reference version"
+msgstr "Referenzversion"
+
+msgid "Data of the fleet vulnerabilities page, limited to the entities and rights of the person who exported it. Sources: NVD, CISA KEV, FIRST EPSS, CVE records and the GLPI inventory; no inventory data is sent."
+msgstr "Daten der Seite der Bestandsschwachstellen, beschränkt auf die Entitäten und Rechte der exportierenden Person. Quellen: NVD, CISA KEV, FIRST EPSS, CVE-Einträge und das GLPI-Inventar; es werden keine Inventardaten gesendet."
+
+msgid "%d %% of the installations are up to date: the fleet is in good shape."
+msgstr "%d %% der Installationen sind aktuell: Der Bestand ist in gutem Zustand."
+
+msgid "%d %% of the installations are up to date: updates are late on part of the fleet."
+msgstr "%d %% der Installationen sind aktuell: Auf einem Teil des Bestands sind Updates im Rückstand."
+
+msgid "Only %d %% of the installations are up to date: the fleet needs a catch-up plan."
+msgstr "Nur %d %% der Installationen sind aktuell: Der Bestand braucht einen Aufholplan."
+
+msgid "No installed version could be compared with a reference version yet."
+msgstr "Noch keine installierte Version konnte mit einer Referenzversion verglichen werden."
+
+msgid "Fleet vulnerabilities: report for management"
+msgstr "Bestandsschwachstellen: Bericht für die Geschäftsleitung"
+
+msgid "Fleet state, what to do first, the most severe vulnerabilities and the software requiring an action, with the filters shown. To file as evidence for control A.8.8."
+msgstr "Zustand des Bestands, was zuerst zu tun ist, die schwerwiegendsten Schwachstellen und die Software, die eine Maßnahme erfordert, mit den angezeigten Filtern. Als Nachweis für die Maßnahme A.8.8 abzulegen."
+
+msgid "PDF report for management"
+msgstr "PDF-Bericht für die Geschäftsleitung"
+
+msgid "%d vulnerability exploited in the wild (CISA KEV) affects the fleet: fix it first."
+msgid_plural "%d vulnerabilities exploited in the wild (CISA KEV) affect the fleet: fix them first."
+msgstr[0] "%d aktiv ausgenutzte Schwachstelle (CISA KEV) betrifft den Bestand: Beheben Sie sie zuerst."
+msgstr[1] "%d aktiv ausgenutzte Schwachstellen (CISA KEV) betreffen den Bestand: Beheben Sie sie zuerst."

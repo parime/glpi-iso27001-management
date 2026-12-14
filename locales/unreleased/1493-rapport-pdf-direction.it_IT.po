@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Exploited in the wild (CISA KEV)"
+msgstr "Sfruttata attivamente (CISA KEV)"
+
+msgid "Remediation deadline passed"
+msgstr "Termine di correzione superato"
+
+msgid "Critical vulnerability (CVSS 9 or more)"
+msgstr "Vulnerabilità critica (CVSS 9 o più)"
+
+msgid "Priority vulnerability (EPSS)"
+msgstr "Vulnerabilità prioritaria (EPSS)"
+
+msgid "Version to update without delay"
+msgstr "Versione da aggiornare senza attendere"
+
+msgid "State of the fleet"
+msgstr "Stato del parco"
+
+msgid "Installations up to date"
+msgstr "Installazioni aggiornate"
+
+msgid "%1$d installations up to date, %2$d to update, %3$d without a reference version. Green from %4$d %%, orange from %5$d %%, red below."
+msgstr "%1$d installazioni aggiornate, %2$d da aggiornare, %3$d senza versione di riferimento. Verde da %4$d %%, arancione da %5$d %%, rosso al di sotto."
+
+msgid "ISO/IEC 27001 control"
+msgstr "Controllo ISO/IEC 27001"
+
+msgid "Exploited (CISA KEV)"
+msgstr "Sfruttate (CISA KEV)"
+
+msgid "NVD queries"
+msgstr "Interrogazioni NVD"
+
+msgid "No history yet: the remediation follow-up records each vulnerability from its first detection."
+msgstr "Ancora nessuno storico: il monitoraggio delle correzioni registra ogni vulnerabilità dalla prima rilevazione."
+
+msgid "Detected"
+msgstr "Rilevate"
+
+msgid "Still open at the end of the month"
+msgstr "Ancora aperte a fine mese"
+
+msgid "From the remediation follow-up: a vulnerability that is no longer found in the fleet counts as fixed."
+msgstr "Dal monitoraggio delle correzioni: una vulnerabilità non più trovata nel parco conta come corretta."
+
+msgid "What to do first?"
+msgstr "Cosa fare per primo?"
+
+msgid "Nothing to do first: no known vulnerability and no version requiring an action."
+msgstr "Niente di prioritario: nessuna vulnerabilità nota e nessuna versione che richieda un'azione."
+
+msgid "CISA deadline"
+msgstr "Scadenza CISA"
+
+msgid "CVSS up to %s"
+msgstr "CVSS fino a %s"
+
+msgid "The 10 most severe vulnerabilities"
+msgstr "Le 10 vulnerabilità più gravi"
+
+msgid "Exploited vulnerabilities first (closest CISA deadline first), then by CVSS score, exploitation probability (EPSS) and number of machines."
+msgstr "Prima le vulnerabilità sfruttate (scadenza CISA più vicina in testa), poi per punteggio CVSS, probabilità di sfruttamento (EPSS) e numero di postazioni."
+
+msgid "Software requiring an action"
+msgstr "Software che richiede un'azione"
+
+msgid "No installed version to update."
+msgstr "Nessuna versione installata da aggiornare."
+
+msgid "%1$d versions: the %2$d most urgent are shown."
+msgstr "%1$d versioni: sono mostrate le %2$d più urgenti."
+
+msgid "Reference version"
+msgstr "Versione di riferimento"
+
+msgid "Data of the fleet vulnerabilities page, limited to the entities and rights of the person who exported it. Sources: NVD, CISA KEV, FIRST EPSS, CVE records and the GLPI inventory; no inventory data is sent."
+msgstr "Dati della pagina delle vulnerabilità del parco, limitati alle entità e ai diritti della persona che l'ha esportato. Fonti: NVD, CISA KEV, FIRST EPSS, record CVE e inventario GLPI; nessun dato di inventario viene inviato."
+
+msgid "%d %% of the installations are up to date: the fleet is in good shape."
+msgstr "Il %d %% delle installazioni è aggiornato: il parco è in buono stato."
+
+msgid "%d %% of the installations are up to date: updates are late on part of the fleet."
+msgstr "Il %d %% delle installazioni è aggiornato: gli aggiornamenti sono in ritardo su parte del parco."
+
+msgid "Only %d %% of the installations are up to date: the fleet needs a catch-up plan."
+msgstr "Solo il %d %% delle installazioni è aggiornato: il parco richiede un piano di recupero."
+
+msgid "No installed version could be compared with a reference version yet."
+msgstr "Nessuna versione installata è stata ancora confrontata con una versione di riferimento."
+
+msgid "Fleet vulnerabilities: report for management"
+msgstr "Vulnerabilità del parco: rapporto per la direzione"
+
+msgid "Fleet state, what to do first, the most severe vulnerabilities and the software requiring an action, with the filters shown. To file as evidence for control A.8.8."
+msgstr "Stato del parco, cosa fare per primo, le vulnerabilità più gravi e il software che richiede un'azione, con i filtri mostrati. Da archiviare come evidenza del controllo A.8.8."
+
+msgid "PDF report for management"
+msgstr "Rapporto PDF per la direzione"
+
+msgid "%d vulnerability exploited in the wild (CISA KEV) affects the fleet: fix it first."
+msgid_plural "%d vulnerabilities exploited in the wild (CISA KEV) affect the fleet: fix them first."
+msgstr[0] "%d vulnerabilità sfruttata attivamente (CISA KEV) colpisce il parco: correggerla per prima."
+msgstr[1] "%d vulnerabilità sfruttate attivamente (CISA KEV) colpiscono il parco: correggerle per prime."
