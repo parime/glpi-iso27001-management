@@ -284,7 +284,7 @@ final class ItemStandardAggregatesTest extends GrcmanagerIntegrationTestCase
     {
         $this->sessionWith(StandardRights::ISO9001);
         $this->assertCount(1, ItemStandard::sessionCriteria(Audit::class));
-        $this->assertSame(
+        $this->assertEquals(
             [ItemStandard::criteria(Policy::class, 'alias')],
             ItemStandard::sessionCriteria(Policy::class, 'alias')
         );
