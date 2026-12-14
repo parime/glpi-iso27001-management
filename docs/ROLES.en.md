@@ -59,6 +59,9 @@ organization. Allow half an hour.
    - **Security controls** (SoA, control tests and blockers, waivers, control evidence, DORA
      register): to the CISO or the person who keeps the Statement of Applicability (issue #1481; on
      upgrade, it takes the boxes of the general right);
+   - **Regulations** (frameworks, framework assessments, national NIS2 registers, custom
+     frameworks): to the lawyer or the compliance officer, without the state of the SoA (issue
+     #1481; on upgrade, it takes the boxes of the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);
