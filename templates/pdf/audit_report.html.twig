@@ -20,6 +20,8 @@
     <td>{{ __('Internal audits', 'grcmanager') }}</td>
     <td class="grcmanager-pdf-summary-number">{{ total_audits }}</td>
   </tr>
+  {# Issue #1553 : non-conformités et actions correctives, seulement avec le droit de leur rubrique. #}
+  {% if show_capa %}
   <tr>
     <td>{{ open_nonconformities.label }}</td>
     <td class="grcmanager-pdf-summary-number">{{ open_nonconformities.number }}</td>
@@ -28,6 +30,7 @@
     <td>{{ overdue_capa.label }}</td>
     <td class="grcmanager-pdf-summary-number">{{ overdue_capa.number }}</td>
   </tr>
+  {% endif %}
   {% for entry in by_status.data %}
     <tr>
       <td>{{ __('Audits', 'grcmanager') }} : {{ entry.label }}</td>
@@ -60,6 +63,7 @@
   </tbody>
 </table>
 
+{% if show_capa %}
 <h2>{{ __('Nonconformities, observations and CAPA', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-table">
   <thead>
@@ -85,3 +89,4 @@
     {% endfor %}
   </tbody>
 </table>
+{% endif %}
