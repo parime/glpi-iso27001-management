@@ -184,7 +184,7 @@ jobs:
         run: composer install --no-progress --prefer-dist
 
       - name: Install gettext
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
+        run: sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
 
       - name: Regenerate .pot from current code
         run: |
@@ -254,7 +254,7 @@ jobs:
       # locales/unreleased/ avant les tests (notifications par langue lues dans les .mo).
       - name: Compile translations (.mo)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
+          sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
           python3 tools/build_locales.py
 
       - name: PHPUnit (unit tests)
@@ -317,7 +317,7 @@ jobs:
       # locales/unreleased/ avant les tests (notifications par langue lues dans les .mo).
       - name: Compile translations (.mo)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
+          sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
           python3 tools/build_locales.py
 
       - name: Copie le plugin dans le conteneur GLPI
@@ -554,7 +554,7 @@ jobs:
       # locales/unreleased/ avant les tests (notifications par langue lues dans les .mo).
       - name: Compile translations (.mo)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
+          sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
           python3 tools/build_locales.py
 
       - name: Copie le plugin et installe ses dependances de production
@@ -637,14 +637,14 @@ jobs:
   sonar:
     needs: real-glpi-install
     if: ${{ !cancelled() }}
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.0 # meme version que security.yml
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.1 # meme version que security.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
       php-version: '8.2'
       # Les notifications par langue lisent les .mo, non versionnes (#985) : meme preparation que
       # le job tests.
-      setup-command: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext && python3 tools/build_locales.py
+      setup-command: sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext && python3 tools/build_locales.py
       unit-command: vendor/bin/phpunit --testsuite unit
       coverage-artifacts: coverage-integration-*
       coverage-source-root: /var/www/glpi/plugins/grcmanager
