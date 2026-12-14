@@ -187,7 +187,8 @@ class Cartography extends CommonGLPI
      */
     public static function map(CommonDBTM $item, string $direction, array $options = []): array
     {
-        $flows = (bool) ($options['flows'] ?? false);
+        // Issue #1556 : calque des flux seulement avec le droit de la matrice des flux.
+        $flows = (bool) ($options['flows'] ?? false) && FlowSource::readable();
         $environment = max(0, (int) ($options['environment'] ?? 0));
         $shown = array_values(array_intersect(Layers::ALL, $options['layers'] ?? Layers::ALL));
         $shown = $shown === [] ? Layers::ALL : $shown;
