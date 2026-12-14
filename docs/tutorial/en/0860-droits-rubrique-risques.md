@@ -1,4 +1,4 @@
-### Give a profile access to the risks only (clauses 6.1.2 and 8.2)
+### Give a profile access to the risks or the suppliers only (clauses 6.1.2, 8.2 and control A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -8,9 +8,9 @@ section.
 2. Tick the line **Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS
    RM, loss events)**: **Read** to consult; **Create** and **Update** to assess and treat the risks;
    **Put in trashbin** and **Delete permanently** for the risk manager.
-3. Leave **Security governance (ISMS)** and **Sensitive registers** unticked if the profile must see
-   the risks only: the sensitive registers open the supplier risks, the fleet vulnerabilities, the
-   network flows and the Active Directory audit.
+3. Leave **Security governance (ISMS)**, **Supplier security** and **Sensitive registers** unticked
+   if the profile must see the risks only: the sensitive registers open the fleet vulnerabilities,
+   the network flows and the Active Directory audit.
 4. Save. The people of this profile see the **Risks** and **Risk analyses** sections, **My space**
    and the risk cards of the dashboard in the menu; any other page of the plugin is refused. They
    must log in again for the change to apply.
@@ -19,3 +19,9 @@ Nothing changes on upgrade: each profile receives, for the **Risks** line, the b
 **Sensitive registers**, which the risk register required until now. The ready-made risk management
 profiles (Setup > Plugins > GRC Manager, Risks tab) receive this line instead of the sensitive
 registers.
+
+Same principle for the person who follows the third parties: the **Supplier security** line opens
+the supplier risks, the assessments, the questionnaires, the posture and the supplier reports, as
+well as the security tab of the supplier form. Also give them, in the **Management** tab of the
+profile, read access to the **Suppliers**. On upgrade, this line also takes the boxes of the
+**Sensitive registers**.

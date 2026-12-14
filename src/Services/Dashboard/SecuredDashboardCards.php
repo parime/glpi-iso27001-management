@@ -161,9 +161,9 @@ final class SecuredDashboardCards
             return (bool) \GlpiPlugin\Grcmanager\Risk::canView();
         }
         if (self::isSensitiveCard($name)) {
-            // Registres sensibles (risques fournisseurs) : leur droit dédié, pas le seul droit général
-            // du SMSI.
-            return (bool) Session::haveRight('plugin_grcmanager_sensitive', READ);
+            // Risques fournisseurs, questionnaires et fournisseurs critiques : issue #1481, droit de la
+            // rubrique « Sécurité des fournisseurs », pas le seul droit général du SMSI.
+            return (bool) \GlpiPlugin\Grcmanager\SupplierRisk::canView();
         }
         if (!Session::haveRight('plugin_grcmanager', READ)) {
             return false;
@@ -259,7 +259,7 @@ final class SecuredDashboardCards
     /**
      * Carte tirée des registres sensibles : risques, risques fournisseurs, plans de traitement, et
      * tendances / indicateurs qui comptent les risques ouverts. Les cartes des risques sont d'abord
-     * gardées par isRiskCard() ; il reste les risques fournisseurs.
+     * gardées par isRiskCard() ; il reste les cartes des fournisseurs, sous le droit de leur rubrique.
      */
     public static function isSensitiveCard(string $name): bool
     {

@@ -44,9 +44,12 @@ l'organisation. Compter une demi-heure.
      risques, EBIOS RM, événements de perte) : les rubriques « Risques » et « Analyses de
      risques », au RSSI et aux propriétaires de risques (issue #1481 ; à la mise à jour, il reprend
      les cases des registres sensibles) ;
-   - **Registres sensibles** (risques fournisseurs, vulnérabilités, flux réseau, audit de l'Active
-     Directory) : au RSSI seulement, car ces registres décrivent les points faibles de
-     l'organisation ;
+   - **Sécurité des fournisseurs** (risques fournisseurs, évaluations, questionnaires, posture,
+     signalements des fournisseurs) : à l'acheteur ou au responsable des tiers, avec la lecture des
+     fournisseurs de GLPI (issue #1481 ; à la mise à jour, il reprend les cases des registres
+     sensibles) ;
+   - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
+     seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;
    - **Protection des données personnelles** (registre RGPD des traitements, violations) : au DPO ;
    - **Incidents de sécurité** et leurs règles, pour l'équipe de réponse.

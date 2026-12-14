@@ -69,7 +69,7 @@
       {{ __('Probability and impact can each have from 3 to 5 levels, independently, for example 3 levels of probability and 5 levels of impact. The colours of the new grid are proposed from the score (probability rank x impact rank) and can be adjusted afterwards.', 'grcmanager') }}
       {{ __('Changing the size converts the probability and impact of every existing risk: you first choose how the current values correspond to the new ones, and see the effect before applying it.', 'grcmanager') }}
     </p>
-    {% if can_edit_config and can_edit_sensitive and can_edit_risks|default(false) %}
+    {% if can_edit_config and can_edit_risks|default(false) %}
       <form method="get" action="{{ risk_scale_url }}" class="d-flex flex-wrap align-items-end gap-2">
         <div>
           <label class="form-label" for="grc-risk-scale-size">{{ __('New size', 'grcmanager') }}</label>
@@ -84,7 +84,7 @@
         <button type="submit" class="btn btn-outline-primary"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Prepare the change', 'grcmanager') }}</button>
       </form>
     {% else %}
-      <div class="form-hint">{{ __('Changing the size requires the right to update the plugin configuration, the risks and the sensitive registers.', 'grcmanager') }}</div>
+      <div class="form-hint">{{ __('Changing the size requires the right to update the plugin configuration, the risks and the supplier risks.', 'grcmanager') }}</div>
     {% endif %}
 
     {# Issue #706, lot 2 : libellés des niveaux de la taille actuelle. Un champ vide garde le libellé
