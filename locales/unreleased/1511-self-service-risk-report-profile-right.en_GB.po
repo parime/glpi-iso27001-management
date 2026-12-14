@@ -5,3 +5,15 @@ msgstr ""
 #: src/Profile.php
 msgid "Submit and view own self-service risk reports"
 msgstr "Submit and view own self-service risk reports"
+
+#: templates/reported_risk_mine.html.twig
+msgid "Your profile lets you follow your reports, not send new ones. If you need to report a risk, ask your GLPI administrator."
+msgstr "Your profile lets you follow your reports, not send new ones. If you need to report a risk, ask your GLPI administrator."
+
+#: templates/profile_rights.html.twig
+msgid "Simplified interface: the only part of GRC Manager this profile can receive is the self-service risk report. Read opens \"My risk reports\", Create lets people send a report. Untick both to hide the page."
+msgstr "Simplified interface: the only part of GRC Manager this profile can receive is the self-service risk report. Read opens \"My risk reports\", Create lets people send a report. Untick both to hide the page."
+
+#: templates/profile_rights.html.twig
+msgid "Self-service risk reports: Read opens \"My risk reports\", Create lets people send a report. It gives no access to the risk register."
+msgstr "Self-service risk reports: Read opens \"My risk reports\", Create lets people send a report. It gives no access to the risk register."

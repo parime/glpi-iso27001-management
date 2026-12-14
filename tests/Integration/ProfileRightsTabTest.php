@@ -23,7 +23,8 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 
 /**
  * Onglet « GRC Manager » des profils : matrice des droits du plugin, protégée par le droit
- * « profile » du cœur et réservée aux profils en interface standard.
+ * « profile » du cœur et réservée aux profils en interface standard (interface simplifiée :
+ * droit de signalement seul, issue #1511).
  */
 final class ProfileRightsTabTest extends GrcmanagerIntegrationTestCase
 {
@@ -56,12 +57,21 @@ final class ProfileRightsTabTest extends GrcmanagerIntegrationTestCase
         );
     }
 
-    public function testTabIsHiddenOnASimplifiedInterfaceProfile(): void
+    /**
+     * Issue #1511 : un profil de l'interface simplifiée a l'onglet, réduit au seul droit de
+     * signalement (ReportedRiskRightTest) ; aucun autre droit du plugin ne lui est proposé.
+     */
+    public function testTabOffersOnlyTheReportingRightOnASimplifiedInterfaceProfile(): void
     {
         $profile = $this->profile('helpdesk');
 
-        $this->assertSame('', (new \GlpiPlugin\Grcmanager\Profile())->getTabNameForItem($profile));
-        $this->assertFalse(\GlpiPlugin\Grcmanager\Profile::displayTabContentForItem($profile));
+        $this->assertNotSame('', (new \GlpiPlugin\Grcmanager\Profile())->getTabNameForItem($profile));
+        ob_start();
+        $shown = \GlpiPlugin\Grcmanager\Profile::displayTabContentForItem($profile);
+        $html = (string) ob_get_clean();
+        $this->assertTrue($shown);
+        $this->assertStringContainsString('name="_' . Installer::REPORT_RISK_RIGHT . '[', $html);
+        $this->assertStringNotContainsString('name="_' . Installer::RIGHT_NAME . '[', $html);
     }
 
     public function testTabIsHiddenWithoutTheCoreProfileRight(): void

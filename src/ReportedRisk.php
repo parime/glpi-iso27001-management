@@ -93,11 +93,20 @@ class ReportedRisk extends ReportedRiskBase
         return (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
-    /** Self-service reporting is a dedicated GLPI profile right, separate from the risk register. */
+    /**
+     * Issue #1511 : ouvrir « Mes signalements de risques » (page, onglet des préférences, entrée du
+     * menu simplifié) exige la lecture du droit dédié, distinct du registre des risques.
+     */
     public static function canReportRisk(): bool
     {
         return Session::getLoginUserID() > 0
             && (bool) Session::haveRight(Installer::REPORT_RISK_RIGHT, READ);
+    }
+
+    /** Issue #1511 : déposer un signalement exige en plus la création du droit dédié. */
+    public static function canSubmitReport(): bool
+    {
+        return self::canReportRisk() && (bool) Session::haveRight(Installer::REPORT_RISK_RIGHT, CREATE);
     }
 
     /** Trier : créer un risque ou en modifier un, en plus de lire le registre. */
@@ -201,8 +210,9 @@ class ReportedRisk extends ReportedRiskBase
     }
 
     /**
-     * Enregistre un signalement de $usersId dans son entité active. Aucun droit exigé : toute
-     * personne connectée peut signaler un risque.
+     * Enregistre un signalement de $usersId dans son entité active. Issue #1511 : seulement pour la
+     * personne connectée elle-même, avec la création du droit de signalement (donné à tous les profils
+     * existants à la création du droit).
      *
      * @param array<string, mixed> $input
      * @return array{id: int, error: ?string}
@@ -212,7 +222,7 @@ class ReportedRisk extends ReportedRiskBase
         $name = trim((string) ($input['name'] ?? ''));
         $description = trim((string) ($input['description'] ?? ''));
         $error = Rules::reportError($name, $description);
-        if ($usersId <= 0 || $usersId !== (int) Session::getLoginUserID() || !self::canReportRisk()) {
+        if ($usersId <= 0 || $usersId !== (int) Session::getLoginUserID() || !self::canSubmitReport()) {
             $error = 'denied';
         }
         if ($error !== null) {
@@ -231,7 +241,8 @@ class ReportedRisk extends ReportedRiskBase
     }
 
     /**
-     * Signalements de $usersId, du plus récent au plus ancien : rien d'autre que ses propres lignes.
+     * Signalements de $usersId, du plus récent au plus ancien : rien d'autre que ses propres lignes,
+     * quelle que soit l'entité active (ce sont les siens : changer d'entité ne doit pas les cacher).
      *
      * @return list<array<string, mixed>>
      */
@@ -246,12 +257,11 @@ class ReportedRisk extends ReportedRiskBase
         ) {
             return [];
         }
-        $where = array_merge(['users_id' => $usersId], EntityPerimeter::criteria(self::getTable()));
         $rows = [];
         foreach (
             $DB->request([
                 'FROM'  => self::getTable(),
-                'WHERE' => $where,
+                'WHERE' => ['users_id' => $usersId],
                 'ORDER' => ['date_creation DESC', 'id DESC'],
             ]) as $row
         ) {
@@ -288,6 +298,7 @@ class ReportedRisk extends ReportedRiskBase
         TemplateRenderer::getInstance()->display('@grcmanager/reported_risk_mine.html.twig', [
             'rows'       => $rows,
             'action'     => self::getMineURL(),
+            'can_submit' => self::canSubmitReport(),
             'severities' => self::severityStyles(),
             'name_max'   => Rules::NAME_MAX,
             'evidence_url' => AuditEvidenceRequest::countWaiting($usersId) > 0

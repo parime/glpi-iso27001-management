@@ -16,19 +16,24 @@
  */
 
 use GlpiPlugin\Grcmanager\AuditorAccess;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\ReportedRisk;
 
 /**
- * Issue #872 : « Mes signalements de risques ». Toute personne connectée, interface simplifiée
- * comprise et sans aucun droit sur le plugin, signale un risque ou une situation dangereuse et suit
- * ses propres signalements ; elle ne voit jamais le registre des risques. Le jeton CSRF est
- * contrôlé par GLPI sur tout POST.
+ * Issue #872 : « Mes signalements de risques ». Une personne connectée, interface simplifiée
+ * comprise, signale un risque ou une situation dangereuse et suit ses propres signalements ; elle ne
+ * voit jamais le registre des risques. Le jeton CSRF est contrôlé par GLPI sur tout POST.
+ *
+ * Issue #1511 : droit dédié (Installer::REPORT_RISK_RIGHT), sans lien avec le registre. Lecture pour
+ * ouvrir la page, création pour envoyer. Tous les profils existants le reçoivent à sa création ;
+ * l'administrateur le retire aux profils qu'il veut exclure.
  */
 Session::checkLoginUser();
-Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::REPORT_RISK_RIGHT, READ);
+Session::checkRight(Installer::REPORT_RISK_RIGHT, READ);
 $usersId = (int) Session::getLoginUserID();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    Session::checkRight(Installer::REPORT_RISK_RIGHT, CREATE);
     if (isset($_POST['report'])) {
         $result = ReportedRisk::submit($usersId, $_POST);
         if ($result['error'] === null) {
