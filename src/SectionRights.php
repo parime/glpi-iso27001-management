@@ -60,6 +60,29 @@ final class SectionRights
     public const SUPPLIER = 'plugin_grcmanager_supplier';
 
     /**
+     * Issue #1481 : audits de la rubrique « Audits et preuves » : audits, programme d'audit, équipe,
+     * demandes de preuves des auditeurs, constats, réponses et échantillonnage de certification.
+     * Repris du droit commun du SMSI. Les preuves des mesures (Evidence, dossiers de preuves, règles
+     * de couverture) suivent l'élément qui les porte et restent sous le droit commun jusqu'au lot des
+     * mesures de sécurité.
+     */
+    public const AUDIT = 'plugin_grcmanager_audit';
+
+    /**
+     * Issue #1481 : rubrique « Non-conformités et amélioration » : non-conformités et actions
+     * correctives, stock d'écarts, objectifs de sécurité et leurs mesures, revues de direction et
+     * leurs actions. Repris du droit commun du SMSI.
+     */
+    public const IMPROVEMENT = 'plugin_grcmanager_improvement';
+
+    /**
+     * Issue #1481 : rubrique « Politiques et procédures » : politiques, modèles, versions et
+     * approbations, campagnes de prise de connaissance, procédures d'exploitation, couverture des
+     * mesures par les politiques, applications approuvées. Repris du droit commun du SMSI.
+     */
+    public const POLICY = 'plugin_grcmanager_policy';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -79,6 +102,20 @@ final class SectionRights
                 'Supplier security (supplier risks, assessments, questionnaires, posture, supplier reports)',
                 'grcmanager'
             ),
+            self::AUDIT => __(
+                'Audits (audits, audit programme, evidence requests, certification findings and sampling)',
+                'grcmanager'
+            ),
+            self::IMPROVEMENT => __(
+                'Nonconformities and improvement (nonconformities, corrective actions, gap stock, objectives, '
+                    . 'management reviews)',
+                'grcmanager'
+            ),
+            self::POLICY => __(
+                'Policies and procedures (policies, templates, approvals, acknowledgements, operating procedures, '
+                    . 'approved applications)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -89,7 +126,7 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE, self::RISK, self::SUPPLIER];
+        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY];
     }
 
     /**
@@ -103,5 +140,15 @@ final class SectionRights
             self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
             default    => Installer::RIGHT_NAME,
         };
+    }
+
+    /**
+     * Issue #1481 : bits que le droit de la rubrique reprend du droit source et propose dans l'onglet
+     * des profils. Les audits ont des notes de travail (issue #140) : leur droit garde la lecture et
+     * la modification des notes, que le droit commun portait.
+     */
+    public static function bits(string $right): int
+    {
+        return $right === self::AUDIT ? ALLSTANDARDRIGHT | READNOTE | UPDATENOTE : ALLSTANDARDRIGHT;
     }
 }

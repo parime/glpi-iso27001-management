@@ -48,6 +48,9 @@ use User;
  */
 class AuditProgramme extends CommonGLPI
 {
+    /** Issue #1481 : droit de la rubrique « Audits », comme les audits (canView()). */
+    public const RIGHTNAME = SectionRights::AUDIT;
+
     public const PROCESSES_TABLE = 'glpi_plugin_grcmanager_audits_processes';
     public const WAIVERS_TABLE = 'glpi_plugin_grcmanager_auditindependencewaivers';
     public const DELIVERIES_TABLE = 'glpi_plugin_grcmanager_auditreportdeliveries';
@@ -691,12 +694,18 @@ class AuditProgramme extends CommonGLPI
             }
         }
         $competences = [];
+        // Issue #1481 : le détail des formations (titres, dates, résultats) relève de la rubrique
+        // « Personnel et sensibilisation » ; sans son droit, seul l'état de qualification est donné.
+        $showTrainings = (bool) Training::canView();
         foreach ($rows as $userId => $trainingRows) {
             $competence = Rules::competence($trainingRows, $qualifying !== [], $today);
             foreach ($competence['trainings'] as &$training) {
                 $training['date_text'] = Html::convDate($training['completion_date']);
             }
             unset($training);
+            if (!$showTrainings) {
+                $competence['trainings'] = [];
+            }
             $competences[(int) $userId] = $competence;
         }
 

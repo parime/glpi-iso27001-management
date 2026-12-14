@@ -90,6 +90,19 @@ class Profile extends CommonGLPI
     }
 
     /**
+     * Colonnes des notes de travail (issue #140), proposées sur les droits qui les portent.
+     *
+     * @return array<int, array{short: string, long: string}>
+     */
+    private static function noteColumns(): array
+    {
+        return [
+            READNOTE   => ['short' => __('Read notes'), 'long' => __('Read the item\'s notes')],
+            UPDATENOTE => ['short' => __('Update notes'), 'long' => __('Update the item\'s notes')],
+        ];
+    }
+
+    /**
      * Issue #1478 : une ligne par rubrique qui a son propre droit (SectionRights), juste après le
      * droit commun : lecture, modification, création, corbeille et suppression des écrans de la
      * rubrique.
@@ -100,17 +113,18 @@ class Profile extends CommonGLPI
     {
         $rows = [];
         foreach (SectionRights::all() as $field => $label) {
-            $rows[] = [
-                'rights' => [
-                    READ   => __('Read'),
-                    UPDATE => __('Update'),
-                    CREATE => __('Create'),
-                    DELETE => _x('button', 'Put in trashbin'),
-                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
-                ],
-                'label'  => $label,
-                'field'  => $field,
+            $rights = [
+                READ   => __('Read'),
+                UPDATE => __('Update'),
+                CREATE => __('Create'),
+                DELETE => _x('button', 'Put in trashbin'),
+                PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
             ];
+            // Issue #1481 : notes de travail des audits (issue #140), reprises du droit commun.
+            if ((SectionRights::bits($field) & READNOTE) !== 0) {
+                $rights += self::noteColumns();
+            }
+            $rows[] = ['rights' => $rights, 'label' => $label, 'field' => $field];
         }
 
         return $rows;
@@ -134,9 +148,7 @@ class Profile extends CommonGLPI
                     CREATE => __('Create'),
                     DELETE => _x('button', 'Put in trashbin'),
                     PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
-                    // Issue #140 : notes de travail des audits.
-                    READNOTE   => ['short' => __('Read notes'), 'long' => __('Read the item\'s notes')],
-                    UPDATENOTE => ['short' => __('Update notes'), 'long' => __('Update the item\'s notes')],
+                ] + self::noteColumns() + [
                     // Issue #777 : décision de mise en production (DSI ou RSSI).
                     ReleaseValidation::DECIDE => [
                         'short' => __('Decide on releases', 'grcmanager'),

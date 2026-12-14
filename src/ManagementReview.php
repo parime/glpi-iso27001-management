@@ -51,7 +51,7 @@ use GlpiPlugin\Grcmanager\Services\Ui\Badge;
  */
 class ManagementReview extends ManagementReviewBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     private const ATTENDEES_TABLE = 'glpi_plugin_grcmanager_managementreviews_users';
 

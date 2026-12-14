@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Audits (audits, audit programme, evidence requests, certification findings and sampling)"
+msgstr "Audit (audit, programma di audit, richieste di evidenze, rilievi e campionamento di certificazione)"

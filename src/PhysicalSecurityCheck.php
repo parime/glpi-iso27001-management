@@ -378,7 +378,8 @@ class PhysicalSecurityCheck
             $lines
         ));
         $findings = [];
-        if ($findingIds !== []) {
+        // Issue #1481 : non-conformités, sous le droit de leur rubrique.
+        if ($findingIds !== [] && Nonconformity::canView()) {
             foreach (
                 $DB->request([
                     'SELECT' => ['id', 'title', 'status'],

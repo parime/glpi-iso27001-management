@@ -1898,6 +1898,7 @@ final class Installer
                 `controller_name` varchar(255) NOT NULL DEFAULT '',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Responsable métier du traitement',
                 `purpose` text,
+                `sub_purposes` text,
                 `legal_basis` varchar(32) NOT NULL DEFAULT '' COMMENT 'Article 6.1, vide = non déterminée',
                 `legal_basis_detail` varchar(255) NOT NULL DEFAULT '',
                 `data_subjects` text COMMENT 'JSON - catégories de personnes concernées',
@@ -1909,6 +1910,7 @@ final class Installer
                 `transfer_countries` varchar(255) NOT NULL DEFAULT '',
                 `transfer_safeguards` varchar(32) NOT NULL DEFAULT ''
                     COMMENT 'adequacy, scc, bcr, derogation, other',
+                `transfer_documentation` text,
                 `retention_period` text,
                 `security_measures` text,
                 `dpia_status` varchar(16) NOT NULL DEFAULT 'not_assessed'

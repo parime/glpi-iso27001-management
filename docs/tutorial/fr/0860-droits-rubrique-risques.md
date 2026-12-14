@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques ou aux seuls fournisseurs (clauses 6.1.2, 8.2 et mesure A.5.19)
+### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités ou politiques (clauses 5.2, 6.1.2, 8.2, 9.2, 10 et mesure A.5.19)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -26,3 +26,23 @@ les risques fournisseurs, les évaluations, les questionnaires, la posture et le
 fournisseurs, ainsi que l'onglet sécurité de la fiche fournisseur. Donnez-lui aussi, dans l'onglet
 **Gestion** du profil, la lecture des **Fournisseurs**. À la mise à jour, cette ligne reprend
 également les cases des **Registres sensibles**.
+
+Pour un auditeur interne, la ligne **Audits** ouvre les audits, le programme d'audit, les demandes
+de preuves des auditeurs et l'échantillonnage de certification ; les constats de certification
+demandent aussi **Non-conformités et amélioration**, et les preuves des mesures **Gouvernance de la
+sécurité (SMSI)**. Sans la ligne **Personnel et
+sensibilisation**, le programme d'audit montre la qualification de chaque auditeur, sans le détail
+de ses formations. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
+(SMSI)**.
+
+Pour le responsable qualité, la ligne **Non-conformités et amélioration** ouvre les
+non-conformités et leurs actions correctives, le stock d'écarts, les objectifs de sécurité et les
+revues de direction. Sans elle, les constats d'un audit et les non-conformités rattachées à une
+liste de contrôle, à un contrôle physique ou à un test de mesure ne sont plus montrés ailleurs non
+plus. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité (SMSI)**.
+
+Pour le rédacteur des politiques, la ligne **Politiques et procédures** ouvre les politiques,
+leurs modèles et leurs approbations, les campagnes de prise de connaissance, les procédures
+d'exploitation et les applications approuvées. Les approbateurs et les personnes invitées à prendre
+connaissance d'une politique n'en ont pas besoin. À la mise à jour, cette ligne reprend les cases
+de **Gouvernance de la sécurité (SMSI)**.

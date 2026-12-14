@@ -77,7 +77,10 @@ class MySpace extends CommonGLPI
             || (bool) Session::haveRight('plugin_grcmanager_sensitive', READ)
             // Issue #1481 : le registre des risques et les risques fournisseurs ont leur propre droit.
             || (bool) Session::haveRight(SectionRights::RISK, READ)
-            || (bool) Session::haveRight(SectionRights::SUPPLIER, READ);
+            || (bool) Session::haveRight(SectionRights::SUPPLIER, READ)
+            || (bool) Session::haveRight(SectionRights::AUDIT, READ)
+            || (bool) Session::haveRight(SectionRights::IMPROVEMENT, READ)
+            || (bool) Session::haveRight(SectionRights::POLICY, READ);
         if (!$hasRight && self::pendingCount() === 0) {
             return false;
         }

@@ -1088,15 +1088,18 @@ class ControlTest extends ControlTestBase
             'datatype' => 'text',
         ];
 
-        $tab[] = [
-            'id'            => 8,
-            'table'         => Nonconformity::getTable(),
-            'field'         => 'title',
-            'name'          => Nonconformity::getTypeName(1),
-            'datatype'      => 'itemlink',
-            'itemlink_type' => Nonconformity::class,
-            'massiveaction' => false,
-        ];
+        // Issue #1481 : titre de la non-conformité ouverte, sous le droit de sa rubrique.
+        if (Nonconformity::canView()) {
+            $tab[] = [
+                'id'            => 8,
+                'table'         => Nonconformity::getTable(),
+                'field'         => 'title',
+                'name'          => Nonconformity::getTypeName(1),
+                'datatype'      => 'itemlink',
+                'itemlink_type' => Nonconformity::class,
+                'massiveaction' => false,
+            ];
+        }
 
         // Issue #607 : relecture du test.
         $tab[] = [

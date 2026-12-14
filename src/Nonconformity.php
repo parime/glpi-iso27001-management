@@ -56,7 +56,7 @@ use Session;
  */
 class Nonconformity extends NonconformityBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /**
      * GLPI notification event name (see inc/notificationtargetnonconformity.class.php and
