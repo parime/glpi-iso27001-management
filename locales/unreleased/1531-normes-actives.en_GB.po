@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/ActiveStandards.php
+msgid "ISO/IEC 27001: information security (ISMS)"
+msgstr "ISO/IEC 27001: information security (ISMS)"
+
+#: src/ActiveStandards.php
+msgid "Risks, controls, Annex A and statement of applicability, security incidents."
+msgstr "Risks, controls, Annex A and statement of applicability, security incidents."
+
+#: src/ActiveStandards.php
+msgid "ISO 9001: quality"
+msgstr "ISO 9001: quality"
+
+#: src/ActiveStandards.php
+msgid "Quality management system. Its own registers will come in later versions."
+msgstr "Quality management system. Its own registers will come in later versions."
+
+#: src/ActiveStandards.php
+msgid "ISO 14001: environment"
+msgstr "ISO 14001: environment"
+
+#: src/ActiveStandards.php
+msgid "Environmental management system. Its own registers will come in later versions."
+msgstr "Environmental management system. Its own registers will come in later versions."
+
+#: src/ActiveStandards.php
+msgid "ISO 45001: occupational health and safety"
+msgstr "ISO 45001: occupational health and safety"
+
+#: src/ActiveStandards.php
+msgid "Occupational health and safety management system. Its own registers will come in later versions."
+msgstr "Occupational health and safety management system. Its own registers will come in later versions."
+
+#: src/ActiveStandards.php
+msgid "TAPA: supply chain security"
+msgstr "TAPA: supply chain security"
+
+#: src/ActiveStandards.php
+msgid "Security of goods in storage and transport. Its own requirements will come in later versions."
+msgstr "Security of goods in storage and transport. Its own requirements will come in later versions."
+
+#: src/ActiveStandards.php
+msgid "GDPR: personal data protection"
+msgstr "GDPR: personal data protection"
+
+#: src/ActiveStandards.php
+msgid "Record of processing activities, data subject requests, data breaches and impact assessments."
+msgstr "Record of processing activities, data subject requests, data breaches and impact assessments."
+
+#: src/Config/Block/ActiveStandardsBlock.php
+msgid "Keep at least one standard active. Nothing was changed."
+msgstr "Keep at least one standard active. Nothing was changed."
+
+#: templates/config/blocks/_active_standards.html.twig
+msgid "Active standards"
+msgstr "Active standards"
+
+#: templates/config/blocks/_active_standards.html.twig
+msgid "Choose the management systems handled by GRC Manager in this GLPI. The pages, dashboard cards and automatic actions of a standard that is not active are no longer offered. No data is deleted: activating the standard again brings everything back."
+msgstr "Choose the management systems handled by GRC Manager in this GLPI. The pages, dashboard cards and automatic actions of a standard that is not active are no longer offered. No data is deleted: activating the standard again brings everything back."
+
+#: templates/config/blocks/_active_standards.html.twig
+msgid "Standards handled by the plugin (at least one)"
+msgstr "Standards handled by the plugin (at least one)"
+
+#: templates/config/blocks/_active_standards.html.twig
+msgctxt "feminine"
+msgid "Not active"
+msgstr "Not active"
