@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Matrice de controle d'acces de bout en bout (vraies requetes HTTP, vraie session GLPI).
 #
-# Usage : access-matrix.sh <url GLPI> <none|reader|limited|admin> <login> <mot de passe> <json de setup.php>
+# Usage : access-matrix.sh <url GLPI> <none|reader|limited|admin> <login> <mot de passe> <json de setup.php, ou @fichier qui le contient>
 #   limited : gestionnaire limite a l'entite A -> rien de l'entite B (incident, campagne, contrat,
 #             ordinateur), ni lu ni modifie ; ses enregistrements ne touchent pas aux liens vers B
 #   none    : aucun droit sur le plugin -> chaque page refusee, aucune creation possible
@@ -13,6 +13,8 @@
 # `setup.php risk-links|soa-approvers` autour de ce script.
 set -u
 BASE=$1 ROLE=$2 LOGIN=$3 PASSWORD=$4 IDS=$5
+# @chemin : JSON lu dans un fichier, trop gros pour un argument (security-e2e.sh, issue #1481).
+if [[ $IDS == @* ]]; then IDS=$(< "${IDS#@}"); fi
 JAR=$(mktemp)
 FAIL=0
 id() { jq -r ".$1" <<< "$IDS"; }

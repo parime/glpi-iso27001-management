@@ -29,7 +29,12 @@ browser() {
   docker run --rm --network "container:$C" --ipc=host -v "$PWD:/w:ro" -w /w "$PLAYWRIGHT_IMAGE" \
     sh -c 'pip install --quiet --disable-pip-version-check playwright==1.57.0 && exec python "$@"' sh "$@"
 }
-matrix() { bash tests/security/access-matrix.sh "$BASE" "$@"; }
+# Issue #1481 : le JSON du jeu de donnees depasse 128 Ko (listes de pages des profils limites a une
+# rubrique), la limite de Linux pour un argument : la matrice le lit dans un fichier (@chemin), et
+# les autres etapes recoivent le JSON sans ces listes (cles en _pages), dont elles n'ont pas besoin.
+IDS_FILE=$(mktemp)
+matrix() { printf '%s' "${@: -1}" > "$IDS_FILE"; bash tests/security/access-matrix.sh "$BASE" "${@:1:$#-1}" "@$IDS_FILE"; }
+slim() { jq -c 'with_entries(select(.key | endswith("_pages") | not))' <<< "$1"; }
 
 case $STEP in
   matrix)
@@ -94,12 +99,12 @@ case $STEP in
     matrix admin glpi glpi "$ids"
     ;;
   xss)
-    ids=$(setup)
+    ids=$(slim "$(setup)")
     xss=$(setup xss "$ids")
     bash tests/security/xss-check.sh "$BASE" "$ids" "$xss"
     ;;
   js) browser tests/security/js-errors.py "$BROWSER_BASE" front ;;
-  edit) browser tests/security/edit-scenarios.py "$BROWSER_BASE" "$(setup)" ;;
+  edit) browser tests/security/edit-scenarios.py "$BROWSER_BASE" "$(slim "$(setup)")" ;;
   # Issue #1050 : anciennes adresses et anciennes ancres de la configuration, en super-admin puis
   # en lecteur de l'entite A (jeu de donnees de setup.php).
   old-urls)
