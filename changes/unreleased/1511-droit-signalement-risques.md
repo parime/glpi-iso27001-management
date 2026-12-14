@@ -11,3 +11,10 @@
   seul droit) ; une mise à jour ne revient jamais sur ce réglage. Un profil créé plus tard n'a pas
   le droit tant qu'on ne le lui donne pas. Chacun voit toujours ses propres signalements, quelle que
   soit l'entité active ; le périmètre des entités reste celui de GLPI.
+
+### Fixed
+
+- **Plugin désactivé après une réinstallation** (issue #1511). Une requête de GLPI (tâche
+  planifiée) qui démarrait entre la désinstallation et la réinstallation du plugin lisait la table
+  de configuration des incidents de sécurité, absente à ce moment : l'erreur faisait désactiver le
+  plugin. Les menus reprennent désormais les réglages par défaut tant que la table n'existe pas.
