@@ -14,7 +14,8 @@
  #}
 {# Issue #872 : « Mes signalements de risques ». Formulaire de signalement ouvert à toute personne
    connectée, puis ses propres signalements avec la décision du tri. Ni le registre des risques ni le
-   risque retenu ne sont montrés. #}
+   risque retenu ne sont montrés. Issue #1511 : le formulaire exige la création du droit dédié ; avec
+   la seule lecture, la personne suit ses signalements sans pouvoir en déposer. #}
 <div class="container-fluid my-2 grcmanager-myspace">
    <div class="card mb-3" id="grc-reportedrisk-form">
       <div class="card-header">
@@ -32,6 +33,7 @@
          <div class="alert alert-warning small">
             <i class="ti ti-alert-triangle me-1"></i>{{ __('An incident is happening right now (virus, intrusion, data leak)? Do not wait: contact the help desk immediately.', 'grcmanager') }}
          </div>
+         {% if can_submit %}
          <form method="post" action="{{ action }}">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
             <div class="mb-3">
@@ -55,6 +57,11 @@
             </fieldset>
             <button type="submit" name="report" value="1" class="btn btn-primary"><i class="ti ti-send me-1"></i>{{ __('Send my report', 'grcmanager') }}</button>
          </form>
+         {% else %}
+         <div class="alert alert-info mb-0" id="grc-reportedrisk-readonly">
+            <i class="ti ti-lock me-1"></i>{{ __('Your profile lets you follow your reports, not send new ones. If you need to report a risk, ask your GLPI administrator.', 'grcmanager') }}
+         </div>
+         {% endif %}
       </div>
    </div>
 
