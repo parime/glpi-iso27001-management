@@ -146,7 +146,9 @@ final class SecuredDashboardCards
         if (self::isControlCard($name)) {
             // Issue #1481 : SoA, preuves des mesures et tests en retard, sous le droit de la rubrique
             // « Mesures de sécurité (SoA) ».
+            // Issue #1529 : les cartes de la SoA demandent aussi l'accès au SMSI.
             return (bool) \GlpiPlugin\Grcmanager\Control::canView()
+                && (!str_starts_with($name, 'soa') || (bool) \GlpiPlugin\Grcmanager\SoaVersion::canView())
                 && ($name !== 'wazuhCoverage' || WazuhEvidenceProvider::isAvailable())
                 && self::frameworkAvailable($name, FrameworkConfig::enabled());
         }

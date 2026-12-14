@@ -9,7 +9,8 @@
  *   chaque profil du jeu de données reçoit la valeur du droit que la rubrique suivait, comme à la
  *   mise à jour ;
  * - crée (ou retrouve) le profil $profileName avec la seule lecture de la rubrique, et son compte
- *   $login dans l'entité $entity ;
+ *   $login dans l'entité $entity ; issue #1529 : avec l'accès au SMSI, la norme de toutes les
+ *   données du jeu de test, et aucune autre norme ;
  * - renvoie l'identifiant du compte et, pour chaque page des rubriques de menu (clé menu_pages),
  *   « open » vrai si le profil l'ouvre avec ses seuls droits (hors pages ouvertes à toute session).
  */
@@ -18,6 +19,7 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SectionRightsTables;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\StandardRights;
 
 return static function (
     string $right,
@@ -33,7 +35,7 @@ return static function (
     $DB->delete('glpi_profilerights', ['name' => $right]);
     SectionRightsTables::create($right);
 
-    $rights = array_fill_keys(SectionRights::names(), 0) + [
+    $rights = array_fill_keys(SectionRights::names(), 0) + array_fill_keys(StandardRights::names(), 0) + [
         Installer::RIGHT_NAME                => 0,
         Installer::SENSITIVE_RIGHT           => 0,
         Installer::GDPR_RIGHT                => 0,
@@ -41,6 +43,7 @@ return static function (
         'plugin_grcmanager_securityincident' => 0,
     ];
     $rights[$right] = READ;
+    $rights[StandardRights::ISO27001] = READ;
     $profile = (int) $profileId($profileName, $rights);
     $session = ['id' => $profile, 'interface' => 'central']
         + array_map('intval', ProfileRight::getProfileRights($profile));

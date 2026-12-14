@@ -1,0 +1,5 @@
+# Issue #1529 : droits par norme. Une installation neuve n'active que le SMSI : l'accès aux autres normes n'est affiché dans l'onglet GRC Manager des profils qu'une fois la norme activée ; vérifié par tests/Integration/StandardRightsTest.php.
+profile-right plugin_grcmanager_std_iso9001 : accès à une norme (issue #1529), proposé dans l'onglet GRC Manager des profils dès que la norme est active (issue #1531) ; rien à attribuer tant que ses écrans sont fermés.
+profile-right plugin_grcmanager_std_iso14001 : accès à une norme (issue #1529), proposé dans l'onglet GRC Manager des profils dès que la norme est active (issue #1531) ; rien à attribuer tant que ses écrans sont fermés.
+profile-right plugin_grcmanager_std_iso45001 : accès à une norme (issue #1529), proposé dans l'onglet GRC Manager des profils dès que la norme est active (issue #1531) ; rien à attribuer tant que ses écrans sont fermés.
+profile-right plugin_grcmanager_std_tapa : accès à une norme (issue #1529), proposé dans l'onglet GRC Manager des profils dès que la norme est active (issue #1531) ; rien à attribuer tant que ses écrans sont fermés.

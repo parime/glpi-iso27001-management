@@ -28,3 +28,16 @@ d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus 
 les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **Gouvernance, risques
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
+
+## Donner l'accès à une norme
+
+Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
+**Norme : ...** avec une seule case **Accès**. Elle limite le profil aux écrans et aux données des
+normes cochées ; ce qu'il peut y faire (lire, créer, modifier, supprimer) suit toujours les lignes
+des rubriques. Par exemple, un profil qui a la rubrique **Mesures de sécurité (SoA)** sans l'accès
+au SMSI voit les mesures, mais pas la Déclaration d'applicabilité, propre à ISO/IEC 27001. Le RGPD
+garde sa ligne **Protection des données personnelles**.
+
+À la mise à jour, chaque profil qui avait déjà un accès au module reçoit l'accès au SMSI ; aucune
+autre norme n'est donnée, sauf au Super-Admin. Cochez l'accès ISO 9001 pour votre responsable
+qualité, par exemple.

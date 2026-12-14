@@ -1,0 +1,124 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Grcmanager;
+
+use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+use Session;
+
+/**
+ * Issue #1529 : droits par norme (système de management), réglés par profil dans l'onglet GRC
+ * Manager des profils.
+ *
+ * Le droit d'une norme est un périmètre, pas un droit d'action : une seule case « Accès » (READ).
+ * Les actions (lire, créer, modifier, supprimer) restent portées par le droit de la rubrique
+ * (SectionRights) ou par le droit dédié de l'écran. Un écran propre à une norme exige les deux :
+ * le droit de son écran et l'accès à sa norme, en plus de la norme active (issue #1531).
+ *
+ * Le RGPD garde son droit existant (Installer::GDPR_RIGHT), qui sert à la fois de périmètre et de
+ * droit d'action pour ses registres.
+ *
+ * À leur création (Install\StandardRightsTables), l'accès au SMSI est donné à chaque profil qui avait
+ * déjà un accès au module ; les autres normes ne sont données à personne, sauf au Super-Admin : toutes
+ * les données existantes relèvent du SMSI, personne ne gagne ni ne perd un accès.
+ */
+final class StandardRights
+{
+    public const ISO27001 = 'plugin_grcmanager_std_iso27001';
+    public const ISO9001 = 'plugin_grcmanager_std_iso9001';
+    public const ISO14001 = 'plugin_grcmanager_std_iso14001';
+    public const ISO45001 = 'plugin_grcmanager_std_iso45001';
+    public const TAPA = 'plugin_grcmanager_std_tapa';
+
+    /** Droit de périmètre de chaque norme, dans l'ordre de StandardRules::KNOWN. */
+    private const RIGHTS = [
+        StandardRules::ISO27001 => self::ISO27001,
+        StandardRules::ISO9001  => self::ISO9001,
+        StandardRules::ISO14001 => self::ISO14001,
+        StandardRules::ISO45001 => self::ISO45001,
+        StandardRules::TAPA     => self::TAPA,
+        StandardRules::GDPR     => Installer::GDPR_RIGHT,
+    ];
+
+    /** Droit de périmètre de la norme $standard ('' si la norme est inconnue). */
+    public static function rightOf(string $standard): string
+    {
+        return self::RIGHTS[$standard] ?? '';
+    }
+
+    /**
+     * Droits créés pour les normes (sans celui du RGPD, qui existait déjà) : installation, tests.
+     *
+     * @return list<string>
+     */
+    public static function names(): array
+    {
+        return [self::ISO27001, self::ISO9001, self::ISO14001, self::ISO45001, self::TAPA];
+    }
+
+    /**
+     * Vrai si la norme $standard est active et si la session y a accès.
+     */
+    public static function has(string $standard): bool
+    {
+        $right = self::rightOf($standard);
+
+        return $right !== ''
+            && ActiveStandards::isActive($standard)
+            && (bool) Session::haveRight($right, READ);
+    }
+
+    /**
+     * Normes actives auxquelles la session a accès, dans l'ordre de StandardRules::KNOWN.
+     *
+     * @return list<string>
+     */
+    public static function granted(): array
+    {
+        return array_values(array_filter(
+            StandardRules::KNOWN,
+            static fn (string $standard): bool => self::has($standard)
+        ));
+    }
+
+    /**
+     * Lignes de l'onglet des profils : une case « Accès » par norme. Les normes inactives sont
+     * retirées par ActiveStandards::filterRightsRows(), comme le RGPD (issue #1531).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function profileRows(): array
+    {
+        $rows = [];
+        foreach (self::names() as $right) {
+            $standard = (string) array_search($right, self::RIGHTS, true);
+            $rows[] = [
+                'rights' => [READ => ['short' => __('Access', 'grcmanager'), 'long' => __(
+                    'Access the screens and data of this standard (actions follow the section rights)',
+                    'grcmanager'
+                )]],
+                'label'  => sprintf(__('Standard: %s', 'grcmanager'), ActiveStandards::label($standard)),
+                'field'  => $right,
+            ];
+        }
+
+        return $rows;
+    }
+}

@@ -18,7 +18,8 @@
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 
 // Issue #1531 : page propre à ISO 27001, refusée avec un message clair tant que la norme n'est pas active.
-\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(\GlpiPlugin\Grcmanager\SoaVersion::class);
+// Issue #1529 : l'accès à la norme est vérifié plus bas, un approbateur désigné n'ayant souvent aucun droit.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkActive(\GlpiPlugin\Grcmanager\SoaVersion::activeStandard());
 
 global $CFG_GLPI;
 
@@ -27,12 +28,14 @@ global $CFG_GLPI;
 // approbateur désigné de la version (vérifié par \GlpiPlugin\Grcmanager\SoaVersion::answer()). Un
 // membre de la direction n'a souvent aucun droit sur le plugin : un approbateur qui a une version
 // en attente accède quand même à cette page, limitée à ses propres versions à approuver.
-$canRead   = Session::haveRight(\GlpiPlugin\Grcmanager\SoaVersion::$rightname, READ);
+// Issue #1529 : lire la SoA demande aussi l'accès au SMSI (SoaVersion::canView()).
+$canRead   = (bool) \GlpiPlugin\Grcmanager\SoaVersion::canView();
 $myPending = \GlpiPlugin\Grcmanager\SoaVersion::pendingForUser((int) Session::getLoginUserID());
 // Issue #618 : versions qui attendent un approbateur absent que l'utilisateur remplace.
 $onBehalf = \GlpiPlugin\Grcmanager\SoaVersion::pendingOnBehalf((int) Session::getLoginUserID());
 $myPending = array_merge($myPending, $onBehalf);
 if (!$canRead && $myPending === []) {
+    \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(\GlpiPlugin\Grcmanager\SoaVersion::class);
     Session::checkRight(\GlpiPlugin\Grcmanager\SoaVersion::$rightname, READ);
 }
 
@@ -64,6 +67,7 @@ if (isset($_GET['pdf'])) {
 }
 
 if (isset($_POST['request_approval'])) {
+    \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(\GlpiPlugin\Grcmanager\SoaVersion::class);
     Session::checkRight(\GlpiPlugin\Grcmanager\SoaVersion::$rightname, UPDATE);
     $id = \GlpiPlugin\Grcmanager\SoaVersion::requestApproval(
         array_map('intval', (array) ($_POST['approvers'] ?? [])),
@@ -154,7 +158,7 @@ foreach ($historyRows as $row) {
     ];
 }
 
-$canRequest = Session::haveRight(\GlpiPlugin\Grcmanager\SoaVersion::$rightname, UPDATE);
+$canRequest = (bool) \GlpiPlugin\Grcmanager\SoaVersion::canUpdate();
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/soa_approval.html.twig', [
     'state'          => $state,
