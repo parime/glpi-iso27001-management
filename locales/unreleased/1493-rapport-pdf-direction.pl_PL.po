@@ -39,8 +39,11 @@ msgstr "Zapytania NVD"
 msgid "No history yet: the remediation follow-up records each vulnerability from its first detection."
 msgstr "Brak historii: śledzenie usuwania rejestruje każdą podatność od jej pierwszego wykrycia."
 
-msgid "Detected"
-msgstr "Wykryte"
+msgid "Detected in the month"
+msgstr "Wykryte w miesiącu"
+
+msgid "Fixed in the month"
+msgstr "Usunięte w miesiącu"
 
 msgid "Still open at the end of the month"
 msgstr "Nadal otwarte na koniec miesiąca"

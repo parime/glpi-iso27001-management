@@ -39,8 +39,11 @@ msgstr "Requêtes NVD"
 msgid "No history yet: the remediation follow-up records each vulnerability from its first detection."
 msgstr "Pas encore d'historique : le suivi des corrections enregistre chaque vulnérabilité dès sa première détection."
 
-msgid "Detected"
-msgstr "Détectées"
+msgid "Detected in the month"
+msgstr "Détectées dans le mois"
+
+msgid "Fixed in the month"
+msgstr "Corrigées dans le mois"
 
 msgid "Still open at the end of the month"
 msgstr "Encore ouvertes à la fin du mois"
