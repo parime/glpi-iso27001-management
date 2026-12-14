@@ -49,6 +49,8 @@ use GlpiPlugin\Grcmanager\Waiver;
  */
 final class SectionRightsControlTest extends GrcmanagerIntegrationTestCase
 {
+    use SectionRightMigrationChecks;
+
     /** Classes déclarant le droit de la rubrique. */
     private const SECTION = [
         Control::class, SoaScoping::class, ControlBlocker::class, ControlTest::class, SoaVersion::class,
@@ -60,8 +62,6 @@ final class SectionRightsControlTest extends GrcmanagerIntegrationTestCase
     private const CONTROL_CARDS = [
         'soaReviewedCount', 'soaByApplicability', 'evidencesToRenewCount', 'overdueControlTests',
     ];
-
-    use SectionRightMigrationChecks;
 
     /** @var array<string, mixed>|null */
     private ?array $profileBackup = null;
