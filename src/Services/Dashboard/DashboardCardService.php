@@ -548,19 +548,8 @@ final class DashboardCardService
      */
     public static function trainingCompletionRate(array $params = []): array
     {
-        global $DB;
-
-        $eligible = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['completion_status' => ['<>', 'exempted']],
-        ])->current()['c'];
-
-        $completed = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['completion_status' => 'completed'],
-        ])->current()['c'];
+        $eligible = self::countParticipations(['links.completion_status' => ['<>', 'exempted']]);
+        $completed = self::countParticipations(['links.completion_status' => 'completed']);
 
         $rate = $eligible > 0 ? (int) round(($completed / $eligible) * 100) : 0;
 
@@ -581,19 +570,8 @@ final class DashboardCardService
      */
     public static function trainingPassRate(array $params = []): array
     {
-        global $DB;
-
-        $assessed = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['assessment_result' => ['<>', 'not_applicable']],
-        ])->current()['c'];
-
-        $passed = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['assessment_result' => 'passed'],
-        ])->current()['c'];
+        $assessed = self::countParticipations(['links.assessment_result' => ['<>', 'not_applicable']]);
+        $passed = self::countParticipations(['links.assessment_result' => 'passed']);
 
         $rate = $assessed > 0 ? (int) round(($passed / $assessed) * 100) : 0;
         $label = $params['label'] ?? __('Pass rate of assessed training sessions', 'grcmanager');
@@ -613,6 +591,29 @@ final class DashboardCardService
             'label' => $label,
             'icon' => 'ti ti-certificate',
         ];
+    }
+
+    /**
+     * Issue #1513 : participations aux formations des entités de la session (la formation porte
+     * l'entité), comme trainingOverdueRenewalCount() ; les taux ne comptent plus celles des autres
+     * entités.
+     *
+     * @param array<string, mixed> $where
+     */
+    private static function countParticipations(array $where): int
+    {
+        global $DB;
+
+        return (int) $DB->request([
+            'COUNT'      => 'c',
+            'FROM'       => 'glpi_plugin_grcmanager_trainings_users AS links',
+            'INNER JOIN' => [
+                'glpi_plugin_grcmanager_trainings AS t' => [
+                    'FKEY' => ['links' => 'plugin_grcmanager_trainings_id', 't' => 'id'],
+                ],
+            ],
+            'WHERE'      => array_merge($where, \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('t')),
+        ])->current()['c'];
     }
 
     /**
@@ -700,11 +701,12 @@ final class DashboardCardService
         $count = (int) $DB->request([
             'COUNT' => 'c',
             'FROM'  => 'glpi_plugin_grcmanager_policies',
-            'WHERE' => [
+            // Issue #1513 : politiques des entités de la session, comme la liste des politiques.
+            'WHERE' => array_merge([
                 'status' => ['<>', 'archived'],
                 new QueryExpression('next_review_date IS NOT NULL'),
                 new QueryExpression('next_review_date <= DATE_ADD(CURDATE(), INTERVAL 30 DAY)'),
-            ],
+            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_policies')),
         ])->current()['c'];
 
         return [
@@ -723,6 +725,7 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_policies',
+            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_policies'),
             'GROUPBY' => 'status',
         ]);
 
