@@ -67,12 +67,29 @@ return static function (
         }
     };
 
+    // Entrée d'une rubrique à page d'accueil (front/section.php) : ouverte avec la page parente ou
+    // avec un seul de ses écrans, par exemple les dérogations, rangées sous « Risques », pour le
+    // profil des mesures ; chaque écran est jugé comme ci-dessus.
+    $entryOpens = static function (string $key) use ($opens): bool {
+        $section = str_contains($key, '#') || !class_exists($key) ? null : Sections::sectionOf($key);
+        if ($section === null || !$section::hub() || $opens($key)) {
+            return $opens($key);
+        }
+        foreach (Sections::pages($key) as $page => $options) {
+            if ((bool) ($options['active'] ?? true) && $opens((string) $page)) {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
     return [
         'user'  => (int) $userId($login, $entity, $profile),
         'pages' => array_map(
             static fn (array $page): array => [
                 'url'  => $page['url'],
-                'open' => !$page['none'] && $opens((string) $page['key']),
+                'open' => !$page['none'] && $entryOpens((string) $page['key']),
                 'none' => (bool) $page['none'],
                 'menu' => !$page['sub'] && !str_contains((string) $page['key'], '#'),
             ],

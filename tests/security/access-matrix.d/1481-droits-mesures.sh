@@ -15,16 +15,22 @@ if [ "$ROLE" = reader ]; then
   JAR=$(mktemp)
   expect "profil mesures seules : connexion" 0 "$(section_only_login iso-mesures; echo $?)"
 
+  # Derogations (rubrique Risques) et preuves des mesures (rubrique Audits) : la page d'accueil de
+  # ces rubriques s'ouvre avec ces seuls ecrans ; leurs registres restent refuses.
   for p in control.php "control.form.php?id=$(id control)" controltest.php controlblocker.php soascoping.php \
-    waiver.php evidence.php coveragerule.php "section.php?section=control"; do
+    waiver.php evidence.php coveragerule.php "section.php?section=control" "section.php?section=audit" \
+    "section.php?section=risk"; do
     expect "profil mesures seules : front/$p" 200 "$(code "$P/$p")"
   done
   for p in risk.php audit.php policy.php nonconformity.php training.php config.php \
-    "audit.form.php?id=$(id audit)" "section.php?section=audit" "section.php?section=policy" \
+    "audit.form.php?id=$(id audit)" "section.php?section=policy" \
     "section.php?section=improvement"; do
     expect "profil mesures seules : front/$p refusee" 403 "$(code "$P/$p")"
   done
   section_only_menu_pages "profil mesures seules" control_rights_pages "$P/control.php"
+  risk_hub=$(body "$P/section.php?section=risk")
+  contains "profil mesures seules : accueil Risques, derogations" "waiver.php" oui "$risk_hub"
+  contains "profil mesures seules : accueil Risques, sans le registre" "front/risk.php\"" non "$risk_hub"
 
   expect "profil mesures seules : modifier une mesure" 403 \
     "$(code -d "update=1&id=$(id control)&justification=Securite&_glpi_csrf_token=$(csrf)" "$P/control.form.php")"
