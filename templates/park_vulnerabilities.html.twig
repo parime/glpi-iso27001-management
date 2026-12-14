@@ -19,8 +19,11 @@
 <div class="container-fluid">
    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <h2 class="mb-0"><i class="ti ti-bug me-1"></i>{{ __('Fleet vulnerabilities', 'grcmanager') }}</h2>
+      {# Issue #1493 : rapport PDF pour la direction, avec les filtres affichés. #}
+      {% set pdf_query = {'export': 'pdf'}|merge(priority_only ? {'priority': 1} : {})|merge(overdue_only ? {'overdue': 1} : {}) %}
+      <a class="btn btn-outline-secondary ms-auto" href="{{ action }}?{{ pdf_query|url_encode }}" id="grc-park-pdf" title="{{ __('Fleet state, what to do first, the most severe vulnerabilities and the software requiring an action, with the filters shown. To file as evidence for control A.8.8.', 'grcmanager') }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF report for management', 'grcmanager') }}</a>
       {% if can_update and summary.enabled %}
-         <form method="post" action="{{ action }}" class="d-inline ms-auto">
+         <form method="post" action="{{ action }}" class="d-inline">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
             <button type="submit" name="sync_now" value="1" class="btn btn-outline-secondary" title="{{ __('Checks two pending versions right away; the automatic action checks the others.', 'grcmanager') }}"><i class="ti ti-refresh me-1"></i>{{ __('Check now', 'grcmanager') }}</button>
          </form>
