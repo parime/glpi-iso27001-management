@@ -21,9 +21,9 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Export\OdsWriter;
-use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterExport;
-use GlpiPlugin\Grcmanager\Services\Privacy\RegisterActors;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\CnilRegisterExport;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\RegisterActorsStore;
 
 // Issue #375 : export du registre des traitements (article 30), à la demande et jamais persisté.
 // Seules les fiches des entités de la session ; les éléments liés que la personne ne peut pas lire
@@ -96,9 +96,9 @@ $html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/processing_regi
         'dpo'     => ProcessingActivity::dpoContact(),
     ],
     // Issue #1494 : responsable, représentant et DPO de la fiche de l'entité (modèle de la CNIL).
-    'actors'             => RegisterActors::effective(Session::getActiveEntity()),
-    'actor_roles'        => RegisterActors::roleLabels(),
-    'actor_fields'       => RegisterActors::fieldLabels(),
+    'actors'             => RegisterActorsStore::effective(Session::getActiveEntity()),
+    'actor_roles'        => RegisterActorsStore::roleLabels(),
+    'actor_fields'       => RegisterActorsStore::fieldLabels(),
     'columns'            => $columns,
     'rows'               => $rows,
 ]);

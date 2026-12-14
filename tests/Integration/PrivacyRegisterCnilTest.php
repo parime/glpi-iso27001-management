@@ -22,9 +22,10 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use GlpiPlugin\Grcmanager\Config\Block\PrivacyRegisterActorsBlock;
 use GlpiPlugin\Grcmanager\Install\PrivacyRegisterTables;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
-use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterExport;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\CnilRegisterExport;
 use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterLayout;
 use GlpiPlugin\Grcmanager\Services\Privacy\RegisterActors;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\RegisterActorsStore;
 
 /**
  * Issue #1494 : registre des traitements au format du modèle de la CNIL (acteurs par entité, champs
@@ -53,24 +54,24 @@ final class PrivacyRegisterCnilTest extends GrcmanagerIntegrationTestCase
             'controller' => ['lastname' => 'Martin', 'firstname' => 'Alice', 'email' => 'direction@example.org'],
             'dpo'        => ['lastname' => 'Durand', 'company' => 'Cabinet fictif'],
         ]);
-        $changes = RegisterActors::save($parent, $input['values']);
+        $changes = RegisterActorsStore::save($parent, $input['values']);
         $this->assertContains('controller.lastname', $changes);
         $this->assertContains('dpo.company', $changes);
         $this->assertNotContains('representative.lastname', $changes);
-        $this->assertSame([], RegisterActors::save($parent, $input['values']), 'Rien ne change au second envoi');
+        $this->assertSame([], RegisterActorsStore::save($parent, $input['values']), 'Rien ne change au second envoi');
 
-        $this->assertSame('Martin', RegisterActors::forEntity($parent)['controller']['lastname']);
-        $this->assertTrue(RegisterActors::isEmpty(RegisterActors::forEntity($child)['controller']));
+        $this->assertSame('Martin', RegisterActorsStore::forEntity($parent)['controller']['lastname']);
+        $this->assertTrue(RegisterActors::isEmpty(RegisterActorsStore::forEntity($child)['controller']));
 
-        RegisterActors::save($child, RegisterActors::sanitize(['dpo' => ['lastname' => 'Petit']])['values']);
-        $effective = RegisterActors::effective($child);
+        RegisterActorsStore::save($child, RegisterActors::sanitize(['dpo' => ['lastname' => 'Petit']])['values']);
+        $effective = RegisterActorsStore::effective($child);
         $this->assertSame('Petit', $effective['dpo']['lastname']);
         $this->assertSame('Martin', $effective['controller']['lastname'], 'Responsable repris de l\'entité parente');
 
         // Fiche vidée : ses lignes sont supprimées, la fiche parente s'applique de nouveau.
-        RegisterActors::save($child, RegisterActors::sanitize([])['values']);
+        RegisterActorsStore::save($child, RegisterActors::sanitize([])['values']);
         $this->assertSame(0, countElementsInTable(PrivacyRegisterTables::ACTORS, ['entities_id' => $child]));
-        $this->assertSame('Durand', RegisterActors::effective($child)['dpo']['lastname']);
+        $this->assertSame('Durand', RegisterActorsStore::effective($child)['dpo']['lastname']);
     }
 
     public function testWorkbookFollowsTheCnilModel(): void

@@ -29,14 +29,16 @@ namespace GlpiPlugin\Grcmanager\Services\Privacy;
  * catégories de données, données sensibles, personnes concernées, destinataires, mesures de
  * sécurité, transferts hors UE), aux mêmes lignes et colonnes.
  *
- * Les libellés sont traduits par l'appelant (CnilRegisterExport::labels()) ; une clé absente est
- * écrite telle quelle.
+ * Les libellés sont traduits par l'appelant
+ * (\GlpiPlugin\Grcmanager\Services\PrivacyRegister\CnilRegisterExport::labels()) ; une clé absente
+ * est écrite telle quelle.
  */
 final class CnilRegisterLayout
 {
     public const MODEL_PAGE_URL = 'https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement';
 
-    public const MODEL_FILE_URL = 'https://www.cnil.fr/sites/default/files/atoms/files/registre-traitement-simplifie.ods';
+    public const MODEL_FILE_URL = 'https://www.cnil.fr/sites/default/files/atoms/files/'
+        . 'registre-traitement-simplifie.ods';
 
     /** Date du fichier modèle de la CNIL (métadonnées du classeur et date de mise en ligne). */
     public const MODEL_DATE = '2020-02-18';
@@ -50,7 +52,7 @@ final class CnilRegisterLayout
     /**
      * Feuille « Liste des traitements ».
      *
-     * @param array<string, array<string, string>> $actors  RegisterActors::effective()
+     * @param array<string, array<string, string>> $actors  RegisterActorsStore::effective()
      * @param list<array<string, mixed>>           $records CnilRegisterExport::records()
      * @param array<string, string>                $l       libellés traduits
      * @return list<list<string|null>>
@@ -101,7 +103,7 @@ final class CnilRegisterLayout
      * Fiche de registre d'un traitement, et indices de ses lignes de titre.
      *
      * @param array<string, mixed>                 $record CnilRegisterExport::records()
-     * @param array<string, array<string, string>> $actors RegisterActors::effective() de son entité
+     * @param array<string, array<string, string>> $actors RegisterActorsStore::effective() de son entité
      * @param array<string, string>                $l
      * @return array{rows: list<list<string|null>>, titles: list<int>}
      */
@@ -140,7 +142,10 @@ final class CnilRegisterLayout
             $sheet,
             [self::t($l, 'sheet.recipients'), self::t($l, 'sheet.recipient_type'), null, null, self::t($l, 'details')],
             self::t($l, 'sheet.recipient_n'),
-            array_map(static fn (string $text): array => [null, null, null, $text], self::strings($record['recipients'] ?? []))
+            array_map(
+                static fn (string $text): array => [null, null, null, $text],
+                self::strings($record['recipients'] ?? [])
+            )
         );
         self::numberedSection(
             $sheet,
@@ -213,7 +218,9 @@ final class CnilRegisterLayout
         $details = (string) ($record['data_details'] ?? '');
         foreach (['categories' => 'sheet.categories', 'sensitive' => 'sheet.sensitive'] as $field => $title) {
             $sheet->blank();
-            $sheet->title([self::t($l, $title), self::t($l, 'description'), null, null, self::t($l, 'sheet.retention')]);
+            $sheet->title(
+                [self::t($l, $title), self::t($l, 'description'), null, null, self::t($l, 'sheet.retention')]
+            );
             foreach (self::strings($record[$field] ?? []) as $index => $key) {
                 $description = $field === 'categories' && $index === 0 ? $details : '';
                 $sheet->row([self::t($l, 'data.' . $key), $description, null, null, $retention]);

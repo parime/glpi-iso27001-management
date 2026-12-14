@@ -62,8 +62,8 @@ msgstr "Connection data (IP address, logs, etc.)"
 msgid "Contact details of the data protection officer (DPO)"
 msgstr "Contact details of the data protection officer (DPO)"
 
-msgid "Contact details of the head of the organisation (controller, or its representative if the controller is outside the EU)"
-msgstr "Contact details of the head of the organisation (controller, or its representative if the controller is outside the EU)"
+msgid "Contact details of the head of the organisation (controller, or its representative outside the EU)"
+msgstr "Contact details of the head of the organisation (controller, or its representative outside the EU)"
 
 msgid "Contact details of the representative"
 msgstr "Contact details of the representative"

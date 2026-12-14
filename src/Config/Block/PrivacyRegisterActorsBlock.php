@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterLayout;
 use GlpiPlugin\Grcmanager\Services\Privacy\RegisterActors;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\RegisterActorsStore;
 use Html;
 use Session;
 
@@ -83,10 +84,10 @@ final class PrivacyRegisterActorsBlock extends ConfigBlock
     public static function data(): array
     {
         $entityId = self::selectedEntity($_GET[self::ENTITY_PARAM] ?? null);
-        $own = RegisterActors::forEntity($entityId);
-        $effective = RegisterActors::effective($entityId);
+        $own = RegisterActorsStore::forEntity($entityId);
+        $effective = RegisterActorsStore::effective($entityId);
         $roles = [];
-        foreach (RegisterActors::roleLabels() as $role => $label) {
+        foreach (RegisterActorsStore::roleLabels() as $role => $label) {
             $roles[] = [
                 'key'       => $role,
                 'label'     => $label,
@@ -104,7 +105,7 @@ final class PrivacyRegisterActorsBlock extends ConfigBlock
                 'entity_id'    => $entityId,
                 'entity_name'  => Dropdown::getDropdownName(Entity::getTable(), $entityId),
                 'roles'        => $roles,
-                'fields'       => RegisterActors::fieldLabels(),
+                'fields'       => RegisterActorsStore::fieldLabels(),
                 'form_key'     => RegisterActors::FORM_KEY,
                 'can_edit'     => (bool) Session::haveRight(Installer::GDPR_RIGHT, UPDATE),
                 'model_url'    => CnilRegisterLayout::MODEL_PAGE_URL,
@@ -121,20 +122,24 @@ final class PrivacyRegisterActorsBlock extends ConfigBlock
         Session::checkRight(Installer::GDPR_RIGHT, UPDATE);
         $entityId = (int) ($_POST['entities_id'] ?? -1);
         if ($entityId < 0 || !Session::haveAccessToEntity($entityId)) {
-            Session::addMessageAfterRedirect(htmlescape(__('You do not have access to this entity.', 'grcmanager')), false, ERROR);
+            Session::addMessageAfterRedirect(
+                htmlescape(__('You do not have access to this entity.', 'grcmanager')),
+                false,
+                ERROR
+            );
             Html::redirect(self::url(Session::getActiveEntity()));
 
             return true;
         }
         $result = RegisterActors::sanitize($_POST[RegisterActors::FORM_KEY] ?? []);
-        $changes = RegisterActors::save($entityId, $result['values']);
+        $changes = RegisterActorsStore::save($entityId, $result['values']);
         if ($changes !== []) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', [
                 'register_actors' => $changes,
                 'entities_id'     => $entityId,
             ]);
         }
-        $roles = RegisterActors::roleLabels();
+        $roles = RegisterActorsStore::roleLabels();
         foreach ($result['invalid'] as $role) {
             Session::addMessageAfterRedirect(htmlescape(sprintf(
                 __('%s: the e-mail address is not valid, it was not saved.', 'grcmanager'),

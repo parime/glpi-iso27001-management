@@ -57,7 +57,8 @@ final class OdsWriterTest extends TestCase
         $this->assertStringContainsString('A &amp; B', $xml);
         $this->assertStringContainsString('<text:p>ok</text:p>', $xml);
         $this->assertStringContainsString('table:style-name="grcBold"><text:p>Titre', $xml);
-        $this->assertSame(1, $dom->getElementsByTagNameNS('urn:oasis:names:tc:opendocument:xmlns:table:1.0', 'table')->length);
+        $tableNs = 'urn:oasis:names:tc:opendocument:xmlns:table:1.0';
+        $this->assertSame(1, $dom->getElementsByTagNameNS($tableNs, 'table')->length);
 
         // Classeur sans feuille : une feuille vide reste lisible.
         $empty = new DOMDocument();

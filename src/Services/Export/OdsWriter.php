@@ -193,7 +193,8 @@ final class OdsWriter
             foreach ($this->parts() as $entry => $content) {
                 $archive->addFromString($entry, $content);
                 // Le type MIME est lu sans décompression par les tableurs (OpenDocument, 3.3).
-                $archive->setCompressionName($entry, $entry === 'mimetype' ? ZipArchive::CM_STORE : ZipArchive::CM_DEFLATE);
+                $method = $entry === 'mimetype' ? ZipArchive::CM_STORE : ZipArchive::CM_DEFLATE;
+                $archive->setCompressionName($entry, $method);
             }
             $archive->close();
             $bytes = file_get_contents($path);

@@ -36,7 +36,7 @@ final class CnilSheetBuilder
      */
     public function row(array $cells): void
     {
-        $this->rows[] = array_values($cells);
+        $this->rows[] = $cells;
     }
 
     /**

@@ -19,15 +19,12 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Privacy;
 
-use GlpiPlugin\Grcmanager\Install\PrivacyRegisterTables;
-
 /**
  * Issue #1494 : acteurs en tête du registre des traitements, par entité, comme dans le modèle de la
  * CNIL (onglet « Liste des traitements » et cadre « Acteurs » de chaque fiche) : responsable de
  * traitement, représentant dans l'Union (responsable établi hors UE) et délégué à la protection des
- * données. Une entité sans fiche reprend celle de l'entité parente la plus proche.
- *
- * Les droits (registre RGPD, entité) sont contrôlés par l'appelant.
+ * données. Règles sans dépendance à GLPI (testées unitairement) ; lecture et enregistrement dans
+ * \GlpiPlugin\Grcmanager\Services\PrivacyRegister\RegisterActorsStore.
  */
 final class RegisterActors
 {
@@ -121,50 +118,6 @@ final class RegisterActors
     }
 
     /**
-     * Fiche enregistrée pour l'entité elle-même (valeurs vides pour un rôle non renseigné).
-     *
-     * @return array<string, array<string, string>>
-     */
-    public static function forEntity(int $entityId): array
-    {
-        global $DB;
-
-        $actors = array_fill_keys(self::ROLES, self::blank());
-        if (!$DB->tableExists(PrivacyRegisterTables::ACTORS)) {
-            return $actors;
-        }
-        foreach ($DB->request(['FROM' => PrivacyRegisterTables::ACTORS, 'WHERE' => ['entities_id' => $entityId]]) as $row) {
-            $role = (string) $row['role'];
-            if (!isset($actors[$role])) {
-                continue;
-            }
-            foreach (array_keys(self::FIELDS) as $field) {
-                $actors[$role][$field] = (string) ($row[$field] ?? '');
-            }
-        }
-
-        return $actors;
-    }
-
-    /**
-     * Fiche qui s'applique à l'entité : pour chaque rôle, celle de l'entité, sinon celle de l'entité
-     * parente la plus proche qui le renseigne.
-     *
-     * @return array<string, array<string, string>>
-     */
-    public static function effective(int $entityId): array
-    {
-        $chain = [$entityId];
-        if ($entityId > 0) {
-            $ancestors = array_map('intval', array_values(getAncestorsOf('glpi_entities', $entityId)));
-            // getAncestorsOf() renvoie de la racine vers l'entité : la plus proche en premier.
-            $chain = array_merge($chain, array_reverse($ancestors));
-        }
-
-        return self::pickNearest(array_map(self::forEntity(...), array_values(array_unique($chain))));
-    }
-
-    /**
      * Pour chaque rôle, le premier acteur renseigné dans la liste (de l'entité vers la racine).
      *
      * @param list<array<string, array<string, string>>> $levels
@@ -183,70 +136,5 @@ final class RegisterActors
         }
 
         return $actors;
-    }
-
-    /**
-     * Enregistre la fiche d'une entité (rôle vide : ligne supprimée). Renvoie les champs changés,
-     * sous la forme « rôle.champ », pour le journal d'audit (sans les valeurs).
-     *
-     * @param array<string, array<string, string>> $values sortie de sanitize()
-     * @return list<string>
-     */
-    public static function save(int $entityId, array $values): array
-    {
-        global $DB;
-
-        $before = self::forEntity($entityId);
-        $changes = [];
-        foreach (self::ROLES as $role) {
-            $actor = ($values[$role] ?? []) + self::blank();
-            foreach (array_keys(self::FIELDS) as $field) {
-                if ($actor[$field] !== $before[$role][$field]) {
-                    $changes[] = $role . '.' . $field;
-                }
-            }
-            $where = ['entities_id' => $entityId, 'role' => $role];
-            if (self::isEmpty($actor)) {
-                $DB->delete(PrivacyRegisterTables::ACTORS, $where);
-                continue;
-            }
-            $DB->updateOrInsert(
-                PrivacyRegisterTables::ACTORS,
-                array_intersect_key($actor, self::FIELDS) + ['date_mod' => date('Y-m-d H:i:s')],
-                $where
-            );
-        }
-
-        return $changes;
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public static function roleLabels(): array
-    {
-        return [
-            self::ROLE_CONTROLLER     => __('Controller', 'grcmanager'),
-            self::ROLE_REPRESENTATIVE => __('Representative in the European Union', 'grcmanager'),
-            self::ROLE_DPO            => __('Data protection officer (DPO)', 'grcmanager'),
-        ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public static function fieldLabels(): array
-    {
-        return [
-            'lastname'  => __('Last name', 'grcmanager'),
-            'firstname' => __('First name', 'grcmanager'),
-            'company'   => __('Organisation', 'grcmanager'),
-            'address'   => __('Address', 'grcmanager'),
-            'postcode'  => __('Postcode', 'grcmanager'),
-            'town'      => __('Town', 'grcmanager'),
-            'country'   => __('Country', 'grcmanager'),
-            'phone'     => __('Phone', 'grcmanager'),
-            'email'     => __('Email', 'grcmanager'),
-        ];
     }
 }

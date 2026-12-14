@@ -17,11 +17,13 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Services\Privacy;
+namespace GlpiPlugin\Grcmanager\Services\PrivacyRegister;
 
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Export\OdsWriter;
+use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterLayout;
+use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules as Rules;
 use GlpiPlugin\Grcmanager\TransferAssessment;
 use Html;
 use Session;
@@ -46,7 +48,10 @@ final class CnilRegisterExport
     public static function labels(): array
     {
         $labels = [
-            'list.controller'      => __('Contact details of the head of the organisation (controller, or its representative if the controller is outside the EU)', 'grcmanager'),
+            'list.controller'      => __(
+                'Contact details of the head of the organisation (controller, or its representative outside the EU)',
+                'grcmanager'
+            ),
             'list.representative'  => __('Contact details of the representative', 'grcmanager'),
             'list.dpo'             => __('Contact details of the data protection officer (DPO)', 'grcmanager'),
             'list.identification'  => __('Identification of the processing', 'grcmanager'),
@@ -111,7 +116,10 @@ final class CnilRegisterExport
             'safeguard.other'      => __('Other', 'grcmanager'),
             'data.identity'        => __('Civil status, identity, identification data, images', 'grcmanager'),
             'data.personal_life'   => __('Personal life (lifestyle, family situation, etc.)', 'grcmanager'),
-            'data.financial'       => __('Economic and financial information (income, financial situation, tax situation, etc.)', 'grcmanager'),
+            'data.financial'       => __(
+                'Economic and financial information (income, financial situation, tax situation, etc.)',
+                'grcmanager'
+            ),
             'data.connection'      => __('Connection data (IP address, logs, etc.)', 'grcmanager'),
             'data.location'        => __('Location data (travel, GPS data, GSM, etc.)', 'grcmanager'),
             'data.national_id'     => __('Social security number (NIR)', 'grcmanager'),
@@ -120,7 +128,10 @@ final class CnilRegisterExport
             'data.religious'       => __('Data revealing religious or philosophical beliefs', 'grcmanager'),
             'data.trade_union'     => __('Data revealing trade union membership', 'grcmanager'),
             'data.genetic'         => __('Genetic data', 'grcmanager'),
-            'data.biometric'       => __('Biometric data for the purpose of uniquely identifying a natural person', 'grcmanager'),
+            'data.biometric'       => __(
+                'Biometric data for the purpose of uniquely identifying a natural person',
+                'grcmanager'
+            ),
             'data.health'          => __('Data concerning health', 'grcmanager'),
             'data.sex_life'        => __("Data concerning a person's sex life or sexual orientation", 'grcmanager'),
             'data.criminal'        => __('Data relating to criminal convictions or offences', 'grcmanager'),
@@ -153,8 +164,8 @@ final class CnilRegisterExport
             ]) as $row
         ) {
             $id = (int) $row['id'];
-            $sensitive = ProcessingActivityRules::decodeList($row['sensitive_data'], ProcessingActivityRules::SENSITIVE_DATA);
-            $categories = ProcessingActivityRules::decodeList($row['data_categories'], ProcessingActivityRules::DATA_CATEGORIES);
+            $sensitive = Rules::decodeList($row['sensitive_data'], Rules::SENSITIVE_DATA);
+            $categories = Rules::decodeList($row['data_categories'], Rules::DATA_CATEGORIES);
             // Modèle de la CNIL : le numéro de sécurité sociale est une catégorie de données.
             if (in_array('national_id', $sensitive, true)) {
                 $categories[] = 'national_id';
@@ -169,7 +180,7 @@ final class CnilRegisterExport
                 'id'                     => $id,
                 'entities_id'            => (int) $row['entities_id'],
                 'name'                   => (string) $row['name'],
-                'reference'              => (string) $row['reference'] !== '' ? (string) $row['reference'] : (string) $id,
+                'reference'              => trim((string) $row['reference']) ?: (string) $id,
                 'created'                => self::date($row['date_creation']),
                 'updated'                => self::date($row['date_mod']),
                 'role'                   => (string) $row['role'],
@@ -180,7 +191,7 @@ final class CnilRegisterExport
                 'sensitive'              => array_values(array_diff($sensitive, ['national_id'])),
                 'subjects'               => array_map(
                     static fn (string $key): string => $subjects[$key] ?? $key,
-                    ProcessingActivityRules::decodeList($row['data_subjects'], ProcessingActivityRules::DATA_SUBJECTS)
+                    Rules::decodeList($row['data_subjects'], Rules::DATA_SUBJECTS)
                 ),
                 'data_details'           => (string) $row['data_details'],
                 'retention'              => (string) $row['retention_period'],
@@ -241,15 +252,16 @@ final class CnilRegisterExport
         $labels = self::labels();
         $records = self::records();
         $writer = new OdsWriter(__('Record of processing activities', 'grcmanager'));
+        $activeActors = RegisterActorsStore::effective(Session::getActiveEntity());
         $writer->addSheet(
             __('List of processing activities', 'grcmanager'),
-            CnilRegisterLayout::listSheet(RegisterActors::effective(Session::getActiveEntity()), $records, $labels),
+            CnilRegisterLayout::listSheet($activeActors, $records, $labels),
             CnilRegisterLayout::LIST_TITLE_ROWS
         );
         $actorsByEntity = [];
         foreach ($records as $record) {
             $entityId = (int) $record['entities_id'];
-            $actorsByEntity[$entityId] ??= RegisterActors::effective($entityId);
+            $actorsByEntity[$entityId] ??= RegisterActorsStore::effective($entityId);
             $sheet = CnilRegisterLayout::recordSheet($record, $actorsByEntity[$entityId], $labels);
             $writer->addSheet($record['reference'] . ' ' . $record['name'], $sheet['rows'], $sheet['titles']);
         }
