@@ -48,6 +48,9 @@ use Session;
  */
 class OperatingProcedure extends CommonGLPI
 {
+    /** Issue #1481 : droit de la rubrique « Politiques et procédures », comme les politiques. */
+    public const RIGHTNAME = SectionRights::POLICY;
+
     public const CONTROL_CODE = 'A.5.37';
     public const CONFIG_KEY = 'operating_procedure_domains';
 

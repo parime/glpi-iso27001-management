@@ -159,7 +159,7 @@ final class SectionRightsPolicyTest extends GrcmanagerIntegrationTestCase
     public function testTheSectionFollowsItsOwnRightOnly(): void
     {
         $this->assertSame(SectionRights::POLICY, PolicySection::right());
-        foreach ([Policy::class, PolicyTemplate::class, PolicyVersion::class, ApprovedApplication::class] as $class) {
+        foreach (self::POLICY_CLASSES as $class) {
             $this->assertSame(SectionRights::POLICY, constant($class . '::RIGHTNAME'), $class);
         }
         $this->assertArrayHasKey(SectionRights::POLICY, SectionRights::all());
