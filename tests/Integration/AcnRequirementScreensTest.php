@@ -161,6 +161,6 @@ final class AcnRequirementScreensTest extends GrcmanagerIntegrationTestCase
                 $this->assertGreaterThanOrEqual($measure['important'], $measure['essential']);
             }
         }
-        $this->assertTrue($card['can_configure']);
+        $this->assertTrue((bool) $card['can_configure'], 'Droit de configuration (booléen ou entier selon la version de GLPI).');
     }
 }
