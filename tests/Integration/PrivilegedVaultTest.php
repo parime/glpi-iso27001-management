@@ -286,4 +286,99 @@ final class PrivilegedVaultTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(PrivilegedVaultConfig::save('self', 'ftp://x', '', '', false)['saved']);
         $this->assertFalse(PrivilegedVaultConfig::save('us', '', 'pas-un-identifiant', '', false)['saved']);
     }
+
+    /**
+     * Issue #1513 (couverture) : page, onglet de la revue des accès, preuve des mesures A.5.17 et
+     * A.8.2 et effacement d'un import, chacun réservé au bon droit.
+     */
+    public function testPageTabEvidenceAndClearFollowTheRights(): void
+    {
+        $this->importFixtures();
+
+        $data = PrivilegedVault::pageData();
+        $this->assertSame(3, $data['total_entries']);
+        $this->assertSame(4, $data['total_members']);
+        $this->assertSame(3, $data['summary']['members'], 'membre révoqué non compté');
+        $this->assertSame(1, $data['summary']['departed']);
+        $this->assertSame(1, $data['summary']['unknown']);
+        $this->assertSame(1, $data['summary']['no_date']);
+        $this->assertNotSame([], $data['entries'][0]['gaps'], 'écarts en tête de liste');
+        $this->assertTrue($data['can_manage']);
+        $this->assertCount(2, $data['imports']);
+        ob_start();
+        PrivilegedVault::showPage();
+        $this->assertStringContainsString('root srv-db' . $this->suffix, (string) ob_get_clean());
+
+        $evidence = PrivilegedVault::evidence('A.5.17');
+        $this->assertIsArray($evidence);
+        $this->assertSame(3, $evidence['entries']);
+        $this->assertNull(PrivilegedVault::evidence('A.5.1'), 'autre mesure');
+
+        // Onglet d'une revue des accès de l'entité : seulement les lignes en écart.
+        $review = new \GlpiPlugin\Grcmanager\AccessReview();
+        $reviewId = (int) $review->add(['name' => 'PHPU-1513 vault review', 'entities_id' => $this->entity]);
+        $this->assertGreaterThan(0, $reviewId);
+        $review->getFromDB($reviewId);
+        $this->assertNotSame('', (new PrivilegedVault())->getTabNameForItem($review));
+        ob_start();
+        $this->assertTrue(PrivilegedVault::displayTabContentForItem($review));
+        $tab = (string) ob_get_clean();
+        $this->assertStringContainsString($this->email('parti'), $tab);
+        $this->assertStringNotContainsString('iLO ilo-' . $this->suffix, $tab, 'élément sans écart absent');
+
+        // Lecture seule : ni import, ni lecture de Bitwarden, ni effacement.
+        $saved = $_SESSION['glpiactiveprofile'][PrivilegedVault::RIGHTNAME];
+        $_SESSION['glpiactiveprofile'][PrivilegedVault::RIGHTNAME] = READ;
+        $this->assertFalse(PrivilegedVault::canManage());
+        $this->assertSame(['rights'], PrivilegedVault::import('pam', Rules::KIND_ENTRIES, "name\nx\n")['errors']);
+        $this->assertSame('rights', PrivilegedVault::fetchFromBitwarden()['error']);
+        $this->assertFalse(PrivilegedVault::clear('pam', Rules::KIND_ENTRIES));
+        $this->assertSame(3, count(PrivilegedVault::entries()));
+
+        // Sans aucun droit : rien de visible.
+        $_SESSION['glpiactiveprofile'][PrivilegedVault::RIGHTNAME] = 0;
+        $this->assertFalse(PrivilegedVault::getMenuContent());
+        $this->assertSame([], PrivilegedVault::imports());
+        $this->assertNull(PrivilegedVault::evidence('A.8.2'));
+        $this->assertSame('', (new PrivilegedVault())->getTabNameForItem($review));
+        $this->assertFalse(PrivilegedVault::displayTabContentForItem($review));
+        $_SESSION['glpiactiveprofile'][PrivilegedVault::RIGHTNAME] = $saved;
+
+        // Effacement d'un import : seulement cette source et cette nature, tracé.
+        $before = countElementsInTable(\GlpiPlugin\Grcmanager\AuditLog::getTable(), [
+            'itemtype' => PrivilegedVault::class, 'action' => 'purge',
+        ]);
+        $this->assertTrue(PrivilegedVault::clear('pam', Rules::KIND_ENTRIES));
+        $this->assertSame([], PrivilegedVault::entries());
+        $this->assertCount(4, PrivilegedVault::members());
+        $this->assertSame($before + 1, countElementsInTable(\GlpiPlugin\Grcmanager\AuditLog::getTable(), [
+            'itemtype' => PrivilegedVault::class, 'action' => 'purge',
+        ]));
+    }
+
+    /**
+     * Chaque code d'erreur d'import ou de l'API Bitwarden a son propre message, qui ne reprend jamais
+     * le contenu du fichier.
+     */
+    public function testEveryErrorCodeHasItsOwnMessage(): void
+    {
+        $import = array_map(
+            static fn (string $code): string => PrivilegedVault::importErrorMessage($code, 'PHPU-col'),
+            ['secret_column', 'missing_name', 'missing_email', 'other']
+        );
+        $this->assertCount(4, array_unique($import));
+        $this->assertStringContainsString('PHPU-col', $import[0], 'colonne refusée citée');
+        $api = array_map([PrivilegedVault::class, 'apiErrorMessage'], [
+            BitwardenPublicClient::ERROR_CONFIG, BitwardenPublicClient::ERROR_UNAUTHORIZED,
+            BitwardenPublicClient::ERROR_FORBIDDEN, BitwardenPublicClient::ERROR_NOT_FOUND,
+            BitwardenPublicClient::ERROR_RATE_LIMITED, BitwardenPublicClient::ERROR_INTERNAL,
+            BitwardenPublicClient::ERROR_UNREACHABLE, 'other',
+        ]);
+        $this->assertCount(8, array_unique($api));
+        $this->assertSame(
+            [Rules::GAP_STALE, Rules::GAP_NO_DATE, Rules::GAP_DEPARTED_HOLDER, Rules::GAP_DEPARTED, Rules::GAP_UNKNOWN,
+                Rules::GAP_ADMIN_NO_2FA],
+            array_keys(PrivilegedVault::gapInfos())
+        );
+    }
 }

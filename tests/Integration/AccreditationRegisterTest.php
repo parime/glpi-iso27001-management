@@ -136,7 +136,9 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
             'plugin_grcmanager_risks_id'    => $chosen,
         ]);
         $waiverId = (int) (new Waiver())->add([
-            'name' => 'PHPU-1513 legacy protocol', 'entities_id' => 0, 'date_end' => date('Y-m-d', strtotime('+30 days')),
+            'name'        => 'PHPU-1513 legacy protocol',
+            'entities_id' => 0,
+            'date_end'    => date('Y-m-d', strtotime('+30 days')),
         ]);
         $this->assertGreaterThan(0, $waiverId);
 
@@ -186,7 +188,10 @@ final class AccreditationRegisterTest extends GrcmanagerIntegrationTestCase
             'name' => 'PHPU-1513 north dossier', 'entities_id' => $north, 'appliances_id' => $southAppliance,
             Accreditation::LINKS_MARKER => 1, '_risks' => [$northRisk, $southRisk],
         ]);
-        $this->assertEqualsCanonicalizing([$northRisk, $southRisk], Accreditation::linkedIds($item->getID(), Risk::class));
+        $this->assertEqualsCanonicalizing(
+            [$northRisk, $southRisk],
+            Accreditation::linkedIds($item->getID(), Risk::class)
+        );
 
         // Vu depuis une session limitée au Nord : risque et application du Sud masqués et comptés.
         $this->restrictTo($north);
