@@ -84,7 +84,10 @@ final class CustomAssessmentRules
         $changes = [];
         foreach ($requirements as $requirement) {
             $id = (int) $requirement['id'];
-            $before = ['status' => (string) $requirement['status'], 'comment' => (string) ($requirement['comment'] ?? '')];
+            $before = [
+                'status'  => (string) $requirement['status'],
+                'comment' => (string) ($requirement['comment'] ?? ''),
+            ];
             $after = $before;
             if (array_key_exists($id, $statuses)) {
                 $status = is_scalar($statuses[$id]) ? (string) $statuses[$id] : '';

@@ -315,7 +315,9 @@ final class CustomAssessment
             $byEntity = [];
             foreach ($entityIds as $entityId) {
                 $followed = self::followedEntity($frameworkId, $entityId);
-                $byEntity[$followed] ??= FrameworkAssessmentRules::customSelfRate(self::counts($frameworkId, $followed));
+                $byEntity[$followed] ??= FrameworkAssessmentRules::customSelfRate(
+                    self::counts($frameworkId, $followed)
+                );
                 $rates[$entityId][] = [
                     'name' => (string) $framework['name'],
                     'rate' => $byEntity[$followed],

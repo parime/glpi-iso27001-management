@@ -56,7 +56,8 @@ final class CustomAssessmentTest extends GrcmanagerIntegrationTestCase
         parent::setUp();
         $this->savedFrameworks = FrameworkConfig::enabled();
 
-        foreach (['glpiactiveentities', 'glpiactiveentities_string', 'glpiactive_entity', 'glpiparententities'] as $key) {
+        $keys = ['glpiactiveentities', 'glpiactiveentities_string', 'glpiactive_entity', 'glpiparententities'];
+        foreach ($keys as $key) {
             $this->savedSession[$key] = $_SESSION[$key] ?? null;
         }
         $_SESSION['glpiactive_entity'] = 0;
