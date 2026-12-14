@@ -131,7 +131,7 @@
                                     <span class="badge {{ framework.rate >= 80 ? 'bg-green-lt' : (framework.rate >= 50 ? 'bg-yellow-lt' : 'bg-red-lt') }}">{{ framework.rate }}%</span>
                                  {% endif %}
                                  {% if not framework.own %}
-                                    <i class="ti ti-arrow-up-right text-secondary" title="{{ __('Inherited assessment', 'grcmanager') }}" aria-label="{{ __('Inherited assessment', 'grcmanager') }}"></i>
+                                    <i class="ti ti-arrow-up-right text-secondary" role="img" title="{{ __('Inherited assessment', 'grcmanager') }}" aria-label="{{ __('Inherited assessment', 'grcmanager') }}"></i>
                                  {% endif %}
                               </div>
                            {% endfor %}
