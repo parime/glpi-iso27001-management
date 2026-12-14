@@ -137,4 +137,40 @@ final class ManagementReviewDossierRulesTest extends TestCase
     {
         self::assertSame('dossier-revue-direction-12-20261119103000.pdf', Rules::fileName(12, '2026-11-19 10:30:00'));
     }
+
+    /** Issue #1554 : parties d'un dossier archivé, selon ses sections. */
+    public function testIncludedPartsFollowTheSectionsData(): void
+    {
+        $section = static fn (string $key, bool $included, array $data = []): array
+            => ['key' => $key, 'included' => $included, 'data' => $data];
+        self::assertSame(
+            ['audits', 'improvement', 'improvement.consistency', 'measurement.incidents', 'nonconformities', 'trend'],
+            Rules::includedParts([
+                $section('previous_actions', true),
+                $section('nonconformities', true, ['trend' => ['delta' => 1]]),
+                $section('measurement', true, ['kri' => null, 'incidents' => ['total' => 2]]),
+                $section('audits', true),
+                $section('risks', false),
+                $section('improvement', true, ['trend' => 'up', 'consistency' => ['gaps' => 1]]),
+            ])
+        );
+        self::assertSame(['risks'], Rules::includedParts([$section('risks', true, ['trend' => null])]));
+        self::assertSame([], Rules::includedParts([$section('measurement', true, ['kri' => null])]));
+    }
+
+    /** Issue #1554 : parties enregistrées ; toutes pour un dossier archivé sans cette information. */
+    public function testStoredPartsDefaultToAllParts(): void
+    {
+        self::assertSame(Rules::ARCHIVE_PARTS, Rules::storedParts(null));
+        self::assertSame(Rules::ARCHIVE_PARTS, Rules::storedParts('not json'));
+        self::assertSame(['audits', 'risks'], Rules::storedParts('["risks","unknown",3,"audits"]'));
+        self::assertSame([], Rules::storedParts('[]'));
+    }
+
+    /** Issue #1554 : entités de calcul, celles de la session dans le périmètre de la revue. */
+    public function testPerimeterScopeIntersectsTheSession(): void
+    {
+        self::assertSame([3, 4], Rules::perimeterScope([0, 4, 3, 9], [3, 4, 5]));
+        self::assertSame([-1], Rules::perimeterScope([1, 2], [5]));
+    }
 }

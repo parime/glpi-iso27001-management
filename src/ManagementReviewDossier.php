@@ -23,6 +23,7 @@ use Document_Item;
 use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Install\ArchivedReportRightsTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards as Cards;
 use GlpiPlugin\Grcmanager\Services\Review\ManagementReviewDossierRules as Rules;
@@ -42,8 +43,11 @@ use User;
  * au dossier. Une section dont la personne qui génère n'a pas le droit de lire le registre est
  * signalée comme non incluse, jamais remplie.
  *
- * Le PDF est archivé comme Document joint à la revue (registre des documents restreints : lisible
- * par qui peut lire la revue), avec sa période et son empreinte SHA-256, pour servir de preuve.
+ * Le PDF est archivé comme Document joint à la revue (registre des documents restreints), avec sa
+ * période et son empreinte SHA-256, pour servir de preuve. Issue #1554 : il n'est lisible que par qui
+ * peut lire la revue ET chacune des parties qu'il contient (risques, audits, incidents...), car il est
+ * calculé avec les droits de la personne qui l'a généré ; ses chiffres sont limités au périmètre de
+ * la revue (son entité, et ses sous-entités si elle est récursive).
  * Rien n'est modifié dans les registres : le dossier ne fait que lire.
  */
 class ManagementReviewDossier extends CommonGLPI
@@ -245,6 +249,51 @@ class ManagementReviewDossier extends CommonGLPI
      * @return array<string, mixed>
      */
     public static function collect(ManagementReview $review, string $start, string $end): array
+    {
+        // Issue #1554 : chiffres et listes limités au périmètre de la revue, pas à toute la session.
+        return self::withinReviewPerimeter(
+            $review,
+            static fn (): array => self::collectInScope($review, $start, $end)
+        );
+    }
+
+    /**
+     * Issue #1554 : appelle $callback avec les entités de la session limitées au périmètre de la
+     * revue (son entité, ses sous-entités si elle est récursive). La session est toujours rétablie.
+     *
+     * @template T
+     * @param callable(): T $callback
+     * @return T
+     */
+    public static function withinReviewPerimeter(ManagementReview $review, callable $callback): mixed
+    {
+        if (!isset($_SESSION['glpiactiveentities'])) {
+            return $callback();
+        }
+        $entityId = (int) ($review->fields['entities_id'] ?? 0);
+        $perimeter = (bool) ($review->fields['is_recursive'] ?? false)
+            ? array_map('intval', array_values(getSonsOf(Entity::getTable(), $entityId)))
+            : [$entityId];
+        $saved = [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string'] ?? null];
+        $scope = Rules::perimeterScope(array_map('intval', array_values((array) $saved[0])), $perimeter);
+        $_SESSION['glpiactiveentities'] = array_combine($scope, $scope);
+        $_SESSION['glpiactiveentities_string'] = "'" . implode("', '", $scope) . "'";
+        try {
+            return $callback();
+        } finally {
+            $_SESSION['glpiactiveentities'] = $saved[0];
+            if ($saved[1] === null) {
+                unset($_SESSION['glpiactiveentities_string']);
+            } else {
+                $_SESSION['glpiactiveentities_string'] = $saved[1];
+            }
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function collectInScope(ManagementReview $review, string $start, string $end): array
     {
         $labels = self::getSectionLabels();
         $builders = [
@@ -635,6 +684,14 @@ class ManagementReviewDossier extends CommonGLPI
 
     public static function render(ManagementReview $review, string $start, string $end): string
     {
+        return self::renderData(self::collect($review, $start, $end));
+    }
+
+    /**
+     * @param array<string, mixed> $data données de collect()
+     */
+    private static function renderData(array $data): string
+    {
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/management_review_dossier.html.twig', [
             // Titre court : l'en-tête fixe du PDF n'a la place que d'une ligne (titre de la revue dans le corps).
             'report_title'       => __('Management review preparatory file', 'grcmanager'),
@@ -642,7 +699,7 @@ class ManagementReviewDossier extends CommonGLPI
                 __('Generated on %s', 'grcmanager'),
                 Html::convDateTime(date('Y-m-d H:i:s'))
             ),
-        ] + self::collect($review, $start, $end));
+        ] + $data);
     }
 
     /**
@@ -658,7 +715,8 @@ class ManagementReviewDossier extends CommonGLPI
             return 0;
         }
         $now = date('Y-m-d H:i:s');
-        $pdf = PdfRenderer::renderHtmlToPdf(self::render($review, $period['start'], $period['end']));
+        $data = self::collect($review, $period['start'], $period['end']);
+        $pdf = PdfRenderer::renderHtmlToPdf(self::renderData($data));
         $fileName = Rules::fileName((int) $review->getID(), $now);
         if (file_put_contents(GLPI_TMP_DIR . '/' . $fileName, $pdf) === false) {
             return 0;
@@ -701,8 +759,63 @@ class ManagementReviewDossier extends CommonGLPI
             'users_id'                               => (int) Session::getLoginUserID(),
             'date_creation'                          => $now,
         ]);
+        $dossierId = (int) $DB->insertId();
+        // Issue #1554 : parties présentes, dont le droit est exigé à la lecture du PDF.
+        $DB->updateOrInsert(
+            ArchivedReportRightsTables::PARTS,
+            ['parts' => json_encode(Rules::includedParts($data['sections']))],
+            ['documents_id' => $documentsId]
+        );
 
-        return (int) $DB->insertId();
+        return $dossierId;
+    }
+
+    /**
+     * Issue #1554 : droit qui ouvre chaque partie d'un dossier archivé (le même que celui qui la remplit
+     * à la génération, sans dépendre des modules actifs à la lecture).
+     */
+    public static function canReadPart(string $part): bool
+    {
+        return match ($part) {
+            'context'                           => (bool) ContextItem::canView(),
+            'nonconformities'                   => (bool) Nonconformity::canView(),
+            'measurement.kri', 'risks', 'trend' => (bool) Risk::canView(),
+            'measurement.incidents'             => (bool) \PluginGrcmanagerSecurityIncident::canView(),
+            'audits'                            => (bool) Audit::canView(),
+            'objectives'                        => (bool) Objective::canView(),
+            'soa'                               => (bool) Control::canView(),
+            'responsibilities'                  => (bool) ResponsibilityActivity::canView(),
+            'improvement'                       => (bool) Maturity::canView(),
+            'improvement.consistency'           => (bool) ConsistencyCheck::canView(),
+            default                             => false,
+        };
+    }
+
+    /**
+     * Issue #1554 : un dossier archivé (Document) se lit avec la lecture de la revue et le droit de
+     * chacune de ses parties. Un dossier archivé avant l'enregistrement de ses parties les exige toutes.
+     */
+    public static function canReadArchive(int $documentsId, int $reviewId): bool
+    {
+        global $DB;
+
+        if (!(new ManagementReview())->can($reviewId, READ)) {
+            return false;
+        }
+        $row = $DB->request([
+            'SELECT' => ['parts'],
+            'FROM'   => ArchivedReportRightsTables::PARTS,
+            'WHERE'  => ['documents_id' => $documentsId],
+            'LIMIT'  => 1,
+        ])->current();
+        $json = is_array($row) && $row['parts'] !== null ? (string) $row['parts'] : null;
+        foreach (Rules::storedParts($json) as $part) {
+            if (!self::canReadPart($part)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
