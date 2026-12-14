@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config;
 
 use Config;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
@@ -33,6 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixDefaults;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskScale;
 use GlpiPlugin\Grcmanager\Services\Setup\StartChecklistRules;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\SoaScoping;
 use Profile;
 use Toolbox;
@@ -58,7 +60,11 @@ final class StartChecklist
      */
     public static function build(): array
     {
-        $summary = StartChecklistRules::summarize(self::state());
+        // Issue #1531 : sans ISO 27001, pas de Déclaration d'applicabilité à cadrer.
+        $summary = StartChecklistRules::summarize(
+            self::state(),
+            ActiveStandards::isActive(StandardRules::ISO27001) ? [] : ['soa_scope']
+        );
         $texts = self::texts();
         $steps = [];
         foreach ($summary['steps'] as $step) {

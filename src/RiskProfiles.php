@@ -129,7 +129,7 @@ final class RiskProfiles
     public static function rightsSummary(string $key): array
     {
         $labels = [
-            Installer::RIGHT_NAME      => __('Security governance (ISMS)', 'grcmanager'),
+            Installer::RIGHT_NAME      => ActiveStandards::commonRightLabel(),
             SectionRights::RISK        => SectionRights::all()[SectionRights::RISK],
         ];
         $names = [READ => __('Read'), UPDATE => __('Update'), CREATE => __('Create'),

@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 use GlpiPlugin\Grcmanager\Services\Control\SoaReportBuilder;
 use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
+use GlpiPlugin\Grcmanager\Traits\IsmsScopedTrait;
 use Html;
 use NotificationEvent;
 use Session;
@@ -44,6 +45,9 @@ use Session;
  */
 class SoaVersion extends SoaVersionBase
 {
+    // Issue #1531 : proposé seulement quand ISO 27001 est une norme active.
+    use IsmsScopedTrait;
+
     public const RIGHTNAME = SectionRights::CONTROL;
 
     public const APPROVERS_TABLE = 'glpi_plugin_grcmanager_soaversions_users';

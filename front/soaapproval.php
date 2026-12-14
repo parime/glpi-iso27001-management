@@ -17,6 +17,9 @@
 
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 
+// Issue #1531 : page propre à ISO 27001, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(\GlpiPlugin\Grcmanager\SoaVersion::class);
+
 global $CFG_GLPI;
 
 // Issue #112 : approbation de la Déclaration d'Applicabilité par la direction. Lecture : même

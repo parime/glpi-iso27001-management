@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Delegation;
@@ -28,6 +29,7 @@ use GlpiPlugin\Grcmanager\OfficialContact;
 use GlpiPlugin\Grcmanager\PersonnelCompliance;
 use GlpiPlugin\Grcmanager\ResponsibilityActivity;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
  * Issue #1038 : l'organisation du SMSI (clauses 4 à 10) : exigences, contexte, responsabilités,
@@ -47,7 +49,9 @@ final class IsmsOrganisationSection extends AbstractSection
 
     public static function title(): string
     {
-        return __('ISMS organisation', 'grcmanager');
+        // Issue #1531 : nom neutre quand ISO 27001 n'est pas active (ISO 9001 seule, par exemple).
+        return ActiveStandards::isActive(StandardRules::ISO27001)
+            ? __('ISMS organisation', 'grcmanager') : __('Management system organisation', 'grcmanager');
     }
 
     public static function hub(): bool

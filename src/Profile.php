@@ -155,7 +155,8 @@ class Profile extends CommonGLPI
                         'long'  => __('Approve or reject the release of a change (security validation)', 'grcmanager'),
                     ],
                 ],
-                'label'    => __('Security governance (ISMS)', 'grcmanager'),
+                // Issue #1531 : nom neutre quand ISO 27001 n'est pas active.
+                'label'    => ActiveStandards::commonRightLabel(),
                 'field'    => Installer::RIGHT_NAME,
             ],
         ];
