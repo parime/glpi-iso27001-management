@@ -101,7 +101,7 @@ final class CnilRegisterReaderTest extends TestCase
             'data_details'           => 'Nom, RIB',
             'retention'              => '5 ans',
             'recipients'             => ['Service RH'],
-            'security'               => ['Sauvegarde'],
+            'security'               => ['Copie nocturne fictive'],
             'transfers'              => true,
             'transfer_recipient'     => 'Banque fictive',
             'transfer_countries'     => 'Andorre',
@@ -142,7 +142,7 @@ final class CnilRegisterReaderTest extends TestCase
             'sub_purposes'           => "Calcul des remunerations\nDeclarations sociales",
             'data_subjects'          => ['employees'],
             'recipients'             => 'Service RH',
-            'security_measures'      => 'Sauvegarde',
+            'security_measures'      => 'Copie nocturne fictive',
             'transfers_outside_eu'   => 1,
             'transfer_countries'     => 'Andorre',
             'transfer_safeguards'    => 'scc',
@@ -177,7 +177,7 @@ final class CnilRegisterReaderTest extends TestCase
             ["Aide : cochez les catégories utiles\nCatégories de données personnelles concernées"],
             ['État civil, identité, données d\'identification, images…', 'Nom, prénom', '', '', '1 an'],
             ['Vie personnelle (habitudes de vie, situation familiale, etc.)', ''],
-            ['Numéro de Sécurité Sociale (ou NIR)', '', '', '', '3 mois'],
+            ['Numéro de Sécurité Sociale (ou NIR)', '', '', '', 'trois trimestres'],
             [],
             ['Données sensibles'],
             ['Données concernant la santé', ''],
@@ -192,7 +192,7 @@ final class CnilRegisterReaderTest extends TestCase
             ['Destinataire 2'],
             [],
             ['Mesures de sécurité'],
-            ['Mesure de sécurité 1', 'Contrôle d\'accès des utilisateurs'],
+            ['Mesure de sécurité 1', 'Badge fictif à l\'entrée'],
             [],
             ['Transferts hors UE'],
             ['Organisme destinataire 1', 'Hébergeur fictif', 'Suisse', 'Pays adéquat', '', 'https://example.org/dpa'],
@@ -237,10 +237,10 @@ final class CnilRegisterReaderTest extends TestCase
         $this->assertSame(['national_id', 'biometric'], $welcome['sensitive_data']);
         $this->assertSame("Nom, prénom\nEmpreinte", $welcome['data_details']);
         $this->assertStringContainsString('1 an', $welcome['retention_period']);
-        $this->assertStringContainsString('3 mois', $welcome['retention_period']);
+        $this->assertStringContainsString('trois trimestres', $welcome['retention_period']);
         $this->assertSame(['supplier_contacts', 'other'], $welcome['data_subjects']);
         $this->assertSame('Interne - Accueil', $welcome['recipients']);
-        $this->assertSame('Contrôle d\'accès des utilisateurs', $welcome['security_measures']);
+        $this->assertSame('Badge fictif à l\'entrée', $welcome['security_measures']);
         $this->assertSame(1, $welcome['transfers_outside_eu']);
         $this->assertSame('Suisse, Maroc', $welcome['transfer_countries']);
         $this->assertSame('adequacy', $welcome['transfer_safeguards']);
