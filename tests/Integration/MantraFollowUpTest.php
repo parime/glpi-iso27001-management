@@ -67,8 +67,14 @@ final class MantraFollowUpTest extends GrcmanagerIntegrationTestCase
         parent::tearDown();
     }
 
-    private function follow(int $entity, int $usersId, string $status, int $subscribed, int $done, string $id = ''): void
-    {
+    private function follow(
+        int $entity,
+        int $usersId,
+        string $status,
+        int $subscribed,
+        int $done,
+        string $id = ''
+    ): void {
         global $DB;
 
         $DB->insert(MantraTables::USERS, [
@@ -99,7 +105,8 @@ final class MantraFollowUpTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = READ;
         $detail = MantraAwareness::detailRows();
         $this->assertCount(1, $detail['follow'], 'seule la personne en décrochage est à accompagner');
-        $this->assertSame('drop_off', array_search($detail['follow'][0]['status'], MantraAwareness::statusInfos(), true));
+        $infos = MantraAwareness::statusInfos();
+        $this->assertSame('drop_off', array_search($detail['follow'][0]['status'], $infos, true));
         $this->assertSame(25.0, $detail['follow'][0]['rate']);
         $this->assertSame(['phpu1513-unknown@example.test'], $detail['unmatched']);
 
@@ -126,7 +133,8 @@ final class MantraFollowUpTest extends GrcmanagerIntegrationTestCase
         ]);
         $trainingId = (int) $DB->insertId();
         $DB->insert(MantraTables::LINKS, [
-            'kind' => MantraAwareness::KIND_LESSON, 'external_key' => 'phpu1513-' . $trainingId, 'items_id' => $trainingId,
+            'kind' => MantraAwareness::KIND_LESSON, 'external_key' => 'phpu1513-' . $trainingId,
+            'items_id' => $trainingId,
         ]);
         $DB->insert(Training::PARTICIPANTS_TABLE, [
             'plugin_grcmanager_trainings_id' => $trainingId, 'users_id' => $followed,

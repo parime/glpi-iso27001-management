@@ -53,7 +53,8 @@ final class DashboardCardPerimeterTest extends GrcmanagerIntegrationTestCase
         // Éléments déjà présents à la racine et visibles des sous-entités (instance de test, CI) :
         // rendus locaux à la racine le temps du test (transaction annulée) pour des chiffres exacts.
         global $DB;
-        foreach (['trainings', 'policies', 'complianceobligations', 'managementreviews', 'objectives', 'evidences'] as $t) {
+        $tables = ['trainings', 'policies', 'complianceobligations', 'managementreviews', 'objectives', 'evidences'];
+        foreach ($tables as $t) {
             if ($DB->fieldExists('glpi_plugin_grcmanager_' . $t, 'is_recursive')) {
                 $DB->update('glpi_plugin_grcmanager_' . $t, ['is_recursive' => 0], ['entities_id' => 0]);
             }

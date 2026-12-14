@@ -66,7 +66,9 @@ final class ConsistencyCheckRulesTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $row = $DB->request(['FROM' => Control::getTable(), 'WHERE' => ['code' => $code, 'entities_id' => 0]])->current();
+        $row = $DB->request([
+            'FROM' => Control::getTable(), 'WHERE' => ['code' => $code, 'entities_id' => 0],
+        ])->current();
         $this->assertIsArray($row, $code);
 
         return (int) $row['id'];
@@ -184,7 +186,10 @@ final class ConsistencyCheckRulesTest extends GrcmanagerIntegrationTestCase
             $this->assertNotSame('', $row['label']);
         }
         $this->assertSame(
-            [ConsistencyRules::UNIT_DAYS, ConsistencyRules::UNIT_MONTHS, ConsistencyRules::UNIT_CHARS, ConsistencyRules::UNIT_LEVEL],
+            [
+                ConsistencyRules::UNIT_DAYS, ConsistencyRules::UNIT_MONTHS, ConsistencyRules::UNIT_CHARS,
+                ConsistencyRules::UNIT_LEVEL,
+            ],
             array_keys(ConsistencyCheck::getUnitLabels())
         );
 

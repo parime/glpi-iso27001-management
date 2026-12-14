@@ -78,7 +78,8 @@ final class ProductSbomScreensTest extends GrcmanagerIntegrationTestCase
     {
         $appliance = $this->appliance(0, 'PHPU-1513-APP-01');
         $id = $appliance->getID();
-        $this->assertSame('', ProductSbom::importSbom($id, '1.0', self::cyclonedx('phpu1513-lib'), 'a.cdx.json')['error']);
+        $imported = ProductSbom::importSbom($id, '1.0', self::cyclonedx('phpu1513-lib'), 'a.cdx.json');
+        $this->assertSame('', $imported['error']);
         $this->assertSame('', ProductSbom::declare($id, [
             'product_version' => '1.0', 'vulnerability_id' => 'CVE-2099-0151', 'component' => 'phpu1513-lib',
             'status' => 'not_affected', 'justification' => 'vulnerable_code_not_present',
