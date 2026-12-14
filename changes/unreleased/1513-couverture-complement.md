@@ -1,0 +1,3 @@
+### Changed
+
+- **Qualité du code : tests complémentaires des écrans et des messages** (issue #1513) : nouveaux tests d'intégration pour la sécurité physique (onglets, sites limités aux entités de la session, relance des réévaluations), les plans de continuité (réglages bornés et tracés, préremplissage, onglet du processus), les non-conformités (onglet de l'audit limité aux entités, préremplissage depuis un audit ou un contrôle physique, actions en retard), les messages d'erreur des connecteurs MFA et journaux, les réglages de la couverture des journaux et les imports de référentiels personnalisés. Aucun changement de comportement du plugin.
