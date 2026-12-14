@@ -183,6 +183,7 @@ final class SectionRightsControlTest extends GrcmanagerIntegrationTestCase
         }
         $this->assertFalse(SectionRights::can(SectionRights::CONTROL));
         $this->assertTrue(SecuredDashboardCards::isControlCard('soaImplementationByType'));
+        $this->assertTrue(SecuredDashboardCards::isControlCard('complianceByFramework'));
         $this->assertFalse(SecuredDashboardCards::isControlCard('auditsByStatus'));
     }
 

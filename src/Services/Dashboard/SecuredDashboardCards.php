@@ -76,14 +76,18 @@ final class SecuredDashboardCards
     }
 
     /**
-     * Issue #1481 : cartes de la rubrique « Mesures de sécurité (SoA) » : SoA, preuves à renouveler,
-     * tests de mesures en retard et couverture Wazuh des mesures (issue #368 : proposée seulement si
-     * le plugin Wazuh est installé, actif et lisible).
+     * Issue #1481 : cartes tirées des mesures de sécurité (SoA) : SoA, mise en œuvre par référentiel,
+     * preuves à renouveler, tests de mesures en retard et couverture Wazuh des mesures (issue #368 :
+     * proposée seulement si le plugin Wazuh est installé, actif et lisible).
      */
     public static function isControlCard(string $name): bool
     {
         return str_starts_with($name, 'soa')
-            || in_array($name, ['evidencesToRenewCount', 'overdueControlTests', 'wazuhCoverage'], true);
+            || in_array(
+                $name,
+                ['evidencesToRenewCount', 'overdueControlTests', 'wazuhCoverage', 'complianceByFramework'],
+                true
+            );
     }
 
     /**
@@ -143,7 +147,8 @@ final class SecuredDashboardCards
             // Issue #1481 : SoA, preuves des mesures et tests en retard, sous le droit de la rubrique
             // « Mesures de sécurité (SoA) ».
             return (bool) \GlpiPlugin\Grcmanager\Control::canView()
-                && ($name !== 'wazuhCoverage' || WazuhEvidenceProvider::isAvailable());
+                && ($name !== 'wazuhCoverage' || WazuhEvidenceProvider::isAvailable())
+                && self::frameworkAvailable($name, FrameworkConfig::enabled());
         }
         if ($name === 'objectivesByStatus') {
             return (bool) \GlpiPlugin\Grcmanager\Objective::canView();
