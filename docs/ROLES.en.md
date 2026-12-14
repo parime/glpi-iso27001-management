@@ -46,8 +46,8 @@ organization. Allow half an hour.
      (issue #1481; on upgrade, it takes the boxes of the sensitive registers);
    - **Audits** (audits, audit programme, evidence requests, certification findings and sampling):
      to the internal auditor or the audit manager; the findings also need the nonconformities right,
-     and the evidence of the controls stays under the general right (issue #1481; on upgrade, it
-     takes the boxes of the general right);
+     and the evidence of the controls needs the security controls right (issue #1481; on upgrade,
+     it takes the boxes of the general right);
    - **Nonconformities and improvement** (nonconformities, corrective actions, gap stock,
      objectives, management reviews): to the quality manager or the continual improvement lead; the
      findings of an audit and the nonconformities shown by other screens also need it (issue #1481;
@@ -56,6 +56,9 @@ organization. Allow half an hour.
      procedures, approved applications): to the policy writer or the document manager; approvers
      and people asked to acknowledge a policy do not need it (issue #1481; on upgrade, it takes the
      boxes of the general right);
+   - **Security controls** (SoA, control tests and blockers, waivers, control evidence, DORA
+     register): to the CISO or the person who keeps the Statement of Applicability (issue #1481; on
+     upgrade, it takes the boxes of the general right);
    - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
      only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);

@@ -54,7 +54,7 @@ use User;
  */
 class ControlTest extends ControlTestBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     /** Issue #607 : relecture des tests par une seconde personne (réglage de la configuration). */
     public const CONFIG_CONTEXT = 'plugin:grcmanager';

@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Control\SoaReportBuilder;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use Migration;
@@ -256,13 +257,13 @@ final class SoaSelectionTest extends GrcmanagerIntegrationTestCase
     public function testTheNewFieldsFollowTheRightOfTheSoa(): void
     {
         $ids = EntityPerimeter::controlIdsByCode(0);
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         $this->assertTrue((new Control())->can($ids['A.7.4'], READ));
         $this->assertFalse((new Control())->can($ids['A.7.4'], UPDATE));
 
         // Une filiale qui suit la SoA commune la lit sans pouvoir la modifier.
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager']
-            = $this->savedSession['glpiactiveprofile']['plugin_grcmanager'];
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL]
+            = $this->savedSession['glpiactiveprofile'][SectionRights::CONTROL];
         $south = $this->createTestEntity(0, 'PHPUnit Filiale Lecture');
         $this->limitTo($south);
         $this->assertFalse((new Control())->can($ids['A.7.4'], UPDATE));

@@ -182,6 +182,8 @@ final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
         // Droit commun sans celui des audits : plus aucun audit, les preuves des mesures restent.
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central', Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::AUDIT => 0,
+            // Issue #1481 : les mesures de sécurité ont leur propre droit.
+            SectionRights::CONTROL => ALLSTANDARDRIGHT,
         ];
         foreach (self::AUDIT_CLASSES as $class) {
             $this->assertFalse((bool) $class::canView(), $class);

@@ -44,7 +44,7 @@ use Session;
  */
 class SoaVersion extends SoaVersionBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public const APPROVERS_TABLE = 'glpi_plugin_grcmanager_soaversions_users';
 

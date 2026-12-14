@@ -54,6 +54,13 @@ final class RiskProfiles
             // Préférences personnelles (langue, thème) : rien d'autre du cœur.
             'personalization'     => READ | UPDATE,
         ];
+        // Issue #1481 : lire le SMSI, c'est aussi lire les rubriques sorties du droit commun (mesures,
+        // audits, politiques...), comme avant leur droit propre.
+        foreach (SectionRights::names() as $section) {
+            if (SectionRights::source($section) === Installer::RIGHT_NAME) {
+                $common[$section] = READ;
+            }
+        }
 
         return match ($key) {
             // Issue #1481 : droit de la rubrique « Risques », sans les autres registres sensibles

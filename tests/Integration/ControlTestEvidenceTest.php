@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\ComplianceAudit;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\RestrictedDocument;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceAuditScore;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
@@ -138,7 +139,7 @@ final class ControlTestEvidenceTest extends GrcmanagerIntegrationTestCase
 
         // Droit Documents de GLPI sans lecture des mesures : document refusé.
         $this->assertTrue($document->can($documentsId, READ));
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = 0;
         $this->assertFalse((new Document())->can($documentsId, READ));
     }
 
@@ -209,7 +210,7 @@ final class ControlTestEvidenceTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($before + 1, $card['number']);
         $this->assertStringContainsString('controltest.php', $card['url']);
 
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = 0;
         $this->assertFalse(SecuredDashboardCards::canShow('overdueControlTests'));
         $this->assertSame(0, SecuredDashboardCards::overdueControlTests()['number']);
     }

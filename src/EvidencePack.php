@@ -49,7 +49,7 @@ use Session;
  */
 class EvidencePack extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public const TABLE = 'glpi_plugin_grcmanager_evidencepacks';
 

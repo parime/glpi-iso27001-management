@@ -192,6 +192,8 @@ final class SectionRightsImprovementTest extends GrcmanagerIntegrationTestCase
         // Droit commun sans celui de la rubrique : plus aucune non-conformité, objectif ni revue.
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central', Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::IMPROVEMENT => 0,
+            // Issue #1481 : les mesures de sécurité ont leur propre droit.
+            SectionRights::CONTROL => ALLSTANDARDRIGHT,
         ];
         foreach (self::IMPROVEMENT_CLASSES as $class) {
             $this->assertFalse((bool) $class::canView(), $class);

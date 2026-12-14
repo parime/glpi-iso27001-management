@@ -189,6 +189,8 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
         $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
         $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
         $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = READ;
+        // Issue #1481 : les preuves des mesures ont le droit de la rubrique des mesures.
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         try {
             $this->assertNull(EvidenceSource::editableEvidence(
                 (string) $evidence->fields['itemtype'],
@@ -204,6 +206,7 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
         } finally {
             $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
             $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = $saved;
         }
         $this->assertSame([], $this->sourceRow($evidence));
         $this->assertDirectoryDoesNotExist($this->root . '/reports');

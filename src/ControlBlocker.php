@@ -49,7 +49,7 @@ use Session;
  */
 class ControlBlocker extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public static function getTypeName($nb = 0)
     {

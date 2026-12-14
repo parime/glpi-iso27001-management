@@ -182,6 +182,8 @@ final class SectionRightsPolicyTest extends GrcmanagerIntegrationTestCase
         // Droit commun sans celui de la rubrique : plus aucune politique.
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central', Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::POLICY => 0,
+            // Issue #1481 : les mesures de sécurité ont leur propre droit.
+            SectionRights::CONTROL => ALLSTANDARDRIGHT,
         ];
         foreach (self::POLICY_CLASSES as $class) {
             $this->assertFalse((bool) $class::canView(), $class);
