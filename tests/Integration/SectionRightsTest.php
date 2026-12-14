@@ -151,7 +151,8 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
             $general = $sources[$right];
             $copied = $this->rights($right);
             foreach ($general as $profileId => $value) {
-                $this->assertSame($value & ALLSTANDARDRIGHT, $copied[$profileId] ?? null, 'Profil ' . $profileId);
+                $expected = $value & SectionRights::bits($right);
+                $this->assertSame($expected, $copied[$profileId] ?? null, 'Profil ' . $profileId);
             }
             // Un profil sans ligne du droit commun n'obtient rien.
             foreach (array_diff_key($copied, $general) as $profileId => $value) {

@@ -50,6 +50,39 @@ final class SectionRightsTables implements FeatureTables
         foreach (SectionRights::names() as $right) {
             self::create($right);
         }
+        self::restoreNotes(SectionRights::AUDIT);
+    }
+
+    /**
+     * Issue #1481 : le droit des audits a d'abord été créé sans les notes de travail du droit commun
+     * (READNOTE, UPDATENOTE). Tant qu'aucun profil n'a de note sur ce droit, chaque profil reprend
+     * celles de son droit source ; ensuite, plus rien n'est touché.
+     */
+    public static function restoreNotes(string $right): void
+    {
+        global $DB;
+
+        $notes = SectionRights::bits($right) & (READNOTE | UPDATENOTE);
+        if ($notes === 0) {
+            return;
+        }
+        foreach (self::rowsOf($right) as $row) {
+            if (((int) $row['rights'] & $notes) !== 0) {
+                return;
+            }
+        }
+        $current = array_column(self::rowsOf($right), 'rights', 'profiles_id');
+        foreach (self::rowsOf(SectionRights::source($right)) as $row) {
+            $profile = (int) $row['profiles_id'];
+            $added = (int) $row['rights'] & $notes;
+            if ($added !== 0 && isset($current[$profile])) {
+                $DB->update(
+                    'glpi_profilerights',
+                    ['rights' => (int) $current[$profile] | $added],
+                    ['profiles_id' => $profile, 'name' => $right]
+                );
+            }
+        }
     }
 
     /**
@@ -72,7 +105,7 @@ final class SectionRightsTables implements FeatureTables
             foreach ($general as $row) {
                 $DB->update(
                     'glpi_profilerights',
-                    ['rights' => (int) $row['rights'] & ALLSTANDARDRIGHT],
+                    ['rights' => (int) $row['rights'] & SectionRights::bits($right)],
                     ['profiles_id' => (int) $row['profiles_id'], 'name' => $right]
                 );
             }
@@ -87,7 +120,7 @@ final class SectionRightsTables implements FeatureTables
         foreach ($superAdmins as $row) {
             $DB->update(
                 'glpi_profilerights',
-                ['rights' => ALLSTANDARDRIGHT],
+                ['rights' => SectionRights::bits($right)],
                 ['profiles_id' => (int) $row['id'], 'name' => $right]
             );
         }

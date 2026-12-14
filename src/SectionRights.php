@@ -129,4 +129,14 @@ final class SectionRights
             default    => Installer::RIGHT_NAME,
         };
     }
+
+    /**
+     * Issue #1481 : bits que le droit de la rubrique reprend du droit source et propose dans l'onglet
+     * des profils. Les audits ont des notes de travail (issue #140) : leur droit garde la lecture et
+     * la modification des notes, que le droit commun portait.
+     */
+    public static function bits(string $right): int
+    {
+        return $right === self::AUDIT ? ALLSTANDARDRIGHT | READNOTE | UPDATENOTE : ALLSTANDARDRIGHT;
+    }
 }
