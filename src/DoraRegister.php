@@ -115,6 +115,15 @@ class DoraRegister extends CommonGLPI
             && Session::haveRight(DoraArrangement::RIGHTNAME, READ);
     }
 
+    /**
+     * Même règle que la page (front/doraregister.php) : sans cette méthode, CommonGLPI::canView()
+     * lit un droit vide et répond toujours non, alors que la page s'ouvre.
+     */
+    public static function canView(): bool
+    {
+        return self::isAvailable();
+    }
+
     public static function canEdit(): bool
     {
         return self::isAvailable() && Session::haveRight(DoraArrangement::RIGHTNAME, UPDATE);
