@@ -27,8 +27,9 @@ fournisseurs, ainsi que l'onglet sécurité de la fiche fournisseur. Donnez-lui 
 **Gestion** du profil, la lecture des **Fournisseurs**. À la mise à jour, cette ligne reprend
 également les cases des **Registres sensibles**.
 
-Pour un auditeur interne, la ligne **Audits et preuves** ouvre les audits, le programme d'audit, les
-demandes de preuves, les constats de certification et les preuves. Sans la ligne **Personnel et
+Pour un auditeur interne, la ligne **Audits** ouvre les audits, le programme d'audit, les demandes
+de preuves des auditeurs et l'échantillonnage de certification ; les constats de certification et
+les preuves des mesures demandent aussi **Gouvernance de la sécurité (SMSI)**. Sans la ligne **Personnel et
 sensibilisation**, le programme d'audit montre la qualification de chaque auditeur, sans le détail
 de ses formations. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
 (SMSI)**.

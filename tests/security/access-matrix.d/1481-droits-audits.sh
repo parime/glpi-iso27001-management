@@ -1,6 +1,7 @@
 # shellcheck shell=bash
-# Issue #1481 : droit de la rubrique « Audits et preuves ». Profil « audits seuls » (iso-audits,
-# entite A) : lecture de la seule rubrique, aucun autre droit du plugin.
+# Issue #1481 : droit des audits (rubrique « Audits et preuves »). Profil « audits seuls » (iso-audits,
+# entite A) : lecture des seuls audits, aucun autre droit du plugin ; les preuves des mesures restent
+# sous le droit commun.
 # - ses pages s'ouvrent (200), toutes les autres pages du plugin lui sont refusees (403), sauf celles
 #   ouvertes a toute session ;
 # - le menu ne lui montre que ses rubriques ;
@@ -29,13 +30,12 @@ case $ROLE in
     expect "profil audits seuls : connexion" 0 "$(audit_only_login; echo $?)"
 
     # Pages de la rubrique : ouvertes.
-    for p in audit.php "audit.form.php?id=$(id audit)" evidence.php certificationfinding.php \
-      "section.php?section=audit"; do
+    for p in audit.php "audit.form.php?id=$(id audit)" auditprogramme.php "section.php?section=audit"; do
       expect "profil audits seuls : front/$p" 200 "$(code "$P/$p")"
     done
     # Autres rubriques et registres sensibles : refuses.
     for p in "control.form.php?id=$(id control)" "risk.form.php?id=$(id risk)" training.php risk.php \
-      "supplierrisk.form.php?id=$(id supplierrisk)" policy.php nonconformity.php config.php \
+      "supplierrisk.form.php?id=$(id supplierrisk)" policy.php nonconformity.php config.php evidence.php \
       "section.php?section=control" "section.php?section=risk" "section.php?section=people"; do
       expect "profil audits seuls : front/$p refusee" 403 "$(code "$P/$p")"
     done

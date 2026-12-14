@@ -26,7 +26,8 @@ well as the security tab of the supplier form. Also give them, in the **Manageme
 profile, read access to the **Suppliers**. On upgrade, this line also takes the boxes of the
 **Sensitive registers**.
 
-For an internal auditor, the **Audits and evidence** line opens the audits, the audit programme,
-the evidence requests, the certification findings and the evidence. Without the **People and
+For an internal auditor, the **Audits** line opens the audits, the audit programme, the auditors'
+evidence requests and the certification sampling; the certification findings and the evidence of
+the controls also need **Security governance (ISMS)**. Without the **People and
 awareness** line, the audit programme shows the qualification of each auditor, without the details
 of their training. On upgrade, this line takes the boxes of **Security governance (ISMS)**.

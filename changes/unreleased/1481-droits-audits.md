@@ -1,13 +1,14 @@
 ### Added
 
-- **Droits par rubrique : rubrique « Audits et preuves »** (issue #1481, suite de #1478). Un nouveau
-  droit « Audits et preuves » ouvre les audits, le programme d'audit, les demandes de preuves, les
-  constats, réponses et échantillonnages de certification, les preuves, les dossiers de preuves,
-  les règles de couverture et les sources de preuves, avec les cartes « Audits par statut » et
-  « Preuves à renouveler » du tableau de bord. Un profil qui n'a que ce droit ne voit que cette
-  rubrique du plugin. À la mise à jour, chaque profil reçoit pour ce droit la valeur de son droit
-  commun « Gouvernance de la sécurité (SMSI) » : personne ne gagne ni ne perd un accès. Les
-  personnes déjà connectées doivent se reconnecter.
+- **Droits par rubrique : audits** (issue #1481, suite de #1478). Un nouveau droit « Audits » ouvre
+  les audits, le programme d'audit, l'équipe d'audit, les demandes de preuves des auditeurs, les
+  réponses et l'échantillonnage de certification, avec la carte « Audits par statut » du tableau de
+  bord ; les constats de certification demandent en plus la lecture des non-conformités. Un profil
+  qui n'a que ce droit ne voit que les audits. Les preuves des mesures (validités des preuves,
+  dossiers de preuves, règles de couverture) suivent l'élément qui les porte et restent sous le
+  droit commun. À la mise à jour, chaque profil reçoit pour ce droit la valeur de son droit commun
+  « Gouvernance de la sécurité (SMSI) » : personne ne gagne ni ne perd un accès. Les personnes déjà
+  connectées doivent se reconnecter.
 
 ### Security
 

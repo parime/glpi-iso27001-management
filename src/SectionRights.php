@@ -60,9 +60,11 @@ final class SectionRights
     public const SUPPLIER = 'plugin_grcmanager_supplier';
 
     /**
-     * Issue #1481 : rubrique « Audits et preuves » : audits, programme d'audit, demandes de preuves,
-     * constats et échantillonnage de certification, preuves, dossiers de preuves, règles de
-     * couverture, sources de preuves. Repris du droit commun du SMSI.
+     * Issue #1481 : audits de la rubrique « Audits et preuves » : audits, programme d'audit, équipe,
+     * demandes de preuves des auditeurs, constats, réponses et échantillonnage de certification.
+     * Repris du droit commun du SMSI. Les preuves des mesures (Evidence, dossiers de preuves, règles
+     * de couverture) suivent l'élément qui les porte et restent sous le droit commun jusqu'au lot des
+     * mesures de sécurité.
      */
     public const AUDIT = 'plugin_grcmanager_audit';
 
@@ -87,7 +89,7 @@ final class SectionRights
                 'grcmanager'
             ),
             self::AUDIT => __(
-                'Audits and evidence (audits, audit programme, evidence requests, certification findings, evidence)',
+                'Audits (audits, audit programme, evidence requests, certification findings and sampling)',
                 'grcmanager'
             ),
         ];

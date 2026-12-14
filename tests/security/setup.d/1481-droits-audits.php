@@ -9,7 +9,8 @@
  * - Profil « Securite ISO - audits seuls » (compte iso-audits, entité A) : lecture de la seule
  *   rubrique « Audits et preuves », aucun autre droit du plugin.
  * - audit_rights_pages : chaque page des rubriques de menu, avec « audit » vrai si elle relève du
- *   droit de la rubrique.
+ *   droit des audits et que ce droit seul suffit à l'ouvrir (les constats de certification exigent
+ *   aussi la lecture des non-conformités).
  *
  * Rien n'est créé au second passage : profils et compte sont retrouvés par leur nom.
  */
@@ -63,13 +64,35 @@ $auditRightOf = static function (string $key): string {
 
     return (string) constant($class . '::RIGHTNAME');
 };
+// Droits du profil « audits seuls », pour savoir si une page du droit des audits lui suffit.
+$auditOnlyProfile = new Profile();
+$auditOnlyProfile->getFromDBByCrit(['name' => 'Securite ISO - audits seuls']);
+$auditOnlyRights = ['id' => $auditOnlyProfile->getID(), 'interface' => 'central']
+    + array_map('intval', ProfileRight::getProfileRights((int) $auditOnlyProfile->getID()));
+$auditOnlyOpens = static function (string $key) use ($auditOnlyRights): bool {
+    $class = explode('#', $key)[0];
+    if (!class_exists($class)) {
+        $class = (string) (Sections::page($class)['rights_of'] ?? '');
+    }
+    if ($class === '' || !method_exists($class, 'canView')) {
+        return true;
+    }
+    $saved = $_SESSION['glpiactiveprofile'];
+    $_SESSION['glpiactiveprofile'] = $auditOnlyRights;
+    try {
+        return (bool) $class::canView();
+    } finally {
+        $_SESSION['glpiactiveprofile'] = $saved;
+    }
+};
 $auditRightsPages = [];
 foreach ($ids['menu_pages'] ?? [] as $menuPage) {
+    $key = (string) $menuPage['key'];
     $auditRightsPages[] = [
         'url'   => $menuPage['url'],
-        'audit' => $auditRightOf((string) $menuPage['key']) === SectionRights::AUDIT,
+        'audit' => $auditRightOf($key) === SectionRights::AUDIT && $auditOnlyOpens($key),
         'none'  => (bool) $menuPage['none'],
-        'menu'  => !$menuPage['sub'] && !str_contains((string) $menuPage['key'], '#'),
+        'menu'  => !$menuPage['sub'] && !str_contains($key, '#'),
     ];
 }
 $ids['audit_rights_pages'] = $auditRightsPages;

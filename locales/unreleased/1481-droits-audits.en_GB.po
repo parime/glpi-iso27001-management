@@ -2,5 +2,5 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "Audits and evidence (audits, audit programme, evidence requests, certification findings, evidence)"
-msgstr "Audits and evidence (audits, audit programme, evidence requests, certification findings, evidence)"
+msgid "Audits (audits, audit programme, evidence requests, certification findings and sampling)"
+msgstr "Audits (audits, audit programme, evidence requests, certification findings and sampling)"

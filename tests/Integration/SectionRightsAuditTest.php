@@ -24,9 +24,6 @@ use GlpiPlugin\Grcmanager\AuditEvidenceRequest;
 use GlpiPlugin\Grcmanager\AuditProgramme;
 use GlpiPlugin\Grcmanager\CertificationFinding;
 use GlpiPlugin\Grcmanager\CertificationSampling;
-use GlpiPlugin\Grcmanager\CoverageRule;
-use GlpiPlugin\Grcmanager\Evidence;
-use GlpiPlugin\Grcmanager\EvidencePack;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SectionRightsTables;
 use GlpiPlugin\Grcmanager\MySpace;
@@ -38,8 +35,8 @@ use ProfileRight;
 
 /**
  * Issue #1481 : droit de la rubrique « Audits et preuves ». Il reprend, à sa création, le droit
- * commun du SMSI que ces écrans exigeaient : aucun profil ne gagne ni ne perd un accès aux audits et
- * aux preuves à la mise à jour.
+ * commun du SMSI que ces écrans exigeaient : aucun profil ne gagne ni ne perd un accès aux audits
+ * à la mise à jour.
  */
 final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
 {
@@ -52,10 +49,9 @@ final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
         'sans-droit'    => [0, 0],
     ];
 
-    /** Écrans de la rubrique, qui suivaient le droit commun du SMSI. */
+    /** Écrans des audits, qui suivaient le droit commun du SMSI. */
     private const AUDIT_CLASSES = [
-        Audit::class, AuditEvidenceRequest::class, AuditProgramme::class, CertificationFinding::class,
-        CertificationSampling::class, CoverageRule::class, Evidence::class, EvidencePack::class,
+        Audit::class, AuditEvidenceRequest::class, AuditProgramme::class, CertificationSampling::class,
     ];
 
     /** @var array<string, mixed>|null */
@@ -154,19 +150,22 @@ final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
     public function testTheAuditSectionFollowsItsOwnRightOnly(): void
     {
         $this->assertSame(SectionRights::AUDIT, AuditSection::right());
-        foreach ([Audit::class, Evidence::class, CertificationFinding::class, EvidencePack::class] as $class) {
+        foreach ([Audit::class, AuditEvidenceRequest::class, CertificationFinding::class] as $class) {
             $this->assertSame(SectionRights::AUDIT, constant($class . '::RIGHTNAME'), $class);
         }
         $this->assertArrayHasKey(SectionRights::AUDIT, SectionRights::all());
 
-        // Droit de la rubrique seul : audits, preuves et leurs cartes, rien d'autre du plugin.
+        // Droit des audits seul : audits et leur carte, rien d'autre du plugin.
         $_SESSION['glpiactiveprofile'] = ['interface' => 'central', SectionRights::AUDIT => READ];
         foreach (self::AUDIT_CLASSES as $class) {
             $this->assertTrue((bool) $class::canView(), $class);
         }
         $this->assertFalse((bool) Audit::canCreate());
+        // Constats de certification : audits et non-conformités (rubrique « Amélioration ») ensemble.
+        $this->assertFalse(CertificationFinding::canView());
+        $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Evidence::canView());
         $this->assertTrue(SecuredDashboardCards::canShow('auditsByStatus'));
-        $this->assertTrue(SecuredDashboardCards::canShow('evidencesToRenewCount'));
+        $this->assertFalse(SecuredDashboardCards::canShow('evidencesToRenewCount'));
         $this->assertFalse(SecuredDashboardCards::canShow('soaReviewedCount'));
         $this->assertFalse(SecuredDashboardCards::canShow('openRisksCount'));
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Control::canView());
@@ -179,7 +178,7 @@ final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
             $this->assertSame([], $competence['trainings']);
         }
 
-        // Droit commun sans celui de la rubrique : plus aucun audit ni aucune preuve.
+        // Droit commun sans celui des audits : plus aucun audit, les preuves des mesures restent.
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central', Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::AUDIT => 0,
         ];
@@ -187,7 +186,8 @@ final class SectionRightsAuditTest extends GrcmanagerIntegrationTestCase
             $this->assertFalse((bool) $class::canView(), $class);
         }
         $this->assertFalse(SecuredDashboardCards::canShow('auditsByStatus'));
-        $this->assertFalse(SecuredDashboardCards::canShow('evidencesToRenewCount'));
+        $this->assertFalse(CertificationFinding::canView());
+        $this->assertTrue(SecuredDashboardCards::canShow('evidencesToRenewCount'));
         $this->assertTrue(SecuredDashboardCards::canShow('soaReviewedCount'));
         $this->assertTrue((bool) \GlpiPlugin\Grcmanager\Control::canView());
     }
