@@ -23,6 +23,9 @@ secret. You need the plugin right and the native right to read users.
    **Microsoft Entra ID and Microsoft Graph** and save; **Test the connection** checks them without
    reading anything. Back on the page, **Read now from Microsoft Graph** replaces the Entra ID
    import of the entity; nothing is written in Entra ID.
+   If the tenant is shared with other companies, fill in **Allowed UPN domains** (for example
+   `example.com, subsidiary.example.com`): only the accounts whose UPN ends exactly with one of
+   these domains are read and counted. A subdomain is listed on its own.
 4. For **Okta** and **Google Workspace**, a direct reading also replaces the CSV export, still read
    only. In the **Connectors** tab of the configuration: in the **Okta: MFA factors** box, enter the
    domain of the organization (for example `example.okta.com`) and an API token created by a

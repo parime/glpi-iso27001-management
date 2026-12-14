@@ -86,6 +86,8 @@ final class EntraGraphConnectorBlock extends ConfigBlock
                 'configured' => EntraGraphConfig::isConfigured(),
                 'last_read'  => MfaCoverage::lastRead('entra'),
                 'schedule'   => MfaScheduleConfig::blockData('entra'),
+                // #1544 : domaines UPN autorisés pour le suivi MFA (vide : tout le locataire).
+                'upn_domains' => EntraGraphConfig::upnDomains(),
                 'checks'     => EntraGraphConfig::checks(EndpointComplianceConfig::features()),
                 // #839 : conformité des postes (Intune, Defender for Endpoint).
                 'endpoints'  => [
@@ -130,6 +132,19 @@ final class EntraGraphConnectorBlock extends ConfigBlock
 
     private static function save(): void
     {
+        // #1544 : domaines UPN autorisés, vérifiés avant tout enregistrement.
+        $domains = ['saved' => true, 'invalid' => [], 'changes' => []];
+        if (isset($_POST['mfa_graph_upn_domains'])) {
+            $domains = EntraGraphConfig::saveUpnDomains((string) $_POST['mfa_graph_upn_domains']);
+        }
+        if (!$domains['saved']) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('Not saved: these allowed UPN domains are not domain names: %s', 'grcmanager'),
+                implode(', ', $domains['invalid'])
+            )), false, ERROR);
+
+            return;
+        }
         $saved = EntraGraphConfig::save(
             (string) ($_POST['mfa_graph_tenant'] ?? ''),
             (string) ($_POST['mfa_graph_client_id'] ?? ''),
@@ -145,7 +160,7 @@ final class EntraGraphConnectorBlock extends ConfigBlock
 
             return;
         }
-        $changes = $saved['changes'] + MfaScheduleConfig::saveFromPost('entra', $_POST)
+        $changes = $saved['changes'] + $domains['changes'] + MfaScheduleConfig::saveFromPost('entra', $_POST)
             + EndpointComplianceConfig::saveFromPost($_POST);
         EndpointCompliance::syncCronState();
         if (!EndpointComplianceConfig::isParkFeedEnabled()) {

@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Accounts included in MFA tracking"
+msgstr "Account inclusi nel monitoraggio MFA"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Allowed UPN domains"
+msgstr "Domini UPN autorizzati"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "All accounts of the tenant"
+msgstr "Tutti gli account del tenant"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Separate the domains with commas. Only the accounts whose UPN ends exactly with one of these domains are read and counted in the MFA indicators; a subdomain must be listed on its own. Accounts already imported from other domains are no longer counted. Leave empty to include every account of the tenant."
+msgstr "Separi i domini con virgole. Solo gli account il cui UPN termina esattamente con uno di questi domini vengono letti e conteggiati negli indicatori MFA; un sottodominio deve essere elencato a parte. Gli account già importati da altri domini non vengono più conteggiati. Lasci vuoto per includere tutti gli account del tenant."
+
+#: src/Config/Block/EntraGraphConnectorBlock.php
+#, php-format
+msgid "Not saved: these allowed UPN domains are not domain names: %s"
+msgstr "Non salvato: questi domini UPN autorizzati non sono nomi di dominio: %s"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#, php-format
+msgid "%d domain"
+msgid_plural "%d domains"
+msgstr[0] "%d dominio"
+msgstr[1] "%d domini"
+
+#: front/mfacoverage.php
+#, php-format
+msgid "%d account outside the allowed UPN domains was not imported."
+msgid_plural "%d accounts outside the allowed UPN domains were not imported."
+msgstr[0] "%d account fuori dai domini UPN autorizzati non è stato importato."
+msgstr[1] "%d account fuori dai domini UPN autorizzati non sono stati importati."

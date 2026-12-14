@@ -37,6 +37,7 @@ use GlpiPlugin\Grcmanager\Services\Access\MfaCoverageRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Access\MfaDirectoryReader;
 use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
 use GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig;
+use GlpiPlugin\Grcmanager\Services\Access\UpnDomainRules;
 use Group;
 use Html;
 use Session;
@@ -479,9 +480,13 @@ class MfaCoverage extends CommonGLPI
         }
 
         // Méthodes importées, rapprochées des comptes.
+        // #1544 : sans les comptes d'Entra ID hors des domaines UPN autorisés.
         $imported = [];
+        $domains = EntraGraphConfig::upnDomains();
         foreach ($DB->request(['FROM' => MfaCoverageTables::ACCOUNTS, 'WHERE' => ['users_id' => $ids]]) as $row) {
-            $imported[(int) $row['users_id']][] = $row;
+            if (self::inScope($row, $domains)) {
+                $imported[(int) $row['users_id']][] = $row;
+            }
         }
 
         $providers = self::providerLabels();
@@ -606,6 +611,7 @@ class MfaCoverage extends CommonGLPI
             return [];
         }
         $providers = self::providerLabels();
+        $domains = EntraGraphConfig::upnDomains();
         $rows = [];
         foreach (
             $DB->request([
@@ -615,6 +621,9 @@ class MfaCoverage extends CommonGLPI
                 'LIMIT' => self::MAX_ROWS,
             ]) as $row
         ) {
+            if (!self::inScope($row, $domains)) {
+                continue;
+            }
             $methods = array_values(array_filter(explode(',', (string) $row['methods'])));
             $rows[] = [
                 'provider' => $providers[(string) $row['provider']] ?? (string) $row['provider'],
@@ -642,6 +651,7 @@ class MfaCoverage extends CommonGLPI
             return [];
         }
         $providers = self::providerLabels();
+        $domains = EntraGraphConfig::upnDomains();
         $imports = [];
         foreach (
             $DB->request([
@@ -649,6 +659,9 @@ class MfaCoverage extends CommonGLPI
                 'WHERE' => getEntitiesRestrictCriteria(MfaCoverageTables::ACCOUNTS),
             ]) as $row
         ) {
+            if (!self::inScope($row, $domains)) {
+                continue;
+            }
             $provider = (string) $row['provider'];
             $imports[$provider] ??= [
                 'provider' => $provider,
@@ -753,7 +766,36 @@ class MfaCoverage extends CommonGLPI
             return $result;
         }
 
-        return self::store($provider, $parsed['rows'], $parsed['truncated'], 'csv');
+        $scoped = self::scope($provider, $parsed['rows']);
+
+        return self::store($provider, $scoped['rows'], $parsed['truncated'], 'csv', null, $scoped['excluded']);
+    }
+
+    /**
+     * #1544 : comptes d'Entra ID hors des domaines UPN autorisés (réglage du connecteur) écartés avant
+     * l'enregistrement ; les autres fournisseurs ne sont pas filtrés.
+     *
+     * @template T of array{account: string}
+     * @param list<T> $rows
+     * @return array{rows: list<T>, excluded: int}
+     */
+    private static function scope(string $provider, array $rows): array
+    {
+        return $provider === 'entra'
+            ? UpnDomainRules::filter($rows, EntraGraphConfig::upnDomains())
+            : ['rows' => $rows, 'excluded' => 0];
+    }
+
+    /**
+     * #1544 : une ligne déjà importée compte-t-elle dans les indicateurs ? Non pour un compte d'Entra
+     * ID hors des domaines UPN autorisés (importé avant le réglage, par exemple).
+     *
+     * @param array<string, mixed> $row ligne de MfaCoverageTables::ACCOUNTS
+     * @param list<string> $domains
+     */
+    private static function inScope(array $row, array $domains): bool
+    {
+        return (string) $row['provider'] !== 'entra' || UpnDomainRules::allows((string) $row['account'], $domains);
     }
 
     /**
@@ -807,8 +849,15 @@ class MfaCoverage extends CommonGLPI
             $source = $entity === null ? 'graph' : 'graph_scheduled';
         }
 
-        return self::store($reader->provider(), $read['rows'], false, $source, $entity)
-            + ['graph_error' => '', 'notes' => $read['notes']];
+        $scoped = self::scope($reader->provider(), $read['rows']);
+        $notes = $read['notes'];
+        if ($scoped['excluded'] > 0) {
+            // #1544 : comptes hors des domaines UPN autorisés, signalés à l'administrateur.
+            $notes['out_of_scope'] = $scoped['excluded'];
+        }
+
+        return self::store($reader->provider(), $scoped['rows'], false, $source, $entity, $scoped['excluded'])
+            + ['graph_error' => '', 'notes' => $notes];
     }
 
     /**
@@ -837,7 +886,8 @@ class MfaCoverage extends CommonGLPI
         array $rows,
         bool $truncated,
         string $source,
-        ?int $entity = null
+        ?int $entity = null,
+        int $outOfScope = 0
     ): array {
         global $DB;
 
@@ -873,7 +923,7 @@ class MfaCoverage extends CommonGLPI
             'source'   => $source,
             'imported' => $result['imported'],
             'matched'  => $result['matched'],
-        ]);
+        ] + ($outOfScope > 0 ? ['out_of_scope' => $outOfScope] : []));
         self::reset();
 
         return $result;
