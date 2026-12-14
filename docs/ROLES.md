@@ -66,6 +66,10 @@ l'organisation. Compter une demi-heure.
    - **Réglementations** (référentiels, évaluation des référentiels, registres nationaux de NIS2,
      référentiels personnalisés, systèmes d'IA, homologations) : au juriste ou au responsable de la conformité, sans l'état de la
      SoA (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Accès et comptes** (revues des accès, revues périodiques, hygiène des comptes, couverture
+     MFA, partages de fichiers, coffre des comptes à privilèges) : à l'administrateur des identités ;
+     les comptes demandent aussi la lecture des utilisateurs, les partages le droit des registres
+     sensibles (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;
