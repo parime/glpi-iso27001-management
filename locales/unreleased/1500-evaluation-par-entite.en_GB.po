@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Own assessment"
+msgstr "Own assessment"
+
+msgid "Inherited assessment"
+msgstr "Inherited assessment"
+
+#, php-format
+msgid "Self-assessment of the entity \"%s\"."
+msgstr "Self-assessment of the entity \"%s\"."
+
+#, php-format
+msgid "The entity \"%1$s\" follows the self-assessment of the entity \"%2$s\"."
+msgstr "The entity \"%1$s\" follows the self-assessment of the entity \"%2$s\"."
+
+msgid "You do not have access to this entity: the assessment is read-only."
+msgstr "You do not have access to this entity: the assessment is read-only."
+
+msgid "Create a separate self-assessment of this framework for this entity? Not applicable requirements and their justification are taken over, every other requirement has to be assessed again in this entity."
+msgstr "Create a separate self-assessment of this framework for this entity? Not applicable requirements and their justification are taken over, every other requirement has to be assessed again in this entity."
+
+msgid "Create the assessment of this entity"
+msgstr "Create the assessment of this entity"
+
+msgid "Custom frameworks (self-assessment)"
+msgstr "Custom frameworks (self-assessment)"
