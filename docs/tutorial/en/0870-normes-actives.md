@@ -52,3 +52,8 @@ The same rule applies wherever these items appear: dashboard cards, **My space**
 digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
 reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
 who can access one of the standards of the item; for an item without any link, nothing changes.
+
+Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001 readiness, the
+consistency check and the gap stock only count the items of your standards, plus those without any
+standard. A quality manager alone therefore does not see an audit or a nonconformity linked only to
+the ISMS counted there.
