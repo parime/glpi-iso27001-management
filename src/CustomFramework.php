@@ -42,7 +42,7 @@ use Session;
  */
 class CustomFramework extends CustomFrameworkBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     public static function getTable($classname = null)
     {

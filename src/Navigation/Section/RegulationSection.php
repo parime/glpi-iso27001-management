@@ -20,13 +20,13 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\AcnRequirement;
-use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\RecyfRequirement;
 use GlpiPlugin\Grcmanager\Referentials;
+use GlpiPlugin\Grcmanager\SectionRights;
 
 /**
  * Issue #1038 : les référentiels autres que l'ISO 27001 (correspondances, évaluation, référentiels
@@ -57,10 +57,10 @@ final class RegulationSection extends AbstractSection
         return Nonconformity::class;
     }
 
-    /** La page des référentiels n'a pas de droit propre : celui de la SoA, qu'elle vérifie. */
+    /** Issue #1481 : droit de la rubrique, que la page des référentiels vérifie. */
     public static function right(): string
     {
-        return Control::RIGHTNAME;
+        return SectionRights::REGULATION;
     }
 
     public static function title(): string

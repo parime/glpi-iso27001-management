@@ -51,7 +51,7 @@ use Session;
  */
 class FrameworkAssessment extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Mesures propres du référentiel, avec leur état suivi dans le plugin. */
     public const BASIS_OWN = 'own';

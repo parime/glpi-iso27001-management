@@ -58,11 +58,9 @@ use GlpiPlugin\Grcmanager\SupplierRisk;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
 
-// Reuses \GlpiPlugin\Grcmanager\Control's own right rather than a dedicated one: this screen only
-// displays the same Annexe A catalog (plus two purely-consultative reference libraries), no
-// meaningful access boundary of its own: same reasoning as \GlpiPlugin\Grcmanager\SecurityIncidentCve
-// reusing PluginGrcmanagerSecurityIncident's right.
-Session::checkRight(\GlpiPlugin\Grcmanager\Control::$rightname, READ);
+// Issue #1481 : page des référentiels de la rubrique « Réglementations », sous le droit de la
+// rubrique (catalogues et correspondances, sans l'état de la SoA).
+Session::checkRight(\GlpiPlugin\Grcmanager\SectionRights::REGULATION, READ);
 
 // Issue #403 : seuls les référentiels actifs sont construits et affichés. Sans aucun, la page est
 // retirée du menu (Referentials::getMenuContent()) et refusée par son adresse.

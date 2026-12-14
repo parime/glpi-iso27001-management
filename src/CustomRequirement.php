@@ -29,7 +29,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\CustomRequirementBase;
  */
 class CustomRequirement extends CustomRequirementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     public const STATUS_NONE = '';
     public const STATUS_COMPLIANT = 'compliant';

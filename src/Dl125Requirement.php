@@ -53,7 +53,7 @@ use Session;
  */
 class Dl125Requirement extends Dl125RequirementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     public const ENTITIES_TABLE = Dl125Tables::ENTITIES;
 
