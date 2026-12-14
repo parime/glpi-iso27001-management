@@ -9,7 +9,7 @@
 # Joue pendant le passage du gestionnaire limite (avant le comptage des profils en lecture seule).
 # Jeu de donnees : setup.d/1511-droit-signalement.php.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
-report_login() { # identifiant, page d'accueil attendue : ouvre la session dans $JAR ; 0 si elle est ouverte
+report_login() { # identifiant, page de front/ ouverte a ce compte : ouvre la session dans $JAR ; 0 si elle est ouverte
   local try token
   for try in 1 2 3; do
     rm -f "$JAR"
@@ -23,8 +23,8 @@ report_login() { # identifiant, page d'accueil attendue : ouvre la session dans 
   return 1
 }
 
-helpdesk_csrf() { # jeton CSRF lu sur l'accueil de l'interface simplifiee (csrf() lit central.php)
-  curl -s -c "$JAR" -b "$JAR" "$BASE/front/helpdesk.public.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//'
+helpdesk_csrf() { # jeton CSRF lu sur une page ouverte a l'interface simplifiee (csrf() lit central.php)
+  curl -s -c "$JAR" -b "$JAR" "$BASE/front/preference.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//'
 }
 
 case $ROLE in
@@ -41,7 +41,7 @@ case $ROLE in
     rm -f "$JAR"
 
     JAR=$(mktemp)
-    expect "interface simplifiee avec le droit : connexion" 0 "$(report_login iso-simplifie helpdesk.public.php; echo $?)"
+    expect "interface simplifiee avec le droit : connexion" 0 "$(report_login iso-simplifie preference.php; echo $?)"
     expect "interface simplifiee avec le droit : front/reportedrisk.mine.php ouverte" 200 "$(code "$P/reportedrisk.mine.php")"
     contains "interface simplifiee avec le droit : formulaire d'envoi" 'grc-reportedrisk-form' oui \
       "$(curl -s -c "$JAR" -b "$JAR" "$P/reportedrisk.mine.php")"
