@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Data concerning a person's sex life or sexual orientation"
+msgstr "Datos relativos a la vida sexual o la orientación sexual"
+
+#, php-format
+msgid "%s: the e-mail address is not valid, it was not saved."
+msgstr "%s: la dirección de correo electrónico no es válida, no se ha guardado."
+
+msgid "About this file"
+msgstr "Acerca de este archivo"
+
+msgid "Actors"
+msgstr "Actores"
+
+msgid "Address:"
+msgstr "Dirección:"
+
+msgid "Adequate country"
+msgstr "País adecuado"
+
+msgid "Binding corporate rules (BCR)"
+msgstr "Normas corporativas vinculantes (BCR)"
+
+msgid "Biometric data for the purpose of uniquely identifying a natural person"
+msgstr "Datos biométricos dirigidos a identificar de manera unívoca a una persona física"
+
+#, php-format
+msgid "CNIL record template (%s)"
+msgstr "Modelo de registro de la CNIL (%s)"
+
+msgid "Categories of data subjects"
+msgstr "Categorías de interesados"
+
+msgid "Categories of personal data concerned"
+msgstr "Categorías de datos personales afectadas"
+
+#, php-format
+msgid "Category of data subjects %d"
+msgstr "Categoría de interesados %d"
+
+msgid "Changing these details requires the right to update the record of processing activities."
+msgstr "Para cambiar estos datos se necesita el derecho de modificar el registro de actividades de tratamiento."
+
+msgid "Civil status, identity, identification data, images"
+msgstr "Estado civil, identidad, datos de identificación, imágenes"
+
+msgid "Company (if external DPO)"
+msgstr "Empresa (si el DPD es externo)"
+
+msgid "Company (if external DPO):"
+msgstr "Empresa (si el DPD es externo):"
+
+msgid "Company of the DPO (if external)"
+msgstr "Empresa del DPD (si es externo)"
+
+msgid "Connection data (IP address, logs, etc.)"
+msgstr "Datos de conexión (dirección IP, registros, etc.)"
+
+msgid "Contact details of the data protection officer (DPO)"
+msgstr "Datos de contacto del delegado de protección de datos (DPD)"
+
+msgid "Contact details of the head of the organisation (controller, or its representative if the controller is outside the EU)"
+msgstr "Datos de contacto del responsable del organismo (responsable del tratamiento o su representante si el responsable está fuera de la UE)"
+
+msgid "Contact details of the representative"
+msgstr "Datos de contacto del representante"
+
+msgid "Data concerning health"
+msgstr "Datos relativos a la salud"
+
+msgid "Data relating to criminal convictions or offences"
+msgstr "Datos relativos a condenas e infracciones penales"
+
+msgid "Data revealing political opinions"
+msgstr "Datos que revelan las opiniones políticas"
+
+msgid "Data revealing racial or ethnic origin"
+msgstr "Datos que revelan el origen racial o étnico"
+
+msgid "Data revealing religious or philosophical beliefs"
+msgstr "Datos que revelan las convicciones religiosas o filosóficas"
+
+msgid "Data revealing trade union membership"
+msgstr "Datos que revelan la afiliación sindical"
+
+msgid "Date the processing was created"
+msgstr "Fecha de creación del tratamiento"
+
+msgid "Date the record was created"
+msgstr "Fecha de creación de la ficha"
+
+msgid "Derogations (art. 49)"
+msgstr "Excepciones (art. 49)"
+
+msgid "Documentation of the transfer safeguards"
+msgstr "Documentación de las garantías de la transferencia"
+
+msgid "E-mail address"
+msgstr "Dirección de correo electrónico"
+
+msgid "E-mail address:"
+msgstr "Dirección de correo electrónico:"
+
+msgid "Economic and financial information (income, financial situation, tax situation, etc.)"
+msgstr "Información económica y financiera (ingresos, situación financiera, situación fiscal, etc.)"
+
+msgid "Export in the CNIL format (ODS)"
+msgstr "Exportar en el formato de la CNIL (ODS)"
+
+msgid "Filled in for this entity"
+msgstr "Completado para esta entidad"
+
+msgid "First name"
+msgstr "Nombre"
+
+msgid "First name:"
+msgstr "Nombre:"
+
+msgid "From a parent entity"
+msgstr "De una entidad superior"
+
+msgid "Further details"
+msgstr "Precisiones"
+
+msgid "Identification of the processing"
+msgstr "Identificación del tratamiento"
+
+msgid "Joint controller(s)"
+msgstr "Corresponsable(s) del tratamiento"
+
+msgid "Last name"
+msgstr "Apellido"
+
+msgid "Last name:"
+msgstr "Apellido:"
+
+msgid "Last update of the record"
+msgstr "Última actualización de la ficha"
+
+#, php-format
+msgid "Layout of the simplified record template of the CNIL (file %1$s of %2$s)"
+msgstr "Estructura del modelo de registro simplificado de la CNIL (archivo %1$s del %2$s)"
+
+msgid "Links to the documentation"
+msgstr "Enlaces a la documentación"
+
+msgid "List of processing activities"
+msgstr "Lista de tratamientos"
+
+msgid "Location data (travel, GPS data, GSM, etc.)"
+msgstr "Datos de localización (desplazamientos, datos GPS, GSM, etc.)"
+
+msgid "Main purpose"
+msgstr "Finalidad principal"
+
+msgid "Name of the processing"
+msgstr "Nombre del tratamiento"
+
+msgid "No. / REF"
+msgstr "N.º / REF"
+
+msgid "One per line (e.g. \"Calculate the salaries\", \"Declare the social contributions\"). They appear under the main purpose in the export in the CNIL format."
+msgstr "Una por línea (p. ej. \"Calcular los salarios\", \"Declarar las cotizaciones sociales\"). Aparecen bajo la finalidad principal en la exportación en el formato de la CNIL."
+
+msgid "Only if the controller is established outside the European Union."
+msgstr "Solo si el responsable del tratamiento está establecido fuera de la Unión Europea."
+
+msgid "Personal life (lifestyle, family situation, etc.)"
+msgstr "Vida personal (hábitos de vida, situación familiar, etc.)"
+
+msgid "Phone:"
+msgstr "Teléfono:"
+
+msgid "Postcode"
+msgstr "Código postal"
+
+msgid "Postcode:"
+msgstr "Código postal:"
+
+msgid "Purpose of the processing"
+msgstr "Finalidad del tratamiento"
+
+msgid "Purpose(s)"
+msgstr "Finalidad(es)"
+
+#, php-format
+msgid "Recipient %d"
+msgstr "Destinatario %d"
+
+#, php-format
+msgid "Recipient organisation %d"
+msgstr "Organismo destinatario %d"
+
+msgid "Record of processing activities: controller, representative and DPO"
+msgstr "Registro de actividades de tratamiento: responsable, representante y DPD"
+
+msgid "Record of the processing activity"
+msgstr "Ficha de registro"
+
+msgid "Representative in the European Union"
+msgstr "Representante en la Unión Europea"
+
+msgid "Representative"
+msgstr "Representante"
+
+#, php-format
+msgid "Security measure %d"
+msgstr "Medida de seguridad %d"
+
+msgid "Sensitive data?"
+msgstr "¿Datos sensibles?"
+
+msgid "Show this entity"
+msgstr "Mostrar esta entidad"
+
+msgid "Social security number (NIR)"
+msgstr "Número de la seguridad social (NIR)"
+
+msgid "Standard contractual clauses (SCC)"
+msgstr "Cláusulas contractuales tipo (CCT)"
+
+#, php-format
+msgid "Sub-purpose %d"
+msgstr "Subfinalidad %d"
+
+msgid "Sub-purposes"
+msgstr "Subfinalidades"
+
+msgid "The PHP zip extension is required to create this file."
+msgstr "Se necesita la extensión zip de PHP para crear este archivo."
+
+msgid "These contact details head the record of processing activities, in the PDF export and in the export in the CNIL format. Fill them in for each entity that keeps its own register; an entity without its own details uses those of its nearest parent entity."
+msgstr "Estos datos de contacto encabezan el registro de actividades de tratamiento, en la exportación PDF y en la exportación en el formato de la CNIL. Complételos para cada entidad que lleva su propio registro; una entidad sin datos propios usa los de su entidad superior más cercana."
+
+msgid "Town"
+msgstr "Ciudad"
+
+msgid "Town:"
+msgstr "Ciudad:"
+
+msgid "Type of recipient"
+msgstr "Tipo de destinatario"
+
+msgid "Type of safeguards"
+msgstr "Tipo de garantías"
+
+msgid "Update of the processing"
+msgstr "Actualización del tratamiento"
+
+msgid "Where the safeguards are documented (e.g. \"Contract of 01/02/2025, appendix 3\")."
+msgstr "Dónde están documentadas las garantías (p. ej. \"Contrato del 01/02/2025, anexo 3\")."
+
+msgid "Yes/no"
+msgstr "Sí/no"
+
+msgid "You do not have access to this entity."
+msgstr "No tiene acceso a esta entidad."

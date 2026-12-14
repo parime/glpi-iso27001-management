@@ -1,0 +1,260 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Data concerning a person's sex life or sexual orientation"
+msgstr "Data concerning a person's sex life or sexual orientation"
+
+#, php-format
+msgid "%s: the e-mail address is not valid, it was not saved."
+msgstr "%s: the e-mail address is not valid, it was not saved."
+
+msgid "About this file"
+msgstr "About this file"
+
+msgid "Actors"
+msgstr "Actors"
+
+msgid "Address:"
+msgstr "Address:"
+
+msgid "Adequate country"
+msgstr "Adequate country"
+
+msgid "Binding corporate rules (BCR)"
+msgstr "Binding corporate rules (BCR)"
+
+msgid "Biometric data for the purpose of uniquely identifying a natural person"
+msgstr "Biometric data for the purpose of uniquely identifying a natural person"
+
+#, php-format
+msgid "CNIL record template (%s)"
+msgstr "CNIL record template (%s)"
+
+msgid "Categories of data subjects"
+msgstr "Categories of data subjects"
+
+msgid "Categories of personal data concerned"
+msgstr "Categories of personal data concerned"
+
+#, php-format
+msgid "Category of data subjects %d"
+msgstr "Category of data subjects %d"
+
+msgid "Changing these details requires the right to update the record of processing activities."
+msgstr "Changing these details requires the right to update the record of processing activities."
+
+msgid "Civil status, identity, identification data, images"
+msgstr "Civil status, identity, identification data, images"
+
+msgid "Company (if external DPO)"
+msgstr "Company (if external DPO)"
+
+msgid "Company (if external DPO):"
+msgstr "Company (if external DPO):"
+
+msgid "Company of the DPO (if external)"
+msgstr "Company of the DPO (if external)"
+
+msgid "Connection data (IP address, logs, etc.)"
+msgstr "Connection data (IP address, logs, etc.)"
+
+msgid "Contact details of the data protection officer (DPO)"
+msgstr "Contact details of the data protection officer (DPO)"
+
+msgid "Contact details of the head of the organisation (controller, or its representative if the controller is outside the EU)"
+msgstr "Contact details of the head of the organisation (controller, or its representative if the controller is outside the EU)"
+
+msgid "Contact details of the representative"
+msgstr "Contact details of the representative"
+
+msgid "Data concerning health"
+msgstr "Data concerning health"
+
+msgid "Data relating to criminal convictions or offences"
+msgstr "Data relating to criminal convictions or offences"
+
+msgid "Data revealing political opinions"
+msgstr "Data revealing political opinions"
+
+msgid "Data revealing racial or ethnic origin"
+msgstr "Data revealing racial or ethnic origin"
+
+msgid "Data revealing religious or philosophical beliefs"
+msgstr "Data revealing religious or philosophical beliefs"
+
+msgid "Data revealing trade union membership"
+msgstr "Data revealing trade union membership"
+
+msgid "Date the processing was created"
+msgstr "Date the processing was created"
+
+msgid "Date the record was created"
+msgstr "Date the record was created"
+
+msgid "Derogations (art. 49)"
+msgstr "Derogations (art. 49)"
+
+msgid "Documentation of the transfer safeguards"
+msgstr "Documentation of the transfer safeguards"
+
+msgid "E-mail address"
+msgstr "E-mail address"
+
+msgid "E-mail address:"
+msgstr "E-mail address:"
+
+msgid "Economic and financial information (income, financial situation, tax situation, etc.)"
+msgstr "Economic and financial information (income, financial situation, tax situation, etc.)"
+
+msgid "Export in the CNIL format (ODS)"
+msgstr "Export in the CNIL format (ODS)"
+
+msgid "Filled in for this entity"
+msgstr "Filled in for this entity"
+
+msgid "First name"
+msgstr "First name"
+
+msgid "First name:"
+msgstr "First name:"
+
+msgid "From a parent entity"
+msgstr "From a parent entity"
+
+msgid "Further details"
+msgstr "Further details"
+
+msgid "Identification of the processing"
+msgstr "Identification of the processing"
+
+msgid "Joint controller(s)"
+msgstr "Joint controller(s)"
+
+msgid "Last name"
+msgstr "Last name"
+
+msgid "Last name:"
+msgstr "Last name:"
+
+msgid "Last update of the record"
+msgstr "Last update of the record"
+
+#, php-format
+msgid "Layout of the simplified record template of the CNIL (file %1$s of %2$s)"
+msgstr "Layout of the simplified record template of the CNIL (file %1$s of %2$s)"
+
+msgid "Links to the documentation"
+msgstr "Links to the documentation"
+
+msgid "List of processing activities"
+msgstr "List of processing activities"
+
+msgid "Location data (travel, GPS data, GSM, etc.)"
+msgstr "Location data (travel, GPS data, GSM, etc.)"
+
+msgid "Main purpose"
+msgstr "Main purpose"
+
+msgid "Name of the processing"
+msgstr "Name of the processing"
+
+msgid "No. / REF"
+msgstr "No. / REF"
+
+msgid "One per line (e.g. \"Calculate the salaries\", \"Declare the social contributions\"). They appear under the main purpose in the export in the CNIL format."
+msgstr "One per line (e.g. \"Calculate the salaries\", \"Declare the social contributions\"). They appear under the main purpose in the export in the CNIL format."
+
+msgid "Only if the controller is established outside the European Union."
+msgstr "Only if the controller is established outside the European Union."
+
+msgid "Personal life (lifestyle, family situation, etc.)"
+msgstr "Personal life (lifestyle, family situation, etc.)"
+
+msgid "Phone:"
+msgstr "Phone:"
+
+msgid "Postcode"
+msgstr "Postcode"
+
+msgid "Postcode:"
+msgstr "Postcode:"
+
+msgid "Purpose of the processing"
+msgstr "Purpose of the processing"
+
+msgid "Purpose(s)"
+msgstr "Purpose(s)"
+
+#, php-format
+msgid "Recipient %d"
+msgstr "Recipient %d"
+
+#, php-format
+msgid "Recipient organisation %d"
+msgstr "Recipient organisation %d"
+
+msgid "Record of processing activities: controller, representative and DPO"
+msgstr "Record of processing activities: controller, representative and DPO"
+
+msgid "Record of the processing activity"
+msgstr "Record of the processing activity"
+
+msgid "Representative in the European Union"
+msgstr "Representative in the European Union"
+
+msgid "Representative"
+msgstr "Representative"
+
+#, php-format
+msgid "Security measure %d"
+msgstr "Security measure %d"
+
+msgid "Sensitive data?"
+msgstr "Sensitive data?"
+
+msgid "Show this entity"
+msgstr "Show this entity"
+
+msgid "Social security number (NIR)"
+msgstr "Social security number (NIR)"
+
+msgid "Standard contractual clauses (SCC)"
+msgstr "Standard contractual clauses (SCC)"
+
+#, php-format
+msgid "Sub-purpose %d"
+msgstr "Sub-purpose %d"
+
+msgid "Sub-purposes"
+msgstr "Sub-purposes"
+
+msgid "The PHP zip extension is required to create this file."
+msgstr "The PHP zip extension is required to create this file."
+
+msgid "These contact details head the record of processing activities, in the PDF export and in the export in the CNIL format. Fill them in for each entity that keeps its own register; an entity without its own details uses those of its nearest parent entity."
+msgstr "These contact details head the record of processing activities, in the PDF export and in the export in the CNIL format. Fill them in for each entity that keeps its own register; an entity without its own details uses those of its nearest parent entity."
+
+msgid "Town"
+msgstr "Town"
+
+msgid "Town:"
+msgstr "Town:"
+
+msgid "Type of recipient"
+msgstr "Type of recipient"
+
+msgid "Type of safeguards"
+msgstr "Type of safeguards"
+
+msgid "Update of the processing"
+msgstr "Update of the processing"
+
+msgid "Where the safeguards are documented (e.g. \"Contract of 01/02/2025, appendix 3\")."
+msgstr "Where the safeguards are documented (e.g. \"Contract of 01/02/2025, appendix 3\")."
+
+msgid "Yes/no"
+msgstr "Yes/no"
+
+msgid "You do not have access to this entity."
+msgstr "You do not have access to this entity."
