@@ -62,7 +62,7 @@ use Session;
  */
 class UptimeKumaMonitoring extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const CRON_NAME = 'uptimekuma';
 

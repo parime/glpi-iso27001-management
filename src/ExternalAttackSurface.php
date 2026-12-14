@@ -60,7 +60,7 @@ use Session;
  */
 class ExternalAttackSurface extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const CRON_NAME = 'attacksurface';
 

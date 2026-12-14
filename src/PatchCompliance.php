@@ -49,7 +49,7 @@ use Session;
  */
 class PatchCompliance extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Clé de configuration des délais cibles (contexte AuditTeam::CONFIG_CONTEXT). */
     public const TARGETS_KEY = 'patch_lag_targets';

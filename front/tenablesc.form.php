@@ -30,7 +30,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 if (!TenableSc::canView()) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
-Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
+Session::checkRight(\GlpiPlugin\Grcmanager\SectionRights::ASSET, UPDATE);
 
 if (isset($_POST['read_now'])) {
     TenableSc::readNow();

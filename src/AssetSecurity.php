@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Navigation\Section\AssetSecuritySection;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use Session;
@@ -34,7 +33,7 @@ use Session;
  */
 class AssetSecurity extends CommonGLPI
 {
-    public const RIGHTNAME = Installer::RIGHT_NAME;
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public static function getTypeName($nb = 0)
     {

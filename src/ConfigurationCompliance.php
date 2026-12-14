@@ -54,7 +54,7 @@ use Ticket;
  */
 class ConfigurationCompliance extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Rapports lus au plus pour la page (les plus récents d'abord). */
     public const MAX_REPORTS = 5000;

@@ -53,7 +53,7 @@ use User;
  */
 class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const FK = 'plugin_grcmanager_physicalsecurityassessments_id';
 
