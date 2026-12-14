@@ -198,7 +198,8 @@ final class CustomerQuestionnaireScreensTest extends GrcmanagerIntegrationTestCa
 
     public function testBadgesAndSearchValues(): void
     {
-        $this->assertSame('bg-green-lt', CustomerQuestionnaire::statusBadge(CustomerQuestionnaire::STATUS_SENT)['class']);
+        $sent = CustomerQuestionnaire::statusBadge(CustomerQuestionnaire::STATUS_SENT);
+        $this->assertSame('bg-green-lt', $sent['class']);
         $this->assertSame('bg-blue-lt', CustomerQuestionnaire::statusBadge('PHPU-1513')['class']);
         $this->assertSame('', CustomerQuestionnaire::sanitizeCustomerType(['x']));
         $this->assertSame(CustomerQuestionnaire::STATUS_IN_PROGRESS, CustomerQuestionnaire::sanitizeStatus(3));

@@ -111,11 +111,13 @@ final class QuestionnaireAnswerScreensTest extends GrcmanagerIntegrationTestCase
     {
         $this->assertSame('bg-green-lt', QuestionnaireAnswer::statusBadge(Rules::STATUS_VALIDATED)['class']);
         $this->assertSame('bg-secondary-lt', QuestionnaireAnswer::statusBadge(Rules::STATUS_RETIRED)['class']);
-        $this->assertSame('bg-blue-lt', QuestionnaireAnswer::statusBadge('x<script>')['class'], 'État inconnu : brouillon.');
+        $unknownStatus = QuestionnaireAnswer::statusBadge('x<script>');
+        $this->assertSame('bg-blue-lt', $unknownStatus['class'], 'État inconnu : brouillon.');
         $this->assertCount(3, QuestionnaireAnswer::statusLabels());
 
         $this->assertSame('bg-red-lt', QuestionnaireAnswer::evidenceBadge(EvidenceValidity::STATUS_EXPIRED)['class']);
-        $this->assertSame('bg-orange-lt', QuestionnaireAnswer::evidenceBadge(EvidenceValidity::STATUS_EXPIRING)['class']);
+        $expiring = QuestionnaireAnswer::evidenceBadge(EvidenceValidity::STATUS_EXPIRING);
+        $this->assertSame('bg-orange-lt', $expiring['class']);
         $this->assertSame('bg-green-lt', QuestionnaireAnswer::evidenceBadge(EvidenceValidity::STATUS_VALID)['class']);
         $unknown = QuestionnaireAnswer::evidenceBadge('PHPU-1513');
         $this->assertSame(EvidenceValidity::STATUS_NONE, $unknown['key']);
