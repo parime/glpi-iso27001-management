@@ -33,6 +33,11 @@ use ProfileRight;
  * - première installation (le droit commun n'existe pas encore) : seul le Super-Admin le reçoit,
  *   comme le droit commun.
  * Ensuite, une mise à jour ne touche plus jamais aux droits réglés par l'administrateur.
+ *
+ * Issue #1481 : le droit repris est SectionRights::source() (droit commun, ou droit dédié que la
+ * rubrique suivait déjà, comme les registres sensibles pour les risques). Si ce droit dédié n'existe
+ * pas encore (mise à jour d'une version qui ne l'avait pas, où la rubrique suivait le droit commun),
+ * le droit commun est repris.
  */
 final class SectionRightsTables implements FeatureTables
 {
@@ -47,7 +52,10 @@ final class SectionRightsTables implements FeatureTables
         }
     }
 
-    /** Crée le droit $right s'il n'existe pas, avec la valeur du droit commun de chaque profil. */
+    /**
+     * Crée le droit $right s'il n'existe pas, avec la valeur que chaque profil a pour le droit que la
+     * rubrique suivait jusque-là (SectionRights::source()).
+     */
     public static function create(string $right): void
     {
         global $DB;
@@ -55,11 +63,10 @@ final class SectionRightsTables implements FeatureTables
         if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => $right]])->count() > 0) {
             return;
         }
-        $general = iterator_to_array($DB->request([
-            'SELECT' => ['profiles_id', 'rights'],
-            'FROM'   => 'glpi_profilerights',
-            'WHERE'  => ['name' => Installer::RIGHT_NAME],
-        ]), false);
+        $general = self::rowsOf(SectionRights::source($right));
+        if ($general === []) {
+            $general = self::rowsOf(Installer::RIGHT_NAME);
+        }
         ProfileRight::addProfileRights([$right]);
         if ($general !== []) {
             foreach ($general as $row) {
@@ -84,6 +91,22 @@ final class SectionRightsTables implements FeatureTables
                 ['profiles_id' => (int) $row['id'], 'name' => $right]
             );
         }
+    }
+
+    /**
+     * Valeur du droit $name de chaque profil.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function rowsOf(string $name): array
+    {
+        global $DB;
+
+        return iterator_to_array($DB->request([
+            'SELECT' => ['profiles_id', 'rights'],
+            'FROM'   => 'glpi_profilerights',
+            'WHERE'  => ['name' => $name],
+        ]), false);
     }
 
     public static function uninstall(Migration $migration): void

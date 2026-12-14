@@ -154,9 +154,15 @@ final class SecuredDashboardCards
             // est sensible), pas le droit général du SMSI.
             return (bool) Session::haveRight('plugin_grcmanager_continuity', READ);
         }
+        if (self::isRiskCard($name)) {
+            // Issue #1481 : risques, plans de traitement, appétence, indicateurs de risque et tendance
+            // mensuelle des risques, sous le droit de la rubrique « Risques » (les actions de
+            // traitement en retard suivaient jusque-là le seul droit commun du SMSI).
+            return (bool) \GlpiPlugin\Grcmanager\Risk::canView();
+        }
         if (self::isSensitiveCard($name)) {
-            // Registres sensibles (risques, risques fournisseurs, plans de traitement, tendances) :
-            // leur droit dédié, pas le seul droit général du SMSI.
+            // Registres sensibles (risques fournisseurs) : leur droit dédié, pas le seul droit général
+            // du SMSI.
             return (bool) Session::haveRight('plugin_grcmanager_sensitive', READ);
         }
         if (!Session::haveRight('plugin_grcmanager', READ)) {
@@ -241,8 +247,19 @@ final class SecuredDashboardCards
     }
 
     /**
+     * Issue #1481 : carte tirée du registre des risques, de ses actions de traitement ou des
+     * indicateurs de risque (rubrique « Risques »), hors risques fournisseurs.
+     */
+    public static function isRiskCard(string $name): bool
+    {
+        return preg_match('/supplier/i', $name) !== 1
+            && preg_match('/risk|indicators|treatmentaction|^monthlyTrend$/i', $name) === 1;
+    }
+
+    /**
      * Carte tirée des registres sensibles : risques, risques fournisseurs, plans de traitement, et
-     * tendances / indicateurs qui comptent les risques ouverts.
+     * tendances / indicateurs qui comptent les risques ouverts. Les cartes des risques sont d'abord
+     * gardées par isRiskCard() ; il reste les risques fournisseurs.
      */
     public static function isSensitiveCard(string $name): bool
     {

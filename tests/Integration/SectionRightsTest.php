@@ -139,11 +139,16 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
             $profiles[$name] = $this->profile($name, $general);
         }
         $this->beforeTheUpgrade();
-        $general = $this->rights(Installer::RIGHT_NAME);
+        // Issue #1481 : chaque droit reprend le droit que sa rubrique suivait (SectionRights::source()).
+        $sources = [];
+        foreach (SectionRights::names() as $right) {
+            $sources[$right] = $this->rights(SectionRights::source($right));
+        }
 
         SectionRightsTables::migrate(new \Migration('1.0.0'));
 
         foreach (SectionRights::names() as $right) {
+            $general = $sources[$right];
             $copied = $this->rights($right);
             foreach ($general as $profileId => $value) {
                 $this->assertSame($value & ALLSTANDARDRIGHT, $copied[$profileId] ?? null, 'Profil ' . $profileId);

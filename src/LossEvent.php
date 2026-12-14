@@ -63,8 +63,8 @@ use Ticket;
  */
 class LossEvent extends LossEventBase
 {
-    // Registre sensible, comme les risques : voir Installer::SENSITIVE_RIGHT.
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    // Issue #1481 : droit de la rubrique « Risques », comme le registre des risques.
+    public const RIGHTNAME = SectionRights::RISK;
 
     /** Objets de GLPI qui documentent un événement : champ => classe. */
     public const LINK_FIELDS = [

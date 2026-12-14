@@ -38,8 +38,11 @@ organization. Allow half an hour.
      for example for the person in charge of training (with read access to users). Since issue
      #1478, each section gradually gets its own right; on upgrade, it takes the boxes of the general
      right;
-   - **Sensitive registers** (risks, risk indicators, vulnerabilities, network flows): to the CISO
-     and risk owners only, since these registers describe the organization's weak points;
+   - **Risks** (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss
+     events): the "Risks" and "Risk analyses" sections, to the CISO and risk owners (issue #1481; on
+     upgrade, it takes the boxes of the sensitive registers);
+   - **Sensitive registers** (supplier risks, vulnerabilities, network flows, Active Directory
+     audit): to the CISO only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);
    - **Personal data protection** (GDPR record of processing, breaches): to the DPO;
    - **Security incidents** and their rules, for the response team.
@@ -47,13 +50,13 @@ organization. Allow half an hour.
    Typical setup: the CISO has everything; a technician reads the ISMS; top management needs no
    right at all to approve (see [Top management](#top-management)).
 
-   Risk indicators (KRI): the sensitive registers right is not always enough. An automatically fed
+   Risk indicators (KRI): the risks right is not always enough. An automatically fed
    KRI is shown (list, export, form, dashboard cards, risk form, risk committee report, alerts) only
    to people who can read the data it measures: for example reading computers for the share of
    unencrypted computers, the general ISMS right for overdue control tests or corrective actions. A
    source that counts per entity also requires seeing the KRI's entity and all its sub-entities.
    Only manually entered KRIs and those of the risk register (risks above tolerance, overdue
-   treatment actions) need nothing more than the sensitive registers right.
+   treatment actions) need nothing more than the risks right.
 3. **Set up entities**: risks, SoA controls and SoA versions belong to a GLPI entity (since version
    2.53.0). After an upgrade, everything is in the root entity: move each subsidiary's risks with a
    mass update ("Entity" column) in **GRC & Compliance > Risks**. See

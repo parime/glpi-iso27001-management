@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
 
@@ -137,8 +138,8 @@ final class ConsistencyCheckTest extends GrcmanagerIntegrationTestCase
     public function testRulesOutsideTheRightsAreNeverEvaluated(): void
     {
         $ids = $this->seedInconsistencies();
-        $sensitive = $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] ?? 0;
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = 0;
+        $sensitive = $_SESSION['glpiactiveprofile'][SectionRights::RISK] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $results = ConsistencyCheck::run();
             foreach (['risk_without_owner', 'risk_review_overdue', 'risk_accepted_without_approval'] as $rule) {
@@ -155,7 +156,7 @@ final class ConsistencyCheckTest extends GrcmanagerIntegrationTestCase
             $this->assertStringNotContainsString('Risque fictif sans propriétaire 614', $pdf);
             $this->assertStringContainsString('Politique fictive 614', $pdf);
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = $sensitive;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $sensitive;
         }
         $this->assertContains($ids['risk'], $this->gapIds(ConsistencyCheck::run(), 'risk_without_owner'));
     }

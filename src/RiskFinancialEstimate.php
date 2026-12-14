@@ -49,7 +49,7 @@ use Session;
  */
 class RiskFinancialEstimate extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     /** Colonnes du registre des risques (Risk::rawSearchOptions()). */
     public const ALE_SEARCH_OPTION = 27;

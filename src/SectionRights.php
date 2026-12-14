@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use GlpiPlugin\Grcmanager\Install\Installer;
+
 /**
  * Issue #1478 : droits propres à une rubrique du menu, à la place du droit commun du SMSI
  * (« Gouvernance de la sécurité »), réglés par profil dans l'onglet GRC Manager des profils.
@@ -32,11 +34,22 @@ namespace GlpiPlugin\Grcmanager;
  * À sa création (Install\SectionRightsTables), chaque droit reprend pour chaque profil la valeur
  * du droit commun : personne ne gagne ni ne perd un accès à la mise à jour. Une rubrique ajoutée
  * à cette liste plus tard est reprise de la même façon à la mise à jour qui l'apporte.
+ *
+ * Issue #1481 : un droit peut reprendre un autre droit que le droit commun (source()) quand les
+ * écrans de sa rubrique suivaient déjà un droit dédié : la rubrique « Risques » reprend le droit des
+ * registres sensibles, que le registre des risques exigeait jusque-là.
  */
 final class SectionRights
 {
     /** Rubrique « Personnes et sensibilisation » : formations, hameçonnage, compétences, conformité. */
     public const PEOPLE = 'plugin_grcmanager_people';
+
+    /**
+     * Issue #1481 : rubriques « Risques » et « Analyses de risques » : registre des risques,
+     * signalements, appétence, indicateurs de risque, liens de cause à effet, études EBIOS RM,
+     * analyses d'impact, événements de perte. Repris du droit des registres sensibles.
+     */
+    public const RISK = 'plugin_grcmanager_risk';
 
     /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
@@ -50,6 +63,10 @@ final class SectionRights
                 'People and awareness (training, phishing simulations, skills, staff compliance)',
                 'grcmanager'
             ),
+            self::RISK => __(
+                'Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -60,6 +77,19 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE];
+        return [self::PEOPLE, self::RISK];
+    }
+
+    /**
+     * Issue #1481 : droit dont le nouveau droit reprend la valeur de chaque profil à sa création, celui
+     * que les écrans de la rubrique exigeaient jusque-là : le droit commun du SMSI, sauf pour une
+     * rubrique qui suivait déjà un droit dédié.
+     */
+    public static function source(string $right): string
+    {
+        return match ($right) {
+            self::RISK => Installer::SENSITIVE_RIGHT,
+            default    => Installer::RIGHT_NAME,
+        };
     }
 }

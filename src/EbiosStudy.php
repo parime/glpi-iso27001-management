@@ -34,7 +34,7 @@ use Supplier;
  */
 class EbiosStudy extends EbiosStudyBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     public const FOREIGN_KEY = EbiosElement::STUDY_FK;
 

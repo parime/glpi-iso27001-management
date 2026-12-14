@@ -56,12 +56,14 @@ final class RiskProfiles
         ];
 
         return match ($key) {
-            'risk_manager' => $common + [Installer::SENSITIVE_RIGHT => READ | UPDATE | CREATE | DELETE | PURGE],
+            // Issue #1481 : droit de la rubrique « Risques », sans les autres registres sensibles
+            // (vulnérabilités du parc, flux réseau, risques fournisseurs).
+            'risk_manager' => $common + [SectionRights::RISK => READ | UPDATE | CREATE | DELETE | PURGE],
             // Mêmes droits sur le registre : ce qui les distingue est le propriétaire de chaque risque
             // et la séparation des tâches de l'acceptation, contrôlée sur le risque.
             'risk_owner', 'treatment_owner', 'risk_committee'
-                => $common + [Installer::SENSITIVE_RIGHT => READ | UPDATE],
-            'internal_audit' => $common + [Installer::SENSITIVE_RIGHT => READ],
+                => $common + [SectionRights::RISK => READ | UPDATE],
+            'internal_audit' => $common + [SectionRights::RISK => READ],
             default => [],
         };
     }
@@ -121,10 +123,7 @@ final class RiskProfiles
     {
         $labels = [
             Installer::RIGHT_NAME      => __('Security governance (ISMS)', 'grcmanager'),
-            Installer::SENSITIVE_RIGHT => __(
-                'Sensitive registers (risks, risk indicators, vulnerabilities, network flows)',
-                'grcmanager'
-            ),
+            SectionRights::RISK        => SectionRights::all()[SectionRights::RISK],
         ];
         $names = [READ => __('Read'), UPDATE => __('Update'), CREATE => __('Create'),
             DELETE => _x('button', 'Put in trashbin'), PURGE => __('Purge')];

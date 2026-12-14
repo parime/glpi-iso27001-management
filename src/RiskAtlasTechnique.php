@@ -43,7 +43,7 @@ use Session;
  */
 class RiskAtlasTechnique extends RiskAtlasTechniqueBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     private const CONTROLS_RISKS_TABLE = 'glpi_plugin_grcmanager_controls_risks';
 

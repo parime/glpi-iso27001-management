@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)"
+msgstr "Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)"
+
+msgid "Sensitive registers (supplier risks, vulnerabilities, network flows, Active Directory audit)"
+msgstr "Sensitive registers (supplier risks, vulnerabilities, network flows, Active Directory audit)"
+
+msgid "Changing the size requires the right to update the plugin configuration, the risks and the sensitive registers."
+msgstr "Changing the size requires the right to update the plugin configuration, the risks and the sensitive registers."
