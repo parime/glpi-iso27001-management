@@ -128,14 +128,14 @@ final class InstallerReplayTest extends GrcmanagerIntegrationTestCase
             // Une mesure déclarée non applicable, avec sa justification : preuve de la SoA.
             $DB->update(Control::getTable(), [
                 'applicability'         => 'no',
-                'justification'         => 'PHPU-1513 no such activity',
+                'justification'         => 'PHPU-1513-NA-JUSTIF',
                 'implementation_status' => 'implemented',
             ], ['id' => (int) $control['id']]);
             // Une exigence du système de management déjà traitée.
             $DB->update(IsmsRequirement::getTable(), ['status' => 'PHPU-1513'], ['id' => (int) $clause['id']]);
             // Un risque du registre.
             $riskId = (int) (new Risk())->add([
-                'title' => 'PHPU-1513 replay risk', 'probability' => 'probable', 'impact' => 'high',
+                'title' => 'PHPU-1513-REPLAY-RSK', 'probability' => 'probable', 'impact' => 'high',
                 'entities_id' => 0,
             ]);
             $this->assertGreaterThan(0, $riskId);
@@ -147,7 +147,7 @@ final class InstallerReplayTest extends GrcmanagerIntegrationTestCase
                 'FROM' => Control::getTable(), 'WHERE' => ['id' => (int) $control['id']],
             ])->current();
             $this->assertSame('no', $after['applicability']);
-            $this->assertSame('PHPU-1513 no such activity', $after['justification']);
+            $this->assertSame('PHPU-1513-NA-JUSTIF', $after['justification']);
             $this->assertSame('implemented', $after['implementation_status']);
             $this->assertSame('PHPU-1513', (string) $DB->request([
                 'FROM'  => IsmsRequirement::getTable(),
