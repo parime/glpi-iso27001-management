@@ -723,6 +723,16 @@ $entityId = static function (string $name): int {
     return (int) $entity->add(['name' => $name, 'entities_id' => 0]);
 };
 $profileId = static function (string $name, array $rights): int {
+    // Issue #1529 : comme à la mise à jour (StandardRightsTables), un profil qui a un accès au module a
+    // l'accès au SMSI, la norme de toutes les données du jeu, sauf s'il le règle lui-même.
+    $module = array_filter(
+        $rights,
+        static fn ($value, $right): bool => str_starts_with((string) $right, 'plugin_grcmanager') && (int) $value > 0,
+        ARRAY_FILTER_USE_BOTH
+    );
+    if ($module !== []) {
+        $rights += [\GlpiPlugin\Grcmanager\StandardRights::ISO27001 => READ];
+    }
     $profile = new Profile();
     if (!$profile->getFromDBByCrit(['name' => $name])) {
         $profile->add(['name' => $name, 'interface' => 'central']);
