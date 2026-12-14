@@ -20,6 +20,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DefaultDashboardService;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
 
 /**
@@ -80,7 +81,9 @@ class Dashboard extends CommonGLPI
         $views = [
             'isms' => [
                 'key'   => DefaultDashboardService::KEY,
-                'label' => __('ISMS overview', 'grcmanager'),
+                // Issue #1531 : nom neutre quand ISO 27001 n'est pas active.
+                'label' => ActiveStandards::isActive(StandardRules::ISO27001)
+                    ? __('ISMS overview', 'grcmanager') : __('Overview', 'grcmanager'),
                 'icon'  => self::getIcon(),
             ],
         ];

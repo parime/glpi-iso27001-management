@@ -73,7 +73,10 @@ class Profile extends CommonGLPI
      */
     public static function getRightsMatrix(): array
     {
-        return array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows());
+        // Issue #1531 : les droits d'une norme inactive ne sont pas proposés (ni modifiés).
+        return ActiveStandards::filterRightsRows(
+            array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows())
+        );
     }
 
     /**
@@ -152,7 +155,8 @@ class Profile extends CommonGLPI
                         'long'  => __('Approve or reject the release of a change (security validation)', 'grcmanager'),
                     ],
                 ],
-                'label'    => __('Security governance (ISMS)', 'grcmanager'),
+                // Issue #1531 : nom neutre quand ISO 27001 n'est pas active.
+                'label'    => ActiveStandards::commonRightLabel(),
                 'field'    => Installer::RIGHT_NAME,
             ],
         ];

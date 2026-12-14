@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\DataBreachBase;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataBreachRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use PluginGrcmanagerSecurityIncident;
@@ -44,6 +45,9 @@ use Session;
  */
 class DataBreach extends DataBreachBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public const INCIDENT_FK = 'plugin_grcmanager_securityincidents_id';

@@ -23,6 +23,9 @@ use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(DataBreach::class);
+
 // Issue #620 : export du registre des violations (article 33.5) pour l'autorité de contrôle, à la demande
 // et jamais persisté. Seules les fiches des entités de la session ; un incident ou un traitement que la
 // personne ne peut pas lire n'est pas nommé.

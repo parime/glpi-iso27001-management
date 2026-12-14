@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Dashboard;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Navigation\SectionHome;
@@ -32,6 +33,8 @@ if ($section === null || !$section::hub()) {
     // Rubrique inconnue (ancien lien, faute de frappe) : le tableau de bord plutôt qu'une page vide.
     Html::redirect(Dashboard::getSearchURL());
 }
+// Issue #1531 : rubrique propre à une norme inactive (Vie privée sans le RGPD) : message clair.
+ActiveStandards::checkFor($section::parent());
 $data = SectionHome::data($section, (int) Session::getLoginUserID(), date('Y-m-d'));
 if ($data === null) {
     throw new AccessDeniedHttpException();

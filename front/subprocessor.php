@@ -18,6 +18,9 @@
 use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\SubProcessor;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(SubProcessor::class);
+
 // Issue #615 : sous-traitants ultérieurs des fournisseurs (rubrique Vie privée), avec le droit du
 // registre des traitements, dans les entités de la session.
 Session::checkRight(SubProcessor::RIGHTNAME, READ);

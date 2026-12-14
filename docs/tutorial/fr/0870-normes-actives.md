@@ -16,3 +16,15 @@ normes que vous activez.
 Le réglage vaut pour toute l'installation. Désactiver une norme ne supprime aucune donnée : la
 réactiver retrouve toutes ses fiches. Après une mise à jour, rien ne change : le SMSI reste actif,
 et le RGPD aussi dès que son registre contient une fiche.
+
+Quand le RGPD n'est pas actif, la rubrique **Vie privée (RGPD)** disparaît du menu, avec ses écrans
+et ses onglets sur les autres fiches ; une ancienne adresse d'une de ses pages affiche un message
+qui nomme la norme et indique où l'activer. Le droit **Protection des données personnelles** n'est
+plus affiché dans l'onglet **GRC Manager** des profils, sans être modifié. Les autres personnes
+voient le nouveau menu à leur prochaine connexion.
+
+Sans ISO/IEC 27001 (ISO 9001 seule, par exemple), le cadrage et les approbations de la Déclaration
+d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus de cadrer la SoA, et
+les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **Gouvernance, risques
+et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
+**Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
