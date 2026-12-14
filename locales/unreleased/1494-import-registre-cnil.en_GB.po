@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Back to the register"
+msgstr "Back to the register"
+
+msgid "Identical"
+msgstr "Identical"
+
+msgid "Import a register in the CNIL format"
+msgstr "Import a register in the CNIL format"
+
+#, php-format
+msgid "Import done: %1$d activities created, %2$d updated, %3$d contact details saved."
+msgstr "Import done: %1$d activities created, %2$d updated, %3$d contact details saved."
+
+msgid "Line of the file"
+msgstr "Line of the file"
+
+msgid "Lines marked \"Not allowed\" need the right to create processing activities, or to update the existing record, and are never applied."
+msgstr "Lines marked \"Not allowed\" need the right to create processing activities, or to update the existing record, and are never applied."
+
+msgid "No file was received."
+msgstr "No file was received."
+
+msgid "No processing activity and no contact details were recognised in this file."
+msgstr "No processing activity and no contact details were recognised in this file."
+
+msgid "Not allowed"
+msgstr "Not allowed"
+
+msgid "Nothing to change"
+msgstr "Nothing to change"
+
+#, php-format
+msgid "OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet."
+msgstr "OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet."
+
+msgid "Send the CNIL record template you filled in (file \"registre-traitement-simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)\". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record."
+msgstr "Send the CNIL record template you filled in (file \"registre-traitement-simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)\". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record."
+
+msgid "The file is not an OpenDocument spreadsheet (.ods)."
+msgstr "The file is not an OpenDocument spreadsheet (.ods)."
+
+#, php-format
+msgid "The file is too large (%d MB at most)."
+msgstr "The file is too large (%d MB at most)."
+
+msgid "The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name."
+msgstr "The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name."
+
+msgid "The spreadsheet contains content that is not accepted."
+msgstr "The spreadsheet contains content that is not accepted."
+
+msgid "The spreadsheet could not be read: damaged or oversized file."
+msgstr "The spreadsheet could not be read: damaged or oversized file."
+
+msgid "The spreadsheet has too many sheets or rows."
+msgstr "The spreadsheet has too many sheets or rows."

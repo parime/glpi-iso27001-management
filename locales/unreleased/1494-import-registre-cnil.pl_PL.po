@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Back to the register"
+msgstr "Powrót do rejestru"
+
+msgid "Identical"
+msgstr "Bez zmian"
+
+msgid "Import a register in the CNIL format"
+msgstr "Importuj rejestr w formacie CNIL"
+
+#, php-format
+msgid "Import done: %1$d activities created, %2$d updated, %3$d contact details saved."
+msgstr "Import zakończony: utworzono %1$d czynności, zaktualizowano %2$d, zapisano %3$d danych kontaktowych."
+
+msgid "Line of the file"
+msgstr "Wiersz pliku"
+
+msgid "Lines marked \"Not allowed\" need the right to create processing activities, or to update the existing record, and are never applied."
+msgstr "Wiersze oznaczone \"Niedozwolone\" wymagają prawa do tworzenia czynności przetwarzania lub modyfikacji istniejącego wpisu i nigdy nie są stosowane."
+
+msgid "No file was received."
+msgstr "Nie otrzymano żadnego pliku."
+
+msgid "No processing activity and no contact details were recognised in this file."
+msgstr "W tym pliku nie rozpoznano żadnej czynności przetwarzania ani danych kontaktowych."
+
+msgid "Not allowed"
+msgstr "Niedozwolone"
+
+msgid "Nothing to change"
+msgstr "Brak zmian"
+
+#, php-format
+msgid "OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet."
+msgstr "Arkusz kalkulacyjny OpenDocument (.ods) o rozmiarze do %d MB. W Excelu: Plik > Zapisz jako > Arkusz kalkulacyjny OpenDocument."
+
+msgid "Send the CNIL record template you filled in (file \"registre-traitement-simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)\". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record."
+msgstr "Wyślij wypełniony wzór rejestru CNIL (plik \"registre-traitement-simplifie.ods\") lub plik wyeksportowany przez \"Eksport w formacie CNIL (ODS)\". Wysłanie pliku niczego nie zmienia: każda czynność przetwarzania jest najpierw wyświetlana, a stosowane są tylko zaznaczone wiersze. Puste pole w pliku nigdy nie czyści wpisu."
+
+msgid "The file is not an OpenDocument spreadsheet (.ods)."
+msgstr "Plik nie jest arkuszem kalkulacyjnym OpenDocument (.ods)."
+
+#, php-format
+msgid "The file is too large (%d MB at most)."
+msgstr "Plik jest za duży (maksymalnie %d MB)."
+
+msgid "The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name."
+msgstr "Czynności przetwarzania są tworzone w tej jednostce; istniejące są w niej odnajdywane po numerze referencyjnym, a w przeciwnym razie po nazwie."
+
+msgid "The spreadsheet contains content that is not accepted."
+msgstr "Arkusz zawiera niedozwoloną zawartość."
+
+msgid "The spreadsheet could not be read: damaged or oversized file."
+msgstr "Nie można odczytać arkusza: plik uszkodzony lub za duży."
+
+msgid "The spreadsheet has too many sheets or rows."
+msgstr "Arkusz ma zbyt wiele kart lub wierszy."

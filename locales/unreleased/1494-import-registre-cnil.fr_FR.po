@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Back to the register"
+msgstr "Retour au registre"
+
+msgid "Identical"
+msgstr "Identique"
+
+msgid "Import a register in the CNIL format"
+msgstr "Importer un registre au format CNIL"
+
+#, php-format
+msgid "Import done: %1$d activities created, %2$d updated, %3$d contact details saved."
+msgstr "Import terminé : %1$d traitements créés, %2$d mis à jour, %3$d coordonnées enregistrées."
+
+msgid "Line of the file"
+msgstr "Ligne du fichier"
+
+msgid "Lines marked \"Not allowed\" need the right to create processing activities, or to update the existing record, and are never applied."
+msgstr "Les lignes marquées « Non autorisé » demandent le droit de créer des traitements, ou de modifier la fiche existante, et ne sont jamais appliquées."
+
+msgid "No file was received."
+msgstr "Aucun fichier n'a été reçu."
+
+msgid "No processing activity and no contact details were recognised in this file."
+msgstr "Aucun traitement et aucunes coordonnées n'ont été reconnus dans ce fichier."
+
+msgid "Not allowed"
+msgstr "Non autorisé"
+
+msgid "Nothing to change"
+msgstr "Rien à modifier"
+
+#, php-format
+msgid "OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet."
+msgstr "Feuille de calcul OpenDocument (.ods) de %d Mo au plus. Avec Excel : Fichier > Enregistrer sous > Feuille de calcul OpenDocument."
+
+msgid "Send the CNIL record template you filled in (file \"registre-traitement-simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)\". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record."
+msgstr "Envoyez le modèle de registre de la CNIL que vous avez rempli (fichier « registre-traitement-simplifie.ods »), ou un fichier obtenu par « Export au format CNIL (ODS) ». L'envoi ne modifie rien : chaque traitement est d'abord affiché, et seules les lignes cochées sont appliquées. Un champ vide dans le fichier ne vide jamais une fiche."
+
+msgid "The file is not an OpenDocument spreadsheet (.ods)."
+msgstr "Le fichier n'est pas une feuille de calcul OpenDocument (.ods)."
+
+#, php-format
+msgid "The file is too large (%d MB at most)."
+msgstr "Le fichier est trop volumineux (%d Mo au plus)."
+
+msgid "The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name."
+msgstr "Les traitements sont créés dans cette entité ; ceux qui existent déjà y sont retrouvés par leur référence, sinon par leur nom."
+
+msgid "The spreadsheet contains content that is not accepted."
+msgstr "La feuille de calcul contient un contenu refusé."
+
+msgid "The spreadsheet could not be read: damaged or oversized file."
+msgstr "La feuille de calcul n'a pas pu être lue : fichier endommagé ou trop volumineux."
+
+msgid "The spreadsheet has too many sheets or rows."
+msgstr "La feuille de calcul a trop d'onglets ou de lignes."
