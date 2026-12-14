@@ -20,3 +20,9 @@ its tabs on other records; an old address of one of its pages shows a message th
 standard and says where to activate it. The **Personal data protection** right is no longer shown
 in the **GRC Manager** tab of the profiles, and is not changed. Other people see the new menu at
 their next login.
+
+Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approvals of the Statement
+of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and
+the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
+compliance**, the section **Management system organisation**, the dashboard view **Overview**.
+Risks, controls, audits, nonconformities and documents stay available.
