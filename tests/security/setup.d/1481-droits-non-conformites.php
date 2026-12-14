@@ -33,11 +33,14 @@ foreach (
 ) {
     $matrixProfile = new Profile();
     if ($matrixProfile->getFromDBByCrit(['name' => $profileName])) {
-        ProfileRight::updateProfileRights((int) $matrixProfile->getID(), [SectionRights::IMPROVEMENT => $improvementRights]);
+        ProfileRight::updateProfileRights(
+            (int) $matrixProfile->getID(),
+            [SectionRights::IMPROVEMENT => $improvementRights]
+        );
     }
 }
 
-$ids['user_improvement_only'] = $userId('iso-amelioration', $a, $profileId('Securite ISO - amelioration seule', [
+$improvementOnlyProfileId = $profileId('Securite ISO - amelioration seule', [
     Installer::RIGHT_NAME                => 0,
     SectionRights::IMPROVEMENT           => READ,
     SectionRights::AUDIT                 => 0,
@@ -48,7 +51,8 @@ $ids['user_improvement_only'] = $userId('iso-amelioration', $a, $profileId('Secu
     'plugin_grcmanager_gdpr'             => 0,
     'plugin_grcmanager_continuity'       => 0,
     'plugin_grcmanager_securityincident' => 0,
-]));
+]);
+$ids['user_improvement_only'] = $userId('iso-amelioration', $a, $improvementOnlyProfileId);
 
 // Classe dont le droit décide d'une page : la page elle-même, ou celle dont une page sans classe
 // emprunte les droits (option « rights_of »).
