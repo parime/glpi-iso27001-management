@@ -206,7 +206,10 @@ final class AccessReviewSuggestion
                 if (!$restricted) {
                     $restricted = true;
                     $labels[] = [
-                        'label'   => __('Staff compliance gap (details restricted to the people section)', 'grcmanager'),
+                        'label'   => __(
+                            'Staff compliance gap (details restricted to the people section)',
+                            'grcmanager'
+                        ),
                         'removal' => false,
                     ];
                 }
