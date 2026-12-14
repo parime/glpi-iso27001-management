@@ -90,11 +90,13 @@ final class WithoutIsmsTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(SoaScoping::canDecide());
         $this->assertFalse(SoaVersion::canView());
         $this->assertNotContains('soa_scope', $quality['steps']);
-        foreach (['right', 'view', 'section'] as $key) {
+        foreach (['view', 'section'] as $key) {
             $this->assertNotSame('', $quality[$key], $key);
             $this->assertNotSame($isms[$key], $quality[$key], $key);
         }
+        // Issue #1600 : le droit commun porte un nom neutre (réglages du plugin), le même pour toute norme.
         $this->assertSame(ActiveStandards::commonRightLabel(), $quality['right']);
+        $this->assertSame($isms['right'], $quality['right']);
         $summary = implode(' ', RiskProfiles::rightsSummary('internal_audit'));
         $this->assertStringContainsString($quality['right'], $summary);
 
