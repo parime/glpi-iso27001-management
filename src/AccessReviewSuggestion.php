@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Services\Access\AccountHygieneRules;
 use Html;
 use Plugin;
 use Profile;
+use Session;
 
 /**
  * Issue #866 : revue des accès pré-remplie par des règles (A.5.18, A.8.2).
@@ -149,6 +150,25 @@ final class AccessReviewSuggestion
     }
 
     /**
+     * Issue #1550 : la personne qui consulte peut-elle voir le détail d'un écart de conformité du
+     * collaborateur ? Il faut pouvoir ouvrir sa fiche de conformité (droit « Personnes et
+     * sensibilisation » et lecture des utilisateurs, responsable hiérarchique, ou soi-même) ; un écart
+     * de prise de connaissance des politiques demande en plus le droit « Politiques et procédures »,
+     * sauf pour soi-même.
+     */
+    public static function canSeeComplianceGap(int $usersId, string $component): bool
+    {
+        if (!PersonnelCompliance::canViewFor($usersId)) {
+            return false;
+        }
+        $me = (int) Session::getLoginUserID();
+
+        return $component !== 'policies'
+            || ($usersId > 0 && $usersId === $me)
+            || (bool) Session::haveRight(SectionRights::POLICY, READ);
+    }
+
+    /**
      * Raisons qui font « retirer » : affichées en rouge.
      */
     public static function isRemovalReason(string $code): bool
@@ -167,9 +187,29 @@ final class AccessReviewSuggestion
         $suggestion = (string) ($row['suggestion'] ?? '');
         $info = self::suggestionInfos()[$suggestion] ?? null;
         $reasons = json_decode((string) ($row['suggestion_reasons'] ?? ''), true);
+        $usersId = (int) ($row['users_id'] ?? 0);
         $labels = [];
+        $restricted = false;
         foreach (is_array($reasons) ? $reasons : [] as $reason) {
             if (!is_array($reason) || !isset($reason['code'])) {
+                continue;
+            }
+            // Issue #1550 : le détail d'un écart de conformité (formations, charte, politiques) ne
+            // sort de la rubrique « Personnes et sensibilisation » que pour qui peut le voir.
+            if (
+                $reason['code'] === Rules::R_COMPLIANCE_GAP
+                && !self::canSeeComplianceGap(
+                    $usersId,
+                    is_array($reason['params'] ?? null) ? (string) ($reason['params']['component'] ?? '') : ''
+                )
+            ) {
+                if (!$restricted) {
+                    $restricted = true;
+                    $labels[] = [
+                        'label'   => __('Staff compliance gap (details restricted to the people section)', 'grcmanager'),
+                        'removal' => false,
+                    ];
+                }
                 continue;
             }
             $labels[] = [
