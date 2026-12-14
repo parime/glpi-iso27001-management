@@ -294,7 +294,7 @@ class ImpactAnalysis extends CommonGLPI
                 $keys
             ));
             // Points de défaillance unique : seulement les éléments lisibles.
-            $spof[$key] = self::visibleKeys($spof[$key] ?? []);
+            $spofKeys = self::visibleKeys($spof[$key] ?? []);
             $rows[] = [
                 $node['label'],
                 $levels[$node['availability']] ?? '',
@@ -302,7 +302,7 @@ class ImpactAnalysis extends CommonGLPI
                 $labels[$node['rpo']] ?? '',
                 $names($sources[$key] ?? []),
                 (string) count(ImpactGraph::downstream($edges, $key)),
-                $names($spof[$key] ?? []),
+                $names($spofKeys),
                 (string) count(Risk::getRisksLinkedToItem(
                     (string) $row['itemtype'],
                     (int) $row['items_id']
