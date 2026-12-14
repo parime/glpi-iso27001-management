@@ -43,7 +43,7 @@ use Session;
  */
 class GapStockReport extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /** Exigences du SMSI dont le rapport est la preuve. */
     public const CLAUSES = ['10.1', '10.2'];

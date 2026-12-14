@@ -119,6 +119,17 @@ final class SecuredDashboardCards
             // Issue #1481 : audits par statut, sous le droit des audits.
             return (bool) \GlpiPlugin\Grcmanager\Audit::canView();
         }
+        if (in_array($name, ['openNonconformitiesCount', 'overdueCapaCount'], true)) {
+            // Issue #1481 : non-conformités et actions correctives, sous le droit de la rubrique
+            // « Non-conformités et amélioration ».
+            return (bool) \GlpiPlugin\Grcmanager\Nonconformity::canView();
+        }
+        if ($name === 'objectivesByStatus') {
+            return (bool) \GlpiPlugin\Grcmanager\Objective::canView();
+        }
+        if ($name === 'managementReviewsByStatus') {
+            return (bool) \GlpiPlugin\Grcmanager\ManagementReview::canView();
+        }
         if (str_starts_with($name, 'training')) {
             // Issue #1478 : participations, réussites et renouvellements des formations, sous le droit
             // de la rubrique « Personnes et sensibilisation », pas le droit commun du SMSI.

@@ -610,6 +610,10 @@ class Audit extends AuditBase
     {
         global $DB;
 
+        // Issue #1481 : les constats sont des non-conformités, sous le droit de leur rubrique.
+        if (!Nonconformity::canView()) {
+            return [];
+        }
         $types = Nonconformity::getFindingTypes();
         $severities = Nonconformity::getSeverities();
         $statuses = Nonconformity::getStatuses();
