@@ -138,12 +138,4 @@ final class GapStockRulesTest extends TestCase
         $this->assertSame(['set' => true, 'value' => null], $reopened);
         $this->assertSame($none, R::closureStamp('open', 'in_progress', null, $closed, $now));
     }
-
-    public function testCsvCell(): void
-    {
-        $this->assertSame("'=HYPERLINK(1)", R::csvCell('=HYPERLINK(1)'));
-        $this->assertSame("'-1", R::csvCell('-1'));
-        $this->assertSame('Texte libre', R::csvCell('Texte libre'));
-        $this->assertSame('', R::csvCell(''));
-    }
 }

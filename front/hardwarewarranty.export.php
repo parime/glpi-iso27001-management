@@ -16,7 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\HardwareWarranty;
-use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #782 : fin de garantie du matériel, un matériel par ligne, calculée à la demande avec les
 // droits et les entités de la personne (rien n'est conservé). Droit des registres sensibles du
@@ -30,7 +30,7 @@ header('Content-Disposition: attachment; filename="fin-de-garantie-materiel-' . 
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (HardwareWarranty::csvRows() as $row) {
-    fputcsv($out, array_map([ConsistencyRules::class, 'csvCell'], $row), ';', '"', '');
+    fputcsv($out, Csv::neutralizeRow($row), ';', '"', '');
 }
 fclose($out);
 exit;

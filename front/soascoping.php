@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\SoaScoping;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules;
 
@@ -66,7 +67,7 @@ if (($_GET['export'] ?? '') === 'csv') {
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
     foreach (SoaScoping::csvRows($entityId) as $line) {
-        fputcsv($out, $line, ';');
+        fputcsv($out, Csv::neutralizeRow($line), ';');
     }
     fclose($out);
     exit;

@@ -43,6 +43,12 @@ final class OscalCatalogImport
     /** Profondeur maximale du JSON (json_decode) : bien au-delà d'un catalogue réel. */
     public const MAX_JSON_DEPTH = 64;
 
+    /**
+     * Espace de noms des propriétés OSCAL du NIST. Issue #1498 : identifiant comparé tel quel,
+     * imposé par la norme, jamais appelé (aucune requête réseau).
+     */
+    private const NIST_PROP_NAMESPACE = 'http://csrc.nist.gov/ns/oscal'; // NOSONAR : espace de noms
+
     /** Imbrication maximale des groupes et mesures. */
     public const MAX_NESTING = 16;
 
@@ -259,7 +265,7 @@ final class OscalCatalogImport
         foreach ((array) ($control->props ?? []) as $prop) {
             if (
                 $prop instanceof \stdClass && ($prop->name ?? '') === 'label'
-                && (!isset($prop->ns) || $prop->ns === 'http://csrc.nist.gov/ns/oscal')
+                && (!isset($prop->ns) || $prop->ns === self::NIST_PROP_NAMESPACE)
                 && trim((string) ($prop->value ?? '')) !== ''
             ) {
                 return (string) $prop->value;

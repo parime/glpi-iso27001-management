@@ -15,12 +15,12 @@
  * -------------------------------------------------------------------------
  */
 
-use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\SoftwareLicenseCompliance;
 
 // Issue #779 : constats des licences logicielles, un par ligne, calculés à la demande avec les droits
 // et les entités de la personne (rien n'est conservé). Cellules protégées contre l'injection de
-// formules (ConsistencyRules::csvCell()).
+// formules (Csv::neutralizeRow()).
 Session::checkRight(\GlpiPlugin\Grcmanager\ParkVulnerability::RIGHTNAME, READ);
 Session::checkRight(Software::$rightname, READ);
 Session::checkRight(SoftwareLicense::$rightname, READ);
@@ -30,7 +30,7 @@ header('Content-Disposition: attachment; filename="licences-logicielles-' . date
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (SoftwareLicenseCompliance::csvRows() as $row) {
-    fputcsv($out, array_map([ConsistencyRules::class, 'csvCell'], $row), ';', '"', '');
+    fputcsv($out, Csv::neutralizeRow($row), ';', '"', '');
 }
 fclose($out);
 exit;

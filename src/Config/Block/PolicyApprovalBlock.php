@@ -65,7 +65,7 @@ final class PolicyApprovalBlock extends ConfigBlock
                 'right'    => 'all',
                 'width'    => '100%',
                 'display'  => false,
-                'rand'     => mt_rand(),
+                'rand'     => random_int(1, mt_getrandmax()),
             ]),
             'policy_approval_group_dropdown' => \Group::dropdown([
                 'name'        => 'policy_approval_groups[]',
@@ -78,7 +78,7 @@ final class PolicyApprovalBlock extends ConfigBlock
                 'entity_sons' => true,
                 'width'       => '100%',
                 'display'     => false,
-                'rand'        => mt_rand(),
+                'rand'        => random_int(1, mt_getrandmax()),
             ]),
         ];
     }

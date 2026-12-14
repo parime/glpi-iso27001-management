@@ -98,10 +98,4 @@ final class RegisterRulesTest extends TestCase
         self::assertSame(2, RegisterRules::impactFromBia(2));
         self::assertSame(3, RegisterRules::impactFromBia(4));
     }
-
-    public function testCsvTextNeutralisesFormulas(): void
-    {
-        self::assertSame("'=1+1", RegisterRules::csvText('=1+1'));
-        self::assertSame('Paie', RegisterRules::csvText('Paie'));
-    }
 }

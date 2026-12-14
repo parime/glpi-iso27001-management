@@ -55,8 +55,11 @@ final class OscalDocumentReader
     public const FORMAT_XML = 'xml';
     public const FORMAT_YAML = 'yaml';
 
-    /** Espace de noms XML d'OSCAL (catalogue, profil). */
-    public const XML_NAMESPACE = 'http://csrc.nist.gov/ns/oscal/1.0';
+    /**
+     * Espace de noms XML d'OSCAL (catalogue, profil). Issue #1498 : URI imposée par la norme,
+     * comparée telle quelle, jamais appelée (aucune requête réseau).
+     */
+    public const XML_NAMESPACE = 'http://csrc.nist.gov/ns/oscal/1.0'; // NOSONAR : espace de noms, aucune requête
 
     /** Nombre de nœuds au plus dans un document YAML (garde-fou contre les alias démultipliés). */
     public const MAX_NODES = 500000;

@@ -60,6 +60,12 @@ final class CveRecordRules
     public const CISA_ADP = 'CISA-ADP';
 
     /**
+     * Issue #1492 : enregistrements jamais lus (découverts par la recherche du jour) lus dans la
+     * même passe, au plus ce nombre ; garde-fou contre une première recherche très large.
+     */
+    public const MAX_NEW_RECORDS = 100;
+
+    /**
      * Liste fixe de l'issue #1292. Pour chacun : mots de la recherche NVD, produits CPE (dictionnaire
      * NVD, https://nvd.nist.gov/products/cpe, vérifiés par l'API `cpes/2.0`), et noms d'éditeur et de
      * produit employés par les CNA dans cvelistV5, réduits par normalizeName() (relevés sur des
@@ -87,8 +93,12 @@ final class CveRecordRules
             'vendors' => ['wireshark'], 'products' => ['wireshark']],
         'openvpn'    => ['label' => 'OpenVPN', 'keyword' => 'OpenVPN', 'cpes' => ['openvpn:openvpn'],
             'vendors' => ['openvpn'], 'products' => ['openvpn']],
+        // Issue #1492 : TeamViewer publie un produit par édition (« Full Client », « Host », « Quick
+        // Support », « Portable », « Full Client v15.64 (Windows 7 & 8) »...) sous l'éditeur
+        // « TeamViewer » : noms d'édition reconnus seulement avec cet éditeur (editionName()).
         'teamviewer' => ['label' => 'TeamViewer', 'keyword' => 'TeamViewer', 'cpes' => ['teamviewer:teamviewer'],
-            'vendors' => ['teamviewer'], 'products' => ['teamviewer', 'remotefullclient', 'fullclient']],
+            'vendors' => ['teamviewer'], 'products' => ['teamviewer', 'remotefullclient', 'fullclient', 'remote',
+                'remotehost', 'host', 'quicksupport', 'portable']],
         'anydesk'    => ['label' => 'AnyDesk', 'keyword' => 'AnyDesk', 'cpes' => ['anydesk:anydesk'],
             'vendors' => ['anydesk'], 'products' => ['anydesk']],
         'curl'       => ['label' => 'curl', 'keyword' => 'curl', 'cpes' => ['haxx:curl'],
@@ -161,6 +171,49 @@ final class CveRecordRules
     }
 
     /**
+     * Issue #1492 : ordre de lecture des enregistrements cvelistV5 d'une passe. Les nouveaux (jamais
+     * lus, statut vide) passent tous, jusqu'à $maxNew, les plus récents d'abord (année puis
+     * numéro de la CVE, décroissants) : une CVE publiée la veille n'attend pas la passe suivante.
+     * Les relectures (en erreur, ou lues avant $cutoff) restent plafonnées à $budget, la plus
+     * ancienne lecture d'abord.
+     *
+     * @param list<array{cve: string, key: string, status: string, fetched_at: string}> $rows
+     * @return list<array{cve: string, key: string}>
+     */
+    public static function fetchPlan(
+        array $rows,
+        string $cutoff,
+        int $budget,
+        int $maxNew = self::MAX_NEW_RECORDS
+    ): array {
+        $new = [];
+        $rereads = [];
+        foreach ($rows as $row) {
+            if (preg_match(self::CVE_PATTERN, $row['cve'], $m) !== 1) {
+                continue;
+            }
+            $item = ['cve' => $row['cve'], 'key' => $row['key']];
+            if ($row['status'] === '') {
+                $new[] = $item + ['year' => (int) $m[1], 'number' => (int) $m[2]];
+            } elseif ($row['status'] === 'error' || $row['fetched_at'] === '' || $row['fetched_at'] < $cutoff) {
+                $rereads[] = $item + ['last' => $row['status'] === 'error' ? '' : $row['fetched_at']];
+            }
+        }
+        usort($new, static fn (array $a, array $b): int => [$b['year'], $b['number'], $a['key']]
+            <=> [$a['year'], $a['number'], $b['key']]);
+        usort($rereads, static fn (array $a, array $b): int => [$a['last'], $a['cve']] <=> [$b['last'], $b['cve']]);
+        $plan = [];
+        foreach (array_slice($new, 0, max(0, $maxNew)) as $item) {
+            $plan[] = ['cve' => $item['cve'], 'key' => $item['key']];
+        }
+        foreach (array_slice($rereads, 0, max(0, $budget)) as $item) {
+            $plan[] = ['cve' => $item['cve'], 'key' => $item['key']];
+        }
+
+        return $plan;
+    }
+
+    /**
      * Produits d'un enregistrement CVE qui désignent ce logiciel : ceux du CNA, puis ceux de
      * CISA-ADP, chacun avec sa provenance (`provider` : nom court du CNA, ou CISA-ADP).
      *
@@ -213,14 +266,21 @@ final class CveRecordRules
         foreach (['cna', 'adp'] as $container) {
             $statuses = [];
             $provider = '';
+            $products = [];
             foreach ($matches as $match) {
-                if ($match['container'] !== $container) {
-                    continue;
+                if ($match['container'] === $container) {
+                    $products[] = $match['product'];
+                    $provider = $match['provider'];
                 }
-                $statuses[] = self::status($match['product'], $installedVersion);
-                $provider = $match['provider'];
+            }
+            foreach (self::windowsLines($products) as $product) {
+                $statuses[] = self::status($product, $installedVersion);
             }
             if (in_array(self::AFFECTED, $statuses, true)) {
+                if (self::fixedOnItsOwnLine(self::windowsLines($products), $installedVersion)) {
+                    return ['status' => self::UNAFFECTED, 'provider' => $provider];
+                }
+
                 return ['status' => self::AFFECTED, 'provider' => $provider];
             }
             if ($statuses !== [] && !in_array(self::UNKNOWN, $statuses, true)) {
@@ -229,6 +289,92 @@ final class CveRecordRules
         }
 
         return ['status' => self::UNKNOWN, 'provider' => ''];
+    }
+
+    /**
+     * Issue #1492 : lignes d'un enregistrement à retenir pour le parc. Quand au moins un produit
+     * cite Windows dans `platforms` (champ facultatif du schéma CVE JSON 5, liste libre de
+     * plateformes), les produits réservés à d'autres plateformes (macOS, Linux, Android, iOS...)
+     * sont écartés : leurs numéros de version suivent une autre série (TeamViewer 13.2.154025 sous
+     * Linux contre 13.2.36233 sous Windows). Un produit sans `platforms` est toujours gardé.
+     *
+     * @param list<array<mixed>> $products
+     * @return list<array<mixed>>
+     */
+    public static function windowsLines(array $products): array
+    {
+        $hasWindows = false;
+        foreach ($products as $product) {
+            $hasWindows = $hasWindows || self::platformState($product) === 'windows';
+        }
+        if (!$hasWindows) {
+            return $products;
+        }
+
+        return array_values(array_filter(
+            $products,
+            static fn (array $product): bool => self::platformState($product) !== 'other'
+        ));
+    }
+
+    /**
+     * Issue #1492 : correctifs de chaque ligne de versions (deux premières composantes : « 15.64 »,
+     * « 15.84 »), le plus bas gardé quand plusieurs éditions ou plateformes en donnent un
+     * (« 15.84.7 » plutôt que « 15.84.325 »). Un correctif est la borne `lessThan` d'une plage
+     * touchée, ou un changement vers « unaffected ».
+     *
+     * @param list<array<mixed>> $products
+     * @return array<string, string> Ligne => correctif le plus bas.
+     */
+    public static function lineFixes(array $products): array
+    {
+        $fixes = [];
+        foreach (self::ranges($products) as $range) {
+            foreach ($range['fixes'] as $fix) {
+                $line = self::line($fix);
+                if ($line !== null && (!isset($fixes[$line]) || self::compare($fix, $fixes[$line]) < 0)) {
+                    $fixes[$line] = $fix;
+                }
+            }
+        }
+        ksort($fixes, SORT_NATURAL);
+
+        return $fixes;
+    }
+
+    /**
+     * Issue #1492 : une version dite touchée par une plage large (« 0 » à « 15.84.7 ») mais dont
+     * la ligne de maintenance a son propre correctif, déjà installé (« 15.64.12 » pour la ligne
+     * Windows 7 et 8), n'est pas touchée. Seulement si chaque plage touchée qui contient la version
+     * commence avant ce correctif et se termine sur une autre ligne : une plage qui recommence
+     * après le correctif (régression déclarée par le CNA) garde la version touchée.
+     *
+     * @param list<array<mixed>> $products
+     */
+    public static function fixedOnItsOwnLine(array $products, string $installedVersion): bool
+    {
+        $line = self::line($installedVersion);
+        $fix = $line === null ? null : (self::lineFixes($products)[$line] ?? null);
+        if ($fix === null || self::compare($installedVersion, $fix) < 0) {
+            return false;
+        }
+        $covering = 0;
+        foreach (self::ranges($products) as $range) {
+            $fromStart = self::compare($range['start'], $installedVersion);
+            $toEnd = self::compare($installedVersion, $range['end']);
+            if ($fromStart === null || $toEnd === null) {
+                continue;
+            }
+            if ($fromStart > 0 || ($range['inclusive'] ? $toEnd > 0 : $toEnd >= 0)) {
+                continue;
+            }
+            $covering++;
+            if (self::compare($range['start'], $fix) >= 0 || self::line($range['end']) === $line) {
+                return false;
+            }
+        }
+
+        return $covering > 0;
     }
 
     /**
@@ -378,6 +524,116 @@ final class CveRecordRules
         return $parts;
     }
 
+    /**
+     * Nom d'édition d'un produit (issue #1492) : sans la parenthèse (« (Windows 7 & 8) »), sans le
+     * numéro de ligne final (« v15.64 », « 13.2 ») et sans le nom de l'éditeur en tête
+     * (« TeamViewer Host » => « host »), réduit par normalizeName().
+     *
+     * @param list<string> $vendorStems
+     */
+    public static function editionName(string $product, array $vendorStems = []): string
+    {
+        $name = (string) preg_replace('/\([^)]*\)/', ' ', $product);
+        $name = (string) preg_replace('/\s+v?\d+(\.\d+)*\s*$/i', '', trim($name));
+        $name = self::normalizeName($name);
+        foreach ($vendorStems as $stem) {
+            if ($stem !== '' && str_starts_with($name, $stem) && strlen($name) > strlen($stem)) {
+                return substr($name, strlen($stem));
+            }
+        }
+
+        return $name;
+    }
+
+    /**
+     * « windows » si `platforms` cite Windows, « other » s'il ne cite que d'autres plateformes,
+     * « none » sans liste.
+     *
+     * @param array<mixed> $product
+     */
+    private static function platformState(array $product): string
+    {
+        $platforms = is_array($product['platforms'] ?? null) ? $product['platforms'] : [];
+        $named = false;
+        foreach ($platforms as $platform) {
+            if (!is_string($platform) || trim($platform) === '') {
+                continue;
+            }
+            if (stripos($platform, 'windows') !== false) {
+                return 'windows';
+            }
+            $named = true;
+        }
+
+        return $named ? 'other' : 'none';
+    }
+
+    /**
+     * Plages touchées comparables des produits : début, fin, fin incluse, correctifs connus.
+     *
+     * @param list<array<mixed>> $products
+     * @return list<array{start: string, end: string, inclusive: bool, fixes: list<string>}>
+     */
+    private static function ranges(array $products): array
+    {
+        $ranges = [];
+        foreach ($products as $product) {
+            foreach (is_array($product['versions'] ?? null) ? $product['versions'] : [] as $entry) {
+                if (
+                    !is_array($entry)
+                    || ($entry['status'] ?? '') !== self::AFFECTED
+                    || ($entry['versionType'] ?? '') === 'git'
+                    || !is_string($entry['version'] ?? null)
+                ) {
+                    continue;
+                }
+                $lessThan = is_string($entry['lessThan'] ?? null) ? trim($entry['lessThan']) : null;
+                $lessOrEqual = is_string($entry['lessThanOrEqual'] ?? null) ? trim($entry['lessThanOrEqual']) : null;
+                $end = $lessThan ?? $lessOrEqual;
+                if ($end === null || self::parts($end) === null || self::parts($entry['version']) === null) {
+                    continue;
+                }
+                $fixes = $lessThan !== null && preg_match(self::PLAIN_VERSION, $lessThan) === 1 ? [$lessThan] : [];
+                foreach (is_array($entry['changes'] ?? null) ? $entry['changes'] : [] as $change) {
+                    if (
+                        is_array($change)
+                        && ($change['status'] ?? '') === self::UNAFFECTED
+                        && is_string($change['at'] ?? null)
+                        && preg_match(self::PLAIN_VERSION, trim($change['at'])) === 1
+                    ) {
+                        $fixes[] = trim($change['at']);
+                    }
+                }
+                $ranges[] = [
+                    'start'     => trim($entry['version']),
+                    'end'       => $end,
+                    'inclusive' => $lessThan === null,
+                    'fixes'     => $fixes,
+                ];
+            }
+        }
+
+        return $ranges;
+    }
+
+    /**
+     * Ligne de versions : deux premières composantes d'un numéro simple (« 15.64.12 » => « 15.64 »),
+     * null pour un numéro d'une seule composante ou qui n'est pas simple.
+     */
+    private static function line(string $version): ?string
+    {
+        $version = trim($version);
+        if (preg_match(self::PLAIN_VERSION, $version) !== 1) {
+            return null;
+        }
+        $parts = explode('.', $version);
+        if (count($parts) < 2) {
+            return null;
+        }
+
+        return (int) $parts[0] . '.' . (int) $parts[1];
+    }
+
     private static function isStatus(mixed $status): bool
     {
         return in_array($status, [self::AFFECTED, self::UNAFFECTED, self::UNKNOWN], true);
@@ -433,16 +689,17 @@ final class CveRecordRules
             }
         }
         $vendor = self::normalizeName((string) ($affected['vendor'] ?? ''));
-        $name = self::normalizeName((string) ($affected['product'] ?? ''));
-        if (!in_array($name, $product['products'], true)) {
+        $vendorMatches = false;
+        foreach ($product['vendors'] as $stem) {
+            $vendorMatches = $vendorMatches || str_starts_with($vendor, $stem);
+        }
+        if (!$vendorMatches) {
             return false;
         }
-        foreach ($product['vendors'] as $stem) {
-            if (str_starts_with($vendor, $stem)) {
-                return true;
-            }
-        }
+        // Éditeur et produit ensemble (issue #1492) : « Host » n'est retenu qu'avec l'éditeur.
+        $raw = (string) ($affected['product'] ?? '');
 
-        return false;
+        return in_array(self::normalizeName($raw), $product['products'], true)
+            || in_array(self::editionName($raw, $product['vendors']), $product['products'], true);
     }
 }

@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Grcmanager\GapStockReport;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #870 : rapport du stock d'écarts (clauses 10.1 et 10.2). Droit du plugin, entités de la
 // session ; lecture seule, sauf l'archivage du PDF comme document de preuve (droit de modifier).
@@ -63,7 +64,7 @@ if ($export === 'csv') {
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
     foreach (GapStockReport::csvRows($filters) as $line) {
-        fputcsv($out, $line, ';');
+        fputcsv($out, Csv::neutralizeRow($line), ';');
     }
     fclose($out);
     exit;

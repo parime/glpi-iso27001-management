@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AuditLog;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #371 : journal d'audit des incidents de sécurité (lecture, vérification, export CSV).
 Session::checkRight(AuditLog::RIGHTNAME, READ);
@@ -33,9 +34,9 @@ if (isset($_GET['csv'])) {
     $out = fopen('php://output', 'w');
     if ($out !== false) {
         fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, AuditLog::csvHeaders(), ';', '"', '');
+        fputcsv($out, Csv::neutralizeRow(AuditLog::csvHeaders()), ';', '"', '');
         foreach ($DB->request(['FROM' => AuditLog::getTable(), 'WHERE' => $where, 'ORDER' => 'id ASC']) as $row) {
-            fputcsv($out, AuditLog::csvRow($row), ';', '"', '');
+            fputcsv($out, Csv::neutralizeRow(AuditLog::csvRow($row)), ';', '"', '');
         }
         fclose($out);
     }

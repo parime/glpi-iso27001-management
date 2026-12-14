@@ -18,6 +18,7 @@
 use GlpiPlugin\Grcmanager\ConsistencyCheck;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #614 : rapport de préparation à l'audit (liste des écarts de cohérence), en CSV ou en PDF,
 // calculé à la demande avec les droits et les entités de la personne, jamais conservé.
@@ -43,7 +44,7 @@ header('Content-Type: text/csv; charset=UTF-8');
 header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-fputcsv($out, [
+fputcsv($out, Csv::neutralizeRow([
     __('Area', 'grcmanager'),
     __('Clause', 'grcmanager'),
     __('Rule', 'grcmanager'),
@@ -53,7 +54,7 @@ fputcsv($out, [
     __('Detail', 'grcmanager'),
     __('How to fix', 'grcmanager'),
     __('Link', 'grcmanager'),
-], ';', '"', '');
+]), ';', '"', '');
 $base = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/');
 foreach ($report['areas'] as $area) {
     foreach ($area['rules'] as $rule) {
@@ -62,17 +63,17 @@ foreach ($report['areas'] as $area) {
             if ($base !== '' && str_starts_with($url, (string) $CFG_GLPI['root_doc'] . '/')) {
                 $url = $base . substr($url, strlen((string) $CFG_GLPI['root_doc']));
             }
-            fputcsv($out, [
-                ConsistencyRules::csvCell($area['label']),
-                ConsistencyRules::csvCell($rule['clause']),
-                ConsistencyRules::csvCell($rule['label']),
-                ConsistencyRules::csvCell($rule['severity']['label']),
-                ConsistencyRules::csvCell($gap['type_label']),
-                ConsistencyRules::csvCell($gap['name']),
-                ConsistencyRules::csvCell($gap['detail']),
-                ConsistencyRules::csvCell($rule['fix']),
+            fputcsv($out, Csv::neutralizeRow([
+                $area['label'],
+                $rule['clause'],
+                $rule['label'],
+                $rule['severity']['label'],
+                $gap['type_label'],
+                $gap['name'],
+                $gap['detail'],
+                $rule['fix'],
                 $url,
-            ], ';', '"', '');
+            ]), ';', '"', '');
         }
     }
 }

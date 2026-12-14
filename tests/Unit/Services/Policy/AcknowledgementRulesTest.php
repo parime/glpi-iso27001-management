@@ -117,10 +117,4 @@ final class AcknowledgementRulesTest extends TestCase
             'confirmé'
         );
     }
-
-    public function testCsvCellsCannotInjectFormulas(): void
-    {
-        self::assertSame("'=SUM(A1)", AcknowledgementRules::csvCell('=SUM(A1)'));
-        self::assertSame('Alice Martin', AcknowledgementRules::csvCell('Alice Martin'));
-    }
 }

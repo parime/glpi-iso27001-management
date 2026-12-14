@@ -1165,7 +1165,7 @@ class PolicyVersion extends PolicyVersionBase
                 'width'    => '100%',
                 'right'    => 'all',
                 'display'  => false,
-                'rand'     => mt_rand(),
+                'rand'     => random_int(1, mt_getrandmax()),
             ]) : '',
             'group_dropdown'   => $canUpdate ? Group::dropdown([
                 'name'     => 'approver_groups[]',
@@ -1175,7 +1175,7 @@ class PolicyVersion extends PolicyVersionBase
                 'entity'   => 0,
                 'entity_sons' => true,
                 'display'  => false,
-                'rand'     => mt_rand(),
+                'rand'     => random_int(1, mt_getrandmax()),
             ]) : '',
         ]);
     }

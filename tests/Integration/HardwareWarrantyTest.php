@@ -21,7 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\ConsistencyCheck;
 use GlpiPlugin\Grcmanager\HardwareWarranty;
-use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\EndOfLifeStore;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\HardwareModelEolStore;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\WarrantyRules as R;
@@ -260,7 +260,7 @@ final class HardwareWarrantyTest extends GrcmanagerIntegrationTestCase
         ));
         $this->assertCount(1, $rows);
         $this->assertSame(HardwareWarranty::statusInfo(R::STATUS_UNKNOWN)['label'], $rows[0][0]);
-        $this->assertStringStartsWith("'=", ConsistencyRules::csvCell($rows[0][1]));
+        $this->assertStringStartsWith("'=", Csv::neutralizeCell($rows[0][1]));
     }
 
     /**

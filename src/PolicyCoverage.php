@@ -23,6 +23,7 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\PolicyCoverageTables;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyCoverageRules as Rules;
 use Html;
 use Session;
@@ -689,7 +690,7 @@ class PolicyCoverage extends CommonGLPI
         foreach ($report['rows'] as $row) {
             $texts = $row['texts'] !== [] ? $row['texts'] : [null];
             foreach ($texts as $text) {
-                $lines[] = array_map([ConsistencyRules::class, 'csvCell'], [
+                $lines[] = Csv::neutralizeRow([
                     $row['code'],
                     $row['title'],
                     $row['style']['label'],

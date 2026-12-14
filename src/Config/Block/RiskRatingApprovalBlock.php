@@ -68,7 +68,7 @@ final class RiskRatingApprovalBlock extends ConfigBlock
         $groups = $settings['groups'];
         $steps = [];
         for ($step = 1; $step <= RatingApprovalRules::MAX_STEPS; $step++) {
-            $rand = mt_rand();
+            $rand = random_int(1, mt_getrandmax());
             $label = sprintf(__('Validating group of step %d', 'grcmanager'), $step);
             $steps[] = [
                 'number'   => $step,

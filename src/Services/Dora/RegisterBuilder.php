@@ -330,6 +330,6 @@ final class RegisterBuilder
 
     private static function text(mixed $value): string
     {
-        return RegisterRules::csvText(trim(is_scalar($value) ? (string) $value : ''));
+        return trim(is_scalar($value) ? (string) $value : '');
     }
 }
