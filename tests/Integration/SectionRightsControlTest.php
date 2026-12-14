@@ -31,7 +31,6 @@ use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\EvidencePack;
 use GlpiPlugin\Grcmanager\EvidenceSource;
 use GlpiPlugin\Grcmanager\Install\Installer;
-use GlpiPlugin\Grcmanager\Install\SectionRightsTables;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\Navigation\Section\ControlSection;
 use GlpiPlugin\Grcmanager\OscalExport;
@@ -41,8 +40,6 @@ use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
 use GlpiPlugin\Grcmanager\SoaScoping;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\Waiver;
-use Profile;
-use ProfileRight;
 
 /**
  * Issue #1481 : droit de la rubrique « Mesures de sécurité (SoA) ». À sa création, chaque profil
@@ -63,6 +60,8 @@ final class SectionRightsControlTest extends GrcmanagerIntegrationTestCase
     private const CONTROL_CARDS = [
         'soaReviewedCount', 'soaByApplicability', 'evidencesToRenewCount', 'overdueControlTests',
     ];
+
+    use SectionRightMigrationChecks;
 
     /** @var array<string, mixed>|null */
     private ?array $profileBackup = null;
@@ -100,52 +99,10 @@ final class SectionRightsControlTest extends GrcmanagerIntegrationTestCase
         return $grid;
     }
 
-    private static function useProfile(int $profileId, ?string $overrideControl = null): void
-    {
-        $rights = array_map('intval', ProfileRight::getProfileRights($profileId));
-        if ($overrideControl !== null) {
-            $rights[SectionRights::CONTROL] = $rights[$overrideControl] ?? 0;
-        }
-        $_SESSION['glpiactiveprofile'] = ['id' => $profileId, 'interface' => 'central'] + $rights;
-    }
-
     public function testMigrationCopiesTheCommonRightOfEveryProfile(): void
     {
-        global $DB;
-
         $this->assertSame(Installer::RIGHT_NAME, SectionRights::source(SectionRights::CONTROL));
-        $values = [READ, READ | UPDATE, ALLSTANDARDRIGHT, 0, READ | CREATE | PURGE];
-        $created = [];
-        foreach ($values as $value) {
-            $id = (int) (new Profile())->add([
-                'name' => 'Mesures 1481 ' . $value . ' ' . mt_rand(), 'interface' => 'central',
-            ]);
-            $this->assertGreaterThan(0, $id);
-            ProfileRight::updateProfileRights($id, [Installer::RIGHT_NAME => $value]);
-            $created[$id] = $value;
-        }
-        $DB->delete('glpi_profilerights', ['name' => SectionRights::CONTROL]);
-
-        // Accès d'avant : ceux que donnait le droit commun.
-        $expected = [];
-        foreach (array_keys($created) as $id) {
-            self::useProfile($id, Installer::RIGHT_NAME);
-            $expected[$id] = self::snapshot();
-        }
-
-        SectionRightsTables::migrate(new \Migration('1.0.0'));
-        SectionRightsTables::migrate(new \Migration('1.0.0'));
-
-        foreach ($created as $id => $value) {
-            $stored = $DB->request([
-                'SELECT' => ['rights'],
-                'FROM'   => 'glpi_profilerights',
-                'WHERE'  => ['profiles_id' => $id, 'name' => SectionRights::CONTROL],
-            ])->current();
-            $this->assertSame($value & ALLSTANDARDRIGHT, (int) ($stored['rights'] ?? -1));
-            self::useProfile($id);
-            $this->assertSame($expected[$id], self::snapshot(), 'profile value ' . $value);
-        }
+        $this->assertMigrationKeepsAccess(SectionRights::CONTROL, self::snapshot(...));
     }
 
     public function testControlsFollowOnlyTheirSectionRight(): void
