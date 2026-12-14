@@ -93,7 +93,7 @@ final class SectionRights
     /**
      * Issue #1481 : rubrique « Réglementations » : page des référentiels, évaluation des autres
      * référentiels, registres ReCyF, ACN et DL 125/2025, référentiels personnalisés et leurs
-     * exigences. Repris du droit commun du SMSI.
+     * exigences, registre des systèmes d'IA, homologations. Repris du droit commun du SMSI.
      */
     public const REGULATION = 'plugin_grcmanager_regulation';
 
@@ -136,7 +136,8 @@ final class SectionRights
                 'grcmanager'
             ),
             self::REGULATION => __(
-                'Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks)',
+                'Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks, '
+                    . 'AI systems, accreditations)',
                 'grcmanager'
             ),
         ];

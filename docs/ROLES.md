@@ -64,7 +64,7 @@ l'organisation. Compter une demi-heure.
      registre DORA) : au RSSI ou à la personne qui tient la déclaration d'applicabilité (issue
      #1481 ; à la mise à jour, il reprend les cases du droit général) ;
    - **Réglementations** (référentiels, évaluation des référentiels, registres nationaux de NIS2,
-     référentiels personnalisés) : au juriste ou au responsable de la conformité, sans l'état de la
+     référentiels personnalisés, systèmes d'IA, homologations) : au juriste ou au responsable de la conformité, sans l'état de la
      SoA (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;

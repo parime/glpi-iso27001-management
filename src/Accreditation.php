@@ -65,7 +65,7 @@ use User;
  */
 class Accreditation extends AccreditationBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Tâche automatique quotidienne : ticket de renouvellement avant l'échéance. */
     public const CRON_NAME = 'accreditationreminder';

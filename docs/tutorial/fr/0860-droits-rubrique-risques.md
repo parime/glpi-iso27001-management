@@ -54,5 +54,6 @@ cartes de la SoA du tableau de bord. À la mise à jour, cette ligne reprend les
 
 Pour le responsable de la conformité, la ligne **Réglementations** ouvre la page des référentiels,
 l'évaluation des autres référentiels, les registres nationaux de NIS2 (ReCyF, ACN, DL 125/2025) et
-les référentiels personnalisés, sans l'état de la SoA. À la mise à jour, cette ligne reprend les
+les référentiels personnalisés, le registre des systèmes d'IA et les homologations, sans l'état
+de la SoA. À la mise à jour, cette ligne reprend les
 cases de **Gouvernance de la sécurité (SMSI)**.

@@ -51,5 +51,5 @@ line takes the boxes of **Security governance (ISMS)**.
 
 For the compliance officer, the **Regulations** line opens the frameworks page, the assessment of
 the other frameworks, the national NIS2 registers (ReCyF, ACN, DL 125/2025) and the custom
-frameworks, without the state of the SoA. On upgrade, this line takes the boxes of **Security
+frameworks, the AI systems register and the accreditations, without the state of the SoA. On upgrade, this line takes the boxes of **Security
 governance (ISMS)**.

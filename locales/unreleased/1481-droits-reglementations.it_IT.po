@@ -2,5 +2,5 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks)"
-msgstr "Normative (framework, valutazione dei framework, registri nazionali NIS2, framework personalizzati)"
+msgid "Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks, AI systems, accreditations)"
+msgstr "Normative (framework, valutazione dei framework, registri nazionali NIS2, framework personalizzati, sistemi di IA, omologazioni)"
