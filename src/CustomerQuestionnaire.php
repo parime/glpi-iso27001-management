@@ -373,6 +373,7 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             $this->fields['users_id'] = (int) Session::getLoginUserID();
             $this->fields['date_received'] = date('Y-m-d');
             // Issue #1534 : client reçu dans l'URL repris seulement s'il est lisible dans la session.
+            FormPreset::forget($this, ['customer_type', 'suppliers_id', 'customer_entities_id']);
             $type = self::sanitizeCustomerType($options['customer_type'] ?? '');
             $supplierId = FormPreset::readableId(Supplier::class, (int) ($options['suppliers_id'] ?? 0));
             if ($type === self::CUSTOMER_SUPPLIER && $supplierId > 0) {

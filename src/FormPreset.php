@@ -29,9 +29,32 @@ use Session;
  * droit de lecture sur son type et qu'il est visible depuis les entités de la session ; sinon il
  * est ignoré, pour que le formulaire n'affiche jamais le nom d'un objet que l'utilisateur ne peut
  * pas voir.
+ *
+ * Attention : pour un nouvel élément, initForm() appelle CommonDBTM::can(), qui recopie dans
+ * $item->fields toutes les options reçues portant le nom d'une colonne. Les champs préremplis depuis
+ * l'URL doivent donc être remis à leur valeur vide (forget()) avant d'appliquer les valeurs vérifiées.
  */
 final class FormPreset
 {
+    /**
+     * Remet à leur valeur d'un élément vide les champs recopiés depuis les options par initForm().
+     *
+     * @param list<string> $fields
+     */
+    public static function forget(CommonDBTM $item, array $fields): void
+    {
+        $empty = getItemForItemtype($item::class);
+        if (!$empty instanceof CommonDBTM) {
+            return;
+        }
+        $empty->getEmpty();
+        foreach ($fields as $field) {
+            if (array_key_exists($field, $item->fields)) {
+                $item->fields[$field] = $empty->fields[$field] ?? 0;
+            }
+        }
+    }
+
     /**
      * Numéro de l'objet s'il peut être prérempli, sinon 0.
      *

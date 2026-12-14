@@ -484,6 +484,8 @@ class TransferAssessment extends TransferAssessmentBase
         if ($this->isNewItem()) {
             $this->fields['conclusion'] = Rules::DEFAULT_CONCLUSION;
             $this->fields['assessment_date'] = date('Y-m-d');
+            // Issue #1534 : seuls les objets lisibles reçus dans l'URL sont repris (preset()).
+            FormPreset::forget($this, [self::ACTIVITY_FK, self::SUBPROCESSOR_FK, 'suppliers_id']);
             foreach (self::preset($options) as $field => $value) {
                 $this->fields[$field] = $value;
             }

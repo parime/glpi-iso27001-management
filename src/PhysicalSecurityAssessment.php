@@ -503,6 +503,7 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
             $this->fields['users_id'] = (int) Session::getLoginUserID();
             $this->fields['status'] = Rules::STATUS_IN_PROGRESS;
             // Issue #1534 : lieu reçu dans l'URL repris seulement s'il est lisible dans la session.
+            FormPreset::forget($this, ['locations_id']);
             $locationsId = FormPreset::readableId(Location::class, (int) ($options['locations_id'] ?? 0));
             if ($locationsId > 0) {
                 $this->fields['locations_id'] = $locationsId;

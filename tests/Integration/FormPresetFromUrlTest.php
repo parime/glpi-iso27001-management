@@ -82,8 +82,7 @@ final class FormPresetFromUrlTest extends GrcmanagerIntegrationTestCase
     private function newForm(
         CustomerQuestionnaire|SupplierRisk|PhysicalSecurityAssessment $item,
         array $options
-    ): string
-    {
+    ): string {
         ob_start();
         $item->showForm(-1, $options);
 
