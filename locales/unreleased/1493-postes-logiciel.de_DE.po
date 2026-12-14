@@ -1,0 +1,36 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Computers with %s"
+msgstr "Computer mit %s"
+
+msgid "Export to CSV"
+msgstr "Als CSV exportieren"
+
+msgid "Export to PDF"
+msgstr "Als PDF exportieren"
+
+msgid "Versions:"
+msgstr "Versionen:"
+
+msgid "No computer of your entities has this software."
+msgstr "Kein Computer Ihrer Entitäten hat diese Software."
+
+msgid "The first %d computers are shown."
+msgstr "Die ersten %d Computer werden angezeigt."
+
+msgid "IP address: contact address of the inventory agent."
+msgstr "IP-Adresse: Kontaktadresse des Inventar-Agenten."
+
+msgid "The IP address column needs the right to read computers."
+msgstr "Die Spalte der IP-Adresse erfordert das Leserecht für Computer."
+
+msgid "Computers with this software: architecture, IP address and last inventory"
+msgstr "Computer mit dieser Software: Architektur, IP-Adresse und letzte Inventur"
+msgid "The computers that have a watched software, with the installed version, the architecture, the contact IP address of the inventory agent and the date of the last inventory."
+msgstr "Die Computer, die eine überwachte Software haben, mit der installierten Version, der Architektur, der Kontakt-IP-Adresse des Inventar-Agenten und dem Datum der letzten Inventur."
+
+msgid "Use it to plan the update with the teams; export it as CSV or PDF for the change file."
+msgstr "Nutzen Sie sie, um die Aktualisierung mit den Teams zu planen; exportieren Sie sie als CSV oder PDF für die Änderungsakte."
+

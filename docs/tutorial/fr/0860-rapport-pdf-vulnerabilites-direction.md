@@ -20,3 +20,7 @@ verser comme preuve de la mesure A.8.8.
    échéance CISA, puis les logiciels qui demandent une action ou une mise à jour.
 7. L'export est journalisé dans le journal d'actions du plugin. Rien n'est conservé ni envoyé :
    le rapport est calculé à la demande.
+8. Sur la page, le nombre de postes d'une vulnérabilité ou d'une version installée ouvre la liste
+   des postes qui ont le logiciel : version, architecture, adresse IP de contact de l'agent
+   d'inventaire et date du dernier inventaire. L'adresse IP n'apparaît qu'avec le droit de lecture
+   des ordinateurs. **Exporter en CSV** et **Exporter en PDF** reprennent les mêmes colonnes.
