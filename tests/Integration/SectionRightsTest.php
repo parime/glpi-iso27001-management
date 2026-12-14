@@ -269,6 +269,8 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central', 'user' => READ,
             Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::PEOPLE => 0,
+            // Issue #1481 : les mesures de sécurité ont leur propre droit.
+            SectionRights::CONTROL => ALLSTANDARDRIGHT,
         ];
         $this->assertFalse((bool) Training::canView());
         $this->assertFalse(PersonnelCompliance::canView());

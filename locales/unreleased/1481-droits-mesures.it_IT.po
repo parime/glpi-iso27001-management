@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Security controls (SoA, control tests and blockers, waivers, control evidence, DORA register)"
+msgstr "Misure di sicurezza (SoA, test e blocchi delle misure, deroghe, evidenze delle misure, registro DORA)"

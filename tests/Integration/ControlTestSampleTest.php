@@ -24,6 +24,7 @@ use Computer;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ControlTestSample;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\SampleRules;
 
@@ -181,7 +182,7 @@ final class ControlTestSampleTest extends GrcmanagerIntegrationTestCase
 
         // Sans le droit de modifier la mesure, aucun tirage.
         $_SESSION['glpiactiveprofile']['computer'] = READ;
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         $this->assertSame(0, $this->draw($control));
     }
 
@@ -288,7 +289,7 @@ final class ControlTestSampleTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('name="record"', $html);
 
         // En lecture seule : la liste, sans formulaire.
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         ob_start();
         ControlTestSample::showPage($sample, $control);
         $readonly = (string) ob_get_clean();
@@ -357,7 +358,7 @@ final class ControlTestSampleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($reviewer, (int) $test->fields['users_id_recorder'], 'Enregistré par le relecteur.');
         $this->assertFalse(ControlTest::canReviewTest($test->fields), 'Ni par qui l\'a enregistré.');
         $_SESSION['glpiID'] = (int) $this->createTestUser('Lecteur', 'Exemple');
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         $this->assertFalse(ControlTest::canReviewTest($test->fields));
     }
 }

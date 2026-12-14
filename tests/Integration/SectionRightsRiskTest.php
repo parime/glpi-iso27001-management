@@ -225,6 +225,8 @@ final class SectionRightsRiskTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central',
             Installer::RIGHT_NAME => ALLSTANDARDRIGHT, Installer::SENSITIVE_RIGHT => ALLSTANDARDRIGHT,
+            // Issue #1481 : les mesures de sécurité ont leur propre droit.
+            SectionRights::CONTROL => ALLSTANDARDRIGHT,
             SectionRights::SUPPLIER => ALLSTANDARDRIGHT, SectionRights::RISK => 0,
         ];
         foreach (self::RISK_CLASSES as $class) {

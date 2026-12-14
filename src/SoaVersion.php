@@ -48,7 +48,7 @@ class SoaVersion extends SoaVersionBase
     // Issue #1531 : proposé seulement quand ISO 27001 est une norme active.
     use IsmsScopedTrait;
 
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public const APPROVERS_TABLE = 'glpi_plugin_grcmanager_soaversions_users';
 

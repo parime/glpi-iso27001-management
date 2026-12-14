@@ -50,7 +50,7 @@ l'organisation. Compter une demi-heure.
      sensibles) ;
    - **Audits** (audits, programme d'audit, demandes de preuves, constats et échantillonnage de
      certification) : à l'auditeur interne ou au responsable des audits ; les constats demandent
-     aussi le droit des non-conformités, et les preuves des mesures restent sous le droit général
+     aussi le droit des non-conformités, et les preuves des mesures le droit des mesures de sécurité
      (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
    - **Non-conformités et amélioration** (non-conformités, actions correctives, stock d'écarts,
      objectifs, revues de direction) : au responsable qualité ou au pilote de l'amélioration
@@ -60,6 +60,9 @@ l'organisation. Compter une demi-heure.
      procédures d'exploitation, applications approuvées) : au rédacteur des politiques ou au
      responsable documentaire ; les approbateurs et les personnes invitées à prendre connaissance
      n'en ont pas besoin (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Mesures de sécurité** (SoA, tests et blocages des mesures, dérogations, preuves des mesures,
+     registre DORA) : au RSSI ou à la personne qui tient la déclaration d'applicabilité (issue
+     #1481 ; à la mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;

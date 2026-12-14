@@ -206,7 +206,7 @@ final class ControlTestTest extends GrcmanagerIntegrationTestCase
     public function testWithoutTheRightToCreateANonconformityTheTestIsStillRecorded(): void
     {
         $control = $this->control('A.8.8');
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ | UPDATE;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ | UPDATE;
         // Issue #1481 : les non-conformités ont le droit de leur rubrique.
         $_SESSION['glpiactiveprofile'][SectionRights::IMPROVEMENT] = READ | UPDATE;
 
@@ -232,7 +232,7 @@ final class ControlTestTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThan(0, $id);
 
         // Lecture seule : rien ne s'enregistre ni ne se supprime.
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         $this->assertFalse(ControlTest::canEditControl((int) $control->getID()));
         $this->assertFalse((new ControlTest())->add([
             'plugin_grcmanager_controls_id' => $control->getID(),
@@ -244,7 +244,7 @@ final class ControlTestTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(ControlTest::canCreate(), 'Pas de bouton « Ajouter » sur la liste.');
 
         // Sans droit sur le plugin : ni lecture ni onglet.
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = 0;
         $this->assertFalse((new ControlTest())->can($id, READ));
         $this->assertSame('', (new ControlTest())->getTabNameForItem($control));
         $this->assertFalse(ControlTest::displayTabContentForItem($control));

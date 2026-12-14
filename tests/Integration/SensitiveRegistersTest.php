@@ -67,7 +67,7 @@ final class SensitiveRegistersTest extends GrcmanagerIntegrationTestCase
             $this->assertSame(SectionRights::RISK, constant($class . '::RIGHTNAME'), $class);
         }
         $this->assertSame(SectionRights::SUPPLIER, \GlpiPlugin\Grcmanager\SupplierRisk::RIGHTNAME);
-        $this->assertSame(Installer::RIGHT_NAME, \GlpiPlugin\Grcmanager\Control::RIGHTNAME);
+        $this->assertSame(SectionRights::CONTROL, \GlpiPlugin\Grcmanager\Control::RIGHTNAME);
         $this->withoutSensitiveRight(function (): void {
             $this->assertFalse(\GlpiPlugin\Grcmanager\ImpactAnalysis::canView());
             $this->assertFalse(\GlpiPlugin\Grcmanager\NetworkFlow::canView());

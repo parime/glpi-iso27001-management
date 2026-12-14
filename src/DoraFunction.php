@@ -32,7 +32,7 @@ use Log;
  */
 class DoraFunction extends DoraFunctionBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     /** Activité à déclarer pour une fonction sans activité agréée (B_06.01.0020). */
     public const SUPPORT_FUNCTIONS = 'support functions';

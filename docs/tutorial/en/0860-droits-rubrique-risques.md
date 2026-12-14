@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers, the audits, the nonconformities or the policies only (clauses 5.2, 6.1.2, 8.2, 9.2, 10 and control A.5.19)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies or the controls only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and control A.5.19)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -28,8 +28,7 @@ profile, read access to the **Suppliers**. On upgrade, this line also takes the 
 
 For an internal auditor, the **Audits** line opens the audits, the audit programme, the auditors'
 evidence requests and the certification sampling; the certification findings also need
-**Nonconformities and improvement**, and the evidence of the controls **Security governance
-(ISMS)**. Without the **People and
+**Nonconformities and improvement**, and the evidence of the controls **Security controls**. Without the **People and
 awareness** line, the audit programme shows the qualification of each auditor, without the details
 of their training. On upgrade, this line takes the boxes of **Security governance (ISMS)**.
 
@@ -42,4 +41,10 @@ of **Security governance (ISMS)**.
 For the policy writer, the **Policies and procedures** line opens the policies, their templates
 and approvals, the acknowledgement campaigns, the operating procedures and the approved
 applications. Approvers and people asked to acknowledge a policy do not need it. On upgrade, this
+line takes the boxes of **Security governance (ISMS)**.
+
+For the person who keeps the Statement of Applicability, the **Security controls** line opens the
+Annex A controls, the scoping and the versions of the SoA, the control tests and blockers, the
+waivers, the evidence of the controls and the DORA register of information, with the SoA cards of
+the dashboard. The frameworks page still follows it, until it gets its own right. On upgrade, this
 line takes the boxes of **Security governance (ISMS)**.
