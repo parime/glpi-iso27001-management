@@ -78,6 +78,16 @@ class GapStockReport extends CommonGLPI
         return self::canView() && (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
     }
 
+    /**
+     * Issue #1554 : un rapport archivé se lit avec le droit de la rubrique « Non-conformités et
+     * amélioration », comme l'écran du stock d'écarts, en plus de la lecture de l'exigence du SMSI
+     * à laquelle il est joint (et non avec la seule lecture de l'exigence).
+     */
+    public static function canReadArchive(int $requirementId): bool
+    {
+        return self::canView() && (bool) (new IsmsRequirement())->can($requirementId, READ);
+    }
+
     public static function getMenuContent()
     {
         if (!self::canView()) {
@@ -486,7 +496,8 @@ class GapStockReport extends CommonGLPI
     /**
      * Archive le PDF dans l'entité active, comme preuve des exigences 10.1 et 10.2 (onglet
      * Documents) : le dossier de preuves de l'auditeur le reprend. Document lisible seulement avec
-     * la lecture de ces exigences (RestrictedDocument). Renvoie l'identifiant du document, 0 sinon.
+     * la lecture de ces exigences et le droit de la rubrique (RestrictedDocument, issue #1554).
+     * Renvoie l'identifiant du document, 0 sinon.
      *
      * @param array<string, mixed> $filters
      */
@@ -535,7 +546,8 @@ class GapStockReport extends CommonGLPI
                 ]);
             }
             if ($source > 0) {
-                RestrictedDocument::registerFor($documentsId, IsmsRequirement::class, $source);
+                // Issue #1554 : source propre au rapport, lue avec le droit de la rubrique.
+                RestrictedDocument::registerFor($documentsId, self::class, $source);
             }
             AuditLog::record('export', self::class, $documentsId, 0, 'success', [
                 'entities_id' => $entityId,

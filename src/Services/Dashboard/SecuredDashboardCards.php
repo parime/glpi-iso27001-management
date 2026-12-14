@@ -152,6 +152,14 @@ final class SecuredDashboardCards
                 && ($name !== 'wazuhCoverage' || WazuhEvidenceProvider::isAvailable())
                 && self::frameworkAvailable($name, FrameworkConfig::enabled());
         }
+        if (str_starts_with($name, 'accessReview')) {
+            // Issue #1481 : campagnes de revue des accès, sous le droit de la rubrique « Accès et
+            // comptes ».
+            return (bool) \GlpiPlugin\Grcmanager\AccessReview::canView();
+        }
+        if ($name === 'periodicReviewsOverdue') {
+            return (bool) \GlpiPlugin\Grcmanager\PeriodicReview::canView();
+        }
         if ($name === 'objectivesByStatus') {
             return (bool) \GlpiPlugin\Grcmanager\Objective::canView();
         }

@@ -46,7 +46,7 @@ use User;
  */
 class PeriodicReview extends PeriodicReviewBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     public static function getTable($classname = null)
     {

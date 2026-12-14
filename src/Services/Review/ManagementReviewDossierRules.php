@@ -254,4 +254,93 @@ final class ManagementReviewDossierRules
     {
         return sprintf('dossier-revue-direction-%d-%s.pdf', $reviewId, preg_replace('/\D/', '', $timestamp));
     }
+
+    /**
+     * Issue #1554 : parties d'un dossier archivé dont la lecture exige un droit, au-delà de la
+     * lecture de la revue. Une section porte le nom de sa clé ; les indicateurs de risque, les
+     * incidents, la tendance mensuelle et les écarts de cohérence sont des parties à part, chacune
+     * sous son propre droit.
+     */
+    public const ARCHIVE_PARTS = [
+        'context', 'nonconformities', 'measurement.kri', 'measurement.incidents', 'audits', 'objectives',
+        'risks', 'soa', 'responsibilities', 'improvement', 'improvement.consistency', 'trend',
+    ];
+
+    /**
+     * Issue #1554 : parties effectivement présentes dans un dossier (sections de collect()), pour
+     * n'exiger à la lecture du PDF archivé que les droits de ce qu'il contient.
+     *
+     * @param list<array{key: string, included: bool, data: array<string, mixed>}> $sections
+     * @return list<string>
+     */
+    public static function includedParts(array $sections): array
+    {
+        $parts = [];
+        foreach ($sections as $section) {
+            if (!$section['included']) {
+                continue;
+            }
+            $key = $section['key'];
+            $data = $section['data'];
+            if ($key === 'measurement') {
+                foreach (['kri', 'incidents'] as $sub) {
+                    if (($data[$sub] ?? null) !== null) {
+                        $parts[] = 'measurement.' . $sub;
+                    }
+                }
+                continue;
+            }
+            $parts[] = $key;
+            if ($key === 'improvement' && ($data['consistency'] ?? null) !== null) {
+                $parts[] = 'improvement.consistency';
+            }
+            if (($data['trend'] ?? null) !== null && $key !== 'improvement') {
+                $parts[] = 'trend';
+            }
+        }
+        $parts = array_values(array_unique(array_intersect($parts, self::ARCHIVE_PARTS)));
+        sort($parts);
+
+        return $parts;
+    }
+
+    /**
+     * Issue #1554 : parties à vérifier à la lecture d'un dossier archivé. Les dossiers archivés
+     * avant l'enregistrement de leurs parties (valeur nulle ou illisible) exigent toutes les parties
+     * qu'une génération aurait pu inclure.
+     *
+     * @return list<string>
+     */
+    public static function storedParts(?string $json): array
+    {
+        $parts = $json === null ? null : json_decode($json, true);
+        if (!is_array($parts)) {
+            return self::ARCHIVE_PARTS;
+        }
+
+        return array_values(array_intersect(
+            self::ARCHIVE_PARTS,
+            array_filter($parts, 'is_string')
+        ));
+    }
+
+    /**
+     * Issue #1554 : entités de calcul du dossier, celles de la session limitées au périmètre de la
+     * revue (son entité, et ses sous-entités si elle est récursive). Jamais vide : une entité
+     * inexistante (-1) ne laisse passer aucune ligne quand rien n'est commun.
+     *
+     * @param list<int> $active entités de la session
+     * @param list<int> $perimeter entités du périmètre de la revue
+     * @return list<int>
+     */
+    public static function perimeterScope(array $active, array $perimeter): array
+    {
+        $scope = array_values(array_unique(array_intersect(
+            array_map('intval', $active),
+            array_map('intval', $perimeter)
+        )));
+        sort($scope);
+
+        return $scope === [] ? [-1] : $scope;
+    }
 }
