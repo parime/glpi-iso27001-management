@@ -76,6 +76,17 @@ final class SecuredDashboardCards
     }
 
     /**
+     * Issue #1481 : cartes de la rubrique « Mesures de sécurité (SoA) » : SoA, preuves à renouveler,
+     * tests de mesures en retard et couverture Wazuh des mesures (issue #368 : proposée seulement si
+     * le plugin Wazuh est installé, actif et lisible).
+     */
+    public static function isControlCard(string $name): bool
+    {
+        return str_starts_with($name, 'soa')
+            || in_array($name, ['evidencesToRenewCount', 'overdueControlTests', 'wazuhCoverage'], true);
+    }
+
+    /**
      * Carte tirée des incidents de sécurité : droit des incidents, et module actif.
      */
     public static function isIncidentCard(string $name): bool
@@ -128,6 +139,12 @@ final class SecuredDashboardCards
             // Issue #1481 : politiques, sous le droit de la rubrique « Politiques et procédures ».
             return (bool) \GlpiPlugin\Grcmanager\Policy::canView();
         }
+        if (self::isControlCard($name)) {
+            // Issue #1481 : SoA, preuves des mesures et tests en retard, sous le droit de la rubrique
+            // « Mesures de sécurité (SoA) ».
+            return (bool) \GlpiPlugin\Grcmanager\Control::canView()
+                && ($name !== 'wazuhCoverage' || WazuhEvidenceProvider::isAvailable());
+        }
         if ($name === 'objectivesByStatus') {
             return (bool) \GlpiPlugin\Grcmanager\Objective::canView();
         }
@@ -163,10 +180,6 @@ final class SecuredDashboardCards
             // Issue #601 : délais de correction des vulnérabilités du parc, sous les droits de leur
             // page (registre sensible et lecture des logiciels).
             return \GlpiPlugin\Grcmanager\ParkVulnerability::canView();
-        }
-        if ($name === 'wazuhCoverage') {
-            // Issue #368 : proposée seulement si le plugin Wazuh est installé, actif et lisible.
-            return (bool) Session::haveRight('plugin_grcmanager', READ) && WazuhEvidenceProvider::isAvailable();
         }
         if (self::isContinuityCard($name)) {
             // Issue #377 : processus métier, sous leur droit dédié (la carte des processus critiques

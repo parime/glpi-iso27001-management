@@ -1,4 +1,4 @@
-### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités ou politiques (clauses 5.2, 6.1.2, 8.2, 9.2, 10 et mesure A.5.19)
+### Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques ou mesures (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesure A.5.19)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -29,8 +29,7 @@ fournisseurs, ainsi que l'onglet sécurité de la fiche fournisseur. Donnez-lui 
 
 Pour un auditeur interne, la ligne **Audits** ouvre les audits, le programme d'audit, les demandes
 de preuves des auditeurs et l'échantillonnage de certification ; les constats de certification
-demandent aussi **Non-conformités et amélioration**, et les preuves des mesures **Gouvernance de la
-sécurité (SMSI)**. Sans la ligne **Personnel et
+demandent aussi **Non-conformités et amélioration**, et les preuves des mesures **Mesures de sécurité**. Sans la ligne **Personnel et
 sensibilisation**, le programme d'audit montre la qualification de chaque auditeur, sans le détail
 de ses formations. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
 (SMSI)**.
@@ -46,3 +45,10 @@ leurs modèles et leurs approbations, les campagnes de prise de connaissance, le
 d'exploitation et les applications approuvées. Les approbateurs et les personnes invitées à prendre
 connaissance d'une politique n'en ont pas besoin. À la mise à jour, cette ligne reprend les cases
 de **Gouvernance de la sécurité (SMSI)**.
+
+Pour la personne qui tient la déclaration d'applicabilité, la ligne **Mesures de sécurité** ouvre
+les mesures de l'Annexe A, le cadrage et les versions de la SoA, les tests et les blocages des
+mesures, les dérogations, les preuves des mesures et le registre d'informations DORA, avec les
+cartes de la SoA du tableau de bord. La page des référentiels la suit encore, en attendant son
+propre droit. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
+(SMSI)**.

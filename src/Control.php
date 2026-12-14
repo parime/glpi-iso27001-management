@@ -80,7 +80,7 @@ use Session;
  */
 class Control extends ControlBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     private const LINK_TABLE = 'glpi_plugin_grcmanager_controls_risks';
 

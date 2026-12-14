@@ -46,7 +46,7 @@ use Ticket;
  */
 class Waiver extends WaiverBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public const EXPIRING_EVENT = 'waiver_expiring';
 

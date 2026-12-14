@@ -19,7 +19,9 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonDBTM;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use Session;
 
 /**
  * Issue #1478 : droits propres à une rubrique du menu, à la place du droit commun du SMSI
@@ -63,8 +65,7 @@ final class SectionRights
      * Issue #1481 : audits de la rubrique « Audits et preuves » : audits, programme d'audit, équipe,
      * demandes de preuves des auditeurs, constats, réponses et échantillonnage de certification.
      * Repris du droit commun du SMSI. Les preuves des mesures (Evidence, dossiers de preuves, règles
-     * de couverture) suivent l'élément qui les porte et restent sous le droit commun jusqu'au lot des
-     * mesures de sécurité.
+     * de couverture) relèvent de la rubrique des mesures (CONTROL).
      */
     public const AUDIT = 'plugin_grcmanager_audit';
 
@@ -81,6 +82,13 @@ final class SectionRights
      * mesures par les politiques, applications approuvées. Repris du droit commun du SMSI.
      */
     public const POLICY = 'plugin_grcmanager_policy';
+
+    /**
+     * Issue #1481 : rubrique « Mesures de sécurité (SoA) » : mesures de l'Annexe A, cadrage et
+     * versions de la SoA, tests et blocages des mesures, dérogations, preuves des mesures (dossiers,
+     * règles de couverture, sources), registre d'informations DORA. Repris du droit commun du SMSI.
+     */
+    public const CONTROL = 'plugin_grcmanager_control';
 
     /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
@@ -116,6 +124,10 @@ final class SectionRights
                     . 'approved applications)',
                 'grcmanager'
             ),
+            self::CONTROL => __(
+                'Security controls (SoA, control tests and blockers, waivers, control evidence, DORA register)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -126,7 +138,10 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY];
+        return [
+            self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
+            self::CONTROL,
+        ];
     }
 
     /**
@@ -140,5 +155,18 @@ final class SectionRights
             self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
             default    => Installer::RIGHT_NAME,
         };
+    }
+
+    /**
+     * Issue #1529 : point unique des gardes d'une rubrique. Vrai si la session a le bit $bit du droit
+     * $right (READ par défaut) et, pour un élément donné, peut le lire.
+     */
+    public static function can(string $right, int $bit = READ, ?CommonDBTM $item = null): bool
+    {
+        if (!(bool) Session::haveRight($right, $bit)) {
+            return false;
+        }
+
+        return $item === null || $item->canViewItem();
     }
 }
