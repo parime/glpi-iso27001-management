@@ -524,8 +524,9 @@ class Accreditation extends AccreditationBase
         $appliance = new Appliance();
         if ((int) $ID <= 0) {
             // Nouveau dossier depuis l'onglet d'une application : l'application et son entité.
-            $preset = max(0, (int) ($options['appliances_id'] ?? 0));
-            if ($preset > 0 && $appliance->getFromDB($preset) && $appliance->canViewItem()) {
+            // Issue #1534 : application reçue dans l'URL reprise seulement si elle est lisible.
+            $preset = FormPreset::readableId(Appliance::class, (int) ($options['appliances_id'] ?? 0));
+            if ($preset > 0 && $appliance->getFromDB($preset)) {
                 $entity = (int) $appliance->fields['entities_id'];
                 if (Session::haveAccessToEntity($entity)) {
                     $options['entities_id'] = $entity;

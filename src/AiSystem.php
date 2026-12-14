@@ -398,8 +398,9 @@ class AiSystem extends AiSystemBase
             $this->fields['status'] = Rules::STATUS_EVALUATION;
             $this->fields['review_months'] = ApprovedApplicationRules::DEFAULT_REVIEW_MONTHS;
             foreach (self::ASSET_FIELDS as $field => $itemtype) {
-                $preset = max(0, (int) ($options[$field] ?? 0));
-                if ($preset > 0 && self::canSeeLinkedItem($itemtype, $preset)) {
+                // Issue #1534 : objet reçu dans l'URL repris seulement s'il est lisible dans la session.
+                $preset = FormPreset::readableId($itemtype, (int) ($options[$field] ?? 0));
+                if ($preset > 0) {
                     $this->fields[$field] = $preset;
                 }
             }

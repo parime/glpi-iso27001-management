@@ -372,18 +372,15 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             $this->fields['status'] = self::STATUS_IN_PROGRESS;
             $this->fields['users_id'] = (int) Session::getLoginUserID();
             $this->fields['date_received'] = date('Y-m-d');
+            // Issue #1534 : client reçu dans l'URL repris seulement s'il est lisible dans la session.
             $type = self::sanitizeCustomerType($options['customer_type'] ?? '');
-            $supplierId = max(0, (int) ($options['suppliers_id'] ?? 0));
-            $supplier = new Supplier();
-            if (
-                $type === self::CUSTOMER_SUPPLIER && $supplierId > 0
-                && $supplier->getFromDB($supplierId) && $supplier->canViewItem()
-            ) {
+            $supplierId = FormPreset::readableId(Supplier::class, (int) ($options['suppliers_id'] ?? 0));
+            if ($type === self::CUSTOMER_SUPPLIER && $supplierId > 0) {
                 $this->fields['customer_type'] = $type;
                 $this->fields['suppliers_id'] = $supplierId;
             }
-            $entityId = max(0, (int) ($options['customer_entities_id'] ?? 0));
-            if ($type === self::CUSTOMER_ENTITY && Session::haveAccessToEntity($entityId)) {
+            $entityId = (int) ($options['customer_entities_id'] ?? 0);
+            if ($type === self::CUSTOMER_ENTITY && FormPreset::isSessionEntity($entityId)) {
                 $this->fields['customer_type'] = $type;
                 $this->fields['customer_entities_id'] = $entityId;
             }

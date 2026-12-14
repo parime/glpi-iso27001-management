@@ -340,8 +340,12 @@ class SupplierRisk extends SupplierRiskBase
     {
         $this->initForm($ID, $options);
         // Issue #1040 : « Évaluer ce fournisseur » depuis l'onglet Sécurité de sa fiche GLPI.
-        if ($this->isNewID($ID) && (int) ($options['suppliers_id'] ?? 0) > 0) {
-            $this->fields['suppliers_id'] = (int) $options['suppliers_id'];
+        // Issue #1534 : fournisseur reçu dans l'URL repris seulement s'il est lisible dans la session.
+        if ($this->isNewID($ID)) {
+            $suppliersId = FormPreset::readableId(Supplier::class, (int) ($options['suppliers_id'] ?? 0));
+            if ($suppliersId > 0) {
+                $this->fields['suppliers_id'] = $suppliersId;
+            }
         }
         $reviewTicket = (int) ($this->fields['review_tickets_id'] ?? 0);
 
