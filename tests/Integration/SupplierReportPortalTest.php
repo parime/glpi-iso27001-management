@@ -205,7 +205,9 @@ final class SupplierReportPortalTest extends GrcmanagerIntegrationTestCase
         $queue = array_column(SupplierReport::queue($this->supplierId), 'id', 'name');
         $decision = SupplierReport::decide($queue['PHPU-1513 queued risk'], Rules::STATUS_RISK_CREATED, '');
         $this->assertNull($decision['error']);
-        $this->assertNull(SupplierReport::decide($queue['PHPU-1513 rejected one'], Rules::STATUS_REJECTED, 'PHPU-1513 why')['error']);
+        $this->assertNull(
+            SupplierReport::decide($queue['PHPU-1513 rejected one'], Rules::STATUS_REJECTED, 'PHPU-1513 why')['error']
+        );
 
         foreach (Rules::KINDS as $kind) {
             $this->assertArrayHasKey($kind, SupplierReport::kindStyles());

@@ -80,7 +80,10 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
             ['category' => Rules::CATEGORY_FRAUD, 'name' => '', 'content' => 'x'],
             ['category' => Rules::CATEGORY_FRAUD, 'name' => str_repeat('a', Rules::MAX_SUBJECT + 1), 'content' => 'x'],
             ['category' => Rules::CATEGORY_FRAUD, 'name' => 'PHPU-1513', 'content' => ''],
-            ['category' => Rules::CATEGORY_FRAUD, 'name' => 'PHPU-1513', 'content' => str_repeat('a', Rules::MAX_TEXT + 1)],
+            [
+                'category' => Rules::CATEGORY_FRAUD, 'name' => 'PHPU-1513',
+                'content' => str_repeat('a', Rules::MAX_TEXT + 1),
+            ],
         ];
         $errors = [];
         foreach ($cases as $input) {
@@ -278,7 +281,10 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
         $row = WhistleblowChannel::findByCode($sent['code']);
         $this->assertSame('denied', WhistleblowChannel::addReporterMessage($row, 'PHPU-1513 one more'));
         $this->assertSame(Rules::ERROR_TEXT_REQUIRED, WhistleblowChannel::addReporterMessage($row, '   '));
-        $this->assertSame(Rules::MAX_MESSAGES, countElementsInTable(Tables::MESSAGES, [Tables::REPORT_FK => $sent['id']]));
+        $this->assertSame(
+            Rules::MAX_MESSAGES,
+            countElementsInTable(Tables::MESSAGES, [Tables::REPORT_FK => $sent['id']])
+        );
     }
 
     public function testSettingsAcceptOnlyAnEntityOfTheSession(): void
