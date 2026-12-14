@@ -13,6 +13,8 @@
 # `setup.php risk-links|soa-approvers` autour de ce script.
 set -u
 BASE=$1 ROLE=$2 LOGIN=$3 PASSWORD=$4 IDS=$5
+# « @fichier » : identifiants lus dans un fichier (security-e2e.sh), trop gros pour un argument.
+if [[ $IDS == @* ]]; then IDS=$(< "${IDS#@}"); fi
 JAR=$(mktemp)
 FAIL=0
 id() { jq -r ".$1" <<< "$IDS"; }

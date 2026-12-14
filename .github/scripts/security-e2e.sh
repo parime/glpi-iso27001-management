@@ -29,7 +29,14 @@ browser() {
   docker run --rm --network "container:$C" --ipc=host -v "$PWD:/w:ro" -w /w "$PLAYWRIGHT_IMAGE" \
     sh -c 'pip install --quiet --disable-pip-version-check playwright==1.57.0 && exec python "$@"' sh "$@"
 }
-matrix() { bash tests/security/access-matrix.sh "$BASE" "$@"; }
+# Les identifiants du jeu de donnees passent par un fichier : en argument, leur JSON depassait la
+# limite d'un argument sous Linux (128 Kio, « Argument list too long ») a mesure que le jeu grandit.
+matrix() {
+  local f; f=$(mktemp)
+  printf '%s' "$4" > "$f"
+  bash tests/security/access-matrix.sh "$BASE" "$1" "$2" "$3" "@$f" "${@:5}" || { rm -f "$f"; return 1; }
+  rm -f "$f"
+}
 
 case $STEP in
   matrix)
