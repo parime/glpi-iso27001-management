@@ -37,22 +37,37 @@ final class CustomAssessmentTables implements FeatureTables
     {
         global $DB;
 
-        if ($DB->tableExists(self::TABLE)) {
-            return;
+        if (!$DB->tableExists(self::TABLE)) {
+            $DB->doQuery(self::createStatement($keySign, $charset, $collation));
         }
-        $DB->doQuery("CREATE TABLE `" . self::TABLE . "` (
-            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-            `plugin_grcmanager_customrequirements_id` int {$keySign} NOT NULL DEFAULT 0,
-            `entities_id` int {$keySign} NOT NULL DEFAULT 0,
-            `status` varchar(16) NOT NULL DEFAULT ''
-                COMMENT 'vide (non evaluee), compliant, compliant_plus, partial, non_compliant, not_applicable',
-            `comment` text,
-            `date_creation` timestamp NULL DEFAULT NULL,
-            `date_mod` timestamp NULL DEFAULT NULL,
-            PRIMARY KEY (`id`),
-            UNIQUE KEY `unicity` (`plugin_grcmanager_customrequirements_id`, `entities_id`),
-            KEY `entities_id` (`entities_id`)
-        ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+    }
+
+    /**
+     * Une ligne par exigence et par entité qui tient sa propre évaluation ; statut vide = non
+     * évaluée, sinon compliant, compliant_plus, partial, non_compliant ou not_applicable.
+     */
+    private static function createStatement(string $keySign, string $charset, string $collation): string
+    {
+        $columns = [
+            "`id` int {$keySign} NOT NULL AUTO_INCREMENT",
+            "`plugin_grcmanager_customrequirements_id` int {$keySign} NOT NULL DEFAULT 0",
+            "`entities_id` int {$keySign} NOT NULL DEFAULT 0",
+            "`status` varchar(16) NOT NULL DEFAULT ''",
+            '`comment` text',
+            '`date_creation` timestamp NULL DEFAULT NULL',
+            '`date_mod` timestamp NULL DEFAULT NULL',
+            'PRIMARY KEY (`id`)',
+            'UNIQUE KEY `unicity` (`plugin_grcmanager_customrequirements_id`, `entities_id`)',
+            'KEY `entities_id` (`entities_id`)',
+        ];
+
+        return sprintf(
+            'CREATE TABLE `%s` (%s) ENGINE=InnoDB DEFAULT CHARSET=%s COLLATE=%s',
+            self::TABLE,
+            implode(', ', $columns),
+            $charset,
+            $collation
+        );
     }
 
     public static function migrate(Migration $migration): void
