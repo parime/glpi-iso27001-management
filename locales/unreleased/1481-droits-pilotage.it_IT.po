@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Steering (maturity, compliance calendar, consistency checks, certification and NIS2 readiness)"
+msgstr "Governo (maturità, calendario di conformità, controlli di coerenza, preparazione alla certificazione e a NIS2)"
+
+msgid "No card of this dashboard is available for your rights."
+msgstr "Nessuna scheda di questa dashboard è disponibile per i tuoi diritti."
+
+msgid "Each card follows the right of the section it counts: ask an administrator for the section you need, or choose another view above."
+msgstr "Ogni scheda segue il diritto della sezione che conteggia: chiedi a un amministratore la sezione di cui hai bisogno o scegli un'altra vista qui sopra."

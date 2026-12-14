@@ -85,7 +85,8 @@ class MySpace extends CommonGLPI
             || SectionRights::can(SectionRights::REGULATION)
             || SectionRights::can(SectionRights::ACCESS)
             || SectionRights::can(SectionRights::ASSET)
-            || SectionRights::can(SectionRights::ORGANISATION);
+            || SectionRights::can(SectionRights::ORGANISATION)
+            || SectionRights::can(SectionRights::PILOTAGE);
         if (!$hasRight && self::pendingCount() === 0) {
             return false;
         }

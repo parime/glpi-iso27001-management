@@ -20,7 +20,11 @@ use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Grid;
 
 // Issue #247 : tableau de bord du menu GRC & Conformité (même rendu que Parc > Tableau de bord).
-Session::checkRight(\GlpiPlugin\Grcmanager\Dashboard::RIGHTNAME, READ);
+// Issue #1481 : ouvert à tout profil qui a au moins une rubrique du plugin.
+Session::checkLoginUser();
+if (!\GlpiPlugin\Grcmanager\Dashboard::canView()) {
+    throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+}
 
 \GlpiPlugin\Grcmanager\Menu::header(
     \GlpiPlugin\Grcmanager\Dashboard::class,
@@ -63,6 +67,9 @@ if ($view === 'perimeters') {
         'findings_url'   => \GlpiPlugin\Grcmanager\Nonconformity::getSearchURL(),
         'findings_label' => \GlpiPlugin\Grcmanager\Nonconformity::getTypeName(Session::getPluralNumber()),
     ]);
+} elseif ((new Dashboard($key))->canViewCurrent() && \GlpiPlugin\Grcmanager\Dashboard::visibleCards($key) === []) {
+    // Issue #1481 : aucune carte de ce tableau de bord n'est permise par les droits du profil.
+    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_no_cards.html.twig');
 } elseif ((new Dashboard($key))->canViewCurrent()) {
     // Vue d'ensemble ISMS : 48 rangées, au-delà des 24 par défaut (sans quoi GLPI les superpose).
     // Issue #1253 : plus si une carte est posée plus bas (sinon la grille ne s'affiche pas).

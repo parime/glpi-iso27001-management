@@ -1,4 +1,4 @@
-### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets or the ISMS organisation only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
+### Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets, the ISMS organisation or the steering only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -72,3 +72,9 @@ clauses 4 to 10, the responsibility matrix, the delegation log, the official con
 obligations and the trust center. The official contacts shown in the continuity plans and the
 crisis scenarios also follow this line. On upgrade, it takes the boxes of **Security governance
 (ISMS)**.
+
+For the management, the **Steering** line opens the maturity, the compliance calendar, the
+consistency checks and the certification and NIS2 readiness. The **Dashboard** opens to every
+profile that has at least one section line: each one sees only the cards of its sections, and a
+message explains when no card is allowed. On upgrade, the **Steering** line takes the boxes of
+**Security governance (ISMS)**.

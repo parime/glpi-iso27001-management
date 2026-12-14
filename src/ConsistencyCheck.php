@@ -43,7 +43,7 @@ use Session;
  */
 class ConsistencyCheck extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     public const SNAPSHOTS_TABLE = 'glpi_plugin_grcmanager_consistencysnapshots';
 

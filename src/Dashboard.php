@@ -49,9 +49,43 @@ class Dashboard extends CommonGLPI
         return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/dashboard.php';
     }
 
+    /**
+     * Issue #1481 : la page s'ouvre à tout profil qui lit le droit commun ou au moins une rubrique ;
+     * chaque carte reste sous le droit de ce qu'elle compte (SecuredDashboardCards).
+     */
     public static function canView(): bool
     {
-        return Session::haveRight(self::RIGHTNAME, READ);
+        foreach ([self::RIGHTNAME, ...SectionRights::names()] as $right) {
+            if (SectionRights::can($right)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Issue #1481 : identifiants des cartes du tableau de bord $key que la session peut voir. Les
+     * cartes du plugin passent par le catalogue filtré par droit ; celles de GLPI ou d'autres plugins
+     * gardent leurs propres règles.
+     *
+     * @return list<string>
+     */
+    public static function visibleCards(string $key): array
+    {
+        $dashboard = new \Glpi\Dashboard\Dashboard($key);
+        $id = $dashboard->load();
+        if ($id === false) {
+            return [];
+        }
+        \Plugin::includeHook('grcmanager');
+        $allowed = function_exists('plugin_grcmanager_dashboard_cards') ? plugin_grcmanager_dashboard_cards() : [];
+        $cards = array_column(\Glpi\Dashboard\Item::getForDashboard((int) $id), 'card_id');
+
+        return array_values(array_filter(
+            array_map('strval', $cards),
+            static fn (string $card): bool => isset($allowed[$card]) || !str_starts_with($card, 'grcmanager_')
+        ));
     }
 
     public static function getMenuContent()

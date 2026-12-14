@@ -79,6 +79,10 @@ l'organisation. Compter une demi-heure.
      contacts officiels, obligations, centre de confiance) : au RSSI ou au responsable du SMSI ; les
      contacts officiels montrés dans la continuité et la crise suivent ce droit (issue #1481 ; à la
      mise à jour, il reprend les cases du droit général) ;
+   - **Pilotage** (maturité, calendrier de conformité, contrôles de cohérence, préparation à la
+     certification et à NIS2) : au RSSI et à la direction ; la page du tableau de bord s'ouvre à
+     tout profil qui a une rubrique, avec les seules cartes de ses rubriques (issue #1481 ; à la
+     mise à jour, il reprend les cases du droit général) ;
    - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
      seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;

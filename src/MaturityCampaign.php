@@ -48,7 +48,7 @@ use User;
  */
 class MaturityCampaign extends MaturityCampaignBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     public const FK = 'plugin_grcmanager_maturitycampaigns_id';
 
