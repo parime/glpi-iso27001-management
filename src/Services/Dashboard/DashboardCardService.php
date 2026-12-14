@@ -20,6 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
 use Glpi\DBAL\QueryExpression;
+use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\ManagementReview;
+use GlpiPlugin\Grcmanager\Objective;
+use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
@@ -682,7 +686,8 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_managementreviews',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_managementreviews'),
+            // Issue #1592 : revues des entités et des normes de la session.
+            'WHERE' => ItemStandard::perimeter(ManagementReview::class, 'glpi_plugin_grcmanager_managementreviews'),
             'GROUPBY' => 'status',
         ]);
 
@@ -719,12 +724,12 @@ final class DashboardCardService
         $count = (int) $DB->request([
             'COUNT' => 'c',
             'FROM'  => 'glpi_plugin_grcmanager_policies',
-            // Issue #1513 : politiques des entités de la session, comme la liste des politiques.
+            // Issues #1513 et #1592 : politiques des entités et des normes de la session.
             'WHERE' => array_merge([
                 'status' => ['<>', 'archived'],
                 new QueryExpression('next_review_date IS NOT NULL'),
                 new QueryExpression('next_review_date <= DATE_ADD(CURDATE(), INTERVAL 30 DAY)'),
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_policies')),
+            ], ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies')),
         ])->current()['c'];
 
         return [
@@ -743,7 +748,8 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_policies',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_policies'),
+            // Issue #1592 : politiques des entités et des normes de la session.
+            'WHERE' => ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies'),
             'GROUPBY' => 'status',
         ]);
 
@@ -1034,7 +1040,8 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_objectives',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_objectives'),
+            // Issue #1592 : objectifs des entités et des normes de la session.
+            'WHERE' => ItemStandard::perimeter(Objective::class, 'glpi_plugin_grcmanager_objectives'),
             'GROUPBY' => 'status',
         ]);
 

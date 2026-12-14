@@ -150,6 +150,58 @@ final class ItemStandard
     }
 
     /**
+     * Issue #1592 : critères des autres lecteurs (cartes, Mon espace, exports, MCP), entités puis
+     * normes de la session. Hors session (tâche automatique), aucune restriction, comme
+     * EntityPerimeter::criteria().
+     *
+     * @return list<array<int|string, mixed>>
+     */
+    public static function perimeter(string $itemtype, string $table): array
+    {
+        if (!EntityPerimeter::hasSession()) {
+            return [];
+        }
+
+        return array_merge(EntityPerimeter::criteria($table), [self::criteria($itemtype, $table)]);
+    }
+
+    /**
+     * Issue #1592 : un destinataire de notification n'est prévenu d'un objet rattaché que si l'un de
+     * ses profils dans l'entité de l'objet donne accès à l'une de ses normes. Un objet sans
+     * rattachement ne change rien : les destinataires désignés restent prévenus comme avant.
+     */
+    public static function canReceive(string $itemtype, int $id, int $usersId, int $entitiesId, bool $recursive): bool
+    {
+        $standards = self::of($itemtype, $id);
+        if ($standards === []) {
+            return true;
+        }
+        foreach (NotificationSupport::profilesIn($usersId, $entitiesId, $recursive) as $profileId) {
+            if (self::visibleWith($standards, StandardRights::grantedToProfile($profileId))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * ItemStandard::canReceive() pour l'objet notifié, d'après ses champs (id, entité, récursivité).
+     *
+     * @param array<string, mixed> $fields
+     */
+    public static function canReceiveItem(string $itemtype, array $fields, int $usersId): bool
+    {
+        return self::canReceive(
+            $itemtype,
+            (int) ($fields['id'] ?? 0),
+            $usersId,
+            (int) ($fields['entities_id'] ?? 0),
+            (bool) ($fields['is_recursive'] ?? false)
+        );
+    }
+
+    /**
      * Hooks::ADD_DEFAULT_WHERE : la recherche d'une classe commune ne montre que ses objets visibles.
      *
      * @param array<int|string, mixed> $criteria

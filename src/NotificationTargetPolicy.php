@@ -92,6 +92,24 @@ class NotificationTargetPolicy extends NotificationTarget
         }
     }
 
+    /**
+     * Issue #1592 : le rappel de revue d'une politique rattachée à des normes ne prévient que les
+     * personnes qui ont accès à l'une d'elles dans son entité. Les demandes de lecture restent
+     * adressées à tout le public de la politique, qui n'a pas besoin de droit sur le plugin.
+     */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        if (
+            $event === Policy::REVIEW_DUE_EVENT
+            && !ItemStandard::canReceiveItem(Policy::class, $this->obj->fields ?? [], (int) ($infos['users_id'] ?? 0))
+        ) {
+            return false;
+        }
+
+        return parent::validateSendTo($event, $infos, $notify_me, $emitter);
+    }
+
     #[Override]
     public function addDataForTemplate($event, $options = [])
     {

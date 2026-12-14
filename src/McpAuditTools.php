@@ -348,6 +348,8 @@ final class McpAuditTools extends McpToolkit
         if ($DB->fieldExists($table, 'entities_id')) {
             $where[] = getEntitiesRestrictCriteria($table, '', '', $DB->fieldExists($table, 'is_recursive'));
         }
+        // Issue #1592 : constats des normes de la session, comme get_audit.
+        $where[] = ItemStandard::criteria(Nonconformity::class, $table);
 
         return countElementsInTable($table, $where);
     }

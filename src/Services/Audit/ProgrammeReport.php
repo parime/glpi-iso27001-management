@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Audit;
 
 use GlpiPlugin\Grcmanager\Audit;
-use GlpiPlugin\Grcmanager\EntityPerimeter;
+use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
 use Html;
@@ -84,7 +84,8 @@ final class ProgrammeReport
         foreach (
             $DB->request([
                 'FROM'  => Audit::getTable(),
-                'WHERE' => EntityPerimeter::criteria(Audit::getTable()),
+                // Issue #1592 : audits des entités et des normes de la session.
+                'WHERE' => ItemStandard::perimeter(Audit::class, Audit::getTable()),
                 'ORDER' => 'planned_date ASC',
             ]) as $row
         ) {
@@ -116,7 +117,8 @@ final class ProgrammeReport
         foreach (
             $DB->request([
                 'FROM'  => Nonconformity::getTable(),
-                'WHERE' => EntityPerimeter::criteria(Nonconformity::getTable()),
+                // Issue #1592 : constats des entités et des normes de la session.
+                'WHERE' => ItemStandard::perimeter(Nonconformity::class, Nonconformity::getTable()),
                 'ORDER' => 'due_date ASC',
             ]) as $row
         ) {

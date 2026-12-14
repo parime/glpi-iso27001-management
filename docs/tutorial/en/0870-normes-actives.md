@@ -47,3 +47,8 @@ without any link is visible to every profile that can access at least one standa
 To link one of these items, open its **Standards** tab, tick the standards concerned among those you
 can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
 at least one standard.
+
+The same rule applies wherever these items appear: dashboard cards, **My space** and its email
+digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
+reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
+who can access one of the standards of the item; for an item without any link, nothing changes.

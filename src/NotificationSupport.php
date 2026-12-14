@@ -93,16 +93,31 @@ final class NotificationSupport
     }
 
     /**
-     * @param array<string, int> $rights
+     * Profils de la personne valables dans l'entité $entitiesId (mêmes critères que GLPI), et dans ses
+     * sous-entités pour un objet récursif.
+     *
+     * @return list<int>
      */
-    private static function hasRightsIn(int $usersId, int $entitiesId, bool $recursive, array $rights): bool
+    public static function profilesIn(int $usersId, int $entitiesId, bool $recursive): array
     {
+        if ($usersId <= 0) {
+            return [];
+        }
+        $entitiesId = max(0, $entitiesId);
         $filter = getEntitiesRestrictCriteria('glpi_profiles_users', '', $entitiesId, true);
         if ($recursive) {
             $filter = ['OR' => [$filter, ['entities_id' => getSonsOf('glpi_entities', $entitiesId)]]];
         }
-        $profiles = array_map('intval', array_keys(Profile_User::getUserProfiles($usersId, $filter)));
-        foreach ($profiles as $profileId) {
+
+        return array_values(array_map('intval', array_keys(Profile_User::getUserProfiles($usersId, $filter))));
+    }
+
+    /**
+     * @param array<string, int> $rights
+     */
+    private static function hasRightsIn(int $usersId, int $entitiesId, bool $recursive, array $rights): bool
+    {
+        foreach (self::profilesIn($usersId, $entitiesId, $recursive) as $profileId) {
             $granted = true;
             foreach ($rights as $name => $value) {
                 if (

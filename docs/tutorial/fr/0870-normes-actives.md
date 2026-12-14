@@ -49,3 +49,9 @@ rattachement est visible de tout profil qui a accès à au moins une norme.
 Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
 celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
 restent rattachées. Un objet rattaché garde toujours au moins une norme.
+
+La même règle vaut partout où ces objets apparaissent : cartes du tableau de bord, **Mon espace** et
+son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
+assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
+due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
+l'objet ; pour un objet sans rattachement, rien ne change.
