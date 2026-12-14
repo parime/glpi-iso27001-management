@@ -12,9 +12,8 @@ if [ "$ROLE" = reader ]; then
   JAR=$(mktemp)
   expect "profil parc seul : connexion" 0 "$(section_only_login iso-parc; echo $?)"
 
-  for p in assetsecurity.php "section.php?section=assetsecurity"; do
-    expect "profil parc seul : front/$p" 200 "$(code "$P/$p")"
-  done
+  # La rubrique n'a pas de page section.php : assetsecurity.php est sa page d'accueil.
+  expect "profil parc seul : front/assetsecurity.php" 200 "$(code "$P/assetsecurity.php")"
   for p in parkvulnerability.php control.php risk.php audit.php accessreview.php config.php \
     "section.php?section=control"; do
     expect "profil parc seul : front/$p refusee" 403 "$(code "$P/$p")"
