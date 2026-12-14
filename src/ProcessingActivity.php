@@ -1088,6 +1088,14 @@ class ProcessingActivity extends ProcessingActivityBase
         ];
     }
 
+    /** Issue #1494 : import d'un registre au format du modèle de la CNIL. */
+    public static function getImportURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/processingactivity.import.php';
+    }
+
     public static function getExportURL(string $format): string
     {
         global $CFG_GLPI;

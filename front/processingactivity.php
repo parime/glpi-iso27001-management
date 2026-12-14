@@ -53,6 +53,12 @@ TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', 
             'icon'  => 'ti-file-spreadsheet',
             'label' => __('Export in the CNIL format (ODS)', 'grcmanager'),
         ],
+        // Issue #1494 : import du modèle de la CNIL rempli, avec aperçu (droit de modifier le registre).
+        ...(ProcessingActivity::canUpdate() ? [[
+            'url'   => ProcessingActivity::getImportURL(),
+            'icon'  => 'ti-file-import',
+            'label' => __('Import a register in the CNIL format', 'grcmanager'),
+        ]] : []),
     ],
 ]);
 
