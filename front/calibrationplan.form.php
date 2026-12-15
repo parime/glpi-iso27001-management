@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\CalibrationPlan;
 

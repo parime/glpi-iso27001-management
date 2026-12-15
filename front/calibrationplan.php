@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\CalibrationPlan;
 use GlpiPlugin\Grcmanager\Services\Quality\CalibrationRules;
