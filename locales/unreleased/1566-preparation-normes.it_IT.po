@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "Clause %s"
+msgstr "Clausola %s"
+
+#, php-format
+msgid "%1$d steps done out of %2$d"
+msgstr "%1$d passi completati su %2$d"

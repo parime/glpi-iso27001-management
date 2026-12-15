@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
 use GlpiPlugin\Grcmanager\Services\Readiness\CertificationReadinessRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use NotificationEvent;
 use Session;
@@ -330,7 +331,10 @@ class CertificationReadiness extends CommonGLPI
     {
         $today ??= substr((string) (Session::getCurrentTime() ?? date('Y-m-d H:i:s')), 0, 10);
         $settings = self::getSettings();
-        $evaluations = self::evaluate($today, $settings);
+        // Issue #1566 : étapes d'ISO 27001 seulement si elle est active ; un indicateur par norme.
+        $active = ActiveStandards::all();
+        $visible = Rules::visibleSteps($active);
+        $evaluations = self::evaluate($today, $settings, $visible);
         $texts = self::getStepTexts();
         $styles = self::getStatusStyles();
         $declared = self::declaredStatuses();
@@ -343,6 +347,9 @@ class CertificationReadiness extends CommonGLPI
         $steps = [];
         $number = 0;
         foreach (Rules::STEPS as $key => $definition) {
+            if (!isset($evaluations[$key])) {
+                continue;
+            }
             $number++;
             $evaluation = $evaluations[$key];
             $requirements = Rules::declared($definition['requirements'], $declared);
@@ -404,10 +411,17 @@ class CertificationReadiness extends CommonGLPI
         $plan['lead_rows'] = self::leadRows($steps, $settings['lead_days']);
         $plan['lead_warnings'] = self::leadWarnings($steps, $settings['lead_days']);
 
+        $standards = [];
+        foreach (Rules::standardScores($statuses, $active) as $standard => $indicator) {
+            $standards[] = ['key' => $standard, 'label' => ActiveStandards::label($standard)] + $indicator;
+        }
+
         return [
-            'steps'   => $steps,
-            'phases'  => $phases,
-            'plan'    => $plan,
+            'steps'     => $steps,
+            'phases'    => $phases,
+            'plan'      => $plan,
+            'standards' => $standards,
+            'iso27001'  => in_array(StandardRules::ISO27001, $active, true),
             'summary' => [
                 'score'     => $score,
                 'color'     => Rules::color($score),
