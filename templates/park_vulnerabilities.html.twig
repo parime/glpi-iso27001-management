@@ -148,13 +148,18 @@
 
    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <div class="btn-group" role="group">
-         <a class="btn {{ priority_only or overdue_only ? 'btn-outline-primary' : 'btn-primary' }}" href="{{ action }}">{{ _x('feminine', 'All', 'grcmanager') }}</a>
+         <a class="btn {{ priority_only or overdue_only or excluded_only ? 'btn-outline-primary' : 'btn-primary' }}" href="{{ action }}">{{ _x('feminine', 'All', 'grcmanager') }}</a>
          <a class="btn {{ priority_only ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ action }}?priority=1">{{ __('Priority', 'grcmanager') }}</a>
          {% if remediation %}<a class="btn {{ overdue_only ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ action }}?overdue=1"><i class="ti ti-alarm me-1"></i>{{ __('Past the deadline', 'grcmanager') }}</a>{% endif %}
+         {# Issue #1621 : CVE exclues (faux positifs), hors des chiffres mais consultables. #}
+         <a class="btn {{ excluded_only ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ action }}?excluded=1#grc-cve-exclusions"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Excluded', 'grcmanager') }}{% if excluded_count %} <span class="badge bg-azure-subtle text-azure-emphasis ms-1">{{ excluded_count }}</span>{% endif %}</a>
       </div>
       <span class="text-muted small">{{ __('Priority: actively exploited (CISA KEV), CVSS of at least 9 or exploitation probability (EPSS) of at least 50%.', 'grcmanager') }}</span>
    </div>
 
+   {% if excluded_only %}
+      {{ include('@grcmanager/_park_cve_exclusions.html.twig') }}
+   {% else %}
    {% if total > rows|length %}
       <div class="alert alert-secondary py-2">
          <i class="ti ti-list-numbers me-1"></i>{{ __('%1$d vulnerabilities: the %2$d highest-priority ones are shown.', 'grcmanager')|format(total, rows|length) }}
@@ -204,6 +209,13 @@
                      <td class="text-nowrap">
                         {% if row.priority %}<i class="ti ti-alert-triangle text-red me-1" title="{{ _x('singular', 'Priority', 'grcmanager') }}"></i>{% endif %}
                         <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id }}" target="_blank" rel="noopener">{{ row.cve_id }}</a>
+                        {# Issue #1621 : exclure la CVE pour ce logiciel (faux positif), avec une justification. #}
+                        {% if can_update %}
+                           <details class="mt-1 small" data-grc-exclude="{{ row.cve_id }}">
+                              <summary class="text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Exclude (false positive)', 'grcmanager') }}</summary>
+                              {{ include('@grcmanager/_park_cve_exclusion_form.html.twig', {canonical_id: row.canonical_id, cve_id: row.cve_id, product: row.product}) }}
+                           </details>
+                        {% endif %}
                         {# Issue #1339 : versions touchées lues dans l'enregistrement CVE, NVD ne les décrit pas encore. #}
                         {% if row.cna %}
                            <div><a href="https://www.cve.org/CVERecord?id={{ row.cve_id|url_encode }}" target="_blank" rel="noopener" class="badge bg-indigo-subtle text-indigo-emphasis" title="{{ __('NVD does not describe the affected versions yet: they come from the CVE record (CNA or CISA ADP).', 'grcmanager') }}"><i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('CVE record', 'grcmanager') }}</a></div>
@@ -302,6 +314,7 @@
          </div>
       {% endif %}
    </div>
+   {% endif %}
 
    {# Issue #1338 : CVE écartées parce que la distribution a corrigé le paquet installé. #}
    {% if dismissed is not empty %}

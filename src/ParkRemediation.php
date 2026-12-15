@@ -228,8 +228,10 @@ final class ParkRemediation
                 $changed++;
             }
         }
+        // Issue #1621 : une CVE exclue (faux positif) n'est pas marquée corrigée.
+        $excluded = ParkCveExclusion::activeKeys();
         foreach ($records as $key => $record) {
-            if (!isset($seen[$key]) && $record['date_fixed'] === null) {
+            if (!isset($seen[$key]) && !isset($excluded[$key]) && $record['date_fixed'] === null) {
                 $DB->update(self::TABLE, ['date_fixed' => $today, 'date_mod' => $now], ['id' => $record['id']]);
                 $changed++;
             }
