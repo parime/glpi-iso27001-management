@@ -135,7 +135,7 @@ final class ParkCveSourcesTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(1, $dismissed);
         $this->assertSame(2, $dismissed[0]['machines']);
         $this->assertSame(
-            [['label' => 'Debian 12', 'package' => $this->package, 'fixed' => '3.0.15-1~deb12u1']],
+            [['kind' => 'distro', 'label' => 'Debian 12', 'package' => $this->package, 'fixed' => '3.0.15-1~deb12u1']],
             $dismissed[0]['reasons']
         );
         $this->assertNotContains('CVE-2099-71111', array_column(ParkVulnerability::getVulnerabilityRows(), 'cve_id'));

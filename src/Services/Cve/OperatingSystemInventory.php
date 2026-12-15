@@ -118,6 +118,41 @@ final class OperatingSystemInventory
     }
 
     /**
+     * Issue #1620 : famille de système (CpePlatform : windows, linux, macos...) de chaque actif
+     * donné, null si l'actif n'a pas de système inventorié ou s'il n'est pas classable. Clé :
+     * « type:identifiant ». Un seul système par actif (le premier inventorié).
+     *
+     * @param list<array{itemtype: string, items_id: int}> $items
+     * @return array<string, ?string>
+     */
+    public static function platformsOf(array $items): array
+    {
+        $ids = [];
+        $platforms = [];
+        foreach ($items as $item) {
+            $ids[$item['itemtype']][] = (int) $item['items_id'];
+            $platforms[$item['itemtype'] . ':' . (int) $item['items_id']] = null;
+        }
+        $known = self::itemtypes();
+        foreach ($ids as $itemtype => $list) {
+            if (!in_array($itemtype, $known, true)) {
+                continue;
+            }
+            $seen = [];
+            $where = [self::LINK_TABLE . '.items_id' => array_values(array_unique($list))];
+            foreach (self::query($itemtype, [], $where, false) as $row) {
+                $key = $itemtype . ':' . (int) $row['items_id'];
+                if (!isset($seen[$key])) {
+                    $seen[$key] = true;
+                    $platforms[$key] = CpePlatform::ofOperatingSystem((string) ($row['os_name'] ?? ''));
+                }
+            }
+        }
+
+        return $platforms;
+    }
+
+    /**
      * Issue #854 : système de chaque ordinateur donné (déjà filtrés par l'appelant : entités, droits),
      * avec le nom, la version et le noyau tels qu'inventoriés, et la désignation et la version
      * comparées aux CVE. Un seul système par ordinateur (le premier inventorié).
