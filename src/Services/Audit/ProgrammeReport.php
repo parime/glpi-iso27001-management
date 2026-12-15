@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
+use GlpiPlugin\Grcmanager\StandardReportFilter;
 use Html;
 
 /**
@@ -33,6 +34,9 @@ use Html;
  * non-conformités, les actions correctives et leurs compteurs relèvent de la rubrique
  * « Non-conformités et amélioration » et ne sont repris qu'avec son droit de lecture. Sans ce droit,
  * la section est absente du rapport. Entités de la session dans tous les cas.
+ *
+ * Issue #1505 (lot 3) : rapport d'une norme choisie (StandardReportFilter) : audits et constats de
+ * cette norme et sans rattachement ; sans choix, rapport inchangé.
  */
 final class ProgrammeReport
 {
@@ -41,7 +45,17 @@ final class ProgrammeReport
      *
      * @return array<string, mixed>
      */
-    public static function data(): array
+    public static function data(string $standard = ''): array
+    {
+        return StandardReportFilter::within($standard, static fn (): array => [
+            'standard_label' => StandardReportFilter::label($standard),
+        ] + self::build());
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function build(): array
     {
         $auditStatuses = Audit::getStatuses();
         $audits = self::audits($auditStatuses);

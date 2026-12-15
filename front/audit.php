@@ -38,12 +38,27 @@ Session::checkRight(\GlpiPlugin\Grcmanager\Audit::$rightname, READ);
 // (audits + non-conformités/CAPA), en complément de l'export CSV/XLSX déjà natif de
 // Search::showList() ci-dessous.
 $auditReportURL = $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/audit.report.php';
+// Issue #1505 (lot 3) : rapport d'une norme choisie, à partir de deux normes accessibles.
+$auditReportMenu = [];
+$standardChoices = \GlpiPlugin\Grcmanager\StandardReportFilter::choices();
+if (count($standardChoices) > 1) {
+    $auditReportMenu[] = ['url' => $auditReportURL, 'label' => __('All my standards', 'grcmanager')];
+    foreach ($standardChoices as $standard => $label) {
+        $auditReportMenu[] = [
+            'url'   => $auditReportURL . '?' . http_build_query([
+                \GlpiPlugin\Grcmanager\StandardReportFilter::PARAM => $standard,
+            ]),
+            'label' => $label,
+        ];
+    }
+}
 TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', [
     'buttons' => [[
         'url'   => $auditReportURL,
         'icon'  => 'ti-file-type-pdf',
         'label' => __('Export PDF', 'grcmanager'),
         'new_tab' => true,
+        'menu'  => $auditReportMenu,
     ], [
         // Issue #606 : couverture du programme d'audit (exigences et mesures jamais auditées).
         'url'   => \GlpiPlugin\Grcmanager\AuditChecklist::getCoverageURL(),

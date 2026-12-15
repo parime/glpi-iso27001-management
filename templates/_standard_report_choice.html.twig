@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1505 (lot 3) : choix de la norme d'un rapport (StandardReportFilter::view(), variable
+   standard_choice). Dans le formulaire de filtres de la page, ou seul avec form_url (formulaire GET
+   à part, champs cachés form_hidden). Rien sans choix proposé (moins de deux normes accessibles). #}
+{% set c = standard_choice|default({}) %}
+{% if c.choices|default([]) is not empty %}
+   {% set grc_standard_select %}
+      <label class="form-label" for="grc-standard-choice">{{ c.label }}</label>
+      <select class="form-select" id="grc-standard-choice" name="{{ c.name }}">
+         <option value="">{{ c.all }}</option>
+         {% for key, label in c.choices %}<option value="{{ key }}" {{ c.selected == key ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+      </select>
+   {% endset %}
+   {% if form_url is defined and form_url %}
+      <form method="get" action="{{ form_url }}" class="d-flex flex-wrap align-items-end gap-2 mb-3" id="grc-standard-choice-form">
+         {% for key, value in form_hidden|default({}) %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+         <div>{{ grc_standard_select }}</div>
+         <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Apply', 'grcmanager') }}</button>
+      </form>
+   {% else %}
+      {{ grc_standard_select }}
+   {% endif %}
+{% endif %}

@@ -1,0 +1,121 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "All my standards"
+msgstr "Wszystkie moje normy"
+
+msgid "This standard is not active or your profile has no access to it."
+msgstr "Ta norma nie jest aktywna lub Twój profil nie ma do niej dostępu."
+
+msgid "Only the items of these standards, and the items linked to no standard, are included."
+msgstr "Uwzględniane są tylko elementy tych norm oraz elementy niepowiązane z żadną normą."
+
+#, php-format
+msgid "Standards: %s"
+msgstr "Normy: %s"
+
+msgid "Management review (clause 9.3)"
+msgstr "Przegląd zarządzania (punkt 9.3)"
+
+msgid "No objective recorded."
+msgstr "Nie zarejestrowano żadnego celu."
+
+msgid "To be completed during the meeting: decisions on improvement opportunities, changes needed to the management system, and resources."
+msgstr "Do uzupełnienia podczas spotkania: decyzje dotyczące możliwości doskonalenia, potrzebnych zmian w systemie zarządzania oraz zasobów."
+
+msgid "One PDF that gathers what top management has to review (clause 9.3.2), straight from the plugin registers: no copy and paste. It is attached to this review as evidence, with its SHA-256 fingerprint."
+msgstr "Jeden plik PDF zbierający to, co najwyższe kierownictwo musi przejrzeć (punkt 9.3.2), bezpośrednio z rejestrów wtyczki: bez kopiowania i wklejania. Jest dołączony do tego przeglądu jako dowód, wraz z odciskiem SHA-256."
+
+msgid "Slides for the meeting (16:9), same period and same figures as the PDF: key figures, objectives, overdue actions and decisions expected. Not archived on the review."
+msgstr "Slajdy na spotkanie (16:9), ten sam okres i te same dane co PDF: kluczowe liczby, cele, zaległe działania i oczekiwane decyzje. Nie są archiwizowane w przeglądzie."
+
+msgid "Objectives discussed"
+msgstr "Omówione cele"
+
+msgid "Objective(s) whose progress was reviewed at this meeting (clause 6.2)."
+msgstr "Cel(e), których postęp omówiono na tym spotkaniu (punkt 6.2)."
+
+msgid "Define the scope of the management system"
+msgstr "Określić zakres systemu zarządzania"
+
+msgid "Approve the policy of the management system"
+msgstr "Zatwierdzić politykę systemu zarządzania"
+
+msgid "Have management approve the policy and set the date of its next review."
+msgstr "Uzyskać zatwierdzenie polityki przez kierownictwo i ustalić datę jej następnego przeglądu."
+
+msgid "Set measurable objectives"
+msgstr "Ustalić mierzalne cele"
+
+msgid "Define objectives with an owner and a target, and record measurements to show their progress."
+msgstr "Określić cele z właścicielem i wartością docelową oraz rejestrować pomiary pokazujące ich postęp."
+
+msgid "Deliver training and awareness sessions, and make sure the people concerned have completed them."
+msgstr "Przeprowadzić szkolenia i działania uświadamiające oraz upewnić się, że osoby, których dotyczą, je ukończyły."
+
+#, php-format
+msgid "Functions of the management system: %d"
+msgstr "Funkcje systemu zarządzania: %d"
+
+msgid "Retained by the management system"
+msgstr "Uwzględnione przez system zarządzania"
+
+msgid "Explain why this item is not retained by the management system."
+msgstr "Wyjaśnij, dlaczego ten element nie jest uwzględniony przez system zarządzania."
+
+msgid "Requirements retained by the management system"
+msgstr "Wymagania uwzględnione przez system zarządzania"
+
+msgid "Effect on the management system"
+msgstr "Wpływ na system zarządzania"
+
+msgid "What this party expects from you, e.g. \"incident notification within 24 hours\"."
+msgstr "Czego ta strona od Ciebie oczekuje, np. „zgłoszenie incydentu w ciągu 24 godzin”."
+
+msgid "How this issue can affect the ability of the management system to achieve its intended results."
+msgstr "Jak ta kwestia może wpłynąć na zdolność systemu zarządzania do osiągnięcia zamierzonych wyników."
+
+msgid "Decision of the management system"
+msgstr "Decyzja systemu zarządzania"
+
+msgid "\"Retained by the management system\" means relevant; \"Not retained\" means not relevant. A justification is required in both cases."
+msgstr "„Uwzględnione przez system zarządzania” oznacza istotne; „Nieuwzględnione” oznacza nieistotne. W obu przypadkach wymagane jest uzasadnienie."
+
+msgid "Retained: the management system takes it into account. Not retained: write why."
+msgstr "Uwzględnione: system zarządzania bierze to pod uwagę. Nieuwzględnione: napisz dlaczego."
+
+msgid "Which of these expectations become requirements of the management system. Link below the obligations and the controls that answer them."
+msgstr "Które z tych oczekiwań stają się wymaganiami systemu zarządzania. Powiąż poniżej obowiązki i zabezpieczenia, które na nie odpowiadają."
+
+msgid "Links with the management system"
+msgstr "Powiązania z systemem zarządzania"
+
+msgid "Since the 2024 amendments of the ISO management system standards, the organization must determine whether climate change is a relevant issue. Answer yes or no, and write why: requirement 4.1 cannot be marked compliant until this is done."
+msgstr "Od zmian norm ISO dotyczących systemów zarządzania z 2024 r. organizacja musi ustalić, czy zmiana klimatu jest istotną kwestią. Odpowiedz tak lub nie i napisz dlaczego: do tego czasu wymagania 4.1 nie można oznaczyć jako zgodnego."
+
+msgid "say whether climate change is a relevant issue for your management system, and why. Required before requirement 4.1 can be marked compliant."
+msgstr "wskaż, czy zmiana klimatu jest istotną kwestią dla Twojego systemu zarządzania, i dlaczego. Wymagane, zanim wymaganie 4.1 będzie mogło zostać oznaczone jako zgodne."
+
+msgid "Issues and interested parties of the context of the organization (clauses 4.1 and 4.2) that refer to this item."
+msgstr "Kwestie i strony zainteresowane kontekstu organizacji (punkty 4.1 i 4.2), które odnoszą się do tego elementu."
+
+msgid "Free-text description of the target aimed for, in addition to or instead of a numeric value (e.g. \"obtain the certification\", \"answer every customer complaint within 48 hours\")."
+msgstr "Opis dowolny zamierzonego celu, obok wartości liczbowej lub zamiast niej (np. „uzyskać certyfikację”, „odpowiadać na każdą reklamację klienta w ciągu 48 godzin”)."
+
+msgid "The references against which the evidence is compared: requirements of the standard (clause numbers), internal policies, procedures, contracts or laws."
+msgstr "Odniesienia, z którymi porównuje się dowody: wymagania normy (numery punktów), polityki wewnętrzne, procedury, umowy lub przepisy."
+
+msgctxt "management system"
+msgid "Objective"
+msgid_plural "Objectives"
+msgstr[0] "Cel"
+msgstr[1] "Cele"
+msgstr[2] "Celów"
+
+msgid "Objective measurement"
+msgid_plural "Objective measurements"
+msgstr[0] "Pomiar celu"
+msgstr[1] "Pomiary celów"
+msgstr[2] "Pomiarów celów"

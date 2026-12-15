@@ -25,6 +25,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\AuditBase;
 use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Html;
@@ -763,6 +764,9 @@ class Audit extends AuditBase
                 ? []
                 : self::splitRiskCategories((string) ($this->fields['risk_categories'] ?? '')),
             'controls'        => $controlTitles,
+            // Issue #1505 (lot 3) : mesures de l'annexe A seulement avec l'accès au SMSI (les liens
+            // existants sont gardés : le champ absent n'est pas envoyé).
+            'show_controls'   => StandardRights::has(StandardRules::ISO27001),
             'linked_controls' => $this->isNewID($ID) ? [] : self::getLinkedControlIds((int) $ID),
             // Issue #772 : type d'audit et organisme de certification.
             'audit_types'     => CertificationFinding::getAuditTypes(),

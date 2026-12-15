@@ -207,7 +207,7 @@ class ContextItem extends ContextItemBase
     {
         return [
             Rules::RELEVANCE_TO_ASSESS    => __('To be assessed', 'grcmanager'),
-            Rules::RELEVANCE_RETAINED     => __('Retained by the ISMS', 'grcmanager'),
+            Rules::RELEVANCE_RETAINED     => __('Retained by the management system', 'grcmanager'),
             Rules::RELEVANCE_NOT_RETAINED => __('Not retained', 'grcmanager'),
         ];
     }
@@ -377,7 +377,7 @@ class ContextItem extends ContextItemBase
                         'Explain why climate change is or is not a relevant issue: auditors check this justification.',
                         'grcmanager'
                     )
-                    : __('Explain why this item is not retained by the ISMS.', 'grcmanager'),
+                    : __('Explain why this item is not retained by the management system.', 'grcmanager'),
             ];
             foreach ($errors as $error) {
                 Session::addMessageAfterRedirect($messages[$error], false, ERROR);
@@ -871,8 +871,8 @@ class ContextItem extends ContextItemBase
             __('Category', 'grcmanager'),
             __('Type of interested party', 'grcmanager'),
             __('Needs and expectations', 'grcmanager'),
-            __('Requirements retained by the ISMS', 'grcmanager'),
-            __('Effect on the ISMS', 'grcmanager'),
+            __('Requirements retained by the management system', 'grcmanager'),
+            __('Effect on the management system', 'grcmanager'),
             __('Decision', 'grcmanager'),
             __('Justification', 'grcmanager'),
             __('Related risks', 'grcmanager'),
@@ -962,8 +962,8 @@ class ContextItem extends ContextItemBase
         ];
         $texts = [
             10 => ['expectations', __('Needs and expectations', 'grcmanager')],
-            11 => ['requirements', __('Requirements retained by the ISMS', 'grcmanager')],
-            12 => ['effect', __('Effect on the ISMS', 'grcmanager')],
+            11 => ['requirements', __('Requirements retained by the management system', 'grcmanager')],
+            12 => ['effect', __('Effect on the management system', 'grcmanager')],
             13 => ['justification', __('Justification', 'grcmanager')],
         ];
         foreach ($texts as $id => [$field, $name]) {

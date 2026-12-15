@@ -181,10 +181,12 @@ class ManagementReviewAction extends ManagementReviewActionBase
                 'SELECT' => ['id', 'review_date'],
                 'FROM'   => ManagementReview::getTable(),
                 // Issue #536, lot 3 : revues précédentes du même périmètre (entité de la revue).
-                'WHERE'  => [
+                // Issue #1505 (lot 3) : et des normes de la session, limitées à celles de la revue
+                // pendant le dossier (ManagementReviewDossier::withinReviewStandards()).
+                'WHERE'  => array_merge([
                     'NOT'         => ['id' => (int) $review->getID()],
                     'entities_id' => (int) ($review->fields['entities_id'] ?? 0),
-                ],
+                ], ItemStandard::sessionCriteria(ManagementReview::class)),
             ]) as $row
         ) {
             $date = Rules::validDate((string) ($row['review_date'] ?? ''));

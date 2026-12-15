@@ -20,7 +20,7 @@
       {% if climate.answered %}
          {{ __('the question is answered (%s).', 'grcmanager')|format(climate.relevance) }}
       {% else %}
-         {{ __('say whether climate change is a relevant issue for your ISMS, and why. Required before requirement 4.1 can be marked compliant.', 'grcmanager') }}
+         {{ __('say whether climate change is a relevant issue for your management system, and why. Required before requirement 4.1 can be marked compliant.', 'grcmanager') }}
       {% endif %}
    </div>
    {% if climate.answered or can_create %}

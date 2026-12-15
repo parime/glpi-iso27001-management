@@ -40,17 +40,19 @@
    }) }}
    {{ fields.textareaField('criteria', item.fields['criteria'] ?? '', __('Audit criteria', 'grcmanager'), {
       'full_width': true,
-      'add_field_html': hints.hint(__('The references against which the evidence is compared: requirements of the standard (clause numbers), ISMS policies, procedures, contracts or laws.', 'grcmanager')),
+      'add_field_html': hints.hint(__('The references against which the evidence is compared: requirements of the standard (clause numbers), internal policies, procedures, contracts or laws.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('risk_categories', null, categories, __('Risk categories covered', 'grcmanager'), {
       'multiple': true,
       'values': risk_categories,
       'full_width': true,
    }) }}
+   {% if show_controls %}
    {{ fields.dropdownArrayField('linked_controls', null, controls, __('Annex A controls covered', 'grcmanager'), {
       'multiple': true,
       'values': linked_controls,
       'full_width': true,
    }) }}
+   {% endif %}
    {{ fields.textareaField('conclusion', item.fields['conclusion'], __('Conclusion', 'grcmanager'), {'full_width': true}) }}
 {% endblock %}
