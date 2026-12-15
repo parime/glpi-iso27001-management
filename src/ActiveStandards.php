@@ -225,14 +225,13 @@ final class ActiveStandards
     }
 
     /**
-     * Libellé du droit commun du plugin (onglet des profils, profils prêts à l'emploi) : celui du
-     * SMSI quand ISO 27001 est active, un nom neutre sinon (ISO 9001 seule, par exemple).
+     * Libellé du droit commun du plugin (onglet des profils, profils prêts à l'emploi). Issue #1600 :
+     * chaque rubrique ayant son droit, il ne porte plus que les réglages du plugin et quelques écrans
+     * sans rubrique propre ; son nom le dit, quelle que soit la norme active.
      */
     public static function commonRightLabel(): string
     {
-        return self::isActive(StandardRules::ISO27001)
-            ? __('Security governance (ISMS)', 'grcmanager')
-            : __('Governance, risks and compliance (common right)', 'grcmanager');
+        return __('GRC plugin administration (settings)', 'grcmanager');
     }
 
     /** Libellé d'une norme connue ('' sinon). */

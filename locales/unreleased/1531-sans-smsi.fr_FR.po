@@ -2,9 +2,6 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: src/ActiveStandards.php
-msgid "Governance, risks and compliance (common right)"
-msgstr "Gouvernance, risques et conformité (droit commun)"
 
 #: src/Navigation/Section/IsmsOrganisationSection.php
 msgid "Management system organisation"

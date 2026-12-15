@@ -131,6 +131,13 @@ final class SectionRights
     public const PILOTAGE = 'plugin_grcmanager_pilotage';
 
     /**
+     * Issue #1600 : modèles de messages de crise et leurs listes de diffusion, dans la rubrique « Crise
+     * et continuité » mais sortis du droit commun, désormais réservé aux réglages. Repris du droit
+     * commun : aucun profil ne gagne ni ne perd d'accès.
+     */
+    public const CRISIS_TEMPLATE = 'plugin_grcmanager_crisistemplate';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -192,6 +199,7 @@ final class SectionRights
                 'Steering (maturity, compliance calendar, consistency checks, certification and NIS2 readiness)',
                 'grcmanager'
             ),
+            self::CRISIS_TEMPLATE => __('Crisis message templates (messages and distribution lists)', 'grcmanager'),
         ];
     }
 
@@ -205,7 +213,7 @@ final class SectionRights
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
             self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
-            self::PILOTAGE,
+            self::PILOTAGE, self::CRISIS_TEMPLATE,
         ];
     }
 
