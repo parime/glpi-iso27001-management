@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
-use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\CrisisMessageRecipient;
 use GlpiPlugin\Grcmanager\CrisisMessageTemplate;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -30,7 +29,7 @@ use ProfileRight;
 
 /**
  * Issue #1600 : les modèles de messages de crise ont leur propre droit, repris du droit commun à la
- * mise à jour ; le droit commun, renommé, ne porte plus que les réglages et quelques écrans.
+ * mise à jour (le libellé neutre du droit commun est vérifié par WithoutIsmsTest).
  */
 final class CrisisTemplateRightTest extends GrcmanagerIntegrationTestCase
 {
@@ -88,13 +87,5 @@ final class CrisisTemplateRightTest extends GrcmanagerIntegrationTestCase
             'interface' => 'central', Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::CRISIS_TEMPLATE => 0,
         ];
         $this->assertFalse((bool) CrisisMessageTemplate::canView());
-    }
-
-    public function testTheCommonRightIsNamedAfterWhatItStillCovers(): void
-    {
-        $this->assertSame(
-            __('GRC plugin administration (settings)', 'grcmanager'),
-            ActiveStandards::commonRightLabel()
-        );
     }
 }
