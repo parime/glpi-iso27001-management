@@ -55,3 +55,8 @@ son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de re
 assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
 due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
 l'objet ; pour un objet sans rattachement, rien ne change.
+
+Les indicateurs calculés suivent la même règle : score de maturité, préparation NIS2 et ISO 27001,
+contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui
+n'en ont aucune. Un responsable qualité seul n'y voit donc pas compter un audit ou une
+non-conformité rattachés uniquement au SMSI.

@@ -14,7 +14,9 @@ les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ou
    ouvrent les vulnérabilités du parc, les flux réseau et l'audit de l'Active Directory.
 4. Enregistrez. Les personnes de ce profil voient dans le menu les rubriques **Risques** et
    **Analyses de risques**, **Mon espace**, et les cartes des risques du tableau de bord ; toute autre
-   page du plugin leur est refusée. Elles doivent se reconnecter pour que le changement s'applique.
+   page du plugin leur est refusée. Le changement s'applique sans reconnexion, au plus tard cinq
+   minutes après l'enregistrement. Pour voir le tableau de bord, le profil a aussi besoin du droit de
+   GLPI **Tous les tableaux de bord** (lecture), dans l'onglet **Configuration** du profil.
 
 Rien ne change à la mise à jour : chaque profil reçoit, pour la ligne **Risques**, les cases qu'il
 avait pour **Registres sensibles**, que le registre des risques exigeait jusque-là. Les profils prêts

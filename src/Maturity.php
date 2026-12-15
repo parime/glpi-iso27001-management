@@ -178,12 +178,12 @@ class Maturity extends CommonGLPI
                 ['valid_until' => ['>=', $today]],
             ],
         ], EntityPerimeter::criteria($evidenceTable))) : 0;
-        // Issue #536 : audits et non-conformités des entités de la session.
+        // Issues #536 et #1598 : audits et non-conformités des entités et des normes de la session.
         $auditReadable = self::readable((bool) Audit::canView());
         $recentAudits = $auditReadable ? countElementsInTable(Audit::getTable(), array_merge([
             'status'      => 'completed',
             'actual_date' => ['>=', date('Y-m-d', strtotime('-12 months'))],
-        ], EntityPerimeter::criteria(Audit::getTable()))) : 0;
+        ], ItemStandard::perimeter(Audit::class, Audit::getTable()))) : 0;
         $trainingReadable = self::readable((bool) Training::canView());
         // Participations aux formations des entités de la session.
         $trainings = ['plugin_grcmanager_trainings_id' => new QuerySubQuery([
@@ -201,7 +201,7 @@ class Maturity extends CommonGLPI
             ? countElementsInTable(Nonconformity::getTable(), array_merge([
                 'NOT'      => ['status' => Nonconformity::CLOSED_STATUSES],
                 'due_date' => ['<', $today],
-            ], EntityPerimeter::criteria(Nonconformity::getTable())))
+            ], ItemStandard::perimeter(Nonconformity::class, Nonconformity::getTable())))
             : 0;
         // Incidents : lecture de tous les incidents (pas seulement les siens) et entités de la session.
         $incidentTable = PluginGrcmanagerSecurityIncident::getTable();

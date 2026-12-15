@@ -526,7 +526,8 @@ class CertificationReadiness extends CommonGLPI
     /**
      * Critère des entités de la session pour un module qui en a une. La récursivité n'est demandée
      * que si la table a la colonne is_recursive (les exercices de crise n'en ont pas) : GLPI la cite
-     * dès que l'entité active a des entités parentes.
+     * dès que l'entité active a des entités parentes. Un objet commun à plusieurs normes (audit,
+     * non-conformité, objectif, revue, politique) est aussi limité aux normes de la session (#1598).
      *
      * @param class-string<\CommonDBTM> $itemtype
      * @return list<array<mixed>>
@@ -535,9 +536,9 @@ class CertificationReadiness extends CommonGLPI
     {
         $item = new $itemtype();
 
-        return $item->isEntityAssign()
+        return array_merge($item->isEntityAssign()
             ? EntityPerimeter::criteria($itemtype::getTable(), $item->maybeRecursive())
-            : [];
+            : [], ItemStandard::sessionCriteria($itemtype));
     }
 
     /**
@@ -1343,14 +1344,12 @@ class CertificationReadiness extends CommonGLPI
         if (Audit::canView() && $DB->fieldExists(Audit::getTable(), 'audit_type')) {
             $rows = $DB->request([
                 'FROM'  => Audit::getTable(),
+                // Issues #1592 et #1598 : audits des entités et des normes de la session.
                 'WHERE' => array_merge([
                     'audit_type'   => CertificationAuditRules::externalTypes(),
                     'status'       => ['planned', 'in_progress'],
                     'planned_date' => ['>=', $today],
-                ], self::entityCriteria(Audit::class), [
-                    // Issue #1592 : audits des normes de la session.
-                    ItemStandard::criteria(Audit::class, Audit::getTable()),
-                ]),
+                ], self::entityCriteria(Audit::class)),
             ]);
             foreach ($rows as $row) {
                 $planned[] = [

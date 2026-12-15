@@ -69,6 +69,9 @@ function plugin_init_grcmanager(): void
         return;
     }
 
+    // Issue #1600 : droits du plugin relus sans reconnexion (droit nouveau, ajouté ou retiré).
+    \GlpiPlugin\Grcmanager\SessionRightsRefresh::apply();
+
     // Issue #1317 : un lien direct vers un onglet d'une fiche du plugin (`forcetab`) ouvrait
     // l'onglet principal ; le cœur range l'onglet demandé sous un autre type (voir TabLink).
     if (isset($_GET['forcetab'], $_SERVER['REQUEST_URI'])) {

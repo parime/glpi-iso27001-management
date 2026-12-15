@@ -12,8 +12,9 @@ section.
    if the profile must see the risks only: the sensitive registers open the fleet vulnerabilities,
    the network flows and the Active Directory audit.
 4. Save. The people of this profile see the **Risks** and **Risk analyses** sections, **My space**
-   and the risk cards of the dashboard in the menu; any other page of the plugin is refused. They
-   must log in again for the change to apply.
+   and the risk cards of the dashboard in the menu; any other page of the plugin is refused. The
+   change applies without logging in again, at most five minutes after saving. To see the dashboard,
+   the profile also needs the GLPI right **All dashboards** (read), in the **Setup** tab of the profile.
 
 Nothing changes on upgrade: each profile receives, for the **Risks** line, the boxes it had for
 **Sensitive registers**, which the risk register required until now. The ready-made risk management
