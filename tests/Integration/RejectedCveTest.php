@@ -60,7 +60,10 @@ final class RejectedCveTest extends GrcmanagerIntegrationTestCase
             'entities_id'  => 0,
         ]);
         for ($i = 0; $i < $machines; $i++) {
-            $computerId = (int) (new \Computer())->add(['name' => 'PC demo ' . random_int(1, 999999), 'entities_id' => 0]);
+            $computerId = (int) (new \Computer())->add([
+                'name'        => 'PC demo ' . random_int(1, 999999),
+                'entities_id' => 0,
+            ]);
             (new \Item_SoftwareVersion())->add([
                 'items_id'            => $computerId,
                 'itemtype'            => \Computer::class,

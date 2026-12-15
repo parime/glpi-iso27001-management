@@ -42,7 +42,8 @@ final class NvdRejectionTest extends TestCase
     {
         $this->assertTrue(NvdRejection::isRejected(['id' => 'CVE-2099-0001', 'vulnStatus' => 'Rejected']));
         $this->assertTrue(NvdRejection::isRejected(['id' => 'CVE-2099-0001', 'vulnStatus' => ' rejected ']));
-        foreach (['Analyzed', 'Modified', 'Awaiting Analysis', 'Undergoing Analysis', 'Deferred', 'Received'] as $status) {
+        $others = ['Analyzed', 'Modified', 'Awaiting Analysis', 'Undergoing Analysis', 'Deferred', 'Received'];
+        foreach ($others as $status) {
             $this->assertFalse(NvdRejection::isRejected(['id' => 'CVE-2099-0001', 'vulnStatus' => $status]), $status);
         }
     }
