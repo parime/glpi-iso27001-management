@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Feature\NonconformingOutputFeature;
 use GlpiPlugin\Grcmanager\Install\NonconformingOutputTables;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Navigation\Section\QualitySection;
+use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\NonconformingOutput;
 use GlpiPlugin\Grcmanager\NotificationTargetNonconformingOutput;
@@ -138,9 +139,15 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
         );
         $this->assertGreaterThanOrEqual(1, NonconformingOutput::openCard()['number']);
         ActiveStandards::checkFor(NonconformingOutput::class);
-        // La rubrique a désormais plusieurs écrans : page d'accueil.
+        // La rubrique a désormais plusieurs écrans : page d'accueil, où mène son entrée de menu.
         $this->assertTrue(QualitySection::hub());
+        $this->assertTrue(QualitySection::enabled());
         $this->assertNotSame('', QualitySection::description());
+        $menu = CalibrationPlan::getMenuContent();
+        $this->assertIsArray($menu);
+        $this->assertSame(Sections::hubUrl(QualitySection::class), $menu['page']);
+        $this->assertSame(CalibrationPlan::getSearchURL(false), $menu['section_page']);
+        $this->assertArrayHasKey(NonconformingOutput::class, $menu['options']);
         $this->assertArrayHasKey(
             NonconformingOutput::class,
             NonconformingOutputFeature::menuPages()[CalibrationPlan::class]
