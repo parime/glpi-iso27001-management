@@ -23,3 +23,9 @@ and the register of data breaches show the DPO group, its members and the generi
 the **New data breach exposures** notification (**Setup > Notifications**), add the **DPO group
 (GRC Manager)**, **DPO generic address (GRC Manager)** or **CISO generic address (GRC Manager)**
 recipients if needed.
+
+The roles offered follow the active standards (**General** tab, **Active standards** box): the
+CISO with ISO/IEC 27001, the DPO with GDPR, and the **Management system manager** with ISO 9001,
+ISO 14001, ISO 45001 or TAPA. The button that adds the default functions (competences page)
+follows the same rule. A role that is no longer offered keeps its group and address: it comes back
+unchanged if its standard is activated again.
