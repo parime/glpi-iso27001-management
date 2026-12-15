@@ -33,6 +33,10 @@ the items linked to the standard; they are placed on the overview, one row per a
 Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
 nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
 deactivating it removes nothing from your dashboard: its cards are only hidden.
+In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
+its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
+It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
+frameworks stay available.
 
 ## Granting access to a standard
 

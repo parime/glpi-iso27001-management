@@ -36,6 +36,10 @@ rangée par norme active. Les cartes de la Déclaration d'applicabilité ne sont
 ISO/IEC 27001 est active. Les cartes communes (risques, non-conformités, actions, audits) restent
 toujours. Activer une norme ajoute ses cartes à une place libre ; la désactiver ne retire rien de
 votre tableau de bord : ses cartes sont seulement masquées.
+Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
+d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
+**Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
+NIS2, DORA et les référentiels personnalisés restent disponibles.
 
 ## Donner l'accès à une norme
 

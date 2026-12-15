@@ -26,8 +26,8 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskIndicatorBase;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
+use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
-use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use Group_Ticket;
@@ -113,9 +113,11 @@ class RiskIndicator extends RiskIndicatorBase
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
             'rights' => [Nonconformity::RIGHTNAME => READ], 'global' => false,
         ],
+        // Mesurée sur le périmètre du KRI (entité et sous-entités), plus sur les SoA des entités de
+        // la session : vue seulement par qui voit tout ce périmètre (suite de l'issue #1585).
         'overdue_control_tests' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
-            'rights' => [Control::RIGHTNAME => READ], 'global' => true,
+            'rights' => [Control::RIGHTNAME => READ], 'global' => false,
         ],
         'overdue_periodic_reviews' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
@@ -755,7 +757,7 @@ class RiskIndicator extends RiskIndicatorBase
                 static fn (array $row): bool => (bool) $row['is_kev']
             )),
             'overdue_corrective_actions' => (float) self::overdueCorrectiveActions($perimeter),
-            'overdue_control_tests'     => (float) PilotageCards::overdueControlTests()['number'],
+            'overdue_control_tests'     => self::asValue(self::overdueControlTests($perimeter)),
             'overdue_periodic_reviews'  => (float) self::overduePeriodicReviews($perimeter),
             'phishing_click_rate'       => PhishingCampaign::lastClickRate($perimeter),
             'ad_security_score'         => AdSecurityAudit::worstScore($perimeter),
@@ -825,6 +827,71 @@ class RiskIndicator extends RiskIndicatorBase
                 'due_date'    => ['<', date('Y-m-d')],
             ],
         ])->current()['c'];
+    }
+
+    /**
+     * Tests d'efficacité en retard des mesures applicables des SoA qui s'appliquent au périmètre du
+     * KRI (suite de l'issue #1585), avec la règle de retard de la carte du tableau de bord, mais sans
+     * dépendre de la session : ni de ses entités ni de ses normes (la tâche planifiée relève sans
+     * utilisateur). Issue #1607 : une entité du périmètre sans SoA propre suit la SoA de sa mère la
+     * plus proche qui en tient une (soaEntity()), comme l'évaluation héritée ; de cette SoA héritée,
+     * seules les mesures récursives comptent, car seules elles sont visibles depuis le périmètre.
+     * Null (pas de donnée) quand aucune mesure applicable de ces SoA n'est visible : jamais de 0
+     * rassurant sans SoA.
+     *
+     * @param list<int> $perimeter
+     */
+    public static function overdueControlTests(array $perimeter): ?int
+    {
+        [$own, $inherited] = self::controlTestSoaEntities($perimeter);
+        $applicable = ['applicability' => ['yes', 'partial']];
+        $visible = ($own === [] ? 0 : countElementsInTable(Control::getTable(), $applicable + [
+            'entities_id' => $own,
+        ])) + ($inherited === [] ? 0 : countElementsInTable(Control::getTable(), $applicable + [
+            'entities_id'  => $inherited,
+            'is_recursive' => 1,
+        ]));
+        if ($visible === 0) {
+            return null;
+        }
+        $today = date('Y-m-d');
+        $count = 0;
+        $schedule = array_merge(ControlTest::scheduleIn($own), ControlTest::scheduleIn($inherited, true));
+        foreach ($schedule as $entry) {
+            if (ControlTestRules::dueStatus($entry['next'], $today) === ControlTestRules::DUE_OVERDUE) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    /**
+     * SoA qui s'appliquent aux entités du périmètre (issue #1607) : celles tenues dans le périmètre,
+     * puis celles héritées d'une entité mère hors du périmètre.
+     *
+     * @param list<int> $perimeter
+     * @return array{0: list<int>, 1: list<int>}
+     */
+    private static function controlTestSoaEntities(array $perimeter): array
+    {
+        $own = [];
+        $inherited = [];
+        foreach ($perimeter as $entityId) {
+            $soa = EntityPerimeter::soaEntity((int) $entityId);
+            if (in_array($soa, $perimeter, true)) {
+                $own[$soa] = $soa;
+            } else {
+                $inherited[$soa] = $soa;
+            }
+        }
+
+        return [array_values($own), array_values($inherited)];
+    }
+
+    private static function asValue(?int $value): ?float
+    {
+        return $value === null ? null : (float) $value;
     }
 
     /**

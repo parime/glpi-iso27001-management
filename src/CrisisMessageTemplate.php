@@ -35,7 +35,7 @@ use Session;
  */
 class CrisisMessageTemplate extends CrisisMessageTemplateBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CRISIS_TEMPLATE;
 
     public static function getTable($classname = null)
     {

@@ -1,0 +1,2 @@
+# Valeurs de l'API Microsoft Defender (healthStatus, exposureLevel), pas des libellés d'interface.
+translated-assertion tests/Unit/Services/Endpoint/EndpointReadersTest.php::testDefenderUsesItsOwnTokenAndAggregatesVulnerabilities : « Inactive » et « High » sont des valeurs brutes de l'API Defender (healthStatus, exposureLevel) lues dans un exemple de la documentation Microsoft, jamais traduites ; le texte d'interface homonyme n'intervient pas
