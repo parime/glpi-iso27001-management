@@ -429,8 +429,10 @@ final class ParkCveSources
         $pair = ['plugin_grcmanager_canonicalproducts_id' => $canonicalId, 'version' => $version];
         $settings = self::$cache['settings'] ?? self::settings();
         $current = [];
+        $currentPlatforms = [];
         foreach ($DB->request(['FROM' => Tables::PARK_CVES, 'WHERE' => $pair]) as $row) {
             $current[(string) $row['cve_id']] = (string) ($row['origin'] ?? self::ORIGIN_NVD);
+            $currentPlatforms[(string) $row['cve_id']] = (string) ($row['platforms'] ?? '');
         }
         $dismissed = [];
         foreach ($DB->request(['FROM' => Tables::DISMISSALS, 'WHERE' => $pair]) as $row) {
@@ -454,7 +456,11 @@ final class ParkCveSources
 
         $fixes = $settings['distro'] ? self::fixesFor(array_keys($candidates)) : [];
         $machines = $fixes === [] ? null : self::machineReleases($canonicalId, $version);
+        // Issue #1620 : systèmes visés par chaque CVE pour cette version (critères CPE de NVD).
+        $platforms = self::platformsFor($canonicalId, $version, array_keys($candidates));
+        $machinePlatforms = null;
         $wantedPark = [];
+        $wantedPlatforms = [];
         $wantedDismissed = [];
         foreach ($candidates as $cveId => $origin) {
             $reasons = $machines === null || !isset($fixes[$cveId]) ? null : DistroFixRules::verdict(
@@ -464,8 +470,17 @@ final class ParkCveSources
                 $machines['packages'],
                 $fixes[$cveId]
             );
+            $cvePlatforms = $platforms[$cveId] ?? [];
+            if ($reasons === null && $cvePlatforms !== []) {
+                // Aucune machine de la version sur un système visé (tous connus) : CVE écartée.
+                $machinePlatforms ??= self::machinePlatforms($canonicalId, $version);
+                if (CpePlatform::noneApplies($cvePlatforms, $machinePlatforms)) {
+                    $reasons = [['platforms' => $cvePlatforms]];
+                }
+            }
             if ($reasons === null) {
                 $wantedPark[$cveId] = $origin;
+                $wantedPlatforms[$cveId] = CpePlatform::encode($cvePlatforms);
             } else {
                 $wantedDismissed[$cveId] = ['origin' => $origin, 'reasons' => (string) json_encode($reasons)];
             }
@@ -475,11 +490,21 @@ final class ParkCveSources
             if (($wantedPark[$cveId] ?? null) !== $origin) {
                 $DB->delete(Tables::PARK_CVES, $pair + ['cve_id' => $cveId]);
                 unset($current[$cveId]);
+            } elseif (($currentPlatforms[$cveId] ?? '') !== $wantedPlatforms[$cveId]) {
+                $DB->update(
+                    Tables::PARK_CVES,
+                    ['platforms' => $wantedPlatforms[$cveId]],
+                    $pair + ['cve_id' => $cveId]
+                );
             }
         }
         foreach ($wantedPark as $cveId => $origin) {
             if (!isset($current[$cveId])) {
-                $DB->insert(Tables::PARK_CVES, $pair + ['cve_id' => $cveId, 'origin' => $origin]);
+                $DB->insert(Tables::PARK_CVES, $pair + [
+                    'cve_id'    => $cveId,
+                    'origin'    => $origin,
+                    'platforms' => $wantedPlatforms[$cveId],
+                ]);
             }
         }
         foreach ($dismissed as $cveId => $row) {
@@ -498,6 +523,58 @@ final class ParkCveSources
                 ]);
             }
         }
+    }
+
+    /**
+     * Issue #1620 : systèmes visés par les CVE données pour une version d'un produit du catalogue,
+     * d'après les critères CPE du cache d'enrichissement (liste vide : tous). Seuls les produits
+     * applicatifs (`cpe:2.3:a:`) sont concernés : `target_sw` y désigne le système hôte.
+     *
+     * @param list<string> $cveIds
+     * @return array<string, list<string>>
+     */
+    private static function platformsFor(int $canonicalId, string $version, array $cveIds): array
+    {
+        global $DB;
+
+        $prefixes = self::$cache['prefixes'] ?? ParkVulnerabilitySync::prefixByCanonicalProduct();
+        $prefix = $prefixes[$canonicalId] ?? '';
+        if ($cveIds === [] || !str_starts_with($prefix, 'cpe:2.3:a:')) {
+            return [];
+        }
+        $queryVersion = ParkVulnerabilityRules::queryVersion($version);
+        $platforms = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['cve_id', 'affected_cpes'],
+                'FROM'   => 'glpi_plugin_grcmanager_cveenrichments',
+                'WHERE'  => ['cve_id' => $cveIds, 'fetch_status' => 'ok'],
+            ]) as $row
+        ) {
+            $affected = json_decode((string) ($row['affected_cpes'] ?? ''), true);
+            if (!is_array($affected)) {
+                continue;
+            }
+            $criteria = array_values(array_filter($affected, static fn ($cpe): bool => is_array($cpe)
+                && is_string($cpe['cpe23_uri'] ?? null)));
+            $platforms[(string) $row['cve_id']] = CpePlatform::platformsFor($criteria, $prefix, $queryVersion);
+        }
+
+        return $platforms;
+    }
+
+    /**
+     * Issue #1620 : système de chaque machine qui porte cette version (logiciels installés), null
+     * pour un système inconnu ou non classable.
+     *
+     * @return list<?string>
+     */
+    private static function machinePlatforms(int $canonicalId, string $version): array
+    {
+        return array_map(
+            static fn (array $system): ?string => CpePlatform::ofOperatingSystem($system[0]),
+            self::machineSystems($canonicalId, $version)['systems']
+        );
     }
 
     /**
@@ -530,7 +607,9 @@ final class ParkCveSources
      *
      * @param array<string, mixed> $entityCriteria
      * @return list<array{cve_id: string, product: string, versions: list<string>, machines: int,
-     *     reasons: list<array{label: string, package: string, fixed: string}>}>
+     *     reasons: list<array{kind: string, label: string, package: string, fixed: string}>}>
+     *     kind : « distro » (corrigée par la distribution) ou « platform » (issue #1620, CVE qui ne
+     *     vise que d'autres systèmes, label : ces systèmes).
      */
     public static function dismissedRows(array $entityCriteria): array
     {
@@ -585,7 +664,24 @@ final class ParkCveSources
                 if (!is_array($reason)) {
                     continue;
                 }
+                if (is_array($reason['platforms'] ?? null)) {
+                    // Issue #1620 : CVE qui ne vise que d'autres systèmes que ceux des machines.
+                    $item = [
+                        'kind'    => 'platform',
+                        'label'   => implode(', ', array_map(
+                            static fn ($p): string => CpePlatform::label((string) $p),
+                            $reason['platforms']
+                        )),
+                        'package' => '',
+                        'fixed'   => '',
+                    ];
+                    if (!in_array($item, $rows[$key]['reasons'], true)) {
+                        $rows[$key]['reasons'][] = $item;
+                    }
+                    continue;
+                }
                 $item = [
+                    'kind'    => 'distro',
                     'label'   => DistroFixRules::releaseLabel(
                         (string) ($reason['distro'] ?? ''),
                         (string) ($reason['release'] ?? '')

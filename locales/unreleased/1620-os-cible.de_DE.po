@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "Only concerns %s, not the system of these machines"
+msgstr "Betrifft nur %s, nicht das System dieser Geräte"
+
+msgid "Set aside: does not apply to the machines concerned"
+msgstr "Zurückgestellt: betrifft die betroffenen Geräte nicht"
+
+msgid "Some vulnerabilities only concern the software on another operating system: NVD describes them, for example, for the Linux or macOS edition only, while every machine concerned runs Windows. They are not counted above either. A machine whose operating system is unknown keeps the vulnerability, as a precaution."
+msgstr "Manche Schwachstellen betreffen die Software nur unter einem anderen Betriebssystem: NVD beschreibt sie zum Beispiel nur für die Linux- oder macOS-Ausgabe, während alle betroffenen Geräte unter Windows laufen. Auch sie werden oben nicht gezählt. Ein Gerät mit unbekanntem Betriebssystem behält die Schwachstelle vorsichtshalber."

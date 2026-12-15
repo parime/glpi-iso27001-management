@@ -147,7 +147,12 @@ final class ParkCveTicket
         $cveId = (string) $row['cve_id'];
         $versions = array_values(array_unique(array_map('strval', $row['versions'])));
         sort($versions);
-        $machines = ParkVulnerabilitySync::machinesFor($canonicalId, $versions, $entityCriteria ?? []);
+        $machines = ParkVulnerabilitySync::machinesFor(
+            $canonicalId,
+            $versions,
+            $entityCriteria ?? [],
+            ParkVulnerability::platformsOfRows([$row])
+        );
         $entities = array_count_values(array_column($machines, 'entities_id'));
         arsort($entities);
         if ($entityCriteria !== null) {
@@ -300,7 +305,9 @@ final class ParkCveTicket
             }
             $found = ParkVulnerabilitySync::machinesFor(
                 $existing['canonical_id'],
-                array_values(array_map('strval', $row['versions']))
+                array_values(array_map('strval', $row['versions'])),
+                [],
+                ParkVulnerability::platformsOfRows([$row])
             );
             $machines = count($found);
             $isKev = (bool) $row['is_kev'];
