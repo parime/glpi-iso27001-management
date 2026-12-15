@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
 
 /**
@@ -41,6 +42,9 @@ use Session;
  * écrans de sa rubrique suivaient déjà un droit dédié : la rubrique « Risques » reprend le droit des
  * registres sensibles, que le registre des risques exigeait jusque-là ; de même pour la rubrique
  * « Sécurité des fournisseurs ».
+ *
+ * Issue #1507 : un droit peut ne rien reprendre (source() vide) quand sa rubrique apporte des registres
+ * nouveaux : seul le Super-Admin le reçoit à sa création.
  */
 final class SectionRights
 {
@@ -138,6 +142,14 @@ final class SectionRights
     public const CRISIS_TEMPLATE = 'plugin_grcmanager_crisistemplate';
 
     /**
+     * Issue #1507 : rubrique « Qualité (ISO 9001) » : équipements de surveillance et de mesure (7.1.5),
+     * puis éléments de sortie non conformes (8.7) et satisfaction du client (9.1.2). Ne reprend aucun
+     * droit : ces registres n'existaient pas, seul le Super-Admin le reçoit à sa création. Un écran
+     * de la rubrique exige aussi l'accès à la norme ISO 9001, active (standard()).
+     */
+    public const QUALITY = 'plugin_grcmanager_quality';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -200,6 +212,10 @@ final class SectionRights
                 'grcmanager'
             ),
             self::CRISIS_TEMPLATE => __('Crisis message templates (messages and distribution lists)', 'grcmanager'),
+            self::QUALITY => __(
+                'Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -213,7 +229,7 @@ final class SectionRights
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
             self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
-            self::PILOTAGE, self::CRISIS_TEMPLATE,
+            self::PILOTAGE, self::CRISIS_TEMPLATE, self::QUALITY,
         ];
     }
 
@@ -226,8 +242,20 @@ final class SectionRights
     {
         return match ($right) {
             self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
+            // Issue #1507 : registres nouveaux, rien à reprendre (Super-Admin seulement).
+            self::QUALITY => '',
             default    => Installer::RIGHT_NAME,
         };
+    }
+
+    /**
+     * Issue #1507 : norme propre à la rubrique (StandardRules), vide pour une rubrique commune. Le
+     * droit d'une rubrique propre à une norme inactive n'est pas proposé dans l'onglet des profils
+     * (ActiveStandards::filterRightsRows()).
+     */
+    public static function standard(string $right): string
+    {
+        return $right === self::QUALITY ? StandardRules::ISO9001 : '';
     }
 
     /**

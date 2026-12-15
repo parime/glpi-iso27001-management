@@ -1,0 +1,196 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Add the certificate in the Documents tab of the asset first, then choose it here."
+msgstr "Adicione primeiro o certificado na aba Documentos do ativo e depois escolha-o aqui."
+
+msgid "Adjusted, then conforming"
+msgstr "Ajustado, depois conforme"
+
+msgid "Alert before the due date (days)"
+msgstr "Alerta antes do vencimento (dias)"
+
+msgid "All measuring equipment"
+msgstr "Todos os equipamentos de medição"
+
+msgid "Calibration"
+msgstr "Calibração"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Laboratório de calibração ou a pessoa que fez a verificação."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Calibração de %s: resultado não conforme."
+
+msgid "Calibration plan"
+msgstr "Plano de calibração"
+
+msgid "Calibration plan saved."
+msgstr "Plano de calibração salvo."
+
+msgid "Calibration recorded."
+msgstr "Calibração registrada."
+
+msgid "Calibrations and verifications"
+msgstr "Calibrações e verificações"
+
+msgid "Certificate reference"
+msgstr "Referência do certificado"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Certificado: %s"
+
+msgid "Check the validity of the measurements made with this equipment since its last conforming calibration."
+msgstr "Verifique a validade das medições feitas com este equipamento desde a sua última calibração conforme."
+
+msgid "Conforming"
+msgstr "Conforme"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Vazio: data mais a periodicidade do plano."
+
+msgid "Equipment due for calibration"
+msgstr "Equipamentos a calibrar"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Preencha o plano abaixo para acompanhar suas calibrações."
+
+msgid "First due date"
+msgstr "Primeiro vencimento"
+
+msgid "Follow as measuring equipment"
+msgstr "Acompanhar como equipamento de medição"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Informe um primeiro vencimento ou registre uma calibração."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Informe a data da calibração (hoje ou antes)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr "ISO 9001, requisito 7.1.5 (recursos de monitoramento e medição)"
+
+msgid "Last calibration"
+msgstr "Última calibração"
+
+msgid "Lists the measuring equipment of your entities with the due date of its next calibration or verification: overdue, due soon, up to date. An asset of the inventory becomes measuring equipment when it has a calibration plan, set on its Calibration tab."
+msgstr "Lista os equipamentos de medição das suas entidades com o vencimento da próxima calibração ou verificação: atrasado, vencendo em breve, em dia. Um ativo do inventário torna-se equipamento de medição quando tem um plano de calibração, definido na sua aba Calibração."
+
+msgid "Measuring equipment"
+msgstr "Equipamentos de medição"
+
+msgid "Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and verifications to show that its measurements can be trusted. All measuring equipment is listed, by due date, in the Quality section."
+msgstr "Equipamento de medição (ISO 9001, requisito 7.1.5): registre suas calibrações e verificações para mostrar que suas medições são confiáveis. Todos os equipamentos de medição estão listados, por vencimento, na seção Qualidade."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Equipamento de medição não conforme: %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Equipamento de medição a calibrar"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Equipamento de medição: %s"
+
+msgid "Next due date"
+msgstr "Próximo vencimento"
+
+msgid "No calibration recorded yet."
+msgstr "Nenhuma calibração registrada ainda."
+
+msgid "No measuring equipment with this status."
+msgstr "Nenhum equipamento de medição com este status."
+
+msgid "No measuring equipment yet."
+msgstr "Nenhum equipamento de medição ainda."
+
+msgid "Nonconformity created"
+msgstr "Não conformidade criada"
+
+msgid "Nonconformity created."
+msgstr "Não conformidade criada."
+
+msgid "Not conforming"
+msgstr "Não conforme"
+
+msgid "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
+msgstr "Abra a aba Calibração de um periférico, dispositivo de rede, computador ou equipamento passivo, defina a periodicidade e o prazo de alerta e depois registre cada calibração com o seu resultado e certificado (um documento do ativo). Um resultado não conforme propõe criar uma não conformidade. A ação automática avisa o responsável antes do vencimento. Nada é alterado automaticamente no inventário."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Opcional: depois cada calibração define a seguinte."
+
+msgid "Performed by"
+msgstr "Realizado por"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Realizado por: %s"
+
+msgid "Periodicity"
+msgstr "Periodicidade"
+
+msgid "Periodicity (months)"
+msgstr "Periodicidade (meses)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Qualidade (ISO 9001)"
+
+msgid "Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)"
+msgstr "Qualidade, ISO 9001 (equipamentos de medição e calibração, saídas não conformes, satisfação do cliente)"
+
+msgid "Record a calibration or a verification"
+msgstr "Registrar uma calibração ou uma verificação"
+
+msgid "Remove this calibration"
+msgstr "Remover esta calibração"
+
+msgid "Responsible"
+msgstr "Responsável"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Responsável pelo equipamento de medição"
+
+msgid "Result not conforming: check the measurements made since the last calibration, then create a nonconformity to follow up the impact."
+msgstr "Resultado não conforme: verifique as medições feitas desde a última calibração e depois crie uma não conformidade para acompanhar o impacto."
+
+msgid "Result of the last calibration"
+msgstr "Resultado da última calibração"
+
+msgid "Show all"
+msgstr "Mostrar tudo"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Deixar de acompanhar como equipamento de medição (apaga o histórico)"
+
+msgid "This asset is not followed as measuring equipment: it has no calibration plan."
+msgstr "Este ativo não é acompanhado como equipamento de medição: não tem plano de calibração."
+
+#, php-format
+msgid "To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr "Para adicionar um, abra um ativo do inventário (%s) e depois a sua aba Calibração."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Avisa antes do vencimento da calibração de um equipamento de medição"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Alerta %d dia antes"
+msgstr[1] "Alerta %d dias antes"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "A cada %d mês"
+msgstr[1] "A cada %d meses"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "em %d dia"
+msgstr[1] "em %d dias"
