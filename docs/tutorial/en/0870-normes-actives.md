@@ -60,6 +60,22 @@ To link one of these items, open its **Standards** tab, tick the standards conce
 can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
 at least one standard.
 
+To link several at once, tick them in their list, then **Actions** > **Link to a standard**: choose
+the standard and **Add this standard** or **Remove this standard**. Only the items you can update
+change; an item that would lose its last standard is left unchanged.
+
+To filter by standard:
+
+- in a list, add the **Standards** criterion (**is**, **is not**, **contains**); it is also shown as
+  a column and follows the CSV, PDF and ODS exports. **Standards is ISO 9001** only keeps the items
+  linked to ISO 9001; the **No standard linked** value finds those without any standard;
+- on the dashboard, add the **Standard** filter: the cards of audits, nonconformities and actions,
+  objectives, management reviews, policies and obligations then only count the items of that
+  standard and those without any link, which belong to every standard.
+
+Only the active standards your profile can access are offered: the filter never shows more than
+what you already see.
+
 The same rule applies wherever these items appear: dashboard cards, **My space** and its email
 digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
 reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people

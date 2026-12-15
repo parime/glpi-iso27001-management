@@ -63,6 +63,23 @@ Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes
 celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
 restent rattachées. Un objet rattaché garde toujours au moins une norme.
 
+Pour en rattacher plusieurs d'un coup, cochez-les dans leur liste, puis **Actions** > **Rattacher à
+une norme** : choisissez la norme et **Ajouter cette norme** ou **Retirer cette norme**. Seuls les
+objets que vous pouvez modifier changent ; un objet qui perdrait sa dernière norme reste inchangé.
+
+Pour filtrer par norme :
+
+- dans une liste, ajoutez le critère **Normes** (**est**, **n'est pas**, **contient**) ; il
+  s'affiche aussi en colonne et suit les exports CSV, PDF et ODS. **Normes est ISO 9001** ne
+  retient que les objets rattachés à ISO 9001 ; la valeur **Sans rattachement** retrouve ceux qui
+  n'ont aucune norme ;
+- sur le tableau de bord, ajoutez le filtre **Norme** : les cartes des audits, non-conformités et
+  actions, objectifs, revues de direction, politiques et obligations ne comptent plus que les objets
+  de cette norme et ceux sans rattachement, qui relèvent de toute norme.
+
+Seules les normes actives auxquelles votre profil a accès sont proposées : le filtre ne montre
+jamais plus que ce que vous voyez déjà.
+
 La même règle vaut partout où ces objets apparaissent : cartes du tableau de bord, **Mon espace** et
 son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
 assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
