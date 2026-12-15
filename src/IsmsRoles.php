@@ -23,6 +23,7 @@ use Config;
 use Dropdown;
 use Group;
 use Group_User;
+use GlpiPlugin\Grcmanager\Services\Competence\DefaultCompetences;
 use GlpiPlugin\Grcmanager\Services\People\IsmsRoleRules;
 use Session;
 use User;
@@ -38,11 +39,15 @@ final class IsmsRoles
 {
     public const ROLE_CISO = 'ciso';
     public const ROLE_DPO = 'dpo';
+    /** Issue #1565 : responsable du système de management (ISO 9001, 14001, 45001, TAPA). */
+    public const ROLE_MANAGER = 'system_manager';
 
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const CISO_EMAIL_KEY = 'ciso_email';
     public const DPO_GROUP_KEY = 'dpo_groups_id';
     public const DPO_EMAIL_KEY = 'dpo_email';
+    public const MANAGER_GROUP_KEY = 'system_manager_groups_id';
+    public const MANAGER_EMAIL_KEY = 'system_manager_email';
     /** Reste de l'ancien champ texte qui n'était pas une adresse : affiché « à reprendre ». */
     public const DPO_NOTE_KEY = 'dpo_contact_note';
     /** Ancien champ texte du DPO (issue #375), supprimé une fois repris. */
@@ -56,13 +61,26 @@ final class IsmsRoles
     public const TARGET_DPO_GROUP = 1891;
     public const TARGET_DPO_EMAIL = 1892;
 
-    /** @return array<string, string> rôle => libellé */
+    /**
+     * Rôles proposés, selon les normes actives (issue #1565) : RSSI avec ISO 27001, DPO avec le
+     * RGPD, responsable du système de management avec ISO 9001, 14001, 45001 ou TAPA. Un rôle non
+     * proposé garde son groupe et son adresse.
+     *
+     * @return array<string, string> rôle => libellé
+     */
     public static function getRoles(): array
     {
-        return [
-            self::ROLE_CISO => __('Chief information security officer (CISO)', 'grcmanager'),
-            self::ROLE_DPO  => __('Data protection officer (DPO)', 'grcmanager'),
-        ];
+        $active = ActiveStandards::all();
+
+        return array_filter(
+            [
+                self::ROLE_CISO    => __('Chief information security officer (CISO)', 'grcmanager'),
+                self::ROLE_DPO     => __('Data protection officer (DPO)', 'grcmanager'),
+                self::ROLE_MANAGER => __('Management system manager', 'grcmanager'),
+            ],
+            static fn (string $role): bool => DefaultCompetences::offered($role, $active),
+            ARRAY_FILTER_USE_KEY
+        );
     }
 
     public static function groupId(string $role): int
@@ -70,15 +88,22 @@ final class IsmsRoles
         if ($role === self::ROLE_CISO) {
             return AuditTeam::getCisoGroupId();
         }
+        $key = $role === self::ROLE_MANAGER ? self::MANAGER_GROUP_KEY : self::DPO_GROUP_KEY;
 
-        return (int) (self::values()[self::DPO_GROUP_KEY] ?? 0);
+        return (int) (self::values()[$key] ?? 0);
     }
 
     public static function email(string $role): string
     {
-        $key = $role === self::ROLE_CISO ? self::CISO_EMAIL_KEY : self::DPO_EMAIL_KEY;
+        return (string) (self::values()[self::emailKey($role)] ?? '');
+    }
 
-        return (string) (self::values()[$key] ?? '');
+    private static function emailKey(string $role): string
+    {
+        return [
+            self::ROLE_CISO    => self::CISO_EMAIL_KEY,
+            self::ROLE_MANAGER => self::MANAGER_EMAIL_KEY,
+        ][$role] ?? self::DPO_EMAIL_KEY;
     }
 
     public static function dpoNote(): string
@@ -100,17 +125,22 @@ final class IsmsRoles
         $values = [];
         $roles = self::getRoles();
 
-        $cisoGroup = max(0, (int) ($post['ciso_groups_id'] ?? 0));
-        if ($cisoGroup !== AuditTeam::getCisoGroupId()) {
-            AuditTeam::setCisoGroupId($cisoGroup);
-            $changes['ciso_groups_id'] = true;
+        // Issue #1565 : seuls les rôles proposés sont enregistrés ; les autres gardent leur réglage.
+        foreach (array_keys($roles) as $role) {
+            $field = $role . '_groups_id';
+            $group = max(0, (int) ($post[$field] ?? 0));
+            if ($group === self::groupId($role)) {
+                continue;
+            }
+            $changes[$field] = true;
+            if ($role === self::ROLE_CISO) {
+                AuditTeam::setCisoGroupId($group);
+            } else {
+                $values[$field] = $group;
+            }
         }
-        $dpoGroup = max(0, (int) ($post['dpo_groups_id'] ?? 0));
-        if ($dpoGroup !== self::groupId(self::ROLE_DPO)) {
-            $values[self::DPO_GROUP_KEY] = $dpoGroup;
-            $changes[self::DPO_GROUP_KEY] = true;
-        }
-        foreach ([self::ROLE_CISO => self::CISO_EMAIL_KEY, self::ROLE_DPO => self::DPO_EMAIL_KEY] as $role => $key) {
+        foreach (array_keys($roles) as $role) {
+            $key = self::emailKey($role);
             $email = IsmsRoleRules::normalizeEmail($post[$key] ?? '');
             if ($email === null) {
                 $invalid[] = $roles[$role];
@@ -121,7 +151,7 @@ final class IsmsRoles
                 $changes[$key] = true;
             }
         }
-        if (!empty($post['clear_dpo_note']) && self::dpoNote() !== '') {
+        if (isset($roles[self::ROLE_DPO]) && !empty($post['clear_dpo_note']) && self::dpoNote() !== '') {
             $values[self::DPO_NOTE_KEY] = '';
             $changes[self::DPO_NOTE_KEY] = true;
         }
@@ -259,7 +289,10 @@ final class IsmsRoles
     {
         return Config::getConfigurationValues(
             self::CONFIG_CONTEXT,
-            [self::CISO_EMAIL_KEY, self::DPO_GROUP_KEY, self::DPO_EMAIL_KEY, self::DPO_NOTE_KEY]
+            [
+                self::CISO_EMAIL_KEY, self::DPO_GROUP_KEY, self::DPO_EMAIL_KEY, self::DPO_NOTE_KEY,
+                self::MANAGER_GROUP_KEY, self::MANAGER_EMAIL_KEY,
+            ]
         );
     }
 }

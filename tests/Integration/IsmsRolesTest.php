@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Config;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\BreachExposure;
 use GlpiPlugin\Grcmanager\Config\Block\IsmsRolesBlock;
@@ -28,6 +29,7 @@ use GlpiPlugin\Grcmanager\IsmsRoles;
 use GlpiPlugin\Grcmanager\NotificationTargetBreachExposure;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\ResponsibilityActivity;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Group;
 use Group_User;
 use NotificationEventMailing;
@@ -49,6 +51,15 @@ final class IsmsRolesTest extends GrcmanagerIntegrationTestCase
         parent::setUp();
         Config::deleteConfigurationValues(IsmsRoles::CONFIG_CONTEXT, self::KEYS);
         AuditTeam::setCisoGroupId(0);
+        // Issue #1565 : RSSI et DPO proposés avec ISO 27001 et le RGPD actifs.
+        ActiveStandards::reset();
+        $this->assertTrue(ActiveStandards::save([StandardRules::ISO27001, StandardRules::GDPR]));
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        ActiveStandards::reset();
     }
 
     /** @param array<string, string> $values */
