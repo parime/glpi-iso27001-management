@@ -1,9 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Your profile cannot read GLPI dashboards, so the cards of this page are not shown."
-msgstr "Twój profil nie może odczytywać pulpitów GLPI, dlatego karty tej strony nie są wyświetlane."
-
-msgid "An administrator can give it in Administration > Profiles > your profile > %1$s, right \"%2$s\" (Read)."
-msgstr "Administrator może je nadać w Administracja > Profile > Twój profil > %1$s, prawo „%2$s” (Odczyt)."

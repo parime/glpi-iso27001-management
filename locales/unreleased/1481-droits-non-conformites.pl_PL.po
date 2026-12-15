@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Nonconformities and improvement (nonconformities, corrective actions, gap stock, objectives, management reviews)"
-msgstr "Niezgodności i doskonalenie (niezgodności, działania korygujące, rejestr odstępstw, cele, przeglądy zarządzania)"

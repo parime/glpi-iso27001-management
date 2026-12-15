@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Staff compliance gap (details restricted to the people section)"
-msgstr "Desviación de conformidad del personal (detalles reservados a la sección de personas)"

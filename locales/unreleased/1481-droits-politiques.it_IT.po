@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Policies and procedures (policies, templates, approvals, acknowledgements, operating procedures, approved applications)"
-msgstr "Politiche e procedure (politiche, modelli, approvazioni, prese visione, procedure operative, applicazioni approvate)"
