@@ -662,6 +662,10 @@ function plugin_init_grcmanager(): void
     // Plugin::doHookFunction() chains multiple plugins hooking the same point, and would itself
     // be discarded when this plugin runs earlier in that chain. See hook.php.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['grcmanager'] = 'plugin_grcmanager_dashboard_cards';
+    // Issue #1505 (lot 2) : filtre « Norme » des cartes des objets communs.
+    $PLUGIN_HOOKS[Hooks::DASHBOARD_FILTERS]['grcmanager'] = [
+        \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::class,
+    ];
 
     // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
     // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).

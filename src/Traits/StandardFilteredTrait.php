@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Traits;
 
 use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\ItemStandardTab;
 use GlpiPlugin\Grcmanager\StandardRights;
 
 /**
@@ -67,6 +68,16 @@ trait StandardFilteredTrait
         $id = (int) $this->getID();
 
         return $id <= 0 || ItemStandard::isVisible(static::class, $id);
+    }
+
+    /**
+     * Issue #1505 (lot 2) : action massive « Rattacher à une norme » (ItemStandardTab).
+     *
+     * @return array<string, string>
+     */
+    public function getSpecificMassiveActions($checkitem = null)
+    {
+        return parent::getSpecificMassiveActions($checkitem) + ItemStandardTab::massiveActions(static::class);
     }
 
     public function cleanDBonPurge()

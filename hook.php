@@ -606,6 +606,9 @@ function plugin_grcmanager_dashboard_cards(?array $cards = null): array
     // nouvelle fonctionnalité ajoute les siennes sans modifier cette liste.
     $own = FeatureRegistry::dashboardCards($own, $group);
 
+    // Issue #1505 (lot 2) : les cartes des objets communs suivent le filtre « Norme ».
+    $own = \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::decorate($own);
+
     // Issue #143 : seules les cartes que l'utilisateur peut voir sont proposées et calculées.
     return $cards + SecuredDashboardCards::filterCatalog($own);
 }
@@ -1037,6 +1040,17 @@ function plugin_grcmanager_MassiveActions(string $itemtype): array
  */
 function plugin_grcmanager_addWhere($link, $nott, $itemtype, $ID, $val, $searchtype)
 {
+    // Issue #1505 (lot 2) : option « Normes » des objets communs.
+    $standards = \GlpiPlugin\Grcmanager\ItemStandardSearch::addWhere(
+        (string) $itemtype,
+        (int) $ID,
+        $val,
+        (string) $searchtype,
+        (bool) $nott
+    );
+    if ($standards !== null) {
+        return $standards;
+    }
     if ($itemtype !== \GlpiPlugin\Grcmanager\Control::class) {
         return '';
     }
