@@ -29,6 +29,21 @@ final class ParkCveExclusionTables implements FeatureTables
 {
     public const TABLE = 'glpi_plugin_grcmanager_parkcveexclusions';
 
+    public static function migrate(Migration $migration): void
+    {
+        // Table nouvelle : créée par install(), rejoué à chaque mise à jour ; rien à transformer.
+    }
+
+    public static function uninstall(Migration $migration): void
+    {
+        $migration->dropTable(self::TABLE);
+    }
+
+    public static function pluginClasses(): array
+    {
+        return [];
+    }
+
     public static function install(string $keySign, string $charset, string $collation): void
     {
         global $DB;
@@ -51,19 +66,5 @@ final class ParkCveExclusionTables implements FeatureTables
                 KEY `date_cancel` (`date_cancel`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
-    }
-
-    public static function migrate(Migration $migration): void
-    {
-    }
-
-    public static function uninstall(Migration $migration): void
-    {
-        $migration->dropTable(self::TABLE);
-    }
-
-    public static function pluginClasses(): array
-    {
-        return [];
     }
 }
