@@ -57,6 +57,14 @@ final class StandardRights
         StandardRules::GDPR     => Installer::GDPR_RIGHT,
     ];
 
+    /**
+     * Issue #1505 (lot 3) : normes retenues par StandardRights::withinStandards() (null : aucune
+     * restriction).
+     *
+     * @var list<string>|null
+     */
+    private static ?array $focus = null;
+
     /** Droit de périmètre de la norme $standard ('' si la norme est inconnue). */
     public static function rightOf(string $standard): string
     {
@@ -81,8 +89,38 @@ final class StandardRights
         $right = self::rightOf($standard);
 
         return $right !== ''
+            && (self::$focus === null || in_array($standard, self::$focus, true))
             && ActiveStandards::isActive($standard)
             && (bool) Session::haveRight($right, READ);
+    }
+
+    /**
+     * Issue #1505 (lot 3) : appelle $callback avec les normes de la session limitées à $standards
+     * (revue de direction rattachée à des normes, rapport choisi pour une norme). Tout ce qui lit les
+     * normes de la session (StandardRights::has(), granted(), ItemStandard::criteria() et donc les
+     * cartes, les listes et les calculs agrégés) ne retient plus que ces normes, et les objets sans
+     * rattachement. La restriction ne fait que réduire : une norme inactive ou non accessible n'est
+     * pas ajoutée, une norme inconnue ne retient rien. Une liste vide ne change rien (revue sans
+     * rattachement, rapport sans norme choisie). L'état précédent est toujours rétabli.
+     *
+     * @template T
+     * @param list<string> $standards
+     * @param callable(): T $callback
+     * @return T
+     */
+    public static function withinStandards(array $standards, callable $callback): mixed
+    {
+        if ($standards === []) {
+            return $callback();
+        }
+        $standards = StandardRules::normalize($standards);
+        $saved = self::$focus;
+        self::$focus = $saved === null ? $standards : array_values(array_intersect($saved, $standards));
+        try {
+            return $callback();
+        } finally {
+            self::$focus = $saved;
+        }
     }
 
     /**

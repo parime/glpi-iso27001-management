@@ -19,7 +19,20 @@
 {% if buttons is defined and buttons is not empty %}
    <div class="d-flex justify-content-end mb-2 gap-2">
       {% for b in buttons %}
+         {# Issue #1505 (lot 3) : bouton à choix (b.menu : liste de {url, label}), par exemple un
+            rapport par norme. #}
+         {% if b.menu is defined and b.menu is not empty %}
+            <div class="btn-group">
+               <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="ti {{ b.icon }} me-1"></i>{{ b.label }}</button>
+               <ul class="dropdown-menu dropdown-menu-end">
+                  {% for entry in b.menu %}
+                     <li><a class="dropdown-item" href="{{ entry.url }}"{% if b.new_tab ?? false %} target="_blank"{% endif %}>{{ entry.label }}</a></li>
+                  {% endfor %}
+               </ul>
+            </div>
+         {% else %}
          <a href="{{ b.url }}" class="btn btn-outline-secondary btn-sm"{% if b.new_tab ?? false %} target="_blank"{% endif %}><i class="ti {{ b.icon }} me-1"></i>{{ b.label }}</a>
+         {% endif %}
       {% endfor %}
    </div>
 {% endif %}

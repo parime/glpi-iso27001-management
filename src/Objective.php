@@ -77,7 +77,9 @@ class Objective extends ObjectiveBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS objective', 'ISMS objectives', $nb, 'grcmanager');
+        // Issue #1505 (lot 3) : nom neutre, commun aux normes ; contexte distinct du « Objective » seul
+        // déjà traduit (colonnes des tableaux).
+        return _nx('management system', 'Objective', 'Objectives', $nb, 'grcmanager');
     }
 
     public static function getIcon()

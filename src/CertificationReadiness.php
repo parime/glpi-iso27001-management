@@ -184,11 +184,41 @@ class CertificationReadiness extends CommonGLPI
     }
 
     /**
-     * Titre et attendu de chaque étape, avec nos mots (pas le texte de la norme).
+     * Titre et attendu de chaque étape, avec nos mots (pas le texte de la norme). Issue #1505 (lot 3) :
+     * sans ISO 27001 ($isms faux), les étapes communes parlent du système de management, sans
+     * mention de la sécurité de l'information.
      *
      * @return array<string, array{title: string, expected: string, icon: string}>
      */
-    public static function getStepTexts(): array
+    public static function getStepTexts(bool $isms = true): array
+    {
+        $texts = self::ismsStepTexts();
+        if ($isms) {
+            return $texts;
+        }
+        $texts['scope']['title'] = __('Define the scope of the management system', 'grcmanager');
+        $texts['policy']['title'] = __('Approve the policy of the management system', 'grcmanager');
+        $texts['policy']['expected'] = __(
+            'Have management approve the policy and set the date of its next review.',
+            'grcmanager'
+        );
+        $texts['objectives']['title'] = __('Set measurable objectives', 'grcmanager');
+        $texts['objectives']['expected'] = __(
+            'Define objectives with an owner and a target, and record measurements to show their progress.',
+            'grcmanager'
+        );
+        $texts['awareness']['expected'] = __(
+            'Deliver training and awareness sessions, and make sure the people concerned have completed them.',
+            'grcmanager'
+        );
+
+        return $texts;
+    }
+
+    /**
+     * @return array<string, array{title: string, expected: string, icon: string}>
+     */
+    private static function ismsStepTexts(): array
     {
         return [
             'scope'             => [
@@ -327,15 +357,29 @@ class CertificationReadiness extends CommonGLPI
      * @return array{steps: list<array<string, mixed>>, phases: list<array<string, mixed>>,
      *     plan: array<string, mixed>, summary: array<string, mixed>}
      */
-    public static function report(?string $today = null): array
+    public static function report(?string $today = null, string $standard = ''): array
+    {
+        // Issue #1505 (lot 3) : préparation d'une norme choisie (StandardReportFilter) : ses étapes,
+        // son indicateur, et les objets communs de cette norme et sans rattachement.
+        return StandardReportFilter::within($standard, static fn (): array => self::build($today, $standard));
+    }
+
+    /**
+     * @return array{steps: list<array<string, mixed>>, phases: list<array<string, mixed>>,
+     *     plan: array<string, mixed>, summary: array<string, mixed>}
+     */
+    private static function build(?string $today, string $chosen): array
     {
         $today ??= substr((string) (Session::getCurrentTime() ?? date('Y-m-d H:i:s')), 0, 10);
         $settings = self::getSettings();
         // Issue #1566 : étapes d'ISO 27001 seulement si elle est active ; un indicateur par norme.
         $active = ActiveStandards::all();
+        if ($chosen !== '') {
+            $active = array_values(array_intersect($active, [$chosen]));
+        }
         $visible = Rules::visibleSteps($active);
         $evaluations = self::evaluate($today, $settings, $visible);
-        $texts = self::getStepTexts();
+        $texts = self::getStepTexts(in_array(StandardRules::ISO27001, $active, true));
         $styles = self::getStatusStyles();
         $declared = self::declaredStatuses();
         $statuses = array_map(static fn (array $e): string => $e['status'], $evaluations);
@@ -373,6 +417,7 @@ class CertificationReadiness extends CommonGLPI
                 'facts'        => $evaluation['facts'],
                 'links'        => $evaluation['links'],
                 'requirements' => $requirements['total'] > 0 && IsmsRequirement::canView()
+                    && StandardRights::has(StandardRules::ISO27001)
                     ? sprintf(
                         __('Declared requirements: %1$d of %2$d compliant', 'grcmanager'),
                         $requirements['compliant'],
@@ -422,6 +467,8 @@ class CertificationReadiness extends CommonGLPI
             'plan'      => $plan,
             'standards' => $standards,
             'iso27001'  => in_array(StandardRules::ISO27001, $active, true),
+            'standard'  => $chosen,
+            'standard_label' => StandardReportFilter::label($chosen),
             'summary' => [
                 'score'     => $score,
                 'color'     => Rules::color($score),
@@ -922,7 +969,7 @@ class CertificationReadiness extends CommonGLPI
             return self::locked();
         }
         $facts = [
-            sprintf(__('ISMS functions: %d', 'grcmanager'), $summary['functions']),
+            sprintf(__('Functions of the management system: %d', 'grcmanager'), $summary['functions']),
             sprintf(__('Functions without required competences: %d', 'grcmanager'), $summary['without_requirements']),
         ];
         if ($summary['without_holders'] !== null) {
@@ -1259,7 +1306,7 @@ class CertificationReadiness extends CommonGLPI
     public static function settingsData(): array
     {
         $settings = self::getSettings();
-        $texts = self::getStepTexts();
+        $texts = self::getStepTexts(ActiveStandards::isActive(StandardRules::ISO27001));
         $steps = [];
         $number = 0;
         foreach (array_keys(Rules::STEPS) as $key) {

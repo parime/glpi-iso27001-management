@@ -48,7 +48,7 @@ class ObjectiveMeasurement extends ObjectiveMeasurementBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS objective measurement', 'ISMS objective measurements', $nb, 'grcmanager');
+        return _n('Objective measurement', 'Objective measurements', $nb, 'grcmanager');
     }
 
     public static function getIcon()

@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Install\ArchivedReportRightsTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards as Cards;
 use GlpiPlugin\Grcmanager\Services\Review\ManagementReviewDossierRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
 use User;
@@ -48,6 +49,9 @@ use User;
  * peut lire la revue ET chacune des parties qu'il contient (risques, audits, incidents...), car il est
  * calculé avec les droits de la personne qui l'a généré ; ses chiffres sont limités au périmètre de
  * la revue (son entité et ses sous-entités).
+ * Issue #1505 (lot 3) : une revue rattachée à des normes ne reprend que les objets de ces normes et
+ * ceux sans rattachement (withinReviewStandards()) ; sans ISO 27001 parmi elles, les sections propres
+ * au SMSI sont absentes. Une revue sans rattachement garde le périmètre des normes de la session.
  * Rien n'est modifié dans les registres : le dossier ne fait que lire.
  */
 class ManagementReviewDossier extends CommonGLPI
@@ -115,7 +119,7 @@ class ManagementReviewDossier extends CommonGLPI
                 'summary' => __('Internal audits completed during the period and what they found.', 'grcmanager'),
             ],
             'objectives'       => [
-                'title'   => __('Information security objectives', 'grcmanager'),
+                'title'   => __('Objectives', 'grcmanager'),
                 'summary' => __('Status of each objective and its latest measurement in the period.', 'grcmanager'),
             ],
             'risks'            => [
@@ -176,7 +180,9 @@ class ManagementReviewDossier extends CommonGLPI
         );
         $labels = self::getSectionLabels();
         $sections = [];
-        foreach (Rules::SECTIONS as $key => [$clause, $icon]) {
+        // Issue #1505 (lot 3) : sections des normes de la revue.
+        $keys = self::withinReviewStandards($item, static fn (): array => self::sections());
+        foreach ($keys as $key => [$clause, $icon]) {
             $sections[] = ['clause' => $clause, 'icon' => $icon] + $labels[$key];
         }
 
@@ -187,6 +193,7 @@ class ManagementReviewDossier extends CommonGLPI
             'action_url'      => ManagementReviewAction::getFormURL(),
             'period'          => $period,
             'sections'        => $sections,
+            'standards'       => self::standardLabels($item),
             'dossiers'        => self::history($reviewId),
             'actions'         => $actions,
             'summary'         => Rules::actionSummary($actions, date('Y-m-d')),
@@ -251,9 +258,54 @@ class ManagementReviewDossier extends CommonGLPI
     public static function collect(ManagementReview $review, string $start, string $end): array
     {
         // Issue #1554 : chiffres et listes limités au périmètre de la revue, pas à toute la session.
+        // Issue #1505 (lot 3) : et aux normes de la revue.
         return self::withinReviewPerimeter(
             $review,
-            static fn (): array => self::collectInScope($review, $start, $end)
+            static fn (): array => self::withinReviewStandards(
+                $review,
+                static fn (): array => self::collectInScope($review, $start, $end)
+            )
+        );
+    }
+
+    /**
+     * Issue #1505 (lot 3) : appelle $callback avec les normes de la session limitées à celles de la
+     * revue (StandardRights::withinStandards()) : cartes, listes et calculs ne reprennent que les
+     * objets de ces normes et ceux sans rattachement. Revue sans rattachement : rien ne change.
+     *
+     * @template T
+     * @param callable(): T $callback
+     * @return T
+     */
+    public static function withinReviewStandards(ManagementReview $review, callable $callback): mixed
+    {
+        return StandardRights::withinStandards(
+            ItemStandard::of(ManagementReview::class, (int) $review->getID()),
+            $callback
+        );
+    }
+
+    /**
+     * Issue #1505 (lot 3) : sections du dossier pour les normes en cours (dans withinReviewStandards()) ;
+     * celles du SMSI seulement avec l'accès à ISO 27001.
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    private static function sections(): array
+    {
+        return Rules::sectionsFor(StandardRights::has(StandardRules::ISO27001));
+    }
+
+    /**
+     * Issue #1505 (lot 3) : libellés des normes de la revue (vide sans rattachement).
+     *
+     * @return list<string>
+     */
+    public static function standardLabels(ManagementReview $review): array
+    {
+        return array_map(
+            static fn (string $standard): string => ActiveStandards::label($standard),
+            ItemStandard::of(ManagementReview::class, (int) $review->getID())
         );
     }
 
@@ -316,7 +368,7 @@ class ManagementReviewDossier extends CommonGLPI
             'improvement'      => static fn (): ?array => self::improvement($start, $end),
         ];
         $sections = [];
-        foreach (Rules::SECTIONS as $key => [$clause, $icon]) {
+        foreach (self::sections() as $key => [$clause, $icon]) {
             $data = $builders[$key]();
             $sections[] = [
                 'key'      => $key,
@@ -347,6 +399,7 @@ class ManagementReviewDossier extends CommonGLPI
             'period'    => ['start' => Html::convDate($start), 'end' => Html::convDate($end)],
             'perimeter' => Dropdown::getDropdownName(Entity::getTable(), $entityId)
                 . ($recursive ? ' ' . __('(and sub-entities)', 'grcmanager') : ''),
+            'standards' => self::standardLabels($review),
             'author'    => getUserName((int) Session::getLoginUserID()),
             'sections'  => $sections,
         ];

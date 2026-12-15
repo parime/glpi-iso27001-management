@@ -46,11 +46,29 @@ final class ManagementReviewDossierRules
         'improvement'      => ['9.3.2 g', 'ti-trending-up'],
     ];
 
+    /**
+     * Issue #1505 (lot 3) : sections propres au SMSI (indicateurs de risque et incidents de sécurité,
+     * risques, SoA, maturité et cohérence du SMSI), absentes d'une revue dont les normes ne
+     * comprennent pas ISO 27001.
+     */
+    public const ISMS_SECTIONS = ['measurement', 'risks', 'soa', 'improvement'];
+
     /** Période par défaut sans revue précédente : douze mois avant la fin. */
     public const DEFAULT_MONTHS = 12;
 
     /** Longueur maximale d'une action créée à partir d'une ligne de décision. */
     public const MAX_ACTION_LENGTH = 1000;
+
+    /**
+     * Issue #1505 (lot 3) : sections du dossier (clé => [repère, icône]), sans celles du SMSI quand
+     * $isms est faux.
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    public static function sectionsFor(bool $isms): array
+    {
+        return $isms ? self::SECTIONS : array_diff_key(self::SECTIONS, array_flip(self::ISMS_SECTIONS));
+    }
 
     /**
      * Période proposée : de la revue précédente (exclue la veille, incluse le jour même) jusqu'à la

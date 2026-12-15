@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
  * Encadré « À quoi sert cette page ? » en tête de chaque écran du menu GRC & Conformité : ce
@@ -559,14 +560,16 @@ class PageHelp
             ],
             'contextitem' => [
                 'purpose'   => __(
-                    'The context of the organization: the internal and external issues that affect information '
-                        . 'security, and the interested parties with their expectations and what the ISMS retains.',
+                    'The context of the organization: the internal and external issues that affect the management '
+                        . 'system, and the interested parties with their expectations and what the management system '
+                        . 'retains.',
                     'grcmanager'
                 ),
                 'expected'  => __(
-                    'List the issues and the interested parties, decide for each one whether the ISMS retains it, '
-                        . 'link the related risks, obligations and controls, answer the climate change question, and '
-                        . 'review each item at least once a year. Use the export of the list for the auditor.',
+                    'List the issues and the interested parties, decide for each one whether the management system '
+                        . 'retains it, link the related risks, obligations and controls, answer the climate change '
+                        . 'question, and review each item at least once a year. Use the export of the list for the '
+                        . 'auditor.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO/IEC 27001, clauses 4.1 and 4.2', 'grcmanager'),
@@ -1229,6 +1232,12 @@ class PageHelp
         $text = self::texts()[$page] ?? null;
         if ($text === null) {
             return;
+        }
+        // Issue #1505 (lot 3) : une référence aux articles d'ISO/IEC 27001 n'est montrée qu'avec l'accès au SMSI
+        // (une installation ISO 9001 seule ne lit pas de renvoi à la norme du SMSI).
+        $reference = (string) ($text['reference'] ?? '');
+        if (str_contains($reference, '27001') && !StandardRights::has(StandardRules::ISO27001)) {
+            unset($text['reference']);
         }
         TemplateRenderer::getInstance()->display('@grcmanager/_page_help.html.twig', ['page' => $page] + $text);
     }

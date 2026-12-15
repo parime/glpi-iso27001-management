@@ -27,6 +27,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Capa\GapStockRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
 
@@ -75,7 +76,10 @@ class GapStockReport extends CommonGLPI
 
     public static function canArchive(): bool
     {
-        return self::canView() && (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
+        // Issue #1505 (lot 3) : l'archive est jointe aux exigences 10.1 et 10.2 du SMSI ; sans leur
+        // lecture (SMSI inactif ou non accessible), elle ne serait lisible par personne.
+        return self::canView() && (bool) Session::haveRight(self::RIGHTNAME, UPDATE)
+            && IsmsRequirement::canView();
     }
 
     /**
@@ -143,8 +147,11 @@ class GapStockReport extends CommonGLPI
      * Filtres reçus (GET), normalisés : valeur inconnue ignorée, entité hors session ignorée.
      *
      * @param array<string, mixed> $input
+     * Issue #1505 (lot 3) : norme choisie (StandardReportFilter), ignorée si elle n'est pas proposée
+     * (la page la refuse avant).
+     *
      * @return array{from: string, to: string, kind: string, severity: string, origin: string,
-     *     users_id: int, entities_id: int}
+     *     users_id: int, entities_id: int, standard: string}
      */
     public static function filters(array $input, ?string $today = null): array
     {
@@ -165,6 +172,7 @@ class GapStockReport extends CommonGLPI
             'origin'      => $pick('origin', Rules::ORIGINS),
             'users_id'    => max(0, (int) ($input['users_id'] ?? 0)),
             'entities_id' => $entityId,
+            'standard'    => StandardReportFilter::parse($input[StandardReportFilter::PARAM] ?? '') ?? '',
         ];
     }
 
@@ -179,7 +187,14 @@ class GapStockReport extends CommonGLPI
     public static function rows(array $filters, ?string $today = null): array
     {
         $today ??= date('Y-m-d');
-        $rows = array_merge(self::nonconformityRows($filters, $today), self::reviewActionRows($filters, $today));
+        // Issue #1505 (lot 3) : écarts de la norme choisie et écarts sans rattachement.
+        $rows = StandardReportFilter::within(
+            (string) ($filters['standard'] ?? ''),
+            static fn (): array => array_merge(
+                self::nonconformityRows($filters, $today),
+                self::reviewActionRows($filters, $today)
+            )
+        );
 
         return array_values(array_filter($rows, static function (array $row) use ($filters): bool {
             return ($filters['kind'] === '' || $row['kind'] === $filters['kind'])
@@ -356,6 +371,7 @@ class GapStockReport extends CommonGLPI
             'labels'         => [
                 'kinds'      => self::kindLabels(),
                 'origins'    => self::originLabels(),
+                'origin_filter' => self::originFilterLabels(),
                 'severities' => $severities,
                 'ages'       => self::ageLabels(),
                 'entities'   => $entities,
@@ -368,7 +384,24 @@ class GapStockReport extends CommonGLPI
                 $filters['from'],
                 $filters['to']
             ),
+            'standard_label' => StandardReportFilter::label((string) ($filters['standard'] ?? '')),
         ];
+    }
+
+    /**
+     * Issue #1505 (lot 3) : origines proposées par le filtre ; « Incident de sécurité » seulement
+     * avec l'accès au SMSI (une installation sans SMSI n'en a pas).
+     *
+     * @return array<string, string>
+     */
+    private static function originFilterLabels(): array
+    {
+        $labels = self::originLabels();
+        if (!StandardRights::has(StandardRules::ISO27001)) {
+            unset($labels[Rules::ORIGIN_INCIDENT]);
+        }
+
+        return $labels;
     }
 
     /**
@@ -407,6 +440,7 @@ class GapStockReport extends CommonGLPI
             'from' => $filters['from'], 'to' => $filters['to'], 'kind' => $filters['kind'],
             'severity' => $filters['severity'], 'origin' => $filters['origin'],
             'users_id' => $filters['users_id'] ?: '', 'entities_id' => $filters['entities_id'] ?: '',
+            StandardReportFilter::PARAM => $filters['standard'],
         ], static fn ($v): bool => $v !== ''));
         TemplateRenderer::getInstance()->display('@grcmanager/gap_stock.html.twig', $data + [
             'url'          => self::getSearchURL(),
@@ -414,6 +448,7 @@ class GapStockReport extends CommonGLPI
             'can_archive'  => self::canArchive(),
             'entity_options' => self::entityOptions(),
             'clauses'      => implode(', ', self::CLAUSES),
+            'standard_choice' => StandardReportFilter::view($filters['standard']),
         ]);
     }
 
@@ -529,7 +564,8 @@ class GapStockReport extends CommonGLPI
                 Html::convDate(date('Y-m-d')),
                 $filters['from'],
                 $filters['to']
-            ),
+            ) . (($filters['standard'] ?? '') !== ''
+                ? ' - ' . StandardReportFilter::label((string) $filters['standard']) : ''),
             // Noms des responsables d'une seule entité : pas de récursivité.
             'entities_id'   => $entityId,
             'is_recursive'  => 0,
@@ -550,6 +586,7 @@ class GapStockReport extends CommonGLPI
                 'entities_id' => $entityId,
                 'from'        => $filters['from'],
                 'to'          => $filters['to'],
+                'standard'    => $filters['standard'] ?? '',
             ]);
         }
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;

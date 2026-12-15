@@ -22,6 +22,8 @@
 {% set done_width = evaluated > 0 ? (summary.counts.done * 100 / evaluated)|round : 0 %}
 {% set partial_width = evaluated > 0 ? (summary.counts.partial * 100 / evaluated)|round : 0 %}
 <div class="container-fluid my-2 grcmanager-audits" id="grc-readiness">
+   {# Issue #1505 (lot 3) : préparation d'une norme choisie (à partir de deux normes accessibles). #}
+   {{ include('@grcmanager/_standard_report_choice.html.twig') }}
    <div class="row g-3">
       <div class="col-md-6 col-xl-4">
          <div class="card h-100">

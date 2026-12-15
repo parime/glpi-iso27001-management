@@ -92,3 +92,33 @@ Les indicateurs calculés suivent la même règle : score de maturité, prépara
 contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui
 n'en ont aucune. Un responsable qualité seul n'y voit donc pas compter un audit ou une
 non-conformité rattachés uniquement au SMSI.
+
+## Revue de direction et rapports par norme
+
+Une revue de direction rattachée à une ou plusieurs normes (onglet **Normes** de la revue) prépare
+son dossier pour ces normes seulement. L'onglet **Dossier préparatoire** affiche les normes de la
+revue ; le PDF archivé, le diaporama PowerPoint, les actions des revues précédentes et la liste
+**Objectifs examinés** du formulaire ne reprennent que les objets de ces normes, plus ceux sans
+rattachement, toujours dans la limite de vos droits et des entités de la revue. Sans ISO/IEC 27001
+parmi les normes de la revue, les sections propres au SMSI (indicateurs de risque et incidents de
+sécurité, risques, Déclaration d'applicabilité, maturité et cohérence) n'y figurent pas. Une revue
+sans rattachement garde le dossier habituel.
+
+Trois rapports se font aussi pour une norme choisie :
+
+- **Stock des écarts** : choisissez la **Norme** dans les filtres, puis **Appliquer** ; l'écran, les
+  exports CSV et PDF et l'archive comme preuve ne comptent plus que les écarts de cette norme et
+  ceux sans rattachement ;
+- **Préparation à la certification** : choisissez la **Norme** en haut de la page ; les étapes, le
+  score et le PDF sont ceux de cette norme (sans la SoA ni l'exercice de crise, propres au SMSI,
+  pour ISO 9001 par exemple) ;
+- **Audits** : le bouton **Export PDF** de la liste propose **Toutes mes normes** ou une norme ; le
+  rapport du programme d'audit ne reprend alors que ses audits et constats.
+
+Le choix n'apparaît qu'à partir de deux normes accessibles ; sans choix, les rapports sont
+inchangés. Une norme inactive ou à laquelle votre profil n'a pas accès est refusée.
+
+Avec ISO 9001 seule, ces écrans parlent du système de management, sans libellé propre au SMSI :
+**Objectifs**, **Objectifs examinés**, **Retenu par le système de management** dans le contexte, et
+les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit. L'encadré « À quoi sert
+cette page ? » ne renvoie plus aux articles d'ISO/IEC 27001 quand votre profil n'a pas accès au SMSI.

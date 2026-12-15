@@ -306,8 +306,12 @@ class ManagementReview extends ManagementReviewBase
         global $DB;
 
         // Issue #536, lot 3 : seuls les objectifs lisibles se choisissent ; les liens vers des
-        // objectifs hors des entités de la session sont conservés tels quels.
-        $selectable = array_keys(self::selectableObjectives());
+        // objectifs hors des entités de la session sont conservés tels quels. Issue #1505 (lot 3) :
+        // de même pour les objectifs hors des normes de la revue.
+        $selectable = array_keys(StandardRights::withinStandards(
+            ItemStandard::of(self::class, $reviewId),
+            static fn (): array => self::selectableObjectives()
+        ));
         $hidden = array_diff(self::getLinkedObjectiveIds($reviewId), $selectable);
         $DB->delete(self::OBJECTIVES_TABLE, ['plugin_grcmanager_managementreviews_id' => $reviewId]);
 
@@ -329,7 +333,8 @@ class ManagementReview extends ManagementReviewBase
     }
 
     /**
-     * Issue #536, lot 3 : objectifs des entités de la session (tous hors session).
+     * Issue #536, lot 3 : objectifs des entités de la session (tous hors session). Issue #1505
+     * (lot 3) : et des normes de la session (celles de la revue, appelé dans withinStandards()).
      *
      * @return array<int, string> id => titre
      */
@@ -342,7 +347,10 @@ class ManagementReview extends ManagementReviewBase
             $DB->request([
                 'SELECT' => ['id', 'title'],
                 'FROM'   => Objective::getTable(),
-                'WHERE'  => EntityPerimeter::criteria(Objective::getTable()),
+                'WHERE'  => array_merge(
+                    EntityPerimeter::criteria(Objective::getTable()),
+                    ItemStandard::sessionCriteria(Objective::class)
+                ),
             ]) as $row
         ) {
             $titles[(int) $row['id']] = (string) $row['title'];
@@ -479,7 +487,12 @@ class ManagementReview extends ManagementReviewBase
 
         // Issue #32 (clause 6.2/9.3) : objectifs ISMS effectivement abordés lors de cette revue.
         // Issue #536, lot 3 : objectifs des entités de la session.
-        $objectiveTitles = self::selectableObjectives();
+        // Issue #1505 (lot 3) : objectifs et contexte des normes de la revue.
+        $standards = $this->isNewID($ID) ? [] : ItemStandard::of(self::class, (int) $ID);
+        [$objectiveTitles, $context] = StandardRights::withinStandards($standards, fn (): array => [
+            self::selectableObjectives(),
+            ContextItem::canView() ? ContextItem::summary($this->previousReviewDate()) : null,
+        ]);
 
         TemplateRenderer::getInstance()->display('@grcmanager/management_review_form.html.twig', [
             'item'              => $this,
@@ -489,8 +502,7 @@ class ManagementReview extends ManagementReviewBase
             'objectives'        => $objectiveTitles,
             'linked_objectives' => $this->isNewID($ID) ? [] : self::getLinkedObjectiveIds((int) $ID),
             // Issue #608 : changements du contexte depuis la revue précédente (9.3.2 b et c).
-            'context'           => ContextItem::canView()
-                ? ContextItem::summary($this->previousReviewDate()) : null,
+            'context'           => $context,
         ]);
 
         return true;

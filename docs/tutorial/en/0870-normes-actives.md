@@ -87,3 +87,33 @@ Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001
 consistency check and the gap stock only count the items of your standards, plus those without any
 standard. A quality manager alone therefore does not see an audit or a nonconformity linked only to
 the ISMS counted there.
+
+## Management review and reports per standard
+
+A management review linked to one or more standards (**Standards** tab of the review) prepares its
+file for those standards only. The **Preparatory file** tab shows the standards of the review; the
+archived PDF, the PowerPoint slides, the actions of previous reviews and the **Objectives
+discussed** list of the form only include the items of those standards, plus those without any
+link, always within your rights and the entities of the review. Without ISO/IEC 27001 among the
+standards of the review, the ISMS sections (risk indicators and security incidents, risks,
+Statement of Applicability, maturity and consistency) are left out. A review without any link
+keeps the usual file.
+
+Three reports can also be produced for a chosen standard:
+
+- **Gap backlog**: choose the **Standard** in the filters, then **Apply**; the screen, the CSV and
+  PDF exports and the archive as evidence only count the gaps of that standard and those without
+  any link;
+- **Certification readiness**: choose the **Standard** at the top of the page; the steps, the score
+  and the PDF are those of that standard (without the SoA and the crisis exercise, specific to the
+  ISMS, for ISO 9001 for instance);
+- **Audits**: the **Export PDF** button of the list offers **All my standards** or one standard; the
+  audit programme report then only includes its audits and findings.
+
+The choice only appears with at least two accessible standards; without a choice, the reports are
+unchanged. A standard that is inactive or that your profile cannot access is refused.
+
+With ISO 9001 alone, these screens speak of the management system, with no ISMS-specific label:
+**Objectives**, **Objectives discussed**, **Retained by the management system** in the context,
+and Annex A controls are no longer offered on an audit form. The "What is this page for?" box no
+longer refers to ISO/IEC 27001 clauses when your profile cannot access the ISMS.
