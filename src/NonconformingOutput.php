@@ -103,7 +103,7 @@ class NonconformingOutput extends NonconformingOutputBase
         return [
             Rules::STATUS_OPEN    => __('Open, decision expected', 'grcmanager'),
             Rules::STATUS_DECIDED => __('Decided, treatment in progress', 'grcmanager'),
-            Rules::STATUS_CLOSED  => __('Closed', 'grcmanager'),
+            Rules::STATUS_CLOSED  => __('Closed, treated', 'grcmanager'),
         ];
     }
 

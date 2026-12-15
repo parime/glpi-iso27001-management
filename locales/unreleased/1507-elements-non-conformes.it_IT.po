@@ -12,6 +12,9 @@ msgstr "Verificare l'impatto sulle misurazioni già effettuate"
 msgid "Choose a nonconformity you can view."
 msgstr "Scegliete una non conformità che potete consultare."
 
+msgid "Closed, treated"
+msgstr "Chiuso, trattato"
+
 msgid "Concession or acceptance by the customer"
 msgstr "Deroga o accettazione da parte del cliente"
 

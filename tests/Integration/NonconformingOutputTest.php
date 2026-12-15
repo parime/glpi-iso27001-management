@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Quality\NonconformingOutputRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\StandardRights;
+use Notification;
 use NotificationTarget;
 use Peripheral;
 use Profile;
@@ -110,7 +111,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
     }
 
     /** @param array<string, mixed> $input */
-    private function output(array $input = []): NonconformingOutput
+    private function newOutput(array $input = []): NonconformingOutput
     {
         $item = new NonconformingOutput();
         $id = (int) $item->add($input + ['name' => 'Lot de badges fictif 1507', 'entities_id' => 0]);
@@ -122,7 +123,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
 
     public function testQualityRightStandardAccessAndActiveStandardAreAllRequired(): void
     {
-        $output = $this->output();
+        $output = $this->newOutput();
         $nc = new Nonconformity();
         $ncId = (int) $nc->add(['title' => 'NC fictive 1507 l5', 'entities_id' => 0]);
         $this->assertTrue($output->update(['id' => (int) $output->getID(), 'nonconformities_id' => $ncId]));
@@ -187,7 +188,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse($item->add(['name' => 'Clos direct', 'status' => Rules::STATUS_CLOSED]));
         $this->assertFalse($item->add(['name' => 'Decide incomplet', 'status' => Rules::STATUS_DECIDED]));
 
-        $output = $this->output([
+        $output = $this->newOutput([
             'quantity' => ' 20 unites ', 'decision' => 'unknown', 'itemtype' => 'User', 'items_id' => 2,
             'status' => 'bogus', 'detection_date' => '',
         ]);
@@ -214,7 +215,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
         // Dérogation sans justification ni client informé : refusée.
         $concession = [
             'id' => $id, 'status' => Rules::STATUS_DECIDED, 'decision' => Rules::DECISION_CONCESSION,
-            'decision_date' => '2026-03-09',
+            'decision_date' => '2026-03-10',
         ];
         $this->assertFalse($output->update($concession));
         $this->assertTrue($output->update(
@@ -238,7 +239,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
     {
         $software = new Software();
         $softwareId = (int) $software->add(['name' => 'Logiciel fictif 1507', 'entities_id' => 0]);
-        $output = $this->output(['itemtype' => Software::class, 'items_id' => $softwareId]);
+        $output = $this->newOutput(['itemtype' => Software::class, 'items_id' => $softwareId]);
         $this->assertSame(Software::class, $output->fields['itemtype']);
         $linked = NonconformingOutput::linkedItem(Software::class, $softwareId);
         $this->assertNotNull($linked);
@@ -248,7 +249,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
 
         // Élément non lisible : lien ignoré.
         $this->grant([Software::$rightname => 0]);
-        $hidden = $this->output(['itemtype' => Software::class, 'items_id' => $softwareId]);
+        $hidden = $this->newOutput(['itemtype' => Software::class, 'items_id' => $softwareId]);
         $this->assertSame(0, (int) $hidden->fields['items_id']);
         $this->assertNotContains(Software::class, NonconformingOutput::readableItemtypes());
         $this->grant([]);
@@ -274,7 +275,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
 
     public function testANonconformityIsCreatedOnceAndShowsTheOutput(): void
     {
-        $output = $this->output([
+        $output = $this->newOutput([
             'quantity' => 'Lot 14', 'description' => 'Badges mal imprimes', 'users_id_decision' => $this->decider(),
         ]);
         $this->assertTrue($output->canCreateNonconformity());
@@ -305,7 +306,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('Badges mal imprimes', $html);
 
         // Sans le droit de créer une non-conformité, rien n'est créé.
-        $other = $this->output();
+        $other = $this->newOutput();
         $this->grant([SectionRights::IMPROVEMENT => READ]);
         $this->assertFalse($other->canCreateNonconformity());
         $this->assertSame(0, $other->createNonconformity());
@@ -315,8 +316,8 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
     {
         $entityA = $this->createTestEntity(0, 'PHPUnit 1507 l5 A ' . bin2hex(random_bytes(3)));
         $entityB = $this->createTestEntity(0, 'PHPUnit 1507 l5 B ' . bin2hex(random_bytes(3)));
-        $inA = $this->output(['name' => 'Sortie A', 'entities_id' => $entityA]);
-        $this->output(['name' => 'Sortie B', 'entities_id' => $entityB]);
+        $inA = $this->newOutput(['name' => 'Sortie A', 'entities_id' => $entityA]);
+        $this->newOutput(['name' => 'Sortie B', 'entities_id' => $entityB]);
         $nc = new Nonconformity();
         $ncId = (int) $nc->add(['title' => 'NC commune 1507', 'entities_id' => 0, 'is_recursive' => 1]);
         global $DB;
@@ -395,12 +396,13 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
         ob_start();
         (new NonconformingOutput())->showForm(-1, ['from_calibration' => $bad]);
         $this->assertStringContainsString('Balance fictive l5', (string) ob_get_clean());
-        $output = $this->output($preset);
+        $output = $this->newOutput($preset);
         $this->assertSame($bad, (int) $output->fields['calibrationrecords_id']);
         ob_start();
         $output->showForm((int) $output->getID());
         $this->assertStringContainsString('ti-ruler-measure', (string) ob_get_clean());
-        $this->assertSame(0, (int) $this->output(['calibrationrecords_id' => $good])->fields['calibrationrecords_id']);
+        $fromGood = $this->newOutput(['calibrationrecords_id' => $good]);
+        $this->assertSame(0, (int) $fromGood->fields['calibrationrecords_id']);
 
         // Sans la lecture des périphériques : rien n'est prérempli.
         $this->grant([Peripheral::$rightname => 0]);
@@ -420,7 +422,7 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
         $entityA = $this->createTestEntity(0, 'PHPUnit 1507 l5 notif A ' . bin2hex(random_bytes(3)));
         $entityB = $this->createTestEntity(0, 'PHPUnit 1507 l5 notif B ' . bin2hex(random_bytes(3)));
         $allowed = $this->decider($entityA);
-        $output = $this->output([
+        $output = $this->newOutput([
             'entities_id' => $entityA, 'users_id_decision' => $allowed, 'quantity' => 'Lot 7',
         ]);
         $noQuality = $this->person([StandardRights::ISO9001 => READ], $entityA);
@@ -443,7 +445,10 @@ final class NonconformingOutputTest extends GrcmanagerIntegrationTestCase
 
         // Personne habilitée désignée : cible propre au plugin.
         $target->addAdditionalTargets($event);
-        $target->addSpecificTargets(['items_id' => NotificationTargetNonconformingOutput::TARGET_DECIDER], []);
+        $this->assertArrayHasKey(
+            Notification::USER_TYPE . '_' . NotificationTargetNonconformingOutput::TARGET_DECIDER,
+            $target->notification_targets
+        );
 
         $this->assertTrue(ActiveStandards::save([StandardRules::ISO27001]));
         $this->assertFalse(NotificationTargetNonconformingOutput::canReceive($allowed, $output->fields));
