@@ -9,5 +9,5 @@ msgstr "Only concerns %s, not the system of these machines"
 msgid "Set aside: does not apply to the machines concerned"
 msgstr "Set aside: does not apply to the machines concerned"
 
-msgid "Some vulnerabilities only concern the software on another operating system: NVD describes them, for example, for the Linux or macOS edition only, while every machine concerned runs Windows. They are not counted above either. A machine whose operating system is unknown keeps the vulnerability, as a precaution."
-msgstr "Some vulnerabilities only concern the software on another operating system: NVD describes them, for example, for the Linux or macOS edition only, while every machine concerned runs Windows. They are not counted above either. A machine whose operating system is unknown keeps the vulnerability, as a precaution."
+msgid "Some vulnerabilities only concern the software on another operating system: NVD describes them, for example, for the Linux or macOS edition only, while every machine concerned runs Windows. They are not counted above. A machine whose operating system is unknown keeps the vulnerability, as a precaution."
+msgstr "Some vulnerabilities only concern the software on another operating system: NVD describes them, for example, for the Linux or macOS edition only, while every machine concerned runs Windows. They are not counted above. A machine whose operating system is unknown keeps the vulnerability, as a precaution."
