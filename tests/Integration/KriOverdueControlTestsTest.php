@@ -12,6 +12,7 @@ use GlpiPlugin\Grcmanager\RiskIndicator;
 /**
  * Suite de l'issue #1585 : la source KRI « tests d'efficacité en retard » est mesurée sur le
  * périmètre du KRI (entité et sous-entités), sans dépendre de la session, et n'est plus globale.
+ * Issue #1607 : SoA héritée d'une entité mère, et pas de donnée sans SoA visible.
  * Aucune assertion ne dépend de la langue.
  */
 final class KriOverdueControlTestsTest extends GrcmanagerIntegrationTestCase
@@ -43,13 +44,18 @@ final class KriOverdueControlTestsTest extends GrcmanagerIntegrationTestCase
     /**
      * Mesure fictive de la SoA de l'entité, avec un dernier test dont la prochaine échéance est donnée.
      */
-    private function testedControl(int $entityId, string $code, string $nextTest, string $applicability = 'yes'): int
-    {
+    private function testedControl(
+        int $entityId,
+        string $code,
+        string $nextTest,
+        string $applicability = 'yes',
+        int $recursive = 0
+    ): int {
         global $DB;
 
         $DB->insert(Control::getTable(), [
             'entities_id'           => $entityId,
-            'is_recursive'          => 0,
+            'is_recursive'          => $recursive,
             'code'                  => $code,
             'theme'                 => 'organizational',
             'applicability'         => $applicability,
@@ -82,7 +88,7 @@ final class KriOverdueControlTestsTest extends GrcmanagerIntegrationTestCase
 
         $this->assertSame(2, RiskIndicator::overdueControlTests(RiskIndicator::perimeter($parent)));
         $this->assertSame(1, RiskIndicator::overdueControlTests(RiskIndicator::perimeter($child)));
-        $this->assertSame(0, RiskIndicator::overdueControlTests([]));
+        $this->assertNull(RiskIndicator::overdueControlTests([]));
         $this->assertSame([], ControlTest::scheduleIn([]));
 
         // Sans session (tâche planifiée) : chaque KRI mesure son propre périmètre.
@@ -92,6 +98,49 @@ final class KriOverdueControlTestsTest extends GrcmanagerIntegrationTestCase
             $kri->fields = ['source' => 'overdue_control_tests', 'entities_id' => $entityId];
             $this->assertSame($expected, $kri->computeSourceValue());
         }
+    }
+
+    /**
+     * Issue #1607 : une sous-entité sans SoA propre suit la SoA de sa mère (mesures récursives) ;
+     * sans mesure visible de cette SoA, pas de donnée plutôt qu'un 0 rassurant.
+     */
+    public function testChildWithoutOwnSoaFollowsTheInheritedSoa(): void
+    {
+        $parent = $this->createTestEntity(0, 'PHPUnit KRI SoA mère ' . random_int(1000, 9999));
+        $child = $this->createTestEntity($parent, 'PHPUnit KRI SoA fille ' . random_int(1000, 9999));
+        $overdue = date('Y-m-d', strtotime('-1 month'));
+        $this->testedControl($parent, 'A.5.1', $overdue, 'yes', 1);
+        $this->testedControl($parent, 'A.5.2', date('Y-m-d', strtotime('+6 months')), 'yes', 1);
+        // Mesure non récursive de la mère : invisible depuis la fille, jamais comptée pour elle.
+        $this->testedControl($parent, 'A.5.3', $overdue);
+        EntityPerimeter::reset();
+
+        $this->assertFalse(EntityPerimeter::hasOwnSoa($child));
+        $this->assertSame(2, RiskIndicator::overdueControlTests(RiskIndicator::perimeter($parent)));
+        $this->assertSame(1, RiskIndicator::overdueControlTests(RiskIndicator::perimeter($child)));
+
+        // Sans session (tâche planifiée) : même valeur pour le KRI de la fille.
+        unset($_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']);
+        $kri = new RiskIndicator();
+        $kri->fields = ['source' => 'overdue_control_tests', 'entities_id' => $child];
+        $this->assertSame(1.0, $kri->computeSourceValue());
+    }
+
+    public function testNoVisibleInheritedSoaGivesNoValue(): void
+    {
+        $parent = $this->createTestEntity(0, 'PHPUnit KRI SoA privée ' . random_int(1000, 9999));
+        $child = $this->createTestEntity($parent, 'PHPUnit KRI SoA vide ' . random_int(1000, 9999));
+        $this->testedControl($parent, 'A.5.1', date('Y-m-d', strtotime('-1 month')));
+        EntityPerimeter::reset();
+
+        $this->assertSame(1, RiskIndicator::overdueControlTests(RiskIndicator::perimeter($parent)));
+        $this->assertNull(RiskIndicator::overdueControlTests(RiskIndicator::perimeter($child)));
+
+        unset($_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']);
+        $kri = new RiskIndicator();
+        $kri->fields = ['source' => 'overdue_control_tests', 'entities_id' => $child];
+        $this->assertNull($kri->computeSourceValue());
+        $this->assertFalse($kri->measure());
     }
 
     public function testDashboardScheduleStillFollowsTheSessionEntities(): void
