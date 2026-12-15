@@ -203,7 +203,8 @@ class GapStockReport extends CommonGLPI
             return [];
         }
         $hasClosed = $DB->fieldExists($table, 'date_closed');
-        $where = EntityPerimeter::criteria($table);
+        // Issue #1598 : entités et normes de la session.
+        $where = ItemStandard::perimeter(Nonconformity::class, $table);
         if ($filters['entities_id'] > 0) {
             $where[] = ["$table.entities_id" => $filters['entities_id']];
         }
@@ -268,7 +269,8 @@ class GapStockReport extends CommonGLPI
         if (!$DB->tableExists($table)) {
             return [];
         }
-        $where = EntityPerimeter::criteria($reviews);
+        // Issue #1598 : actions des revues des entités et des normes de la session.
+        $where = ItemStandard::perimeter(ManagementReview::class, $reviews);
         if ($filters['entities_id'] > 0) {
             $where[] = ["$reviews.entities_id" => $filters['entities_id']];
         }
