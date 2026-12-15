@@ -20,6 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
 use Glpi\DBAL\QueryExpression;
+use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\ManagementReview;
+use GlpiPlugin\Grcmanager\Objective;
+use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskSearchCriteria;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
@@ -393,7 +397,13 @@ final class DashboardCardService
             'WHERE' => array_merge([
                 'status'       => ['open', 'in_progress'],
                 'finding_type' => 'nonconformity',
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities')),
+            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities'), [
+                // Issue #1529 : non-conformités des normes de la session.
+                \GlpiPlugin\Grcmanager\ItemStandard::criteria(
+                    \GlpiPlugin\Grcmanager\Nonconformity::class,
+                    'glpi_plugin_grcmanager_nonconformities'
+                ),
+            ]),
         ])->current()['c'];
 
         return [
@@ -420,7 +430,13 @@ final class DashboardCardService
                 'status' => ['NOT IN', ['closed', 'verified']],
                 new QueryExpression('due_date IS NOT NULL'),
                 new QueryExpression('due_date < CURDATE()'),
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities')),
+            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_nonconformities'), [
+                // Issue #1529 : non-conformités des normes de la session.
+                \GlpiPlugin\Grcmanager\ItemStandard::criteria(
+                    \GlpiPlugin\Grcmanager\Nonconformity::class,
+                    'glpi_plugin_grcmanager_nonconformities'
+                ),
+            ]),
         ])->current()['c'];
 
         return [
@@ -443,7 +459,13 @@ final class DashboardCardService
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_audits',
             // Issue #536 : audits des entités de la session.
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_audits'),
+            // Issue #1529 : audits des normes de la session.
+            'WHERE' => array_merge(\GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_audits'), [
+                \GlpiPlugin\Grcmanager\ItemStandard::criteria(
+                    \GlpiPlugin\Grcmanager\Audit::class,
+                    'glpi_plugin_grcmanager_audits'
+                ),
+            ]),
             'GROUPBY' => 'status',
         ]);
 
@@ -548,19 +570,8 @@ final class DashboardCardService
      */
     public static function trainingCompletionRate(array $params = []): array
     {
-        global $DB;
-
-        $eligible = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['completion_status' => ['<>', 'exempted']],
-        ])->current()['c'];
-
-        $completed = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['completion_status' => 'completed'],
-        ])->current()['c'];
+        $eligible = self::countParticipations(['links.completion_status' => ['<>', 'exempted']]);
+        $completed = self::countParticipations(['links.completion_status' => 'completed']);
 
         $rate = $eligible > 0 ? (int) round(($completed / $eligible) * 100) : 0;
 
@@ -581,19 +592,8 @@ final class DashboardCardService
      */
     public static function trainingPassRate(array $params = []): array
     {
-        global $DB;
-
-        $assessed = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['assessment_result' => ['<>', 'not_applicable']],
-        ])->current()['c'];
-
-        $passed = (int) $DB->request([
-            'COUNT' => 'c',
-            'FROM'  => 'glpi_plugin_grcmanager_trainings_users',
-            'WHERE' => ['assessment_result' => 'passed'],
-        ])->current()['c'];
+        $assessed = self::countParticipations(['links.assessment_result' => ['<>', 'not_applicable']]);
+        $passed = self::countParticipations(['links.assessment_result' => 'passed']);
 
         $rate = $assessed > 0 ? (int) round(($passed / $assessed) * 100) : 0;
         $label = $params['label'] ?? __('Pass rate of assessed training sessions', 'grcmanager');
@@ -613,6 +613,29 @@ final class DashboardCardService
             'label' => $label,
             'icon' => 'ti ti-certificate',
         ];
+    }
+
+    /**
+     * Issue #1513 : participations aux formations des entités de la session (la formation porte
+     * l'entité), comme trainingOverdueRenewalCount() ; les taux ne comptent plus celles des autres
+     * entités.
+     *
+     * @param array<string, mixed> $where
+     */
+    private static function countParticipations(array $where): int
+    {
+        global $DB;
+
+        return (int) $DB->request([
+            'COUNT'      => 'c',
+            'FROM'       => 'glpi_plugin_grcmanager_trainings_users AS links',
+            'INNER JOIN' => [
+                'glpi_plugin_grcmanager_trainings AS t' => [
+                    'FKEY' => ['links' => 'plugin_grcmanager_trainings_id', 't' => 'id'],
+                ],
+            ],
+            'WHERE'      => array_merge($where, \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('t')),
+        ])->current()['c'];
     }
 
     /**
@@ -663,7 +686,8 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_managementreviews',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_managementreviews'),
+            // Issue #1592 : revues des entités et des normes de la session.
+            'WHERE' => ItemStandard::perimeter(ManagementReview::class, 'glpi_plugin_grcmanager_managementreviews'),
             'GROUPBY' => 'status',
         ]);
 
@@ -700,11 +724,12 @@ final class DashboardCardService
         $count = (int) $DB->request([
             'COUNT' => 'c',
             'FROM'  => 'glpi_plugin_grcmanager_policies',
-            'WHERE' => [
+            // Issues #1513 et #1592 : politiques des entités et des normes de la session.
+            'WHERE' => array_merge([
                 'status' => ['<>', 'archived'],
                 new QueryExpression('next_review_date IS NOT NULL'),
                 new QueryExpression('next_review_date <= DATE_ADD(CURDATE(), INTERVAL 30 DAY)'),
-            ],
+            ], ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies')),
         ])->current()['c'];
 
         return [
@@ -723,6 +748,8 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_policies',
+            // Issue #1592 : politiques des entités et des normes de la session.
+            'WHERE' => ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies'),
             'GROUPBY' => 'status',
         ]);
 
@@ -1013,7 +1040,8 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_objectives',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_objectives'),
+            // Issue #1592 : objectifs des entités et des normes de la session.
+            'WHERE' => ItemStandard::perimeter(Objective::class, 'glpi_plugin_grcmanager_objectives'),
             'GROUPBY' => 'status',
         ]);
 

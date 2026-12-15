@@ -289,6 +289,10 @@ class AuditChecklist extends CommonGLPI
         global $DB;
 
         $findings = [];
+        // Issue #1481 : titres des non-conformités, sous le droit de leur rubrique.
+        if (!Nonconformity::canView()) {
+            return $findings;
+        }
         foreach (
             $DB->request([
                 'SELECT' => ['id', 'title'],

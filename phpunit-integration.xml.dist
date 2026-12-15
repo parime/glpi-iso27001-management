@@ -3,12 +3,28 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
          bootstrap="tests/integration-bootstrap.php"
          colors="true"
-         cacheDirectory=".phpunit-integration-cache">
+         cacheDirectory=".phpunit-integration-cache"
+         defaultTestSuite="integration">
     <testsuites>
         <testsuite name="integration">
             <directory>tests/Integration</directory>
         </testsuite>
+        <!-- Issue #1501 : désinstallation puis installation complètes, vide toutes les tables du
+             plugin ; lancée à part, après la suite « integration » (option testsuite). -->
+        <testsuite name="install-cycle">
+            <directory>tests/InstallCycle</directory>
+        </testsuite>
     </testsuites>
+    <!-- Périmètre de la couverture (rapport clover du job « Installation reelle sur GLPI (Docker) »,
+         transmis à SonarQube Cloud) : même code que sonar.sources, hors front/ (pages HTTP). -->
+    <source>
+        <include>
+            <directory>src</directory>
+            <directory>inc</directory>
+            <file>setup.php</file>
+            <file>hook.php</file>
+        </include>
+    </source>
     <!-- La suite approchait la limite de 256 Mo de PHP en CLI (247 Mo sur GLPI 12) : 1 Go, comme la
          suite lancée par les contrôles de sécurité (security.yml). -->
     <php>

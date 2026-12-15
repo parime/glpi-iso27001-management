@@ -51,7 +51,7 @@ use Session;
  */
 class FrameworkAssessment extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Mesures propres du référentiel, avec leur état suivi dans le plugin. */
     public const BASIS_OWN = 'own';
@@ -287,7 +287,7 @@ class FrameworkAssessment extends CommonGLPI
 
     /**
      * Exigences actives d'un référentiel personnalisé, évaluées sur leur statut d'auto-évaluation
-     * (aucune preuve n'y est rattachée : evidence = null).
+     * dans l'évaluation que suit l'entité active (aucune preuve n'y est rattachée : evidence = null).
      *
      * @return list<array<string, mixed>>
      */
@@ -296,7 +296,9 @@ class FrameworkAssessment extends CommonGLPI
         $statuses = CustomRequirement::getStatuses();
         $url = CustomFramework::getFormURLWithID($frameworkId) . '#grcmanager-cf-requirements';
         $measures = [];
-        foreach (CustomFramework::getRequirements($frameworkId) as $row) {
+        // Issue #1500 : évaluation que suit l'entité active.
+        $rows = CustomAssessment::requirements($frameworkId, CustomAssessment::followedEntity($frameworkId));
+        foreach ($rows as $row) {
             if ((int) $row['is_removed'] === 1) {
                 continue;
             }

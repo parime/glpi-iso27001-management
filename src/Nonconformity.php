@@ -35,6 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Cve\NvdCveEnrichmentService;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Html;
 use Log;
 use PluginGrcmanagerSecurityIncident;
@@ -56,7 +57,10 @@ use Session;
  */
 class Nonconformity extends NonconformityBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    // Issue #1529 : filtré par les normes de la session (ItemStandard).
+    use StandardFilteredTrait;
+
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /**
      * GLPI notification event name (see inc/notificationtargetnonconformity.class.php and
@@ -261,6 +265,8 @@ class Nonconformity extends NonconformityBase
     /** Issue #606 : constat purgé, les lignes de grille qui le citaient restent sans lien. */
     public function cleanDBonPurge()
     {
+        // Issue #1529 : rattachements aux normes.
+        ItemStandard::forget(static::class, (int) $this->getID());
         AuditChecklist::unlinkFinding($this->getID());
         PhysicalSecurityCheck::unlinkFinding($this->getID());
         MaturityAssessment::unlinkFinding($this->getID());

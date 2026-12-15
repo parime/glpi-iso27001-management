@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.110.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.111.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -68,6 +68,9 @@ function plugin_init_grcmanager(): void
     if (!Plugin::isPluginActive('grcmanager')) {
         return;
     }
+
+    // Issue #1600 : droits du plugin relus sans reconnexion (droit nouveau, ajouté ou retiré).
+    \GlpiPlugin\Grcmanager\SessionRightsRefresh::apply();
 
     // Issue #1317 : un lien direct vers un onglet d'une fiche du plugin (`forcetab`) ouvrait
     // l'onglet principal ; le cœur range l'onglet demandé sous un autre type (voir TabLink).
@@ -461,6 +464,11 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+    // Issue #1529 (lot C) : onglet « Normes » des objets communs à plusieurs normes.
+    Plugin::registerClass(
+        \GlpiPlugin\Grcmanager\ItemStandardTab::class,
+        ['addtabon' => \GlpiPlugin\Grcmanager\ItemStandard::ITEMTYPES]
+    );
     // Issue #1445 : onglet « Signalements du fournisseur » (lien sécurisé et déclarations reçues),
     // montré seulement quand la fonction est activée.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierReport::class, ['addtabon' => [Supplier::class]]);
@@ -575,6 +583,13 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CompetenceMatrix::class, [
         'addtabon' => [User::class, Preference::class],
     ]);
+    // Issue #1511 : le droit de signalement en libre-service vaut aussi pour les profils de
+    // l'interface simplifiée. Sans cette déclaration, GLPI (Profile::cleanProfile()) retire de leur
+    // session tout droit qui n'est pas dans sa liste : un profil Self-Service ne pourrait jamais
+    // signaler, même avec le droit coché.
+    if (!in_array(\GlpiPlugin\Grcmanager\Install\Installer::REPORT_RISK_RIGHT, Profile::$helpdesk_rights, true)) {
+        Profile::$helpdesk_rights[] = \GlpiPlugin\Grcmanager\Install\Installer::REPORT_RISK_RIGHT;
+    }
     // Issue #538 : dans l'interface simplifiée, une entrée « GRC Manager » mène l'auditeur à son
     // espace (accès en vigueur à un audit), ou la personne à ses demandes de preuves en attente.
     if (Session::getCurrentInterface() === 'helpdesk') {

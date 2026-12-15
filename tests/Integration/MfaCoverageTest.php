@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Config\Block\EntraGraphConnectorBlock;
 use GlpiPlugin\Grcmanager\Install\MfaCoverageTables;
 use GlpiPlugin\Grcmanager\MfaCoverage;
 use GlpiPlugin\Grcmanager\RiskIndicator;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphClient;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Access\MfaCoverageRules as Rules;
@@ -258,6 +259,91 @@ final class MfaCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(EntraGraphConfig::isConfigured());
     }
 
+    /**
+     * Issue #1544 : domaines UPN autorisés. Faux Microsoft Graph (réponse au format de
+     * GET /reports/authenticationMethods/userRegistrationDetails, documentation Microsoft Graph
+     * v1.0) : seuls les comptes des domaines listés sont importés ; ceux déjà importés hors du
+     * périmètre ne comptent plus dans les indicateurs.
+     */
+    public function testAllowedUpnDomainsFilterTheReadAndTheIndicators(): void
+    {
+        $inScope = $this->logins['admin_none'] . '@Exemple.TEST';
+        $subdomain = $this->logins['user_sms'] . '@filiale.exemple.test';
+        $client = new EntraGraphClient(
+            'exemple.onmicrosoft.com',
+            '11111111-2222-3333-4444-555555555555',
+            'fictif',
+            static fn (string $method): array => $method === 'POST'
+                ? ['status' => 200, 'body' => '{"access_token":"fictif"}', 'retry_after' => 0]
+                : ['status' => 200, 'retry_after' => 0, 'body' => (string) json_encode([
+                    '@odata.context' => 'https://graph.microsoft.com/v1.0/$metadata#reports/'
+                        . 'authenticationMethods/userRegistrationDetails',
+                    'value' => [
+                        [
+                            'userPrincipalName' => $inScope, 'isAdmin' => true, 'isMfaRegistered' => true,
+                            'methodsRegistered' => ['microsoftAuthenticatorPush'],
+                        ],
+                        [
+                            'userPrincipalName' => $subdomain, 'isAdmin' => false, 'isMfaRegistered' => true,
+                            'methodsRegistered' => ['mobilePhone'],
+                        ],
+                        [
+                            'userPrincipalName' => 'externe.demo@autre-societe.test', 'isAdmin' => false,
+                            'isMfaRegistered' => false, 'methodsRegistered' => [],
+                        ],
+                    ],
+                ])]
+        );
+
+        // Sans réglage : tout le locataire, comme avant.
+        $this->assertSame([], EntraGraphConfig::upnDomains());
+        $this->assertSame(3, MfaCoverage::importFromGraph($client)['imported']);
+        $this->assertContains('Microsoft Entra ID', $this->row('user_sms')['sources']);
+        $this->assertNotSame([], MfaCoverage::unmatched());
+
+        // Comptes déjà importés hors du périmètre : plus comptés dans les indicateurs.
+        $this->assertFalse(EntraGraphConfig::saveUpnDomains('exemple.test, pas un domaine')['saved']);
+        $this->assertSame([], EntraGraphConfig::upnDomains());
+        $saved = EntraGraphConfig::saveUpnDomains('@EXEMPLE.test');
+        $this->assertTrue($saved['saved']);
+        $this->assertSame([EntraGraphConfig::UPN_DOMAINS_KEY => 'exemple.test'], $saved['changes']);
+        MfaCoverage::reset();
+        $this->assertSame([], $this->row('user_sms')['sources']);
+        $this->assertContains('Microsoft Entra ID', $this->row('admin_none')['sources']);
+        $this->assertSame([], array_filter(
+            MfaCoverage::unmatched(),
+            static fn (array $row): bool => $row['account'] === 'externe.demo@autre-societe.test'
+        ));
+        $entra = array_values(array_filter(
+            MfaCoverage::imports(),
+            static fn (array $import): bool => $import['provider'] === 'entra'
+        ));
+        $this->assertSame(1, $entra[0]['count']);
+
+        // Nouvelle lecture : seuls les comptes du domaine sont enregistrés.
+        $result = MfaCoverage::importFromGraph($client);
+        $this->assertSame(1, $result['imported']);
+        $this->assertSame(2, $result['notes']['out_of_scope']);
+        $this->assertSame(1, countElementsInTable(
+            MfaCoverageTables::ACCOUNTS,
+            ['provider' => 'entra', 'entities_id' => $this->entity]
+        ));
+
+        // Le réglage s'affiche dans le bloc du connecteur.
+        $block = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
+            EntraGraphConnectorBlock::template(),
+            EntraGraphConnectorBlock::data() + [
+                'csrf_token' => 'fictif-csrf', 'can_edit_config' => true, 'can_edit_sensitive' => false,
+            ]
+        );
+        $this->assertStringContainsString('name="mfa_graph_upn_domains"', $block);
+        $this->assertStringContainsString('exemple.test</textarea>', $block);
+
+        MfaCoverage::clear('entra');
+        $this->assertTrue(EntraGraphConfig::saveUpnDomains('')['saved']);
+        $this->assertSame([], EntraGraphConfig::upnDomains());
+    }
+
     public function testRemoteGroups(): void
     {
         $group = (int) (new \Group())->add(['name' => 'PhpUnitDemo VPN', 'entities_id' => $this->entity]);
@@ -293,14 +379,14 @@ final class MfaCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('name="import_mfa"', $html);
         MfaCoverage::clear('okta');
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ACCESS];
+        $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
         try {
             $this->assertFalse(MfaCoverage::canManage());
             $this->assertSame(['rights'], MfaCoverage::import('okta', $this->csv())['errors'], 'Lecture seule.');
             $this->assertFalse(MfaCoverage::clear('okta'));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = $right;
         }
 
         $userRight = $_SESSION['glpiactiveprofile']['user'];

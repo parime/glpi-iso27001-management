@@ -76,6 +76,21 @@ final class SecuredDashboardCards
     }
 
     /**
+     * Issue #1481 : cartes tirées des mesures de sécurité (SoA) : SoA, mise en œuvre par référentiel,
+     * preuves à renouveler, tests de mesures en retard et couverture Wazuh des mesures (issue #368 :
+     * proposée seulement si le plugin Wazuh est installé, actif et lisible).
+     */
+    public static function isControlCard(string $name): bool
+    {
+        return str_starts_with($name, 'soa')
+            || in_array(
+                $name,
+                ['evidencesToRenewCount', 'overdueControlTests', 'wazuhCoverage', 'complianceByFramework'],
+                true
+            );
+    }
+
+    /**
      * Carte tirée des incidents de sécurité : droit des incidents, et module actif.
      */
     public static function isIncidentCard(string $name): bool
@@ -115,6 +130,42 @@ final class SecuredDashboardCards
             // plugin, entités de la session) ; jamais de nom.
             return \GlpiPlugin\Grcmanager\PhishingCampaign::canView();
         }
+        if ($name === 'auditsByStatus') {
+            // Issue #1481 : audits par statut, sous le droit des audits.
+            return (bool) \GlpiPlugin\Grcmanager\Audit::canView();
+        }
+        if (in_array($name, ['openNonconformitiesCount', 'overdueCapaCount'], true)) {
+            // Issue #1481 : non-conformités et actions correctives, sous le droit de la rubrique
+            // « Non-conformités et amélioration ».
+            return (bool) \GlpiPlugin\Grcmanager\Nonconformity::canView();
+        }
+        if (in_array($name, ['policiesPendingReviewCount', 'policiesByStatus'], true)) {
+            // Issue #1481 : politiques, sous le droit de la rubrique « Politiques et procédures ».
+            return (bool) \GlpiPlugin\Grcmanager\Policy::canView();
+        }
+        if (self::isControlCard($name)) {
+            // Issue #1481 : SoA, preuves des mesures et tests en retard, sous le droit de la rubrique
+            // « Mesures de sécurité (SoA) ».
+            // Issue #1529 : les cartes de la SoA demandent aussi l'accès au SMSI.
+            return (bool) \GlpiPlugin\Grcmanager\Control::canView()
+                && (!str_starts_with($name, 'soa') || (bool) \GlpiPlugin\Grcmanager\SoaVersion::canView())
+                && ($name !== 'wazuhCoverage' || WazuhEvidenceProvider::isAvailable())
+                && self::frameworkAvailable($name, FrameworkConfig::enabled());
+        }
+        if (str_starts_with($name, 'accessReview')) {
+            // Issue #1481 : campagnes de revue des accès, sous le droit de la rubrique « Accès et
+            // comptes ».
+            return (bool) \GlpiPlugin\Grcmanager\AccessReview::canView();
+        }
+        if ($name === 'periodicReviewsOverdue') {
+            return (bool) \GlpiPlugin\Grcmanager\PeriodicReview::canView();
+        }
+        if ($name === 'objectivesByStatus') {
+            return (bool) \GlpiPlugin\Grcmanager\Objective::canView();
+        }
+        if ($name === 'managementReviewsByStatus') {
+            return (bool) \GlpiPlugin\Grcmanager\ManagementReview::canView();
+        }
         if (str_starts_with($name, 'training')) {
             // Issue #1478 : participations, réussites et renouvellements des formations, sous le droit
             // de la rubrique « Personnes et sensibilisation », pas le droit commun du SMSI.
@@ -145,25 +196,53 @@ final class SecuredDashboardCards
             // page (registre sensible et lecture des logiciels).
             return \GlpiPlugin\Grcmanager\ParkVulnerability::canView();
         }
-        if ($name === 'wazuhCoverage') {
-            // Issue #368 : proposée seulement si le plugin Wazuh est installé, actif et lisible.
-            return (bool) Session::haveRight('plugin_grcmanager', READ) && WazuhEvidenceProvider::isAvailable();
-        }
         if (self::isContinuityCard($name)) {
             // Issue #377 : processus métier, sous leur droit dédié (la carte des processus critiques
             // est sensible), pas le droit général du SMSI.
             return (bool) Session::haveRight('plugin_grcmanager_continuity', READ);
         }
+        if (self::isRiskCard($name)) {
+            // Issue #1481 : risques, plans de traitement, appétence, indicateurs de risque et tendance
+            // mensuelle des risques, sous le droit de la rubrique « Risques » (les actions de
+            // traitement en retard suivaient jusque-là le seul droit commun du SMSI).
+            return (bool) \GlpiPlugin\Grcmanager\Risk::canView();
+        }
         if (self::isSensitiveCard($name)) {
-            // Registres sensibles (risques, risques fournisseurs, plans de traitement, tendances) :
-            // leur droit dédié, pas le seul droit général du SMSI.
-            return (bool) Session::haveRight('plugin_grcmanager_sensitive', READ);
+            // Risques fournisseurs, questionnaires et fournisseurs critiques : issue #1481, droit de la
+            // rubrique « Sécurité des fournisseurs », pas le seul droit général du SMSI.
+            return (bool) \GlpiPlugin\Grcmanager\SupplierRisk::canView();
+        }
+        $pilotage = self::pilotageCardPage($name);
+        if ($pilotage !== null) {
+            // Issue #1481 : maturité, cohérence, préparation à la certification et échéances, sous
+            // le droit de la rubrique « Pilotage » ; obligations, sous celui de l'organisation.
+            return (bool) $pilotage::canView() && self::frameworkAvailable($name, FrameworkConfig::enabled());
         }
         if (!Session::haveRight('plugin_grcmanager', READ)) {
             return false;
         }
 
         return self::frameworkAvailable($name, FrameworkConfig::enabled());
+    }
+
+    /**
+     * Issue #1481 : page dont la carte $name suit les droits, pour les cartes du pilotage et des
+     * obligations ; null pour les autres.
+     *
+     * @return class-string<\CommonGLPI>|null
+     */
+    private static function pilotageCardPage(string $name): ?string
+    {
+        if (str_starts_with($name, 'obligations')) {
+            return \GlpiPlugin\Grcmanager\ComplianceObligation::class;
+        }
+
+        return [
+            'maturityScore'               => \GlpiPlugin\Grcmanager\Maturity::class,
+            'ismsConsistencyGaps'         => \GlpiPlugin\Grcmanager\ConsistencyCheck::class,
+            'certificationReadinessScore' => \GlpiPlugin\Grcmanager\CertificationReadiness::class,
+            'upcomingComplianceDeadlines' => \GlpiPlugin\Grcmanager\ComplianceEvent::class,
+        ][$name] ?? null;
     }
 
     /**
@@ -241,8 +320,19 @@ final class SecuredDashboardCards
     }
 
     /**
+     * Issue #1481 : carte tirée du registre des risques, de ses actions de traitement ou des
+     * indicateurs de risque (rubrique « Risques »), hors risques fournisseurs.
+     */
+    public static function isRiskCard(string $name): bool
+    {
+        return preg_match('/supplier/i', $name) !== 1
+            && preg_match('/risk|indicators|treatmentaction|^monthlyTrend$/i', $name) === 1;
+    }
+
+    /**
      * Carte tirée des registres sensibles : risques, risques fournisseurs, plans de traitement, et
-     * tendances / indicateurs qui comptent les risques ouverts.
+     * tendances / indicateurs qui comptent les risques ouverts. Les cartes des risques sont d'abord
+     * gardées par isRiskCard() ; il reste les cartes des fournisseurs, sous le droit de leur rubrique.
      */
     public static function isSensitiveCard(string $name): bool
     {

@@ -1,0 +1,62 @@
+### Choisir les normes gérées par le plugin
+
+Toutes les organisations n'ont pas besoin de toutes les normes : certaines ne pilotent que leur SMSI
+(ISO/IEC 27001), d'autres y ajoutent le RGPD ou la qualité (ISO 9001). Le plugin ne montre que les
+normes que vous activez.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Général**, encadré **Normes actives**.
+   Il est visible avec le droit de lire la configuration du plugin ; l'enregistrement demande le
+   droit de la modifier.
+2. Chaque norme a sa case, avec un badge **Active** ou **Inactive** : ISO/IEC 27001 (SMSI),
+   ISO 9001 (qualité), ISO 14001 (environnement), ISO 45001 (santé et sécurité au travail), TAPA
+   (sûreté de la chaîne logistique) et RGPD (protection des données personnelles).
+3. Cochez les normes à gérer, puis cliquez sur **Enregistrer**. Gardez-en au moins une : sans
+   aucune case cochée, rien n'est modifié et un message le signale.
+
+Le réglage vaut pour toute l'installation. Désactiver une norme ne supprime aucune donnée : la
+réactiver retrouve toutes ses fiches. Après une mise à jour, rien ne change : le SMSI reste actif,
+et le RGPD aussi dès que son registre contient une fiche.
+
+Quand le RGPD n'est pas actif, la rubrique **Vie privée (RGPD)** disparaît du menu, avec ses écrans
+et ses onglets sur les autres fiches ; une ancienne adresse d'une de ses pages affiche un message
+qui nomme la norme et indique où l'activer. Le droit **Protection des données personnelles** n'est
+plus affiché dans l'onglet **GRC Manager** des profils, sans être modifié. Les autres personnes
+voient le nouveau menu à leur prochaine connexion.
+
+Sans ISO/IEC 27001 (ISO 9001 seule, par exemple), le cadrage et les approbations de la Déclaration
+d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus de cadrer la SoA, et
+les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **Gouvernance, risques
+et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
+**Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
+
+## Donner l'accès à une norme
+
+Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
+**Norme : ...** avec une seule case **Accès**. Elle limite le profil aux écrans et aux données des
+normes cochées ; ce qu'il peut y faire (lire, créer, modifier, supprimer) suit toujours les lignes
+des rubriques. Par exemple, un profil qui a la rubrique **Mesures de sécurité (SoA)** sans l'accès
+au SMSI voit les mesures, mais pas la Déclaration d'applicabilité, propre à ISO/IEC 27001. Le RGPD
+garde sa ligne **Protection des données personnelles**.
+
+À la mise à jour, chaque profil qui avait déjà un accès au module reçoit l'accès au SMSI ; aucune
+autre norme n'est donnée, sauf au Super-Admin. Cochez l'accès ISO 9001 pour votre responsable
+qualité, par exemple.
+
+Les audits, non-conformités, objectifs, revues de direction et politiques sont communs à plusieurs
+normes. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
+rattachement est visible de tout profil qui a accès à au moins une norme.
+
+Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
+celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
+restent rattachées. Un objet rattaché garde toujours au moins une norme.
+
+La même règle vaut partout où ces objets apparaissent : cartes du tableau de bord, **Mon espace** et
+son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
+assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
+due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
+l'objet ; pour un objet sans rattachement, rien ne change.
+
+Les indicateurs calculés suivent la même règle : score de maturité, préparation NIS2 et ISO 27001,
+contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui
+n'en ont aucune. Un responsable qualité seul n'y voit donc pas compter un audit ou une
+non-conformité rattachés uniquement au SMSI.

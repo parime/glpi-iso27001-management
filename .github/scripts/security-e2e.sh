@@ -29,7 +29,18 @@ browser() {
   docker run --rm --network "container:$C" --ipc=host -v "$PWD:/w:ro" -w /w "$PLAYWRIGHT_IMAGE" \
     sh -c 'pip install --quiet --disable-pip-version-check playwright==1.57.0 && exec python "$@"' sh "$@"
 }
-matrix() { bash tests/security/access-matrix.sh "$BASE" "$@"; }
+# Les identifiants du jeu de donnees passent par un fichier : en argument, leur JSON depassait la
+# limite d'un argument sous Linux (128 Kio, « Argument list too long ») a mesure que le jeu grandit.
+# Identifiants sans les listes de pages par rubrique (cles « *_pages »), lues seulement par les
+# fragments de la matrice d'acces : xss et edit passent le JSON en argument (docker exec, docker run),
+# limite a 128 Kio par argument sous Linux. slim est une fonction : aucun exec, aucune limite.
+slim() { jq -c 'with_entries(select(.key | endswith("_pages") | not))' <<< "$1"; }
+matrix() {
+  local f; f=$(mktemp)
+  printf '%s' "$4" > "$f"
+  bash tests/security/access-matrix.sh "$BASE" "$1" "$2" "$3" "@$f" "${@:5}" || { rm -f "$f"; return 1; }
+  rm -f "$f"
+}
 
 case $STEP in
   matrix)
@@ -94,12 +105,12 @@ case $STEP in
     matrix admin glpi glpi "$ids"
     ;;
   xss)
-    ids=$(setup)
+    ids=$(slim "$(setup)")
     xss=$(setup xss "$ids")
     bash tests/security/xss-check.sh "$BASE" "$ids" "$xss"
     ;;
   js) browser tests/security/js-errors.py "$BROWSER_BASE" front ;;
-  edit) browser tests/security/edit-scenarios.py "$BROWSER_BASE" "$(setup)" ;;
+  edit) browser tests/security/edit-scenarios.py "$BROWSER_BASE" "$(slim "$(setup)")" ;;
   # Issue #1050 : anciennes adresses et anciennes ancres de la configuration, en super-admin puis
   # en lecteur de l'entite A (jeu de donnees de setup.php).
   old-urls)

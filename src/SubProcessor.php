@@ -24,6 +24,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\SubProcessorBase;
 use GlpiPlugin\Grcmanager\Install\DataTransferTables;
 use GlpiPlugin\Grcmanager\Services\Privacy\TransferRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Log;
 use Session;
 use Supplier;
@@ -40,6 +41,9 @@ use Supplier;
  */
 class SubProcessor extends SubProcessorBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public const PARENT_FK = 'plugin_grcmanager_subprocessors_id';
@@ -295,12 +299,18 @@ class SubProcessor extends SubProcessorBase
     {
         $this->initForm($ID, $options);
         if ($this->isNewItem()) {
-            $suppliersId = (int) ($options['suppliers_id'] ?? 0);
-            $this->fields['suppliers_id'] = self::canSeeSupplier($suppliersId) ? $suppliersId : 0;
+            // Issue #1534 : fournisseur reçu dans l'URL repris seulement s'il est lisible dans la session.
+            $this->fields['suppliers_id'] = FormPreset::readableId(
+                Supplier::class,
+                (int) ($options['suppliers_id'] ?? 0)
+            );
             $this->fields['authorization_type'] = Rules::DEFAULT_AUTHORIZATION;
             $this->fields['decision'] = Rules::DEFAULT_DECISION;
             $this->fields['notification_date'] = date('Y-m-d');
-            $this->fields[self::PARENT_FK] = (int) ($options[self::PARENT_FK] ?? 0);
+            $this->fields[self::PARENT_FK] = FormPreset::readableId(
+                self::class,
+                (int) ($options[self::PARENT_FK] ?? 0)
+            );
         }
 
         TemplateRenderer::getInstance()->display('@grcmanager/sub_processor_form.html.twig', [

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Risk;
 
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
+
 /**
  * Issue #865 : questionnaire fournisseur hors ligne, fichier CSV à remplir puis à réimporter
  * (PHP pur, testé seul).
@@ -110,7 +112,7 @@ final class SupplierAnswerFile
             return '';
         }
         $write = static function (array $cells) use ($stream): void {
-            fputcsv($stream, array_map([self::class, 'protectCell'], $cells), ';', '"', '');
+            fputcsv($stream, Csv::neutralizeRow($cells), ';', '"', '');
         };
         fwrite($stream, "\u{FEFF}");
         $fingerprint = WeightedQuestionnaire::fingerprint($answers);
@@ -154,16 +156,6 @@ final class SupplierAnswerFile
             === WeightedQuestionnaire::TYPE_COMPLIANCE;
 
         return $isScale && $scaleLabels !== [] ? $scaleLabels : $labels;
-    }
-
-    /**
-     * Neutralise une cellule qu'un tableur prendrait pour une formule.
-     */
-    public static function protectCell(mixed $value): string
-    {
-        $value = (string) $value;
-
-        return $value !== '' && strpbrk($value[0], "=+-@\t\r") !== false ? "'" . $value : $value;
     }
 
     /**
@@ -336,12 +328,7 @@ final class SupplierAnswerFile
 
     private static function unprotect(mixed $value): string
     {
-        $value = trim((string) $value);
-        if (strlen($value) > 1 && $value[0] === "'" && strpbrk($value[1], "=+-@\t\r") !== false) {
-            $value = substr($value, 1);
-        }
-
-        return $value;
+        return Csv::restoreCell(trim((string) $value));
     }
 
     /**

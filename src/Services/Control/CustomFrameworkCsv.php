@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Control;
 
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
+
 /**
  * Issue #537 : lecture du fichier CSV d'un référentiel personnalisé, sans dépendance à GLPI (testée
  * unitairement). UTF-8 avec ou sans BOM, séparateur « ; », « , » ou tabulation détecté sur l'en-tête,
@@ -184,7 +186,7 @@ final class CustomFrameworkCsv
     private static function csvLine(array $values): string
     {
         $cells = [];
-        foreach ($values as $value) {
+        foreach (Csv::neutralizeRow($values) as $value) {
             $cells[] = preg_match('/[;"\r\n]/', $value) === 1
                 ? '"' . str_replace('"', '""', $value) . '"'
                 : $value;

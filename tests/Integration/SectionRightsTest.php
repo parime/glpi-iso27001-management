@@ -139,14 +139,20 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
             $profiles[$name] = $this->profile($name, $general);
         }
         $this->beforeTheUpgrade();
-        $general = $this->rights(Installer::RIGHT_NAME);
+        // Issue #1481 : chaque droit reprend le droit que sa rubrique suivait (SectionRights::source()).
+        $sources = [];
+        foreach (SectionRights::names() as $right) {
+            $sources[$right] = $this->rights(SectionRights::source($right));
+        }
 
         SectionRightsTables::migrate(new \Migration('1.0.0'));
 
         foreach (SectionRights::names() as $right) {
+            $general = $sources[$right];
             $copied = $this->rights($right);
             foreach ($general as $profileId => $value) {
-                $this->assertSame($value & ALLSTANDARDRIGHT, $copied[$profileId] ?? null, 'Profil ' . $profileId);
+                $expected = $value & SectionRights::bits($right);
+                $this->assertSame($expected, $copied[$profileId] ?? null, 'Profil ' . $profileId);
             }
             // Un profil sans ligne du droit commun n'obtient rien.
             foreach (array_diff_key($copied, $general) as $profileId => $value) {
@@ -254,7 +260,8 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse((bool) Training::canCreate());
         $this->assertTrue(SecuredDashboardCards::canShow('trainingCompletionRate'));
         $this->assertFalse(SecuredDashboardCards::canShow('soaReviewedCount'));
-        $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Dashboard::canView());
+        // Issue #1481 : le tableau de bord s'ouvre avec une rubrique, ses cartes restent filtrées.
+        $this->assertTrue(\GlpiPlugin\Grcmanager\Dashboard::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Control::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Audit::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Policy::canView());
@@ -263,6 +270,8 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'] = [
             'interface' => 'central', 'user' => READ,
             Installer::RIGHT_NAME => ALLSTANDARDRIGHT, SectionRights::PEOPLE => 0,
+            // Issue #1481 : les mesures de sécurité ont leur propre droit.
+            SectionRights::CONTROL => ALLSTANDARDRIGHT,
         ];
         $this->assertFalse((bool) Training::canView());
         $this->assertFalse(PersonnelCompliance::canView());

@@ -9,6 +9,7 @@ use GlpiPlugin\Grcmanager\ManagementReviewAction;
 use GlpiPlugin\Grcmanager\ManagementReviewDossier;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\RestrictedDocument;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Review\ManagementReviewDossierRules;
 
 /**
@@ -158,6 +159,8 @@ final class ManagementReviewDossierTest extends GrcmanagerIntegrationTestCase
         try {
             // Droit général du SMSI sans les registres sensibles (risques, KRI) ni les incidents.
             $_SESSION['glpiactiveprofile']['plugin_grcmanager_sensitive'] = 0;
+            // Issue #1481 : risques et KRI sous le droit de la rubrique « Risques ».
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
             $_SESSION['glpiactiveprofile']['plugin_grcmanager_securityincident'] = 0;
             $sections = array_column(
                 ManagementReviewDossier::collect($review, '2025-11-25', '2026-11-25')['sections'],

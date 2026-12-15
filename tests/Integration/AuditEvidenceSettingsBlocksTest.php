@@ -31,6 +31,8 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\SettingsLink;
 use GlpiPlugin\Grcmanager\DoraRegister;
 use GlpiPlugin\Grcmanager\EvidencePack;
+use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Readiness\CertificationReadinessRules;
@@ -117,7 +119,13 @@ final class AuditEvidenceSettingsBlocksTest extends GrcmanagerIntegrationTestCas
         }
 
         // Lecture seule : blocs affichés, sans bouton d'enregistrement.
+        // Issue #1481 : le programme d'audit suit le droit de la rubrique Audits, les dossiers de
+        // preuves celui des mesures, la préparation à la certification celui du pilotage ; les autres
+        // réglages restent sous le droit commun.
         $_SESSION['glpiactiveprofile'][EvidencePack::RIGHTNAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::AUDIT]    = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::PILOTAGE] = READ;
+        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME]   = READ;
         DoraRegister::resetCache();
         foreach (self::BUTTONS as $block => $button) {
             $this->assertTrue($block::canView(), $block);
@@ -126,6 +134,9 @@ final class AuditEvidenceSettingsBlocksTest extends GrcmanagerIntegrationTestCas
 
         // Sans droit sur le plugin : aucun bloc.
         $_SESSION['glpiactiveprofile'][EvidencePack::RIGHTNAME] = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::AUDIT]    = 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::PILOTAGE] = 0;
+        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME]   = 0;
         foreach (array_keys(self::BUTTONS) as $block) {
             $this->assertFalse($block::canView(), $block);
         }

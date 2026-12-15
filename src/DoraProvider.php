@@ -33,7 +33,7 @@ use Supplier;
  */
 class DoraProvider extends DoraProviderBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     /** Types de code proposés (B_05.01.0020 et 0040). */
     public const CODE_TYPES = ['LEI', 'EUID', 'CRN', 'VAT', 'PNR', 'NIN'];

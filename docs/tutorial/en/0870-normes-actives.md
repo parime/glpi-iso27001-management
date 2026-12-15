@@ -1,0 +1,59 @@
+### Choose the standards handled by the plugin
+
+Not every organisation needs every standard: some only run their ISMS (ISO/IEC 27001), others add
+the GDPR or quality (ISO 9001). The plugin only shows the standards you activate.
+
+1. Open **Setup > Plugins > GRC Manager**, **General** tab, **Active standards** box. It is shown
+   with the right to read the plugin configuration; saving needs the right to update it.
+2. Each standard has its box, with an **Active** or **Not active** badge: ISO/IEC 27001 (ISMS),
+   ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational health and safety), TAPA
+   (supply chain security) and GDPR (personal data protection).
+3. Tick the standards to handle, then click **Save**. Keep at least one: with no box ticked,
+   nothing is changed and a message says so.
+
+The setting applies to the whole installation. Deactivating a standard deletes no data: activating
+it again brings back all its records. After an update nothing changes: the ISMS stays active, and
+the GDPR too as soon as its register holds a record.
+
+When the GDPR is not active, the **Privacy (GDPR)** section leaves the menu, with its screens and
+its tabs on other records; an old address of one of its pages shows a message that names the
+standard and says where to activate it. The **Personal data protection** right is no longer shown
+in the **GRC Manager** tab of the profiles, and is not changed. Other people see the new menu at
+their next login.
+
+Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approvals of the Statement
+of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and
+the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
+compliance**, the section **Management system organisation**, the dashboard view **Overview**.
+Risks, controls, audits, nonconformities and documents stay available.
+
+## Granting access to a standard
+
+In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
+**Standard: ...** with a single **Access** box. It limits the profile to the screens and data of the
+ticked standards; what it can do there (read, create, update, delete) still follows the section
+lines. For example, a profile that has the **Security controls (SoA)** section without access to the
+ISMS sees the controls, but not the Statement of Applicability, which belongs to ISO/IEC 27001. GDPR
+keeps its **Personal data protection** line.
+
+On update, each profile that already had access to the module receives access to the ISMS; no other
+standard is granted, except to the Super-Admin. Tick the ISO 9001 access for your quality manager,
+for example.
+
+Audits, nonconformities, objectives, management reviews and policies are shared by several
+standards. An item linked to a standard is only visible to the profiles that can access it; an item
+without any link is visible to every profile that can access at least one standard.
+
+To link one of these items, open its **Standards** tab, tick the standards concerned among those you
+can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
+at least one standard.
+
+The same rule applies wherever these items appear: dashboard cards, **My space** and its email
+digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
+reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
+who can access one of the standards of the item; for an item without any link, nothing changes.
+
+Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001 readiness, the
+consistency check and the gap stock only count the items of your standards, plus those without any
+standard. A quality manager alone therefore does not see an audit or a nonconformity linked only to
+the ISMS counted there.

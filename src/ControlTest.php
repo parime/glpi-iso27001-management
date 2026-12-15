@@ -54,7 +54,7 @@ use User;
  */
 class ControlTest extends ControlTestBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     /** Issue #607 : relecture des tests par une seconde personne (réglage de la configuration). */
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
@@ -793,8 +793,24 @@ class ControlTest extends ControlTestBase
      */
     public static function getSchedule(): array
     {
+        // Issue #536 : mesures des SoA suivies par les entités actives.
+        return self::scheduleIn(EntityPerimeter::activeSoaEntities());
+    }
+
+    /**
+     * Échéances des tests des mesures applicables tenues dans les entités données (getSchedule()
+     * pour les entités actives, RiskIndicator::overdueControlTests() pour le périmètre d'un KRI).
+     *
+     * @param list<int> $entities
+     * @return list<array{control: array<string, mixed>, latest: array<string, mixed>, next: string}>
+     */
+    public static function scheduleIn(array $entities): array
+    {
         global $DB;
 
+        if ($entities === []) {
+            return [];
+        }
         $latest = [];
         foreach ($DB->request(['FROM' => self::getTable(), 'ORDER' => ['test_date DESC', 'id DESC']]) as $row) {
             $latest[(int) $row['plugin_grcmanager_controls_id']] ??= $row;
@@ -805,11 +821,10 @@ class ControlTest extends ControlTestBase
         $schedule = [];
         $controls = $DB->request([
             'FROM'  => Control::getTable(),
-            // Issue #536 : mesures des SoA suivies par les entités actives.
             'WHERE' => [
                 'id'            => array_keys($latest),
                 'applicability' => ['yes', 'partial'],
-                'entities_id'   => EntityPerimeter::activeSoaEntities(),
+                'entities_id'   => $entities,
             ],
         ]);
         foreach ($controls as $row) {
@@ -1088,15 +1103,18 @@ class ControlTest extends ControlTestBase
             'datatype' => 'text',
         ];
 
-        $tab[] = [
-            'id'            => 8,
-            'table'         => Nonconformity::getTable(),
-            'field'         => 'title',
-            'name'          => Nonconformity::getTypeName(1),
-            'datatype'      => 'itemlink',
-            'itemlink_type' => Nonconformity::class,
-            'massiveaction' => false,
-        ];
+        // Issue #1481 : titre de la non-conformité ouverte, sous le droit de sa rubrique.
+        if (Nonconformity::canView()) {
+            $tab[] = [
+                'id'            => 8,
+                'table'         => Nonconformity::getTable(),
+                'field'         => 'title',
+                'name'          => Nonconformity::getTypeName(1),
+                'datatype'      => 'itemlink',
+                'itemlink_type' => Nonconformity::class,
+                'massiveaction' => false,
+            ];
+        }
 
         // Issue #607 : relecture du test.
         $tab[] = [

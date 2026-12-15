@@ -25,6 +25,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ProcessingActivityBase;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use Session;
@@ -42,6 +43,9 @@ use Session;
  */
 class ProcessingActivity extends ProcessingActivityBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = 'plugin_grcmanager_gdpr';
 
     public const ITEMS_TABLE = 'glpi_plugin_grcmanager_processingactivities_items';
@@ -497,6 +501,49 @@ class ProcessingActivity extends ProcessingActivityBase
     }
 
     /**
+     * Issue #1494 : relie à une fiche des éléments repris d'un autre registre (ajout seulement, aucun
+     * lien retiré). Il faut pouvoir modifier la fiche et lire chaque élément ; un type hors de la
+     * liste des éléments reliables est ignoré. Renvoie le nombre de liens créés.
+     *
+     * @param list<array{itemtype: string, items_id: int}> $items
+     */
+    public static function addLinkedItems(int $activityId, array $items): int
+    {
+        global $DB;
+
+        $activity = new self();
+        if ($items === [] || !$activity->can($activityId, UPDATE)) {
+            return 0;
+        }
+        $existing = [];
+        foreach (self::getLinks($activityId) as $link) {
+            $existing[$link['itemtype'] . ':' . $link['items_id']] = true;
+        }
+        $added = 0;
+        foreach ($items as $item) {
+            $itemtype = $item['itemtype'];
+            $itemsId = $item['items_id'];
+            $key = $itemtype . ':' . $itemsId;
+            if (
+                isset($existing[$key]) || !in_array($itemtype, self::getLinkableItemtypes(), true)
+                || !self::canSeeLinkedItem($itemtype, $itemsId)
+            ) {
+                continue;
+            }
+            $DB->insert(self::ITEMS_TABLE, [
+                'plugin_grcmanager_processingactivities_id' => $activityId,
+                'itemtype'                                  => $itemtype,
+                'items_id'                                  => $itemsId,
+                'date_creation'                             => date('Y-m-d H:i:s'),
+            ]);
+            $existing[$key] = true;
+            $added++;
+        }
+
+        return $added;
+    }
+
+    /**
      * Éléments liés que l'utilisateur peut lire, avec leur nom ; le nombre des autres.
      *
      * @return array{visible: list<array{itemtype: string, type: string, name: string, url: string}>, hidden: int}
@@ -588,6 +635,11 @@ class ProcessingActivity extends ProcessingActivityBase
             'datatype' => 'text'];
         $tab[] = ['id' => 17, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'itemlink',
             'itemtype' => self::class];
+        // Issue #1494 : champs du modèle de registre de la CNIL.
+        $tab[] = ['id' => 18, 'table' => $table, 'field' => 'sub_purposes', 'name' => __('Sub-purposes', 'grcmanager'),
+            'datatype' => 'text'];
+        $tab[] = ['id' => 19, 'table' => $table, 'field' => 'transfer_documentation',
+            'name' => __('Documentation of the transfer safeguards', 'grcmanager'), 'datatype' => 'text'];
         $tab[] = ['id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
             'datatype' => 'dropdown', 'massiveaction' => false];
 
@@ -1016,6 +1068,7 @@ class ProcessingActivity extends ProcessingActivityBase
                 'controller_name'   => (string) $row['controller_name'],
                 'owner'             => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'purpose'           => (string) $row['purpose'],
+                'sub_purposes'      => (string) ($row['sub_purposes'] ?? ''),
                 'legal_basis'       => trim((self::getLegalBases()[(string) $row['legal_basis']] ?? '')
                     . ((string) $row['legal_basis_detail'] !== '' ? ' - ' . $row['legal_basis_detail'] : '')),
                 'data_subjects'     => implode(', ', self::listLabels('data_subjects', $row['data_subjects'])),
@@ -1024,6 +1077,7 @@ class ProcessingActivity extends ProcessingActivityBase
                 'data_details'      => (string) $row['data_details'],
                 'recipients'        => (string) $row['recipients'],
                 'transfers'         => $transfer,
+                'transfer_documentation' => (string) ($row['transfer_documentation'] ?? ''),
                 'retention_period'  => (string) $row['retention_period'],
                 'security_measures' => trim((string) $row['security_measures']
                     . ($controls !== [] ? "\n" . implode("\n", $controls) : '')),
@@ -1063,6 +1117,7 @@ class ProcessingActivity extends ProcessingActivityBase
             'controller_name'   => __('Controller or joint controller', 'grcmanager'),
             'owner'             => _x('owner', 'Owner', 'grcmanager'),
             'purpose'           => __('Purpose', 'grcmanager'),
+            'sub_purposes'      => __('Sub-purposes', 'grcmanager'),
             'legal_basis'       => __('Legal basis', 'grcmanager'),
             'data_subjects'     => __('Data subjects', 'grcmanager'),
             'data_categories'   => __('Categories of personal data', 'grcmanager'),
@@ -1070,6 +1125,7 @@ class ProcessingActivity extends ProcessingActivityBase
             'data_details'      => __('Details of the data', 'grcmanager'),
             'recipients'        => __('Recipients', 'grcmanager'),
             'transfers'         => __('Transfers outside the EU', 'grcmanager'),
+            'transfer_documentation' => __('Documentation of the transfer safeguards', 'grcmanager'),
             'retention_period'  => __('Retention period', 'grcmanager'),
             'security_measures' => __('Security measures', 'grcmanager'),
             'items'             => __('Applications, assets and suppliers', 'grcmanager'),
@@ -1077,6 +1133,14 @@ class ProcessingActivity extends ProcessingActivityBase
             'last_review_date'  => __('Last review', 'grcmanager'),
             'checks'            => __('Checks', 'grcmanager'),
         ];
+    }
+
+    /** Issue #1494 : import d'un registre au format du modèle de la CNIL. */
+    public static function getImportURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/processingactivity.import.php';
     }
 
     public static function getExportURL(string $format): string

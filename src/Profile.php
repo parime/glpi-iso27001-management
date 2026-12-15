@@ -50,9 +50,13 @@ class Profile extends CommonGLPI
         if (!self::canManage($item)) {
             return false;
         }
+        $helpdesk = ($item->fields['interface'] ?? '') === 'helpdesk';
         TemplateRenderer::getInstance()->display('@grcmanager/profile_rights.html.twig', [
             'item'     => $item,
-            'rights'   => self::getRightsMatrix(),
+            // Issue #1511 : un profil de l'interface simplifiée ne reçoit que le droit de signalement
+            // (GLPI retire de sa session tout autre droit du plugin).
+            'rights'   => $helpdesk ? self::getHelpdeskRightsMatrix() : self::getRightsMatrix(),
+            'helpdesk' => $helpdesk,
             // Issue #1478 : rubriques qui ont leur propre ligne, citées dans l'encadré d'aide.
             'sections' => array_values(SectionRights::all()),
         ]);
@@ -69,7 +73,46 @@ class Profile extends CommonGLPI
      */
     public static function getRightsMatrix(): array
     {
-        return array_merge(self::generalRows(), self::sectionRows(), self::dedicatedRows());
+        // Issue #1531 : les droits d'une norme inactive ne sont pas proposés (ni modifiés).
+        return ActiveStandards::filterRightsRows(
+            // Issue #1529 : accès à chaque norme, juste après le droit commun et les rubriques.
+            array_merge(
+                self::generalRows(),
+                self::sectionRows(),
+                StandardRights::profileRows(),
+                self::dedicatedRows()
+            )
+        );
+    }
+
+    /**
+     * Issue #1511 : lignes proposées à un profil de l'interface simplifiée.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function getHelpdeskRightsMatrix(): array
+    {
+        return [self::reportRiskRow()];
+    }
+
+    /**
+     * Colonnes des bits propres à certains droits, proposées sur les droits qui les portent : notes
+     * de travail des audits (issue #140), décision de mise en production (issue #777).
+     *
+     * @return array<int, array{short: string, long: string}>
+     */
+    private static function extraColumns(int $bits): array
+    {
+        $columns = [
+            READNOTE   => ['short' => __('Read notes'), 'long' => __('Read the item\'s notes')],
+            UPDATENOTE => ['short' => __('Update notes'), 'long' => __('Update the item\'s notes')],
+            ReleaseValidation::DECIDE => [
+                'short' => __('Decide on releases', 'grcmanager'),
+                'long'  => __('Approve or reject the release of a change (security validation)', 'grcmanager'),
+            ],
+        ];
+
+        return array_filter($columns, static fn (int $bit): bool => ($bits & $bit) !== 0, ARRAY_FILTER_USE_KEY);
     }
 
     /**
@@ -83,17 +126,14 @@ class Profile extends CommonGLPI
     {
         $rows = [];
         foreach (SectionRights::all() as $field => $label) {
-            $rows[] = [
-                'rights' => [
-                    READ   => __('Read'),
-                    UPDATE => __('Update'),
-                    CREATE => __('Create'),
-                    DELETE => _x('button', 'Put in trashbin'),
-                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
-                ],
-                'label'  => $label,
-                'field'  => $field,
-            ];
+            $rights = [
+                READ   => __('Read'),
+                UPDATE => __('Update'),
+                CREATE => __('Create'),
+                DELETE => _x('button', 'Put in trashbin'),
+                PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
+            ] + self::extraColumns(SectionRights::bits($field));
+            $rows[] = ['rights' => $rights, 'label' => $label, 'field' => $field];
         }
 
         return $rows;
@@ -117,18 +157,26 @@ class Profile extends CommonGLPI
                     CREATE => __('Create'),
                     DELETE => _x('button', 'Put in trashbin'),
                     PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
-                    // Issue #140 : notes de travail des audits.
-                    READNOTE   => ['short' => __('Read notes'), 'long' => __('Read the item\'s notes')],
-                    UPDATENOTE => ['short' => __('Update notes'), 'long' => __('Update the item\'s notes')],
-                    // Issue #777 : décision de mise en production (DSI ou RSSI).
-                    ReleaseValidation::DECIDE => [
-                        'short' => __('Decide on releases', 'grcmanager'),
-                        'long'  => __('Approve or reject the release of a change (security validation)', 'grcmanager'),
-                    ],
-                ],
-                'label'    => __('Security governance (ISMS)', 'grcmanager'),
+                ] + self::extraColumns(READNOTE | UPDATENOTE),
+                // Issue #1531 : nom neutre quand ISO 27001 n'est pas active.
+                'label'    => ActiveStandards::commonRightLabel(),
                 'field'    => Installer::RIGHT_NAME,
             ],
+        ];
+    }
+
+    /**
+     * Issue #1511 : signalement de risques en libre-service. Lecture : ouvrir « Mes signalements de
+     * risques » ; création : en envoyer un. Seule ligne proposée aux profils de l'interface simplifiée.
+     *
+     * @return array<string, mixed>
+     */
+    private static function reportRiskRow(): array
+    {
+        return [
+            'rights' => [READ => __('Read'), CREATE => __('Create')],
+            'label'  => __('Submit and view own self-service risk reports', 'grcmanager'),
+            'field'  => Installer::REPORT_RISK_RIGHT,
         ];
     }
 
@@ -141,9 +189,13 @@ class Profile extends CommonGLPI
     private static function dedicatedRows(): array
     {
         return [
+            self::reportRiskRow(),
             [
-                // Registres sensibles : registre des risques et risques fournisseurs, plans de
-                // traitement, analyse d'impact, effet domino, vulnérabilités du parc, matrice des flux.
+                // Registres sensibles : vulnérabilités du parc, matrice des flux, audit de l'Active
+                // Directory, journal d'audit. Issue #1481 : le registre des risques, ses plans de
+                // traitement, l'analyse d'impact et l'effet domino ont le droit de la rubrique
+                // « Risques » (SectionRights::RISK), les risques fournisseurs celui de la rubrique
+                // « Sécurité des fournisseurs » (SectionRights::SUPPLIER).
                 'rights'   => [
                     READ   => __('Read'),
                     UPDATE => __('Update'),
@@ -152,7 +204,7 @@ class Profile extends CommonGLPI
                     PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
                 ],
                 'label'    => __(
-                    'Sensitive registers (risks, risk indicators, vulnerabilities, network flows)',
+                    'Sensitive registers (vulnerabilities, network flows, Active Directory audit)',
                     'grcmanager'
                 ),
                 'field'    => Installer::SENSITIVE_RIGHT,
@@ -227,8 +279,9 @@ class Profile extends CommonGLPI
     private static function canManage(CommonGLPI $item): bool
     {
         // GlpiProfile : le profil du cœur et son droit « profile », pas cette classe (même nom court).
+        // Issue #1511 : aussi les profils de l'interface simplifiée, pour le seul droit de signalement.
         return $item instanceof GlpiProfile && !$item->isNewItem()
-            && ($item->fields['interface'] ?? '') === 'central'
+            && in_array($item->fields['interface'] ?? '', ['central', 'helpdesk'], true)
             && GlpiProfile::canView()
             && Session::haveRight(Installer::RIGHT_NAME, READ);
     }

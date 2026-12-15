@@ -57,7 +57,7 @@ use Session;
  */
 class LogCoverage extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public const SETTINGS_KEY = 'log_coverage_settings';
 

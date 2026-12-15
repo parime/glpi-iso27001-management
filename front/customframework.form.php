@@ -16,8 +16,10 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\CustomAssessment;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
@@ -63,33 +65,32 @@ if (isset($_POST['toggle_framework'])) {
     Html::redirect($formUrl);
 }
 
+// Issue #1500 : l'évaluation affichée et enregistrée est celle que suit l'entité active.
+$assessmentEntity = CustomAssessment::followedEntity($id);
+
+if (isset($_POST['create_assessment'])) {
+    Session::checkRight(CustomFramework::RIGHTNAME, UPDATE);
+    $entityId = \GlpiPlugin\Grcmanager\EntityPerimeter::activeEntity();
+    $created = CustomAssessment::create($id, $entityId);
+    if ($created > 0) {
+        \GlpiPlugin\Grcmanager\AuditLog::record('custom_assessment_create', CustomFramework::class, $id, 0, 'success', [
+            'entities_id' => $entityId,
+        ]);
+    }
+    Html::redirect($formUrl);
+}
+
 if (isset($_POST['save_statuses'])) {
     Session::checkRight(CustomFramework::RIGHTNAME, UPDATE);
-    $statuses = (array) ($_POST['status'] ?? []);
-    $comments = (array) ($_POST['comment_requirement'] ?? []);
-    $requirement = new CustomRequirement();
-    $changed = 0;
-    // Seules les exigences de ce référentiel sont modifiables d'ici.
-    foreach (CustomFramework::getRequirements($id) as $row) {
-        $requirementId = (int) $row['id'];
-        if (!array_key_exists($requirementId, $statuses) && !array_key_exists($requirementId, $comments)) {
-            continue;
-        }
-        $input = ['id' => $requirementId];
-        if (array_key_exists($requirementId, $statuses)) {
-            $input['status'] = (string) $statuses[$requirementId];
-        }
-        if (array_key_exists($requirementId, $comments)) {
-            $input['comment'] = (string) $comments[$requirementId];
-        }
-        if (
-            ($input['status'] ?? $row['status']) !== (string) $row['status']
-            || ($input['comment'] ?? (string) $row['comment']) !== (string) $row['comment']
-        ) {
-            $requirement->update($input);
-            $changed++;
-        }
+    if (!CustomAssessment::canEdit($assessmentEntity)) {
+        throw new AccessDeniedHttpException();
     }
+    $changed = CustomAssessment::save(
+        $id,
+        $assessmentEntity,
+        (array) ($_POST['status'] ?? []),
+        (array) ($_POST['comment_requirement'] ?? [])
+    );
     Session::addMessageAfterRedirect(htmlescape(sprintf(__('%d requirements updated.', 'grcmanager'), $changed)));
     Html::redirect($formUrl);
 }
@@ -110,7 +111,7 @@ foreach ($controlRows as $code => $control) {
 $groups = [];
 $removed = [];
 $counts = array_fill_keys(array_keys($statuses), 0);
-foreach (CustomFramework::getRequirements($id) as $row) {
+foreach (CustomAssessment::requirements($id, $assessmentEntity) as $row) {
     $status = array_key_exists((string) $row['status'], $statuses) ? (string) $row['status'] : '';
     $controls = [];
     foreach ($row['annex_a_list'] as $code) {
@@ -150,7 +151,6 @@ foreach (PilotageCards::customFrameworkFilters() as [$filterKey, $covers]) {
 }
 $active = array_sum($counts);
 $assessed = $active - $counts[CustomRequirement::STATUS_NONE];
-$applicable = $active - $counts[CustomRequirement::STATUS_NOT_APPLICABLE] - $counts[CustomRequirement::STATUS_NONE];
 
 // Issue #1047 : l'auto-évaluation des exigences est rangée avec l'évaluation par référentiel
 // (Réglementations) ; la création et l'import sont dans la configuration.
@@ -170,10 +170,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/custom_framework_form.html
     'counts'          => $counts,
     'active'          => $active,
     'assessed'        => $assessed,
-    'self_rate'       => $applicable > 0
-        ? (int) round(100 * ($counts[CustomRequirement::STATUS_COMPLIANT]
-            + 0.5 * $counts[CustomRequirement::STATUS_PARTIAL]) / $applicable)
-        : null,
+    'self_rate'       => FrameworkAssessmentRules::customSelfRate($counts),
     'assessment'      => $assessment,
     'imported'        => $framework->fields['date_import'] !== null
         ? Html::convDateTime((string) $framework->fields['date_import']) : '',
@@ -189,7 +186,9 @@ TemplateRenderer::getInstance()->display('@grcmanager/custom_framework_form.html
     'assessment_url'  => FrameworkAssessment::getSearchURL() . '?framework=' . $key,
     'referentials_url' => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/referentiels.php#grcmanager-'
         . $key . '-body',
-    'can_update'      => Session::haveRight(CustomFramework::RIGHTNAME, UPDATE),
+    'can_update'      => CustomAssessment::canEdit($assessmentEntity),
+    'can_edit_framework' => (bool) Session::haveRight(CustomFramework::RIGHTNAME, UPDATE),
+    'perimeter'       => CustomAssessment::banner($id),
     'can_purge'       => Session::haveRight(CustomFramework::RIGHTNAME, PURGE),
     'can_toggle'      => Session::haveRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE),
 ]);

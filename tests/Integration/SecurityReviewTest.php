@@ -143,7 +143,11 @@ final class SecurityReviewTest extends GrcmanagerIntegrationTestCase
         ]);
         $this->assertGreaterThan(0, $waiverId);
 
-        $gestionnaire = ['plugin_grcmanager' => ALLSTANDARDRIGHT, 'computer' => READ];
+        // Issue #1481 : les dérogations relèvent de la rubrique des mesures.
+        $gestionnaire = [
+            'plugin_grcmanager' => ALLSTANDARDRIGHT, 'computer' => READ,
+            \GlpiPlugin\Grcmanager\SectionRights::CONTROL => ALLSTANDARDRIGHT,
+        ];
         $this->asProfile($gestionnaire, [$a], static fn () => (new \GlpiPlugin\Grcmanager\Waiver())->update([
             'id' => $waiverId, $field => [$inA, $inB + 100000],
         ]));
@@ -160,7 +164,8 @@ final class SecurityReviewTest extends GrcmanagerIntegrationTestCase
     {
         $sub = $this->createTestEntity(0, 'PHPUnit sous-entité ' . random_int(1000, 9999));
         $rights = [
-            'plugin_grcmanager' => ALLSTANDARDRIGHT,
+            // Issue #1481 : revues périodiques sous le droit de la rubrique « Accès et comptes ».
+            \GlpiPlugin\Grcmanager\SectionRights::ACCESS => ALLSTANDARDRIGHT,
             'ticketrecurrent'   => ALLSTANDARDRIGHT,
             'itiltemplate'      => ALLSTANDARDRIGHT,
         ];

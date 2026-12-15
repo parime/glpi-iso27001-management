@@ -20,7 +20,11 @@ use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Grid;
 
 // Issue #247 : tableau de bord du menu GRC & Conformité (même rendu que Parc > Tableau de bord).
-Session::checkRight(\GlpiPlugin\Grcmanager\Dashboard::RIGHTNAME, READ);
+// Issue #1481 : ouvert à tout profil qui a au moins une rubrique du plugin.
+Session::checkLoginUser();
+if (!\GlpiPlugin\Grcmanager\Dashboard::canView()) {
+    throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+}
 
 \GlpiPlugin\Grcmanager\Menu::header(
     \GlpiPlugin\Grcmanager\Dashboard::class,
@@ -44,8 +48,15 @@ TemplateRenderer::getInstance()->display('@grcmanager/dashboard_views.html.twig'
 $key = $views[$view]['key'];
 if ($view === 'perimeters') {
     // Issue #536 : consolidé de l'entité active, par entité enfant (entités de la session seules).
+    $perimeterRows = \GlpiPlugin\Grcmanager\EntityPerimeter::consolidation();
     TemplateRenderer::getInstance()->display('@grcmanager/dashboard_perimeters.html.twig', [
-        'rows'       => \GlpiPlugin\Grcmanager\EntityPerimeter::consolidation(),
+        'rows'       => $perimeterRows,
+        // Issue #1500 : taux d'auto-évaluation des référentiels personnalisés, par entité.
+        'custom_rates' => Session::haveRight(\GlpiPlugin\Grcmanager\CustomFramework::RIGHTNAME, READ)
+            ? array_filter(\GlpiPlugin\Grcmanager\CustomAssessment::perimeterRates(
+                array_map('intval', array_column($perimeterRows, 'entities_id'))
+            ))
+            : [],
         'can_risks'  => \GlpiPlugin\Grcmanager\Risk::canView(),
         'levels'     => \GlpiPlugin\Grcmanager\Risk::getRiskLevels(),
         'soa_url'    => \GlpiPlugin\Grcmanager\Control::getSearchURL(),
@@ -56,6 +67,13 @@ if ($view === 'perimeters') {
         'findings_url'   => \GlpiPlugin\Grcmanager\Nonconformity::getSearchURL(),
         'findings_label' => \GlpiPlugin\Grcmanager\Nonconformity::getTypeName(Session::getPluralNumber()),
     ]);
+} elseif (!Session::haveRight(Dashboard::$rightname, READ)) {
+    // Issue #1600 : sans la lecture des tableaux de bord de GLPI, la grille ne s'afficherait pas : on
+    // dit pourquoi et où se règle ce droit, plutôt que « tableau de bord indisponible ».
+    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_no_glpi_right.html.twig');
+} elseif ((new Dashboard($key))->canViewCurrent() && \GlpiPlugin\Grcmanager\Dashboard::visibleCards($key) === []) {
+    // Issue #1481 : aucune carte de ce tableau de bord n'est permise par les droits du profil.
+    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_no_cards.html.twig');
 } elseif ((new Dashboard($key))->canViewCurrent()) {
     // Vue d'ensemble ISMS : 48 rangées, au-delà des 24 par défaut (sans quoi GLPI les superpose).
     // Issue #1253 : plus si une carte est posée plus bas (sinon la grille ne s'affiche pas).

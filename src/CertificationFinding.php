@@ -43,7 +43,7 @@ use Session;
  */
 class CertificationFinding extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     public static function getTypeName($nb = 0)
     {
@@ -202,7 +202,8 @@ class CertificationFinding extends CommonGLPI
                 'FROM'  => Audit::getTable(),
                 'WHERE' => array_merge(
                     ['audit_type' => Rules::externalTypes(), 'NOT' => ['status' => 'cancelled']],
-                    EntityPerimeter::criteria(Audit::getTable())
+                    // Issue #1592 : audits des entités et des normes de la session.
+                    ItemStandard::perimeter(Audit::class, Audit::getTable())
                 ),
                 'ORDER' => ['actual_date DESC', 'planned_date DESC', 'id DESC'],
             ]) as $row

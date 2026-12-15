@@ -15,8 +15,12 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\SoaScoping;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules;
+
+// Issue #1531 : page propre à ISO 27001, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(SoaScoping::class);
 
 // Issue #873 : cadrage guidé de la SoA de l'entité active. Lecture avec le droit de lire la SoA ;
 // réponses et décisions avec le droit de la modifier (jeton CSRF vérifié par GLPI). Rien n'est
@@ -66,7 +70,7 @@ if (($_GET['export'] ?? '') === 'csv') {
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
     foreach (SoaScoping::csvRows($entityId) as $line) {
-        fputcsv($out, $line, ';');
+        fputcsv($out, Csv::neutralizeRow($line), ';');
     }
     fclose($out);
     exit;

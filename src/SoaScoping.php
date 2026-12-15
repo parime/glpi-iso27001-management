@@ -24,7 +24,9 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\SoaScopingTables;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
 
@@ -42,7 +44,7 @@ use Session;
  */
 class SoaScoping extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public static function getTypeName($nb = 0)
     {
@@ -54,14 +56,21 @@ class SoaScoping extends CommonGLPI
         return 'ti ti-message-question';
     }
 
+    /** Issue #1531 : cadrage de la SoA, propre à ISO 27001 (ActiveStandards::checkFor()). */
+    public static function activeStandard(): string
+    {
+        return StandardRules::ISO27001;
+    }
+
     public static function canView(): bool
     {
-        return Control::canView();
+        // Issue #1529 : accès au SMSI, en plus de la norme active et du droit des mesures.
+        return StandardRights::has(self::activeStandard()) && Control::canView();
     }
 
     public static function canDecide(): bool
     {
-        return Control::canView() && (bool) Session::haveRight(Control::RIGHTNAME, UPDATE);
+        return self::canView() && (bool) Session::haveRight(Control::RIGHTNAME, UPDATE);
     }
 
     public static function getSearchURL($full = true)
@@ -473,14 +482,8 @@ class SoaScoping extends CommonGLPI
             ];
         }
 
-        // Neutralise les formules des tableurs (une cellule commençant par = + - @).
-        return array_map(
-            static fn (array $line): array => array_map(
-                static fn (string $cell): string => preg_match('/^[=+\-@]/', $cell) === 1 ? "'" . $cell : $cell,
-                $line
-            ),
-            $lines
-        );
+        // Formules des tableurs neutralisées (= + - @, tabulation, retour chariot en tête).
+        return Csv::neutralizeRows($lines);
     }
 
     /**

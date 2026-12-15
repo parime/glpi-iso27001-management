@@ -46,7 +46,7 @@ use User;
  */
 class PeriodicReview extends PeriodicReviewBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ACCESS;
 
     public static function getTable($classname = null)
     {
@@ -542,7 +542,7 @@ class PeriodicReview extends PeriodicReviewBase
                 'right'         => 'own_ticket',
                 'addicon'       => false,
                 'width'         => '100%',
-                'rand'          => mt_rand(),
+                'rand'          => random_int(1, mt_getrandmax()),
                 'display'       => false,
                 'specific_tags' => ['form' => $form],
             ]) : '',
@@ -552,7 +552,7 @@ class PeriodicReview extends PeriodicReviewBase
                 'condition'     => ['is_assign' => 1],
                 'addicon'       => false,
                 'width'         => '100%',
-                'rand'          => mt_rand(),
+                'rand'          => random_int(1, mt_getrandmax()),
                 'display'       => false,
                 'specific_tags' => ['form' => $form],
             ]) : '',

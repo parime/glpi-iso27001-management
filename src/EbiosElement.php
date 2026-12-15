@@ -27,7 +27,7 @@ use Session;
  */
 abstract class EbiosElement extends EbiosElementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager_sensitive';
+    public const RIGHTNAME = SectionRights::RISK;
 
     public const STUDY_FK = 'plugin_grcmanager_ebiosstudies_id';
 

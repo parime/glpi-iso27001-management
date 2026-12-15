@@ -92,6 +92,19 @@ if (isset($_POST['fetch_mfa_graph'])) {
             $result['matched'],
             $result['unmatched']
         )), false, $result['imported'] > 0 ? INFO : WARNING);
+        // Issue #1544 : comptes hors des domaines UPN autorisés (réglage du connecteur), non importés.
+        $outOfScope = (int) ($result['notes']['out_of_scope'] ?? 0);
+        if ($outOfScope > 0) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                _n(
+                    '%d account outside the allowed UPN domains was not imported.',
+                    '%d accounts outside the allowed UPN domains were not imported.',
+                    $outOfScope,
+                    'grcmanager'
+                ),
+                $outOfScope
+            )), false, INFO);
+        }
     }
     Html::redirect(MfaCoverage::getSearchURL() . '#grc-mfa-graph');
 }

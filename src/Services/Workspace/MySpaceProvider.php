@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
+use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\PeriodicReview;
@@ -187,11 +188,14 @@ final class MySpaceProvider
         global $DB;
 
         /** @var class-string<CommonDBTM> $class */
-        return $DB->request([
-            'FROM'  => $class::getTable(),
-            // Deux groupes combinés par AND : leurs clés (OR, numériques) ne se mélangent pas.
-            'WHERE' => array_values(array_filter([$where, self::entityCriteria($class)])),
-        ]);
+        // Deux groupes combinés par AND : leurs clés (OR, numériques) ne se mélangent pas.
+        $criteria = array_values(array_filter([$where, self::entityCriteria($class)]));
+        if (in_array($class, ItemStandard::ITEMTYPES, true)) {
+            // Issue #1592 : objets communs des normes de la session, comme leurs listes.
+            $criteria[] = ItemStandard::criteria($class, $class::getTable());
+        }
+
+        return $DB->request(['FROM' => $class::getTable(), 'WHERE' => $criteria]);
     }
 
     /**
@@ -839,6 +843,10 @@ final class MySpaceProvider
         }
         $list = [];
         foreach (AuditEvidenceRequest::getToReviewBy($usersId) as $row) {
+            // Issue #1592 : le lien ouvre l'audit, qui doit être dans les normes de la session.
+            if (!ItemStandard::isVisible(Audit::class, (int) $row['plugin_grcmanager_audits_id'])) {
+                continue;
+            }
             $list[] = self::candidate(
                 'evidence_review',
                 (int) $row['id'],

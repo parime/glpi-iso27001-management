@@ -53,6 +53,7 @@ use GlpiPlugin\Grcmanager\Services\Control\SoaSelectionRules;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 use Session;
@@ -79,7 +80,7 @@ use Session;
  */
 class Control extends ControlBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     private const LINK_TABLE = 'glpi_plugin_grcmanager_controls_risks';
 
@@ -295,12 +296,6 @@ class Control extends ControlBase
             ]
         )];
 
-        // Texte saisi librement : une cellule commencant par = + - @ (ou tabulation/retour)
-        // serait executee comme formule a l'ouverture du fichier dans un tableur.
-        $csvText = static fn (?string $value): string => preg_match('/^[=+\-@\t\r]/', (string) $value)
-            ? "'" . $value
-            : (string) $value;
-
         $rows = iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => EntityPerimeter::controlCriteria($entityId),
@@ -313,12 +308,13 @@ class Control extends ControlBase
         foreach ($rows as $row) {
             $isExclusion = SoaSelectionRules::isExclusion((string) $row['applicability']);
             $lines[] = [
-                $csvText($row['code']),
-                $themes[$row['theme']] ?? $csvText($row['theme']),
-                $titles[$row['code']] ?? $csvText($row['code']),
-                $applicabilities[$row['applicability']] ?? $csvText($row['applicability']),
-                $implementationStatuses[$row['implementation_status']] ?? $csvText($row['implementation_status']),
-                $csvText($row['justification']),
+                Csv::neutralizeCell($row['code']),
+                $themes[$row['theme']] ?? Csv::neutralizeCell($row['theme']),
+                $titles[$row['code']] ?? Csv::neutralizeCell($row['code']),
+                $applicabilities[$row['applicability']] ?? Csv::neutralizeCell($row['applicability']),
+                $implementationStatuses[$row['implementation_status']]
+                    ?? Csv::neutralizeCell($row['implementation_status']),
+                Csv::neutralizeCell($row['justification']),
                 ...array_map(
                     static fn (string $attribute): string => self::attributeLabels(
                         $attribute,
@@ -329,7 +325,7 @@ class Control extends ControlBase
                 self::selectionReasonLabels($row['selection_reasons'] ?? null),
                 $isExclusion ? ($exclusionCategories[$row['exclusion_category'] ?? ''] ?? '') : '',
                 $isExclusion ? implode(', ', $compensating[(int) $row['id']] ?? []) : '',
-                $isExclusion ? $csvText($row['compensating_measures'] ?? '') : '',
+                $isExclusion ? Csv::neutralizeCell($row['compensating_measures'] ?? '') : '',
                 $isExclusion ? ($residualLevels[$row['residual_risk'] ?? ''] ?? '') : '',
             ];
         }

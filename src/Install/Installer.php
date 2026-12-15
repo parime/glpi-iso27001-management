@@ -75,6 +75,11 @@ final class Installer
     // séparée du droit général du SMSI pour ne la donner qu'au RSSI et aux propriétaires de risques.
     public const SENSITIVE_RIGHT = 'plugin_grcmanager_sensitive';
 
+    // Issue #1511 : signalement de risques en libre-service (lecture : ses propres signalements ;
+    // création : en déposer un). Créé une seule fois par Install\ReportedRiskTables, avec lecture et
+    // création pour chaque profil existant (rien ne change pour personne), puis réglé par profil.
+    public const REPORT_RISK_RIGHT = 'plugin_grcmanager_report_risk';
+
     // Issue #375 : registre des traitements de données personnelles (RGPD). Droit à part des
     // registres sensibles : le DPO n'a pas à voir les risques ni la matrice des flux, et le RSSI
     // n'a pas d'office accès à la description des traitements.
@@ -1893,6 +1898,7 @@ final class Installer
                 `controller_name` varchar(255) NOT NULL DEFAULT '',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Responsable métier du traitement',
                 `purpose` text,
+                `sub_purposes` text,
                 `legal_basis` varchar(32) NOT NULL DEFAULT '' COMMENT 'Article 6.1, vide = non déterminée',
                 `legal_basis_detail` varchar(255) NOT NULL DEFAULT '',
                 `data_subjects` text COMMENT 'JSON - catégories de personnes concernées',
@@ -1904,6 +1910,7 @@ final class Installer
                 `transfer_countries` varchar(255) NOT NULL DEFAULT '',
                 `transfer_safeguards` varchar(32) NOT NULL DEFAULT ''
                     COMMENT 'adequacy, scc, bcr, derogation, other',
+                `transfer_documentation` text,
                 `retention_period` text,
                 `security_measures` text,
                 `dpia_status` varchar(16) NOT NULL DEFAULT 'not_assessed'
@@ -3235,7 +3242,7 @@ final class Installer
             $migration->addField(
                 'glpi_entities',
                 'plugingrcmanagersecurityincidenttemplates_id',
-                'integer',
+                'fkey',
                 ['value' => 0, 'after' => 'plugingrcmanagersecurityincidenttemplates_strategy']
             );
         }
@@ -3243,7 +3250,7 @@ final class Installer
             $migration->addField(
                 'glpi_itilcategories',
                 'plugingrcmanagersecurityincidenttemplates_id',
-                'integer',
+                'fkey',
                 ['value' => 0, 'after' => 'problemtemplates_id']
             );
             $migration->addKey('glpi_itilcategories', 'plugingrcmanagersecurityincidenttemplates_id');
@@ -3252,11 +3259,13 @@ final class Installer
             $migration->addField(
                 'glpi_profiles',
                 'plugingrcmanagersecurityincidenttemplates_id',
-                'integer',
+                'fkey',
                 ['value' => 0, 'after' => 'problemtemplates_id']
             );
             $migration->addKey('glpi_profiles', 'plugingrcmanagersecurityincidenttemplates_id');
         }
+
+        $this->migrateSecurityIncidentTemplateReferences($migration);
 
         // Issue #128 : délais de notification réglementaires (NIS2, RGPD) et qualification d'un
         // ticket en incident de sécurité. Sans 'after' : la mise à jour depuis une version
@@ -6577,6 +6586,45 @@ final class Installer
         $template = new NotificationTemplate();
         foreach ($DB->request(['FROM' => 'glpi_notificationtemplates', 'WHERE' => ['itemtype' => $itemtype]]) as $row) {
             $template->delete(['id' => $row['id']], true);
+        }
+    }
+
+    /**
+     * Issue #1512 : les colonnes plugingrcmanagersecurityincidenttemplates_id des tables GLPI
+     * glpi_entities, glpi_itilcategories et glpi_profiles étaient créées en entier signé, alors que
+     * les identifiants des modèles sont non signés. Seules les colonnes encore signées sont
+     * converties, donc pas d'ALTER TABLE à chaque mise à jour. Une valeur négative ne peut désigner
+     * aucun modèle : la migration s'arrête plutôt que de la tronquer en silence.
+     *
+     * @param list<string> $tables tables à contrôler (les trois tables GLPI ; les tests passent des
+     *                             tables jetables)
+     */
+    private function migrateSecurityIncidentTemplateReferences(
+        Migration $migration,
+        array $tables = ['glpi_entities', 'glpi_itilcategories', 'glpi_profiles']
+    ): void {
+        global $DB;
+
+        $field = 'plugingrcmanagersecurityincidenttemplates_id';
+        foreach ($tables as $table) {
+            $definition = $DB->getField($table, $field, false);
+            $type = strtolower((string) ($definition['Type'] ?? ''));
+            if ($definition !== null && !str_contains($type, 'unsigned')) {
+                $negativeReferences = $DB->request([
+                    'FROM'  => $table,
+                    'WHERE' => [$field => ['<', 0]],
+                ])->count();
+                if ($negativeReferences > 0) {
+                    throw new \RuntimeException(sprintf(
+                        'Cannot migrate %s.%s to an unsigned foreign key: negative values were found.',
+                        $table,
+                        $field
+                    ));
+                }
+
+                $migration->changeField($table, $field, $field, 'fkey', ['value' => 0]);
+            }
+            $migration->migrationOneTable($table);
         }
     }
 }

@@ -16,7 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\EndOfLife;
-use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #704 : fin de support des éléments suivis, un élément par ligne, calculée à la demande avec
 // les droits et les entités de la personne (rien n'est conservé).
@@ -28,7 +28,7 @@ header('Content-Disposition: attachment; filename="fin-de-support-' . date('Y-m-
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
 foreach (EndOfLife::csvRows() as $row) {
-    fputcsv($out, array_map([ConsistencyRules::class, 'csvCell'], $row), ';', '"', '');
+    fputcsv($out, Csv::neutralizeRow($row), ';', '"', '');
 }
 fclose($out);
 exit;

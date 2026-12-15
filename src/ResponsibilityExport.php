@@ -34,7 +34,7 @@ use Session;
  */
 class ResponsibilityExport extends ResponsibilityExportBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public static function getTable($classname = null)
     {

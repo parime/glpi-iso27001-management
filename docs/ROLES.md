@@ -33,16 +33,59 @@ l'organisation. Compter une demi-heure.
    Manager », boutons **Installer** puis **Activer**. Le menu **GRC & Conformité** apparaît.
 2. **Donner les droits** : **Administration > Profils**, ouvrir un profil, onglet **GRC Manager**.
    Six droits, à donner séparément :
-   - **Gouvernance de la sécurité (SMSI)** : le droit général (SoA, audits, politiques, preuves...) ;
-     sa case **Décider des mises en production** (validation sécurité d'un changement) est à donner
-     à la DSI et au RSSI seulement ;
+   - **Administration du plugin GRC (réglages)** (anciennement « Gouvernance de la sécurité
+     (SMSI) ») : les réglages du plugin et les écrans sans ligne propre (classification C/I/A,
+     questionnaires clients, playbooks de remédiation) ;
    - **Personnel et sensibilisation** (formations, hameçonnage, compétences, conformité du
      personnel) : seulement cette rubrique, par exemple pour la personne chargée des formations
      (avec la lecture des utilisateurs). Depuis l'issue #1478, chaque rubrique reçoit peu à peu son
      propre droit ; à la mise à jour, il reprend les cases du droit général ;
-   - **Registres sensibles** (risques, indicateurs de risque, vulnérabilités, flux réseau) : au RSSI
-     et aux propriétaires de risques seulement, car ces registres décrivent les points faibles de
-     l'organisation ;
+   - **Risques** (registre, risques signalés, appétence, indicateurs de risque, analyses de
+     risques, EBIOS RM, événements de perte) : les rubriques « Risques » et « Analyses de
+     risques », au RSSI et aux propriétaires de risques (issue #1481 ; à la mise à jour, il reprend
+     les cases des registres sensibles) ;
+   - **Sécurité des fournisseurs** (risques fournisseurs, évaluations, questionnaires, posture,
+     signalements des fournisseurs) : à l'acheteur ou au responsable des tiers, avec la lecture des
+     fournisseurs de GLPI (issue #1481 ; à la mise à jour, il reprend les cases des registres
+     sensibles) ;
+   - **Audits** (audits, programme d'audit, demandes de preuves, constats et échantillonnage de
+     certification) : à l'auditeur interne ou au responsable des audits ; les constats demandent
+     aussi le droit des non-conformités, et les preuves des mesures le droit des mesures de sécurité
+     (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Non-conformités et amélioration** (non-conformités, actions correctives, stock d'écarts,
+     objectifs, revues de direction) : au responsable qualité ou au pilote de l'amélioration
+     continue ; les constats d'un audit et les non-conformités montrées par d'autres écrans le
+     demandent aussi (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Politiques et procédures** (politiques, modèles, approbations, prises de connaissance,
+     procédures d'exploitation, applications approuvées) : au rédacteur des politiques ou au
+     responsable documentaire ; les approbateurs et les personnes invitées à prendre connaissance
+     n'en ont pas besoin (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Mesures de sécurité** (SoA, tests et blocages des mesures, dérogations, preuves des mesures,
+     registre DORA) : au RSSI ou à la personne qui tient la déclaration d'applicabilité (issue
+     #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Réglementations** (référentiels, évaluation des référentiels, registres nationaux de NIS2,
+     référentiels personnalisés, systèmes d'IA, homologations) : au juriste ou au responsable de la conformité, sans l'état de la
+     SoA (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Accès et comptes** (revues des accès, revues périodiques, hygiène des comptes, couverture
+     MFA, partages de fichiers, coffre des comptes à privilèges) : à l'administrateur des identités ;
+     les comptes demandent aussi la lecture des utilisateurs, les partages le droit des registres
+     sensibles (issue #1481 ; à la mise à jour, il reprend les cases du droit général) ;
+   - **Sécurité du parc** (produits, rapports de scanners, fin de vie, correctifs, durcissement,
+     supervision, sauvegardes, surface d'attaque, sécurité physique, développement sécurisé) : à la
+     DSI et aux administrateurs ; sa case **Décider des mises en production** (validation sécurité
+     d'un changement) est à donner à la DSI et au RSSI seulement ; les écrans demandent aussi
+     la lecture des ordinateurs, des applications ou des changements (issue #1481 ; à la mise à
+     jour, il reprend les cases du droit général, décision de mise en production comprise) ;
+   - **Organisation du SMSI** (contexte, exigences des clauses, responsabilités, délégations,
+     contacts officiels, obligations, centre de confiance) : au RSSI ou au responsable du SMSI ; les
+     contacts officiels montrés dans la continuité et la crise suivent ce droit (issue #1481 ; à la
+     mise à jour, il reprend les cases du droit général) ;
+   - **Pilotage** (maturité, calendrier de conformité, contrôles de cohérence, préparation à la
+     certification et à NIS2) : au RSSI et à la direction ; la page du tableau de bord s'ouvre à
+     tout profil qui a une rubrique, avec les seules cartes de ses rubriques (issue #1481 ; à la
+     mise à jour, il reprend les cases du droit général) ;
+   - **Registres sensibles** (vulnérabilités, flux réseau, audit de l'Active Directory) : au RSSI
+     seulement, car ces registres décrivent les points faibles de l'organisation ;
    - **Continuité d'activité** (processus métier, BIA, scénarios de crise sécurité) ;
    - **Protection des données personnelles** (registre RGPD des traitements, violations) : au DPO ;
    - **Incidents de sécurité** et leurs règles, pour l'équipe de réponse.
@@ -50,14 +93,14 @@ l'organisation. Compter une demi-heure.
    Profil type : le RSSI a tout ; un technicien a la lecture du SMSI ; la direction n'a besoin
    d'aucun droit pour approuver (voir [Direction](#direction)).
 
-   Indicateurs de risque (KRI) : le droit des registres sensibles ne suffit pas toujours. Un KRI
+   Indicateurs de risque (KRI) : le droit des risques ne suffit pas toujours. Un KRI
    alimenté automatiquement n'est montré (liste, export, fiche, cartes du tableau de bord, fiche du
    risque, rapport au comité, alertes) qu'à qui peut lire les données qu'il mesure : par exemple la
    lecture des ordinateurs pour le taux de postes non chiffrés, le droit général du SMSI pour les
    tests d'efficacité ou les actions correctives en retard. Une source qui compte par entité exige
    aussi de voir l'entité du KRI et toutes ses sous-entités. Seuls les KRI saisis à la main et ceux
    du registre des risques (risques hors tolérance, actions de traitement en retard) se contentent
-   du droit des registres sensibles.
+   du droit des risques.
 3. **Régler les entités** : les risques, les mesures de la SoA et ses versions appartiennent à une
    entité GLPI (depuis la version 2.53.0). Après une mise à jour, tout est dans l'entité racine :
    rangez les risques de chaque filiale par une modification en masse (colonne « Entité ») dans

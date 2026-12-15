@@ -114,8 +114,17 @@ final class ParkCveCheck
             }
         }
 
+        $hasVersionData = ($known && $enrichment['affected_cpes'] !== []) || self::hasCnaRecord($cveId);
+
         return [
             'cve_id'       => $cveId,
+            // Issue #1492 : « aucun logiciel touché » seulement avec des versions touchées connues.
+            'verdict'      => ParkCveTicketRules::checkVerdict(
+                $products !== [],
+                $assets !== [],
+                $known,
+                $hasVersionData
+            ),
             'status'       => $enrichment['fetch_status'] ?? 'missing',
             'known'        => $known,
             'cvss'         => $known && $enrichment['cvss_score'] !== null ? (float) $enrichment['cvss_score'] : null,
@@ -132,6 +141,21 @@ final class ParkCveCheck
             'assets'       => $assets,
             'assets_total' => $assetsTotal,
         ];
+    }
+
+    /**
+     * Enregistrement CVE du CNA lu avec des produits retenus (issue #1339), pour un logiciel de la
+     * liste fixe : ses versions touchées ont été comparées au parc.
+     */
+    private static function hasCnaRecord(string $cveId): bool
+    {
+        global $DB;
+
+        return $DB->request([
+            'FROM'  => \GlpiPlugin\Grcmanager\Install\ParkCveSourcesTables::CVE_RECORDS,
+            'WHERE' => ['cve_id' => $cveId, 'status' => 'ok'],
+            'LIMIT' => 1,
+        ])->count() > 0;
     }
 
     /**

@@ -23,8 +23,8 @@ use Appliance;
 use Change;
 use Change_Item;
 use GlpiPlugin\Grcmanager\ApplicationSecurity;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\ReleaseValidation;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\SecureDevelopment;
 use GlpiPlugin\Grcmanager\Services\SecureDevelopment\SecureDevelopmentRules as Rules;
 
@@ -216,8 +216,8 @@ final class SecureDevelopmentTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('name="tests_passed"', $html);
         $this->assertStringContainsString('value="approved"', $html, 'Super-Admin : droit de décider.');
 
-        $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = 0;
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
         try {
             $this->assertSame('', (new ApplicationSecurity())->getTabNameForItem($appliance));
             $this->assertSame('', (new ReleaseValidation())->getTabNameForItem($change));
@@ -229,11 +229,11 @@ final class SecureDevelopmentTest extends GrcmanagerIntegrationTestCase
             $this->assertFalse($shownChange);
             $this->assertNull(SecureDevelopment::evidence('A.8.25'));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $saved;
         }
 
         // Lecture seule, sans le droit de décider : ni formulaire de la fiche ni boutons de décision.
-        $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = READ;
         try {
             ob_start();
             ApplicationSecurity::displayTabContentForItem($appliance);
@@ -244,7 +244,7 @@ final class SecureDevelopmentTest extends GrcmanagerIntegrationTestCase
             $this->assertStringNotContainsString('value="approved"', $html);
             $this->assertFalse(ReleaseValidation::canDecide());
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $saved;
         }
     }
 
@@ -254,7 +254,7 @@ final class SecureDevelopmentTest extends GrcmanagerIntegrationTestCase
 
         $row = $DB->request([
             'FROM'  => 'glpi_profilerights',
-            'WHERE' => ['profiles_id' => 4, 'name' => Installer::RIGHT_NAME],
+            'WHERE' => ['profiles_id' => 4, 'name' => SectionRights::ASSET],
         ])->current();
         $this->assertSame(ReleaseValidation::DECIDE, ((int) ($row['rights'] ?? 0)) & ReleaseValidation::DECIDE);
 
@@ -264,7 +264,7 @@ final class SecureDevelopmentTest extends GrcmanagerIntegrationTestCase
         \GlpiPlugin\Grcmanager\Profile::displayTabContentForItem($profile);
         $html = (string) ob_get_clean();
         $this->assertStringContainsString(
-            'name="_' . Installer::RIGHT_NAME . '[' . ReleaseValidation::DECIDE . '_0]"',
+            'name="_' . SectionRights::ASSET . '[' . ReleaseValidation::DECIDE . '_0]"',
             $html
         );
     }

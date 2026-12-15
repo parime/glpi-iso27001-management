@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Dora;
 
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
+
 /**
  * Issue #540 : un fichier CSV par modèle du registre, dans la forme des tableaux d'un paquet
  * xBRL-CSV : UTF-8 sans BOM, virgule, première ligne = codes des colonnes du modèle (c0010...),
@@ -49,7 +51,8 @@ final class RegisterCsv
 
     /**
      * Une ligne (RFC 4180) : guillemets seulement autour d'une cellule qui contient une virgule,
-     * un guillemet ou un retour à la ligne.
+     * un guillemet ou un retour à la ligne. Chaque cellule est d'abord neutralisée contre
+     * l'injection de formules (Csv::neutralizeRow()).
      *
      * @param list<string> $cells
      */
@@ -59,7 +62,7 @@ final class RegisterCsv
             static fn (string $cell): string => strpbrk($cell, ",\"\r\n") === false
                 ? $cell
                 : '"' . str_replace('"', '""', $cell) . '"',
-            $cells
+            Csv::neutralizeRow($cells)
         );
 
         return implode(',', $quoted) . "\r\n";

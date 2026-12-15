@@ -373,7 +373,11 @@ class AuditorAccess extends CommonGLPI
     /**
      * Entrée « GRC Manager » du menu de l'interface simplifiée : l'espace auditeur pour qui a un
      * accès en vigueur, sinon ses demandes de preuves en attente, sinon le signalement d'un risque
-     * (issue #872, ouvert à toute personne).
+     * (issue #872).
+     *
+     * Issue #1511 : sans le droit de signalement, et sans audit ni demande de preuves, il n'y a rien à
+     * proposer : null, et setup.php n'ajoute alors aucune entrée au menu (plutôt qu'une entrée qui
+     * mènerait à une page refusée). Le reste du menu simplifié de GLPI n'est pas touché.
      */
     public static function helpdeskMenuEntry(): ?string
     {
@@ -389,8 +393,8 @@ class AuditorAccess extends CommonGLPI
             return '/front/auditevidencerequest.mine.php';
         }
 
-        // Issue #872 : sinon, toute personne peut signaler un risque.
-        return '/front/reportedrisk.mine.php';
+        // Issue #1511 : le signalement suit son droit dédié (lecture).
+        return ReportedRisk::canReportRisk() ? '/front/reportedrisk.mine.php' : null;
     }
 
     public static function showSpace(Audit $audit, int $usersId): void

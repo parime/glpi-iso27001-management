@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\RiskEffectiveness;
 use GlpiPlugin\Grcmanager\RiskProfiles;
 use GlpiPlugin\Grcmanager\RiskReview;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentEffectivenessRules as Rules;
 
 /**
@@ -136,13 +137,13 @@ final class RiskTreatmentEffectivenessTest extends GrcmanagerIntegrationTestCase
     public function testReviewIsRefusedWithoutTheRightToUpdateTheRisk(): void
     {
         $id = $this->risk();
-        $rights = $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT];
-        $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = READ;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::RISK];
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = READ;
         try {
             $this->assertFalse(RiskReview::canCreate());
             $this->assertFalse((new RiskReview())->add(['plugin_grcmanager_risks_id' => $id]));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $rights;
         }
         $this->assertSame(0, RiskReview::countForRisk($id));
     }
@@ -172,13 +173,13 @@ final class RiskTreatmentEffectivenessTest extends GrcmanagerIntegrationTestCase
         $this->assertNotContains($id, RiskEffectiveness::alertingRiskIds());
 
         // Sans la lecture du registre : rien.
-        $rights = $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT];
-        $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = 0;
+        $rights = $_SESSION['glpiactiveprofile'][SectionRights::RISK];
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $this->assertSame([], RiskEffectiveness::alertingRiskIds());
             $this->assertSame(0, RiskEffectiveness::acceptancesToRenewCount());
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = $rights;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $rights;
         }
     }
 
@@ -264,20 +265,23 @@ final class RiskTreatmentEffectivenessTest extends GrcmanagerIntegrationTestCase
         foreach ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['profiles_id' => $audit]]) as $row) {
             $rights[$row['name']] = (int) $row['rights'];
         }
-        $this->assertSame(READ, $rights[Installer::SENSITIVE_RIGHT]);
+        $this->assertSame(READ, $rights[SectionRights::RISK]);
         $this->assertSame(READ, $rights[Installer::RIGHT_NAME]);
+        // Issue #1481 : les rubriques sorties du droit commun restent lisibles.
+        $this->assertSame(READ, $rights[SectionRights::CONTROL]);
+        $this->assertSame(READ, $rights[SectionRights::AUDIT]);
         // Aucun accès au parc, à l'assistance ni à l'administration.
         foreach (['computer', 'software', 'networking', 'ticket', 'user', 'config', 'profile'] as $core) {
             $this->assertSame(0, $rights[$core] ?? 0, $core);
         }
-        foreach ([Installer::GDPR_RIGHT, Installer::CONTINUITY_RIGHT] as $plugin) {
+        foreach ([Installer::GDPR_RIGHT, Installer::CONTINUITY_RIGHT, Installer::SENSITIVE_RIGHT] as $plugin) {
             $this->assertSame(0, $rights[$plugin] ?? 0, $plugin);
         }
 
         $manager = RiskProfiles::create('risk_manager');
         $managerRight = (int) $DB->request([
             'FROM'  => 'glpi_profilerights',
-            'WHERE' => ['profiles_id' => $manager, 'name' => Installer::SENSITIVE_RIGHT],
+            'WHERE' => ['profiles_id' => $manager, 'name' => SectionRights::RISK],
         ])->current()['rights'];
         $this->assertSame(READ | UPDATE | CREATE | DELETE | PURGE, $managerRight);
 
@@ -290,13 +294,13 @@ final class RiskTreatmentEffectivenessTest extends GrcmanagerIntegrationTestCase
         } finally {
             $_SESSION['glpiactiveprofile']['profile'] = $profileRight;
         }
-        $sensitive = $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT];
-        $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = READ;
+        $sensitive = $_SESSION['glpiactiveprofile'][SectionRights::RISK];
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = READ;
         try {
             $this->assertFalse(RiskProfiles::canCreate('risk_committee'));
             $this->assertTrue(RiskProfiles::canCreate('internal_audit'));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = $sensitive;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $sensitive;
         }
         $this->assertSame(0, RiskProfiles::existingId('risk_owner'));
     }

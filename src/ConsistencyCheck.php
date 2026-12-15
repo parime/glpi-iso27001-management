@@ -43,7 +43,7 @@ use Session;
  */
 class ConsistencyCheck extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     public const SNAPSHOTS_TABLE = 'glpi_plugin_grcmanager_consistencysnapshots';
 
@@ -717,12 +717,14 @@ class ConsistencyCheck extends CommonGLPI
         $total = 0;
         $gaps = [];
         foreach ($rows as $row) {
-            if (!$candidate($row)) {
+            // Issue #1585 : une ligne que la personne ne peut pas lire ne compte ni dans le total ni
+            // dans les écarts (le score et l'historique ne reflètent que ce qu'elle voit).
+            if (!$candidate($row) || !self::canRead($itemtype, (int) $row['id'], $row)) {
                 continue;
             }
             $total++;
             $text = $detail($row);
-            if ($text !== null && self::canRead($itemtype, (int) $row['id'], $row)) {
+            if ($text !== null) {
                 $gaps[] = self::gap($itemtype, (int) $row['id'], $name($row), $text);
             }
         }
@@ -757,7 +759,12 @@ class ConsistencyCheck extends CommonGLPI
 
         return self::collect(
             Policy::class,
-            $DB->request(['FROM' => Policy::getTable(), 'WHERE' => ['status' => 'approved'], 'ORDER' => 'title']),
+            // Issue #1598 : politiques des normes de la session.
+            $DB->request([
+                'FROM'  => Policy::getTable(),
+                'WHERE' => array_merge(['status' => 'approved'], ItemStandard::sessionCriteria(Policy::class)),
+                'ORDER' => 'title',
+            ]),
             static fn (array $p): bool => true,
             static fn (array $p): ?string => self::reviewDetail(
                 $p['next_review_date'],
@@ -782,7 +789,10 @@ class ConsistencyCheck extends CommonGLPI
             Policy::class,
             $DB->request([
                 'FROM'  => Policy::getTable(),
-                'WHERE' => ['NOT' => ['status' => 'archived']],
+                'WHERE' => array_merge(
+                    ['NOT' => ['status' => 'archived']],
+                    ItemStandard::sessionCriteria(Policy::class)
+                ),
                 'ORDER' => 'title',
             ]),
             static fn (array $p): bool => true,
@@ -1209,10 +1219,12 @@ class ConsistencyCheck extends CommonGLPI
         $row = $DB->request([
             'SELECT' => ['MAX' => "$dateField AS last_date"],
             'FROM'   => $itemtype::getTable(),
-            // Issue #536 : audits (ou revues) des entités de la session, quand ils en ont une.
+            // Issues #536 et #1598 : audits (ou revues) des entités, quand ils en ont une, et des normes
+            // de la session.
             'WHERE'  => array_merge(
                 ['status' => 'completed'],
-                (new $itemtype())->isEntityAssign() ? EntityPerimeter::criteria($itemtype::getTable()) : []
+                (new $itemtype())->isEntityAssign() ? EntityPerimeter::criteria($itemtype::getTable()) : [],
+                ItemStandard::sessionCriteria($itemtype)
             ),
         ])->current();
         $last = $row['last_date'] ?? null;
@@ -1257,10 +1269,10 @@ class ConsistencyCheck extends CommonGLPI
 
         return self::collect(
             Nonconformity::class,
-            // Issue #536 : non-conformités des entités de la session.
+            // Issues #536 et #1598 : non-conformités des entités et des normes de la session.
             $DB->request([
                 'FROM'  => Nonconformity::getTable(),
-                'WHERE' => EntityPerimeter::criteria(Nonconformity::getTable()),
+                'WHERE' => ItemStandard::perimeter(Nonconformity::class, Nonconformity::getTable()),
                 'ORDER' => 'title',
             ]),
             $candidate,

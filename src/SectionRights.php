@@ -19,6 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonDBTM;
+use GlpiPlugin\Grcmanager\Install\Installer;
+use Session;
+
 /**
  * Issue #1478 : droits propres à une rubrique du menu, à la place du droit commun du SMSI
  * (« Gouvernance de la sécurité »), réglés par profil dans l'onglet GRC Manager des profils.
@@ -32,11 +36,106 @@ namespace GlpiPlugin\Grcmanager;
  * À sa création (Install\SectionRightsTables), chaque droit reprend pour chaque profil la valeur
  * du droit commun : personne ne gagne ni ne perd un accès à la mise à jour. Une rubrique ajoutée
  * à cette liste plus tard est reprise de la même façon à la mise à jour qui l'apporte.
+ *
+ * Issue #1481 : un droit peut reprendre un autre droit que le droit commun (source()) quand les
+ * écrans de sa rubrique suivaient déjà un droit dédié : la rubrique « Risques » reprend le droit des
+ * registres sensibles, que le registre des risques exigeait jusque-là ; de même pour la rubrique
+ * « Sécurité des fournisseurs ».
  */
 final class SectionRights
 {
     /** Rubrique « Personnes et sensibilisation » : formations, hameçonnage, compétences, conformité. */
     public const PEOPLE = 'plugin_grcmanager_people';
+
+    /**
+     * Issue #1481 : rubriques « Risques » et « Analyses de risques » : registre des risques,
+     * signalements, appétence, indicateurs de risque, liens de cause à effet, études EBIOS RM,
+     * analyses d'impact, événements de perte. Repris du droit des registres sensibles.
+     */
+    public const RISK = 'plugin_grcmanager_risk';
+
+    /**
+     * Issue #1481 : rubrique « Sécurité des fournisseurs » : risques fournisseurs, évaluations,
+     * questionnaires et leurs modèles, posture, signalements des fournisseurs. Repris du droit des
+     * registres sensibles.
+     */
+    public const SUPPLIER = 'plugin_grcmanager_supplier';
+
+    /**
+     * Issue #1481 : audits de la rubrique « Audits et preuves » : audits, programme d'audit, équipe,
+     * demandes de preuves des auditeurs, constats, réponses et échantillonnage de certification.
+     * Repris du droit commun du SMSI. Les preuves des mesures (Evidence, dossiers de preuves, règles
+     * de couverture) relèvent de la rubrique des mesures (CONTROL).
+     */
+    public const AUDIT = 'plugin_grcmanager_audit';
+
+    /**
+     * Issue #1481 : rubrique « Non-conformités et amélioration » : non-conformités et actions
+     * correctives, stock d'écarts, objectifs de sécurité et leurs mesures, revues de direction et
+     * leurs actions. Repris du droit commun du SMSI.
+     */
+    public const IMPROVEMENT = 'plugin_grcmanager_improvement';
+
+    /**
+     * Issue #1481 : rubrique « Politiques et procédures » : politiques, modèles, versions et
+     * approbations, campagnes de prise de connaissance, procédures d'exploitation, couverture des
+     * mesures par les politiques, applications approuvées. Repris du droit commun du SMSI.
+     */
+    public const POLICY = 'plugin_grcmanager_policy';
+
+    /**
+     * Issue #1481 : rubrique « Mesures de sécurité (SoA) » : mesures de l'Annexe A, cadrage et
+     * versions de la SoA, tests et blocages des mesures, dérogations, preuves des mesures (dossiers,
+     * règles de couverture, sources), registre d'informations DORA. Repris du droit commun du SMSI.
+     */
+    public const CONTROL = 'plugin_grcmanager_control';
+
+    /**
+     * Issue #1481 : rubrique « Réglementations » : page des référentiels, évaluation des autres
+     * référentiels, registres ReCyF, ACN et DL 125/2025, référentiels personnalisés et leurs
+     * exigences, registre des systèmes d'IA, homologations. Repris du droit commun du SMSI.
+     */
+    public const REGULATION = 'plugin_grcmanager_regulation';
+
+    /**
+     * Issue #1481 : rubrique « Accès et comptes » : revues des accès, revues périodiques, hygiène des
+     * comptes, couverture MFA, accès aux partages de fichiers, coffre des comptes à privilèges.
+     * Repris du droit commun du SMSI. L'audit de l'Active Directory reste un registre sensible.
+     */
+    public const ACCESS = 'plugin_grcmanager_access';
+
+    /**
+     * Issue #1481 : rubrique « Sécurité du parc » : page de la rubrique et vue sécurité de chaque
+     * équipement, produits et références CPE, rapports de scanners, fin de vie, correctifs, licences,
+     * durcissement, cloud, postes, journalisation, supervision, virtualisation, sauvegardes,
+     * messagerie, surface d'attaque, sécurité physique, développement sécurisé (et décision de mise en
+     * production), sécurité du code. Repris du droit commun du SMSI. Les vulnérabilités du parc et
+     * les flux réseau restent des registres sensibles.
+     */
+    public const ASSET = 'plugin_grcmanager_asset';
+
+    /**
+     * Issue #1481 : rubrique « Organisation du SMSI » : contexte et parties intéressées, exigences
+     * des clauses 4 à 10, matrice des responsabilités et ses versions, délégations, contacts
+     * officiels, obligations, centre de confiance. Repris du droit commun du SMSI. Les signalements
+     * (lanceurs d'alerte) gardent leur droit dédié.
+     */
+    public const ORGANISATION = 'plugin_grcmanager_organisation';
+
+    /**
+     * Issue #1481 : rubrique « Pilotage » : maturité et campagnes de maturité, calendrier de
+     * conformité, contrôles de cohérence, préparation à la certification et à NIS2. Repris du droit
+     * commun du SMSI. La page du tableau de bord s'ouvre à tout profil qui a une rubrique, chaque
+     * carte restant sous le droit de ce qu'elle compte.
+     */
+    public const PILOTAGE = 'plugin_grcmanager_pilotage';
+
+    /**
+     * Issue #1600 : modèles de messages de crise et leurs listes de diffusion, dans la rubrique « Crise
+     * et continuité » mais sortis du droit commun, désormais réservé aux réglages. Repris du droit
+     * commun : aucun profil ne gagne ni ne perd d'accès.
+     */
+    public const CRISIS_TEMPLATE = 'plugin_grcmanager_crisistemplate';
 
     /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
@@ -50,6 +149,57 @@ final class SectionRights
                 'People and awareness (training, phishing simulations, skills, staff compliance)',
                 'grcmanager'
             ),
+            self::RISK => __(
+                'Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)',
+                'grcmanager'
+            ),
+            self::SUPPLIER => __(
+                'Supplier security (supplier risks, assessments, questionnaires, posture, supplier reports)',
+                'grcmanager'
+            ),
+            self::AUDIT => __(
+                'Audits (audits, audit programme, evidence requests, certification findings and sampling)',
+                'grcmanager'
+            ),
+            self::IMPROVEMENT => __(
+                'Nonconformities and improvement (nonconformities, corrective actions, gap stock, objectives, '
+                    . 'management reviews)',
+                'grcmanager'
+            ),
+            self::POLICY => __(
+                'Policies and procedures (policies, templates, approvals, acknowledgements, operating procedures, '
+                    . 'approved applications)',
+                'grcmanager'
+            ),
+            self::CONTROL => __(
+                'Security controls (SoA, control tests and blockers, waivers, control evidence, DORA register)',
+                'grcmanager'
+            ),
+            self::REGULATION => __(
+                'Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks, '
+                    . 'AI systems, accreditations)',
+                'grcmanager'
+            ),
+            self::ACCESS => __(
+                'Access and accounts (access reviews, periodic reviews, account hygiene, MFA coverage, file shares, '
+                    . 'privileged vault)',
+                'grcmanager'
+            ),
+            self::ASSET => __(
+                'Asset security (products, scanner reports, end of life, patches, hardening, monitoring, backups, '
+                    . 'attack surface, physical security, secure development, release decisions)',
+                'grcmanager'
+            ),
+            self::ORGANISATION => __(
+                'ISMS organisation (context, clause requirements, responsibilities, delegations, official contacts, '
+                    . 'obligations, trust center)',
+                'grcmanager'
+            ),
+            self::PILOTAGE => __(
+                'Steering (maturity, compliance calendar, consistency checks, certification and NIS2 readiness)',
+                'grcmanager'
+            ),
+            self::CRISIS_TEMPLATE => __('Crisis message templates (messages and distribution lists)', 'grcmanager'),
         ];
     }
 
@@ -60,6 +210,51 @@ final class SectionRights
      */
     public static function names(): array
     {
-        return [self::PEOPLE];
+        return [
+            self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
+            self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
+            self::PILOTAGE, self::CRISIS_TEMPLATE,
+        ];
+    }
+
+    /**
+     * Issue #1481 : droit dont le nouveau droit reprend la valeur de chaque profil à sa création, celui
+     * que les écrans de la rubrique exigeaient jusque-là : le droit commun du SMSI, sauf pour une
+     * rubrique qui suivait déjà un droit dédié.
+     */
+    public static function source(string $right): string
+    {
+        return match ($right) {
+            self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
+            default    => Installer::RIGHT_NAME,
+        };
+    }
+
+    /**
+     * Issue #1529 : point unique des gardes d'une rubrique. Vrai si la session a le bit $bit du droit
+     * $right (READ par défaut) et, pour un élément donné, peut le lire.
+     */
+    public static function can(string $right, int $bit = READ, ?CommonDBTM $item = null): bool
+    {
+        if (!(bool) Session::haveRight($right, $bit)) {
+            return false;
+        }
+
+        return $item === null || $item->canViewItem();
+    }
+
+    /**
+     * Issue #1481 : bits que le droit de la rubrique reprend du droit source et propose dans l'onglet
+     * des profils. Les audits ont des notes de travail (issue #140) : leur droit garde la lecture et
+     * la modification des notes, que le droit commun portait. Le parc garde la décision de mise en
+     * production (issue #777).
+     */
+    public static function bits(string $right): int
+    {
+        return match ($right) {
+            self::AUDIT => ALLSTANDARDRIGHT | READNOTE | UPDATENOTE,
+            self::ASSET => ALLSTANDARDRIGHT | ReleaseValidation::DECIDE,
+            default     => ALLSTANDARDRIGHT,
+        };
     }
 }

@@ -22,6 +22,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ManagementReviewBase;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 
 /**
  * Management review record (ISO 27001 clause 9.3): evidence that top management periodically
@@ -51,7 +52,10 @@ use GlpiPlugin\Grcmanager\Services\Ui\Badge;
  */
 class ManagementReview extends ManagementReviewBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    // Issue #1529 : filtré par les normes de la session (ItemStandard).
+    use StandardFilteredTrait;
+
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     private const ATTENDEES_TABLE = 'glpi_plugin_grcmanager_managementreviews_users';
 
@@ -159,6 +163,8 @@ class ManagementReview extends ManagementReviewBase
      */
     public function cleanDBonPurge()
     {
+        // Issue #1529 : rattachements aux normes.
+        ItemStandard::forget(static::class, (int) $this->getID());
         ManagementReviewAction::purgeForReview((int) $this->getID());
         ManagementReviewDossier::purgeForReview((int) $this->getID());
     }

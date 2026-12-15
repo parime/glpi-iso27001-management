@@ -198,16 +198,6 @@ final class ContextItemRules
     }
 
     /**
-     * Cellule de l'export CSV neutralisée contre l'injection de formules (= + - @ en tête).
-     */
-    public static function csvCell(mixed $value): string
-    {
-        $value = is_scalar($value) ? (string) $value : '';
-
-        return preg_match('/^[=+\-@\t\r]/', $value) === 1 ? "'" . $value : $value;
-    }
-
-    /**
      * @param list<string> $allowed
      */
     private static function pick(mixed $value, array $allowed, string $default): string

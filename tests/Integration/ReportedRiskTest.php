@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Profile;
 use GlpiPlugin\Grcmanager\ReportedRisk;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\Services\Notification\NotificationTemplateDefaults;
@@ -55,14 +57,42 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
         }
     }
 
-    public function testAnyoneReportsAndOnlySeesTheirOwnReports(): void
+    /** @param callable(): void $test */
+    private function withReportRight(int $rights, callable $test): void
     {
+        $saved = $_SESSION['glpiactiveprofile'][Installer::REPORT_RISK_RIGHT] ?? 0;
+        $_SESSION['glpiactiveprofile'][Installer::REPORT_RISK_RIGHT] = $rights;
+        try {
+            $test();
+        } finally {
+            $_SESSION['glpiactiveprofile'][Installer::REPORT_RISK_RIGHT] = $saved;
+        }
+    }
+
+    public function testProfileWithReportingRightCanReportAndOnlySeeOwnReports(): void
+    {
+        $this->assertTrue(ReportedRisk::canReportRisk());
         $this->assertSame(
             Rules::ERROR_NAME_REQUIRED,
             ReportedRisk::submit(2, ['name' => ' ', 'description' => 'x'])['error']
         );
         $mineId = $this->report('Signalement fictif 872 A');
-        $otherId = $this->report('Signalement fictif 872 B', 999999);
+        $this->assertSame('denied', ReportedRisk::submit(999999, [
+            'name' => 'Rapport soumis sous une autre identité',
+            'description' => 'Ce rapport ne doit pas être enregistré.',
+        ])['error']);
+        global $DB;
+        $DB->insert(ReportedRisk::getTable(), [
+            'entities_id' => 0,
+            'name' => 'Signalement fictif 872 B',
+            'description' => 'Auteur distinct',
+            'severity' => 'low',
+            'users_id' => 999999,
+            'status' => Rules::STATUS_NEW,
+            'date_creation' => date('Y-m-d H:i:s'),
+        ]);
+        $otherId = (int) $DB->insertId();
+        $this->assertGreaterThan(0, $otherId);
 
         $report = new ReportedRisk();
         $this->assertTrue($report->getFromDB($mineId));
@@ -74,6 +104,88 @@ final class ReportedRiskTest extends GrcmanagerIntegrationTestCase
         $this->assertContains($mineId, $mine);
         $this->assertNotContains($otherId, $mine);
         $this->assertSame([], ReportedRisk::mine(0));
+    }
+
+    public function testProfileWithoutReportingRightCannotOpenOrSubmitReports(): void
+    {
+        $this->withReportRight(0, function (): void {
+            $this->assertFalse(ReportedRisk::canReportRisk());
+            $this->assertSame('denied', ReportedRisk::submit(2, [
+                'name' => 'Signalement fictif sans droit',
+                'description' => 'Ce signalement ne doit pas être enregistré.',
+            ])['error']);
+            $this->assertSame([], ReportedRisk::mine(2));
+            $this->assertSame('', (new ReportedRisk())->getTabNameForItem(new \Preference()));
+        });
+    }
+
+    public function testReadOnlyReportingRightFollowsReportsWithoutSendingNewOnes(): void
+    {
+        $mineId = $this->report('Signalement fictif 1511 lecture');
+        $this->withReportRight(READ, function () use ($mineId): void {
+            $this->assertTrue(ReportedRisk::canReportRisk());
+            $this->assertFalse(ReportedRisk::canSubmitReport());
+            $this->assertSame('denied', ReportedRisk::submit(2, [
+                'name' => 'Signalement fictif 1511 refusé',
+                'description' => 'Ce signalement ne doit pas être enregistré.',
+            ])['error']);
+            $this->assertContains($mineId, array_map('intval', array_column(ReportedRisk::mine(2), 'id')));
+            $this->assertNotSame('', (new ReportedRisk())->getTabNameForItem(new \Preference()));
+
+            ob_start();
+            ReportedRisk::showMine(2);
+            $html = (string) ob_get_clean();
+            $this->assertStringNotContainsString('name="report"', $html);
+            $this->assertStringContainsString('id="grc-reportedrisk-readonly"', $html);
+        });
+    }
+
+    /** Issue #1511 : ses propres signalements restent visibles, quelle que soit l'entité active. */
+    public function testOwnReportsStayVisibleWhateverTheActiveEntity(): void
+    {
+        global $DB;
+
+        $entity = (int) (new \Entity())->add(['name' => 'Entité fictive 1511', 'entities_id' => 0]);
+        $this->assertGreaterThan(0, $entity);
+        $DB->insert(ReportedRisk::getTable(), [
+            'entities_id'   => $entity,
+            'name'          => 'Signalement fictif 1511 autre entité',
+            'description'   => 'Déposé depuis une autre entité',
+            'severity'      => 'low',
+            'users_id'      => 2,
+            'status'        => Rules::STATUS_NEW,
+            'date_creation' => date('Y-m-d H:i:s'),
+        ]);
+        $elsewhere = (int) $DB->insertId();
+        $this->assertGreaterThan(0, $elsewhere);
+        $saved = [
+            $_SESSION['glpiactive_entity'],
+            $_SESSION['glpiactiveentities'],
+            $_SESSION['glpiactiveentities_string'],
+        ];
+        $_SESSION['glpiactive_entity'] = 0;
+        $_SESSION['glpiactiveentities'] = [0];
+        $_SESSION['glpiactiveentities_string'] = self::entitiesString([0]);
+        try {
+            $this->assertContains($elsewhere, array_map('intval', array_column(ReportedRisk::mine(2), 'id')));
+        } finally {
+            [
+                $_SESSION['glpiactive_entity'],
+                $_SESSION['glpiactiveentities'],
+                $_SESSION['glpiactiveentities_string'],
+            ] = $saved;
+        }
+    }
+
+    public function testReportingRightIsAvailableInTheProfileRightsMatrix(): void
+    {
+        $reportingRows = array_values(array_filter(
+            Profile::getRightsMatrix(),
+            static fn (array $row): bool => ($row['field'] ?? null) === Installer::REPORT_RISK_RIGHT
+        ));
+
+        $this->assertCount(1, $reportingRows);
+        $this->assertSame([READ, CREATE], array_keys($reportingRows[0]['rights']));
     }
 
     public function testAcceptCreatesAnIdentifiedRiskAndKeepsTheTrace(): void

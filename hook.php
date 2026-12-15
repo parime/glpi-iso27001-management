@@ -716,7 +716,7 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
     }
 
     $renderer = Glpi\Application\View\TemplateRenderer::getInstance();
-    $rand     = mt_rand();
+    $rand     = random_int(1, mt_getrandmax());
 
     $renderer->display('@grcmanager/itil_analysis_section.html.twig', [
         'item' => $item,
@@ -900,6 +900,13 @@ function plugin_grcmanager_restricted_documents_where(array $params): array
     // Issue #371 : cloisonnement de la liste des incidents de sécurité.
     if (($params[0] ?? '') === PluginGrcmanagerSecurityIncident::class) {
         return [$params[0], \GlpiPlugin\Grcmanager\SecurityIncidentTeam::restrictSearch((array) $params[1])];
+    }
+
+    // Issue #1529 : objets communs filtrés par les normes de la session.
+    if (in_array($params[0] ?? '', \GlpiPlugin\Grcmanager\ItemStandard::ITEMTYPES, true)) {
+        $itemtype = (string) $params[0];
+
+        return [$itemtype, \GlpiPlugin\Grcmanager\ItemStandard::restrictSearch($itemtype, (array) $params[1])];
     }
 
     return \GlpiPlugin\Grcmanager\RestrictedDocument::addDefaultWhere($params);

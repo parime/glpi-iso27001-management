@@ -48,7 +48,7 @@ use Session;
  */
 class ReleaseValidation extends ReleaseValidationBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /**
      * Droit dédié (bit du droit général du plugin) : valider ou refuser une mise en production.

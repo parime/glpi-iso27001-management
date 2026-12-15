@@ -38,6 +38,8 @@ final class EntraGraphConfig
     public const SECRET_KEY = 'mfa_graph_secret';
     /** #1086 : résultat de la dernière vérification des prérequis (JSON, sans secret). */
     public const CHECKS_KEY = 'mfa_graph_checks';
+    /** #1544 : domaines UPN autorisés pour le suivi MFA (liste séparée par des virgules, vide : tous). */
+    public const UPN_DOMAINS_KEY = 'mfa_graph_upn_domains';
 
     /** États d'un prérequis affichés à l'écran de réglage. */
     public const CHECK_OK = 'ok';
@@ -57,6 +59,39 @@ final class EntraGraphConfig
     public static function clientId(): string
     {
         return (string) (self::values()[self::CLIENT_KEY] ?? '');
+    }
+
+    /**
+     * #1544 : domaines UPN autorisés pour le suivi MFA, vide si aucun filtre.
+     *
+     * @return list<string>
+     */
+    public static function upnDomains(): array
+    {
+        $values = Config::getConfigurationValues(self::CONTEXT, [self::UPN_DOMAINS_KEY]);
+
+        return UpnDomainRules::parse((string) ($values[self::UPN_DOMAINS_KEY] ?? ''))['domains'];
+    }
+
+    /**
+     * #1544 : enregistre les domaines UPN autorisés. Refusé (rien de changé) si une entrée n'est pas
+     * un nom de domaine.
+     *
+     * @return array{saved: bool, invalid: list<string>, changes: array<string, string>}
+     */
+    public static function saveUpnDomains(string $raw): array
+    {
+        $parsed = UpnDomainRules::parse($raw);
+        if ($parsed['invalid'] !== []) {
+            return ['saved' => false, 'invalid' => $parsed['invalid'], 'changes' => []];
+        }
+        $value = implode(', ', $parsed['domains']);
+        if ($parsed['domains'] === self::upnDomains()) {
+            return ['saved' => true, 'invalid' => [], 'changes' => []];
+        }
+        Config::setConfigurationValues(self::CONTEXT, [self::UPN_DOMAINS_KEY => $value]);
+
+        return ['saved' => true, 'invalid' => [], 'changes' => [self::UPN_DOMAINS_KEY => $value]];
     }
 
     public static function hasSecret(): bool

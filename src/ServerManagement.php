@@ -67,7 +67,7 @@ use Session;
  */
 class ServerManagement extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Contrôleurs et serveurs listés au plus sur la page. */
     public const MAX_ROWS = 300;

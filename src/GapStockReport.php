@@ -26,6 +26,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Capa\GapStockRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use Html;
 use Session;
 
@@ -42,7 +43,7 @@ use Session;
  */
 class GapStockReport extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /** Exigences du SMSI dont le rapport est la preuve. */
     public const CLAUSES = ['10.1', '10.2'];
@@ -75,6 +76,16 @@ class GapStockReport extends CommonGLPI
     public static function canArchive(): bool
     {
         return self::canView() && (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
+    }
+
+    /**
+     * Issue #1554 : un rapport archivé se lit avec le droit de la rubrique « Non-conformités et
+     * amélioration », comme l'écran du stock d'écarts, en plus de la lecture de l'exigence du SMSI
+     * à laquelle il est joint (et non avec la seule lecture de l'exigence).
+     */
+    public static function canReadArchive(int $requirementId): bool
+    {
+        return self::canView() && (bool) (new IsmsRequirement())->can($requirementId, READ);
     }
 
     public static function getMenuContent()
@@ -192,7 +203,8 @@ class GapStockReport extends CommonGLPI
             return [];
         }
         $hasClosed = $DB->fieldExists($table, 'date_closed');
-        $where = EntityPerimeter::criteria($table);
+        // Issue #1598 : entités et normes de la session.
+        $where = ItemStandard::perimeter(Nonconformity::class, $table);
         if ($filters['entities_id'] > 0) {
             $where[] = ["$table.entities_id" => $filters['entities_id']];
         }
@@ -257,7 +269,8 @@ class GapStockReport extends CommonGLPI
         if (!$DB->tableExists($table)) {
             return [];
         }
-        $where = EntityPerimeter::criteria($reviews);
+        // Issue #1598 : actions des revues des entités et des normes de la session.
+        $where = ItemStandard::perimeter(ManagementReview::class, $reviews);
         if ($filters['entities_id'] > 0) {
             $where[] = ["$reviews.entities_id" => $filters['entities_id']];
         }
@@ -469,7 +482,7 @@ class GapStockReport extends CommonGLPI
             }
             $row = self::decorate($row, $today);
             $end = $row['closed'] ?? $today;
-            $lines[] = array_map([Rules::class, 'csvCell'], [
+            $lines[] = Csv::neutralizeRow([
                 (string) $row['kind_label'], (string) $row['id'], (string) $row['title'],
                 (string) $row['origin_label'], (string) $row['severity_label'], (string) $row['entity'],
                 (string) $row['owner'], (string) $row['status'], (string) $row['created'],
@@ -485,13 +498,17 @@ class GapStockReport extends CommonGLPI
     /**
      * Archive le PDF dans l'entité active, comme preuve des exigences 10.1 et 10.2 (onglet
      * Documents) : le dossier de preuves de l'auditeur le reprend. Document lisible seulement avec
-     * la lecture de ces exigences (RestrictedDocument). Renvoie l'identifiant du document, 0 sinon.
+     * la lecture de ces exigences et le droit de la rubrique (RestrictedDocument, issue #1554).
+     * Renvoie l'identifiant du document, 0 sinon.
      *
      * @param array<string, mixed> $filters
      */
     public static function archive(array $filters): int
     {
-        if (!self::canArchive()) {
+        // Issue #1587 : exigences retrouvées avant de créer quoi que ce soit ; sans elles, aucun
+        // document (il ne serait rattaché à rien ni réservé par RestrictedDocument).
+        $requirementIds = self::clauseRequirementIds();
+        if (!self::canArchive() || $requirementIds === []) {
             return 0;
         }
         try {
@@ -520,22 +537,15 @@ class GapStockReport extends CommonGLPI
             '_tag_filename' => [$fileName],
         ]);
         if ($documentsId > 0) {
-            $source = 0;
-            foreach (self::CLAUSES as $code) {
-                $requirement = new IsmsRequirement();
-                if (!$requirement->getFromDBByCrit(['code' => $code])) {
-                    continue;
-                }
-                $source = $source ?: (int) $requirement->getID();
+            foreach ($requirementIds as $requirementId) {
                 (new Document_Item())->add([
                     'documents_id' => $documentsId,
                     'itemtype'     => IsmsRequirement::class,
-                    'items_id'     => (int) $requirement->getID(),
+                    'items_id'     => $requirementId,
                 ]);
             }
-            if ($source > 0) {
-                RestrictedDocument::registerFor($documentsId, IsmsRequirement::class, $source);
-            }
+            // Issue #1554 : source propre au rapport, lue avec le droit de la rubrique.
+            RestrictedDocument::registerFor($documentsId, self::class, $requirementIds[0]);
             AuditLog::record('export', self::class, $documentsId, 0, 'success', [
                 'entities_id' => $entityId,
                 'from'        => $filters['from'],
@@ -545,6 +555,39 @@ class GapStockReport extends CommonGLPI
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
 
         return $documentsId;
+    }
+
+    /**
+     * Issue #1587 : identifiants des exigences 10.1 et 10.2, dans l'ordre de CLAUSES. Lus par
+     * identifiant, la plus ancienne ligne d'un code l'emporte : getFromDBByCrit() ne trouvait rien
+     * dès qu'un code était présent deux fois (ancienne base sans la clé d'unicité, reprise de
+     * données). Une exigence absente est sautée.
+     *
+     * @return list<int>
+     */
+    public static function clauseRequirementIds(): array
+    {
+        global $DB;
+
+        $byCode = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'code'],
+                'FROM'   => IsmsRequirement::getTable(),
+                'WHERE'  => ['code' => self::CLAUSES],
+                'ORDER'  => ['id ASC'],
+            ]) as $row
+        ) {
+            $byCode[(string) $row['code']] ??= (int) $row['id'];
+        }
+        $ids = [];
+        foreach (self::CLAUSES as $code) {
+            if (isset($byCode[$code])) {
+                $ids[] = $byCode[$code];
+            }
+        }
+
+        return $ids;
     }
 
     // ------------------------------------------------------------------ Preuve et tableau de bord.

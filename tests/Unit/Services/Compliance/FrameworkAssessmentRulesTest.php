@@ -138,4 +138,42 @@ final class FrameworkAssessmentRulesTest extends TestCase
         $this->assertNull($result['implementation_rate']);
         $this->assertSame([], $result['gaps']);
     }
+
+    /**
+     * Issue #1500 : « Conforme + » compte comme conforme dans le taux et dans le score.
+     */
+    public function testCompliantPlusCountsAsCompliant(): void
+    {
+        $this->assertSame(
+            ['applicable' => true, 'implementation_status' => 'implemented'],
+            Rules::fromCustomStatus('compliant_plus')
+        );
+        $result = Rules::assessMeasures([
+            ['code' => 'R1', 'id' => 1, 'evidence' => null] + Rules::fromCustomStatus('compliant_plus'),
+            ['code' => 'R2', 'id' => 2, 'evidence' => null] + Rules::fromCustomStatus('compliant'),
+        ]);
+        $this->assertSame(100.0, $result['implementation_rate']);
+        $this->assertSame(2, $result['compliant']);
+        $this->assertSame([], $result['gaps']);
+    }
+
+    public function testCustomSelfRateCountsCompliantPlusAndHalfOfPartial(): void
+    {
+        $this->assertSame(63, Rules::customSelfRate([
+            ''               => 5,
+            'compliant_plus' => 1,
+            'compliant'      => 1,
+            'partial'        => 1,
+            'non_compliant'  => 1,
+            'not_applicable' => 3,
+        ]), '(1 + 1 + 0,5) / 4, arrondi');
+        $this->assertSame(100, Rules::customSelfRate(['compliant_plus' => 2]));
+        $this->assertSame(0, Rules::customSelfRate(['non_compliant' => 2, 'unknown' => 0]));
+    }
+
+    public function testCustomSelfRateIsNullWithoutAssessedApplicableRequirement(): void
+    {
+        $this->assertNull(Rules::customSelfRate([]));
+        $this->assertNull(Rules::customSelfRate(['' => 4, 'not_applicable' => 2]));
+    }
 }

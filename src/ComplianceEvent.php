@@ -46,7 +46,7 @@ use Session;
  */
 class ComplianceEvent extends ComplianceEventBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     /** Issue #142 : événement de notification, voir inc/notificationtargetcomplianceevent.class.php. */
     public const REMINDER_EVENT = 'complianceevent_reminder';
@@ -404,8 +404,11 @@ class ComplianceEvent extends ComplianceEventBase
             return [];
         }
         $list = [];
-        // Issue #536 : audits des entités de la session.
-        $audits = $DB->request(['FROM' => Audit::getTable(), 'WHERE' => EntityPerimeter::criteria(Audit::getTable())]);
+        // Issues #536 et #1592 : audits des entités et des normes de la session.
+        $audits = $DB->request([
+            'FROM'  => Audit::getTable(),
+            'WHERE' => ItemStandard::perimeter(Audit::class, Audit::getTable()),
+        ]);
         foreach ($audits as $row) {
             $id = (int) $row['id'];
             $list[] = self::deadline(
@@ -476,10 +479,10 @@ class ComplianceEvent extends ComplianceEventBase
             return [];
         }
         $list = [];
-        // Issue #536, lot 3 : revues des entités de la session.
+        // Issues #536 (lot 3) et #1592 : revues des entités et des normes de la session.
         $reviews = [
             'FROM'  => ManagementReview::getTable(),
-            'WHERE' => EntityPerimeter::criteria(ManagementReview::getTable()),
+            'WHERE' => ItemStandard::perimeter(ManagementReview::class, ManagementReview::getTable()),
         ];
         foreach ($DB->request($reviews) as $row) {
             $id = (int) $row['id'];
@@ -579,7 +582,11 @@ class ComplianceEvent extends ComplianceEventBase
             return [];
         }
         $list = [];
-        $rows = $DB->request(['FROM' => Policy::getTable(), 'WHERE' => ['status' => 'approved']]);
+        // Issue #1592 : politiques des normes de la session (sans restriction d'entité, comme avant).
+        $rows = $DB->request(['FROM' => Policy::getTable(), 'WHERE' => [
+            'status' => 'approved',
+            ItemStandard::criteria(Policy::class, Policy::getTable()),
+        ]]);
         foreach ($rows as $row) {
             $id = (int) $row['id'];
             $list[] = self::deadline(

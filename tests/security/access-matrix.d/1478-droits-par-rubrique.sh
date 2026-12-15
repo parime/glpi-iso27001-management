@@ -34,12 +34,14 @@ case $ROLE in
       phishingcampaign.php "phishingcampaign.form.php?id=$(id phishing_A)" "phishingimport.php?example=1" \
       personnelcompliance.php "personnelcompliance.export.php?format=csv" ismsfunction.php \
       "ismsfunction.form.php?id=$(id ismsfunction_A)" competence.php competencedeclaration.php \
-      "section.php?section=people"; do
+      "section.php?section=people" dashboard.php; do
       expect "profil formations seules : front/$p" 200 "$(code "$P/$p")"
     done
     for p in $READABLE; do
       case $p in
         front/training*|front/phishing*|front/personnelcompliance*|front/ismsfunction*|front/competence*) continue ;;
+        # Issue #1481 : le tableau de bord s'ouvre a tout profil qui a une rubrique.
+        front/dashboard.php) continue ;;
       esac
       expect "profil formations seules : $p refusee" 403 "$(code "$BASE/plugins/grcmanager/$p")"
     done

@@ -43,6 +43,9 @@ final class FrameworkAssessmentRules
 
     private const DONE = ['implemented', 'verified'];
 
+    /** Issue #1500 : statuts d'auto-évaluation conformes (CustomRequirement::STATUS_*). */
+    private const CUSTOM_COMPLIANT = ['compliant', 'compliant_plus'];
+
     /**
      * État de preuve d'une mesure : prouvée si au moins un document n'a pas expiré (sans date de
      * validité, un document prouve sans limite), expirée si tous ont expiré, absente sinon.
@@ -200,17 +203,46 @@ final class FrameworkAssessmentRules
      * Issue #789 : statut d'auto-évaluation d'une exigence de référentiel personnalisé
      * (CustomRequirement::STATUS_*) ramené au vocabulaire des mesures : conforme = mise en œuvre,
      * partiellement conforme = en cours (compte pour moitié), non évaluée ou non conforme = non
-     * commencée ; non applicable sort du calcul.
+     * commencée ; non applicable sort du calcul. Issue #1500 : « Conforme + » (les mesures dépassent
+     * l'exigence) compte comme conforme.
      *
      * @return array{applicable: bool, implementation_status: string}
      */
     public static function fromCustomStatus(string $status): array
     {
         return match ($status) {
-            'compliant'      => ['applicable' => true, 'implementation_status' => 'implemented'],
+            'compliant',
+            'compliant_plus' => ['applicable' => true, 'implementation_status' => 'implemented'],
             'partial'        => ['applicable' => true, 'implementation_status' => 'in_progress'],
             'not_applicable' => ['applicable' => false, 'implementation_status' => 'not_started'],
             default          => ['applicable' => true, 'implementation_status' => 'not_started'],
         };
+    }
+
+    /**
+     * Issue #1500 : taux d'auto-évaluation d'un référentiel personnalisé, en pourcentage entier.
+     * Exigences conformes (« Conforme + » comprises) parmi les exigences applicables évaluées ; une
+     * exigence partiellement conforme compte pour moitié. Null tant qu'aucune n'est évaluée.
+     *
+     * @param array<string, int> $counts nombre d'exigences actives par statut (CustomRequirement::STATUS_*)
+     */
+    public static function customSelfRate(array $counts): ?int
+    {
+        $applicable = 0;
+        $done = 0.0;
+        foreach ($counts as $status => $count) {
+            $status = (string) $status;
+            if ($status === '' || $status === 'not_applicable') {
+                continue;
+            }
+            $applicable += $count;
+            if (in_array($status, self::CUSTOM_COMPLIANT, true)) {
+                $done += $count;
+            } elseif ($status === 'partial') {
+                $done += 0.5 * $count;
+            }
+        }
+
+        return $applicable > 0 ? (int) round(100 * $done / $applicable) : null;
     }
 }

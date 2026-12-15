@@ -828,7 +828,8 @@ class PolicyAcknowledgement extends CommonGLPI
                 'policies_id'  => $policyId,
                 'title'        => (string) $row['title'],
                 // Issue #1429 : paragraphes réservés à une entité résolus selon l'entité active du lecteur.
-                'description'  => Policy::publishedTextOf([
+                // Issue #1555 : texte figé à la dernière approbation, jamais un brouillon en cours.
+                'description'  => self::approvedTextOf([
                     'description'   => $row['description'],
                     'status'        => $row['policy_status'],
                     'approved_text' => $row['approved_text'],
@@ -846,7 +847,31 @@ class PolicyAcknowledgement extends CommonGLPI
     }
 
     /**
+     * Issue #1555 : texte remis aux personnes d'une campagne de prise de connaissance (« Politiques à
+     * lire », ouvert sans droit sur le plugin). C'est le texte figé à la dernière approbation, même si
+     * la politique est repassée en brouillon pour préparer une nouvelle version : le brouillon reste
+     * réservé au droit « Politiques et procédures ». Une politique approuvée avant le texte figé
+     * (#882) garde son texte publié ; une politique jamais approuvée n'en remet aucun.
+     *
+     * @param array<string, mixed> $row ligne de la politique (description, status, approved_text, entities_id)
+     */
+    public static function approvedTextOf(array $row, ?int $entityId = null): string
+    {
+        if (($row['approved_text'] ?? null) === null) {
+            return ($row['status'] ?? '') === PolicyLifecycle::STATUS_APPROVED
+                ? Policy::publishedTextOf($row, $entityId) : '';
+        }
+
+        return Policy::publishedTextOf(['status' => PolicyLifecycle::STATUS_APPROVED] + $row, $entityId);
+    }
+
+    /**
      * Documents joints à la politique, téléchargeables par les membres de son public.
+     *
+     * Issue #1584 : seuls les documents destinés au lecteur (texte de la politique, annexes de
+     * lecture) : jamais un rapport archivé (RestrictedDocument), jamais une preuve déclarée sur la
+     * politique (onglet « Validités des preuves », soumise au droit de sa rubrique), et seulement
+     * les documents des entités de la session du lecteur.
      *
      * @return list<array{id: int, name: string, url: string}>
      */
@@ -854,6 +879,7 @@ class PolicyAcknowledgement extends CommonGLPI
     {
         global $DB;
 
+        $evidence = Evidence::getTable();
         $list = [];
         foreach (
             $DB->request([
@@ -862,6 +888,11 @@ class PolicyAcknowledgement extends CommonGLPI
                 'INNER JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['di' => 'documents_id', 'd' => 'id']]],
                 'LEFT JOIN'  => [
                     RestrictedDocument::TABLE . ' AS r' => ['FKEY' => ['r' => 'documents_id', 'd' => 'id']],
+                    $evidence . ' AS e' => ['ON' => [
+                        'e' => 'documents_id',
+                        'd' => 'id',
+                        ['AND' => ['e.itemtype' => Policy::class, 'e.items_id' => $policyId]],
+                    ]],
                 ],
                 'WHERE'      => [
                     'di.itemtype' => Policy::class,
@@ -869,7 +900,9 @@ class PolicyAcknowledgement extends CommonGLPI
                     'd.is_deleted' => 0,
                     // Rapports archivés (noms des retardataires) : jamais remis au public.
                     'r.id'        => null,
-                ],
+                    // Issue #1584 : preuves de la politique, réservées au droit de leur rubrique.
+                    'e.id'        => null,
+                ] + getEntitiesRestrictCriteria('d', '', '', true),
                 'ORDER'      => ['d.name'],
             ]) as $row
         ) {
@@ -883,21 +916,21 @@ class PolicyAcknowledgement extends CommonGLPI
         return $list;
     }
 
-    /** La personne fait-elle partie du public d'une campagne de cette politique ? */
+    /**
+     * La personne fait-elle partie du public de la campagne en cours de cette politique ? Issue
+     * #1584 : une campagne remplacée ne donne plus accès aux documents (ni à ceux ajoutés depuis).
+     */
     public static function isInAudience(int $policyId, int $usersId): bool
     {
-        global $DB;
+        $current = self::getCurrentCampaign($policyId);
+        if ($usersId <= 0 || $current === null) {
+            return false;
+        }
 
-        return $usersId > 0 && $DB->request([
-            'COUNT'      => 'cpt',
-            'FROM'       => self::LINES_TABLE . ' AS l',
-            'INNER JOIN' => [
-                self::CAMPAIGNS_TABLE . ' AS c' => [
-                    'FKEY' => ['l' => 'plugin_grcmanager_policycampaigns_id', 'c' => 'id'],
-                ],
-            ],
-            'WHERE'      => ['l.users_id' => $usersId, 'c.plugin_grcmanager_policies_id' => $policyId],
-        ])->current()['cpt'] > 0;
+        return countElementsInTable(self::LINES_TABLE, [
+            'plugin_grcmanager_policycampaigns_id' => (int) $current['id'],
+            'users_id'                             => $usersId,
+        ]) > 0;
     }
 
     public static function canDownload(int $policyId, int $documentsId, int $usersId): bool
@@ -1030,7 +1063,8 @@ class PolicyAcknowledgement extends CommonGLPI
             $rows[] = $row + [
                 'due_text'          => Html::convDate($row['due_date']),
                 'acknowledged_text' => $row['acknowledged'] !== null ? Html::convDateTime($row['acknowledged']) : '',
-                'documents'         => self::getPolicyDocuments($row['policies_id']),
+                'documents'         => self::isInAudience($row['policies_id'], (int) Session::getLoginUserID())
+                    ? self::getPolicyDocuments($row['policies_id']) : [],
             ];
         }
         TemplateRenderer::getInstance()->display('@grcmanager/my_policies_tab.html.twig', [

@@ -16,7 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\Delegation;
-use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\SectionRights;
 
 // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire. Journal en lecture
 // seule pour les lecteurs du plugin (entités de la session). Issue #1047 : le choix des types
@@ -27,7 +27,7 @@ if (isset($_POST['update_delegation_config'])) {
     \GlpiPlugin\Grcmanager\Config\Block\DelegationBlock::handle();
 }
 
-Session::checkRight(Installer::RIGHT_NAME, READ);
+Session::checkRight(SectionRights::ORGANISATION, READ);
 
 // Issue #1038 : sous-page de la rubrique Organisation du SMSI, plus dans le secteur « Outils ».
 \GlpiPlugin\Grcmanager\Menu::header(Delegation::class, Delegation::getTypeName(2));

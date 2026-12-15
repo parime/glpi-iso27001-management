@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\AuditBase;
 use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Html;
 use Log;
 use Notepad;
@@ -46,7 +47,10 @@ use Session;
  */
 class Audit extends AuditBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    // Issue #1529 : filtré par les normes de la session (ItemStandard).
+    use StandardFilteredTrait;
+
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     private const LINK_TABLE = 'glpi_plugin_grcmanager_audits_controls';
 
@@ -522,6 +526,8 @@ class Audit extends AuditBase
      */
     public function cleanDBonPurge()
     {
+        // Issue #1529 : rattachements aux normes.
+        ItemStandard::forget(static::class, (int) $this->getID());
         AuditTeam::purgeAudit($this->getID());
         DocumentAccess::purgeItem(self::class, $this->getID());
         // Issue #538 : demandes de preuves, pièces et accès des auditeurs.
@@ -602,7 +608,9 @@ class Audit extends AuditBase
     }
 
     /**
-     * Constats (non-conformités et observations) rattachés à l'audit.
+     * Constats (non-conformités et observations) rattachés à l'audit. Sans contrôle de droit : les
+     * écrans internes le demandent avec le droit des non-conformités (issue #1481), et l'espace de
+     * l'auditeur externe les montre selon son accès à l'audit.
      *
      * @return list<array<string, mixed>>
      */
@@ -662,7 +670,8 @@ class Audit extends AuditBase
                 self::splitRiskCategories((string) ($audit->fields['risk_categories'] ?? ''))
             ),
             'controls'           => array_values(self::getLinkedControls($audit->getID())),
-            'findings'           => self::getFindings($audit->getID()),
+            // Issue #1481 : les constats sont des non-conformités, sous le droit de leur rubrique.
+            'findings'           => Nonconformity::canView() ? self::getFindings($audit->getID()) : [],
             // Issue #538 : avancement et état des demandes de preuves.
             'evidence_progress'  => AuditEvidenceRequest::progressForAudit($audit->getID()),
             'evidence_requests'  => array_map(

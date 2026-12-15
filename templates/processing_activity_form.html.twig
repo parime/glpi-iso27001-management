@@ -50,6 +50,11 @@
       'full_width': true,
       'add_field_html': hints.hint(__('Why the data is processed, in one or two sentences (e.g. "Pay the employees and make the related declarations").', 'grcmanager')),
    }) }}
+   {# Issue #1494 : sous-finalités du modèle de registre de la CNIL. #}
+   {{ fields.textareaField('sub_purposes', item.fields['sub_purposes'], __('Sub-purposes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('One per line (e.g. "Calculate the salaries", "Declare the social contributions"). They appear under the main purpose in the export in the CNIL format.', 'grcmanager')),
+   }) }}
    {{ fields.dropdownArrayField('legal_basis', item.fields['legal_basis'], legal_bases, __('Legal basis', 'grcmanager')) }}
    {{ fields.textField('legal_basis_detail', item.fields['legal_basis_detail'], __('Legal basis details', 'grcmanager'), {
       'add_field_html': hints.hint(__('The text, contract or interest relied upon (e.g. "Labour code").', 'grcmanager')),
@@ -79,6 +84,9 @@
    {{ fields.dropdownYesNo('transfers_outside_eu', item.fields['transfers_outside_eu'], __('Transfers outside the EU', 'grcmanager')) }}
    {{ fields.textField('transfer_countries', item.fields['transfer_countries'], __('Destination countries', 'grcmanager')) }}
    {{ fields.dropdownArrayField('transfer_safeguards', item.fields['transfer_safeguards'], safeguards, __('Transfer safeguards', 'grcmanager')) }}
+   {{ fields.textareaField('transfer_documentation', item.fields['transfer_documentation'], __('Documentation of the transfer safeguards', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Where the safeguards are documented (e.g. "Contract of 01/02/2025, appendix 3").', 'grcmanager')),
+   }) }}
 
    {{ fields.smallTitle(__('Retention and security', 'grcmanager'), 'ti ti-lock', '', '', 2) }}
    {{ fields.textareaField('retention_period', item.fields['retention_period'], __('Retention period', 'grcmanager'), {

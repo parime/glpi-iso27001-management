@@ -63,7 +63,7 @@ use Ticket;
  */
 class ScannerImport extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Imports listés au plus dans l'historique. */
     public const MAX_HISTORY = 100;

@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Services\Acn\AcnCatalogDefaults;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 /**
  * Issue #703 : registre NIS2 Italia - ACN par entité GLPI. Données fictives ; assertions sur les
@@ -216,6 +217,38 @@ final class AcnRequirementTest extends GrcmanagerIntegrationTestCase
         $html = AcnRequirement::reportHtml($this->italy);
         $this->assertStringContainsString('DE.CM-01, punto 7', $html);
         $this->assertStringContainsString('379907/2025', $html);
+    }
+
+    public function testCsvExportNeutralisesFormulasInFreeText(): void
+    {
+        AcnRequirement::setCategory($this->italy, 'essential');
+        $id = $this->pointId($this->italy, 'RS.MA-01', 2);
+        (new AcnRequirement())->update([
+            'id'            => $id,
+            'justification' => '=HYPERLINK("http://example.invalid/fictif","PHPUnit")',
+            'comment'       => '@SUM(1+1) PHPUnit',
+        ]);
+
+        $line = null;
+        foreach (AcnRequirement::csvRows($this->italy) as $row) {
+            if ($row[0] === 'RS.MA-01, punto 2') {
+                $line = $row;
+            }
+        }
+        $this->assertNotNull($line);
+
+        // Même écriture que front/acnrequirement.export.php.
+        $out = fopen('php://memory', 'r+');
+        $this->assertNotFalse($out);
+        fputcsv($out, Csv::neutralizeRow($line), ';', '"', '');
+        rewind($out);
+        $written = (string) stream_get_contents($out);
+        fclose($out);
+
+        $this->assertStringContainsString('"\'=HYPERLINK(""http://example.invalid/fictif"",""PHPUnit"")"', $written);
+        $this->assertStringContainsString("'@SUM(1+1) PHPUnit", $written);
+        $this->assertStringNotContainsString(';=', $written);
+        $this->assertStringNotContainsString(';@', $written);
     }
 
     public function testPoliciesAreLinkedAndForgottenOnPurge(): void

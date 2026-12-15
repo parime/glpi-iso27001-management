@@ -48,7 +48,7 @@ final class SecurityIncidentsBlock extends ConfigBlock
 
     public static function data(): array
     {
-        $rand = mt_rand();
+        $rand = random_int(1, mt_getrandmax());
 
         return [
             'securityincident_modules' => SecurityIncidentModuleConfig::load(),

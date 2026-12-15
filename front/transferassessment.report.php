@@ -20,6 +20,9 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 use GlpiPlugin\Grcmanager\TransferAssessment;
 
+// Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(TransferAssessment::class);
+
 // Issue #615 : rapport PDF d'une évaluation de transfert, à la demande et jamais persisté, réservé
 // au droit du registre des traitements et à l'entité de l'évaluation.
 Session::checkRight(TransferAssessment::RIGHTNAME, READ);

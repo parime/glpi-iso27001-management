@@ -34,7 +34,7 @@ use Session;
  */
 class TrustCenterToken extends TrustCenterTokenBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const EVENT_VIEW = 'view';
     public const EVENT_DOWNLOAD = 'download';

@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\CrisisExercise;
 use GlpiPlugin\Grcmanager\BusinessProcessRisk;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\SectionRights;
 
 /**
  * Issue #377 : registre des processus métier fictifs, BIA, dépendances GLPI, cloisonnement.
@@ -305,8 +306,8 @@ final class BusinessProcessTest extends GrcmanagerIntegrationTestCase
 
         // Responsable de continuité sans le droit du registre des risques : ni onglet, ni risque dans
         // le PCA, ni lien possible.
-        $saved = $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] ?? 0;
-        $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = 0;
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::RISK] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         try {
             $risk = new Risk();
             $risk->getFromDB($riskId);
@@ -326,7 +327,7 @@ final class BusinessProcessTest extends GrcmanagerIntegrationTestCase
                 'plugin_grcmanager_risks_id'             => $riskId,
             ]));
         } finally {
-            $_SESSION['glpiactiveprofile'][Installer::SENSITIVE_RIGHT] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::RISK] = $saved;
         }
 
         // Purge du risque : il n'est plus lié au processus.

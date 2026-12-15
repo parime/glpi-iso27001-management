@@ -31,15 +31,57 @@ organization. Allow half an hour.
    **Install** then **Enable**. The **GRC & Compliance** menu appears.
 2. **Grant rights**: **Administration > Profiles**, open a profile, **GRC Manager** tab. Six
    rights, granted separately:
-   - **Security governance (ISMS)**: the general right (SoA, audits, policies, evidence...); its
-     **Decide on releases** box (security validation of a change) goes to the CIO and the CISO
-     only;
+   - **GRC plugin administration (settings)** (formerly "Security governance (ISMS)"): the plugin
+     settings and the screens without a line of their own (C/I/A classification, customer
+     questionnaires, remediation playbooks);
    - **People and awareness** (training, phishing, skills, staff compliance): this section only,
      for example for the person in charge of training (with read access to users). Since issue
      #1478, each section gradually gets its own right; on upgrade, it takes the boxes of the general
      right;
-   - **Sensitive registers** (risks, risk indicators, vulnerabilities, network flows): to the CISO
-     and risk owners only, since these registers describe the organization's weak points;
+   - **Risks** (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss
+     events): the "Risks" and "Risk analyses" sections, to the CISO and risk owners (issue #1481; on
+     upgrade, it takes the boxes of the sensitive registers);
+   - **Supplier security** (supplier risks, assessments, questionnaires, posture, supplier
+     reports): to the buyer or the third-party manager, with read access to the GLPI suppliers
+     (issue #1481; on upgrade, it takes the boxes of the sensitive registers);
+   - **Audits** (audits, audit programme, evidence requests, certification findings and sampling):
+     to the internal auditor or the audit manager; the findings also need the nonconformities right,
+     and the evidence of the controls needs the security controls right (issue #1481; on upgrade,
+     it takes the boxes of the general right);
+   - **Nonconformities and improvement** (nonconformities, corrective actions, gap stock,
+     objectives, management reviews): to the quality manager or the continual improvement lead; the
+     findings of an audit and the nonconformities shown by other screens also need it (issue #1481;
+     on upgrade, it takes the boxes of the general right);
+   - **Policies and procedures** (policies, templates, approvals, acknowledgements, operating
+     procedures, approved applications): to the policy writer or the document manager; approvers
+     and people asked to acknowledge a policy do not need it (issue #1481; on upgrade, it takes the
+     boxes of the general right);
+   - **Security controls** (SoA, control tests and blockers, waivers, control evidence, DORA
+     register): to the CISO or the person who keeps the Statement of Applicability (issue #1481; on
+     upgrade, it takes the boxes of the general right);
+   - **Regulations** (frameworks, framework assessments, national NIS2 registers, custom
+     frameworks, AI systems, accreditations): to the lawyer or the compliance officer, without the state of the SoA (issue
+     #1481; on upgrade, it takes the boxes of the general right);
+   - **Access and accounts** (access reviews, periodic reviews, account hygiene, MFA coverage, file
+     shares, privileged vault): to the identity administrator; the accounts also need read access to
+     the users, the file shares the sensitive registers right (issue #1481; on upgrade, it takes the
+     boxes of the general right);
+   - **Asset security** (products, scanner reports, end of life, patches, hardening, monitoring,
+     backups, attack surface, physical security, secure development): to the IT department and the
+     administrators; its **Decide on releases** box (security validation of a change) goes to the
+     CIO and the CISO only; the screens also need read access to the computers, the
+     appliances or the changes (issue #1481; on upgrade, it takes the boxes of the general right,
+     release decisions included);
+   - **ISMS organisation** (context, clause requirements, responsibilities, delegations, official
+     contacts, obligations, trust center): to the CISO or the ISMS manager; the official contacts
+     shown in continuity and crisis follow this right (issue #1481; on upgrade, it takes the boxes of
+     the general right);
+   - **Steering** (maturity, compliance calendar, consistency checks, certification and NIS2
+     readiness): to the CISO and the management; the dashboard page opens to every profile that has
+     a section, with the cards of its sections only (issue #1481; on upgrade, it takes the boxes of
+     the general right);
+   - **Sensitive registers** (vulnerabilities, network flows, Active Directory audit): to the CISO
+     only, since these registers describe the organization's weak points;
    - **Business continuity** (business processes, BIA, security crisis scenarios);
    - **Personal data protection** (GDPR record of processing, breaches): to the DPO;
    - **Security incidents** and their rules, for the response team.
@@ -47,13 +89,13 @@ organization. Allow half an hour.
    Typical setup: the CISO has everything; a technician reads the ISMS; top management needs no
    right at all to approve (see [Top management](#top-management)).
 
-   Risk indicators (KRI): the sensitive registers right is not always enough. An automatically fed
+   Risk indicators (KRI): the risks right is not always enough. An automatically fed
    KRI is shown (list, export, form, dashboard cards, risk form, risk committee report, alerts) only
    to people who can read the data it measures: for example reading computers for the share of
    unencrypted computers, the general ISMS right for overdue control tests or corrective actions. A
    source that counts per entity also requires seeing the KRI's entity and all its sub-entities.
    Only manually entered KRIs and those of the risk register (risks above tolerance, overdue
-   treatment actions) need nothing more than the sensitive registers right.
+   treatment actions) need nothing more than the risks right.
 3. **Set up entities**: risks, SoA controls and SoA versions belong to a GLPI entity (since version
    2.53.0). After an upgrade, everything is in the root entity: move each subsidiary's risks with a
    mass update ("Entity" column) in **GRC & Compliance > Risks**. See

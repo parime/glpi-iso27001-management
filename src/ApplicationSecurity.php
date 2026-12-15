@@ -49,7 +49,7 @@ use User;
  */
 class ApplicationSecurity extends ApplicationSecurityBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     public static function getTable($classname = null)
     {

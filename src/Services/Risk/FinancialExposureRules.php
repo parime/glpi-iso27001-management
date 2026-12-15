@@ -265,12 +265,18 @@ final class FinancialExposureRules
     {
         $before = self::effectiveBefore($values);
         $after = $before !== null ? self::effectiveAfter($values, $before) : null;
-        $perEventBefore = $before !== null ? self::pert($before['min'], $before['likely'], $before['max']) : null;
-        $perEventAfter = $after !== null ? self::pert($after['min'], $after['likely'], $after['max']) : null;
-        $aleBefore = $before !== null && $perEventBefore !== null
-            ? self::money($before['frequency'] * $perEventBefore) : null;
-        $aleAfter = $after !== null && $perEventAfter !== null
-            ? self::money($after['frequency'] * $perEventAfter) : null;
+        $perEventBefore = null;
+        $aleBefore = null;
+        if ($before !== null) {
+            $perEventBefore = self::pert($before['min'], $before['likely'], $before['max']);
+            $aleBefore = self::money($before['frequency'] * $perEventBefore);
+        }
+        $perEventAfter = null;
+        $aleAfter = null;
+        if ($after !== null) {
+            $perEventAfter = self::pert($after['min'], $after['likely'], $after['max']);
+            $aleAfter = self::money($after['frequency'] * $perEventAfter);
+        }
 
         return [
             'before'           => $before,

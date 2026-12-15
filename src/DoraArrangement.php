@@ -36,7 +36,7 @@ use Log;
  */
 class DoraArrangement extends DoraArrangementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::CONTROL;
 
     public const FUNCTIONS_TABLE = 'glpi_plugin_grcmanager_doraarrangements_functions';
     public const SUBCONTRACTORS_TABLE = 'glpi_plugin_grcmanager_dorasubcontractors';

@@ -108,11 +108,20 @@ class DoraRegister extends CommonGLPI
         return self::getRegisterURL() . '?export=' . ($template === '' ? 'zip' : rawurlencode($template));
     }
 
-    /** Le référentiel DORA est activé et la personne lit le plugin. */
+    /** Le référentiel DORA est activé et la personne lit les mesures de sécurité. */
     public static function isAvailable(): bool
     {
         return FrameworkConfig::isEnabled(FrameworkSelection::DORA)
             && Session::haveRight(DoraArrangement::RIGHTNAME, READ);
+    }
+
+    /**
+     * Même règle que la page (front/doraregister.php) : sans cette méthode, CommonGLPI::canView()
+     * lit un droit vide et répond toujours non, alors que la page s'ouvre.
+     */
+    public static function canView(): bool
+    {
+        return self::isAvailable();
     }
 
     public static function canEdit(): bool
@@ -1138,7 +1147,7 @@ class DoraRegister extends CommonGLPI
                 'display' => false,
                 'used'    => $functionIds,
                 'width'   => '100%',
-                'rand'    => mt_rand(),
+                'rand'    => random_int(1, mt_getrandmax()),
             ]) : '',
             'chain'            => $chain,
             'recipients'       => $recipients,
@@ -1147,7 +1156,7 @@ class DoraRegister extends CommonGLPI
                 'display' => false,
                 'used'    => array_merge($subIds, $provider > 0 ? [$provider] : []),
                 'width'   => '100%',
-                'rand'    => mt_rand(),
+                'rand'    => random_int(1, mt_getrandmax()),
             ]),
             'is_critical'      => $critical,
             'issues'           => self::issuesFor('arrangement', $id),

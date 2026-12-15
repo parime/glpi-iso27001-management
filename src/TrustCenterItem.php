@@ -37,7 +37,7 @@ use Session;
  */
 class TrustCenterItem extends TrustCenterItemBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public static function getTypeName($nb = 0)
     {

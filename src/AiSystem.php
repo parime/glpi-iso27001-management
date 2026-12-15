@@ -63,7 +63,7 @@ use User;
  */
 class AiSystem extends AiSystemBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Tâche automatique quotidienne : tickets de revue à l'échéance. */
     public const CRON_NAME = 'aisystemreview';
@@ -397,9 +397,11 @@ class AiSystem extends AiSystemBase
             $this->fields['org_role'] = Rules::ROLE_DEPLOYER;
             $this->fields['status'] = Rules::STATUS_EVALUATION;
             $this->fields['review_months'] = ApprovedApplicationRules::DEFAULT_REVIEW_MONTHS;
+            FormPreset::forget($this, array_keys(self::ASSET_FIELDS));
             foreach (self::ASSET_FIELDS as $field => $itemtype) {
-                $preset = max(0, (int) ($options[$field] ?? 0));
-                if ($preset > 0 && self::canSeeLinkedItem($itemtype, $preset)) {
+                // Issue #1534 : objet reçu dans l'URL repris seulement s'il est lisible dans la session.
+                $preset = FormPreset::readableId($itemtype, (int) ($options[$field] ?? 0));
+                if ($preset > 0) {
                     $this->fields[$field] = $preset;
                 }
             }

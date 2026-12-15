@@ -60,7 +60,7 @@ use User;
  */
 class AuditEvidenceRequest extends AuditEvidenceRequestBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::AUDIT;
 
     public const PIECES_TABLE = 'glpi_plugin_grcmanager_auditevidencepieces';
 
@@ -1208,8 +1208,9 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
             'waiting'        => $waiting,
             'done'           => $done,
             'action'         => self::getMineURL(),
-            // Issue #872 : depuis l'interface simplifiée, signaler aussi un risque.
-            'report_url'     => ReportedRisk::getMineURL(),
+            // Issue #872 : depuis l'interface simplifiée, signaler aussi un risque (issue #1511 : avec
+            // le droit de signalement, sinon aucun lien vers une page refusée).
+            'report_url'     => ReportedRisk::canReportRisk() ? ReportedRisk::getMineURL() : '',
             'validity'       => [
                 EvidenceValidity::STATUS_VALID    => ['bg-green-lt', __('Valid', 'grcmanager')],
                 EvidenceValidity::STATUS_EXPIRING => ['bg-orange-lt', __('To renew', 'grcmanager')],

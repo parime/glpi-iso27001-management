@@ -50,7 +50,7 @@ use Session;
  */
 class OfficialContactNotification extends OfficialContactNotificationBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const CONTACT_FK = 'plugin_grcmanager_contextitems_id';
 

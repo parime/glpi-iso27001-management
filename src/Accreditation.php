@@ -65,7 +65,7 @@ use User;
  */
 class Accreditation extends AccreditationBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Tâche automatique quotidienne : ticket de renouvellement avant l'échéance. */
     public const CRON_NAME = 'accreditationreminder';
@@ -379,7 +379,8 @@ class Accreditation extends AccreditationBase
         }
         $item = getItemForItemtype($itemtype);
 
-        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem();
+        // Issue #1552 : droit de la rubrique de l'objet, pas seulement son entité.
+        return $item instanceof CommonDBTM && $item->getFromDB($id) && self::canRead($item);
     }
 
     public function post_addItem()
@@ -524,8 +525,9 @@ class Accreditation extends AccreditationBase
         $appliance = new Appliance();
         if ((int) $ID <= 0) {
             // Nouveau dossier depuis l'onglet d'une application : l'application et son entité.
-            $preset = max(0, (int) ($options['appliances_id'] ?? 0));
-            if ($preset > 0 && $appliance->getFromDB($preset) && $appliance->canViewItem()) {
+            // Issue #1534 : application reçue dans l'URL reprise seulement si elle est lisible.
+            $preset = FormPreset::readableId(Appliance::class, (int) ($options['appliances_id'] ?? 0));
+            if ($preset > 0 && $appliance->getFromDB($preset)) {
                 $entity = (int) $appliance->fields['entities_id'];
                 if (Session::haveAccessToEntity($entity)) {
                     $options['entities_id'] = $entity;
@@ -681,6 +683,16 @@ class Accreditation extends AccreditationBase
     }
 
     /**
+     * Issue #1552 : un élément d'une autre rubrique (risque, étude EBIOS RM, processus, application)
+     * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : canViewItem()
+     * seul ne vérifie que l'entité.
+     */
+    private static function canRead(CommonDBTM $item): bool
+    {
+        return (bool) $item::canView() && $item->canViewItem();
+    }
+
+    /**
      * Tout le contenu du dossier, tel que la personne a le droit de le voir : système, étude EBIOS RM,
      * risques et leurs mesures, risques résiduels acceptés, dérogations. Utilisé par l'onglet
      * « Contenu du dossier » et par le PDF.
@@ -694,7 +706,7 @@ class Accreditation extends AccreditationBase
         $applianceId = (int) ($this->fields['appliances_id'] ?? 0);
         $applianceItem = new Appliance();
         if ($applianceId > 0 && $applianceItem->getFromDB($applianceId)) {
-            if ($applianceItem->canViewItem()) {
+            if (self::canRead($applianceItem)) {
                 $appliance = [
                     'name'   => (string) $applianceItem->fields['name'],
                     'url'    => Appliance::getFormURLWithID($applianceId),
@@ -714,7 +726,7 @@ class Accreditation extends AccreditationBase
         $processId = (int) ($this->fields['plugin_grcmanager_businessprocesses_id'] ?? 0);
         $processItem = new BusinessProcess();
         if ($processId > 0 && $processItem->getFromDB($processId)) {
-            if ($processItem->canViewItem()) {
+            if (self::canRead($processItem)) {
                 $process = [
                     'name' => (string) $processItem->fields['name'],
                     'url'  => BusinessProcess::getFormURLWithID($processId),
@@ -728,7 +740,7 @@ class Accreditation extends AccreditationBase
         $studyId = (int) ($this->fields['plugin_grcmanager_ebiosstudies_id'] ?? 0);
         $studyItem = new EbiosStudy();
         if ($studyId > 0 && $studyItem->getFromDB($studyId)) {
-            if ($studyItem->canViewItem()) {
+            if (self::canRead($studyItem)) {
                 $study = [
                     'name'       => (string) $studyItem->fields['name'],
                     'status'     => EbiosStudy::getStatuses()[(string) $studyItem->fields['status']]
@@ -761,7 +773,7 @@ class Accreditation extends AccreditationBase
             if (!$risk->getFromDB($riskId)) {
                 continue;
             }
-            if (!$risk->canViewItem()) {
+            if (!self::canRead($risk)) {
                 $hidden++;
                 continue;
             }
@@ -984,6 +996,25 @@ class Accreditation extends AccreditationBase
         }
 
         return $documentsId;
+    }
+
+    /**
+     * Issue #1552 : le dossier figé à la soumission (document restreint) cite les risques et l'étude
+     * EBIOS RM. Il se lit avec la lecture du dossier et le droit de la rubrique Risques ; l'autorité
+     * d'homologation et la personne qui l'a soumis le lisent aussi sans ce droit (circuit de décision).
+     */
+    public static function canReadFrozenDossier(int $id): bool
+    {
+        $dossier = new self();
+        if ($id <= 0 || !$dossier->can($id, READ)) {
+            return false;
+        }
+        if ((bool) Risk::canView() || $dossier->isAuthority()) {
+            return true;
+        }
+        $submitter = (int) ($dossier->fields['users_id_submitter'] ?? 0);
+
+        return $submitter > 0 && $submitter === (int) Session::getLoginUserID();
     }
 
     /** La personne connectée est-elle l'autorité d'homologation du dossier ? */
@@ -1319,6 +1350,7 @@ class Accreditation extends AccreditationBase
         $documentId = (int) ($this->fields['documents_id'] ?? 0);
         $document = new Document();
         $documentUrl = $documentId > 0 && $document->getFromDB($documentId) && $document->canViewItem()
+            && RestrictedDocument::canReadSource($documentId)
             ? Document::getFormURLWithID($documentId) : '';
 
         TemplateRenderer::getInstance()->display('@grcmanager/accreditation_decision.html.twig', [

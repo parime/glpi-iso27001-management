@@ -45,7 +45,7 @@ use Session;
  */
 class DiskEncryption extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ASSET;
 
     /** Ordinateurs listés au plus sur la page (écarts d'abord). */
     public const MAX_ROWS = 300;

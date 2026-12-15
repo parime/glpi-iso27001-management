@@ -36,18 +36,19 @@ final class StartChecklistRules
      * tout est fait) et liste complète.
      *
      * @param array<string, bool> $done clé d'étape => faite ; une étape absente compte comme à faire
+     * @param list<string> $skipped étapes non proposées (issue #1531 : cadrage de la SoA sans ISO 27001)
      * @return array{steps: list<Step>, done: int, total: int, percent: int, complete: bool}
      */
-    public static function summarize(array $done): array
+    public static function summarize(array $done, array $skipped = []): array
     {
         $steps = [];
         $count = 0;
-        foreach (self::STEPS as $key) {
+        foreach (array_diff(self::STEPS, $skipped) as $key) {
             $isDone = ($done[$key] ?? false) === true;
             $count += $isDone ? 1 : 0;
             $steps[] = ['key' => $key, 'done' => $isDone];
         }
-        $total = count(self::STEPS);
+        $total = max(1, count($steps));
 
         return [
             'steps'    => $steps,

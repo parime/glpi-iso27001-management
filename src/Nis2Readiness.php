@@ -60,7 +60,7 @@ use Session;
  */
 class Nis2Readiness extends CommonGLPI
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::PILOTAGE;
 
     public static function getTypeName($nb = 0)
     {
@@ -622,7 +622,8 @@ class Nis2Readiness extends CommonGLPI
     }
 
     /**
-     * Critère des entités de la session pour un module qui en a une (comme la préparation ISO 27001).
+     * Critère des entités de la session pour un module qui en a une (comme la préparation ISO 27001),
+     * et, pour un objet commun à plusieurs normes, des normes de la session (issue #1598).
      *
      * @param class-string<\CommonDBTM> $itemtype
      * @return list<array<mixed>>
@@ -631,9 +632,9 @@ class Nis2Readiness extends CommonGLPI
     {
         $item = new $itemtype();
 
-        return $item->isEntityAssign()
+        return array_merge($item->isEntityAssign()
             ? EntityPerimeter::criteria($itemtype::getTable(), $item->maybeRecursive())
-            : [];
+            : [], ItemStandard::sessionCriteria($itemtype));
     }
 
     /**

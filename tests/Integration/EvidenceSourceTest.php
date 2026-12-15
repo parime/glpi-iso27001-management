@@ -11,6 +11,7 @@ use GlpiPlugin\Grcmanager\EvidenceRecurrence;
 use GlpiPlugin\Grcmanager\EvidenceSource;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Policy;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceRules as Rules;
 
 /**
@@ -187,6 +188,9 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
         $evidence = $this->evidence();
         $saved = $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME];
         $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = READ;
+        // Issue #1481 : les preuves des mesures ont le droit de la rubrique des mesures.
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = READ;
         try {
             $this->assertNull(EvidenceSource::editableEvidence(
                 (string) $evidence->fields['itemtype'],
@@ -201,6 +205,8 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
             $this->assertFalse(EvidenceSource::dismiss($evidence));
         } finally {
             $_SESSION['glpiactiveprofile'][Installer::RIGHT_NAME] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::POLICY] = $saved;
+            $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = $saved;
         }
         $this->assertSame([], $this->sourceRow($evidence));
         $this->assertDirectoryDoesNotExist($this->root . '/reports');

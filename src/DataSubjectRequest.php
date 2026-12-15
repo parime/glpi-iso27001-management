@@ -23,6 +23,7 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\DataSubjectRequestBase;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use Session;
@@ -37,6 +38,9 @@ use Ticket;
  */
 class DataSubjectRequest extends DataSubjectRequestBase
 {
+    // Issue #1531 : proposé seulement quand la norme RGPD est active.
+    use GdprScopedTrait;
+
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public static function getTable($classname = null)

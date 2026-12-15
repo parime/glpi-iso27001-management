@@ -612,17 +612,6 @@ final class ConsistencyRules
         ];
     }
 
-    /**
-     * Cellule d'export CSV : un texte commençant par = + - @ (ou tabulation, retour) serait exécuté
-     * comme formule par le tableur ; il est préfixé d'une apostrophe.
-     */
-    public static function csvCell(mixed $value): string
-    {
-        $text = (string) $value;
-
-        return preg_match('/^[=+\-@\t\r]/', $text) === 1 ? "'" . $text : $text;
-    }
-
     private static function date(mixed $value): ?string
     {
         if (!is_string($value) || strlen($value) < 10) {

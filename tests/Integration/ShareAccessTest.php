@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Install\ShareAccessTables;
+use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Access\AccessReviewLogic;
 use GlpiPlugin\Grcmanager\Services\Access\ShareAccessRules as Rules;
 use GlpiPlugin\Grcmanager\ShareAccess;
@@ -275,9 +276,9 @@ final class ShareAccessTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('pending', ShareAccess::closeReview($compta['id']));
 
         // Le propriétaire désigné décide, même sans le droit de modifier.
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ACCESS];
         $savedId = $_SESSION['glpiID'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
         $_SESSION['glpiID'] = $this->users['owner'];
         try {
             $decision = ShareAccess::decide($ace['id'], AccessReviewLogic::DECISION_REMOVE, 'Passer par le groupe');
@@ -290,7 +291,7 @@ final class ShareAccessTest extends GrcmanagerIntegrationTestCase
             $this->assertSame('', ShareAccess::closeReview($compta['id']));
             $this->assertSame('rights', ShareAccess::startReview($compta['id']), 'Lancer exige le droit de modifier.');
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = $right;
             $_SESSION['glpiID'] = $savedId;
         }
         $compta = $this->share('Compta');
@@ -304,12 +305,12 @@ final class ShareAccessTest extends GrcmanagerIntegrationTestCase
 
         // Une autre personne sans droit de modifier ne décide pas.
         ShareAccess::startReview($compta['id']);
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
         $_SESSION['glpiID'] = $this->users['alice'];
         try {
             $this->assertSame('rights', ShareAccess::decide($ace['id'], AccessReviewLogic::DECISION_KEEP, ''));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = $right;
             $_SESSION['glpiID'] = $savedId;
         }
     }
@@ -336,15 +337,15 @@ final class ShareAccessTest extends GrcmanagerIntegrationTestCase
         $this->assertNotNull(ShareAccess::evidence('A.8.3'));
         $this->assertNull(ShareAccess::evidence('A.5.1'));
 
-        $right = $_SESSION['glpiactiveprofile']['plugin_grcmanager'];
-        $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = READ;
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::ACCESS];
+        $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = READ;
         try {
             $this->assertTrue(ShareAccess::canView());
             $this->assertSame(['rights'], ShareAccess::import($this->csv())['errors'], 'Lecture seule.');
             $this->assertFalse(ShareAccess::clear($this->server()));
             $this->assertFalse(ShareAccess::updateShare($this->share('Compta')['id'], ['confidentiality' => 'low']));
         } finally {
-            $_SESSION['glpiactiveprofile']['plugin_grcmanager'] = $right;
+            $_SESSION['glpiactiveprofile'][SectionRights::ACCESS] = $right;
         }
 
         // Sans le droit des registres sensibles : rien.

@@ -26,6 +26,9 @@ jamais de secret. Il faut le droit du plugin et la lecture native des utilisateu
    enregistrez ; **Tester la connexion** les vérifie sans rien lire. De retour sur la page,
    **Lire maintenant dans Microsoft Graph** remplace l'import Entra ID de l'entité ; rien n'est
    écrit dans Entra ID.
+   Si le locataire est partagé avec d'autres sociétés, remplissez **Domaines UPN autorisés**
+   (par exemple `exemple.fr, filiale.exemple.fr`) : seuls les comptes dont l'UPN se termine
+   exactement par l'un de ces domaines sont lus et comptés. Un sous-domaine se liste à part.
 4. Pour **Okta** et **Google Workspace**, la lecture directe remplace aussi l'export CSV, toujours
    en lecture seule. Dans l'onglet **Connecteurs** de la configuration : bloc **Okta : facteurs
    MFA**, saisissez le domaine de l'organisation (par exemple `exemple.okta.com`) et un jeton d'API

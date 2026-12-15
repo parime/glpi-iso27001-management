@@ -110,7 +110,7 @@ abstract class McpToolkit implements McpToolProvider
      * écarter la ligne).
      *
      * @param class-string<CommonDBTM> $itemtype
-     * @param array<string, mixed> $where
+     * @param array<int|string, mixed> $where critères GLPI (clés numériques pour les AND/OR anonymes)
      * @param array<string, mixed> $args
      */
     protected function page(
@@ -134,6 +134,11 @@ abstract class McpToolkit implements McpToolProvider
         $criteria = $where;
         if ($readItem && $DB->fieldExists($table, 'entities_id')) {
             $criteria[] = getEntitiesRestrictCriteria($table, '', '', $DB->fieldExists($table, 'is_recursive'));
+        }
+        if (in_array($itemtype, ItemStandard::ITEMTYPES, true)) {
+            // Issue #1592 : objets communs des normes de la session, filtrés dès la requête pour
+            // que les pages restent pleines (can() les écarterait un à un).
+            $criteria[] = ItemStandard::criteria($itemtype, $table);
         }
         $items = [];
         $scanned = 0;

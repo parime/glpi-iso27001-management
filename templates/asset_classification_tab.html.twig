@@ -45,7 +45,10 @@
          <span class="text-muted me-3">{{ __('Not specified (counted as production)', 'grcmanager') }}</span>
       {% endif %}
       <i class="ti ti-world me-1"></i>{{ __('Exposure to the Internet', 'grcmanager') }} :
-      {% if context.exposed %}
+      {% if context.reserved %}
+         {# Issue #1586 : exposition déduite de la matrice des flux, réservée à son droit. #}
+         <span class="text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Indicator reserved to the people who can see it', 'grcmanager') }}</span>
+      {% elseif context.exposed %}
          <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-world-up me-1"></i>{{ __('Reachable from the Internet', 'grcmanager') }}</span>
       {% else %}
          <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-shield-check me-1"></i>{{ __('Not reachable from the Internet', 'grcmanager') }}</span>

@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Grcmanager;
 
 use Dropdown;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use Html;
 use GlpiPlugin\Grcmanager\Services\Training\QuestionStatsRules;
 use GlpiPlugin\Grcmanager\Services\Training\QuizRules;
@@ -238,7 +239,7 @@ final class TrainingQuestionStats
             foreach ($row['wrong'] as $entry) {
                 $wrong[] = sprintf('%s (%d)', $entry['text'], $entry['count']);
             }
-            $lines[] = array_map([QuestionStatsRules::class, 'csvCell'], [
+            $lines[] = Csv::neutralizeRow([
                 $row['theme'],
                 $row['question'],
                 $row['is_active'] ? __('Active') : __('Inactive'),

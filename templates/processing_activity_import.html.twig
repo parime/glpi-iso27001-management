@@ -1,0 +1,159 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1494 : import d'un registre au format du modèle de la CNIL (front/processingactivity.import.php).
+   Rien n'est écrit avant « Appliquer les lignes cochées ». #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set badges = {
+  'create': 'bg-success-subtle text-success-emphasis',
+  'update': 'bg-primary-subtle text-primary-emphasis',
+  'unchanged': 'bg-secondary-subtle text-secondary-emphasis',
+  'refused': 'bg-danger-subtle text-danger-emphasis',
+} %}
+{% set icons = {'create': 'ti-plus', 'update': 'ti-pencil', 'unchanged': 'ti-equal', 'refused': 'ti-ban'} %}
+
+<div class="card mb-3" id="grc-cnil-register-import">
+  <div class="card-body">
+    <h2 class="card-title"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ title }}</h2>
+    <ol class="list-inline mb-0">
+      <li class="list-inline-item"><span class="badge bg-secondary-lt">1</span> {{ __('Send the file', 'grcmanager') }}</li>
+      <li class="list-inline-item ms-3"><span class="badge {{ lines is not null ? 'bg-primary text-white' : 'bg-secondary-lt' }}">2</span> {{ __('Check the differences', 'grcmanager') }}</li>
+      <li class="list-inline-item ms-3"><span class="badge bg-secondary-lt">3</span> {{ __('Apply the ticked lines', 'grcmanager') }}</li>
+    </ol>
+  </div>
+</div>
+
+{% if lines is null %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <form method="post" action="{{ page_url }}" enctype="multipart/form-data">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <p class="text-muted">{{ __('Send the CNIL record template you filled in (file "registre-traitement-simplifie.ods"), or a file exported with "Export in the CNIL format (ODS)". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record.', 'grcmanager') }}</p>
+        <div class="row g-3 align-items-end" style="max-width: 48rem">
+          <div class="col-md-6">
+            {{ fields.dropdownField('Entity', 'entities_id', entity_id, _n('Entity', 'Entities', 1), {'full_width': true}) }}
+            <div class="form-hint">{{ __('The processing activities are created in this entity; existing ones are found there by their reference, otherwise by their name.', 'grcmanager') }}</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="grc-cnil-register-file">{{ __('File', 'grcmanager') }}</label>
+            <input type="file" id="grc-cnil-register-file" name="register_file" accept=".ods,application/vnd.oasis.opendocument.spreadsheet" class="form-control" required>
+            <div class="form-hint">{{ __('OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as > OpenDocument Spreadsheet.', 'grcmanager')|format(max_mb) }}</div>
+          </div>
+        </div>
+        <button type="submit" name="preview_cnil_register" value="1" class="btn btn-primary mt-3">
+          <i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('Show the differences', 'grcmanager') }}
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="card mb-3" id="grc-legacy-register-import">
+    <div class="card-body">
+      <h3 class="card-title"><i class="ti ti-database-import me-1" aria-hidden="true"></i>{{ __('Take over the register of another plugin', 'grcmanager') }}</h3>
+      {% if sources is empty %}
+        <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No other register plugin was found (DPO Register or GDPR Records of Processing Activities), or you cannot read it.', 'grcmanager') }}</p>
+      {% else %}
+        <form method="post" action="{{ page_url }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <p class="text-muted">{{ __('The processing activities of the chosen entity are read in the tables of the other plugin, which are never modified. They are shown first, as for a file.', 'grcmanager') }}</p>
+          <div class="row g-3 align-items-end" style="max-width: 48rem">
+            <div class="col-md-6">
+              {{ fields.dropdownField('Entity', 'entities_id', entity_id, _n('Entity', 'Entities', 1), {'full_width': true, 'rand': 'legacy'}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="grc-legacy-register-source">{{ __('Plugin', 'grcmanager') }}</label>
+              <select id="grc-legacy-register-source" name="source" class="form-select">
+                {% for key, label in sources %}
+                  <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <button type="submit" name="preview_legacy_register" value="1" class="btn btn-primary mt-3">
+            <i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('Show the differences', 'grcmanager') }}
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the register', 'grcmanager') }}</a>
+{% else %}
+  <p><i class="ti ti-building me-1" aria-hidden="true"></i>{{ __('Entity', 'grcmanager') }} : <strong>{{ entity_name }}</strong></p>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    {% for action, label in actions %}
+      <span class="badge {{ badges[action] }}"><i class="ti {{ icons[action] }} me-1" aria-hidden="true"></i>{{ label }} : {{ lines|filter(l => l.action == action)|length }}</span>
+    {% endfor %}
+  </div>
+  <form method="post" action="{{ page_url }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <div class="card mb-3">
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter card-table" id="grc-cnil-register-lines">
+          <thead>
+            <tr>
+              <th class="w-1"><span class="visually-hidden">{{ __('Apply', 'grcmanager') }}</span></th>
+              <th>{{ __('Line of the file', 'grcmanager') }}</th>
+              <th>{{ __('Status', 'grcmanager') }}</th>
+              <th>{{ __('Changes', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for line in lines %}
+              {% set applicable = line.action in ['create', 'update'] %}
+              <tr>
+                <td>
+                  {% if applicable %}
+                    <input type="checkbox" class="form-check-input" name="keys[]" value="{{ line.key }}" id="grc-cnil-{{ loop.index }}" checked>
+                  {% endif %}
+                </td>
+                <td>
+                  {% set line_icon = line.kind == 'actor' ? 'ti-id-badge-2' : 'ti-user-shield' %}
+                  {% if applicable %}
+                    <label for="grc-cnil-{{ loop.index }}"><i class="ti {{ line_icon }} me-1" aria-hidden="true"></i>{{ line.label }}</label>
+                  {% else %}
+                    <i class="ti {{ line_icon }} me-1" aria-hidden="true"></i>{{ line.label }}
+                  {% endif %}
+                </td>
+                <td><span class="badge {{ badges[line.action] }}"><i class="ti {{ icons[line.action] }} me-1" aria-hidden="true"></i>{{ actions[line.action] }}</span></td>
+                <td>
+                  {% if line.changes is empty %}
+                    <span class="text-muted">{{ __('Nothing to change', 'grcmanager') }}</span>
+                  {% else %}
+                    <dl class="row mb-0 small">
+                      {% for change in line.changes %}
+                        <dt class="col-sm-3">{{ change.field }}</dt>
+                        <dd class="col-sm-9 mb-1">
+                          {% if change.old is not empty %}<span class="badge bg-danger-subtle text-danger-emphasis text-wrap text-start me-1"><i class="ti ti-minus me-1" aria-hidden="true"></i>{{ change.old|nl2br }}</span>{% endif %}
+                          <span class="badge bg-success-subtle text-success-emphasis text-wrap text-start"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ change.new|nl2br }}</span>
+                        </dd>
+                      {% endfor %}
+                    </dl>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% if lines|filter(l => l.action == 'refused')|length %}
+      <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Lines marked "Not allowed" need the right to create processing activities, or to update the existing record, and are never applied.', 'grcmanager') }}</div>
+    {% endif %}
+    <div class="d-flex flex-wrap gap-2">
+      {% if lines|filter(l => l.action in ['create', 'update'])|length %}
+        <button type="submit" name="apply_cnil_register" value="1" class="btn btn-primary"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Apply the ticked lines', 'grcmanager') }}</button>
+      {% endif %}
+      <button type="submit" name="cancel_cnil_register" value="1" class="btn btn-outline-secondary" formnovalidate><i class="ti ti-x me-1" aria-hidden="true"></i>{{ __('Cancel the import', 'grcmanager') }}</button>
+    </div>
+  </form>
+{% endif %}

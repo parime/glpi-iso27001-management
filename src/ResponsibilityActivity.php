@@ -48,7 +48,7 @@ use User;
  */
 class ResponsibilityActivity extends ResponsibilityActivityBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const ASSIGNMENTS_TABLE = 'glpi_plugin_grcmanager_responsibilityassignments';
 

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Cartography\Source;
 
+use GlpiPlugin\Grcmanager\EntityPerimeter;
+use GlpiPlugin\Grcmanager\NetworkFlow;
 use GlpiPlugin\Grcmanager\Services\Cartography\EdgeSource;
 use GlpiPlugin\Grcmanager\Services\Impact\ImpactGraph;
 
@@ -27,6 +29,10 @@ use GlpiPlugin\Grcmanager\Services\Impact\ImpactGraph;
  * (glpi_plugin_grcmanager_networkflows, issue #144). Seuls les flux actifs dont les deux extrémités
  * sont des actifs GLPI comptent : la source du flux dépend de sa destination (le client du serveur).
  * Les flux décrits en clair (réseau, zone, adresse) restent dans la matrice.
+ *
+ * Issue #1556 : la matrice des flux est un registre sensible, cloisonné par entité. Le calque ne lit
+ * rien sans le droit de la matrice (NetworkFlow::canView()) et seulement les flux des entités de la
+ * session, quel que soit le droit de l'écran qui l'affiche (cartographie : rubrique Risques).
  */
 final class FlowSource implements EdgeSource
 {
@@ -52,12 +58,18 @@ final class FlowSource implements EdgeSource
     {
         global $DB;
 
+        if (!self::readable()) {
+            return [];
+        }
         $set = array_flip($keys);
         $flows = [];
         foreach (
             $DB->request([
                 'FROM'  => self::TABLE,
-                'WHERE' => ['is_active' => 1, 'source_items_id' => ['>', 0], 'destination_items_id' => ['>', 0]],
+                'WHERE' => array_merge(
+                    ['is_active' => 1, 'source_items_id' => ['>', 0], 'destination_items_id' => ['>', 0]],
+                    EntityPerimeter::criteria(self::TABLE)
+                ),
             ]) as $row
         ) {
             $source = ImpactGraph::key((string) $row['source_itemtype'], (int) $row['source_items_id']);
@@ -83,13 +95,23 @@ final class FlowSource implements EdgeSource
     {
         global $DB;
 
+        if (!self::readable()) {
+            return [];
+        }
         $keys = [];
-        foreach ($DB->request(['FROM' => self::TABLE, 'WHERE' => ['is_active' => 1] + $where]) as $row) {
+        $criteria = array_merge(['is_active' => 1] + $where, EntityPerimeter::criteria(self::TABLE));
+        foreach ($DB->request(['FROM' => self::TABLE, 'WHERE' => $criteria]) as $row) {
             if ((int) $row[$side . '_items_id'] > 0 && (string) $row[$side . '_itemtype'] !== '') {
                 $keys[] = ImpactGraph::key((string) $row[$side . '_itemtype'], (int) $row[$side . '_items_id']);
             }
         }
 
         return $keys;
+    }
+
+    /** Issue #1556 : la personne connectée peut-elle lire la matrice des flux ? */
+    public static function readable(): bool
+    {
+        return (bool) NetworkFlow::canView();
     }
 }

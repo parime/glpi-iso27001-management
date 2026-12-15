@@ -39,7 +39,7 @@ use Session;
  */
 class ObjectiveMeasurement extends ObjectiveMeasurementBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     public static function getTable($classname = null)
     {

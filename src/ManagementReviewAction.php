@@ -35,7 +35,7 @@ use Session;
  */
 class ManagementReviewAction extends ManagementReviewActionBase
 {
-    public const RIGHTNAME = 'plugin_grcmanager';
+    public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     public static function getTable($classname = null)
     {
