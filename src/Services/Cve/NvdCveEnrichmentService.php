@@ -142,6 +142,15 @@ final class NvdCveEnrichmentService
             return;
         }
 
+        // Issue #1619 : une CVE rejetée par NVD n'a pas de données utiles ; ses traces dans le parc
+        // sont purgées et l'incident qui la cite garde une ligne « not_found ».
+        if (NvdRejection::isRejected($entry)) {
+            RejectedCvePurge::purge([$cveId]);
+            self::upsert($cveId, ['fetch_status' => 'not_found']);
+
+            return;
+        }
+
         self::storeEntry($entry, $cveId);
     }
 
@@ -150,13 +159,22 @@ final class NvdCveEnrichmentService
      * renvoie les CVE completes, sans second appel par CVE).
      *
      * @param array<string, mixed> $entry Element `vulnerabilities[].cve` de la reponse NVD.
-     * @return string|null L'identifiant de la CVE enregistree, ou null si l'entree n'en a pas.
+     * Issue #1619 : une entree rejetee par NVD (`vulnStatus` = Rejected) n'est pas enregistree, et
+     * ce que le plugin savait d'elle est purge (RejectedCvePurge).
+     *
+     * @return string|null L'identifiant de la CVE enregistree, ou null si l'entree n'en a pas ou
+     *         si elle est rejetee.
      */
     public static function storeEntry(array $entry, ?string $cveId = null): ?string
     {
         $parsed = NvdCveParser::parse($entry);
         $cveId ??= $parsed['cve_id'];
         if ($cveId === '') {
+            return null;
+        }
+        if (NvdRejection::isRejected($entry)) {
+            RejectedCvePurge::purge([$cveId]);
+
             return null;
         }
 
