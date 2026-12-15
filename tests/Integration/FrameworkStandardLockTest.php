@@ -44,8 +44,9 @@ final class FrameworkStandardLockTest extends GrcmanagerIntegrationTestCase
     protected function tearDown(): void
     {
         parent::tearDown();
+        // Réglages annulés avec la transaction : seuls les caches sont oubliés.
         ActiveStandards::reset();
-        FrameworkConfig::save(array_keys(FrameworkSelection::FRAMEWORKS));
+        FrameworkConfig::reset();
     }
 
     /** @param list<string> $standards */
