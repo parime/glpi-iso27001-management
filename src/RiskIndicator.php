@@ -26,8 +26,8 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskIndicatorBase;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
+use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
-use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use Group_Ticket;
@@ -113,9 +113,11 @@ class RiskIndicator extends RiskIndicatorBase
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
             'rights' => [Nonconformity::RIGHTNAME => READ], 'global' => false,
         ],
+        // Mesurée sur le périmètre du KRI (entité et sous-entités), plus sur les SoA des entités de
+        // la session : vue seulement par qui voit tout ce périmètre (suite de l'issue #1585).
         'overdue_control_tests' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
-            'rights' => [Control::RIGHTNAME => READ], 'global' => true,
+            'rights' => [Control::RIGHTNAME => READ], 'global' => false,
         ],
         'overdue_periodic_reviews' => [
             'unit' => '', 'direction' => KriRules::HIGHER_IS_WORSE,
@@ -755,7 +757,7 @@ class RiskIndicator extends RiskIndicatorBase
                 static fn (array $row): bool => (bool) $row['is_kev']
             )),
             'overdue_corrective_actions' => (float) self::overdueCorrectiveActions($perimeter),
-            'overdue_control_tests'     => (float) PilotageCards::overdueControlTests()['number'],
+            'overdue_control_tests'     => (float) self::overdueControlTests($perimeter),
             'overdue_periodic_reviews'  => (float) self::overduePeriodicReviews($perimeter),
             'phishing_click_rate'       => PhishingCampaign::lastClickRate($perimeter),
             'ad_security_score'         => AdSecurityAudit::worstScore($perimeter),
@@ -825,6 +827,26 @@ class RiskIndicator extends RiskIndicatorBase
                 'due_date'    => ['<', date('Y-m-d')],
             ],
         ])->current()['c'];
+    }
+
+    /**
+     * Tests d'efficacité en retard des mesures applicables tenues dans le périmètre du KRI (suite de
+     * l'issue #1585), avec la règle de retard de la carte du tableau de bord, mais sans dépendre de
+     * la session : ni de ses entités ni de ses normes (la tâche planifiée relève sans utilisateur).
+     *
+     * @param list<int> $perimeter
+     */
+    public static function overdueControlTests(array $perimeter): int
+    {
+        $today = date('Y-m-d');
+        $count = 0;
+        foreach (ControlTest::scheduleIn($perimeter) as $entry) {
+            if (ControlTestRules::dueStatus($entry['next'], $today) === ControlTestRules::DUE_OVERDUE) {
+                $count++;
+            }
+        }
+
+        return $count;
     }
 
     /**
