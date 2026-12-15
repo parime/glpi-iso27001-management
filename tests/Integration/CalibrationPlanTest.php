@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SectionRightsTables;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Navigation\Section\QualitySection;
+use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\NotificationTargetCalibrationPlan;
 use GlpiPlugin\Grcmanager\Profile as GrcProfile;
@@ -145,6 +146,9 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
         $this->assertEmpty(CalibrationPlan::getMenuContent());
         $this->assertSame('', (new CalibrationPlan())->getTabNameForItem($asset));
         $this->assertNotContains(SectionRights::QUALITY, array_column(GrcProfile::getRightsMatrix(), 'field'));
+        // La rubrique sort du menu : aucune entrée menant à un refus.
+        $this->assertFalse(QualitySection::enabled());
+        $this->assertNotContains(CalibrationPlan::class, Sections::menuToAdd()[Sections::GRC] ?? []);
         $this->expectException(AccessDeniedHttpException::class);
         ActiveStandards::checkFor(CalibrationPlan::class);
     }
@@ -157,6 +161,8 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', SectionRights::standard(SectionRights::RISK));
         $this->assertSame('', SectionRights::source(SectionRights::QUALITY));
         $this->assertContains(SectionRights::QUALITY, array_column(GrcProfile::getRightsMatrix(), 'field'));
+        $this->assertTrue(QualitySection::enabled());
+        $this->assertContains(CalibrationPlan::class, Sections::menuToAdd()[Sections::GRC] ?? []);
     }
 
     public function testTheQualityRightIsGivenToTheSuperAdminOnly(): void

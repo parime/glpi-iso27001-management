@@ -144,7 +144,7 @@ class CalibrationPlan extends CalibrationPlanBase
         }
         $count = 0;
         if ($_SESSION['glpishow_count_on_tabs'] ?? false) {
-            $plan = self::forAsset($item::class, (int) $item->getID());
+            $plan = $item instanceof CommonDBTM ? self::forAsset($item::class, (int) $item->getID()) : null;
             $count = $plan === null ? 0 : count(self::records((int) $plan->getID()));
         }
 
@@ -395,11 +395,9 @@ class CalibrationPlan extends CalibrationPlanBase
         }
         // En retard, puis bientôt dus, à jour, sans échéance ; par échéance dans chaque statut.
         $order = array_flip(Rules::STATUSES);
-        usort(
-            $rows,
-            static fn (array $a, array $b): int => [$order[$a['status']], (string) $a['next_due']]
-                <=> [$order[$b['status']], (string) $b['next_due']]
-        );
+        $rank = static fn (array $row): array => [$order[(string) $row['status']] ?? 0, (string) $row['next_due']];
+        /** @var list<array<string, mixed>> $rows */
+        usort($rows, static fn (array $a, array $b): int => $rank($a) <=> $rank($b));
 
         return $rows;
     }

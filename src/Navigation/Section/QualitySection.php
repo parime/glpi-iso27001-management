@@ -19,8 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\CalibrationPlan;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
  * Issue #1507 : rubrique « Qualité (ISO 9001) » du menu GRC, sous son propre droit
@@ -46,5 +48,14 @@ final class QualitySection extends AbstractSection
     public static function title(): string
     {
         return __('Quality (ISO 9001)', 'grcmanager');
+    }
+
+    /**
+     * Norme inactive : la rubrique sort du menu (aucune entrée, aucune page proposée), au lieu d'une
+     * entrée qui mènerait à un refus.
+     */
+    public static function enabled(): bool
+    {
+        return ActiveStandards::isActive(StandardRules::ISO9001);
     }
 }

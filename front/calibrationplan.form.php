@@ -29,12 +29,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     Html::redirect(CalibrationPlan::getSearchURL());
 }
 
-$itemtype = (string) ($_POST['itemtype'] ?? '');
-if (!in_array($itemtype, CalibrationPlan::ITEMTYPES, true)) {
+// Type de matériel repris de la liste autorisée (jamais la valeur reçue telle quelle).
+$index = array_search((string) ($_POST['itemtype'] ?? ''), CalibrationPlan::ITEMTYPES, true);
+if ($index === false) {
     throw new AccessDeniedHttpException();
 }
-$asset = new $itemtype();
-if (!$asset->getFromDB((int) ($_POST['items_id'] ?? 0)) || !CalibrationPlan::canViewAsset($asset)) {
+$itemtype = CalibrationPlan::ITEMTYPES[$index];
+$asset = getItemForItemtype($itemtype);
+if (
+    !$asset instanceof CommonDBTM
+    || !$asset->getFromDB((int) ($_POST['items_id'] ?? 0))
+    || !CalibrationPlan::canViewAsset($asset)
+) {
     throw new AccessDeniedHttpException();
 }
 $plan = CalibrationPlan::forAsset($itemtype, (int) $asset->getID());
