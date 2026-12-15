@@ -949,6 +949,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\Risk::forgetLinkedItem($item);
     // Issue #1329 : et les données métier qu'il stockait ou traitait (mêmes types d'éléments).
     \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
+    // Issue #1507 : et son plan d'étalonnage.
+    plugin_grcmanager_forget_quality_item($item);
 }
 
 /**
@@ -966,6 +968,16 @@ function plugin_grcmanager_forget_processing_activity_item(CommonDBTM $item): vo
 {
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
     \GlpiPlugin\Grcmanager\DoraRegister::forgetItem($item);
+    plugin_grcmanager_forget_quality_item($item);
+}
+
+/**
+ * Issue #1507 : Hooks::ITEM_PURGE sur les matériels (setup.php) : le plan d'étalonnage et son historique
+ * disparaissent avec le matériel.
+ */
+function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
 }
 
 /**
@@ -975,6 +987,7 @@ function plugin_grcmanager_forget_dora_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\DoraRegister::forgetItem($item);
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
+    plugin_grcmanager_forget_quality_item($item);
 }
 
 /**

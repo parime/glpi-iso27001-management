@@ -238,7 +238,7 @@
             {% if can_delete %}
                <form method="post" action="{{ action }}" class="mt-2">
                   {{ _self.hidden(itemtype, items_id) }}
-                  <button type="submit" name="purge_plan" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Stop following as measuring equipment (deletes the history)', 'grcmanager') }}</button>
+                  <button type="submit" name="purge_plan" value="1" class="btn btn-sm btn-outline-danger" onclick="return confirm('{{ __('Stop following this asset as measuring equipment? Its calibration plan and all its calibrations are deleted.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Stop following as measuring equipment (deletes the history)', 'grcmanager') }}</button>
                </form>
             {% endif %}
          </div>

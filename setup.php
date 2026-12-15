@@ -655,6 +655,11 @@ function plugin_init_grcmanager(): void
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$processingItemtype]
             ??= 'plugin_grcmanager_forget_processing_activity_item';
     }
+    // Issue #1507 : un matériel supprimé définitivement emporte son plan d'étalonnage. Les rappels déjà
+    // posés ci-dessus le font aussi.
+    foreach (\GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES as $qualityItemtype) {
+        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$qualityItemtype] ??= 'plugin_grcmanager_forget_quality_item';
+    }
     // Rapports générés (audit, revue des accès, post-incident, cellule de crise) : lisibles par
     // les seules personnes qui lisent leur objet source, voir \GlpiPlugin\Grcmanager\RestrictedDocument.
     $PLUGIN_HOOKS[Hooks::ITEM_CAN]['grcmanager'] = ['Document' => 'plugin_grcmanager_restricted_document_can'];

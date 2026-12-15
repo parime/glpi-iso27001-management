@@ -668,6 +668,21 @@ class CalibrationPlan extends CalibrationPlanBase
         $DB->delete(CalibrationTables::RECORDS, [self::FK => (int) $this->getID()]);
     }
 
+    /**
+     * Hooks::ITEM_PURGE (hook.php) : un matériel supprimé définitivement emporte son plan d'étalonnage et
+     * son historique (par CommonDBTM::delete(), qui appelle cleanDBonPurge() et trace la suppression).
+     */
+    public static function forgetAsset(CommonDBTM $item): void
+    {
+        if (!in_array($item::class, self::ITEMTYPES, true)) {
+            return;
+        }
+        $plan = self::forAsset($item::class, (int) $item->getID());
+        if ($plan !== null) {
+            $plan->delete(['id' => (int) $plan->getID()], true);
+        }
+    }
+
     // ------------------------------------------------------------------
     // Tâche planifiée et notification
     // ------------------------------------------------------------------
