@@ -27,6 +27,11 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
 
+In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
+its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
+It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
+frameworks stay available.
+
 ## Granting access to a standard
 
 In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line

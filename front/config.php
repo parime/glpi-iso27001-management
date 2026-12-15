@@ -291,7 +291,7 @@ if (isset($_POST['update_frameworks'])) {
     Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
 
     $before = FrameworkConfig::enabled();
-    FrameworkConfig::save((array) ($_POST['frameworks'] ?? []));
+    FrameworkConfig::saveSubmitted((array) ($_POST['frameworks'] ?? []));
     $after = FrameworkConfig::enabled();
     if ($before !== $after) {
         \GlpiPlugin\Grcmanager\AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => [

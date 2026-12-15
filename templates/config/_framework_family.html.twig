@@ -27,7 +27,14 @@
       {% if it.checked and not it.active %}
          <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1"><i class="ti ti-plug-off me-1"></i>{{ __('Inactive: requires %s', 'grcmanager')|format(it.parent_label) }}</span>
       {% endif %}
-      {% if not it.editable %}
+      {% if it.standard %}
+         {# Issue #1564 : référentiel d'une norme inactive, état gardé, lien vers « Normes actives ». #}
+         <div class="form-hint" data-grc-framework-standard-off="{{ it.key }}">
+            <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Standard not active', 'grcmanager') }}</span>
+            {{ __('Linked to %s, which is not an active standard: it is not offered, its controls and data are kept.', 'grcmanager')|format(it.standard) }}
+            {% if it.standard_url %}<a href="{{ it.standard_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Active standards', 'grcmanager') }}</a>{% endif %}
+         </div>
+      {% elseif not it.editable %}
          <div class="form-hint"><i class="ti ti-info-circle me-1"></i>{{ __('Enable %s first, in the European regulations family.', 'grcmanager')|format(it.parent_label) }}</div>
       {% endif %}
       {% if it.help %}<div class="form-hint">{{ it.help }}</div>{% endif %}
