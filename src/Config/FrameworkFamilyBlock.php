@@ -127,6 +127,7 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
         // que le parent est désactivé : case grisée, sa valeur repart telle quelle en champ caché.
         // Issue #1564 : référentiel d'une norme inactive (Annexe A sans ISO 27001), grisé de même.
         $locked = FrameworkConfig::lockedByStandard();
+        $standardsUrl = $locked === [] ? '' : ConfigTabs::anchorUrl(ActiveStandardsBlock::ANCHOR);
         $editable = [];
         foreach ($keys as $key) {
             $parent = $parents[$key] ?? null;
@@ -147,7 +148,8 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
             $effective,
             $parents,
             $editable,
-            $locked
+            $locked,
+            $standardsUrl
         ): array {
             $parent = $parents[$key] ?? null;
             $standard = $locked[$key] ?? null;
@@ -161,6 +163,7 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
                 'editable'     => in_array($key, $editable, true),
                 'parent_label' => $parent !== null ? ($names[$parent] ?? $parent) : '',
                 'standard'     => $standard !== null ? ActiveStandards::label($standard) : '',
+                'standard_url' => $standard !== null ? $standardsUrl : '',
             ];
         };
         $items = [];
@@ -198,6 +201,6 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
             'count'  => FrameworkFamilyRules::count($keys, $effective),
             'hidden' => array_values(array_diff($stored, $editable)),
             'link'   => static::footerLink(),
-        ], 'standards_url' => $locked === [] ? '' : ConfigTabs::anchorUrl(ActiveStandardsBlock::ANCHOR)];
+        ]];
     }
 }

@@ -32,7 +32,7 @@
          <div class="form-hint" data-grc-framework-standard-off="{{ it.key }}">
             <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Standard not active', 'grcmanager') }}</span>
             {{ __('Linked to %s, which is not an active standard: it is not offered, its controls and data are kept.', 'grcmanager')|format(it.standard) }}
-            {% if standards_url %}<a href="{{ standards_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Active standards', 'grcmanager') }}</a>{% endif %}
+            {% if it.standard_url %}<a href="{{ it.standard_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Active standards', 'grcmanager') }}</a>{% endif %}
          </div>
       {% elseif not it.editable %}
          <div class="form-hint"><i class="ti ti-info-circle me-1"></i>{{ __('Enable %s first, in the European regulations family.', 'grcmanager')|format(it.parent_label) }}</div>

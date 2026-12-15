@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
-
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\Block\FrameworksIsoBlock;
@@ -86,11 +85,11 @@ final class FrameworkStandardLockTest extends GrcmanagerIntegrationTestCase
         $annex = $this->annexA($data);
         $this->assertFalse($annex['editable']);
         $this->assertNotSame('', $annex['standard']);
-        $this->assertNotSame('', $data['standards_url']);
+        $this->assertNotSame('', $annex['standard_url']);
         $this->assertContains(FrameworkSelection::ISO27001, $data['family']['hidden']);
         $html = $this->render($data);
         $this->assertStringContainsString(self::MARKER, $html);
-        $this->assertStringContainsString((string) $data['standards_url'], $html);
+        $this->assertStringContainsString((string) $annex['standard_url'], $html);
 
         // Formulaire sans l'Annexe A : elle reste activée, ses mesures restent comptées.
         FrameworkConfig::saveSubmitted([FrameworkSelection::NIS2]);
@@ -116,7 +115,7 @@ final class FrameworkStandardLockTest extends GrcmanagerIntegrationTestCase
         $annex = $this->annexA($data);
         $this->assertTrue($annex['editable']);
         $this->assertSame('', $annex['standard']);
-        $this->assertSame('', $data['standards_url']);
+        $this->assertSame('', $annex['standard_url']);
         $this->assertStringNotContainsString(self::MARKER, $this->render($data));
 
         FrameworkConfig::saveSubmitted([FrameworkSelection::NIS2]);
