@@ -139,10 +139,8 @@ final class OperatingSystemInventory
                 continue;
             }
             $seen = [];
-            foreach (
-                self::query($itemtype, [], [self::LINK_TABLE . '.items_id' => array_values(array_unique($list))], false)
-                as $row
-            ) {
+            $where = [self::LINK_TABLE . '.items_id' => array_values(array_unique($list))];
+            foreach (self::query($itemtype, [], $where, false) as $row) {
                 $key = $itemtype . ':' . (int) $row['items_id'];
                 if (!isset($seen[$key])) {
                     $seen[$key] = true;

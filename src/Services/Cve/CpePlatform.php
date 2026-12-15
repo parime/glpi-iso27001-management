@@ -118,7 +118,7 @@ final class CpePlatform
         $platforms = [];
         $seen = false;
         foreach ($affectedCpes as $affected) {
-            $uri = (string) ($affected['cpe23_uri'] ?? '');
+            $uri = $affected['cpe23_uri'];
             if (strtolower(CpeIdentity::prefixOf($uri)) !== $prefix) {
                 continue;
             }
