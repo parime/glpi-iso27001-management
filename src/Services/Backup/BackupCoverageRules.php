@@ -105,6 +105,9 @@ final class BackupCoverageRules
         'result'       => [
             'result', 'lastresult', 'status', 'laststatus', 'state', 'outcome', 'resultat', 'statut', 'etat',
         ],
+        // Issue #1452 : ordinateur GLPI déjà rapproché par l'outil qui produit le fichier (facultatif),
+        // vérifié par le plugin et prioritaire sur le nom et l'adresse.
+        'computers_id' => ['computersid', 'computerid', 'glpicomputersid', 'glpicomputerid', 'glpiid'],
     ];
 
     /**
@@ -312,16 +315,19 @@ final class BackupCoverageRules
      * dernière tentative la plus récente et son résultat, travail de la dernière tentative.
      *
      * @param array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string}|null $known
+     *     last_result: string, computers_id: int}|null $known
      * @param array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string} $row
+     *     last_result: string, computers_id: int} $row
      * @return array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string}
+     *     last_result: string, computers_id: int}
      */
     public static function merge(?array $known, array $row): array
     {
         if ($known === null) {
             return $row;
+        }
+        if ($known['computers_id'] === 0 && $row['computers_id'] > 0) {
+            $known['computers_id'] = $row['computers_id'];
         }
         $known['last_success'] = self::latest($known['last_success'], $row['last_success']);
         $newer = $row['last_attempt'] !== null
@@ -342,10 +348,12 @@ final class BackupCoverageRules
      * Lit un export CSV (en-tête obligatoire, séparateur et encodage détectés) en sauvegardes par
      * hôte. Une ligne par hôte (état de synthèse) ou une ligne par exécution (journal de travaux) :
      * les lignes du même hôte sont fusionnées. Sans colonne « dernière réussite », la date d'une
-     * exécution réussie (ou de résultat inconnu) compte comme réussite.
+     * exécution réussie (ou de résultat inconnu) compte comme réussite. Issue #1452 : une colonne
+     * « computers_id » facultative identifie l'ordinateur GLPI (entier positif, sinon 0) ; une ligne
+     * qui n'a que cet identifiant est gardée, et les lignes du même ordinateur sont fusionnées.
      *
      * @return array{rows: list<array{host: string, ip: string, job: string, last_success: ?string,
-     *     last_attempt: ?string, last_result: string}>, errors: list<string>, truncated: bool}
+     *     last_attempt: ?string, last_result: string, computers_id: int}>, errors: list<string>, truncated: bool}
      */
     public static function parseCsv(string $raw, string $timezone = 'UTC'): array
     {
@@ -361,7 +369,7 @@ final class BackupCoverageRules
                 }
             }
         }
-        if (!isset($mapping['host']) && !isset($mapping['ip'])) {
+        if (!isset($mapping['host']) && !isset($mapping['ip']) && !isset($mapping['computers_id'])) {
             return ['rows' => [], 'errors' => ['missing_host'], 'truncated' => false];
         }
         if (!isset($mapping['last_success']) && !isset($mapping['date'])) {
@@ -376,7 +384,8 @@ final class BackupCoverageRules
             if ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP) === false) {
                 $ip = '';
             }
-            if ($host === '' && $ip === '') {
+            $computerId = self::computerId($get($row, 'computers_id'));
+            if ($host === '' && $ip === '' && $computerId === 0) {
                 continue;
             }
             $result = self::normalizeResult($get($row, 'result'));
@@ -391,7 +400,7 @@ final class BackupCoverageRules
                 // État de synthèse : le résultat est celui de la dernière tentative, datée de la réussite.
                 $attempt = $result === self::RESULT_FAILED ? null : $lastSuccess;
             }
-            $key = mb_strtolower($host) . '|' . $ip;
+            $key = $computerId > 0 ? '#' . $computerId : mb_strtolower($host) . '|' . $ip;
             $hosts[$key] = self::merge($hosts[$key] ?? null, [
                 'host'         => $host,
                 'ip'           => $ip,
@@ -399,9 +408,21 @@ final class BackupCoverageRules
                 'last_success' => $lastSuccess,
                 'last_attempt' => $attempt,
                 'last_result'  => $result,
+                'computers_id' => $computerId,
             ]);
         }
 
         return ['rows' => array_values($hosts), 'errors' => [], 'truncated' => $parsed['truncated']];
+    }
+
+    /**
+     * Identifiant d'ordinateur lu dans le fichier : entier positif écrit en chiffres seulement, sinon 0
+     * (le plugin vérifie ensuite qu'il existe).
+     */
+    public static function computerId(string $value): int
+    {
+        $value = trim($value);
+
+        return preg_match('/^[1-9]\d{0,9}$/', $value) === 1 && (int) $value <= 2147483647 ? (int) $value : 0;
     }
 }

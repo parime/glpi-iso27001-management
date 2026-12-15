@@ -41,7 +41,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  * @phpstan-type HostRow array{host: string, ip: string, job: string, last_success: ?string,
- *     last_attempt: ?string, last_result: string}
+ *     last_attempt: ?string, last_result: string, computers_id: int}
  * @phpstan-type JobRow array{name: string, type: string, last_run: ?string, last_result: string, objects: int}
  */
 final class VeeamClient
@@ -350,6 +350,7 @@ final class VeeamClient
                 'last_success' => $created,
                 'last_attempt' => $created,
                 'last_result'  => BackupCoverageRules::RESULT_SUCCESS,
+                'computers_id' => 0,
             ]);
         }
 

@@ -23,12 +23,16 @@ use CommonGLPI;
 use CommonDBTM;
 use Computer;
 use Config;
+use CronTask;
+use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Config\BackupWatchSettings;
 use GlpiPlugin\Grcmanager\Install\BackupCoverageTables;
 use GlpiPlugin\Grcmanager\Services\Backup\BackupCoverageRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamClient;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig;
+use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Continuity\RecoveryExerciseRules;
 use GlpiPlugin\Grcmanager\Services\Continuity\RecoveryStrategyRules;
 use GlpiPlugin\Grcmanager\Services\Logging\LogCoverageRules;
@@ -49,6 +53,10 @@ use Session;
  *   tentative en échec, ancienneté comparée au RPO de l'actif ou de ses processus métier.
  * - Dernier test de restauration de chaque actif, repris des exercices de reprise (#733).
  *
+ * - Issue #1452 : import planifié des exports déposés dans un dossier surveillé (entité et outil
+ *   fixés par l'administrateur, provenance conservée : origine et nom du fichier), colonne
+ *   facultative computers_id prioritaire sur le nom et l'adresse IP.
+ *
  * Droits : droit du plugin et lecture native des ordinateurs, dans les entités de la session ;
  * modification du plugin pour l'import, le connecteur et les réglages. Aucune sauvegarde n'est
  * lancée et rien n'est modifié dans l'outil de sauvegarde ni dans GLPI.
@@ -58,6 +66,9 @@ class BackupCoverage extends CommonGLPI
     public const RIGHTNAME = SectionRights::ASSET;
 
     public const SETTINGS_KEY = 'backup_coverage_settings';
+
+    /** Issue #1452 : action automatique d'import du dossier surveillé. */
+    public const CRON_NAME = 'backupcoverageimport';
 
     /** Actifs, hôtes et travaux listés au plus sur la page (écarts d'abord). */
     public const MAX_ROWS = 300;
@@ -472,6 +483,7 @@ class BackupCoverage extends CommonGLPI
             $host = [
                 'host'         => (string) $row['host'],
                 'ip'           => (string) $row['ip'],
+                'computers_id' => (int) ($row['computers_id'] ?? 0),
                 'job'          => (string) $row['job'],
                 'last_success' => $row['last_success'] !== null ? (string) $row['last_success'] : null,
                 'last_attempt' => $row['last_attempt'] !== null ? (string) $row['last_attempt'] : null,
@@ -479,13 +491,21 @@ class BackupCoverage extends CommonGLPI
             ];
             $sources[$source] ??= [
                 'source' => $source, 'label' => $labels[$source], 'hosts' => 0, 'matched' => 0,
-                'last_success' => null, 'date_import' => '', 'origin' => '',
+                'last_success' => null, 'date_import' => '', 'origin' => '', 'file_name' => '',
             ];
             $sources[$source]['hosts']++;
             $sources[$source]['last_success'] = Rules::latest($sources[$source]['last_success'], $host['last_success']);
-            $sources[$source]['date_import'] = max($sources[$source]['date_import'], (string) $row['date_import']);
-            $sources[$source]['origin'] = (string) $row['origin'];
-            $key = LogCoverageRules::match($host['host'], $host['ip'], $inventory['names'], $inventory['ips']);
+            if ((string) $row['date_import'] >= $sources[$source]['date_import']) {
+                // Provenance de l'import le plus récent (#1452 : origine et nom du fichier).
+                $sources[$source]['date_import'] = (string) $row['date_import'];
+                $sources[$source]['origin'] = (string) $row['origin'];
+                $sources[$source]['file_name'] = (string) ($row['file_name'] ?? '');
+            }
+            // Issue #1452 : l'identifiant GLPI de l'ordinateur passe avant le nom et l'adresse IP.
+            $byId = Computer::class . ':' . $host['computers_id'];
+            $key = $host['computers_id'] > 0 && isset($assets[$byId])
+                ? $byId
+                : LogCoverageRules::match($host['host'], $host['ip'], $inventory['names'], $inventory['ips']);
             if ($key === null || !isset($assets[$key])) {
                 $unmatched[] = $host + ['source' => $source];
                 continue;
@@ -735,40 +755,149 @@ class BackupCoverage extends CommonGLPI
             + ['jobs' => count($fetch['jobs']), 'error' => ''];
     }
 
+    // ------------------------------------------------------------------ Dossier surveillé (#1452).
+
     /**
-     * Remplace les machines (et les travaux, pour le connecteur) d'un outil dans l'entité active.
+     * Issue #1452 : importe les exports en attente du dossier surveillé dans l'entité et pour l'outil
+     * réglés par l'administrateur, puis les range dans « imported » ou « rejected ». Chaque fichier
+     * remplace les lignes de cet outil dans cette entité ; les fichiers sont lus du plus ancien au plus
+     * récent, le dernier l'emporte. Appelé par l'action automatique, ou par le bouton « Importer le
+     * dossier maintenant » (droits vérifiés par l'appelant).
+     *
+     * @return array{error: string, files: int, hosts: int, rejected: int}
+     */
+    public static function importFolder(): array
+    {
+        $run = ['error' => '', 'files' => 0, 'hosts' => 0, 'rejected' => 0];
+        $relative = BackupWatchSettings::relativeDir();
+        $dir = $relative === '' ? null : ConfigScanFolder::ensure(BackupWatchSettings::base(), $relative);
+        $entity = BackupWatchSettings::entityId();
+        if ($dir === null) {
+            $run['error'] = $relative === '' ? 'not_configured' : 'folder';
+        } elseif ($entity < 0 || !(new Entity())->getFromDB($entity)) {
+            $run['error'] = 'entity';
+        }
+        if ($dir === null || $run['error'] !== '') {
+            self::saveRun($run);
+
+            return $run;
+        }
+        $source = BackupWatchSettings::source();
+        $date = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
+        $pending = ConfigScanFolder::pending($dir, ConfigScanFolder::MAX_FILES, BackupWatchSettings::EXTENSIONS);
+        foreach ($pending as $name) {
+            $path = $dir . DIRECTORY_SEPARATOR . $name;
+            $run['files']++;
+            $size = @filesize($path);
+            $raw = $size === false || $size > Rules::MAX_BYTES ? false : @file_get_contents($path);
+            $parsed = $raw === false
+                ? ['rows' => [], 'errors' => ['read'], 'truncated' => false]
+                : Rules::parseCsv($raw, date_default_timezone_get());
+            $rejected = $parsed['errors'] !== [] || $parsed['rows'] === [];
+            if ($rejected) {
+                $run['rejected']++;
+            } else {
+                $run['hosts'] += self::store($source, $parsed['rows'], [], 'folder', $entity, $name)['imported'];
+            }
+            $target = $dir . DIRECTORY_SEPARATOR
+                . ($rejected ? ConfigScanFolder::REJECTED : ConfigScanFolder::IMPORTED);
+            $archive = $target . DIRECTORY_SEPARATOR
+                . ConfigScanFolder::archiveName($name, $date, BackupWatchSettings::EXTENSIONS);
+            if (!is_dir($target) || is_link($target) || !@rename($path, $archive)) {
+                // Fichier laissé en place : il sera relu au prochain passage.
+                $run['error'] = 'move';
+            }
+        }
+        self::saveRun($run);
+
+        return $run;
+    }
+
+    /**
+     * @param array{error: string, files: int, hosts: int, rejected: int} $run
+     */
+    private static function saveRun(array $run): void
+    {
+        BackupWatchSettings::saveLastRun(['date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s')] + $run);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function cronInfo(string $name): array
+    {
+        return $name === self::CRON_NAME
+            ? ['description' => __(
+                'Backup coverage: imports the backup exports dropped in the watched folder',
+                'grcmanager'
+            )]
+            : [];
+    }
+
+    public static function cronBackupcoverageimport(CronTask $task): int
+    {
+        if (!BackupWatchSettings::isEnabled()) {
+            return 0;
+        }
+        $run = self::importFolder();
+        if ($run['error'] !== '') {
+            // Code d'erreur seulement : jamais un chemin.
+            $task->log('Backup coverage: ' . $run['error']);
+        }
+        $task->addVolume($run['hosts']);
+
+        return $run['files'] > 0 ? 1 : 0;
+    }
+
+    /**
+     * Remplace les machines (et les travaux, pour le connecteur) d'un outil dans une entité : l'entité
+     * active, ou celle réglée pour le dossier surveillé (#1452, sans utilisateur ni session).
+     * L'identifiant d'ordinateur d'une ligne n'est gardé que si l'ordinateur existe, n'est ni
+     * supprimé ni un gabarit, et appartient à l'entité de l'import ou à ses sous-entités.
      *
      * @param list<array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string}> $rows
+     *     last_result: string, computers_id: int}> $rows
      * @param list<array{name: string, type: string, last_run: ?string, last_result: string, objects: int}> $jobs
      * @return array{imported: int, matched: int, unmatched: int}
      */
-    private static function store(string $source, array $rows, array $jobs, string $origin): array
-    {
+    private static function store(
+        string $source,
+        array $rows,
+        array $jobs,
+        string $origin,
+        ?int $entity = null,
+        string $fileName = ''
+    ): array {
         global $DB;
 
         $result = ['imported' => 0, 'matched' => 0, 'unmatched' => 0];
-        $entity = (int) Session::getActiveEntity();
+        $folder = $entity !== null;
+        $entity ??= (int) Session::getActiveEntity();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
-        $inventory = LogCoverage::inventory(null);
+        $scope = array_map('intval', array_values(getSonsOf('glpi_entities', $entity)));
+        $inventory = LogCoverage::inventory($folder ? $scope : null);
+        $computers = self::validComputers($rows, $scope);
         $DB->delete(BackupCoverageTables::HOSTS, ['source' => $source, 'entities_id' => $entity]);
         foreach ($rows as $row) {
+            $computerId = isset($computers[$row['computers_id']]) ? $row['computers_id'] : 0;
             $DB->insert(BackupCoverageTables::HOSTS, [
                 'entities_id'     => $entity,
                 'source'          => $source,
                 'origin'          => $origin,
                 'host'            => $row['host'],
                 'ip'              => $row['ip'],
+                'computers_id'    => $computerId,
                 'job'             => $row['job'],
                 'last_success'    => $row['last_success'],
                 'last_attempt'    => $row['last_attempt'],
                 'last_result'     => $row['last_result'],
-                'users_id_import' => (int) Session::getLoginUserID(),
+                'users_id_import' => $folder ? 0 : (int) Session::getLoginUserID(),
+                'file_name'       => mb_substr($fileName, 0, 255),
                 'date_import'     => $now,
             ]);
             $result['imported']++;
-            $matched = LogCoverageRules::match($row['host'], $row['ip'], $inventory['names'], $inventory['ips'])
-                !== null;
+            $matched = $computerId > 0
+                || LogCoverageRules::match($row['host'], $row['ip'], $inventory['names'], $inventory['ips']) !== null;
             $result[$matched ? 'matched' : 'unmatched']++;
         }
         if ($origin === 'api') {
@@ -791,10 +920,43 @@ class BackupCoverage extends CommonGLPI
             'origin'   => $origin,
             'imported' => $result['imported'],
             'matched'  => $result['matched'],
-        ]);
+        ] + ($fileName !== '' ? ['file' => $fileName, 'entities_id' => $entity] : []));
         self::reset();
 
         return $result;
+    }
+
+    /**
+     * Identifiants d'ordinateurs des lignes qui existent, ne sont ni supprimés ni des gabarits et
+     * appartiennent aux entités données.
+     *
+     * @param list<array{computers_id: int}> $rows
+     * @param list<int> $entities
+     * @return array<int, true>
+     */
+    private static function validComputers(array $rows, array $entities): array
+    {
+        global $DB;
+
+        $ids = array_values(array_unique(array_filter(
+            array_map(static fn (array $row): int => $row['computers_id'], $rows),
+            static fn (int $id): bool => $id > 0
+        )));
+        if ($ids === [] || $entities === []) {
+            return [];
+        }
+        $valid = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => Computer::getTable(),
+                'WHERE'  => ['id' => $ids, 'is_deleted' => 0, 'is_template' => 0, 'entities_id' => $entities],
+            ]) as $computer
+        ) {
+            $valid[(int) $computer['id']] = true;
+        }
+
+        return $valid;
     }
 
     /**
@@ -913,6 +1075,12 @@ class BackupCoverage extends CommonGLPI
             ),
             'processes_url'   => $canProcess ? BusinessProcess::getSearchURL() : '',
             'log_url'         => LogCoverage::getSearchURL(),
+            // Issue #1452 : dossier surveillé (réglé dans l'onglet Connecteurs de la configuration).
+            'watch_folder'    => BackupWatchSettings::relativeDir(),
+            'watch_url'       => \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl(
+                \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::ANCHOR
+            ),
+            'can_watch'       => \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::canView(),
         ];
     }
 
@@ -954,6 +1122,17 @@ class BackupCoverage extends CommonGLPI
             (string) Html::convDateTime(Session::getCurrentTime() ?? date('Y-m-d H:i:s'))
         );
         $ok = static fn (bool $gap, string $bad = 'danger'): string => $gap ? $bad : 'success';
+        // Issue #1452 : provenance des exports lus dans le dossier surveillé (fichier et date).
+        foreach (self::data()['sources'] as $source) {
+            if ($source['origin'] === 'folder' && $source['file_name'] !== '') {
+                $date .= ' · ' . sprintf(
+                    __('%1$s: watched folder, file %2$s imported on %3$s', 'grcmanager'),
+                    (string) $source['label'],
+                    (string) $source['file_name'],
+                    (string) Html::convDateTime((string) $source['date_import'])
+                );
+            }
+        }
         $backups = [
             'key'    => 'backups',
             'icon'   => self::getIcon(),

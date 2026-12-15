@@ -198,6 +198,44 @@ final class BackupCoverageRulesTest extends TestCase
         self::assertSame(['missing_host'], Rules::parseCsv('')['errors']);
     }
 
+    public function testReadsTheOptionalGlpiComputerId(): void
+    {
+        $parsed = Rules::parseCsv(
+            "host,ip,job,last_success,date,result,computers_id\n"
+            . "vm-paie,192.0.2.21,Nuit,2026-06-15 01:00:00,2026-06-15 01:00:00,success,42\n"
+            . "vm-paie-copie,,Nuit,2026-06-14 01:00:00,2026-06-15 02:00:00,failed,42\n"
+            . ",,Nuit,2026-06-15 03:00:00,2026-06-15 03:00:00,warning,43\n"
+            . "vm-sans-id,192.0.2.22,Nuit,2026-06-15 01:00:00,2026-06-15 01:00:00,success,abc\n",
+            self::tz()
+        );
+
+        self::assertSame([], $parsed['errors']);
+        self::assertCount(3, $parsed['rows'], 'Deux lignes du même ordinateur fusionnées.');
+        $merged = $parsed['rows'][0];
+        self::assertSame(42, $merged['computers_id']);
+        self::assertSame('2026-06-15 01:00:00', $merged['last_success']);
+        self::assertSame(Rules::RESULT_FAILED, $merged['last_result'], 'Résultat de la tentative la plus récente.');
+        self::assertSame(43, $parsed['rows'][1]['computers_id'], 'Ligne gardée avec l\'identifiant seul.');
+        self::assertSame(0, $parsed['rows'][2]['computers_id'], 'Identifiant illisible : rapprochement par le nom.');
+    }
+
+    public function testAFileWithOnlyTheComputerIdIsAccepted(): void
+    {
+        $parsed = Rules::parseCsv("computers_id;last success\n7;2026-06-15 01:00:00\n", self::tz());
+
+        self::assertSame([], $parsed['errors']);
+        self::assertSame(7, $parsed['rows'][0]['computers_id']);
+        self::assertSame('', $parsed['rows'][0]['host']);
+    }
+
+    public function testComputerIdMustBeAPositiveInteger(): void
+    {
+        self::assertSame(12, Rules::computerId(' 12 '));
+        foreach (['', '0', '-3', '1.5', '1e3', '012', '99999999999', 'abc'] as $value) {
+            self::assertSame(0, Rules::computerId($value), $value);
+        }
+    }
+
     public function testTrappedValuesAreKeptAsPlainText(): void
     {
         $parsed = Rules::parseCsv("host,last success\n\"<img src=x onerror=alert(1)>\",2026-06-15 01:00:00\n");

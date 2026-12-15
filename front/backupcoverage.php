@@ -62,6 +62,34 @@ if (isset($_POST['import_backup_hosts'])) {
     Html::redirect(BackupCoverage::getSearchURL() . '#grc-backup-import');
 }
 
+if (isset($_POST['run_backup_watch'])) {
+    // Issue #1452 : passage immédiat sur le dossier surveillé (réglé dans la configuration du plugin).
+    Session::checkRight(BackupCoverage::RIGHTNAME, UPDATE);
+    $run = BackupCoverage::importFolder();
+    if ($run['error'] !== '' && $run['files'] === 0) {
+        Session::addMessageAfterRedirect(
+            htmlescape(\GlpiPlugin\Grcmanager\Config\BackupWatchSettings::folderErrorMessage($run['error'])),
+            false,
+            ERROR
+        );
+        Html::redirect(BackupCoverage::getSearchURL() . '#grc-backup-import');
+    }
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('%1$d file(s) read: %2$d backed up machine(s) imported, %3$d file(s) rejected.', 'grcmanager'),
+        $run['files'],
+        $run['hosts'],
+        $run['rejected']
+    )), false, $run['rejected'] > 0 || $run['error'] !== '' ? WARNING : INFO);
+    if ($run['error'] !== '') {
+        Session::addMessageAfterRedirect(
+            htmlescape(\GlpiPlugin\Grcmanager\Config\BackupWatchSettings::folderErrorMessage($run['error'])),
+            false,
+            WARNING
+        );
+    }
+    Html::redirect(BackupCoverage::getSearchURL() . '#grc-backup-import');
+}
+
 if (isset($_POST['clear_backup_hosts'])) {
     Session::checkRight(BackupCoverage::RIGHTNAME, UPDATE);
     BackupCoverage::clear((string) ($_POST['source'] ?? ''));

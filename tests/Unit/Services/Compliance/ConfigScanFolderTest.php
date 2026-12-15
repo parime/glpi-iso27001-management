@@ -114,4 +114,30 @@ final class ConfigScanFolderTest extends TestCase
         $this->assertSame('20260110080000-a-b-c.xml', F::archiveName('a b;c.XML', '2026-01-10 08:00:00'));
         $this->assertSame('20260110080000-scan', F::archiveName('...', '2026-01-10 08:00:00'));
     }
+
+    /** Issue #1452 : le dossier des sauvegardes donne ses propres extensions. */
+    public function testPendingAcceptsTheGivenExtensionsOnly(): void
+    {
+        $dir = (string) F::ensure($this->base . DIRECTORY_SEPARATOR . 'var', 'backups');
+        file_put_contents($dir . '/b-export.CSV', 'x');
+        touch($dir . '/b-export.CSV', 2000000000);
+        file_put_contents($dir . '/a-export.txt', 'x');
+        touch($dir . '/a-export.txt', 1900000000);
+        file_put_contents($dir . '/results.xml', 'x');
+        file_put_contents($dir . '/lynis-report.dat', 'x');
+        file_put_contents($dir . '/export.csv.php', 'x');
+
+        $this->assertSame(['a-export.txt', 'b-export.CSV'], F::pending($dir, F::MAX_FILES, ['csv', 'txt']));
+        $this->assertSame(['lynis-report.dat', 'results.xml'], F::pending($dir));
+    }
+
+    public function testArchiveNameKeepsOnlyTheGivenExtensions(): void
+    {
+        $this->assertSame(
+            '20260110080000-veeam-export.csv',
+            F::archiveName('veeam export.CSV', '2026-01-10 08:00:00', ['csv', 'txt'])
+        );
+        $this->assertSame('20260110080000-results', F::archiveName('results.xml', '2026-01-10 08:00:00', ['csv']));
+        $this->assertSame('20260110080000-export', F::archiveName('export.csv', '2026-01-10 08:00:00'));
+    }
 }
