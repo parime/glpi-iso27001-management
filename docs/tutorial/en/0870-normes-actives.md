@@ -27,6 +27,13 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
 
+The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
+three cards (open nonconformities, internal audits by status, objectives by status) that only count
+the items linked to the standard; they are placed on the overview, one row per active standard. The
+Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
+nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
+deactivating it removes nothing from your dashboard: its cards are only hidden.
+
 ## Granting access to a standard
 
 In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
