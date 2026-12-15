@@ -23,7 +23,6 @@ use Config;
 use CronTask;
 use Entity;
 use GlpiPlugin\Grcmanager\BackupCoverage;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Backup\BackupCoverageRules;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use Session;
@@ -61,10 +60,13 @@ final class BackupWatchSettings
         return BackupCoverage::canView();
     }
 
-    /** Régler un dossier du serveur : modification du plugin et de la configuration de GLPI. */
+    /**
+     * Régler un dossier du serveur : modification de la couverture des sauvegardes (rubrique des
+     * actifs) et de la configuration de GLPI.
+     */
     public static function canEdit(): bool
     {
-        return self::canView() && (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE)
+        return self::canView() && (bool) Session::haveRight(BackupCoverage::RIGHTNAME, UPDATE)
             && (bool) Session::haveRight(Config::$rightname, UPDATE);
     }
 

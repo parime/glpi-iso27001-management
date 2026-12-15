@@ -166,7 +166,7 @@ final class BackupWatchTest extends GrcmanagerIntegrationTestCase
     {
         $before = BackupWatchSettings::relativeDir();
         $profile = $_SESSION['glpiactiveprofile'];
-        foreach (['plugin_grcmanager' => READ, 'computer' => 0, 'config' => READ] as $right => $value) {
+        foreach ([BackupCoverage::RIGHTNAME => READ, 'computer' => 0, 'config' => READ] as $right => $value) {
             $_SESSION['glpiactiveprofile'] = $profile;
             $_SESSION['glpiactiveprofile'][$right] = $value;
             try {

@@ -30,8 +30,8 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    la plus récente de chaque machine compte. Un nouvel import du même outil remplace le précédent.
 
    Pour un import sans clic, réglez un **dossier surveillé** (onglet **Connecteurs** de la
-   configuration, cadre **Couverture des sauvegardes : dossier surveillé** ; droit de modifier le
-   plugin et la configuration de GLPI) : un dossier sous le dossier des fichiers de GLPI (par exemple
+   configuration, cadre **Couverture des sauvegardes : dossier surveillé** ; droit de modifier la
+   rubrique Sécurité du parc et la configuration de GLPI) : un dossier sous le dossier des fichiers de GLPI (par exemple
    `_plugins/grcmanager/backups`), l'**entité** des résultats et l'**outil de sauvegarde**, fixés ici
    et jamais par le fichier. Un export planifié de votre outil y dépose un fichier `.csv` ou `.txt`
    (mêmes colonnes que l'import manuel) ; l'action automatique `backupcoverageimport`, désactivée

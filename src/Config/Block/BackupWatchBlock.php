@@ -26,7 +26,6 @@ use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\Config\BackupWatchSettings;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
-use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Backup\BackupCoverageRules;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use Html;
@@ -37,8 +36,9 @@ use Session;
  * dossier des fichiers de GLPI, par l'action automatique « backupcoverageimport », désactivée par
  * défaut. L'entité et l'outil des lignes importées sont fixés ici par l'administrateur, jamais par le
  * fichier. Voir : droits de la page de couverture des sauvegardes ; enregistrer : en plus,
- * modification du plugin et de la configuration de GLPI (chemin sur le serveur). Le bouton
- * « Importer le dossier maintenant » est sur la page de couverture des sauvegardes.
+ * modification de la rubrique Sécurité du parc (comme le connecteur Veeam) et de la configuration de
+ * GLPI (chemin sur le serveur). Le bouton « Importer le dossier maintenant » est sur la page de
+ * couverture des sauvegardes.
  */
 final class BackupWatchBlock extends ConfigBlock
 {
@@ -110,7 +110,7 @@ final class BackupWatchBlock extends ConfigBlock
         if (!isset($_POST['save_backup_watch'])) {
             return false;
         }
-        Session::checkRight(Installer::RIGHT_NAME, UPDATE);
+        Session::checkRight(BackupCoverage::RIGHTNAME, UPDATE);
         Session::checkRight(Computer::$rightname, READ);
         Session::checkRight(Config::$rightname, UPDATE);
         self::save();

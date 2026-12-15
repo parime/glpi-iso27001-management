@@ -30,7 +30,7 @@ GLPI. You need the plugin right and the native right to read computers.
    import of the same tool replaces the previous one.
 
    To import without a click, set a **watched folder** (**Connectors** tab of the configuration,
-   **Backup coverage: watched folder** frame; right to update the plugin and the GLPI configuration):
+   **Backup coverage: watched folder** frame; update right of the Asset security section and of the GLPI configuration):
    a folder under the GLPI files folder (for example `_plugins/grcmanager/backups`), the **entity** of
    the results and the **backup tool**, set here and never by the file. A scheduled export of your
    tool drops a `.csv` or `.txt` file there (same columns as the manual import); the automatic action
