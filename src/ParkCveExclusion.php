@@ -73,7 +73,10 @@ final class ParkCveExclusion
                 __('To review: counted again', 'grcmanager'),
                 'bg-orange-subtle text-orange-emphasis',
             ],
-            Rules::STATUS_CANCELLED => [__('Exclusion cancelled', 'grcmanager'), 'bg-secondary-subtle text-secondary-emphasis'],
+            Rules::STATUS_CANCELLED => [
+                __('Exclusion cancelled', 'grcmanager'),
+                'bg-secondary-subtle text-secondary-emphasis',
+            ],
         ];
     }
 
