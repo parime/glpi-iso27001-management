@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The security incidents module is reserved for the members of the group \"%s\" (GRC Manager configuration, \"Security group (optional)\" setting), whatever the rights of your profile. Ask an administrator to add you to this group."
+msgstr "Moduł incydentów bezpieczeństwa jest zarezerwowany dla członków grupy „%s” (konfiguracja GRC Manager, ustawienie „Grupa bezpieczeństwa (opcjonalnie)”), niezależnie od uprawnień Twojego profilu. Poproś administratora o dodanie Cię do tej grupy."
+
+msgid "Security incidents: \"See (author)\" opens the incidents the person is linked to (requester, observer, assigned or member of the response team), \"See all\" every incident of their entities. As for GLPI changes, this line has no \"Read\" box."
+msgstr "Incydenty bezpieczeństwa: „Widzi (twórca)” otwiera incydenty, z którymi osoba jest powiązana (zgłaszający, obserwator, przypisany lub członek zespołu reagowania), „Widzi wszystko” wszystkie incydenty jej jednostek. Podobnie jak w przypadku zmian w GLPI, ten wiersz nie ma pola „Odczyt”."
+
+msgid "Security incidents are reserved for the members of the group \"%s\" (plugin configuration, \"Security group (optional)\" setting): for the other users, the boxes ticked here are not enough."
+msgstr "Incydenty bezpieczeństwa są zarezerwowane dla członków grupy „%s” (konfiguracja wtyczki, ustawienie „Grupa bezpieczeństwa (opcjonalnie)”): dla pozostałych użytkowników zaznaczone tutaj pola nie wystarczą."

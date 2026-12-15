@@ -24,6 +24,8 @@ Session::checkRightsOr(PluginGrcmanagerSecurityIncident::$rightname, [
     PluginGrcmanagerSecurityIncident::READALL,
     PluginGrcmanagerSecurityIncident::READMY,
 ]);
+// Issue #1625 : hors du groupe sécurité, refus qui dit pourquoi (au lieu d'une liste vide).
+\GlpiPlugin\Grcmanager\IncidentSecurityGroup::checkAccess();
 
 \GlpiPlugin\Grcmanager\Menu::header(
     PluginGrcmanagerSecurityIncident::class,
