@@ -29,6 +29,17 @@ if (isset($_POST['_actors'])) {
 }
 
 $securityIncident = new PluginGrcmanagerSecurityIncident();
+// Issue #1625 : un profil qui a des droits sur les incidents mais hors du groupe sécurité est refusé
+// avec un message qui nomme le groupe. Sans aucun droit, le refus habituel de GLPI s'applique.
+if (
+    Session::haveRightsOr(PluginGrcmanagerSecurityIncident::$rightname, [
+        PluginGrcmanagerSecurityIncident::READALL,
+        PluginGrcmanagerSecurityIncident::READMY,
+        CREATE,
+    ])
+) {
+    \GlpiPlugin\Grcmanager\IncidentSecurityGroup::checkAccess();
+}
 
 if (isset($_POST['add'])) {
     $securityIncident->check(-1, CREATE, $_POST);
