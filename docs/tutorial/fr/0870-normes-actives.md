@@ -29,6 +29,18 @@ les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **G
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
 
+Le tableau de bord suit les normes actives. ISO 9001, ISO 14001, ISO 45001, TAPA et le RGPD ont
+chacun trois cartes (non-conformités ouvertes, audits internes par statut, objectifs par statut)
+qui ne comptent que les objets rattachés à la norme ; elles sont placées sur la vue d'ensemble, une
+rangée par norme active. Les cartes de la Déclaration d'applicabilité ne sont placées que si
+ISO/IEC 27001 est active. Les cartes communes (risques, non-conformités, actions, audits) restent
+toujours. Activer une norme ajoute ses cartes à une place libre ; la désactiver ne retire rien de
+votre tableau de bord : ses cartes sont seulement masquées.
+Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
+d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
+**Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
+NIS2, DORA et les référentiels personnalisés restent disponibles.
+
 ## Donner l'accès à une norme
 
 Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne

@@ -98,6 +98,7 @@ class IsmsFunction extends IsmsFunctionBase
             'developer'      => __('Developer', 'grcmanager'),
             'technician'     => __('Support technician', 'grcmanager'),
             'all_staff'      => __('All staff', 'grcmanager'),
+            'system_manager' => __('Management system manager', 'grcmanager'),
         ];
     }
 
@@ -554,8 +555,10 @@ class IsmsFunction extends IsmsFunctionBase
         ) {
             $existing[(string) $row['default_key']] = true;
         }
+        $active = ActiveStandards::all();
         foreach (DefaultCompetences::FUNCTIONS as $key => $requirements) {
-            if (isset($existing[$key])) {
+            // Issue #1565 : RSSI, DPO et responsable du système de management selon les normes actives.
+            if (isset($existing[$key]) || !DefaultCompetences::offered($key, $active)) {
                 continue;
             }
             $DB->insert(self::getTable(), [

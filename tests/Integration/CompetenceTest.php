@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Document;
 use Document_Item;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Competence;
 use GlpiPlugin\Grcmanager\CompetenceDeclaration;
 use GlpiPlugin\Grcmanager\CompetenceExport;
@@ -146,7 +147,12 @@ final class CompetenceTest extends GrcmanagerIntegrationTestCase
         $DB->delete(IsmsFunction::getTable(), ['NOT' => ['default_key' => '']]);
         $DB->delete(Competence::getTable(), ['NOT' => ['default_key' => '']]);
         $added = IsmsFunction::addDefaults(0);
-        $this->assertSame(count(DefaultCompetences::FUNCTIONS), $added['functions']);
+        // Issue #1565 : RSSI, DPO et responsable du système de management selon les normes actives.
+        $offered = array_filter(
+            array_keys(DefaultCompetences::FUNCTIONS),
+            static fn (string $key): bool => DefaultCompetences::offered($key, ActiveStandards::all())
+        );
+        $this->assertSame(count($offered), $added['functions']);
         $this->assertSame(count(DefaultCompetences::COMPETENCES), $added['competences']);
         $this->assertSame(['functions' => 0, 'competences' => 0], IsmsFunction::addDefaults(0));
         $ciso = new IsmsFunction();

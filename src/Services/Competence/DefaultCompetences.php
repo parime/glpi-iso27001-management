@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Competence;
 
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+
 /**
  * Issue #774 : fonctions du SMSI et compétences proposées par défaut (bouton de la page des
  * compétences, jamais à l'installation). Elles sont enregistrées avec leur clé et leur nom dans la
@@ -77,7 +79,41 @@ final class DefaultCompetences
         'all_staff' => [
             'awareness' => [1, 'training'],
         ],
+        // Issue #1565 : fonction générique des autres normes (ISO 9001, 14001, 45001, TAPA).
+        'system_manager' => [
+            'isms_governance' => [3, 'training'],
+            'risk_management' => [2, 'training'],
+            'internal_audit'  => [2, 'training'],
+            'awareness'       => [2, 'training'],
+        ],
     ];
+
+    /**
+     * Issue #1565 : fonctions et rôles propres à des normes, proposés seulement si l'une d'elles est
+     * active (RSSI : ISO 27001 ; DPO : RGPD ; responsable du système de management : les autres).
+     * Les autres fonctions sont communes.
+     *
+     * @var array<string, list<string>>
+     */
+    public const STANDARDS = [
+        'ciso'           => [StandardRules::ISO27001],
+        'dpo'            => [StandardRules::GDPR],
+        'system_manager' => [
+            StandardRules::ISO9001, StandardRules::ISO14001, StandardRules::ISO45001, StandardRules::TAPA,
+        ],
+    ];
+
+    /**
+     * La fonction ou le rôle $key est-il proposé avec les normes actives $active ?
+     *
+     * @param list<string> $active
+     */
+    public static function offered(string $key, array $active): bool
+    {
+        $standards = self::STANDARDS[$key] ?? null;
+
+        return $standards === null || array_intersect($standards, $active) !== [];
+    }
 
     public static function competenceExists(string $key): bool
     {

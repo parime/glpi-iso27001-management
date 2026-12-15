@@ -32,3 +32,11 @@
    pluriannuel**.
 8. Les réglages demandent le droit de modifier le plugin ; la page reste lisible avec le droit de
    lecture.
+
+Les étapes suivent les normes actives (onglet **Général**, encadré **Normes actives**). Sans
+ISO/IEC 27001, la Déclaration d'applicabilité et les exercices de continuité ne sont plus demandés :
+la page garde les étapes de la structure harmonisée (périmètre, contexte, politique, rôles, risques,
+objectifs, compétences, sensibilisation, audit interne, revue de direction, non-conformités), utiles
+pour ISO 9001, 14001, 45001 ou TAPA. Quand plusieurs normes certifiables sont actives, un indicateur
+par norme s'affiche sous le score, calculé sur ses seules étapes. Le RGPD n'a pas d'indicateur : il
+ne mène à aucune certification.

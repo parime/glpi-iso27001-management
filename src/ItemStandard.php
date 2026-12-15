@@ -166,6 +166,25 @@ final class ItemStandard
     }
 
     /**
+     * Issue #1563 : critère des objets de $itemtype rattachés à la norme $standard (cartes du
+     * tableau de bord propres à une norme). Aucun critère si $standard est vide.
+     *
+     * @return list<array<int|string, mixed>>
+     */
+    public static function linkedTo(string $itemtype, string $table, string $standard): array
+    {
+        if ($standard === '') {
+            return [];
+        }
+
+        return [[$table . '.id' => new QuerySubQuery([
+            'SELECT' => 'items_id',
+            'FROM'   => self::TABLE,
+            'WHERE'  => ['itemtype' => $itemtype, 'standard' => $standard],
+        ])]];
+    }
+
+    /**
      * Issue #1592 : critères des autres lecteurs (cartes, Mon espace, exports, MCP), entités puis
      * normes de la session. Hors session (tâche automatique), aucune restriction, comme
      * EntityPerimeter::criteria().
