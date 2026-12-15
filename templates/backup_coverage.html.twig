@@ -150,11 +150,11 @@
                   <tbody>
                   {% for s in sources %}
                      <tr>
-                        <td>{{ s.label }}{% if s.origin == 'api' %} <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly', 'grcmanager') }}</span>{% endif %}</td>
+                        <td>{{ s.label }}{% if s.origin == 'api' %} <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly', 'grcmanager') }}</span>{% elseif s.origin == 'folder' %} <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-folder-down me-1"></i>{{ __('Watched folder', 'grcmanager') }}</span>{% endif %}</td>
                         <td class="text-end">{{ s.hosts }}</td>
                         <td class="text-end">{{ s.matched }}</td>
                         <td>{{ s.last_success_label is empty ? '-' : s.last_success_label }}</td>
-                        <td>{{ s.date_import_label is empty ? '-' : s.date_import_label }}</td>
+                        <td>{{ s.date_import_label is empty ? '-' : s.date_import_label }}{% if s.file_name is not empty %}<div class="small text-muted text-break"><i class="ti ti-file-text me-1"></i>{{ s.file_name }}</div>{% endif %}</td>
                         {% if can_manage %}
                            <td class="text-end">
                               <form method="post" action="{{ action }}" class="d-inline">
@@ -189,6 +189,17 @@
                   <button type="submit" class="btn btn-primary" name="import_backup_hosts" value="1"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button>
                </div>
             </form>
+            {# Issue #1452 : passage immédiat sur le dossier surveillé. #}
+            {% if watch_folder %}
+               <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2 mt-2" id="grc-backup-watch-run">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <span class="small text-muted"><i class="ti ti-folder-search me-1"></i>{{ __('Watched folder', 'grcmanager') }} <code>{{ watch_folder }}</code></span>
+                  <button type="submit" name="run_backup_watch" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-folder-down me-1"></i>{{ __('Import the folder now', 'grcmanager') }}</button>
+                  {% if can_watch %}<a class="small" href="{{ watch_url }}">{{ __('Settings') }}</a>{% endif %}
+               </form>
+            {% elseif can_watch %}
+               <p class="small text-muted mt-2 mb-0"><i class="ti ti-folder-search me-1"></i>{{ __('To import the files automatically, set a watched folder in the plugin configuration.', 'grcmanager') }} <a href="{{ watch_url }}">{{ __('Watched folder', 'grcmanager') }}</a></p>
+            {% endif %}
          {% endif %}
       </div>
    </div>

@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$d file(s) read: %2$d backed up machine(s) imported, %3$d file(s) rejected."
+msgstr "%1$d file letto/i: %2$d macchina/e sottoposta/e a backup importata/e, %3$d file rifiutato/i."
+
+#, php-format
+msgid "%1$s: watched folder, file %2$s imported on %3$s"
+msgstr "%1$s: cartella monitorata, file %2$s importato il %3$s"
+
+#, php-format
+msgid "%d backed up machine(s) imported"
+msgstr "%d macchina/e sottoposta/e a backup importata/e"
+
+msgid "Backup coverage: imports the backup exports dropped in the watched folder"
+msgstr "Copertura dei backup: importa le esportazioni di backup depositate nella cartella monitorata"
+
+msgid "Backup coverage: watched folder"
+msgstr "Copertura dei backup: cartella monitorata"
+
+msgid "Drop the CSV exports of your backup tool in this folder, for example with a scheduled export. The automatic action imports them like the manual CSV import, then moves each file into the \"imported\" or \"rejected\" sub-folder. Each file replaces the previous results of the chosen tool in the chosen entity. An optional computers_id column (GLPI computer ID) takes precedence over the name and the IP address."
+msgstr "Depositate in questa cartella le esportazioni CSV del vostro strumento di backup, ad esempio con un'esportazione pianificata. L'azione automatica le importa come l'importazione CSV manuale, poi sposta ogni file nella sottocartella «imported» o «rejected». Ogni file sostituisce i risultati precedenti dello strumento scelto nell'entità scelta. Una colonna facoltativa computers_id (identificativo del computer in GLPI) prevale sul nome e sull'indirizzo IP."
+
+msgid "Entity of the imported results"
+msgstr "Entità dei risultati importati"
+
+msgid "Import automatically every hour (automatic action \"backupcoverageimport\")"
+msgstr "Importa automaticamente ogni ora (azione automatica «backupcoverageimport»)"
+
+msgid "No entity saved yet: the automatic import waits for it."
+msgstr "Nessuna entità ancora salvata: l'importazione automatica la attende."
+
+msgid "Not saved: choose an entity you have access to."
+msgstr "Non salvato: scegliete un'entità a cui avete accesso."
+
+#, php-format
+msgid "Simple names separated by /, without \"..\": the folder always stays inside the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at most per run, %3$d MB at most each; the file itself is not kept in GLPI."
+msgstr "Nomi semplici separati da /, senza «..»: la cartella resta sempre all'interno della cartella dei file di GLPI. Viene creata se manca. File letti: %1$s, al massimo %2$d per passaggio, al massimo %3$d MB ciascuno; il file stesso non viene conservato in GLPI."
+
+msgid "The entity of the watched folder no longer exists: save the settings again."
+msgstr "L'entità della cartella monitorata non esiste più: salvate di nuovo le impostazioni."

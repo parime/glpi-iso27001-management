@@ -123,11 +123,13 @@ final class ConfigScanFolder
 
     /**
      * Fichiers à lire : fichiers ordinaires du dossier (pas les liens, pas les fichiers cachés), aux
-     * extensions acceptées, les plus anciens d'abord.
+     * extensions acceptées, les plus anciens d'abord. Issue #1452 : un autre dossier surveillé (les
+     * sauvegardes) donne ses propres extensions ; sans liste, celles de la conformité de configuration.
      *
+     * @param list<string> $extensions extensions acceptées, en minuscules, sans point
      * @return list<string> noms de fichiers (sans chemin)
      */
-    public static function pending(string $dir, int $max = self::MAX_FILES): array
+    public static function pending(string $dir, int $max = self::MAX_FILES, array $extensions = []): array
     {
         $names = @scandir($dir);
         if ($names === false) {
@@ -135,7 +137,7 @@ final class ConfigScanFolder
         }
         $files = [];
         foreach ($names as $name) {
-            if ($name === '' || $name[0] === '.' || !ConfigScanParser::acceptedName($name)) {
+            if ($name === '' || $name[0] === '.' || !self::accepted($name, $extensions)) {
                 continue;
             }
             $path = $dir . DIRECTORY_SEPARATOR . $name;
@@ -151,8 +153,10 @@ final class ConfigScanFolder
 
     /**
      * Nom de rangement d'un fichier lu : date, puis nom d'origine réduit aux caractères sûrs.
+     *
+     * @param list<string> $extensions extensions gardées (voir pending())
      */
-    public static function archiveName(string $name, string $date): string
+    public static function archiveName(string $name, string $date, array $extensions = []): string
     {
         $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
         $stem = (string) preg_replace('/[^A-Za-z0-9_-]+/', '-', pathinfo($name, PATHINFO_FILENAME));
@@ -160,7 +164,19 @@ final class ConfigScanFolder
         $stamp = (string) preg_replace('/\D/', '', $date);
 
         return $stamp . '-' . ($stem === '' ? 'scan' : $stem)
-            . (in_array($extension, ConfigScanParser::EXTENSIONS, true) ? '.' . $extension : '');
+            . (in_array($extension, $extensions !== [] ? $extensions : ConfigScanParser::EXTENSIONS, true)
+                ? '.' . $extension
+                : '');
+    }
+
+    /**
+     * @param list<string> $extensions
+     */
+    private static function accepted(string $name, array $extensions): bool
+    {
+        return $extensions === []
+            ? ConfigScanParser::acceptedName($name)
+            : in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), $extensions, true);
     }
 
     private static function isInside(string $base, string $path): bool

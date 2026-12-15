@@ -28,6 +28,19 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    `client`, `backup-id`…), `ip`, travail, dernière réussite (`last success`, `last backup`,
    `backup-time`), date d'exécution et résultat. Un journal avec une ligne par exécution convient :
    la plus récente de chaque machine compte. Un nouvel import du même outil remplace le précédent.
+
+   Pour un import sans clic, réglez un **dossier surveillé** (onglet **Connecteurs** de la
+   configuration, cadre **Couverture des sauvegardes : dossier surveillé** ; droit de modifier le
+   plugin et la configuration de GLPI) : un dossier sous le dossier des fichiers de GLPI (par exemple
+   `_plugins/grcmanager/backups`), l'**entité** des résultats et l'**outil de sauvegarde**, fixés ici
+   et jamais par le fichier. Un export planifié de votre outil y dépose un fichier `.csv` ou `.txt`
+   (mêmes colonnes que l'import manuel) ; l'action automatique `backupcoverageimport`, désactivée
+   par défaut, l'importe toutes les heures, puis le range dans `imported` ou `rejected`. Chaque
+   fichier remplace les résultats précédents de cet outil dans cette entité. Une colonne facultative
+   `computers_id` (identifiant de l'ordinateur dans GLPI) passe avant le nom et l'adresse IP ; elle
+   est ignorée si l'ordinateur n'existe pas, est à la corbeille ou hors de l'entité réglée. La page
+   indique la provenance (dossier surveillé, nom du fichier, date) et le bouton **Importer le dossier
+   maintenant** lance un passage tout de suite.
 5. La liste **Actifs qui doivent être sauvegardés** commence par ceux qui n'ont aucune sauvegarde,
    puis ceux dont la sauvegarde est trop ancienne, puis ceux dont la dernière tentative a échoué.
    Elle donne l'ancienneté admise et son origine, et le dernier test de restauration repris des
