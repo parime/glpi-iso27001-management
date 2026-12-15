@@ -613,10 +613,10 @@ class ComplianceEvent extends ComplianceEventBase
             return [];
         }
         $list = [];
-        // Issue #536, lot 3 : obligations des entités de la session.
+        // Issue #536, lot 3 : obligations des entités de la session ; issue #1505 : et de ses normes.
         $obligations = [
             'FROM'  => ComplianceObligation::getTable(),
-            'WHERE' => EntityPerimeter::criteria(ComplianceObligation::getTable()),
+            'WHERE' => ItemStandard::perimeter(ComplianceObligation::class, ComplianceObligation::getTable()),
         ];
         foreach ($DB->request($obligations) as $row) {
             $id = (int) $row['id'];

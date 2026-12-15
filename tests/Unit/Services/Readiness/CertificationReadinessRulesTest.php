@@ -6,6 +6,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Unit\Services\Readiness;
 
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Readiness\CertificationReadinessRules as R;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules as S;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -178,5 +179,25 @@ final class CertificationReadinessRulesTest extends TestCase
             '9.3.2' => IsmsClauseCatalog::STATUS_IN_PROGRESS,
         ]);
         self::assertSame(['compliant' => 1, 'total' => 2], $declared, 'code absent ignoré');
+    }
+
+    /** Issue #1566 : étapes et indicateur de chaque norme active. */
+    public function testStepsAndScoresFollowTheActiveStandards(): void
+    {
+        self::assertSame(array_keys(R::STEPS), R::stepsFor(S::ISO27001));
+        $common = R::stepsFor(S::ISO9001);
+        self::assertSame(array_values(array_diff(array_keys(R::STEPS), R::ISO27001_STEPS)), $common);
+        self::assertSame($common, R::visibleSteps([S::ISO9001, S::GDPR]));
+        self::assertSame(array_keys(R::STEPS), R::visibleSteps([S::ISO9001, S::ISO27001]));
+
+        $statuses = array_fill_keys(array_keys(R::STEPS), R::STATUS_DONE);
+        $statuses['soa'] = R::STATUS_TODO;
+        $statuses['exercises'] = R::STATUS_TODO;
+        $scores = R::standardScores($statuses, [S::ISO27001, S::ISO9001, S::GDPR]);
+        self::assertSame([S::ISO27001, S::ISO9001], array_keys($scores), 'le RGPD ne mène à aucune certification');
+        self::assertSame(100, $scores[S::ISO9001]['score']);
+        self::assertSame(count($common), $scores[S::ISO9001]['total']);
+        self::assertLessThan(100, (int) $scores[S::ISO27001]['score']);
+        self::assertSame([], R::standardScores($statuses, [S::GDPR]));
     }
 }

@@ -27,6 +27,17 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
 
+The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
+three cards (open nonconformities, internal audits by status, objectives by status) that only count
+the items linked to the standard; they are placed on the overview, one row per active standard. The
+Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
+nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
+deactivating it removes nothing from your dashboard: its cards are only hidden.
+In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
+its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
+It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
+frameworks stay available.
+
 ## Granting access to a standard
 
 In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
@@ -41,7 +52,8 @@ standard is granted, except to the Super-Admin. Tick the ISO 9001 access for you
 for example.
 
 Audits, nonconformities, objectives, management reviews and policies are shared by several
-standards. An item linked to a standard is only visible to the profiles that can access it; an item
+standards, as are the issues and interested parties of the context of the organisation and the
+legal, regulatory and contractual obligations. An item linked to a standard is only visible to the profiles that can access it; an item
 without any link is visible to every profile that can access at least one standard.
 
 To link one of these items, open its **Standards** tab, tick the standards concerned among those you
@@ -52,6 +64,8 @@ The same rule applies wherever these items appear: dashboard cards, **My space**
 digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
 reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
 who can access one of the standards of the item; for an item without any link, nothing changes.
+Interested parties and obligations also follow it in the compliance calendar, the official contacts
+and crisis communication, the log coverage and their review reminders.
 
 Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001 readiness, the
 consistency check and the gap stock only count the items of your standards, plus those without any

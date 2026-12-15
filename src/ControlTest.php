@@ -802,9 +802,11 @@ class ControlTest extends ControlTestBase
      * pour les entités actives, RiskIndicator::overdueControlTests() pour le périmètre d'un KRI).
      *
      * @param list<int> $entities
+     * @param bool $recursiveOnly seulement les mesures récursives, donc visibles depuis les
+     *                            sous-entités (SoA héritée d'une entité mère, issue #1607)
      * @return list<array{control: array<string, mixed>, latest: array<string, mixed>, next: string}>
      */
-    public static function scheduleIn(array $entities): array
+    public static function scheduleIn(array $entities, bool $recursiveOnly = false): array
     {
         global $DB;
 
@@ -819,14 +821,15 @@ class ControlTest extends ControlTestBase
             return [];
         }
         $schedule = [];
-        $controls = $DB->request([
-            'FROM'  => Control::getTable(),
-            'WHERE' => [
-                'id'            => array_keys($latest),
-                'applicability' => ['yes', 'partial'],
-                'entities_id'   => $entities,
-            ],
-        ]);
+        $where = [
+            'id'            => array_keys($latest),
+            'applicability' => ['yes', 'partial'],
+            'entities_id'   => $entities,
+        ];
+        if ($recursiveOnly) {
+            $where['is_recursive'] = 1;
+        }
+        $controls = $DB->request(['FROM' => Control::getTable(), 'WHERE' => $where]);
         foreach ($controls as $row) {
             $next = self::nextDueDate($row, $latest[(int) $row['id']]);
             if ($next !== null) {

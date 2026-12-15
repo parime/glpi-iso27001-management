@@ -547,7 +547,11 @@ class LogCoverage extends CommonGLPI
             $DB->request([
                 'SELECT' => ['id', 'title'],
                 'FROM'   => ComplianceObligation::getTable(),
-                'WHERE'  => getEntitiesRestrictCriteria(ComplianceObligation::getTable(), '', '', true),
+                // Issue #1505 : obligations des normes de la session.
+                'WHERE'  => array_merge(
+                    [getEntitiesRestrictCriteria(ComplianceObligation::getTable(), '', '', true)],
+                    ItemStandard::sessionCriteria(ComplianceObligation::class)
+                ),
                 'ORDER'  => 'title',
                 'LIMIT'  => 500,
             ]) as $row
@@ -564,7 +568,8 @@ class LogCoverage extends CommonGLPI
     private static function obligationName(int $id): string
     {
         $obligation = new ComplianceObligation();
-        if ($id <= 0 || !$obligation->getFromDB($id)) {
+        // Issue #1505 : une obligation d'une autre norme que celles de la session n'est pas nommée.
+        if ($id <= 0 || !$obligation->getFromDB($id) || !ItemStandard::allows(ComplianceObligation::class, $id)) {
             return '';
         }
 

@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceObligationRules;
 use GlpiPlugin\Grcmanager\Services\Risk\ReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 
 /**
  * Registre des obligations légales, réglementaires et contractuelles (issue #30, ISO 27001 clause
@@ -52,9 +53,14 @@ use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
  * exactement le même choix déjà fait pour `users_id` (propriétaire) ailleurs dans ce plugin.
  * Voir GlpiPlugin\Grcmanager\Services\Compliance\ComplianceObligationRules pour la logique pure
  * (normalisation type/statut, zéro-ou-un lien, fenêtre de rappel de revue), testée en isolation.
+ *
+ * Issue #1505 : obligation commune à plusieurs normes (StandardFilteredTrait, onglet « Normes »),
+ * lue seulement avec l'accès à l'une de ses normes, en plus du droit de la rubrique.
  */
 class ComplianceObligation extends ComplianceObligationBase
 {
+    use StandardFilteredTrait;
+
     public const RIGHTNAME = SectionRights::ORGANISATION;
 
     /**

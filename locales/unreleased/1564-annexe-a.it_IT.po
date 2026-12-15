@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Standard not active"
+msgstr "Norma non attiva"
+
+#, php-format
+msgid "Linked to %s, which is not an active standard: it is not offered, its controls and data are kept."
+msgstr "Collegato a %s, che non è una norma attiva: non viene proposto, i suoi controlli e i suoi dati sono conservati."

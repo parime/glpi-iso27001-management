@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Risk\ReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Group;
 use Html;
 use Log;
@@ -53,9 +54,13 @@ use Supplier;
  *   lire sont proposés, ajoutés ou retirés.
  * - L'enjeu « changement climatique » répond à l'amendement de 2024 : tant qu'il n'est pas tranché
  *   et justifié, l'exigence 4.1 ne peut pas passer à « Conforme ».
+ * - Issue #1505 : fiche commune à plusieurs normes (StandardFilteredTrait, onglet « Normes »), lue
+ *   seulement avec l'accès à l'une de ses normes, en plus du droit de la rubrique.
  */
 class ContextItem extends ContextItemBase
 {
+    use StandardFilteredTrait;
+
     public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const REVIEW_DUE_EVENT = 'review_due';
@@ -489,7 +494,11 @@ class ContextItem extends ContextItemBase
                 'SELECT' => ['id', 'title'],
                 'FROM'   => $table,
                 // Obligations : registre commun à toutes les entités (pas de colonne d'entité).
-                'WHERE'  => (new $itemtype())->isEntityAssign() ? EntityPerimeter::criteria($table) : [],
+                // Issue #1505 : obligations des normes de la session.
+                'WHERE'  => array_merge(
+                    (new $itemtype())->isEntityAssign() ? EntityPerimeter::criteria($table) : [],
+                    ItemStandard::sessionCriteria($itemtype, $table)
+                ),
                 'ORDER'  => 'title',
             ]) as $row
         ) {
@@ -550,7 +559,7 @@ class ContextItem extends ContextItemBase
     }
 
     /**
-     * Fiches du contexte (hors corbeille) des entités de la session.
+     * Fiches du contexte (hors corbeille) des entités et des normes de la session.
      *
      * @param array<string, mixed> $where
      * @param list<string>|string   $order
@@ -567,7 +576,12 @@ class ContextItem extends ContextItemBase
         foreach (
             $DB->request([
                 'FROM'  => self::getTable(),
-                'WHERE' => array_merge(['is_deleted' => 0] + $where, EntityPerimeter::criteria(self::getTable())),
+                // Issue #1505 : fiches des normes de la session (synthèses, exports, revue de direction).
+                'WHERE' => array_merge(
+                    ['is_deleted' => 0] + $where,
+                    EntityPerimeter::criteria(self::getTable()),
+                    ItemStandard::sessionCriteria(self::class)
+                ),
                 'ORDER' => $order,
             ]) as $row
         ) {
