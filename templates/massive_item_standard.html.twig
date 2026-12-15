@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1505 (lot 2) : action massive « Rattacher à une norme » des objets communs. Seules les normes
+   actives auxquelles la session a accès sont proposées. #}
+<div class="d-flex flex-column gap-2 text-start mx-auto" style="max-width: 32rem;">
+  <p class="text-muted mb-1">
+    <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Only the standards your profile can access are listed. An item that would lose its last standard is left unchanged.', 'grcmanager') }}
+  </p>
+  <label class="form-label mb-0" for="grc-massive-standard">{{ _x('dashboard filter', 'Standard', 'grcmanager') }}</label>
+  <select class="form-select" id="grc-massive-standard" name="standard" required>
+    {% for row in standards %}
+      <option value="{{ row.key }}">{{ row.label }}</option>
+    {% endfor %}
+  </select>
+  <fieldset>
+    <legend class="form-label mb-1">{{ __('What to do', 'grcmanager') }}</legend>
+    {% for value, label in operations %}
+      <label class="form-check">
+        <input class="form-check-input" type="radio" name="operation" value="{{ value }}" {{ loop.first ? 'checked' : '' }}>
+        <span class="form-check-label">{{ label }}</span>
+      </label>
+    {% endfor %}
+  </fieldset>
+  <div>
+    <button type="submit" name="massiveaction" value="1" class="btn btn-primary">
+      <i class="ti ti-certificate me-1" aria-hidden="true"></i>{{ _x('button', 'Post') }}
+    </button>
+  </div>
+</div>

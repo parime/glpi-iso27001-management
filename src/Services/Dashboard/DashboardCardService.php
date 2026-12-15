@@ -380,13 +380,18 @@ final class DashboardCardService
     /**
      * Issue #1563 : carte propre à une norme (StandardCards) : seulement les objets rattachés à la
      * norme de $params['grcmanager_standard'] ; aucun critère pour une carte commune.
+     * Issue #1505 (lot 2) : plus le filtre « Norme » choisi sur le tableau de bord
+     * (StandardDashboardFilter), qui ne fait que restreindre.
      *
      * @param array<string, mixed> $params
      * @return list<array<int|string, mixed>>
      */
     private static function standardScope(string $itemtype, string $table, array $params): array
     {
-        return ItemStandard::linkedTo($itemtype, $table, (string) ($params['grcmanager_standard'] ?? ''));
+        return array_merge(
+            ItemStandard::linkedTo($itemtype, $table, (string) ($params['grcmanager_standard'] ?? '')),
+            StandardDashboardFilter::cardCriteria($itemtype, $table, $params)
+        );
     }
 
     /**
@@ -452,7 +457,11 @@ final class DashboardCardService
                     \GlpiPlugin\Grcmanager\Nonconformity::class,
                     'glpi_plugin_grcmanager_nonconformities'
                 ),
-            ]),
+            ], self::standardScope(
+                \GlpiPlugin\Grcmanager\Nonconformity::class,
+                'glpi_plugin_grcmanager_nonconformities',
+                $params
+            )),
         ])->current()['c'];
 
         return [
@@ -703,7 +712,10 @@ final class DashboardCardService
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_managementreviews',
             // Issue #1592 : revues des entités et des normes de la session.
-            'WHERE' => ItemStandard::perimeter(ManagementReview::class, 'glpi_plugin_grcmanager_managementreviews'),
+            'WHERE' => array_merge(
+                ItemStandard::perimeter(ManagementReview::class, 'glpi_plugin_grcmanager_managementreviews'),
+                self::standardScope(ManagementReview::class, 'glpi_plugin_grcmanager_managementreviews', $params)
+            ),
             'GROUPBY' => 'status',
         ]);
 
@@ -745,7 +757,11 @@ final class DashboardCardService
                 'status' => ['<>', 'archived'],
                 new QueryExpression('next_review_date IS NOT NULL'),
                 new QueryExpression('next_review_date <= DATE_ADD(CURDATE(), INTERVAL 30 DAY)'),
-            ], ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies')),
+            ], ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies'), self::standardScope(
+                Policy::class,
+                'glpi_plugin_grcmanager_policies',
+                $params
+            )),
         ])->current()['c'];
 
         return [
@@ -765,7 +781,10 @@ final class DashboardCardService
             'SELECT' => ['status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_policies',
             // Issue #1592 : politiques des entités et des normes de la session.
-            'WHERE' => ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies'),
+            'WHERE' => array_merge(
+                ItemStandard::perimeter(Policy::class, 'glpi_plugin_grcmanager_policies'),
+                self::standardScope(Policy::class, 'glpi_plugin_grcmanager_policies', $params)
+            ),
             'GROUPBY' => 'status',
         ]);
 
@@ -788,16 +807,22 @@ final class DashboardCardService
     }
 
     /**
-     * Issue #1505 : obligations des entités et des normes de la session (ItemStandard::perimeter()).
+     * Issue #1505 : obligations des entités et des normes de la session (ItemStandard::perimeter()),
+     * et du filtre « Norme » du tableau de bord (lot 2).
      *
+     * @param array<string, mixed> $params
      * @return list<array<int|string, mixed>>
      */
-    private static function obligationScope(): array
+    private static function obligationScope(array $params): array
     {
-        return ItemStandard::perimeter(
+        return array_merge(ItemStandard::perimeter(
             \GlpiPlugin\Grcmanager\ComplianceObligation::class,
             'glpi_plugin_grcmanager_complianceobligations'
-        );
+        ), self::standardScope(
+            \GlpiPlugin\Grcmanager\ComplianceObligation::class,
+            'glpi_plugin_grcmanager_complianceobligations',
+            $params
+        ));
     }
 
     /**
@@ -814,7 +839,7 @@ final class DashboardCardService
             'FROM' => 'glpi_plugin_grcmanager_complianceobligations',
             'WHERE' => array_merge(
                 ['compliance_status' => 'non_compliant'],
-                self::obligationScope()
+                self::obligationScope($params)
             ),
         ])->current()['c'];
 
@@ -844,7 +869,7 @@ final class DashboardCardService
             'WHERE' => array_merge([
                 new QueryExpression('review_date IS NOT NULL'),
                 new QueryExpression('review_date <= CURDATE()'),
-            ], self::obligationScope()),
+            ], self::obligationScope($params)),
         ])->current()['c'];
 
         return [
@@ -863,7 +888,7 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['type', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_complianceobligations',
-            'WHERE' => self::obligationScope(),
+            'WHERE' => self::obligationScope($params),
             'GROUPBY' => 'type',
         ]);
 
@@ -897,7 +922,7 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['compliance_status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_complianceobligations',
-            'WHERE' => self::obligationScope(),
+            'WHERE' => self::obligationScope($params),
             'GROUPBY' => 'compliance_status',
         ]);
 

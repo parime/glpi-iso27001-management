@@ -365,6 +365,9 @@ class Audit extends AuditBase
             'datatype' => 'bool',
         ];
 
+        // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
+        array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
+
         return $tab;
     }
 
