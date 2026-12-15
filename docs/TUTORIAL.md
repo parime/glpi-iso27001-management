@@ -996,9 +996,9 @@ mesurés tiennent les objectifs. Il faut le droit **Continuité d'activité** du
 ### Étape 34 : Encadrer le développement sécurisé et les mises en production (mesures A.8.25 à A.8.31)
 
 Le plugin s'appuie sur les **applications** de GLPI (Parc > Applications) et sur les
-**changements** (Assistance > Changements) : il n'en crée pas d'autres. Il faut le droit général du
-plugin ; pour valider une mise en production, le droit **Décider des mises en production** (onglet
-GRC Manager du profil, attribué au Super-Admin à l'installation).
+**changements** (Assistance > Changements) : il n'en crée pas d'autres. Il faut le droit **Sécurité du
+parc** ; pour valider une mise en production, sa case **Décider des mises en production** (onglet
+GRC Manager du profil, attribuée au Super-Admin à l'installation).
 
 1. Ouvrez une application fictive développée en interne, par exemple « Portail RH », puis l'onglet
    **Développement sécurisé**. Renseignez le responsable (vide : le responsable technique de
@@ -1265,6 +1265,9 @@ jamais de secret. Il faut le droit du plugin et la lecture native des utilisateu
    enregistrez ; **Tester la connexion** les vérifie sans rien lire. De retour sur la page,
    **Lire maintenant dans Microsoft Graph** remplace l'import Entra ID de l'entité ; rien n'est
    écrit dans Entra ID.
+   Si le locataire est partagé avec d'autres sociétés, remplissez **Domaines UPN autorisés**
+   (par exemple `exemple.fr, filiale.exemple.fr`) : seuls les comptes dont l'UPN se termine
+   exactement par l'un de ces domaines sont lus et comptés. Un sous-domaine se liste à part.
 4. Pour **Okta** et **Google Workspace**, la lecture directe remplace aussi l'export CSV, toujours
    en lecture seule. Dans l'onglet **Connecteurs** de la configuration : bloc **Okta : facteurs
    MFA**, saisissez le domaine de l'organisation (par exemple `exemple.okta.com`) et un jeton d'API
@@ -3298,6 +3301,11 @@ vérifier à la demande si une CVE annoncée touche le parc.
    comme les autres.
 6. Une CVE que la vérification du parc ne liste pas encore n'a pas de bouton : la carte montre
    alors, pour information, les actifs que le rapprochement de l'inventaire désigne.
+7. Sans logiciel ni actif touché, la conclusion dépend des données (issue #1492). « Aucun de vos
+   logiciels surveillés n'est touché » (en vert) n'apparaît que si l'on connaît des versions
+   touchées pour la CVE, dans NVD ou dans l'enregistrement de l'éditeur. Sinon, un message orange
+   indique « CVE connue, sans versions touchées pour l'instant » ou « CVE absente des données » :
+   revérifiez plus tard ou consultez l'avis de l'éditeur. « 0 CVE » ne veut pas dire « sûr ».
 
 ### Étape 115 : Importer les résultats de Lynis et les déposer dans un dossier surveillé (mesure A.8.9)
 
@@ -4476,8 +4484,8 @@ droit : un profil qui n'a que lui ne voit rien d'autre du plugin.
 1. Ouvrez **Administration > Profils** et choisissez le profil à régler (ou créez-en un, interface
    standard).
 2. Ouvrez l'onglet **GRC Manager**. Un encadré rappelle ce que chaque ligne ouvre :
-   - **Gouvernance de la sécurité (SMSI)** : toutes les rubriques qui n'ont pas encore leur propre
-     ligne, et les réglages du plugin ;
+   - **Administration du plugin GRC (réglages)** : les réglages du plugin, et les quelques écrans
+     qui n'ont pas de ligne propre ;
    - **Personnel et sensibilisation (formations, simulations d'hameçonnage, compétences, conformité
      du personnel)** : seulement cette rubrique ;
    - les autres lignes ajoutent l'accès à un registre sensible (risques, continuité, RGPD...) ou le
@@ -4485,7 +4493,7 @@ droit : un profil qui n'a que lui ne voit rien d'autre du plugin.
 3. Pour un profil « formations » : cochez seulement la ligne **Personnel et sensibilisation**, en
    **Lecture** pour consulter, avec **Création**, **Modification**, **Mettre à la corbeille** et
    **Supprimer définitivement** pour gérer les sessions, les campagnes et les compétences. Laissez
-   **Gouvernance de la sécurité (SMSI)** décochée.
+   **Administration du plugin GRC (réglages)** décochée.
 4. Dans l'onglet **Administration** du même profil, donnez la lecture des **Utilisateurs** : la
    conformité de chaque personne et les compétences déclarées en ont besoin.
 5. Enregistrez. Les personnes de ce profil voient dans le menu **GRC & Conformité** la seule rubrique
@@ -4496,8 +4504,292 @@ Pour voir les notes et résultats de chaque participant, cochez aussi **Lire les
 nominatifs (formations)** ; sans elle, seuls les taux d'ensemble sont affichés.
 
 Rien ne change à la mise à jour : chaque profil existant reçoit, pour la nouvelle ligne, les cases
-qu'il avait pour **Gouvernance de la sécurité (SMSI)**, et garde donc exactement les mêmes accès.
+qu'il avait pour **Administration du plugin GRC (réglages)**, et garde donc exactement les mêmes accès.
 Les autres rubriques recevront leur propre ligne dans les prochaines versions.
+
+### Étape 158 : Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc, organisation du SMSI ou pilotage (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
+
+Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
+les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
+**Analyses de risques**.
+
+1. Ouvrez **Administration > Profils**, choisissez le profil, puis l'onglet **GRC Manager**.
+2. Cochez la ligne **Risques (registre, risques signalés, appétence, indicateurs de risque, analyses
+   de risques, EBIOS RM, événements de perte)** : **Lecture** pour consulter ; **Création** et
+   **Modification** pour coter et traiter les risques ; **Mettre à la corbeille** et **Supprimer
+   définitivement** pour le gestionnaire des risques.
+3. Laissez décochées **Administration du plugin GRC (réglages)**, **Sécurité des fournisseurs** et
+   **Registres sensibles** si le profil ne doit voir que les risques : les registres sensibles
+   ouvrent les vulnérabilités du parc, les flux réseau et l'audit de l'Active Directory.
+4. Enregistrez. Les personnes de ce profil voient dans le menu les rubriques **Risques** et
+   **Analyses de risques**, **Mon espace**, et les cartes des risques du tableau de bord ; toute autre
+   page du plugin leur est refusée. Le changement s'applique sans reconnexion, au plus tard cinq
+   minutes après l'enregistrement. Pour voir le tableau de bord, le profil a aussi besoin du droit de
+   GLPI **Tous les tableaux de bord** (lecture), dans l'onglet **Configuration** du profil.
+
+Rien ne change à la mise à jour : chaque profil reçoit, pour la ligne **Risques**, les cases qu'il
+avait pour **Registres sensibles**, que le registre des risques exigeait jusque-là. Les profils prêts
+à l'emploi de la gestion des risques (Configuration > Plugins > GRC Manager, onglet Risques) reçoivent
+cette ligne à la place des registres sensibles.
+
+Même principe pour la personne qui suit les tiers : la ligne **Sécurité des fournisseurs** ouvre
+les risques fournisseurs, les évaluations, les questionnaires, la posture et les signalements des
+fournisseurs, ainsi que l'onglet sécurité de la fiche fournisseur. Donnez-lui aussi, dans l'onglet
+**Gestion** du profil, la lecture des **Fournisseurs**. À la mise à jour, cette ligne reprend
+également les cases des **Registres sensibles**.
+
+Pour un auditeur interne, la ligne **Audits** ouvre les audits, le programme d'audit, les demandes
+de preuves des auditeurs et l'échantillonnage de certification ; les constats de certification
+demandent aussi **Non-conformités et amélioration**, et les preuves des mesures **Mesures de sécurité**. Sans la ligne **Personnel et
+sensibilisation**, le programme d'audit montre la qualification de chaque auditeur, sans le détail
+de ses formations. À la mise à jour, cette ligne reprend les cases de **Administration du plugin GRC
+(réglages)**.
+
+Pour le responsable qualité, la ligne **Non-conformités et amélioration** ouvre les
+non-conformités et leurs actions correctives, le stock d'écarts, les objectifs de sécurité et les
+revues de direction. Sans elle, les constats d'un audit et les non-conformités rattachées à une
+liste de contrôle, à un contrôle physique ou à un test de mesure ne sont plus montrés ailleurs non
+plus. À la mise à jour, cette ligne reprend les cases de **Administration du plugin GRC (réglages)**.
+
+Pour le rédacteur des politiques, la ligne **Politiques et procédures** ouvre les politiques,
+leurs modèles et leurs approbations, les campagnes de prise de connaissance, les procédures
+d'exploitation et les applications approuvées. Les approbateurs et les personnes invitées à prendre
+connaissance d'une politique n'en ont pas besoin. À la mise à jour, cette ligne reprend les cases
+de **Administration du plugin GRC (réglages)**.
+
+Pour la personne qui tient la déclaration d'applicabilité, la ligne **Mesures de sécurité** ouvre
+les mesures de l'Annexe A, le cadrage et les versions de la SoA, les tests et les blocages des
+mesures, les dérogations, les preuves des mesures et le registre d'informations DORA, avec les
+cartes de la SoA du tableau de bord. À la mise à jour, cette ligne reprend les cases de **Administration du plugin GRC
+(réglages)**.
+
+Pour le responsable de la conformité, la ligne **Réglementations** ouvre la page des référentiels,
+l'évaluation des autres référentiels, les registres nationaux de NIS2 (ReCyF, ACN, DL 125/2025) et
+les référentiels personnalisés, le registre des systèmes d'IA et les homologations, sans l'état
+de la SoA. À la mise à jour, cette ligne reprend les
+cases de **Administration du plugin GRC (réglages)**.
+
+Pour l'administrateur des identités, la ligne **Accès et comptes** ouvre les revues des accès, les
+revues périodiques, l'hygiène des comptes, la couverture MFA et le coffre des comptes à privilèges ;
+donnez-lui aussi la lecture des **Utilisateurs**. Les accès aux partages de fichiers demandent en
+plus les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de
+**Administration du plugin GRC (réglages)**.
+
+Pour la DSI et les administrateurs, la ligne **Sécurité du parc** ouvre la rubrique du même nom :
+produits, rapports de scanners, fin de vie, correctifs, durcissement, supervision, sauvegardes,
+surface d'attaque, sécurité physique et développement sécurisé, avec la case **Décider des mises
+en production**. Donnez-leur aussi la lecture des **Ordinateurs**, des **Applications** ou des
+**Changements** selon les écrans. Les vulnérabilités du parc et les flux réseau demandent en plus
+les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de
+**Administration du plugin GRC (réglages)**, décision de mise en production comprise.
+
+Pour le responsable du SMSI, la ligne **Organisation du SMSI** ouvre le contexte, les exigences
+des clauses 4 à 10, la matrice des responsabilités, le journal des délégations, les contacts
+officiels, les obligations et le centre de confiance. Les contacts officiels montrés dans les plans
+de continuité et les scénarios de crise suivent aussi cette ligne. À la mise à jour, elle reprend
+les cases de **Administration du plugin GRC (réglages)**.
+
+Pour la direction, la ligne **Pilotage** ouvre la maturité, le calendrier de conformité, les
+contrôles de cohérence et la préparation à la certification et à NIS2. Le **Tableau de bord**
+s'ouvre à tout profil qui a au moins une ligne de rubrique : chacun n'y voit que les cartes de ses
+rubriques, et un message explique quand aucune carte ne lui est permise. À la mise à jour, la ligne
+**Pilotage** reprend les cases de **Administration du plugin GRC (réglages)**.
+
+Les modèles de messages de crise et leurs listes de diffusion ont leur propre ligne, **Modèles de
+messages de crise** : la communication de crise d'un incident les propose à qui peut la mener, mais
+seule cette ligne ouvre la bibliothèque pour la consulter ou la modifier. À la mise à jour, elle
+reprend les cases de **Administration du plugin GRC (réglages)**.
+
+La ligne **Administration du plugin GRC (réglages)** (anciennement « Gouvernance de la sécurité
+(SMSI) ») ne porte plus que :
+
+- les réglages du plugin : page **Configuration** et ses onglets, import et export du fichier de
+  réglages, normes actives, échelles de cotation, profils prêts à l'emploi, et les liens
+  **Réglages** des écrans (activation des référentiels personnalisés, fin de vie, Dependency-Track
+  et SBOM, imports des alertes EDR, délégations et politique des tunnels VPN, avec les droits de
+  GLPI ou de la rubrique qu'ils demandent en plus) ;
+- les écrans sans ligne propre : classification C/I/A des actifs, questionnaires clients et leurs
+  réponses, playbooks de remédiation et leurs étapes ;
+- les notes de ces écrans (cases **Lire les notes** et **Modifier les notes** de la ligne).
+
+Le tableau de bord s'ouvre avec cette ligne ou avec n'importe quelle ligne de rubrique. Ne la
+donnez qu'aux administrateurs du plugin.
+
+### Étape 159 : Rapport PDF des vulnérabilités du parc pour la direction (mesure A.8.8)
+
+La page des vulnérabilités du parc se résume en un PDF de quelques pages pour la direction, à
+verser comme preuve de la mesure A.8.8.
+
+1. Ouvrez Sécurité technique > **Vulnérabilités du parc**. Choisissez si besoin un filtre :
+   **Toutes**, **Prioritaires** ou **Délai dépassé**.
+2. Cliquez sur **Rapport PDF pour la direction**, en haut à droite. Le rapport reprend les droits,
+   les entités et le filtre affichés : une vulnérabilité que vous ne voyez pas sur la page n'est
+   jamais dans le PDF.
+3. En tête, le pourcentage d'installations à jour, en vert à partir de 90 %, en orange à partir de
+   70 %, en rouge en dessous, et une phrase sur l'état du parc. Une vulnérabilité exploitée (CISA
+   KEV) l'emporte sur le pourcentage : la phrase demande de la corriger d'abord.
+4. Suivent les tuiles de la page (vulnérabilités connues, prioritaires, exploitées, versions
+   vérifiées, délais de correction) et l'historique des six derniers mois : vulnérabilités
+   détectées, corrigées et encore ouvertes à la fin de chaque mois.
+5. **Que faire d'abord ?** liste dix logiciels, les plus urgents d'abord, avec la raison
+   (exploitée, délai dépassé, CVSS critique), le nombre de postes, l'échéance CISA et le ticket.
+6. Viennent ensuite les 10 vulnérabilités les plus graves, les exploitées d'abord avec leur
+   échéance CISA, puis les logiciels qui demandent une action ou une mise à jour.
+7. L'export est journalisé dans le journal d'actions du plugin. Rien n'est conservé ni envoyé :
+   le rapport est calculé à la demande.
+8. Sur la page, le nombre de postes d'une vulnérabilité ou d'une version installée ouvre la liste
+   des postes qui ont le logiciel : version, architecture, adresse IP de contact de l'agent
+   d'inventaire et date du dernier inventaire. L'adresse IP n'apparaît qu'avec le droit de lecture
+   des ordinateurs. **Exporter en CSV** et **Exporter en PDF** reprennent les mêmes colonnes.
+
+### Étape 160 : Choisir les normes gérées par le plugin
+
+Toutes les organisations n'ont pas besoin de toutes les normes : certaines ne pilotent que leur SMSI
+(ISO/IEC 27001), d'autres y ajoutent le RGPD ou la qualité (ISO 9001). Le plugin ne montre que les
+normes que vous activez.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Général**, encadré **Normes actives**.
+   Il est visible avec le droit de lire la configuration du plugin ; l'enregistrement demande le
+   droit de la modifier.
+2. Chaque norme a sa case, avec un badge **Active** ou **Inactive** : ISO/IEC 27001 (SMSI),
+   ISO 9001 (qualité), ISO 14001 (environnement), ISO 45001 (santé et sécurité au travail), TAPA
+   (sûreté de la chaîne logistique) et RGPD (protection des données personnelles).
+3. Cochez les normes à gérer, puis cliquez sur **Enregistrer**. Gardez-en au moins une : sans
+   aucune case cochée, rien n'est modifié et un message le signale.
+
+Le réglage vaut pour toute l'installation. Désactiver une norme ne supprime aucune donnée : la
+réactiver retrouve toutes ses fiches. Après une mise à jour, rien ne change : le SMSI reste actif,
+et le RGPD aussi dès que son registre contient une fiche.
+
+Quand le RGPD n'est pas actif, la rubrique **Vie privée (RGPD)** disparaît du menu, avec ses écrans
+et ses onglets sur les autres fiches ; une ancienne adresse d'une de ses pages affiche un message
+qui nomme la norme et indique où l'activer. Le droit **Protection des données personnelles** n'est
+plus affiché dans l'onglet **GRC Manager** des profils, sans être modifié. Les autres personnes
+voient le nouveau menu à leur prochaine connexion.
+
+Sans ISO/IEC 27001 (ISO 9001 seule, par exemple), le cadrage et les approbations de la Déclaration
+d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus de cadrer la SoA, et
+les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **Gouvernance, risques
+et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
+**Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
+
+## Donner l'accès à une norme
+
+Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
+**Norme : ...** avec une seule case **Accès**. Elle limite le profil aux écrans et aux données des
+normes cochées ; ce qu'il peut y faire (lire, créer, modifier, supprimer) suit toujours les lignes
+des rubriques. Par exemple, un profil qui a la rubrique **Mesures de sécurité (SoA)** sans l'accès
+au SMSI voit les mesures, mais pas la Déclaration d'applicabilité, propre à ISO/IEC 27001. Le RGPD
+garde sa ligne **Protection des données personnelles**.
+
+À la mise à jour, chaque profil qui avait déjà un accès au module reçoit l'accès au SMSI ; aucune
+autre norme n'est donnée, sauf au Super-Admin. Cochez l'accès ISO 9001 pour votre responsable
+qualité, par exemple.
+
+Les audits, non-conformités, objectifs, revues de direction et politiques sont communs à plusieurs
+normes. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
+rattachement est visible de tout profil qui a accès à au moins une norme.
+
+Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
+celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
+restent rattachées. Un objet rattaché garde toujours au moins une norme.
+
+La même règle vaut partout où ces objets apparaissent : cartes du tableau de bord, **Mon espace** et
+son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
+assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
+due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
+l'objet ; pour un objet sans rattachement, rien ne change.
+
+Les indicateurs calculés suivent la même règle : score de maturité, préparation NIS2 et ISO 27001,
+contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui
+n'en ont aucune. Un responsable qualité seul n'y voit donc pas compter un audit ou une
+non-conformité rattachés uniquement au SMSI.
+
+### Étape 161 : Tenir le registre des traitements au format du modèle de la CNIL (RGPD, article 30)
+
+La CNIL propose un modèle de registre : le **modèle de registre simplifié**
+(`registre-traitement-simplifie.ods`, fichier du 18/02/2020), à télécharger depuis sa page
+[RGPD : le registre des activités de traitement](https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement).
+GRC Manager exporte votre registre avec les mêmes onglets, lignes et colonnes.
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Personnes et politiques**, cadre
+   **Registre des traitements : responsable, représentant et DPO**. Il n'apparaît qu'avec le droit
+   du registre des traitements ; le modifier demande le droit de modifier ce registre.
+2. Choisissez l'entité puis cliquez sur **Afficher cette entité**. Renseignez le **responsable de
+   traitement**, le **délégué à la protection des données** (avec sa société s'il est externe) et,
+   seulement si le responsable est établi hors de l'Union européenne, son **représentant**.
+   Enregistrez. Une entité sans coordonnées propres reprend celles de l'entité parente la plus
+   proche (badge **D'une entité parente**).
+3. Dans chaque fiche du registre (**GRC > Vie privée (RGPD) > Registre des traitements**),
+   complétez si besoin les **sous-finalités** (une par ligne) et, pour un transfert hors UE, la
+   **documentation des garanties** (contrat, annexe).
+4. Sur la liste du registre, cliquez sur **Export au format CNIL (ODS)**. Le classeur contient :
+   - l'onglet **Liste des traitements** : vos coordonnées, celles du représentant et du DPO, puis une
+     ligne par traitement (nom, référence, dates de création et de mise à jour de la fiche,
+     finalités, données sensibles oui ou non) ;
+   - une **fiche de registre** par traitement : description, acteurs, finalité principale et
+     sous-finalités, catégories de données avec leur durée de conservation, données sensibles,
+     personnes concernées, destinataires, mesures de sécurité (texte de la fiche et mesures de la
+     SoA liées) et transferts hors UE ;
+   - l'onglet **À propos de ce fichier**, qui cite le modèle suivi et la date de l'export.
+
+Le fichier s'ouvre dans LibreOffice Calc, Excel ou tout tableur. L'**Export PDF** reprend désormais
+les mêmes coordonnées en tête du document. Chaque export est inscrit au journal d'audit et dans
+**Administration > Journaux**. Seules les fiches de vos entités figurent dans l'export, et un
+élément lié que vous ne pouvez pas lire n'y est pas nommé.
+
+Correspondance avec le modèle : le numéro de sécurité sociale, rangé dans les données sensibles de
+la fiche GRC, apparaît parmi les catégories de données comme dans le modèle ; la durée de
+conservation de la fiche est reprise sur chaque catégorie ; le type de destinataire est laissé vide
+(les destinataires de la fiche sont repris dans la colonne « Précisions »).
+
+### Étape 162 : Importer un registre des traitements rempli dans le modèle de la CNIL
+
+Vous tenez déjà votre registre dans le **modèle de registre simplifié** de la CNIL
+(`registre-traitement-simplifie.ods`, fichier du 18/02/2020, page
+[RGPD : le registre des activités de traitement](https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement)) ?
+GRC Manager le reprend sans ressaisie. Il faut le droit de **modifier** le registre des traitements.
+
+1. Ouvrez **GRC > Vie privée (RGPD) > Registre des traitements** et cliquez sur **Importer un
+   registre au format CNIL**.
+2. Choisissez l'**entité** qui recevra les traitements, puis le fichier. Seul le format
+   OpenDocument (`.ods`, 5 Mo au plus) est accepté : depuis Excel, faites **Fichier > Enregistrer
+   sous > Feuille de calcul OpenDocument**. Un fichier obtenu par **Export au format CNIL (ODS)**
+   convient aussi.
+3. Cliquez sur **Montrer les différences**. Rien n'est encore modifié : chaque traitement du fichier est affiché
+   avec son statut (**Nouveau**, **À compléter**, **Identique** ou **Non autorisé**) et, champ par
+   champ, l'ancienne et la nouvelle valeur. Les coordonnées du responsable, du représentant et du
+   DPO figurent aussi en tête de l'aperçu.
+4. Décochez les lignes à ignorer puis cliquez sur **Appliquer les lignes cochées**. Le bilan
+   indique les traitements créés et mis à jour ; l'import est inscrit au journal d'audit.
+
+Ce qui est repris : la liste des traitements (nom, référence, finalités) et chaque fiche de
+registre remplie (finalité principale et sous-finalités, responsables conjoints, catégories de
+données avec leur description et leur durée de conservation, données sensibles, catégories de
+personnes, destinataires, mesures de sécurité, transferts hors UE avec les pays, le type de
+garanties et leur documentation). Les lignes et la fiche d'exemple de la CNIL sont ignorées.
+
+Règles à connaître :
+
+- un traitement existe déjà dans l'entité s'il a la même référence (sinon le même nom) : il est
+  complété, jamais vidé, car un champ vide du fichier ne change rien ;
+- une catégorie de données n'est retenue que si sa description ou sa durée de conservation est
+  remplie, comme dans le modèle ;
+- une catégorie de personnes inconnue de GRC est rangée dans **Autres** ;
+- le fichier est contrôlé avant lecture (taille, type, contenu) et n'est jamais conservé.
+
+#### Reprendre le registre tenu dans un autre plugin
+
+Si votre registre est tenu dans le plugin **DPO Register** (dporegister) ou **GDPR Records of
+Processing Activities** (gdprropa), la même page le reprend, sans fichier : cadre **Reprendre le
+registre d'un autre plugin**, choisissez l'entité et le plugin, puis **Montrer les différences**.
+Il faut aussi le droit de lecture de ce plugin. Ses tables sont seulement lues, jamais modifiées.
+
+Sont repris les traitements de l'entité (hors corbeille) avec leur finalité, leurs bases légales,
+catégories de données (sensibles comprises), durées de conservation, destinataires, transferts hors
+UE, catégories de personnes, mesures de sécurité et responsables conjoints, ainsi que les logiciels
+et fournisseurs reliés, et le DPO, le représentant et la raison sociale de l'entité. Une catégorie
+sans équivalent dans GRC est rangée dans **Autres**, son nom restant dans le détail des données.
 
 ## 🇬🇧 English
 
@@ -5425,8 +5717,8 @@ meet the objectives. The profile needs the **Business continuity** right.
 ### Step 34: Frame secure development and releases (controls A.8.25 to A.8.31)
 
 The plugin relies on the **appliances** of GLPI (Assets > Appliances) and on the **changes**
-(Assistance > Changes): it creates no other object. You need the general right of the plugin; to
-approve a release, the **Decide on releases** right (GRC Manager tab of the profile, given to
+(Assistance > Changes): it creates no other object. You need the **Asset security** right; to
+approve a release, its **Decide on releases** box (GRC Manager tab of the profile, given to
 Super-Admin at installation).
 
 1. Open a fictitious in-house application, for instance "HR portal", then the **Secure
@@ -5676,6 +5968,9 @@ secret. You need the plugin right and the native right to read users.
    **Microsoft Entra ID and Microsoft Graph** and save; **Test the connection** checks them without
    reading anything. Back on the page, **Read now from Microsoft Graph** replaces the Entra ID
    import of the entity; nothing is written in Entra ID.
+   If the tenant is shared with other companies, fill in **Allowed UPN domains** (for example
+   `example.com, subsidiary.example.com`): only the accounts whose UPN ends exactly with one of
+   these domains are read and counted. A subdomain is listed on its own.
 4. For **Okta** and **Google Workspace**, a direct reading also replaces the CSV export, still read
    only. In the **Connectors** tab of the configuration: in the **Okta: MFA factors** box, enter the
    domain of the organization (for example `example.okta.com`) and an API token created by a
@@ -7623,6 +7918,11 @@ an announced CVE affects the fleet.
    machines, and the automatic action then follows it like the others.
 6. A CVE that the fleet check does not list yet has no button: the card then shows, for
    information, the assets that the inventory matching points to.
+7. With no affected software or asset, the conclusion depends on the data (issue #1492). "None of
+   your watched software is affected" (in green) only appears when affected versions are known for
+   the CVE, in NVD or in the vendor record. Otherwise an orange message says "Known CVE, with no
+   affected versions yet" or "CVE missing from the data": check again later or look at the vendor
+   advisory. "0 CVE" does not mean "safe".
 
 ### Step 115: Import Lynis results and drop them in a watched folder (control A.8.9)
 
@@ -8745,15 +9045,15 @@ that only has it sees nothing else of the plugin.
 1. Open **Administration > Profiles** and choose the profile to set up (or create one, standard
    interface).
 2. Open the **GRC Manager** tab. A box reminds what each line opens:
-   - **Security governance (ISMS)**: every section that does not have a line of its own yet, and
-     the plugin settings;
+   - **GRC plugin administration (settings)**: the plugin settings, and the few screens that have
+     no line of their own;
    - **People and awareness (training, phishing simulations, skills, staff compliance)**: only this
      section;
    - the other lines add access to a sensitive register (risks, continuity, GDPR...) or the right to
      take a decision.
 3. For a "training" profile: tick only the **People and awareness** line, **Read** to consult, with
    **Create**, **Update**, **Put in trashbin** and **Delete permanently** to manage the sessions,
-   campaigns and skills. Leave **Security governance (ISMS)** unticked.
+   campaigns and skills. Leave **GRC plugin administration (settings)** unticked.
 4. In the **Administration** tab of the same profile, give read access to **Users**: the compliance
    of each person and the declared skills need it.
 5. Save. The people of this profile see in the **GRC & Compliance** menu the **People and
@@ -8764,5 +9064,278 @@ To see the score and result of each participant, also tick **Read the results by
 (trainings)**; without it, only the overall rates are shown.
 
 Nothing changes on upgrade: each existing profile receives, for the new line, the boxes it had for
-**Security governance (ISMS)**, and so keeps exactly the same access. The other sections will get
+**GRC plugin administration (settings)**, and so keeps exactly the same access. The other sections will get
 their own line in the next versions.
+
+### Step 158: Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets, the ISMS organisation or the steering only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
+
+A risk owner or a risk committee does not need to see the audits, the training or the fleet
+vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
+section.
+
+1. Open **Administration > Profiles**, choose the profile, then the **GRC Manager** tab.
+2. Tick the line **Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS
+   RM, loss events)**: **Read** to consult; **Create** and **Update** to assess and treat the risks;
+   **Put in trashbin** and **Delete permanently** for the risk manager.
+3. Leave **GRC plugin administration (settings)**, **Supplier security** and **Sensitive registers** unticked
+   if the profile must see the risks only: the sensitive registers open the fleet vulnerabilities,
+   the network flows and the Active Directory audit.
+4. Save. The people of this profile see the **Risks** and **Risk analyses** sections, **My space**
+   and the risk cards of the dashboard in the menu; any other page of the plugin is refused. The
+   change applies without logging in again, at most five minutes after saving. To see the dashboard,
+   the profile also needs the GLPI right **All dashboards** (read), in the **Setup** tab of the profile.
+
+Nothing changes on upgrade: each profile receives, for the **Risks** line, the boxes it had for
+**Sensitive registers**, which the risk register required until now. The ready-made risk management
+profiles (Setup > Plugins > GRC Manager, Risks tab) receive this line instead of the sensitive
+registers.
+
+Same principle for the person who follows the third parties: the **Supplier security** line opens
+the supplier risks, the assessments, the questionnaires, the posture and the supplier reports, as
+well as the security tab of the supplier form. Also give them, in the **Management** tab of the
+profile, read access to the **Suppliers**. On upgrade, this line also takes the boxes of the
+**Sensitive registers**.
+
+For an internal auditor, the **Audits** line opens the audits, the audit programme, the auditors'
+evidence requests and the certification sampling; the certification findings also need
+**Nonconformities and improvement**, and the evidence of the controls **Security controls**. Without the **People and
+awareness** line, the audit programme shows the qualification of each auditor, without the details
+of their training. On upgrade, this line takes the boxes of **GRC plugin administration (settings)**.
+
+For the quality manager, the **Nonconformities and improvement** line opens the nonconformities
+and their corrective actions, the gap stock, the security objectives and the management reviews.
+Without it, the findings of an audit and the nonconformities linked to a checklist, a physical
+check or a control test are no longer shown elsewhere either. On upgrade, this line takes the boxes
+of **GRC plugin administration (settings)**.
+
+For the policy writer, the **Policies and procedures** line opens the policies, their templates
+and approvals, the acknowledgement campaigns, the operating procedures and the approved
+applications. Approvers and people asked to acknowledge a policy do not need it. On upgrade, this
+line takes the boxes of **GRC plugin administration (settings)**.
+
+For the person who keeps the Statement of Applicability, the **Security controls** line opens the
+Annex A controls, the scoping and the versions of the SoA, the control tests and blockers, the
+waivers, the evidence of the controls and the DORA register of information, with the SoA cards of
+the dashboard. On upgrade, this
+line takes the boxes of **GRC plugin administration (settings)**.
+
+For the compliance officer, the **Regulations** line opens the frameworks page, the assessment of
+the other frameworks, the national NIS2 registers (ReCyF, ACN, DL 125/2025) and the custom
+frameworks, the AI systems register and the accreditations, without the state of the SoA. On upgrade, this line takes the boxes of
+**GRC plugin administration (settings)**.
+
+For the identity administrator, the **Access and accounts** line opens the access reviews, the
+periodic reviews, the account hygiene, the MFA coverage and the privileged vault; also give them
+read access to the **Users**. The file share accesses also need the **Sensitive registers**. On
+upgrade, this line takes the boxes of **GRC plugin administration (settings)**.
+
+For the IT department and the administrators, the **Asset security** line opens the section of
+the same name: products, scanner reports, end of life, patches, hardening, monitoring, backups,
+attack surface, physical security and secure development, with the **Decide on releases** box.
+Also give them read access to the **Computers**, the **Appliances** or the **Changes**, depending
+on the screens. The fleet vulnerabilities and the network flows also need the **Sensitive
+registers**. On upgrade, this line takes the boxes of **GRC plugin administration (settings)**, release
+decisions included.
+
+For the ISMS manager, the **ISMS organisation** line opens the context, the requirements of
+clauses 4 to 10, the responsibility matrix, the delegation log, the official contacts, the
+obligations and the trust center. The official contacts shown in the continuity plans and the
+crisis scenarios also follow this line. On upgrade, it takes the boxes of **GRC plugin administration
+(settings)**.
+
+For the management, the **Steering** line opens the maturity, the compliance calendar, the
+consistency checks and the certification and NIS2 readiness. The **Dashboard** opens to every
+profile that has at least one section line: each one sees only the cards of its sections, and a
+message explains when no card is allowed. On upgrade, the **Steering** line takes the boxes of
+**GRC plugin administration (settings)**.
+
+The crisis message templates and their distribution lists have their own line, **Crisis message
+templates**: the crisis communication of an incident offers them to whoever can run it, but only
+this line opens the library to read or change it. On upgrade, it takes the boxes of **GRC plugin
+administration (settings)**.
+
+The **GRC plugin administration (settings)** line (formerly "Security governance (ISMS)") now
+covers only:
+
+- the plugin settings: the **Setup** page and its tabs, the import and export of the settings file,
+  the active standards, the rating scales, the ready-made profiles, and the **Settings** links of
+  the screens (custom framework activation, end of life, Dependency-Track and SBOM, EDR alert
+  imports, delegations and the VPN tunnel policy, with the GLPI or section rights they also need);
+- the screens without a line of their own: C/I/A classification of assets, customer questionnaires
+  and their answers, remediation playbooks and their steps;
+- the notes of these screens (**Read notes** and **Update notes** boxes of the line).
+
+The dashboard opens with this line or with any section line. Give it to the plugin administrators
+only.
+
+### Step 159: Fleet vulnerabilities PDF report for management (control A.8.8)
+
+The fleet vulnerabilities page can be summed up in a PDF of a few pages for management, to file
+as evidence for control A.8.8.
+
+1. Open Technical security > **Fleet vulnerabilities**. If needed, choose a filter: **All**,
+   **Priority** or **Past the deadline**.
+2. Click **PDF report for management**, at the top right. The report follows the rights, the
+   entities and the filter shown: a vulnerability you do not see on the page is never in the PDF.
+3. At the top, the percentage of installations up to date, green from 90 %, orange from 70 %, red
+   below, and a sentence on the state of the fleet. An exploited vulnerability (CISA KEV) wins
+   over the percentage: the sentence asks to fix it first.
+4. Then come the tiles of the page (known, priority and exploited vulnerabilities, checked
+   versions, remediation deadlines) and the history of the last six months: vulnerabilities
+   detected, fixed and still open at the end of each month.
+5. **What to do first?** lists ten software, the most urgent first, with the reason (exploited,
+   deadline passed, critical CVSS), the number of machines, the CISA deadline and the ticket.
+6. Next come the 10 most severe vulnerabilities, the exploited ones first with their CISA
+   deadline, then the software requiring an action or an update.
+7. The export is recorded in the action log of the plugin. Nothing is kept or sent: the report is
+   computed on demand.
+8. On the page, the number of machines of a vulnerability or of an installed version opens the
+   list of the computers that have the software: version, architecture, contact IP address of the
+   inventory agent and date of the last inventory. The IP address only appears with the right to
+   read computers. **Export to CSV** and **Export to PDF** use the same columns.
+
+### Step 160: Choose the standards handled by the plugin
+
+Not every organisation needs every standard: some only run their ISMS (ISO/IEC 27001), others add
+the GDPR or quality (ISO 9001). The plugin only shows the standards you activate.
+
+1. Open **Setup > Plugins > GRC Manager**, **General** tab, **Active standards** box. It is shown
+   with the right to read the plugin configuration; saving needs the right to update it.
+2. Each standard has its box, with an **Active** or **Not active** badge: ISO/IEC 27001 (ISMS),
+   ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational health and safety), TAPA
+   (supply chain security) and GDPR (personal data protection).
+3. Tick the standards to handle, then click **Save**. Keep at least one: with no box ticked,
+   nothing is changed and a message says so.
+
+The setting applies to the whole installation. Deactivating a standard deletes no data: activating
+it again brings back all its records. After an update nothing changes: the ISMS stays active, and
+the GDPR too as soon as its register holds a record.
+
+When the GDPR is not active, the **Privacy (GDPR)** section leaves the menu, with its screens and
+its tabs on other records; an old address of one of its pages shows a message that names the
+standard and says where to activate it. The **Personal data protection** right is no longer shown
+in the **GRC Manager** tab of the profiles, and is not changed. Other people see the new menu at
+their next login.
+
+Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approvals of the Statement
+of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and
+the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
+compliance**, the section **Management system organisation**, the dashboard view **Overview**.
+Risks, controls, audits, nonconformities and documents stay available.
+
+## Granting access to a standard
+
+In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
+**Standard: ...** with a single **Access** box. It limits the profile to the screens and data of the
+ticked standards; what it can do there (read, create, update, delete) still follows the section
+lines. For example, a profile that has the **Security controls (SoA)** section without access to the
+ISMS sees the controls, but not the Statement of Applicability, which belongs to ISO/IEC 27001. GDPR
+keeps its **Personal data protection** line.
+
+On update, each profile that already had access to the module receives access to the ISMS; no other
+standard is granted, except to the Super-Admin. Tick the ISO 9001 access for your quality manager,
+for example.
+
+Audits, nonconformities, objectives, management reviews and policies are shared by several
+standards. An item linked to a standard is only visible to the profiles that can access it; an item
+without any link is visible to every profile that can access at least one standard.
+
+To link one of these items, open its **Standards** tab, tick the standards concerned among those you
+can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
+at least one standard.
+
+The same rule applies wherever these items appear: dashboard cards, **My space** and its email
+digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
+reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
+who can access one of the standards of the item; for an item without any link, nothing changes.
+
+Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001 readiness, the
+consistency check and the gap stock only count the items of your standards, plus those without any
+standard. A quality manager alone therefore does not see an audit or a nonconformity linked only to
+the ISMS counted there.
+
+### Step 161: Keep the record of processing activities in the CNIL template format (GDPR, article 30)
+
+The French data protection authority (CNIL) provides a record template: the **simplified record
+template** (`registre-traitement-simplifie.ods`, file of 18/02/2020), to download from its page
+[RGPD : le registre des activités de traitement](https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement).
+GRC Manager exports your record with the same tabs, rows and columns.
+
+1. Open **Setup > Plugins > GRC Manager**, **People and policies** tab, frame **Record of processing
+   activities: controller, representative and DPO**. It is shown only with the right of the record
+   of processing activities; changing it requires the right to update this record.
+2. Choose the entity, then click **Show this entity**. Fill in the **controller**, the **data
+   protection officer** (with their company if external) and, only if the controller is established
+   outside the European Union, its **representative**. Save. An entity without its own details uses
+   those of its nearest parent entity (badge **From a parent entity**).
+3. In each record (**GRC > Privacy (GDPR) > Record of processing activities**), fill in the
+   **sub-purposes** if needed (one per line) and, for a transfer outside the EU, the
+   **documentation of the transfer safeguards** (contract, appendix).
+4. On the list of the record, click **Export in the CNIL format (ODS)**. The workbook contains:
+   - the **List of processing activities** tab: your contact details, those of the representative
+     and of the DPO, then one row per processing activity (name, reference, dates the record was
+     created and updated, purposes, sensitive data yes or no);
+   - one **record of the processing activity** per processing: description, actors, main purpose
+     and sub-purposes, categories of data with their retention period, sensitive data, data
+     subjects, recipients, security measures (text of the record and linked SoA controls) and
+     transfers outside the EU;
+   - the **About this file** tab, which cites the template followed and the date of the export.
+
+The file opens in LibreOffice Calc, Excel or any spreadsheet. The **Export PDF** now shows the same
+contact details at the top of the document. Each export is written to the audit log and to
+**Administration > Logs**. Only the records of your entities are exported, and a linked item you
+cannot read is not named.
+
+Mapping with the template: the social security number, filed under sensitive data in the GRC
+record, appears among the categories of data as in the template; the retention period of the record
+is repeated on each category; the type of recipient is left empty (the recipients of the record go
+to the "Further details" column).
+
+### Step 162: Import a record of processing activities filled in the CNIL template
+
+Do you already keep your record in the **simplified record template** of the French data
+protection authority (CNIL) (`registre-traitement-simplifie.ods`, file of 18/02/2020, page
+[RGPD : le registre des activités de traitement](https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement))?
+GRC Manager takes it over without retyping. You need the right to **update** the record of
+processing activities.
+
+1. Open **GRC > Privacy (GDPR) > Record of processing activities** and click **Import a register
+   in the CNIL format**.
+2. Choose the **entity** that receives the processing activities, then the file. Only the
+   OpenDocument format (`.ods`, 5 MB at most) is accepted: from Excel, use **File > Save as >
+   OpenDocument Spreadsheet**. A file made with **Export in the CNIL format (ODS)** works too.
+3. Click **Show the differences**. Nothing is changed yet: each processing activity of the file is shown with
+   its status (**New**, **To complete**, **Identical** or **Not allowed**) and, field by field, the
+   old and the new value. The contact details of the controller, the representative and the DPO
+   are shown at the top of the preview.
+4. Untick the lines to skip, then click **Apply the ticked lines**. The summary gives the
+   activities created and updated; the import is written to the audit log.
+
+What is taken over: the list of processing activities (name, reference, purposes) and each filled
+record sheet (main purpose and sub-purposes, joint controllers, data categories with their
+description and retention period, sensitive data, categories of data subjects, recipients,
+security measures, transfers outside the EU with the countries, the type of safeguards and their
+documentation). The CNIL example lines and example sheet are skipped.
+
+Rules to know:
+
+- a processing activity already exists in the entity when it has the same reference (otherwise the
+  same name): it is completed, never emptied, since an empty field of the file changes nothing;
+- a data category is only kept when its description or retention period is filled in, as in the
+  template;
+- a category of data subjects unknown to GRC is filed under **Other**;
+- the file is checked before reading (size, type, content) and is never stored.
+
+#### Take over the register kept in another plugin
+
+If your record is kept in the **DPO Register** (dporegister) or **GDPR Records of Processing
+Activities** (gdprropa) plugin, the same page takes it over without a file: in **Take over the
+register of another plugin**, choose the entity and the plugin, then **Show the differences**. You
+also need the read right of that plugin. Its tables are only read, never modified.
+
+The processing activities of the entity (not in the trash) are taken over with their purpose, legal
+bases, data categories (sensitive ones included), retention periods, recipients, transfers outside
+the EU, categories of data subjects, security measures and joint controllers, as well as the linked
+software and suppliers, and the DPO, the representative and the company name of the entity. A
+category without an equivalent in GRC is filed under **Other**, its name staying in the data
+details.

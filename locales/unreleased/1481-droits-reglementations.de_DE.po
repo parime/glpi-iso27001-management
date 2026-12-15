@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Regulations (frameworks, framework assessments, national NIS2 registers, custom frameworks, AI systems, accreditations)"
-msgstr "Vorschriften (Rahmenwerke, Bewertung der Rahmenwerke, nationale NIS2-Register, eigene Rahmenwerke, KI-Systeme, Sicherheitsfreigaben)"
