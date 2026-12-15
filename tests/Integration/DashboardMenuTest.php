@@ -103,6 +103,11 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         foreach (\GlpiPlugin\Grcmanager\Menu::sections() as $parent => $children) {
             // Issues #1039 et #1041 : une rubrique d'un secteur du cœur (Parc, Assistance...) a son entrée
             // dans ce secteur ; aucune sous-page n'a d'entrée propre, quel que soit le secteur.
+            // Issue #1507 : rubrique propre à une norme inactive (Qualité sans ISO 9001) : aucune entrée.
+            $section = \GlpiPlugin\Grcmanager\Navigation\Sections::sectionOf($parent);
+            if ($section !== null && !$section::enabled()) {
+                continue;
+            }
             $sector = \GlpiPlugin\Grcmanager\Navigation\Sections::locate($parent)['sector'] ?? 'grcmanager';
             $sectorEntries = $PLUGIN_HOOKS['menu_toadd']['grcmanager'][$sector] ?? [];
             $this->assertContains($parent, $sectorEntries, "$parent : la rubrique a son entrée.");
