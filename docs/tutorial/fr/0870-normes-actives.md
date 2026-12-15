@@ -29,6 +29,11 @@ les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **G
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
 
+Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
+d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
+**Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
+NIS2, DORA et les référentiels personnalisés restent disponibles.
+
 ## Donner l'accès à une norme
 
 Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
