@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add the certificate in the Documents tab of the asset first, then choose it here."
+msgstr "Add the certificate in the Documents tab of the asset first, then choose it here."
+
+msgid "Adjusted, then conforming"
+msgstr "Adjusted, then conforming"
+
+msgid "Alert before the due date (days)"
+msgstr "Alert before the due date (days)"
+
+msgid "All measuring equipment"
+msgstr "All measuring equipment"
+
+msgid "Calibration"
+msgstr "Calibration"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Calibration laboratory, or the person who made the verification."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Calibration of %s: result not conforming."
+
+msgid "Calibration plan"
+msgstr "Calibration plan"
+
+msgid "Calibration plan saved."
+msgstr "Calibration plan saved."
+
+msgid "Calibration recorded."
+msgstr "Calibration recorded."
+
+msgid "Calibrations and verifications"
+msgstr "Calibrations and verifications"
+
+msgid "Certificate reference"
+msgstr "Certificate reference"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Certificate: %s"
+
+msgid "Check the validity of the measurements made with this equipment since its last conforming calibration."
+msgstr "Check the validity of the measurements made with this equipment since its last conforming calibration."
+
+msgid "Conforming"
+msgstr "Conforming"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Empty: date plus the periodicity of the plan."
+
+msgid "Equipment due for calibration"
+msgstr "Equipment due for calibration"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Fill in the plan below to follow its calibrations."
+
+msgid "First due date"
+msgstr "First due date"
+
+msgid "Follow as measuring equipment"
+msgstr "Follow as measuring equipment"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Give a first due date or record a calibration."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Give the date of the calibration (today or earlier)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+
+msgid "Last calibration"
+msgstr "Last calibration"
+
+msgid "Lists the measuring equipment of your entities with the due date of its next calibration or verification: overdue, due soon, up to date. An asset of the inventory becomes measuring equipment when it has a calibration plan, set on its Calibration tab."
+msgstr "Lists the measuring equipment of your entities with the due date of its next calibration or verification: overdue, due soon, up to date. An asset of the inventory becomes measuring equipment when it has a calibration plan, set on its Calibration tab."
+
+msgid "Measuring equipment"
+msgstr "Measuring equipment"
+
+msgid "Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and verifications to show that its measurements can be trusted. All measuring equipment is listed, by due date, in the Quality section."
+msgstr "Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and verifications to show that its measurements can be trusted. All measuring equipment is listed, by due date, in the Quality section."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Measuring equipment not conforming: %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Measuring equipment to calibrate"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Measuring equipment: %s"
+
+msgid "Next due date"
+msgstr "Next due date"
+
+msgid "No calibration recorded yet."
+msgstr "No calibration recorded yet."
+
+msgid "No measuring equipment with this status."
+msgstr "No measuring equipment with this status."
+
+msgid "No measuring equipment yet."
+msgstr "No measuring equipment yet."
+
+msgid "Nonconformity created"
+msgstr "Nonconformity created"
+
+msgid "Nonconformity created."
+msgstr "Nonconformity created."
+
+msgid "Not conforming"
+msgstr "Not conforming"
+
+msgid "Not conforming: do not use"
+msgstr "Not conforming: do not use"
+
+msgid "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
+msgstr "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Optional: then each calibration sets the next one."
+
+msgid "Performed by"
+msgstr "Performed by"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Performed by: %s"
+
+msgid "Periodicity"
+msgstr "Periodicity"
+
+msgid "Periodicity (months)"
+msgstr "Periodicity (months)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Quality (ISO 9001)"
+
+msgid "Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)"
+msgstr "Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)"
+
+msgid "Record a calibration or a verification"
+msgstr "Record a calibration or a verification"
+
+msgid "Remove this calibration"
+msgstr "Remove this calibration"
+
+msgid "Responsible"
+msgstr "Responsible"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Responsible for the measuring equipment"
+
+msgid "Result not conforming: check the measurements made since the last calibration, then create a nonconformity to follow up the impact."
+msgstr "Result not conforming: check the measurements made since the last calibration, then create a nonconformity to follow up the impact."
+
+msgid "Result of the last calibration"
+msgstr "Result of the last calibration"
+
+msgid "Show all"
+msgstr "Show all"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Stop following as measuring equipment (deletes the history)"
+
+msgid "This asset is not followed as measuring equipment: it has no calibration plan."
+msgstr "This asset is not followed as measuring equipment: it has no calibration plan."
+
+#, php-format
+msgid "To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr "To add one, open an asset of the inventory (%s), then its Calibration tab."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Warns before the calibration of a measuring equipment is due"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Alert %d day before"
+msgstr[1] "Alert %d days before"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "Every %d month"
+msgstr[1] "Every %d months"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "in %d day"
+msgstr[1] "in %d days"

@@ -140,14 +140,19 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         }
         $this->beforeTheUpgrade();
         // Issue #1481 : chaque droit reprend le droit que sa rubrique suivait (SectionRights::source()).
+        // Issue #1507 : un droit sans source (Qualité) n'est donné qu'au Super-Admin (test dédié).
+        $copiedRights = array_values(array_filter(
+            SectionRights::names(),
+            static fn (string $right): bool => SectionRights::source($right) !== ''
+        ));
         $sources = [];
-        foreach (SectionRights::names() as $right) {
+        foreach ($copiedRights as $right) {
             $sources[$right] = $this->rights(SectionRights::source($right));
         }
 
         SectionRightsTables::migrate(new \Migration('1.0.0'));
 
-        foreach (SectionRights::names() as $right) {
+        foreach ($copiedRights as $right) {
             $general = $sources[$right];
             $copied = $this->rights($right);
             foreach ($general as $profileId => $value) {
@@ -249,6 +254,12 @@ final class SectionRightsTest extends GrcmanagerIntegrationTestCase
         }
         $fields = array_column(GrcProfile::getRightsMatrix(), 'field');
         foreach (SectionRights::names() as $right) {
+            // Issue #1507 : le droit d'une rubrique propre à une norme inactive n'est pas proposé.
+            $standard = SectionRights::standard($right);
+            if ($standard !== '' && !\GlpiPlugin\Grcmanager\ActiveStandards::isActive($standard)) {
+                $this->assertNotContains($right, $fields);
+                continue;
+            }
             $this->assertContains($right, $fields);
         }
         $this->assertSame(SectionRights::names(), array_keys(SectionRights::all()));

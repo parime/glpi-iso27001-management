@@ -1,0 +1,202 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Add the certificate in the Documents tab of the asset first, then choose it here."
+msgstr "Najpierw dodaj świadectwo w zakładce Dokumenty zasobu, a następnie wybierz je tutaj."
+
+msgid "Adjusted, then conforming"
+msgstr "Wyregulowany, następnie zgodny"
+
+msgid "Alert before the due date (days)"
+msgstr "Alert przed terminem (dni)"
+
+msgid "All measuring equipment"
+msgstr "Cały sprzęt pomiarowy"
+
+msgid "Calibration"
+msgstr "Wzorcowanie"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Laboratorium wzorcujące lub osoba, która wykonała sprawdzenie."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Wzorcowanie z dnia %s: wynik niezgodny."
+
+msgid "Calibration plan"
+msgstr "Plan wzorcowania"
+
+msgid "Calibration plan saved."
+msgstr "Plan wzorcowania zapisany."
+
+msgid "Calibration recorded."
+msgstr "Wzorcowanie zarejestrowane."
+
+msgid "Calibrations and verifications"
+msgstr "Wzorcowania i sprawdzenia"
+
+msgid "Certificate reference"
+msgstr "Numer świadectwa"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Świadectwo: %s"
+
+msgid "Check the validity of the measurements made with this equipment since its last conforming calibration."
+msgstr "Sprawdź ważność pomiarów wykonanych tym sprzętem od jego ostatniego zgodnego wzorcowania."
+
+msgid "Conforming"
+msgstr "Zgodny"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Puste: data plus okresowość planu."
+
+msgid "Equipment due for calibration"
+msgstr "Sprzęt do wzorcowania"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Wypełnij poniższy plan, aby śledzić jego wzorcowania."
+
+msgid "First due date"
+msgstr "Pierwszy termin"
+
+msgid "Follow as measuring equipment"
+msgstr "Śledź jako sprzęt pomiarowy"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Podaj pierwszy termin lub zarejestruj wzorcowanie."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Podaj datę wzorcowania (dzisiaj lub wcześniej)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr "ISO 9001, punkt 7.1.5 (zasoby do monitorowania i pomiarów)"
+
+msgid "Last calibration"
+msgstr "Ostatnie wzorcowanie"
+
+msgid "Lists the measuring equipment of your entities with the due date of its next calibration or verification: overdue, due soon, up to date. An asset of the inventory becomes measuring equipment when it has a calibration plan, set on its Calibration tab."
+msgstr "Wyświetla sprzęt pomiarowy Twoich jednostek z terminem następnego wzorcowania lub sprawdzenia: po terminie, wkrótce, aktualny. Zasób z inwentarza staje się sprzętem pomiarowym, gdy ma plan wzorcowania, ustawiony w jego zakładce Wzorcowanie."
+
+msgid "Measuring equipment"
+msgstr "Sprzęt pomiarowy"
+
+msgid "Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and verifications to show that its measurements can be trusted. All measuring equipment is listed, by due date, in the Quality section."
+msgstr "Sprzęt pomiarowy (ISO 9001, punkt 7.1.5): rejestruj jego wzorcowania i sprawdzenia, aby wykazać, że jego pomiary są wiarygodne. Cały sprzęt pomiarowy jest wymieniony, według terminu, w sekcji Jakość."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Niezgodny sprzęt pomiarowy: %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Sprzęt pomiarowy do wzorcowania"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Sprzęt pomiarowy: %s"
+
+msgid "Next due date"
+msgstr "Następny termin"
+
+msgid "No calibration recorded yet."
+msgstr "Nie zarejestrowano jeszcze żadnego wzorcowania."
+
+msgid "No measuring equipment with this status."
+msgstr "Brak sprzętu pomiarowego o tym statusie."
+
+msgid "No measuring equipment yet."
+msgstr "Brak jeszcze sprzętu pomiarowego."
+
+msgid "Nonconformity created"
+msgstr "Utworzono niezgodność"
+
+msgid "Nonconformity created."
+msgstr "Utworzono niezgodność."
+
+msgid "Not conforming"
+msgstr "Niezgodny"
+
+msgid "Not conforming: do not use"
+msgstr "Niezgodny: nie używać"
+
+msgid "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
+msgstr "Otwórz zakładkę Wzorcowanie urządzenia peryferyjnego, urządzenia sieciowego, komputera lub urządzenia pasywnego, ustaw okresowość i czas alertu, a następnie rejestruj każde wzorcowanie z wynikiem i świadectwem (dokument zasobu). Wynik niezgodny proponuje utworzenie niezgodności. Zadanie automatyczne ostrzega osobę odpowiedzialną przed terminem. Nic nie jest zmieniane automatycznie w inwentarzu."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Opcjonalnie: potem każde wzorcowanie wyznacza następne."
+
+msgid "Performed by"
+msgstr "Wykonane przez"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Wykonane przez: %s"
+
+msgid "Periodicity"
+msgstr "Okresowość"
+
+msgid "Periodicity (months)"
+msgstr "Okresowość (miesiące)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Jakość (ISO 9001)"
+
+msgid "Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)"
+msgstr "Jakość, ISO 9001 (sprzęt pomiarowy i wzorcowanie, niezgodne wyroby, zadowolenie klienta)"
+
+msgid "Record a calibration or a verification"
+msgstr "Zarejestruj wzorcowanie lub sprawdzenie"
+
+msgid "Remove this calibration"
+msgstr "Usuń to wzorcowanie"
+
+msgid "Responsible"
+msgstr "Odpowiedzialny"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Osoba odpowiedzialna za sprzęt pomiarowy"
+
+msgid "Result not conforming: check the measurements made since the last calibration, then create a nonconformity to follow up the impact."
+msgstr "Wynik niezgodny: sprawdź pomiary wykonane od ostatniego wzorcowania, a następnie utwórz niezgodność, aby śledzić jej skutki."
+
+msgid "Result of the last calibration"
+msgstr "Wynik ostatniego wzorcowania"
+
+msgid "Show all"
+msgstr "Pokaż wszystko"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Przestań śledzić jako sprzęt pomiarowy (usuwa historię)"
+
+msgid "This asset is not followed as measuring equipment: it has no calibration plan."
+msgstr "Ten zasób nie jest śledzony jako sprzęt pomiarowy: nie ma planu wzorcowania."
+
+#, php-format
+msgid "To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr "Aby dodać, otwórz zasób z inwentarza (%s), a następnie jego zakładkę Wzorcowanie."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Ostrzega przed terminem wzorcowania sprzętu pomiarowego"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Alert %d dzień wcześniej"
+msgstr[1] "Alert %d dni wcześniej"
+msgstr[2] "Alert %d dni wcześniej"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "Co %d miesiąc"
+msgstr[1] "Co %d miesiące"
+msgstr[2] "Co %d miesięcy"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "za %d dzień"
+msgstr[1] "za %d dni"
+msgstr[2] "za %d dni"

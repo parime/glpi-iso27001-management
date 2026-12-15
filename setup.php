@@ -369,6 +369,10 @@ function plugin_init_grcmanager(): void
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Virtualization::class, ['addtabon' => ['Computer']]);
+    // Issue #1507 (lot 4) : onglet « Étalonnage » des matériels (équipements de mesure, ISO 9001, 7.1.5).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CalibrationPlan::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
+    ]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\HardwareModelEol::class, [

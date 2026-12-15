@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add the certificate in the Documents tab of the asset first, then choose it here."
+msgstr "Aggiungere prima il certificato nella scheda Documenti del bene, poi sceglierlo qui."
+
+msgid "Adjusted, then conforming"
+msgstr "Regolato, poi conforme"
+
+msgid "Alert before the due date (days)"
+msgstr "Avviso prima della scadenza (giorni)"
+
+msgid "All measuring equipment"
+msgstr "Tutte le apparecchiature di misura"
+
+msgid "Calibration"
+msgstr "Taratura"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Laboratorio di taratura, o la persona che ha eseguito la verifica."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Taratura del %s: risultato non conforme."
+
+msgid "Calibration plan"
+msgstr "Piano di taratura"
+
+msgid "Calibration plan saved."
+msgstr "Piano di taratura salvato."
+
+msgid "Calibration recorded."
+msgstr "Taratura registrata."
+
+msgid "Calibrations and verifications"
+msgstr "Tarature e verifiche"
+
+msgid "Certificate reference"
+msgstr "Riferimento del certificato"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Certificato: %s"
+
+msgid "Check the validity of the measurements made with this equipment since its last conforming calibration."
+msgstr "Verificare la validità delle misure eseguite con questa apparecchiatura dall'ultima taratura conforme."
+
+msgid "Conforming"
+msgstr "Conforme"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Vuoto: data più la periodicità del piano."
+
+msgid "Equipment due for calibration"
+msgstr "Apparecchiature da tarare"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Compilare il piano qui sotto per seguirne le tarature."
+
+msgid "First due date"
+msgstr "Prima scadenza"
+
+msgid "Follow as measuring equipment"
+msgstr "Seguire come apparecchiatura di misura"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Indicare una prima scadenza o registrare una taratura."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Indicare la data della taratura (oggi o prima)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr "ISO 9001, punto 7.1.5 (risorse per il monitoraggio e la misurazione)"
+
+msgid "Last calibration"
+msgstr "Ultima taratura"
+
+msgid "Lists the measuring equipment of your entities with the due date of its next calibration or verification: overdue, due soon, up to date. An asset of the inventory becomes measuring equipment when it has a calibration plan, set on its Calibration tab."
+msgstr "Elenca le apparecchiature di misura delle vostre entità con la scadenza della prossima taratura o verifica: in ritardo, in scadenza, aggiornata. Un bene dell'inventario diventa apparecchiatura di misura quando ha un piano di taratura, definito nella sua scheda Taratura."
+
+msgid "Measuring equipment"
+msgstr "Apparecchiature di misura"
+
+msgid "Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and verifications to show that its measurements can be trusted. All measuring equipment is listed, by due date, in the Quality section."
+msgstr "Apparecchiatura di misura (ISO 9001, punto 7.1.5): registrare le tarature e le verifiche per dimostrare che le sue misure sono affidabili. Tutte le apparecchiature di misura sono elencate, per scadenza, nella sezione Qualità."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Apparecchiatura di misura non conforme: %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Apparecchiatura di misura da tarare"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Apparecchiatura di misura: %s"
+
+msgid "Next due date"
+msgstr "Prossima scadenza"
+
+msgid "No calibration recorded yet."
+msgstr "Nessuna taratura registrata finora."
+
+msgid "No measuring equipment with this status."
+msgstr "Nessuna apparecchiatura di misura con questo stato."
+
+msgid "No measuring equipment yet."
+msgstr "Nessuna apparecchiatura di misura finora."
+
+msgid "Nonconformity created"
+msgstr "Non conformità creata"
+
+msgid "Nonconformity created."
+msgstr "Non conformità creata."
+
+msgid "Not conforming"
+msgstr "Non conforme"
+
+msgid "Not conforming: do not use"
+msgstr "Non conforme: non utilizzare"
+
+msgid "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
+msgstr "Aprire la scheda Taratura di una periferica, di un dispositivo di rete, di un computer o di un'apparecchiatura passiva, impostare la periodicità e il preavviso, poi registrare ogni taratura con il risultato e il certificato (un documento del bene). Un risultato non conforme propone di creare una non conformità. L'azione automatica avvisa il responsabile prima della scadenza. Nulla viene modificato automaticamente nell'inventario."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Facoltativo: poi ogni taratura fissa la successiva."
+
+msgid "Performed by"
+msgstr "Eseguito da"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Eseguito da: %s"
+
+msgid "Periodicity"
+msgstr "Periodicità"
+
+msgid "Periodicity (months)"
+msgstr "Periodicità (mesi)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Qualità (ISO 9001)"
+
+msgid "Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)"
+msgstr "Qualità, ISO 9001 (apparecchiature di misura e taratura, output non conformi, soddisfazione del cliente)"
+
+msgid "Record a calibration or a verification"
+msgstr "Registrare una taratura o una verifica"
+
+msgid "Remove this calibration"
+msgstr "Rimuovere questa taratura"
+
+msgid "Responsible"
+msgstr "Responsabile"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Responsabile dell'apparecchiatura di misura"
+
+msgid "Result not conforming: check the measurements made since the last calibration, then create a nonconformity to follow up the impact."
+msgstr "Risultato non conforme: verificare le misure eseguite dall'ultima taratura, poi creare una non conformità per seguirne l'impatto."
+
+msgid "Result of the last calibration"
+msgstr "Risultato dell'ultima taratura"
+
+msgid "Show all"
+msgstr "Mostra tutto"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Non seguire più come apparecchiatura di misura (elimina la cronologia)"
+
+msgid "This asset is not followed as measuring equipment: it has no calibration plan."
+msgstr "Questo bene non è seguito come apparecchiatura di misura: non ha un piano di taratura."
+
+#, php-format
+msgid "To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr "Per aggiungerne una, aprire un bene dell'inventario (%s), poi la sua scheda Taratura."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Avvisa prima della scadenza della taratura di un'apparecchiatura di misura"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Avviso %d giorno prima"
+msgstr[1] "Avviso %d giorni prima"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "Ogni %d mese"
+msgstr[1] "Ogni %d mesi"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "tra %d giorno"
+msgstr[1] "tra %d giorni"

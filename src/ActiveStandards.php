@@ -195,6 +195,13 @@ final class ActiveStandards
                 $hidden[] = StandardRights::rightOf($standard);
             }
         }
+        // Issue #1507 : le droit d'une rubrique propre à une norme inactive (Qualité, ISO 9001).
+        foreach (SectionRights::names() as $right) {
+            $standard = SectionRights::standard($right);
+            if ($standard !== '' && !self::isActive($standard)) {
+                $hidden[] = $right;
+            }
+        }
 
         return array_values(array_filter(
             $rows,

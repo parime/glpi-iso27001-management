@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Add the certificate in the Documents tab of the asset first, then choose it here."
+msgstr "Ajoutez d'abord le certificat dans l'onglet Documents du matériel, puis choisissez-le ici."
+
+msgid "Adjusted, then conforming"
+msgstr "Ajusté, puis conforme"
+
+msgid "Alert before the due date (days)"
+msgstr "Alerte avant l'échéance (jours)"
+
+msgid "All measuring equipment"
+msgstr "Tous les équipements de mesure"
+
+msgid "Calibration"
+msgstr "Étalonnage"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Laboratoire d'étalonnage, ou la personne qui a fait la vérification."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Étalonnage du %s : résultat non conforme."
+
+msgid "Calibration plan"
+msgstr "Plan d'étalonnage"
+
+msgid "Calibration plan saved."
+msgstr "Plan d'étalonnage enregistré."
+
+msgid "Calibration recorded."
+msgstr "Étalonnage enregistré."
+
+msgid "Calibrations and verifications"
+msgstr "Étalonnages et vérifications"
+
+msgid "Certificate reference"
+msgstr "Référence du certificat"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Certificat : %s"
+
+msgid "Check the validity of the measurements made with this equipment since its last conforming calibration."
+msgstr "Vérifiez la validité des mesures faites avec cet équipement depuis son dernier étalonnage conforme."
+
+msgid "Conforming"
+msgstr "Conforme"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Vide : date plus la périodicité du plan."
+
+msgid "Equipment due for calibration"
+msgstr "Équipements à étalonner"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Remplissez le plan ci-dessous pour suivre ses étalonnages."
+
+msgid "First due date"
+msgstr "Première échéance"
+
+msgid "Follow as measuring equipment"
+msgstr "Suivre comme équipement de mesure"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Indiquez une première échéance ou enregistrez un étalonnage."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Indiquez la date de l'étalonnage (aujourd'hui ou avant)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr "ISO 9001, exigence 7.1.5 (ressources pour la surveillance et la mesure)"
+
+msgid "Last calibration"
+msgstr "Dernier étalonnage"
+
+msgid "Lists the measuring equipment of your entities with the due date of its next calibration or verification: overdue, due soon, up to date. An asset of the inventory becomes measuring equipment when it has a calibration plan, set on its Calibration tab."
+msgstr "Liste les équipements de mesure de vos entités avec l'échéance de leur prochain étalonnage ou de leur prochaine vérification : en retard, bientôt dû, à jour. Un matériel du parc devient un équipement de mesure quand il a un plan d'étalonnage, réglé dans son onglet Étalonnage."
+
+msgid "Measuring equipment"
+msgstr "Équipements de mesure"
+
+msgid "Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and verifications to show that its measurements can be trusted. All measuring equipment is listed, by due date, in the Quality section."
+msgstr "Équipement de mesure (ISO 9001, exigence 7.1.5) : enregistrez ses étalonnages et vérifications pour montrer que ses mesures sont fiables. Tous les équipements de mesure sont listés, par échéance, dans la rubrique Qualité."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Équipement de mesure non conforme : %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Équipement de mesure à étalonner"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Équipement de mesure : %s"
+
+msgid "Next due date"
+msgstr "Prochaine échéance"
+
+msgid "No calibration recorded yet."
+msgstr "Aucun étalonnage enregistré pour l'instant."
+
+msgid "No measuring equipment with this status."
+msgstr "Aucun équipement de mesure dans ce statut."
+
+msgid "No measuring equipment yet."
+msgstr "Aucun équipement de mesure pour l'instant."
+
+msgid "Nonconformity created"
+msgstr "Non-conformité créée"
+
+msgid "Nonconformity created."
+msgstr "Non-conformité créée."
+
+msgid "Not conforming"
+msgstr "Non conforme"
+
+msgid "Not conforming: do not use"
+msgstr "Non conforme : ne pas utiliser"
+
+msgid "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
+msgstr "Ouvrez l'onglet Étalonnage d'un périphérique, d'un matériel réseau, d'un ordinateur ou d'un équipement passif, réglez la périodicité et le délai d'alerte, puis enregistrez chaque étalonnage avec son résultat et son certificat (un document du matériel). Un résultat non conforme propose de créer une non-conformité. La tâche automatique prévient le responsable avant l'échéance. Rien n'est modifié automatiquement dans le parc."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Facultatif : ensuite chaque étalonnage fixe le suivant."
+
+msgid "Performed by"
+msgstr "Réalisé par"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Réalisé par : %s"
+
+msgid "Periodicity"
+msgstr "Périodicité"
+
+msgid "Periodicity (months)"
+msgstr "Périodicité (mois)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Qualité (ISO 9001)"
+
+msgid "Quality, ISO 9001 (measuring equipment and calibration, nonconforming outputs, customer satisfaction)"
+msgstr "Qualité, ISO 9001 (équipements de mesure et étalonnage, éléments de sortie non conformes, satisfaction du client)"
+
+msgid "Record a calibration or a verification"
+msgstr "Enregistrer un étalonnage ou une vérification"
+
+msgid "Remove this calibration"
+msgstr "Retirer cet étalonnage"
+
+msgid "Responsible"
+msgstr "Responsable"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Responsable de l'équipement de mesure"
+
+msgid "Result not conforming: check the measurements made since the last calibration, then create a nonconformity to follow up the impact."
+msgstr "Résultat non conforme : vérifiez les mesures faites depuis le dernier étalonnage, puis créez une non-conformité pour en suivre l'impact."
+
+msgid "Result of the last calibration"
+msgstr "Résultat du dernier étalonnage"
+
+msgid "Show all"
+msgstr "Tout afficher"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Ne plus suivre comme équipement de mesure (supprime l'historique)"
+
+msgid "This asset is not followed as measuring equipment: it has no calibration plan."
+msgstr "Ce matériel n'est pas suivi comme équipement de mesure : il n'a pas de plan d'étalonnage."
+
+#, php-format
+msgid "To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr "Pour en ajouter un, ouvrez un matériel du parc (%s), puis son onglet Étalonnage."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Prévient avant l'échéance de l'étalonnage d'un équipement de mesure"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Alerte %d jour avant"
+msgstr[1] "Alerte %d jours avant"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "Tous les %d mois"
+msgstr[1] "Tous les %d mois"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "dans %d jour"
+msgstr[1] "dans %d jours"

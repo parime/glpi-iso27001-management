@@ -1,0 +1,101 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1507 (lot 4) : équipements de surveillance et de mesure à échéance (ISO 9001, 7.1.5), dans les
+   entités de la personne. Voir front/calibrationplan.php et GlpiPlugin\Grcmanager\CalibrationPlan::dueList(). #}
+<div id="grc-calibration-due">
+   {# Une carte par statut : elle filtre la liste. #}
+   <div class="row row-cards mb-3">
+      {% for key, label in labels %}
+         {% set style = styles[key] %}
+         <div class="col-sm-6 col-lg">
+            <a class="card card-sm card-link text-reset{% if status == key %} border-primary{% endif %}" href="{{ url }}?status={{ key|url_encode }}"{% if status == key %} aria-current="page"{% endif %}>
+               <div class="card-body d-flex align-items-center">
+                  <span class="badge bg-{{ style.color }}-subtle text-{{ style.color }}-emphasis me-2 fs-3"><i class="ti {{ style.icon }}" aria-hidden="true"></i></span>
+                  <div>
+                     <div class="fw-bold fs-3" id="grc-calibration-count-{{ key }}">{{ counts[key] }}</div>
+                     <div class="small">{{ label }}</div>
+                  </div>
+               </div>
+            </a>
+         </div>
+      {% endfor %}
+   </div>
+
+   <div class="card">
+      <div class="card-header d-flex align-items-center">
+         <h3 class="card-title mb-0"><i class="ti ti-ruler-measure me-2" aria-hidden="true"></i>{{ status == '' ? __('All measuring equipment', 'grcmanager') : labels[status] }}</h3>
+         {% if status != '' %}
+            <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ url }}"><i class="ti ti-filter-off me-1" aria-hidden="true"></i>{{ __('Show all', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <p class="text-muted mb-1">{{ status == '' ? __('No measuring equipment yet.', 'grcmanager') : __('No measuring equipment with this status.', 'grcmanager') }}</p>
+            {% if status == '' and itemtypes is not empty %}
+               <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('To add one, open an asset of the inventory (%s), then its Calibration tab.', 'grcmanager')|format(itemtypes|join(', ')) }}</p>
+            {% endif %}
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table mb-0" id="grc-calibration-due-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Measuring equipment', 'grcmanager') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Status') }}</th>
+                     <th>{{ __('Due date', 'grcmanager') }}</th>
+                     <th>{{ __('Last calibration', 'grcmanager') }}</th>
+                     <th>{{ __('Periodicity', 'grcmanager') }}</th>
+                     <th>{{ __('Responsible', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td><a href="{{ row.asset_url }}">{{ row.asset }}</a><div class="text-muted small">{{ row.type }}</div></td>
+                        <td>{{ row.entity }}</td>
+                        <td><span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span></td>
+                        <td>
+                           {% if row.next_due %}
+                              {{ row.next_due|formatted_date }}
+                              <div class="text-muted small">
+                                 {% if row.days_left < 0 %}
+                                    {{ _n('%d day late', '%d days late', -row.days_left, 'grcmanager')|format(-row.days_left) }}
+                                 {% else %}
+                                    {{ _n('in %d day', 'in %d days', row.days_left, 'grcmanager')|format(row.days_left) }}
+                                 {% endif %}
+                              </div>
+                           {% else %}
+                              -
+                           {% endif %}
+                        </td>
+                        <td>
+                           {% if row.last_date %}
+                              {{ row.last_date|formatted_date }}
+                              <div><span class="badge bg-{{ row.result_style.color }}-subtle text-{{ row.result_style.color }}-emphasis"><i class="ti {{ row.result_style.icon }} me-1" aria-hidden="true"></i>{{ row.result_label }}</span></div>
+                           {% else %}
+                              <span class="text-muted">{{ __('Never', 'grcmanager') }}</span>
+                           {% endif %}
+                        </td>
+                        <td>{{ _n('%d month', '%d months', row.periodicity, 'grcmanager')|format(row.periodicity) }}</td>
+                        <td>{{ row.responsible ?: '-' }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>
