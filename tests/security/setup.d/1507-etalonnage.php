@@ -5,9 +5,9 @@
  * tests/security/setup.php, lu par access-matrix.d/1507-etalonnage.sh et xss-check.d/1507-etalonnage.sh.
  *
  * - plan d'étalonnage du « PC securite A » (entité A) avec un étalonnage, et du « PC securite B » ;
- * - iso-qualite : rubrique « Qualité » complète, accès ISO 9001, lecture des ordinateurs, entité A ;
- * - iso-qualite-sans-norme : même rubrique, sans l'accès à ISO 9001 ;
- * - iso-sans-qualite : accès ISO 9001 et droit commun, sans la rubrique « Qualité ».
+ * - iso-etalonnage : rubrique « Qualité » complète, accès ISO 9001, lecture des ordinateurs, entité A ;
+ * - iso-etalonnage-sans-norme : même rubrique, sans l'accès à ISO 9001 ;
+ * - iso-etalonnage-sans-rubrique : accès ISO 9001 et droit commun, sans la rubrique « Qualité ».
  * La norme ISO 9001 reste inactive dans le jeu de données : le fragment de la matrice l'active le temps
  * de ses contrôles. Rien n'est créé au second passage : plans, profils et comptes sont retrouvés.
  */
@@ -48,16 +48,20 @@ $quality1507 = static function (array $granted): array {
 
     return $granted + $rights;
 };
-$ids['user_quality'] = $userId('iso-qualite', $a, $profileId('Securite ISO - qualite', $quality1507([
+$ids['user_quality'] = $userId('iso-etalonnage', $a, $profileId('Securite ISO - qualite', $quality1507([
     SectionRights::QUALITY  => ALLSTANDARDRIGHT,
     StandardRights::ISO9001 => READ,
 ])));
 $ids['user_quality_no_standard'] = $userId(
-    'iso-qualite-sans-norme',
+    'iso-etalonnage-sans-norme',
     $a,
     $profileId('Securite ISO - qualite sans norme', $quality1507([SectionRights::QUALITY => ALLSTANDARDRIGHT]))
 );
-$ids['user_no_quality'] = $userId('iso-sans-qualite', $a, $profileId('Securite ISO - sans qualite', $quality1507([
-    StandardRights::ISO9001 => READ,
-    Installer::RIGHT_NAME   => ALLSTANDARDRIGHT,
-])));
+$ids['user_no_quality'] = $userId(
+    'iso-etalonnage-sans-rubrique',
+    $a,
+    $profileId('Securite ISO - sans qualite', $quality1507([
+        StandardRights::ISO9001 => READ,
+        Installer::RIGHT_NAME   => ALLSTANDARDRIGHT,
+    ]))
+);

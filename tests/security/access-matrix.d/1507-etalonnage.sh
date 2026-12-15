@@ -5,8 +5,9 @@
 #   n'apparait pas ;
 # - le super-admin active ISO 9001 : la liste et l'onglet s'ouvrent ; puis trois profils ouvrent leur
 #   session (fragment setup.d/1507-etalonnage.php) :
-#   iso-qualite (rubrique Qualite + ISO 9001, entite A) : liste de A seulement, onglet, saisie ;
-#   iso-qualite-sans-norme (sans l'acces a ISO 9001) et iso-sans-qualite (sans la rubrique) : refus.
+#   iso-etalonnage (rubrique Qualite + ISO 9001, entite A) : liste de A seulement, onglet, saisie ;
+#   iso-etalonnage-sans-norme (sans l'acces a ISO 9001) et iso-etalonnage-sans-rubrique (sans la
+#   rubrique) : refus.
 # Les normes du jeu de donnees (SMSI et RGPD) sont remises a la fin.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
 # shellcheck source=../section-only-profile.sh
@@ -40,7 +41,7 @@ case $ROLE in
     calibration_admin_jar=$JAR
     JAR=$(mktemp)
 
-    expect "etalonnage, profil qualite : connexion" 0 "$(section_only_login iso-qualite; echo $?)"
+    expect "etalonnage, profil qualite : connexion" 0 "$(section_only_login iso-etalonnage; echo $?)"
     list=$(body "$CALIBRATION_LIST")
     expect "etalonnage, profil qualite : liste" 200 "$(code "$CALIBRATION_LIST")"
     contains "etalonnage, profil qualite : equipement de A" "PC securite A" oui "$list"
@@ -56,7 +57,7 @@ case $ROLE in
     expect "etalonnage, profil qualite : plan de A enregistre" 302 \
       "$(code -d "$plan_a&_glpi_csrf_token=$(csrf)" "$CALIBRATION_FORM")"
 
-    expect "etalonnage, sans norme : connexion" 0 "$(section_only_login iso-qualite-sans-norme; echo $?)"
+    expect "etalonnage, sans norme : connexion" 0 "$(section_only_login iso-etalonnage-sans-norme; echo $?)"
     expect "etalonnage, sans norme : liste refusee" 403 "$(code "$CALIBRATION_LIST")"
     contains "etalonnage, sans norme : pas d'onglet" "grc-calibration-tab" non \
       "$(tab Computer "$CALIBRATION_TAB" "$(id computer_A)")"
@@ -64,7 +65,7 @@ case $ROLE in
       "$(code -d "itemtype=Computer&items_id=$(id computer_A)&save_plan=1&_glpi_csrf_token=$(csrf)" \
         "$CALIBRATION_FORM")"
 
-    expect "etalonnage, sans rubrique : connexion" 0 "$(section_only_login iso-sans-qualite; echo $?)"
+    expect "etalonnage, sans rubrique : connexion" 0 "$(section_only_login iso-etalonnage-sans-rubrique; echo $?)"
     expect "etalonnage, sans rubrique : liste refusee" 403 "$(code "$CALIBRATION_LIST")"
     contains "etalonnage, sans rubrique : pas d'onglet" "grc-calibration-tab" non \
       "$(tab Computer "$CALIBRATION_TAB" "$(id computer_A)")"
