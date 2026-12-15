@@ -43,8 +43,12 @@ final class CalibrationRules
     public const STATUS_OK = 'ok';
     public const STATUS_DUE_SOON = 'due_soon';
     public const STATUS_OVERDUE = 'overdue';
+    /** Dernier étalonnage non conforme : l'équipement ne doit pas servir tant qu'il n'est pas repris. */
+    public const STATUS_NONCONFORMING = 'nonconforming';
 
-    public const STATUSES = [self::STATUS_OVERDUE, self::STATUS_DUE_SOON, self::STATUS_OK, self::STATUS_NONE];
+    public const STATUSES = [
+        self::STATUS_NONCONFORMING, self::STATUS_OVERDUE, self::STATUS_DUE_SOON, self::STATUS_OK, self::STATUS_NONE,
+    ];
 
     public const DEFAULT_PERIODICITY = 12;
     public const MAX_PERIODICITY = 120;
@@ -127,9 +131,15 @@ final class CalibrationRules
         return self::nextDue($date, $months);
     }
 
-    /** Statut de l'équipement le jour $today : en retard, bientôt dû (dans le délai d'alerte), à jour. */
-    public static function status(?string $nextDue, string $today, int $alertDays): string
+    /**
+     * Statut de l'équipement le jour $today : non conforme (dernier résultat), en retard, bientôt dû
+     * (dans le délai d'alerte), à jour.
+     */
+    public static function status(?string $nextDue, string $today, int $alertDays, string $lastResult = ''): string
     {
+        if ($lastResult === self::RESULT_NONCONFORMING) {
+            return self::STATUS_NONCONFORMING;
+        }
         $nextDue = self::date($nextDue);
         if ($nextDue === null) {
             return self::STATUS_NONE;
@@ -187,6 +197,7 @@ final class CalibrationRules
     public static function statusStyle(string $status): array
     {
         return match ($status) {
+            self::STATUS_NONCONFORMING => ['color' => 'red', 'icon' => 'ti-circle-x'],
             self::STATUS_OVERDUE  => ['color' => 'red', 'icon' => 'ti-alert-octagon'],
             self::STATUS_DUE_SOON => ['color' => 'orange', 'icon' => 'ti-clock-exclamation'],
             self::STATUS_OK       => ['color' => 'green', 'icon' => 'ti-circle-check'],

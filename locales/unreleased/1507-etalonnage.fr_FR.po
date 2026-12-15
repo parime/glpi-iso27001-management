@@ -118,6 +118,9 @@ msgstr "Non-conformité créée."
 msgid "Not conforming"
 msgstr "Non conforme"
 
+msgid "Not conforming: do not use"
+msgstr "Non conforme : ne pas utiliser"
+
 msgid "Open the Calibration tab of a peripheral, network device, computer or passive equipment, set the periodicity and the alert delay, then record each calibration with its result and certificate (a document of the asset). A result not conforming offers to create a nonconformity. The automatic task warns the responsible person before the due date. Nothing is changed automatically in the inventory."
 msgstr "Ouvrez l'onglet Étalonnage d'un périphérique, d'un matériel réseau, d'un ordinateur ou d'un équipement passif, réglez la périodicité et le délai d'alerte, puis enregistrez chaque étalonnage avec son résultat et son certificat (un document du matériel). Un résultat non conforme propose de créer une non-conformité. La tâche automatique prévient le responsable avant l'échéance. Rien n'est modifié automatiquement dans le parc."
 

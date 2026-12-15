@@ -20,8 +20,9 @@ standard): scales, thermometers, analysers, test benches...
    linked to ISO 9001, with requirement 7.1.5, to check the measurements made since the last
    conforming calibration.
 
-The **Quality (ISO 9001) > Measuring equipment** page lists the equipment of your entities, overdue
-first, then due soon, up to date and without a due date; one card per status filters the list. The
+The **Quality (ISO 9001) > Measuring equipment** page lists the equipment of your entities: the
+equipment whose last calibration is **Not conforming: do not use** first, then overdue, due soon, up
+to date and without a due date; one card per status filters the list. The
 **calibrationdue** automatic task warns daily the person responsible for equipment that enters the
 alert delay or becomes overdue, then once a month while it stays so. The email only goes to people
 who have the **Quality** section and access to ISO 9001 in the entity of the equipment; other

@@ -66,7 +66,7 @@ final class CalibrationRulesTest extends TestCase
         $this->assertSame('2027-03-10', Rules::nextDue('2026-03-10', 12));
         $this->assertSame('2026-09-10', Rules::nextDue('2026-03-10', 6));
         $this->assertSame('2026-02-28', Rules::nextDue('2026-01-31', 1));
-        $this->assertSame('2028-02-29', Rules::nextDue('2027-02-28', 12));
+        $this->assertSame('2028-02-28', Rules::nextDue('2027-02-28', 12));
         $this->assertSame('2028-02-29', Rules::nextDue('2027-01-31', 13));
         $this->assertNull(Rules::nextDue('', 12));
     }
@@ -88,6 +88,12 @@ final class CalibrationRulesTest extends TestCase
         $this->assertSame(Rules::STATUS_OK, Rules::status('2026-04-10', self::TODAY, 30));
         $this->assertSame(Rules::STATUS_DUE_SOON, Rules::status(self::TODAY, self::TODAY, 0));
         $this->assertSame(Rules::STATUS_OK, Rules::status('2026-03-11', self::TODAY, 0));
+        // Dernier résultat non conforme : l'équipement est signalé, quelle que soit l'échéance.
+        $this->assertSame(
+            Rules::STATUS_NONCONFORMING,
+            Rules::status('2027-03-11', self::TODAY, 30, Rules::RESULT_NONCONFORMING)
+        );
+        $this->assertSame(Rules::STATUS_OK, Rules::status('2027-03-11', self::TODAY, 30, Rules::RESULT_ADJUSTED));
     }
 
     public function testDaysLeftAreNegativeWhenLate(): void

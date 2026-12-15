@@ -21,8 +21,9 @@ de la norme) : balances, thermomètres, analyseurs, bancs de test...
    rattachée à ISO 9001, avec l'exigence 7.1.5, pour vérifier les mesures faites depuis le dernier
    étalonnage conforme.
 
-La page **Qualité (ISO 9001) > Équipements de mesure** liste les équipements de vos entités, en
-retard d'abord, puis bientôt dus, à jour et sans échéance ; une carte par statut filtre la liste. La
+La page **Qualité (ISO 9001) > Équipements de mesure** liste les équipements de vos entités : ceux
+dont le dernier étalonnage est **Non conforme : ne pas utiliser** d'abord, puis en retard, bientôt
+dus, à jour et sans échéance ; une carte par statut filtre la liste. La
 tâche automatique **calibrationdue** prévient chaque jour le responsable d'un équipement qui entre
 dans le délai d'alerte ou passe en retard, puis une fois par mois tant qu'il le reste. Le courriel
 ne part qu'aux personnes qui ont la rubrique **Qualité** et l'accès à ISO 9001 dans l'entité de

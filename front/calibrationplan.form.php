@@ -41,10 +41,12 @@ $plan = CalibrationPlan::forAsset($itemtype, (int) $asset->getID());
 
 if (isset($_POST['save_plan'])) {
     if ($plan === null) {
-        (new CalibrationPlan())->check(-1, CREATE, [
+        // Entité du futur plan : celle du matériel (check() lit le tableau par référence).
+        $input = [
             'entities_id'  => (int) $asset->fields['entities_id'],
             'is_recursive' => (int) ($asset->fields['is_recursive'] ?? 0),
-        ]);
+        ];
+        (new CalibrationPlan())->check(-1, CREATE, $input);
     } else {
         $plan->check((int) $plan->getID(), UPDATE);
     }

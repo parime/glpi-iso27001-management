@@ -218,6 +218,7 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('2026-04-01', $plan->fields['next_due_date']);
         $this->assertSame(CalibrationRules::RESULT_NONCONFORMING, $plan->fields['last_result']);
         $tab = CalibrationPlan::tabData($asset);
+        $this->assertSame(CalibrationRules::STATUS_NONCONFORMING, $tab['plan']['status']);
         $this->assertTrue($tab['records'][0]['needs_nc']);
         $this->assertTrue($tab['can_nc']);
 
@@ -229,6 +230,13 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(CalibrationPlan::CLAUSE, $nc->fields['requirement_reference']);
         $this->assertSame(0, CalibrationPlan::createNonconformity($plan, $bad), 'Une seule non-conformité.');
         $this->assertFalse(CalibrationPlan::tabData($asset)['records'][0]['needs_nc']);
+
+        // L'onglet s'affiche (gabarit compilé), avec le bouton de la non-conformité déjà créée en lien.
+        ob_start();
+        $this->assertTrue(CalibrationPlan::displayTabContentForItem($asset));
+        $html = (string) ob_get_clean();
+        $this->assertStringContainsString('grc-calibration-tab', $html);
+        $this->assertStringContainsString('CERT-1507', $html);
 
         // Retirer le dernier étalonnage rend l'échéance du précédent.
         $this->assertTrue(CalibrationPlan::deleteRecord($plan, $bad));
@@ -271,6 +279,26 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
         $rows = CalibrationPlan::dueList();
         $positions = array_flip(array_column($rows, 'id'));
         $this->assertLessThan($positions[(int) $inB->getID()], $positions[(int) $inA->getID()], 'Retard en tête.');
+
+        // La page de la liste s'affiche (gabarit compilé).
+        $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
+            '@grcmanager/calibration_due_list.html.twig',
+            [
+                'rows' => $rows, 'counts' => CalibrationPlan::counts($rows), 'status' => '',
+                'labels' => CalibrationPlan::statusLabels(), 'url' => CalibrationPlan::getSearchURL(),
+                'styles' => array_map(
+                    static fn (string $key): array => CalibrationRules::statusStyle($key),
+                    array_combine(CalibrationRules::STATUSES, CalibrationRules::STATUSES)
+                ),
+                'itemtypes' => [],
+            ]
+        );
+        $this->assertStringContainsString('Pied a coulisse B', $html);
+
+        // Matériel supprimé définitivement : la ligne disparaît.
+        $gone = $this->plan($this->peripheral($entityA, 'Pied a coulisse C'));
+        $this->assertTrue((new Peripheral())->delete(['id' => (int) $gone->fields['items_id']], true));
+        $this->assertNotContains((int) $gone->getID(), array_column(CalibrationPlan::dueList(), 'id'));
 
         // Type de matériel non lisible : la ligne disparaît.
         $this->grant([Peripheral::$rightname => 0]);
@@ -356,6 +384,28 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
+        // Installation rejouée : tables gardées, notification recréée une seule fois si elle manque.
+        CalibrationTables::install('unsigned', 'utf8mb4', 'utf8mb4_unicode_ci');
+        CalibrationTables::migrate(new \Migration('1.0.0'));
+        $this->assertTrue($DB->tableExists(CalibrationTables::PLANS));
+        $this->assertTrue($DB->tableExists(CalibrationTables::RECORDS));
+        $this->assertSame(
+            [CalibrationPlan::class, NotificationTargetCalibrationPlan::class],
+            CalibrationTables::pluginClasses()
+        );
+        $notification = new \Notification();
+        $rows = $DB->request(['FROM' => 'glpi_notifications', 'WHERE' => ['itemtype' => CalibrationPlan::class]]);
+        foreach ($rows as $row) {
+            $notification->delete(['id' => (int) $row['id']], true);
+        }
+        $template = new \NotificationTemplate();
+        $rows = $DB->request([
+            'FROM' => 'glpi_notificationtemplates', 'WHERE' => ['itemtype' => CalibrationPlan::class],
+        ]);
+        foreach ($rows as $row) {
+            $template->delete(['id' => (int) $row['id']], true);
+        }
+
         CalibrationTables::seedNotification();
         CalibrationTables::seedNotification();
         $where = ['itemtype' => CalibrationPlan::class, 'event' => CalibrationPlan::EVENT];
@@ -365,6 +415,24 @@ final class CalibrationPlanTest extends GrcmanagerIntegrationTestCase
             $this->assertStringContainsString($tag, $template['content_text']);
         }
         $this->assertStringContainsString('##calibration.status##', $template['subject']);
+        $notificationId = (int) $DB->request(['FROM' => 'glpi_notifications', 'WHERE' => $where])->current()['id'];
+        $this->assertSame(1, $DB->request([
+            'FROM'  => 'glpi_notificationtargets',
+            'WHERE' => [
+                'notifications_id' => $notificationId,
+                'items_id'         => NotificationTargetCalibrationPlan::TARGET_RESPONSIBLE,
+            ],
+        ])->count());
+        $templateId = (int) $DB->request([
+            'FROM' => 'glpi_notificationtemplates', 'WHERE' => ['itemtype' => CalibrationPlan::class],
+        ])->current()['id'];
+        $this->assertSame(
+            1 + count(\GlpiPlugin\Grcmanager\Services\Notification\NotificationTemplateDefaults::LANGUAGES),
+            $DB->request([
+                'FROM'  => 'glpi_notificationtemplatetranslations',
+                'WHERE' => ['notificationtemplates_id' => $templateId],
+            ])->count()
+        );
 
         $plan = $this->plan($this->peripheral(), ['next_due_date' => '2026-03-01']);
         $target = NotificationTarget::getInstance($plan, CalibrationPlan::EVENT);

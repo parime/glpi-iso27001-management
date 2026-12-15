@@ -93,7 +93,13 @@ class CalibrationPlan extends CalibrationPlanBase
     /** Issue #1507 : entrée de la rubrique « Qualité (ISO 9001) » (src/Navigation/Section/). */
     public static function getMenuContent()
     {
-        return Menu::withSubPages(self::class, parent::getMenuContent());
+        $menu = parent::getMenuContent();
+        // Un plan se crée depuis l'onglet « Étalonnage » d'un matériel : pas de bouton « Ajouter ».
+        if (is_array($menu)) {
+            unset($menu['links']['add']);
+        }
+
+        return Menu::withSubPages(self::class, $menu);
     }
 
     // ------------------------------------------------------------------
@@ -234,8 +240,8 @@ class CalibrationPlan extends CalibrationPlanBase
     public static function describe(array $fields, string $today): array
     {
         $due = Rules::date($fields['next_due_date'] ?? null);
-        $status = Rules::status($due, $today, (int) ($fields['alert_days'] ?? Rules::DEFAULT_ALERT_DAYS));
         $result = (string) ($fields['last_result'] ?? '');
+        $status = Rules::status($due, $today, (int) ($fields['alert_days'] ?? Rules::DEFAULT_ALERT_DAYS), $result);
         $usersId = (int) ($fields['users_id'] ?? 0);
 
         return [
@@ -753,6 +759,7 @@ class CalibrationPlan extends CalibrationPlanBase
     public static function statusLabels(): array
     {
         return [
+            Rules::STATUS_NONCONFORMING => __('Not conforming: do not use', 'grcmanager'),
             Rules::STATUS_OVERDUE  => __('Overdue', 'grcmanager'),
             Rules::STATUS_DUE_SOON => __('Due soon', 'grcmanager'),
             Rules::STATUS_OK       => __('Up to date', 'grcmanager'),
