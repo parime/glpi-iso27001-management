@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Grcmanager\Services\Readiness;
 
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
  * Issue #619 : parcours de préparation à la certification ISO 27001. Règles pures (sans GLPI) :
@@ -338,6 +339,74 @@ final class CertificationReadinessRules
         ],
         'nonconformities'   => ['phase' => 'act', 'clauses' => '10.2', 'requirements' => ['10.2']],
     ];
+
+    /**
+     * Issue #1566 : étapes propres à ISO 27001 (Déclaration d'applicabilité, exercices de continuité
+     * de l'Annexe A). Les autres suivent la structure harmonisée, commune aux normes certifiables.
+     */
+    public const ISO27001_STEPS = ['soa', 'exercises'];
+
+    /** Issue #1566 : normes qui mènent à une certification (le RGPD n'en a pas). */
+    public const CERTIFIABLE = [
+        StandardRules::ISO27001,
+        StandardRules::ISO9001,
+        StandardRules::ISO14001,
+        StandardRules::ISO45001,
+        StandardRules::TAPA,
+    ];
+
+    /**
+     * Étapes de la préparation de la norme $standard, dans l'ordre du parcours.
+     *
+     * @return list<string>
+     */
+    public static function stepsFor(string $standard): array
+    {
+        return array_values(array_filter(
+            array_keys(self::STEPS),
+            static fn (string $key): bool => $standard === StandardRules::ISO27001
+                || !in_array($key, self::ISO27001_STEPS, true)
+        ));
+    }
+
+    /**
+     * Étapes affichées avec les normes actives $active : celles d'ISO 27001 seulement si elle est
+     * active.
+     *
+     * @param list<string> $active
+     * @return list<string>
+     */
+    public static function visibleSteps(array $active): array
+    {
+        return self::stepsFor(in_array(StandardRules::ISO27001, $active, true) ? StandardRules::ISO27001 : '');
+    }
+
+    /**
+     * Indicateur de chaque norme certifiable active : score et comptes sur ses seules étapes.
+     *
+     * @param array<string, string> $statuses étape => statut
+     * @param list<string> $active
+     * @return array<string, array{score: ?int, color: string, counts: array<string, int>, total: int}>
+     */
+    public static function standardScores(array $statuses, array $active): array
+    {
+        $scores = [];
+        foreach (self::CERTIFIABLE as $standard) {
+            if (!in_array($standard, $active, true)) {
+                continue;
+            }
+            $own = array_values(array_intersect_key($statuses, array_flip(self::stepsFor($standard))));
+            $score = self::score($own);
+            $scores[$standard] = [
+                'score'  => $score,
+                'color'  => self::color($score),
+                'counts' => self::counts($own),
+                'total'  => count($own),
+            ];
+        }
+
+        return $scores;
+    }
 
     /** Périmètre : exigence 4.3 déclarée conforme, ou commencée (statut, document joint). */
     public static function scope(string $declared, int $documents): string

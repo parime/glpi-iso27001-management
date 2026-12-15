@@ -29,3 +29,11 @@
    assessment, SoA, internal audit, management review) are highlighted. Spreading the internal audits
    over the cycle stays in the **multi-year audit programme**.
 8. The settings require the right to modify the plugin; the page stays readable with the read right.
+
+The steps follow the active standards (**General** tab, **Active standards** box). Without
+ISO/IEC 27001, the Statement of Applicability and the continuity exercises are no longer asked for:
+the page keeps the steps of the harmonised structure (scope, context, policy, roles, risks,
+objectives, competence, awareness, internal audit, management review, nonconformities), useful for
+ISO 9001, 14001, 45001 or TAPA. When several certifiable standards are active, one indicator per
+standard is shown under the score, computed on its own steps. GDPR has no indicator: it leads to no
+certification.

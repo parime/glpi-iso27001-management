@@ -58,7 +58,7 @@
       {% for step in phase.steps %}
         <tr>
           <td>{{ step.number }}</td>
-          <td><strong>{{ step.title }}</strong><br>{{ __('ISO 27001 %s', 'grcmanager')|format(step.clauses) }}<br><span class="grc-expected">{{ step.expected }}</span></td>
+          <td><strong>{{ step.title }}</strong><br>{{ (iso27001 ? __('ISO 27001 %s', 'grcmanager') : __('Clause %s', 'grcmanager'))|format(step.clauses) }}<br><span class="grc-expected">{{ step.expected }}</span></td>
           <td><span class="grc-st grc-st-{{ step.status }}">{{ step.style.label }}</span>{% if step.deadline %}<br>{{ __('Advised deadline: %s', 'grcmanager')|format(step.deadline_label) }}{% if step.deadline_state != 'on_track' %} ({{ step.deadline_style.label }}){% endif %}{% endif %}</td>
           <td>
             {% for fact in step.facts %}{{ fact }}<br>{% endfor %}
