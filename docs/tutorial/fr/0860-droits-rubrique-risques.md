@@ -9,7 +9,7 @@ les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ou
    de risques, EBIOS RM, événements de perte)** : **Lecture** pour consulter ; **Création** et
    **Modification** pour coter et traiter les risques ; **Mettre à la corbeille** et **Supprimer
    définitivement** pour le gestionnaire des risques.
-3. Laissez décochées **Gouvernance de la sécurité (SMSI)**, **Sécurité des fournisseurs** et
+3. Laissez décochées **Administration du plugin GRC (réglages)**, **Sécurité des fournisseurs** et
    **Registres sensibles** si le profil ne doit voir que les risques : les registres sensibles
    ouvrent les vulnérabilités du parc, les flux réseau et l'audit de l'Active Directory.
 4. Enregistrez. Les personnes de ce profil voient dans le menu les rubriques **Risques** et
@@ -33,55 +33,75 @@ Pour un auditeur interne, la ligne **Audits** ouvre les audits, le programme d'a
 de preuves des auditeurs et l'échantillonnage de certification ; les constats de certification
 demandent aussi **Non-conformités et amélioration**, et les preuves des mesures **Mesures de sécurité**. Sans la ligne **Personnel et
 sensibilisation**, le programme d'audit montre la qualification de chaque auditeur, sans le détail
-de ses formations. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
-(SMSI)**.
+de ses formations. À la mise à jour, cette ligne reprend les cases de **Administration du plugin GRC
+(réglages)**.
 
 Pour le responsable qualité, la ligne **Non-conformités et amélioration** ouvre les
 non-conformités et leurs actions correctives, le stock d'écarts, les objectifs de sécurité et les
 revues de direction. Sans elle, les constats d'un audit et les non-conformités rattachées à une
 liste de contrôle, à un contrôle physique ou à un test de mesure ne sont plus montrés ailleurs non
-plus. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité (SMSI)**.
+plus. À la mise à jour, cette ligne reprend les cases de **Administration du plugin GRC (réglages)**.
 
 Pour le rédacteur des politiques, la ligne **Politiques et procédures** ouvre les politiques,
 leurs modèles et leurs approbations, les campagnes de prise de connaissance, les procédures
 d'exploitation et les applications approuvées. Les approbateurs et les personnes invitées à prendre
 connaissance d'une politique n'en ont pas besoin. À la mise à jour, cette ligne reprend les cases
-de **Gouvernance de la sécurité (SMSI)**.
+de **Administration du plugin GRC (réglages)**.
 
 Pour la personne qui tient la déclaration d'applicabilité, la ligne **Mesures de sécurité** ouvre
 les mesures de l'Annexe A, le cadrage et les versions de la SoA, les tests et les blocages des
 mesures, les dérogations, les preuves des mesures et le registre d'informations DORA, avec les
-cartes de la SoA du tableau de bord. À la mise à jour, cette ligne reprend les cases de **Gouvernance de la sécurité
-(SMSI)**.
+cartes de la SoA du tableau de bord. À la mise à jour, cette ligne reprend les cases de **Administration du plugin GRC
+(réglages)**.
 
 Pour le responsable de la conformité, la ligne **Réglementations** ouvre la page des référentiels,
 l'évaluation des autres référentiels, les registres nationaux de NIS2 (ReCyF, ACN, DL 125/2025) et
 les référentiels personnalisés, le registre des systèmes d'IA et les homologations, sans l'état
 de la SoA. À la mise à jour, cette ligne reprend les
-cases de **Gouvernance de la sécurité (SMSI)**.
+cases de **Administration du plugin GRC (réglages)**.
 
 Pour l'administrateur des identités, la ligne **Accès et comptes** ouvre les revues des accès, les
 revues périodiques, l'hygiène des comptes, la couverture MFA et le coffre des comptes à privilèges ;
 donnez-lui aussi la lecture des **Utilisateurs**. Les accès aux partages de fichiers demandent en
-plus les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de **Gouvernance
-de la sécurité (SMSI)**.
+plus les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de
+**Administration du plugin GRC (réglages)**.
 
 Pour la DSI et les administrateurs, la ligne **Sécurité du parc** ouvre la rubrique du même nom :
 produits, rapports de scanners, fin de vie, correctifs, durcissement, supervision, sauvegardes,
 surface d'attaque, sécurité physique et développement sécurisé, avec la case **Décider des mises
 en production**. Donnez-leur aussi la lecture des **Ordinateurs**, des **Applications** ou des
 **Changements** selon les écrans. Les vulnérabilités du parc et les flux réseau demandent en plus
-les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de **Gouvernance de
-la sécurité (SMSI)**, décision de mise en production comprise.
+les **Registres sensibles**. À la mise à jour, cette ligne reprend les cases de
+**Administration du plugin GRC (réglages)**, décision de mise en production comprise.
 
 Pour le responsable du SMSI, la ligne **Organisation du SMSI** ouvre le contexte, les exigences
 des clauses 4 à 10, la matrice des responsabilités, le journal des délégations, les contacts
 officiels, les obligations et le centre de confiance. Les contacts officiels montrés dans les plans
 de continuité et les scénarios de crise suivent aussi cette ligne. À la mise à jour, elle reprend
-les cases de **Gouvernance de la sécurité (SMSI)**.
+les cases de **Administration du plugin GRC (réglages)**.
 
 Pour la direction, la ligne **Pilotage** ouvre la maturité, le calendrier de conformité, les
 contrôles de cohérence et la préparation à la certification et à NIS2. Le **Tableau de bord**
 s'ouvre à tout profil qui a au moins une ligne de rubrique : chacun n'y voit que les cartes de ses
 rubriques, et un message explique quand aucune carte ne lui est permise. À la mise à jour, la ligne
-**Pilotage** reprend les cases de **Gouvernance de la sécurité (SMSI)**.
+**Pilotage** reprend les cases de **Administration du plugin GRC (réglages)**.
+
+Les modèles de messages de crise et leurs listes de diffusion ont leur propre ligne, **Modèles de
+messages de crise** : la communication de crise d'un incident les propose à qui peut la mener, mais
+seule cette ligne ouvre la bibliothèque pour la consulter ou la modifier. À la mise à jour, elle
+reprend les cases de **Administration du plugin GRC (réglages)**.
+
+La ligne **Administration du plugin GRC (réglages)** (anciennement « Gouvernance de la sécurité
+(SMSI) ») ne porte plus que :
+
+- les réglages du plugin : page **Configuration** et ses onglets, import et export du fichier de
+  réglages, normes actives, échelles de cotation, profils prêts à l'emploi, et les liens
+  **Réglages** des écrans (activation des référentiels personnalisés, fin de vie, Dependency-Track
+  et SBOM, imports des alertes EDR, délégations et politique des tunnels VPN, avec les droits de
+  GLPI ou de la rubrique qu'ils demandent en plus) ;
+- les écrans sans ligne propre : classification C/I/A des actifs, questionnaires clients et leurs
+  réponses, playbooks de remédiation et leurs étapes ;
+- les notes de ces écrans (cases **Lire les notes** et **Modifier les notes** de la ligne).
+
+Le tableau de bord s'ouvre avec cette ligne ou avec n'importe quelle ligne de rubrique. Ne la
+donnez qu'aux administrateurs du plugin.

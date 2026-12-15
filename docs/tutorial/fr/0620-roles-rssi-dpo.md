@@ -23,3 +23,9 @@ registre des violations affichent le groupe DPO, ses membres et l'adresse géné
 notification **Nouvelles expositions à des fuites de données** (**Configuration >
 Notifications**), ajoutez si besoin les destinataires **Groupe DPO (GRC Manager)**, **Adresse
 générique du DPO (GRC Manager)** ou **Adresse générique du RSSI (GRC Manager)**.
+
+Les rôles proposés suivent les normes actives (onglet **Général**, encadré **Normes actives**) : le
+RSSI avec ISO/IEC 27001, le DPO avec le RGPD, et le **Responsable du système de management** avec
+ISO 9001, ISO 14001, ISO 45001 ou TAPA. Le bouton qui ajoute les fonctions par défaut (page des
+compétences) suit la même règle. Un rôle qui n'est plus proposé garde son groupe et son adresse :
+il revient tel quel si sa norme est réactivée.

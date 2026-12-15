@@ -109,7 +109,8 @@ final class RiskIndicatorListPerformanceTest extends GrcmanagerIntegrationTestCa
                 $globalWithRights[] = $source;
             }
         }
-        self::assertContains('overdue_control_tests', $globalWithRights);
+        // Les tests d'efficacité en retard sont mesurés sur le périmètre du KRI (suite de #1585).
+        self::assertNotContains('overdue_control_tests', $globalWithRights);
         $all = array_keys($byId);
 
         $expected = static function () use ($byId, $parent): array {
@@ -152,6 +153,7 @@ final class RiskIndicatorListPerformanceTest extends GrcmanagerIntegrationTestCa
                 self::assertContains($source, $hidden, 'source globale sans son droit natif : ' . $source);
             }
         }
+        self::assertContains('overdue_control_tests', $hidden, 'source sans son droit natif');
         self::assertContains(RiskIndicator::SOURCE_MANUAL, $sourcesOf($withoutGeneral));
         self::assertContains('risks_above_tolerance', $sourcesOf($withoutGeneral));
         self::assertSame($withoutGeneral, self::visible($all), 'droit général du SMSI retiré');

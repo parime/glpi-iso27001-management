@@ -32,7 +32,7 @@
           <div class="col-12 col-lg-6">
             <div class="border rounded p-3 h-100">
               <h5 class="d-flex align-items-center">
-                <i class="ti {{ role.key == 'dpo' ? 'ti-shield-lock' : 'ti-shield-check' }} me-2"></i>{{ role.label }}
+                <i class="ti {{ role.key == 'dpo' ? 'ti-shield-lock' : (role.key == 'system_manager' ? 'ti-briefcase' : 'ti-shield-check') }} me-2"></i>{{ role.label }}
                 {% if role.group_id > 0 %}
                   <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-check me-1"></i>{{ _n('%d member', '%d members', role.members|length, 'grcmanager')|format(role.members|length) }}</span>
                 {% else %}

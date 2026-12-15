@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
 use Config;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Item;
 
@@ -105,6 +106,8 @@ final class DefaultDashboardService
     {
         foreach ([self::KEY, self::DIRECTION_KEY, self::INCIDENTS_KEY] as $key) {
             (new Dashboard())->delete(['key' => $key], true);
+            // Issue #1563 : un tableau de bord retiré n'a plus de carte déjà proposée.
+            self::rememberSeededCards($key, []);
         }
     }
 
@@ -120,6 +123,9 @@ final class DefaultDashboardService
         // the web UI, which would make the dashboard private to them, see class docblock above).
         // The row is written directly with users_id=0 (same table as Dashboard::save()), then
         // Dashboard::getFromDB()/saveItems() (both public) take over for the items.
+        // Issue #1563 : seules les cartes des normes actives sont placées ; celles d'une norme
+        // activée plus tard sont ajoutées à ce moment-là (jamais encore proposées).
+        $items = StandardCards::offered($items, ActiveStandards::all());
         $exists = (new Dashboard())->getFromDB($key);
         if (!$exists) {
             $DB->insert(Dashboard::getTable(), [
@@ -537,6 +543,8 @@ final class DefaultDashboardService
             $bigNumber('grcmanager_vulnerability_remediation_mean_time', 20, 40, '#11afd0'),
             self::chart('grcmanager_vulnerability_remediation_trend', 'stackedbars', 0, 42, 12, 6),
             self::chart('grcmanager_vulnerability_remediation_overdue_by_level', 'hbar', 12, 42, 12, 6),
+            // Issue #1563 : une rangée par norme active (ISO 9001, 14001, 45001, TAPA, RGPD), y=48 et après.
+            ...StandardCards::defaultItems(ActiveStandards::all()),
         ];
     }
 }
