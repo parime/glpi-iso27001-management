@@ -1,8 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-#: src/ActiveStandards.php
-#, php-format
-msgid "The standard \"%s\" is not active in GRC Manager. Its pages are not offered and its data is kept. An administrator can activate it in the plugin configuration, General tab, \"Active standards\" box."
-msgstr "La norma «%s» no está activa en GRC Manager. Sus páginas no se ofrecen y sus datos se conservan. Un administrador puede activarla en la configuración del plugin, pestaña General, recuadro «Normas activas»."
