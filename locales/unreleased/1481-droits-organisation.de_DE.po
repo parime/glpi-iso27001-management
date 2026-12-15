@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "ISMS organisation (context, clause requirements, responsibilities, delegations, official contacts, obligations, trust center)"
-msgstr "ISMS-Organisation (Kontext, Anforderungen der Abschnitte, Verantwortlichkeiten, Vertretungen, offizielle Kontakte, Verpflichtungen, Trust Center)"

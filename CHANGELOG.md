@@ -7,6 +7,631 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.111.0] - 2026-12-15
+
+### Added
+
+- **Droits par rubrique : accès et comptes** (issue #1481, suite de #1478). Un nouveau droit
+  « Accès et comptes » ouvre les revues des accès, les revues périodiques, l'hygiène des comptes,
+  la couverture de l'authentification multifacteur, les accès aux partages de fichiers et le coffre
+  des comptes à privilèges, avec les cartes des revues du tableau de bord. Les comptes demandent
+  toujours la lecture des utilisateurs, et les partages de fichiers le droit des registres
+  sensibles ; l'audit de l'Active Directory reste un registre sensible. Les responsables d'une
+  revue n'ont toujours besoin d'aucun droit pour y répondre. À la mise à jour, chaque profil reçoit
+  pour ce droit la valeur de son droit commun « Gouvernance de la sécurité (SMSI) » : personne ne
+  gagne ni ne perd un accès. Les personnes déjà connectées doivent se reconnecter.
+
+- **Droits par rubrique : audits** (issue #1481, suite de #1478). Un nouveau droit « Audits » ouvre
+  les audits, le programme d'audit, l'équipe d'audit, les demandes de preuves des auditeurs, les
+  réponses et l'échantillonnage de certification, avec la carte « Audits par statut » du tableau de
+  bord ; les constats de certification demandent en plus la lecture des non-conformités. Un profil
+  qui n'a que ce droit ne voit que les audits. Les preuves des mesures (validités des preuves,
+  dossiers de preuves, règles de couverture) suivent l'élément qui les porte et restent sous le
+  droit commun. À la mise à jour, chaque profil reçoit pour ce droit la valeur de son droit commun
+  « Gouvernance de la sécurité (SMSI) » : personne ne gagne ni ne perd un accès. Les personnes déjà
+  connectées doivent se reconnecter.
+
+- **Droits par rubrique : rubrique « Sécurité des fournisseurs »** (issue #1481, suite de #1478).
+  Un nouveau droit « Sécurité des fournisseurs » ouvre les risques fournisseurs, les évaluations,
+  les questionnaires et leurs modèles, la posture et les signalements des fournisseurs, avec
+  l'onglet sécurité de la fiche fournisseur, les cartes des fournisseurs du tableau de bord et les
+  outils fournisseurs du serveur MCP. Un profil qui n'a que ce droit (avec la lecture des
+  fournisseurs de GLPI) ne voit que cette rubrique du plugin. À la mise à jour, chaque profil reçoit
+  pour ce droit la valeur qu'il avait pour les registres sensibles, que ces écrans exigeaient :
+  personne ne gagne ni ne perd un accès. Le droit « Registres sensibles » garde les vulnérabilités
+  du parc, les flux réseau et l'audit de l'Active Directory. Changer la taille de la matrice des
+  risques demande les droits des risques et des fournisseurs. Les personnes déjà connectées doivent
+  se reconnecter.
+
+- **Droits par rubrique : mesures de sécurité (SoA)** (issue #1481, suite de #1478). Un nouveau
+  droit « Mesures de sécurité » ouvre les mesures de l'Annexe A, le cadrage et les versions de la
+  déclaration d'applicabilité, les tests et les blocages des mesures, les dérogations, les preuves
+  des mesures (dossiers de preuves, règles de couverture, sources de preuves), l'export OSCAL et le
+  registre d'informations DORA, avec les cartes de la SoA, des preuves à renouveler et des tests en
+  retard du tableau de bord. Un profil qui n'a que ce droit ne voit que cette rubrique (et la page
+  des référentiels, qui suit encore le droit des mesures jusqu'au lot « Réglementations »). À la
+  mise à jour, chaque profil reçoit pour ce droit la valeur de son droit commun « Gouvernance de
+  la sécurité (SMSI) » : personne ne gagne ni ne perd un accès. Les personnes déjà connectées
+  doivent se reconnecter.
+
+- **Droits par rubrique : non-conformités et amélioration** (issue #1481, suite de #1478). Un
+  nouveau droit « Non-conformités et amélioration » ouvre les non-conformités et leurs actions
+  correctives, le stock d'écarts, les objectifs de sécurité et leurs mesures, les revues de
+  direction et leurs actions, avec les cartes « Non-conformités ouvertes », « Actions correctives en
+  retard », « Objectifs par statut » et « Revues de direction par statut » du tableau de bord. Un
+  profil qui n'a que ce droit ne voit que cette rubrique. Créer une non-conformité depuis un test de
+  mesure, un audit, une liste de contrôle ou un exercice demande désormais ce droit. À la mise à
+  jour, chaque profil reçoit pour ce droit la valeur de son droit commun « Gouvernance de la
+  sécurité (SMSI) » : personne ne gagne ni ne perd un accès. Les personnes déjà connectées doivent
+  se reconnecter.
+
+- **Droits par rubrique : organisation du SMSI** (issue #1481, suite de #1478). Un nouveau droit
+  « Organisation du SMSI » ouvre le contexte et les parties intéressées, les exigences des clauses
+  4 à 10, la matrice des responsabilités et ses versions, le journal des délégations, les contacts
+  officiels et leurs notifications, les obligations et le centre de confiance. Les contacts
+  officiels montrés dans la continuité, la crise et les exercices suivent ce droit. Les signalements
+  des lanceurs d'alerte gardent leur droit dédié, et les réglages restent sous le droit commun. À la
+  mise à jour, chaque profil reçoit pour ce droit la valeur de son droit commun « Gouvernance de la
+  sécurité (SMSI) » : personne ne gagne ni ne perd un accès. Les personnes déjà connectées doivent
+  se reconnecter.
+
+- **Droits par rubrique : sécurité du parc** (issue #1481, suite de #1478). Un nouveau droit
+  « Sécurité du parc » ouvre la page de la rubrique et la vue sécurité de chaque équipement, les
+  produits et leurs références, les rapports de scanners (et la lecture de Tenable Security
+  Center), la fin de vie du matériel, les correctifs, le durcissement, le cloud, les postes, la
+  journalisation, la supervision, la virtualisation, la gestion des serveurs, les sauvegardes, la
+  messagerie, la surface d'attaque, la sécurité physique, le développement sécurisé (fiches des
+  applications, nomenclatures logicielles, Dependency-Track) et la sécurité du code. La décision de
+  mise en production passe sur ce droit. Les écrans demandent toujours les droits de GLPI qu'ils
+  exigeaient (ordinateurs, applications, changements) ; les vulnérabilités du parc, les flux
+  réseau et la conformité des licences restent des registres sensibles, et les réglages restent
+  sous le droit commun. À la mise à jour, chaque profil reçoit pour ce droit la valeur de son droit
+  commun « Gouvernance de la sécurité (SMSI) », décision de mise en production comprise : personne
+  ne gagne ni ne perd un accès. Les personnes déjà connectées doivent se reconnecter.
+
+- **Droits par rubrique : pilotage et tableau de bord** (issue #1481, suite de #1478). Un nouveau
+  droit « Pilotage » ouvre la maturité et ses campagnes, le calendrier de conformité, les contrôles
+  de cohérence et la préparation à la certification et à NIS2, avec leurs cartes du tableau de
+  bord ; les cartes des obligations suivent le droit « Organisation du SMSI ». La page du tableau de
+  bord s'ouvre désormais à tout profil qui a au moins une rubrique du plugin, avec les seules cartes
+  de ses rubriques ; quand aucune carte ne lui est permise, un message l'explique au lieu d'une
+  grille vide. À la mise à jour, chaque profil reçoit pour le droit « Pilotage » la valeur de son
+  droit commun « Gouvernance de la sécurité (SMSI) » : personne ne perd d'accès. Les personnes déjà
+  connectées doivent se reconnecter.
+
+- **Droits par rubrique : politiques et procédures** (issue #1481, suite de #1478). Un nouveau
+  droit « Politiques et procédures » ouvre les politiques, leurs modèles, leurs versions et leurs
+  approbations, les campagnes de prise de connaissance, les procédures d'exploitation, la
+  couverture des mesures par les politiques et les applications approuvées, avec les cartes
+  « Politiques à revoir » et « Politiques par statut » du tableau de bord. Un profil qui n'a que ce
+  droit ne voit que cette rubrique. Les approbateurs et les personnes invitées à prendre
+  connaissance d'une politique n'ont toujours besoin d'aucun droit. À la mise à jour, chaque profil
+  reçoit pour ce droit la valeur de son droit commun « Gouvernance de la sécurité (SMSI) » :
+  personne ne gagne ni ne perd un accès. Les personnes déjà connectées doivent se reconnecter.
+
+- **Droits par rubrique : réglementations** (issue #1481, suite de #1478). Un nouveau droit
+  « Réglementations » ouvre la page des référentiels, l'évaluation des autres référentiels, les
+  registres ReCyF, ACN et DL 125/2025 et les référentiels personnalisés (et leur import), le registre des systèmes d'IA et les
+  homologations. La page
+  des référentiels ne suit plus le droit des mesures de sécurité. Un profil qui n'a que ce droit
+  ne voit que cette rubrique, sans l'état de la SoA. À la mise à jour, chaque profil reçoit pour ce
+  droit la valeur de son droit commun « Gouvernance de la sécurité (SMSI) » : personne ne gagne ni
+  ne perd un accès. Les personnes déjà connectées doivent se reconnecter.
+
+- **Droits par rubrique : rubrique « Risques »** (issue #1481, suite de #1478). Un nouveau droit
+  « Risques » ouvre les rubriques « Risques » et « Analyses de risques » : registre des risques,
+  risques signalés, appétence, indicateurs de risque, liens de cause à effet, études EBIOS RM,
+  analyses d'impact et événements de perte, avec lecture, création, modification, corbeille et
+  suppression. Il se règle dans Administration > Profils > (profil) > onglet **GRC Manager**. Un
+  profil qui n'a que ce droit ne voit que ces rubriques ; le droit « Registres sensibles » garde les
+  risques fournisseurs, les vulnérabilités du parc, les flux réseau et l'audit de l'Active Directory.
+  À la mise à jour, chaque profil reçoit pour ce droit la valeur qu'il avait pour les registres
+  sensibles, que le registre des risques exigeait : personne ne gagne ni ne perd un accès. Les
+  profils prêts à l'emploi de la gestion des risques reçoivent ce droit à la place des registres
+  sensibles. Les personnes déjà connectées doivent se reconnecter.
+
+- **Vulnérabilités du parc : postes d'un logiciel, avec architecture et adresse IP** (issue #1493,
+  suite de #1492). Le nombre de postes d'une vulnérabilité ou d'une version installée ouvre la
+  liste des postes qui ont le logiciel : version, architecture (`glpi_softwareversions.arch`, lue à
+  part), adresse IP de contact de l'agent d'inventaire (`glpi_agents.remote_addr`, seulement avec
+  le droit de lecture des ordinateurs) et date du dernier inventaire avec l'heure. Exports CSV et
+  PDF avec les mêmes colonnes et les mêmes droits ; seuls les postes des entités actives
+  apparaissent, et les exports sont journalisés.
+
+- **Vulnérabilités du parc : rapport PDF pour la direction** (issue #1493, suite de #1492, mesure
+  A.8.8). Le bouton « Rapport PDF pour la direction » de la page produit un PDF avec le
+  pourcentage d'installations à jour (vert, orange ou rouge selon les seuils de 90 % et 70 %), une
+  phrase sur l'état du parc, les tuiles et l'historique des six derniers mois (détectées,
+  corrigées, encore ouvertes), « Que faire d'abord ? » (dix logiciels, avec la raison et l'échéance
+  CISA), les 10 vulnérabilités les plus graves (les exploitées d'abord) et les logiciels qui
+  demandent une action. Mêmes droits, entités et filtres que la page ; l'export est journalisé.
+
+- **Import d'un registre des traitements rempli dans le modèle de la CNIL** (issue #1494, deuxième
+  partie, RGPD article 30). Nouveau bouton **Importer un registre au format CNIL** sur la liste du
+  registre : le modèle de registre simplifié de la CNIL rempli (`registre-traitement-simplifie.ods`,
+  fichier du 18/02/2020) ou un export au format CNIL de GRC est lu, puis présenté en aperçu ligne
+  par ligne (nouveau, à compléter, identique, non autorisé, avec les valeurs avant et après) ;
+  seules les lignes cochées sont appliquées, sans jamais vider un champ. Coordonnées du
+  responsable, du représentant et du DPO reprises pour l'entité choisie.
+- Sécurité de l'import : droit de modifier le registre exigé, entité vérifiée, fichier OpenDocument
+  seulement et borné (5 Mo, taux de compression, nombre d'onglets, de lignes et de colonnes), XML
+  lu sans DOCTYPE ni entités et sans accès réseau, fichier jamais conservé ; chaque application
+  est inscrite au journal d'audit.
+
+- **Registre des traitements au format du modèle de la CNIL** (issue #1494, première partie,
+  RGPD article 30). Nouvel export **Export au format CNIL (ODS)** sur la liste du registre : même
+  présentation que le modèle de registre simplifié de la CNIL (`registre-traitement-simplifie.ods`,
+  fichier du 18/02/2020, https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement),
+  avec l'onglet « Liste des traitements » et une fiche de registre par traitement. Classeur
+  OpenDocument généré sans bibliothèque tierce, cellules en texte seulement et neutralisées contre
+  les formules ; export horodaté et inscrit au journal d'audit, limité aux entités et aux droits de
+  la personne.
+- **Responsable de traitement, représentant et DPO par entité** : nouveau cadre de l'onglet
+  Personnes et politiques de la configuration, suivant le droit du registre des traitements
+  (lecture pour voir, modification pour enregistrer, entités de la session seulement), journalisé ;
+  une entité sans coordonnées reprend celles de l'entité parente. Ces coordonnées figurent en tête
+  de l'export PDF et de l'export au format CNIL.
+- **Sous-finalités** et **documentation des garanties de transfert** sur la fiche d'un traitement
+  (champs du modèle de la CNIL), dans la recherche et les exports PDF et CSV.
+
+- **Reprise du registre des traitements tenu dans dporegister ou gdprropa** (issue #1494, dernière
+  partie). Sur la page d'import du registre, nouveau cadre **Reprendre le registre d'un autre
+  plugin** : les traitements de l'entité choisie sont lus dans les tables de DPO Register ou de GDPR
+  Records of Processing Activities (schéma de leur code officiel, gdprropa 1.0.3), en lecture seule,
+  puis présentés dans le même aperçu ligne par ligne que l'import CNIL. Repris : finalités, bases
+  légales, catégories de données et données sensibles, durées de conservation, destinataires,
+  transferts hors UE, personnes concernées, mesures de sécurité, responsables conjoints, logiciels et
+  fournisseurs reliés, DPO et représentant de l'entité. Droit de modifier le registre et droit de
+  lecture du plugin source exigés, entité vérifiée, application journalisée.
+
+- **Référentiels personnalisés : niveau « Conforme + »** (issue #1500). L'auto-évaluation d'une exigence propose un quatrième niveau, « Conforme + », pour les référentiels de maturité qui distinguent les mesures qui dépassent l'exigence. Il a son badge sur la fiche du référentiel et compte comme conforme dans le taux d'auto-évaluation et dans l'évaluation par référentiel (Réglementations). Les statuts existants ne changent pas.
+
+- **Référentiels personnalisés : auto-évaluation par entité** (issue #1500). Le référentiel et ses exigences restent communs (un seul import, un seul réimport à chaque nouvelle édition), mais chaque entité peut tenir sa propre auto-évaluation, sur le modèle de la SoA par entité. Sur la fiche du référentiel, un encadré indique l'évaluation suivie par l'entité active ; le bouton « Créer l'évaluation de cette entité » la crée à partir de celle de l'entité parente (exigences non applicables et leur justification reprises, le reste à évaluer sur place). Une sous-entité suit sa parente tant qu'elle n'a pas la sienne. Une évaluation n'est modifiable que par un profil qui a accès à son entité. Le taux de la fiche, la liste des référentiels et l'évaluation par référentiel suivent l'entité active, et Tableau de bord > Périmètres affiche le taux d'auto-évaluation de chaque référentiel personnalisé activé, par entité. Aucune migration de données : l'évaluation existante devient celle de l'entité racine, et rien ne change pour une instance à une seule entité.
+
+- **Onglet « Normes » des objets communs** (issue #1529, dernière partie). Sur un audit, une
+  non-conformité, un objectif, une revue de direction ou une politique, l'onglet « Normes » permet
+  de rattacher l'objet aux normes que gère la personne. Seules les normes auxquelles son profil a
+  accès peuvent être cochées ; les autres normes de l'objet restent affichées et inchangées.
+  Retirer la dernière norme d'un objet rattaché est refusé : sans norme, il deviendrait visible de
+  tout profil. Matrice d'accès avec un profil qualité seul, un profil SMSI seul et un DPO seul.
+
+- **Droits par norme** (issue #1529, première partie). L'onglet GRC Manager des profils propose
+  une case « Accès » par norme active (ISO 27001, ISO 9001, ISO 14001, ISO 45001, TAPA ; le RGPD
+  garde son droit). Elle limite le profil aux écrans et aux données des normes auxquelles il a
+  accès ; ce qu'il peut y faire suit toujours les droits des rubriques. La Déclaration
+  d'applicabilité (cadrage, approbations, cartes du tableau de bord) demande désormais l'accès au
+  SMSI en plus du droit des mesures ; sans lui, ses pages répondent par un message qui nomme la
+  norme. Un approbateur désigné garde l'accès à ses versions à approuver. À la mise à jour, chaque
+  profil qui avait déjà un accès au module reçoit l'accès au SMSI, et aucune autre norme (le
+  Super-Admin les reçoit toutes) : personne ne gagne ni ne perd un accès.
+
+- **Objets communs filtrés par norme** (issue #1529, deuxième partie). Les audits,
+  non-conformités, objectifs, revues de direction et politiques peuvent être rattachés à une ou
+  plusieurs normes. Un objet rattaché n'est lu, modifié ou supprimé que par un profil qui a accès à
+  une de ses normes, en plus du droit de sa rubrique ; un objet sans rattachement reste visible de
+  tout profil qui a accès à au moins une norme (une installation ISO 9001 seule voit ainsi tous ses
+  objets). Le filtre s'applique aux fiches, aux listes et recherches, et aux cartes du tableau de
+  bord (audits par statut, non-conformités ouvertes, actions en retard). Un profil sans accès à
+  aucune norme ne voit plus ces écrans. Aucun objet existant n'est rattaché : rien ne change à la
+  mise à jour.
+
+- **Normes actives** (issue #1531, première partie). L'onglet **Général** de la configuration du
+  plugin propose une case par système de management : ISO/IEC 27001 (SMSI), ISO 9001 (qualité),
+  ISO 14001 (environnement), ISO 45001 (santé et sécurité au travail), TAPA (sûreté de la chaîne
+  logistique) et RGPD (protection des données personnelles). Le réglage vaut pour toute
+  l'installation ; au moins une norme reste active, et l'enregistrement est refusé sinon. Aucune
+  donnée n'est supprimée quand une norme est désactivée. À la mise à jour, rien ne change : le SMSI
+  reste actif, et le RGPD aussi si son registre (traitements, demandes, violations, analyses
+  d'impact) contient déjà une fiche. Les effets d'une norme inactive sur les menus, pages et
+  tableaux de bord arrivent dans les parties suivantes.
+
+- **Norme RGPD désactivable** (issue #1531, deuxième partie). Quand le RGPD n'est pas coché dans
+  les normes actives (onglet **Général** de la configuration du plugin), la rubrique « Vie privée
+  (RGPD) » et ses écrans (registre des traitements, demandes des personnes concernées, violations de
+  données, analyses d'impact, transferts hors EEE, sous-traitants ultérieurs) ne sont plus proposés :
+  menu, onglets des autres fiches, recherches, « Mon espace » et liens des autres modules. Leurs
+  pages répondent par un message clair qui nomme la norme et indique où l'activer (avec un lien vers
+  le réglage pour qui peut le modifier). Le droit « Protection des données personnelles » n'est plus
+  affiché dans l'onglet GRC Manager des profils, sans être modifié. Aucune donnée n'est supprimée :
+  réactiver le RGPD retrouve tout. Le menu est recalculé aussitôt pour l'administrateur qui change
+  le réglage, à la prochaine connexion pour les autres.
+
+- **GRC sans le SMSI** (issue #1531, troisième partie). Quand ISO/IEC 27001 n'est pas une norme
+  active (ISO 9001 seule, par exemple) : le cadrage et les approbations de la Déclaration
+  d'applicabilité ne sont plus proposés et leurs pages répondent par un message clair ; la liste de
+  démarrage de l'administrateur ne demande plus de cadrer la SoA ; les libellés propres au SMSI
+  deviennent neutres (droit commun « Administration du plugin GRC (réglages) » dans l'onglet des
+  profils et les profils prêts à l'emploi, vue « Vue d'ensemble » du tableau de bord, rubrique
+  « Organisation du système de management »). Le menu « GRC & Conformité » garde son nom, déjà
+  neutre. Les modules communs (risques, mesures, audits, non-conformités, documents) restent
+  proposés. Rien ne change tant qu'ISO 27001 est active.
+
+- **Domaines UPN autorisés pour le suivi MFA d'Entra ID** (issue #1544). Le réglage du connecteur
+  Microsoft Entra ID (configuration du plugin, onglet Connecteurs) accepte une liste de domaines UPN.
+  Seuls les comptes dont l'UPN se termine exactement par l'un d'eux sont lus et comptés dans les
+  indicateurs MFA : un locataire partagé entre plusieurs sociétés ne mélange plus les périmètres.
+  La casse est ignorée ; un sous-domaine doit être listé à part. Les comptes déjà importés d'autres
+  domaines ne comptent plus dans les indicateurs, et la lecture indique combien de comptes ont été
+  écartés. Liste vide : tout le locataire, comme avant.
+
+- **Filtre par norme sur tous les lecteurs des objets communs** (issue #1592, suite de #1529).
+  Les audits, non-conformités, objectifs, revues de direction et politiques rattachés à une norme
+  n'apparaissent plus, pour un profil qui n'y a pas accès, dans les autres cartes du tableau de bord
+  (revues de direction, politiques, objectifs), dans **Mon espace** et son récapitulatif par
+  courriel, dans le rapport PDF du programme d'audit, la matrice du programme d'audit, le dossier de
+  revue de direction (PDF et PowerPoint) et les outils de l'assistant (MCP). Les rappels par
+  courriel (action corrective en retard, revue de politique due, preuve d'audit déposée) ne partent
+  qu'aux personnes dont un profil donne accès à l'une des normes de l'objet. Un objet sans
+  rattachement reste traité comme avant ; les demandes adressées à une personne désignée (lecture
+  d'une politique, approbation, preuve à fournir) ne changent pas.
+
+- **Filtre par norme dans les calculs agrégés** (issue #1598, suite de #1592). Le score de
+  maturité, la préparation NIS2 (et les étapes de la préparation ISO 27001 qu'elle reprend), le
+  contrôle de cohérence et le stock des écarts ne comptent plus, pour un profil qui n'y a pas accès,
+  les audits, non-conformités, objectifs, revues de direction et politiques rattachés à une autre
+  norme. Un objet sans rattachement reste compté pour tout profil qui a au moins une norme. Les
+  tâches automatiques, hors session, comptent tout comme avant.
+
+- **Droit « Modèles de messages de crise »** (issue #1600). La bibliothèque des modèles de messages
+  de crise et leurs listes de diffusion ont leur propre ligne dans l'onglet GRC Manager des profils.
+  À la mise à jour, chaque profil la reçoit avec les cases de son droit commun : personne ne gagne
+  ni ne perd d'accès.
+
+### Changed
+
+- **Nouvelles CVE lues tout de suite** (issue #1492). Les enregistrements CVE découverts par la
+  recherche du jour sont lus dans la même passe, les plus récents d'abord ; les relectures
+  d'enregistrements déjà connus restent plafonnées.
+
+- **Qualité du code : couverture mesurée sur les tests d'intégration** (issue #1501). SonarQube Cloud
+  reçoit désormais la couverture de la suite d'intégration exécutée sur un vrai GLPI 11, en plus de
+  celle des tests unitaires, et analyse aussi `inc/`, `front/`, `setup.php` et `hook.php`. Aucun
+  changement de comportement du plugin.
+
+- **Qualité du code : tests complémentaires des écrans et des messages** (issue #1513) : nouveaux tests d'intégration pour la sécurité physique (onglets, sites limités aux entités de la session, relance des réévaluations), les plans de continuité (réglages bornés et tracés, préremplissage, onglet du processus), les non-conformités (onglet de l'audit limité aux entités, préremplissage depuis un audit ou un contrôle physique, actions en retard), les messages d'erreur des connecteurs MFA et journaux, les réglages de la couverture des journaux, les imports de référentiels personnalisés, les demandes de preuves d'audit (onglet refusé hors entité, page de la personne désignée, relance) et le connecteur Dependency-Track (droits, tâche automatique, clé jamais exposée). Aucun changement de comportement du plugin.
+
+- **Qualité du code : tests des connecteurs et des appels sortants** (issue #1513). Nouveaux tests
+  d'intégration des blocs de réglages des connecteurs (enregistrement refusé sans le droit de
+  modification, adresses et identifiants invalides refusés, secrets chiffrés en base et jamais
+  réaffichés), du point de passage unique des appels HTTP sortants (adresses déguisées refusées,
+  épinglage sur l'adresse contrôlée, corps envoyé, erreurs de transport), et des ponts en lecture
+  seule vers les plugins Wazuh et assetsign (cloisonnement par entité). Aucun changement de
+  comportement du plugin.
+
+- **Qualité : tests des imports, des exports et des calculs de risques** (issue #1513). Nouveaux
+  tests d'intégration sur l'import des référentiels personnalisés et des profils OSCAL depuis la
+  configuration (droits exigés, analyse expirée ou falsifiée refusée, import tracé dans le journal
+  d'audit), le dossier surveillé des rapports de configuration (chemin hors du dossier des fichiers
+  de GLPI refusé), les actions sur les constats des scanners (fichier avec DTD refusé, rattachement
+  à un ordinateur visible seulement, un ticket par constat), la trajectoire projetée des risques et
+  les règles du registre (pas de clôture sans plan de traitement, pas de déplacement hors des
+  entités de la session). Aucun changement de comportement du plugin.
+
+- **Qualité du code : tests de la mise à jour et des déclarations du plugin** (issue #1513).
+  L'installation rejouée sur une base déjà installée, comme lors d'une mise à jour, est vérifiée :
+  rien n'est dupliqué (droits, notifications, colonnes des listes, tâches planifiées, catalogue des
+  mesures et des exigences), rien de ce que l'organisation a saisi n'est écrasé. Un garde-fou liste
+  les seules pages ouvertes sans session, chacune protégée par son propre jeton, et vérifie que
+  chaque crochet déclaré mène à du code existant. Aucun changement de comportement du plugin.
+- **Qualité du code : cycle complet de désinstallation puis d'installation mesuré** (issues #1501 et
+  #1513). La CI rejoue, après la suite d'intégration, la désinstallation puis l'installation par les
+  fonctions que GLPI appelle (suite PHPUnit « install-cycle », GLPI 11 et 12) : seules les tables à
+  valeur probante (journal d'audit chaîné, empreintes des preuves d'incident) restent après la
+  désinstallation, aucun droit ni tâche planifiée ne subsiste, et l'installation recrée le même
+  schéma. Sa couverture est transmise à SonarQube Cloud.
+
+- **Qualité du code : tests des entrées publiques à jeton et du serveur MCP** (issue #1513).
+  Nouveaux tests d'intégration du serveur MCP (échecs limités par adresse, même avec un jeton
+  valide ; débit limité par jeton ; refus tracés ; outils en lecture seule ; réglages réservés au
+  droit de configuration de GLPI ; jeton montré une seule fois), du canal de signalement anonyme,
+  de la page de confiance et du signalement par les fournisseurs. Aucun changement de comportement
+  du plugin.
+
+- **Qualité du code : tests du portail fournisseur et du questionnaire par fichier** (issue #1513).
+  Nouveaux tests d'intégration du lien sécurisé (jeton gardé par son empreinte et montré une seule
+  fois, révocation, limitation de débit, envois comptés, brouillons relus avant d'entrer dans
+  l'évaluation, pièces rangées sous un nom aléatoire contrôlé) et de l'échange du questionnaire par
+  fichier CSV (fichier d'une autre évaluation refusé, formules neutralisées, rien sur une évaluation
+  terminée, onglets fermés hors du périmètre). Aucun changement de comportement du plugin.
+
+- **Qualité du code : tests des preuves et tableaux de bord, suite** (issue #1513). Nouveaux tests
+  d'intégration des cartes du tableau de bord par entité, des règles du contrôle de cohérence
+  (exclusion mal justifiée, action en retard, dérogation ou preuve expirée, profil sans droit), de
+  l'onglet et de la page des nomenclatures SBOM et VEX, du suivi de la sensibilisation Mantra
+  (entités, droit des données sensibles, tâche automatique) et des sources « protection des postes »
+  et « journalisation » de la vue Sécurité 360°.
+
+- **Qualité du code : tests des connecteurs EDR, des signaux de vulnérabilité et des sources de
+  preuves** (issue #1513). Nouveaux tests d'intégration de l'écran de vérification des alertes ESET
+  PROTECT, Sophos Central et SentinelOne (propositions limitées aux entités de la session, lien de
+  console non HTTP(S) jamais repris, rien lu ni appelé sans connecteur configuré, secret jamais
+  renvoyé à l'écran, adresse interne refusée sans appel réseau) et du catalogue CISA KEV et des
+  sources complémentaires de CVE (drapeau KEV qui suit le catalogue, résultats remplacés sans
+  doublon, aucun appel quand rien n'est dû). Également couverts : l'inventaire de la surface
+  d'attaque externe et les domaines surveillés (entité active seulement, journal d'audit),
+  les sources Risques et Incidents de la vue Sécurité 360°, la source SharePoint des preuves
+  (bibliothèque non autorisée refusée sans appel) et l'onglet des tests automatiques d'une
+  mesure (indicateurs limités aux entités et aux droits). Aucun changement de comportement du
+  plugin.
+
+- **Qualité : tests des rapports et rappels du registre des risques** (issue #1513). Nouveaux tests
+  d'intégration sur l'instantané trimestriel du comité des risques (un par entité et par trimestre,
+  comparaison avec le trimestre précédent, rapport PDF), l'archivage du PDF du stock d'écarts comme
+  preuve des exigences 10.1 et 10.2 (refusé sans droit de modification, tracé dans le journal
+  d'audit) et les rappels des revues de risques et des actions de traitement en retard. Aucun
+  changement de comportement du plugin.
+
+Tests de couverture des signalements de risque (vue de l'auteur, fusion, décision et file limitées aux entités de la session, onglet du risque) et des dérogations (badges d'état, poste d'une autre entité ni lié ni nommé, préremplissage depuis un poste et une CVE, onglet du poste selon le droit).
+
+- **Qualité du code : tests des revues d'accès, des transferts, des pertes et du calendrier**
+  (issue #1513). Nouveaux tests d'intégration : saisie contrôlée et campagne suivante des revues
+  d'accès, évaluations des transferts nées dans l'entité de leur traitement et fiches liées
+  invisibles jamais nommées, perte annuelle attendue recalculée (tâche planifiée, purge),
+  échéances des autres registres dans le calendrier de conformité limitées aux entités et aux
+  droits de la session. Aucun changement de comportement du plugin.
+
+- **Qualité du code : tests du registre ACN, des questionnaires et de leurs modèles**
+  (issue #1513). Nouveaux tests d'intégration : registre NIS2 Italia - ACN ouvert parmi ceux de la
+  session et liens vers les politiques remplacés par le seul formulaire, onglet des versions et
+  bibliothèque de réponses limités aux entités de la session, questionnaires clients avec un seul
+  client accessible, modèles de questionnaires fournisseurs (version jamais saisie, copie avec ses
+  questions, modèle repris non supprimable). Aucun changement de comportement du plugin.
+
+- **Qualité du code : tests des registres sensibles** (issue #1513). Nouveaux tests d'intégration des
+  dossiers d'homologation (contenu limité à ce que la personne peut lire, liens refusés vers un objet
+  d'une autre entité, purge, état calculé de l'échéance, réglages bornés) et de la conformité
+  sécurité du personnel (fiche visible de la personne, du gestionnaire habilité ou du responsable
+  hiérarchique seulement, liste et exports limités au périmètre, alerte du responsable au plus une
+  fois par semaine), du registre des systèmes d'IA (fermé sans référentiel IA activé, écarts
+  calculés, liens limités au périmètre) et du coffre-fort des comptes à privilèges (page, onglet de
+  la revue des accès, preuve et effacement d'un import réservés au bon droit). Aucun changement de comportement du plugin.
+
+- **Qualité du code : tests de la page de configuration, des connecteurs de sécurité et des notifications** (issue #1513). Chaque onglet de la page de configuration est vérifié : tous ses blocs s'affichent, aucun secret enregistré n'y est réaffiché, un profil en lecture seule ne peut rien enregistrer, et un formulaire vide est traité sans erreur. Les connecteurs ESET, Sophos, Tenable, Dependency-Track, Okta, Google et Entra sont testés : valeurs invalides refusées, secrets chiffrés et effaçables, adresses internes refusées. Les destinataires des notifications de revue des accès et de surveillance des accès sont limités aux bonnes personnes. Aucun changement de comportement du plugin.
+
+- **CI : gettext installé malgré un dépôt tiers du runner en échec.** Sur Ubuntu 26.04, le dépôt
+  packages.microsoft.com des runners GitHub répond 403 et faisait échouer `apt-get update`, donc les
+  tests d'intégration et la compilation des traductions. Contrôles communs passés à v1.15.1.
+
+- CI : le script commun qui décide des contrôles lourds (`heavy-changes.sh`) est lu dans
+  glpi-plugin-security v1.15.1, même version que `security.yml` et le job `sonar` (il restait en
+  v1.14.0).
+
+- **Droit commun renommé « Administration du plugin GRC (réglages) »** (issue #1600, suite de
+  #1481). Chaque rubrique ayant désormais son droit, l'ancienne ligne « Gouvernance de la sécurité
+  (SMSI) » ne porte plus que les réglages du plugin et quelques écrans sans ligne propre
+  (classification C/I/A, questionnaires clients, playbooks de remédiation) ; son nom et l'encadré de
+  l'onglet des profils le disent. Sa valeur ne change pas.
+
+- **Droits du plugin appliqués sans reconnexion** (issue #1600, suite de #1481). Les droits du
+  plugin du profil actif sont relus en base au plus tard cinq minutes après leur modification, et
+  tout de suite pour un droit créé par une mise à jour : un droit ajouté ou retiré par
+  l'administrateur s'applique sans que la personne ait à se reconnecter. Seule la valeur réglée
+  pour le profil est reprise ; les droits de GLPI et des autres plugins ne sont pas touchés.
+- **Tableau de bord sans le droit de GLPI « Tous les tableaux de bord »** : au lieu de « tableau de
+  bord indisponible », la page explique que le profil ne peut pas lire les tableaux de bord de GLPI
+  et où un administrateur règle ce droit.
+
+### Fixed
+
+- **Profils prêts à l'emploi des risques** (issue #1481). Le profil « GRC - Gestionnaire des
+  risques » et les autres profils prêts à l'emploi créés depuis la configuration reçoivent de nouveau la lecture de tout le SMSI : la lecture des rubriques sorties du droit
+  commun (personnel, audits, non-conformités, politiques, mesures) leur est donnée avec celle du
+  droit commun.
+
+- **Droits par rubrique : notes des audits** (issue #1481). Le droit « Audits » reprend la lecture
+  et la modification des notes de travail des audits que le droit commun du SMSI portait. Les
+  profils qui les avaient les retrouvent à la mise à jour, et l'onglet des profils les propose sur
+  la ligne des audits.
+
+- **Vulnérabilités du parc : enregistrements CVE par édition** (issue #1492, suite de #1292,
+  mesure A.8.8). Les enregistrements CVE JSON 5 qui donnent l'éditeur à part et un produit par
+  édition (TeamViewer « Full Client », « Host », « Quick Support », « Portable ») sont rapprochés
+  par éditeur et produit ensemble ; les lignes réservées à macOS, Linux, Android ou iOS sont
+  écartées quand l'enregistrement a des lignes Windows ; parmi plusieurs correctifs d'une même
+  ligne de versions, le plus bas est gardé, et une ligne de maintenance qui a son propre correctif
+  (15.64.12 face à 15.84.7) n'est plus déclarée touchée.
+- **« Vérifier une CVE » ne rassure plus sans données de version** (issue #1492). « Aucun logiciel
+  touché » (en vert) n'apparaît que si l'on connaît des versions touchées pour la CVE ; sinon un
+  message orange indique « CVE connue, sans versions touchées pour l'instant » ou « CVE absente des
+  données ». La page rappelle que « 0 CVE » ne veut pas dire « sûr ».
+
+- **Plugin désactivé après une réinstallation** (issue #1511). Une requête de GLPI (tâche
+  planifiée) qui démarrait entre la désinstallation et la réinstallation du plugin lisait la table
+  de configuration des incidents de sécurité, absente à ce moment : l'erreur faisait désactiver le
+  plugin. Les menus reprennent désormais les réglages par défaut tant que la table n'existe pas.
+
+- **Modèles d'incident de sécurité : type des références dans les tables GLPI** (issue #1512,
+  contribution de kenllyacosta). Les colonnes `plugingrcmanagersecurityincidenttemplates_id` des
+  entités, des catégories ITIL et des profils sont créées en clé étrangère non signée, comme les
+  identifiants des modèles. Une installation existante est convertie une seule fois : une colonne
+  déjà correcte n'est plus modifiée à chaque mise à jour, et la mise à jour s'arrête avec un message
+  explicite si une valeur négative est trouvée, au lieu de la tronquer.
+
+- **Tableau de bord : chiffres limités aux entités de la session** (issue #1513). Les cartes « taux
+  de réalisation des formations », « taux de réussite des formations évaluées », « politiques à
+  revoir » et « politiques par statut » comptaient aussi les formations et les politiques des autres
+  entités. Elles ne comptent plus que celles des entités de la session, comme les autres cartes.
+
+- **Tests de sécurité : matrice d'accès** : les identifiants du jeu de données passent par un
+  fichier et non plus en argument ; leur taille dépassait la limite d'un argument sous Linux
+  (« Argument list too long »), ce qui arrêtait la matrice dans la CI (#1571). Les étapes xss et edit
+  reçoivent les identifiants sans les listes de pages par rubrique, lues seulement par la matrice.
+
+- **Stock d'écarts archivé : exigences retrouvées par leur identifiant** (issue #1587). L'archivage
+  du rapport cherchait les exigences 10.1 et 10.2 du SMSI par leur code et ne trouvait rien quand un
+  code était présent deux fois (ancienne base, reprise de données) : le PDF était alors créé sans
+  être rattaché aux exigences ni réservé aux personnes qui ont le droit de le lire. Les exigences
+  sont maintenant lues par identifiant (la plus ancienne ligne d'un code), et aucun document n'est
+  créé si elles manquent.
+
+### Security
+
+- **Formations des auditeurs gardées par le droit du personnel** (issue #1481). Dans le programme
+  d'audit, la qualification des auditeurs reste affichée, mais le détail de leurs formations
+  (titres, dates, résultats) n'est montré qu'avec le droit « Personnel et sensibilisation ».
+
+- **Non-conformités affichées ailleurs gardées par le droit de leur rubrique** (issue #1481). Les
+  constats d'un audit (rapport PDF de l'audit), les constats rattachés aux listes de
+  contrôle, aux contrôles de sécurité physique et à l'audit de l'Active Directory, les actions du
+  retour d'expérience d'un incident et la colonne « Non-conformité » de la recherche des tests de
+  mesures ne sont plus montrés sans le droit « Non-conformités et amélioration ». L'espace de
+  l'auditeur externe garde les constats de l'audit qui lui est ouvert.
+
+- **Titre des politiques gardé dans les dérogations** (issue #1481). Sans le droit « Politiques et
+  procédures », le formulaire d'une dérogation ne liste plus les titres des politiques (la
+  politique déjà liée reste choisie, désignée par son numéro) et la recherche des dérogations n'a
+  plus la colonne « Politique ».
+
+- **Cartes des risques gardées par le droit des risques** (issue #1481). Les cartes du tableau de
+  bord tirées des risques (dont « Actions de traitement en retard », qui suivait le seul droit
+  commun du SMSI) et la tendance mensuelle des risques demandent le droit « Risques ». Changer la
+  taille de la matrice des risques demande aussi ce droit.
+
+- **Vulnérabilités du parc : plus de « aucune vulnérabilité » en vert sans versions vérifiées**
+  (issue #1492, point 2, mesure A.8.8). L'onglet « Vulnérabilités » d'un ordinateur n'affiche la
+  coche verte que si toutes les versions surveillées qui y sont installées ont été vérifiées.
+  Sinon, un message orange sans conclusion rassurante : aucun logiciel surveillé sur ce poste, ou
+  logiciels surveillés pas encore vérifiés ; une vérification partielle est signalée (« 2 versions
+  vérifiées sur 3 »). La page « Vulnérabilités du parc » et le rapport PDF pour la direction
+  suivent la même règle tant qu'aucune version n'a été vérifiée. Le rappel « 0 CVE ne veut pas
+  dire sûr » est affiché sur l'onglet du poste.
+
+- **Contrôles de sécurité communs v1.15.0** : règles Semgrep sur les exports CSV (formules neutralisées) et sur la liste d'adresses autorisées de GLPI pour les appels HTTP sortants ; analyse SonarQube Cloud par le même workflow commun ; `sonar-project.properties` exclu de l'archive publiée.
+
+- **Alertes de sécurité SonarQube Cloud traitées** (issue #1498). Les identifiants des formulaires
+  et le nom temporaire d'une copie de quiz déposée sont tirés d'un générateur cryptographique
+  (`random_int()` de PHP, `Toolbox::getRandomString()` du cœur de GLPI pour le fichier) au lieu de
+  `mt_rand()` et `uniqid()` : le nom du fichier temporaire n'est plus prévisible. Les scripts
+  Python de la CI (génération du wiki, catalogue de la marketplace) n'acceptent plus de chemin
+  sortant du dépôt ou du dossier de sortie. Les empreintes sha1 restantes sont des clés de
+  rapprochement déjà enregistrées (aucune valeur de sécurité), les URL `http://` des espaces de
+  noms OSCAL et les plages d'adresses privées sont des identifiants normalisés, jamais contactés :
+  chacune porte sa justification dans le code.
+
+- **Exports CSV protégés contre l'injection de formules, partout** (PR #1504, audit interne). Toute cellule de tout export CSV du plugin (registres NIS2 Italia, Portugal et France, journal d'audit, SoA, contexte, stock d'écarts, conformité du personnel, politiques, cadrage de la SoA, statistiques de formation, fin de support et de garantie, licences, processus, cartographie, analyse d'impact, traitements, violations, accusés de lecture, cohérence, registre des risques, matrice des responsabilités, référentiel personnalisé, questionnaires, registre DORA), en-têtes compris, passe par une seule fonction : un texte qui commence par `=`, `+`, `-`, `@`, une tabulation ou un retour chariot est précédé d'une apostrophe, pour que le tableur ne l'exécute pas comme une formule. Un nombre signé (`-5`, `12.50`) reste un nombre. Les registres NIS2 écrivaient jusqu'ici la justification et le commentaire tels quels.
+- **Connecteurs soumis à la liste d'adresses autorisées de GLPI** (PR #1504, audit interne). Tout appel sortant du plugin (NVD, CISA KEV, EPSS, CERT-FR, Have I Been Pwned, connecteurs de supervision, sauvegarde, EDR, coffres, etc.) respecte la liste GLPI_SERVERSIDE_URL_ALLOWLIST de GLPI 11 (protocole et hôte ; le port n'est pas contrôlé, pour ne pas couper les connecteurs existants), comme les webhooks, flux RSS et calendriers externes du cœur, en plus de la protection des adresses internes, qui ne change pas. Une adresse refusée l'est avant tout appel, avec un message qui indique l'hôte et la constante à compléter dans `config/local_define.php`. GLPI 12 n'a plus cette liste : rien ne change.
+
+- **Droit dédié au signalement de risques en libre-service** (issue #1511, contribution de
+  kenllyacosta, mesure A.5.15). « Mes signalements de risques » (page, onglet des préférences,
+  entrée du menu simplifié, liens de « Mon espace » et des demandes de preuves) suit un droit de
+  profil distinct du registre des risques : lecture pour ouvrir la page et suivre ses signalements,
+  création pour en envoyer un. À la création du droit, à l'installation comme à la mise à jour,
+  chaque profil existant, interface simplifiée comprise, reçoit lecture et création : personne ne
+  perd l'accès. L'administrateur le retire ensuite aux profils à exclure, dans l'onglet
+  GRC Manager du profil (désormais proposé aussi aux profils de l'interface simplifiée, pour ce
+  seul droit) ; une mise à jour ne revient jamais sur ce réglage. Un profil créé plus tard n'a pas
+  le droit tant qu'on ne le lui donne pas. Chacun voit toujours ses propres signalements, quelle que
+  soit l'entité active ; le périmètre des entités reste celui de GLPI.
+
+- **Formulaires préremplis depuis l'URL : seulement les objets lisibles** (issue #1534). À la
+  création d'un questionnaire client, d'une évaluation fournisseur, d'une évaluation de sécurité
+  physique, d'un sous-traitant, d'une analyse de transfert, d'un système d'IA, d'un dossier
+  d'homologation ou d'un événement de perte, le fournisseur, l'entité cliente, le lieu, le risque,
+  le traitement ou l'application reçus dans l'adresse ne sont repris que s'ils existent, que
+  l'utilisateur a le droit de les lire et qu'ils sont visibles depuis les entités de la session.
+  Sinon ils sont ignorés : le formulaire n'affiche plus le nom d'un objet d'une autre entité.
+
+- **Écarts de conformité du personnel gardés dans la revue des accès** (issue #1550). Les raisons
+  « à examiner » tirées de la fiche de conformité d'un collaborateur (formations obligatoires,
+  charte, prise de connaissance des politiques) ne montrent plus le titre des formations ni des
+  politiques à qui ne peut pas voir cette fiche : relecteur sans droit dans « Mes revues d'accès »,
+  profil sans le droit « Personnes et sensibilisation », rapport PDF de clôture. Le titre des
+  politiques demande en plus le droit « Politiques et procédures ». Une raison neutre « écart de
+  conformité du personnel, détail réservé » les remplace ; la suggestion reste « à examiner ». Le
+  responsable hiérarchique, le collaborateur lui-même et les profils qui ont les droits voient
+  toujours le détail.
+
+- **Contenu du dossier d'homologation limité aux droits de chaque rubrique** (issue #1552). L'onglet
+  « Contenu du dossier » et le dossier PDF ne reprennent plus un risque (risques du système, risques
+  résiduels acceptés, risques traités par les mesures) ni l'étude EBIOS RM sans le droit de la
+  rubrique Risques, ni le processus métier sans le droit Continuité, ni l'application sans la
+  lecture des applications : ces éléments sont comptés comme masqués. Un tel élément ne peut pas non
+  plus être choisi dans le dossier sans ce droit. Le dossier figé à la soumission se lit avec la
+  lecture du dossier et le droit Risques ; l'autorité d'homologation et la personne qui l'a soumis
+  le lisent toujours, pour la décision. Les profils qui ont les droits voient le dossier complet.
+
+- Rapport PDF « Programme d'audit interne et CAPA » : les non-conformités, les actions correctives et
+  leurs compteurs n'y figurent plus qu'avec le droit de la rubrique « Non-conformités et
+  amélioration ». Un profil qui n'a que le droit des audits obtient le rapport des audits seuls
+  (#1553).
+
+- **Rapports PDF archivés lus avec les droits de leur contenu** (issue #1554). Le rapport du stock
+  d'écarts archivé (joint aux exigences 10.1 et 10.2 du SMSI, repris par le dossier de preuves) ne
+  se lit plus avec la seule lecture des exigences : il faut aussi le droit « Non-conformités et
+  amélioration », comme pour l'écran du stock d'écarts ; les rapports déjà archivés sont repris à la
+  mise à jour. Le dossier préparatoire de revue de direction archivé ne se lit plus avec la seule
+  lecture de la revue : il faut aussi le droit de chacune des parties qu'il contient (risques et
+  indicateurs de risque, audits, incidents de sécurité, mesures, contexte, responsabilités, maturité
+  et cohérence) ; un dossier archivé avant cette version les exige toutes. Ses chiffres et ses listes
+  sont désormais limités au périmètre de la revue (son entité et ses sous-entités) au lieu de toutes
+  les entités de la session : le dossier d'une filiale ne montre plus rien de sa mère ni de ses sœurs. Aucun accès n'est retiré à un profil qui a
+  tous ces droits.
+
+- « Politiques à lire » : le texte montré aux personnes d'une campagne de prise de connaissance est
+  toujours celui figé à la dernière approbation. Pendant la préparation d'une nouvelle version, le
+  brouillon en cours n'y apparaît plus (#1555).
+
+- **Calque des flux de la cartographie sous le droit de la matrice des flux** (issue #1556). La
+  cartographie du SI (page et onglet « Cartographie du SI » des matériels, applications et
+  processus) suit le droit de la rubrique « Risques » ; son calque des flux lisait pourtant la
+  matrice des flux, registre sensible cloisonné par entité. Le calque n'est plus proposé sans le
+  droit des registres sensibles, et seuls les flux des entités de la session sont lus (source,
+  destination, protocole, ports, parcours du graphe). L'onglet « Classification » ne montre plus le
+  nombre de flux de publication vers Internet sans ce droit ; l'exposition retenue pour l'actif
+  reste affichée. Les profils qui ont les deux droits voient la carte comme avant.
+
+- **Alerte des écarts de compétence limitée aux destinataires qui lisent toutes les entités citées**
+  (issue #1557). L'alerte de la tâche planifiée cite des personnes de plusieurs entités ; elle
+  partait à tout destinataire qui avait les droits « Personnes et sensibilisation » et lecture des
+  utilisateurs dans une seule sous-entité. Chaque écart enregistre désormais les entités des
+  fonctions qui exigent la compétence, et le destinataire doit avoir ces droits dans chacune d'elles.
+  Une alerte enregistrée avant cette version exige ces droits dans toutes les entités.
+
+- **Classification des actifs gardée dans l'analyse d'impact et la cartographie** (issue #1558).
+  L'onglet « Impact d'une panne », la page des analyses de risques, son export pour le plan de
+  continuité et la cartographie du SI (rubrique « Risques ») montrent la disponibilité, le RTO et le
+  RPO de la classification des actifs seulement avec le droit de la classification (droit commun du
+  SMSI), et jamais pour un élément que la personne ne peut pas lire : un « élément non visible »
+  n'a plus de niveau ni de durée, et n'est plus annoncé comme élément critique d'un point de
+  défaillance unique ni cité dans un objectif de reprise incohérent. Les profils qui ont les deux
+  droits voient l'analyse comme avant.
+
+- **Petites données d'une rubrique gardées par son droit** (issue #1559).
+  - Score de maturité : chaque composante suit le droit de sa rubrique et les entités de la
+    session (mesures et SoA, preuves, audits, formations ; pénalités des actions correctives en
+    retard et des incidents non résolus). Une composante que la personne ne lit pas est écartée
+    du calcul (« pas de donnée », son poids est réparti sur les autres) et une pénalité qu'elle ne
+    lit pas compte pour zéro. Le score de la tâche planifiée et celui d'un profil qui a tous les
+    droits ne changent pas, hormis le filtre d'entité désormais appliqué aux preuves et formations.
+  - Notification de non-conformité : la balise de l'audit d'origine donne sa référence (« #12 »)
+    et non plus son titre, les destinataires n'ayant pas forcément le droit des audits.
+  - Rapport post-incident : un élément lié n'est nommé qu'avec le droit de lecture de son type.
+  - Onglet « Tickets liés » d'un incident : le compteur ne compte que les tickets lisibles.
+
+- « Politiques à lire » : seuls les documents destinés au lecteur sont remis. Les preuves déclarées sur
+  la politique (onglet « Validités des preuves ») et les documents hors des entités de la session ne le
+  sont plus, et seules les personnes de la campagne en cours peuvent les télécharger (#1584).
+
+- **Compteurs limités à ce que la personne peut voir** (issue #1585, suite du contrôle des droits).
+  La source automatique d'indicateur de risque « actions correctives en retard » compte désormais
+  les non-conformités du périmètre de l'indicateur (son entité et ses sous-entités), et non plus
+  celles de toutes les entités ; comme les autres sources mesurées par entité, l'indicateur n'est
+  visible que par qui voit tout ce périmètre. Les valeurs déjà relevées ne sont pas recalculées.
+  Dans les contrôles de cohérence du SMSI, le total de chaque règle (et donc le score et la
+  tendance mensuelle) ne compte plus que les éléments que la personne peut lire.
+
+- **Indicateur « tests d'efficacité en retard » limité à son périmètre** (suite des issues #1585 et
+  #1598). La source automatique d'indicateur de risque « tests d'efficacité en retard » compte
+  désormais les tests en retard des mesures du périmètre de l'indicateur (son entité et ses
+  sous-entités), et non plus celles des entités de la personne connectée ou de toutes les entités
+  dans la tâche planifiée ; comme les autres sources mesurées par entité, l'indicateur n'est visible
+  que par qui voit tout ce périmètre. La règle de retard reste celle de la carte du tableau de bord,
+  qui ne change pas. Les valeurs déjà relevées ne sont pas recalculées.
+
+- Onglet « Classification » : sans le droit de la matrice des flux, l'exposition à Internet déduite des
+  flux de publication n'est plus affichée (indicateur réservé). Une exposition saisie sur l'actif reste
+  affichée (#1586).
+
 ## [2.110.0] - 2026-12-11
 
 ### Added

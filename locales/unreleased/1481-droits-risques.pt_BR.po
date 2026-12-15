@@ -1,7 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Risks (register, reported risks, appetite, risk indicators, risk analyses, EBIOS RM, loss events)"
-msgstr "Riscos (registro, riscos relatados, apetite, indicadores de risco, análises de risco, EBIOS RM, eventos de perda)"
-
