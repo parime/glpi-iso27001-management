@@ -116,6 +116,9 @@
                               {% endif %}
                            </td>
                            <td class="text-end text-nowrap">
+                              {% if record.output_url %}
+                                 <a href="{{ record.output_url }}" class="btn btn-sm btn-outline-secondary" title="{{ __('Check the impact on the measurements already made', 'grcmanager') }}"><i class="ti ti-package-off me-1" aria-hidden="true"></i>{{ __('Open a nonconforming output', 'grcmanager') }}</a>
+                              {% endif %}
                               {% if can_edit %}
                                  {% if record.needs_nc and can_nc %}
                                     <form method="post" action="{{ action }}" class="d-inline">

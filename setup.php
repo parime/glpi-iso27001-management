@@ -373,6 +373,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CalibrationPlan::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
     ]);
+    // Issue #1507 (lot 5) : onglet « Éléments de sortie non conformes » des non-conformités liées.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\NonconformingOutput::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Nonconformity::class],
+    ]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\HardwareModelEol::class, [
@@ -655,9 +659,14 @@ function plugin_init_grcmanager(): void
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$processingItemtype]
             ??= 'plugin_grcmanager_forget_processing_activity_item';
     }
-    // Issue #1507 : un matériel supprimé définitivement emporte son plan d'étalonnage. Les rappels déjà
-    // posés ci-dessus le font aussi.
-    foreach (\GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES as $qualityItemtype) {
+    // Issue #1507 : un matériel supprimé définitivement emporte son plan d'étalonnage, et un élément lié à
+    // un élément de sortie non conforme n'y est plus lié. Les rappels déjà posés ci-dessus le font aussi.
+    foreach (
+        array_merge(
+            \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
+            \GlpiPlugin\Grcmanager\NonconformingOutput::ITEMTYPES
+        ) as $qualityItemtype
+    ) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$qualityItemtype] ??= 'plugin_grcmanager_forget_quality_item';
     }
     // Rapports générés (audit, revue des accès, post-incident, cellule de crise) : lisibles par

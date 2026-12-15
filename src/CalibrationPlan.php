@@ -289,6 +289,10 @@ class CalibrationPlan extends CalibrationPlanBase
             'needs_nc'     => Rules::needsNonconformity($result) && $ncId === 0,
             'nc'           => self::readableNonconformity($ncId),
             'has_nc'       => $ncId > 0,
+            // Issue #1507 (lot 5) : vérifier l'impact sur les mesures déjà faites (élément non conforme).
+            'output_url'   => Rules::needsNonconformity($result) && NonconformingOutput::canCreate()
+                ? NonconformingOutput::fromCalibrationUrl((int) $row['id'])
+                : '',
         ];
     }
 
