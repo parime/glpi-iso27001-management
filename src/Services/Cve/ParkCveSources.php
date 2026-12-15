@@ -266,10 +266,12 @@ final class ParkCveSources
             return false;
         }
         $error = '';
-        $decoded = json_decode(Http::getContent(self::NVD_CVE_URL . '?' . http_build_query([
+        // Issue #1619 : sans les CVE rejetées (paramètre `noRejected`, voir NvdRejection).
+        $url = NvdRejection::withoutRejected(self::NVD_CVE_URL . '?' . http_build_query([
             'keywordSearch'  => $product['keyword'],
             'resultsPerPage' => 2000,
-        ]), $error), true);
+        ]));
+        $decoded = json_decode(Http::getContent($url, $error), true);
         if (!is_array($decoded) || !is_array($decoded['vulnerabilities'] ?? null)) {
             return false;
         }
