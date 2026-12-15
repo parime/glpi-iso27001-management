@@ -24,4 +24,5 @@ $incidentsOnly = [
 foreach (SectionRights::names() as $sectionRight) {
     $incidentsOnly[$sectionRight] = 0;
 }
-$ids['user_incidents_only'] = $userId('iso-incidents', $a, $profileId('Securite ISO - incidents seuls', $incidentsOnly));
+$incidentsOnlyProfile = $profileId('Securite ISO - incidents seuls', $incidentsOnly);
+$ids['user_incidents_only'] = $userId('iso-incidents', $a, $incidentsOnlyProfile);
