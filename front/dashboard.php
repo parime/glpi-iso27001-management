@@ -67,6 +67,10 @@ if ($view === 'perimeters') {
         'findings_url'   => \GlpiPlugin\Grcmanager\Nonconformity::getSearchURL(),
         'findings_label' => \GlpiPlugin\Grcmanager\Nonconformity::getTypeName(Session::getPluralNumber()),
     ]);
+} elseif (!Session::haveRight(Dashboard::$rightname, READ)) {
+    // Issue #1600 : sans la lecture des tableaux de bord de GLPI, la grille ne s'afficherait pas : on
+    // dit pourquoi et où se règle ce droit, plutôt que « tableau de bord indisponible ».
+    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_no_glpi_right.html.twig');
 } elseif ((new Dashboard($key))->canViewCurrent() && \GlpiPlugin\Grcmanager\Dashboard::visibleCards($key) === []) {
     // Issue #1481 : aucune carte de ce tableau de bord n'est permise par les droits du profil.
     TemplateRenderer::getInstance()->display('@grcmanager/dashboard_no_cards.html.twig');

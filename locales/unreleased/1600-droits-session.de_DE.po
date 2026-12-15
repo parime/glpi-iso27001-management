@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Your profile cannot read GLPI dashboards, so the cards of this page are not shown."
+msgstr "Ihr Profil kann die GLPI-Dashboards nicht lesen, daher werden die Karten dieser Seite nicht angezeigt."
+
+msgid "An administrator can give it in Administration > Profiles > your profile > %1$s, right \"%2$s\" (Read)."
+msgstr "Ein Administrator kann dieses Recht unter Verwaltung > Profile > Ihr Profil > %1$s, Recht „%2$s“ (Lesen) vergeben."
