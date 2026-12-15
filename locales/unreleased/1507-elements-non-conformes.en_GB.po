@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A concession or another decision must be justified. A concession or a recall requires the customer to be informed."
+msgstr "A concession or another decision must be justified. A concession or a recall requires the customer to be informed."
+
+msgid "Check the impact on the measurements already made"
+msgstr "Check the impact on the measurements already made"
+
+msgid "Choose a nonconformity you can view."
+msgstr "Choose a nonconformity you can view."
+
+msgid "Concession or acceptance by the customer"
+msgstr "Concession or acceptance by the customer"
+
+#, php-format
+msgid "Corrective action: %s"
+msgstr "Corrective action: %s"
+
+msgid "Create the nonconformity"
+msgstr "Create the nonconformity"
+
+msgid "Creates a nonconformity attached to ISO 9001 (clause 8.7) to follow the corrective action. Save your changes first."
+msgstr "Creates a nonconformity attached to ISO 9001 (clause 8.7) to follow the corrective action. Save your changes first."
+
+#, php-format
+msgid "Currently linked: %s"
+msgstr "Currently linked: %s"
+
+msgid "Customer informed"
+msgstr "Customer informed"
+
+msgid "Decided, treatment in progress"
+msgstr "Decided, treatment in progress"
+
+msgid "Decision expected on a nonconforming output"
+msgstr "Decision expected on a nonconforming output"
+
+msgid "Detected by"
+msgstr "Detected by"
+
+#, php-format
+msgid "Detected on %s."
+msgstr "Detected on %s."
+
+msgid "E.g. 20 units, batch 2026-14, three invoices."
+msgstr "E.g. 20 units, batch 2026-14, three invoices."
+
+msgid "E.g. delivery of 20 configured laptops, monthly payroll service, batch of printed badges."
+msgstr "E.g. delivery of 20 configured laptops, monthly payroll service, batch of printed badges."
+
+msgid "GLPI item concerned"
+msgstr "GLPI item concerned"
+
+msgid "ISO 9001, clause 8.7 (control of nonconforming outputs)"
+msgstr "ISO 9001, clause 8.7 (control of nonconforming outputs)"
+
+msgid "Link an existing nonconformity when the cause must be analysed and corrected."
+msgstr "Link an existing nonconformity when the cause must be analysed and corrected."
+
+msgid "Linked nonconformity"
+msgstr "Linked nonconformity"
+
+#, php-format
+msgid "Measurements made with %s"
+msgstr "Measurements made with %s"
+
+msgid "Name the product or service concerned."
+msgstr "Name the product or service concerned."
+
+msgid "No nonconforming output linked to this nonconformity."
+msgstr "No nonconforming output linked to this nonconformity."
+
+msgid "Nonconforming output"
+msgid_plural "Nonconforming outputs"
+msgstr[0] "Nonconforming output"
+msgstr[1] "Nonconforming outputs"
+
+#, php-format
+msgid "Nonconforming output: %s"
+msgstr "Nonconforming output: %s"
+
+msgid "not defined yet"
+msgstr "not defined yet"
+
+msgid "Only people with the Quality right and access to ISO 9001 are offered. They are notified that a decision is expected."
+msgstr "Only people with the Quality right and access to ISO 9001 are offered. They are notified that a decision is expected."
+
+msgid "Open a nonconforming output"
+msgstr "Open a nonconforming output"
+
+msgid "Open nonconforming outputs"
+msgstr "Open nonconforming outputs"
+
+#, php-format
+msgid "Open the linked item: %s"
+msgstr "Open the linked item: %s"
+
+msgid "Open, decision expected"
+msgstr "Open, decision expected"
+
+msgid "Open: decision expected. Decided: the decision is recorded and being applied. Closed: treated. The status never changes by itself."
+msgstr "Open: decision expected. Decided: the decision is recorded and being applied. Closed: treated. The status never changes by itself."
+
+msgid "Opened from a calibration not conforming:"
+msgstr "Opened from a calibration not conforming:"
+
+msgid "Optional: the software, application, asset or contract of GLPI concerned."
+msgstr "Optional: the software, application, asset or contract of GLPI concerned."
+
+msgid "Other decision"
+msgstr "Other decision"
+
+msgid "Person authorised to decide"
+msgstr "Person authorised to decide"
+
+msgid "Product or service"
+msgstr "Product or service"
+
+#, php-format
+msgid "Product or service: %s"
+msgstr "Product or service: %s"
+
+msgid "Products and services that do not conform: what was decided, by whom, and the follow-up."
+msgstr "Products and services that do not conform: what was decided, by whom, and the follow-up."
+
+msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them."
+msgstr "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them."
+
+msgid "Quantity or batch"
+msgstr "Quantity or batch"
+
+#, php-format
+msgid "Quantity or batch: %s"
+msgstr "Quantity or batch: %s"
+
+msgid "Record a nonconforming output"
+msgstr "Record a nonconforming output"
+
+msgid "Record each nonconforming output as soon as it is detected and name the person authorised to decide: they are notified. Record the decision (rework, concession, scrap, recall or other), then close the output once it is treated. Create or link a nonconformity when a corrective action is needed. A calibration not conforming offers to open an output to check the measurements already made. Nothing is changed automatically."
+msgstr "Record each nonconforming output as soon as it is detected and name the person authorised to decide: they are notified. Record the decision (rework, concession, scrap, recall or other), then close the output once it is treated. Create or link a nonconformity when a corrective action is needed. A calibration not conforming offers to open an output to check the measurements already made. Nothing is changed automatically."
+
+msgid "Record the decision before closing the nonconforming output."
+msgstr "Record the decision before closing the nonconforming output."
+
+msgid "Records the products and services delivered or about to be delivered that do not conform to the requirements, so that they are not used or delivered unintentionally: what was detected, the quantity or batch, the decision taken by an authorised person and its justification, and whether the customer was informed."
+msgstr "Records the products and services delivered or about to be delivered that do not conform to the requirements, so that they are not used or delivered unintentionally: what was detected, the quantity or batch, the decision taken by an authorised person and its justification, and whether the customer was informed."
+
+msgid "Return or recall"
+msgstr "Return or recall"
+
+msgid "Rework or correction"
+msgstr "Rework or correction"
+
+msgid "Scrap"
+msgstr "Scrap"
+
+msgid "Stop following this asset as measuring equipment? Its calibration plan and all its calibrations are deleted."
+msgstr "Stop following this asset as measuring equipment? Its calibration plan and all its calibrations are deleted."
+
+msgid "the date of the decision"
+msgstr "the date of the decision"
+
+msgid "The date of the decision cannot be in the future."
+msgstr "The date of the decision cannot be in the future."
+
+msgid "the decision"
+msgstr "the decision"
+
+msgid "The decision cannot precede the detection."
+msgstr "The decision cannot precede the detection."
+
+msgid "The detection date cannot be in the future."
+msgstr "The detection date cannot be in the future."
+
+msgid "the justification"
+msgstr "the justification"
+
+msgid "the person who decides"
+msgstr "the person who decides"
+
+msgid "The person who decides must have the Quality right and access to ISO 9001 in the entity."
+msgstr "The person who decides must have the Quality right and access to ISO 9001 in the entity."
+
+#, php-format
+msgid "To set this status, give %s."
+msgstr "To set this status, give %s."
+
+msgid "What does not conform, how it was found, what was done to stop its use or delivery."
+msgstr "What does not conform, how it was found, what was done to stop its use or delivery."
+
+msgid "What was detected"
+msgstr "What was detected"
+
+msgid "whether the customer was informed"
+msgstr "whether the customer was informed"
+
+msgid "Why this decision, who agreed (customer for a concession), what remains to be done."
+msgstr "Why this decision, who agreed (customer for a concession), what remains to be done."
