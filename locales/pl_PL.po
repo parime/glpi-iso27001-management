@@ -57100,3 +57100,1123 @@ msgid ""
 msgstr ""
 "Włącza akcję automatyczną, która raz dziennie odczytuje Tenable Security "
 "Center. Domyślnie wyłączona."
+
+msgid ""
+"Access and accounts (access reviews, periodic reviews, account hygiene, MFA "
+"coverage, file shares, privileged vault)"
+msgstr ""
+"Dostępy i konta (przeglądy dostępów, przeglądy okresowe, higiena kont, "
+"pokrycie MFA, udziały plików, sejf kont uprzywilejowanych)"
+
+msgid ""
+"Audits (audits, audit programme, evidence requests, certification findings "
+"and sampling)"
+msgstr ""
+"Audyty (audyty, program audytów, żądania dowodów, ustalenia i próbkowanie "
+"certyfikacyjne)"
+
+msgid ""
+"Supplier security (supplier risks, assessments, questionnaires, posture, "
+"supplier reports)"
+msgstr ""
+"Bezpieczeństwo dostawców (ryzyka dostawców, oceny, kwestionariusze, postawa, "
+"zgłoszenia dostawców)"
+
+msgid ""
+"Sensitive registers (vulnerabilities, network flows, Active Directory audit)"
+msgstr ""
+"Rejestry wrażliwe (podatności, przepływy sieciowe, audyt Active Directory)"
+
+msgid ""
+"Changing the size requires the right to update the plugin configuration, the "
+"risks and the supplier risks."
+msgstr ""
+"Zmiana rozmiaru wymaga prawa do modyfikacji konfiguracji wtyczki, ryzyk i "
+"ryzyk dostawców."
+
+msgid ""
+"Security controls (SoA, control tests and blockers, waivers, control "
+"evidence, DORA register)"
+msgstr ""
+"Środki bezpieczeństwa (SoA, testy i blokady środków, odstępstwa, dowody "
+"środków, rejestr DORA)"
+
+msgid ""
+"Nonconformities and improvement (nonconformities, corrective actions, gap "
+"stock, objectives, management reviews)"
+msgstr ""
+"Niezgodności i doskonalenie (niezgodności, działania korygujące, rejestr "
+"odstępstw, cele, przeglądy zarządzania)"
+
+msgid ""
+"ISMS organisation (context, clause requirements, responsibilities, "
+"delegations, official contacts, obligations, trust center)"
+msgstr ""
+"Organizacja SZBI (kontekst, wymagania rozdziałów, odpowiedzialności, "
+"zastępstwa, oficjalne kontakty, zobowiązania, centrum zaufania)"
+
+msgid ""
+"Asset security (products, scanner reports, end of life, patches, hardening, "
+"monitoring, backups, attack surface, physical security, secure development, "
+"release decisions)"
+msgstr ""
+"Bezpieczeństwo zasobów (produkty, raporty skanerów, koniec wsparcia, "
+"poprawki, utwardzanie, monitorowanie, kopie zapasowe, powierzchnia ataku, "
+"bezpieczeństwo fizyczne, bezpieczne wytwarzanie, decyzje o wdrożeniu)"
+
+msgid ""
+"Steering (maturity, compliance calendar, consistency checks, certification "
+"and NIS2 readiness)"
+msgstr ""
+"Zarządzanie (dojrzałość, kalendarz zgodności, kontrole spójności, gotowość "
+"do certyfikacji i NIS2)"
+
+msgid "No card of this dashboard is available for your rights."
+msgstr "Żadna karta tego pulpitu nie jest dostępna dla Twoich uprawnień."
+
+msgid ""
+"Each card follows the right of the section it counts: ask an administrator "
+"for the section you need, or choose another view above."
+msgstr ""
+"Każda karta podlega uprawnieniu sekcji, którą liczy: poproś administratora o "
+"potrzebną sekcję lub wybierz inny widok powyżej."
+
+msgid ""
+"Policies and procedures (policies, templates, approvals, acknowledgements, "
+"operating procedures, approved applications)"
+msgstr ""
+"Polityki i procedury (polityki, szablony, zatwierdzenia, potwierdzenia "
+"zapoznania, procedury eksploatacyjne, zatwierdzone aplikacje)"
+
+msgid ""
+"Regulations (frameworks, framework assessments, national NIS2 registers, "
+"custom frameworks, AI systems, accreditations)"
+msgstr ""
+"Regulacje (ramy odniesienia, ocena ram, krajowe rejestry NIS2, własne ramy, "
+"systemy AI, akredytacje)"
+
+msgid ""
+"Risks (register, reported risks, appetite, risk indicators, risk analyses, "
+"EBIOS RM, loss events)"
+msgstr ""
+"Ryzyka (rejestr, zgłoszone ryzyka, apetyt na ryzyko, wskaźniki ryzyka, "
+"analizy ryzyka, EBIOS RM, zdarzenia strat)"
+
+msgid ""
+"No installed version of the watched software has been checked yet: no "
+"conclusion is possible for now."
+msgstr ""
+"Żadna zainstalowana wersja monitorowanego oprogramowania nie została jeszcze "
+"sprawdzona: na razie nie można wyciągnąć wniosków."
+
+msgid "%1$d of %2$d versions checked"
+msgstr "Sprawdzono wersje: %1$d z %2$d"
+
+msgid ""
+"None of the software installed here is watched: this tab cannot say whether "
+"it is affected."
+msgstr ""
+"Żadne oprogramowanie zainstalowane tutaj nie jest monitorowane: ta karta nie "
+"może stwierdzić, czy stanowisko jest podatne."
+
+msgid ""
+"The watched software installed here has not been checked yet: no conclusion "
+"is possible for now."
+msgstr ""
+"Monitorowane oprogramowanie zainstalowane tutaj nie zostało jeszcze "
+"sprawdzone: na razie nie można wyciągnąć wniosków."
+
+msgid ""
+"%1$d of %2$d watched versions installed here have been checked: the others "
+"cannot be compared yet."
+msgstr ""
+"Sprawdzono %1$d z %2$d monitorowanych wersji zainstalowanych tutaj: "
+"pozostałych nie można jeszcze porównać."
+
+msgid ""
+"Known CVE, with no affected versions yet: the fleet cannot be compared. "
+"Check again later or look at the vendor advisory."
+msgstr ""
+"Znana CVE, na razie bez wersji podatnych: nie można porównać z flotą. "
+"Sprawdź ponownie później lub przeczytaj komunikat producenta."
+
+msgid ""
+"CVE missing from the data: nothing allows to say whether the fleet is "
+"affected."
+msgstr "Brak CVE w danych: nie da się stwierdzić, czy flota jest podatna."
+
+msgid ""
+"0 CVE does not mean safe: only CVEs described with affected versions can be "
+"compared with the installed versions."
+msgstr ""
+"0 CVE nie oznacza bezpiecznie: z zainstalowanymi wersjami można porównać "
+"tylko CVE opisane z wersjami podatnymi."
+
+msgid "Computers with %s"
+msgstr "Stanowiska z %s"
+
+msgid "Export to CSV"
+msgstr "Eksportuj do CSV"
+
+msgid "Export to PDF"
+msgstr "Eksportuj do PDF"
+
+msgid "Versions:"
+msgstr "Wersje:"
+
+msgid "No computer of your entities has this software."
+msgstr "Żadne stanowisko w Twoich jednostkach nie ma tego oprogramowania."
+
+msgid "The first %d computers are shown."
+msgstr "Pokazano pierwsze %d stanowisk."
+
+msgid "IP address: contact address of the inventory agent."
+msgstr "Adres IP: adres kontaktowy agenta inwentaryzacji."
+
+msgid "The IP address column needs the right to read computers."
+msgstr "Kolumna adresu IP wymaga prawa odczytu komputerów."
+
+msgid ""
+"Computers with this software: architecture, IP address and last inventory"
+msgstr ""
+"Stanowiska z tym oprogramowaniem: architektura, adres IP i ostatnia "
+"inwentaryzacja"
+
+msgid ""
+"The computers that have a watched software, with the installed version, the "
+"architecture, the contact IP address of the inventory agent and the date of "
+"the last inventory."
+msgstr ""
+"Stanowiska z monitorowanym oprogramowaniem, z zainstalowaną wersją, "
+"architekturą, kontaktowym adresem IP agenta inwentaryzacji i datą ostatniej "
+"inwentaryzacji."
+
+msgid ""
+"Use it to plan the update with the teams; export it as CSV or PDF for the "
+"change file."
+msgstr ""
+"Użyj jej do zaplanowania aktualizacji z zespołami; wyeksportuj do CSV lub "
+"PDF do dokumentacji zmiany."
+
+msgid "Exploited in the wild (CISA KEV)"
+msgstr "Aktywnie wykorzystywana (CISA KEV)"
+
+msgid "Remediation deadline passed"
+msgstr "Przekroczony termin usunięcia"
+
+msgid "Critical vulnerability (CVSS 9 or more)"
+msgstr "Podatność krytyczna (CVSS 9 lub więcej)"
+
+msgid "Priority vulnerability (EPSS)"
+msgstr "Podatność priorytetowa (EPSS)"
+
+msgid "Version to update without delay"
+msgstr "Wersja do natychmiastowej aktualizacji"
+
+msgid "State of the fleet"
+msgstr "Stan parku"
+
+msgid "Installations up to date"
+msgstr "Instalacje aktualne"
+
+msgid ""
+"%1$d installations up to date, %2$d to update, %3$d without a reference "
+"version. Green from %4$d %%, orange from %5$d %%, red below."
+msgstr ""
+"%1$d instalacji aktualnych, %2$d do aktualizacji, %3$d bez wersji "
+"referencyjnej. Zielony od %4$d %%, pomarańczowy od %5$d %%, poniżej czerwony."
+
+msgid "ISO/IEC 27001 control"
+msgstr "Zabezpieczenie ISO/IEC 27001"
+
+msgid "Exploited (CISA KEV)"
+msgstr "Wykorzystywane (CISA KEV)"
+
+msgid "NVD queries"
+msgstr "Zapytania NVD"
+
+msgid ""
+"No history yet: the remediation follow-up records each vulnerability from "
+"its first detection."
+msgstr ""
+"Brak historii: śledzenie usuwania rejestruje każdą podatność od jej "
+"pierwszego wykrycia."
+
+msgid "Detected in the month"
+msgstr "Wykryte w miesiącu"
+
+msgid "Fixed in the month"
+msgstr "Usunięte w miesiącu"
+
+msgid "Still open at the end of the month"
+msgstr "Nadal otwarte na koniec miesiąca"
+
+msgid ""
+"From the remediation follow-up: a vulnerability that is no longer found in "
+"the fleet counts as fixed."
+msgstr ""
+"Według śledzenia usuwania: podatność, której nie ma już w parku, liczy się "
+"jako usunięta."
+
+msgid "What to do first?"
+msgstr "Co zrobić najpierw?"
+
+msgid ""
+"Nothing to do first: no known vulnerability and no version requiring an "
+"action."
+msgstr "Nic pilnego: brak znanych podatności i wersji wymagających działania."
+
+msgid "CISA deadline"
+msgstr "Termin CISA"
+
+msgid "CVSS up to %s"
+msgstr "CVSS do %s"
+
+msgid "The 10 most severe vulnerabilities"
+msgstr "10 najpoważniejszych podatności"
+
+msgid ""
+"Exploited vulnerabilities first (closest CISA deadline first), then by CVSS "
+"score, exploitation probability (EPSS) and number of machines."
+msgstr ""
+"Najpierw podatności wykorzystywane (najbliższy termin CISA na początku), "
+"potem według wyniku CVSS, prawdopodobieństwa wykorzystania (EPSS) i liczby "
+"stanowisk."
+
+msgid "Software requiring an action"
+msgstr "Oprogramowanie wymagające działania"
+
+msgid "No installed version to update."
+msgstr "Brak zainstalowanych wersji do aktualizacji."
+
+msgid "%1$d versions: the %2$d most urgent are shown."
+msgstr "%1$d wersji: pokazano %2$d najpilniejszych."
+
+msgid "Reference version"
+msgstr "Wersja referencyjna"
+
+msgid ""
+"Data of the fleet vulnerabilities page, limited to the entities and rights "
+"of the person who exported it. Sources: NVD, CISA KEV, FIRST EPSS, CVE "
+"records and the GLPI inventory; no inventory data is sent."
+msgstr ""
+"Dane strony podatności parku, ograniczone do jednostek i uprawnień osoby "
+"eksportującej. Źródła: NVD, CISA KEV, FIRST EPSS, rekordy CVE i inwentarz "
+"GLPI; żadne dane inwentarza nie są wysyłane."
+
+msgid "%d %% of the installations are up to date: the fleet is in good shape."
+msgstr "%d %% instalacji jest aktualnych: park jest w dobrym stanie."
+
+msgid ""
+"%d %% of the installations are up to date: updates are late on part of the "
+"fleet."
+msgstr ""
+"%d %% instalacji jest aktualnych: aktualizacje są opóźnione w części parku."
+
+msgid ""
+"Only %d %% of the installations are up to date: the fleet needs a catch-up "
+"plan."
+msgstr ""
+"Tylko %d %% instalacji jest aktualnych: park wymaga planu nadrobienia "
+"zaległości."
+
+msgid "No installed version could be compared with a reference version yet."
+msgstr ""
+"Żadnej zainstalowanej wersji nie udało się jeszcze porównać z wersją "
+"referencyjną."
+
+msgid "Fleet vulnerabilities: report for management"
+msgstr "Podatności parku: raport dla kierownictwa"
+
+msgid ""
+"Fleet state, what to do first, the most severe vulnerabilities and the "
+"software requiring an action, with the filters shown. To file as evidence "
+"for control A.8.8."
+msgstr ""
+"Stan parku, co zrobić najpierw, najpoważniejsze podatności i oprogramowanie "
+"wymagające działania, z wyświetlonymi filtrami. Do złożenia jako dowód dla "
+"zabezpieczenia A.8.8."
+
+msgid "PDF report for management"
+msgstr "Raport PDF dla kierownictwa"
+
+msgid ""
+"%d vulnerability exploited in the wild (CISA KEV) affects the fleet: fix it "
+"first."
+msgid_plural ""
+"%d vulnerabilities exploited in the wild (CISA KEV) affect the fleet: fix "
+"them first."
+msgstr[0] ""
+"%d aktywnie wykorzystywana podatność (CISA KEV) dotyczy parku: usuń ją w "
+"pierwszej kolejności."
+msgstr[1] ""
+"%d aktywnie wykorzystywane podatności (CISA KEV) dotyczą parku: usuń je w "
+"pierwszej kolejności."
+msgstr[2] ""
+"%d aktywnie wykorzystywanych podatności (CISA KEV) dotyczy parku: usuń je w "
+"pierwszej kolejności."
+
+msgid "Back to the register"
+msgstr "Powrót do rejestru"
+
+msgid "Identical"
+msgstr "Bez zmian"
+
+msgid "Import a register in the CNIL format"
+msgstr "Importuj rejestr w formacie CNIL"
+
+#, php-format
+msgid ""
+"Import done: %1$d activities created, %2$d updated, %3$d contact details "
+"saved."
+msgstr ""
+"Import zakończony: utworzono %1$d czynności, zaktualizowano %2$d, zapisano "
+"%3$d danych kontaktowych."
+
+msgid "Line of the file"
+msgstr "Wiersz pliku"
+
+msgid ""
+"Lines marked \"Not allowed\" need the right to create processing activities, "
+"or to update the existing record, and are never applied."
+msgstr ""
+"Wiersze oznaczone \"Niedozwolone\" wymagają prawa do tworzenia czynności "
+"przetwarzania lub modyfikacji istniejącego wpisu i nigdy nie są stosowane."
+
+msgid "No file was received."
+msgstr "Nie otrzymano żadnego pliku."
+
+msgid ""
+"No processing activity and no contact details were recognised in this file."
+msgstr ""
+"W tym pliku nie rozpoznano żadnej czynności przetwarzania ani danych "
+"kontaktowych."
+
+msgid "Not allowed"
+msgstr "Niedozwolone"
+
+msgid "Nothing to change"
+msgstr "Brak zmian"
+
+#, php-format
+msgid ""
+"OpenDocument spreadsheet (.ods) of %d MB at most. With Excel: File > Save as "
+"> OpenDocument Spreadsheet."
+msgstr ""
+"Arkusz kalkulacyjny OpenDocument (.ods) o rozmiarze do %d MB. W Excelu: Plik "
+"> Zapisz jako > Arkusz kalkulacyjny OpenDocument."
+
+msgid ""
+"Send the CNIL record template you filled in (file \"registre-traitement-"
+"simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)"
+"\". Nothing is changed when the file is sent: each processing activity is "
+"shown first, and only the lines you tick are applied. A field left empty in "
+"the file never empties a record."
+msgstr ""
+"Wyślij wypełniony wzór rejestru CNIL (plik \"registre-traitement-"
+"simplifie.ods\") lub plik wyeksportowany przez \"Eksport w formacie CNIL "
+"(ODS)\". Wysłanie pliku niczego nie zmienia: każda czynność przetwarzania "
+"jest najpierw wyświetlana, a stosowane są tylko zaznaczone wiersze. Puste "
+"pole w pliku nigdy nie czyści wpisu."
+
+msgid "The file is not an OpenDocument spreadsheet (.ods)."
+msgstr "Plik nie jest arkuszem kalkulacyjnym OpenDocument (.ods)."
+
+#, php-format
+msgid "The file is too large (%d MB at most)."
+msgstr "Plik jest za duży (maksymalnie %d MB)."
+
+msgid ""
+"The processing activities are created in this entity; existing ones are "
+"found there by their reference, otherwise by their name."
+msgstr ""
+"Czynności przetwarzania są tworzone w tej jednostce; istniejące są w niej "
+"odnajdywane po numerze referencyjnym, a w przeciwnym razie po nazwie."
+
+msgid "The spreadsheet contains content that is not accepted."
+msgstr "Arkusz zawiera niedozwoloną zawartość."
+
+msgid "The spreadsheet could not be read: damaged or oversized file."
+msgstr "Nie można odczytać arkusza: plik uszkodzony lub za duży."
+
+msgid "The spreadsheet has too many sheets or rows."
+msgstr "Arkusz ma zbyt wiele kart lub wierszy."
+
+msgid "Data concerning a person's sex life or sexual orientation"
+msgstr "Dane dotyczące seksualności lub orientacji seksualnej"
+
+#, php-format
+msgid "%s: the e-mail address is not valid, it was not saved."
+msgstr "%s: adres e-mail jest nieprawidłowy, nie został zapisany."
+
+msgid "About this file"
+msgstr "O tym pliku"
+
+msgid "Actors"
+msgstr "Podmioty"
+
+msgid "Address:"
+msgstr "Adres:"
+
+msgid "Adequate country"
+msgstr "Kraj zapewniający odpowiedni poziom ochrony"
+
+msgid "Binding corporate rules (BCR)"
+msgstr "Wiążące reguły korporacyjne (BCR)"
+
+msgid "Biometric data for the purpose of uniquely identifying a natural person"
+msgstr ""
+"Dane biometryczne w celu jednoznacznego zidentyfikowania osoby fizycznej"
+
+#, php-format
+msgid "CNIL record template (%s)"
+msgstr "Wzór rejestru CNIL (%s)"
+
+msgid "Categories of data subjects"
+msgstr "Kategorie osób, których dane dotyczą"
+
+msgid "Categories of personal data concerned"
+msgstr "Kategorie przetwarzanych danych osobowych"
+
+#, php-format
+msgid "Category of data subjects %d"
+msgstr "Kategoria osób %d"
+
+msgid ""
+"Changing these details requires the right to update the record of processing "
+"activities."
+msgstr ""
+"Zmiana tych danych wymaga prawa do modyfikacji rejestru czynności "
+"przetwarzania."
+
+msgid "Civil status, identity, identification data, images"
+msgstr "Stan cywilny, tożsamość, dane identyfikacyjne, wizerunek"
+
+msgid "Company (if external DPO)"
+msgstr "Firma (jeśli IOD zewnętrzny)"
+
+msgid "Company (if external DPO):"
+msgstr "Firma (jeśli IOD zewnętrzny):"
+
+msgid "Company of the DPO (if external)"
+msgstr "Firma IOD (jeśli zewnętrzny)"
+
+msgid "Connection data (IP address, logs, etc.)"
+msgstr "Dane połączeń (adres IP, logi itp.)"
+
+msgid "Contact details of the data protection officer (DPO)"
+msgstr "Dane kontaktowe inspektora ochrony danych (IOD)"
+
+msgid ""
+"Contact details of the head of the organisation (controller, or its "
+"representative outside the EU)"
+msgstr ""
+"Dane kontaktowe kierownika organizacji (administratora lub jego "
+"przedstawiciela poza UE)"
+
+msgid "Contact details of the representative"
+msgstr "Dane kontaktowe przedstawiciela"
+
+msgid "Data concerning health"
+msgstr "Dane dotyczące zdrowia"
+
+msgid "Data relating to criminal convictions or offences"
+msgstr "Dane dotyczące wyroków skazujących i naruszeń prawa"
+
+msgid "Data revealing political opinions"
+msgstr "Dane ujawniające poglądy polityczne"
+
+msgid "Data revealing racial or ethnic origin"
+msgstr "Dane ujawniające pochodzenie rasowe lub etniczne"
+
+msgid "Data revealing religious or philosophical beliefs"
+msgstr "Dane ujawniające przekonania religijne lub światopoglądowe"
+
+msgid "Data revealing trade union membership"
+msgstr "Dane ujawniające przynależność do związków zawodowych"
+
+msgid "Date the processing was created"
+msgstr "Data utworzenia czynności przetwarzania"
+
+msgid "Date the record was created"
+msgstr "Data utworzenia wpisu"
+
+msgid "Derogations (art. 49)"
+msgstr "Wyjątki (art. 49)"
+
+msgid "Documentation of the transfer safeguards"
+msgstr "Dokumentacja zabezpieczeń przekazania"
+
+msgid "E-mail address"
+msgstr "Adres e-mail"
+
+msgid "E-mail address:"
+msgstr "Adres e-mail:"
+
+msgid ""
+"Economic and financial information (income, financial situation, tax "
+"situation, etc.)"
+msgstr ""
+"Informacje ekonomiczne i finansowe (dochody, sytuacja finansowa, sytuacja "
+"podatkowa itp.)"
+
+msgid "Export in the CNIL format (ODS)"
+msgstr "Eksport w formacie CNIL (ODS)"
+
+msgid "Filled in for this entity"
+msgstr "Uzupełnione dla tej jednostki"
+
+msgid "First name"
+msgstr "Imię"
+
+msgid "First name:"
+msgstr "Imię:"
+
+msgid "From a parent entity"
+msgstr "Z jednostki nadrzędnej"
+
+msgid "Further details"
+msgstr "Szczegóły"
+
+msgid "Identification of the processing"
+msgstr "Identyfikacja czynności przetwarzania"
+
+msgid "Joint controller(s)"
+msgstr "Współadministrator(zy)"
+
+msgid "Last name"
+msgstr "Nazwisko"
+
+msgid "Last name:"
+msgstr "Nazwisko:"
+
+msgid "Last update of the record"
+msgstr "Ostatnia aktualizacja wpisu"
+
+#, php-format
+msgid ""
+"Layout of the simplified record template of the CNIL (file %1$s of %2$s)"
+msgstr "Układ uproszczonego wzoru rejestru CNIL (plik %1$s z %2$s)"
+
+msgid "Links to the documentation"
+msgstr "Odnośniki do dokumentacji"
+
+msgid "List of processing activities"
+msgstr "Wykaz czynności przetwarzania"
+
+msgid "Location data (travel, GPS data, GSM, etc.)"
+msgstr "Dane o lokalizacji (przemieszczanie się, dane GPS, GSM itp.)"
+
+msgid "Main purpose"
+msgstr "Cel główny"
+
+msgid "Name of the processing"
+msgstr "Nazwa czynności przetwarzania"
+
+msgid "No. / REF"
+msgstr "Nr / REF"
+
+msgid ""
+"One per line (e.g. \"Calculate the salaries\", \"Declare the social "
+"contributions\"). They appear under the main purpose in the export in the "
+"CNIL format."
+msgstr ""
+"Jeden na wiersz (np. \"Naliczanie wynagrodzeń\", \"Zgłaszanie składek\"). "
+"Pojawiają się pod celem głównym w eksporcie w formacie CNIL."
+
+msgid "Only if the controller is established outside the European Union."
+msgstr "Tylko jeśli administrator ma siedzibę poza Unią Europejską."
+
+msgid "Personal life (lifestyle, family situation, etc.)"
+msgstr "Życie prywatne (styl życia, sytuacja rodzinna itp.)"
+
+msgid "Phone:"
+msgstr "Telefon:"
+
+msgid "Postcode"
+msgstr "Kod pocztowy"
+
+msgid "Postcode:"
+msgstr "Kod pocztowy:"
+
+msgid "Purpose of the processing"
+msgstr "Cel przetwarzania"
+
+msgid "Purpose(s)"
+msgstr "Cel(e)"
+
+#, php-format
+msgid "Recipient %d"
+msgstr "Odbiorca %d"
+
+#, php-format
+msgid "Recipient organisation %d"
+msgstr "Organizacja odbierająca %d"
+
+msgid "Record of processing activities: controller, representative and DPO"
+msgstr "Rejestr czynności przetwarzania: administrator, przedstawiciel i IOD"
+
+msgid "Record of the processing activity"
+msgstr "Karta rejestru"
+
+msgid "Representative in the European Union"
+msgstr "Przedstawiciel w Unii Europejskiej"
+
+msgid "Representative"
+msgstr "Przedstawiciel"
+
+#, php-format
+msgid "Security measure %d"
+msgstr "Środek bezpieczeństwa %d"
+
+msgid "Sensitive data?"
+msgstr "Dane wrażliwe?"
+
+msgid "Show this entity"
+msgstr "Pokaż tę jednostkę"
+
+msgid "Social security number (NIR)"
+msgstr "Numer ubezpieczenia społecznego (NIR)"
+
+msgid "Standard contractual clauses (SCC)"
+msgstr "Standardowe klauzule umowne (SCC)"
+
+#, php-format
+msgid "Sub-purpose %d"
+msgstr "Cel szczegółowy %d"
+
+msgid "Sub-purposes"
+msgstr "Cele szczegółowe"
+
+msgid "The PHP zip extension is required to create this file."
+msgstr "Do utworzenia tego pliku wymagane jest rozszerzenie PHP zip."
+
+msgid ""
+"These contact details head the record of processing activities, in the PDF "
+"export and in the export in the CNIL format. Fill them in for each entity "
+"that keeps its own register; an entity without its own details uses those of "
+"its nearest parent entity."
+msgstr ""
+"Te dane kontaktowe otwierają rejestr czynności przetwarzania, w eksporcie "
+"PDF i w eksporcie w formacie CNIL. Uzupełnij je dla każdej jednostki "
+"prowadzącej własny rejestr; jednostka bez własnych danych korzysta z danych "
+"najbliższej jednostki nadrzędnej."
+
+msgid "Town"
+msgstr "Miejscowość"
+
+msgid "Town:"
+msgstr "Miejscowość:"
+
+msgid "Type of recipient"
+msgstr "Rodzaj odbiorcy"
+
+msgid "Type of safeguards"
+msgstr "Rodzaj zabezpieczeń"
+
+msgid "Update of the processing"
+msgstr "Aktualizacja czynności przetwarzania"
+
+msgid ""
+"Where the safeguards are documented (e.g. \"Contract of 01/02/2025, appendix "
+"3\")."
+msgstr ""
+"Gdzie udokumentowano zabezpieczenia (np. \"Umowa z 01.02.2025, załącznik "
+"3\")."
+
+msgid "Yes/no"
+msgstr "Tak/nie"
+
+msgid "You do not have access to this entity."
+msgstr "Nie masz dostępu do tej jednostki."
+
+#, php-format
+msgid "%d day(s)"
+msgstr "%d dzień/dni"
+
+#, php-format
+msgid "%d month(s)"
+msgstr "%d miesiąc(e)"
+
+#, php-format
+msgid "%d year(s)"
+msgstr "%d rok/lat"
+
+msgid ""
+"No other register plugin was found (DPO Register or GDPR Records of "
+"Processing Activities), or you cannot read it."
+msgstr ""
+"Nie znaleziono innej wtyczki rejestru (DPO Register lub GDPR Records of "
+"Processing Activities) albo nie możesz jej odczytać."
+
+msgid "No processing activity was found in this plugin for this entity."
+msgstr ""
+"W tej wtyczce nie znaleziono żadnej czynności przetwarzania dla tej "
+"jednostki."
+
+msgid "Plugin"
+msgstr "Wtyczka"
+
+msgid "Take over the register of another plugin"
+msgstr "Przejmij rejestr z innej wtyczki"
+
+msgid ""
+"The processing activities of the chosen entity are read in the tables of the "
+"other plugin, which are never modified. They are shown first, as for a file."
+msgstr ""
+"Czynności przetwarzania wybranej jednostki są odczytywane z tabel innej "
+"wtyczki, które nigdy nie są modyfikowane. Najpierw są wyświetlane, jak w "
+"przypadku pliku."
+
+msgid "after the end of the contract"
+msgstr "po zakończeniu umowy"
+
+msgid "for the duration of the contract"
+msgstr "przez okres obowiązywania umowy"
+
+msgid "Compliant +"
+msgstr "Zgodny +"
+
+msgid "Own assessment"
+msgstr "Własna ocena"
+
+msgid "Inherited assessment"
+msgstr "Ocena dziedziczona"
+
+#, php-format
+msgid "Self-assessment of the entity \"%s\"."
+msgstr "Samoocena jednostki „%s”."
+
+#, php-format
+msgid "The entity \"%1$s\" follows the self-assessment of the entity \"%2$s\"."
+msgstr "Jednostka „%1$s” korzysta z samooceny jednostki „%2$s”."
+
+msgid "You do not have access to this entity: the assessment is read-only."
+msgstr "Nie masz dostępu do tej jednostki: ocena jest tylko do odczytu."
+
+msgid ""
+"Create a separate self-assessment of this framework for this entity? Not "
+"applicable requirements and their justification are taken over, every other "
+"requirement has to be assessed again in this entity."
+msgstr ""
+"Utworzyć osobną samoocenę tej ramy odniesienia dla tej jednostki? Wymagania "
+"niemające zastosowania i ich uzasadnienie zostaną przejęte, wszystkie "
+"pozostałe wymagania trzeba ocenić ponownie w tej jednostce."
+
+msgid "Create the assessment of this entity"
+msgstr "Utwórz ocenę tej jednostki"
+
+msgid "Custom frameworks (self-assessment)"
+msgstr "Własne ramy odniesienia (samoocena)"
+
+#, php-format
+msgid ""
+"The outgoing request to %s was refused: the address is not allowed by the "
+"GLPI server-side URL allowlist (constant GLPI_SERVERSIDE_URL_ALLOWLIST, "
+"config/local_define.php)."
+msgstr ""
+"Żądanie wychodzące do %s zostało odrzucone: adres nie jest dozwolony przez "
+"listę adresów URL po stronie serwera GLPI (stała "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+
+#: src/Profile.php
+msgid "Submit and view own self-service risk reports"
+msgstr "Zgłaszać ryzyka samoobsługowo i przeglądać własne zgłoszenia"
+
+#: templates/reported_risk_mine.html.twig
+msgid ""
+"Your profile lets you follow your reports, not send new ones. If you need to "
+"report a risk, ask your GLPI administrator."
+msgstr ""
+"Twój profil pozwala śledzić Twoje zgłoszenia, ale nie wysyłać nowych. Jeśli "
+"musisz zgłosić ryzyko, zwróć się do administratora GLPI."
+
+#: templates/profile_rights.html.twig
+msgid ""
+"Simplified interface: the only part of GRC Manager this profile can receive "
+"is the self-service risk report. Read opens \"My risk reports\", Create lets "
+"people send a report. Untick both to hide the page."
+msgstr ""
+"Interfejs uproszczony: jedyną częścią GRC Manager, jaką ten profil może "
+"otrzymać, jest samoobsługowe zgłaszanie ryzyk. Odczyt otwiera „Moje "
+"zgłoszenia ryzyk”, Tworzenie pozwala wysłać zgłoszenie. Odznacz oba, aby "
+"ukryć stronę."
+
+#: templates/profile_rights.html.twig
+msgid ""
+"Self-service risk reports: Read opens \"My risk reports\", Create lets "
+"people send a report. It gives no access to the risk register."
+msgstr ""
+"Samoobsługowe zgłoszenia ryzyk: Odczyt otwiera „Moje zgłoszenia ryzyk”, "
+"Tworzenie pozwala wysłać zgłoszenie. Nie daje dostępu do rejestru ryzyk."
+
+#: src/ItemStandardTab.php
+msgctxt "item standards tab"
+msgid "Standards"
+msgstr "Normy"
+
+#: templates/tabs/item_standards.html.twig
+msgid "Standards of this item"
+msgstr "Normy tego elementu"
+
+#: templates/tabs/item_standards.html.twig
+msgid ""
+"An item linked to standards is only visible to the profiles that can access "
+"one of them. An item without any standard is visible to every profile that "
+"can access at least one standard. You can only tick the standards your "
+"profile can access."
+msgstr ""
+"Element powiązany z normami jest widoczny tylko dla profili, które mają "
+"dostęp do jednej z nich. Element bez normy jest widoczny dla każdego "
+"profilu, który ma dostęp do co najmniej jednej normy. Możesz zaznaczyć tylko "
+"normy, do których twój profil ma dostęp."
+
+#: templates/tabs/item_standards.html.twig
+msgid ""
+"Not linked to any standard: visible to every profile that can access a "
+"standard"
+msgstr ""
+"Niepowiązany z żadną normą: widoczny dla każdego profilu z dostępem do normy"
+
+#: templates/tabs/item_standards.html.twig
+msgid "Standards you can access"
+msgstr "Normy, do których masz dostęp"
+
+#: templates/tabs/item_standards.html.twig
+msgid "Also linked to standards your profile cannot access (kept as they are):"
+msgstr ""
+"Powiązany także z normami, do których twój profil nie ma dostępu (pozostają "
+"bez zmian):"
+
+#: front/itemstandard.form.php
+msgid "Standards saved."
+msgstr "Normy zapisane."
+
+#: front/itemstandard.form.php
+msgid ""
+"An item linked to standards must keep at least one: without any, it would be "
+"visible to every profile. Nothing was changed."
+msgstr ""
+"Element powiązany z normami musi zachować co najmniej jedną: bez żadnej "
+"byłby widoczny dla każdego profilu. Nic nie zostało zmienione."
+
+#: src/StandardRights.php
+msgid ""
+"Access the screens and data of this standard (actions follow the section "
+"rights)"
+msgstr ""
+"Dostęp do ekranów i danych tej normy (działania zależą od uprawnień sekcji)"
+
+#: src/StandardRights.php
+#, php-format
+msgid "Standard: %s"
+msgstr "Norma: %s"
+
+#: templates/profile_rights.html.twig
+msgid ""
+"Standard: Access limits the profile to the screens and data of the standards "
+"it can access. What it can do there still follows the section lines."
+msgstr ""
+"Norma: dostęp ogranicza profil do ekranów i danych norm, do których ma "
+"dostęp. To, co może w nich robić, nadal zależy od wierszy sekcji."
+
+#: src/ActiveStandards.php
+#, php-format
+msgid ""
+"Your profile has no access to the standard \"%s\". An administrator can "
+"grant it in the GRC Manager tab of the profiles."
+msgstr ""
+"Twój profil nie ma dostępu do normy „%s”. Administrator może go przyznać w "
+"zakładce GRC Manager profili."
+
+#: src/ActiveStandards.php
+msgid "ISO/IEC 27001: information security (ISMS)"
+msgstr "ISO/IEC 27001: bezpieczeństwo informacji (SZBI)"
+
+#: src/ActiveStandards.php
+msgid ""
+"Risks, controls, Annex A and statement of applicability, security incidents."
+msgstr ""
+"Ryzyka, zabezpieczenia, Załącznik A i deklaracja stosowania, incydenty "
+"bezpieczeństwa."
+
+#: src/ActiveStandards.php
+msgid "ISO 9001: quality"
+msgstr "ISO 9001: jakość"
+
+#: src/ActiveStandards.php
+msgid ""
+"Quality management system. Its own registers will come in later versions."
+msgstr ""
+"System zarządzania jakością. Własne rejestry pojawią się w kolejnych "
+"wersjach."
+
+#: src/ActiveStandards.php
+msgid "ISO 14001: environment"
+msgstr "ISO 14001: środowisko"
+
+#: src/ActiveStandards.php
+msgid ""
+"Environmental management system. Its own registers will come in later "
+"versions."
+msgstr ""
+"System zarządzania środowiskowego. Własne rejestry pojawią się w kolejnych "
+"wersjach."
+
+#: src/ActiveStandards.php
+msgid "ISO 45001: occupational health and safety"
+msgstr "ISO 45001: bezpieczeństwo i higiena pracy"
+
+#: src/ActiveStandards.php
+msgid ""
+"Occupational health and safety management system. Its own registers will "
+"come in later versions."
+msgstr ""
+"System zarządzania bezpieczeństwem i higieną pracy. Własne rejestry pojawią "
+"się w kolejnych wersjach."
+
+#: src/ActiveStandards.php
+msgid "TAPA: supply chain security"
+msgstr "TAPA: bezpieczeństwo łańcucha dostaw"
+
+#: src/ActiveStandards.php
+msgid ""
+"Security of goods in storage and transport. Its own requirements will come "
+"in later versions."
+msgstr ""
+"Bezpieczeństwo towarów w magazynie i w transporcie. Własne wymagania pojawią "
+"się w kolejnych wersjach."
+
+#: src/ActiveStandards.php
+msgid "GDPR: personal data protection"
+msgstr "RODO: ochrona danych osobowych"
+
+#: src/ActiveStandards.php
+msgid ""
+"Record of processing activities, data subject requests, data breaches and "
+"impact assessments."
+msgstr ""
+"Rejestr czynności przetwarzania, żądania osób, których dane dotyczą, "
+"naruszenia ochrony danych i oceny skutków."
+
+#: src/Config/Block/ActiveStandardsBlock.php
+msgid "Keep at least one standard active. Nothing was changed."
+msgstr "Pozostaw aktywną co najmniej jedną normę. Nic nie zostało zmienione."
+
+#: templates/config/blocks/_active_standards.html.twig
+msgid "Active standards"
+msgstr "Aktywne normy"
+
+#: templates/config/blocks/_active_standards.html.twig
+msgid ""
+"Choose the management systems handled by GRC Manager in this GLPI. The "
+"pages, dashboard cards and automatic actions of a standard that is not "
+"active are no longer offered. No data is deleted: activating the standard "
+"again brings everything back."
+msgstr ""
+"Wybierz systemy zarządzania obsługiwane przez GRC Manager w tym GLPI. "
+"Strony, karty pulpitu i działania automatyczne nieaktywnej normy nie są już "
+"proponowane. Żadne dane nie są usuwane: ponowne włączenie normy przywraca "
+"wszystko."
+
+#: templates/config/blocks/_active_standards.html.twig
+msgid "Standards handled by the plugin (at least one)"
+msgstr "Normy obsługiwane przez wtyczkę (co najmniej jedna)"
+
+#: templates/config/blocks/_active_standards.html.twig
+msgctxt "feminine"
+msgid "Not active"
+msgstr "Nieaktywna"
+
+#: src/ActiveStandards.php
+#, php-format
+msgid ""
+"The standard \"%s\" is not active in GRC Manager. Its pages are not offered "
+"and its data is kept. An administrator can activate it in the plugin "
+"configuration, General tab, \"Active standards\" box."
+msgstr ""
+"Norma „%s” nie jest aktywna w GRC Manager. Jej strony nie są proponowane, a "
+"dane są zachowane. Administrator może ją włączyć w konfiguracji wtyczki, "
+"karta Ogólne, sekcja „Aktywne normy”."
+
+#: src/Navigation/Section/IsmsOrganisationSection.php
+msgid "Management system organisation"
+msgstr "Organizacja systemu zarządzania"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Accounts included in MFA tracking"
+msgstr "Konta objęte monitorowaniem MFA"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "Allowed UPN domains"
+msgstr "Dozwolone domeny UPN"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid "All accounts of the tenant"
+msgstr "Wszystkie konta dzierżawy"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+msgid ""
+"Separate the domains with commas. Only the accounts whose UPN ends exactly "
+"with one of these domains are read and counted in the MFA indicators; a "
+"subdomain must be listed on its own. Accounts already imported from other "
+"domains are no longer counted. Leave empty to include every account of the "
+"tenant."
+msgstr ""
+"Oddziel domeny przecinkami. Odczytywane i liczone we wskaźnikach MFA są "
+"tylko konta, których UPN kończy się dokładnie jedną z tych domen; subdomenę "
+"należy podać osobno. Konta już zaimportowane z innych domen nie są już "
+"liczone. Pozostaw puste, aby uwzględnić wszystkie konta dzierżawy."
+
+#: src/Config/Block/EntraGraphConnectorBlock.php
+#, php-format
+msgid "Not saved: these allowed UPN domains are not domain names: %s"
+msgstr "Nie zapisano: te dozwolone domeny UPN nie są nazwami domen: %s"
+
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#, php-format
+msgid "%d domain"
+msgid_plural "%d domains"
+msgstr[0] "%d domena"
+msgstr[1] "%d domeny"
+msgstr[2] "%d domen"
+
+#: front/mfacoverage.php
+#, php-format
+msgid "%d account outside the allowed UPN domains was not imported."
+msgid_plural "%d accounts outside the allowed UPN domains were not imported."
+msgstr[0] "%d konto spoza dozwolonych domen UPN nie zostało zaimportowane."
+msgstr[1] "%d konta spoza dozwolonych domen UPN nie zostały zaimportowane."
+msgstr[2] "%d kont spoza dozwolonych domen UPN nie zostało zaimportowanych."
+
+msgid "Staff compliance gap (details restricted to the people section)"
+msgstr "Niezgodność personelu (szczegóły zastrzeżone dla sekcji osób)"
+
+msgid "GRC plugin administration (settings)"
+msgstr "Administracja wtyczki GRC (ustawienia)"
+
+msgid ""
+"GRC plugin administration (settings): the plugin settings, and the screens "
+"that have no line of their own below (C/I/A classification, customer "
+"questionnaires, remediation playbooks)."
+msgstr ""
+"Administracja wtyczki GRC (ustawienia): ustawienia wtyczki oraz ekrany bez "
+"własnego wiersza poniżej (klasyfikacja P/I/D, kwestionariusze klientów, "
+"playbooki naprawcze)."
+
+msgid "Crisis message templates (messages and distribution lists)"
+msgstr "Szablony komunikatów kryzysowych (komunikaty i listy dystrybucyjne)"
+
+msgid ""
+"Your profile cannot read GLPI dashboards, so the cards of this page are not "
+"shown."
+msgstr ""
+"Twój profil nie może odczytywać pulpitów GLPI, dlatego karty tej strony nie "
+"są wyświetlane."
+
+msgid ""
+"An administrator can give it in Administration > Profiles > your profile > "
+"%1$s, right \"%2$s\" (Read)."
+msgstr ""
+"Administrator może je nadać w Administracja > Profile > Twój profil > %1$s, "
+"prawo „%2$s” (Odczyt)."

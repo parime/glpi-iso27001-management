@@ -31,8 +31,9 @@ organization. Allow half an hour.
    **Install** then **Enable**. The **GRC & Compliance** menu appears.
 2. **Grant rights**: **Administration > Profiles**, open a profile, **GRC Manager** tab. Six
    rights, granted separately:
-   - **Security governance (ISMS)**: the general right (sections that do not have their own line
-     yet, plugin settings);
+   - **GRC plugin administration (settings)** (formerly "Security governance (ISMS)"): the plugin
+     settings and the screens without a line of their own (C/I/A classification, customer
+     questionnaires, remediation playbooks);
    - **People and awareness** (training, phishing, skills, staff compliance): this section only,
      for example for the person in charge of training (with read access to users). Since issue
      #1478, each section gradually gets its own right; on upgrade, it takes the boxes of the general

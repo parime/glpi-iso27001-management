@@ -793,8 +793,26 @@ class ControlTest extends ControlTestBase
      */
     public static function getSchedule(): array
     {
+        // Issue #536 : mesures des SoA suivies par les entités actives.
+        return self::scheduleIn(EntityPerimeter::activeSoaEntities());
+    }
+
+    /**
+     * Échéances des tests des mesures applicables tenues dans les entités données (getSchedule()
+     * pour les entités actives, RiskIndicator::overdueControlTests() pour le périmètre d'un KRI).
+     *
+     * @param list<int> $entities
+     * @param bool $recursiveOnly seulement les mesures récursives, donc visibles depuis les
+     *                            sous-entités (SoA héritée d'une entité mère, issue #1607)
+     * @return list<array{control: array<string, mixed>, latest: array<string, mixed>, next: string}>
+     */
+    public static function scheduleIn(array $entities, bool $recursiveOnly = false): array
+    {
         global $DB;
 
+        if ($entities === []) {
+            return [];
+        }
         $latest = [];
         foreach ($DB->request(['FROM' => self::getTable(), 'ORDER' => ['test_date DESC', 'id DESC']]) as $row) {
             $latest[(int) $row['plugin_grcmanager_controls_id']] ??= $row;
@@ -803,15 +821,15 @@ class ControlTest extends ControlTestBase
             return [];
         }
         $schedule = [];
-        $controls = $DB->request([
-            'FROM'  => Control::getTable(),
-            // Issue #536 : mesures des SoA suivies par les entités actives.
-            'WHERE' => [
-                'id'            => array_keys($latest),
-                'applicability' => ['yes', 'partial'],
-                'entities_id'   => EntityPerimeter::activeSoaEntities(),
-            ],
-        ]);
+        $where = [
+            'id'            => array_keys($latest),
+            'applicability' => ['yes', 'partial'],
+            'entities_id'   => $entities,
+        ];
+        if ($recursiveOnly) {
+            $where['is_recursive'] = 1;
+        }
+        $controls = $DB->request(['FROM' => Control::getTable(), 'WHERE' => $where]);
         foreach ($controls as $row) {
             $next = self::nextDueDate($row, $latest[(int) $row['id']]);
             if ($next !== null) {

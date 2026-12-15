@@ -33,8 +33,9 @@ l'organisation. Compter une demi-heure.
    Manager », boutons **Installer** puis **Activer**. Le menu **GRC & Conformité** apparaît.
 2. **Donner les droits** : **Administration > Profils**, ouvrir un profil, onglet **GRC Manager**.
    Six droits, à donner séparément :
-   - **Gouvernance de la sécurité (SMSI)** : le droit général (rubriques qui n'ont pas encore leur
-     propre ligne, réglages du plugin) ;
+   - **Administration du plugin GRC (réglages)** (anciennement « Gouvernance de la sécurité
+     (SMSI) ») : les réglages du plugin et les écrans sans ligne propre (classification C/I/A,
+     questionnaires clients, playbooks de remédiation) ;
    - **Personnel et sensibilisation** (formations, hameçonnage, compétences, conformité du
      personnel) : seulement cette rubrique, par exemple pour la personne chargée des formations
      (avec la lecture des utilisateurs). Depuis l'issue #1478, chaque rubrique reçoit peu à peu son
