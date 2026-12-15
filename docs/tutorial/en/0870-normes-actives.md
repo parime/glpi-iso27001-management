@@ -115,4 +115,5 @@ unchanged. A standard that is inactive or that your profile cannot access is ref
 
 With ISO 9001 alone, these screens speak of the management system, with no ISMS-specific label:
 **Objectives**, **Objectives discussed**, **Retained by the management system** in the context,
-and Annex A controls are no longer offered on an audit form.
+and Annex A controls are no longer offered on an audit form. The "What is this page for?" box no
+longer refers to ISO/IEC 27001 clauses when your profile cannot access the ISMS.

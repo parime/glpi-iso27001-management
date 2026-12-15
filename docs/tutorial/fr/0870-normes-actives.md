@@ -120,4 +120,5 @@ inchangés. Une norme inactive ou à laquelle votre profil n'a pas accès est re
 
 Avec ISO 9001 seule, ces écrans parlent du système de management, sans libellé propre au SMSI :
 **Objectifs**, **Objectifs examinés**, **Retenu par le système de management** dans le contexte, et
-les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit.
+les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit. L'encadré « À quoi sert
+cette page ? » ne renvoie plus aux articles d'ISO/IEC 27001 quand votre profil n'a pas accès au SMSI.

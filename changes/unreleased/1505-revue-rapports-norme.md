@@ -16,6 +16,7 @@
   d'objectifs, objectifs examinés en revue de direction, dossier préparatoire et diaporama de la
   revue, contexte de l'organisation (« Retenu par le système de management »), aide des audits et
   des objectifs, étapes de la préparation sans ISO/IEC 27001 et rapport du stock d'écarts ne parlent
-  plus du SMSI. Les mesures de l'Annexe A ne sont proposées sur la fiche d'un audit qu'avec l'accès
+  plus du SMSI ; l'encadré « À quoi sert cette page ? » ne renvoie aux articles d'ISO/IEC 27001
+  qu'avec l'accès au SMSI. Les mesures de l'Annexe A ne sont proposées sur la fiche d'un audit qu'avec l'accès
   au SMSI, et l'archivage du stock d'écarts (joint aux exigences 10.1 et 10.2 du SMSI) qu'avec leur
   lecture.
