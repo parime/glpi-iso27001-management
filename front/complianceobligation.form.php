@@ -42,23 +42,14 @@ if (isset($_POST['add'])) {
     $item->update($_POST);
     Html::back();
 } else {
-    Session::checkRight(\GlpiPlugin\Grcmanager\ComplianceObligation::$rightname, READ);
-
-    \GlpiPlugin\Grcmanager\Menu::header(
-        \GlpiPlugin\Grcmanager\ComplianceObligation::class,
-        \GlpiPlugin\Grcmanager\ComplianceObligation::getTypeName(1),
-        '',
-        // Issue #1076 : un nouvel élément a déjà son h1 (en-tête de formulaire de GLPI).
-        (int) ($_GET['id'] ?? 0) > 0
+    // Issue #1505 : affichage avec onglets (« Normes », « Contexte de l'organisation »), comme les
+    // risques ; showForm() seul ne rend pas la barre d'onglets. Les droits (READ, ou CREATE pour une
+    // nouvelle obligation), l'entité et les normes de l'obligation sont vérifiés par $item->can().
+    \GlpiPlugin\Grcmanager\ComplianceObligation::displayFullPageForItem(
+        $_GET['id'] ?? 0,
+        [
+            'central'  => \GlpiPlugin\Grcmanager\Menu::sectorPath(\GlpiPlugin\Grcmanager\ComplianceObligation::class),
+            'helpdesk' => [],
+        ]
     );
-
-    $id = (int) ($_GET['id'] ?? 0);
-
-    if ($id > 0) {
-        $item->getFromDB($id);
-    }
-
-    $item->showForm($id);
-
-    Html::footer();
 }

@@ -55,7 +55,8 @@ autre norme n'est donnée, sauf au Super-Admin. Cochez l'accès ISO 9001 pour vo
 qualité, par exemple.
 
 Les audits, non-conformités, objectifs, revues de direction et politiques sont communs à plusieurs
-normes. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
+normes, comme les enjeux et parties intéressées du contexte de l'organisation et les obligations
+légales, réglementaires et contractuelles. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
 rattachement est visible de tout profil qui a accès à au moins une norme.
 
 Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
@@ -66,7 +67,9 @@ La même règle vaut partout où ces objets apparaissent : cartes du tableau de 
 son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
 assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
 due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
-l'objet ; pour un objet sans rattachement, rien ne change.
+l'objet ; pour un objet sans rattachement, rien ne change. Les parties intéressées et les
+obligations la suivent aussi dans le calendrier de conformité, les contacts officiels et la
+communication de crise, la couverture des journaux et leurs rappels de revue.
 
 Les indicateurs calculés suivent la même règle : score de maturité, préparation NIS2 et ISO 27001,
 contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui

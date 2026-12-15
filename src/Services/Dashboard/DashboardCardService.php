@@ -788,6 +788,19 @@ final class DashboardCardService
     }
 
     /**
+     * Issue #1505 : obligations des entités et des normes de la session (ItemStandard::perimeter()).
+     *
+     * @return list<array<int|string, mixed>>
+     */
+    private static function obligationScope(): array
+    {
+        return ItemStandard::perimeter(
+            \GlpiPlugin\Grcmanager\ComplianceObligation::class,
+            'glpi_plugin_grcmanager_complianceobligations'
+        );
+    }
+
+    /**
      * Issue #30 (registre des obligations légales/réglementaires/contractuelles, clause 4.2) :
      * nombre d'obligations actuellement évaluées `non_compliant`, le chiffre qui appelle le plus
      * directement à l'action pour un RSSI/DPO.
@@ -801,7 +814,7 @@ final class DashboardCardService
             'FROM' => 'glpi_plugin_grcmanager_complianceobligations',
             'WHERE' => array_merge(
                 ['compliance_status' => 'non_compliant'],
-                \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_complianceobligations')
+                self::obligationScope()
             ),
         ])->current()['c'];
 
@@ -831,7 +844,7 @@ final class DashboardCardService
             'WHERE' => array_merge([
                 new QueryExpression('review_date IS NOT NULL'),
                 new QueryExpression('review_date <= CURDATE()'),
-            ], \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_complianceobligations')),
+            ], self::obligationScope()),
         ])->current()['c'];
 
         return [
@@ -850,7 +863,7 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['type', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_complianceobligations',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_complianceobligations'),
+            'WHERE' => self::obligationScope(),
             'GROUPBY' => 'type',
         ]);
 
@@ -884,7 +897,7 @@ final class DashboardCardService
         $rows = $DB->request([
             'SELECT' => ['compliance_status', new QueryExpression('COUNT(*) AS c')],
             'FROM' => 'glpi_plugin_grcmanager_complianceobligations',
-            'WHERE' => \GlpiPlugin\Grcmanager\EntityPerimeter::criteria('glpi_plugin_grcmanager_complianceobligations'),
+            'WHERE' => self::obligationScope(),
             'GROUPBY' => 'compliance_status',
         ]);
 
