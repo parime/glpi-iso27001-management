@@ -51,21 +51,21 @@ if [ "$ROLE" = admin ]; then
   contains "filtre norme, profil qualite : n'est pas ISO 9001 rend la fiche libre" "Filtre norme libre 1505" oui "$list"
 
   filter_massive "$(id filter_free_1505)" iso27001 add >/dev/null
+  contains "filtre norme, profil qualite : SMSI non ajoute (norme non accessible)" "bg-secondary-subtle" non \
+    "$(filter_tab "$(id filter_free_1505)")"
   filter_massive "$(id filter_isms_1505)" iso9001 add >/dev/null
   filter_massive "$(id filter_quality_1505)" iso9001 remove >/dev/null
+  contains "filtre norme, profil qualite : derniere norme non retiree" 'value="iso9001" checked' oui \
+    "$(filter_tab "$(id filter_quality_1505)")"
   filter_massive "$(id filter_free_1505)" iso9001 add >/dev/null
   contains "filtre norme, profil qualite : action massive ISO 9001 appliquee" 'value="iso9001" checked' oui \
     "$(filter_tab "$(id filter_free_1505)")"
-  contains "filtre norme, profil qualite : derniere norme non retiree" 'value="iso9001" checked' oui \
-    "$(filter_tab "$(id filter_quality_1505)")"
 
   expect "filtre norme, profil SMSI : connexion" 0 "$(section_only_login iso-org-smsi; echo $?)"
-  contains "filtre norme, profil SMSI : SMSI non ajoute par le profil qualite" 'value="iso27001" checked' non \
-    "$(filter_tab "$(id filter_free_1505)")"
-  contains "filtre norme, profil SMSI : fiche SMSI non rattachee a ISO 9001" "bg-secondary-subtle" non \
-    "$(filter_tab "$(id filter_isms_1505)")"
-  contains "filtre norme, profil SMSI : fiche SMSI toujours SMSI" 'value="iso27001" checked' oui \
-    "$(filter_tab "$(id filter_isms_1505)")"
+  list=$(filter_tab "$(id filter_isms_1505)")
+  contains "filtre norme, profil SMSI : fiche SMSI toujours SMSI" 'value="iso27001" checked' oui "$list"
+  contains "filtre norme, profil SMSI : fiche SMSI non rattachee a ISO 9001 (fiche invisible)" \
+    "bg-secondary-subtle" non "$list"
 
   rm -f "$JAR"
   JAR=$filter_admin_jar
