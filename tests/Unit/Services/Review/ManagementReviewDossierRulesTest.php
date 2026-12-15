@@ -173,4 +173,15 @@ final class ManagementReviewDossierRulesTest extends TestCase
         self::assertSame([3, 4], Rules::perimeterScope([0, 4, 3, 9], [3, 4, 5]));
         self::assertSame([-1], Rules::perimeterScope([1, 2], [5]));
     }
+
+    /** Issue #1505 (lot 3) : sections du SMSI absentes sans ISO 27001, ordre gardé. */
+    public function testSectionsForLeavesOutTheIsmsSectionsWithoutTheIsms(): void
+    {
+        self::assertSame(Rules::SECTIONS, Rules::sectionsFor(true));
+        self::assertSame(
+            ['previous_actions', 'context', 'nonconformities', 'audits', 'objectives', 'responsibilities'],
+            array_keys(Rules::sectionsFor(false))
+        );
+        self::assertSame([], array_diff(Rules::ISMS_SECTIONS, array_keys(Rules::SECTIONS)));
+    }
 }

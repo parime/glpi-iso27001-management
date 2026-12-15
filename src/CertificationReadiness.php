@@ -368,14 +368,14 @@ class CertificationReadiness extends CommonGLPI
      * @return array{steps: list<array<string, mixed>>, phases: list<array<string, mixed>>,
      *     plan: array<string, mixed>, summary: array<string, mixed>}
      */
-    private static function build(?string $today, string $standard): array
+    private static function build(?string $today, string $chosen): array
     {
         $today ??= substr((string) (Session::getCurrentTime() ?? date('Y-m-d H:i:s')), 0, 10);
         $settings = self::getSettings();
         // Issue #1566 : étapes d'ISO 27001 seulement si elle est active ; un indicateur par norme.
         $active = ActiveStandards::all();
-        if ($standard !== '') {
-            $active = array_values(array_intersect($active, [$standard]));
+        if ($chosen !== '') {
+            $active = array_values(array_intersect($active, [$chosen]));
         }
         $visible = Rules::visibleSteps($active);
         $evaluations = self::evaluate($today, $settings, $visible);
@@ -467,8 +467,8 @@ class CertificationReadiness extends CommonGLPI
             'plan'      => $plan,
             'standards' => $standards,
             'iso27001'  => in_array(StandardRules::ISO27001, $active, true),
-            'standard'  => $standard,
-            'standard_label' => StandardReportFilter::label($standard),
+            'standard'  => $chosen,
+            'standard_label' => StandardReportFilter::label($chosen),
             'summary' => [
                 'score'     => $score,
                 'color'     => Rules::color($score),

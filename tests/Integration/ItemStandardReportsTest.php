@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\ManagementReviewAction;
 use GlpiPlugin\Grcmanager\ManagementReviewDossier;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Objective;
+use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Pptx\ManagementReviewDeck;
 use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeReport;
 use GlpiPlugin\Grcmanager\Services\Review\ManagementReviewDossierRules;
@@ -386,6 +387,21 @@ final class ItemStandardReportsTest extends GrcmanagerIntegrationTestCase
             self::ours(array_column($audits['findings'], 'title'))
         );
         $this->assertCount(3, self::ours(array_column(ProgrammeReport::data()['audits'], 'title')));
+    }
+
+    public function testPageHelpHidesTheIsmsReferenceWithoutAccessToTheIsms(): void
+    {
+        $help = static function (): string {
+            ob_start();
+            PageHelp::show('managementreview');
+
+            return (string) ob_get_clean();
+        };
+        $this->assertStringContainsString('27001', $help());
+        $this->sessionWith([StandardRights::ISO9001]);
+        $quality = $help();
+        $this->assertStringContainsString('grc-help-managementreview', $quality);
+        $this->assertStringNotContainsString('27001', $quality);
     }
 
     public function testAStandardThatIsNotAccessibleIsRefused(): void

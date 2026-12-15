@@ -107,6 +107,12 @@ msgstr "Descrição livre da meta pretendida, além de um valor numérico ou em 
 msgid "The references against which the evidence is compared: requirements of the standard (clause numbers), internal policies, procedures, contracts or laws."
 msgstr "As referências com as quais a evidência é comparada: requisitos da norma (números de cláusula), políticas internas, procedimentos, contratos ou leis."
 
+msgid "The context of the organization: the internal and external issues that affect the management system, and the interested parties with their expectations and what the management system retains."
+msgstr "O contexto da organização: as questões internas e externas que afetam o sistema de gestão, e as partes interessadas com suas expectativas e o que o sistema de gestão considera delas."
+
+msgid "List the issues and the interested parties, decide for each one whether the management system retains it, link the related risks, obligations and controls, answer the climate change question, and review each item at least once a year. Use the export of the list for the auditor."
+msgstr "Liste as questões e as partes interessadas, decida para cada uma se o sistema de gestão a considera, vincule os riscos, obrigações e controles relacionados, responda à pergunta sobre mudança climática e revise cada item pelo menos uma vez por ano. Use a exportação da lista para o auditor."
+
 msgctxt "management system"
 msgid "Objective"
 msgid_plural "Objectives"

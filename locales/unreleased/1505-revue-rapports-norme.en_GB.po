@@ -107,6 +107,12 @@ msgstr "Free-text description of the target aimed for, in addition to or instead
 msgid "The references against which the evidence is compared: requirements of the standard (clause numbers), internal policies, procedures, contracts or laws."
 msgstr "The references against which the evidence is compared: requirements of the standard (clause numbers), internal policies, procedures, contracts or laws."
 
+msgid "The context of the organization: the internal and external issues that affect the management system, and the interested parties with their expectations and what the management system retains."
+msgstr "The context of the organization: the internal and external issues that affect the management system, and the interested parties with their expectations and what the management system retains."
+
+msgid "List the issues and the interested parties, decide for each one whether the management system retains it, link the related risks, obligations and controls, answer the climate change question, and review each item at least once a year. Use the export of the list for the auditor."
+msgstr "List the issues and the interested parties, decide for each one whether the management system retains it, link the related risks, obligations and controls, answer the climate change question, and review each item at least once a year. Use the export of the list for the auditor."
+
 msgctxt "management system"
 msgid "Objective"
 msgid_plural "Objectives"

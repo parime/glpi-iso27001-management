@@ -107,6 +107,12 @@ msgstr "Opis dowolny zamierzonego celu, obok wartości liczbowej lub zamiast nie
 msgid "The references against which the evidence is compared: requirements of the standard (clause numbers), internal policies, procedures, contracts or laws."
 msgstr "Odniesienia, z którymi porównuje się dowody: wymagania normy (numery punktów), polityki wewnętrzne, procedury, umowy lub przepisy."
 
+msgid "The context of the organization: the internal and external issues that affect the management system, and the interested parties with their expectations and what the management system retains."
+msgstr "Kontekst organizacji: kwestie wewnętrzne i zewnętrzne wpływające na system zarządzania oraz strony zainteresowane wraz z ich oczekiwaniami i tym, co system zarządzania z nich uwzględnia."
+
+msgid "List the issues and the interested parties, decide for each one whether the management system retains it, link the related risks, obligations and controls, answer the climate change question, and review each item at least once a year. Use the export of the list for the auditor."
+msgstr "Wypisz kwestie i strony zainteresowane, zdecyduj dla każdej, czy system zarządzania ją uwzględnia, powiąż powiązane ryzyka, obowiązki i zabezpieczenia, odpowiedz na pytanie o zmianę klimatu i przeglądaj każdy element co najmniej raz w roku. Użyj eksportu listy dla audytora."
+
 msgctxt "management system"
 msgid "Objective"
 msgid_plural "Objectives"
