@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "Open non-conformities (%s)"
+msgstr "Otwarte niezgodności (%s)"
+
+#, php-format
+msgid "Internal audits by status (%s)"
+msgstr "Audyty wewnętrzne według statusu (%s)"
+
+#, php-format
+msgid "Objectives by status (%s)"
+msgstr "Cele według statusu (%s)"

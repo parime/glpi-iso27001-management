@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Dashboard\DefaultDashboardService;
 use Session;
 
 /**
@@ -75,6 +76,8 @@ final class ActiveStandardsBlock extends ConfigBlock
         }
         Session::checkRight(Installer::RIGHT_NAME, UPDATE);
         if (ActiveStandards::save($_POST[self::FIELD] ?? [])) {
+            // Issue #1563 : cartes des normes nouvellement actives placées sur les tableaux de bord.
+            DefaultDashboardService::seed();
             Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
         } else {
             Session::addMessageAfterRedirect(
