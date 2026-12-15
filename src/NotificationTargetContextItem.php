@@ -82,11 +82,17 @@ class NotificationTargetContextItem extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        // Issue #1505 : une fiche rattachée à des normes ne prévient que les personnes qui ont accès
+        // à l'une d'elles dans son entité (ItemStandard::canReceive()), pour les deux rappels.
+        $usersId = (int) ($infos['users_id'] ?? 0);
+        if (!ItemStandard::canReceiveItem(ContextItem::class, $this->obj->fields ?? [], $usersId)) {
+            return false;
+        }
         if ($event === ContextItem::CONTACT_VERIFICATION_EVENT) {
             $fields = $this->obj->fields ?? [];
             if (
                 !NotificationSupport::canReceive(
-                    (int) ($infos['users_id'] ?? 0),
+                    $usersId,
                     (int) ($fields['entities_id'] ?? 0),
                     !empty($fields['is_recursive']),
                     [ContextItem::RIGHTNAME => READ]

@@ -118,7 +118,9 @@ class OfficialContact extends CommonGLPI
                 'WHERE' => array_merge(
                     ['is_deleted' => 0, 'is_official_contact' => 1, 'kind' => ContextItemRules::KIND_PARTY],
                     $where,
-                    EntityPerimeter::criteria($table)
+                    EntityPerimeter::criteria($table),
+                    // Issue #1505 : contacts des normes de la session.
+                    ItemStandard::sessionCriteria(ContextItem::class, $table)
                 ),
                 'ORDER' => ['contact_category', 'name'],
             ]) as $row
@@ -182,7 +184,8 @@ class OfficialContact extends CommonGLPI
         $obligations = [];
         foreach (ContextItem::getLinkedIds($contactId, ComplianceObligation::class) as $id) {
             $obligation = new ComplianceObligation();
-            if ($obligation->getFromDB($id)) {
+            // Issue #1505 : obligations des normes de la session seulement.
+            if ($obligation->getFromDB($id) && ItemStandard::allows(ComplianceObligation::class, $id)) {
                 $obligations[] = [
                     'name' => (string) $obligation->fields['title'],
                     'url'  => ComplianceObligation::getFormURLWithID($id),

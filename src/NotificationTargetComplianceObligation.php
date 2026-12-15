@@ -54,6 +54,21 @@ class NotificationTargetComplianceObligation extends NotificationTarget
         $this->addTarget(Notification::ITEM_USER, __('Obligation owner', 'grcmanager'));
     }
 
+    /**
+     * Issue #1505 : une obligation rattachée à des normes ne prévient que les personnes qui ont accès
+     * à l'une d'elles dans son entité (ItemStandard::canReceive()).
+     */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        $usersId = (int) ($infos['users_id'] ?? 0);
+        if (!ItemStandard::canReceiveItem(ComplianceObligation::class, $this->obj->fields ?? [], $usersId)) {
+            return false;
+        }
+
+        return parent::validateSendTo($event, $infos, $notify_me, $emitter);
+    }
+
     #[Override]
     public function addDataForTemplate($event, $options = [])
     {
