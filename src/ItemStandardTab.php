@@ -161,7 +161,7 @@ class ItemStandardTab extends CommonGLPI
     public static function showMassiveActionsSubForm(MassiveAction $ma)
     {
         if ($ma->getAction() !== self::MASSIVE_ACTION) {
-            return parent::showMassiveActionsSubForm($ma);
+            return false;
         }
         $describe = array_column(ActiveStandards::describe(), null, 'key');
         $standards = [];
@@ -189,7 +189,9 @@ class ItemStandardTab extends CommonGLPI
     public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids)
     {
         if ($ma->getAction() !== self::MASSIVE_ACTION) {
-            parent::processMassiveActionsForOneItemtype($ma, $item, $ids);
+            foreach ($ids as $id) {
+                $ma->itemDone($item::class, $id, MassiveAction::ACTION_KO);
+            }
 
             return;
         }
