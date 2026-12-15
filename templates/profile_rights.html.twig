@@ -33,10 +33,16 @@
                 {% endfor %}
                 {# Issue #1529 #}
                 <li>{{ __('Standard: Access limits the profile to the screens and data of the standards it can access. What it can do there still follows the section lines.', 'grcmanager') }}</li>
+                {# Issue #1625 : la ligne des incidents n'a pas de case « Lire », comme les changements de GLPI. #}
+                <li>{{ __('Security incidents: "See (author)" opens the incidents the person is linked to (requester, observer, assigned or member of the response team), "See all" every incident of their entities. As for GLPI changes, this line has no "Read" box.', 'grcmanager') }}</li>
                 {# Issue #1511 #}
                 <li>{{ __('Self-service risk reports: Read opens "My risk reports", Create lets people send a report. It gives no access to the risk register.', 'grcmanager') }}</li>
             </ul>
             <p class="mb-0">{{ __('The other lines add access to a sensitive register or the right to take a decision.', 'grcmanager') }}</p>
+            {% if incident_group != '' %}
+                {# Issue #1625 : sans cet avertissement, un profil coché mais hors du groupe semblait manquer d'une case. #}
+                <p class="mb-0 mt-2" data-grc-incident-group="1"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Security incidents are reserved for the members of the group "%s" (plugin configuration, "Security group (optional)" setting): for the other users, the boxes ticked here are not enough.', 'grcmanager')|format(incident_group) }}</p>
+            {% endif %}
             {% endif %}
         </div>
     </div>
