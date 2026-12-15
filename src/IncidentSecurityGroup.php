@@ -19,6 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use Dropdown;
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\Config\ConfigTabs;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use Session;
 
 /**
@@ -92,6 +96,36 @@ final class IncidentSecurityGroup
     public static function allows(): bool
     {
         return self::isMember((int) Session::getLoginUserID()) || self::isAdministratorBypass();
+    }
+
+    /**
+     * Issue #1625 : page du module ouverte par un profil qui en a les droits mais hors du groupe
+     * sécurité. Refusée avec un message qui nomme le groupe : la liste s'ouvrait vide et le menu
+     * disparaissait sans explication, ce qui faisait chercher une case manquante dans le profil.
+     *
+     * @throws AccessDeniedHttpException
+     */
+    public static function checkAccess(): void
+    {
+        if (self::allows()) {
+            return;
+        }
+        $exception = new AccessDeniedHttpException();
+        $exception->setMessageToDisplay(sprintf(
+            __(
+                'The security incidents module is reserved for the members of the group "%s" (GRC Manager '
+                    . 'configuration, "Security group (optional)" setting), whatever the rights of your '
+                    . 'profile. Ask an administrator to add you to this group.',
+                'grcmanager'
+            ),
+            Dropdown::getDropdownName('glpi_groups', self::groupId())
+        ));
+        if (Session::haveRight(Installer::RIGHT_NAME, UPDATE)) {
+            $exception->setLinkText(__('Security group (optional)', 'grcmanager'));
+            $exception->setLinkUrl(ConfigTabs::anchorUrl('grc-securityincident-config'));
+        }
+
+        throw $exception;
     }
 
     /**

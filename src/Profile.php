@@ -59,6 +59,11 @@ class Profile extends CommonGLPI
             'helpdesk' => $helpdesk,
             // Issue #1478 : rubriques qui ont leur propre ligne, citées dans l'encadré d'aide.
             'sections' => array_values(SectionRights::all()),
+            // Issue #1625 : groupe sécurité réglé dans le plugin, qui ferme le module des incidents à
+            // ses non-membres quels que soient les droits cochés ici (vide : aucun groupe).
+            'incident_group' => IncidentSecurityGroup::groupId() > 0
+                ? \Dropdown::getDropdownName('glpi_groups', IncidentSecurityGroup::groupId())
+                : '',
         ]);
 
         return true;
