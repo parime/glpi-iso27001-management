@@ -1,0 +1,121 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%1$s will no longer count for %2$s: indicators, reports and automatic tickets. It stays visible with the \"Excluded\" filter."
+msgstr "%1$s deixará de contar para %2$s: indicadores, relatórios e chamados automáticos. Continua visível com o filtro «Excluídas»."
+
+#, php-format
+msgid "%s is excluded: it no longer counts in the indicators and automatic tickets."
+msgstr "%s está excluída: não conta mais nos indicadores nem nos chamados automáticos."
+
+msgid "Affected component not installed or not used"
+msgstr "Componente afetado não instalado ou não usado"
+
+msgid "An excluded CVE does not concern the fleet for this software (version not affected, other operating system, fix backported, component absent...). It no longer counts in the indicators, reports and automatic tickets, and the NVD synchronisation keeps the exclusion. Each exclusion keeps its reason, justification, author and date, and is recorded in the audit log. A cancelled exclusion stays in this history. For a real vulnerability accepted for a while, prefer a waiver."
+msgstr "Uma CVE excluída não afeta o parque para este software (versão não afetada, outro sistema operacional, correção retroportada, componente ausente...). Ela não conta mais nos indicadores, relatórios nem chamados automáticos, e a sincronização com o NVD mantém a exclusão. Cada exclusão guarda seu motivo, justificativa, autor e data, e é registrada no log de auditoria. Uma exclusão cancelada permanece neste histórico. Para uma vulnerabilidade real aceita por um tempo, prefira uma derrogação."
+
+msgid "CVE about another product, or rejected"
+msgstr "CVE de outro produto, ou rejeitada"
+
+msgid "CVE exclusion"
+msgstr "Exclusão de uma CVE"
+
+msgid "Cancel the exclusion"
+msgstr "Cancelar a exclusão"
+
+msgid "Choose the reason"
+msgstr "Escolha o motivo"
+
+msgid "Choose the reason for the exclusion."
+msgstr "Escolha o motivo da exclusão."
+
+msgid "Choose one of your active entities; the sub-entities only with the right on them."
+msgstr "Escolha uma das suas entidades ativas; as subentidades só com o direito sobre elas."
+
+msgid "Choose the software"
+msgstr "Escolha o software"
+
+msgid "Exclude (false positive)"
+msgstr "Excluir (falso positivo)"
+
+msgid "Exclude another CVE"
+msgstr "Excluir outra CVE"
+
+msgid "Exclude this CVE"
+msgstr "Excluir esta CVE"
+
+msgid "Excluded CVEs (false positives)"
+msgstr "CVEs excluídas (falsos positivos)"
+
+msgid "Excluded by"
+msgstr "Excluída por"
+
+msgid "Exclusion cancelled"
+msgstr "Exclusão cancelada"
+
+msgid "False positive: other operating system or platform"
+msgstr "Falso positivo: outro sistema operacional ou plataforma"
+
+msgid "False positive: version not affected"
+msgstr "Falso positivo: versão não afetada"
+
+msgid "Fix backported by the vendor or the distribution"
+msgstr "Correção retroportada pelo fabricante ou pela distribuição"
+
+msgid "In force"
+msgstr "Em vigor"
+
+msgid "Justification (required)"
+msgstr "Justificativa (obrigatória)"
+
+msgid "No CVE has been excluded."
+msgstr "Nenhuma CVE foi excluída."
+
+#, php-format
+msgid "Only for the machines of the entity %s."
+msgstr "Somente para as máquinas da entidade %s."
+
+msgid "On this date the exclusion stops and the CVE counts again until someone reviews it."
+msgstr "Nesta data a exclusão termina e a CVE volta a contar até que alguém a revise."
+
+msgid "Review on"
+msgstr "Revisão em"
+
+msgid "Review on (optional)"
+msgstr "Revisar em (opcional)"
+
+msgid "Risk accepted"
+msgstr "Risco aceito"
+
+msgid "The CVE counts again in the fleet vulnerabilities."
+msgstr "A CVE volta a contar nas vulnerabilidades do parque."
+
+msgid "The CVE identifier is not valid."
+msgstr "O identificador da CVE não é válido."
+
+msgid "The exclusion is cancelled: the CVE counts again."
+msgstr "A exclusão foi cancelada: a CVE volta a contar."
+
+msgid "The review date must be a valid date in the future."
+msgstr "A data de revisão deve ser uma data válida no futuro."
+
+msgid "The software was not found in the catalog."
+msgstr "O software não foi encontrado no catálogo."
+
+msgid "This CVE is already excluded for this software in this entity."
+msgstr "Esta CVE já está excluída para este software nesta entidade."
+
+msgid "To review: counted again"
+msgstr "A revisar: contada novamente"
+
+msgid "Why does this CVE not concern the fleet? For example: the vendor confirms build 7.4.12 is fixed."
+msgstr "Por que esta CVE não afeta o parque? Por exemplo: o fabricante confirma que a build 7.4.12 está corrigida."
+
+msgid "Write the justification: it is required."
+msgstr "Escreva a justificativa: ela é obrigatória."
+
+#, php-format
+msgid "by %1$s on %2$s"
+msgstr "por %1$s em %2$s"

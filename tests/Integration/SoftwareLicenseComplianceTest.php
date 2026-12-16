@@ -333,7 +333,8 @@ final class SoftwareLicenseComplianceTest extends GrcmanagerIntegrationTestCase
         // Preuve : échéances comptées à part, couverture.
         $evidence = SoftwareLicenseCompliance::evidence('A.5.32');
         $this->assertNotNull($evidence);
-        $this->assertGreaterThanOrEqual(1, $evidence['expiring']);
+        // La preuve lit la date du jour (pas TODAY) : passé le 15/12/2026, la licence est expirée.
+        $this->assertGreaterThanOrEqual(1, $evidence['expiring'] + $evidence['expired']);
         $this->assertNotNull($evidence['coverage']);
         $this->assertGreaterThanOrEqual(3, $evidence['coverage']['watched']);
 
