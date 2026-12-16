@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Install;
 use Migration;
 
 /**
- * Issue #1621 : exclusions de CVE du parc (faux positifs), par produit du catalogue et CVE, avec
+ * Issue #1621 : exclusions de CVE du parc (faux positifs), par produit du catalogue, CVE et entité, avec
  * motif, justification, auteur, date, réexamen facultatif et annulation tracée (rien n'est effacé).
  */
 final class ParkCveExclusionTables implements FeatureTables
@@ -52,6 +52,8 @@ final class ParkCveExclusionTables implements FeatureTables
             $DB->doQuery("CREATE TABLE `" . self::TABLE . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `plugin_grcmanager_canonicalproducts_id` int {$keySign} NOT NULL DEFAULT 0,
+                `entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Entite : l exclusion ne vaut que pour elle',
+                `is_recursive` tinyint NOT NULL DEFAULT 0 COMMENT 'Et ses sous-entites',
                 `cve_id` varchar(20) NOT NULL DEFAULT '',
                 `reason` varchar(32) NOT NULL DEFAULT '' COMMENT 'Motif (ParkCveExclusionRules)',
                 `comment` text COMMENT 'Justification ecrite, obligatoire',
@@ -61,7 +63,9 @@ final class ParkCveExclusionTables implements FeatureTables
                 `users_id_cancel` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Auteur de l annulation',
                 `date_cancel` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
-                KEY `pair` (`plugin_grcmanager_canonicalproducts_id`, `cve_id`),
+                KEY `pair` (`plugin_grcmanager_canonicalproducts_id`, `cve_id`, `entities_id`),
+                KEY `entities_id` (`entities_id`),
+                KEY `is_recursive` (`is_recursive`),
                 KEY `cve_id` (`cve_id`),
                 KEY `date_cancel` (`date_cancel`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");

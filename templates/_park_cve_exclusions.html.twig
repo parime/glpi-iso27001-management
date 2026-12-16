@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {#
- # Issue #1621 : CVE exclues du parc (filtre « Exclues ») : historique complet, annulation.
+ # Issue #1621 : CVE exclues du parc (filtre « Exclues ») : historique des exclusions des entités de la
+ # session (et des entités parentes, récursives), annulation de celles de ses entités.
  #}
 <div class="card" id="grc-cve-exclusions">
    <div class="card-header">
@@ -40,6 +41,7 @@
                <tr>
                   <th>{{ __('CVE', 'grcmanager') }}</th>
                   <th>{{ __('Software', 'grcmanager') }}</th>
+                  <th>{{ _n('Entity', 'Entities', 1) }}</th>
                   <th>{{ __('Reason', 'grcmanager') }}</th>
                   <th>{{ __('Justification', 'grcmanager') }}</th>
                   <th>{{ __('Excluded by', 'grcmanager') }}</th>
@@ -53,6 +55,7 @@
                <tr data-grc-exclusion="{{ exclusion.status }}">
                   <td class="text-nowrap"><a href="https://nvd.nist.gov/vuln/detail/{{ exclusion.cve_id|url_encode }}" target="_blank" rel="noopener">{{ exclusion.cve_id }}</a></td>
                   <td>{{ exclusion.product }}</td>
+                  <td>{{ exclusion.entity }}{% if exclusion.is_recursive %}<div class="text-muted small"><i class="ti ti-stack-2 me-1" aria-hidden="true"></i>{{ __('Child entities') }}</div>{% endif %}</td>
                   <td>{{ exclusion.reason }}</td>
                   <td class="text-wrap" style="max-width: 24rem;">{{ exclusion.comment|nl2br }}</td>
                   <td class="text-nowrap">{{ exclusion.author }}<div class="text-muted small">{{ exclusion.date }}</div></td>
@@ -62,7 +65,7 @@
                      {% if exclusion.cancelled_at %}<div class="text-muted small">{{ __('by %1$s on %2$s', 'grcmanager')|format(exclusion.cancelled_by, exclusion.cancelled_at) }}</div>{% endif %}
                   </td>
                   <td class="text-nowrap">
-                     {% if can_update and exclusion.status != 'cancelled' %}
+                     {% if can_update and exclusion.can_cancel and exclusion.status != 'cancelled' %}
                         <form method="post" action="{{ action }}" class="d-inline">
                            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                            <input type="hidden" name="exclusion_id" value="{{ exclusion.id }}">

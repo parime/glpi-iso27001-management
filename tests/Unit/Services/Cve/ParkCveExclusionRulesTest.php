@@ -75,4 +75,32 @@ final class ParkCveExclusionRulesTest extends TestCase
         $this->assertSame(Rules::STATUS_CANCELLED, Rules::status('2099-03-11', '2099-03-01 10:00:00', self::TODAY));
         $this->assertSame(Rules::key(3, 'cve-2099-0001'), Rules::key(3, 'CVE-2099-0001'));
     }
+
+    public function testExclusionCoversOnlyItsEntityAndSubEntitiesWhenRecursive(): void
+    {
+        $this->assertSame([5 => 5], Rules::coveredEntities(5, false, [5, 7, 8]), 'Non récursive : son entité.');
+        $this->assertSame([5 => 5, 7 => 7, 8 => 8], Rules::coveredEntities(5, true, [5, 7, 8]));
+
+        $keys = [Rules::key(3, 'CVE-2099-0001') => Rules::coveredEntities(5, false, [])];
+        $this->assertTrue(Rules::covers($keys, 3, 'cve-2099-0001', 5));
+        $this->assertFalse(Rules::covers($keys, 3, 'CVE-2099-0001', 6), 'Autre entité : non couverte.');
+        $this->assertFalse(Rules::covers($keys, 4, 'CVE-2099-0001', 5), 'Autre produit.');
+        $this->assertFalse(Rules::covers($keys, 3, 'CVE-2099-0002', 5), 'Autre CVE.');
+    }
+
+    public function testMachinesOfExcludedEntitiesAreLeftOut(): void
+    {
+        $a = ['itemtype' => 'Computer', 'items_id' => 1, 'entities_id' => 5];
+        $b = ['itemtype' => 'Computer', 'items_id' => 2, 'entities_id' => 6];
+        $keys = [Rules::key(3, 'CVE-2099-0001') => Rules::coveredEntities(5, false, [])];
+
+        $this->assertSame([$a, $b], Rules::uncoveredMachines([$a, $b], 3, ['CVE-2099-0001'], []));
+        $this->assertSame([$b], Rules::uncoveredMachines([$a, $b], 3, ['CVE-2099-0001'], $keys));
+        // Ticket par logiciel : la machine de A garde une CVE non exclue, elle reste.
+        $this->assertSame(
+            [$a, $b],
+            Rules::uncoveredMachines([$a, $b], 3, ['CVE-2099-0001', 'CVE-2099-0002'], $keys)
+        );
+        $this->assertSame([$a, $b], Rules::uncoveredMachines([$a, $b], 4, ['CVE-2099-0001'], $keys));
+    }
 }

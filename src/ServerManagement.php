@@ -937,7 +937,11 @@ class ServerManagement extends CommonGLPI
         $items = [];
         foreach ($rows as $id => $row) {
             foreach (BmcFirmwareRules::items($row) as $item) {
-                $items[$id . ':' . $item['part']] = $item + ['controller_id' => (int) $id];
+                // Issue #1621 : entité du contrôleur, pour les exclusions de CVE qui la couvrent.
+                $items[$id . ':' . $item['part']] = $item + [
+                    'controller_id' => (int) $id,
+                    'entities_id'   => (int) ($row['entities_id'] ?? 0),
+                ];
             }
         }
         if ($items === []) {

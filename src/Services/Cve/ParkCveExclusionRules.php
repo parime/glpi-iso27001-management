@@ -20,12 +20,15 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Cve;
 
 /**
- * Issue #1621 : exclusion d'une CVE du parc (faux positif), par produit du catalogue et CVE.
+ * Issue #1621 : exclusion d'une CVE du parc (faux positif), par produit du catalogue, CVE et entité.
  *
  * Une exclusion porte un motif choisi dans une liste, une justification écrite obligatoire, son
  * auteur et sa date, et une date de réexamen facultative : à cette date l'exclusion cesse d'agir et
  * la CVE revient dans le parc jusqu'à ce que quelqu'un la réexamine. Une exclusion annulée reste
  * dans l'historique (auteur et date de l'annulation) : rien n'est effacé, l'auditeur voit tout.
+ *
+ * Chaque exclusion appartient à une entité (et à ses sous-entités si elle est récursive) : elle ne
+ * retire la CVE que des machines de ce périmètre, comme les autres objets de GLPI.
  *
  * Différence avec une dérogation (Waiver) : la dérogation accepte un risque réel pour un temps ; ici,
  * la CVE ne concerne pas le parc (version, système, correctif rétroporté, composant absent...).
@@ -134,5 +137,65 @@ final class ParkCveExclusionRules
     public static function key(int $canonicalId, string $cveId): string
     {
         return $canonicalId . "\0" . strtoupper($cveId);
+    }
+
+    /**
+     * Issue #1621 (cadrage par entité) : l'exclusion de cette CVE pour ce produit couvre-t-elle
+     * l'entité de la machine ?
+     *
+     * @param array<string, array<int, int>> $activeKeys clé « produit\0CVE » => entités couvertes
+     *        (identifiants en clés), comme ParkCveExclusion::activeKeys()
+     */
+    public static function covers(array $activeKeys, int $canonicalId, string $cveId, int $entityId): bool
+    {
+        return isset($activeKeys[self::key($canonicalId, $cveId)][$entityId]);
+    }
+
+    /**
+     * Machines qui portent encore au moins une des CVE données : celles dont l'entité n'est pas
+     * couverte par l'exclusion de chacune.
+     *
+     * @template T of array{entities_id: int}
+     * @param list<T> $machines
+     * @param list<string> $cveIds
+     * @param array<string, array<int, int>> $activeKeys
+     * @return list<T>
+     */
+    public static function uncoveredMachines(array $machines, int $canonicalId, array $cveIds, array $activeKeys): array
+    {
+        if ($activeKeys === []) {
+            return $machines;
+        }
+
+        return array_values(array_filter(
+            $machines,
+            static function (array $machine) use ($canonicalId, $cveIds, $activeKeys): bool {
+                foreach ($cveIds as $cveId) {
+                    if (!self::covers($activeKeys, $canonicalId, $cveId, (int) $machine['entities_id'])) {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        ));
+    }
+
+    /**
+     * Entités couvertes par une exclusion : la sienne, et ses sous-entités si elle est récursive.
+     *
+     * @param list<int> $sons sous-entités de l'entité (elle comprise), lues par l'appelant
+     * @return array<int, int> identifiants en clés et en valeurs
+     */
+    public static function coveredEntities(int $entityId, bool $recursive, array $sons): array
+    {
+        $covered = [$entityId => $entityId];
+        if ($recursive) {
+            foreach ($sons as $son) {
+                $covered[(int) $son] = (int) $son;
+            }
+        }
+
+        return $covered;
     }
 }

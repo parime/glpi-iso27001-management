@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use GlpiPlugin\Grcmanager\Install\ParkCveExclusionTables;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkCveExclusionRules as Rules;
+use Dropdown;
 use Session;
 
 /**
@@ -33,6 +34,11 @@ use Session;
  * date de réexamen, l'exclusion cesse d'agir et la CVE revient. L'annulation est tracée, la ligne
  * gardée. Création et annulation : droit de modifier les vulnérabilités du parc, et entrée dans le
  * journal d'audit du plugin.
+ *
+ * Cadrage par entité, comme les objets de GLPI : chaque exclusion appartient à une entité (et à ses
+ * sous-entités si elle est récursive) et ne retire la CVE que des machines de ce périmètre. On ne la
+ * crée que dans une de ses entités actives, on ne la voit que si elle est dans ses entités (ou dans
+ * une entité parente, récursive), on ne l'annule que si l'on a accès à son entité.
  *
  * NOTE : dépend du $DB et de la session de GLPI ; les règles (ParkCveExclusionRules) sont testées
  * seules.
@@ -93,9 +99,14 @@ final class ParkCveExclusion
     /**
      * Crée une exclusion. Le droit est vérifié par l'appelant (page des vulnérabilités du parc).
      *
-     * @param array<string, mixed> $input canonical_id, cve_id, reason, comment, review_date
+     * Entité : entities_id saisi (une des entités actives de la session), l'entité active sinon ;
+     * is_recursive seulement si le profil donne accès aux sous-entités de cette entité.
+     *
+     * @param array<string, mixed> $input canonical_id, cve_id, reason, comment, review_date,
+     *        entities_id, is_recursive
      * @return array{id: int, errors: list<string>} errors : codes de ParkCveExclusionRules::validate(),
-     *         ou « duplicate » si la CVE est déjà exclue pour ce produit.
+     *         « entity » si l'entité n'est pas une des entités actives (ou la récursivité non permise),
+     *         ou « duplicate » si la CVE est déjà exclue pour ce produit dans cette entité.
      */
     public static function create(array $input): array
     {
@@ -107,7 +118,12 @@ final class ParkCveExclusion
         if ($values['canonical_id'] > 0 && !(new CanonicalProduct())->getFromDB($values['canonical_id'])) {
             $errors[] = 'product';
         }
-        if ($errors === [] && isset(self::activeKeys()[Rules::key($values['canonical_id'], $values['cve_id'])])) {
+        $entityId = self::requestedEntity($input);
+        $recursive = !empty($input['is_recursive']);
+        if (!self::canCreateIn($entityId, $recursive)) {
+            $errors[] = 'entity';
+        }
+        if ($errors === [] && self::isDuplicate($values['canonical_id'], $values['cve_id'], $entityId)) {
             $errors[] = 'duplicate';
         }
         if ($errors !== []) {
@@ -115,6 +131,8 @@ final class ParkCveExclusion
         }
         $DB->insert(self::TABLE, [
             'plugin_grcmanager_canonicalproducts_id' => $values['canonical_id'],
+            'entities_id'                            => $entityId,
+            'is_recursive'                           => $recursive ? 1 : 0,
             'cve_id'                                 => $values['cve_id'],
             'reason'                                 => $values['reason'],
             'comment'                                => $values['comment'],
@@ -126,6 +144,8 @@ final class ParkCveExclusion
         AuditLog::record('create', self::class, $id, 0, 'success', [
             'cve'         => $values['cve_id'],
             'product'     => $values['canonical_id'],
+            'entity'      => $entityId,
+            'recursive'   => $recursive,
             'reason'      => $values['reason'],
             'comment'     => $values['comment'],
             'review_date' => $values['review_date'],
@@ -135,14 +155,103 @@ final class ParkCveExclusion
     }
 
     /**
-     * Annule une exclusion encore en vigueur ou à réexaminer : la CVE compte de nouveau.
+     * Entité demandée pour une nouvelle exclusion : entities_id saisi, l'entité active sinon.
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function requestedEntity(array $input): int
+    {
+        return isset($input['entities_id']) && $input['entities_id'] !== ''
+            ? (int) $input['entities_id']
+            : (int) Session::getActiveEntity();
+    }
+
+    /**
+     * Création permise dans cette entité : une des entités actives de la session ; récursive
+     * seulement si le profil donne accès à ses sous-entités (comme les objets de GLPI).
+     */
+    public static function canCreateIn(int $entityId, bool $recursive): bool
+    {
+        return Session::haveAccessToEntity($entityId)
+            && (!$recursive || Session::haveRecursiveAccessToEntity($entityId));
+    }
+
+    /**
+     * Annulation permise : l'exclusion existe et son entité est une des entités actives de la
+     * session (une exclusion héritée d'une entité parente se lit, mais ne s'annule pas).
+     */
+    public static function canCancel(int $id): bool
+    {
+        global $DB;
+
+        $row = $id > 0 ? $DB->request(['FROM' => self::TABLE, 'WHERE' => ['id' => $id]])->current() : null;
+
+        return is_array($row) && Session::haveAccessToEntity((int) $row['entities_id']);
+    }
+
+    /**
+     * Choix d'entité des formulaires d'exclusion : entité active, entités actives (liste de choix
+     * quand il y en a plusieurs), récursivité proposée si le profil la permet sur l'entité active.
+     *
+     * @return array{entity: int, entity_name: string, entities: list<int>, can_recursive: bool,
+     *     recursive: bool}
+     */
+    public static function formContext(): array
+    {
+        $entity = (int) Session::getActiveEntity();
+        $canRecursive = (bool) Session::haveRecursiveAccessToEntity($entity);
+
+        return [
+            'entity'        => $entity,
+            'entity_name'   => (string) Dropdown::getDropdownName('glpi_entities', $entity),
+            'entities'      => array_values(array_map('intval', $_SESSION['glpiactiveentities'] ?? [])),
+            'can_recursive' => $canRecursive,
+            // Coché d'emblée quand la vue porte sur l'arborescence (sous-entités affichées).
+            'recursive'     => $canRecursive && !empty($_SESSION['glpiactive_entity_recursive']),
+        ];
+    }
+
+    /**
+     * Exclusion en vigueur de cette CVE pour ce produit, posée dans cette même entité (le doublon
+     * se juge par produit, CVE et entité ; une autre entité peut avoir la sienne).
+     */
+    private static function isDuplicate(int $canonicalId, string $cveId, int $entityId): bool
+    {
+        return countElementsInTable(self::TABLE, [
+            'plugin_grcmanager_canonicalproducts_id' => $canonicalId,
+            'cve_id'                                 => $cveId,
+            'entities_id'                            => $entityId,
+        ] + self::inForce()) > 0;
+    }
+
+    /**
+     * Critère des exclusions en vigueur : ni annulées, ni arrivées à leur date de réexamen.
+     *
+     * @return array<string, mixed>
+     */
+    private static function inForce(): array
+    {
+        return [
+            self::TABLE . '.date_cancel' => null,
+            'OR'                         => [
+                [self::TABLE . '.review_date' => null],
+                [self::TABLE . '.review_date' => ['>', self::today()]],
+            ],
+        ];
+    }
+
+    /**
+     * Annule une exclusion encore en vigueur ou à réexaminer : la CVE compte de nouveau. Seulement
+     * si la personne a accès à l'entité de l'exclusion (le droit de modifier est vérifié par
+     * l'appelant) : une exclusion d'une autre entité, même héritée d'une entité parente, n'est pas
+     * annulable.
      */
     public static function cancel(int $id): bool
     {
         global $DB;
 
         $row = $DB->request(['FROM' => self::TABLE, 'WHERE' => ['id' => $id]])->current();
-        if (!is_array($row) || !empty($row['date_cancel'])) {
+        if (!is_array($row) || !empty($row['date_cancel']) || !self::canCancel($id)) {
             return false;
         }
         $DB->update(self::TABLE, [
@@ -153,15 +262,18 @@ final class ParkCveExclusion
             'cancelled' => true,
             'cve'       => (string) $row['cve_id'],
             'product'   => (int) $row['plugin_grcmanager_canonicalproducts_id'],
+            'entity'    => (int) $row['entities_id'],
         ]);
 
         return true;
     }
 
     /**
-     * Exclusions en vigueur : clé « produit\0CVE » => identifiant de l'exclusion.
+     * Exclusions en vigueur, toutes entités (elles s'appliquent aux machines, quel que soit le
+     * lecteur) : clé « produit\0CVE » => entités couvertes (identifiants en clés), l'entité de
+     * chaque exclusion et, si elle est récursive, ses sous-entités.
      *
-     * @return array<string, int>
+     * @return array<string, array<int, int>>
      */
     public static function activeKeys(): array
     {
@@ -170,32 +282,103 @@ final class ParkCveExclusion
         if (!$DB->tableExists(self::TABLE)) {
             return [];
         }
-        $today = self::today();
         $keys = [];
-        foreach (
-            $DB->request([
-                'FROM'  => self::TABLE,
-                'WHERE' => [
-                    'date_cancel' => null,
-                    'OR'          => [['review_date' => null], ['review_date' => ['>', $today]]],
-                ],
-            ]) as $row
-        ) {
-            $keys[Rules::key((int) $row['plugin_grcmanager_canonicalproducts_id'], (string) $row['cve_id'])]
-                = (int) $row['id'];
+        foreach ($DB->request(['FROM' => self::TABLE, 'WHERE' => self::inForce()]) as $row) {
+            $entityId = (int) $row['entities_id'];
+            $recursive = (bool) $row['is_recursive'];
+            $key = Rules::key((int) $row['plugin_grcmanager_canonicalproducts_id'], (string) $row['cve_id']);
+            $keys[$key] = ($keys[$key] ?? []) + Rules::coveredEntities(
+                $entityId,
+                $recursive,
+                $recursive ? array_map('intval', array_values(getSonsOf('glpi_entities', $entityId))) : []
+            );
         }
 
         return $keys;
     }
 
-    public static function isExcluded(int $canonicalId, string $cveId, ?array $activeKeys = null): bool
+    /**
+     * La CVE est-elle exclue pour ce produit sur une machine de cette entité ?
+     *
+     * @param array<string, array<int, int>>|null $activeKeys
+     */
+    public static function isExcluded(
+        int $canonicalId,
+        string $cveId,
+        int $entityId,
+        ?array $activeKeys = null
+    ): bool {
+        return Rules::covers($activeKeys ?? self::activeKeys(), $canonicalId, $cveId, $entityId);
+    }
+
+    /**
+     * Exclusions en vigueur visibles dans les entités de la session (pastille du filtre « Exclues »).
+     */
+    public static function visibleActiveCount(): int
     {
-        return isset(($activeKeys ?? self::activeKeys())[Rules::key($canonicalId, $cveId)]);
+        global $DB;
+
+        if (!$DB->tableExists(self::TABLE)) {
+            return 0;
+        }
+
+        return countElementsInTable(self::TABLE, [self::inForce(), self::visibleCriteria()]);
+    }
+
+    /**
+     * Exclusions de l'entité de la session, ou d'une entité parente quand elles sont récursives
+     * (celles qui s'appliquent aux machines visibles), comme getEntitiesRestrictCriteria pour les
+     * objets de GLPI.
+     *
+     * @return array<string|int, mixed>
+     */
+    private static function visibleCriteria(): array
+    {
+        return getEntitiesRestrictCriteria(self::TABLE, '', '', true);
+    }
+
+    /**
+     * Entités couvertes par chaque machine lue : itemtype:items_id => entities_id, pour les actifs
+     * dont la table a une entité (les autres n'ont pas d'exclusion qui s'applique).
+     *
+     * @param list<array{0: string, 1: int}> $items itemtype, items_id
+     * @return array<string, int>
+     */
+    public static function entitiesOf(array $items): array
+    {
+        global $DB;
+
+        $ids = [];
+        foreach ($items as [$itemtype, $itemsId]) {
+            $ids[$itemtype][] = $itemsId;
+        }
+        $entities = [];
+        foreach ($ids as $itemtype => $list) {
+            if (!is_a($itemtype, \CommonDBTM::class, true)) {
+                continue;
+            }
+            $table = $itemtype::getTable();
+            if (!$DB->fieldExists($table, 'entities_id')) {
+                continue;
+            }
+            foreach (
+                $DB->request([
+                    'SELECT' => ['id', 'entities_id'],
+                    'FROM'   => $table,
+                    'WHERE'  => ['id' => array_values(array_unique($list))],
+                ]) as $row
+            ) {
+                $entities[$itemtype . ':' . (int) $row['id']] = (int) $row['entities_id'];
+            }
+        }
+
+        return $entities;
     }
 
     /**
      * Historique des exclusions pour la page (filtre « Exclues ») : en vigueur, à réexaminer, puis
-     * annulées, les plus récentes d'abord.
+     * annulées, les plus récentes d'abord. Seulement celles des entités de la session (et des
+     * entités parentes, récursives) ; can_cancel : son entité est une des entités de la session.
      *
      * @return list<array<string, mixed>>
      */
@@ -218,13 +401,18 @@ final class ParkCveExclusion
                         $products   => 'id',
                     ]],
                 ],
+                'WHERE'     => self::visibleCriteria(),
                 'ORDER'     => [self::TABLE . '.date_creation DESC', self::TABLE . '.id DESC'],
                 'LIMIT'     => $limit,
             ]) as $row
         ) {
             $status = Rules::status($row['review_date'], $row['date_cancel'], $today);
+            $entityId = (int) $row['entities_id'];
             $rows[] = [
                 'id'           => (int) $row['id'],
+                'entity'       => (string) Dropdown::getDropdownName('glpi_entities', $entityId),
+                'is_recursive' => (bool) $row['is_recursive'],
+                'can_cancel'   => Session::haveAccessToEntity($entityId),
                 'canonical_id' => (int) $row['plugin_grcmanager_canonicalproducts_id'],
                 'cve_id'       => (string) $row['cve_id'],
                 'product'      => ParkVulnerability::productLabel(
@@ -263,7 +451,11 @@ final class ParkCveExclusion
             'reason'      => __('Choose the reason for the exclusion.', 'grcmanager'),
             'comment'     => __('Write the justification: it is required.', 'grcmanager'),
             'review_date' => __('The review date must be a valid date in the future.', 'grcmanager'),
-            'duplicate'   => __('This CVE is already excluded for this software.', 'grcmanager'),
+            'entity'      => __(
+                'Choose one of your active entities; the sub-entities only with the right on them.',
+                'grcmanager'
+            ),
+            'duplicate'   => __('This CVE is already excluded for this software in this entity.', 'grcmanager'),
         ];
 
         return array_values(array_map(static fn (string $code): string => $messages[$code] ?? $code, $errors));

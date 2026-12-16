@@ -182,6 +182,8 @@ final class ParkRemediation
         $now = date('Y-m-d H:i:s');
         $changed = 0;
         $seen = [];
+        // Issue #1621 : exclusions en vigueur, par entité.
+        $excluded = ParkCveExclusion::activeKeys();
         foreach (ParkVulnerability::getVulnerabilityRows(false, []) as $row) {
             $key = $row['canonical_id'] . "\0" . $row['cve_id'];
             $seen[$key] = true;
@@ -204,7 +206,12 @@ final class ParkRemediation
                 Rules::level($row['cvss'], (bool) $row['is_kev']),
                 array_values($affected)
             )['level'];
-            $entities = array_values(array_unique($entities));
+            // Issue #1621 : sans les entités où l'exclusion de cette CVE s'applique.
+            $covered = $excluded[$key] ?? [];
+            $entities = array_values(array_unique(array_filter(
+                $entities,
+                static fn (int $entityId): bool => !isset($covered[$entityId])
+            )));
             sort($entities);
             $existing = $records[$key] ?? null;
             $next = Rules::observe(
@@ -228,8 +235,8 @@ final class ParkRemediation
                 $changed++;
             }
         }
-        // Issue #1621 : une CVE exclue (faux positif) n'est pas marquée corrigée.
-        $excluded = ParkCveExclusion::activeKeys();
+        // Issue #1621 : une CVE exclue (faux positif), dans au moins une entité, n'est pas marquée
+        // corrigée.
         foreach ($records as $key => $record) {
             if (!isset($seen[$key]) && !isset($excluded[$key]) && $record['date_fixed'] === null) {
                 $DB->update(self::TABLE, ['date_fixed' => $today, 'date_mod' => $now], ['id' => $record['id']]);

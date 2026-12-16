@@ -31,6 +31,9 @@ msgstr "Choisissez le motif"
 msgid "Choose the reason for the exclusion."
 msgstr "Choisissez le motif de l'exclusion."
 
+msgid "Choose one of your active entities; the sub-entities only with the right on them."
+msgstr "Choisissez une de vos entités actives ; les sous-entités seulement avec le droit sur elles."
+
 msgid "Choose the software"
 msgstr "Choisissez le logiciel"
 
@@ -70,6 +73,10 @@ msgstr "Justification (obligatoire)"
 msgid "No CVE has been excluded."
 msgstr "Aucune CVE n'a été exclue."
 
+#, php-format
+msgid "Only for the machines of the entity %s."
+msgstr "Seulement pour les machines de l'entité %s."
+
 msgid "On this date the exclusion stops and the CVE counts again until someone reviews it."
 msgstr "À cette date l'exclusion cesse et la CVE compte de nouveau, jusqu'à ce que quelqu'un la réexamine."
 
@@ -97,8 +104,8 @@ msgstr "La date de réexamen doit être une date valide à venir."
 msgid "The software was not found in the catalog."
 msgstr "Le logiciel est introuvable dans le catalogue."
 
-msgid "This CVE is already excluded for this software."
-msgstr "Cette CVE est déjà exclue pour ce logiciel."
+msgid "This CVE is already excluded for this software in this entity."
+msgstr "Cette CVE est déjà exclue pour ce logiciel dans cette entité."
 
 msgid "To review: counted again"
 msgstr "À réexaminer : de nouveau comptée"

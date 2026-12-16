@@ -14,8 +14,10 @@
  #}
 {#
  # Issue #1621 : formulaire d'exclusion d'une CVE du parc (faux positif). Variables : action,
- # exclusion_reasons, tomorrow ; canonical_id et cve_id (CVE d'une ligne), ou products (choix libre).
+ # exclusion_reasons, exclusion_scope (ParkCveExclusion::formContext), tomorrow ; canonical_id et cve_id
+ # (CVE d'une ligne, entité active), ou products (choix libre, entité au choix parmi les entités actives).
  #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
 <form method="post" action="{{ action }}" class="border rounded p-2 mt-1 bg-body" style="min-width: 18rem; max-width: 26rem;">
    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
    {% if canonical_id is defined and canonical_id %}
@@ -38,6 +40,27 @@
       </div>
    {% endif %}
    {% set uid = (cve_id ?? 'free')|replace({'-': '_'}) ~ '_' ~ (canonical_id ?? 0) %}
+   {# Cadrage par entité : l'exclusion ne vaut que pour les machines de l'entité choisie (parmi les entités actives). #}
+   {% set scope = exclusion_scope %}
+   {% if (canonical_id is not defined or not canonical_id) and scope.entities|length > 1 %}
+      {{ fields.dropdownField('Entity', 'entities_id', scope.entity, _n('Entity', 'Entities', 1), {
+         'entity': scope.entities,
+         'rand': uid,
+         'is_horizontal': false,
+         'full_width': true,
+         'mb': 'mb-2',
+      }) }}
+   {% else %}
+      <input type="hidden" name="entities_id" value="{{ scope.entity }}">
+      <div class="small text-muted mb-1"><i class="ti ti-stack-2 me-1" aria-hidden="true"></i>{{ __('Only for the machines of the entity %s.', 'grcmanager')|format(scope.entity_name) }}</div>
+   {% endif %}
+   {% if scope.can_recursive %}
+      <div class="form-check mb-2">
+         <input type="hidden" name="is_recursive" value="0">
+         <input class="form-check-input" type="checkbox" id="grc-exclusion-recursive-{{ uid }}" name="is_recursive" value="1" {{ scope.recursive ? 'checked' : '' }}>
+         <label class="form-check-label" for="grc-exclusion-recursive-{{ uid }}">{{ __('Child entities') }}</label>
+      </div>
+   {% endif %}
    <label class="form-label mb-1" for="grc-exclusion-reason-{{ uid }}">{{ __('Reason', 'grcmanager') }}</label>
    <select class="form-select form-select-sm mb-2" id="grc-exclusion-reason-{{ uid }}" name="reason" required>
       <option value="">{{ __('Choose the reason', 'grcmanager') }}</option>
