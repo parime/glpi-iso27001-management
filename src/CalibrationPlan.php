@@ -289,6 +289,10 @@ class CalibrationPlan extends CalibrationPlanBase
             'needs_nc'     => Rules::needsNonconformity($result) && $ncId === 0,
             'nc'           => self::readableNonconformity($ncId),
             'has_nc'       => $ncId > 0,
+            // Issue #1507 (lot 5) : vérifier l'impact sur les mesures déjà faites (élément non conforme).
+            'output_url'   => Rules::needsNonconformity($result) && NonconformingOutput::canCreate()
+                ? NonconformingOutput::fromCalibrationUrl((int) $row['id'])
+                : '',
         ];
     }
 
@@ -666,6 +670,21 @@ class CalibrationPlan extends CalibrationPlanBase
         global $DB;
 
         $DB->delete(CalibrationTables::RECORDS, [self::FK => (int) $this->getID()]);
+    }
+
+    /**
+     * Hooks::ITEM_PURGE (hook.php) : un matériel supprimé définitivement emporte son plan d'étalonnage et
+     * son historique (par CommonDBTM::delete(), qui appelle cleanDBonPurge() et trace la suppression).
+     */
+    public static function forgetAsset(CommonDBTM $item): void
+    {
+        if (!in_array($item::class, self::ITEMTYPES, true)) {
+            return;
+        }
+        $plan = self::forAsset($item::class, (int) $item->getID());
+        if ($plan !== null) {
+            $plan->delete(['id' => (int) $plan->getID()], true);
+        }
     }
 
     // ------------------------------------------------------------------

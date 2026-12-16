@@ -1,0 +1,52 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1507 (lot 5) : onglet de la fiche d'une non-conformité : éléments de sortie non conformes liés
+   (droit de la rubrique « Qualité » et accès à ISO 9001). Voir NonconformingOutput::displayTabContentForItem(). #}
+<div id="grc-nonconforming-output-tab">
+   {% if rows is empty %}
+      <p class="text-muted">{{ __('No nonconforming output linked to this nonconformity.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Product or service', 'grcmanager') }}</th>
+                  <th>{{ __('Detection date', 'grcmanager') }}</th>
+                  <th>{{ __('Quantity or batch', 'grcmanager') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Decision', 'grcmanager') }}</th>
+                  <th>{{ __('Customer informed', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}"><i class="ti ti-package-off me-1" aria-hidden="true"></i>{{ row.name }}</a></td>
+                     <td>{{ row.detection_date }}</td>
+                     <td>{{ row.quantity ?: '-' }}</td>
+                     <td><span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span></td>
+                     <td>
+                        {% if row.decision_label %}
+                           <span class="badge bg-{{ row.decision_style.color }}-subtle text-{{ row.decision_style.color }}-emphasis"><i class="ti {{ row.decision_style.icon }} me-1" aria-hidden="true"></i>{{ row.decision_label }}</span>
+                        {% else %}-{% endif %}
+                     </td>
+                     <td>{{ row.customer ? __('Yes') : __('No') }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

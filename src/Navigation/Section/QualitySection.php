@@ -32,6 +32,9 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  * Lot 4 : équipements de surveillance et de mesure (page parente). Les lots suivants y ajoutent
  * leurs écrans (éléments de sortie non conformes, satisfaction du client) par pages() ou par leur
  * descripteur (MenuPagesProvider).
+ *
+ * Lot 5 : avec les éléments de sortie non conformes (NonconformingOutputFeature), la rubrique a
+ * plusieurs écrans : page d'accueil (hub()) avec sa description.
  */
 final class QualitySection extends AbstractSection
 {
@@ -48,6 +51,20 @@ final class QualitySection extends AbstractSection
     public static function title(): string
     {
         return __('Quality (ISO 9001)', 'grcmanager');
+    }
+
+    public static function hub(): bool
+    {
+        return true;
+    }
+
+    public static function description(): string
+    {
+        return __(
+            'Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products '
+                . 'and services and the decisions taken on them.',
+            'grcmanager'
+        );
     }
 
     /**
