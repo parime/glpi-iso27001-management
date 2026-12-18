@@ -57,7 +57,8 @@ final class VeeamClient
      *   1.1-rev1 = 12.1.0.2131, 1.1-rev2 = 12.2.0.334, 1.2-rev0 = 12.3.0.310, 1.2-rev1 = 12.3.1.1139 ;
      * - table des révisions de VBR 13 (section Versioning,
      *   https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/SectionOverview) :
-     *   1.3-rev0 = 13.0.0.4967, 1.3-rev1 = 13.0.1.180, 1.3-rev2 = 13.1, toutes « Supported » ; 1.1-rev0
+     *   1.3-rev0 = 13.0.0.4967, 1.3-rev1 = 13.0.1.180, 1.3-rev2 = 13.1.0.411, 1.3-rev3 = 13.2.0.193,
+     *   toutes « Supported » ; 1.1-rev0
      *   à 1.2-rev1 y sont « Deprecated » (encore utilisables, à remplacer par une révision récente) ;
      * - « l'API REST est rétrocompatible » : une révision plus ancienne reste acceptée par un serveur
      *   plus récent, pas l'inverse.
@@ -65,6 +66,7 @@ final class VeeamClient
      */
     public const API_VERSIONS = [
         '1.1-rev0', '1.1-rev1', '1.1-rev2', '1.2-rev0', '1.2-rev1', '1.3-rev0', '1.3-rev1', '1.3-rev2',
+        '1.3-rev3',
     ];
 
     /** Révisions marquées « Deprecated » dans la documentation de VBR 13 (voir API_VERSIONS). */
