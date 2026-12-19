@@ -61446,6 +61446,1066 @@ msgstr ""
 "An administrator can give it in Administration > Profiles > your profile > "
 "%1$s, right \"%2$s\" (Read)."
 
+msgid ""
+"The password is encrypted with the GLPI key, never displayed again nor "
+"logged. Choose the revision of your Veeam version: 1.3-rev0 for Veeam 13.0, "
+"1.3-rev1 from 13.0.1, 1.3-rev2 from 13.1, 1.3-rev3 from 13.2; for Veeam 12 "
+"(revisions deprecated by Veeam 13): 1.1-rev1 from 12.1, 1.1-rev2 from 12.2, "
+"1.2 from 12.3. An older revision stays accepted by a more recent server, not "
+"the reverse."
+msgstr ""
+"The password is encrypted with the GLPI key, never displayed again nor "
+"logged. Choose the revision of your Veeam version: 1.3-rev0 for Veeam 13.0, "
+"1.3-rev1 from 13.0.1, 1.3-rev2 from 13.1, 1.3-rev3 from 13.2; for Veeam 12 "
+"(revisions deprecated by Veeam 13): 1.1-rev1 from 12.1, 1.1-rev2 from 12.2, "
+"1.2 from 12.3. An older revision stays accepted by a more recent server, not "
+"the reverse."
+
+#, php-format
+msgid ""
+"%1$d file(s) read: %2$d backed up machine(s) imported, %3$d file(s) rejected."
+msgstr ""
+"%1$d file(s) read: %2$d backed up machine(s) imported, %3$d file(s) rejected."
+
+#, php-format
+msgid "%1$s: watched folder, file %2$s imported on %3$s"
+msgstr "%1$s: watched folder, file %2$s imported on %3$s"
+
+#, php-format
+msgid "%d backed up machine(s) imported"
+msgstr "%d backed up machine(s) imported"
+
+msgid ""
+"Backup coverage: imports the backup exports dropped in the watched folder"
+msgstr ""
+"Backup coverage: imports the backup exports dropped in the watched folder"
+
+msgid "Backup coverage: watched folder"
+msgstr "Backup coverage: watched folder"
+
+msgid ""
+"Drop the CSV exports of your backup tool in this folder, for example with a "
+"scheduled export. The automatic action imports them like the manual CSV "
+"import, then moves each file into the \"imported\" or \"rejected\" sub-"
+"folder. Each file replaces the previous results of the chosen tool in the "
+"chosen entity. An optional computers_id column (GLPI computer ID) takes "
+"precedence over the name and the IP address."
+msgstr ""
+"Drop the CSV exports of your backup tool in this folder, for example with a "
+"scheduled export. The automatic action imports them like the manual CSV "
+"import, then moves each file into the \"imported\" or \"rejected\" sub-"
+"folder. Each file replaces the previous results of the chosen tool in the "
+"chosen entity. An optional computers_id column (GLPI computer ID) takes "
+"precedence over the name and the IP address."
+
+msgid "Entity of the imported results"
+msgstr "Entity of the imported results"
+
+msgid ""
+"Import automatically every hour (automatic action \"backupcoverageimport\")"
+msgstr ""
+"Import automatically every hour (automatic action \"backupcoverageimport\")"
+
+msgid "No entity saved yet: the automatic import waits for it."
+msgstr "No entity saved yet: the automatic import waits for it."
+
+msgid "Not saved: choose an entity you have access to."
+msgstr "Not saved: choose an entity you have access to."
+
+#, php-format
+msgid ""
+"Simple names separated by /, without \"..\": the folder always stays inside "
+"the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at "
+"most per run, %3$d MB at most each; the file itself is not kept in GLPI."
+msgstr ""
+"Simple names separated by /, without \"..\": the folder always stays inside "
+"the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at "
+"most per run, %3$d MB at most each; the file itself is not kept in GLPI."
+
+msgid ""
+"The entity of the watched folder no longer exists: save the settings again."
+msgstr ""
+"The entity of the watched folder no longer exists: save the settings again."
+
+msgctxt "dashboard filter"
+msgid "Standard"
+msgstr "Standard"
+
+msgid "No standard linked"
+msgstr "No standard linked"
+
+msgid "Link to a standard"
+msgstr "Link to a standard"
+
+msgid "Add this standard"
+msgstr "Add this standard"
+
+msgid "Remove this standard"
+msgstr "Remove this standard"
+
+msgid ""
+"Only the standards your profile can access are listed. An item that would "
+"lose its last standard is left unchanged."
+msgstr ""
+"Only the standards your profile can access are listed. An item that would "
+"lose its last standard is left unchanged."
+
+msgid "All my standards"
+msgstr "All my standards"
+
+msgid "This standard is not active or your profile has no access to it."
+msgstr "This standard is not active or your profile has no access to it."
+
+msgid ""
+"Only the items of these standards, and the items linked to no standard, are "
+"included."
+msgstr ""
+"Only the items of these standards, and the items linked to no standard, are "
+"included."
+
+#, php-format
+msgid "Standards: %s"
+msgstr "Standards: %s"
+
+msgid "Management review (clause 9.3)"
+msgstr "Management review (clause 9.3)"
+
+msgid "No objective recorded."
+msgstr "No objective recorded."
+
+msgid ""
+"To be completed during the meeting: decisions on improvement opportunities, "
+"changes needed to the management system, and resources."
+msgstr ""
+"To be completed during the meeting: decisions on improvement opportunities, "
+"changes needed to the management system, and resources."
+
+msgid ""
+"One PDF that gathers what top management has to review (clause 9.3.2), "
+"straight from the plugin registers: no copy and paste. It is attached to "
+"this review as evidence, with its SHA-256 fingerprint."
+msgstr ""
+"One PDF that gathers what top management has to review (clause 9.3.2), "
+"straight from the plugin registers: no copy and paste. It is attached to "
+"this review as evidence, with its SHA-256 fingerprint."
+
+msgid ""
+"Slides for the meeting (16:9), same period and same figures as the PDF: key "
+"figures, objectives, overdue actions and decisions expected. Not archived on "
+"the review."
+msgstr ""
+"Slides for the meeting (16:9), same period and same figures as the PDF: key "
+"figures, objectives, overdue actions and decisions expected. Not archived on "
+"the review."
+
+msgid "Objectives discussed"
+msgstr "Objectives discussed"
+
+msgid "Objective(s) whose progress was reviewed at this meeting (clause 6.2)."
+msgstr "Objective(s) whose progress was reviewed at this meeting (clause 6.2)."
+
+msgid "Define the scope of the management system"
+msgstr "Define the scope of the management system"
+
+msgid "Approve the policy of the management system"
+msgstr "Approve the policy of the management system"
+
+msgid "Have management approve the policy and set the date of its next review."
+msgstr ""
+"Have management approve the policy and set the date of its next review."
+
+msgid "Set measurable objectives"
+msgstr "Set measurable objectives"
+
+msgid ""
+"Define objectives with an owner and a target, and record measurements to "
+"show their progress."
+msgstr ""
+"Define objectives with an owner and a target, and record measurements to "
+"show their progress."
+
+msgid ""
+"Deliver training and awareness sessions, and make sure the people concerned "
+"have completed them."
+msgstr ""
+"Deliver training and awareness sessions, and make sure the people concerned "
+"have completed them."
+
+#, php-format
+msgid "Functions of the management system: %d"
+msgstr "Functions of the management system: %d"
+
+msgid "Retained by the management system"
+msgstr "Retained by the management system"
+
+msgid "Explain why this item is not retained by the management system."
+msgstr "Explain why this item is not retained by the management system."
+
+msgid "Requirements retained by the management system"
+msgstr "Requirements retained by the management system"
+
+msgid "Effect on the management system"
+msgstr "Effect on the management system"
+
+msgid ""
+"What this party expects from you, e.g. \"incident notification within 24 "
+"hours\"."
+msgstr ""
+"What this party expects from you, e.g. \"incident notification within 24 "
+"hours\"."
+
+msgid ""
+"How this issue can affect the ability of the management system to achieve "
+"its intended results."
+msgstr ""
+"How this issue can affect the ability of the management system to achieve "
+"its intended results."
+
+msgid "Decision of the management system"
+msgstr "Decision of the management system"
+
+msgid ""
+"\"Retained by the management system\" means relevant; \"Not retained\" means "
+"not relevant. A justification is required in both cases."
+msgstr ""
+"\"Retained by the management system\" means relevant; \"Not retained\" means "
+"not relevant. A justification is required in both cases."
+
+msgid ""
+"Retained: the management system takes it into account. Not retained: write "
+"why."
+msgstr ""
+"Retained: the management system takes it into account. Not retained: write "
+"why."
+
+msgid ""
+"Which of these expectations become requirements of the management system. "
+"Link below the obligations and the controls that answer them."
+msgstr ""
+"Which of these expectations become requirements of the management system. "
+"Link below the obligations and the controls that answer them."
+
+msgid "Links with the management system"
+msgstr "Links with the management system"
+
+msgid ""
+"Since the 2024 amendments of the ISO management system standards, the "
+"organization must determine whether climate change is a relevant issue. "
+"Answer yes or no, and write why: requirement 4.1 cannot be marked compliant "
+"until this is done."
+msgstr ""
+"Since the 2024 amendments of the ISO management system standards, the "
+"organization must determine whether climate change is a relevant issue. "
+"Answer yes or no, and write why: requirement 4.1 cannot be marked compliant "
+"until this is done."
+
+msgid ""
+"say whether climate change is a relevant issue for your management system, "
+"and why. Required before requirement 4.1 can be marked compliant."
+msgstr ""
+"say whether climate change is a relevant issue for your management system, "
+"and why. Required before requirement 4.1 can be marked compliant."
+
+msgid ""
+"Issues and interested parties of the context of the organization (clauses "
+"4.1 and 4.2) that refer to this item."
+msgstr ""
+"Issues and interested parties of the context of the organization (clauses "
+"4.1 and 4.2) that refer to this item."
+
+msgid ""
+"Free-text description of the target aimed for, in addition to or instead of "
+"a numeric value (e.g. \"obtain the certification\", \"answer every customer "
+"complaint within 48 hours\")."
+msgstr ""
+"Free-text description of the target aimed for, in addition to or instead of "
+"a numeric value (e.g. \"obtain the certification\", \"answer every customer "
+"complaint within 48 hours\")."
+
+msgid ""
+"The references against which the evidence is compared: requirements of the "
+"standard (clause numbers), internal policies, procedures, contracts or laws."
+msgstr ""
+"The references against which the evidence is compared: requirements of the "
+"standard (clause numbers), internal policies, procedures, contracts or laws."
+
+msgid ""
+"The context of the organization: the internal and external issues that "
+"affect the management system, and the interested parties with their "
+"expectations and what the management system retains."
+msgstr ""
+"The context of the organization: the internal and external issues that "
+"affect the management system, and the interested parties with their "
+"expectations and what the management system retains."
+
+msgid ""
+"List the issues and the interested parties, decide for each one whether the "
+"management system retains it, link the related risks, obligations and "
+"controls, answer the climate change question, and review each item at least "
+"once a year. Use the export of the list for the auditor."
+msgstr ""
+"List the issues and the interested parties, decide for each one whether the "
+"management system retains it, link the related risks, obligations and "
+"controls, answer the climate change question, and review each item at least "
+"once a year. Use the export of the list for the auditor."
+
+msgctxt "management system"
+msgid "Objective"
+msgid_plural "Objectives"
+msgstr[0] "Objective"
+msgstr[1] "Objectives"
+
+msgid "Objective measurement"
+msgid_plural "Objective measurements"
+msgstr[0] "Objective measurement"
+msgstr[1] "Objective measurements"
+
+msgid ""
+"A concession or another decision must be justified. A concession or a recall "
+"requires the customer to be informed."
+msgstr ""
+"A concession or another decision must be justified. A concession or a recall "
+"requires the customer to be informed."
+
+msgid "Check the impact on the measurements already made"
+msgstr "Check the impact on the measurements already made"
+
+msgid "Choose a nonconformity you can view."
+msgstr "Choose a nonconformity you can view."
+
+msgid "Closed, treated"
+msgstr "Closed, treated"
+
+msgid "Concession or acceptance by the customer"
+msgstr "Concession or acceptance by the customer"
+
+#, php-format
+msgid "Corrective action: %s"
+msgstr "Corrective action: %s"
+
+msgid "Create the nonconformity"
+msgstr "Create the nonconformity"
+
+msgid ""
+"Creates a nonconformity attached to ISO 9001 (clause 8.7) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Creates a nonconformity attached to ISO 9001 (clause 8.7) to follow the "
+"corrective action. Save your changes first."
+
+#, php-format
+msgid "Currently linked: %s"
+msgstr "Currently linked: %s"
+
+msgid "Customer informed"
+msgstr "Customer informed"
+
+msgid "Decided, treatment in progress"
+msgstr "Decided, treatment in progress"
+
+msgid "Decision expected on a nonconforming output"
+msgstr "Decision expected on a nonconforming output"
+
+msgid "Detected by"
+msgstr "Detected by"
+
+#, php-format
+msgid "Detected on %s."
+msgstr "Detected on %s."
+
+msgid "E.g. 20 units, batch 2026-14, three invoices."
+msgstr "E.g. 20 units, batch 2026-14, three invoices."
+
+msgid ""
+"E.g. delivery of 20 configured laptops, monthly payroll service, batch of "
+"printed badges."
+msgstr ""
+"E.g. delivery of 20 configured laptops, monthly payroll service, batch of "
+"printed badges."
+
+msgid "GLPI item concerned"
+msgstr "GLPI item concerned"
+
+msgid "ISO 9001, clause 8.7 (control of nonconforming outputs)"
+msgstr "ISO 9001, clause 8.7 (control of nonconforming outputs)"
+
+msgid ""
+"Link an existing nonconformity when the cause must be analysed and corrected."
+msgstr ""
+"Link an existing nonconformity when the cause must be analysed and corrected."
+
+msgid "Linked nonconformity"
+msgstr "Linked nonconformity"
+
+#, php-format
+msgid "Measurements made with %s"
+msgstr "Measurements made with %s"
+
+msgid "Name the product or service concerned."
+msgstr "Name the product or service concerned."
+
+msgid "No nonconforming output linked to this nonconformity."
+msgstr "No nonconforming output linked to this nonconformity."
+
+msgid "Nonconforming output"
+msgid_plural "Nonconforming outputs"
+msgstr[0] "Nonconforming output"
+msgstr[1] "Nonconforming outputs"
+
+#, php-format
+msgid "Nonconforming output: %s"
+msgstr "Nonconforming output: %s"
+
+msgid "not defined yet"
+msgstr "not defined yet"
+
+msgid ""
+"Only people with the Quality right and access to ISO 9001 are offered. They "
+"are notified that a decision is expected."
+msgstr ""
+"Only people with the Quality right and access to ISO 9001 are offered. They "
+"are notified that a decision is expected."
+
+msgid "Open a nonconforming output"
+msgstr "Open a nonconforming output"
+
+msgid "Open nonconforming outputs"
+msgstr "Open nonconforming outputs"
+
+#, php-format
+msgid "Open the linked item: %s"
+msgstr "Open the linked item: %s"
+
+msgid "Open, decision expected"
+msgstr "Open, decision expected"
+
+msgid ""
+"Open: decision expected. Decided: the decision is recorded and being "
+"applied. Closed: treated. The status never changes by itself."
+msgstr ""
+"Open: decision expected. Decided: the decision is recorded and being "
+"applied. Closed: treated. The status never changes by itself."
+
+msgid "Opened from a calibration not conforming:"
+msgstr "Opened from a calibration not conforming:"
+
+msgid ""
+"Optional: the software, application, asset or contract of GLPI concerned."
+msgstr ""
+"Optional: the software, application, asset or contract of GLPI concerned."
+
+msgid "Other decision"
+msgstr "Other decision"
+
+msgid "Person authorised to decide"
+msgstr "Person authorised to decide"
+
+msgid "Product or service"
+msgstr "Product or service"
+
+#, php-format
+msgid "Product or service: %s"
+msgstr "Product or service: %s"
+
+msgid ""
+"Products and services that do not conform: what was decided, by whom, and "
+"the follow-up."
+msgstr ""
+"Products and services that do not conform: what was decided, by whom, and "
+"the follow-up."
+
+msgid ""
+"Quality management (ISO 9001): measuring equipment and its calibration, "
+"nonconforming products and services and the decisions taken on them."
+msgstr ""
+"Quality management (ISO 9001): measuring equipment and its calibration, "
+"nonconforming products and services and the decisions taken on them."
+
+msgid "Quantity or batch"
+msgstr "Quantity or batch"
+
+#, php-format
+msgid "Quantity or batch: %s"
+msgstr "Quantity or batch: %s"
+
+msgid "Record a nonconforming output"
+msgstr "Record a nonconforming output"
+
+msgid ""
+"Record each nonconforming output as soon as it is detected and name the "
+"person authorised to decide: they are notified. Record the decision (rework, "
+"concession, scrap, recall or other), then close the output once it is "
+"treated. Create or link a nonconformity when a corrective action is needed. "
+"A calibration not conforming offers to open an output to check the "
+"measurements already made. Nothing is changed automatically."
+msgstr ""
+"Record each nonconforming output as soon as it is detected and name the "
+"person authorised to decide: they are notified. Record the decision (rework, "
+"concession, scrap, recall or other), then close the output once it is "
+"treated. Create or link a nonconformity when a corrective action is needed. "
+"A calibration not conforming offers to open an output to check the "
+"measurements already made. Nothing is changed automatically."
+
+msgid "Record the decision before closing the nonconforming output."
+msgstr "Record the decision before closing the nonconforming output."
+
+msgid ""
+"Records the products and services delivered or about to be delivered that do "
+"not conform to the requirements, so that they are not used or delivered "
+"unintentionally: what was detected, the quantity or batch, the decision "
+"taken by an authorised person and its justification, and whether the "
+"customer was informed."
+msgstr ""
+"Records the products and services delivered or about to be delivered that do "
+"not conform to the requirements, so that they are not used or delivered "
+"unintentionally: what was detected, the quantity or batch, the decision "
+"taken by an authorised person and its justification, and whether the "
+"customer was informed."
+
+msgid "Return or recall"
+msgstr "Return or recall"
+
+msgid "Rework or correction"
+msgstr "Rework or correction"
+
+msgid "Scrap"
+msgstr "Scrap"
+
+msgid ""
+"Stop following this asset as measuring equipment? Its calibration plan and "
+"all its calibrations are deleted."
+msgstr ""
+"Stop following this asset as measuring equipment? Its calibration plan and "
+"all its calibrations are deleted."
+
+msgid "the date of the decision"
+msgstr "the date of the decision"
+
+msgid "The date of the decision cannot be in the future."
+msgstr "The date of the decision cannot be in the future."
+
+msgid "the decision"
+msgstr "the decision"
+
+msgid "The decision cannot precede the detection."
+msgstr "The decision cannot precede the detection."
+
+msgid "The detection date cannot be in the future."
+msgstr "The detection date cannot be in the future."
+
+msgid "the justification"
+msgstr "the justification"
+
+msgid "the person who decides"
+msgstr "the person who decides"
+
+msgid ""
+"The person who decides must have the Quality right and access to ISO 9001 in "
+"the entity."
+msgstr ""
+"The person who decides must have the Quality right and access to ISO 9001 in "
+"the entity."
+
+#, php-format
+msgid "To set this status, give %s."
+msgstr "To set this status, give %s."
+
+msgid ""
+"What does not conform, how it was found, what was done to stop its use or "
+"delivery."
+msgstr ""
+"What does not conform, how it was found, what was done to stop its use or "
+"delivery."
+
+msgid "What was detected"
+msgstr "What was detected"
+
+msgid "whether the customer was informed"
+msgstr "whether the customer was informed"
+
+msgid ""
+"Why this decision, who agreed (customer for a concession), what remains to "
+"be done."
+msgstr ""
+"Why this decision, who agreed (customer for a concession), what remains to "
+"be done."
+
+msgid ""
+"Add the certificate in the Documents tab of the asset first, then choose it "
+"here."
+msgstr ""
+"Add the certificate in the Documents tab of the asset first, then choose it "
+"here."
+
+msgid "Adjusted, then conforming"
+msgstr "Adjusted, then conforming"
+
+msgid "Alert before the due date (days)"
+msgstr "Alert before the due date (days)"
+
+msgid "All measuring equipment"
+msgstr "All measuring equipment"
+
+msgid "Calibration"
+msgstr "Calibration"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Calibration laboratory, or the person who made the verification."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Calibration of %s: result not conforming."
+
+msgid "Calibration plan"
+msgstr "Calibration plan"
+
+msgid "Calibration plan saved."
+msgstr "Calibration plan saved."
+
+msgid "Calibration recorded."
+msgstr "Calibration recorded."
+
+msgid "Calibrations and verifications"
+msgstr "Calibrations and verifications"
+
+msgid "Certificate reference"
+msgstr "Certificate reference"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Certificate: %s"
+
+msgid ""
+"Check the validity of the measurements made with this equipment since its "
+"last conforming calibration."
+msgstr ""
+"Check the validity of the measurements made with this equipment since its "
+"last conforming calibration."
+
+msgid "Conforming"
+msgstr "Conforming"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Empty: date plus the periodicity of the plan."
+
+msgid "Equipment due for calibration"
+msgstr "Equipment due for calibration"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Fill in the plan below to follow its calibrations."
+
+msgid "First due date"
+msgstr "First due date"
+
+msgid "Follow as measuring equipment"
+msgstr "Follow as measuring equipment"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Give a first due date or record a calibration."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Give the date of the calibration (today or earlier)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+
+msgid "Last calibration"
+msgstr "Last calibration"
+
+msgid ""
+"Lists the measuring equipment of your entities with the due date of its next "
+"calibration or verification: overdue, due soon, up to date. An asset of the "
+"inventory becomes measuring equipment when it has a calibration plan, set on "
+"its Calibration tab."
+msgstr ""
+"Lists the measuring equipment of your entities with the due date of its next "
+"calibration or verification: overdue, due soon, up to date. An asset of the "
+"inventory becomes measuring equipment when it has a calibration plan, set on "
+"its Calibration tab."
+
+msgid "Measuring equipment"
+msgstr "Measuring equipment"
+
+msgid ""
+"Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and "
+"verifications to show that its measurements can be trusted. All measuring "
+"equipment is listed, by due date, in the Quality section."
+msgstr ""
+"Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and "
+"verifications to show that its measurements can be trusted. All measuring "
+"equipment is listed, by due date, in the Quality section."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Measuring equipment not conforming: %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Measuring equipment to calibrate"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Measuring equipment: %s"
+
+msgid "Next due date"
+msgstr "Next due date"
+
+msgid "No calibration recorded yet."
+msgstr "No calibration recorded yet."
+
+msgid "No measuring equipment with this status."
+msgstr "No measuring equipment with this status."
+
+msgid "No measuring equipment yet."
+msgstr "No measuring equipment yet."
+
+msgid "Nonconformity created"
+msgstr "Nonconformity created"
+
+msgid "Nonconformity created."
+msgstr "Nonconformity created."
+
+msgid "Not conforming"
+msgstr "Not conforming"
+
+msgid "Not conforming: do not use"
+msgstr "Not conforming: do not use"
+
+msgid ""
+"Open the Calibration tab of a peripheral, network device, computer or "
+"passive equipment, set the periodicity and the alert delay, then record each "
+"calibration with its result and certificate (a document of the asset). A "
+"result not conforming offers to create a nonconformity. The automatic task "
+"warns the responsible person before the due date. Nothing is changed "
+"automatically in the inventory."
+msgstr ""
+"Open the Calibration tab of a peripheral, network device, computer or "
+"passive equipment, set the periodicity and the alert delay, then record each "
+"calibration with its result and certificate (a document of the asset). A "
+"result not conforming offers to create a nonconformity. The automatic task "
+"warns the responsible person before the due date. Nothing is changed "
+"automatically in the inventory."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Optional: then each calibration sets the next one."
+
+msgid "Performed by"
+msgstr "Performed by"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Performed by: %s"
+
+msgid "Periodicity"
+msgstr "Periodicity"
+
+msgid "Periodicity (months)"
+msgstr "Periodicity (months)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Quality (ISO 9001)"
+
+msgid ""
+"Quality, ISO 9001 (measuring equipment and calibration, nonconforming "
+"outputs, customer satisfaction)"
+msgstr ""
+"Quality, ISO 9001 (measuring equipment and calibration, nonconforming "
+"outputs, customer satisfaction)"
+
+msgid "Record a calibration or a verification"
+msgstr "Record a calibration or a verification"
+
+msgid "Remove this calibration"
+msgstr "Remove this calibration"
+
+msgid "Responsible"
+msgstr "Responsible"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Responsible for the measuring equipment"
+
+msgid ""
+"Result not conforming: check the measurements made since the last "
+"calibration, then create a nonconformity to follow up the impact."
+msgstr ""
+"Result not conforming: check the measurements made since the last "
+"calibration, then create a nonconformity to follow up the impact."
+
+msgid "Result of the last calibration"
+msgstr "Result of the last calibration"
+
+msgid "Show all"
+msgstr "Show all"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Stop following as measuring equipment (deletes the history)"
+
+msgid ""
+"This asset is not followed as measuring equipment: it has no calibration "
+"plan."
+msgstr ""
+"This asset is not followed as measuring equipment: it has no calibration "
+"plan."
+
+#, php-format
+msgid ""
+"To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr ""
+"To add one, open an asset of the inventory (%s), then its Calibration tab."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Warns before the calibration of a measuring equipment is due"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Alert %d day before"
+msgstr[1] "Alert %d days before"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "Every %d month"
+msgstr[1] "Every %d months"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "in %d day"
+msgstr[1] "in %d days"
+
+#, php-format
+msgid "Open non-conformities (%s)"
+msgstr "Open non-conformities (%s)"
+
+#, php-format
+msgid "Internal audits by status (%s)"
+msgstr "Internal audits by status (%s)"
+
+#, php-format
+msgid "Objectives by status (%s)"
+msgstr "Objectives by status (%s)"
+
+msgid "Standard not active"
+msgstr "Standard not active"
+
+#, php-format
+msgid ""
+"Linked to %s, which is not an active standard: it is not offered, its "
+"controls and data are kept."
+msgstr ""
+"Linked to %s, which is not an active standard: it is not offered, its "
+"controls and data are kept."
+
+msgid "Management system manager"
+msgstr "Management system manager"
+
+#, php-format
+msgid "Clause %s"
+msgstr "Clause %s"
+
+#, php-format
+msgid "%1$d steps done out of %2$d"
+msgstr "%1$d steps done out of %2$d"
+
+#, php-format
+msgid "Only concerns %s, not the system of these machines"
+msgstr "Only concerns %s, not the system of these machines"
+
+msgid "Set aside: does not apply to the machines concerned"
+msgstr "Set aside: does not apply to the machines concerned"
+
+msgid ""
+"Some vulnerabilities only concern the software on another operating system: "
+"NVD describes them, for example, for the Linux or macOS edition only, while "
+"every machine concerned runs Windows. They are not counted above. A machine "
+"whose operating system is unknown keeps the vulnerability, as a precaution."
+msgstr ""
+"Some vulnerabilities only concern the software on another operating system: "
+"NVD describes them, for example, for the Linux or macOS edition only, while "
+"every machine concerned runs Windows. They are not counted above. A machine "
+"whose operating system is unknown keeps the vulnerability, as a precaution."
+
+#, php-format
+msgid ""
+"%1$s will no longer count for %2$s: indicators, reports and automatic "
+"tickets. It stays visible with the \"Excluded\" filter."
+msgstr ""
+"%1$s will no longer count for %2$s: indicators, reports and automatic "
+"tickets. It stays visible with the \"Excluded\" filter."
+
+#, php-format
+msgid ""
+"%s is excluded: it no longer counts in the indicators and automatic tickets."
+msgstr ""
+"%s is excluded: it no longer counts in the indicators and automatic tickets."
+
+msgid "Affected component not installed or not used"
+msgstr "Affected component not installed or not used"
+
+msgid ""
+"An excluded CVE does not concern the fleet for this software (version not "
+"affected, other operating system, fix backported, component absent...). It "
+"no longer counts in the indicators, reports and automatic tickets, and the "
+"NVD synchronisation keeps the exclusion. Each exclusion keeps its reason, "
+"justification, author and date, and is recorded in the audit log. A "
+"cancelled exclusion stays in this history. For a real vulnerability accepted "
+"for a while, prefer a waiver."
+msgstr ""
+"An excluded CVE does not concern the fleet for this software (version not "
+"affected, other operating system, fix backported, component absent...). It "
+"no longer counts in the indicators, reports and automatic tickets, and the "
+"NVD synchronisation keeps the exclusion. Each exclusion keeps its reason, "
+"justification, author and date, and is recorded in the audit log. A "
+"cancelled exclusion stays in this history. For a real vulnerability accepted "
+"for a while, prefer a waiver."
+
+msgid "CVE about another product, or rejected"
+msgstr "CVE about another product, or rejected"
+
+msgid "CVE exclusion"
+msgstr "CVE exclusion"
+
+msgid "Cancel the exclusion"
+msgstr "Cancel the exclusion"
+
+msgid "Choose the reason"
+msgstr "Choose the reason"
+
+msgid "Choose the reason for the exclusion."
+msgstr "Choose the reason for the exclusion."
+
+msgid ""
+"Choose one of your active entities; the sub-entities only with the right on "
+"them."
+msgstr ""
+"Choose one of your active entities; the sub-entities only with the right on "
+"them."
+
+msgid "Choose the software"
+msgstr "Choose the software"
+
+msgid "Exclude (false positive)"
+msgstr "Exclude (false positive)"
+
+msgid "Exclude another CVE"
+msgstr "Exclude another CVE"
+
+msgid "Exclude this CVE"
+msgstr "Exclude this CVE"
+
+msgid "Excluded CVEs (false positives)"
+msgstr "Excluded CVEs (false positives)"
+
+msgid "Excluded by"
+msgstr "Excluded by"
+
+msgid "Exclusion cancelled"
+msgstr "Exclusion cancelled"
+
+msgid "False positive: other operating system or platform"
+msgstr "False positive: other operating system or platform"
+
+msgid "False positive: version not affected"
+msgstr "False positive: version not affected"
+
+msgid "Fix backported by the vendor or the distribution"
+msgstr "Fix backported by the vendor or the distribution"
+
+msgid "In force"
+msgstr "In force"
+
+msgid "Justification (required)"
+msgstr "Justification (required)"
+
+msgid "No CVE has been excluded."
+msgstr "No CVE has been excluded."
+
+#, php-format
+msgid "Only for the machines of the entity %s."
+msgstr "Only for the machines of the entity %s."
+
+msgid ""
+"On this date the exclusion stops and the CVE counts again until someone "
+"reviews it."
+msgstr ""
+"On this date the exclusion stops and the CVE counts again until someone "
+"reviews it."
+
+msgid "Review on"
+msgstr "Review on"
+
+msgid "Review on (optional)"
+msgstr "Review on (optional)"
+
+msgid "Risk accepted"
+msgstr "Risk accepted"
+
+msgid "The CVE counts again in the fleet vulnerabilities."
+msgstr "The CVE counts again in the fleet vulnerabilities."
+
+msgid "The CVE identifier is not valid."
+msgstr "The CVE identifier is not valid."
+
+msgid "The exclusion is cancelled: the CVE counts again."
+msgstr "The exclusion is cancelled: the CVE counts again."
+
+msgid "The review date must be a valid date in the future."
+msgstr "The review date must be a valid date in the future."
+
+msgid "The software was not found in the catalog."
+msgstr "The software was not found in the catalog."
+
+msgid "This CVE is already excluded for this software in this entity."
+msgstr "This CVE is already excluded for this software in this entity."
+
+msgid "To review: counted again"
+msgstr "To review: counted again"
+
+msgid ""
+"Why does this CVE not concern the fleet? For example: the vendor confirms "
+"build 7.4.12 is fixed."
+msgstr ""
+"Why does this CVE not concern the fleet? For example: the vendor confirms "
+"build 7.4.12 is fixed."
+
+msgid "Write the justification: it is required."
+msgstr "Write the justification: it is required."
+
+#, php-format
+msgid "by %1$s on %2$s"
+msgstr "by %1$s on %2$s"
+
+msgid ""
+"The security incidents module is reserved for the members of the group "
+"\"%s\" (GRC Manager configuration, \"Security group (optional)\" setting), "
+"whatever the rights of your profile. Ask an administrator to add you to this "
+"group."
+msgstr ""
+"The security incidents module is reserved for the members of the group "
+"\"%s\" (GRC Manager configuration, \"Security group (optional)\" setting), "
+"whatever the rights of your profile. Ask an administrator to add you to this "
+"group."
+
+msgid ""
+"Security incidents: \"See (author)\" opens the incidents the person is "
+"linked to (requester, observer, assigned or member of the response team), "
+"\"See all\" every incident of their entities. As for GLPI changes, this line "
+"has no \"Read\" box."
+msgstr ""
+"Security incidents: \"See (author)\" opens the incidents the person is "
+"linked to (requester, observer, assigned or member of the response team), "
+"\"See all\" every incident of their entities. As for GLPI changes, this line "
+"has no \"Read\" box."
+
+msgid ""
+"Security incidents are reserved for the members of the group \"%s\" (plugin "
+"configuration, \"Security group (optional)\" setting): for the other users, "
+"the boxes ticked here are not enough."
+msgstr ""
+"Security incidents are reserved for the members of the group \"%s\" (plugin "
+"configuration, \"Security group (optional)\" setting): for the other users, "
+"the boxes ticked here are not enough."
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 
