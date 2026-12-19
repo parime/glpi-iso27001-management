@@ -51,9 +51,12 @@ final class DelegationTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
+        // Même heure de référence que Delegation (glpi_currenttime, fixée au début de la session) :
+        // sinon, après plus d'une minute de tests, « il y a une minute » tombe encore dans l'avenir.
+        $now = strtotime((string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
         $DB->update('glpi_users', [
-            'substitution_start_date' => $start === null ? null : date('Y-m-d H:i:s', strtotime($start)),
-            'substitution_end_date'   => $end === null ? null : date('Y-m-d H:i:s', strtotime($end)),
+            'substitution_start_date' => $start === null ? null : date('Y-m-d H:i:s', strtotime($start, $now)),
+            'substitution_end_date'   => $end === null ? null : date('Y-m-d H:i:s', strtotime($end, $now)),
         ], ['id' => $this->holder]);
     }
 
