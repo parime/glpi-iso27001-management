@@ -1,0 +1,75 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{#
+ # Issue #1621 : formulaire d'exclusion d'une CVE du parc (faux positif). Variables : action,
+ # exclusion_reasons, exclusion_scope (ParkCveExclusion::formContext), tomorrow ; canonical_id et cve_id
+ # (CVE d'une ligne, entité active), ou products (choix libre, entité au choix parmi les entités actives).
+ #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<form method="post" action="{{ action }}" class="border rounded p-2 mt-1 bg-body" style="min-width: 18rem; max-width: 26rem;">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   {% if canonical_id is defined and canonical_id %}
+      <input type="hidden" name="canonical_id" value="{{ canonical_id }}">
+      <input type="hidden" name="cve_id" value="{{ cve_id }}">
+      <div class="text-muted mb-2">{{ __('%1$s will no longer count for %2$s: indicators, reports and automatic tickets. It stays visible with the "Excluded" filter.', 'grcmanager')|format(cve_id, product) }}</div>
+   {% else %}
+      <div class="row g-2 mb-2">
+         <div class="col-sm-5">
+            <label class="form-label mb-1" for="grc-exclusion-cve">{{ __('CVE', 'grcmanager') }}</label>
+            <input type="text" class="form-control form-control-sm" id="grc-exclusion-cve" name="cve_id" required pattern="[Cc][Vv][Ee]-[0-9]{4}-[0-9]{4,}" placeholder="CVE-2024-12345">
+         </div>
+         <div class="col-sm-7">
+            <label class="form-label mb-1" for="grc-exclusion-product">{{ __('Software', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm" id="grc-exclusion-product" name="canonical_id" required>
+               <option value="">{{ __('Choose the software', 'grcmanager') }}</option>
+               {% for id, label in products %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
+            </select>
+         </div>
+      </div>
+   {% endif %}
+   {% set uid = (cve_id ?? 'free')|replace({'-': '_'}) ~ '_' ~ (canonical_id ?? 0) %}
+   {# Cadrage par entité : l'exclusion ne vaut que pour les machines de l'entité choisie (parmi les entités actives). #}
+   {% set scope = exclusion_scope %}
+   {% if (canonical_id is not defined or not canonical_id) and scope.entities|length > 1 %}
+      {{ fields.dropdownField('Entity', 'entities_id', scope.entity, _n('Entity', 'Entities', 1), {
+         'entity': scope.entities,
+         'rand': uid,
+         'is_horizontal': false,
+         'full_width': true,
+         'mb': 'mb-2',
+      }) }}
+   {% else %}
+      <input type="hidden" name="entities_id" value="{{ scope.entity }}">
+      <div class="small text-muted mb-1"><i class="ti ti-stack-2 me-1" aria-hidden="true"></i>{{ __('Only for the machines of the entity %s.', 'grcmanager')|format(scope.entity_name) }}</div>
+   {% endif %}
+   {% if scope.can_recursive %}
+      <div class="form-check mb-2">
+         <input type="hidden" name="is_recursive" value="0">
+         <input class="form-check-input" type="checkbox" id="grc-exclusion-recursive-{{ uid }}" name="is_recursive" value="1" {{ scope.recursive ? 'checked' : '' }}>
+         <label class="form-check-label" for="grc-exclusion-recursive-{{ uid }}">{{ __('Child entities') }}</label>
+      </div>
+   {% endif %}
+   <label class="form-label mb-1" for="grc-exclusion-reason-{{ uid }}">{{ __('Reason', 'grcmanager') }}</label>
+   <select class="form-select form-select-sm mb-2" id="grc-exclusion-reason-{{ uid }}" name="reason" required>
+      <option value="">{{ __('Choose the reason', 'grcmanager') }}</option>
+      {% for key, label in exclusion_reasons %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+   </select>
+   <label class="form-label mb-1" for="grc-exclusion-comment-{{ uid }}">{{ __('Justification (required)', 'grcmanager') }}</label>
+   <textarea class="form-control form-control-sm mb-2" id="grc-exclusion-comment-{{ uid }}" name="comment" rows="2" maxlength="2000" required placeholder="{{ __('Why does this CVE not concern the fleet? For example: the vendor confirms build 7.4.12 is fixed.', 'grcmanager') }}"></textarea>
+   <label class="form-label mb-1" for="grc-exclusion-review-{{ uid }}">{{ __('Review on (optional)', 'grcmanager') }}</label>
+   <input type="date" class="form-control form-control-sm mb-1" id="grc-exclusion-review-{{ uid }}" name="review_date" min="{{ tomorrow }}">
+   <div class="form-text mb-2">{{ __('On this date the exclusion stops and the CVE counts again until someone reviews it.', 'grcmanager') }}</div>
+   <button type="submit" name="exclude_cve" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Exclude this CVE', 'grcmanager') }}</button>
+</form>

@@ -38,6 +38,9 @@ use ProfileRight;
  * rubrique suivait déjà, comme les registres sensibles pour les risques). Si ce droit dédié n'existe
  * pas encore (mise à jour d'une version qui ne l'avait pas, où la rubrique suivait le droit commun),
  * le droit commun est repris.
+ *
+ * Issue #1507 : un droit sans source (SectionRights::source() vide, rubrique « Qualité ») n'est
+ * donné qu'au Super-Admin, à l'installation comme à la mise à jour.
  */
 final class SectionRightsTables implements FeatureTables
 {
@@ -96,8 +99,10 @@ final class SectionRightsTables implements FeatureTables
         if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => $right]])->count() > 0) {
             return;
         }
-        $general = self::rowsOf(SectionRights::source($right));
-        if ($general === []) {
+        $source = SectionRights::source($right);
+        // Issue #1507 : sans droit source (registres nouveaux), seul le Super-Admin le reçoit.
+        $general = $source === '' ? [] : self::rowsOf($source);
+        if ($general === [] && $source !== '') {
             $general = self::rowsOf(Installer::RIGHT_NAME);
         }
         ProfileRight::addProfileRights([$right]);

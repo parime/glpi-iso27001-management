@@ -1209,9 +1209,17 @@ fi
 SEE_STAFF=oui; [ "$ROLE" = none ] && SEE_STAFF=non
 contains "onglet Ma conformite securite : sa propre fiche" "grc-pc-own" oui \
   "$(tab Preference 'GlpiPlugin%5CGrcmanager%5CPersonnelCompliance$1' 2)"
-staff=$(curl -s -c "$JAR" -b "$JAR" "$P/personnelcompliance.php")
+# La liste est paginée (50 fiches, triées par nom) : chaque collaborateur est cherché dans la liste
+# filtrée sur son entité ; hors des entités de la session, ce filtre donne une liste vide, donc
+# l'absence de B est aussi vérifiée sur la liste complète et sur l'export CSV ci-dessous.
+staff=$(curl -s -c "$JAR" -b "$JAR" "$P/personnelcompliance.php?entities_id=$(id a)")
 contains "front/personnelcompliance.php : collaborateur de A" "Collaborateur securite A" $SEE_STAFF "$staff"
+staff=$(curl -s -c "$JAR" -b "$JAR" "$P/personnelcompliance.php?entities_id=$(id b)")
 contains "front/personnelcompliance.php : collaborateur de B" "Collaborateur securite B" $SEE_B "$staff"
+if [ "$SEE_B" = non ]; then
+  contains "front/personnelcompliance.php sans filtre : rien de B" "Collaborateur securite B" non \
+    "$(curl -s -c "$JAR" -b "$JAR" "$P/personnelcompliance.php")"
+fi
 staff_csv=$(curl -s -c "$JAR" -b "$JAR" "$P/personnelcompliance.export.php?format=csv")
 contains "export CSV : collaborateur de B" "Collaborateur securite B" $SEE_B "$staff_csv"
 expect "export de la fiche d'un collaborateur de B" "$([ "$ROLE" = admin ] && echo 200 || echo 403)" \

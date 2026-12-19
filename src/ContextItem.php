@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Risk\ReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
+use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
 use Group;
 use Html;
 use Log;
@@ -53,9 +54,13 @@ use Supplier;
  *   lire sont proposés, ajoutés ou retirés.
  * - L'enjeu « changement climatique » répond à l'amendement de 2024 : tant qu'il n'est pas tranché
  *   et justifié, l'exigence 4.1 ne peut pas passer à « Conforme ».
+ * - Issue #1505 : fiche commune à plusieurs normes (StandardFilteredTrait, onglet « Normes »), lue
+ *   seulement avec l'accès à l'une de ses normes, en plus du droit de la rubrique.
  */
 class ContextItem extends ContextItemBase
 {
+    use StandardFilteredTrait;
+
     public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const REVIEW_DUE_EVENT = 'review_due';
@@ -202,7 +207,7 @@ class ContextItem extends ContextItemBase
     {
         return [
             Rules::RELEVANCE_TO_ASSESS    => __('To be assessed', 'grcmanager'),
-            Rules::RELEVANCE_RETAINED     => __('Retained by the ISMS', 'grcmanager'),
+            Rules::RELEVANCE_RETAINED     => __('Retained by the management system', 'grcmanager'),
             Rules::RELEVANCE_NOT_RETAINED => __('Not retained', 'grcmanager'),
         ];
     }
@@ -372,7 +377,7 @@ class ContextItem extends ContextItemBase
                         'Explain why climate change is or is not a relevant issue: auditors check this justification.',
                         'grcmanager'
                     )
-                    : __('Explain why this item is not retained by the ISMS.', 'grcmanager'),
+                    : __('Explain why this item is not retained by the management system.', 'grcmanager'),
             ];
             foreach ($errors as $error) {
                 Session::addMessageAfterRedirect($messages[$error], false, ERROR);
@@ -489,7 +494,11 @@ class ContextItem extends ContextItemBase
                 'SELECT' => ['id', 'title'],
                 'FROM'   => $table,
                 // Obligations : registre commun à toutes les entités (pas de colonne d'entité).
-                'WHERE'  => (new $itemtype())->isEntityAssign() ? EntityPerimeter::criteria($table) : [],
+                // Issue #1505 : obligations des normes de la session.
+                'WHERE'  => array_merge(
+                    (new $itemtype())->isEntityAssign() ? EntityPerimeter::criteria($table) : [],
+                    ItemStandard::sessionCriteria($itemtype, $table)
+                ),
                 'ORDER'  => 'title',
             ]) as $row
         ) {
@@ -550,7 +559,7 @@ class ContextItem extends ContextItemBase
     }
 
     /**
-     * Fiches du contexte (hors corbeille) des entités de la session.
+     * Fiches du contexte (hors corbeille) des entités et des normes de la session.
      *
      * @param array<string, mixed> $where
      * @param list<string>|string   $order
@@ -567,7 +576,12 @@ class ContextItem extends ContextItemBase
         foreach (
             $DB->request([
                 'FROM'  => self::getTable(),
-                'WHERE' => array_merge(['is_deleted' => 0] + $where, EntityPerimeter::criteria(self::getTable())),
+                // Issue #1505 : fiches des normes de la session (synthèses, exports, revue de direction).
+                'WHERE' => array_merge(
+                    ['is_deleted' => 0] + $where,
+                    EntityPerimeter::criteria(self::getTable()),
+                    ItemStandard::sessionCriteria(self::class)
+                ),
                 'ORDER' => $order,
             ]) as $row
         ) {
@@ -857,8 +871,8 @@ class ContextItem extends ContextItemBase
             __('Category', 'grcmanager'),
             __('Type of interested party', 'grcmanager'),
             __('Needs and expectations', 'grcmanager'),
-            __('Requirements retained by the ISMS', 'grcmanager'),
-            __('Effect on the ISMS', 'grcmanager'),
+            __('Requirements retained by the management system', 'grcmanager'),
+            __('Effect on the management system', 'grcmanager'),
             __('Decision', 'grcmanager'),
             __('Justification', 'grcmanager'),
             __('Related risks', 'grcmanager'),
@@ -948,8 +962,8 @@ class ContextItem extends ContextItemBase
         ];
         $texts = [
             10 => ['expectations', __('Needs and expectations', 'grcmanager')],
-            11 => ['requirements', __('Requirements retained by the ISMS', 'grcmanager')],
-            12 => ['effect', __('Effect on the ISMS', 'grcmanager')],
+            11 => ['requirements', __('Requirements retained by the management system', 'grcmanager')],
+            12 => ['effect', __('Effect on the management system', 'grcmanager')],
             13 => ['justification', __('Justification', 'grcmanager')],
         ];
         foreach ($texts as $id => [$field, $name]) {
@@ -1006,6 +1020,9 @@ class ContextItem extends ContextItemBase
             'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
             'datatype' => 'dropdown', 'massiveaction' => false,
         ];
+
+        // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
+        array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
 
         return $tab;
     }

@@ -29,6 +29,18 @@ les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **G
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
 
+Le tableau de bord suit les normes actives. ISO 9001, ISO 14001, ISO 45001, TAPA et le RGPD ont
+chacun trois cartes (non-conformités ouvertes, audits internes par statut, objectifs par statut)
+qui ne comptent que les objets rattachés à la norme ; elles sont placées sur la vue d'ensemble, une
+rangée par norme active. Les cartes de la Déclaration d'applicabilité ne sont placées que si
+ISO/IEC 27001 est active. Les cartes communes (risques, non-conformités, actions, audits) restent
+toujours. Activer une norme ajoute ses cartes à une place libre ; la désactiver ne retire rien de
+votre tableau de bord : ses cartes sont seulement masquées.
+Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
+d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
+**Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
+NIS2, DORA et les référentiels personnalisés restent disponibles.
+
 ## Donner l'accès à une norme
 
 Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
@@ -43,20 +55,70 @@ autre norme n'est donnée, sauf au Super-Admin. Cochez l'accès ISO 9001 pour vo
 qualité, par exemple.
 
 Les audits, non-conformités, objectifs, revues de direction et politiques sont communs à plusieurs
-normes. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
+normes, comme les enjeux et parties intéressées du contexte de l'organisation et les obligations
+légales, réglementaires et contractuelles. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
 rattachement est visible de tout profil qui a accès à au moins une norme.
 
 Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
 celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
 restent rattachées. Un objet rattaché garde toujours au moins une norme.
 
+Pour en rattacher plusieurs d'un coup, cochez-les dans leur liste, puis **Actions** > **Rattacher à
+une norme** : choisissez la norme et **Ajouter cette norme** ou **Retirer cette norme**. Seuls les
+objets que vous pouvez modifier changent ; un objet qui perdrait sa dernière norme reste inchangé.
+
+Pour filtrer par norme :
+
+- dans une liste, ajoutez le critère **Normes** (**est**, **n'est pas**, **contient**) ; il
+  s'affiche aussi en colonne et suit les exports CSV, PDF et ODS. **Normes est ISO 9001** ne
+  retient que les objets rattachés à ISO 9001 ; la valeur **Sans rattachement** retrouve ceux qui
+  n'ont aucune norme ;
+- sur le tableau de bord, ajoutez le filtre **Norme** : les cartes des audits, non-conformités et
+  actions, objectifs, revues de direction, politiques et obligations ne comptent plus que les objets
+  de cette norme et ceux sans rattachement, qui relèvent de toute norme.
+
+Seules les normes actives auxquelles votre profil a accès sont proposées : le filtre ne montre
+jamais plus que ce que vous voyez déjà.
+
 La même règle vaut partout où ces objets apparaissent : cartes du tableau de bord, **Mon espace** et
 son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
 assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
 due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
-l'objet ; pour un objet sans rattachement, rien ne change.
+l'objet ; pour un objet sans rattachement, rien ne change. Les parties intéressées et les
+obligations la suivent aussi dans le calendrier de conformité, les contacts officiels et la
+communication de crise, la couverture des journaux et leurs rappels de revue.
 
 Les indicateurs calculés suivent la même règle : score de maturité, préparation NIS2 et ISO 27001,
 contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui
 n'en ont aucune. Un responsable qualité seul n'y voit donc pas compter un audit ou une
 non-conformité rattachés uniquement au SMSI.
+
+## Revue de direction et rapports par norme
+
+Une revue de direction rattachée à une ou plusieurs normes (onglet **Normes** de la revue) prépare
+son dossier pour ces normes seulement. L'onglet **Dossier préparatoire** affiche les normes de la
+revue ; le PDF archivé, le diaporama PowerPoint, les actions des revues précédentes et la liste
+**Objectifs examinés** du formulaire ne reprennent que les objets de ces normes, plus ceux sans
+rattachement, toujours dans la limite de vos droits et des entités de la revue. Sans ISO/IEC 27001
+parmi les normes de la revue, les sections propres au SMSI (indicateurs de risque et incidents de
+sécurité, risques, Déclaration d'applicabilité, maturité et cohérence) n'y figurent pas. Une revue
+sans rattachement garde le dossier habituel.
+
+Trois rapports se font aussi pour une norme choisie :
+
+- **Stock des écarts** : choisissez la **Norme** dans les filtres, puis **Appliquer** ; l'écran, les
+  exports CSV et PDF et l'archive comme preuve ne comptent plus que les écarts de cette norme et
+  ceux sans rattachement ;
+- **Préparation à la certification** : choisissez la **Norme** en haut de la page ; les étapes, le
+  score et le PDF sont ceux de cette norme (sans la SoA ni l'exercice de crise, propres au SMSI,
+  pour ISO 9001 par exemple) ;
+- **Audits** : le bouton **Export PDF** de la liste propose **Toutes mes normes** ou une norme ; le
+  rapport du programme d'audit ne reprend alors que ses audits et constats.
+
+Le choix n'apparaît qu'à partir de deux normes accessibles ; sans choix, les rapports sont
+inchangés. Une norme inactive ou à laquelle votre profil n'a pas accès est refusée.
+
+Avec ISO 9001 seule, ces écrans parlent du système de management, sans libellé propre au SMSI :
+**Objectifs**, **Objectifs examinés**, **Retenu par le système de management** dans le contexte, et
+les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit. L'encadré « À quoi sert
+cette page ? » ne renvoie plus aux articles d'ISO/IEC 27001 quand votre profil n'a pas accès au SMSI.

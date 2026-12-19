@@ -34,7 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
 use Html;
 
 /**
- * Issue #1451 : revue de direction (ISO 27001, 9.3) en PowerPoint. Mêmes données, même période et
+ * Issue #1451 : revue de direction (clause 9.3) en PowerPoint. Mêmes données, même période et
  * mêmes droits que le dossier préparatoire en PDF (ManagementReviewDossier::collect() : une rubrique
  * dont la personne ne lit pas le registre n'est pas montrée) : page de titre, indicateurs, objectifs,
  * carte des risques, actions en retard et décisions attendues de la direction.
@@ -69,12 +69,16 @@ final class ManagementReviewDeck
             $period,
             sprintf(__('Perimeter: %s', 'grcmanager'), (string) $data['perimeter']),
         ];
+        // Issue #1505 (lot 3) : normes de la revue, seules reprises.
+        if ($data['standards'] !== []) {
+            $lines[] = sprintf(__('Standards: %s', 'grcmanager'), implode(', ', $data['standards']));
+        }
         if ((string) $data['review']['date'] !== '') {
             $lines[] = __('Review date', 'grcmanager') . ' : ' . $data['review']['date'];
         }
         $lines[] = sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s')))
             . ' - ' . $data['author'];
-        $layout->titleSlide($title, __('Management review (ISO 27001, clause 9.3)', 'grcmanager'), $lines);
+        $layout->titleSlide($title, __('Management review (clause 9.3)', 'grcmanager'), $lines);
 
         $slide = $layout->contentSlide(__('Key figures', 'grcmanager'), $period);
         $tiles = self::tiles($sections);
@@ -168,7 +172,7 @@ final class ManagementReviewDeck
             ];
         }
         $layout->tableSlides(
-            __('Information security objectives', 'grcmanager'),
+            __('Objectives', 'grcmanager'),
             $period,
             [Objective::getTypeName(1), __('Status', 'grcmanager'),
                 ['text' => __('Target', 'grcmanager'), 'align' => 'ctr'],

@@ -77,9 +77,15 @@
             <label class="form-label" for="grc-gap-origin">{{ __('Origin', 'grcmanager') }}</label>
             <select class="form-select" id="grc-gap-origin" name="origin">
                <option value="">{{ __('All', 'grcmanager') }}</option>
-               {% for key, label in labels.origins %}<option value="{{ key }}" {{ filters.origin == key ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+               {% for key, label in labels.origin_filter %}<option value="{{ key }}" {{ filters.origin == key ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
             </select>
          </div>
+         {# Issue #1505 (lot 3) : norme du rapport, proposée à partir de deux normes accessibles. #}
+         {% if standard_choice.choices is not empty %}
+         <div class="col-6 col-md-2">
+            {{ include('@grcmanager/_standard_report_choice.html.twig') }}
+         </div>
+         {% endif %}
          {% if entity_options is not empty %}
          <div class="col-6 col-md-2">
             <label class="form-label" for="grc-gap-entity">{{ __('Entity') }}</label>
@@ -105,7 +111,7 @@
       {% if can_archive %}
          <form method="post" action="{{ url }}" class="d-inline">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-            {% for key in ['from', 'to', 'kind', 'severity', 'origin', 'users_id', 'entities_id'] %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endfor %}
+            {% for key in ['from', 'to', 'kind', 'severity', 'origin', 'users_id', 'entities_id', 'standard'] %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endfor %}
             <button type="submit" name="archive_gap_stock" value="1" class="btn btn-outline-success"><i class="ti ti-archive me-1"></i>{{ __('Archive as evidence (%s)', 'grcmanager')|format(clauses) }}</button>
          </form>
       {% endif %}

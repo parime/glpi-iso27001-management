@@ -23,6 +23,7 @@ use Config;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ParkCveTicketCveTables;
 use GlpiPlugin\Grcmanager\Services\Cve\NvdCveEnrichmentService;
+use GlpiPlugin\Grcmanager\Services\Cve\ParkCveExclusionRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkCveTicketRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilityRules;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
@@ -147,7 +148,18 @@ final class ParkCveTicket
         $cveId = (string) $row['cve_id'];
         $versions = array_values(array_unique(array_map('strval', $row['versions'])));
         sort($versions);
-        $machines = ParkVulnerabilitySync::machinesFor($canonicalId, $versions, $entityCriteria ?? []);
+        // Issue #1621 : sans les machines des entités où la CVE est exclue.
+        $machines = ParkCveExclusionRules::uncoveredMachines(
+            ParkVulnerabilitySync::machinesFor(
+                $canonicalId,
+                $versions,
+                $entityCriteria ?? [],
+                ParkVulnerability::platformsOfRows([$row])
+            ),
+            $canonicalId,
+            [$cveId],
+            ParkCveExclusion::activeKeys()
+        );
         $entities = array_count_values(array_column($machines, 'entities_id'));
         arsort($entities);
         if ($entityCriteria !== null) {
@@ -281,6 +293,7 @@ final class ParkCveTicket
             $byPair[ParkCveTicketRules::pairKey((int) $row['canonical_id'], (string) $row['cve_id'])] = $row;
         }
         $tickets = self::ticketsByPair();
+        $excluded = ParkCveExclusion::activeKeys();
         foreach ($tickets as $key => $existing) {
             if (!$existing['open']) {
                 continue;
@@ -298,9 +311,17 @@ final class ParkCveTicket
                 }
                 continue;
             }
-            $found = ParkVulnerabilitySync::machinesFor(
-                $existing['canonical_id'],
-                array_values(array_map('strval', $row['versions']))
+            // Issue #1621 : sans les machines des entités où la CVE est exclue.
+            $found = ParkCveExclusionRules::uncoveredMachines(
+                ParkVulnerabilitySync::machinesFor(
+                    $existing['canonical_id'],
+                    array_values(array_map('strval', $row['versions'])),
+                    [],
+                    ParkVulnerability::platformsOfRows([$row])
+                ),
+                (int) $existing['canonical_id'],
+                [(string) $row['cve_id']],
+                $excluded
             );
             $machines = count($found);
             $isKev = (bool) $row['is_kev'];

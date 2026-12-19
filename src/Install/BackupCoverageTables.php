@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use CronTask;
+use GlpiPlugin\Grcmanager\BackupCoverage;
 use Migration;
 
 /**
@@ -30,6 +32,11 @@ use Migration;
  *   même outil dans la même entité (photographie). Aucun contenu sauvegardé n'est lu. Le
  *   rapprochement avec les actifs GLPI se fait à la lecture.
  * - JOBS : état des travaux de sauvegarde lus par le connecteur Veeam (dernier résultat).
+ *
+ * Issue #1452 : import planifié depuis un dossier surveillé (origine « folder », nom du fichier
+ * gardé pour la provenance) et ordinateur GLPI donné par le fichier (computers_id, vérifié à
+ * l'import, prioritaire sur le nom et l'adresse). Tâche automatique « backupcoverageimport »,
+ * désactivée par défaut.
  *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation ; découvertes par
  * FeatureTablesRegistry (aucune ligne dans Installer.php).
@@ -52,16 +59,19 @@ final class BackupCoverageTables implements FeatureTables
                 `origin` varchar(16) NOT NULL DEFAULT 'csv' COMMENT 'csv ou api (connecteur)',
                 `host` varchar(255) NOT NULL DEFAULT '' COMMENT 'Machine sauvegardee',
                 `ip` varchar(64) NOT NULL DEFAULT '',
+                `computers_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ordinateur donne par le fichier, verifie',
                 `job` varchar(255) NOT NULL DEFAULT '' COMMENT 'Travail de sauvegarde',
                 `last_success` timestamp NULL DEFAULT NULL COMMENT 'Derniere sauvegarde reussie',
                 `last_attempt` timestamp NULL DEFAULT NULL COMMENT 'Derniere tentative',
                 `last_result` varchar(16) NOT NULL DEFAULT 'unknown',
                 `users_id_import` int {$keySign} NOT NULL DEFAULT 0,
+                `file_name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Fichier du dossier surveille',
                 `date_import` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
                 KEY `source` (`source`),
                 KEY `host` (`host`),
+                KEY `computers_id` (`computers_id`),
                 KEY `users_id_import` (`users_id_import`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
@@ -82,11 +92,32 @@ final class BackupCoverageTables implements FeatureTables
                 KEY `source` (`source`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
+
+        CronTask::Register(
+            BackupCoverage::class,
+            BackupCoverage::CRON_NAME,
+            HOUR_TIMESTAMP,
+            [
+                'comment' => 'Importe les exports de sauvegarde deposes dans le dossier surveille',
+                'mode'    => CronTask::MODE_EXTERNAL,
+                'state'   => CronTask::STATE_DISABLE,
+            ]
+        );
     }
 
     public static function migrate(Migration $migration): void
     {
-        // Aucune colonne ajoutée depuis la création des tables.
+        // Issue #1452 : ordinateur donné par le fichier et nom du fichier du dossier surveillé.
+        $migration->addField(self::HOSTS, 'computers_id', 'fkey', [
+            'after'   => 'ip',
+            'comment' => 'Ordinateur donne par le fichier, verifie',
+        ]);
+        $migration->addKey(self::HOSTS, 'computers_id');
+        $migration->addField(self::HOSTS, 'file_name', "varchar(255) NOT NULL DEFAULT ''", [
+            'after'   => 'users_id_import',
+            'comment' => 'Fichier du dossier surveille',
+        ]);
+        $migration->migrationOneTable(self::HOSTS);
     }
 
     public static function uninstall(Migration $migration): void

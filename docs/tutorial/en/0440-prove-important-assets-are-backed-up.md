@@ -28,6 +28,18 @@ GLPI. You need the plugin right and the native right to read computers.
    `ip`, job, last success (`last success`, `last backup`, `backup-time`), date of the run and
    result. A log with one line per run is accepted: the most recent run of each machine counts. A new
    import of the same tool replaces the previous one.
+
+   To import without a click, set a **watched folder** (**Connectors** tab of the configuration,
+   **Backup coverage: watched folder** frame; update right of the Asset security section and of the GLPI configuration):
+   a folder under the GLPI files folder (for example `_plugins/grcmanager/backups`), the **entity** of
+   the results and the **backup tool**, set here and never by the file. A scheduled export of your
+   tool drops a `.csv` or `.txt` file there (same columns as the manual import); the automatic action
+   `backupcoverageimport`, disabled by default, imports it every hour, then moves it into `imported`
+   or `rejected`. Each file replaces the previous results of that tool in that entity. An optional
+   `computers_id` column (GLPI computer ID) takes precedence over the name and the IP address; it is
+   ignored when the computer does not exist, is in the trash or is outside the chosen entity. The page
+   shows where the results come from (watched folder, file name, date) and the button **Import the
+   folder now** runs a pass at once.
 5. The list **Assets that must be backed up** starts with those without any backup, then those whose
    backup is too old, then those whose last attempt failed. It gives the maximum age and where it
    comes from, and the last restore test taken from the recovery exercises: record the test on the

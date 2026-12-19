@@ -53,7 +53,12 @@ final class SectionHomeTest extends GrcmanagerIntegrationTestCase
     /** @return list<class-string<\GlpiPlugin\Grcmanager\Navigation\MenuSection>> */
     private function hubs(): array
     {
-        $hubs = array_values(array_filter(Sections::all(), static fn (string $section): bool => $section::hub()));
+        // Issue #1507 : une rubrique propre à une norme inactive (Qualité sans ISO 9001) n'a pas d'entrée ;
+        // NonconformingOutputTest vérifie sa page d'accueil avec la norme active.
+        $hubs = array_values(array_filter(
+            Sections::all(),
+            static fn (string $section): bool => $section::hub() && $section::enabled()
+        ));
         $this->assertNotSame([], $hubs, 'Rubriques avec page d\'accueil.');
 
         return $hubs;

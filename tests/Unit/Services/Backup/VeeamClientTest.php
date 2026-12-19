@@ -244,7 +244,7 @@ final class VeeamClientTest extends TestCase
         self::assertTrue(VeeamClient::isValidApiVersion('1.1-rev2'));
         self::assertFalse(VeeamClient::isValidApiVersion('9.9'));
         // Issue #1087 : révisions de la table officielle de VBR 13 acceptées, dépréciées signalées.
-        foreach (['1.3-rev0', '1.3-rev1', '1.3-rev2'] as $version) {
+        foreach (['1.3-rev0', '1.3-rev1', '1.3-rev2', '1.3-rev3'] as $version) {
             self::assertTrue(VeeamClient::isValidApiVersion($version));
             self::assertFalse(VeeamClient::isDeprecatedApiVersion($version));
         }

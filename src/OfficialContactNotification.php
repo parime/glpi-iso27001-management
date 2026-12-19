@@ -521,7 +521,10 @@ class OfficialContactNotification extends OfficialContactNotificationBase
                 $table . '.date_notified'       => ['>=', $since],
                 $contacts . '.contact_category' => $categories,
                 $contacts . '.is_deleted'       => 0,
-            ], EntityPerimeter::criteria($table, false)),
+            ], EntityPerimeter::criteria($table, false), ItemStandard::sessionCriteria(
+                ContextItem::class,
+                $contacts
+            )),
         ])->current();
 
         return (int) ($row['cpt'] ?? 0);

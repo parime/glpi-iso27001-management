@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Notification;
 use NotificationTarget;
@@ -54,7 +55,10 @@ class NotificationTargetReadinessAlert extends NotificationTarget
         $events = $this->getAllEvents();
         /** @var ReadinessAlert $alert */
         $alert = $this->obj;
-        $texts = CertificationReadiness::getStepTexts();
+        // Issue #1505 (lot 3) : textes neutres sans ISO 27001 active.
+        $texts = CertificationReadiness::getStepTexts(
+            ActiveStandards::isActive(StandardRules::ISO27001)
+        );
         $styles = CertificationReadiness::getDeadlineStyles();
 
         $lines = [];

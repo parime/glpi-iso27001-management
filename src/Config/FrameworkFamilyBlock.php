@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Config;
 
+use GlpiPlugin\Grcmanager\ActiveStandards;
+use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkFamilyRules;
 
@@ -123,9 +125,15 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
         ));
         // Déclinaison affichée hors du regroupement de son parent (ReCyF dans le bloc ANSSI) alors
         // que le parent est désactivé : case grisée, sa valeur repart telle quelle en champ caché.
+        // Issue #1564 : référentiel d'une norme inactive (Annexe A sans ISO 27001), grisé de même.
+        $locked = FrameworkConfig::lockedByStandard();
+        $standardsUrl = $locked === [] ? '' : ConfigTabs::anchorUrl(ActiveStandardsBlock::ANCHOR);
         $editable = [];
         foreach ($keys as $key) {
             $parent = $parents[$key] ?? null;
+            if (isset($locked[$key])) {
+                continue;
+            }
             if ($parent === null || in_array($parent, $keys, true) || in_array($parent, $stored, true)) {
                 $editable[] = $key;
             }
@@ -139,9 +147,12 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
             $stored,
             $effective,
             $parents,
-            $editable
+            $editable,
+            $locked,
+            $standardsUrl
         ): array {
             $parent = $parents[$key] ?? null;
+            $standard = $locked[$key] ?? null;
 
             return [
                 'key'          => $key,
@@ -151,6 +162,8 @@ abstract class FrameworkFamilyBlock extends ConfigBlock
                 'active'       => in_array($key, $effective, true),
                 'editable'     => in_array($key, $editable, true),
                 'parent_label' => $parent !== null ? ($names[$parent] ?? $parent) : '',
+                'standard'     => $standard !== null ? ActiveStandards::label($standard) : '',
+                'standard_url' => $standard !== null ? $standardsUrl : '',
             ];
         };
         $items = [];

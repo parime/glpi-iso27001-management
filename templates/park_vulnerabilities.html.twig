@@ -148,13 +148,18 @@
 
    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <div class="btn-group" role="group">
-         <a class="btn {{ priority_only or overdue_only ? 'btn-outline-primary' : 'btn-primary' }}" href="{{ action }}">{{ _x('feminine', 'All', 'grcmanager') }}</a>
+         <a class="btn {{ priority_only or overdue_only or excluded_only ? 'btn-outline-primary' : 'btn-primary' }}" href="{{ action }}">{{ _x('feminine', 'All', 'grcmanager') }}</a>
          <a class="btn {{ priority_only ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ action }}?priority=1">{{ __('Priority', 'grcmanager') }}</a>
          {% if remediation %}<a class="btn {{ overdue_only ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ action }}?overdue=1"><i class="ti ti-alarm me-1"></i>{{ __('Past the deadline', 'grcmanager') }}</a>{% endif %}
+         {# Issue #1621 : CVE exclues (faux positifs), hors des chiffres mais consultables. #}
+         <a class="btn {{ excluded_only ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ action }}?excluded=1#grc-cve-exclusions"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Excluded', 'grcmanager') }}{% if excluded_count %} <span class="badge bg-azure-subtle text-azure-emphasis ms-1">{{ excluded_count }}</span>{% endif %}</a>
       </div>
       <span class="text-muted small">{{ __('Priority: actively exploited (CISA KEV), CVSS of at least 9 or exploitation probability (EPSS) of at least 50%.', 'grcmanager') }}</span>
    </div>
 
+   {% if excluded_only %}
+      {{ include('@grcmanager/_park_cve_exclusions.html.twig') }}
+   {% else %}
    {% if total > rows|length %}
       <div class="alert alert-secondary py-2">
          <i class="ti ti-list-numbers me-1"></i>{{ __('%1$d vulnerabilities: the %2$d highest-priority ones are shown.', 'grcmanager')|format(total, rows|length) }}
@@ -204,6 +209,13 @@
                      <td class="text-nowrap">
                         {% if row.priority %}<i class="ti ti-alert-triangle text-red me-1" title="{{ _x('singular', 'Priority', 'grcmanager') }}"></i>{% endif %}
                         <a href="https://nvd.nist.gov/vuln/detail/{{ row.cve_id }}" target="_blank" rel="noopener">{{ row.cve_id }}</a>
+                        {# Issue #1621 : exclure la CVE pour ce logiciel (faux positif), avec une justification. #}
+                        {% if can_update %}
+                           <details class="mt-1 small" data-grc-exclude="{{ row.cve_id }}">
+                              <summary class="text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Exclude (false positive)', 'grcmanager') }}</summary>
+                              {{ include('@grcmanager/_park_cve_exclusion_form.html.twig', {canonical_id: row.canonical_id, cve_id: row.cve_id, product: row.product}) }}
+                           </details>
+                        {% endif %}
                         {# Issue #1339 : versions touchées lues dans l'enregistrement CVE, NVD ne les décrit pas encore. #}
                         {% if row.cna %}
                            <div><a href="https://www.cve.org/CVERecord?id={{ row.cve_id|url_encode }}" target="_blank" rel="noopener" class="badge bg-indigo-subtle text-indigo-emphasis" title="{{ __('NVD does not describe the affected versions yet: they come from the CVE record (CNA or CISA ADP).', 'grcmanager') }}"><i class="ti ti-file-search me-1" aria-hidden="true"></i>{{ __('CVE record', 'grcmanager') }}</a></div>
@@ -302,16 +314,25 @@
          </div>
       {% endif %}
    </div>
+   {% endif %}
 
    {# Issue #1338 : CVE écartées parce que la distribution a corrigé le paquet installé. #}
    {% if dismissed is not empty %}
+   {# Issue #1620 : chaque explication n'apparaît que si une CVE écartée la concerne. #}
+   {% set has_platform = dismissed|filter(r => r.reasons|filter(x => x.kind == 'platform')|length > 0)|length > 0 %}
+   {% set has_distro = dismissed|filter(r => r.reasons|filter(x => x.kind != 'platform')|length > 0)|length > 0 %}
    <div class="card mt-3" id="grc-distro-dismissed">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-package-import me-2" aria-hidden="true"></i>{{ __('Set aside: fixed by the Linux distribution', 'grcmanager') }}</h3>
+         <h3 class="card-title"><i class="ti ti-package-import me-2" aria-hidden="true"></i>{{ __('Set aside: does not apply to the machines concerned', 'grcmanager') }}</h3>
          <span class="badge bg-green-subtle text-green-emphasis ms-2">{{ dismissed|length }}</span>
       </div>
       <div class="card-body border-bottom py-2">
+         {% if has_distro %}
          <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('NVD only knows the original version number of the software. Debian and Ubuntu fix vulnerabilities in their own packages without changing that number: according to the Debian security tracker and the Ubuntu CVE tracker, these vulnerabilities are already fixed by the package installed on every machine concerned. They are not counted above.', 'grcmanager') }}</p>
+         {% endif %}
+         {% if has_platform %}
+         <p class="text-muted small mb-0{{ has_distro ? ' mt-1' }}"><i class="ti ti-devices-pc me-1" aria-hidden="true"></i>{{ __('Some vulnerabilities only concern the software on another operating system: NVD describes them, for example, for the Linux or macOS edition only, while every machine concerned runs Windows. They are not counted above. A machine whose operating system is unknown keeps the vulnerability, as a precaution.', 'grcmanager') }}</p>
+         {% endif %}
       </div>
       <div class="table-responsive">
          <table class="table table-vcenter card-table">
@@ -334,8 +355,12 @@
                   <td>
                      {% for reason in row.reasons %}
                         <div>
-                           <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Fixed by %1$s in %2$s', 'grcmanager')|format(reason.label, reason.fixed) }}</span>
-                           {% if reason.package %}<span class="text-muted small ms-1">{{ __('package %s', 'grcmanager')|format(reason.package) }}</span>{% endif %}
+                           {% if reason.kind == 'platform' %}
+                              <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-devices-pc me-1" aria-hidden="true"></i>{{ __('Only concerns %s, not the system of these machines', 'grcmanager')|format(reason.label) }}</span>
+                           {% else %}
+                              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Fixed by %1$s in %2$s', 'grcmanager')|format(reason.label, reason.fixed) }}</span>
+                              {% if reason.package %}<span class="text-muted small ms-1">{{ __('package %s', 'grcmanager')|format(reason.package) }}</span>{% endif %}
+                           {% endif %}
                         </div>
                      {% endfor %}
                   </td>

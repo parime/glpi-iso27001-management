@@ -25,7 +25,8 @@ use Glpi\DBAL\QuerySubQuery;
 
 /**
  * Issue #1529 : rattachement des objets communs à plusieurs normes (audits, non-conformités,
- * objectifs, revues de direction, politiques) à une ou plusieurs normes.
+ * objectifs, revues de direction, politiques) à une ou plusieurs normes. Issue #1505 (lot 1) : les
+ * enjeux et parties intéressées (ContextItem) et les obligations légales (ComplianceObligation) aussi.
  *
  * Un objet rattaché n'est visible que d'un profil qui a accès à au moins une de ses normes
  * (StandardRights). Un objet sans rattachement est visible de tout profil qui a accès à au moins une
@@ -40,6 +41,7 @@ final class ItemStandard
     /** Classes communes filtrées par norme (StandardFilteredTrait). */
     public const ITEMTYPES = [
         Audit::class, Nonconformity::class, Objective::class, ManagementReview::class, Policy::class,
+        ContextItem::class, ComplianceObligation::class,
     ];
 
     /** @var array<string, list<string>> */
@@ -124,6 +126,20 @@ final class ItemStandard
     }
 
     /**
+     * Issue #1505 : un lecteur secondaire (titre d'un objet lié, liste de liens) peut-il nommer
+     * l'objet $itemtype n° $id ? Toujours vrai hors session (tâche automatique) et pour une classe
+     * qui n'est pas commune à plusieurs normes ; sinon ItemStandard::isVisible().
+     */
+    public static function allows(string $itemtype, int $id): bool
+    {
+        if (!EntityPerimeter::hasSession() || !in_array($itemtype, self::ITEMTYPES, true)) {
+            return true;
+        }
+
+        return self::isVisible($itemtype, $id);
+    }
+
+    /**
      * Critères de requête : objets de $itemtype (table $table) visibles de la session. Sert aux
      * recherches (Hooks::ADD_DEFAULT_WHERE) et aux cartes du tableau de bord.
      *
@@ -147,6 +163,25 @@ final class ItemStandard
                 [$table . '.id' => $linked(['standard' => $granted])],
             ],
         ];
+    }
+
+    /**
+     * Issue #1563 : critère des objets de $itemtype rattachés à la norme $standard (cartes du
+     * tableau de bord propres à une norme). Aucun critère si $standard est vide.
+     *
+     * @return list<array<int|string, mixed>>
+     */
+    public static function linkedTo(string $itemtype, string $table, string $standard): array
+    {
+        if ($standard === '') {
+            return [];
+        }
+
+        return [[$table . '.id' => new QuerySubQuery([
+            'SELECT' => 'items_id',
+            'FROM'   => self::TABLE,
+            'WHERE'  => ['itemtype' => $itemtype, 'standard' => $standard],
+        ])]];
     }
 
     /**

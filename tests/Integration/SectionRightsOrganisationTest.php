@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\ResponsibilityActivity;
 use GlpiPlugin\Grcmanager\ResponsibilityExport;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\StandardRights;
 use GlpiPlugin\Grcmanager\TrustCenter;
 use GlpiPlugin\Grcmanager\TrustCenterItem;
 use GlpiPlugin\Grcmanager\TrustCenterToken;
@@ -98,7 +99,10 @@ final class SectionRightsOrganisationTest extends GrcmanagerIntegrationTestCase
         }
         $this->assertNotSame(SectionRights::ORGANISATION, WhistleblowReport::RIGHTNAME);
 
-        $_SESSION['glpiactiveprofile'] = ['interface' => 'central', SectionRights::ORGANISATION => ALLSTANDARDRIGHT];
+        // Issue #1505 : avec l'accès au SMSI, la norme des données de test.
+        $_SESSION['glpiactiveprofile'] = [
+            'interface' => 'central', SectionRights::ORGANISATION => ALLSTANDARDRIGHT, StandardRights::ISO27001 => READ,
+        ];
         $this->assertSame([], array_keys(self::organisationAccess(), false, true));
         $this->assertFalse((bool) WhistleblowReport::canView());
         $this->assertFalse((bool) \GlpiPlugin\Grcmanager\Policy::canView());

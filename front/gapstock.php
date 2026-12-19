@@ -18,10 +18,13 @@
 use GlpiPlugin\Grcmanager\GapStockReport;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
+use GlpiPlugin\Grcmanager\StandardReportFilter;
 
 // Issue #870 : rapport du stock d'écarts (clauses 10.1 et 10.2). Droit du plugin, entités de la
 // session ; lecture seule, sauf l'archivage du PDF comme document de preuve (droit de modifier).
 Session::checkRight(GapStockReport::RIGHTNAME, READ);
+// Issue #1505 (lot 3) : une norme non proposée (inactive, non accessible) est refusée.
+StandardReportFilter::fromRequest($_POST + $_GET);
 
 // Archivage du PDF (jeton CSRF vérifié par GLPI).
 if (isset($_POST['archive_gap_stock'])) {
@@ -42,12 +45,13 @@ if (isset($_POST['archive_gap_stock'])) {
     Html::redirect(GapStockReport::getSearchURL() . '?' . http_build_query([
         'from' => $filters['from'],
         'to'   => $filters['to'],
-    ]));
+    ] + array_filter([StandardReportFilter::PARAM => $filters['standard']])));
 }
 
 $filters = GapStockReport::filters($_GET);
 $export = (string) ($_GET['export'] ?? '');
-$filename = 'stock-ecarts-' . $filters['from'] . '-' . $filters['to'];
+$filename = 'stock-ecarts-' . $filters['from'] . '-' . $filters['to']
+    . ($filters['standard'] !== '' ? '-' . $filters['standard'] : '');
 
 if ($export === 'pdf') {
     $pdf = PdfRenderer::renderHtmlToPdf(GapStockReport::renderPdf($filters));

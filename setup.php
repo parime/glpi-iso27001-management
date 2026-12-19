@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.111.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.112.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -369,6 +369,14 @@ function plugin_init_grcmanager(): void
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Virtualization::class, ['addtabon' => ['Computer']]);
+    // Issue #1507 (lot 4) : onglet « Étalonnage » des matériels (équipements de mesure, ISO 9001, 7.1.5).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CalibrationPlan::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
+    ]);
+    // Issue #1507 (lot 5) : onglet « Éléments de sortie non conformes » des non-conformités liées.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\NonconformingOutput::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Nonconformity::class],
+    ]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\HardwareModelEol::class, [
@@ -651,6 +659,16 @@ function plugin_init_grcmanager(): void
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$processingItemtype]
             ??= 'plugin_grcmanager_forget_processing_activity_item';
     }
+    // Issue #1507 : un matériel supprimé définitivement emporte son plan d'étalonnage, et un élément lié à
+    // un élément de sortie non conforme n'y est plus lié. Les rappels déjà posés ci-dessus le font aussi.
+    foreach (
+        array_merge(
+            \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
+            \GlpiPlugin\Grcmanager\NonconformingOutput::ITEMTYPES
+        ) as $qualityItemtype
+    ) {
+        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$qualityItemtype] ??= 'plugin_grcmanager_forget_quality_item';
+    }
     // Rapports générés (audit, revue des accès, post-incident, cellule de crise) : lisibles par
     // les seules personnes qui lisent leur objet source, voir \GlpiPlugin\Grcmanager\RestrictedDocument.
     $PLUGIN_HOOKS[Hooks::ITEM_CAN]['grcmanager'] = ['Document' => 'plugin_grcmanager_restricted_document_can'];
@@ -662,6 +680,10 @@ function plugin_init_grcmanager(): void
     // Plugin::doHookFunction() chains multiple plugins hooking the same point, and would itself
     // be discarded when this plugin runs earlier in that chain. See hook.php.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['grcmanager'] = 'plugin_grcmanager_dashboard_cards';
+    // Issue #1505 (lot 2) : filtre « Norme » des cartes des objets communs.
+    $PLUGIN_HOOKS[Hooks::DASHBOARD_FILTERS]['grcmanager'] = [
+        \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::class,
+    ];
 
     // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
     // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).

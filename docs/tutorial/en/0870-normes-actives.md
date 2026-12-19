@@ -27,6 +27,17 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
 
+The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
+three cards (open nonconformities, internal audits by status, objectives by status) that only count
+the items linked to the standard; they are placed on the overview, one row per active standard. The
+Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
+nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
+deactivating it removes nothing from your dashboard: its cards are only hidden.
+In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
+its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
+It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
+frameworks stay available.
+
 ## Granting access to a standard
 
 In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
@@ -41,19 +52,68 @@ standard is granted, except to the Super-Admin. Tick the ISO 9001 access for you
 for example.
 
 Audits, nonconformities, objectives, management reviews and policies are shared by several
-standards. An item linked to a standard is only visible to the profiles that can access it; an item
+standards, as are the issues and interested parties of the context of the organisation and the
+legal, regulatory and contractual obligations. An item linked to a standard is only visible to the profiles that can access it; an item
 without any link is visible to every profile that can access at least one standard.
 
 To link one of these items, open its **Standards** tab, tick the standards concerned among those you
 can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
 at least one standard.
 
+To link several at once, tick them in their list, then **Actions** > **Link to a standard**: choose
+the standard and **Add this standard** or **Remove this standard**. Only the items you can update
+change; an item that would lose its last standard is left unchanged.
+
+To filter by standard:
+
+- in a list, add the **Standards** criterion (**is**, **is not**, **contains**); it is also shown as
+  a column and follows the CSV, PDF and ODS exports. **Standards is ISO 9001** only keeps the items
+  linked to ISO 9001; the **No standard linked** value finds those without any standard;
+- on the dashboard, add the **Standard** filter: the cards of audits, nonconformities and actions,
+  objectives, management reviews, policies and obligations then only count the items of that
+  standard and those without any link, which belong to every standard.
+
+Only the active standards your profile can access are offered: the filter never shows more than
+what you already see.
+
 The same rule applies wherever these items appear: dashboard cards, **My space** and its email
 digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
 reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
 who can access one of the standards of the item; for an item without any link, nothing changes.
+Interested parties and obligations also follow it in the compliance calendar, the official contacts
+and crisis communication, the log coverage and their review reminders.
 
 Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001 readiness, the
 consistency check and the gap stock only count the items of your standards, plus those without any
 standard. A quality manager alone therefore does not see an audit or a nonconformity linked only to
 the ISMS counted there.
+
+## Management review and reports per standard
+
+A management review linked to one or more standards (**Standards** tab of the review) prepares its
+file for those standards only. The **Preparatory file** tab shows the standards of the review; the
+archived PDF, the PowerPoint slides, the actions of previous reviews and the **Objectives
+discussed** list of the form only include the items of those standards, plus those without any
+link, always within your rights and the entities of the review. Without ISO/IEC 27001 among the
+standards of the review, the ISMS sections (risk indicators and security incidents, risks,
+Statement of Applicability, maturity and consistency) are left out. A review without any link
+keeps the usual file.
+
+Three reports can also be produced for a chosen standard:
+
+- **Gap backlog**: choose the **Standard** in the filters, then **Apply**; the screen, the CSV and
+  PDF exports and the archive as evidence only count the gaps of that standard and those without
+  any link;
+- **Certification readiness**: choose the **Standard** at the top of the page; the steps, the score
+  and the PDF are those of that standard (without the SoA and the crisis exercise, specific to the
+  ISMS, for ISO 9001 for instance);
+- **Audits**: the **Export PDF** button of the list offers **All my standards** or one standard; the
+  audit programme report then only includes its audits and findings.
+
+The choice only appears with at least two accessible standards; without a choice, the reports are
+unchanged. A standard that is inactive or that your profile cannot access is refused.
+
+With ISO 9001 alone, these screens speak of the management system, with no ISMS-specific label:
+**Objectives**, **Objectives discussed**, **Retained by the management system** in the context,
+and Annex A controls are no longer offered on an audit form. The "What is this page for?" box no
+longer refers to ISO/IEC 27001 clauses when your profile cannot access the ISMS.

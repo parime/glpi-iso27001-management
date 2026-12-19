@@ -510,7 +510,11 @@ class Control extends ControlBase
                     'SELECT'   => ['type'],
                     'DISTINCT' => true,
                     'FROM'     => ComplianceObligation::getTable(),
-                    'WHERE'    => ['plugin_grcmanager_risks_id' => $riskIds],
+                    // Issue #1505 : obligations des normes de la session.
+                    'WHERE'    => array_merge(
+                        ['plugin_grcmanager_risks_id' => $riskIds],
+                        ItemStandard::sessionCriteria(ComplianceObligation::class)
+                    ),
                 ]) as $row
             ) {
                 $obligationTypes[] = (string) $row['type'];

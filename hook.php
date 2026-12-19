@@ -606,6 +606,9 @@ function plugin_grcmanager_dashboard_cards(?array $cards = null): array
     // nouvelle fonctionnalité ajoute les siennes sans modifier cette liste.
     $own = FeatureRegistry::dashboardCards($own, $group);
 
+    // Issue #1505 (lot 2) : les cartes des objets communs suivent le filtre « Norme ».
+    $own = \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::decorate($own);
+
     // Issue #143 : seules les cartes que l'utilisateur peut voir sont proposées et calculées.
     return $cards + SecuredDashboardCards::filterCatalog($own);
 }
@@ -946,6 +949,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\Risk::forgetLinkedItem($item);
     // Issue #1329 : et les données métier qu'il stockait ou traitait (mêmes types d'éléments).
     \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
+    // Issue #1507 : et son plan d'étalonnage, ou son lien vers un élément de sortie non conforme.
+    plugin_grcmanager_forget_quality_item($item);
 }
 
 /**
@@ -963,6 +968,18 @@ function plugin_grcmanager_forget_processing_activity_item(CommonDBTM $item): vo
 {
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
     \GlpiPlugin\Grcmanager\DoraRegister::forgetItem($item);
+    plugin_grcmanager_forget_quality_item($item);
+}
+
+/**
+ * Issue #1507 : Hooks::ITEM_PURGE sur les matériels et les éléments liables à un élément de sortie non
+ * conforme (setup.php) : le plan d'étalonnage et son historique disparaissent avec le matériel ; l'élément
+ * non conforme reste au registre, sans lien.
+ */
+function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
+    \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
 }
 
 /**
@@ -972,6 +989,7 @@ function plugin_grcmanager_forget_dora_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\DoraRegister::forgetItem($item);
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
+    plugin_grcmanager_forget_quality_item($item);
 }
 
 /**
@@ -1037,6 +1055,17 @@ function plugin_grcmanager_MassiveActions(string $itemtype): array
  */
 function plugin_grcmanager_addWhere($link, $nott, $itemtype, $ID, $val, $searchtype)
 {
+    // Issue #1505 (lot 2) : option « Normes » des objets communs.
+    $standards = \GlpiPlugin\Grcmanager\ItemStandardSearch::addWhere(
+        (string) $itemtype,
+        (int) $ID,
+        $val,
+        (string) $searchtype,
+        (bool) $nott
+    );
+    if ($standards !== null) {
+        return $standards;
+    }
     if ($itemtype !== \GlpiPlugin\Grcmanager\Control::class) {
         return '';
     }

@@ -24,6 +24,8 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Standard\ItemStandardRules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use MassiveAction;
 
 /**
  * Issue #1529 (lot C) : onglet « Normes » des objets communs (ItemStandard::ITEMTYPES). La personne
@@ -32,6 +34,15 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  */
 class ItemStandardTab extends CommonGLPI
 {
+    /** Issue #1505 (lot 2) : action massive « Rattacher à une norme ». */
+    public const MASSIVE_ACTION = 'link_standard';
+
+    /** Ajouter la norme choisie aux objets sélectionnés. */
+    public const OPERATION_ADD = 'add';
+
+    /** Retirer la norme choisie des objets sélectionnés. */
+    public const OPERATION_REMOVE = 'remove';
+
     public static function getTypeName($nb = 0)
     {
         return _x('item standards tab', 'Standards', 'grcmanager');
@@ -123,5 +134,111 @@ class ItemStandardTab extends CommonGLPI
         ItemStandard::set($item::class, (int) $item->getID(), $result);
 
         return true;
+    }
+
+    /**
+     * Issue #1505 (lot 2) : action massive des listes des objets communs (StandardFilteredTrait),
+     * proposée à qui peut modifier la classe et a accès à au moins une norme active.
+     *
+     * @return array<string, string>
+     */
+    public static function massiveActions(string $itemtype): array
+    {
+        if (
+            !in_array($itemtype, ItemStandard::ITEMTYPES, true)
+            || StandardRights::granted() === []
+            || !(bool) $itemtype::canUpdate()
+        ) {
+            return [];
+        }
+
+        return [
+            self::class . MassiveAction::CLASS_ACTION_SEPARATOR . self::MASSIVE_ACTION
+                => Fragment::text(__('Link to a standard', 'grcmanager'), 'ti-certificate'),
+        ];
+    }
+
+    public static function showMassiveActionsSubForm(MassiveAction $ma)
+    {
+        if ($ma->getAction() !== self::MASSIVE_ACTION) {
+            return false;
+        }
+        $describe = array_column(ActiveStandards::describe(), null, 'key');
+        $standards = [];
+        foreach (StandardRights::granted() as $key) {
+            $standards[] = ['key' => $key, 'label' => (string) ($describe[$key]['label'] ?? $key)];
+        }
+        TemplateRenderer::getInstance()->display('@grcmanager/massive_item_standard.html.twig', [
+            'standards'  => $standards,
+            'operations' => [
+                self::OPERATION_ADD    => __('Add this standard', 'grcmanager'),
+                self::OPERATION_REMOVE => __('Remove this standard', 'grcmanager'),
+            ],
+        ]);
+
+        return true;
+    }
+
+    /**
+     * Mêmes contrôles que l'onglet : droit de modifier chaque objet (rubrique, entité et normes de
+     * l'objet), norme active à laquelle la session a accès ; retirer la dernière norme d'un objet est
+     * refusé (ItemStandardRules::merge()).
+     *
+     * @param array<int, mixed> $ids
+     */
+    public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids)
+    {
+        if ($ma->getAction() !== self::MASSIVE_ACTION) {
+            foreach ($ids as $id) {
+                $ma->itemDone($item::class, $id, MassiveAction::ACTION_KO);
+            }
+
+            return;
+        }
+        $input = $ma->getInput();
+        $standard = (string) ($input['standard'] ?? '');
+        $operation = (string) ($input['operation'] ?? '');
+        $valid = in_array($standard, StandardRights::granted(), true)
+            && in_array($operation, [self::OPERATION_ADD, self::OPERATION_REMOVE], true)
+            && in_array($item::class, ItemStandard::ITEMTYPES, true)
+            && (bool) $item::canUpdate();
+        $messages = [];
+        foreach ($ids as $id) {
+            $result = $valid ? self::applyTo($item::class, (int) $id, $standard, $operation) : null;
+            if ($result === null) {
+                $ma->itemDone($item::class, $id, MassiveAction::ACTION_NORIGHT);
+                $messages['right'] = $item->getErrorMessage(ERROR_RIGHT);
+            } elseif ($result) {
+                $ma->itemDone($item::class, $id, MassiveAction::ACTION_OK);
+            } else {
+                $ma->itemDone($item::class, $id, MassiveAction::ACTION_KO);
+                $messages['last'] = __(
+                    'An item linked to standards must keep at least one: without any, it would be visible to every '
+                        . 'profile. Nothing was changed.',
+                    'grcmanager'
+                );
+            }
+        }
+        foreach ($messages as $message) {
+            $ma->addMessage($message);
+        }
+    }
+
+    /**
+     * Ajoute ou retire la norme $standard de l'objet $itemtype n° $id. Null si l'objet n'existe pas
+     * ou ne peut pas être modifié par la session, faux si le changement est refusé.
+     */
+    public static function applyTo(string $itemtype, int $id, string $standard, string $operation): ?bool
+    {
+        $object = getItemForItemtype($itemtype);
+        if (!$object instanceof CommonDBTM || !$object->getFromDB($id) || !$object->canUpdateItem()) {
+            return null;
+        }
+        $existing = ItemStandard::of($itemtype, $id);
+        $submitted = $operation === self::OPERATION_ADD
+            ? array_merge($existing, [$standard])
+            : array_values(array_diff($existing, [$standard]));
+
+        return self::save($object, array_values(array_intersect($submitted, StandardRights::granted())));
     }
 }

@@ -16,6 +16,13 @@
 
 <h2>{{ __('Summary', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
+  {# Issue #1505 (lot 3) : norme choisie (audits et constats de cette norme et sans rattachement). #}
+  {% if standard_label is defined and standard_label %}
+  <tr>
+    <td>{{ _x('dashboard filter', 'Standard', 'grcmanager') }}</td>
+    <td>{{ standard_label }}</td>
+  </tr>
+  {% endif %}
   <tr>
     <td>{{ __('Internal audits', 'grcmanager') }}</td>
     <td class="grcmanager-pdf-summary-number">{{ total_audits }}</td>

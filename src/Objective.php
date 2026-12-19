@@ -77,7 +77,9 @@ class Objective extends ObjectiveBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS objective', 'ISMS objectives', $nb, 'grcmanager');
+        // Issue #1505 (lot 3) : nom neutre, commun aux normes ; contexte distinct du « Objective » seul
+        // déjà traduit (colonnes des tableaux).
+        return _nx('management system', 'Objective', 'Objectives', $nb, 'grcmanager');
     }
 
     public static function getIcon()
@@ -238,6 +240,9 @@ class Objective extends ObjectiveBase
         foreach (EntityPerimeter::searchOptions(self::getTable()) as $option) {
             $tab[] = $option;
         }
+
+        // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
+        array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
 
         return $tab;
     }

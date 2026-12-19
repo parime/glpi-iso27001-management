@@ -1380,10 +1380,10 @@ class ConsistencyCheck extends CommonGLPI
 
         return self::collect(
             ComplianceObligation::class,
-            // Issue #536, lot 3 : obligations des entités de la session.
+            // Issue #536, lot 3 : obligations des entités de la session ; issue #1505 : et de ses normes.
             $DB->request([
                 'FROM'  => ComplianceObligation::getTable(),
-                'WHERE' => EntityPerimeter::criteria(ComplianceObligation::getTable()),
+                'WHERE' => ItemStandard::perimeter(ComplianceObligation::class, ComplianceObligation::getTable()),
                 'ORDER' => 'title',
             ]),
             static fn (array $o): bool => true,

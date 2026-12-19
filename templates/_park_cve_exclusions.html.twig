@@ -1,0 +1,82 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{#
+ # Issue #1621 : CVE exclues du parc (filtre « Exclues ») : historique des exclusions des entités de la
+ # session (et des entités parentes, récursives), annulation de celles de ses entités.
+ #}
+<div class="card" id="grc-cve-exclusions">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-eye-off me-2" aria-hidden="true"></i>{{ __('Excluded CVEs (false positives)', 'grcmanager') }}</h3>
+      <span class="badge bg-azure-subtle text-azure-emphasis ms-2">{{ excluded_count }}</span>
+   </div>
+   <div class="card-body border-bottom py-2">
+      <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('An excluded CVE does not concern the fleet for this software (version not affected, other operating system, fix backported, component absent...). It no longer counts in the indicators, reports and automatic tickets, and the NVD synchronisation keeps the exclusion. Each exclusion keeps its reason, justification, author and date, and is recorded in the audit log. A cancelled exclusion stays in this history. For a real vulnerability accepted for a while, prefer a waiver.', 'grcmanager') }}</p>
+   </div>
+   {% if can_update %}
+      <div class="card-body border-bottom py-2">
+         <details>
+            <summary class="small"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Exclude another CVE', 'grcmanager') }}</summary>
+            {{ include('@grcmanager/_park_cve_exclusion_form.html.twig', {products: exclusion_products}) }}
+         </details>
+      </div>
+   {% endif %}
+   {% if exclusions is empty %}
+      <div class="card-body text-muted">{{ __('No CVE has been excluded.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('CVE', 'grcmanager') }}</th>
+                  <th>{{ __('Software', 'grcmanager') }}</th>
+                  <th>{{ _n('Entity', 'Entities', 1) }}</th>
+                  <th>{{ __('Reason', 'grcmanager') }}</th>
+                  <th>{{ __('Justification', 'grcmanager') }}</th>
+                  <th>{{ __('Excluded by', 'grcmanager') }}</th>
+                  <th>{{ __('Review on', 'grcmanager') }}</th>
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  <th></th>
+               </tr>
+            </thead>
+            <tbody>
+            {% for exclusion in exclusions %}
+               <tr data-grc-exclusion="{{ exclusion.status }}">
+                  <td class="text-nowrap"><a href="https://nvd.nist.gov/vuln/detail/{{ exclusion.cve_id|url_encode }}" target="_blank" rel="noopener">{{ exclusion.cve_id }}</a></td>
+                  <td>{{ exclusion.product }}</td>
+                  <td>{{ exclusion.entity }}{% if exclusion.is_recursive %}<div class="text-muted small"><i class="ti ti-stack-2 me-1" aria-hidden="true"></i>{{ __('Child entities') }}</div>{% endif %}</td>
+                  <td>{{ exclusion.reason }}</td>
+                  <td class="text-wrap" style="max-width: 24rem;">{{ exclusion.comment|nl2br }}</td>
+                  <td class="text-nowrap">{{ exclusion.author }}<div class="text-muted small">{{ exclusion.date }}</div></td>
+                  <td class="text-nowrap">{{ exclusion.review_date ?: '-' }}</td>
+                  <td>
+                     <span class="badge {{ exclusion.status_class }}">{{ exclusion.status_label }}</span>
+                     {% if exclusion.cancelled_at %}<div class="text-muted small">{{ __('by %1$s on %2$s', 'grcmanager')|format(exclusion.cancelled_by, exclusion.cancelled_at) }}</div>{% endif %}
+                  </td>
+                  <td class="text-nowrap">
+                     {% if can_update and exclusion.can_cancel and exclusion.status != 'cancelled' %}
+                        <form method="post" action="{{ action }}" class="d-inline">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="exclusion_id" value="{{ exclusion.id }}">
+                           <button type="submit" name="cancel_exclusion" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('The CVE counts again in the fleet vulnerabilities.', 'grcmanager') }}"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Cancel the exclusion', 'grcmanager') }}</button>
+                        </form>
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

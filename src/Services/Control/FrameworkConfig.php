@@ -20,7 +20,9 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Control;
 
 use Config;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\FrameworkFamilies;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 
 /**
@@ -38,6 +40,12 @@ final class FrameworkConfig
     public const CONFIG_KEY = 'frameworks_disabled';
     /** Issue #379 : référentiels connus au dernier enregistrement (un optionnel ajouté depuis reste désactivé). */
     public const KNOWN_KEY = 'frameworks_known';
+
+    /**
+     * Issue #1564 : référentiels propres à une norme (clé de StandardRules). Norme inactive : le
+     * référentiel n'est plus proposé à l'activation dans l'onglet Référentiels et garde son état.
+     */
+    private const STANDARD_OF = [FrameworkSelection::ISO27001 => StandardRules::ISO27001];
 
     /** @var list<string>|null lu une fois par requête, oublié à l'enregistrement */
     private static ?array $disabled = null;
@@ -283,6 +291,42 @@ final class FrameworkConfig
             ),
             CustomFrameworkCatalog::labels()
         );
+    }
+
+    /**
+     * Issue #1564 : référentiels dont la norme est inactive, avec cette norme (clé de StandardRules).
+     *
+     * @return array<string, string>
+     */
+    public static function lockedByStandard(): array
+    {
+        $locked = [];
+        foreach (self::STANDARD_OF as $framework => $standard) {
+            if (!ActiveStandards::isActive($standard)) {
+                $locked[$framework] = $standard;
+            }
+        }
+
+        return $locked;
+    }
+
+    /**
+     * Enregistre les référentiels cochés dans l'onglet Référentiels. Issue #1564 : un référentiel
+     * dont la norme est inactive garde son état enregistré, quoi que contienne le formulaire.
+     *
+     * @param array<mixed> $submitted
+     */
+    public static function saveSubmitted(array $submitted): void
+    {
+        $locked = array_keys(self::lockedByStandard());
+        $keys = array_filter(
+            $submitted,
+            static fn (mixed $key): bool => is_string($key) && !in_array($key, $locked, true)
+        );
+        self::save(array_values(array_unique(array_merge(
+            $keys,
+            array_intersect($locked, self::storedEnabled())
+        ))));
     }
 
     /**

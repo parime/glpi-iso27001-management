@@ -1,0 +1,122 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1507 (lot 5) : fiche d'un élément de sortie non conforme (ISO 9001, 8.7) : ce qui a été détecté,
+   la décision de la personne habilitée, la non-conformité liée. Voir NonconformingOutput::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if is_new %}
+      <input type="hidden" name="calibrationrecords_id" value="{{ item.fields['calibrationrecords_id'] }}">
+   {% endif %}
+   {% if calibration is not null %}
+      <div class="col-12 mb-2">
+         <div class="alert alert-warning mb-0">
+            <i class="ti ti-ruler-measure me-1" aria-hidden="true"></i>{{ __('Opened from a calibration not conforming:', 'grcmanager') }}
+            <a href="{{ calibration.url }}">{{ calibration.name }}</a>
+         </div>
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-search me-1" aria-hidden="true"></i>{{ __('What was detected', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Product or service', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. delivery of 20 configured laptops, monthly payroll service, batch of printed badges.', 'grcmanager')),
+   }) }}
+   {% if itemtypes is not empty %}
+      {% set linked_hint = linked is not null
+         ? __('Currently linked: %s', 'grcmanager')|format(linked.type ~ ' - ' ~ linked.name)
+         : __('Optional: the software, application, asset or contract of GLPI concerned.', 'grcmanager') %}
+      {{ fields.dropdownItemsFromItemtypes('items_id', __('GLPI item concerned', 'grcmanager'), {
+         'itemtypes': itemtypes,
+         'itemtype_name': 'itemtype',
+         'items_id_name': 'items_id',
+         'default_itemtype': item.fields['itemtype'],
+         'default_items_id': item.fields['items_id'],
+         'entity_restrict': -1,
+         'checkright': true,
+         'add_field_html': hints.hint(linked_hint),
+      }) }}
+      {% if linked is not null %}
+         <div class="col-12 mb-2">
+            <a href="{{ linked.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the linked item: %s', 'grcmanager')|format(linked.name) }}</a>
+         </div>
+      {% endif %}
+   {% endif %}
+   {{ fields.dateField('detection_date', item.fields['detection_date'], __('Detection date', 'grcmanager'), {'required': true}) }}
+   {{ fields.dropdownField('User', 'users_id_detection', item.fields['users_id_detection'], __('Detected by', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.textField('quantity', item.fields['quantity'], __('Quantity or batch', 'grcmanager'), {
+      'add_field_html': hints.hint(__('E.g. 20 units, batch 2026-14, three invoices.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('description', item.fields['description'], __('Description'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What does not conform, how it was found, what was done to stop its use or delivery.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Decision', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownField('User', 'users_id_decision', item.fields['users_id_decision'], __('Person authorised to decide', 'grcmanager'), {
+      'right': quality_right,
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('Only people with the Quality right and access to ISO 9001 are offered. They are notified that a decision is expected.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('decision', item.fields['decision'], decisions, __('Decision', 'grcmanager'), {
+      'add_field_html': hints.hint(__('A concession or another decision must be justified. A concession or a recall requires the customer to be informed.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('decision_date', item.fields['decision_date'], __('Decision date', 'grcmanager')) }}
+   {{ fields.dropdownYesNo('customer_informed', item.fields['customer_informed'], __('Customer informed', 'grcmanager')) }}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Why this decision, who agreed (customer for a concession), what remains to be done.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('Open: decision expected. Decided: the decision is recorded and being applied. Closed: treated. The status never changes by itself.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <div class="card card-sm">
+               <div class="card-body">
+                  <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+                  {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+                  <div class="small text-muted mt-1">
+                     {{ __('Corrective action: %s', 'grcmanager')|format(nc.corrective_action ?: __('not defined yet', 'grcmanager')) }}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when the cause must be analysed and corrected.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 9001 (clause 8.7) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

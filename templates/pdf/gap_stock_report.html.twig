@@ -24,13 +24,15 @@
 <h2>{{ __('Summary', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
   <tr><td>{{ __('Period', 'grcmanager') }}</td><td>{{ period_label }}</td></tr>
+  {# Issue #1505 (lot 3) : norme choisie (écarts de cette norme et écarts sans rattachement). #}
+  {% if standard_label %}<tr><td>{{ _x('dashboard filter', 'Standard', 'grcmanager') }}</td><td>{{ standard_label }}</td></tr>{% endif %}
   <tr><td>{{ __('Open gaps', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ s.open.total }}</td></tr>
   <tr><td>{{ __('Overdue', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ s.open.overdue }}</td></tr>
   <tr><td>{{ __('Opened in the period', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ s.opened_in_period }}</td></tr>
   <tr><td>{{ __('Closed in the period', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ s.closed_in_period }}</td></tr>
   <tr><td>{{ __('Mean time to close', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ s.mean_closure is null ? '-' : __('%d days', 'grcmanager')|format(s.mean_closure) }}</td></tr>
   <tr><td>{{ __('Effectiveness verified', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ s.verified_rate is null ? '-' : s.verified_rate ~ ' %' }} ({{ __('Closed in the period: %1$d verified, %2$d to verify', 'grcmanager')|format(s.verified, s.to_verify) }})</td></tr>
-  <tr><td>{{ __('ISMS requirements', 'grcmanager') }}</td><td>{{ clauses }}</td></tr>
+  <tr><td>{{ __('Requirements', 'grcmanager') }}</td><td>{{ clauses }}</td></tr>
 </table>
 
 {% for axis in [

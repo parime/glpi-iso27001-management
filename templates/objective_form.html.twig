@@ -33,7 +33,7 @@
    }) }}
    {{ fields.textareaField('target_description', item.fields['target_description'], __('Qualitative target', 'grcmanager'), {
       'full_width': true,
-      'add_field_html': hints.hint(__('Free-text description of the target aimed for, in addition to or instead of a numeric value (e.g. "obtain ISO 27001 certification", "roll out MFA on every privileged account").', 'grcmanager')),
+      'add_field_html': hints.hint(__('Free-text description of the target aimed for, in addition to or instead of a numeric value (e.g. "obtain the certification", "answer every customer complaint within 48 hours").', 'grcmanager')),
    }) }}
    {{ fields.textareaField('description', item.fields['description'], __('Description', 'grcmanager'), {'full_width': true}) }}
 {% endblock %}
