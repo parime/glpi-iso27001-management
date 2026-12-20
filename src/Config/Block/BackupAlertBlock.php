@@ -42,31 +42,6 @@ final class BackupAlertBlock extends ConfigBlock
 {
     public const ANCHOR = 'grc-backup-alert-config';
 
-    public static function tab(): string
-    {
-        return 'assets';
-    }
-
-    public static function order(): int
-    {
-        return 41;
-    }
-
-    public static function after(): string
-    {
-        return 'BackupProfiles';
-    }
-
-    public static function template(): string
-    {
-        return '@grcmanager/config/blocks/_backup_alert.html.twig';
-    }
-
-    public static function anchors(): array
-    {
-        return [self::ANCHOR];
-    }
-
     public static function canView(): bool
     {
         return BackupCoverage::canView();
@@ -121,5 +96,30 @@ final class BackupAlertBlock extends ConfigBlock
         MovedSettings::redirect(self::ANCHOR);
 
         return true;
+    }
+
+    public static function template(): string
+    {
+        return '@grcmanager/config/blocks/_backup_alert.html.twig';
+    }
+
+    public static function anchors(): array
+    {
+        return [self::ANCHOR];
+    }
+
+    public static function tab(): string
+    {
+        return 'assets';
+    }
+
+    public static function after(): string
+    {
+        return 'BackupProfiles';
+    }
+
+    public static function order(): int
+    {
+        return 41;
     }
 }

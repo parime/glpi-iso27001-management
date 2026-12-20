@@ -28,7 +28,7 @@ use Migration;
  * Issue #1637 : alerte quand une sauvegarde attendue n'arrive pas (voir \GlpiPlugin\Grcmanager\BackupAlert).
  *
  * - ALERTS : alertes envoyées (une par entité et par passage), avec les actifs signalés ; historique
- *   borné, objet de la notification « Expected backup missing ».
+ *   conservé un an, objet de la notification « Expected backup missing ».
  * - STATES : retards déjà signalés, un par actif, avec la dernière sauvegarde réussie connue lors du
  *   signalement ; la ligne disparaît quand le retard se résout (anti-répétition).
  *

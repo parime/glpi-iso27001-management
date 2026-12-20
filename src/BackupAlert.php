@@ -51,8 +51,8 @@ class BackupAlert extends CommonDBTM
 
     public const CONFIG_KEY = 'backup_alert_enabled';
 
-    /** Alertes conservées : au-delà, les plus anciennes sont supprimées. */
-    private const KEPT = 200;
+    /** Durée de conservation des alertes envoyées (jours). */
+    private const KEPT_DAYS = 365;
 
     public static function getTable($classname = null)
     {
@@ -226,7 +226,7 @@ class BackupAlert extends CommonDBTM
             }
             $alerted += count($assets);
         }
-        self::prune();
+        self::prune($now);
 
         return $alerted;
     }
@@ -276,26 +276,15 @@ class BackupAlert extends CommonDBTM
         return array_values(array_unique($entities));
     }
 
-    /** Historique borné des envois ; les états (anti-répétition) ne sont pas concernés. */
-    private static function prune(): void
+    /**
+     * Historique des envois borné à KEPT_DAYS jours ; les états (anti-répétition) ne sont pas concernés.
+     */
+    private static function prune(string $now): void
     {
         global $DB;
 
-        $ids = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => self::getTable(),
-                'ORDER'  => ['id DESC'],
-                'START'  => self::KEPT,
-                'LIMIT'  => 1000,
-            ]) as $row
-        ) {
-            $ids[] = (int) $row['id'];
-        }
-        if ($ids !== []) {
-            $DB->delete(self::getTable(), ['id' => $ids]);
-        }
+        $limit = date('Y-m-d H:i:s', (int) strtotime($now) - self::KEPT_DAYS * DAY_TIMESTAMP);
+        $DB->delete(self::getTable(), ['date_creation' => ['<', $limit]]);
     }
 
     /**
