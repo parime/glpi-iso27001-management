@@ -27,6 +27,14 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
 
+The organisation screens follow the same rule: the **ISMS roles** block of the **People and
+policies** tab becomes **Management system roles**, the responsibility matrix (page, PDF, archive
+and acknowledgement e-mail) speaks of **management system activities**, the competences page of
+**management system functions**, and **My GRC space** shows **My responsibilities in the
+management system**. The help of these pages cites clauses 5.3 and 7.2 of the ISO management
+system standards instead of ISO/IEC 27001. With ISO/IEC 27001 active, these screens still speak of
+the ISMS.
+
 The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
 three cards (open nonconformities, internal audits by status, objectives by status) that only count
 the items linked to the standard; they are placed on the overview, one row per active standard. The
