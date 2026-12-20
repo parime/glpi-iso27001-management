@@ -41,7 +41,7 @@
 </table>
 
 {# Issue #1054 : rôles du SMSI (mesure A.5.2), groupe, membres et adresse générique. #}
-<h2>{{ __('ISMS roles', 'grcmanager') }}</h2>
+<h2>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') ? __('ISMS roles', 'grcmanager') : __('Management system roles', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-table">
   <thead>
     <tr>

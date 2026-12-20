@@ -14,6 +14,8 @@
  #}
 {# Issue #774 : fiches de poste « sécurité » des fonctions du SMSI (article 7.2) et, pour le dossier
    complet, les écarts des personnes. #}
+{# Issue #1567 : textes du SMSI si ISO 27001 est active, du système de management sinon. #}
+{% set isms = call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') %}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
 <style>
   .grc-sheet { page-break-after: always; }
@@ -28,7 +30,7 @@
 {% if data %}
   <h2>{{ __('Summary', 'grcmanager') }}</h2>
   <table class="grcmanager-pdf-summary">
-    <tr><td>{{ __('ISMS functions', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ data.functions|length }}</td></tr>
+    <tr><td>{{ isms ? __('ISMS functions', 'grcmanager') : __('Management system functions', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ data.functions|length }}</td></tr>
     <tr><td>{{ __('People holding a function', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ data.summary.people }}</td></tr>
     <tr><td>{{ __('People with a gap', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ data.summary.people_with_gaps }}</td></tr>
     <tr><td>{{ __('Gaps', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ data.summary.gaps }}</td></tr>
