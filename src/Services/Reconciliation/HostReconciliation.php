@@ -254,7 +254,8 @@ final class HostReconciliation
      * @param list<int>|null $entities périmètre (tâche automatique, KRI) ; null = session
      * @return array{assets: array<string, array{key: string, itemtype: string, id: int, name: string, url: string,
      *     kind: string, type: string, type_id: int, entity: string, entities_id: int, is_server: bool,
-     *     critical: bool, exposed: bool}>, serials: array<string, string>, names: array<string, string>, ips: array<string, string>}
+     *     critical: bool, exposed: bool}>, serials: array<string, string>, names: array<string, string>,
+     *     ips: array<string, string>}
      */
     public static function inventory(?array $entities, bool $withLabels = true): array
     {
