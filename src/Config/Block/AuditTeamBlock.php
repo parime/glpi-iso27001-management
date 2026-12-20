@@ -79,7 +79,8 @@ final class AuditTeamBlock extends ConfigBlock
         Session::checkRight(Installer::RIGHT_NAME, UPDATE);
 
         if (AuditTeam::saveGroupFromAuditBlock($_POST[AuditTeam::CISO_GROUP_KEY] ?? 0)) {
-            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => [AuditTeam::CISO_GROUP_KEY => true]]);
+            $changes = [AuditTeam::CISO_GROUP_KEY => true];
+            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $changes]);
         }
         Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
         MovedSettings::redirect(self::ANCHOR);
