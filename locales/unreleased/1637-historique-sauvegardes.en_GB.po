@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+msgid "%1$d d %2$d h"
+msgstr "%1$d d %2$d h"
+
+msgid "Back to the backup coverage"
+msgstr "Back to the backup coverage"
+
+msgid "This asset was not found or you are not allowed to see it."
+msgstr "This asset was not found or you are not allowed to see it."
+
+msgid "Backup history"
+msgstr "Backup history"
+
+msgid "Each import (CSV file, watched folder or reading of Veeam) adds its runs here; importing the same file again adds nothing. The state of the asset still comes from its last known backup."
+msgstr "Each import (CSV file, watched folder or reading of Veeam) adds its runs here; importing the same file again adds nothing. The state of the asset still comes from its last known backup."
+
+msgid "History kept %d day"
+msgid_plural "History kept %d days"
+msgstr[0] "History kept %d day"
+msgstr[1] "History kept %d days"
+
+msgid "No backup run known for this asset yet: import an export of your backup tool, or read Veeam."
+msgstr "No backup run known for this asset yet: import an export of your backup tool, or read Veeam."
+
+msgid "Only the %d most recent runs are shown."
+msgstr "Only the %d most recent runs are shown."
+
+msgid "Started on %s"
+msgstr "Started on %s"
+
+msgid "Run history"
+msgstr "Run history"
+
+msgid "Run history: each import also keeps one line per run (start time, duration and size when the file has them, for example start time, duration, size or transferred). Importing the same file again adds nothing."
+msgstr "Run history: each import also keeps one line per run (start time, duration and size when the file has them, for example start time, duration, size or transferred). Importing the same file again adds nothing."
+
+msgid "Keep the run history (days)"
+msgstr "Keep the run history (days)"
+
+msgid "Each import keeps one line per backup run, shown in the history of the asset. Older runs are deleted after each import and by the automatic action of the watched folder."
+msgstr "Each import keeps one line per backup run, shown in the history of the asset. Older runs are deleted after each import and by the automatic action of the watched folder."

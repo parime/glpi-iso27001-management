@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+msgid "%1$d d %2$d h"
+msgstr "%1$d d %2$d h"
+
+msgid "Back to the backup coverage"
+msgstr "Voltar à cobertura dos backups"
+
+msgid "This asset was not found or you are not allowed to see it."
+msgstr "Este ativo não foi encontrado ou você não tem permissão para vê-lo."
+
+msgid "Backup history"
+msgstr "Histórico de backups"
+
+msgid "Each import (CSV file, watched folder or reading of Veeam) adds its runs here; importing the same file again adds nothing. The state of the asset still comes from its last known backup."
+msgstr "Cada importação (arquivo CSV, pasta monitorada ou leitura do Veeam) adiciona aqui suas execuções; importar o mesmo arquivo de novo não adiciona nada. O estado do ativo continua vindo do seu último backup conhecido."
+
+msgid "History kept %d day"
+msgid_plural "History kept %d days"
+msgstr[0] "Histórico mantido %d dia"
+msgstr[1] "Histórico mantido %d dias"
+
+msgid "No backup run known for this asset yet: import an export of your backup tool, or read Veeam."
+msgstr "Nenhuma execução de backup conhecida para este ativo: importe uma exportação da sua ferramenta de backup ou leia o Veeam."
+
+msgid "Only the %d most recent runs are shown."
+msgstr "Somente as %d execuções mais recentes são exibidas."
+
+msgid "Started on %s"
+msgstr "Iniciada em %s"
+
+msgid "Run history"
+msgstr "Histórico de execuções"
+
+msgid "Run history: each import also keeps one line per run (start time, duration and size when the file has them, for example start time, duration, size or transferred). Importing the same file again adds nothing."
+msgstr "Histórico de execuções: cada importação também guarda uma linha por execução (início, duração e tamanho quando o arquivo os tem, por exemplo start time, duration, size ou transferred). Importar o mesmo arquivo de novo não adiciona nada."
+
+msgid "Keep the run history (days)"
+msgstr "Manter o histórico de execuções (dias)"
+
+msgid "Each import keeps one line per backup run, shown in the history of the asset. Older runs are deleted after each import and by the automatic action of the watched folder."
+msgstr "Cada importação guarda uma linha por execução de backup, exibida no histórico do ativo. As execuções mais antigas são apagadas após cada importação e pela ação automática da pasta monitorada."
