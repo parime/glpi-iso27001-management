@@ -116,7 +116,8 @@ final class IsmsWordingPilotageTest extends GrcmanagerIntegrationTestCase
         foreach ([self::NEUTRAL, self::ISMS] as $standards) {
             $this->assertTrue(ActiveStandards::save($standards));
             $html = ContextItem::reportHtml();
-            foreach ([IsmsWording::contextEffect(), IsmsWording::contextLinks(), IsmsWording::contextRequirements()] as $text) {
+            $columns = [IsmsWording::contextEffect(), IsmsWording::contextLinks(), IsmsWording::contextRequirements()];
+            foreach ($columns as $text) {
                 $this->assertStringContainsString(htmlspecialchars($text, ENT_QUOTES), $html);
             }
         }
