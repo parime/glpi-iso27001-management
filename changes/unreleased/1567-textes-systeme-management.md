@@ -6,6 +6,7 @@
   de management** (onglet Personnes et politiques, matrice des responsabilités et son PDF), activités
   et matrice des responsabilités (page, PDF, archive, version figée, e-mail de prise de
   connaissance), fonctions et compétences (page, fiche d'une personne, PDF, archive), **Mes
-  responsabilités dans le système de management** (Mon espace GRC), libellé du droit de la rubrique
-  Organisation et aide des pages (articles 5.3 et 7.2 des normes ISO de systèmes de management).
+  responsabilités dans le système de management** et aide de Mon espace GRC, titres des articles 4.3
+  et 4.4 cités par la matrice, libellé du droit de la rubrique Organisation et aide des pages
+  (articles 5.3 et 7.2 des normes ISO de systèmes de management).
   Avec ISO/IEC 27001 active, rien ne change. Règle commune : `SystemWording`.

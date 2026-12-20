@@ -177,9 +177,16 @@ class PageHelp
                 ),
             ],
             'myspace' => [
-                'purpose'  => __(
-                    'Everything waiting for you in the security management system, on one page and sorted by due date.',
-                    'grcmanager'
+                'purpose'  => SystemWording::pick(
+                    __(
+                        'Everything waiting for you in the security management system, on one page and sorted by due '
+                            . 'date.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'Everything waiting for you in the management system, on one page and sorted by due date.',
+                        'grcmanager'
+                    )
                 ),
                 'expected' => __(
                     'Start with the overdue items highlighted in red, then open each line to act on it. The number '

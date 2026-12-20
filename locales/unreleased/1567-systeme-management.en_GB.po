@@ -93,3 +93,12 @@ msgstr "Management system roles"
 
 msgid "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."
 msgstr "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."
+
+msgid "Everything waiting for you in the management system, on one page and sorted by due date."
+msgstr "Everything waiting for you in the management system, on one page and sorted by due date."
+
+msgid "Scope of the management system"
+msgstr "Scope of the management system"
+
+msgid "Management system"
+msgstr "Management system"

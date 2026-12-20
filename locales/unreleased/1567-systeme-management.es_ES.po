@@ -93,3 +93,12 @@ msgstr "Roles del sistema de gestión"
 
 msgid "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."
 msgstr "Para cada rol, elija el grupo GLPI de las personas que lo ejercen (titulares y suplentes) y una dirección de correo genérica que no cambia cuando cambia la persona. El grupo recibe las notificaciones; la dirección genérica aparece en los registros y puede elegirse como destinatario de notificación. Los roles se muestran en la matriz de responsabilidades (organización del sistema de gestión)."
+
+msgid "Everything waiting for you in the management system, on one page and sorted by due date."
+msgstr "Todo lo que le espera en el sistema de gestión, en una sola página y ordenado por fecha de vencimiento."
+
+msgid "Scope of the management system"
+msgstr "Alcance del sistema de gestión"
+
+msgid "Management system"
+msgstr "Sistema de gestión"
