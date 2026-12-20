@@ -1,0 +1,65 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1644 : catégories des processus métier (liste déroulante GLPI), voir BusinessProcessCategoryBlock. #}
+<div class="card mb-3" id="grc-business-process-categories">
+  <div class="card-body">
+    <h4><i class="ti ti-category-2 me-1"></i>{{ _n('Business process category', 'Business process categories', 2, 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Optional categories (for example core, support or management processes) to group the business processes in their list, in the business continuity plan and in the backup coverage. Choose the category on each process.', 'grcmanager') }}
+    </p>
+    {% if process_categories.rows is empty %}
+      <p class="text-muted fst-italic">{{ __('No category yet.', 'grcmanager') }}</p>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-2">
+          <thead>
+            <tr>
+              <th scope="col">{{ __('Name') }}</th>
+              <th scope="col">{{ __('Comments') }}</th>
+              <th scope="col" class="text-end">{{ _n('Business process', 'Business processes', 2, 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in process_categories.rows %}
+              <tr>
+                <td><a href="{{ category.url }}"><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-category-2 me-1"></i>{{ category.name }}</span></a></td>
+                <td class="text-muted small">{{ category.comment }}</td>
+                <td class="text-end">{{ category.processes }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Click a category to rename or delete it. Its processes then have no category.', 'grcmanager') }}</p>
+    {% endif %}
+    {% if process_categories.can_create %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-process-category-name">{{ __('New category', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-process-category-name" name="category_name" maxlength="255" required>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="grc-process-category-comment">{{ __('Comments') }}</label>
+          <input type="text" class="form-control" id="grc-process-category-comment" name="category_comment">
+        </div>
+        <div class="col-md-3">
+          <button type="submit" name="add_business_process_category" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add') }}</button>
+        </div>
+      </form>
+    {% endif %}
+    <a href="{{ process_categories.list_url }}" class="btn btn-sm btn-outline-secondary mt-2"><i class="ti ti-list me-1"></i>{{ __('All categories', 'grcmanager') }}</a>
+  </div>
+</div>

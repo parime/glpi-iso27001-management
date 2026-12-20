@@ -344,7 +344,8 @@ class BackupCoverage extends CommonGLPI
      * @param array<string, array<string, mixed>> $assets
      * @param list<int>|null $entities
      * @return array{asset_rpo: array<string, int>, process_rpo: array<string, list<int>>,
-     *     tests: array<string, array{date: string, failed: bool, process_id: int, process: string}>}
+     *     tests: array<string, array{date: string, failed: bool, process_id: int, process: string}>,
+     *     process_categories: array<string, list<int>>}
      */
     private static function objectives(array $assets, ?array $entities): array
     {
@@ -386,22 +387,26 @@ class BackupCoverage extends CommonGLPI
                 : ['entities_id' => $entities]);
             foreach (
                 $DB->request([
-                    'SELECT' => ['id', 'name', 'rpo_hours', 'rto_hours'],
+                    'SELECT' => ['id', 'name', 'rpo_hours', 'rto_hours', BusinessProcessCategory::PROCESS_FIELD],
                     'FROM'   => BusinessProcess::getTable(),
                     'WHERE'  => $where,
                 ]) as $row
             ) {
                 $processes[(int) $row['id']] = [
-                    'name' => (string) $row['name'],
-                    'rpo'  => max(0, (int) $row['rpo_hours']),
-                    'rto'  => max(0, (int) $row['rto_hours']),
+                    'name'     => (string) $row['name'],
+                    'rpo'      => max(0, (int) $row['rpo_hours']),
+                    'rto'      => max(0, (int) $row['rto_hours']),
+                    'category' => (int) $row[BusinessProcessCategory::PROCESS_FIELD],
                 ];
             }
         }
         $processRpo = [];
+        $processCategories = [];
         foreach ($processes as $id => $process) {
             foreach ($links[$id] as $key) {
                 $processRpo[$key][] = $process['rpo'];
+                // Issue #1644 : catégories des processus qui utilisent l'actif (regroupement de la page).
+                $processCategories[$key][] = $process['category'];
             }
         }
 
@@ -451,7 +456,12 @@ class BackupCoverage extends CommonGLPI
         }
         unset($test);
 
-        return ['asset_rpo' => $assetRpo, 'process_rpo' => $processRpo, 'tests' => $tests];
+        return [
+            'asset_rpo'          => $assetRpo,
+            'process_rpo'        => $processRpo,
+            'tests'              => $tests,
+            'process_categories' => $processCategories,
+        ];
     }
 
     /**
@@ -552,6 +562,7 @@ class BackupCoverage extends CommonGLPI
                 'restore_date'   => $test['date'] ?? '',
                 'restore_process_id' => $test['process_id'] ?? 0,
                 'restore_process'    => $test['process'] ?? '',
+                'process_categories' => $objectives['process_categories'][$key] ?? [],
             ];
         }
 
@@ -1083,6 +1094,8 @@ class BackupCoverage extends CommonGLPI
         $settings = self::getSettings();
 
         return [
+            // Issue #1644 : couverture par catégorie de processus métier.
+            'category_groups' => $canProcess ? self::categoryGroups($data['assets']) : [],
             'summary'         => self::summary(),
             'infos'           => self::statusInfos(),
             'result_infos'    => self::resultInfos(),
@@ -1120,6 +1133,34 @@ class BackupCoverage extends CommonGLPI
             ),
             'can_watch'       => \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::canView(),
         ];
+    }
+
+    /**
+     * Issue #1644 : synthèse des actifs concernés par catégorie des processus métier qui les
+     * utilisent (un actif compte dans chaque catégorie de ses processus), puis les actifs sans
+     * catégorie ou sans processus. Vide tant qu'aucune catégorie n'existe.
+     *
+     * @param list<array<string, mixed>> $assets
+     * @return list<array{id: int, name: string, summary: array<string, mixed>}>
+     */
+    public static function categoryGroups(array $assets): array
+    {
+        $names = BusinessProcessCategory::names();
+        if ($names === []) {
+            return [];
+        }
+        $groups = [];
+        foreach (
+            BusinessProcessCategory::group(
+                $assets,
+                static fn (array $row): array => array_map('intval', $row['process_categories'] ?? []),
+                $names
+            ) as $group
+        ) {
+            $groups[] = ['id' => $group['id'], 'name' => $group['name'], 'summary' => Rules::summary($group['rows'])];
+        }
+
+        return $groups;
     }
 
     public static function showPage(): void
