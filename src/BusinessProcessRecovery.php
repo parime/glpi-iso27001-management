@@ -1090,6 +1090,38 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         return $counts;
     }
 
+    /**
+     * Issue #1645 : tests (parmi ceux donnés) qui ont au moins une preuve jointe. L'appelant ne
+     * transmet que des tests de processus lisibles.
+     *
+     * @param list<int> $testIds
+     * @return array<int, bool> identifiant du test => true
+     */
+    public static function documentedTests(array $testIds): array
+    {
+        global $DB;
+
+        $testIds = array_values(array_unique(array_filter(
+            array_map('intval', $testIds),
+            static fn (int $id): bool => $id > 0
+        )));
+        $documented = [];
+        if ($testIds === []) {
+            return $documented;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['items_id'],
+                'FROM'   => Document_Item::getTable(),
+                'WHERE'  => ['itemtype' => self::class, 'items_id' => $testIds],
+            ]) as $row
+        ) {
+            $documented[(int) $row['items_id']] = true;
+        }
+
+        return $documented;
+    }
+
     private function history(int $action): void
     {
         $label = sprintf(
