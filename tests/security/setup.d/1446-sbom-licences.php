@@ -3,8 +3,12 @@
 /**
  * Issue #1446 : composant à licence AGPL dans la nomenclature de A et dans celle de B (à examiner
  * sans règle), et dérogation de B rattachée au composant de B. Fragment inclus par
- * tests/security/setup.php (jeu de données), après 869-sbom.php.
+ * tests/security/setup.php (jeu de données).
  */
+
+// Les fragments sont lus dans l'ordre des noms : 869-sbom.php (qui crée les nomenclatures de A et de B)
+// vient après celui-ci. Il est donc lu d'abord ici ; relu ensuite, il ne recrée rien.
+require_once __DIR__ . '/869-sbom.php';
 
 foreach (['A', 'B'] as $suffix) {
     $sbomId = (int) ($ids['sbom_' . $suffix] ?? 0);
