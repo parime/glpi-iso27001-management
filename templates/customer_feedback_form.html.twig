@@ -1,0 +1,131 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1507 (lot 6) : fiche d'un retour client (ISO 9001, 9.1.2) : le retour reçu, les résultats d'une
+   enquête, l'analyse et les actions décidées, la non-conformité liée. Voir CustomerFeedback::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if is_new %}
+      <input type="hidden" name="origin" value="{{ item.fields['origin'] }}">
+   {% endif %}
+   {% if from_tickets %}
+      <div class="col-12 mb-2">
+         <div class="alert alert-info mb-0">
+            <i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence.', 'grcmanager') }}
+         </div>
+      </div>
+   {% elseif not is_new and item.fields['origin'] == 'tickets' %}
+      <div class="col-12 mb-2">
+         <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ origin_label }}</span>
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-message-circle me-1" aria-hidden="true"></i>{{ __('Feedback received', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Subject'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. annual satisfaction survey, complaint about a late delivery, thanks for the quick repair.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('feedback_type', item.fields['feedback_type'], types, __('Type of feedback', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.textField('customer', item.fields['customer'], __('Customer or segment', 'grcmanager'), {
+      'add_field_html': hints.hint(__('E.g. a customer name, all the users of a department, the service desk requesters.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('feedback_date', item.fields['feedback_date'], __('Date of the feedback', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Day the feedback was received, or last day of the period covered by a survey.', 'grcmanager')),
+   }) }}
+   {% if can_tickets %}
+      {{ fields.dropdownField('Ticket', 'tickets_id', item.fields['tickets_id'], __('Related ticket', 'grcmanager'), {
+         'entity': -1,
+         'add_field_html': hints.hint(__('Optional: the GLPI ticket in which the customer expressed this feedback.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if ticket is not null %}
+      <div class="col-12 mb-2">
+         <a href="{{ ticket.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the ticket: %s', 'grcmanager')|format(ticket.name) }}</a>
+      </div>
+   {% endif %}
+   {{ fields.textareaField('description', item.fields['description'], __('Description'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What the customer said, in their words when possible.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-clipboard-list me-1" aria-hidden="true"></i>{{ __('Survey results', 'grcmanager') }}</h4>
+      <div class="form-hint">{{ __('For a satisfaction survey. Leave empty for another type of feedback.', 'grcmanager') }}</div>
+   </div>
+   {{ fields.dateField('period_start', item.fields['period_start'], __('Start of the period covered', 'grcmanager')) }}
+   {{ fields.numberField('surveys_sent', item.fields['surveys_sent'], __('Questionnaires sent', 'grcmanager'), {
+      'min': 0,
+   }) }}
+   {{ fields.numberField('respondents', item.fields['respondents'], __('Respondents', 'grcmanager'), {
+      'min': 0,
+   }) }}
+   {# Champ texte : le champ numérique de GLPI remplace une note vide par 0, qui n'est pas une absence de note. #}
+   {{ fields.textField('score', score, __('Average score out of 5', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Bring the score back to 5: on a scale of 10, divide by 2. GLPI does the same for ticket surveys.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Analysis and follow-up', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Person in charge of the follow-up', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.textareaField('analysis', item.fields['analysis'], __('Analysis and actions decided', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What the feedback teaches, the causes found, the actions decided and who carries them out.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('response_date', item.fields['response_date'], __('Date of the answer to the customer', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Required to close a complaint.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('To analyse: just received. Analysed: the analysis is recorded and the actions are in progress. Closed: treated. The status never changes by itself.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <div class="card card-sm">
+               <div class="card-body">
+                  <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+                  {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+                  <div class="small text-muted mt-1">
+                     {{ __('Corrective action: %s', 'grcmanager')|format(nc.corrective_action ?: __('not defined yet', 'grcmanager')) }}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when the cause must be analysed and corrected.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 9001 (clause 9.1.2) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

@@ -28,8 +28,51 @@ namespace GlpiPlugin\Grcmanager\Services\Setup;
  */
 final class StartChecklistRules
 {
-    /** Étapes, dans l'ordre d'affichage. */
-    public const STEPS = ['frameworks', 'risk_matrix', 'profiles', 'ciso_group', 'connector', 'soa_scope'];
+    /**
+     * Étapes, dans l'ordre d'affichage. Issue #1568 : le choix des normes vient en premier ; « roles »
+     * (groupes des rôles proposés) remplace « ciso_group » sans ISO 27001 (voir skippedSteps()).
+     */
+    public const STEPS = [
+        'standards',
+        'frameworks',
+        'risk_matrix',
+        'profiles',
+        'ciso_group',
+        'roles',
+        'connector',
+        'soa_scope',
+    ];
+
+    /**
+     * Étapes non proposées selon les normes actives (issues #1531 et #1568). Avec ISO 27001 : le
+     * groupe RSSI, comme avant. Sans elle : ni groupe RSSI, ni connecteur (outils de sécurité qui
+     * alimentent le SMSI), ni cadrage de la SoA ; les groupes des rôles proposés à la place.
+     *
+     * @return list<string>
+     */
+    public static function skippedSteps(bool $iso27001Active): array
+    {
+        return $iso27001Active ? ['roles'] : ['ciso_group', 'connector', 'soa_scope'];
+    }
+
+    /**
+     * Les groupes des rôles proposés sont-ils choisis ? Oui quand chaque rôle proposé a un groupe.
+     *
+     * @param array<string, int> $groups rôle proposé => identifiant du groupe (0 : aucun)
+     */
+    public static function areRolesAssigned(array $groups): bool
+    {
+        if ($groups === []) {
+            return false;
+        }
+        foreach ($groups as $group) {
+            if ($group <= 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     /**
      * Avancement : nombre d'étapes faites, pourcentage arrondi vers le bas (100 seulement quand
