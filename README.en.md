@@ -374,6 +374,7 @@ with a real screenshot for every step (available in French and English).
 | Document | Content |
 |---|---|
 | [docs/ROLES.en.md](docs/ROLES.en.md) | Guides by role: administrator, CISO, owner, auditor, top management |
+| [docs/INTEGRATION.en.md](docs/INTEGRATION.en.md) | Read-only integration surface for third-party plugins: classes, rights, stable fields and values |
 | [docs/design/DEVELOPMENT_PLAN.md](docs/design/DEVELOPMENT_PLAN.md) | Sprint-by-sprint development plan |
 | [ROADMAP.md](ROADMAP.md) | Public roadmap by version |
 | [CHANGELOG.md](CHANGELOG.md) | Change history |

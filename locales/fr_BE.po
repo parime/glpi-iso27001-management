@@ -58602,3 +58602,1086 @@ msgid ""
 msgstr ""
 "Un administrateur peut le lui donner dans Administration > Profils > votre "
 "profil > %1$s, droit « %2$s » (Lecture)."
+
+msgid ""
+"The password is encrypted with the GLPI key, never displayed again nor "
+"logged. Choose the revision of your Veeam version: 1.3-rev0 for Veeam 13.0, "
+"1.3-rev1 from 13.0.1, 1.3-rev2 from 13.1, 1.3-rev3 from 13.2; for Veeam 12 "
+"(revisions deprecated by Veeam 13): 1.1-rev1 from 12.1, 1.1-rev2 from 12.2, "
+"1.2 from 12.3. An older revision stays accepted by a more recent server, not "
+"the reverse."
+msgstr ""
+"Le mot de passe est chiffré avec la clé de GLPI, jamais réaffiché ni "
+"journalisé. Choisissez la révision de votre version de Veeam : 1.3-rev0 pour "
+"Veeam 13.0, 1.3-rev1 à partir de 13.0.1, 1.3-rev2 à partir de 13.1, 1.3-rev3 "
+"à partir de 13.2 ; pour Veeam 12 (révisions dépréciées par Veeam 13) : 1.1-"
+"rev1 à partir de 12.1, 1.1-rev2 à partir de 12.2, 1.2 à partir de 12.3. Une "
+"révision plus ancienne reste acceptée par un serveur plus récent, pas "
+"l'inverse."
+
+#, php-format
+msgid ""
+"%1$d file(s) read: %2$d backed up machine(s) imported, %3$d file(s) rejected."
+msgstr ""
+"%1$d fichier(s) lu(s) : %2$d machine(s) sauvegardée(s) importée(s), %3$d "
+"fichier(s) rejeté(s)."
+
+#, php-format
+msgid "%1$s: watched folder, file %2$s imported on %3$s"
+msgstr "%1$s : dossier surveillé, fichier %2$s importé le %3$s"
+
+#, php-format
+msgid "%d backed up machine(s) imported"
+msgstr "%d machine(s) sauvegardée(s) importée(s)"
+
+msgid ""
+"Backup coverage: imports the backup exports dropped in the watched folder"
+msgstr ""
+"Couverture des sauvegardes : importe les exports de sauvegarde déposés dans "
+"le dossier surveillé"
+
+msgid "Backup coverage: watched folder"
+msgstr "Couverture des sauvegardes : dossier surveillé"
+
+msgid ""
+"Drop the CSV exports of your backup tool in this folder, for example with a "
+"scheduled export. The automatic action imports them like the manual CSV "
+"import, then moves each file into the \"imported\" or \"rejected\" sub-"
+"folder. Each file replaces the previous results of the chosen tool in the "
+"chosen entity. An optional computers_id column (GLPI computer ID) takes "
+"precedence over the name and the IP address."
+msgstr ""
+"Déposez dans ce dossier les exports CSV de votre outil de sauvegarde, par "
+"exemple par un export planifié. L'action automatique les importe comme "
+"l'import CSV manuel, puis range chaque fichier dans le sous-dossier "
+"« imported » ou « rejected ». Chaque fichier remplace les résultats "
+"précédents de l'outil choisi dans l'entité choisie. Une colonne facultative "
+"computers_id (identifiant de l'ordinateur dans GLPI) passe avant le nom et "
+"l'adresse IP."
+
+msgid "Entity of the imported results"
+msgstr "Entité des résultats importés"
+
+msgid ""
+"Import automatically every hour (automatic action \"backupcoverageimport\")"
+msgstr ""
+"Importer automatiquement toutes les heures (action automatique "
+"« backupcoverageimport »)"
+
+msgid "No entity saved yet: the automatic import waits for it."
+msgstr "Aucune entité enregistrée : l'import automatique l'attend."
+
+msgid "Not saved: choose an entity you have access to."
+msgstr "Non enregistré : choisissez une entité à laquelle vous avez accès."
+
+#, php-format
+msgid ""
+"Simple names separated by /, without \"..\": the folder always stays inside "
+"the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at "
+"most per run, %3$d MB at most each; the file itself is not kept in GLPI."
+msgstr ""
+"Noms simples séparés par /, sans « .. » : le dossier reste toujours dans le "
+"dossier des fichiers de GLPI. Il est créé s'il manque. Fichiers lus : %1$s, "
+"%2$d au plus par passage, %3$d Mo au plus chacun ; le fichier lui-même n'est "
+"pas gardé dans GLPI."
+
+msgid ""
+"The entity of the watched folder no longer exists: save the settings again."
+msgstr ""
+"L'entité du dossier surveillé n'existe plus : enregistrez de nouveau les "
+"réglages."
+
+msgctxt "dashboard filter"
+msgid "Standard"
+msgstr "Norme"
+
+msgid "No standard linked"
+msgstr "Sans rattachement"
+
+msgid "Link to a standard"
+msgstr "Rattacher à une norme"
+
+msgid "Add this standard"
+msgstr "Ajouter cette norme"
+
+msgid "Remove this standard"
+msgstr "Retirer cette norme"
+
+msgid ""
+"Only the standards your profile can access are listed. An item that would "
+"lose its last standard is left unchanged."
+msgstr ""
+"Seules les normes auxquelles votre profil a accès sont proposées. Un élément "
+"qui perdrait sa dernière norme reste inchangé."
+
+msgid "All my standards"
+msgstr "Toutes mes normes"
+
+msgid "This standard is not active or your profile has no access to it."
+msgstr "Cette norme n'est pas active ou votre profil n'y a pas accès."
+
+msgid ""
+"Only the items of these standards, and the items linked to no standard, are "
+"included."
+msgstr ""
+"Seuls les éléments de ces normes, et ceux rattachés à aucune norme, sont "
+"repris."
+
+#, php-format
+msgid "Standards: %s"
+msgstr "Normes : %s"
+
+msgid "Management review (clause 9.3)"
+msgstr "Revue de direction (article 9.3)"
+
+msgid "No objective recorded."
+msgstr "Aucun objectif enregistré."
+
+msgid ""
+"To be completed during the meeting: decisions on improvement opportunities, "
+"changes needed to the management system, and resources."
+msgstr ""
+"À compléter pendant la réunion : décisions sur les opportunités "
+"d'amélioration, les changements à apporter au système de management et les "
+"ressources."
+
+msgid ""
+"One PDF that gathers what top management has to review (clause 9.3.2), "
+"straight from the plugin registers: no copy and paste. It is attached to "
+"this review as evidence, with its SHA-256 fingerprint."
+msgstr ""
+"Un PDF qui rassemble ce que la direction doit examiner (article 9.3.2), "
+"directement depuis les registres du plugin : aucun copier-coller. Il est "
+"joint à cette revue comme preuve, avec son empreinte SHA-256."
+
+msgid ""
+"Slides for the meeting (16:9), same period and same figures as the PDF: key "
+"figures, objectives, overdue actions and decisions expected. Not archived on "
+"the review."
+msgstr ""
+"Diapositives pour la réunion (16:9), même période et mêmes chiffres que le "
+"PDF : chiffres clés, objectifs, actions en retard et décisions attendues. "
+"Non archivé sur la revue."
+
+msgid "Objectives discussed"
+msgstr "Objectifs examinés"
+
+msgid "Objective(s) whose progress was reviewed at this meeting (clause 6.2)."
+msgstr ""
+"Objectif(s) dont l'avancement a été examiné lors de cette réunion (article "
+"6.2)."
+
+msgid "Define the scope of the management system"
+msgstr "Définir le périmètre du système de management"
+
+msgid "Approve the policy of the management system"
+msgstr "Approuver la politique du système de management"
+
+msgid "Have management approve the policy and set the date of its next review."
+msgstr ""
+"Faire approuver la politique par la direction et fixer la date de sa "
+"prochaine revue."
+
+msgid "Set measurable objectives"
+msgstr "Fixer des objectifs mesurables"
+
+msgid ""
+"Define objectives with an owner and a target, and record measurements to "
+"show their progress."
+msgstr ""
+"Définir des objectifs avec un responsable et une cible, et enregistrer des "
+"mesures pour montrer leur avancement."
+
+msgid ""
+"Deliver training and awareness sessions, and make sure the people concerned "
+"have completed them."
+msgstr ""
+"Organiser des formations et des sensibilisations, et vérifier que les "
+"personnes concernées les ont suivies."
+
+#, php-format
+msgid "Functions of the management system: %d"
+msgstr "Fonctions du système de management : %d"
+
+msgid "Retained by the management system"
+msgstr "Retenu par le système de management"
+
+msgid "Explain why this item is not retained by the management system."
+msgstr ""
+"Expliquez pourquoi cet élément n'est pas retenu par le système de management."
+
+msgid "Requirements retained by the management system"
+msgstr "Exigences retenues par le système de management"
+
+msgid "Effect on the management system"
+msgstr "Effet sur le système de management"
+
+msgid ""
+"What this party expects from you, e.g. \"incident notification within 24 "
+"hours\"."
+msgstr ""
+"Ce que cette partie attend de vous, par exemple « notification des incidents "
+"sous 24 heures »."
+
+msgid ""
+"How this issue can affect the ability of the management system to achieve "
+"its intended results."
+msgstr ""
+"Comment cet enjeu peut affecter la capacité du système de management à "
+"atteindre ses résultats attendus."
+
+msgid "Decision of the management system"
+msgstr "Décision du système de management"
+
+msgid ""
+"\"Retained by the management system\" means relevant; \"Not retained\" means "
+"not relevant. A justification is required in both cases."
+msgstr ""
+"« Retenu par le système de management » signifie pertinent ; « Non retenu » "
+"signifie non pertinent. Une justification est exigée dans les deux cas."
+
+msgid ""
+"Retained: the management system takes it into account. Not retained: write "
+"why."
+msgstr ""
+"Retenu : le système de management le prend en compte. Non retenu : écrivez "
+"pourquoi."
+
+msgid ""
+"Which of these expectations become requirements of the management system. "
+"Link below the obligations and the controls that answer them."
+msgstr ""
+"Lesquelles de ces attentes deviennent des exigences du système de "
+"management. Liez ci-dessous les obligations et les mesures qui y répondent."
+
+msgid "Links with the management system"
+msgstr "Liens avec le système de management"
+
+msgid ""
+"Since the 2024 amendments of the ISO management system standards, the "
+"organization must determine whether climate change is a relevant issue. "
+"Answer yes or no, and write why: requirement 4.1 cannot be marked compliant "
+"until this is done."
+msgstr ""
+"Depuis les amendements de 2024 des normes ISO de systèmes de management, "
+"l'organisation doit déterminer si le changement climatique est un enjeu "
+"pertinent. Répondez oui ou non et écrivez pourquoi : l'exigence 4.1 ne peut "
+"pas passer à « Conforme » avant."
+
+msgid ""
+"say whether climate change is a relevant issue for your management system, "
+"and why. Required before requirement 4.1 can be marked compliant."
+msgstr ""
+"indiquez si le changement climatique est un enjeu pertinent pour votre "
+"système de management, et pourquoi. Obligatoire avant que l'exigence 4.1 "
+"puisse passer à « Conforme »."
+
+msgid ""
+"Issues and interested parties of the context of the organization (clauses "
+"4.1 and 4.2) that refer to this item."
+msgstr ""
+"Enjeux et parties intéressées du contexte de l'organisation (articles 4.1 et "
+"4.2) qui citent cet élément."
+
+msgid ""
+"Free-text description of the target aimed for, in addition to or instead of "
+"a numeric value (e.g. \"obtain the certification\", \"answer every customer "
+"complaint within 48 hours\")."
+msgstr ""
+"Description libre de la cible visée, en plus ou à la place d'une valeur "
+"chiffrée (par exemple « obtenir la certification », « répondre à chaque "
+"réclamation client sous 48 heures »)."
+
+msgid ""
+"The references against which the evidence is compared: requirements of the "
+"standard (clause numbers), internal policies, procedures, contracts or laws."
+msgstr ""
+"Les références auxquelles les preuves sont comparées : exigences de la norme "
+"(numéros d'articles), politiques internes, procédures, contrats ou lois."
+
+msgid ""
+"The context of the organization: the internal and external issues that "
+"affect the management system, and the interested parties with their "
+"expectations and what the management system retains."
+msgstr ""
+"Le contexte de l'organisation : les enjeux internes et externes qui touchent "
+"le système de management, et les parties intéressées avec leurs attentes et "
+"ce que le système de management en retient."
+
+msgid ""
+"List the issues and the interested parties, decide for each one whether the "
+"management system retains it, link the related risks, obligations and "
+"controls, answer the climate change question, and review each item at least "
+"once a year. Use the export of the list for the auditor."
+msgstr ""
+"Listez les enjeux et les parties intéressées, décidez pour chacun si le "
+"système de management le retient, liez les risques, obligations et mesures "
+"concernés, répondez à la question du changement climatique et revoyez chaque "
+"élément au moins une fois par an. Utilisez l'export de la liste pour "
+"l'auditeur."
+
+msgctxt "management system"
+msgid "Objective"
+msgid_plural "Objectives"
+msgstr[0] "Objectif"
+msgstr[1] "Objectifs"
+
+msgid "Objective measurement"
+msgid_plural "Objective measurements"
+msgstr[0] "Mesure d'objectif"
+msgstr[1] "Mesures d'objectif"
+
+msgid ""
+"A concession or another decision must be justified. A concession or a recall "
+"requires the customer to be informed."
+msgstr ""
+"Une dérogation ou une autre décision doit être justifiée. Une dérogation ou "
+"un rappel suppose que le client soit informé."
+
+msgid "Check the impact on the measurements already made"
+msgstr "Vérifier l'impact sur les mesures déjà faites"
+
+msgid "Choose a nonconformity you can view."
+msgstr "Choisissez une non-conformité que vous pouvez consulter."
+
+msgid "Closed, treated"
+msgstr "Clos, traité"
+
+msgid "Concession or acceptance by the customer"
+msgstr "Dérogation ou acceptation par le client"
+
+#, php-format
+msgid "Corrective action: %s"
+msgstr "Action corrective : %s"
+
+msgid "Create the nonconformity"
+msgstr "Créer la non-conformité"
+
+msgid ""
+"Creates a nonconformity attached to ISO 9001 (clause 8.7) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crée une non-conformité rattachée à ISO 9001 (exigence 8.7) pour suivre "
+"l'action corrective. Enregistrez d'abord vos modifications."
+
+#, php-format
+msgid "Currently linked: %s"
+msgstr "Lié actuellement : %s"
+
+msgid "Customer informed"
+msgstr "Client informé"
+
+msgid "Decided, treatment in progress"
+msgstr "Décidé, traitement en cours"
+
+msgid "Decision expected on a nonconforming output"
+msgstr "Décision attendue sur un élément de sortie non conforme"
+
+msgid "Detected by"
+msgstr "Détecté par"
+
+#, php-format
+msgid "Detected on %s."
+msgstr "Détecté le %s."
+
+msgid "E.g. 20 units, batch 2026-14, three invoices."
+msgstr "Par exemple 20 unités, lot 2026-14, trois factures."
+
+msgid ""
+"E.g. delivery of 20 configured laptops, monthly payroll service, batch of "
+"printed badges."
+msgstr ""
+"Par exemple livraison de 20 portables configurés, service de paie mensuel, "
+"lot de badges imprimés."
+
+msgid "GLPI item concerned"
+msgstr "Élément de GLPI concerné"
+
+msgid "ISO 9001, clause 8.7 (control of nonconforming outputs)"
+msgstr "ISO 9001, exigence 8.7 (maîtrise des éléments de sortie non conformes)"
+
+msgid ""
+"Link an existing nonconformity when the cause must be analysed and corrected."
+msgstr ""
+"Liez une non-conformité existante quand la cause doit être analysée et "
+"corrigée."
+
+msgid "Linked nonconformity"
+msgstr "Non-conformité liée"
+
+#, php-format
+msgid "Measurements made with %s"
+msgstr "Mesures faites avec %s"
+
+msgid "Name the product or service concerned."
+msgstr "Indiquez le produit ou le service concerné."
+
+msgid "No nonconforming output linked to this nonconformity."
+msgstr "Aucun élément de sortie non conforme lié à cette non-conformité."
+
+msgid "Nonconforming output"
+msgid_plural "Nonconforming outputs"
+msgstr[0] "Élément de sortie non conforme"
+msgstr[1] "Éléments de sortie non conformes"
+
+#, php-format
+msgid "Nonconforming output: %s"
+msgstr "Élément de sortie non conforme : %s"
+
+msgid "not defined yet"
+msgstr "pas encore définie"
+
+msgid ""
+"Only people with the Quality right and access to ISO 9001 are offered. They "
+"are notified that a decision is expected."
+msgstr ""
+"Seules les personnes qui ont le droit Qualité et l'accès à ISO 9001 sont "
+"proposées. Elles sont prévenues qu'une décision est attendue."
+
+msgid "Open a nonconforming output"
+msgstr "Ouvrir un élément non conforme"
+
+msgid "Open nonconforming outputs"
+msgstr "Éléments de sortie non conformes ouverts"
+
+#, php-format
+msgid "Open the linked item: %s"
+msgstr "Ouvrir l'élément lié : %s"
+
+msgid "Open, decision expected"
+msgstr "Ouvert, décision attendue"
+
+msgid ""
+"Open: decision expected. Decided: the decision is recorded and being "
+"applied. Closed: treated. The status never changes by itself."
+msgstr ""
+"Ouvert : décision attendue. Décidé : la décision est enregistrée et en cours "
+"d'application. Clos : traité. Le statut ne change jamais tout seul."
+
+msgid "Opened from a calibration not conforming:"
+msgstr "Ouvert depuis un étalonnage non conforme :"
+
+msgid ""
+"Optional: the software, application, asset or contract of GLPI concerned."
+msgstr ""
+"Facultatif : le logiciel, l'application, le matériel ou le contrat de GLPI "
+"concerné."
+
+msgid "Other decision"
+msgstr "Autre décision"
+
+msgid "Person authorised to decide"
+msgstr "Personne habilitée à décider"
+
+msgid "Product or service"
+msgstr "Produit ou service"
+
+#, php-format
+msgid "Product or service: %s"
+msgstr "Produit ou service : %s"
+
+msgid ""
+"Products and services that do not conform: what was decided, by whom, and "
+"the follow-up."
+msgstr ""
+"Produits et services non conformes : ce qui a été décidé, par qui, et le "
+"suivi."
+
+msgid ""
+"Quality management (ISO 9001): measuring equipment and its calibration, "
+"nonconforming products and services and the decisions taken on them."
+msgstr ""
+"Management de la qualité (ISO 9001) : équipements de mesure et leur "
+"étalonnage, produits et services non conformes et décisions prises à leur "
+"sujet."
+
+msgid "Quantity or batch"
+msgstr "Quantité ou lot"
+
+#, php-format
+msgid "Quantity or batch: %s"
+msgstr "Quantité ou lot : %s"
+
+msgid "Record a nonconforming output"
+msgstr "Enregistrer un élément non conforme"
+
+msgid ""
+"Record each nonconforming output as soon as it is detected and name the "
+"person authorised to decide: they are notified. Record the decision (rework, "
+"concession, scrap, recall or other), then close the output once it is "
+"treated. Create or link a nonconformity when a corrective action is needed. "
+"A calibration not conforming offers to open an output to check the "
+"measurements already made. Nothing is changed automatically."
+msgstr ""
+"Enregistrez chaque élément non conforme dès sa détection et désignez la "
+"personne habilitée à décider : elle est prévenue. Enregistrez la décision "
+"(reprise, dérogation, rebut, rappel ou autre), puis clôturez l'élément une "
+"fois traité. Créez ou liez une non-conformité quand une action corrective "
+"est nécessaire. Un étalonnage non conforme propose d'ouvrir un élément pour "
+"vérifier les mesures déjà faites. Rien n'est modifié automatiquement."
+
+msgid "Record the decision before closing the nonconforming output."
+msgstr "Enregistrez la décision avant de clore l'élément non conforme."
+
+msgid ""
+"Records the products and services delivered or about to be delivered that do "
+"not conform to the requirements, so that they are not used or delivered "
+"unintentionally: what was detected, the quantity or batch, the decision "
+"taken by an authorised person and its justification, and whether the "
+"customer was informed."
+msgstr ""
+"Recense les produits et services livrés ou sur le point de l'être qui ne "
+"sont pas conformes aux exigences, pour éviter qu'ils soient utilisés ou "
+"livrés par erreur : ce qui a été détecté, la quantité ou le lot, la décision "
+"prise par une personne habilitée et sa justification, et si le client a été "
+"informé."
+
+msgid "Return or recall"
+msgstr "Retour ou rappel"
+
+msgid "Rework or correction"
+msgstr "Reprise ou correction"
+
+msgid "Scrap"
+msgstr "Rebut"
+
+msgid ""
+"Stop following this asset as measuring equipment? Its calibration plan and "
+"all its calibrations are deleted."
+msgstr ""
+"Ne plus suivre ce matériel comme équipement de mesure ? Son plan "
+"d'étalonnage et tous ses étalonnages sont supprimés."
+
+msgid "the date of the decision"
+msgstr "la date de la décision"
+
+msgid "The date of the decision cannot be in the future."
+msgstr "La date de la décision ne peut pas être dans le futur."
+
+msgid "the decision"
+msgstr "la décision"
+
+msgid "The decision cannot precede the detection."
+msgstr "La décision ne peut pas précéder la détection."
+
+msgid "The detection date cannot be in the future."
+msgstr "La date de détection ne peut pas être dans le futur."
+
+msgid "the justification"
+msgstr "la justification"
+
+msgid "the person who decides"
+msgstr "la personne qui décide"
+
+msgid ""
+"The person who decides must have the Quality right and access to ISO 9001 in "
+"the entity."
+msgstr ""
+"La personne qui décide doit avoir le droit Qualité et l'accès à ISO 9001 "
+"dans l'entité."
+
+#, php-format
+msgid "To set this status, give %s."
+msgstr "Pour ce statut, indiquez %s."
+
+msgid ""
+"What does not conform, how it was found, what was done to stop its use or "
+"delivery."
+msgstr ""
+"Ce qui n'est pas conforme, comment cela a été découvert, ce qui a été fait "
+"pour en arrêter l'utilisation ou la livraison."
+
+msgid "What was detected"
+msgstr "Ce qui a été détecté"
+
+msgid "whether the customer was informed"
+msgstr "si le client a été informé"
+
+msgid ""
+"Why this decision, who agreed (customer for a concession), what remains to "
+"be done."
+msgstr ""
+"Pourquoi cette décision, qui l'a acceptée (le client pour une dérogation), "
+"ce qui reste à faire."
+
+msgid ""
+"Add the certificate in the Documents tab of the asset first, then choose it "
+"here."
+msgstr ""
+"Ajoutez d'abord le certificat dans l'onglet Documents du matériel, puis "
+"choisissez-le ici."
+
+msgid "Adjusted, then conforming"
+msgstr "Ajusté, puis conforme"
+
+msgid "Alert before the due date (days)"
+msgstr "Alerte avant l'échéance (jours)"
+
+msgid "All measuring equipment"
+msgstr "Tous les équipements de mesure"
+
+msgid "Calibration"
+msgstr "Étalonnage"
+
+msgid "Calibration laboratory, or the person who made the verification."
+msgstr "Laboratoire d'étalonnage, ou la personne qui a fait la vérification."
+
+#, php-format
+msgid "Calibration of %s: result not conforming."
+msgstr "Étalonnage du %s : résultat non conforme."
+
+msgid "Calibration plan"
+msgstr "Plan d'étalonnage"
+
+msgid "Calibration plan saved."
+msgstr "Plan d'étalonnage enregistré."
+
+msgid "Calibration recorded."
+msgstr "Étalonnage enregistré."
+
+msgid "Calibrations and verifications"
+msgstr "Étalonnages et vérifications"
+
+msgid "Certificate reference"
+msgstr "Référence du certificat"
+
+#, php-format
+msgid "Certificate: %s"
+msgstr "Certificat : %s"
+
+msgid ""
+"Check the validity of the measurements made with this equipment since its "
+"last conforming calibration."
+msgstr ""
+"Vérifiez la validité des mesures faites avec cet équipement depuis son "
+"dernier étalonnage conforme."
+
+msgid "Conforming"
+msgstr "Conforme"
+
+msgid "Empty: date plus the periodicity of the plan."
+msgstr "Vide : date plus la périodicité du plan."
+
+msgid "Equipment due for calibration"
+msgstr "Équipements à étalonner"
+
+msgid "Fill in the plan below to follow its calibrations."
+msgstr "Remplissez le plan ci-dessous pour suivre ses étalonnages."
+
+msgid "First due date"
+msgstr "Première échéance"
+
+msgid "Follow as measuring equipment"
+msgstr "Suivre comme équipement de mesure"
+
+msgid "Give a first due date or record a calibration."
+msgstr "Indiquez une première échéance ou enregistrez un étalonnage."
+
+msgid "Give the date of the calibration (today or earlier)."
+msgstr "Indiquez la date de l'étalonnage (aujourd'hui ou avant)."
+
+msgid "ISO 9001, clause 7.1.5 (monitoring and measuring resources)"
+msgstr ""
+"ISO 9001, exigence 7.1.5 (ressources pour la surveillance et la mesure)"
+
+msgid "Last calibration"
+msgstr "Dernier étalonnage"
+
+msgid ""
+"Lists the measuring equipment of your entities with the due date of its next "
+"calibration or verification: overdue, due soon, up to date. An asset of the "
+"inventory becomes measuring equipment when it has a calibration plan, set on "
+"its Calibration tab."
+msgstr ""
+"Liste les équipements de mesure de vos entités avec l'échéance de leur "
+"prochain étalonnage ou de leur prochaine vérification : en retard, bientôt "
+"dû, à jour. Un matériel du parc devient un équipement de mesure quand il a "
+"un plan d'étalonnage, réglé dans son onglet Étalonnage."
+
+msgid "Measuring equipment"
+msgstr "Équipements de mesure"
+
+msgid ""
+"Measuring equipment (ISO 9001, clause 7.1.5): record its calibrations and "
+"verifications to show that its measurements can be trusted. All measuring "
+"equipment is listed, by due date, in the Quality section."
+msgstr ""
+"Équipement de mesure (ISO 9001, exigence 7.1.5) : enregistrez ses "
+"étalonnages et vérifications pour montrer que ses mesures sont fiables. Tous "
+"les équipements de mesure sont listés, par échéance, dans la rubrique "
+"Qualité."
+
+#, php-format
+msgid "Measuring equipment not conforming: %s"
+msgstr "Équipement de mesure non conforme : %s"
+
+msgid "Measuring equipment to calibrate"
+msgstr "Équipement de mesure à étalonner"
+
+#, php-format
+msgid "Measuring equipment: %s"
+msgstr "Équipement de mesure : %s"
+
+msgid "Next due date"
+msgstr "Prochaine échéance"
+
+msgid "No calibration recorded yet."
+msgstr "Aucun étalonnage enregistré pour l'instant."
+
+msgid "No measuring equipment with this status."
+msgstr "Aucun équipement de mesure dans ce statut."
+
+msgid "No measuring equipment yet."
+msgstr "Aucun équipement de mesure pour l'instant."
+
+msgid "Nonconformity created"
+msgstr "Non-conformité créée"
+
+msgid "Nonconformity created."
+msgstr "Non-conformité créée."
+
+msgid "Not conforming"
+msgstr "Non conforme"
+
+msgid "Not conforming: do not use"
+msgstr "Non conforme : ne pas utiliser"
+
+msgid ""
+"Open the Calibration tab of a peripheral, network device, computer or "
+"passive equipment, set the periodicity and the alert delay, then record each "
+"calibration with its result and certificate (a document of the asset). A "
+"result not conforming offers to create a nonconformity. The automatic task "
+"warns the responsible person before the due date. Nothing is changed "
+"automatically in the inventory."
+msgstr ""
+"Ouvrez l'onglet Étalonnage d'un périphérique, d'un matériel réseau, d'un "
+"ordinateur ou d'un équipement passif, réglez la périodicité et le délai "
+"d'alerte, puis enregistrez chaque étalonnage avec son résultat et son "
+"certificat (un document du matériel). Un résultat non conforme propose de "
+"créer une non-conformité. La tâche automatique prévient le responsable avant "
+"l'échéance. Rien n'est modifié automatiquement dans le parc."
+
+msgid "Optional: then each calibration sets the next one."
+msgstr "Facultatif : ensuite chaque étalonnage fixe le suivant."
+
+msgid "Performed by"
+msgstr "Réalisé par"
+
+#, php-format
+msgid "Performed by: %s"
+msgstr "Réalisé par : %s"
+
+msgid "Periodicity"
+msgstr "Périodicité"
+
+msgid "Periodicity (months)"
+msgstr "Périodicité (mois)"
+
+msgid "Quality (ISO 9001)"
+msgstr "Qualité (ISO 9001)"
+
+msgid ""
+"Quality, ISO 9001 (measuring equipment and calibration, nonconforming "
+"outputs, customer satisfaction)"
+msgstr ""
+"Qualité, ISO 9001 (équipements de mesure et étalonnage, éléments de sortie "
+"non conformes, satisfaction du client)"
+
+msgid "Record a calibration or a verification"
+msgstr "Enregistrer un étalonnage ou une vérification"
+
+msgid "Remove this calibration"
+msgstr "Retirer cet étalonnage"
+
+msgid "Responsible"
+msgstr "Responsable"
+
+msgid "Responsible for the measuring equipment"
+msgstr "Responsable de l'équipement de mesure"
+
+msgid ""
+"Result not conforming: check the measurements made since the last "
+"calibration, then create a nonconformity to follow up the impact."
+msgstr ""
+"Résultat non conforme : vérifiez les mesures faites depuis le dernier "
+"étalonnage, puis créez une non-conformité pour en suivre l'impact."
+
+msgid "Result of the last calibration"
+msgstr "Résultat du dernier étalonnage"
+
+msgid "Show all"
+msgstr "Tout afficher"
+
+msgid "Stop following as measuring equipment (deletes the history)"
+msgstr "Ne plus suivre comme équipement de mesure (supprime l'historique)"
+
+msgid ""
+"This asset is not followed as measuring equipment: it has no calibration "
+"plan."
+msgstr ""
+"Ce matériel n'est pas suivi comme équipement de mesure : il n'a pas de plan "
+"d'étalonnage."
+
+#, php-format
+msgid ""
+"To add one, open an asset of the inventory (%s), then its Calibration tab."
+msgstr ""
+"Pour en ajouter un, ouvrez un matériel du parc (%s), puis son onglet "
+"Étalonnage."
+
+msgid "Warns before the calibration of a measuring equipment is due"
+msgstr "Prévient avant l'échéance de l'étalonnage d'un équipement de mesure"
+
+#, php-format
+msgid "Alert %d day before"
+msgid_plural "Alert %d days before"
+msgstr[0] "Alerte %d jour avant"
+msgstr[1] "Alerte %d jours avant"
+
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] "Tous les %d mois"
+msgstr[1] "Tous les %d mois"
+
+#, php-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] "dans %d jour"
+msgstr[1] "dans %d jours"
+
+#, php-format
+msgid "Open non-conformities (%s)"
+msgstr "Non-conformités ouvertes (%s)"
+
+#, php-format
+msgid "Internal audits by status (%s)"
+msgstr "Audits internes par statut (%s)"
+
+#, php-format
+msgid "Objectives by status (%s)"
+msgstr "Objectifs par statut (%s)"
+
+msgid "Standard not active"
+msgstr "Norme inactive"
+
+#, php-format
+msgid ""
+"Linked to %s, which is not an active standard: it is not offered, its "
+"controls and data are kept."
+msgstr ""
+"Lié à %s, qui n'est pas une norme active : il n'est pas proposé, ses mesures "
+"et ses données sont conservées."
+
+msgid "Management system manager"
+msgstr "Responsable du système de management"
+
+#, php-format
+msgid "Clause %s"
+msgstr "Chapitre %s"
+
+#, php-format
+msgid "%1$d steps done out of %2$d"
+msgstr "%1$d étapes faites sur %2$d"
+
+#, php-format
+msgid "Only concerns %s, not the system of these machines"
+msgstr "Ne concerne que %s, pas le système de ces machines"
+
+msgid "Set aside: does not apply to the machines concerned"
+msgstr "Écartées : ne concernent pas ces machines"
+
+msgid ""
+"Some vulnerabilities only concern the software on another operating system: "
+"NVD describes them, for example, for the Linux or macOS edition only, while "
+"every machine concerned runs Windows. They are not counted above. A machine "
+"whose operating system is unknown keeps the vulnerability, as a precaution."
+msgstr ""
+"Certaines vulnérabilités ne concernent le logiciel que sur un autre système "
+"d'exploitation : NVD les décrit, par exemple, pour la seule édition Linux ou "
+"macOS, alors que toutes les machines concernées sont sous Windows. Elles ne "
+"sont pas comptées plus haut. Une machine dont le système d'exploitation est "
+"inconnu garde la vulnérabilité, par précaution."
+
+#, php-format
+msgid ""
+"%1$s will no longer count for %2$s: indicators, reports and automatic "
+"tickets. It stays visible with the \"Excluded\" filter."
+msgstr ""
+"%1$s ne comptera plus pour %2$s : indicateurs, rapports et tickets "
+"automatiques. Elle reste visible avec le filtre « Exclues »."
+
+#, php-format
+msgid ""
+"%s is excluded: it no longer counts in the indicators and automatic tickets."
+msgstr ""
+"%s est exclue : elle ne compte plus dans les indicateurs ni dans les tickets "
+"automatiques."
+
+msgid "Affected component not installed or not used"
+msgstr "Composant touché absent ou inutilisé"
+
+msgid ""
+"An excluded CVE does not concern the fleet for this software (version not "
+"affected, other operating system, fix backported, component absent...). It "
+"no longer counts in the indicators, reports and automatic tickets, and the "
+"NVD synchronisation keeps the exclusion. Each exclusion keeps its reason, "
+"justification, author and date, and is recorded in the audit log. A "
+"cancelled exclusion stays in this history. For a real vulnerability accepted "
+"for a while, prefer a waiver."
+msgstr ""
+"Une CVE exclue ne concerne pas le parc pour ce logiciel (version non "
+"touchée, autre système d'exploitation, correctif rétroporté, composant "
+"absent...). Elle ne compte plus dans les indicateurs, les rapports ni les "
+"tickets automatiques, et la synchronisation NVD garde l'exclusion. Chaque "
+"exclusion garde son motif, sa justification, son auteur et sa date, et elle "
+"est inscrite au journal d'audit. Une exclusion annulée reste dans cet "
+"historique. Pour une vraie vulnérabilité acceptée pour un temps, préférez "
+"une dérogation."
+
+msgid "CVE about another product, or rejected"
+msgstr "CVE d'un autre produit, ou rejetée"
+
+msgid "CVE exclusion"
+msgstr "Exclusion d'une CVE"
+
+msgid "Cancel the exclusion"
+msgstr "Annuler l'exclusion"
+
+msgid "Choose the reason"
+msgstr "Choisissez le motif"
+
+msgid "Choose the reason for the exclusion."
+msgstr "Choisissez le motif de l'exclusion."
+
+msgid ""
+"Choose one of your active entities; the sub-entities only with the right on "
+"them."
+msgstr ""
+"Choisissez une de vos entités actives ; les sous-entités seulement avec le "
+"droit sur elles."
+
+msgid "Choose the software"
+msgstr "Choisissez le logiciel"
+
+msgid "Exclude (false positive)"
+msgstr "Exclure (faux positif)"
+
+msgid "Exclude another CVE"
+msgstr "Exclure une autre CVE"
+
+msgid "Exclude this CVE"
+msgstr "Exclure cette CVE"
+
+msgid "Excluded CVEs (false positives)"
+msgstr "CVE exclues (faux positifs)"
+
+msgid "Excluded by"
+msgstr "Exclue par"
+
+msgid "Exclusion cancelled"
+msgstr "Exclusion annulée"
+
+msgid "False positive: other operating system or platform"
+msgstr "Faux positif : autre système d'exploitation ou plateforme"
+
+msgid "False positive: version not affected"
+msgstr "Faux positif : version non touchée"
+
+msgid "Fix backported by the vendor or the distribution"
+msgstr "Correctif rétroporté par l'éditeur ou la distribution"
+
+msgid "In force"
+msgstr "En vigueur"
+
+msgid "Justification (required)"
+msgstr "Justification (obligatoire)"
+
+msgid "No CVE has been excluded."
+msgstr "Aucune CVE n'a été exclue."
+
+#, php-format
+msgid "Only for the machines of the entity %s."
+msgstr "Seulement pour les machines de l'entité %s."
+
+msgid ""
+"On this date the exclusion stops and the CVE counts again until someone "
+"reviews it."
+msgstr ""
+"À cette date l'exclusion cesse et la CVE compte de nouveau, jusqu'à ce que "
+"quelqu'un la réexamine."
+
+msgid "Review on"
+msgstr "Réexamen le"
+
+msgid "Review on (optional)"
+msgstr "Réexaminer le (facultatif)"
+
+msgid "Risk accepted"
+msgstr "Risque accepté"
+
+msgid "The CVE counts again in the fleet vulnerabilities."
+msgstr "La CVE compte de nouveau dans les vulnérabilités du parc."
+
+msgid "The CVE identifier is not valid."
+msgstr "L'identifiant de CVE n'est pas valide."
+
+msgid "The exclusion is cancelled: the CVE counts again."
+msgstr "L'exclusion est annulée : la CVE compte de nouveau."
+
+msgid "The review date must be a valid date in the future."
+msgstr "La date de réexamen doit être une date valide à venir."
+
+msgid "The software was not found in the catalog."
+msgstr "Le logiciel est introuvable dans le catalogue."
+
+msgid "This CVE is already excluded for this software in this entity."
+msgstr "Cette CVE est déjà exclue pour ce logiciel dans cette entité."
+
+msgid "To review: counted again"
+msgstr "À réexaminer : de nouveau comptée"
+
+msgid ""
+"Why does this CVE not concern the fleet? For example: the vendor confirms "
+"build 7.4.12 is fixed."
+msgstr ""
+"Pourquoi cette CVE ne concerne-t-elle pas le parc ? Par exemple : l'éditeur "
+"confirme que la version 7.4.12 est corrigée."
+
+msgid "Write the justification: it is required."
+msgstr "Écrivez la justification : elle est obligatoire."
+
+#, php-format
+msgid "by %1$s on %2$s"
+msgstr "par %1$s le %2$s"
+
+msgid ""
+"The security incidents module is reserved for the members of the group "
+"\"%s\" (GRC Manager configuration, \"Security group (optional)\" setting), "
+"whatever the rights of your profile. Ask an administrator to add you to this "
+"group."
+msgstr ""
+"Le module des incidents de sécurité est réservé aux membres du groupe « %s » "
+"(configuration de GRC Manager, réglage « Groupe sécurité (facultatif) »), "
+"quels que soient les droits de votre profil. Demandez à un administrateur de "
+"vous ajouter à ce groupe."
+
+msgid ""
+"Security incidents: \"See (author)\" opens the incidents the person is "
+"linked to (requester, observer, assigned or member of the response team), "
+"\"See all\" every incident of their entities. As for GLPI changes, this line "
+"has no \"Read\" box."
+msgstr ""
+"Incidents de sécurité : « Voir (auteur) » ouvre les incidents auxquels la "
+"personne est liée (demandeur, observateur, assignée ou membre de l'équipe "
+"d'intervention), « Voir tous » tous les incidents de ses entités. Comme pour "
+"les changements de GLPI, cette ligne n'a pas de case « Lecture »."
+
+msgid ""
+"Security incidents are reserved for the members of the group \"%s\" (plugin "
+"configuration, \"Security group (optional)\" setting): for the other users, "
+"the boxes ticked here are not enough."
+msgstr ""
+"Les incidents de sécurité sont réservés aux membres du groupe « %s » "
+"(configuration du plugin, réglage « Groupe sécurité (facultatif) ») : pour "
+"les autres utilisateurs, les cases cochées ici ne suffisent pas."

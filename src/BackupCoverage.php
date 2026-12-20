@@ -659,6 +659,44 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
+     * Issue #1634 : état de couverture des sauvegardes d'un actif, en lecture seule, pour un plugin
+     * tiers (surface d'intégration documentée dans docs/integration/). Forme stable : toute
+     * modification des clés ou des valeurs est annoncée dans le CHANGELOG.
+     *
+     * Null quand la session ne peut pas voir la couverture des sauvegardes ou l'actif lui-même, quand
+     * aucun outil de sauvegarde n'a encore été importé, ou quand l'actif est hors du périmètre réglé.
+     *
+     * @return array{status: string, rpo_met: bool, last_success: ?string, last_attempt: ?string,
+     *     last_result: string, allowed_hours: int, limit_origin: string, restore: string,
+     *     restore_date: ?string}|null
+     */
+    public static function assetBackupStatus(CommonDBTM $item): ?array
+    {
+        if ($item->isNewItem() || !$item::canView() || !$item->canViewItem()) {
+            return null;
+        }
+        $row = self::assetRow($item);
+        if ($row === null) {
+            return null;
+        }
+        $status = (string) $row['status'];
+        $restoreDate = (string) ($row['restore_date'] ?? '');
+
+        return [
+            'status'        => $status,
+            // Dernière sauvegarde réussie dans l'âge admis (un échec récent laisse le RPO respecté).
+            'rpo_met'       => in_array($status, [Rules::STATUS_OK, Rules::STATUS_FAILED], true),
+            'last_success'  => $row['last_success'] !== null ? (string) $row['last_success'] : null,
+            'last_attempt'  => $row['last_attempt'] !== null ? (string) $row['last_attempt'] : null,
+            'last_result'   => (string) $row['last_result'],
+            'allowed_hours' => (int) $row['allowed_hours'],
+            'limit_origin'  => (string) $row['limit_origin'],
+            'restore'       => (string) $row['restore'],
+            'restore_date'  => $restoreDate !== '' ? $restoreDate : null,
+        ];
+    }
+
+    /**
      * Synthèse : actifs concernés, actifs critiques, tests de restauration.
      *
      * @return array{concerned: array<string, mixed>, critical: array<string, mixed>, failed_jobs: int,
