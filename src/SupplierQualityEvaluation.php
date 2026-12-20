@@ -125,7 +125,7 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!self::canViewSupplier($item)) {
+        if (!$item instanceof Supplier || !self::canViewSupplier($item)) {
             return '';
         }
         $count = ($_SESSION['glpishow_count_on_tabs'] ?? false) ? count(self::forSupplier((int) $item->getID())) : 0;

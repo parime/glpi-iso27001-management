@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use GlpiPlugin\Grcmanager\Services\Quality\SupplierQualityRules;
 use GlpiPlugin\Grcmanager\SupplierQualityEvaluation;
 use Migration;
 
@@ -34,43 +35,48 @@ final class SupplierQualityTables implements FeatureTables
 {
     public const TABLE = 'glpi_plugin_grcmanager_supplierqualityevaluations';
 
+    /** Index de la table, en plus de la clé primaire. */
+    private const KEYS = [
+        'entities_id', 'is_recursive', 'suppliers_id', 'evaluation_date', 'decision', 'next_review_date',
+        'users_id', 'date_creation', 'date_mod',
+    ];
+
     public static function install(string $keySign, string $charset, string $collation): void
     {
         global $DB;
 
-        if (!$DB->tableExists(self::TABLE)) {
-            $DB->doQuery("CREATE TABLE `" . self::TABLE . "` (
-                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-                `entities_id` int {$keySign} NOT NULL DEFAULT 0,
-                `is_recursive` tinyint NOT NULL DEFAULT 0,
-                `suppliers_id` int {$keySign} NOT NULL DEFAULT 0,
-                `kind` varchar(16) NOT NULL DEFAULT 'periodic' COMMENT 'selection, periodic, event',
-                `evaluation_date` date DEFAULT NULL,
-                `score_conformity` tinyint NOT NULL DEFAULT 0 COMMENT '0 non evalue, 1 a 4',
-                `score_delivery` tinyint NOT NULL DEFAULT 0,
-                `score_responsiveness` tinyint NOT NULL DEFAULT 0,
-                `score_complaints` tinyint NOT NULL DEFAULT 0,
-                `score_quality_system` tinyint NOT NULL DEFAULT 0,
-                `score` int DEFAULT NULL COMMENT 'Pourcentage calcule',
-                `decision` varchar(16) NOT NULL DEFAULT '' COMMENT 'approved, conditional, rejected',
-                `justification` text COMMENT 'Conditions ou motif',
-                `next_review_date` date DEFAULT NULL,
-                `comment` text,
-                `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Evaluateur',
-                `date_creation` timestamp NULL DEFAULT NULL,
-                `date_mod` timestamp NULL DEFAULT NULL,
-                PRIMARY KEY (`id`),
-                KEY `entities_id` (`entities_id`),
-                KEY `is_recursive` (`is_recursive`),
-                KEY `suppliers_id` (`suppliers_id`),
-                KEY `evaluation_date` (`evaluation_date`),
-                KEY `decision` (`decision`),
-                KEY `next_review_date` (`next_review_date`),
-                KEY `users_id` (`users_id`),
-                KEY `date_creation` (`date_creation`),
-                KEY `date_mod` (`date_mod`)
-            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        if ($DB->tableExists(self::TABLE)) {
+            return;
         }
+        $columns = [
+            "`id` int {$keySign} NOT NULL AUTO_INCREMENT",
+            "`entities_id` int {$keySign} NOT NULL DEFAULT 0",
+            '`is_recursive` tinyint NOT NULL DEFAULT 0',
+            "`suppliers_id` int {$keySign} NOT NULL DEFAULT 0",
+            "`kind` varchar(16) NOT NULL DEFAULT 'periodic' COMMENT 'selection, periodic, event'",
+            '`evaluation_date` date DEFAULT NULL',
+        ];
+        // Notes des critères qualité : 0 non évalué, 1 à 4.
+        foreach (SupplierQualityRules::CRITERIA as $column) {
+            $columns[] = "`{$column}` tinyint NOT NULL DEFAULT 0";
+        }
+        array_push(
+            $columns,
+            "`score` int DEFAULT NULL COMMENT 'Pourcentage calcule'",
+            "`decision` varchar(16) NOT NULL DEFAULT '' COMMENT 'approved, conditional, rejected'",
+            "`justification` text COMMENT 'Conditions ou motif'",
+            '`next_review_date` date DEFAULT NULL',
+            '`comment` text',
+            "`users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Evaluateur'",
+            '`date_creation` timestamp NULL DEFAULT NULL',
+            '`date_mod` timestamp NULL DEFAULT NULL',
+            'PRIMARY KEY (`id`)'
+        );
+        foreach (self::KEYS as $key) {
+            $columns[] = "KEY `{$key}` (`{$key}`)";
+        }
+        $DB->doQuery('CREATE TABLE `' . self::TABLE . '` (' . implode(', ', $columns)
+            . ") ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
     }
 
     public static function migrate(Migration $migration): void
