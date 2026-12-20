@@ -17,7 +17,8 @@ foreach (['A', 'B'] as $suffix) {
         ]);
         $import = (int) $DB->insertId();
         $DB->insert('glpi_plugin_grcmanager_iacfindings', $pair + [
-            'finding_key' => hash('sha256', 'iac-constat-' . $suffix), 'rule_id' => 'f81d63d2-c5d7-43a4-a5b5-66717a41c895',
+            'finding_key' => hash('sha256', 'iac-constat-' . $suffix),
+            'rule_id' => 'f81d63d2-c5d7-43a4-a5b5-66717a41c895',
             'title' => 'Constat IaC securite ' . $suffix, 'severity' => 'high', 'file_path' => 'infra/main.tf',
             'resource' => 'exemple_' . strtolower($suffix), 'line' => 12, 'status' => 'open',
             'first_seen' => date('Y-m-d H:i:s'), 'last_seen' => date('Y-m-d H:i:s'),

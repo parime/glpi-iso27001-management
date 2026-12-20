@@ -901,8 +901,9 @@ class CodeSecurity extends CommonGLPI
         $data = self::data();
         $all = self::alertsOf($id);
         // Issue #1447 : les constats d'infrastructure as code ont leur propre cadre dans l'onglet.
-        $alerts = array_values(array_filter($all, static fn (array $a): bool => $a['category'] !== IacScan::CATEGORY));
-        $iacAlerts = array_values(array_filter($all, static fn (array $a): bool => $a['category'] === IacScan::CATEGORY));
+        $isIac = static fn (array $a): bool => $a['category'] === IacScan::CATEGORY;
+        $alerts = array_values(array_filter($all, static fn (array $a): bool => !$isIac($a)));
+        $iacAlerts = array_values(array_filter($all, $isIac));
         $repository = $data['repositories'][$id] ?? null;
         $profile = ApplicationSecurity::getForAppliance($id);
 

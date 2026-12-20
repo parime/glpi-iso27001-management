@@ -183,7 +183,8 @@ final class IacScanParser
             }
             if ($out['scan_date'] === '') {
                 $invocation = is_array($run['invocations'][0] ?? null) ? $run['invocations'][0] : [];
-                $out['scan_date'] = self::date((string) ($invocation['startTimeUtc'] ?? $invocation['endTimeUtc'] ?? ''));
+                $start = $invocation['startTimeUtc'] ?? $invocation['endTimeUtc'] ?? '';
+                $out['scan_date'] = self::date(is_string($start) ? $start : '');
             }
             $rules = is_array($driver['rules'] ?? null) ? array_values($driver['rules']) : [];
             $rulesById = [];
@@ -222,7 +223,8 @@ final class IacScanParser
                 $key = $fingerprint !== ''
                     ? IacScanRules::key([$ruleId, $fingerprint])
                     : IacScanRules::key([$ruleId, $file, (string) $line, $message]);
-                if (!self::add($out, [
+                if (
+                    !self::add($out, [
                     'key'      => $key,
                     'rule_id'  => $ruleId,
                     'title'    => $title,
@@ -232,7 +234,8 @@ final class IacScanParser
                     'line'     => $line,
                     'message'  => $message !== $title ? $message : '',
                     'url'      => self::url($rule['helpUri'] ?? ''),
-                ])) {
+                    ])
+                ) {
                     return $out;
                 }
             }
@@ -324,7 +327,8 @@ final class IacScanParser
                 $key = $similarity !== ''
                     ? IacScanRules::key([$ruleId, $similarity])
                     : IacScanRules::key([$ruleId, $path, (string) $line, self::text($file['search_key'] ?? '', 255)]);
-                if (!self::add($out, [
+                if (
+                    !self::add($out, [
                     'key'      => $key,
                     'rule_id'  => $ruleId,
                     'title'    => $title,
@@ -334,7 +338,8 @@ final class IacScanParser
                     'line'     => $line,
                     'message'  => self::text($file['actual_value'] ?? '', 255),
                     'url'      => $url,
-                ])) {
+                    ])
+                ) {
                     return $out;
                 }
             }
@@ -378,7 +383,8 @@ final class IacScanParser
                 $key = IacScanRules::key([
                     $ruleId, $target, $resource !== '' ? $resource : (string) $line, $resource !== '' ? '' : $message,
                 ]);
-                if (!self::add($out, [
+                if (
+                    !self::add($out, [
                     'key'      => $key,
                     'rule_id'  => $ruleId,
                     'title'    => self::text($misconf['Title'] ?? $ruleId, 255),
@@ -388,7 +394,8 @@ final class IacScanParser
                     'line'     => $line,
                     'message'  => $message,
                     'url'      => self::url($misconf['PrimaryURL'] ?? ''),
-                ])) {
+                    ])
+                ) {
                     return $out;
                 }
             }

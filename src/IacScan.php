@@ -211,7 +211,10 @@ final class IacScan
 
         /** @var array<string, array{id: int, status: string}> $known */
         $known = [];
-        foreach ($DB->request(['SELECT' => ['id', 'finding_key', 'status'], 'FROM' => IacScanTables::FINDINGS, 'WHERE' => $pair]) as $row) {
+        $rows = $DB->request([
+            'SELECT' => ['id', 'finding_key', 'status'], 'FROM' => IacScanTables::FINDINGS, 'WHERE' => $pair,
+        ]);
+        foreach ($rows as $row) {
             $known[(string) $row['finding_key']] = ['id' => (int) $row['id'], 'status' => (string) $row['status']];
         }
         $byKey = [];
@@ -303,7 +306,9 @@ final class IacScan
         }
         $DB->delete(IacScanTables::FINDINGS, $pair);
         $DB->delete(IacScanTables::IMPORTS, $pair);
-        AuditLog::record('purge', CodeSecurity::class, $appliancesId, 0, 'success', ['kind' => 'iac', 'tool' => $pair['tool']]);
+        AuditLog::record('purge', CodeSecurity::class, $appliancesId, 0, 'success', [
+            'kind' => 'iac', 'tool' => $pair['tool'],
+        ]);
         CodeSecurity::reset();
 
         return true;
@@ -399,8 +404,8 @@ final class IacScan
                 'application'     => $applications[$id] ?? '',
                 'application_url' => Appliance::getFormURLWithID($id),
                 'tool_info'       => self::toolInfo((string) $row['tool'], (string) $row['tool_label']),
-                'scan_label'      => $row['scan_date'] !== null ? (string) Html::convDateTime((string) $row['scan_date']) : '',
-                'import_label'    => $row['date_import'] !== null ? (string) Html::convDateTime((string) $row['date_import']) : '',
+                'scan_label'      => self::dateLabel($row['scan_date'], true),
+                'import_label'    => self::dateLabel($row['date_import'], true),
             ];
         }
 
@@ -439,12 +444,21 @@ final class IacScan
                 'severity'        => (string) $row['severity'],
                 'file_path'       => (string) $row['file_path'],
                 'resource'        => (string) $row['resource'],
-                'first_label'     => $row['first_seen'] !== null ? (string) Html::convDate((string) $row['first_seen']) : '',
-                'fixed_label'     => $row['date_fixed'] !== null ? (string) Html::convDate((string) $row['date_fixed']) : '',
+                'first_label'     => self::dateLabel($row['first_seen'], false),
+                'fixed_label'     => self::dateLabel($row['date_fixed'], false),
             ];
         }
 
         return $out;
+    }
+
+    private static function dateLabel(mixed $date, bool $withTime): string
+    {
+        if ($date === null || $date === '') {
+            return '';
+        }
+
+        return $withTime ? (string) Html::convDateTime((string) $date) : (string) Html::convDate((string) $date);
     }
 
     /**

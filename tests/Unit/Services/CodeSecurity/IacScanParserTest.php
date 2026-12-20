@@ -156,7 +156,10 @@ final class IacScanParserTest extends TestCase
     {
         $sarif = static fn (array $results, array $rules = []): string => (string) json_encode([
             'version' => '2.1.0',
-            'runs'    => [['tool' => ['driver' => ['name' => 'Example scanner', 'rules' => $rules]], 'results' => $results]],
+            'runs'    => [[
+                'tool'    => ['driver' => ['name' => 'Example scanner', 'rules' => $rules]],
+                'results' => $results,
+            ]],
         ]);
         $parsed = Parser::parse($sarif([
             ['ruleId' => 'R1', 'kind' => 'pass', 'message' => ['text' => 'ok']],
@@ -177,7 +180,9 @@ final class IacScanParserTest extends TestCase
         $at = static fn (int $line): string => $sarif([[
             'ruleId' => 'R6', 'level' => 'error', 'message' => ['text' => 'x'],
             'partialFingerprints' => ['primaryLocationLineHash/v1' => 'abc123'],
-            'locations' => [['physicalLocation' => ['artifactLocation' => ['uri' => 'a.tf'], 'region' => ['startLine' => $line]]]],
+            'locations' => [['physicalLocation' => [
+                'artifactLocation' => ['uri' => 'a.tf'], 'region' => ['startLine' => $line],
+            ]]],
         ]]);
         $this->assertSame(Parser::parse($at(1))['findings'][0]['key'], Parser::parse($at(9))['findings'][0]['key']);
     }
@@ -227,7 +232,10 @@ final class IacScanParserTest extends TestCase
         $this->assertSame('critical', Rules::fromName('CRITICAL'));
 
         $changes = Rules::reconcile(
-            ['a' => Rules::STATUS_OPEN, 'b' => Rules::STATUS_OPEN, 'c' => Rules::STATUS_FIXED, 'd' => Rules::STATUS_FIXED],
+            [
+                'a' => Rules::STATUS_OPEN, 'b' => Rules::STATUS_OPEN,
+                'c' => Rules::STATUS_FIXED, 'd' => Rules::STATUS_FIXED,
+            ],
             ['a', 'c', 'e', 'e']
         );
         $this->assertSame(['e'], $changes['new']);

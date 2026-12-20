@@ -132,7 +132,10 @@ final class IacScanTest extends GrcmanagerIntegrationTestCase
         // Classés : gravité d'abord (aucun secret ici).
         $this->assertSame('high', $alerts[0]['severity']);
         // Le rapport de Trivy date de 2021 : ses constats dépassent leur échéance.
-        $trivy = array_values(array_filter($alerts, static fn (array $a): bool => $a['provider'] === IacScanParser::TOOL_TRIVY));
+        $trivy = array_values(array_filter(
+            $alerts,
+            static fn (array $a): bool => $a['provider'] === IacScanParser::TOOL_TRIVY
+        ));
         $this->assertTrue($trivy[0]['overdue']);
         $this->assertTrue(CodeSecurity::pageData()['readings']);
 
@@ -164,7 +167,8 @@ final class IacScanTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, $result['new']);
         $this->assertSame(1, $result['still']);
         $this->assertSame(1, $result['fixed']);
-        $this->assertSame(1, countElementsInTable(IacScanTables::FINDINGS, ['appliances_id' => $app, 'status' => 'fixed']));
+        $fixed = ['appliances_id' => $app, 'status' => 'fixed'];
+        $this->assertSame(1, countElementsInTable(IacScanTables::FINDINGS, $fixed));
         $alerts = $this->iacAlerts();
         $this->assertCount(1, $alerts);
         $this->assertFalse($alerts[0]['iac_new']);
@@ -173,7 +177,8 @@ final class IacScanTest extends GrcmanagerIntegrationTestCase
         // Un rapport plus ancien que le dernier est refusé.
         $data['end'] = '2024-02-20T10:00:00Z';
         $data['scan_id'] = 'older';
-        $this->assertSame('older', IacScan::importFile($app, $this->file((string) json_encode($data)), 'old.json')['error']);
+        $older = IacScan::importFile($app, $this->file((string) json_encode($data)), 'old.json');
+        $this->assertSame('older', $older['error']);
 
         // Le constat revient : réapparu, une seule ligne en base.
         $data['queries'][0]['files'][] = $removed;
@@ -182,7 +187,7 @@ final class IacScanTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(1, $result['reopened']);
         $this->assertSame(1, $result['still']);
         $this->assertSame(2, countElementsInTable(IacScanTables::FINDINGS, ['appliances_id' => $app]));
-        $this->assertSame(0, countElementsInTable(IacScanTables::FINDINGS, ['appliances_id' => $app, 'status' => 'fixed']));
+        $this->assertSame(0, countElementsInTable(IacScanTables::FINDINGS, $fixed));
 
         // Un autre outil ne touche pas aux constats de KICS.
         IacScan::importFile($app, self::FIXTURES . 'checkov.sarif', 'checkov.sarif');
@@ -194,9 +199,11 @@ final class IacScanTest extends GrcmanagerIntegrationTestCase
         $app = $this->apps['portal'];
         $hidden = $this->apps['hidden'];
         // Application d'une entité non active : refusée.
-        $this->assertSame('application', IacScan::importFile($hidden, self::FIXTURES . 'kics.json', 'kics.json')['error']);
+        $kics = self::FIXTURES . 'kics.json';
+        $this->assertSame('application', IacScan::importFile($hidden, $kics, 'kics.json')['error']);
         $this->assertSame('application', IacScan::importFile(0, self::FIXTURES . 'kics.json', 'kics.json')['error']);
-        $this->assertSame(IacScanParser::ERROR_FORMAT, IacScan::importFile($app, $this->file('{"a": 1}'), 'x.json')['error']);
+        $other = IacScan::importFile($app, $this->file('{"a": 1}'), 'x.json');
+        $this->assertSame(IacScanParser::ERROR_FORMAT, $other['error']);
         $this->assertSame(0, countElementsInTable(IacScanTables::IMPORTS, ['appliances_id' => [$app, $hidden]]));
 
         $this->assertSame('', IacScan::importFile($app, self::FIXTURES . 'trivy-config.json', 'trivy.json')['error']);
