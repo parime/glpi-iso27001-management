@@ -126,12 +126,12 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
     private function csv(): string
     {
         return "host;last success;status;job\n"
-            . $this->host('srv-ok') . '.exemple.test;' . self::at(4) . ";Success;Serveurs\n"
-            . $this->host('srv-ancien') . ';' . self::at(30) . ";Success;Serveurs\n"
-            . $this->host('srv-echec') . ';' . self::at(10) . ";Failed;Serveurs\n"
+            . $this->host('srv-ok') . '.exemple.test;' . self::at(4) . ";Success;LotSrv\n"
+            . $this->host('srv-ancien') . ';' . self::at(30) . ";Success;LotSrv\n"
+            . $this->host('srv-echec') . ';' . self::at(10) . ";Failed;LotSrv\n"
             . $this->host('poste-paie') . ';' . self::at(6) . ";Success;Postes\n"
-            . 'inconnu-' . $this->suffix . ';' . self::at(1) . ";Success;Serveurs\n"
-            . $this->host('srv-cache') . ';' . self::at(1) . ";Success;Serveurs\n";
+            . 'inconnu-' . $this->suffix . ';' . self::at(1) . ";Success;LotSrv\n"
+            . $this->host('srv-cache') . ';' . self::at(1) . ";Success;LotSrv\n";
     }
 
     /**
@@ -158,7 +158,7 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         $ok = $this->row($this->pc['server_ok']);
         $this->assertSame(Rules::STATUS_OK, $ok['status'], 'Nom court rapproché, 4 h pour 48 h admises.');
         $this->assertSame(Rules::LIMIT_DEFAULT, $ok['limit_origin']);
-        $this->assertSame('Serveurs', $ok['job']);
+        $this->assertSame('LotSrv', $ok['job']);
 
         $old = $this->row($this->pc['server_old']);
         $this->assertSame(Rules::STATUS_TOO_OLD, $old['status'], '30 h pour le RPO de 12 h du processus.');

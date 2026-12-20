@@ -7,6 +7,64 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.114.0] - 2026-12-20
+
+### Added
+
+- **Historique des exécutions de sauvegarde** (issue #1637, mesures A.8.13 et A.5.30). Chaque
+  import de la couverture des sauvegardes (fichier CSV, dossier surveillé, lecture de Veeam) garde
+  désormais, en plus de la dernière photographie, une ligne par exécution : date, début, durée et
+  taille quand l'outil les donne, résultat, outil et travail. Rejouer le même export n'ajoute rien.
+  Le lien « Historique des exécutions » de chaque actif ouvre la liste chronologique, avec le
+  résultat en badge de couleur ; la vue Sécurité 360° y mène aussi. L'état de l'actif et
+  l'indicateur de risque restent calculés sur la dernière photographie. Conservation réglable dans
+  la configuration du plugin (onglet Parc, 365 jours par défaut), purge après chaque import et par
+  l'action automatique `backupcoverageimport`. Mêmes droits que la page.
+- **Surface d'intégration** : nouvelle lecture stable `BackupCoverage::assetBackupRuns()`
+  (exécutions d'un actif, droits appliqués par la méthode), documentée dans `docs/INTEGRATION.md`
+  et couverte par le test de contrat.
+
+- **Catégorie de processus métier** (issue #1644, suite de #1637 et #1634). Nouvel intitulé
+  « Catégorie de processus », commun aux entités, géré depuis Configuration > Plugins > GRC Manager,
+  onglet Risques et incidents (ajout, modification, suppression, nombre de processus par
+  catégorie). Champ facultatif sur le processus métier, colonne de la liste et de la
+  recherche. Le plan de continuité (PDF) range les processus par catégorie, l'export CSV a une
+  colonne de la catégorie, et la couverture des sauvegardes donne une synthèse par catégorie des
+  processus qui utilisent les actifs. Même droit que les processus (continuité d'activité). Les
+  processus existants restent sans catégorie.
+
+- **Profils de sauvegarde attendus par type d'actif** (issue #1646, mesure A.8.13, suite de #1637).
+  Dans la configuration du plugin, onglet **Parc**, cadre **Profils de sauvegarde attendus par type
+  d'actif**, chaque profil écrit la politique de sauvegarde d'une famille d'actifs (serveurs, postes,
+  matériels réseau ou tous), éventuellement d'un type d'ordinateur de GLPI et des seuls actifs
+  critiques : fréquence attendue des sauvegardes et des tests de restauration (vérifiées par GLPI),
+  rétention, nombre de copies, copie hors site, hors ligne ou immuable et chiffrement (déclarés,
+  affichés comme tels). Chaque actif suit le profil le plus précis qui le vise. La page **Couverture
+  des sauvegardes** montre les profils, le nombre d'actifs conformes, en écart et sans profil, la
+  liste des actifs en écart (sauvegarde moins fréquente que le profil, test de restauration absent,
+  trop ancien ou en échec) et, sous l'état de chaque actif, un badge « conforme » ou ses écarts. Les
+  profils et les écarts figurent dans la preuve de la mesure A.8.13. Rien ne change pour l'état
+  principal des actifs, le taux de couverture ni l'indicateur de risque « Actifs critiques sans
+  sauvegarde récente (%) », toujours calculés sur le RPO, ni pour `BackupCoverage::assetBackupStatus()`.
+  Mêmes droits que les réglages des sauvegardes : rubrique Sécurité du parc et lecture des
+  ordinateurs, modification de la rubrique pour enregistrer les profils.
+
+- **Preuve jointe à un test de reprise** (issue #1647, mesure A.5.30, suite de #1637). Dans l'onglet
+  **Stratégie de reprise** d'un processus métier, une capture ou un journal de restauration se joint
+  au test, à sa saisie ou ensuite (bouton **Joindre**). C'est un document de la GED de GLPI, rangé
+  dans l'entité du processus et lisible seulement par qui voit le processus (droit **Continuité
+  d'activité** et entité), même avec le droit Documents de GLPI. La preuve apparaît dans l'historique
+  des tests de l'actif testé (onglet **Processus métier**), et la preuve des mesures A.8.13 et A.5.30
+  compte les tests récents qui en ont une. Elle se retire seule, et disparaît avec le test. Aucun
+  autre plugin n'écrit ici : un outil tiers peut produire le fichier, l'utilisateur le joint lui-même.
+
+### Changed
+
+- **Surface d'intégration** (`docs/INTEGRATION.md`, issue #1644) : nouvelle classe lisible
+  `BusinessProcessCategory` (champs `id`, `name`, `comment`, droit de la continuité) et nouveau
+  champ stable `plugin_grcmanager_businessprocesscategories_id` de `BusinessProcess` (`0` : sans
+  catégorie). La page ne dit plus qu'aucune catégorie de processus n'existe.
+
 ## [2.113.0] - 2026-12-20
 
 ### Added
