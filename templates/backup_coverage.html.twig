@@ -134,6 +134,9 @@
       </div>
    </div>
 
+   {# Issue #1646 : profils de sauvegarde attendus et actifs en écart. #}
+   {% include '@grcmanager/_backup_profiles_card.html.twig' with {'profiles': profiles} only %}
+
    {# Connecteur Veeam : lecture sur clic ; la connexion se règle dans la configuration (issue #1042). #}
    <div class="card mb-3" id="grc-backup-veeam">
       <div class="card-header">
@@ -307,6 +310,7 @@
                      <td>
                         <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis" title="{{ info.help }}"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
                         {% if row.last_result == 'failed' and row.status != 'failed' %}<div class="small text-danger mt-1"><i class="ti ti-x me-1"></i>{{ __('Last attempt failed', 'grcmanager') }}</div>{% endif %}
+                        {% include '@grcmanager/_backup_profile_badge.html.twig' with {'row': row, 'gap_infos': profiles.gap_infos} only %}
                      </td>
                      <td class="small">
                         {{ row.last_success_label is empty ? '-' : row.last_success_label }}
