@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 
 global $CFG_GLPI;
@@ -99,7 +100,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/software_watch.html.twig',
     'endoflife'      => \GlpiPlugin\Grcmanager\EndOfLife::configData(),
     'eol_config_url' => \GlpiPlugin\Grcmanager\EndOfLife::getConfigURL(),
     'can_edit_eol'   => (bool) Session::haveRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE),
-    'csrf_token'     => Session::getNewCSRFToken(),
+    'csrf_token'     => Csrf::token(),
 ]);
 
 Html::footer();

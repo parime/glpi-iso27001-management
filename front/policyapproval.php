@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyVersion;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
@@ -183,7 +184,7 @@ foreach ($myPending as $row) {
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/policy_approval.html.twig', [
     'my_pending'   => $rows,
     'action'       => $selfUrl,
-    'csrf_token'   => Session::getNewCSRFToken(),
+    'csrf_token'   => Csrf::token(),
     'policies_url' => $canRead ? Policy::getSearchURL() : '',
 ]);
 
