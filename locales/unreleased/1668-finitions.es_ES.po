@@ -4,3 +4,6 @@ msgstr ""
 
 msgid "Component"
 msgstr "Componente"
+
+msgid "Remove all licence rules? Every licence will then follow the status of licences without a rule."
+msgstr "¿Quitar todas las reglas de licencia? Cada licencia seguirá entonces el estado de las licencias sin regla."

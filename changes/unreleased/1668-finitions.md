@@ -12,3 +12,5 @@
 - **Mise à jour depuis une ancienne version** : l'installation s'arrêtait sur « Unknown column
   'origin' in glpi_plugin_grcmanager_parkcves » quand la base précédait à la fois #1620 et la colonne
   `origin` des CVE du parc ; la colonne `origin` est maintenant ajoutée avant `platforms`.
+- **Règles de licences SBOM** (issue #1668, suite de #1446) : le bouton **Retirer toutes les
+  règles** demande désormais une confirmation, comme les autres suppressions du plugin.
