@@ -82,7 +82,8 @@ final class SupplierQualityRulesTest extends TestCase
         $this->assertSame([], Rules::errors('2026-01-01', self::TODAY, $rated, 'approved', '', null));
         $this->assertSame(['date'], Rules::errors(null, self::TODAY, $rated, 'approved', '', null));
         $this->assertSame(['date'], Rules::errors('2026-03-11', self::TODAY, $rated, 'approved', '', null));
-        $this->assertSame(['criteria'], Rules::errors(self::TODAY, self::TODAY, ['conformity' => 0], 'approved', '', null));
+        $none = ['conformity' => 0];
+        $this->assertSame(['criteria'], Rules::errors(self::TODAY, self::TODAY, $none, 'approved', '', null));
         $this->assertSame(['decision'], Rules::errors(self::TODAY, self::TODAY, $rated, '', '', null));
         $this->assertSame(['justification'], Rules::errors(self::TODAY, self::TODAY, $rated, 'conditional', ' ', null));
         $this->assertSame(['justification'], Rules::errors(self::TODAY, self::TODAY, $rated, 'rejected', '', null));

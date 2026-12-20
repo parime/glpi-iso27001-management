@@ -213,7 +213,8 @@ final class SupplierQualityEvaluationTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveentities'] = [$entityA, $entityB];
         $_SESSION['glpiactiveentities_string'] = self::entitiesString([$entityA, $entityB]);
         $rows = SupplierQualityEvaluation::supplierList();
-        $this->assertSame([Rules::STATUS_OVERDUE, Rules::STATUS_DUE_SOON], array_column($rows, 'status'), 'Retard en tete.');
+        $statuses = array_column($rows, 'status');
+        $this->assertSame([Rules::STATUS_OVERDUE, Rules::STATUS_DUE_SOON], $statuses, 'Retard en tete.');
         $this->assertSame(1, SupplierQualityEvaluation::counts($rows)[Rules::STATUS_DUE_SOON]);
         $this->assertCount(1, SupplierQualityEvaluation::supplierList(Rules::STATUS_DUE_SOON));
 
@@ -231,7 +232,8 @@ final class SupplierQualityEvaluationTest extends GrcmanagerIntegrationTestCase
 
         // Fournisseur supprimé définitivement : ses évaluations disparaissent.
         $this->assertTrue((new Supplier())->delete(['id' => (int) $inB->getID()], true));
-        $this->assertSame(0, countElementsInTable(SupplierQualityTables::TABLE, ['suppliers_id' => (int) $inB->getID()]));
+        $left = countElementsInTable(SupplierQualityTables::TABLE, ['suppliers_id' => (int) $inB->getID()]);
+        $this->assertSame(0, $left);
         $this->assertCount(1, SupplierQualityEvaluation::supplierList());
     }
 }

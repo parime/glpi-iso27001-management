@@ -432,10 +432,16 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
     public static function criterionHelp(): array
     {
         return [
-            'conformity'     => __('Deliveries that meet the order and the specifications, without rework.', 'grcmanager'),
+            'conformity'     => __(
+                'Deliveries that meet the order and the specifications, without rework.',
+                'grcmanager'
+            ),
             'delivery'       => __('Deadlines and quantities kept.', 'grcmanager'),
             'responsiveness' => __('Quick answers, one contact person, information given in time.', 'grcmanager'),
-            'complaints'     => __('Complaints and nonconformities handled quickly, with lasting corrections.', 'grcmanager'),
+            'complaints'     => __(
+                'Complaints and nonconformities handled quickly, with lasting corrections.',
+                'grcmanager'
+            ),
             'quality_system' => __('ISO 9001 certificate or equivalent, own controls before delivery.', 'grcmanager'),
         ];
     }
