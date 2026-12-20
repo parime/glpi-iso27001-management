@@ -83,6 +83,45 @@
       {% endfor %}
    </div>
 
+   {# Issue #1644 : couverture par catégorie des processus métier qui utilisent les actifs. #}
+   {% if category_groups is not empty %}
+      <div class="card mb-3" id="grc-backup-categories">
+         <div class="card-header">
+            <h2 class="card-title h3"><i class="ti ti-category-2 me-2"></i>{{ __('Coverage by business process category', 'grcmanager') }}</h2>
+         </div>
+         <div class="card-body">
+            <p class="text-muted small">{{ __('An asset counts in the category of each business process that uses it (Dependencies tab of the process).', 'grcmanager') }}</p>
+            <div class="table-responsive">
+               <table class="table table-sm table-hover align-middle">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ _n('Business process category', 'Business process categories', 1, 'grcmanager') }}</th>
+                        <th scope="col" class="text-end">{{ __('Assets concerned', 'grcmanager') }}</th>
+                        <th scope="col" class="text-end">{{ __('Assets concerned with a recent backup', 'grcmanager') }}</th>
+                        {% for code, info in infos %}
+                           <th scope="col" class="text-end">{{ info.label }}</th>
+                        {% endfor %}
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for group in category_groups %}
+                        {% set group_color = _self.rate_color(group.summary.rate) %}
+                        <tr>
+                           <td>{% if group.id > 0 %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-category-2 me-1"></i>{{ group.name }}</span>{% else %}<span class="text-muted">{{ __('No category or no business process', 'grcmanager') }}</span>{% endif %}</td>
+                           <td class="text-end">{{ group.summary.total }}</td>
+                           <td class="text-end"><span class="badge bg-{{ group_color }}-subtle text-{{ group_color }}-emphasis">{{ group.summary.rate is null ? '-' : group.summary.rate ~ ' %' }}</span></td>
+                           {% for code, info in infos %}
+                              <td class="text-end">{{ group.summary[code] }}</td>
+                           {% endfor %}
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+      </div>
+   {% endif %}
+
    {# Réglages : ils se règlent dans la configuration (issue #1042) ; ici, leur rappel. #}
    <div class="card mb-3" id="grc-backup-settings">
       <div class="card-header">

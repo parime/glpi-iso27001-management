@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use CommonDBTM;
 use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\BusinessProcess;
+use GlpiPlugin\Grcmanager\BusinessProcessCategory;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
@@ -55,6 +56,7 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         Control::class              => 'plugin_grcmanager_control',
         ControlTest::class          => 'plugin_grcmanager_control',
         BusinessProcess::class      => 'plugin_grcmanager_continuity',
+        BusinessProcessCategory::class => 'plugin_grcmanager_continuity',
         ComplianceObligation::class => 'plugin_grcmanager_organisation',
         Objective::class            => 'plugin_grcmanager_improvement',
     ];
@@ -67,8 +69,9 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         ControlTest::class          => ['id', 'plugin_grcmanager_controls_id', 'test_date', 'result'],
         BusinessProcess::class      => [
             'id', 'entities_id', 'name', 'users_id', 'groups_id', 'businesscriticities_id',
-            'mtpd_hours', 'rto_hours', 'rpo_hours',
+            'plugin_grcmanager_businessprocesscategories_id', 'mtpd_hours', 'rto_hours', 'rpo_hours',
         ],
+        BusinessProcessCategory::class => ['id', 'name', 'comment'],
         ComplianceObligation::class => ['id', 'entities_id', 'title'],
         Objective::class            => ['id', 'entities_id', 'title'],
     ];
@@ -254,19 +257,28 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         }
     }
 
-    public function testBusinessProcessHasNoCategoryYet(): void
+    public function testBusinessProcessCategoryIsTheOnlyDocumentedGrouping(): void
     {
         global $DB;
 
-        // Les pages disent qu'aucun type ni catégorie de processus n'existe : une telle colonne doit
-        // être ajoutée à la surface documentée en même temps que dans le schéma.
+        // Issue #1644 : la catégorie de processus est documentée ; toute autre colonne de type ou de
+        // catégorie doit être ajoutée à la surface documentée en même temps que dans le schéma.
+        $documented = self::FIELDS[BusinessProcess::class];
         foreach (array_keys($DB->listFields(BusinessProcess::getTable())) as $column) {
+            if (in_array($column, $documented, true)) {
+                continue;
+            }
             $this->assertDoesNotMatchRegularExpression(
                 '/type|categor/i',
                 (string) $column,
                 'Nouvelle colonne ' . $column . ' sur les processus métier.' . self::hint(self::PAGES[0])
             );
         }
+        $this->assertSame(
+            BusinessProcessCategory::PROCESS_FIELD,
+            getForeignKeyFieldForTable(BusinessProcessCategory::getTable()),
+            'Clé de la catégorie des processus changée.' . self::hint(self::PAGES[0])
+        );
     }
 
     public function testRightsDecideWhatAThirdPartyCanRead(): void

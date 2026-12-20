@@ -1,0 +1,49 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "An asset counts in the category of each business process that uses it (Dependencies tab of the process)."
+msgstr "Zasób liczy się w kategorii każdego procesu biznesowego, który z niego korzysta (karta Zależności procesu)."
+
+msgid "Business process category \"%s\" added."
+msgstr "Dodano kategorię procesu biznesowego „%s”."
+
+msgid "Coverage by business process category"
+msgstr "Pokrycie według kategorii procesu biznesowego"
+
+msgid "New category"
+msgstr "Nowa kategoria"
+
+msgid "No category or no business process"
+msgstr "Bez kategorii lub bez procesu biznesowego"
+
+msgid "No category yet."
+msgstr "Brak kategorii."
+
+msgid "No category"
+msgstr "Bez kategorii"
+
+msgid "Optional categories (for example core, support or management processes) to group the business processes in their list, in the business continuity plan and in the backup coverage. Choose the category on each process."
+msgstr "Opcjonalne kategorie (na przykład procesy podstawowe, pomocnicze lub zarządcze) do grupowania procesów biznesowych na ich liście, w planie ciągłości działania i w pokryciu kopii zapasowych. Wybierz kategorię w każdym procesie."
+
+msgid "Optional. Groups the processes in the business continuity plan and the backup coverage. The list is set in Setup > Plugins > GRC Manager, \"Risks and incidents\" tab."
+msgstr "Opcjonalne. Grupuje procesy w planie ciągłości działania i w pokryciu kopii zapasowych. Listę ustawia się w Konfiguracja > Wtyczki > GRC Manager, karta „Ryzyka i incydenty”."
+
+msgid "The category name is required."
+msgstr "Nazwa kategorii jest wymagana."
+
+msgid "Business process category"
+msgid_plural "Business process categories"
+msgstr[0] "Kategoria procesu biznesowego"
+msgstr[1] "Kategorie procesów biznesowych"
+msgstr[2] "Kategorii procesów biznesowych"
+
+msgid "Business process category \"%s\" saved."
+msgstr "Zapisano kategorię procesu biznesowego „%s”."
+
+msgid "Business process category \"%s\" deleted."
+msgstr "Usunięto kategorię procesu biznesowego „%s”."
+
+msgid "Delete this category? Its business processes will have no category."
+msgstr "Usunąć tę kategorię? Jej procesy biznesowe nie będą miały kategorii."
