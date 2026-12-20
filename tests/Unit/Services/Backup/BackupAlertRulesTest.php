@@ -40,7 +40,7 @@ final class BackupAlertRulesTest extends TestCase
         return $values + [
             'key' => $key, 'itemtype' => 'Computer', 'id' => (int) $id, 'entities_id' => 1, 'name' => 'srv-' . $id,
             'critical' => false, 'last_success' => '2026-06-14 02:00:00', 'age_hours' => 34,
-            'profile_id' => 1, 'profile_name' => 'Serveurs', 'profile_max_age_hours' => 24,
+            'profile_id' => 1, 'profile_name' => 'ProfilSrv', 'profile_max_age_hours' => 24,
             'profile_gaps' => [BackupProfileRules::GAP_FREQUENCY],
         ];
     }
@@ -66,7 +66,7 @@ final class BackupAlertRulesTest extends TestCase
         self::assertSame(BackupProfileRules::GAP_NO_BACKUP, $overdue['Computer:2']['gap']);
         self::assertSame('', $overdue['Computer:2']['last_success']);
         self::assertSame(24, $overdue['Computer:1']['max_age_hours']);
-        self::assertSame('Serveurs', $overdue['Computer:1']['profile']);
+        self::assertSame('ProfilSrv', $overdue['Computer:1']['profile']);
     }
 
     public function testALateBackupIsReportedOnceUntilItIsResolved(): void
