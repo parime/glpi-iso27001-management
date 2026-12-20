@@ -1,0 +1,181 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1507 (lot 7) : onglet « Qualité » d'un fournisseur (ISO 9001, 8.4) : évaluations sur les critères
+   qualité, décision (approuvé, sous conditions, non approuvé) et prochaine réévaluation. Proposé
+   seulement avec ISO 9001 active. Voir GlpiPlugin\Grcmanager\SupplierQualityEvaluation::tabData(). #}
+{% macro hidden(suppliers_id) %}
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   <input type="hidden" name="suppliers_id" value="{{ suppliers_id }}">
+{% endmacro %}
+
+<div id="grc-supplier-quality-tab">
+   <div class="alert alert-info mb-3">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Control of external providers (ISO 9001, clause 8.4): evaluate this supplier on quality criteria before choosing it, then re-evaluate it regularly. The decision and its conditions are kept as evidence.', 'grcmanager') }}
+      <a href="{{ list_url }}" class="ms-1">{{ __('Evaluated suppliers', 'grcmanager') }}</a>
+      {% if security_url %}
+         <div class="small mt-1"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('The security evaluation of this supplier (questionnaires, supplier risks) stays in its Security tab.', 'grcmanager') }} <a href="{{ security_url }}">{{ __('Security', 'grcmanager') }}</a></div>
+      {% endif %}
+   </div>
+
+   <div class="row row-cards mb-3">
+      <div class="col-sm-6 col-lg-4">
+         <div class="card card-sm"><div class="card-body d-flex align-items-center">
+            <span class="badge bg-{{ status_style.color }}-subtle text-{{ status_style.color }}-emphasis me-2 fs-3"><i class="ti {{ status_style.icon }}" aria-hidden="true"></i></span>
+            <div>
+               <div class="fw-bold" id="grc-supplier-quality-status">{{ status_label }}</div>
+               <div class="small text-muted">
+                  {% if last is not null and last.next_review %}
+                     {{ __('%1$s: %2$s', 'grcmanager')|format(__('Next re-evaluation', 'grcmanager'), last.next_review|formatted_date) }}
+                  {% elseif last is null %}
+                     {{ __('Record a first evaluation below.', 'grcmanager') }}
+                  {% endif %}
+               </div>
+            </div>
+         </div></div>
+      </div>
+      {% if last is not null %}
+         <div class="col-sm-6 col-lg-4">
+            <div class="card card-sm"><div class="card-body d-flex align-items-center">
+               <span class="badge bg-{{ last.decision_style.color }}-subtle text-{{ last.decision_style.color }}-emphasis me-2 fs-3"><i class="ti {{ last.decision_style.icon }}" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold" id="grc-supplier-quality-decision">{{ last.decision_label }}</div>
+                  <div class="small text-muted">{{ __('%1$s: %2$s', 'grcmanager')|format(__('Last evaluation', 'grcmanager'), last.date|formatted_date) }}</div>
+               </div>
+            </div></div>
+         </div>
+         <div class="col-sm-6 col-lg-4">
+            <div class="card card-sm"><div class="card-body d-flex align-items-center">
+               <span class="badge bg-secondary-subtle text-secondary-emphasis me-2 fs-3"><i class="ti ti-chart-bar" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold" id="grc-supplier-quality-score">{{ last.score is null ? '-' : last.score ~ ' %' }}</div>
+                  <div class="small text-muted">{{ __('Score', 'grcmanager') }}</div>
+               </div>
+            </div></div>
+         </div>
+      {% endif %}
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Quality evaluations', 'grcmanager') }}</h3></div>
+      {% if evaluations is empty %}
+         <div class="card-body"><p class="text-muted mb-0">{{ __('This supplier has not been evaluated on quality yet.', 'grcmanager') }}</p></div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table mb-0" id="grc-supplier-quality-evaluations">
+               <thead>
+                  <tr>
+                     <th>{{ __('Date') }}</th>
+                     {% for key, label in criteria %}<th class="small" title="{{ label }}">{{ label }}</th>{% endfor %}
+                     <th>{{ __('Score', 'grcmanager') }}</th>
+                     <th>{{ __('Decision', 'grcmanager') }}</th>
+                     <th>{{ __('Next re-evaluation', 'grcmanager') }}</th>
+                     <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for evaluation in evaluations %}
+                     <tr>
+                        <td>{{ evaluation.date|formatted_date }}<div class="text-muted small">{{ evaluation.kind_label }}{% if evaluation.by %}, {{ evaluation.by }}{% endif %}</div></td>
+                        {% for key, label in criteria %}
+                           <td>{{ evaluation.scores[key] > 0 ? evaluation.scores[key] ~ ' / 4' : '-' }}</td>
+                        {% endfor %}
+                        <td>{{ evaluation.score is null ? '-' : evaluation.score ~ ' %' }}</td>
+                        <td>
+                           <span class="badge bg-{{ evaluation.decision_style.color }}-subtle text-{{ evaluation.decision_style.color }}-emphasis"><i class="ti {{ evaluation.decision_style.icon }} me-1" aria-hidden="true"></i>{{ evaluation.decision_label }}</span>
+                           {% if evaluation.justification %}<div class="small">{{ evaluation.justification|nl2br }}</div>{% endif %}
+                           {% if evaluation.comment %}<div class="small text-muted">{{ evaluation.comment|nl2br }}</div>{% endif %}
+                        </td>
+                        <td>{{ evaluation.next_review ? evaluation.next_review|formatted_date : '-' }}</td>
+                        <td class="text-end text-nowrap">
+                           {% if can_delete[evaluation.id] ?? false %}
+                              <form method="post" action="{{ action }}" class="d-inline">
+                                 {{ _self.hidden(suppliers_id) }}
+                                 <input type="hidden" name="id" value="{{ evaluation.id }}">
+                                 <button type="submit" name="purge_evaluation" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this evaluation', 'grcmanager') }}" aria-label="{{ __('Remove this evaluation', 'grcmanager') }}" onclick="return confirm('{{ __('Remove this evaluation? It is deleted for good.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {% if can_edit %}
+      <div class="card" id="grc-supplier-quality-form">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Evaluate this supplier on quality', 'grcmanager') }}</h3></div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}">
+               {{ _self.hidden(suppliers_id) }}
+               <div class="row g-2">
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-supplier-quality-kind">{{ __('Type') }}</label>
+                     <select class="form-select" name="kind" id="grc-supplier-quality-kind">
+                        {% for key, label in kinds %}<option value="{{ key }}"{% if (last is null and key == 'selection') or (last is not null and key == 'periodic') %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                     </select>
+                  </div>
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-supplier-quality-date">{{ __('Date') }}</label>
+                     <input type="date" class="form-control" name="evaluation_date" id="grc-supplier-quality-date" value="{{ today }}" max="{{ today }}" required>
+                  </div>
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-supplier-quality-review">{{ __('Next re-evaluation', 'grcmanager') }}</label>
+                     <input type="date" class="form-control" name="next_review_date" id="grc-supplier-quality-review" value="{{ default_review }}">
+                     <div class="form-hint">{{ __('Empty: one year after the evaluation.', 'grcmanager') }}</div>
+                  </div>
+               </div>
+
+               <fieldset class="mt-3">
+                  <legend class="form-label fw-bold">{{ __('Quality criteria', 'grcmanager') }}</legend>
+                  <div class="row g-2">
+                     {% for key, label in criteria %}
+                        <div class="col-md-6 col-lg-4">
+                           <label class="form-label" for="grc-supplier-quality-{{ key }}">{{ label }}</label>
+                           <select class="form-select" name="criteria[{{ key }}]" id="grc-supplier-quality-{{ key }}">
+                              {% for value, text in scale %}<option value="{{ value }}">{{ text }}</option>{% endfor %}
+                           </select>
+                           <div class="form-hint">{{ criteria_help[key] }}</div>
+                        </div>
+                     {% endfor %}
+                  </div>
+                  <div class="form-hint mt-1">{{ __('The score is the average of the rated criteria. As a guide: from %1$d %% approved, from %2$d %% approved with conditions, below not approved. You take the decision.', 'grcmanager')|format(approved_from, conditional_from) }}</div>
+               </fieldset>
+
+               <div class="row g-2 mt-2">
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-supplier-quality-decision-input">{{ __('Decision', 'grcmanager') }}</label>
+                     <select class="form-select" name="decision" id="grc-supplier-quality-decision-input" required>
+                        <option value="">-----</option>
+                        {% for key, label in decisions %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                     </select>
+                  </div>
+                  <div class="col-md-8">
+                     <label class="form-label" for="grc-supplier-quality-justification">{{ __('Conditions or reason', 'grcmanager') }}</label>
+                     <textarea class="form-control" name="justification" id="grc-supplier-quality-justification" rows="2"></textarea>
+                     <div class="form-hint">{{ __('Required unless the supplier is approved: the conditions to meet, or why it is not approved.', 'grcmanager') }}</div>
+                  </div>
+                  <div class="col-12">
+                     <label class="form-label" for="grc-supplier-quality-comment">{{ __('Comments') }}</label>
+                     <textarea class="form-control" name="comment" id="grc-supplier-quality-comment" rows="2"></textarea>
+                  </div>
+               </div>
+               <button type="submit" name="add_evaluation" value="1" class="btn btn-primary mt-2"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Record the evaluation', 'grcmanager') }}</button>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+</div>
