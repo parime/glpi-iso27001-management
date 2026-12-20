@@ -26,3 +26,9 @@ mesurés tiennent les objectifs. Il faut le droit **Continuité d'activité** du
 7. Sur la fiche d'un élément (serveur, application...), l'onglet **Processus métier** liste les
    tests de reprise qui l'ont couvert. La liste des types se règle dans **Configuration > GRC
    Manager**, encadré **Types d'exercice de reprise**.
+8. Joignez la **preuve** d'un test : une capture d'écran ou le journal de restauration de l'outil
+   de sauvegarde, avec le champ **Preuve (facultative)** à la saisie, ou ensuite avec le bouton
+   **Joindre** de la colonne **Preuve**. Le fichier devient un document de GLPI, lisible seulement
+   par qui voit le processus ; il apparaît aussi dans l'onglet **Processus métier** de l'élément
+   testé, et la preuve de la mesure A.5.30 compte les tests récents qui en ont une. Supprimer le
+   test supprime sa preuve.
