@@ -965,6 +965,24 @@ class BackupCoverage extends CommonGLPI
         return round($summary['uncovered'] * 100 / $summary['total'], 1);
     }
 
+    /**
+     * Issue #1637 : actifs concernés avec leur état sur un périmètre d'entités, sans session (tâche
+     * automatique de l'alerte des sauvegardes en retard). Null quand aucun outil de sauvegarde n'a
+     * encore été importé dans ce périmètre : rien à comparer.
+     *
+     * @param list<int> $perimeter
+     * @return list<array<string, mixed>>|null
+     */
+    public static function rowsForPerimeter(array $perimeter): ?array
+    {
+        if ($perimeter === []) {
+            return null;
+        }
+        $data = self::compute($perimeter);
+
+        return $data['sources'] === [] ? null : $data['assets'];
+    }
+
     // ------------------------------------------------------------------ Import et connecteur.
 
     /**
