@@ -150,6 +150,28 @@ class CodeSecurity extends CommonGLPI
     }
 
     /**
+     * Familles des alertes listées : celles des forges, et (#1447) l'infrastructure as code importée,
+     * qui n'a pas de colonne dans le tableau des dépôts.
+     *
+     * @return array<string, array{label: string, color: string, icon: string, help: string}>
+     */
+    public static function alertCategoryInfos(): array
+    {
+        return self::categoryInfos() + [
+            IacScan::CATEGORY => [
+                'label' => __('Infrastructure as code', 'grcmanager'),
+                'color' => 'cyan',
+                'icon'  => 'ti ti-building-cog',
+                'help'  => __(
+                    'Misconfiguration found in an infrastructure as code file (Terraform, CloudFormation, '
+                        . 'Kubernetes...) by an imported analysis report',
+                    'grcmanager'
+                ),
+            ],
+        ];
+    }
+
+    /**
      * @return array<string, array{label: string, color: string}>
      */
     public static function severityInfos(): array
@@ -502,6 +524,8 @@ class CodeSecurity extends CommonGLPI
             return $out;
         }
         $ids = array_keys($applications);
+        $days = Rules::policyDays(ParkRemediation::getSettings()['days']);
+        $today = (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'));
         $repositories = ['FROM' => CodeSecurityTables::REPOSITORIES, 'WHERE' => ['appliances_id' => $ids]];
         foreach ($DB->request($repositories) as $row) {
             $id = (int) $row['appliances_id'];
@@ -514,8 +538,6 @@ class CodeSecurity extends CommonGLPI
             ];
             $out['readings'] = $out['readings'] || $row['date_read'] !== null;
         }
-        $days = Rules::policyDays(ParkRemediation::getSettings()['days']);
-        $today = (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'));
         foreach ($DB->request(['FROM' => CodeSecurityTables::ALERTS, 'WHERE' => ['appliances_id' => $ids]]) as $row) {
             $id = (int) $row['appliances_id'];
             $state = Rules::state(
@@ -542,6 +564,20 @@ class CodeSecurity extends CommonGLPI
                 unset($repo);
             }
         }
+        // Issue #1447 : constats ouverts des analyses d'infrastructure as code importées.
+        foreach (IacScan::openAlerts($ids) as $row) {
+            $id = (int) $row['appliances_id'];
+            $state = Rules::state(
+                IacScan::CATEGORY,
+                (string) $row['severity'],
+                '',
+                (string) $row['date_detected'],
+                $today,
+                $days
+            );
+            $out['alerts'][] = $row + $state + ['application' => $applications[$id]['name']];
+        }
+        $out['readings'] = $out['readings'] || IacScan::hasImports($ids);
         usort($out['alerts'], static fn (array $a, array $b): int => Rules::rank($a) <=> Rules::rank($b));
 
         return $out;
@@ -694,6 +730,10 @@ class CodeSecurity extends CommonGLPI
             'secret_detection'         => '',
             default                    => $detail,
         };
+        if (($alert['category'] ?? '') === IacScan::CATEGORY) {
+            // Issue #1447 : outil du rapport importé.
+            $alert['tool_info'] = IacScan::toolInfo((string) $alert['provider']);
+        }
 
         return $alert;
     }
@@ -757,6 +797,7 @@ class CodeSecurity extends CommonGLPI
             'total_alerts'   => count($data['alerts']),
             'without_repository' => self::applicationsWithoutRepository(),
             'categories'     => self::categoryInfos(),
+            'alert_categories' => self::alertCategoryInfos(),
             'severities'     => self::severityInfos(),
             'ages'           => self::ageLabels(),
             'providers'      => self::providerInfos(),
@@ -781,6 +822,36 @@ class CodeSecurity extends CommonGLPI
             'register_url'   => SecureDevelopment::getPageURL(),
             'policy_url'     => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/config.php#grc-remediation-settings',
             'kri_url'        => RiskIndicator::getSearchURL(),
+            'iac'            => self::iacData(null),
+        ];
+    }
+
+    /**
+     * Issue #1447 : cadre des analyses d'infrastructure as code (formulaire d'import, historique,
+     * constats corrigés), pour toutes les applications visibles ou une seule (onglet).
+     *
+     * @return array<string, mixed>
+     */
+    private static function iacData(?int $appliancesId): array
+    {
+        $applications = array_map(
+            static fn (array $app): string => $app['name'],
+            self::visibleApplications(null)
+        );
+        if ($appliancesId !== null) {
+            $applications = array_intersect_key($applications, [$appliancesId => true]);
+        }
+        $canManage = self::canManage();
+
+        return [
+            'history'      => IacScan::history($applications),
+            'fixed'        => IacScan::recentlyFixed($applications),
+            'applications' => $canManage && $appliancesId === null ? IacScan::selectableApplications() : [],
+            'appliance'    => $appliancesId ?? 0,
+            'can_manage'   => $canManage,
+            'max_mb'       => max(1, intdiv(IacScan::maxUploadBytes(), 1024 * 1024)),
+            'action'       => self::getSearchURL(),
+            'severities'   => self::severityInfos(),
         ];
     }
 
@@ -828,7 +899,10 @@ class CodeSecurity extends CommonGLPI
         }
         $id = (int) $item->getID();
         $data = self::data();
-        $alerts = self::alertsOf($id);
+        $all = self::alertsOf($id);
+        // Issue #1447 : les constats d'infrastructure as code ont leur propre cadre dans l'onglet.
+        $alerts = array_values(array_filter($all, static fn (array $a): bool => $a['category'] !== IacScan::CATEGORY));
+        $iacAlerts = array_values(array_filter($all, static fn (array $a): bool => $a['category'] === IacScan::CATEGORY));
         $repository = $data['repositories'][$id] ?? null;
         $profile = ApplicationSecurity::getForAppliance($id);
 
@@ -839,9 +913,13 @@ class CodeSecurity extends CommonGLPI
             'repository'     => $repository !== null ? self::repositoryRows([$id => $repository])[0] : null,
             'repository_url' => (string) ($profile['repository_url'] ?? ''),
             'categories'     => self::categoryInfos(),
+            'alert_categories' => self::alertCategoryInfos(),
             'severities'     => self::severityInfos(),
             'providers'      => self::providerInfos(),
             'page_url'       => self::getSearchURL(),
+            'iac_alerts'     => array_map(self::decorate(...), array_slice($iacAlerts, 0, self::MAX_TAB_ROWS)),
+            'iac_total'      => count($iacAlerts),
+            'iac'            => self::iacData($id),
         ]);
 
         return true;
