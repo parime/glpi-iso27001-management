@@ -133,7 +133,11 @@ final class VirtualizationConnections
         return $names;
     }
 
-    /** Adresse normalisée (vide si absente ou refusée). */
+    /**
+     * Adresse normalisée (vide si absente ou refusée).
+     *
+     * @param array{url: string} $connection
+     */
     public static function baseUrl(array $connection): string
     {
         return Rules::normalizeBaseUrl((string) $connection['url'], Http::allowsPrivateNetworks()) ?? '';
@@ -164,7 +168,7 @@ final class VirtualizationConnections
     /**
      * Entité où sont rangées les lectures de la connexion.
      *
-     * @param Connection $connection
+     * @param array{use_common_entity: bool, entities_id: int} $connection
      */
     public static function entityOf(array $connection): int
     {
