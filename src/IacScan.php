@@ -521,7 +521,7 @@ final class IacScan
             $DB->request([
                 'SELECT' => ['id', 'name'],
                 'FROM'   => 'glpi_appliances',
-                'WHERE'  => ['is_deleted' => 0, 'is_template' => 0]
+                'WHERE'  => ['is_deleted' => 0]
                     + getEntitiesRestrictCriteria('glpi_appliances', '', '', true),
                 'ORDER'  => 'name',
                 'LIMIT'  => self::MAX_APPLICATIONS,
