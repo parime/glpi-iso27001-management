@@ -685,21 +685,23 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         ) {
             return false;
         }
+        // Droit de modifier de la rubrique en plus de l'entité : canUpdateItem() ne vérifie que l'entité.
+        $canEdit = (bool) BusinessProcess::canUpdate() && $item->canUpdateItem();
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_recovery.html.twig', [
             'item'      => $item,
             'strategy'  => self::strategy($item),
             'issues'    => BusinessProcess::getIssueLabels(),
             'durations' => BusinessProcess::getDurationOptions(),
-            'exercises' => $item->canUpdateItem() ? self::exerciseChoices() : [],
+            'exercises' => $canEdit ? self::exerciseChoices() : [],
             // Issue #733 : type d'exercice, élément concerné et fréquence de test.
-            'types'     => $item->canUpdateItem() ? self::typeChoices() : [],
-            'assets'    => $item->canUpdateItem() ? self::assetChoices($item) : [],
+            'types'     => $canEdit ? self::typeChoices() : [],
+            'assets'    => $canEdit ? self::assetChoices($item) : [],
             'due_labels' => self::dueLabels(),
             'result_labels' => self::resultLabels(),
             'max_frequency' => RecoveryExerciseRules::MAX_FREQUENCY_MONTHS,
-            'can_edit'  => $item->canUpdateItem(),
+            'can_edit'  => $canEdit,
             // Issue #1647 : preuve jointe à un test (mêmes droits que l'onglet Documents).
-            'can_attach' => $item->canUpdateItem() && (bool) Document::canCreate(),
+            'can_attach' => $canEdit && (bool) Document::canCreate(),
             'max_upload' => Document::getMaxUploadSize(),
             'process_url' => BusinessProcess::getFormURL(),
             'form_url'  => self::getFormURL(),
@@ -848,15 +850,13 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         $this->history(Log::HISTORY_ADD_SUBITEM);
     }
 
-    public function pre_purgeItem()
+    public function cleanDBonPurge()
     {
         // Issue #1647 : la preuve disparaît avec le test (le document seul, s'il n'est lié à rien
         // d'autre ; sinon seulement son lien vers le test).
         foreach (self::evidenceLinks((int) $this->getID()) as $link) {
             self::removeEvidenceLink($link);
         }
-
-        return true;
     }
 
     public function post_purgeItem()
