@@ -45,6 +45,7 @@ use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Training\MantraConfig;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
+use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
 
 /**
  * Issue #1513 : blocs de réglages des connecteurs (onglet Connecteurs de la configuration du plugin).
@@ -141,7 +142,9 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
                 MantraConnectorBlock::class         => ['save_mantra' => '1', 'mantra_client_secret' => $secret],
                 ZabbixConnectorBlock::class         => ['save_zabbix' => '1', 'zabbix_api_token' => $secret],
                 UptimeKumaConnectorBlock::class     => ['save_uptimekuma' => '1', 'uptimekuma_api_key' => $secret],
-                VirtualizationConnectorBlock::class => ['save_proxmox' => '1', 'proxmox_token_secret' => $secret],
+                VirtualizationConnectorBlock::class => [
+                    'add_virt_connection' => '1', 'virt_source' => 'proxmox', 'virt_secret' => $secret,
+                ],
                 LogApiConnectorBlock::class         => ['save_logapi' => '1', 'logapi_platform' => 'graylog'],
                 CodeHostingConnectorBlock::class    => ['save_codesecurity' => '1', 'codesecurity_github_token' => 'x'],
                 BitwardenConnectorBlock::class      => ['save_bitwarden' => '1', 'bitwarden_secret' => $secret],
@@ -275,36 +278,52 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
 
     public function testVirtualizationConnectionsCheckTheProxmoxTokenId(): void
     {
+        foreach (VirtualizationConnections::all() as $connection) {
+            VirtualizationConnections::delete($connection['id']);
+        }
         $result = $this->submit(VirtualizationConnectorBlock::class, [
-            'save_proxmox'         => '1',
-            'proxmox_url_host'     => 'pve.example.test',
-            'proxmox_url_port'     => '8006',
-            'proxmox_token_id'     => 'grc@pve!lecture',
-            'proxmox_token_secret' => 'proxmox-secret-fictif',
-            'proxmox_verify_tls'   => '1',
+            'add_virt_connection' => '1',
+            'virt_source'         => 'proxmox',
+            'virt_name'           => 'Proxmox site A',
+            'virt_url_host'       => 'pve.example.test',
+            'virt_url_port'       => '8006',
+            'virt_identity'       => 'grc@pve!lecture',
+            'virt_secret'         => 'proxmox-secret-fictif',
+            'virt_verify_tls'     => '1',
         ]);
         self::assertSame(0, $result['errors']);
-        self::assertSame('https://pve.example.test:8006', VirtualizationConfig::rawUrl('proxmox'));
-        self::assertSame('grc@pve!lecture', VirtualizationConfig::proxmoxTokenId());
-        self::assertTrue(VirtualizationConfig::verifyTls('proxmox'));
-        self::assertTrue(VirtualizationConfig::isConfigured('proxmox'));
-        $this->assertEncrypted(VirtualizationConfig::PROXMOX_SECRET_KEY, 'proxmox-secret-fictif');
+        $connections = VirtualizationConnections::all();
+        self::assertCount(1, $connections);
+        $pve = $connections[0];
+        self::assertSame('https://pve.example.test:8006', $pve['url']);
+        self::assertSame('grc@pve!lecture', $pve['identity']);
+        self::assertTrue($pve['verify_tls']);
+        self::assertTrue(VirtualizationConnections::isConfigured($pve));
+        $this->assertSecretEncrypted($pve['id'], 'proxmox-secret-fictif');
 
         $refused = $this->submit(VirtualizationConnectorBlock::class, [
-            'save_proxmox' => '1', 'proxmox_url_host' => 'pve.example.test', 'proxmox_token_id' => 'pas un jeton',
+            'save_virt_connection' => '1', 'virt_connection_id' => (string) $pve['id'],
+            'virt_url_host' => 'pve.example.test', 'virt_identity' => 'pas un jeton',
         ]);
         self::assertSame(1, $refused['errors']);
-        self::assertSame('grc@pve!lecture', VirtualizationConfig::proxmoxTokenId());
+        self::assertSame('grc@pve!lecture', VirtualizationConnections::get($pve['id'])['identity']);
 
         $this->submit(VirtualizationConnectorBlock::class, [
-            'save_vcenter'     => '1',
-            'vcenter_url_host' => 'vcenter.example.test',
-            'vcenter_user'     => 'lecteur@vsphere.local',
-            'vcenter_password' => 'vcenter-secret-fictif',
+            'add_virt_connection' => '1',
+            'virt_source'         => 'vcenter',
+            'virt_url_host'       => 'vcenter.example.test',
+            'virt_identity'       => 'lecteur@vsphere.local',
+            'virt_secret'         => 'vcenter-secret-fictif',
         ]);
-        self::assertSame('lecteur@vsphere.local', VirtualizationConfig::vcenterUser());
-        self::assertFalse(VirtualizationConfig::verifyTls('vcenter'));
-        $this->assertEncrypted(VirtualizationConfig::VCENTER_PASSWORD_KEY, 'vcenter-secret-fictif');
+        $vcenter = array_values(array_filter(
+            VirtualizationConnections::all(),
+            static fn (array $c): bool => $c['source'] === 'vcenter'
+        ))[0];
+        self::assertSame('lecteur@vsphere.local', $vcenter['identity']);
+        self::assertFalse($vcenter['verify_tls']);
+        // Nom par défaut : le produit et le serveur.
+        self::assertSame('vCenter vcenter.example.test', $vcenter['name']);
+        $this->assertSecretEncrypted($vcenter['id'], 'vcenter-secret-fictif');
         self::assertContains('vcenter', VirtualizationConfig::configuredSources());
 
         $this->submit(VirtualizationConnectorBlock::class, [
@@ -316,6 +335,39 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         $html = $this->render(VirtualizationConnectorBlock::template(), VirtualizationConnectorBlock::data());
         self::assertStringNotContainsString('proxmox-secret-fictif', $html);
         self::assertStringNotContainsString('vcenter-secret-fictif', $html);
+        self::assertStringContainsString('name="delete_virt_connection"', $html);
+
+        // Suppression : connexion et lectures, tracée sans secret.
+        $deleted = $this->submit(VirtualizationConnectorBlock::class, [
+            'delete_virt_connection' => '1', 'virt_connection_id' => (string) $vcenter['id'],
+        ]);
+        self::assertSame(0, $deleted['errors']);
+        self::assertNull(VirtualizationConnections::get($vcenter['id']));
+        global $DB;
+        $audit = $DB->request([
+            'SELECT' => ['details'],
+            'FROM'   => \GlpiPlugin\Grcmanager\AuditLog::getTable(),
+            'WHERE'  => ['action' => 'config_change'],
+            'ORDER'  => 'id DESC',
+            'LIMIT'  => 5,
+        ]);
+        foreach ($audit as $row) {
+            self::assertStringNotContainsString('secret-fictif', (string) $row['details']);
+        }
+    }
+
+    private function assertSecretEncrypted(int $id, string $clear): void
+    {
+        global $DB;
+
+        $stored = (string) $DB->request([
+            'SELECT' => ['secret'],
+            'FROM'   => \GlpiPlugin\Grcmanager\Install\VirtualizationTables::CONNECTIONS,
+            'WHERE'  => ['id' => $id],
+        ])->current()['secret'];
+        self::assertNotSame('', $stored);
+        self::assertStringNotContainsString($clear, $stored);
+        self::assertSame($clear, (string) (new \GLPIKey())->decrypt($stored));
     }
 
     public function testLogPlatformsValidateIndexesAndKeepSecrets(): void

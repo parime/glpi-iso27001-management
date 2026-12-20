@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Services\Reconciliation\HostMatchRules;
 use GlpiPlugin\Grcmanager\Services\Virtualization\ProxmoxClient;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VCenterClient;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
+use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
 use Html;
 use Session;
@@ -48,6 +49,9 @@ use Session;
  *   disponibilité, et VM d'un même processus métier ou critiques d'un même cluster concentrées sur
  *   un seul hôte.
  * - L'inventaire natif ESX de GLPI (agent, tâche d'inventaire ESX) n'est pas refait.
+ * - Issue #1635 : plusieurs connexions (serveurs Proxmox VE ou vCenter non liés) ; chaque hôte et
+ *   chaque VM portent leur connexion, si bien qu'une VM de même nom ou de même identifiant sur deux
+ *   serveurs ne remplace pas l'autre. Rapprochement et contrôles couvrent toutes les connexions.
  *
  * Droits : droit du plugin et lecture native des ordinateurs, dans les entités de la session ;
  * modification du plugin pour lire et effacer les lectures. Rien n'est lancé ni modifié dans les
@@ -207,30 +211,13 @@ class Virtualization extends CommonGLPI
     // ------------------------------------------------------------------ Lecture.
 
     /**
-     * Clients des sources configurées.
-     *
-     * @return array<string, ProxmoxClient|VCenterClient>
-     */
-    private static function configuredClients(): array
-    {
-        $clients = [];
-        foreach (VirtualizationConfig::configuredSources() as $source) {
-            $clients[$source] = $source === Rules::SOURCE_VCENTER
-                ? VirtualizationConfig::vcenterClient()
-                : VirtualizationConfig::proxmoxClient();
-        }
-
-        return $clients;
-    }
-
-    /**
-     * Lit chaque hyperviseur et remplace sa photographie précédente dans l'entité des lectures.
-     * Lecture complète seulement : une source en échec garde sa lecture précédente. $automatic :
+     * Lit chaque connexion et remplace sa photographie précédente dans son entité de rangement.
+     * Lecture complète seulement : une connexion en échec garde sa lecture précédente. $automatic :
      * tâche automatique (sans session, pas de contrôle de droits).
      *
-     * @param array<string, ProxmoxClient|VCenterClient>|null $clients source => client (tests)
-     * @return array{error: string, sources: array<string, array{error: string, hosts: int, vms: int,
-     *     truncated: bool}>}
+     * @param array<int, ProxmoxClient|VCenterClient>|null $clients identifiant de connexion => client (tests)
+     * @return array{error: string, sources: array<int, array{name: string, source: string, error: string,
+     *     hosts: int, vms: int, truncated: bool}>}
      */
     public static function read(?array $clients = null, bool $automatic = false): array
     {
@@ -238,30 +225,40 @@ class Virtualization extends CommonGLPI
         if (!$automatic && !self::canManage()) {
             return ['error' => 'rights'] + $result;
         }
-        $clients ??= self::configuredClients();
-        if ($clients === []) {
+        $connections = [];
+        foreach (VirtualizationConnections::configured() as $connection) {
+            $connections[$connection['id']] = $connection;
+        }
+        if ($clients !== null) {
+            $connections = array_intersect_key(
+                array_column(VirtualizationConnections::all(), null, 'id'),
+                $clients
+            );
+        }
+        if ($connections === []) {
             return ['error' => ProxmoxClient::ERROR_CONFIG] + $result;
         }
         $nowDate = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
-        foreach ($clients as $source => $client) {
-            $fetch = $client->fetch();
-            $previous = VirtualizationConfig::lastRead($source);
+        foreach ($connections as $id => $connection) {
+            $fetch = ($clients[$id] ?? VirtualizationConnections::client($connection))->fetch();
+            $previous = VirtualizationConnections::lastRead($id);
+            $answer = ['name' => $connection['name'], 'source' => $connection['source']];
             if ($fetch['error'] !== '' || !$fetch['complete']) {
                 $error = $fetch['error'] !== '' ? $fetch['error'] : ProxmoxClient::ERROR_INVALID;
                 // Le bilan garde la date et les nombres de la dernière lecture réussie.
-                VirtualizationConfig::saveLastRead($source, ['error' => $error, 'failed_at' => $nowDate] + $previous);
-                $result['sources'][$source] = ['error' => $error, 'hosts' => 0, 'vms' => 0, 'truncated' => false];
+                VirtualizationConnections::saveLastRead($id, ['error' => $error, 'failed_at' => $nowDate] + $previous);
+                $result['sources'][$id] = $answer + ['error' => $error, 'hosts' => 0, 'vms' => 0, 'truncated' => false];
                 $result['error'] = $result['error'] !== '' ? $result['error'] : $error;
                 continue;
             }
-            self::store(VirtualizationConfig::entity(), $source, $fetch['hosts'], $fetch['vms'], $nowDate);
-            $result['sources'][$source] = [
+            self::store($connection, $fetch['hosts'], $fetch['vms'], $nowDate);
+            $result['sources'][$id] = $answer + [
                 'error'     => '',
                 'hosts'     => count($fetch['hosts']),
                 'vms'       => count($fetch['vms']),
                 'truncated' => $fetch['truncated'],
             ];
-            VirtualizationConfig::saveLastRead($source, [
+            VirtualizationConnections::saveLastRead($id, [
                 'date'      => $nowDate,
                 'version'   => $fetch['version'],
                 'error'     => '',
@@ -270,10 +267,11 @@ class Virtualization extends CommonGLPI
                 'truncated' => $fetch['truncated'],
             ]);
             AuditLog::record('import', self::class, 0, 0, 'success', [
-                'source' => $automatic ? 'cron' : 'click',
-                'tool'   => $source,
-                'hosts'  => count($fetch['hosts']),
-                'vms'    => count($fetch['vms']),
+                'source'     => $automatic ? 'cron' : 'click',
+                'tool'       => $connection['source'],
+                'connection' => $id,
+                'hosts'      => count($fetch['hosts']),
+                'vms'        => count($fetch['vms']),
             ]);
         }
         self::reset();
@@ -282,21 +280,25 @@ class Virtualization extends CommonGLPI
     }
 
     /**
-     * Remplace la photographie d'une source dans l'entité.
+     * Remplace la photographie d'une connexion (quelle que soit l'entité où elle était rangée).
      *
+     * @param array{id: int, source: string, use_common_entity: bool, entities_id: int} $connection
      * @param list<array<string, mixed>> $hosts
      * @param list<array<string, mixed>> $vms
      */
-    private static function store(int $entity, string $source, array $hosts, array $vms, string $now): void
+    private static function store(array $connection, array $hosts, array $vms, string $now): void
     {
         global $DB;
 
+        $entity = VirtualizationConnections::entityOf($connection);
+        $source = $connection['source'];
+        $link = [VirtualizationTables::CONNECTION_FK => $connection['id']];
         foreach ([VirtualizationTables::HOSTS, VirtualizationTables::VMS] as $table) {
-            $DB->delete($table, ['entities_id' => $entity, 'source' => $source]);
+            $DB->delete($table, $link);
         }
         $cut = static fn (mixed $value, int $length = 255): string => mb_substr((string) $value, 0, $length);
         foreach ($hosts as $host) {
-            $DB->insert(VirtualizationTables::HOSTS, [
+            $DB->insert(VirtualizationTables::HOSTS, $link + [
                 'entities_id'  => $entity,
                 'is_recursive' => 1,
                 'source'       => $source,
@@ -309,7 +311,7 @@ class Virtualization extends CommonGLPI
             ]);
         }
         foreach ($vms as $vm) {
-            $DB->insert(VirtualizationTables::VMS, [
+            $DB->insert(VirtualizationTables::VMS, $link + [
                 'entities_id'          => $entity,
                 'is_recursive'         => 1,
                 'source'               => $source,
@@ -335,17 +337,29 @@ class Virtualization extends CommonGLPI
     }
 
     /**
-     * Efface les lectures de l'entité des lectures (rien n'est changé dans les hyperviseurs).
+     * Efface les lectures des entités de rangement accessibles (entité commune et entités propres
+     * des connexions ; rien n'est changé dans les hyperviseurs).
      */
     public static function clear(): bool
     {
         global $DB;
 
-        if (!self::canManage() || !Session::haveAccessToEntity(VirtualizationConfig::entity())) {
+        if (!self::canManage()) {
+            return false;
+        }
+        $entities = [VirtualizationConfig::entity()];
+        foreach (VirtualizationConnections::all() as $connection) {
+            $entities[] = VirtualizationConnections::entityOf($connection);
+        }
+        $entities = array_values(array_filter(
+            array_unique($entities),
+            static fn (int $entity): bool => (bool) Session::haveAccessToEntity($entity)
+        ));
+        if ($entities === []) {
             return false;
         }
         foreach ([VirtualizationTables::HOSTS, VirtualizationTables::VMS] as $table) {
-            $DB->delete($table, ['entities_id' => VirtualizationConfig::entity()]);
+            $DB->delete($table, ['entities_id' => $entities]);
         }
         AuditLog::record('purge', self::class, 0, 0, 'success', []);
         self::reset();
@@ -566,6 +580,12 @@ class Virtualization extends CommonGLPI
 
         $session = $entities === null;
         $settings = VirtualizationConfig::settings();
+        $connections = VirtualizationConnections::names();
+        // Clé de la connexion d'une ligne : identifiant, ou produit pour une lecture antérieure (#1635).
+        $origin = static fn (array $row): string => (int) $row[VirtualizationTables::CONNECTION_FK] > 0
+            ? (string) (int) $row[VirtualizationTables::CONNECTION_FK] : (string) $row['source'];
+        $label = static fn (array $row): string => $connections[(int) $row[VirtualizationTables::CONNECTION_FK]]['name']
+            ?? (VirtualizationConfig::SOURCE_NAMES[(string) $row['source']] ?? (string) $row['source']);
         $nowDate = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $now = (int) strtotime($nowDate);
         $assets = self::computers($entities);
@@ -607,8 +627,10 @@ class Virtualization extends CommonGLPI
             if ($key === null && !$visible((int) $row['entities_id'])) {
                 continue;
             }
-            $hosts[(string) $row['source'] . '|' . (string) $row['name']] = [
+            $hosts[$origin($row) . '|' . (string) $row['name']] = [
                 'source'      => (string) $row['source'],
+                'origin'      => $origin($row),
+                'source_name' => $label($row),
                 'name'        => (string) $row['name'],
                 'cluster'     => (string) $row['cluster'],
                 'state'       => (string) $row['state'],
@@ -644,6 +666,8 @@ class Virtualization extends CommonGLPI
             $vms[] = [
                 'id'              => (int) $row['id'],
                 'source'          => (string) $row['source'],
+                'origin'          => $origin($row),
+                'source_name'     => $label($row),
                 'key'             => (string) $row['vm_key'],
                 'name'            => (string) $row['name'],
                 'type'            => (string) $row['guest_type'],
@@ -678,39 +702,41 @@ class Virtualization extends CommonGLPI
             $isCritical = $critical[$vm['asset_key']] ?? false;
             $vms[$i]['critical'] = $isCritical;
             $vms[$i]['processes'] = $processes[$vm['asset_key']] ?? [];
-            $hostKey = $vm['source'] . '|' . $vm['host'];
+            $hostKey = $vm['origin'] . '|' . $vm['host'];
             if (isset($hosts[$hostKey])) {
                 $hosts[$hostKey]['vms']++;
                 $hosts[$hostKey]['critical'] += $isCritical ? 1 : 0;
             }
-            $entry = ['key' => $vm['source'] . '|' . $vm['key'], 'host' => $hostKey];
+            $entry = ['key' => $vm['origin'] . '|' . $vm['key'], 'host' => $hostKey];
             foreach ($vms[$i]['processes'] as $process) {
                 $groups['process|' . $process['id'] . '|' . $process['name']][] = $entry;
             }
             if ($isCritical) {
                 $cluster = $vm['cluster'] !== '' ? $vm['cluster'] : $vm['host'];
-                $groups['cluster|' . $vm['source'] . '|' . $cluster][] = $entry;
+                $groups['cluster|' . $vm['origin'] . '|' . $cluster][] = $entry;
             }
         }
         foreach ($vms as $vm) {
-            if ($vm['asset_key'] === null && isset($hosts[$vm['source'] . '|' . $vm['host']])) {
-                $hosts[$vm['source'] . '|' . $vm['host']]['vms']++;
+            if ($vm['asset_key'] === null && isset($hosts[$vm['origin'] . '|' . $vm['host']])) {
+                $hosts[$vm['origin'] . '|' . $vm['host']]['vms']++;
             }
         }
         $names = [];
+        $originNames = [];
         foreach ($vms as $vm) {
-            $names[$vm['source'] . '|' . $vm['key']] = $vm['name'];
+            $names[$vm['origin'] . '|' . $vm['key']] = $vm['name'];
+            $originNames[$vm['origin']] = $vm['source_name'];
         }
         $concentrations = [];
         foreach (Rules::concentrations($groups) as $alert) {
-            [$kind, $first, $label] = explode('|', $alert['group'], 3);
-            [$source, $host] = explode('|', $alert['host'], 2);
+            [$kind, $first, $groupLabel] = explode('|', $alert['group'], 3);
+            [$hostOrigin, $host] = explode('|', $alert['host'], 2);
             $concentrations[] = [
-                'kind'       => $kind,
-                'process_id' => $kind === 'process' ? (int) $first : 0,
-                'label'      => $label,
-                'source'     => $source !== '' ? $source : $first,
-                'host'       => $host,
+                'kind'        => $kind,
+                'process_id'  => $kind === 'process' ? (int) $first : 0,
+                'label'       => $groupLabel,
+                'source_name' => $originNames[$hostOrigin] ?? $hostOrigin,
+                'host'        => $host,
                 'vms'        => array_map(static fn (string $key): string => $names[$key] ?? $key, $alert['vms']),
             ];
         }
@@ -837,10 +863,10 @@ class Virtualization extends CommonGLPI
         }
         $result = self::read(null, true);
         $volume = 0;
-        foreach ($result['sources'] as $source => $answer) {
+        foreach ($result['sources'] as $answer) {
             if ($answer['error'] !== '') {
-                // Code d'erreur seulement : jamais le secret.
-                $task->log($source . ': ' . $answer['error']);
+                // Nom de la connexion et code d'erreur seulement : jamais le secret.
+                $task->log($answer['name'] . ': ' . $answer['error']);
             }
             $volume += $answer['vms'];
         }
@@ -874,7 +900,6 @@ class Virtualization extends CommonGLPI
      */
     private static function decorate(array $vm): array
     {
-        $vm['source_name'] = VirtualizationConfig::SOURCE_NAMES[$vm['source']] ?? $vm['source'];
         $vm['computer_url'] = $vm['computer_id'] > 0 ? Computer::getFormURLWithID((int) $vm['computer_id']) : '';
         $vm['snapshot_label'] = $vm['snapshot_oldest'] !== null
             ? (string) Html::convDateTime(date('Y-m-d H:i:s', (int) $vm['snapshot_oldest'])) : '';
@@ -902,26 +927,25 @@ class Virtualization extends CommonGLPI
         $missing = array_values(array_filter($vms, self::isMissing(...)));
         $old = array_values(array_filter($vms, static fn (array $vm): bool => $vm['snapshot_old']));
         $hosts = array_map(static function (array $host): array {
-            $host['source_name'] = VirtualizationConfig::SOURCE_NAMES[$host['source']] ?? $host['source'];
             $host['computer_url'] = $host['computer_id'] > 0
                 ? Computer::getFormURLWithID((int) $host['computer_id']) : '';
 
             return $host;
         }, $data['hosts']);
         $concentrations = array_map(static function (array $alert): array {
-            $alert['source_name'] = VirtualizationConfig::SOURCE_NAMES[$alert['source']] ?? $alert['source'];
             $alert['url'] = $alert['process_id'] > 0 ? BusinessProcess::getFormURLWithID($alert['process_id']) : '';
 
             return $alert;
         }, $data['concentrations']);
         $sources = [];
-        foreach (Rules::SOURCES as $source) {
-            $last = VirtualizationConfig::lastRead($source);
+        foreach (VirtualizationConnections::all() as $connection) {
+            $last = VirtualizationConnections::lastRead($connection['id']);
             $sources[] = [
-                'name'        => VirtualizationConfig::SOURCE_NAMES[$source],
-                'configured'  => VirtualizationConfig::isConfigured($source),
+                'name'        => $connection['name'],
+                'product'     => VirtualizationConnections::productName($connection['source']),
+                'configured'  => VirtualizationConnections::isConfigured($connection),
                 'date_label'  => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
-                'error_label' => $last['error'] !== '' ? self::errorMessage($last['error'], $source) : '',
+                'error_label' => $last['error'] !== '' ? self::errorMessage($last['error'], $connection['source']) : '',
                 'hosts'       => $last['hosts'],
                 'vms'         => $last['vms'],
                 'truncated'   => $last['truncated'],
@@ -996,12 +1020,12 @@ class Virtualization extends CommonGLPI
         $hostKeys = [];
         foreach ($data['hosts'] as $host) {
             if ($host['asset_key'] === $key) {
-                $hostKeys[$host['source'] . '|' . $host['name']] = true;
+                $hostKeys[$host['origin'] . '|' . $host['name']] = true;
             }
         }
         $guests = array_values(array_filter(
             $data['vms'],
-            static fn (array $vm): bool => isset($hostKeys[$vm['source'] . '|' . $vm['host']])
+            static fn (array $vm): bool => isset($hostKeys[$vm['origin'] . '|' . $vm['host']])
         ));
 
         return [
@@ -1049,8 +1073,8 @@ class Virtualization extends CommonGLPI
             return null;
         }
         $dates = [];
-        foreach (Rules::SOURCES as $source) {
-            $date = VirtualizationConfig::lastRead($source)['date'];
+        foreach (VirtualizationConnections::all() as $connection) {
+            $date = VirtualizationConnections::lastRead($connection['id'])['date'];
             if ($date !== '') {
                 $dates[] = $date;
             }

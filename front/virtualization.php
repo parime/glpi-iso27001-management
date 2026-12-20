@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
 use GlpiPlugin\Grcmanager\Virtualization;
 
 // Issue #840 : virtualisation lue dans Proxmox VE et vCenter (A.5.9, A.8.14). Droit du plugin et lecture
@@ -38,10 +37,15 @@ if (isset($_POST['read_virtualization'])) {
             ERROR
         );
     }
-    foreach ($result['sources'] as $source => $answer) {
+    foreach ($result['sources'] as $answer) {
         if ($answer['error'] !== '') {
+            // Issue #1635 : le nom de la connexion précède le message (plusieurs serveurs possibles).
             Session::addMessageAfterRedirect(
-                htmlescape(Virtualization::errorMessage($answer['error'], $source)),
+                htmlescape(sprintf(
+                    __('%1$s: %2$s', 'grcmanager'),
+                    $answer['name'],
+                    Virtualization::errorMessage($answer['error'], $answer['source'])
+                )),
                 false,
                 ERROR
             );
@@ -49,7 +53,7 @@ if (isset($_POST['read_virtualization'])) {
         }
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             __('%1$s read: %2$d host(s), %3$d VM(s).', 'grcmanager'),
-            VirtualizationConfig::SOURCE_NAMES[$source] ?? $source,
+            $answer['name'],
             $answer['hosts'],
             $answer['vms']
         )), false, $answer['truncated'] ? WARNING : INFO);

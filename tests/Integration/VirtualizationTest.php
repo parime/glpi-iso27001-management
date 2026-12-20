@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Security360\Security360Rules;
 use GlpiPlugin\Grcmanager\Services\Virtualization\ProxmoxClient;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VCenterClient;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
+use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
 use GlpiPlugin\Grcmanager\Virtualization;
 
@@ -45,6 +46,9 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
     private array $computers = [];
 
     private int $process;
+
+    /** Connexion Proxmox VE configurée (issue #1635). */
+    private int $pve;
 
     /** @var array<string, mixed> */
     private array $savedSession;
@@ -90,19 +94,33 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         }
         VirtualizationConfig::saveReading($this->entity, false);
         // Le module n'est actif qu'avec un hyperviseur configuré (la vue 360° et les preuves en dépendent).
-        VirtualizationConfig::saveConnection(
-            Rules::SOURCE_PROXMOX,
-            'https://pve.example.test:8006',
-            'audit@pve!grc',
-            'secret-fictif',
-            false,
-            true
-        );
+        foreach (VirtualizationConnections::all() as $connection) {
+            VirtualizationConnections::delete($connection['id']);
+        }
+        $this->pve = self::connection(Rules::SOURCE_PROXMOX, 'Proxmox site A', 'https://pve.example.test:8006');
         VirtualizationConfig::saveSettings(['snapshot_days' => 7]);
+    }
+
+    private static function connection(string $source, string $name, string $url): int
+    {
+        $saved = VirtualizationConnections::save(0, [
+            'name'       => $name,
+            'source'     => $source,
+            'url'        => $url,
+            'identity'   => $source === Rules::SOURCE_PROXMOX ? 'audit@pve!grc' : 'audit@vsphere.local',
+            'secret'     => 'secret-fictif',
+            'verify_tls' => true,
+        ]);
+        self::assertTrue($saved['saved']);
+
+        return $saved['id'];
     }
 
     protected function tearDown(): void
     {
+        foreach (VirtualizationConnections::all() as $connection) {
+            VirtualizationConnections::delete($connection['id']);
+        }
         foreach ($this->savedSession as $key => $value) {
             $_SESSION[$key] = $value;
         }
@@ -121,9 +139,9 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         );
     }
 
-    private static function proxmox(int $versionStatus = 200): ProxmoxClient
+    private static function proxmox(int $versionStatus = 200, string $fixture = 'proxmox'): ProxmoxClient
     {
-        $answers = self::fixture('proxmox');
+        $answers = self::fixture($fixture);
         $base = 'https://pve.example.test:8006';
 
         return new ProxmoxClient(
@@ -181,45 +199,52 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
 
     public function testModuleIsOnlyActiveOnceAHypervisorIsConfigured(): void
     {
-        VirtualizationConfig::saveConnection(Rules::SOURCE_PROXMOX, '', '', '', true, true);
-        VirtualizationConfig::saveConnection(Rules::SOURCE_VCENTER, '', '', '', true, true);
+        VirtualizationConnections::save($this->pve, ['url' => '', 'identity' => '', 'clear_secret' => true]);
         $this->assertFalse(Virtualization::isEnabled());
         $this->assertFalse(Virtualization::getMenuContent());
         $this->assertSame('', (new Virtualization())->getTabNameForItem(Computer::getById($this->computers['host'])));
 
-        $saved = VirtualizationConfig::saveConnection(
-            Rules::SOURCE_PROXMOX,
-            'https://pve.example.test:8006',
-            'audit@pve!grc',
-            'autre-secret-fictif',
-            false,
-            true
-        );
+        $saved = VirtualizationConnections::save($this->pve, [
+            'name'       => 'Proxmox site A',
+            'url'        => 'https://pve.example.test:8006',
+            'identity'   => 'audit@pve!grc',
+            'secret'     => 'autre-secret-fictif',
+            'verify_tls' => true,
+        ]);
         $this->assertTrue($saved['saved']);
         // Seul le fait que le secret ait changé est journalisé, jamais sa valeur.
-        $this->assertSame('changed', $saved['changes'][VirtualizationConfig::PROXMOX_SECRET_KEY]);
-        $this->assertTrue(VirtualizationConfig::hasSecret(Rules::SOURCE_PROXMOX));
+        $this->assertSame('changed', $saved['changes']['secret']);
+        $this->assertStringNotContainsString('autre-secret-fictif', (string) json_encode($saved));
+        $this->assertTrue(VirtualizationConnections::get($this->pve)['has_secret']);
         $this->assertTrue(Virtualization::isEnabled());
         $this->assertIsArray(Virtualization::getMenuContent());
 
-        $refused = VirtualizationConfig::saveConnection(
-            Rules::SOURCE_PROXMOX,
-            'https://pve.example.test:8006',
-            'jeton-sans-forme',
-            '',
-            false,
-            true
-        );
+        $refused = VirtualizationConnections::save($this->pve, [
+            'url' => 'https://pve.example.test:8006', 'identity' => 'jeton-sans-forme',
+        ]);
         $this->assertFalse($refused['saved']);
+        $this->assertSame(VirtualizationConnections::ERROR_IDENTITY, $refused['error']);
+        // Mêmes contrôles d'adresse qu'avant : identifiants ou paramètres refusés.
+        $this->assertSame(
+            VirtualizationConnections::ERROR_URL,
+            VirtualizationConnections::save($this->pve, ['url' => 'https://user:pw@pve.example.test'])['error']
+        );
+        // Un secret laissé vide garde le secret enregistré.
+        VirtualizationConnections::save($this->pve, [
+            'name' => 'Proxmox site A', 'url' => 'https://pve.example.test:8006', 'identity' => 'audit@pve!grc',
+            'verify_tls' => true,
+        ]);
+        $this->assertTrue(VirtualizationConnections::get($this->pve)['has_secret']);
     }
 
     public function testReadMatchesVmsAndReportsTheGaps(): void
     {
-        $result = Virtualization::read([Rules::SOURCE_PROXMOX => self::proxmox()]);
+        $result = Virtualization::read([$this->pve => self::proxmox()]);
         $this->assertSame('', $result['error']);
         $this->assertSame(
-            ['error' => '', 'hosts' => 2, 'vms' => 4, 'truncated' => false],
-            $result['sources']['proxmox']
+            ['name' => 'Proxmox site A', 'source' => 'proxmox', 'error' => '', 'hosts' => 2, 'vms' => 4,
+                'truncated' => false],
+            $result['sources'][$this->pve]
         );
         $this->assertSame(4, countElementsInTable(VirtualizationTables::VMS, ['entities_id' => $this->entity]));
 
@@ -269,11 +294,11 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
 
     public function testFailedReadKeepsThePreviousOne(): void
     {
-        Virtualization::read([Rules::SOURCE_PROXMOX => self::proxmox()]);
-        $failed = Virtualization::read([Rules::SOURCE_PROXMOX => self::proxmox(401)]);
+        Virtualization::read([$this->pve => self::proxmox()]);
+        $failed = Virtualization::read([$this->pve => self::proxmox(401)]);
         $this->assertSame(ProxmoxClient::ERROR_UNAUTHORIZED, $failed['error']);
         $this->assertSame(4, countElementsInTable(VirtualizationTables::VMS, ['entities_id' => $this->entity]));
-        $last = VirtualizationConfig::lastRead(Rules::SOURCE_PROXMOX);
+        $last = VirtualizationConnections::lastRead($this->pve);
         $this->assertSame(ProxmoxClient::ERROR_UNAUTHORIZED, $last['error']);
         $this->assertSame(4, $last['vms']);
         $this->assertNotSame('', Virtualization::errorMessage($last['error'], Rules::SOURCE_PROXMOX));
@@ -281,18 +306,19 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
 
     public function testBothSourcesAreReadAndKeptApart(): void
     {
+        $vcenter = self::connection(Rules::SOURCE_VCENTER, 'vCenter siège', 'https://vcenter.example.test');
         $result = Virtualization::read([
-            Rules::SOURCE_PROXMOX => self::proxmox(),
-            Rules::SOURCE_VCENTER => self::vcenter(),
+            $this->pve => self::proxmox(),
+            $vcenter   => self::vcenter(),
         ]);
         $this->assertSame('', $result['error']);
-        $this->assertSame(3, $result['sources']['vcenter']['vms']);
+        $this->assertSame(3, $result['sources'][$vcenter]['vms']);
         $this->assertSame(7, countElementsInTable(VirtualizationTables::VMS, ['entities_id' => $this->entity]));
         // Trois VM vCenter sans ordinateur, plus web-01.
         $this->assertSame(4, Virtualization::summary()['missing']);
 
         // Une nouvelle lecture d'une source ne touche pas l'autre.
-        Virtualization::read([Rules::SOURCE_PROXMOX => self::proxmox()]);
+        Virtualization::read([$this->pve => self::proxmox()]);
         $this->assertSame(3, countElementsInTable(VirtualizationTables::VMS, [
             'entities_id' => $this->entity, 'source' => Rules::SOURCE_VCENTER,
         ]));
@@ -305,7 +331,7 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
 
     public function testEvidenceAndClear(): void
     {
-        Virtualization::read([Rules::SOURCE_PROXMOX => self::proxmox()]);
+        Virtualization::read([$this->pve => self::proxmox()]);
         $evidence = Virtualization::evidence('A.8.14');
         $this->assertIsArray($evidence);
         $this->assertSame(1, $evidence['critical_no_ha']);
@@ -314,5 +340,136 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(Virtualization::clear());
         $this->assertSame(0, countElementsInTable(VirtualizationTables::VMS, ['entities_id' => $this->entity]));
         $this->assertFalse(Virtualization::pageData()['readings']);
+    }
+
+    /**
+     * Issue #1635 : deux serveurs Proxmox VE autonomes ont chacun une VM 100 ; la lecture de l'un ne
+     * remplace pas celle de l'autre, et le rapprochement et les instantanés couvrent les deux.
+     */
+    public function testTwoProxmoxServersAreKeptApart(): void
+    {
+        $siteB = self::connection(Rules::SOURCE_PROXMOX, 'Proxmox site B', 'https://pve-b.example.test:8006');
+        $result = Virtualization::read([
+            $this->pve => self::proxmox(),
+            $siteB     => self::proxmox(200, 'proxmox-site-b'),
+        ]);
+        $this->assertSame('', $result['error']);
+        $this->assertSame(1, $result['sources'][$siteB]['vms']);
+        $this->assertSame(2, countElementsInTable(VirtualizationTables::VMS, ['vm_key' => 'qemu/100']));
+        $this->assertSame(1, countElementsInTable(VirtualizationTables::VMS, [
+            VirtualizationTables::CONNECTION_FK => $siteB,
+        ]));
+
+        // Une nouvelle lecture du site A ne touche pas le site B.
+        Virtualization::read([$this->pve => self::proxmox()]);
+        $this->assertSame(1, countElementsInTable(VirtualizationTables::VMS, [
+            VirtualizationTables::CONNECTION_FK => $siteB,
+        ]));
+
+        $page = Virtualization::pageData();
+        $names = array_column($page['vms'], 'source_name', 'name');
+        $this->assertSame('Proxmox site A', $names['erp-app']);
+        $this->assertSame('Proxmox site B', $names['compta-app']);
+        // compta-app : sans ordinateur et avec un instantané ancien, comme web-01 et erp-app du site A.
+        $this->assertEqualsCanonicalizing(['web-01', 'compta-app'], array_column($page['missing'], 'name'));
+        $this->assertEqualsCanonicalizing(['erp-app', 'compta-app'], array_column($page['old_snapshots'], 'name'));
+        $this->assertCount(2, $page['sources']);
+        $this->assertSame(1, VirtualizationConnections::lastRead($siteB)['vms']);
+    }
+
+    /** Issue #1635 : entité de rangement propre à une connexion, sinon l'entité commune. */
+    public function testConnectionEntityDefaultsToTheCommonOne(): void
+    {
+        $child = $this->createTestEntity($this->entity, 'PhpUnitDemo Virtualisation site B ' . random_int(1000, 9999));
+        $siteB = self::connection(Rules::SOURCE_PROXMOX, 'Proxmox site B', 'https://pve-b.example.test:8006');
+        $this->assertSame($this->entity, VirtualizationConnections::entityOf(VirtualizationConnections::get($siteB)));
+        $saved = VirtualizationConnections::save($siteB, [
+            'name' => 'Proxmox site B', 'url' => 'https://pve-b.example.test:8006', 'identity' => 'audit@pve!grc',
+            'verify_tls' => true, 'use_common_entity' => false, 'entities_id' => $child,
+        ]);
+        $this->assertSame($child, $saved['changes']['entities_id']);
+        Virtualization::read([$siteB => self::proxmox(200, 'proxmox-site-b')]);
+        $this->assertSame(1, countElementsInTable(VirtualizationTables::VMS, [
+            VirtualizationTables::CONNECTION_FK => $siteB, 'entities_id' => $child,
+        ]));
+    }
+
+    /** Issue #1635 : supprimer une connexion purge ses lectures, pas celles des autres. */
+    public function testDeletingAConnectionPurgesItsReadings(): void
+    {
+        $siteB = self::connection(Rules::SOURCE_PROXMOX, 'Proxmox site B', 'https://pve-b.example.test:8006');
+        Virtualization::read([$this->pve => self::proxmox(), $siteB => self::proxmox(200, 'proxmox-site-b')]);
+        $deleted = VirtualizationConnections::delete($siteB);
+        $this->assertTrue($deleted['deleted']);
+        $this->assertSame(1, $deleted['vms']);
+        $this->assertSame(1, $deleted['hosts']);
+        $this->assertNull(VirtualizationConnections::get($siteB));
+        $this->assertSame(0, countElementsInTable(VirtualizationTables::VMS, [
+            VirtualizationTables::CONNECTION_FK => $siteB,
+        ]));
+        $this->assertSame(4, countElementsInTable(VirtualizationTables::VMS, [
+            VirtualizationTables::CONNECTION_FK => $this->pve,
+        ]));
+    }
+
+    /**
+     * Issue #1635 : les anciens réglages uniques deviennent la première connexion, secret chiffré
+     * recopié tel quel, bilan repris et lectures existantes rattachées ; puis ils sont supprimés.
+     */
+    public function testLegacySettingsBecomeTheFirstConnection(): void
+    {
+        global $DB;
+
+        VirtualizationConnections::delete($this->pve);
+        $encrypted = (string) (new \GLPIKey())->encrypt('secret-fictif-ancien');
+        \Config::setConfigurationValues(VirtualizationConfig::CONTEXT, [
+            VirtualizationConfig::PROXMOX_URL_KEY      => 'https://pve-ancien.example.test:8006',
+            VirtualizationConfig::PROXMOX_TOKEN_ID_KEY => 'audit@pve!ancien',
+            VirtualizationConfig::PROXMOX_VERIFY_KEY   => '0',
+            VirtualizationConfig::LAST_READ_KEY        => json_encode(['proxmox' => [
+                'date' => '2026-01-05 10:00:00', 'error' => '', 'hosts' => 1, 'vms' => 1,
+            ]]),
+        ]);
+        // Valeur déjà chiffrée, comme GLPI l'enregistre pour une configuration sécurisée.
+        $DB->update('glpi_configs', ['value' => $encrypted], [
+            'context' => VirtualizationConfig::CONTEXT, 'name' => VirtualizationConfig::PROXMOX_SECRET_KEY,
+        ]);
+        if (countElementsInTable('glpi_configs', ['name' => VirtualizationConfig::PROXMOX_SECRET_KEY]) === 0) {
+            $DB->insert('glpi_configs', [
+                'context' => VirtualizationConfig::CONTEXT,
+                'name'    => VirtualizationConfig::PROXMOX_SECRET_KEY,
+                'value'   => $encrypted,
+            ]);
+        }
+        $DB->insert(VirtualizationTables::VMS, [
+            'entities_id' => $this->entity, 'source' => 'proxmox', 'vm_key' => 'qemu/777', 'name' => 'vm-ancienne',
+        ]);
+
+        VirtualizationConnections::migrateLegacySettings();
+
+        $connections = VirtualizationConnections::all();
+        $this->assertCount(1, $connections);
+        $first = $connections[0];
+        $this->assertSame('proxmox', $first['source']);
+        $this->assertSame('https://pve-ancien.example.test:8006', $first['url']);
+        $this->assertSame('audit@pve!ancien', $first['identity']);
+        $this->assertTrue($first['has_secret']);
+        $this->assertFalse($first['verify_tls']);
+        $this->assertTrue($first['use_common_entity']);
+        $this->assertSame(1, VirtualizationConnections::lastRead($first['id'])['vms']);
+        // Secret recopié chiffré, sans être déchiffré ni rechiffré.
+        $this->assertSame($encrypted, (string) $DB->request([
+            'SELECT' => ['secret'], 'FROM' => VirtualizationTables::CONNECTIONS, 'WHERE' => ['id' => $first['id']],
+        ])->current()['secret']);
+        $this->assertSame(1, countElementsInTable(VirtualizationTables::VMS, [
+            'vm_key' => 'qemu/777', VirtualizationTables::CONNECTION_FK => $first['id'],
+        ]));
+        $this->assertSame([], \Config::getConfigurationValues(VirtualizationConfig::CONTEXT, [
+            VirtualizationConfig::PROXMOX_URL_KEY, VirtualizationConfig::PROXMOX_SECRET_KEY,
+            VirtualizationConfig::LAST_READ_KEY,
+        ]));
+        // Rejouable : rien de plus à la deuxième passe.
+        VirtualizationConnections::migrateLegacySettings();
+        $this->assertCount(1, VirtualizationConnections::all());
     }
 }
