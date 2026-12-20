@@ -39,7 +39,7 @@
                      {% if issue.licenses %}
                         {% for d in issue.details %}
                            <span class="badge bg-{{ license.colors[d.status] }}-subtle text-{{ license.colors[d.status] }}-emphasis me-1" title="{{ license.statuses[d.status] }}">{{ d.text }}</span>
-                           {% if not d.known %}<span class="text-muted">({{ __('not in the SPDX list', 'grcmanager') }})</span>{% endif %}
+                           {% if not d.known and not d.invalid %}<span class="text-muted">({{ __('not in the SPDX list', 'grcmanager') }})</span>{% endif %}
                            {% if d.deprecated %}<span class="text-muted">({{ __('deprecated identifier', 'grcmanager') }})</span>{% endif %}
                         {% endfor %}
                         {% if issue.invalid %}<div class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Not a valid SPDX expression: %s', 'grcmanager')|format(issue.licenses) }}</div>{% endif %}

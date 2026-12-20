@@ -136,7 +136,7 @@ final class LicensePolicyRules
      *
      * @param array{default: string, rules: array<string, string>} $policy
      * @return array{status: string, invalid: bool, licenses: list<array{text: string, status: string,
-     *     known: bool, deprecated: bool, rule: bool}>}
+     *     known: bool, deprecated: bool, rule: bool, invalid: bool}>}
      */
     public static function evaluate(string $licenses, array $policy): array
     {
@@ -162,7 +162,7 @@ final class LicensePolicyRules
                 $invalid = true;
                 $statuses[] = self::REVIEW;
                 $leaves[] = ['text' => mb_substr($part, 0, 120), 'status' => self::REVIEW, 'known' => false,
-                    'deprecated' => false, 'rule' => false];
+                    'deprecated' => false, 'rule' => false, 'invalid' => true];
                 continue;
             }
             $statuses[] = self::node($tree, $index, $policy['default'], $leaves);
@@ -178,7 +178,8 @@ final class LicensePolicyRules
     /**
      * @param array<string, mixed> $node
      * @param array<string, string> $index
-     * @param list<array{text: string, status: string, known: bool, deprecated: bool, rule: bool}> $leaves
+     * @param list<array{text: string, status: string, known: bool, deprecated: bool, rule: bool,
+     *     invalid: bool}> $leaves
      */
     private static function node(array $node, array $index, string $default, array &$leaves): string
     {
@@ -194,6 +195,7 @@ final class LicensePolicyRules
                 'known'      => (bool) $node['known'] || (bool) $node['ref'],
                 'deprecated' => (bool) $node['known'] && SpdxLicenseList::isDeprecated($base),
                 'rule'       => $rule !== null,
+                'invalid'    => false,
             ];
 
             return $status;
