@@ -103,13 +103,17 @@ final class BackupRunRules
             $seconds = (int) $value;
         } elseif (preg_match('/^(\d{1,4}):([0-5]\d)(?::([0-5]\d))?$/', $value, $m) === 1) {
             $seconds = (int) $m[1] * 3600 + (int) $m[2] * 60 + (int) ($m[3] ?? 0);
-        } elseif (preg_match('/^p(?:(\d+)d)?t?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)(?:\.\d+)?s)?$/', $value, $m) === 1
-            && $value !== 'p' && $value !== 'pt') {
+        } elseif (
+            !in_array($value, ['p', 'pt'], true)
+            && preg_match('/^p(?:(\d+)d)?t?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)(?:\.\d+)?s)?$/', $value, $m) === 1
+        ) {
             $seconds = (int) ($m[1] ?? 0) * 86400 + (int) ($m[2] ?? 0) * 3600 + (int) ($m[3] ?? 0) * 60
                 + (int) ($m[4] ?? 0);
         } elseif (preg_match_all('/(\d+)\s*(j|d|h|min|mn|m|sec|s)\b/u', $value, $all, PREG_SET_ORDER) > 0) {
             $seconds = 0;
-            $units = ['j' => 86400, 'd' => 86400, 'h' => 3600, 'min' => 60, 'mn' => 60, 'm' => 60, 'sec' => 1, 's' => 1];
+            $units = [
+                'j' => 86400, 'd' => 86400, 'h' => 3600, 'min' => 60, 'mn' => 60, 'm' => 60, 'sec' => 1, 's' => 1,
+            ];
             foreach ($all as $part) {
                 $seconds += (int) $part[1] * $units[$part[2]];
             }

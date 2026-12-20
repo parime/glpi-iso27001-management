@@ -213,7 +213,8 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString($this->host('srv'), $html);
 
         $page = BackupCoverage::pageData();
-        $row = array_values(array_filter($page['rows'], fn (array $r): bool => $r['id'] === (int) $this->server->getID()));
+        $serverId = (int) $this->server->getID();
+        $row = array_values(array_filter($page['rows'], fn (array $r): bool => $r['id'] === $serverId));
         $this->assertNotSame('', $row[0]['history_url'] ?? '');
 
         $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
