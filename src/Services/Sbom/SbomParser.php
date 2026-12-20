@@ -613,8 +613,7 @@ final class SbomParser
         array &$products,
         int &$seen,
         int $depth
-    ): bool
-    {
+    ): bool {
         if (!is_array($branches) || $depth > 30) {
             return true;
         }

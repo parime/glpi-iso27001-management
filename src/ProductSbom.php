@@ -926,8 +926,7 @@ final class ProductSbom extends CommonGLPI
         string $version,
         string $content,
         string $fileName
-    ): array
-    {
+    ): array {
         global $DB;
 
         $result = [
@@ -1001,8 +1000,7 @@ final class ProductSbom extends CommonGLPI
         string $productKey,
         string $version,
         string $content
-    ): array
-    {
+    ): array {
         $parsed = SbomParser::parseVex($content);
         if ($parsed['error'] !== '') {
             return ['error' => $parsed['error'], 'statements' => 0];
