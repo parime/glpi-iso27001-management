@@ -116,6 +116,8 @@ final class BusinessProcessCategoryTest extends GrcmanagerIntegrationTestCase
             $this->assertTrue(BusinessProcessCategory::canView());
             $this->assertFalse(BusinessProcessCategory::canCreate());
             $this->assertFalse(BusinessProcessCategory::canPurge());
+            $this->assertFalse(BusinessProcessCategory::canDelete());
+            $this->assertFalse(BusinessProcessCategory::canUpdate());
             $this->assertFalse(BusinessProcessCategoryBlock::data()['process_categories']['can_create']);
 
             $_SESSION['glpiactiveprofile'][Installer::CONTINUITY_RIGHT] = 0;
@@ -126,9 +128,54 @@ final class BusinessProcessCategoryTest extends GrcmanagerIntegrationTestCase
             $this->assertTrue(BusinessProcessCategory::canCreate());
             $this->assertTrue(BusinessProcessCategory::canUpdate());
             $this->assertTrue(BusinessProcessCategory::canPurge());
+            $this->assertTrue(BusinessProcessCategory::canDelete());
         } finally {
             $_SESSION['glpiactiveprofile'][Installer::CONTINUITY_RIGHT] = $saved;
         }
+    }
+
+    public function testConfigBlockAddsRenamesAndDeletes(): void
+    {
+        $this->assertSame('risks', BusinessProcessCategoryBlock::tab());
+        $this->assertSame('ContinuityPlan', BusinessProcessCategoryBlock::after());
+        $this->assertSame([BusinessProcessCategoryBlock::ANCHOR], BusinessProcessCategoryBlock::anchors());
+        $this->assertStringEndsWith('_business_process_categories.html.twig', BusinessProcessCategoryBlock::template());
+        $this->assertGreaterThan(0, BusinessProcessCategoryBlock::order());
+        $this->assertTrue(BusinessProcessCategoryBlock::canView());
+        $this->assertSame(['config', 'plugin'], BusinessProcessCategory::getSectorizedDetails());
+
+        $this->assertSame('', BusinessProcessCategoryBlock::action(['update_risk_matrix' => 1]));
+        $this->assertFalse(BusinessProcessCategoryBlock::apply('', []));
+        $add = [
+            'add_business_process_category' => 1, 'category_name' => '  PHPU-1644 Bloc  ', 'category_comment' => 'x',
+        ];
+        $this->assertSame('add_business_process_category', BusinessProcessCategoryBlock::action($add));
+        $this->assertTrue(BusinessProcessCategoryBlock::apply('add_business_process_category', $add));
+        $this->assertFalse(
+            BusinessProcessCategoryBlock::apply('add_business_process_category', ['category_name' => ' ']),
+            'Nom obligatoire.'
+        );
+        $id = (int) array_search('PHPU-1644 Bloc', BusinessProcessCategory::names(), true);
+        $this->assertGreaterThan(0, $id, 'Nom enregistré sans les espaces autour.');
+
+        $process = $this->process(['name' => 'PHPU-1644 bloc', BusinessProcessCategory::PROCESS_FIELD => $id]);
+        $this->assertTrue(BusinessProcessCategoryBlock::apply('update_business_process_category', [
+            'category_id' => $id, 'category_name' => 'PHPU-1644 Bloc renommé', 'category_comment' => '',
+        ]));
+        $this->assertSame('PHPU-1644 Bloc renommé', BusinessProcessCategory::names()[$id] ?? null);
+        $this->assertFalse(BusinessProcessCategoryBlock::apply('update_business_process_category', [
+            'category_id' => 999999, 'category_name' => 'PHPU-1644 absente',
+        ]), 'Catégorie inconnue.');
+        $this->assertFalse(
+            BusinessProcessCategoryBlock::apply('purge_business_process_category', ['category_id' => 999999])
+        );
+
+        $this->assertTrue(
+            BusinessProcessCategoryBlock::apply('purge_business_process_category', ['category_id' => $id])
+        );
+        $this->assertArrayNotHasKey($id, BusinessProcessCategory::names());
+        $process->getFromDB($process->getID());
+        $this->assertSame(0, (int) $process->fields[BusinessProcessCategory::PROCESS_FIELD]);
     }
 
     public function testGroupingOrdersByCategoryThenWithout(): void

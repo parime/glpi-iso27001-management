@@ -78,27 +78,61 @@ final class BusinessProcessCategoryBlock extends ConfigBlock
         ];
     }
 
+    /** Bouton envoyé => droit de la rubrique continuité qu'il demande. */
+    private const ACTIONS = [
+        'add_business_process_category'    => CREATE,
+        'update_business_process_category' => UPDATE,
+        'purge_business_process_category'  => PURGE,
+    ];
+
     public static function handle(): bool
     {
-        if (isset($_POST['add_business_process_category'])) {
-            Session::checkRight(BusinessProcessCategory::RIGHTNAME, CREATE);
-            self::add();
-        } elseif (isset($_POST['update_business_process_category'])) {
-            Session::checkRight(BusinessProcessCategory::RIGHTNAME, UPDATE);
-            self::update();
-        } elseif (isset($_POST['purge_business_process_category'])) {
-            Session::checkRight(BusinessProcessCategory::RIGHTNAME, PURGE);
-            self::purge();
-        } else {
+        $action = self::action($_POST);
+        if ($action === '') {
             return false;
         }
+        Session::checkRight(BusinessProcessCategory::RIGHTNAME, self::ACTIONS[$action]);
+        self::apply($action, $_POST);
         Html::back(); // never : revient sur l'onglet
     }
 
-    /** Nom saisi, ou null (message d'erreur) s'il est vide. */
-    private static function postedName(): ?string
+    /**
+     * Action demandée par un envoi du formulaire, vide si l'envoi ne concerne pas ce bloc.
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function action(array $post): string
     {
-        $name = trim((string) ($_POST['category_name'] ?? ''));
+        foreach (array_keys(self::ACTIONS) as $action) {
+            if (isset($post[$action])) {
+                return $action;
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Ajoute, modifie ou supprime une catégorie (droit déjà contrôlé par handle()). Vrai si la
+     * catégorie a été enregistrée ou supprimée ; un message dit le résultat.
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function apply(string $action, array $post): bool
+    {
+        return match ($action) {
+            'add_business_process_category'    => self::add($post),
+            'update_business_process_category' => self::update($post),
+            'purge_business_process_category'  => self::purge($post),
+            default                            => false,
+        };
+    }
+
+    /** Nom saisi, ou null (message d'erreur) s'il est vide. */
+    /** @param array<string, mixed> $post */
+    private static function postedName(array $post): ?string
+    {
+        $name = trim((string) ($post['category_name'] ?? ''));
         if ($name === '') {
             Session::addMessageAfterRedirect(
                 htmlescape(__('The category name is required.', 'grcmanager')),
@@ -112,15 +146,16 @@ final class BusinessProcessCategoryBlock extends ConfigBlock
         return mb_substr($name, 0, 255);
     }
 
-    private static function add(): void
+    /** @param array<string, mixed> $post */
+    private static function add(array $post): bool
     {
-        $name = self::postedName();
+        $name = self::postedName($post);
         if ($name === null) {
-            return;
+            return false;
         }
         $id = (int) (new BusinessProcessCategory())->add([
             'name'    => $name,
-            'comment' => trim((string) ($_POST['category_comment'] ?? '')),
+            'comment' => trim((string) ($post['category_comment'] ?? '')),
         ]);
         if ($id > 0) {
             AuditLog::record('create', BusinessProcessCategory::class, $id);
@@ -129,53 +164,65 @@ final class BusinessProcessCategoryBlock extends ConfigBlock
                 $name
             )));
         }
+
+        return $id > 0;
     }
 
-    /** Catégorie existante désignée par le formulaire, ou null. */
-    private static function postedCategory(): ?BusinessProcessCategory
+    /**
+     * Catégorie existante désignée par le formulaire, ou null.
+     *
+     * @param array<string, mixed> $post
+     */
+    private static function postedCategory(array $post): ?BusinessProcessCategory
     {
         $category = new BusinessProcessCategory();
 
-        return $category->getFromDB((int) ($_POST['category_id'] ?? 0)) ? $category : null;
+        return $category->getFromDB((int) ($post['category_id'] ?? 0)) ? $category : null;
     }
 
-    private static function update(): void
+    /** @param array<string, mixed> $post */
+    private static function update(array $post): bool
     {
-        $category = self::postedCategory();
-        $name = self::postedName();
+        $category = self::postedCategory($post);
+        $name = self::postedName($post);
         if ($category === null || $name === null) {
-            return;
+            return false;
         }
-        if (
-            $category->update([
-                'id'      => $category->getID(),
-                'name'    => $name,
-                'comment' => trim((string) ($_POST['category_comment'] ?? '')),
-            ])
-        ) {
+        $saved = $category->update([
+            'id'      => $category->getID(),
+            'name'    => $name,
+            'comment' => trim((string) ($post['category_comment'] ?? '')),
+        ]);
+        if ($saved) {
             AuditLog::record('update', BusinessProcessCategory::class, (int) $category->getID());
             Session::addMessageAfterRedirect(htmlescape(sprintf(
                 __('Business process category "%s" saved.', 'grcmanager'),
                 $name
             )));
         }
+
+        return $saved;
     }
 
-    private static function purge(): void
+    /** @param array<string, mixed> $post */
+    private static function purge(array $post): bool
     {
-        $category = self::postedCategory();
+        $category = self::postedCategory($post);
         if ($category === null) {
-            return;
+            return false;
         }
         $name = (string) $category->fields['name'];
         $id = (int) $category->getID();
         // Ses processus redeviennent « sans catégorie » (BusinessProcessCategory::cleanDBonPurge()).
-        if ($category->delete(['id' => $id], true)) {
+        $purged = $category->delete(['id' => $id], true);
+        if ($purged) {
             AuditLog::record('purge', BusinessProcessCategory::class, $id);
             Session::addMessageAfterRedirect(htmlescape(sprintf(
                 __('Business process category "%s" deleted.', 'grcmanager'),
                 $name
             )));
         }
+
+        return $purged;
     }
 }
