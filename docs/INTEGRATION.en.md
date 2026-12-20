@@ -43,6 +43,7 @@ Namespace: `GlpiPlugin\Grcmanager\`. All these classes extend `CommonDBTM`.
 | `Control` | Security controls (SoA) | `plugin_grcmanager_control` |
 | `ControlTest` | Effectiveness tests of a control | `plugin_grcmanager_control` (follows the control) |
 | `BusinessProcess` | Business processes, BIA, recovery objectives | `plugin_grcmanager_continuity` |
+| `BusinessProcessCategory` | Business process categories (GLPI dropdown, common to all entities) | `plugin_grcmanager_continuity` |
 | `ComplianceObligation` | Compliance obligations | `plugin_grcmanager_organisation` |
 | `Objective` | Information security objectives (ISO 27001 6.2) | `plugin_grcmanager_improvement` |
 
@@ -66,7 +67,8 @@ Read from `$item->fields` after the right check on the object.
 | `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level` |
 | `Control` | `id`, `code` |
 | `ControlTest` | `id`, `plugin_grcmanager_controls_id`, `test_date`, `result` |
-| `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
+| `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `plugin_grcmanager_businessprocesscategories_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
+| `BusinessProcessCategory` | `id`, `name`, `comment` |
 | `ComplianceObligation` | `id`, `entities_id`, `title` |
 | `Objective` | `id`, `entities_id`, `title` |
 
@@ -77,6 +79,7 @@ Read from `$item->fields` after the right check on the object.
 | `Control::getLinkedRisks(int $controlId)` | `[risk id => title]`, limited to the session's entities | `(new Control())->can($controlId, READ)` and `Risk::canView()` |
 | `ControlTest::getForControl(int $controlId)` | test rows, most recent first | `(new Control())->can($controlId, READ)` |
 | `BackupCoverage::assetBackupStatus(CommonDBTM $item)` | backup coverage status of the asset, or `null` | none: the method applies the rights itself |
+| `BackupCoverage::assetBackupRuns(CommonDBTM $item, int $limit = 200)` | backup runs of the asset, most recent first, or `null` | none: the method applies the rights itself |
 
 ## Stable enumeration values
 
@@ -98,10 +101,12 @@ After `$process->can($id, READ)` on a `BusinessProcess`:
 
 All three are integers in **hours**. `0` means "not set".
 
-**Process type or category**: none exists today. To group processes, two stable fields are
-available: `businesscriticities_id` (business criticality, GLPI's native `BusinessCriticity`
-dropdown) and `groups_id` (responsible department, GLPI `Group`). If a process category is added,
-it will be announced in the CHANGELOG and added to this page.
+**Process category** (since issue #1644): `plugin_grcmanager_businessprocesscategories_id` is the identifier of the
+process's `BusinessProcessCategory`, `0` when the process has no category. Read the category name
+with `BusinessProcessCategory::canView()` then `$category->getFromDB($id)`; the categories are
+common to all entities. Processes can also be grouped by `businesscriticities_id` (business
+criticality, GLPI's native `BusinessCriticity` dropdown) and `groups_id` (responsible department,
+GLPI `Group`).
 
 ## Backup coverage of an asset
 
@@ -127,15 +132,40 @@ Otherwise the array always has these keys:
 | `restore` | string | last restore test: `recent`, `old`, `failed`, `never` |
 | `restore_date` | string or `null` | date of the last restore test (`Y-m-d`) |
 
-This method only gives the latest known snapshot: GRC Manager does not keep the history of every
-backup run.
+This method only gives the latest known snapshot. The history of the runs is read with
+`BackupCoverage::assetBackupRuns()` (below); it never changes this status.
+
+## Backup run history of an asset
+
+`BackupCoverage::assetBackupRuns(CommonDBTM $item, int $limit = 200): ?array` returns the backup
+runs known for the asset (computer or network device), most recent first, at most `$limit`
+(between 1 and 200), within the session's entities. Each import (CSV file, watched folder, reading
+of Veeam) adds its runs; importing the same export again adds nothing. Runs older than the retention
+set in the plugin configuration (Fleet tab, 365 days by default) are deleted.
+
+It returns `null` when the session cannot see the backup coverage (same rights as
+`assetBackupStatus()`), when the user cannot see this asset, or for another type of object; an empty
+list when no run is known. Each run always has these keys:
+
+| Key | Type | Values |
+|---|---|---|
+| `date` | string | date and time of the run (end, or the only known date), `Y-m-d H:i:s` |
+| `started_at` | string or `null` | start of the run when the tool gives it |
+| `duration_seconds` | integer or `null` | duration, in seconds (given by the tool, or end minus start) |
+| `result` | string | `success`, `warning`, `failed`, `unknown` |
+| `size_bytes` | integer or `null` | size of the backup or of the data transferred, in bytes, when the tool gives it |
+| `source` | string | backup tool: `veeam`, `acronis`, `commvault`, `synology`, `proxmox`, `other` |
+| `origin` | string | how the run was read: `csv` (manual import), `folder` (watched folder), `api` (Veeam connector) |
+| `job` | string | backup job, empty when unknown |
+
+A Veeam run comes from a restore point: its result is `success`, without duration or size.
 
 ## What stays internal
 
 Everything not on this page, in particular:
 
 - table names and link tables (for example control-risk links: use `Control::getLinkedRisks()`);
-- the other columns and the other enumerations (statuses, treatments, categories);
+- the other columns and the other enumerations (statuses, treatments, risk categories);
 - the rows of `BackupCoverage::assetRow()`, `BackupCoverage::pageData()` and
   `BusinessProcessRecovery::forItem()`, built for display (translated labels, keys that follow the
   screen);

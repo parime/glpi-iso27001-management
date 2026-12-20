@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1646 : profil attendu d'un actif dans la liste de la couverture des sauvegardes (sous son
+   état) : conforme, ou ses écarts. Reçoit « row » et « gap_infos ». #}
+{% if row.profile_id|default(0) > 0 %}
+   <div class="mt-1" data-backup-profile-row="{{ row.profile_id }}">
+      {% if row.profile_gaps is empty %}
+         <span class="badge bg-success-subtle text-success-emphasis" title="{{ __('Profile: %s', 'grcmanager')|format(row.profile_name) }}"><i class="ti ti-circle-check me-1"></i>{{ __('Meets its profile', 'grcmanager') }}</span>
+      {% else %}
+         {% for gap in row.profile_gaps %}
+            {% set g = gap_infos[gap] %}
+            <span class="badge bg-{{ g.color }}-subtle text-{{ g.color }}-emphasis me-1" title="{{ __('Profile: %s', 'grcmanager')|format(row.profile_name) }}"><i class="{{ g.icon }} me-1"></i>{{ g.label }}</span>
+         {% endfor %}
+      {% endif %}
+      <div class="small text-muted">{{ __('Profile: %s', 'grcmanager')|format(row.profile_name) }}</div>
+   </div>
+{% endif %}

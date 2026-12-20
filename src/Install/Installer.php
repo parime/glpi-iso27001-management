@@ -2997,6 +2997,9 @@ final class Installer
 
             $DB->doQuery($query);
         }
+        // Issue #1644 : catégorie du processus, ajoutée aussi à une table créée juste au-dessus
+        // (le registre des fonctionnalités passe avant cette création à la première installation).
+        BusinessProcessCategoryTables::migrate($migration);
         if (!$DB->tableExists(self::BUSINESS_PROCESSES_ITEMS_TABLE)) {
             $query = "CREATE TABLE `" . self::BUSINESS_PROCESSES_ITEMS_TABLE . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
@@ -4078,6 +4081,8 @@ final class Installer
         // Issue #772, lot 2 : colonne « Type d'audit » dans la liste des audits des instances
         // existantes, tant que leurs colonnes par défaut sont celles d'origine.
         $this->upgradeDisplayPreferences('GlpiPlugin\\Grcmanager\\Audit', [9, 1, 2, 3, 4, 5, 6]);
+        // Issue #1644 : colonne « Catégorie de processus » dans la liste des processus métier.
+        $this->upgradeDisplayPreferences('GlpiPlugin\\Grcmanager\\BusinessProcess', [1, 80, 3, 5, 6, 7, 8, 9]);
 
         // Sprint 7 (tableaux de bord, consolidation) : tableau de bord natif GLPI prêt à l'emploi,
         // voir DefaultDashboardService pour le détail (idempotent comme le reste de cette

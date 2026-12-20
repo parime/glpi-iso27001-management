@@ -14,7 +14,8 @@
  #}
 {# Issue #377, troisième étape : stratégie de reprise d'un processus et temps de reprise mesurés, voir
    GlpiPlugin\\Grcmanager\\BusinessProcessRecovery::displayTabContentForItem().
-   Issue #733 : perte de données mesurée (RPO), type d'exercice, élément testé, programme de tests. #}
+   Issue #733 : perte de données mesurée (RPO), type d'exercice, élément testé, programme de tests.
+   Issue #1647 : preuve jointe à un test (document de GLPI, réservé aux lecteurs du processus). #}
 {% set fields_labels = {
    'degraded_mode': [__('Degraded mode', 'grcmanager'), __('How the activity continues while the system is down (paper forms, manual workaround…).', 'grcmanager')],
    'backup_solution': [__('Backup solution', 'grcmanager'), __('Backup site, standby system, alternative supplier…', 'grcmanager')],
@@ -137,7 +138,7 @@
 <p class="text-muted">{{ __('Time actually needed to restore the process during a test or a crisis exercise, compared with its RTO. A test can also be recorded from the crisis room.', 'grcmanager') }} {{ data_loss_hint }}</p>
 
 {% if can_edit %}
-  <form method="post" action="{{ form_url }}" class="card card-body mb-3">
+  <form method="post" action="{{ form_url }}" class="card card-body mb-3"{% if can_attach %} enctype="multipart/form-data"{% endif %}>
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ item.getID() }}">
     <div class="row g-2 align-items-end">
@@ -174,10 +175,17 @@
           {% for id, label in exercises %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
         </select>
       </div>
-      <div class="col-md-7">
+      <div class="{{ can_attach ? 'col-md-3' : 'col-md-7' }}">
         <label class="form-label" for="grc-recovery-comment">{{ __('Comment', 'grcmanager') }}</label>
         <input type="text" id="grc-recovery-comment" name="comment" class="form-control" maxlength="255">
       </div>
+      {% if can_attach %}
+        <div class="col-md-4">
+          <label class="form-label" for="grc-recovery-evidence"><i class="ti ti-paperclip me-1"></i>{{ __('Evidence (optional)', 'grcmanager') }}</label>
+          <input type="file" id="grc-recovery-evidence" name="evidence_file" class="form-control">
+          <div class="form-hint">{{ __('Screenshot or restore log, kept in the GLPI documents and readable only by those who can see this process.', 'grcmanager') }} {{ max_upload }}</div>
+        </div>
+      {% endif %}
       <div class="col-md-2">
         <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
       </div>
@@ -200,6 +208,7 @@
           <th scope="col">{{ __('Item tested', 'grcmanager') }}</th>
           <th scope="col">{{ __('Crisis exercise', 'grcmanager') }}</th>
           <th scope="col">{{ __('Comment', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Evidence', 'grcmanager') }}</th>
           <th scope="col">{{ __('Recorded by', 'grcmanager') }}</th>
           {% if can_edit %}<th scope="col"><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
         </tr>
@@ -230,6 +239,35 @@
               {% endif %}
             </td>
             <td>{{ test.comment }}</td>
+            <td class="grcmanager-recovery-evidence">
+              {% for doc in test.evidence %}
+                <div class="d-flex align-items-center gap-1">
+                  <a href="{{ doc.url }}"><i class="ti ti-file-certificate me-1"></i>{{ doc.name }}</a>
+                  {% if can_edit %}
+                    <form method="post" action="{{ form_url }}" class="d-inline">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="id" value="{{ test.id }}">
+                      <input type="hidden" name="documents_id" value="{{ doc.id }}">
+                      <button type="submit" name="remove_evidence" value="1" class="btn btn-sm btn-ghost-danger p-1"
+                              title="{{ __('Remove this evidence', 'grcmanager') }}" aria-label="{{ __('Remove this evidence', 'grcmanager') }}"
+                              onclick="return confirm('{{ __('Remove this evidence? The document is deleted unless it is attached elsewhere.', 'grcmanager')|e('js') }}');"><i class="ti ti-x"></i></button>
+                    </form>
+                  {% endif %}
+                </div>
+              {% else %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-file-off me-1"></i>{{ __('No evidence', 'grcmanager') }}</span>
+              {% endfor %}
+              {% if can_attach %}
+                <form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="d-flex gap-1 mt-1">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="id" value="{{ test.id }}">
+                  <label class="visually-hidden" for="grc-recovery-evidence-{{ test.id }}">{{ __('Attach evidence', 'grcmanager') }}</label>
+                  <input type="file" id="grc-recovery-evidence-{{ test.id }}" name="evidence_file" class="form-control form-control-sm" required>
+                  <button type="submit" name="attach_evidence" value="1" class="btn btn-sm btn-outline-primary text-nowrap"
+                          title="{{ __('Attach evidence', 'grcmanager') }}"><i class="ti ti-paperclip me-1"></i>{{ __('Attach', 'grcmanager') }}</button>
+                </form>
+              {% endif %}
+            </td>
             <td>{{ test.by }}</td>
             {% if can_edit %}
               <td>

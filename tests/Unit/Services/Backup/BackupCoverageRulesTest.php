@@ -39,12 +39,20 @@ final class BackupCoverageRulesTest extends TestCase
     public function testSettingsAreBoundedWithDefaults(): void
     {
         self::assertSame(
-            ['scope' => Rules::SCOPE_CRITICAL_SERVERS, 'max_age_hours' => 48, 'restore_months' => 12],
+            [
+                'scope' => Rules::SCOPE_CRITICAL_SERVERS, 'max_age_hours' => 48, 'restore_months' => 12,
+                'history_days' => 365,
+            ],
             Rules::normalizeSettings(null)
         );
         self::assertSame(
-            ['scope' => Rules::SCOPE_ALL, 'max_age_hours' => Rules::MAX_AGE_HOURS, 'restore_months' => 1],
-            Rules::normalizeSettings(['scope' => 'all', 'max_age_hours' => 999999, 'restore_months' => -4])
+            [
+                'scope' => Rules::SCOPE_ALL, 'max_age_hours' => Rules::MAX_AGE_HOURS, 'restore_months' => 1,
+                'history_days' => 30,
+            ],
+            Rules::normalizeSettings([
+                'scope' => 'all', 'max_age_hours' => 999999, 'restore_months' => -4, 'history_days' => '2',
+            ])
         );
         self::assertSame(Rules::SCOPE_CRITICAL_SERVERS, Rules::normalizeSettings(['scope' => '<b>'])['scope']);
     }
@@ -132,8 +140,8 @@ final class BackupCoverageRulesTest extends TestCase
     {
         $parsed = Rules::parseCsv(
             "Name;Last backup;Status;Plan\n"
-            . "srv-paie.exemple.test;2026-06-15 01:00:00;Succeeded;Serveurs\n"
-            . "srv-fichiers;2026-06-14 01:00:00;Failed;Serveurs\n"
+            . "srv-paie.exemple.test;2026-06-15 01:00:00;Succeeded;LotSrv\n"
+            . "srv-fichiers;2026-06-14 01:00:00;Failed;LotSrv\n"
             . ";;;\n",
             self::tz()
         );
@@ -143,7 +151,7 @@ final class BackupCoverageRulesTest extends TestCase
         self::assertSame('srv-paie.exemple.test', $parsed['rows'][0]['host']);
         self::assertSame('2026-06-15 01:00:00', $parsed['rows'][0]['last_success']);
         self::assertSame(Rules::RESULT_SUCCESS, $parsed['rows'][0]['last_result']);
-        self::assertSame('Serveurs', $parsed['rows'][0]['job']);
+        self::assertSame('LotSrv', $parsed['rows'][0]['job']);
         self::assertSame(Rules::RESULT_FAILED, $parsed['rows'][1]['last_result']);
     }
 

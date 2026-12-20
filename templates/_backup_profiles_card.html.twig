@@ -1,0 +1,69 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1646 : profils de sauvegarde attendus et actifs en écart, sur la page de couverture des
+   sauvegardes. Reçoit « profiles » (BackupProfiles::pageData()). L'état principal des actifs ne
+   change pas : les écarts au profil s'y ajoutent. #}
+{% set bp = profiles %}
+<div class="card mb-3" id="grc-backup-profiles">
+   <div class="card-header">
+      <h2 class="card-title h3"><i class="ti ti-list-check me-2"></i>{{ __('Expected backup profiles', 'grcmanager') }}</h2>
+      <div class="card-actions"><a class="btn btn-sm btn-outline-secondary" href="{{ bp.settings_url }}"><i class="ti ti-settings me-1"></i>{{ bp.profiles is empty ? __('Define the profiles', 'grcmanager') : __('Change the profiles', 'grcmanager') }}</a></div>
+   </div>
+   <div class="card-body">
+      {% if bp.profiles is empty %}
+         <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No backup profile yet. A profile writes down your backup policy for a type of asset (for example: critical servers backed up every 24 hours, restore test every 6 months); the assets that do not meet it are then listed here.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="d-flex flex-wrap gap-2 mb-3" id="grc-backup-profiles-summary">
+            <span class="badge bg-success-subtle text-success-emphasis fs-5"><i class="ti ti-circle-check me-1"></i>{{ _n('%d asset meets its profile', '%d assets meet their profile', bp.summary.compliant, 'grcmanager')|format(bp.summary.compliant) }}</span>
+            <span class="badge bg-{{ bp.summary.gaps > 0 ? 'danger' : 'success' }}-subtle text-{{ bp.summary.gaps > 0 ? 'danger' : 'success' }}-emphasis fs-5"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%d asset does not meet its profile', '%d assets do not meet their profile', bp.summary.gaps, 'grcmanager')|format(bp.summary.gaps) }}</span>
+            {% if bp.summary.without_profile > 0 %}
+               <span class="badge bg-secondary-subtle text-secondary-emphasis fs-5" title="{{ __('No profile targets these assets: add a profile for their type, or one for all assets.', 'grcmanager') }}"><i class="ti ti-help-circle me-1"></i>{{ _n('%d asset without a profile', '%d assets without a profile', bp.summary.without_profile, 'grcmanager')|format(bp.summary.without_profile) }}</span>
+            {% endif %}
+         </div>
+         {% include '@grcmanager/_backup_profiles_list.html.twig' with {'profiles': bp.profiles} only %}
+         {% if bp.gaps is not empty %}
+            <h3 class="h4 mt-4"><i class="ti ti-alert-triangle me-1 text-danger"></i>{{ __('Assets that do not meet their profile', 'grcmanager') }}</h3>
+            {% if bp.total_gaps > bp.gaps|length %}
+               <p class="small">{{ __('%1$d assets: the first %2$d are shown, gaps first.', 'grcmanager')|format(bp.total_gaps, bp.gaps|length) }}</p>
+            {% endif %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter mb-0" id="grc-backup-profile-gaps">
+                  <thead><tr>
+                     <th>{{ __('Asset', 'grcmanager') }}</th>
+                     <th>{{ __('Profile', 'grcmanager') }}</th>
+                     <th>{{ __('Gaps', 'grcmanager') }}</th>
+                  </tr></thead>
+                  <tbody>
+                  {% for row in bp.gaps %}
+                     <tr>
+                        <td><a href="{{ row.url }}">{{ row.name }}</a>{% if row.critical %} <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-alert-octagon me-1"></i>{{ __('Critical', 'grcmanager') }}</span>{% endif %}</td>
+                        <td class="small">{{ row.profile }}</td>
+                        <td class="small">
+                           {% for gap in row.gaps %}
+                              {% set g = bp.gap_infos[gap] %}
+                              <span class="badge bg-{{ g.color }}-subtle text-{{ g.color }}-emphasis me-1 mb-1"><i class="{{ g.icon }} me-1"></i>{{ g.label }}</span>
+                              {% if gap == 'frequency' %}<span class="text-muted me-2">{{ __('Last success %1$s ago, expected every %2$s', 'grcmanager')|format(row.age_label, row.expected) }}</span>{% endif %}
+                           {% endfor %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+         <p class="small text-muted mt-3 mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('Gaps to a profile do not change the state of the asset, the coverage rate nor the key risk indicator, which still depend on the RPO. Retention, copies and encryption are declared: GLPI cannot check them.', 'grcmanager') }}</p>
+      {% endif %}
+   </div>
+</div>

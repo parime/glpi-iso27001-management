@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use CommonDBTM;
 use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\BusinessProcess;
+use GlpiPlugin\Grcmanager\BusinessProcessCategory;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
@@ -55,6 +56,7 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         Control::class              => 'plugin_grcmanager_control',
         ControlTest::class          => 'plugin_grcmanager_control',
         BusinessProcess::class      => 'plugin_grcmanager_continuity',
+        BusinessProcessCategory::class => 'plugin_grcmanager_continuity',
         ComplianceObligation::class => 'plugin_grcmanager_organisation',
         Objective::class            => 'plugin_grcmanager_improvement',
     ];
@@ -67,8 +69,9 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         ControlTest::class          => ['id', 'plugin_grcmanager_controls_id', 'test_date', 'result'],
         BusinessProcess::class      => [
             'id', 'entities_id', 'name', 'users_id', 'groups_id', 'businesscriticities_id',
-            'mtpd_hours', 'rto_hours', 'rpo_hours',
+            'plugin_grcmanager_businessprocesscategories_id', 'mtpd_hours', 'rto_hours', 'rpo_hours',
         ],
+        BusinessProcessCategory::class => ['id', 'name', 'comment'],
         ComplianceObligation::class => ['id', 'entities_id', 'title'],
         Objective::class            => ['id', 'entities_id', 'title'],
     ];
@@ -82,11 +85,17 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         [Control::class, 'getLinkedRisks', 'int', 'array'],
         [ControlTest::class, 'getForControl', 'int', 'array'],
         [BackupCoverage::class, 'assetBackupStatus', CommonDBTM::class, 'array'],
+        [BackupCoverage::class, 'assetBackupRuns', CommonDBTM::class, 'array'],
     ];
 
     private const BACKUP_KEYS = [
         'status', 'rpo_met', 'last_success', 'last_attempt', 'last_result', 'allowed_hours', 'limit_origin',
         'restore', 'restore_date',
+    ];
+
+    /** Issue #1637 : clés d'une exécution de l'historique des sauvegardes. */
+    private const RUN_KEYS = [
+        'date', 'started_at', 'duration_seconds', 'result', 'size_bytes', 'source', 'origin', 'job',
     ];
 
     /** @var array<string, mixed> */
@@ -248,19 +257,28 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         }
     }
 
-    public function testBusinessProcessHasNoCategoryYet(): void
+    public function testBusinessProcessCategoryIsTheOnlyDocumentedGrouping(): void
     {
         global $DB;
 
-        // Les pages disent qu'aucun type ni catégorie de processus n'existe : une telle colonne doit
-        // être ajoutée à la surface documentée en même temps que dans le schéma.
+        // Issue #1644 : la catégorie de processus est documentée ; toute autre colonne de type ou de
+        // catégorie doit être ajoutée à la surface documentée en même temps que dans le schéma.
+        $documented = self::FIELDS[BusinessProcess::class];
         foreach (array_keys($DB->listFields(BusinessProcess::getTable())) as $column) {
+            if (in_array($column, $documented, true)) {
+                continue;
+            }
             $this->assertDoesNotMatchRegularExpression(
                 '/type|categor/i',
                 (string) $column,
                 'Nouvelle colonne ' . $column . ' sur les processus métier.' . self::hint(self::PAGES[0])
             );
         }
+        $this->assertSame(
+            BusinessProcessCategory::PROCESS_FIELD,
+            getForeignKeyFieldForTable(BusinessProcessCategory::getTable()),
+            'Clé de la catégorie des processus changée.' . self::hint(self::PAGES[0])
+        );
     }
 
     public function testRightsDecideWhatAThirdPartyCanRead(): void
@@ -335,5 +353,46 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
         BackupCoverage::reset();
         $this->assertNull(BackupCoverage::assetBackupStatus($visible), 'Sans le droit de la rubrique des actifs.');
+    }
+
+    public function testAssetBackupRunsAppliesTheRightsItself(): void
+    {
+        $entity = $this->createTestEntity(0, 'PhpUnitDemo Contrat historique ' . random_int(1000, 9999));
+        $_SESSION['glpiactiveentities'] = [$entity];
+        $_SESSION['glpiactiveentities_string'] = (string) $entity;
+        $_SESSION['glpiactive_entity'] = $entity;
+        $name = 'phpunit-1637-srv-' . random_int(1000, 9999);
+        $visible = new \Computer();
+        $visible->getFromDB((int) $visible->add(['name' => $name, 'entities_id' => $entity]));
+        $this->assertSame([], BackupCoverage::assetBackupRuns($visible), 'Aucune exécution connue.');
+
+        $start = date('Y-m-d H:i:s', time() - 5 * 3600);
+        $end = date('Y-m-d H:i:s', time() - 4 * 3600);
+        $result = BackupCoverage::import('other', "host;start time;end time;status;size\n"
+            . $name . ';' . $start . ';' . $end . ";Success;1024\n");
+        $this->assertSame([], $result['errors']);
+
+        $runs = BackupCoverage::assetBackupRuns($visible);
+        $this->assertNotNull($runs);
+        $this->assertCount(1, $runs);
+        $this->assertSame(self::RUN_KEYS, array_keys($runs[0]));
+        $this->assertSame($end, $runs[0]['date']);
+        $this->assertSame($start, $runs[0]['started_at']);
+        $this->assertSame(3600, $runs[0]['duration_seconds']);
+        $this->assertSame(Rules::RESULT_SUCCESS, $runs[0]['result']);
+        $this->assertSame(1024, $runs[0]['size_bytes']);
+        $this->assertSame('other', $runs[0]['source']);
+        $this->assertSame('csv', $runs[0]['origin']);
+        $this->assertNull(BackupCoverage::assetBackupRuns(new \Computer()), 'Objet vide.');
+
+        foreach (self::PAGES as $path) {
+            foreach (self::RUN_KEYS as $key) {
+                $this->assertStringContainsString('| `' . $key . '` |', self::page($path), $key . self::hint($path));
+            }
+        }
+
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
+        BackupCoverage::reset();
+        $this->assertNull(BackupCoverage::assetBackupRuns($visible), 'Sans le droit de la rubrique des actifs.');
     }
 }

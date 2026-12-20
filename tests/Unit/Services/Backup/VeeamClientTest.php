@@ -125,6 +125,12 @@ final class VeeamClientTest extends TestCase
             strtotime('2026-06-15T01:00:00Z'),
             strtotime((string) $hosts['srv-paie']['last_success'])
         );
+        // Issue #1637 : une exécution réussie par point de restauration daté (ni durée ni taille).
+        self::assertCount(3, $result['runs']);
+        self::assertSame(['srv-paie', 'srv-paie', 'SRV-WEB'], array_column($result['runs'], 'host'));
+        self::assertSame([Rules::RESULT_SUCCESS], array_values(array_unique(array_column($result['runs'], 'result'))));
+        self::assertNull($result['runs'][0]['duration_seconds']);
+        self::assertNull($result['runs'][0]['size_bytes']);
         self::assertCount(2, $result['jobs']);
         self::assertSame(Rules::RESULT_FAILED, $result['jobs'][1]['last_result']);
         self::assertSame(12, $result['jobs'][0]['objects']);

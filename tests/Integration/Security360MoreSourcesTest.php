@@ -118,7 +118,7 @@ final class Security360MoreSourcesTest extends GrcmanagerIntegrationTestCase
         $this->assertNotNull($backups);
         // Sauvegarde récente mais aucun test de restauration : à surveiller.
         $this->assertSame(Rules::STATUS_WARNING, $backups['status']);
-        $this->assertSame(BackupCoverage::getSearchURL(), $backups['url']);
+        $this->assertStringStartsWith(BackupCoverage::getSearchURL() . '?history=', $backups['url']);
 
         // GLPI peut créer les informations financières avec l'ordinateur (réglage de l'instance).
         $infocom = new \Infocom();

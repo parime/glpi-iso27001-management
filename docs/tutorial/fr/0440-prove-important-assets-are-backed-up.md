@@ -46,7 +46,18 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    Elle donne l'ancienneté admise et son origine, et le dernier test de restauration repris des
    exercices de reprise : enregistrez le test sur le processus (onglet « Stratégie de reprise ») en
    désignant l'actif testé. Les machines sauvegardées que GLPI ne connaît pas sont listées à part.
-6. Sur la fiche des mesures A.8.13 et A.5.30, le cadre « Couverture des sauvegardes » montre le taux
+6. Sous l'outil de sauvegarde d'un actif, le lien **Historique des exécutions** liste toutes les
+   exécutions de sauvegarde importées pour lui, de la plus récente à la plus ancienne : date,
+   résultat (badge de couleur), durée et taille quand le fichier les donne (colonnes comme
+   `start time`, `end time`, `duration`, `size` ou `transferred`), outil et travail. Chaque import
+   (fichier, dossier surveillé ou lecture de Veeam) ajoute ses exécutions et garde les précédentes ;
+   réimporter le même fichier n'ajoute rien. L'état de l'actif et l'indicateur de risque restent
+   calculés sur la dernière sauvegarde connue. L'historique est conservé 365 jours par défaut :
+   modifiez **Conserver l'historique des exécutions (jours)** dans le même cadre de réglages qu'à
+   l'étape 2 ; les exécutions plus anciennes sont effacées après chaque import et par l'action
+   automatique `backupcoverageimport`. **Supprimer l'import** retire les derniers résultats d'un
+   outil, pas l'historique. L'historique suit les mêmes droits que la page.
+7. Sur la fiche des mesures A.8.13 et A.5.30, le cadre « Couverture des sauvegardes » montre le taux
    de sauvegardes récentes, les actifs critiques sans sauvegarde récente, les échecs et les actifs
    critiques sans test de restauration récent. Les indicateurs de risque proposent la source
    « Actifs critiques sans sauvegarde récente (%) ».

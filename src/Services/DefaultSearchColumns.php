@@ -86,7 +86,8 @@ final class DefaultSearchColumns
         'GlpiPlugin\\Grcmanager\\SupplierQuestionnaireTemplate' => [1, 3, 4, 5, 6, 80],
         // Issue #377 : nom, entité, responsable, criticité, DMIA, RTO, RPO, dernière BIA.
         'GlpiPlugin\\Grcmanager\\EbiosStudy'       => [1, 3, 4, 6],
-        'GlpiPlugin\\Grcmanager\\BusinessProcess'  => [1, 80, 3, 5, 6, 7, 8, 9],
+        // Issue #1644 : catégorie du processus (15) après la criticité.
+        'GlpiPlugin\\Grcmanager\\BusinessProcess'  => [1, 80, 3, 5, 15, 6, 7, 8, 9],
         // Issue #142 : nom, type, debut, fin, statut, responsable, prestataire.
         'GlpiPlugin\\Grcmanager\\ComplianceEvent'  => [1, 2, 3, 4, 5, 6, 7],
         // Issue #30 (registre des obligations légales/réglementaires/contractuelles), same
