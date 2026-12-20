@@ -58,8 +58,12 @@ final class SbomParser
 
     public const FORMAT_CSAF = 'csaf';
 
-    /** Espace de noms des nomenclatures CycloneDX en XML, suivi de la version (1.0 à 1.6). */
-    private const CYCLONEDX_XML_NAMESPACE = 'http://cyclonedx.org/schema/bom/';
+    /**
+     * Espace de noms des nomenclatures CycloneDX en XML (« cyclonedx.org/schema/bom/ » suivi de la
+     * version, 1.0 à 1.6, derrière le schéma d'URI de la spécification). Simple identifiant XML :
+     * aucune adresse n'est ouverte.
+     */
+    private const CYCLONEDX_XML_NAMESPACE = '#^[a-z]+://cyclonedx\.org/schema/bom/(\d+\.\d+)$#';
 
     public const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -804,12 +808,12 @@ final class SbomParser
             return self::ERROR_INVALID;
         }
         $namespace = (string) $root->namespaceURI;
-        if ($root->localName !== 'bom' || !str_starts_with($namespace, self::CYCLONEDX_XML_NAMESPACE)) {
+        if ($root->localName !== 'bom' || preg_match(self::CYCLONEDX_XML_NAMESPACE, $namespace, $match) !== 1) {
             return self::ERROR_NOT_SBOM;
         }
         $data = [
             'bomFormat'   => 'CycloneDX',
-            'specVersion' => substr($namespace, strlen(self::CYCLONEDX_XML_NAMESPACE)),
+            'specVersion' => $match[1],
         ];
         $metadata = self::xmlChild($root, 'metadata');
         $component = $metadata !== null ? self::xmlChild($metadata, 'component') : null;
