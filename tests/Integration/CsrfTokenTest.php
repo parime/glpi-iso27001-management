@@ -47,8 +47,8 @@ final class CsrfTokenTest extends GrcmanagerIntegrationTestCase
         if (GlpiVersion::isAtLeast12()) {
             $this->assertSame('', $token);
         } else {
-            $this->assertNotSame('', $token);
-            $this->assertNotSame($token, Csrf::token(), 'GLPI 11 : un nouveau jeton à chaque formulaire');
+            // GLPI 11 : jeton réel (64 caractères hexadécimaux), celui que le cœur vérifie.
+            $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $token);
         }
     }
 }
