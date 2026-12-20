@@ -450,7 +450,7 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
     public static function scaleLabels(): array
     {
         return [
-            0 => __('Not assessed', 'grcmanager'),
+            0 => __('Not rated', 'grcmanager'),
             1 => __('1 - Insufficient', 'grcmanager'),
             2 => __('2 - To improve', 'grcmanager'),
             3 => __('3 - Good', 'grcmanager'),
@@ -472,9 +472,9 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
     public static function decisionLabels(): array
     {
         return [
-            Rules::DECISION_APPROVED    => __('Approved', 'grcmanager'),
-            Rules::DECISION_CONDITIONAL => __('Approved with conditions', 'grcmanager'),
-            Rules::DECISION_REJECTED    => __('Not approved', 'grcmanager'),
+            Rules::DECISION_APPROVED    => __('Supplier approved', 'grcmanager'),
+            Rules::DECISION_CONDITIONAL => __('Supplier approved with conditions', 'grcmanager'),
+            Rules::DECISION_REJECTED    => __('Supplier not approved', 'grcmanager'),
         ];
     }
 
@@ -482,7 +482,7 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
     public static function statusLabels(): array
     {
         return [
-            Rules::STATUS_REJECTED => __('Not approved', 'grcmanager'),
+            Rules::STATUS_REJECTED => __('Supplier not approved', 'grcmanager'),
             Rules::STATUS_OVERDUE  => __('Re-evaluation overdue', 'grcmanager'),
             Rules::STATUS_DUE_SOON => __('Re-evaluation due soon', 'grcmanager'),
             Rules::STATUS_OK       => __('Up to date', 'grcmanager'),

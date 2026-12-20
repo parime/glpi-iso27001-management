@@ -14,9 +14,10 @@ fiche du fournisseur de GLPI, sans nouveau registre : l'onglet **Qualité** s'aj
    services livrés, respect des délais, réactivité et communication, traitement des réclamations et
    des non-conformités, management de la qualité du fournisseur. Laissez **Non évalué** un critère
    qui ne s'applique pas. Le score est la moyenne des critères notés, sur 100.
-5. Choisissez la **décision** : **Approuvé**, **Approuvé sous conditions** ou **Non approuvé**. Le
-   score n'est qu'un repère (à partir de 75 approuvé, à partir de 50 sous conditions) : c'est vous qui
-   décidez. Hors approbation, indiquez les **conditions** à remplir ou le **motif**.
+5. Choisissez la **décision** : **Fournisseur approuvé**, **Fournisseur approuvé sous conditions**
+   ou **Fournisseur non approuvé**. Le score n'est qu'un repère (à partir de 75 approuvé, à partir
+   de 50 sous conditions) : c'est vous qui décidez. Hors approbation, indiquez les **conditions** à
+   remplir ou le **motif**.
 6. La **prochaine réévaluation** est proposée un an plus tard ; changez-la au besoin, puis cliquez sur
    **Enregistrer l'évaluation**. L'historique des évaluations reste dans l'onglet, comme preuve.
 

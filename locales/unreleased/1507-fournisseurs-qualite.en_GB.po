@@ -17,9 +17,6 @@ msgstr "4 - Very good"
 msgid "All evaluated suppliers"
 msgstr "All evaluated suppliers"
 
-msgid "Approved with conditions"
-msgstr "Approved with conditions"
-
 msgid "Choose the decision on the supplier."
 msgstr "Choose the decision on the supplier."
 
@@ -142,6 +139,15 @@ msgstr "Selection of a new supplier"
 
 msgid "Shows how the external providers are controlled on quality: each supplier evaluated on quality criteria, the decision taken (approved, approved with conditions, not approved) and the date of its next re-evaluation."
 msgstr "Shows how the external providers are controlled on quality: each supplier evaluated on quality criteria, the decision taken (approved, approved with conditions, not approved) and the date of its next re-evaluation."
+
+msgid "Supplier approved"
+msgstr "Supplier approved"
+
+msgid "Supplier approved with conditions"
+msgstr "Supplier approved with conditions"
+
+msgid "Supplier not approved"
+msgstr "Supplier not approved"
 
 msgid "Supplier quality evaluations"
 msgstr "Supplier quality evaluations"

@@ -12,11 +12,12 @@ which keeps the questionnaires and supplier risks.
    example after a failed delivery) and the date.
 4. Rate the **quality criteria** from 1 (insufficient) to 4 (very good): conformity of the products and
    services delivered, delivery on time, responsiveness and communication, handling of complaints and
-   nonconformities, quality management of the supplier. Leave **Not assessed** for a criterion that
+   nonconformities, quality management of the supplier. Leave **Not rated** for a criterion that
    does not apply. The score is the average of the rated criteria, out of 100.
-5. Choose the **decision**: **Approved**, **Approved with conditions** or **Not approved**. The score
-   is only a guide (from 75 approved, from 50 with conditions): you take the decision. Unless the
-   supplier is approved, give the **conditions** to meet or the **reason**.
+5. Choose the **decision**: **Supplier approved**, **Supplier approved with conditions** or
+   **Supplier not approved**. The score is only a guide (from 75 approved, from 50 with conditions):
+   you take the decision. Unless the supplier is approved, give the **conditions** to meet or the
+   **reason**.
 6. The **next re-evaluation** is proposed one year later; change it if needed, then click **Record the
    evaluation**. The history of the evaluations stays in the tab, as evidence.
 
