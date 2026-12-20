@@ -15,15 +15,17 @@
 {# Issue #1054 : rôles du SMSI (mesure A.5.2). Pour le RSSI et le DPO : groupe GLPI (titulaires et
    suppléants, notifications) et adresse e-mail générique (documents, destinataire de notification). #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
+{# Issue #1567 : textes du SMSI si ISO 27001 est active, du système de management sinon. #}
+{% set isms = call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') %}
 <div class="card mb-3" id="grc-isms-roles-config">
   {# Ancien bloc du DPO (#375) : ses liens config.php#grc-dpo-config mènent ici. #}
   <span id="grc-dpo-config"></span>
   <div class="card-body">
     <h4 class="d-flex align-items-center">
-      <i class="ti ti-users-group me-2"></i>{{ __('ISMS roles', 'grcmanager') }}
+      <i class="ti ti-users-group me-2"></i>{{ isms ? __('ISMS roles', 'grcmanager') : __('Management system roles', 'grcmanager') }}
     </h4>
     <p class="text-muted">
-      {{ __('For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications and reads the documents of the internal audits (CISO); the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (ISMS organisation).', 'grcmanager') }}
+      {{ isms ? __('For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications and reads the documents of the internal audits (CISO); the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (ISMS organisation).', 'grcmanager') : __('For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation).', 'grcmanager') }}
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

@@ -57,7 +57,7 @@ class IsmsFunction extends IsmsFunctionBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS function', 'ISMS functions', $nb, 'grcmanager');
+        return IsmsWording::typeName('function', (int) $nb);
     }
 
     public static function getIcon()

@@ -918,7 +918,10 @@ class CompetenceMatrix extends CommonGLPI
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/competence_report.html.twig', [
             'report_title'       => count($functions) === 1 && !$withGaps
                 ? sprintf(__('Security job description: %s', 'grcmanager'), $functions[0]->getName())
-                : __('Competences of the ISMS functions (ISO 27001, clause 7.2)', 'grcmanager'),
+                : IsmsWording::pick(
+                    __('Competences of the ISMS functions (ISO 27001, clause 7.2)', 'grcmanager'),
+                    __('Competences of the management system functions (clause 7.2)', 'grcmanager')
+                ),
             'generated_at_label' => sprintf(
                 __('Generated on %s', 'grcmanager'),
                 Html::convDateTime(date('Y-m-d H:i:s'))
