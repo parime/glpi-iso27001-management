@@ -41,7 +41,7 @@ final class LicensePolicyRulesTest extends TestCase
         $this->assertSame('https://spdx.org/licenses/MIT.html', SpdxLicenseList::url('MIT'));
         foreach (SpdxLicenseList::FAMILIES as $family => $ids) {
             foreach ($ids as $id) {
-                $this->assertSame($id, SpdxLicenseList::canonicalLicense($id), $family . ': ' . $id . ' is in the SPDX list');
+                $this->assertSame($id, SpdxLicenseList::canonicalLicense($id), $family . ': ' . $id);
             }
         }
     }
@@ -87,7 +87,10 @@ final class LicensePolicyRulesTest extends TestCase
     public function testCanonicalKeys(): void
     {
         $this->assertSame('MIT', Rules::canonicalKey(' mit '));
-        $this->assertSame('GPL-2.0-only WITH Classpath-exception-2.0', Rules::canonicalKey('GPL-2.0-only  WITH classpath-exception-2.0'));
+        $this->assertSame(
+            'GPL-2.0-only WITH Classpath-exception-2.0',
+            Rules::canonicalKey('GPL-2.0-only  WITH classpath-exception-2.0')
+        );
         $this->assertSame('LicenseRef-Acme-Proprietary', Rules::canonicalKey('LicenseRef-Acme-Proprietary'));
         $this->assertNull(Rules::canonicalKey('MIT OR Apache-2.0'), 'A rule is about one licence');
         $this->assertNull(Rules::canonicalKey('MIT+'));
@@ -103,7 +106,10 @@ final class LicensePolicyRulesTest extends TestCase
     {
         $policy = Rules::normalizePolicy([
             'default' => 'bogus',
-            'rules'   => ['mit' => Rules::ALLOWED, 'GPL-3.0-only' => Rules::FORBIDDEN, 'x' => Rules::ALLOWED, 'BSD-3-Clause' => 'maybe'],
+            'rules'   => [
+                'mit' => Rules::ALLOWED, 'GPL-3.0-only' => Rules::FORBIDDEN, 'x' => Rules::ALLOWED,
+                'BSD-3-Clause' => 'maybe',
+            ],
         ]);
         $this->assertSame(Rules::REVIEW, $policy['default']);
         $this->assertSame(['GPL-3.0-only' => Rules::FORBIDDEN, 'MIT' => Rules::ALLOWED], $policy['rules']);

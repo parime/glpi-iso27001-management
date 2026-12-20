@@ -41,18 +41,24 @@ final class SbomLicenseTest extends GrcmanagerIntegrationTestCase
             'default' => Rules::REVIEW,
             'rules'   => ['mit' => Rules::ALLOWED, 'Apache-2.0' => Rules::ALLOWED, 'AGPL-3.0-only' => Rules::FORBIDDEN],
         ]);
-        $this->assertSame(['AGPL-3.0-only' => Rules::FORBIDDEN, 'Apache-2.0' => Rules::ALLOWED, 'MIT' => Rules::ALLOWED], $policy['rules']);
+        $this->assertSame(
+            ['AGPL-3.0-only' => Rules::FORBIDDEN, 'Apache-2.0' => Rules::ALLOWED, 'MIT' => Rules::ALLOWED],
+            $policy['rules']
+        );
 
         $suffix = (string) random_int(1000, 9999);
         $appliance = (int) (new Appliance())->add(['name' => 'PhpUnitDemo licences ' . $suffix, 'entities_id' => 0]);
         $this->assertGreaterThan(0, $appliance);
+        $component = static fn (string $ref, string $name, string $version, array $licenses): array => [
+            'bom-ref' => $ref, 'name' => $name, 'version' => $version, 'licenses' => $licenses,
+        ];
         $sbom = (string) json_encode([
             'bomFormat' => 'CycloneDX', 'specVersion' => '1.6',
             'components' => [
-                ['bom-ref' => 'a', 'name' => 'demo-allowed', 'version' => '1.0.0', 'licenses' => [['license' => ['id' => 'MIT']]]],
-                ['bom-ref' => 'b', 'name' => 'demo-choice', 'version' => '2.0.0', 'licenses' => [['expression' => 'AGPL-3.0-only OR Apache-2.0']]],
-                ['bom-ref' => 'c', 'name' => 'demo-forbidden', 'version' => '3.1.0', 'licenses' => [['license' => ['id' => 'AGPL-3.0-only']]]],
-                ['bom-ref' => 'd', 'name' => 'demo-review', 'version' => '0.9.0', 'licenses' => [['license' => ['id' => 'BSD-3-Clause']]]],
+                $component('a', 'demo-allowed', '1.0.0', [['license' => ['id' => 'MIT']]]),
+                $component('b', 'demo-choice', '2.0.0', [['expression' => 'AGPL-3.0-only OR Apache-2.0']]),
+                $component('c', 'demo-forbidden', '3.1.0', [['license' => ['id' => 'AGPL-3.0-only']]]),
+                $component('d', 'demo-review', '0.9.0', [['license' => ['id' => 'BSD-3-Clause']]]),
                 ['bom-ref' => 'e', 'name' => 'demo-none', 'version' => '1.2.3'],
             ],
         ]);
@@ -83,7 +89,11 @@ final class SbomLicenseTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('component', SbomLicense::linkWaiver($appliance, ' ', '', $waiverId));
         $this->assertSame('waiver', SbomLicense::linkWaiver($appliance, 'demo-forbidden', '', 0));
         $this->assertSame('', SbomLicense::linkWaiver($appliance, 'demo-forbidden', '3.1.0', $waiverId));
-        $this->assertSame('', SbomLicense::linkWaiver($appliance, 'demo-forbidden', '3.1.0', $waiverId), 'Replaced, not duplicated');
+        $this->assertSame(
+            '',
+            SbomLicense::linkWaiver($appliance, 'demo-forbidden', '3.1.0', $waiverId),
+            'Replaced, not duplicated'
+        );
         $this->assertSame(1, countElementsInTable(SbomLicenseTables::WAIVERS, ['appliances_id' => $appliance]));
 
         $links = SbomLicense::waiverLinks($appliance);
@@ -95,7 +105,11 @@ final class SbomLicenseTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, $found['counts'][Rules::FORBIDDEN]);
         $other = SbomLicense::forSbom([['id' => 1, 'name' => 'demo-forbidden', 'version' => '3.2.0',
             'licenses' => 'AGPL-3.0-only']], $links);
-        $this->assertSame(Rules::FORBIDDEN, $other['by_component'][1]['status'], 'The waiver covers version 3.1.0 only');
+        $this->assertSame(
+            Rules::FORBIDDEN,
+            $other['by_component'][1]['status'],
+            'The waiver covers version 3.1.0 only'
+        );
 
         // Encadré de la mesure A.5.32.
         $evidence = SbomLicense::evidence('A.5.32');

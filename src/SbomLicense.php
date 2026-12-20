@@ -469,7 +469,9 @@ final class SbomLicense
             'rules'              => count($policy['rules']),
             'default'            => $policy['default'],
             'spdx_version'       => SpdxLicenseList::version(),
-            'date'               => (string) Html::convDateTime((string) (Session::getCurrentTime() ?? date('Y-m-d H:i:s'))),
+            'date'               => (string) Html::convDateTime(
+                (string) (Session::getCurrentTime() ?? date('Y-m-d H:i:s'))
+            ),
             'url'                => ProductSbom::getPageURL(),
         ] + self::labels();
     }

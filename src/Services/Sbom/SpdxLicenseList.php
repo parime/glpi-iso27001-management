@@ -71,7 +71,10 @@ final class SpdxLicenseList
         ],
     ];
 
-    /** @var array{version: string, date: string, licenses: array<string, array{0: string, 1: int}>, exceptions: array<string, array{0: string, 1: int}>}|null */
+    /**
+     * @var array{version: string, date: string, licenses: array<string, array{0: string, 1: int}>,
+     *     exceptions: array<string, array{0: string, 1: int}>}|null
+     */
     private static ?array $data = null;
 
     /** @var array<string, string>|null identifiant en minuscules => forme canonique */
@@ -84,7 +87,8 @@ final class SpdxLicenseList
     public static ?string $path = null;
 
     /**
-     * @return array{version: string, date: string, licenses: array<string, array{0: string, 1: int}>, exceptions: array<string, array{0: string, 1: int}>}
+     * @return array{version: string, date: string, licenses: array<string, array{0: string, 1: int}>,
+     *     exceptions: array<string, array{0: string, 1: int}>}
      */
     private static function data(): array
     {

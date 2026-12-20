@@ -122,7 +122,8 @@ final class SbomLicensePolicyBlock extends ConfigBlock
                 }
                 break;
             case 'add_sbom_license_rules':
-                $parsed = Rules::parseKeys(is_string($_POST['sbom_license_ids'] ?? null) ? $_POST['sbom_license_ids'] : '');
+                $ids = $_POST['sbom_license_ids'] ?? null;
+                $parsed = Rules::parseKeys(is_string($ids) ? $ids : '');
                 if ($valid) {
                     foreach ($parsed['keys'] as $key) {
                         $policy['rules'][$key] = $status;

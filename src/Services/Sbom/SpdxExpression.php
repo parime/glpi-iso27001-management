@@ -87,7 +87,7 @@ final class SpdxExpression
             return null;
         }
 
-        return array_values($matches[0]);
+        return $matches[0];
     }
 
     private function peek(): ?string
