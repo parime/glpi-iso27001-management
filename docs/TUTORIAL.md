@@ -2142,11 +2142,15 @@ hyperviseurs. L'inventaire ESX natif de l'agent GLPI n'est pas remplacé.
    rôle **PVEAuditor** sur le chemin `/`. Dans vCenter (vSphere 7.0 Update 2 ou plus récent), créez un
    utilisateur avec le rôle **Read-only** sur l'inventaire.
 2. Dans GLPI, ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs**, cadre
-   **Virtualisation : Proxmox VE et vCenter (lecture seule)** : saisissez l'adresse (par exemple
-   `https://pve.example.test:8006`), l'identifiant du jeton (`utilisateur@royaume!nom`) et son secret,
-   ou le compte vCenter et son mot de passe, puis **Enregistrer** et **Tester la connexion**. Le secret
-   et le mot de passe sont chiffrés et jamais réaffichés. Un hyperviseur sur une adresse interne doit
-   être autorisé dans **Connexions sortantes**.
+   **Virtualisation : Proxmox VE et vCenter (lecture seule)**, et cliquez sur **Ajouter un serveur
+   Proxmox VE** ou **Ajouter un serveur vCenter**. Donnez un nom à la connexion (par exemple « Proxmox
+   site A »), saisissez l'adresse (par exemple `https://pve.example.test:8006`), l'identifiant du jeton
+   (`utilisateur@royaume!nom`) et son secret, ou le compte vCenter et son mot de passe, puis **Ajouter
+   la connexion** et **Tester la connexion**. Le secret et le mot de passe sont chiffrés et jamais
+   réaffichés. Un hyperviseur sur une adresse interne doit être autorisé dans **Connexions sortantes**.
+   Ajoutez une connexion par serveur Proxmox VE autonome ou par vCenter non lié : chacune a son bouton
+   de test, le bilan de sa dernière lecture et, si besoin, sa propre entité de rangement. **Supprimer
+   la connexion** efface aussi les hôtes et VM lus par elle.
 3. Ouvrez **Parc > Sécurité du parc**, groupe **Supervision**, onglet **Virtualisation**, et cliquez
    sur **Lire maintenant**. Le module n'apparaît qu'une fois un hyperviseur configuré.
 4. Le cadre **Absentes de GLPI** liste les VM qu'aucun ordinateur ne représente (rapprochement par
@@ -6958,10 +6962,14 @@ inventory of the GLPI agent is not replaced.
    on the path `/`. In vCenter (vSphere 7.0 Update 2 or later), create a user with the **Read-only**
    role on the inventory.
 2. In GLPI, open Setup > Plugins > GRC Manager, **Connectors** tab, frame **Virtualization: Proxmox VE
-   and vCenter (read only)**: enter the address (for example `https://pve.example.test:8006`), the token
-   ID (`user@realm!name`) and its secret, or the vCenter user and its password, then **Save** and
-   **Test the connection**. The secret and the password are encrypted and never displayed again. A
-   hypervisor on an internal address must be allowed in **Outgoing connections**.
+   and vCenter (read only)**, and click **Add a Proxmox VE server** or **Add a vCenter server**. Name
+   the connection (for example "Proxmox site A"), enter the address (for example
+   `https://pve.example.test:8006`), the token ID (`user@realm!name`) and its secret, or the vCenter user
+   and its password, then **Add the connection** and **Test the connection**. The secret and the
+   password are encrypted and never displayed again. A hypervisor on an internal address must be
+   allowed in **Outgoing connections**. Add one connection per standalone Proxmox VE server or per
+   unlinked vCenter: each one has its test button, the summary of its last reading and, if needed, its
+   own entity. **Delete the connection** also deletes the hosts and VMs read from it.
 3. Open **Assets > Asset security**, **Monitoring** group, **Virtualization** tab, and click **Read
    now**. The module only appears once a hypervisor is configured.
 4. The **Missing from GLPI** frame lists the VMs that no computer represents (matched by the SMBIOS

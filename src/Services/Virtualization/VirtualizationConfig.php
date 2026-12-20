@@ -20,8 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Virtualization;
 
 use Config;
-use GLPIKey;
-use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
 
 /**
@@ -32,6 +30,11 @@ use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
  * sécurisée » (Hooks::SECURED_CONFIGS, setup.php) : GLPI les chiffre avec sa clé à l'enregistrement
  * et les masque dans l'historique ; ils ne sont déchiffrés qu'au moment de l'appel et ne sont
  * jamais renvoyés au navigateur ni journalisés.
+ *
+ * Issue #1635 : les connexions sont désormais plusieurs (VirtualizationConnections, table dédiée) ;
+ * les clés uniques proxmox_* et vcenter_* ne servent plus qu'à la migration, qui les reprend comme
+ * première connexion puis les supprime. Restent ici l'entité commune des lectures, la lecture
+ * automatique et l'âge maximal des instantanés.
  */
 final class VirtualizationConfig
 {
@@ -53,7 +56,7 @@ final class VirtualizationConfig
     public const ENABLED_KEY = 'virtualization_enabled';
     /** Âge maximal d'un instantané (JSON). */
     public const SETTINGS_KEY = 'virtualization_settings';
-    /** Bilan de la dernière lecture de chaque source (JSON). */
+    /** Ancien bilan de la dernière lecture de chaque source (JSON), repris par la migration. */
     public const LAST_READ_KEY = 'virtualization_last_read';
 
     /** Clés à déclarer en configuration sécurisée. */
@@ -65,62 +68,17 @@ final class VirtualizationConfig
         Rules::SOURCE_VCENTER => 'vCenter',
     ];
 
-    public static function rawUrl(string $source): string
-    {
-        $key = $source === Rules::SOURCE_VCENTER ? self::VCENTER_URL_KEY : self::PROXMOX_URL_KEY;
-
-        return (string) (self::values()[$key] ?? '');
-    }
-
-    /** Adresse normalisée du serveur (vide si absente ou refusée). */
-    public static function baseUrl(string $source): string
-    {
-        return Rules::normalizeBaseUrl(self::rawUrl($source), Http::allowsPrivateNetworks()) ?? '';
-    }
-
-    public static function proxmoxTokenId(): string
-    {
-        return (string) (self::values()[self::PROXMOX_TOKEN_ID_KEY] ?? '');
-    }
-
-    public static function vcenterUser(): string
-    {
-        return (string) (self::values()[self::VCENTER_USER_KEY] ?? '');
-    }
-
-    /** Secret (Proxmox VE) ou mot de passe (vCenter) enregistré. */
-    public static function hasSecret(string $source): bool
-    {
-        $key = $source === Rules::SOURCE_VCENTER ? self::VCENTER_PASSWORD_KEY : self::PROXMOX_SECRET_KEY;
-
-        return (string) (self::values()[$key] ?? '') !== '';
-    }
-
-    /** Vérification du certificat du serveur (cochée par défaut). */
-    public static function verifyTls(string $source): bool
-    {
-        $key = $source === Rules::SOURCE_VCENTER ? self::VCENTER_VERIFY_KEY : self::PROXMOX_VERIFY_KEY;
-
-        return (string) (self::values()[$key] ?? '1') !== '0';
-    }
-
-    public static function isConfigured(string $source): bool
-    {
-        if (self::baseUrl($source) === '' || !self::hasSecret($source)) {
-            return false;
-        }
-
-        return $source === Rules::SOURCE_VCENTER ? self::vcenterUser() !== '' : self::proxmoxTokenId() !== '';
-    }
-
     /**
-     * Sources configurées.
+     * Produits ayant au moins une connexion prête à être lue (issue #1635 : connexions multiples,
+     * VirtualizationConnections).
      *
      * @return list<string>
      */
     public static function configuredSources(): array
     {
-        return array_values(array_filter(Rules::SOURCES, static fn (string $s): bool => self::isConfigured($s)));
+        $sources = array_unique(array_column(VirtualizationConnections::configured(), 'source'));
+
+        return array_values(array_filter(Rules::SOURCES, static fn (string $s): bool => in_array($s, $sources, true)));
     }
 
     public static function entity(): int
@@ -153,93 +111,6 @@ final class VirtualizationConfig
         return $normalized;
     }
 
-    public static function proxmoxClient(): ProxmoxClient
-    {
-        $stored = (string) (self::values()[self::PROXMOX_SECRET_KEY] ?? '');
-
-        return new ProxmoxClient(
-            self::baseUrl(Rules::SOURCE_PROXMOX),
-            self::proxmoxTokenId(),
-            $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored),
-            self::verifyTls(Rules::SOURCE_PROXMOX)
-        );
-    }
-
-    public static function vcenterClient(): VCenterClient
-    {
-        $stored = (string) (self::values()[self::VCENTER_PASSWORD_KEY] ?? '');
-
-        return new VCenterClient(
-            self::baseUrl(Rules::SOURCE_VCENTER),
-            self::vcenterUser(),
-            $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored),
-            self::verifyTls(Rules::SOURCE_VCENTER)
-        );
-    }
-
-    /**
-     * Enregistre la connexion d'une source. Un secret vide garde celui déjà enregistré (il n'est
-     * jamais réaffiché) ; $clearSecret l'efface. Une adresse ou un identifiant de jeton refusés ne
-     * sont pas enregistrés : saved = false.
-     *
-     * @return array{saved: bool, changes: array<string, string>}
-     */
-    public static function saveConnection(
-        string $source,
-        string $url,
-        string $identity,
-        #[\SensitiveParameter] string $secret,
-        bool $clearSecret,
-        bool $verifyTls
-    ): array {
-        if (!in_array($source, Rules::SOURCES, true)) {
-            return ['saved' => false, 'changes' => []];
-        }
-        $vcenter = $source === Rules::SOURCE_VCENTER;
-        $url = trim($url);
-        if ($url !== '' && Rules::normalizeBaseUrl($url, Http::allowsPrivateNetworks()) === null) {
-            return ['saved' => false, 'changes' => []];
-        }
-        $identity = trim($identity);
-        if (!$vcenter && $identity !== '' && Rules::normalizeTokenId($identity) === '') {
-            return ['saved' => false, 'changes' => []];
-        }
-        $identity = mb_substr($identity, 0, 255);
-        $keys = $vcenter
-            ? [self::VCENTER_URL_KEY, self::VCENTER_USER_KEY, self::VCENTER_PASSWORD_KEY, self::VCENTER_VERIFY_KEY]
-            : [self::PROXMOX_URL_KEY, self::PROXMOX_TOKEN_ID_KEY, self::PROXMOX_SECRET_KEY, self::PROXMOX_VERIFY_KEY];
-        [$urlKey, $identityKey, $secretKey, $verifyKey] = $keys;
-        $current = self::values();
-        $values = [];
-        $changes = [];
-        if ($url !== (string) ($current[$urlKey] ?? '')) {
-            $values[$urlKey] = $url;
-            $changes[$urlKey] = $url;
-        }
-        if ($identity !== (string) ($current[$identityKey] ?? '')) {
-            $values[$identityKey] = $identity;
-            $changes[$identityKey] = $identity;
-        }
-        $secret = trim($secret);
-        if ($clearSecret && (string) ($current[$secretKey] ?? '') !== '') {
-            $values[$secretKey] = '';
-            $changes[$secretKey] = 'changed';
-        } elseif (!$clearSecret && $secret !== '') {
-            $values[$secretKey] = $secret;
-            // Seulement le fait qu'il ait changé, jamais sa valeur.
-            $changes[$secretKey] = 'changed';
-        }
-        if ($verifyTls !== self::verifyTls($source)) {
-            $values[$verifyKey] = $verifyTls ? '1' : '0';
-            $changes[$verifyKey] = $verifyTls ? '1' : '0';
-        }
-        if ($values !== []) {
-            Config::setConfigurationValues(self::CONTEXT, $values);
-        }
-
-        return ['saved' => true, 'changes' => $changes];
-    }
-
     /**
      * Entité des lectures et lecture automatique.
      *
@@ -263,45 +134,12 @@ final class VirtualizationConfig
     }
 
     /**
-     * Bilan de la dernière lecture d'une source.
-     *
-     * @return array{date: string, version: string, error: string, hosts: int, vms: int, truncated: bool}
-     */
-    public static function lastRead(string $source): array
-    {
-        $raw = json_decode((string) (self::values()[self::LAST_READ_KEY] ?? ''), true);
-        $raw = is_array($raw) && is_array($raw[$source] ?? null) ? $raw[$source] : [];
-
-        return [
-            'date'      => (string) ($raw['date'] ?? ''),
-            'version'   => (string) ($raw['version'] ?? ''),
-            'error'     => (string) ($raw['error'] ?? ''),
-            'hosts'     => (int) ($raw['hosts'] ?? 0),
-            'vms'       => (int) ($raw['vms'] ?? 0),
-            'truncated' => (bool) ($raw['truncated'] ?? false),
-        ];
-    }
-
-    /**
-     * @param array<string, mixed> $lastRead
-     */
-    public static function saveLastRead(string $source, array $lastRead): void
-    {
-        $raw = json_decode((string) (self::values()[self::LAST_READ_KEY] ?? ''), true);
-        $raw = is_array($raw) ? $raw : [];
-        $raw[$source] = $lastRead;
-        Config::setConfigurationValues(self::CONTEXT, [self::LAST_READ_KEY => json_encode($raw)]);
-    }
-
-    /**
      * @return array<string, mixed>
      */
     private static function values(): array
     {
         return Config::getConfigurationValues(self::CONTEXT, [
-            self::PROXMOX_URL_KEY, self::PROXMOX_TOKEN_ID_KEY, self::PROXMOX_SECRET_KEY, self::PROXMOX_VERIFY_KEY,
-            self::VCENTER_URL_KEY, self::VCENTER_USER_KEY, self::VCENTER_PASSWORD_KEY, self::VCENTER_VERIFY_KEY,
-            self::ENTITY_KEY, self::ENABLED_KEY, self::SETTINGS_KEY, self::LAST_READ_KEY,
+            self::ENTITY_KEY, self::ENABLED_KEY, self::SETTINGS_KEY,
         ]);
     }
 }

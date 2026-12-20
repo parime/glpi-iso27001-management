@@ -1,0 +1,93 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1635 : formulaire d'une connexion Proxmox VE ou vCenter (ajout si conn.id vaut 0). Le secret n'est
+   jamais renvoyé au navigateur : le champ reste vide, un badge indique s'il est enregistré.
+   Paramètres : conn {id, name, source, url_parts, identity, has_secret, verify_tls, use_common_entity,
+   entities_id, configured}, v (données du cadre), disabled, can_edit_config, csrf_token. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set vc = conn.source == 'vcenter' %}
+{% set pid = 'grc-virt-' ~ (conn.id > 0 ? conn.id : 'new-' ~ conn.source) %}
+<form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-start">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="virt_connection_id" value="{{ conn.id }}">
+  <input type="hidden" name="virt_source" value="{{ conn.source }}">
+  <div class="col-md-4">
+    <label class="form-label" for="{{ pid }}-name">{{ __('Name of the connection', 'grcmanager') }}</label>
+    <input type="text" class="form-control" id="{{ pid }}-name" name="virt_name" value="{{ conn.name }}" maxlength="255" placeholder="{{ vc ? __('vCenter of the head office', 'grcmanager') : __('Proxmox VE of site A', 'grcmanager') }}" {{ disabled }}>
+    <div class="form-hint">{{ __('Free name shown next to the hosts and VMs read from this server.', 'grcmanager') }}</div>
+  </div>
+  <div class="col-md-8">
+    <label class="form-label" for="{{ pid }}-url">{{ vc ? __('Address of vCenter', 'grcmanager') : __('Address of Proxmox VE', 'grcmanager') }}</label>
+    {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'virt_url', id: pid ~ '-url', parts: conn.url_parts, placeholder: vc ? 'vcenter.example.test' : 'pve.example.test', port_placeholder: vc ? '443' : '8006', allow_http: v.allow_private, disabled: disabled} only %}
+  </div>
+  <div class="col-md-6">
+    {% if vc %}
+      <label class="form-label" for="{{ pid }}-identity">{{ __('Read-only user', 'grcmanager') }}</label>
+      <input type="text" class="form-control" id="{{ pid }}-identity" name="virt_identity" value="{{ conn.identity }}" maxlength="255" placeholder="audit@vsphere.local" autocomplete="off" spellcheck="false" {{ disabled }}>
+    {% else %}
+      <label class="form-label" for="{{ pid }}-identity">{{ __('API token ID', 'grcmanager') }}</label>
+      <input type="text" class="form-control" id="{{ pid }}-identity" name="virt_identity" value="{{ conn.identity }}" maxlength="255" placeholder="audit@pve!grc" autocomplete="off" spellcheck="false" {{ disabled }}>
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="{{ pid }}-secret">{{ vc ? __('Password') : __('Token secret', 'grcmanager') }}</label>
+    <input type="password" class="form-control" id="{{ pid }}-secret" name="virt_secret" value="" autocomplete="new-password" placeholder="{{ conn.has_secret ? (vc ? __('Password saved (leave empty to keep it)', 'grcmanager') : __('Secret saved (leave empty to keep it)', 'grcmanager')) : '' }}" {{ disabled }}>
+  </div>
+  <div class="col-12 form-hint">
+    {% if conn.has_secret %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ vc ? __('Password saved', 'grcmanager') : __('Secret saved', 'grcmanager') }}</span>{% endif %}
+    {{ vc
+      ? __('The password is encrypted with the GLPI key, never displayed again nor logged. Each reading opens a session, reads, then closes the session.', 'grcmanager')
+      : __('The secret is encrypted with the GLPI key, never displayed again nor logged. Only this server is called, and only to read.', 'grcmanager') }}
+    {% if conn.has_secret and can_edit_config %}
+      <span class="form-check form-check-inline ms-2">
+        <input type="checkbox" class="form-check-input" id="{{ pid }}-clear" name="virt_clear_secret" value="1">
+        <label class="form-check-label" for="{{ pid }}-clear">{{ vc ? __('Delete the saved password', 'grcmanager') : __('Delete the saved secret', 'grcmanager') }}</label>
+      </span>
+    {% endif %}
+  </div>
+  <div class="col-12">
+    <div class="form-check form-switch">
+      <input type="checkbox" class="form-check-input" role="switch" id="{{ pid }}-verify" name="virt_verify_tls" value="1" {{ conn.verify_tls ? 'checked' }} {{ disabled }}>
+      <label class="form-check-label" for="{{ pid }}-verify">{{ __('Check the certificate of the server (uncheck only for a self-signed certificate on a trusted network)', 'grcmanager') }}</label>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-check form-switch">
+      <input type="checkbox" class="form-check-input" role="switch" id="{{ pid }}-own-entity" name="virt_own_entity" value="1" {{ not conn.use_common_entity ? 'checked' }} {{ disabled }}>
+      <label class="form-check-label" for="{{ pid }}-own-entity">{{ __('Store the readings of this server in another entity', 'grcmanager') }}</label>
+    </div>
+    <div class="form-hint">{{ __('Unchecked: the common entity of the readings is used (%s, "Readings" section below).', 'grcmanager')|format(v.entity_name) }}</div>
+  </div>
+  <div class="col-md-6">
+    {{ fields.dropdownField('Entity', 'virt_entities_id', conn.entities_id, __('Entity of the readings of this server', 'grcmanager'), {
+      'helper': __('Used only if the readings of this server go to another entity.', 'grcmanager'),
+      'full_width': true,
+      'readonly': not can_edit_config,
+    }) }}
+  </div>
+  {% if can_edit_config %}
+    <div class="col-12 d-flex flex-wrap gap-2">
+      {% if conn.id > 0 %}
+        <button type="submit" class="btn btn-primary" name="save_virt_connection" value="1"><i class="ti ti-device-floppy me-1"></i>{{ __('Save', 'grcmanager') }}</button>
+        {% if conn.configured %}
+          <button type="submit" class="btn btn-outline-secondary" name="test_virt_connection" value="1"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+        {% endif %}
+        <button type="submit" class="btn btn-ghost-danger ms-auto" name="delete_virt_connection" value="1" onclick="return confirm('{{ __('Delete the connection %s and the hosts and VMs read from it? Nothing is changed in the server.', 'grcmanager')|format(conn.name)|e('js') }}');"><i class="ti ti-trash me-1"></i>{{ __('Delete the connection', 'grcmanager') }}</button>
+      {% else %}
+        <button type="submit" class="btn btn-primary" name="add_virt_connection" value="1"><i class="ti ti-plus me-1"></i>{{ __('Add the connection', 'grcmanager') }}</button>
+      {% endif %}
+    </div>
+  {% endif %}
+</form>

@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use Computer;
+use Dropdown;
 use GlpiPlugin\Grcmanager\AssetSecurity;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
@@ -27,7 +28,7 @@ use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
-use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
 use GlpiPlugin\Grcmanager\Virtualization;
 use Html;
 use Session;
@@ -38,6 +39,10 @@ use Session;
  * seule, mot de passe chiffré), entité des lectures et lecture automatique. Les résultats et le
  * bouton « Lire maintenant » sont dans Parc > Sécurité du parc. Droits : lecture du plugin et des
  * ordinateurs pour voir, modification du plugin pour enregistrer.
+ *
+ * Issue #1635 : plusieurs connexions, chacune avec son nom, son entité de rangement facultative, son
+ * bouton « Tester la connexion », son bilan de dernière lecture et sa suppression (confirmée, avec ses
+ * lectures). Chaque ajout, modification ou suppression est tracé dans le journal d'audit, sans le secret.
  */
 final class VirtualizationConnectorBlock extends ConfigBlock
 {
@@ -75,29 +80,40 @@ final class VirtualizationConnectorBlock extends ConfigBlock
 
     public static function data(): array
     {
-        $sources = [];
-        foreach (Rules::SOURCES as $source) {
-            $last = VirtualizationConfig::lastRead($source);
-            $raw = VirtualizationConfig::rawUrl($source);
-            $sources[$source] = [
-                'name'       => VirtualizationConfig::SOURCE_NAMES[$source],
+        $connections = [];
+        foreach (VirtualizationConnections::all() as $connection) {
+            $last = VirtualizationConnections::lastRead($connection['id']);
+            $connections[] = [
+                'id'                => $connection['id'],
+                'name'              => $connection['name'],
+                'source'            => $connection['source'],
+                'product'           => VirtualizationConnections::productName($connection['source']),
                 // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
-                'url_parts'  => ConnectorAddress::parts($raw),
-                'identity'   => $source === Rules::SOURCE_VCENTER
-                    ? VirtualizationConfig::vcenterUser() : VirtualizationConfig::proxmoxTokenId(),
+                'url_parts'         => ConnectorAddress::parts($connection['url']),
+                'identity'          => $connection['identity'],
                 // Le secret n'est jamais renvoyé, seulement sa présence.
-                'has_secret' => VirtualizationConfig::hasSecret($source),
-                'verify_tls' => VirtualizationConfig::verifyTls($source),
-                'configured' => VirtualizationConfig::isConfigured($source),
-                'last_read'  => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
-                'last_error' => $last['error'] !== '' ? Virtualization::errorMessage($last['error'], $source) : '',
+                'has_secret'        => $connection['has_secret'],
+                'verify_tls'        => $connection['verify_tls'],
+                'configured'        => VirtualizationConnections::isConfigured($connection),
+                'use_common_entity' => $connection['use_common_entity'],
+                'entities_id'       => $connection['entities_id'],
+                'entity_name'       => $connection['use_common_entity']
+                    ? '' : (string) Dropdown::getDropdownName('glpi_entities', $connection['entities_id']),
+                'last_read'         => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
+                'last_hosts'        => $last['hosts'],
+                'last_vms'          => $last['vms'],
+                'last_error'        => $last['error'] !== ''
+                    ? Virtualization::errorMessage($last['error'], $connection['source']) : '',
             ];
         }
 
         return [
             'virtualization_connector' => [
-                'sources'       => $sources,
+                'connections'   => $connections,
+                'can_add'       => count($connections) < VirtualizationConnections::MAX,
+                'max'           => VirtualizationConnections::MAX,
                 'entity'        => VirtualizationConfig::entity(),
+                'entity_name'   => (string) Dropdown::getDropdownName('glpi_entities', VirtualizationConfig::entity()),
                 'enabled'       => VirtualizationConfig::isEnabled(),
                 'allow_private' => Http::allowsPrivateNetworks(),
                 'page_path'     => AssetSecurity::menuPath(Virtualization::getTypeName(2)),
@@ -107,61 +123,110 @@ final class VirtualizationConnectorBlock extends ConfigBlock
 
     public static function handle(): bool
     {
-        $source = match (true) {
-            isset($_POST['save_proxmox']), isset($_POST['test_proxmox']) => Rules::SOURCE_PROXMOX,
-            isset($_POST['save_vcenter']), isset($_POST['test_vcenter']) => Rules::SOURCE_VCENTER,
-            isset($_POST['save_virtualization_reading'])                  => '',
-            default                                                      => null,
+        $action = match (true) {
+            isset($_POST['add_virt_connection'])         => 'add',
+            isset($_POST['save_virt_connection'])        => 'save',
+            isset($_POST['test_virt_connection'])        => 'test',
+            isset($_POST['delete_virt_connection'])      => 'delete',
+            isset($_POST['save_virtualization_reading']) => 'reading',
+            default                                      => null,
         };
-        if ($source === null) {
+        if ($action === null) {
             return false;
         }
         Session::checkRight(Virtualization::RIGHTNAME, UPDATE);
         Session::checkRight(Computer::$rightname, READ);
-        if ($source === '') {
+        $id = (int) ($_POST['virt_connection_id'] ?? 0);
+        if ($action === 'reading') {
             self::saveReading();
-        } elseif (isset($_POST['test_' . $source])) {
-            self::test($source);
+        } elseif ($action === 'test') {
+            self::test($id);
+        } elseif ($action === 'delete') {
+            self::delete($id);
         } else {
-            self::saveConnection($source);
+            self::saveConnection($action === 'add' ? 0 : $id);
         }
         MovedSettings::redirect(self::ANCHOR);
 
         return true;
     }
 
-    private static function saveConnection(string $source): void
+    private static function saveConnection(int $id): void
     {
-        $saved = VirtualizationConfig::saveConnection(
-            $source,
-            ConnectorAddress::fromPost($_POST, $source . '_url'),
-            (string) ($_POST[$source === Rules::SOURCE_VCENTER ? 'vcenter_user' : 'proxmox_token_id'] ?? ''),
-            (string) ($_POST[$source === Rules::SOURCE_VCENTER ? 'vcenter_password' : 'proxmox_token_secret'] ?? ''),
-            !empty($_POST[$source . '_clear_secret']),
-            !empty($_POST[$source . '_verify_tls'])
-        );
+        $ownEntity = !empty($_POST['virt_own_entity']);
+        $entity = (int) ($_POST['virt_entities_id'] ?? 0);
+        if ($ownEntity && !Session::haveAccessToEntity($entity)) {
+            Session::addMessageAfterRedirect(htmlescape(
+                __('Not saved: choose an entity you have access to.', 'grcmanager')
+            ), false, ERROR);
+
+            return;
+        }
+        $source = (string) ($_POST['virt_source'] ?? '');
+        $saved = VirtualizationConnections::save($id, [
+            'name'              => (string) ($_POST['virt_name'] ?? ''),
+            'source'            => $source,
+            'url'               => ConnectorAddress::fromPost($_POST, 'virt_url'),
+            'identity'          => (string) ($_POST['virt_identity'] ?? ''),
+            'secret'            => (string) ($_POST['virt_secret'] ?? ''),
+            'clear_secret'      => !empty($_POST['virt_clear_secret']),
+            'verify_tls'        => !empty($_POST['virt_verify_tls']),
+            'use_common_entity' => !$ownEntity,
+            'entities_id'       => $entity,
+        ]);
         if (!$saved['saved']) {
-            Session::addMessageAfterRedirect(htmlescape($source === Rules::SOURCE_PROXMOX
-                ? __(
+            Session::addMessageAfterRedirect(htmlescape(match ($saved['error']) {
+                VirtualizationConnections::ERROR_IDENTITY => __(
                     'Not saved: the address must start with https:// (or http:// when internal addresses are '
                         . 'allowed), and the token ID must look like user@realm!name.',
                     'grcmanager'
-                )
-                : __(
+                ),
+                VirtualizationConnections::ERROR_LIMIT => sprintf(
+                    __('Maximum of %d connections reached: delete one to add another.', 'grcmanager'),
+                    VirtualizationConnections::MAX
+                ),
+                VirtualizationConnections::ERROR_URL => __(
                     'Not saved: the address must start with https:// (or http:// when internal addresses are '
                         . 'allowed), without user name, password or parameters.',
                     'grcmanager'
-                )), false, ERROR);
+                ),
+                default => __('You are not allowed to do this.', 'grcmanager'),
+            }), false, ERROR);
 
             return;
         }
         if ($saved['changes'] !== []) {
-            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);
+            // Jamais le secret : seulement « changed » quand il a changé.
+            AuditLog::record('config_change', 'Config', 0, 0, 'success', [
+                'virtualization_connection' => $saved['id'],
+                'changes'                   => $saved['changes'],
+            ]);
         }
         Virtualization::reset();
+        $connection = VirtualizationConnections::get($saved['id']);
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             __('%s settings saved.', 'grcmanager'),
-            VirtualizationConfig::SOURCE_NAMES[$source]
+            $connection['name'] ?? ''
+        )));
+    }
+
+    private static function delete(int $id): void
+    {
+        $deleted = VirtualizationConnections::delete($id);
+        if (!$deleted['deleted']) {
+            return;
+        }
+        AuditLog::record('config_change', 'Config', 0, 0, 'success', [
+            'virtualization_connection' => $id,
+            'changes'                   => ['deleted' => $deleted['name'], 'source' => $deleted['source']],
+            'purged'                    => ['hosts' => $deleted['hosts'], 'vms' => $deleted['vms']],
+        ]);
+        Virtualization::reset();
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            __('Connection %1$s deleted, with its readings (%2$d host(s), %3$d VM(s)).', 'grcmanager'),
+            $deleted['name'],
+            $deleted['hosts'],
+            $deleted['vms']
         )));
     }
 
@@ -180,21 +245,25 @@ final class VirtualizationConnectorBlock extends ConfigBlock
     }
 
     /** Essai de la connexion enregistrée : rien n'est lu ni enregistré. */
-    private static function test(string $source): void
+    private static function test(int $id): void
     {
-        $name = VirtualizationConfig::SOURCE_NAMES[$source];
-        $result = $source === Rules::SOURCE_VCENTER
-            ? VirtualizationConfig::vcenterClient()->test()
-            : VirtualizationConfig::proxmoxClient()->test();
+        $connection = VirtualizationConnections::get($id);
+        if ($connection === null) {
+            return;
+        }
+        $result = VirtualizationConnections::client($connection)->test();
         if ($result['error'] !== '') {
-            Session::addMessageAfterRedirect(
-                htmlescape(Virtualization::errorMessage($result['error'], $source)),
-                false,
-                ERROR
-            );
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('%1$s: %2$s', 'grcmanager'),
+                $connection['name'],
+                Virtualization::errorMessage($result['error'], $connection['source'])
+            )), false, ERROR);
 
             return;
         }
-        Session::addMessageAfterRedirect(htmlescape(sprintf(__('Connection to %s succeeded.', 'grcmanager'), $name)));
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            __('Connection to %s succeeded.', 'grcmanager'),
+            $connection['name']
+        )));
     }
 }
