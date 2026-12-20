@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$s ago, %2$s allowed"
+msgstr "hace %1$s, %2$s admitido"
+
+msgid "All categories"
+msgstr "Todas las categorías"
+
+msgid "Assets compliant with their backup profile"
+msgstr "Activos conformes a su perfil de copia de seguridad"
+
+msgid "Assets concerned used by no business process"
+msgstr "Activos afectados que no usa ningún proceso de negocio"
+
+msgid "Assets whose restore was never tested"
+msgstr "Activos cuya restauración nunca se ha probado"
+
+msgid "Assets with a profile gap"
+msgstr "Activos con desviación respecto al perfil"
+
+msgid "Assets with a recent restore test"
+msgstr "Activos con una prueba de restauración reciente"
+
+msgid "Assets without a backup profile"
+msgstr "Activos sin perfil de copia de seguridad"
+
+msgid "Assets without a recent backup"
+msgstr "Activos sin copia de seguridad reciente"
+
+msgid "Backup evidence by business process (external version)"
+msgstr "Evidencia de copias de seguridad por proceso de negocio (versión externa)"
+
+msgid "Backup evidence by business process (internal version)"
+msgstr "Evidencia de copias de seguridad por proceso de negocio (versión interna)"
+
+msgid "Backup evidence report (PDF)"
+msgstr "Informe de evidencia de copias de seguridad (PDF)"
+
+msgid "Business processes with a recovery test"
+msgstr "Procesos de negocio con una prueba de recuperación"
+
+msgid "Critical assets"
+msgstr "Activos críticos"
+
+msgid "Data loss above the RPO"
+msgstr "Pérdida de datos superior al RPO"
+
+msgid "Evidence attached"
+msgstr "Evidencia adjunta"
+
+msgid "Evidence for measures %s: assets used by each business process, state of their backups against the maximum age allowed (RPO), compliance with the expected backup profile, and last recovery test against the RTO and RPO."
+msgstr "Evidencia de las medidas %s: activos usados por cada proceso de negocio, estado de sus copias de seguridad frente a la antigüedad máxima admitida (RPO), conformidad con el perfil de copia esperado y última prueba de recuperación frente al RTO y al RPO."
+
+msgid "Expected backup profile"
+msgstr "Perfil de copia de seguridad esperado"
+
+msgid "External (auditor, customer): figures only, without asset names or addresses"
+msgstr "Externa (auditor, cliente): solo cifras, sin nombres de activos ni direcciones"
+
+msgid "External version"
+msgstr "Versión externa"
+
+msgid "For an audit or a customer: assets used by each business process, state of their backups, compliance with the expected profile and last recovery test, grouped by business process category."
+msgstr "Para una auditoría o un cliente: activos usados por cada proceso de negocio, estado de sus copias de seguridad, conformidad con el perfil esperado y última prueba de recuperación, agrupados por categoría de proceso de negocio."
+
+msgid "Internal document"
+msgstr "Documento interno"
+
+msgid "Internal: with asset names, backup jobs and gaps"
+msgstr "Interna: con nombres de activos, trabajos de copia y desviaciones"
+
+msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
+msgstr "Nombra los activos, los trabajos y las herramientas de copia de seguridad. No lo envíe fuera de la organización: genere la versión externa para un auditor o un cliente."
+
+msgid "Last recovery tests above the RTO or the RPO"
+msgstr "Últimas pruebas de recuperación por encima del RTO o del RPO"
+
+msgid "Last recovery tests with attached evidence"
+msgstr "Últimas pruebas de recuperación con evidencia adjunta"
+
+msgid "Leave empty for all the business processes of the category. Ctrl + click to select several."
+msgstr "Déjelo vacío para todos los procesos de negocio de la categoría. Ctrl + clic para elegir varios."
+
+msgid "No asset concerned is linked to this business process (Dependencies tab of the process)."
+msgstr "Ningún activo afectado está vinculado a este proceso de negocio (pestaña Dependencias del proceso)."
+
+msgid "Profile gaps"
+msgstr "Desviaciones del perfil"
+
+msgid "Recent backups"
+msgstr "Copias de seguridad recientes"
+
+msgid "Selected business processes only."
+msgstr "Solo los procesos de negocio seleccionados."
+
+msgid "Summary figures per business process. Asset names, host names, IP addresses, backup jobs and tools, evidence file names and the name of the person who generated the report are left out on purpose; the internal version holds the detail."
+msgstr "Cifras de síntesis por proceso de negocio. Los nombres de activos, nombres de host, direcciones IP, trabajos y herramientas de copia, nombres de los archivos de evidencia y el nombre de quien generó el informe se omiten a propósito; la versión interna contiene el detalle."
+
+msgid "Tested processes"
+msgstr "Procesos probados"
+
+msgid "These assets must be backed up but no business process lists them: link them in the Dependencies tab of a process."
+msgstr "Estos activos deben respaldarse pero ningún proceso de negocio los incluye: vincúlelos en la pestaña Dependencias de un proceso."
+
+msgid "Within the objectives"
+msgstr "Dentro de los objetivos"
+
+msgid "Without a recent backup"
+msgstr "Sin copia de seguridad reciente"
+
+msgid "critical"
+msgstr "crítico"
