@@ -93,7 +93,8 @@ class BusinessProcessCategory extends BusinessProcessCategoryBase
         if (!$DB->tableExists(self::getTable())) {
             return $names;
         }
-        foreach ($DB->request(['SELECT' => ['id', 'name'], 'FROM' => self::getTable(), 'ORDER' => ['name', 'id']]) as $row) {
+        $request = ['SELECT' => ['id', 'name'], 'FROM' => self::getTable(), 'ORDER' => ['name', 'id']];
+        foreach ($DB->request($request) as $row) {
             $names[(int) $row['id']] = (string) $row['name'];
         }
 

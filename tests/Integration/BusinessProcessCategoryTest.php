@@ -134,7 +134,9 @@ final class BusinessProcessCategoryTest extends GrcmanagerIntegrationTestCase
     public function testGroupingOrdersByCategoryThenWithout(): void
     {
         $names = [3 => 'Pilotage', 1 => 'Production'];
-        $rows = [['n' => 'a', 'c' => [1]], ['n' => 'b', 'c' => []], ['n' => 'c', 'c' => [3, 1]], ['n' => 'd', 'c' => [42]]];
+        $rows = [
+            ['n' => 'a', 'c' => [1]], ['n' => 'b', 'c' => []], ['n' => 'c', 'c' => [3, 1]], ['n' => 'd', 'c' => [42]],
+        ];
         $groups = BusinessProcessCategory::group($rows, static fn (array $row): array => $row['c'], $names);
 
         $this->assertSame([3, 1, 0], array_column($groups, 'id'));

@@ -464,7 +464,9 @@ class BusinessProcess extends BusinessProcessBase
         foreach (
             BusinessProcessCategory::group(
                 $processes,
-                static fn (self $process): array => [(int) ($process->fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0)],
+                static fn (self $process): array => [
+                    (int) ($process->fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0),
+                ],
                 $categories
             ) as $group
         ) {
