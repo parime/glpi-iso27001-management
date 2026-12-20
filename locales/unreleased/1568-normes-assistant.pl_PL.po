@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Choose the standards to manage"
+msgstr "Wybierz normy do zarządzania"
+
+msgid "Choose the group of each role"
+msgstr "Wybierz grupę dla każdej roli"
+
+msgid "Confirm the standards"
+msgstr "Potwierdź normy"
+
+msgid "Tick the management systems you manage with the plugin: the next steps, the menus and the dashboard follow this choice. You can change it later in the \"Active standards\" box."
+msgstr "Zaznacz systemy zarządzania, którymi zarządzasz za pomocą wtyczki: kolejne kroki, menu i pulpit są zgodne z tym wyborem. Możesz go później zmienić w ramce „Aktywne normy”."
+
+msgid "Give a group to each role offered by your standards: its members receive the notifications of the role."
+msgstr "Przypisz grupę do każdej roli oferowanej przez Twoje normy: jej członkowie otrzymują powiadomienia roli."
+
+msgid "The main settings to make before using the plugin. Each step is checked from what is already set up; apart from the first one, the choice of the standards, nothing is changed from here."
+msgstr "Najważniejsze ustawienia do wykonania przed użyciem wtyczki. Każdy krok jest sprawdzany na podstawie tego, co już skonfigurowano; poza pierwszym, wyborem norm, nic nie jest tu zmieniane."
