@@ -142,6 +142,13 @@
                <span class="badge {{ sbom.indicators.affected > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-alert-octagon me-1"></i>{{ __('%d affected', 'grcmanager')|format(sbom.indicators.affected) }}</span>
                <span class="badge {{ sbom.indicators.without_statement > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-help-hexagon me-1"></i>{{ __('%d without VEX statement', 'grcmanager')|format(sbom.indicators.without_statement) }}</span>
             {% endif %}
+            {# Issue #1446 : licences des composants face aux règles de l'organisation. #}
+            {% if sbom.license is defined %}
+               {% set lc = sbom.license.counts %}
+               {% if lc.forbidden > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis grc-sbom-license-forbidden"><i class="ti ti-ban me-1"></i>{{ __('%d forbidden licence(s)', 'grcmanager')|format(lc.forbidden) }}</span>{% endif %}
+               {% if lc.review > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis grc-sbom-license-review"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d licence(s) to review', 'grcmanager')|format(lc.review) }}</span>{% endif %}
+               {% if lc.forbidden == 0 and lc.review == 0 %}<span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-license me-1"></i>{{ __('Licences compliant with your rules', 'grcmanager') }}</span>{% endif %}
+            {% endif %}
             <span class="small text-muted ms-auto">{{ sbom.file_name }} - {{ sbom.date }}{% if sbom.user_name %} - {{ sbom.user_name }}{% endif %}</span>
             {% if can_edit %}
                <form method="post" action="{{ action }}" class="d-inline">
@@ -240,19 +247,26 @@
                      </table>
                   </div>
                {% endif %}
+               {% if sbom.license is defined %}
+                  {% include '@grcmanager/_sbom_license_findings.html.twig' %}
+               {% endif %}
                <details class="mt-2">
                   <summary><i class="ti ti-list me-1"></i>{{ __('Components (%d)', 'grcmanager')|format(sbom.components) }}</summary>
                   <div class="table-responsive mt-2">
                      <table class="table table-sm table-striped">
                         <thead><tr>
                            <th>{{ __('Name') }}</th><th>{{ __('Version') }}</th><th>{{ __('Type') }}</th>
-                           <th>{{ __('Supplier') }}</th><th>{{ __('Licenses', 'grcmanager') }}</th><th>purl / CPE</th>
+                           <th>{{ __('Supplier') }}</th><th>{{ __('Licenses', 'grcmanager') }}</th><th>{{ __('Licence rule', 'grcmanager') }}</th><th>purl / CPE</th>
                         </tr></thead>
                         <tbody>
                         {% for c in sbom.listed_components %}
                            <tr>
                               <td>{{ c.name }}</td><td>{{ c.version }}</td><td>{{ c.type }}</td>
                               <td>{{ c.supplier }}</td><td>{{ c.licenses }}</td>
+                              <td>
+                                 {% set ls = sbom.license.by_component[c.id].status|default('') %}
+                                 {% if ls %}<span class="badge bg-{{ license.colors[ls] }}-subtle text-{{ license.colors[ls] }}-emphasis"><i class="ti {{ license.icons[ls] }} me-1"></i>{{ license.statuses[ls] }}</span>{% endif %}
+                              </td>
                               <td class="small text-break">{{ c.purl ?: c.cpe }}</td>
                            </tr>
                         {% endfor %}

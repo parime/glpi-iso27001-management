@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ProductSbom;
+use GlpiPlugin\Grcmanager\SbomLicense;
 use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
 use GlpiPlugin\Grcmanager\Services\Sbom\SbomParser;
 
@@ -215,6 +216,33 @@ if (isset($_POST['delete_statement'])) {
     $checkOwner(ProductSbom::ownerOfStatement($statementsId));
     ProductSbom::deleteStatement($statementsId);
     Session::addMessageAfterRedirect(htmlescape(__('VEX statement deleted.', 'grcmanager')));
+    Html::back();
+}
+
+// Issue #1446 : dérogation (#170) rattachée au constat de licence d'un composant, ou détachée. La
+// dérogation doit être lisible par la personne (droit des dérogations et entité), vérifié par
+// SbomLicense::linkWaiver().
+if (isset($_POST['link_license_waiver'])) {
+    $checkAppliance($appliancesId);
+    $error = SbomLicense::linkWaiver(
+        $appliancesId,
+        is_string($_POST['component'] ?? null) ? $_POST['component'] : '',
+        is_string($_POST['component_version'] ?? null) ? $_POST['component_version'] : '',
+        (int) ($_POST['plugin_grcmanager_waivers_id'] ?? 0)
+    );
+    if ($error !== '') {
+        Session::addMessageAfterRedirect(htmlescape(SbomLicense::errorMessage($error)), false, ERROR);
+    } else {
+        Session::addMessageAfterRedirect(htmlescape(__('Waiver attached to the component.', 'grcmanager')));
+    }
+    Html::back();
+}
+
+if (isset($_POST['unlink_license_waiver'])) {
+    $linksId = (int) ($_POST['license_waivers_id'] ?? 0);
+    $checkAppliance(SbomLicense::applianceOfLink($linksId));
+    SbomLicense::unlinkWaiver($linksId);
+    Session::addMessageAfterRedirect(htmlescape(__('Waiver detached from the component.', 'grcmanager')));
     Html::back();
 }
 

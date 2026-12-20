@@ -166,6 +166,9 @@ final class ProductSbom extends CommonGLPI
     {
         $appliancesId = (int) $appliance->getID();
         $statements = self::statements($appliancesId);
+        // Issue #1446 : règles de licence et dérogations rattachées, lues une fois pour l'onglet.
+        $licensePolicy = SbomLicense::getPolicy();
+        $waiverLinks = SbomLicense::waiverLinks($appliancesId);
         $sboms = [];
         foreach (self::sboms($appliancesId) as $index => $sbom) {
             if ($index < self::DETAILED_SBOMS) {
@@ -173,6 +176,7 @@ final class ProductSbom extends CommonGLPI
                 $findings = self::findings($sbom, $components, $statements);
                 $sbom['findings'] = $findings;
                 $sbom['indicators'] = VexRules::indicators($findings);
+                $sbom['license'] = SbomLicense::forSbom($components, $waiverLinks, $licensePolicy);
                 $sbom['listed_components'] = array_slice($components, 0, self::LISTED_COMPONENTS);
             }
             $sbom['date'] = Html::convDateTime((string) $sbom['date_creation']);
@@ -203,6 +207,12 @@ final class ProductSbom extends CommonGLPI
             'register_url'    => SecureDevelopment::getPageURL(),
             // Issue #1442 : projets Dependency-Track rattachés à l'application (null sans connecteur).
             'dtrack'          => DependencyTrack::applicationData($appliance),
+            // Issue #1446 : statuts de licence, dérogations rattachées et proposées.
+            'license'         => SbomLicense::labels() + [
+                'links'    => $waiverLinks,
+                'waivers'  => self::canEdit() ? SbomLicense::availableWaivers() : [],
+                'new_url'  => Waiver::canCreate() ? Waiver::getFormURL() : '',
+            ],
         ];
     }
 
