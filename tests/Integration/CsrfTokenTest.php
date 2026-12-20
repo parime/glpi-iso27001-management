@@ -21,6 +21,10 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Compat\GlpiVersion;
+use GlpiPlugin\Grcmanager\EntityPerimeter;
+use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\RiskRatingRequest;
+use GlpiPlugin\Grcmanager\RiskResidualSuggestion;
 
 /**
  * Issue #1668 : jeton CSRF des formulaires du plugin. GLPI 11 vérifie toujours le jeton (il doit
@@ -49,6 +53,51 @@ final class CsrfTokenTest extends GrcmanagerIntegrationTestCase
         } else {
             // GLPI 11 : jeton réel (64 caractères hexadécimaux), celui que le cœur vérifie.
             $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $token);
+        }
+    }
+
+    /**
+     * Les écrans qui préparent un jeton par l'aide s'affichent toujours (onglets d'un risque,
+     * encadré de la SoA d'une entité fille) et transmettent le jeton attendu par la version.
+     */
+    public function testScreensUsingTheHelperStillRender(): void
+    {
+        $saved = [
+            'glpiactive_entity'         => $_SESSION['glpiactive_entity'],
+            'glpiactiveentities'        => $_SESSION['glpiactiveentities'],
+            'glpiactiveentities_string' => $_SESSION['glpiactiveentities_string'],
+        ];
+        try {
+            $risk = new Risk();
+            $this->assertTrue($risk->getFromDB((int) $risk->add([
+                'title' => 'PHPU-1668-RISQUE-FICTIF', 'entities_id' => 0,
+            ])));
+            foreach ([RiskRatingRequest::class, RiskResidualSuggestion::class] as $tab) {
+                ob_start();
+                $shown = $tab::displayTabContentForItem($risk);
+                $html = (string) ob_get_clean();
+                $this->assertTrue($shown, $tab);
+                $this->assertNotSame('', $html, $tab);
+            }
+
+            $child = $this->createTestEntity(0, 'PhpUnitDemo CSRF ' . random_int(1000, 9999));
+            EntityPerimeter::reset();
+            $_SESSION['glpiactive_entity'] = $child;
+            $_SESSION['glpiactiveentities'] = [$child];
+            $_SESSION['glpiactiveentities_string'] = (string) $child;
+            $banner = EntityPerimeter::soaBanner();
+            $this->assertNotNull($banner);
+            $this->assertTrue($banner['can_create']);
+            if (GlpiVersion::isAtLeast12()) {
+                $this->assertSame('', $banner['csrf_token']);
+            } else {
+                $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $banner['csrf_token']);
+            }
+        } finally {
+            foreach ($saved as $key => $value) {
+                $_SESSION[$key] = $value;
+            }
+            EntityPerimeter::reset();
         }
     }
 }

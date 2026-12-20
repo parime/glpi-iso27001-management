@@ -37,9 +37,9 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
     private string $suffix;
 
     /**
-     * Instant de référence, fixé une fois par test : l'heure de la session GLPI, comme le code
-     * (Session::getCurrentTime()). Rejouer un même export doit produire exactement les mêmes dates,
-     * même si une seconde s'écoule entre deux imports (#1668).
+     * Instant de référence, figé une fois par test (freezeClock() : l'heure de la session GLPI,
+     * celle que lit le code par Session::getCurrentTime()). Rejouer un même export doit produire
+     * exactement les mêmes dates, même si une seconde s'écoule entre deux imports (#1668).
      */
     private int $now;
 
@@ -61,7 +61,7 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
             'glpiactiveprofile'         => $_SESSION['glpiactiveprofile'],
         ];
         $this->suffix = (string) random_int(1000, 9999);
-        $this->now = (int) strtotime((string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
+        $this->now = $this->freezeClock();
         $this->entity = $this->createTestEntity(0, 'PhpUnitDemo Historique ' . $this->suffix);
         $hidden = $this->createTestEntity(0, 'PhpUnitDemo Historique cachee ' . $this->suffix);
         $_SESSION['glpiactiveentities'] = [$this->entity];
