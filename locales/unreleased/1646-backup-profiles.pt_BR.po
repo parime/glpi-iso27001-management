@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A profile writes down your backup policy (control A.8.13) for a type of asset: for example, critical servers backed up every 24 hours with a restore test every 6 months. The backup coverage page then shows the assets that do not meet their profile. Frequency and restore tests are checked; retention, copies and encryption are only declared. Each asset follows the most precise profile that targets it (computer type, then family, then critical assets only). The main state of the assets and the key risk indicator do not change: they still depend on the RPO."
+msgstr "Um perfil registra sua política de backup (controle A.8.13) para um tipo de ativo: por exemplo, servidores críticos com backup a cada 24 horas e um teste de restauração a cada 6 meses. A página de cobertura de backups mostra então os ativos que não atendem ao seu perfil. A frequência e os testes de restauração são verificados; a retenção, as cópias e a criptografia são apenas declaradas. Cada ativo segue o perfil mais preciso que o abrange (tipo de computador, depois família, depois apenas ativos críticos). O estado principal dos ativos e o indicador de risco não mudam: continuam dependendo do RPO."
+
+msgid "A successful backup at least every (hours)"
+msgstr "Um backup bem-sucedido pelo menos a cada (horas)"
+
+msgid "All assets concerned"
+msgstr "Todos os ativos abrangidos"
+
+msgid "Any type"
+msgstr "Qualquer tipo"
+
+msgid "Assets targeted"
+msgstr "Ativos abrangidos"
+
+msgid "Assets that do not meet their profile"
+msgstr "Ativos que não atendem ao seu perfil"
+
+msgid "Backup profiles saved."
+msgstr "Perfis de backup salvos."
+
+msgid "Backups less frequent than the profile"
+msgstr "Backups menos frequentes que o perfil"
+
+msgid "Change the profiles"
+msgstr "Alterar os perfis"
+
+msgid "Checked by GLPI"
+msgstr "Verificado pelo GLPI"
+
+msgid "Computer type (optional)"
+msgstr "Tipo de computador (opcional)"
+
+msgid "Declared (GLPI cannot check them)"
+msgstr "Declarado (o GLPI não pode verificá-lo)"
+
+msgid "Declared: GLPI cannot check it"
+msgstr "Declarado: o GLPI não pode verificá-lo"
+
+msgid "Define the profiles"
+msgstr "Definir os perfis"
+
+msgid "Delete this profile"
+msgstr "Excluir este perfil"
+
+msgid "Encrypted backups"
+msgstr "Backups criptografados"
+
+msgid "Expected backup profiles by type of asset"
+msgstr "Perfis de backup esperados por tipo de ativo"
+
+msgid "Expected backup profiles"
+msgstr "Perfis de backup esperados"
+
+msgid "Fill in the name to create the profile; leave it empty to add nothing."
+msgstr "Preencha o nome para criar o perfil; deixe-o vazio para não adicionar nada."
+
+msgid "For example: Critical servers"
+msgstr "Por exemplo: Servidores críticos"
+
+msgid "Gaps to a profile do not change the state of the asset, the coverage rate nor the key risk indicator, which still depend on the RPO. Retention, copies and encryption are declared: GLPI cannot check them."
+msgstr "Os desvios em relação a um perfil não mudam o estado do ativo, a taxa de cobertura nem o indicador de risco, que continuam dependendo do RPO. Retenção, cópias e criptografia são declaradas: o GLPI não pode verificá-las."
+
+msgid "Last success %1$s ago, expected every %2$s"
+msgstr "Último sucesso há %1$s, esperado a cada %2$s"
+
+msgid "Meets its profile"
+msgstr "Atende ao perfil"
+
+msgid "Network devices"
+msgstr "Dispositivos de rede"
+
+msgid "No backup profile defined yet."
+msgstr "Nenhum perfil de backup definido ainda."
+
+msgid "No backup profile defined: the backup policy by type of asset is not written down in GLPI."
+msgstr "Nenhum perfil de backup definido: a política de backup por tipo de ativo não está registrada no GLPI."
+
+msgid "No backup profile yet. A profile writes down your backup policy for a type of asset (for example: critical servers backed up every 24 hours, restore test every 6 months); the assets that do not meet it are then listed here."
+msgstr "Nenhum perfil de backup ainda. Um perfil registra sua política de backup para um tipo de ativo (por exemplo: servidores críticos com backup a cada 24 horas, teste de restauração a cada 6 meses); os ativos que não o atendem são então listados aqui."
+
+msgid "No profile targets these assets: add a profile for their type, or one for all assets."
+msgstr "Nenhum perfil abrange esses ativos: adicione um perfil para o tipo deles, ou um para todos os ativos."
+
+msgid "No successful backup"
+msgstr "Nenhum backup bem-sucedido"
+
+msgid "Number of copies (0 = not stated)"
+msgstr "Número de cópias (0 = não informado)"
+
+msgid "Offsite, offline or immutable copy"
+msgstr "Cópia externa, offline ou imutável"
+
+msgid "Profile name"
+msgstr "Nome do perfil"
+
+msgid "Profile: %s"
+msgstr "Perfil: %s"
+
+msgid "Restore test every (months, 0 = not expected)"
+msgstr "Teste de restauração a cada (meses, 0 = não esperado)"
+
+msgid "Restore test older than the profile"
+msgstr "Teste de restauração mais antigo que o perfil"
+
+msgid "Retention (days, 0 = not stated)"
+msgstr "Retenção (dias, 0 = não informada)"
+
+msgid "Servers"
+msgstr "Servidores"
+
+msgid "Successful backup at least every %s"
+msgstr "Backup bem-sucedido pelo menos a cada %s"
+
+msgid "Workstations (computers that are not servers)"
+msgstr "Estações de trabalho (computadores que não são servidores)"
+
+msgid "critical only"
+msgstr "apenas críticos"
+
+msgid "type %s"
+msgstr "tipo %s"
+
+msgid "%d asset does not meet its profile"
+msgid_plural "%d assets do not meet their profile"
+msgstr[0] "%d ativo não atende ao seu perfil"
+msgstr[1] "%d ativos não atendem ao seu perfil"
+
+msgid "%d asset meets its profile"
+msgid_plural "%d assets meet their profile"
+msgstr[0] "%d ativo atende ao seu perfil"
+msgstr[1] "%d ativos atendem ao seu perfil"
+
+msgid "%d asset without a profile"
+msgid_plural "%d assets without a profile"
+msgstr[0] "%d ativo sem perfil"
+msgstr[1] "%d ativos sem perfil"
+
+msgid "%d copy"
+msgid_plural "%d copies"
+msgstr[0] "%d cópia"
+msgstr[1] "%d cópias"
+
+msgid "Restore test every %d month"
+msgid_plural "Restore test every %d months"
+msgstr[0] "Teste de restauração a cada %d mês"
+msgstr[1] "Teste de restauração a cada %d meses"
+
+msgid "Retention %d day"
+msgid_plural "Retention %d days"
+msgstr[0] "Retenção de %d dia"
+msgstr[1] "Retenção de %d dias"
