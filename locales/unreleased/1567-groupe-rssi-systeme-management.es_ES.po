@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Group with access to all audits"
+msgstr "Grupo con acceso a todas las auditorías"
+
+msgid "Group with access to all audits (GRC Manager)"
+msgstr "Grupo con acceso a todas las auditorías (GRC Manager)"
+
+msgid "Generic address of the group with access to all audits (GRC Manager)"
+msgstr "Dirección genérica del grupo con acceso a todas las auditorías (GRC Manager)"
+
+msgid "Recipients: by default the group with access to all audits of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the asset security section and the computers of the entity."
+msgstr "Destinatarios: por defecto el grupo con acceso a todas las auditorías de GRC Manager; añada perfiles, grupos o usuarios en la notificación de GLPI. Cada destinatario debe poder leer la sección de seguridad de los activos y los ordenadores de la entidad."
+
+msgid "Every day, the work email addresses of active users are sent to the chosen provider to find known data breaches; each exposure is recorded in a sensitive register and the group with access to all audits is notified. Personal addresses are never sent. A verified domain needs a single request; otherwise addresses are checked one by one, within the rate limit of the provider."
+msgstr "Cada día, las direcciones de correo profesionales de los usuarios activos se envían al proveedor elegido para encontrar fugas de datos conocidas; cada exposición se registra en un registro sensible y se avisa al grupo con acceso a todas las auditorías. Las direcciones personales nunca se envían. Un dominio verificado necesita una sola solicitud; si no, las direcciones se comprueban una a una, dentro del límite de frecuencia del proveedor."
+
+msgid "Recipients: the group with access to all audits, and anyone added to the notification who can read the vulnerabilities of the whole fleet."
+msgstr "Destinatarios: el grupo con acceso a todas las auditorías y cualquier persona añadida a la notificación que pueda leer las vulnerabilidades de todo el parque."
+
+msgid "No group with access to all audits is set (management system roles, People and policies tab): add recipients to the notification, or the report will reach nobody."
+msgstr "No se ha definido ningún grupo con acceso a todas las auditorías (roles del sistema de gestión, pestaña Personas y políticas): añada destinatarios a la notificación o el informe no llegará a nadie."
+
+msgid "The owner of the indicator and the group with access to all audits are notified once when an indicator reaches the alert level, then when it is back to green. Only recipients who can read the indicator and the data it measures receive it."
+msgstr "El responsable del indicador y el grupo con acceso a todas las auditorías reciben un aviso cuando un indicador alcanza el umbral de alerta y luego cuando vuelve a verde. Solo lo reciben los destinatarios que pueden leer el indicador y los datos que mide."
+
+msgid "A process that is not tested in time is reported to its owner and to the group with access to all audits by an automatic action; nothing is changed automatically."
+msgstr "Un proceso que no se prueba a tiempo se notifica a su responsable y al grupo con acceso a todas las auditorías mediante una acción automática; no se cambia nada automáticamente."
+
+msgid "Each copy can only be read by its participant, the session's trainer and the group with access to all audits."
+msgstr "Cada copia solo puede ser leída por su participante, el formador de la sesión y el grupo con acceso a todas las auditorías."
+
+msgid "No function yet. Add the default functions, then say who holds each one."
+msgstr "Todavía no hay ninguna función. Añada las funciones por defecto y luego indique quién ocupa cada una."
+
+msgid "Reads the risk register, its reviews and the management system to audit them. Read only, without any access to the assets."
+msgstr "Lee el registro de riesgos, sus revisiones y el sistema de gestión para auditarlos. Solo lectura, sin ningún acceso a los activos."

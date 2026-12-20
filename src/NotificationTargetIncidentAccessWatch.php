@@ -46,7 +46,7 @@ class NotificationTargetIncidentAccessWatch extends NotificationTarget
     #[Override]
     public function addAdditionalTargets($event = '')
     {
-        $this->addTarget(self::TARGET_CISO_GROUP, __('CISO group (GRC Manager)', 'grcmanager'));
+        $this->addTarget(self::TARGET_CISO_GROUP, \GlpiPlugin\Grcmanager\CisoGroupWording::notificationTarget());
     }
 
     #[Override]

@@ -564,7 +564,7 @@ final class NotificationTemplateDefaults
             // Issue #774, lot 3 : écarts de compétence sans formation planifiée (article 7.2).
             'competence_gaps_unplanned' => [
                 CompetenceGapAlert::class, CompetenceGapAlert::EVENT, 'Competence gaps without planned training',
-                $sentByTask . 'a person who holds an ISMS function has a competence gap with no planned training.',
+                $sentByTask . 'a person who holds a function has a competence gap with no planned training.',
                 [Notification::ITEM_USER, NotificationTargetCompetenceGapAlert::TARGET_CISO_GROUP],
                 'Écarts de compétence sans formation planifiée', '',
             ],

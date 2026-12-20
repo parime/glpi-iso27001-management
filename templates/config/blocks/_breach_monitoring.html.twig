@@ -25,7 +25,7 @@
       {% endif %}
     </h4>
     <p class="text-muted">
-      {{ __('Every day, the work email addresses of active users are sent to the chosen provider to find known data breaches; each exposure is recorded in a sensitive register and the CISO group is notified. Personal addresses are never sent. A verified domain needs a single request; otherwise addresses are checked one by one, within the rate limit of the provider.', 'grcmanager') }}
+      {{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::breachHelp') }}
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

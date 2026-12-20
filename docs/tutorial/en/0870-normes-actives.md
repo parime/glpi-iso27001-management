@@ -46,6 +46,13 @@ its box is greyed out, marked **Standard not active**, with a link to the **Acti
 It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
 frameworks stay available.
 
+Without ISO/IEC 27001, the CISO group keeps its role: it reads all audits and receives the alerts
+(expected backups, data breaches, fleet vulnerabilities, risk indicators, process recovery tests).
+It is then called **Group with access to all audits** and is chosen in the **Management system
+roles** block of the **People and policies** tab, next to the management system manager. The help
+of these alerts, the copies of training quizzes and the recipients of GLPI notifications use this
+name. The start checklist does not require it.
+
 ## Granting access to a standard
 
 In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
