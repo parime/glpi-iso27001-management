@@ -20,9 +20,9 @@
 <p class="text-muted">
   {{ __('Only team members can read the documents of the audit and its findings, even with the GLPI Documents right. Auditees can read them but cannot add anything.', 'grcmanager') }}
   {% if ciso_group %}
-    {{ __('The CISO group (%s) can access them too.', 'grcmanager')|format(ciso_group) }}
+    {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditGroupAccess')|format(ciso_group) }}
   {% else %}
-    {{ __('No CISO group is set in the plugin configuration.', 'grcmanager') }}
+    {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditGroupMissing') }}
   {% endif %}
 </p>
 {# Issue #773 : indépendance et compétence des auditeurs (ISO 19011). #}

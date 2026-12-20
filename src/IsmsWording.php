@@ -141,4 +141,370 @@ final class IsmsWording
             __('Management system competences - %s', 'grcmanager')
         );
     }
+
+    // Issue #1567, lot 2 : audits (programme, couverture, grille, échantillonnage, groupe des audits).
+
+    /** Type de ligne de la grille d'audit et critère des règles de couverture. */
+    public static function auditRequirement(): string
+    {
+        return self::pick(
+            __('ISMS requirement', 'grcmanager'),
+            __('Management system requirement', 'grcmanager')
+        );
+    }
+
+    /** Groupe des articles 4 à 10 dans les exigences proposées pour la grille. */
+    public static function auditRequirementGroup(): string
+    {
+        return self::pick(
+            __('ISMS requirements (clauses 4 to 10)', 'grcmanager'),
+            __('Management system requirements (clauses 4 to 10)', 'grcmanager')
+        );
+    }
+
+    /** Aide de l'ajout d'exigences à la grille d'audit. */
+    public static function auditCatalogHelp(): string
+    {
+        return self::pick(
+            __(
+                'ISMS requirements (clauses 4 to 10), applicable Annex A controls of the statement of '
+                    . 'applicability, and requirements of the enabled custom frameworks. Requirements already in '
+                    . 'the checklist are not offered again.',
+                'grcmanager'
+            ),
+            __(
+                'Management system requirements (clauses 4 to 10), applicable controls, and requirements of '
+                    . 'the enabled custom frameworks. Requirements already in the checklist are not offered again.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Aide de la page de couverture du programme d'audit. */
+    public static function auditCoverageHelp(): string
+    {
+        return self::pick(
+            __(
+                'The audit programme must cover the whole ISMS over the certification cycle. For each ISMS '
+                    . 'requirement and each applicable control, this page shows the last internal audit that gave '
+                    . 'it a result in its audit checklist, and lists first those never audited over the period. '
+                    . 'Cancelled audits and lines left "Not audited" do not count; the date is the actual date of '
+                    . 'the audit, otherwise its planned date.',
+                'grcmanager'
+            ),
+            __(
+                'The audit programme must cover the whole management system over the certification cycle. '
+                    . 'For each management system requirement and each applicable control, this page shows the '
+                    . 'last internal audit that gave it a result in its audit checklist, and lists first those '
+                    . 'never audited over the period. Cancelled audits and lines left "Not audited" do not count; '
+                    . 'the date is the actual date of the audit, otherwise its planned date.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Couverture vide. */
+    public static function auditCoverageEmpty(): string
+    {
+        return self::pick(
+            __('No ISMS requirement nor applicable control to show.', 'grcmanager'),
+            __('No management system requirement nor applicable control to show.', 'grcmanager')
+        );
+    }
+
+    /** Programme d'audit : exigences qu'aucune grille du cycle n'a couvertes. */
+    public static function auditUncovered(): string
+    {
+        return self::pick(
+            __('ISMS requirements not covered by any audit checklist of the cycle:', 'grcmanager'),
+            __('Management system requirements not covered by any audit checklist of the cycle:', 'grcmanager')
+        );
+    }
+
+    /** Programme d'audit sans processus. */
+    public static function auditNoProcess(): string
+    {
+        return self::pick(
+            __(
+                'No ISMS process yet. The processes of the programme are the ISMS activities of the '
+                    . 'responsibility matrix.',
+                'grcmanager'
+            ),
+            __(
+                'No management system process yet. The processes of the programme are the management system '
+                    . 'activities of the responsibility matrix.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Onglet Programme et indépendance : origine des processus. */
+    public static function auditProcessesHelp(): string
+    {
+        return self::pick(
+            __(
+                'The processes are the ISMS activities of the responsibility matrix. The processes chosen '
+                    . 'here fill the multi-year audit programme and are used to check the independence of the '
+                    . 'auditors.',
+                'grcmanager'
+            ),
+            __(
+                'The processes are the management system activities of the responsibility matrix. The '
+                    . 'processes chosen here fill the multi-year audit programme and are used to check the '
+                    . 'independence of the auditors.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Aucune activité dans l'entité de l'audit (programme et échantillonnage). */
+    public static function auditNoActivity(): string
+    {
+        return self::pick(
+            __(
+                'No ISMS activity in the entity of the audit: create them in the responsibility matrix first.',
+                'grcmanager'
+            ),
+            __(
+                'No management system activity in the entity of the audit: create them in the responsibility '
+                    . 'matrix first.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Communication des résultats de l'audit à la direction. */
+    public static function auditReportingHelp(): string
+    {
+        return self::pick(
+            __(
+                'The results of the audit must be reported to management (ISO 27001 9.2.2). The delivery '
+                    . 'date and the recipient appear in the management review dossier (9.3.2 d 3).',
+                'grcmanager'
+            ),
+            __(
+                'The results of the audit must be reported to management (clause 9.2.2 of the ISO management '
+                    . 'system standards). The delivery date and the recipient appear in the management review '
+                    . 'dossier (9.3.2).',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Échantillonnage de certification sans processus. */
+    public static function samplingNoProcess(): string
+    {
+        return self::pick(
+            __(
+                'No ISMS process yet. The processes of the audit plan are those of the internal audit '
+                    . 'programme: the ISMS activities of the responsibility matrix (for example context and scope, '
+                    . 'ISMS planning, customer relations and contracts, asset management, access control, physical '
+                    . 'security, operations, continuity, incidents, human resources, suppliers, information '
+                    . 'protection, legal compliance, evaluation and improvement).',
+                'grcmanager'
+            ),
+            __(
+                'No management system process yet. The processes of the audit plan are those of the internal '
+                    . 'audit programme: the management system activities of the responsibility matrix (for example '
+                    . 'context and scope, planning, customer relations and contracts, operations, human resources, '
+                    . 'suppliers, legal compliance, evaluation and improvement).',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Onglet d'échantillonnage d'un audit de certification : origine des processus. */
+    public static function samplingProcessesHelp(): string
+    {
+        return self::pick(
+            __(
+                'Copy here the processes that the audit plan of the certification body announces for this '
+                    . 'audit. They are the processes of the internal audit programme (ISMS activities of the '
+                    . 'responsibility matrix).',
+                'grcmanager'
+            ),
+            __(
+                'Copy here the processes that the audit plan of the certification body announces for this '
+                    . 'audit. They are the processes of the internal audit programme (management system activities '
+                    . 'of the responsibility matrix).',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Libellé du groupe qui lit les documents de tous les audits (« Groupe RSSI »). */
+    public static function auditGroup(): string
+    {
+        return self::pick(
+            __('CISO group', 'grcmanager'),
+            __('Group with access to all audits', 'grcmanager')
+        );
+    }
+
+    /** Onglet Équipe : le groupe qui lit tous les audits (%s : son nom). */
+    public static function auditGroupAccess(): string
+    {
+        return self::pick(
+            __('The CISO group (%s) can access them too.', 'grcmanager'),
+            __('The group with access to all audits (%s) can access them too.', 'grcmanager')
+        );
+    }
+
+    /** Onglet Équipe : aucun groupe qui lit tous les audits. */
+    public static function auditGroupMissing(): string
+    {
+        return self::pick(
+            __('No CISO group is set in the plugin configuration.', 'grcmanager'),
+            __('No group with access to all audits is set in the plugin configuration.', 'grcmanager')
+        );
+    }
+
+    /** Grille d'audit refusée hors de l'équipe. */
+    public static function checklistReserved(): string
+    {
+        return self::pick(
+            __(
+                'The audit checklist is reserved to the audit team and the CISO group, like the documents of '
+                    . 'the audit. Ask the audit owner to add you to the "Team" tab.',
+                'grcmanager'
+            ),
+            __(
+                'The audit checklist is reserved to the audit team and the group with access to all audits, '
+                    . 'like the documents of the audit. Ask the audit owner to add you to the "Team" tab.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Aide de la grille d'audit. */
+    public static function checklistHelp(): string
+    {
+        return self::pick(
+            __(
+                'One line per audited requirement: write the question you asked, who you interviewed, the '
+                    . 'evidence you examined (text, and documents of the "Documents" tab), then the result. For a '
+                    . 'non-conformity, an observation or an opportunity for improvement, "Create the finding" '
+                    . 'opens a pre-filled non-conformity that you review and save yourself. Like the documents of '
+                    . 'the audit, only the audit team and the CISO group see this checklist.',
+                'grcmanager'
+            ),
+            __(
+                'One line per audited requirement: write the question you asked, who you interviewed, the '
+                    . 'evidence you examined (text, and documents of the "Documents" tab), then the result. For a '
+                    . 'non-conformity, an observation or an opportunity for improvement, "Create the finding" '
+                    . 'opens a pre-filled non-conformity that you review and save yourself. Like the documents of '
+                    . 'the audit, only the audit team and the group with access to all audits see this checklist.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Onglet des téléchargements des documents d'un audit. */
+    public static function documentAccessesHelp(): string
+    {
+        return self::pick(
+            __(
+                'Every download of a document of the audit or its findings, by a team member or the CISO '
+                    . 'group.',
+                'grcmanager'
+            ),
+            __(
+                'Every download of a document of the audit or its findings, by a team member or the group '
+                    . 'with access to all audits.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Référence de l'aide de la page des audits. */
+    public static function helpAuditReference(): string
+    {
+        return self::pick(
+            __('ISO 27001, 9.2', 'grcmanager'),
+            __('Clause 9.2 of the ISO management system standards', 'grcmanager')
+        );
+    }
+
+    /** Objet de l'aide de la page du programme d'audit. */
+    public static function helpProgrammePurpose(): string
+    {
+        return self::pick(
+            __(
+                'The internal audit programme over the certification cycle: which ISMS process is audited '
+                    . 'which year, and which one is not covered yet.',
+                'grcmanager'
+            ),
+            __(
+                'The internal audit programme over the certification cycle: which management system process '
+                    . 'is audited which year, and which one is not covered yet.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Référence de l'aide de la page du programme d'audit. */
+    public static function helpProgrammeReference(): string
+    {
+        return self::pick(
+            __('ISO 27001, 9.2.2; ISO 19011, 5', 'grcmanager'),
+            __('Clause 9.2.2 of the ISO management system standards; ISO 19011, 5', 'grcmanager')
+        );
+    }
+
+    /** Objet de l'aide de la page d'échantillonnage de certification. */
+    public static function helpSamplingPurpose(): string
+    {
+        return self::pick(
+            __(
+                'The certification body samples the processes of your security management system over its '
+                    . 'three-year cycle: it does not audit them all every year. This page copies its sampling '
+                    . 'programme (processes in rows, years in columns) and, for the audit of the year, lists the '
+                    . 'sampled processes with their previous findings and the screens to prepare.',
+                'grcmanager'
+            ),
+            __(
+                'The certification body samples the processes of your management system over its three-year '
+                    . 'cycle: it does not audit them all every year. This page copies its sampling programme '
+                    . '(processes in rows, years in columns) and, for the audit of the year, lists the sampled '
+                    . 'processes with their previous findings and the screens to prepare.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Attendu de l'aide de la page d'échantillonnage de certification. */
+    public static function helpSamplingExpected(): string
+    {
+        return self::pick(
+            __(
+                'Record each certification audit of the cycle with its planned date. Then tick, in the '
+                    . 'column of each audit, the processes announced by the audit plan of the body, and save. '
+                    . 'Before the audit, go through each sampled process: lift its previous findings and check the '
+                    . 'controls and registers it relies on. The processes are those of the internal audit '
+                    . 'programme (ISMS activities of the responsibility matrix).',
+                'grcmanager'
+            ),
+            __(
+                'Record each certification audit of the cycle with its planned date. Then tick, in the '
+                    . 'column of each audit, the processes announced by the audit plan of the body, and save. '
+                    . 'Before the audit, go through each sampled process: lift its previous findings and check the '
+                    . 'controls and registers it relies on. The processes are those of the internal audit '
+                    . 'programme (management system activities of the responsibility matrix).',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Référence de l'aide de la page d'échantillonnage de certification. */
+    public static function helpSamplingReference(): string
+    {
+        return self::pick(
+            __('ISO/IEC 27006-1 (certification audit programme), ISO/IEC 27001 clause 9.2', 'grcmanager'),
+            __(
+                'ISO/IEC 17021-1 (certification audit programme), clause 9.2 of the ISO management system '
+                    . 'standards',
+                'grcmanager'
+            )
+        );
+    }
 }

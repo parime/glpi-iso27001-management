@@ -35,6 +35,14 @@ management system**. The help of these pages cites clauses 5.3 and 7.2 of the IS
 system standards instead of ISO/IEC 27001. With ISO/IEC 27001 active, these screens still speak of
 the ISMS.
 
+The audit screens too: the audit checklist offers the **management system requirements (clauses 4
+to 10)**, the coverage page and the audit programme speak of the requirements and processes of the
+management system, like the certification sampling and the coverage rules. The group that reads the
+documents of all audits (**Internal audits** block of the **Controls, audits and evidence** tab of the configuration, **Team** and **Audit
+checklist** tabs of an audit) is called **Group with access to all audits** instead of **CISO
+group**. The help of the audit, programme and sampling pages cites clauses 9.2 and 9.2.2 of the ISO
+management system standards and ISO/IEC 17021-1 instead of ISO/IEC 27001 and 27006-1.
+
 The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
 three cards (open nonconformities, internal audits by status, objectives by status) that only count
 the items linked to the standard; they are placed on the overview, one row per active standard. The

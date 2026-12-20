@@ -343,7 +343,7 @@ class CoverageRule extends CoverageRuleBase
         ];
         $tab[] = [
             'id' => 6, 'table' => IsmsRequirement::getTable(), 'field' => 'code',
-            'name' => __('ISMS requirement', 'grcmanager'), 'datatype' => 'dropdown',
+            'name' => IsmsWording::auditRequirement(), 'datatype' => 'dropdown',
         ];
         $tab[] = [
             'id' => 7, 'table' => self::getTable(), 'field' => 'is_active', 'name' => __('Active'),
