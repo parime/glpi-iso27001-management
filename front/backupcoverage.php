@@ -57,6 +57,16 @@ if (isset($_POST['import_backup_hosts'])) {
                 $result['matched'],
                 $result['unmatched']
             )), false, $result['imported'] > 0 ? INFO : WARNING);
+            // Issue #1637 : exécutions ajoutées à l'historique (aucune quand le même fichier est rejoué).
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                _n(
+                    '%d new backup run added to the history.',
+                    '%d new backup runs added to the history.',
+                    $result['runs'],
+                    'grcmanager'
+                ),
+                $result['runs']
+            )));
         }
     }
     Html::redirect(BackupCoverage::getSearchURL() . '#grc-backup-import');
@@ -134,6 +144,13 @@ if (isset($_POST['fetch_veeam'])) {
 );
 // Rubrique du menu regroupant plusieurs écrans : barre d'onglets commune.
 \GlpiPlugin\Grcmanager\Menu::showSection(BackupCoverage::class);
+// Issue #1637 : historique des exécutions d'un actif (droits de la page et lecture de l'actif).
+if (isset($_GET['history'])) {
+    BackupCoverage::showHistory((string) $_GET['history'], (int) ($_GET['id'] ?? 0));
+    Html::footer();
+    return;
+}
+
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('backupcoverage');
 

@@ -492,7 +492,8 @@ final class Security360MoreSourcesFeature implements AssetSecuritySourcesProvide
                 )
                 : $label,
             'facts'   => $facts,
-            'url'     => BackupCoverage::getSearchURL(),
+            // Issue #1637 : historique des exécutions de l'actif.
+            'url'     => BackupCoverage::historyUrl($item::class, (int) $item->getID()),
         ];
     }
 

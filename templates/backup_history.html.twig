@@ -1,0 +1,86 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » (public/css/grcmanager-a11y.css). #}
+<div class="grcmanager-parc" hidden></div>
+{# Issue #1637 : historique des exécutions de sauvegarde d'un actif (BackupCoverage::historyData()),
+   de la plus récente à la plus ancienne. L'état de l'actif reste calculé sur la dernière photographie. #}
+<div id="grc-backup-history">
+   <div class="mb-3">
+      <a class="btn btn-sm btn-outline-secondary" href="{{ back_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the backup coverage', 'grcmanager') }}</a>
+   </div>
+   {% if denied is defined and denied %}
+      <div class="alert alert-warning" id="grc-backup-history-denied"><i class="ti ti-lock me-1"></i>{{ __('This asset was not found or you are not allowed to see it.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h2 class="card-title d-flex align-items-center flex-wrap gap-2 h3">
+               <i class="ti ti-history"></i>{{ __('Backup history', 'grcmanager') }}
+               <a href="{{ asset.url }}"><i class="ti {{ asset.kind == 'network' ? 'ti-router' : 'ti-device-desktop' }} me-1"></i>{{ asset.name }}</a>
+               {% if status is not null %}
+                  {% set info = infos[status] %}
+                  <span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis" title="{{ info.help }}"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span>
+               {% endif %}
+            </h2>
+            <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ runs|length }}</span></div>
+         </div>
+         <div class="card-body pb-2">
+            <p class="small mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('Each import (CSV file, watched folder or reading of Veeam) adds its runs here; importing the same file again adds nothing. The state of the asset still comes from its last known backup.', 'grcmanager') }}</p>
+            <div class="d-flex flex-wrap gap-2 small">
+               {% for code, res in result_infos %}
+                  {% if counts[code] > 0 %}
+                     <span class="badge bg-{{ res.color }}-subtle text-{{ res.color }}-emphasis"><i class="{{ res.icon }} me-1"></i>{{ res.label }} <strong class="ms-1">{{ counts[code] }}</strong></span>
+                  {% endif %}
+               {% endfor %}
+               <span class="text-muted"><i class="ti ti-calendar-time me-1"></i>{{ _n('History kept %d day', 'History kept %d days', history_days, 'grcmanager')|format(history_days) }} · <a href="{{ settings_url }}">{{ __('Change the settings', 'grcmanager') }}</a></span>
+            </div>
+         </div>
+         {% if runs is empty %}
+            <div class="card-body text-muted" id="grc-backup-history-empty"><i class="ti ti-database-off me-1"></i>{{ __('No backup run known for this asset yet: import an export of your backup tool, or read Veeam.', 'grcmanager') }}</div>
+         {% else %}
+            {% if runs|length >= max_shown %}
+               <div class="card-body small pt-0">{{ __('Only the %d most recent runs are shown.', 'grcmanager')|format(max_shown) }}</div>
+            {% endif %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table" id="grc-backup-history-list">
+                  <thead><tr>
+                     <th>{{ __('Date', 'grcmanager') }}</th>
+                     <th>{{ __('Result', 'grcmanager') }}</th>
+                     <th>{{ __('Duration', 'grcmanager') }}</th>
+                     <th>{{ __('Size', 'grcmanager') }}</th>
+                     <th>{{ __('Backup tool', 'grcmanager') }}</th>
+                     <th>{{ __('Job', 'grcmanager') }}</th>
+                  </tr></thead>
+                  <tbody>
+                  {% for run in runs %}
+                     {% set res = result_infos[run.result] %}
+                     <tr data-result="{{ run.result }}">
+                        <td class="small">{{ run.date_label }}{% if run.started_label is not empty %}<div class="text-muted">{{ __('Started on %s', 'grcmanager')|format(run.started_label) }}</div>{% endif %}</td>
+                        <td><span class="badge bg-{{ res.color }}-subtle text-{{ res.color }}-emphasis"><i class="{{ res.icon }} me-1"></i>{{ res.label }}</span></td>
+                        <td class="small">{{ run.duration_label is empty ? '-' : run.duration_label }}</td>
+                        <td class="small">{{ run.size_label is empty ? '-' : run.size_label }}</td>
+                        <td class="small">{{ run.source_label }}
+                           {% if run.origin == 'api' %}<span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly', 'grcmanager') }}</span>
+                           {% elseif run.origin == 'folder' %}<span class="badge bg-info-subtle text-info-emphasis ms-1"><i class="ti ti-folder-down me-1"></i>{{ __('Watched folder', 'grcmanager') }}</span>{% endif %}
+                        </td>
+                        <td class="small">{{ run.job is empty ? '-' : run.job }}</td>
+                     </tr>
+                  {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+</div>

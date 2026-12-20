@@ -258,7 +258,10 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
     {
         BackupCoverage::import('synology', $this->csv());
         $saved = BackupCoverage::setSettings(['scope' => 'critical', 'max_age_hours' => '8', 'restore_months' => '1']);
-        $this->assertSame(['scope' => 'critical', 'max_age_hours' => 8, 'restore_months' => 1], $saved);
+        $this->assertSame(
+            ['scope' => 'critical', 'max_age_hours' => 8, 'restore_months' => 1, 'history_days' => 365],
+            $saved
+        );
         $this->assertSame($saved, BackupCoverage::getSettings());
         $this->assertSame([$this->pc['critical']], array_column(BackupCoverage::pageData()['rows'], 'id'));
 

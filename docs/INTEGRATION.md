@@ -80,6 +80,7 @@ Lus dans `$item->fields` après le contrôle de droit sur l'objet.
 | `Control::getLinkedRisks(int $controlId)` | `[id du risque => titre]`, limité aux entités de la session | `(new Control())->can($controlId, READ)` et `Risk::canView()` |
 | `ControlTest::getForControl(int $controlId)` | lignes des tests, du plus récent au plus ancien | `(new Control())->can($controlId, READ)` |
 | `BackupCoverage::assetBackupStatus(CommonDBTM $item)` | état de couverture des sauvegardes de l'actif, ou `null` | aucun : la méthode applique elle-même les droits |
+| `BackupCoverage::assetBackupRuns(CommonDBTM $item, int $limit = 200)` | exécutions de sauvegarde de l'actif, de la plus récente à la plus ancienne, ou `null` | aucun : la méthode applique elle-même les droits |
 
 ## Valeurs d'énumération stables
 
@@ -132,8 +133,35 @@ Sinon, le tableau a toujours ces clés :
 | `restore` | chaîne | dernier test de restauration : `recent`, `old`, `failed`, `never` |
 | `restore_date` | chaîne ou `null` | date du dernier test de restauration (`Y-m-d`) |
 
-Cette méthode ne donne que la dernière photographie connue : GRC Manager ne conserve pas
-l'historique de chaque exécution de sauvegarde.
+Cette méthode ne donne que la dernière photographie connue. L'historique des exécutions se lit
+avec `BackupCoverage::assetBackupRuns()` (ci-dessous) ; il ne change jamais cet état.
+
+## Historique des exécutions de sauvegarde d'un actif
+
+`BackupCoverage::assetBackupRuns(CommonDBTM $item, int $limit = 200): ?array` renvoie les
+exécutions de sauvegarde connues de l'actif (ordinateur ou matériel réseau), de la plus récente à la
+plus ancienne, au plus `$limit` (entre 1 et 200), dans les entités de la session. Chaque import
+(fichier CSV, dossier surveillé, lecture de Veeam) ajoute ses exécutions ; rejouer le même export
+n'ajoute rien. Les exécutions plus anciennes que la conservation réglée dans la configuration du
+plugin (onglet Parc, 365 jours par défaut) sont effacées.
+
+La méthode renvoie `null` quand la session ne peut pas voir la couverture des sauvegardes (mêmes
+droits que `assetBackupStatus()`), quand l'utilisateur ne voit pas cet actif, ou pour un autre type
+d'objet ; une liste vide quand aucune exécution n'est connue. Chaque exécution a toujours ces clés :
+
+| Clé | Type | Valeurs |
+|---|---|---|
+| `date` | chaîne | date et heure de l'exécution (fin, ou seule date connue), `Y-m-d H:i:s` |
+| `started_at` | chaîne ou `null` | début de l'exécution quand l'outil le donne |
+| `duration_seconds` | entier ou `null` | durée, en secondes (donnée par l'outil, ou fin moins début) |
+| `result` | chaîne | `success`, `warning`, `failed`, `unknown` |
+| `size_bytes` | entier ou `null` | taille de la sauvegarde ou des données transférées, en octets, quand l'outil la donne |
+| `source` | chaîne | outil de sauvegarde : `veeam`, `acronis`, `commvault`, `synology`, `proxmox`, `other` |
+| `origin` | chaîne | mode de lecture : `csv` (import manuel), `folder` (dossier surveillé), `api` (connecteur Veeam) |
+| `job` | chaîne | travail de sauvegarde, vide s'il est inconnu |
+
+Une exécution lue dans Veeam vient d'un point de restauration : son résultat est `success`, sans
+durée ni taille.
 
 ## Ce qui reste interne
 
