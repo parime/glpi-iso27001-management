@@ -19,7 +19,7 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set vc = conn.source == 'vcenter' %}
 {% set pid = 'grc-virt-' ~ (conn.id > 0 ? conn.id : 'new-' ~ conn.source) %}
-<form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
+<form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-start">
   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
   <input type="hidden" name="virt_connection_id" value="{{ conn.id }}">
   <input type="hidden" name="virt_source" value="{{ conn.source }}">

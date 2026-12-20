@@ -278,9 +278,26 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
 
     public function testVirtualizationConnectionsCheckTheProxmoxTokenId(): void
     {
-        foreach (VirtualizationConnections::all() as $connection) {
-            VirtualizationConnections::delete($connection['id']);
+        global $DB;
+
+        // Connexions déjà présentes (instance de test partagée) : mises de côté, remises à la fin.
+        $table = \GlpiPlugin\Grcmanager\Install\VirtualizationTables::CONNECTIONS;
+        $saved = iterator_to_array($DB->request(['FROM' => $table]), false);
+        $DB->delete($table, [new \Glpi\DBAL\QueryExpression('1 = 1')]);
+        try {
+            $this->checkVirtualizationConnections();
+        } finally {
+            foreach (VirtualizationConnections::all() as $connection) {
+                VirtualizationConnections::delete($connection['id']);
+            }
+            foreach ($saved as $row) {
+                $DB->insert($table, $row);
+            }
         }
+    }
+
+    private function checkVirtualizationConnections(): void
+    {
         $result = $this->submit(VirtualizationConnectorBlock::class, [
             'add_virt_connection' => '1',
             'virt_source'         => 'proxmox',

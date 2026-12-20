@@ -50,6 +50,9 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
     /** Connexion Proxmox VE configurée (issue #1635). */
     private int $pve;
 
+    /** @var list<array<string, mixed>> connexions de l'instance, mises de côté puis remises */
+    private array $savedConnections = [];
+
     /** @var array<string, mixed> */
     private array $savedSession;
 
@@ -94,9 +97,10 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         }
         VirtualizationConfig::saveReading($this->entity, false);
         // Le module n'est actif qu'avec un hyperviseur configuré (la vue 360° et les preuves en dépendent).
-        foreach (VirtualizationConnections::all() as $connection) {
-            VirtualizationConnections::delete($connection['id']);
-        }
+        // Connexions déjà présentes (instance de test partagée) : mises de côté sans toucher à leurs
+        // lectures, remises à la fin.
+        $this->savedConnections = iterator_to_array($DB->request(['FROM' => VirtualizationTables::CONNECTIONS]), false);
+        $DB->delete(VirtualizationTables::CONNECTIONS, [new \Glpi\DBAL\QueryExpression('1 = 1')]);
         $this->pve = self::connection(Rules::SOURCE_PROXMOX, 'Proxmox site A', 'https://pve.example.test:8006');
         VirtualizationConfig::saveSettings(['snapshot_days' => 7]);
     }
@@ -118,8 +122,13 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
 
     protected function tearDown(): void
     {
+        global $DB;
+
         foreach (VirtualizationConnections::all() as $connection) {
             VirtualizationConnections::delete($connection['id']);
+        }
+        foreach ($this->savedConnections as $row) {
+            $DB->insert(VirtualizationTables::CONNECTIONS, $row);
         }
         foreach ($this->savedSession as $key => $value) {
             $_SESSION[$key] = $value;
@@ -355,7 +364,9 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         ]);
         $this->assertSame('', $result['error']);
         $this->assertSame(1, $result['sources'][$siteB]['vms']);
-        $this->assertSame(2, countElementsInTable(VirtualizationTables::VMS, ['vm_key' => 'qemu/100']));
+        $this->assertSame(2, countElementsInTable(VirtualizationTables::VMS, [
+            'vm_key' => 'qemu/100', VirtualizationTables::CONNECTION_FK => [$this->pve, $siteB],
+        ]));
         $this->assertSame(1, countElementsInTable(VirtualizationTables::VMS, [
             VirtualizationTables::CONNECTION_FK => $siteB,
         ]));
