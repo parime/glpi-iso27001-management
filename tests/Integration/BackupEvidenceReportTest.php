@@ -118,7 +118,7 @@ final class BackupEvidenceReportTest extends GrcmanagerIntegrationTestCase
         $path = (string) tempnam(sys_get_temp_dir(), 'grc');
         file_put_contents($path, "restore DEMO finished\n");
         $this->files[] = $path;
-        $documentsId = $recovery->attachEvidence($path, 'phpunitdemo-restauration-' . $this->suffix . '.log');
+        $documentsId = $recovery->attachEvidence($path, 'phpunitdemo-restauration-' . $this->suffix . '.txt');
         $this->assertGreaterThan(0, $documentsId);
         $this->documents[] = $documentsId;
 
@@ -176,7 +176,7 @@ final class BackupEvidenceReportTest extends GrcmanagerIntegrationTestCase
     {
         $data = BackupEvidenceReport::data(Rules::VARIANT_INTERNAL);
         $this->assertTrue($data['internal']);
-        $this->assertSame([$this->category, 0], array_column($data['groups'], 'id'), 'Catégorie, puis sans catégorie.');
+        $this->assertSame([$this->category, 0], array_column($data['groups'], 'id'), 'Catégorie, puis aucune.');
 
         $sheets = self::sheets($data);
         $this->assertArrayNotHasKey('PhpUnitDemo Autre entite ' . $this->suffix, $sheets, 'Autre entité exclue.');
@@ -189,7 +189,7 @@ final class BackupEvidenceReportTest extends GrcmanagerIntegrationTestCase
         $this->assertNotNull($paie['test']);
         $this->assertTrue($paie['test']['documented']);
         $this->assertFalse($paie['test']['rto_exceeds']);
-        $this->assertSame(['phpunitdemo-restauration-' . $this->suffix . '.log'], $paie['test']['evidence']);
+        $this->assertSame(['phpunitdemo-restauration-' . $this->suffix . '.txt'], $paie['test']['evidence']);
         $this->assertSame(100, $paie['summary']['backups']['rate']);
 
         $crm = $sheets['PhpUnitDemo CRM ' . $this->suffix];
@@ -199,7 +199,10 @@ final class BackupEvidenceReportTest extends GrcmanagerIntegrationTestCase
 
         $this->assertSame(2, $data['summary']['backups']['total']);
         $this->assertSame(1, $data['summary']['backups']['uncovered']);
-        $this->assertSame(['total' => 2, 'tested' => 1, 'exceeded' => 0, 'evidence' => 1], $data['summary']['processes']);
+        $this->assertSame(
+            ['total' => 2, 'tested' => 1, 'exceeded' => 0, 'evidence' => 1],
+            $data['summary']['processes']
+        );
         $this->assertNotNull($data['without_process']);
         $this->assertSame([$this->host('srv-seul')], array_column($data['without_process']['assets'], 'name'));
 

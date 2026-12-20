@@ -178,9 +178,11 @@ final class BackupEvidenceReport
         }
         $documented = BusinessProcessRecovery::documentedTests($testIds);
 
-        $statusInfos = BackupCoverage::statusInfos();
-        $restoreInfos = BackupCoverage::restoreInfos();
-        $gapInfos = BackupProfiles::gapInfos();
+        $labels = [
+            'status'  => BackupCoverage::statusInfos(),
+            'restore' => BackupCoverage::restoreInfos(),
+            'gap'     => BackupProfiles::gapInfos(),
+        ];
         $groups = [];
         $allAssets = [];
         foreach (
@@ -192,7 +194,7 @@ final class BackupEvidenceReport
         ) {
             $processes = [];
             foreach ($group['rows'] as $sheet) {
-                $processes[] = self::processSheet($sheet, $documented, $internal, $statusInfos, $restoreInfos, $gapInfos);
+                $processes[] = self::processSheet($sheet, $documented, $internal, $labels);
             }
             $groupAssets = Rules::uniqueAssets(array_column($group['rows'], 'assets'));
             $allAssets[] = $groupAssets;
@@ -206,11 +208,15 @@ final class BackupEvidenceReport
 
         $withProcess = Rules::uniqueAssets($allAssets);
         $data['groups'] = $groups;
-        $data['summary'] = self::summarize($withProcess, $documented, array_merge(...array_column($groups, 'processes')));
+        $data['summary'] = self::summarize(
+            $withProcess,
+            $documented,
+            array_merge(...array_column($groups, 'processes'))
+        );
         if (Rules::includesAssetsWithoutProcess($category, $processIds) && $withoutProcess !== []) {
             $data['without_process'] = [
                 'summary' => self::summarize($withoutProcess, $documented, []),
-                'assets'  => $internal ? self::assetRows($withoutProcess, $documented, $statusInfos, $restoreInfos, $gapInfos) : [],
+                'assets'  => $internal ? self::assetRows($withoutProcess, $documented, $labels) : [],
             ];
         }
 
@@ -220,19 +226,12 @@ final class BackupEvidenceReport
     /**
      * @param array<string, mixed> $sheet
      * @param array<int, bool> $documented
-     * @param array<string, array<string, string>> $statusInfos
-     * @param array<string, array<string, string>> $restoreInfos
-     * @param array<string, array<string, string>> $gapInfos
+     * @param array<string, array<string, array<string, string>>> $labels libellés des états (status,
+     *     restore, gap)
      * @return array<string, mixed>
      */
-    private static function processSheet(
-        array $sheet,
-        array $documented,
-        bool $internal,
-        array $statusInfos,
-        array $restoreInfos,
-        array $gapInfos
-    ): array {
+    private static function processSheet(array $sheet, array $documented, bool $internal, array $labels): array
+    {
         $last = $sheet['last'];
         $test = null;
         if (is_array($last)) {
@@ -256,7 +255,7 @@ final class BackupEvidenceReport
             'test'    => $test,
             'summary' => self::summarize($sheet['assets'], $documented, []),
             'assets'  => $internal
-                ? self::assetRows($sheet['assets'], $documented, $statusInfos, $restoreInfos, $gapInfos)
+                ? self::assetRows($sheet['assets'], $documented, $labels)
                 : [],
         ];
     }
@@ -303,18 +302,12 @@ final class BackupEvidenceReport
      *
      * @param list<array<string, mixed>> $assets
      * @param array<int, bool> $documented
-     * @param array<string, array<string, string>> $statusInfos
-     * @param array<string, array<string, string>> $restoreInfos
-     * @param array<string, array<string, string>> $gapInfos
+     * @param array<string, array<string, array<string, string>>> $labels libellés des états (status,
+     *     restore, gap)
      * @return list<array<string, mixed>>
      */
-    private static function assetRows(
-        array $assets,
-        array $documented,
-        array $statusInfos,
-        array $restoreInfos,
-        array $gapInfos
-    ): array {
+    private static function assetRows(array $assets, array $documented, array $labels): array
+    {
         usort(
             $assets,
             static fn (array $a, array $b): int => [!$a['critical'], $a['name']] <=> [!$b['critical'], $b['name']]
@@ -326,21 +319,23 @@ final class BackupEvidenceReport
                 'type'         => (string) $asset['type'],
                 'critical'     => (bool) $asset['critical'],
                 'status'       => (string) $asset['status'],
-                'status_label' => $statusInfos[$asset['status']]['label'] ?? '',
+                'status_label' => $labels['status'][$asset['status']]['label'] ?? '',
                 'last_success' => $asset['last_success'] !== null
                     ? (string) Html::convDateTime((string) $asset['last_success']) : '',
-                'age'          => $asset['age_hours'] !== null ? BackupCoverage::formatHours((int) $asset['age_hours']) : '',
+                'age'          => $asset['age_hours'] !== null
+                    ? BackupCoverage::formatHours((int) $asset['age_hours']) : '',
                 'allowed'      => BackupCoverage::formatHours((int) $asset['allowed_hours']),
                 'job'          => (string) $asset['job'],
                 'sources'      => implode(', ', array_map('strval', $asset['sources'])),
                 'profile'      => (string) $asset['profile_name'],
                 'gaps'         => array_map(
-                    static fn (string $gap): string => $gapInfos[$gap]['label'] ?? $gap,
+                    static fn (string $gap): string => $labels['gap'][$gap]['label'] ?? $gap,
                     $asset['profile_gaps']
                 ),
                 'restore'       => (string) $asset['restore'],
-                'restore_label' => $restoreInfos[$asset['restore']]['label'] ?? '',
-                'restore_date'  => $asset['restore_date'] !== '' ? (string) Html::convDate((string) $asset['restore_date']) : '',
+                'restore_label' => $labels['restore'][$asset['restore']]['label'] ?? '',
+                'restore_date'  => $asset['restore_date'] !== ''
+                    ? (string) Html::convDate((string) $asset['restore_date']) : '',
                 'documented'    => $documented[(int) ($asset['restore_test_id'] ?? 0)] ?? false,
             ];
         }
@@ -353,8 +348,11 @@ final class BackupEvidenceReport
      *
      * @param list<int> $processIds
      */
-    public static function render(string $variant, int $category = Rules::ALL_CATEGORIES, array $processIds = []): string
-    {
+    public static function render(
+        string $variant,
+        int $category = Rules::ALL_CATEGORIES,
+        array $processIds = []
+    ): string {
         $data = self::data($variant, $category, $processIds);
         $names = BusinessProcessCategory::names();
         $scope = match (true) {
@@ -370,7 +368,11 @@ final class BackupEvidenceReport
                 : __('Backup evidence by business process (external version)', 'grcmanager'),
             // Version externe : la date seule, sans le nom de la personne qui génère le rapport.
             'generated_at_label' => $data['internal']
-                ? sprintf(__('Generated on %1$s by %2$s', 'grcmanager'), $now, getUserName((int) Session::getLoginUserID()))
+                ? sprintf(
+                    __('Generated on %1$s by %2$s', 'grcmanager'),
+                    $now,
+                    getUserName((int) Session::getLoginUserID())
+                )
                 : sprintf(__('Generated on %s', 'grcmanager'), $now),
             'perimeter'          => EntityPerimeter::isMultiEntity()
                 ? (string) Dropdown::getDropdownName('glpi_entities', Session::getActiveEntity())
