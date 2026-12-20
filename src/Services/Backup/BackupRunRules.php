@@ -51,9 +51,11 @@ final class BackupRunRules
 
     /**
      * Colonnes de l'historique (en plus de celles de BackupCoverageRules::FIELDS), en-têtes
-     * normalisés. Proxmox Backup Server donne « size » (octets) dans « snapshot list »
-     * (https://pbs.proxmox.com/docs/backup-client.html) ; les journaux de travaux donnent un début,
-     * une fin et souvent une durée.
+     * normalisés. Proxmox Backup Server donne « size » (octets, facultatif) pour chaque instantané de
+     * « snapshot list » (colonne size de https://pbs.proxmox.com/docs/backup-client.html, champ
+     * size: Option<u64> de SnapshotListItem dans pbs-api-types/src/datastore.rs,
+     * https://git.proxmox.com/?p=proxmox.git;a=blob;f=pbs-api-types/src/datastore.rs) ; les journaux de
+     * travaux donnent un début, une fin et souvent une durée.
      *
      * @var array<string, list<string>>
      */
