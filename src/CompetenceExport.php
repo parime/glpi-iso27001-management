@@ -97,13 +97,7 @@ class CompetenceExport extends CompetenceExportBase
         // Document::add() empile des messages techniques sans intérêt pour l'utilisateur.
         $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
         $documentsId = (int) (new Document())->add([
-            'name'          => sprintf(
-                IsmsWording::pick(
-                    __('ISMS competences - %s', 'grcmanager'),
-                    __('Management system competences - %s', 'grcmanager')
-                ),
-                Html::convDate(date('Y-m-d'))
-            ),
+            'name'          => sprintf(IsmsWording::text('competence_document'), Html::convDate(date('Y-m-d'))),
             // Noms des personnes d'une seule entité : pas de récursivité.
             'entities_id'   => $entityId,
             'is_recursive'  => 0,

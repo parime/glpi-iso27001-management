@@ -43,4 +43,77 @@ final class IsmsWording
     {
         return self::isms() ? $isms : $neutral;
     }
+
+    /** Texte commun nommé $key (clé de texts()), dans la version qui convient. */
+    public static function text(string $key): string
+    {
+        [$isms, $neutral] = self::texts()[$key];
+
+        return self::pick($isms, $neutral);
+    }
+
+    /** Nom d'un type d'objet commun ('function', 'activity'), au singulier ou au pluriel. */
+    public static function typeName(string $key, int $nb): string
+    {
+        [$isms, $neutral] = match ($key) {
+            'function' => [
+                _n('ISMS function', 'ISMS functions', $nb, 'grcmanager'),
+                _n('Management system function', 'Management system functions', $nb, 'grcmanager'),
+            ],
+            default => [
+                _n('ISMS activity', 'ISMS activities', $nb, 'grcmanager'),
+                _n('Management system activity', 'Management system activities', $nb, 'grcmanager'),
+            ],
+        };
+
+        return self::pick($isms, $neutral);
+    }
+
+    /**
+     * Textes communs de l'organisation : [texte du SMSI, texte neutre]. Rassemblés ici pour que les
+     * listes voisines (activités, compétences, exports) gardent un appel d'une ligne.
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    private static function texts(): array
+    {
+        return [
+            'activity_internal_audit'   => [
+                __('Internal audit of the ISMS', 'grcmanager'),
+                __('Internal audit of the management system', 'grcmanager'),
+            ],
+            'activity_scope'            => [
+                __('Definition of the ISMS scope', 'grcmanager'),
+                __('Definition of the management system scope', 'grcmanager'),
+            ],
+            'activity_documents'        => [
+                __('Management of ISMS documents and records', 'grcmanager'),
+                __('Management of documents and records of the management system', 'grcmanager'),
+            ],
+            'activity_communication'    => [
+                __('Crisis communication and external communication of the ISMS', 'grcmanager'),
+                __('Crisis communication and external communication of the management system', 'grcmanager'),
+            ],
+            'competence_internal_audit' => [
+                __('ISMS internal audit', 'grcmanager'),
+                __('Internal audit of the management system', 'grcmanager'),
+            ],
+            'matrix_title'              => [
+                __('ISMS responsibility matrix', 'grcmanager'),
+                __('Responsibility matrix of the management system', 'grcmanager'),
+            ],
+            'matrix_document'           => [
+                __('ISMS responsibility matrix - %s', 'grcmanager'),
+                __('Responsibility matrix of the management system - %s', 'grcmanager'),
+            ],
+            'matrix_version'            => [
+                __('ISMS responsibility matrix - version %d', 'grcmanager'),
+                __('Responsibility matrix of the management system - version %d', 'grcmanager'),
+            ],
+            'competence_document'       => [
+                __('ISMS competences - %s', 'grcmanager'),
+                __('Management system competences - %s', 'grcmanager'),
+            ],
+        ];
+    }
 }
