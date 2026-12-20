@@ -153,8 +153,12 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
         $suffix = (string) random_int(1000, 9999);
         $supplier = self::supplier('PhpUnitDemo supplier ' . $suffix);
         $name = 'PhpUnitDemo viewer ' . $suffix;
+        // Même nom dans deux entités : GLPI refuse deux logiciels du même nom dans une entité.
+        $child = $this->createTestEntity(0, 'PHPU-1443-' . $suffix);
+        $_SESSION['glpiactiveentities'][] = $child;
+        $_SESSION['glpiactiveentities_string'] .= ",'" . $child . "'";
         [$first] = self::software($name, '1.0');
-        [$second] = self::software($name, '1.0');
+        [$second] = self::software($name, '1.0', $child);
         $sbom = (string) json_encode([
             'bomFormat' => 'CycloneDX', 'specVersion' => '1.6',
             'metadata' => ['component' => ['type' => 'application', 'name' => $name, 'version' => '9.0']],
