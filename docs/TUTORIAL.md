@@ -972,7 +972,30 @@ travailler sans baisser la sécurité quand la crise est elle-même une attaque.
      « violation de données » pour une situation de fuite de données, visibles depuis l'entité du
      scénario, avec leur délai et leur dernière vérification. Ils figurent aussi dans le PDF.
 
-### Étape 33 : Programmer et mesurer les tests de reprise (mesure A.5.30)
+### Étape 33 : Regrouper les processus métier par catégorie
+
+Pour présenter la continuité d'activité par grandes familles (processus de réalisation, de support,
+de pilotage...), rangez chaque processus métier dans une **catégorie de processus**. C'est
+facultatif : un processus sans catégorie fonctionne comme avant. Il faut le droit **Continuité
+d'activité** du profil (création pour ajouter une catégorie).
+
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Risques et incidents**, cadre
+   **Catégories de processus**. Saisissez par exemple « Support (fictif) » dans **Nouvelle
+   catégorie**, un commentaire si besoin, puis cliquez sur **Ajouter**. Le tableau montre chaque
+   catégorie avec son nombre de processus ; modifiez son nom ou son commentaire puis cliquez sur
+   **Sauvegarder**, ou cliquez sur **Supprimer** (ses processus n'ont alors plus de catégorie).
+2. Ouvrez un processus métier fictif, choisissez la catégorie dans **Catégorie de processus**, puis
+   enregistrez.
+3. Dans la liste des processus métier, la colonne **Catégorie de processus** permet de trier et de
+   filtrer par catégorie (recherche : « Catégorie de processus » est « Support (fictif) »).
+4. Le **Plan de continuité (PDF)** range les processus par catégorie, avec une ligne d'en-tête par
+   catégorie dans la synthèse, puis ceux sans catégorie ; l'export CSV a une colonne de la catégorie.
+5. Sur **Couverture des sauvegardes**, le cadre **Couverture par catégorie de processus métier**
+   donne, pour chaque catégorie, le nombre d'actifs concernés, le taux de sauvegardes récentes et le
+   nombre d'actifs par état. Un actif compte dans la catégorie de chaque processus qui l'utilise
+   (onglet **Dépendances** du processus).
+
+### Étape 34 : Programmer et mesurer les tests de reprise (mesure A.5.30)
 
 L'auditeur demande la preuve que la reprise des TIC est testée régulièrement, et que les temps
 mesurés tiennent les objectifs. Il faut le droit **Continuité d'activité** du profil.
@@ -1000,8 +1023,14 @@ mesurés tiennent les objectifs. Il faut le droit **Continuité d'activité** du
 7. Sur la fiche d'un élément (serveur, application...), l'onglet **Processus métier** liste les
    tests de reprise qui l'ont couvert. La liste des types se règle dans **Configuration > GRC
    Manager**, encadré **Types d'exercice de reprise**.
+8. Joignez la **preuve** d'un test : une capture d'écran ou le journal de restauration de l'outil
+   de sauvegarde, avec le champ **Preuve (facultative)** à la saisie, ou ensuite avec le bouton
+   **Joindre** de la colonne **Preuve**. Le fichier devient un document de GLPI, lisible seulement
+   par qui voit le processus ; il apparaît aussi dans l'onglet **Processus métier** de l'élément
+   testé, et la preuve de la mesure A.5.30 compte les tests récents qui en ont une. Supprimer le
+   test supprime sa preuve.
 
-### Étape 34 : Encadrer le développement sécurisé et les mises en production (mesures A.8.25 à A.8.31)
+### Étape 35 : Encadrer le développement sécurisé et les mises en production (mesures A.8.25 à A.8.31)
 
 Le plugin s'appuie sur les **applications** de GLPI (Parc > Applications) et sur les
 **changements** (Assistance > Changements) : il n'en crée pas d'autres. Il faut le droit **Sécurité du
@@ -1046,7 +1075,7 @@ GRC Manager du profil, attribuée au Super-Admin à l'installation).
    partielle (A.8.31). Ces preuves servent à lever les constats d'audit sur le cycle de
    développement, le codage sécurisé, les tests de sécurité et la séparation des environnements.
 
-### Étape 35 : Prouver la sensibilisation par les simulations d'hameçonnage (article 7.3, mesure A.6.3)
+### Étape 36 : Prouver la sensibilisation par les simulations d'hameçonnage (article 7.3, mesure A.6.3)
 
 1. Avant la première simulation, informez le personnel que des simulations d'hameçonnage ont lieu
    (finalité : sensibiliser, pas sanctionner) et inscrivez ce traitement au registre RGPD : les
@@ -1098,7 +1127,7 @@ GRC Manager du profil, attribuée au Super-Admin à l'installation).
     résultats par personne expirés et garde les taux ; l'onglet **Résultats** affiche la date prévue.
     Inscrivez la même durée dans votre registre RGPD.
 
-### Étape 36 : Préparer l'audit avec le plan d'audit de l'organisme
+### Étape 37 : Préparer l'audit avec le plan d'audit de l'organisme
 
 L'organisme de certification n'audite pas tous les processus chaque année : il les échantillonne
 sur son cycle de trois ans et l'annonce dans son plan d'audit. L'écran **Audits et preuves >
@@ -1122,7 +1151,7 @@ logiques et physiques, fournisseurs). Un constat est rattaché à un processus q
 **Processus audité** reprend le nom du processus (le champ le propose), ou quand sa clause ou
 mesure fait partie des mesures du processus. Cocher demande le droit de modifier l'audit concerné.
 
-### Étape 37 : Répondre aux constats de l'organisme dans les délais
+### Étape 38 : Répondre aux constats de l'organisme dans les délais
 
 Après l'audit, l'organisme de certification fixe dans son rapport deux délais : l'envoi du **plan
 d'actions** (pour chaque non-conformité : correction, cause et action corrective), puis l'envoi des
@@ -1146,7 +1175,7 @@ ou une piste de progrès. Un délai est signalé comme proche 7 jours avant. La 
 certification** compte les plans d'actions et les preuves encore à envoyer, et ceux en retard.
 Rien n'est modifié automatiquement : statut, responsable et échéance restent ceux que vous saisissez.
 
-### Étape 38 : Voir ce qui bloque chaque mesure de la SoA
+### Étape 39 : Voir ce qui bloque chaque mesure de la SoA
 
 Avant un audit, il faut savoir pourquoi une mesure n'est pas encore conforme. Le plugin réunit en
 une seule liste ce que ses autres écrans signalent déjà, sans rien recalculer.
@@ -1165,7 +1194,7 @@ la mesure (par exemple A.8.16), ou quand elle a été ouverte par un test ineffi
 Une politique en brouillon bloque la mesure A.5.1. Seul ce que vous avez le droit de lire est
 affiché, et rien n'est modifié automatiquement.
 
-### Étape 39 : Remettre le dossier de preuves à l'auditeur (articles 7.5.3 et 9.2)
+### Étape 40 : Remettre le dossier de preuves à l'auditeur (articles 7.5.3 et 9.2)
 
 L'auditeur demande souvent, avant sa visite, l'ensemble des preuves du périmètre audité. La page
 **Conformité > Dossier de preuves** le prépare en une archive ZIP.
@@ -1185,7 +1214,7 @@ l'index sans être incluse. La limite de taille se règle sur la page (200 Mo pa
 est gardée comme document restreint : vous, et toute personne qui peut lire chacune de ses pièces,
 pouvez la télécharger. Rien n'est modifié dans les registres.
 
-### Étape 40 : Vérifier le chiffrement des disques du parc (mesures A.8.24 et A.8.1)
+### Étape 41 : Vérifier le chiffrement des disques du parc (mesures A.8.24 et A.8.1)
 
 L'agent d'inventaire de GLPI remonte, pour chaque volume d'un ordinateur, l'état du chiffrement,
 l'outil (BitLocker, FileVault, LUKS, VeraCrypt...) et l'algorithme. Le plugin lit ces données ; il
@@ -1217,7 +1246,7 @@ plugin et le droit natif de lecture des ordinateurs.
    « Ordinateurs à chiffrer qui le sont (%) » et les indicateurs de risque la source « Portables
    avec un disque non chiffré (%) ».
 
-### Étape 41 : Suivre le retard des correctifs de sécurité (mesures A.8.8 et A.8.19)
+### Étape 42 : Suivre le retard des correctifs de sécurité (mesures A.8.8 et A.8.19)
 
 L'agent d'inventaire de GLPI remonte le système de chaque ordinateur, sa version et, selon la
 plateforme, les mises à jour installées (articles KB de Windows) ou les paquets installés avec leur
@@ -1245,7 +1274,7 @@ faut le droit du plugin et le droit natif de lecture des ordinateurs.
    dans les délais (%) » et les indicateurs de risque la source « Serveurs critiques avec
    correctifs en retard ».
 
-### Étape 42 : Mesurer la couverture de l'authentification multifacteur (mesures A.8.5 et A.5.17)
+### Étape 43 : Mesurer la couverture de l'authentification multifacteur (mesures A.8.5 et A.5.17)
 
 L'auditeur demande quels comptes, et surtout quels administrateurs et accès distants, sont protégés
 par une authentification multifacteur (MFA). Le plugin lit la double authentification de GLPI et
@@ -1304,7 +1333,7 @@ jamais de secret. Il faut le droit du plugin et la lecture native des utilisateu
    « Administrateurs protégés par MFA (%) », les indicateurs de risque la source « Administrateurs
    sans MFA », et la page Hygiène des comptes rappelle leur nombre.
 
-### Étape 43 : Vérifier que les actifs importants envoient leurs journaux (mesures A.8.15, A.8.16 et A.8.17)
+### Étape 44 : Vérifier que les actifs importants envoient leurs journaux (mesures A.8.15, A.8.16 et A.8.17)
 
 Le plugin compare la liste des hôtes connus de vos plateformes de journaux aux ordinateurs et
 matériels réseau de GLPI. Il lit seulement : il ne lance rien sur les plateformes et ne modifie rien
@@ -1338,7 +1367,7 @@ dans GLPI. Il faut le droit du plugin et le droit natif de lecture des ordinateu
    insuffisante et la date du calcul. Les indicateurs de risque proposent la source « Actifs
    critiques sans journalisation (%) ».
 
-### Étape 44 : Mesurer la conformité de configuration avec OpenSCAP (mesure A.8.9)
+### Étape 45 : Mesurer la conformité de configuration avec OpenSCAP (mesure A.8.9)
 
 OpenSCAP vérifie une machine contre un guide de durcissement (profils CIS, ANSSI, DISA STIG… du
 projet SCAP Security Guide) et produit un fichier de résultats XCCDF ou ARF. Le plugin lit ce
@@ -1378,7 +1407,7 @@ Si le plugin Inventaire Docker (0.12.0 ou suivant) est installé, le même cadre
 chiffre à montrer à l'auditeur), part sans aucun écart, exceptions expirées ou qui finissent dans les
 30 jours, et un lien vers la sous-page « Configuration à risque » du plugin.
 
-### Étape 45 : Suivre l'audit de sécurité de l'Active Directory (mesures A.5.15 à A.5.18, A.8.2 et A.8.5)
+### Étape 46 : Suivre l'audit de sécurité de l'Active Directory (mesures A.5.15 à A.5.18, A.8.2 et A.8.5)
 
 L'Active Directory est la première cible des attaques : comptes privilégiés, délégations, comptes
 inactifs. Le plugin garde les résultats des audits que votre équipe réalise avec PingCastle ; il ne
@@ -1414,7 +1443,7 @@ sensibles : ces rapports décrivent les faiblesses du domaine.
    mesure. Le tableau de bord propose la carte « Score de sécurité de l'Active Directory » et les
    indicateurs de risque la source du même nom.
 
-### Étape 46 : Ajouter Purple Knight, Maester et ScubaGear à l'audit de sécurité (mesures A.5.15 à A.5.18, A.5.23, A.8.2 et A.8.5)
+### Étape 47 : Ajouter Purple Knight, Maester et ScubaGear à l'audit de sécurité (mesures A.5.15 à A.5.18, A.5.23, A.8.2 et A.8.5)
 
 La page **Audit de sécurité de l'Active Directory** lit aussi les fichiers de trois autres outils
 gratuits. Le type de fichier est reconnu tout seul ; le plugin ne lance aucun outil et n'interroge
@@ -1444,7 +1473,7 @@ ni l'annuaire ni le locataire Microsoft 365.
    import CSV). Le score de sécurité de l'AD du tableau de bord et des indicateurs de risque ne
    retient que PingCastle et Purple Knight.
 
-### Étape 47 : Contrôler les droits d'accès aux partages de fichiers Windows (mesures A.5.15, A.5.18 et A.8.3)
+### Étape 48 : Contrôler les droits d'accès aux partages de fichiers Windows (mesures A.5.15, A.5.18 et A.8.3)
 
 L'auditeur demande la preuve que les accès aux dossiers partagés sont limités au besoin et revus.
 Le plugin ne se connecte à aucun serveur de fichiers et ne modifie aucun droit : un administrateur
@@ -1488,7 +1517,7 @@ droit du plugin et le droit des registres sensibles (en modification pour import
    monde modifier, ceux des comptes supprimés ou désactivés et les partages revus dans les douze
    derniers mois.
 
-### Étape 48 : Prouver que les actifs importants sont sauvegardés (mesures A.8.13 et A.5.30)
+### Étape 49 : Prouver que les actifs importants sont sauvegardés (mesures A.8.13 et A.5.30)
 
 Le plugin compare les machines connues de vos outils de sauvegarde aux ordinateurs et matériels
 réseau de GLPI. Il lit seulement : il ne lance aucune sauvegarde ni restauration et ne modifie rien
@@ -1536,12 +1565,23 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    Elle donne l'ancienneté admise et son origine, et le dernier test de restauration repris des
    exercices de reprise : enregistrez le test sur le processus (onglet « Stratégie de reprise ») en
    désignant l'actif testé. Les machines sauvegardées que GLPI ne connaît pas sont listées à part.
-6. Sur la fiche des mesures A.8.13 et A.5.30, le cadre « Couverture des sauvegardes » montre le taux
+6. Sous l'outil de sauvegarde d'un actif, le lien **Historique des exécutions** liste toutes les
+   exécutions de sauvegarde importées pour lui, de la plus récente à la plus ancienne : date,
+   résultat (badge de couleur), durée et taille quand le fichier les donne (colonnes comme
+   `start time`, `end time`, `duration`, `size` ou `transferred`), outil et travail. Chaque import
+   (fichier, dossier surveillé ou lecture de Veeam) ajoute ses exécutions et garde les précédentes ;
+   réimporter le même fichier n'ajoute rien. L'état de l'actif et l'indicateur de risque restent
+   calculés sur la dernière sauvegarde connue. L'historique est conservé 365 jours par défaut :
+   modifiez **Conserver l'historique des exécutions (jours)** dans le même cadre de réglages qu'à
+   l'étape 2 ; les exécutions plus anciennes sont effacées après chaque import et par l'action
+   automatique `backupcoverageimport`. **Supprimer l'import** retire les derniers résultats d'un
+   outil, pas l'historique. L'historique suit les mêmes droits que la page.
+7. Sur la fiche des mesures A.8.13 et A.5.30, le cadre « Couverture des sauvegardes » montre le taux
    de sauvegardes récentes, les actifs critiques sans sauvegarde récente, les échecs et les actifs
    critiques sans test de restauration récent. Les indicateurs de risque proposent la source
    « Actifs critiques sans sauvegarde récente (%) ».
 
-### Étape 49 : Mesurer la maturité de chaque mesure et fixer les cibles (articles 6.2, 9.3 et 10.1)
+### Étape 50 : Mesurer la maturité de chaque mesure et fixer les cibles (articles 6.2, 9.3 et 10.1)
 
 Le score de maturité global résume le SMSI en un chiffre. Pour bâtir et défendre la feuille de
 route, on évalue en plus chaque mesure : « nous sommes au niveau 2 et visons le niveau 4 l'an
@@ -1568,7 +1608,7 @@ ni le score de maturité.
 6. Les libellés de l'échelle se renomment dans la configuration du plugin, cadre
    **Échelle de maturité par mesure** (un champ vide garde le libellé par défaut, traduit).
 
-### Étape 50 : Lire la supervision NMS (mesures A.8.16, A.8.6 et A.5.30)
+### Étape 51 : Lire la supervision NMS (mesures A.8.16, A.8.6 et A.5.30)
 
 L'auditeur demande comment les serveurs et services sont surveillés, s'ils sont disponibles comme
 prévu et si leur capacité est suivie. Le module **Supervision (NMS)** lit votre outil de supervision
@@ -1636,7 +1676,7 @@ l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
    indicateurs de risque proposent trois sources : disponibilité des services du mois, problèmes
    ouverts de gravité haute, actifs critiques non supervisés.
 
-### Étape 51 : Recenser et contrôler les cartes de gestion des serveurs (mesures A.8.2, A.8.9 et A.8.22)
+### Étape 52 : Recenser et contrôler les cartes de gestion des serveurs (mesures A.8.2, A.8.9 et A.8.22)
 
 Les cartes de gestion à distance (HPE iLO, Dell iDRAC, Lenovo XClarity Controller, Supermicro
 IPMI) donnent le contrôle complet d'un serveur, même éteint. Le plugin les lit **en lecture seule**
@@ -1680,7 +1720,7 @@ ordinateurs ; le droit de modifier le plugin pour déclarer, lire et importer.
     donne les chiffres de la preuve, et les indicateurs de risque proposent la source « Contrôleurs
     de gestion des serveurs avec un écart grave ».
 
-### Étape 52 : Contrôler les droits d'accès à SharePoint, OneDrive et Teams (mesures A.5.15, A.5.18 et A.8.3)
+### Étape 53 : Contrôler les droits d'accès à SharePoint, OneDrive et Teams (mesures A.5.15, A.5.18 et A.8.3)
 
 Les documents ne sont plus seulement sur des serveurs de fichiers : l'auditeur regarde aussi les
 liens de partage et les invités de Microsoft 365. Le plugin lit les droits par Microsoft Graph, en
@@ -1689,7 +1729,7 @@ registres sensibles (en modification pour lire ou importer).
 
 1. Réglez une fois l'application Microsoft Graph dans Configuration > Plugins > GRC Manager, onglet
    **Connecteurs**, cadre **Microsoft Entra ID et Microsoft Graph** (locataire, identifiant
-   d'application, secret) (voir étape 42). Accordez-lui en
+   d'application, secret) (voir étape 43). Accordez-lui en
    plus, avec le consentement de l'administrateur, les permissions d'application
    `Sites.Read.All`, `Files.Read.All`, `User.Read.All` et `GroupMember.Read.All`.
 2. Ouvrez Revue des accès > **Droits sur les partages de fichiers**, cadre **Lire les droits
@@ -1713,7 +1753,7 @@ registres sensibles (en modification pour lire ou importer).
    Les décisions s'appliquent ensuite dans Microsoft 365 ; la lecture suivante montre les droits
    retirés.
 
-### Étape 53 : Suivre les chemins d'attaque vers Domain Admins (mesures A.5.15, A.5.18 et A.8.2)
+### Étape 54 : Suivre les chemins d'attaque vers Domain Admins (mesures A.5.15, A.5.18 et A.8.2)
 
 Un chemin d'attaque est une suite de droits, d'appartenances à des groupes ou de sessions ouvertes qui
 permet à un compte ordinaire de prendre le contrôle du groupe **Domain Admins**. BloodHound CE et
@@ -1740,9 +1780,9 @@ sans lancer l'outil ni interroger l'annuaire.
 6. Seuls le nombre de comptes et les comptes les plus exposés (nom, type, sauts) sont gardés. Les
    fichiers trop gros, trop profonds ou mal formés sont refusés.
 
-### Étape 54 : Suivre le firmware des cartes de gestion et revoir leurs comptes (mesures A.8.8 et A.8.2)
+### Étape 55 : Suivre le firmware des cartes de gestion et revoir leurs comptes (mesures A.8.8 et A.8.2)
 
-Une fois les contrôleurs lus (51), leur firmware
+Une fois les contrôleurs lus (52), leur firmware
 et le BIOS du serveur sont suivis comme les autres firmwares du parc, et leurs comptes locaux entrent
 dans la revue des accès.
 
@@ -1769,7 +1809,7 @@ dans la revue des accès.
    décision. Pour une campagne lancée avant la lecture des contrôleurs, le bouton **Ajouter les
    comptes des contrôleurs** de l'onglet les copie une fois.
 
-### Étape 55 : Voir la sécurité d'un actif d'un seul coup d'œil (vue Sécurité 360°)
+### Étape 56 : Voir la sécurité d'un actif d'un seul coup d'œil (vue Sécurité 360°)
 
 Devant un auditeur qui choisit un serveur au hasard, l'onglet **Sécurité 360°** de la fiche de
 l'ordinateur (ou du matériel réseau) rassemble ce que le plugin sait de cet actif.
@@ -1787,7 +1827,7 @@ l'ordinateur (ou du matériel réseau) rassemble ce que le plugin sait de cet ac
 Rien n'est modifié depuis cet onglet : il sert de point d'entrée, les corrections se font dans les
 modules.
 
-### Étape 56 : Faire répondre un fournisseur par fichier
+### Étape 57 : Faire répondre un fournisseur par fichier
 
 Quand le fournisseur n'a pas accès à GLPI, envoyez-lui le questionnaire d'une évaluation sous forme
 de fichier (voir 8).
@@ -1806,7 +1846,7 @@ de fichier (voir 8).
 5. Relisez l'onglet **Questionnaire**, puis marquez l'évaluation comme terminée. L'onglet
    **Historique** garde la trace de chaque export et de chaque import.
 
-### Étape 57 : Présenter le stock d'écarts à l'auditeur (clause 10)
+### Étape 58 : Présenter le stock d'écarts à l'auditeur (clause 10)
 
 Pour montrer que les non-conformités sont traitées dans les délais, l'onglet **Stock des écarts**
 de la rubrique **Audits** rassemble les non-conformités, les autres constats et les actions
@@ -1828,7 +1868,7 @@ décidées en revue de direction.
 
 Rien n'est modifié depuis cette page : les statuts et les échéances se changent sur chaque fiche.
 
-### Étape 58 : Relier les politiques aux mesures de la SoA
+### Étape 59 : Relier les politiques aux mesures de la SoA
 
 L'auditeur vérifie que chaque mesure applicable de la déclaration d'applicabilité est traitée par
 au moins un texte approuvé (clause 5.2 et mesure A.5.1). Reliez les textes de la bibliothèque des
@@ -1850,12 +1890,12 @@ Les contrôles de cohérence comptent aussi ces mesures (règle de la mesure A.5
 texte est relié. Rien n'est modifié automatiquement : écrivez, faites approuver ou révisez le texte
 manquant.
 
-### Étape 59 : Tenir la nomenclature logicielle (SBOM) et les déclarations VEX de vos produits (mesures A.5.21, A.8.8 et A.8.28)
+### Étape 60 : Tenir la nomenclature logicielle (SBOM) et les déclarations VEX de vos produits (mesures A.5.21, A.8.8 et A.8.28)
 
 Si vous fabriquez ou développez un logiciel (application, produit avec des éléments numériques au
 sens du Cyber Resilience Act), vos clients et le CRA attendent sa nomenclature logicielle et vos
 déclarations sur ses vulnérabilités. Le produit est une application de GLPI, comme dans le registre
-du développement sécurisé (34).
+du développement sécurisé (35).
 
 1. Faites produire la nomenclature par votre chaîne de construction, au format CycloneDX ou SPDX 2 en
    JSON (par exemple avec Syft, Trivy, cdxgen ou le greffon CycloneDX de Maven ou de npm).
@@ -1881,10 +1921,10 @@ du développement sécurisé (34).
    dernière nomenclature de chaque produit, les vulnérabilités sans déclaration et celles qui
    affectent encore le produit.
 
-### Étape 60 : Faire répondre un fournisseur par lien sécurisé
+### Étape 61 : Faire répondre un fournisseur par lien sécurisé
 
 Si vos fournisseurs peuvent joindre votre GLPI, ils peuvent répondre au questionnaire en ligne, sans
-compte GLPI (sinon, voir 56).
+compte GLPI (sinon, voir 57).
 
 1. Un administrateur du plugin active **Réponse du fournisseur par lien sécurisé** dans la
    configuration du plugin. La fonction est désactivée par défaut.
@@ -1899,7 +1939,7 @@ compte GLPI (sinon, voir 56).
 5. Un lien se révoque à tout moment (bouton **Révoquer**). Le journal d'audit sécurité garde la
    création, chaque ouverture, chaque envoi et chaque révocation.
 
-### Étape 61 : Recevoir les signalements de risques et d'incidents des fournisseurs
+### Étape 62 : Recevoir les signalements de risques et d'incidents des fournisseurs
 
 Un fournisseur ou un partenaire voit souvent avant vous un risque qui vous touche : une
 vulnérabilité dans son produit, une panne, une fuite de données chez lui. Il peut vous le signaler
@@ -1929,7 +1969,7 @@ par un lien personnel, sans compte GLPI, si vos fournisseurs peuvent joindre vot
    garde la création, chaque ouverture, chaque signalement reçu, chaque révocation et chaque
    décision.
 
-### Étape 62 : Renouveler une preuve sur un rythme récurrent
+### Étape 63 : Renouveler une preuve sur un rythme récurrent
 
 Certaines preuves ne valent pas jusqu'à une date fixe mais doivent être produites encore et encore :
 revue hebdomadaire des journaux, rapport mensuel de sauvegarde, revue trimestrielle des accès
@@ -1953,7 +1993,7 @@ rythme attendu.
 Rien n'est modifié automatiquement : ajoutez la dernière preuve, puis mettez à jour sa date de
 collecte.
 
-### Étape 63 : Cadrer la Déclaration d'Applicabilité par questions (6.1.3 c et d)
+### Étape 64 : Cadrer la Déclaration d'Applicabilité par questions (6.1.3 c et d)
 
 L'auditeur demande pourquoi chaque mesure de l'Annexe A est retenue ou exclue. L'onglet
 **Cadrage de la SoA** de la rubrique **Conformité** vous aide à répondre sans partir d'une page
@@ -1977,7 +2017,7 @@ blanche.
 
 Rien ne change dans la SoA sans votre décision explicite.
 
-### Étape 64 : Partir d'un modèle de politique
+### Étape 65 : Partir d'un modèle de politique
 
 Une organisation qui démarre son SMSI n'a souvent aucune politique écrite. Le plugin propose douze
 modèles rédigés par le projet (politique de sécurité de l'information, contrôle d'accès,
@@ -1991,16 +2031,16 @@ sauvegarde, incidents, fournisseurs, télétravail, cryptographie...), sous lice
    revue en mois. Une valeur laissée vide devient un repère entre crochets à compléter.
 3. Cochez les modèles utiles, puis cliquez sur **Créer les politiques cochées en brouillon**.
    Chaque modèle devient une nouvelle politique en brouillon, reliée section par section aux
-   mesures de la SoA (onglet **Mesures couvertes**, voir 58).
+   mesures de la SoA (onglet **Mesures couvertes**, voir 59).
 4. Adaptez le texte à vos pratiques réelles, puis faites approuver la politique comme les autres.
 
 Rien n'est approuvé automatiquement et aucune politique existante n'est remplacée : importer deux
 fois le même modèle crée deux brouillons distincts. La carte d'un modèle déjà importé indique les
 politiques créées.
 
-### Étape 65 : Compléter la vue Sécurité 360° avec les autres modules
+### Étape 66 : Compléter la vue Sécurité 360° avec les autres modules
 
-La vue Sécurité 360° (voir étape 55) s'enrichit à mesure que les modules du plugin
+La vue Sécurité 360° (voir étape 56) s'enrichit à mesure que les modules du plugin
 sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
 
 1. **Classification** : classez l'actif (onglet **Classification C/I/D**). Un actif non classé apparaît
@@ -2014,9 +2054,9 @@ sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
 
 Le score global tient compte de toutes les sources évaluées ; aucune n'est modifiée depuis l'onglet.
 
-### Étape 66 : Suivre la santé des serveurs et le journal de leur contrôleur (mesures A.7.13 et A.8.16)
+### Étape 67 : Suivre la santé des serveurs et le journal de leur contrôleur (mesures A.7.13 et A.8.16)
 
-Une fois les contrôleurs lus (51), chaque lecture
+Une fois les contrôleurs lus (52), chaque lecture
 Redfish reprend aussi la santé détaillée du serveur et les derniers événements du journal du
 contrôleur. Rien n'est envoyé au serveur : uniquement des requêtes de lecture (GET) vers l'adresse
 configurée.
@@ -2032,9 +2072,9 @@ configurée.
    automatique** sur la page des contrôleurs). Elle est désactivée après l'installation ; une lecture
    en échec garde la précédente.
 
-### Étape 67 : Repérer les protocoles TLS anciens des contrôleurs de serveurs (mesures A.8.9 et A.8.24)
+### Étape 68 : Repérer les protocoles TLS anciens des contrôleurs de serveurs (mesures A.8.9 et A.8.24)
 
-Chaque lecture Redfish d'un contrôleur (51) cherche
+Chaque lecture Redfish d'un contrôleur (52) cherche
 aussi les versions de TLS acceptées par son interface HTTPS. Rien n'est modifié : uniquement des
 requêtes de lecture (GET) vers l'adresse configurée.
 
@@ -2048,7 +2088,7 @@ requêtes de lecture (GET) vers l'adresse configurée.
 4. Corrigez sur le contrôleur lui-même (TLS 1.2 et plus seulement), puis relisez-le : l'écart
    disparaît.
 
-### Étape 68 : Reporter les suggestions de la revue des accès sur les décisions
+### Étape 69 : Reporter les suggestions de la revue des accès sur les décisions
 
 Les suggestions de la revue des accès (voir étape 13) peuvent
 être reportées sur les décisions en un clic, puis vérifiées une à une avant d'être enregistrées.
@@ -2070,7 +2110,7 @@ charte informatique envoyée mais non signée, ou une politique de sécurité no
 poids sont ceux de la page **Conformité du personnel** ; une composante de poids nul n'y compte pas.
 Un tel écart ne propose jamais de retirer le compte : c'est au relecteur de juger.
 
-### Étape 69 : Vérifier la sécurité de la messagerie et des domaines (mesures A.5.14 et A.8.21)
+### Étape 70 : Vérifier la sécurité de la messagerie et des domaines (mesures A.5.14 et A.8.21)
 
 Un domaine mal protégé permet d'envoyer des e-mails qui semblent venir de l'organisation
 (usurpation, hameçonnage). L'onglet **Sécurité de la messagerie et des domaines** de la rubrique
@@ -2101,7 +2141,7 @@ l'organisation ou du fournisseur dans le cadre **Serveur DNS utilisé pour DNSSE
 **Connecteurs** de la configuration), **Tester la connexion**, puis vérifiez de
 nouveau.
 
-### Étape 70 : Suivre la disponibilité des services exposés et leurs certificats avec Uptime Kuma (mesures A.8.16, A.5.30 et A.8.24)
+### Étape 71 : Suivre la disponibilité des services exposés et leurs certificats avec Uptime Kuma (mesures A.8.16, A.5.30 et A.8.24)
 
 Uptime Kuma vérifie à intervalles réguliers que vos sites et services répondent, et relève la date
 d'expiration de leurs certificats TLS. Le plugin le lit **en lecture seule** : rien n'est modifié dans
@@ -2130,7 +2170,7 @@ Uptime Kuma et aucun certificat n'est renouvelé.
 7. Pour des relevés réguliers (la disponibilité en est plus précise), cochez **Lire automatiquement
    toutes les heures** : la tâche automatique `uptimekuma` est désactivée après l'installation.
 
-### Étape 71 : Lire la virtualisation dans Proxmox VE et vCenter (mesures A.5.9 et A.8.14)
+### Étape 72 : Lire la virtualisation dans Proxmox VE et vCenter (mesures A.5.9 et A.8.14)
 
 Le plugin lit **en lecture seule** les hôtes, les clusters et les machines virtuelles (VM) de
 Proxmox VE et de vCenter, pour les comparer à l'inventaire GLPI, signaler les instantanés anciens et
@@ -2168,7 +2208,7 @@ hyperviseurs. L'inventaire ESX natif de l'agent GLPI n'est pas remplacé.
    `virtualization` est désactivée après l'installation. Trois indicateurs de risque sont proposés :
    VM absentes de GLPI, VM avec un instantané ancien, VM critiques sans haute disponibilité.
 
-### Étape 72 : Suivre MonServiceSécurisé, ETSI EN 319 401 ou le Secure Controls Framework
+### Étape 73 : Suivre MonServiceSécurisé, ETSI EN 319 401 ou le Secure Controls Framework
 
 Trois référentiels complémentaires sont proposés, désactivés par défaut, et reliés à l'Annexe A :
 
@@ -2193,7 +2233,7 @@ auditeur. Le pied de chaque carte donne la source et la licence (Apache 2.0 pour
 norme protégée dont seuls les numéros sont repris pour l'ETSI, CC BY-ND 4.0 pour le SCF, dont les
 noms de domaines restent en anglais).
 
-### Étape 73 : Suivre la sécurité du code des applications avec GitHub et GitLab (mesures A.8.28 et A.8.29)
+### Étape 74 : Suivre la sécurité du code des applications avec GitHub et GitLab (mesures A.8.28 et A.8.29)
 
 GitHub et GitLab analysent le code de vos applications : bibliothèques tierces vulnérables, mots de
 passe ou clés écrits dans le code, faiblesses du code lui-même. Le plugin lit ces alertes **en
@@ -2228,7 +2268,7 @@ d'un secret exposé n'est jamais demandée.
    la configuration : la tâche automatique
    `codesecurity` est désactivée après l'installation.
 
-### Étape 74 : Suivre les tickets de sécurité des dépôts Forgejo ou Gitea (mesures A.8.28 et A.8.29)
+### Étape 75 : Suivre les tickets de sécurité des dépôts Forgejo ou Gitea (mesures A.8.28 et A.8.29)
 
 Forgejo et Gitea, forges libres souvent auto-hébergées, n'ont pas d'alertes de dépendances
 vulnérables, de secrets exposés ni d'analyse du code dans leur API. Le plugin lit donc ce qui y
@@ -2251,7 +2291,7 @@ existe vraiment : les **tickets ouverts portant une étiquette de sécurité**, 
    ces analyses n'existent pas dans Forgejo ni Gitea, et c'est un écart à couvrir par un autre outil
    pour la mesure A.8.29.
 
-### Étape 75 : Ajuster le niveau des vulnérabilités à l'environnement et à l'exposition
+### Étape 76 : Ajuster le niveau des vulnérabilités à l'environnement et à l'exposition
 
 Une faille sur un serveur web publié sur Internet est plus urgente que la même faille sur une
 machine de test isolée. Le plugin peut en tenir compte dans les délais de correction
@@ -2274,7 +2314,7 @@ machine de test isolée. Le plugin peut en tenir compte dans les délais de corr
 Les vulnérabilités exploitées activement (KEV) ne bougent jamais et une échéance déjà calculée
 n'est jamais repoussée. Aucun ticket, statut ni priorité n'est modifié.
 
-### Étape 76 : Préparer l'audit du cycle suivant à partir d'un audit passé
+### Étape 77 : Préparer l'audit du cycle suivant à partir d'un audit passé
 
 Chaque année, l'audit interne (ou l'audit de surveillance de l'organisme) reprend en grande partie
 la préparation du précédent. Plutôt que de tout ressaisir :
@@ -2295,7 +2335,7 @@ désactivé ou sans profil dans l'entité) n'est pas reprise : un message indiqu
 remplacer. L'onglet **Cycle suivant** de chaque audit rappelle l'audit dont il est issu, ce qui
 montre à l'auditeur la continuité du programme d'audit (article 9.2).
 
-### Étape 77 : Faire signaler les risques par les collaborateurs, puis les trier
+### Étape 78 : Faire signaler les risques par les collaborateurs, puis les trier
 
 Les collaborateurs voient souvent les risques avant le service informatique : une porte qui ne
 ferme plus, un mot de passe affiché sur un écran, un fournisseur en difficulté. Le plugin leur
@@ -2323,7 +2363,7 @@ chaque risque montre à l'auditeur les signalements qui l'ont fait naître ou qu
 rattachés. La file ne demande que la lecture du registre des risques ; trier demande le droit de
 créer et de modifier les risques.
 
-### Étape 78 : Recevoir un récapitulatif de ce qui vous attend
+### Étape 79 : Recevoir un récapitulatif de ce qui vous attend
 
 Plutôt que des notifications séparées pour chaque revue, action ou preuve, chacun peut recevoir un
 seul e-mail qui reprend la page **Mon espace GRC** (article 7.4, communication) :
@@ -2344,7 +2384,7 @@ e-mail de GLPI ; la notification **GRC Manager - Votre récapitulatif GRC** peut
 comme les autres. Tant que ce n'est pas fait, l'encadré prévient chaque personne que les
 récapitulatifs ne partent pas encore.
 
-### Étape 79 : Faire décider un suppléant pendant une absence
+### Étape 80 : Faire décider un suppléant pendant une absence
 
 Quand l'approbateur de la SoA ou le responsable d'une revue des accès est en congé, ses décisions
 peuvent être prises par son suppléant, sans changer le responsable ni donner de droits
@@ -2370,7 +2410,7 @@ de son espace. La page **Décisions déléguées** (lien depuis l'encadré de la
 chaque décision prise par un suppléant, avec la période d'absence déclarée : une preuve à montrer
 en audit.
 
-### Étape 80 : Dire quelles applications et quels services en ligne sont autorisés (mesure A.5.23)
+### Étape 81 : Dire quelles applications et quels services en ligne sont autorisés (mesure A.5.23)
 
 Le registre des risques fournisseurs évalue un éditeur dans son ensemble ; la mesure A.5.23 demande
 en plus de savoir quels services en ligne sont utilisés, pour quoi faire et avec quelles données.
@@ -2401,7 +2441,7 @@ Chaque utilisateur, même sans droit sur le plugin, retrouve la liste dans **Mes
 **Applications autorisées** : ce qu'il peut utiliser, pour quoi faire, avec quelles données, et les
 applications à ne pas utiliser. La fiche de la mesure A.5.23 reprend ces chiffres comme preuve.
 
-### Étape 81 : Suivre la trajectoire prévue d'un risque traité
+### Étape 82 : Suivre la trajectoire prévue d'un risque traité
 
 Un auditeur demande souvent si le plan de traitement des risques avance comme prévu (articles 6.1.3
 et 8.3). L'onglet **Trajectoire projetée** de chaque risque y répond d'un coup d'œil :
@@ -2424,7 +2464,7 @@ n'en a pas. Pour une vue d'ensemble, la **Cartographie des risques** affiche en 
 réelle, puis la liste des risques avec l'état de leur plan, les retards en premier. Tout est en
 lecture seule : rien n'est modifié automatiquement.
 
-### Étape 82 : Choisir ses référentiels par famille (NIS2 et ses déclinaisons, bloc ANSSI)
+### Étape 83 : Choisir ses référentiels par famille (NIS2 et ses déclinaisons, bloc ANSSI)
 
 Dans la configuration du plugin, onglet **Référentiels**, les référentiels sont rangés en six
 familles repliables : normes ISO, réglementations européennes, guides nationaux, sectoriels,
@@ -2446,7 +2486,7 @@ Chaque référentiel garde ses propres données et son propre score. L'évaluati
 la fiche d'une mesure de l'Annexe A reprennent les mêmes familles, la déclinaison Italie étant
 présentée sous NIS2.
 
-### Étape 83 : Suivre la liste de démarrage de la configuration
+### Étape 84 : Suivre la liste de démarrage de la configuration
 
 Juste après l'installation, ouvrez **Configuration > Plugins > GRC Manager** : l'onglet **Général**
 commence par la **liste de démarrage**. Elle résume les réglages à faire avant d'utiliser le plugin,
@@ -2467,7 +2507,7 @@ Chaque étape est lue dans l'existant : la liste ne modifie rien. Le bouton **Ou
 mène à l'onglet concerné. Une fois tout fait, la liste se replie sur une ligne. La page de
 configuration ne contient que des réglages : les registres et tableaux de bord sont dans le menu.
 
-### Étape 84 : Revoir un risque, vérifier l'efficacité du traitement et signer son acceptation
+### Étape 85 : Revoir un risque, vérifier l'efficacité du traitement et signer son acceptation
 
 Un auditeur demande la preuve que le traitement des risques est efficace et que le risque résiduel
 est accepté par quelqu'un d'habilité (articles 6.1.3, 8.3 et 9.1). Sur la fiche d'un risque :
@@ -2492,7 +2532,7 @@ de gestion des risques prêts à attribuer** : chaque profil se crée d'un clic,
 nécessaire (l'audit interne est en lecture seule, aucun profil n'accède au parc), puis s'attribue
 depuis la fiche de l'utilisateur.
 
-### Étape 85 : Faire proposer le risque résiduel d'après les mesures et le plan de traitement (exigences 6.1.3 et 8.3)
+### Étape 86 : Faire proposer le risque résiduel d'après les mesures et le plan de traitement (exigences 6.1.3 et 8.3)
 
 Le risque résiduel est souvent noté une fois, puis oublié alors que les mesures progressent ou
 échouent à leurs tests. Le plugin propose une cotation résiduelle d'après l'état réel des mesures
@@ -2522,7 +2562,7 @@ l'accord du propriétaire du risque.
    défaut), atteinte quand toutes les mesures sont pleinement efficaces et toutes les actions
    terminées.
 
-### Étape 86 : Importer un référentiel personnalisé depuis un tableur
+### Étape 87 : Importer un référentiel personnalisé depuis un tableur
 
 Un référentiel que le plugin ne propose pas (exigences de sécurité d'un groupe, référentiel
 sectoriel ou contractuel, plan d'assurance sécurité d'un client) se définit dans la configuration :
@@ -2543,7 +2583,7 @@ L'évaluation se fait ensuite dans **GRC & Conformité > Réglementations > Éva
 référentiel**, une fois le référentiel activé dans sa famille. L'ancienne page « Référentiels
 personnalisés » du menu mène désormais à ce cadre de la configuration.
 
-### Étape 87 : Retrouver les incidents de sécurité et la crise dans Assistance
+### Étape 88 : Retrouver les incidents de sécurité et la crise dans Assistance
 
 Tout ce qui sert à traiter un incident ou une crise se trouve dans le menu **Assistance**, à côté
 des tickets, des problèmes et des changements :
@@ -2563,7 +2603,7 @@ des tickets, des problèmes et des changements :
 
 Le menu est gardé dans la session : la nouvelle organisation apparaît à la connexion suivante.
 
-### Étape 88 : Trouver la sécurité du parc dans le menu Parc
+### Étape 89 : Trouver la sécurité du parc dans le menu Parc
 
 Les écrans de sécurité technique sont rangés dans **Parc > Sécurité du parc**, à côté des
 ordinateurs et des matériels réseau.
@@ -2590,7 +2630,7 @@ ordinateurs et des matériels réseau.
 
 Le nouveau menu apparaît à la connexion suivante.
 
-### Étape 89 : Rédiger, faire approuver et tester les plans de continuité et de reprise
+### Étape 90 : Rédiger, faire approuver et tester les plans de continuité et de reprise
 
 Les plans de continuité et de reprise répondent aux mesures A.5.29 et A.5.30 de l'ISO 27001 :
 **Assistance > Crise et continuité > Plans de continuité et de reprise**.
@@ -2614,7 +2654,7 @@ La page d'accueil de la rubrique et la fiche des mesures A.5.29 et A.5.30 montre
 approuvés, les revues dépassées, les plans non testés dans l'année et les processus critiques sans
 plan.
 
-### Étape 90 : Retrouver la sécurité des fournisseurs dans Gestion
+### Étape 91 : Retrouver la sécurité des fournisseurs dans Gestion
 
 L'évaluation des fournisseurs et des prestataires se trouve dans le menu **Gestion**, là où sont
 déjà les fournisseurs et les contrats :
@@ -2635,7 +2675,7 @@ déjà les fournisseurs et les contrats :
 
 Le menu est gardé dans la session : la nouvelle organisation apparaît à la connexion suivante.
 
-### Étape 91 : Lier un fournisseur à un risque du registre
+### Étape 92 : Lier un fournisseur à un risque du registre
 
 Un risque du registre général peut concerner un fournisseur sans demander une évaluation par
 questionnaire (par exemple « Panne prolongée de l'hébergeur » ou « Départ du seul prestataire qui
@@ -2650,10 +2690,10 @@ maintient l'application de paie ») :
    fournisseurs, avec leur niveau et un lien vers chacun.
 
 Pour évaluer le fournisseur lui-même (questionnaire, score, réévaluation), utilisez plutôt le
-registre des risques fournisseurs (90). Un fournisseur
+registre des risques fournisseurs (91). Un fournisseur
 supprimé définitivement n'est plus lié à aucun risque.
 
-### Étape 92 : Où est passé… ? Retrouver un écran après la nouvelle navigation
+### Étape 93 : Où est passé… ? Retrouver un écran après la nouvelle navigation
 
 La navigation du plugin a été réorganisée pour qu'on trouve chaque écran là où on le cherche
 naturellement : les réglages dans la page de configuration du plugin, l'exploitation dans le menu
@@ -2724,7 +2764,7 @@ qui accueille désormais l'action. Un ancien formulaire de réglage envoyé depu
 d'exploitation reste accepté pendant une version : il enregistre, puis vous amène sur l'onglet de
 la configuration avec un message.
 
-### Étape 93 : Relire les correspondances de fin de support proposées
+### Étape 94 : Relire les correspondances de fin de support proposées
 
 Les logiciels, systèmes et firmwares dont le nom n'est pas reconnu ne sont pas suivis par
 endoflife.date. Plutôt que de chercher chaque produit à la main, GRC en propose un.
@@ -2744,7 +2784,7 @@ endoflife.date. Plutôt que de chercher chaque produit à la main, GRC en propos
 Rien n'est appliqué sans votre validation, et un nom approchant n'est jamais proposé : seule
 l'égalité exacte compte (version et précisions entre parenthèses mises à part).
 
-### Étape 94 : Importer les rapports d'un scanner de vulnérabilités
+### Étape 95 : Importer les rapports d'un scanner de vulnérabilités
 
 Les vulnérabilités du parc viennent d'abord des logiciels inventoriés. Un scanner réseau en trouve
 d'autres : services exposés, protocoles obsolètes, fichiers sensibles. Le plugin lit les rapports
@@ -2782,7 +2822,7 @@ badge **Aussi vu par**. Ni l'un ni l'autre n'est compté deux fois dans l'onglet
 de l'ordinateur. Les constats ouverts apparaissent aussi sur la fiche de la mesure A.8.8 ; le KRI
 « Constats critiques ou élevés ouverts (scanner) » suit leur nombre dans le temps.
 
-### Étape 95 : Cartographier le SI par couches, du switch au processus métier
+### Étape 96 : Cartographier le SI par couches, du switch au processus métier
 
 La cartographie relie ce que GLPI et GRC connaissent déjà, sans rien dessiner à la main :
 
@@ -2822,7 +2862,7 @@ Pour aller plus loin :
   ne garde que les applications de cet environnement, par exemple pour l'impact d'une panne sur la
   production seule.
 
-### Étape 96 : Désigner le RSSI et le DPO (rôles du SMSI)
+### Étape 97 : Désigner le RSSI et le DPO (rôles du SMSI)
 
 La mesure A.5.2 demande que les rôles de la sécurité de l'information soient définis et attribués.
 Le plugin connaît deux rôles clés, le **RSSI** et le **DPO** ; pour chacun, il garde un groupe GLPI
@@ -2854,7 +2894,7 @@ ISO 9001, ISO 14001, ISO 45001 ou TAPA. Le bouton qui ajoute les fonctions par d
 compétences) suit la même règle. Un rôle qui n'est plus proposé garde son groupe et son adresse :
 il revient tel quel si sa norme est réactivée.
 
-### Étape 97 : Surveiller les fuites de données des adresses professionnelles sans abonnement
+### Étape 98 : Surveiller les fuites de données des adresses professionnelles sans abonnement
 
 La surveillance des fuites cherche chaque jour les adresses professionnelles de vos utilisateurs
 dans les fuites de données connues (mesure A.5.7, renseignement sur les menaces). Elle fonctionne
@@ -2882,7 +2922,7 @@ avec **XposedOrNot**, service gratuit, ou avec **Have I Been Pwned**, dont la cl
 Les adresses vérifiées sont envoyées à un tiers (le fournisseur choisi) : mentionnez-le dans votre
 registre des traitements.
 
-### Étape 98 : Suivre les constats des tests d'intrusion et des analyses applicatives
+### Étape 99 : Suivre les constats des tests d'intrusion et des analyses applicatives
 
 Un test d'intrusion ou une analyse d'application web trouve des failles que le scanner réseau ne
 voit pas : injection, en-têtes de sécurité absents, fichiers exposés, services ouverts sans raison.
@@ -2923,7 +2963,7 @@ onglet **Parc**, **Ne clore un constat de test de sécurité qu'après un contre
 de la mesure A.8.29 montre les constats ouverts par gravité, ceux dont l'échéance est dépassée, les
 constats corrigés et le nombre de contre-tests des douze derniers mois.
 
-### Étape 99 : Suivre les comptes à privilèges du coffre-fort de mots de passe
+### Étape 100 : Suivre les comptes à privilèges du coffre-fort de mots de passe
 
 Les comptes partagés et les mots de passe des équipements doivent être rangés dans un coffre-fort,
 partagés au strict besoin et renouvelés (mesures A.5.17 et A.8.2). La page **GRC > Accès et
@@ -2951,7 +2991,7 @@ mot de passe.
 6. Les mêmes écarts apparaissent dans l'onglet **Comptes à privilèges** de chaque campagne de revue
    des accès, et en preuve sur les mesures A.5.17 et A.8.2.
 
-### Étape 100 : Suivre sa mise en conformité NIS2
+### Étape 101 : Suivre sa mise en conformité NIS2
 
 La page **GRC & Conformité > Tableau de bord > Parcours de mise en conformité NIS2** reprend, pour
 la directive (UE) 2022/2555, le principe de la préparation à la certification ISO 27001 : une liste
@@ -2978,7 +3018,7 @@ onglet **Référentiels**.
 
 La page est recalculée à chaque ouverture et ne modifie rien.
 
-### Étape 101 : Noter un fournisseur sur une échelle de conformité
+### Étape 102 : Noter un fournisseur sur une échelle de conformité
 
 Une question d'un modèle de questionnaire fournisseur peut attendre plus qu'un « Oui » ou un
 « Non » : l'**échelle de conformité** propose **Conforme**, **Partiellement conforme**, **Non
@@ -2994,7 +3034,7 @@ conforme** et **Non applicable**.
    conforme** pour 0,5 et **Non conforme** pour 0, multipliés par la pondération ; **Non
    applicable** n'entre pas dans la note.
 
-### Étape 102 : Transformer les alertes Wazuh en incidents et suivre les vulnérabilités critiques (mesures A.8.8, A.5.24 à A.5.26)
+### Étape 103 : Transformer les alertes Wazuh en incidents et suivre les vulnérabilités critiques (mesures A.8.8, A.5.24 à A.5.26)
 
 Quand le plugin GLPI Wazuh est installé et actif, GRC lit ses alertes et ses vulnérabilités, sans
 jamais rien y modifier. Sans ce plugin, rien de ce qui suit n'apparaît.
@@ -3022,7 +3062,7 @@ jamais rien y modifier. Sans ce plugin, rien de ce qui suit n'apparaît.
    critiques non traitées (Wazuh) ») et en source d'indicateur de risque (KRI), pour fixer un seuil
    d'alerte.
 
-### Étape 103 : Alimenter un KRI par une recherche enregistrée et préparer le rapport trimestriel au comité (clauses 9.1 et 9.3)
+### Étape 104 : Alimenter un KRI par une recherche enregistrée et préparer le rapport trimestriel au comité (clauses 9.1 et 9.3)
 
 Un indicateur de risque (KRI) peut compter les résultats d'une recherche enregistrée de GLPI : par
 exemple les tickets de sécurité ouverts depuis plus de 30 jours, ou les ordinateurs sans antivirus.
@@ -3060,7 +3100,7 @@ exemple les tickets de sécurité ouverts depuis plus de 30 jours, ou les ordina
    liste, limitée à l'entité du rapport. Affichez pour cela l'entité active avec ses sous-entités
    (sélecteur d'entité de GLPI) : le rapport vous le rappelle sinon.
 
-### Étape 104 : Appuyer le plan de traitement d'un risque sur un projet, une politique ou une procédure (clauses 6.1.3 et 8.3)
+### Étape 105 : Appuyer le plan de traitement d'un risque sur un projet, une politique ou une procédure (clauses 6.1.3 et 8.3)
 
 Le traitement d'un risque est souvent un projet (migrer l'authentification, chiffrer les postes), une
 politique ou une procédure d'exploitation. Plutôt que de recopier leur avancement dans une action
@@ -3083,7 +3123,7 @@ libre, reliez-les au plan : le statut de l'action suit alors l'élément lié.
 Pour changer l'élément lié, supprimez la ligne et ajoutez-en une nouvelle. Un projet ou un texte
 supprimé définitivement laisse une action libre, avec sa description et son dernier statut.
 
-### Étape 105 : Suivre les vulnérabilités SentinelOne dans les vulnérabilités du parc (mesure A.8.8)
+### Étape 106 : Suivre les vulnérabilités SentinelOne dans les vulnérabilités du parc (mesure A.8.8)
 
 Quand le connecteur SentinelOne est configuré (Configuration > Plugins > GRC Manager, onglet
 **Connecteurs**), ses vulnérabilités applicatives suivent le même cycle que celles de la veille des
@@ -3110,7 +3150,7 @@ logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
    le résumé compte les corrections des 90 derniers jours. Si elle revient, la ligne est rouverte
    avec sa date de première détection d'origine.
 
-### Étape 106 : Suivre la sensibilisation et l'hameçonnage de Mantra (exigence 7.3, mesure A.6.3)
+### Étape 107 : Suivre la sensibilisation et l'hameçonnage de Mantra (exigence 7.3, mesure A.6.3)
 
 Si vos collaborateurs suivent leurs modules de sensibilisation et reçoivent leurs simulations
 d'hameçonnage dans Mantra (LibraCyber), GLPI peut en reprendre les résultats, en lecture seule.
@@ -3134,7 +3174,7 @@ d'hameçonnage dans Mantra (LibraCyber), GLPI peut en reprendre les résultats, 
 7. Les cartes du tableau de bord (taux de réalisation et de réussite des formations, tendance de
    l'hameçonnage, décrochages Mantra) et la preuve de la mesure A.6.3 comptent ces données.
 
-### Étape 107 : Classer les risques dans une taxonomie et décliner l'appétence par catégorie (clause 6.1.2)
+### Étape 108 : Classer les risques dans une taxonomie et décliner l'appétence par catégorie (clause 6.1.2)
 
 Les critères d'acceptation des risques ne sont pas les mêmes partout : la direction tolère plus de
 risque sur un projet d'innovation que sur la conformité réglementaire. La taxonomie des risques
@@ -3160,7 +3200,7 @@ range le registre en arbre et permet de fixer l'appétence au bon niveau.
    les cartes du tableau de bord « au-dessus de l'appétence » et « au-delà de la tolérance » suivent
    les mêmes règles.
 
-### Étape 108 : Fonder la cotation des risques sur l'historique des pertes (exigence 6.1.2)
+### Étape 109 : Fonder la cotation des risques sur l'historique des pertes (exigence 6.1.2)
 
 La base des événements de perte garde les faits : pertes, quasi-accidents et gains, reliés aux
 risques du registre et aux tickets, problèmes, changements et incidents de sécurité de GLPI. Les
@@ -3189,7 +3229,7 @@ trois dernières années suggèrent la probabilité et l'impact de chaque risque
    colonne du même nom du registre des risques se trie et se filtre (par exemple « >10000 »), et
    la carte **Perte annuelle attendue par catégorie de risque** du tableau de bord en fait le total.
 
-### Étape 109 : Revoir les accès à Portainer et à Kubernetes dans une campagne
+### Étape 110 : Revoir les accès à Portainer et à Kubernetes dans une campagne
 
 Les plateformes de conteneurs ont leurs propres comptes et rôles, hors des profils GLPI. Avec le
 plugin Inventaire Docker (0.20.0 ou plus récent), ils entrent dans la revue des accès.
@@ -3209,7 +3249,7 @@ plugin Inventaire Docker (0.20.0 ou plus récent), ils entrent dans la revue des
 5. Sur la fiche des mesures A.5.18 et A.8.2, le cadre **Revue des comptes des plateformes de
    conteneurs** résume la dernière campagne (comptes revus, à revoir, à retirer) comme preuve.
 
-### Étape 110 : Suivre NIS2 au Portugal (DL n.º 125/2025)
+### Étape 111 : Suivre NIS2 au Portugal (DL n.º 125/2025)
 
 Pour une entité soumise au Regime Jurídico da Cibersegurança portugais (Decreto-Lei n.º 125/2025 et
 Regulamento n.º 756/2026 du CNCS), le plugin tient un registre des 34 exigences de la loi, avec
@@ -3234,7 +3274,7 @@ d'ISO 27001. Le catalogue a été proposé par le contributeur spyki77.
 Seul le texte publié au Diário da República fait foi ; les liens vers les textes officiels figurent
 sur chaque fiche et sur la carte de la page Référentiels.
 
-### Étape 111 : Regarder la posture externe d'un fournisseur
+### Étape 112 : Regarder la posture externe d'un fournisseur
 
 Avant de confier des données ou un service à un fournisseur, on peut voir en un clic ce que tout le
 monde voit de lui depuis Internet, sans rien lui demander et sans rien tester d'intrusif :
@@ -3257,7 +3297,7 @@ monde voit de lui depuis Internet, sans rien lui demander et sans rien tester d'
    A.5.22, le cadre de preuve résume le nombre de fournisseurs vérifiés et ceux qui ont un écart à
    corriger.
 
-### Étape 112 : Tenir le registre des systèmes d'IA (règlement (UE) 2024/1689, ISO/IEC 42001)
+### Étape 113 : Tenir le registre des systèmes d'IA (règlement (UE) 2024/1689, ISO/IEC 42001)
 
 Le registre recense les outils d'IA que vos équipes utilisent ou que vous fournissez, avec ce que
 le règlement européen sur l'IA attend selon votre rôle et la catégorie de risque de chaque système.
@@ -3277,7 +3317,7 @@ le règlement européen sur l'IA attend selon votre rôle et la catégorie de ri
    la dernière revue sur la fiche. Les cartes **Systèmes d'IA par catégorie de risque** et
    **Systèmes d'IA non approuvés** s'ajoutent au tableau de bord.
 
-### Étape 113 : Suivre les sous-traitants ultérieurs et évaluer les transferts hors EEE (RGPD)
+### Étape 114 : Suivre les sous-traitants ultérieurs et évaluer les transferts hors EEE (RGPD)
 
 Les données personnelles sortent souvent de l'Union par les sous-traitants de vos fournisseurs.
 Il faut le droit « Protection des données personnelles » du profil.
@@ -3305,7 +3345,7 @@ Il faut le droit « Protection des données personnelles » du profil.
    vérifiée à la date indiquée, avec le lien vers la page officielle de la Commission européenne :
    confirmez-y toujours avant de conclure.
 
-### Étape 114 : Un ticket par CVE, et vérifier une CVE annoncée (mesure A.8.8)
+### Étape 115 : Un ticket par CVE, et vérifier une CVE annoncée (mesure A.8.8)
 
 Les tickets automatiques des vulnérabilités du parc regroupent par défaut les CVE d'un même
 logiciel. Une équipe qui traite chaque vulnérabilité à part peut choisir un ticket par CVE, et
@@ -3338,10 +3378,10 @@ vérifier à la demande si une CVE annoncée touche le parc.
    indique « CVE connue, sans versions touchées pour l'instant » ou « CVE absente des données » :
    revérifiez plus tard ou consultez l'avis de l'éditeur. « 0 CVE » ne veut pas dire « sûr ».
 
-### Étape 115 : Importer les résultats de Lynis et les déposer dans un dossier surveillé (mesure A.8.9)
+### Étape 116 : Importer les résultats de Lynis et les déposer dans un dossier surveillé (mesure A.8.9)
 
 Lynis (CISOfy, logiciel libre) audite la configuration d'une machine Linux ou Unix. La page de la
-conformité de configuration lit ses résultats comme ceux d'OpenSCAP (44) :
+conformité de configuration lit ses résultats comme ceux d'OpenSCAP (45) :
 elle ne lance aucune analyse et ne modifie rien sur les machines.
 
 1. Sur la machine, lancez `lynis audit system --quiet`. Lynis écrit le rapport
@@ -3368,7 +3408,7 @@ elle ne lance aucune analyse et ne modifie rien sur les machines.
 CIS-CAT : les rapports ARF de CIS-CAT Pro suivent le format SCAP standard lu par la page, mais aucun
 fichier CIS-CAT réel n'a été vérifié ; les exports CSV et JSON de CIS-CAT ne sont pas lus.
 
-### Étape 116 : Disponibilité mesurée par la supervision et actifs critiques non supervisés (A.8.16, A.5.30)
+### Étape 117 : Disponibilité mesurée par la supervision et actifs critiques non supervisés (A.8.16, A.5.30)
 
 Pour montrer à l'auditeur la disponibilité réelle de vos serveurs, GRC Manager lit la mesure de
 votre outil de supervision au lieu de la déduire des seuls problèmes graves.
@@ -3393,7 +3433,7 @@ votre outil de supervision au lieu de la déduire des seuls problèmes graves.
 6. L'indicateur de risque « Problèmes ouverts de gravité haute (NMS) » ne compte plus que les
    problèmes des actifs rapprochés du périmètre : un hôte inconnu de GLPI ne le fausse plus.
 
-### Étape 117 : Chiffrer l'exposition financière des risques (exigences 6.1.2 et 6.1.3)
+### Étape 118 : Chiffrer l'exposition financière des risques (exigences 6.1.2 et 6.1.3)
 
 La matrice probabilité x impact ne dit pas combien un risque peut coûter. L'estimation financière,
 facultative, traduit un risque en perte annuelle estimée, avant et après traitement, et compare le
@@ -3411,7 +3451,7 @@ risque.
    réalisé (souvent la fréquence) ; une case vide reprend la valeur d'avant traitement. Enregistrez.
 4. Le cadre du haut donne la **perte annuelle estimée** avant et après traitement et la **perte
    évitée**. Le cadre **Repères** rappelle, à part, la perte annuelle attendue d'après les
-   événements de perte réellement enregistrés (étape 108) et l'impact
+   événements de perte réellement enregistrés (étape 109) et l'impact
    financier noté dans le BIA des processus menacés : si les pertes réelles dépassent l'estimation
    après traitement, revoyez l'estimation.
 5. Sous **Retour sur investissement des actions de traitement**, donnez le coût de chaque action
@@ -3427,7 +3467,7 @@ risque.
    et après traitement) du tableau de bord et la dernière page du registre des risques en PDF font
    le total par catégorie des risques non clos.
 
-### Étape 118 : Répondre aux questionnaires de sécurité de vos clients
+### Étape 119 : Répondre aux questionnaires de sécurité de vos clients
 
 Vos clients vous envoient des questionnaires de sécurité qui se ressemblent. La bibliothèque garde
 une réponse validée par sujet, reliée à vos mesures, politiques et preuves, et la propose pour
@@ -3453,7 +3493,7 @@ chaque question d'un nouveau questionnaire.
 7. Cliquez sur **Exporter le questionnaire rempli (CSV)** et envoyez le fichier à votre client. La
    fiche du fournisseur ou de l'entité garde l'historique de ses questionnaires.
 
-### Étape 119 : Voir sa surface d'attaque externe sans rien balayer
+### Étape 120 : Voir sa surface d'attaque externe sans rien balayer
 
 Ce que l'organisation publie sur Internet n'est pas toujours dans l'inventaire : un site de test
 oublié, une ancienne application, un service ouvert par un prestataire. Les certificats TLS sont
@@ -3485,7 +3525,7 @@ sans contacter aucun de vos serveurs.
 6. Sur la fiche des mesures A.5.9, A.8.20 et A.8.22, le cadre de preuve résume les noms publiés et
    ceux qui restent inconnus de l'inventaire.
 
-### Étape 120 : Suivre la sécurité de vos comptes cloud avec Prowler ou ScoutSuite
+### Étape 121 : Suivre la sécurité de vos comptes cloud avec Prowler ou ScoutSuite
 
 Prowler et ScoutSuite sont deux outils libres qui relisent la configuration de vos comptes AWS,
 Azure ou Google Cloud et signalent ce qui s'écarte des bonnes pratiques (CIS, ISO/IEC 27001). GRC
@@ -3510,7 +3550,7 @@ rapport.
 6. Après la correction, relancez l'outil et importez le nouveau rapport : les constats disparus
    sont marqués **Corrigé**. Les mesures A.5.23 et A.8.9 affichent ces résultats comme preuve.
 
-### Étape 121 : Moins de faux positifs : correctifs Debian et Ubuntu, enregistrements CVE (mesure A.8.8)
+### Étape 122 : Moins de faux positifs : correctifs Debian et Ubuntu, enregistrements CVE (mesure A.8.8)
 
 NVD décrit les vulnérabilités par le numéro de version d'origine des logiciels. Deux sources
 publiques corrigent ses résultats : les correctifs des distributions Debian et Ubuntu, et les
@@ -3534,7 +3574,7 @@ NVD activé et le droit « Registres sensibles » du plugin.
    l'enregistrement sur cve.org. Une version écrite en texte libre (« 2.6.9 and earlier ») n'est
    jamais interprétée : la CVE n'est alors pas signalée sur cette base.
 
-### Étape 122 : Décrire les données métier utilisées par vos processus
+### Étape 123 : Décrire les données métier utilisées par vos processus
 
 Un processus métier a besoin d'applications et de serveurs, mais surtout de **données** : le fichier
 clients, la paie, les plans de fabrication. GRC Manager les décrit à part, pour les retrouver dans
@@ -3572,9 +3612,9 @@ le BIA, dans la cartographie et dans l'analyse de risques sans les confondre ave
    métier avec leur classification C/I/D et l'indication « données personnelles » ; une donnée que
    le lecteur ne peut pas consulter y est seulement comptée.
 
-### Étape 123 : Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
+### Étape 124 : Lire Graylog, Elastic / OpenSearch et Splunk sans fichier CSV
 
-Suite de 43 : au lieu d'exporter la liste des hôtes de chaque
+Suite de 44 : au lieu d'exporter la liste des hôtes de chaque
 plateforme de journaux, GLPI peut la lire lui-même, en lecture seule et seulement quand vous
 cliquez.
 
@@ -3597,7 +3637,7 @@ cliquez.
    la certification signale les actifs critiques qui n'envoient pas leurs journaux ainsi que les
    plateformes dont la conservation est plus courte que la politique.
 
-### Étape 124 : Statut des versions installées : à jour, à mettre à jour, action requise (mesure A.8.8)
+### Étape 125 : Statut des versions installées : à jour, à mettre à jour, action requise (mesure A.8.8)
 
 Chaque version installée d'un logiciel surveillé est comparée à une version de référence, avec la
 raison du statut sur chaque ligne. Il faut le droit « Registres sensibles » du plugin.
@@ -3622,7 +3662,7 @@ raison du statut sur chaque ligne. Il faut le droit « Registres sensibles » du
    - « inconnu » quand il n'y a pas de référence, ou quand le numéro de version ne se compare pas
      (par exemple un paquet Debian `1:2.3-1~deb12u1`).
 
-### Étape 125 : Inventaire Ansible des postes à mettre à jour (mesure A.8.8)
+### Étape 126 : Inventaire Ansible des postes à mettre à jour (mesure A.8.8)
 
 Pour enchaîner sur le correctif, la page des vulnérabilités du parc fournit la liste des
 ordinateurs à mettre à jour sous la forme d'un inventaire Ansible. Il faut le droit de lecture des
@@ -3641,7 +3681,7 @@ ordinateurs.
 5. Exemple : `ansible-playbook -i inventaire-ansible-mises-a-jour.ini -l grc_update_google_chrome_12
    mise-a-jour.yml`.
 
-### Étape 126 : Homologuer un système d'information (RGS, PSSIE)
+### Étape 127 : Homologuer un système d'information (RGS, PSSIE)
 
 L'homologation est la décision, prise par un responsable (l'autorité d'homologation), de mettre un
 système en service en connaissance de ses risques résiduels. Le dossier réutilise ce que vous avez
@@ -3665,7 +3705,7 @@ déjà saisi : étude EBIOS RM, risques, mesures et dérogations.
    l'échéance (délai réglable dans Configuration > Plugins > GRC Manager, onglet **Mesures, audits
    et preuves**).
 
-### Étape 127 : Partager une page de confiance avec vos clients (clause 4.2, A.5.14)
+### Étape 128 : Partager une page de confiance avec vos clients (clause 4.2, A.5.14)
 
 Vos clients posent souvent les mêmes questions : êtes-vous certifiés, quelles mesures appliquez-vous,
 pouvons-nous lire votre politique ? La page de confiance leur répond sur une page servie par GLPI,
@@ -3694,7 +3734,7 @@ l'a pas ouverte.
 Une politique qui n'est plus approuvée, une réponse retirée de la bibliothèque ou un certificat
 expiré disparaît seul de la page : vous n'avez rien à retirer à la main.
 
-### Étape 128 : Suivre le règlement d'exécution NIS2 (UE) 2024/2690
+### Étape 129 : Suivre le règlement d'exécution NIS2 (UE) 2024/2690
 
 Un hébergeur, un infogéreur, un fournisseur de nuage, de centre de données, de DNS ou de services de
 confiance relève, en plus de la directive NIS2, du règlement d'exécution (UE) 2024/2690 : il détaille
@@ -3721,12 +3761,12 @@ Pour masquer le référentiel, décochez-le au même endroit : sa carte, ses bad
 critères d'incident disparaissent. La correspondance avec l'Annexe A est indicative, établie par le
 projet : relisez-la avec votre auditeur. Seule la version publiée au Journal officiel fait foi.
 
-### Étape 129 : Simuler les pertes annuelles (méthode de Monte-Carlo, exigences 6.1.2 et 6.1.3)
+### Étape 130 : Simuler les pertes annuelles (méthode de Monte-Carlo, exigences 6.1.2 et 6.1.3)
 
 La perte annuelle attendue est une moyenne : elle ne dit pas ce que coûterait une mauvaise année. La
 simulation tire au sort des milliers d'années possibles à partir de l'estimation financière des
-risques (étape 117) ou, à défaut, de leurs pertes réelles des
-trois dernières années (étape 108).
+risques (étape 118) ou, à défaut, de leurs pertes réelles des
+trois dernières années (étape 109).
 
 1. Facultatif : dans Configuration > Plugins > GRC Manager, onglet **Risques**, cadre **Simulation de
    Monte-Carlo des pertes**, réglez le nombre d'**années simulées** (10 000 par défaut) et la
@@ -3748,7 +3788,7 @@ trois dernières années (étape 108).
    valeurs après traitement garde sa perte : complétez la colonne **Après traitement** de son
    estimation financière.
 
-### Étape 130 : Décrire les VPN et leur cryptographie dans la matrice des flux
+### Étape 131 : Décrire les VPN et leur cryptographie dans la matrice des flux
 
 Suite de 17 : la matrice des flux décrit aussi les VPN
 (tunnels site à site, tunnels vers un partenaire, accès à distance des nomades) et compare leurs
@@ -3777,7 +3817,7 @@ algorithmes à une politique de cryptographie.
 6. La fiche des mesures A.8.24 et A.8.21 (GRC > Mesures de sécurité (SoA)) affiche le cadre **Cryptographie des
    VPN**, preuve à présenter à l'auditeur.
 
-### Étape 131 : Faire passer un quiz tiré au hasard et répéter une formation chaque année (clauses 7.2, 7.3, A.6.3)
+### Étape 132 : Faire passer un quiz tiré au hasard et répéter une formation chaque année (clauses 7.2, 7.3, A.6.3)
 
 La sensibilisation à la sécurité doit être suivie et renouvelée. Une banque de questions donne à
 chaque participant son propre quiz, et un programme par cycles recrée l'obligation chaque année en
@@ -3806,7 +3846,7 @@ gardant la trace des années précédentes.
 L'**historique des cycles** montre pour chaque année l'avancement, le taux de réussite et les
 relances envoyées : c'est la preuve attendue par l'auditeur.
 
-### Étape 132 : Échanger la SoA avec un autre outil de GRC (export OSCAL, clause 7.5)
+### Étape 133 : Échanger la SoA avec un autre outil de GRC (export OSCAL, clause 7.5)
 
 OSCAL est le format d'échange ouvert publié par le NIST : d'autres outils de GRC, d'audit ou de
 certification savent le lire. Le plugin exporte en OSCAL son catalogue de mesures, votre déclaration
@@ -3828,9 +3868,9 @@ Les fichiers concernent la SoA de l'entité active. Pour qu'un autre outil relie
 la SoA, gardez-les ensemble dans le même dossier, sans les renommer. Chaque export est tracé dans le
 journal d'audit.
 
-### Étape 133 : Protocoles applicatifs, chiffrement et sites des flux
+### Étape 134 : Protocoles applicatifs, chiffrement et sites des flux
 
-Suite de 130 : chaque flux indique son protocole applicatif, s'il
+Suite de 131 : chaque flux indique son protocole applicatif, s'il
 est chiffré et entre quels sites il circule.
 
 1. Ouvrez Parc > Sécurité du parc > **Matrice des flux**, puis un flux. Le bloc **Protocole
@@ -3851,7 +3891,7 @@ est chiffré et entre quels sites il circule.
    site_destination ; une sauvegarde pfSense crée aussi un flux par serveur OpenVPN actif, avec ses
    algorithmes (la version minimale de TLS reste à saisir sur la fiche).
 
-### Étape 134 : Relier les menaces sur l'IA (MITRE ATLAS) à vos risques
+### Étape 135 : Relier les menaces sur l'IA (MITRE ATLAS) à vos risques
 
 MITRE ATLAS recense les tactiques et techniques employées contre les systèmes d'intelligence
 artificielle (injection d'instructions, empoisonnement des données d'entraînement, vol de modèle...)
@@ -3875,7 +3915,7 @@ Apache 2.0, version et date en bas de page). La correspondance avec l'Annexe A e
 proposée par le projet : relisez-la selon votre contexte. Décocher le catalogue le masque partout
 sans supprimer les rattachements.
 
-### Étape 135 : Faire valider les modifications de cotation des risques (exigences 6.1.2 et 8.2)
+### Étape 136 : Faire valider les modifications de cotation des risques (exigences 6.1.2 et 8.2)
 
 Une cotation modifiée sans contrôle fausse le registre et l'appétence. Facultative, la validation de
 la cotation fait passer chaque modification de probabilité ou d'impact d'un risque existant (initial
@@ -3906,7 +3946,7 @@ ou résiduel) par un ou plusieurs valideurs avant de l'appliquer, et garde l'his
    plugin trace aussi les demandes et les décisions. Désactiver la validation annule les demandes
    encore en attente.
 
-### Étape 136 : Faire valider une cotation pendant l'absence d'un valideur
+### Étape 137 : Faire valider une cotation pendant l'absence d'un valideur
 
 Quand le seul valideur d'une étape est en congé, les modifications de cotation ne restent pas
 bloquées : son suppléant tranche pour son compte, avec le même mécanisme que les autres décisions
@@ -3930,7 +3970,7 @@ L'auteur de la demande ne la valide jamais, même comme suppléant ou pour le co
 une même personne ne tranche pas deux étapes, en son nom ou par délégation. Chaque décision du
 suppléant figure aussi dans la page **Décisions déléguées** et dans le journal d'audit du plugin.
 
-### Étape 137 : Importer un catalogue OSCAL comme référentiel personnalisé
+### Étape 138 : Importer un catalogue OSCAL comme référentiel personnalisé
 
 Un référentiel publié au format OSCAL (catalogue du NIST, version 1.2.3, en JSON, XML ou YAML) s'importe directement,
 sans passer par un tableur : exigences d'un groupe, d'un client ou d'un secteur, ou catalogue exporté
@@ -3952,14 +3992,14 @@ par une autre instance du plugin.
 Pour une nouvelle version du catalogue, cliquez sur **Nouvelle version** en face du référentiel :
 les exigences sont rapprochées par code, mises à jour sans doublon, et celles qui ont disparu sont
 marquées comme retirées avec leur statut conservé. Pour retenir une partie des mesures (profil OSCAL,
-ligne de base), voir 140.
+ligne de base), voir 141.
 
-### Étape 138 : Poser des questions à plusieurs bonnes réponses et lire les statistiques par question (A.6.3)
+### Étape 139 : Poser des questions à plusieurs bonnes réponses et lire les statistiques par question (A.6.3)
 
 Un auditeur attend la preuve que la sensibilisation est **efficace**, pas seulement suivie. Les
 statistiques par question montrent ce qui est compris et ce qu'il faut réexpliquer.
 
-1. Dans la banque de questions de votre formation (étape 131),
+1. Dans la banque de questions de votre formation (étape 132),
    ajoutez une question dont plusieurs réponses sont justes, par exemple « Quels signes doivent
    vous alerter dans un courriel ? ». Dans **Numéros des bonnes réponses**, écrivez les numéros
    séparés par des virgules, par exemple `1, 3`. La question porte le badge **Plusieurs bonnes
@@ -3979,7 +4019,7 @@ statistiques par question montrent ce qui est compris et ce qu'il faut réexpliq
 Seuls des totaux sont affichés : ni nom, ni réponse d'une personne. Les résultats individuels
 restent sur l'onglet des participants de chaque session.
 
-### Étape 139 : Adapter une politique aux référentiels et connecteurs activés
+### Étape 140 : Adapter une politique aux référentiels et connecteurs activés
 
 Un même texte de politique peut contenir des paragraphes qui ne valent que dans certains cas : les
 délais de notification NIS2 si le référentiel NIS2 est activé, le relevé automatique des sauvegardes
@@ -4011,11 +4051,11 @@ pas encore enregistré** le rappelle). Choisissez dans **Aperçu pour l'entité*
 voulez voir le texte. Dans le PDF soumis à l'approbation, chaque paragraphe réservé à une entité est
 encadré et nommé, et le pied du document indique combien de blocs sont masqués par leur condition.
 
-### Étape 140 : Appliquer un profil OSCAL (ligne de base) à un référentiel importé
+### Étape 141 : Appliquer un profil OSCAL (ligne de base) à un référentiel importé
 
 Un profil OSCAL dit quelles mesures d'un catalogue sont retenues et comment leurs paramètres sont
 fixés : par exemple les lignes de base LOW, MODERATE et HIGH que le NIST publie pour le catalogue
-SP 800-53. Il s'applique à un référentiel déjà importé depuis son catalogue (137).
+SP 800-53. Il s'applique à un référentiel déjà importé depuis son catalogue (138).
 
 1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, bloc **Appliquer un
    profil OSCAL**.
@@ -4040,7 +4080,7 @@ exigence porte son badge **Retenue par le profil** ou **Exclue par le profil** e
 Écrivez la justification des exclusions dans la colonne **Commentaire**, comme dans une Déclaration
 d'applicabilité : l'auditeur y retrouve pourquoi chaque mesure a été écartée.
 
-### Étape 141 : Lire la conformité des postes dans Intune et Defender for Endpoint (mesures A.8.1, A.8.7, A.8.8)
+### Étape 142 : Lire la conformité des postes dans Intune et Defender for Endpoint (mesures A.8.1, A.8.7, A.8.8)
 
 Le plugin lit **en lecture seule** les appareils gérés par Microsoft Intune (conformité à vos
 stratégies, chiffrement, dernière synchronisation) et les machines de Microsoft Defender for Endpoint
@@ -4048,7 +4088,7 @@ stratégies, chiffrement, dernière synchronisation) et les machines de Microsof
 n'est jamais lancé ni modifié dans Intune ou Defender.
 
 1. Utilisez l'application Microsoft Entra ID déjà déclarée pour la couverture MFA (voir
-   88 pour la place des écrans) ou créez-en une dans le
+   89 pour la place des écrans) ou créez-en une dans le
    centre d'administration Entra (**Inscriptions d'applications**).
 2. Dans **Autorisations de l'API**, ajoutez la permission d'application Microsoft Graph
    **DeviceManagementManagedDevices.Read.All** pour Intune ; pour Defender, **API utilisées par mon
@@ -4070,7 +4110,7 @@ n'est jamais lancé ni modifié dans Intune ou Defender.
 7. Pour des lectures régulières, cochez **Les lire automatiquement chaque jour** : la tâche
    automatique `endpointcompliance` est désactivée après l'installation.
 
-### Étape 142 : Relier Sophos Central (lecture seule) pour les alertes et la couverture du parc
+### Étape 143 : Relier Sophos Central (lecture seule) pour les alertes et la couverture du parc
 
 Si vos postes sont protégés par Sophos Central, le plugin peut lire, sans jamais rien modifier chez
 Sophos, les ordinateurs protégés et les alertes de détection, comme le connecteur SentinelOne.
@@ -4098,7 +4138,7 @@ Sophos, les ordinateurs protégés et les alertes de détection, comme le connec
    sans protection contre la falsification. L'onglet **Sécurité 360°** de l'ordinateur montre son
    état de protection.
 
-### Étape 143 : Informer les utilisateurs pendant une panne (état des services)
+### Étape 144 : Informer les utilisateurs pendant une panne (état des services)
 
 Pendant une panne, des dizaines d'utilisateurs ouvrent le même ticket. L'état des services
 (« météo des services ») leur montre ce qui ne fonctionne pas et depuis quand, directement sur la
@@ -4125,9 +4165,9 @@ page d'accueil de l'interface simplifiée.
    résout ou clôt le Problème GLPI, le service repasse au vert, son message est vidé et ses abonnés
    reçoivent le courriel habituel. L'historique marque ce changement d'un badge **Automatique**.
 
-### Étape 144 : Prévenir les utilisateurs abonnés quand un service change d'état
+### Étape 145 : Prévenir les utilisateurs abonnés quand un service change d'état
 
-Une fois l'état des services en place (143), les utilisateurs
+Une fois l'état des services en place (144), les utilisateurs
 peuvent demander à être prévenus par e-mail des pannes et du retour à la normale.
 
 1. Dans **Configuration > Plugins > GRC Manager**, onglet **Risques et incidents**, bloc **État des
@@ -4144,7 +4184,7 @@ peuvent demander à être prévenus par e-mail des pannes et du retour à la nor
 4. Pour adapter le texte de l'e-mail, modifiez le modèle **GRC Manager - Changement d'état d'un
    service** dans **Configuration > Modèles de notifications**.
 
-### Étape 145 : Connecter un assistant IA en lecture seule (MCP)
+### Étape 146 : Connecter un assistant IA en lecture seule (MCP)
 
 Un assistant IA de votre choix peut interroger GRC Manager pour répondre à des questions comme
 « quels risques élevés n'ont pas de décision de traitement ? », « quels constats d'audit ouverts ont
@@ -4191,7 +4231,7 @@ Quand vous n'utilisez plus un assistant, cliquez sur **Révoquer** à côté de 
 administrateur voit et peut révoquer tous les jetons. Chaque appel (qui, quel outil ou quelle ressource,
 quand, combien de résultats) et chaque refus sont inscrits dans **Administration > Journaux**.
 
-### Étape 146 : Relier ESET PROTECT (lecture seule) pour les détections et la couverture du parc
+### Étape 147 : Relier ESET PROTECT (lecture seule) pour les détections et la couverture du parc
 
 Si vos postes sont protégés par ESET PROTECT, le plugin peut lire par ESET Connect, sans jamais
 rien modifier chez ESET, les ordinateurs gérés et les détections, comme les connecteurs
@@ -4220,10 +4260,10 @@ SentinelOne et Sophos Central.
    ESET et les appareils connus mais non gérés. L'onglet **Sécurité 360°** de l'ordinateur montre
    son état.
 
-### Étape 147 : Suivre les vulnérabilités de Defender for Endpoint dans les vulnérabilités du parc (mesure A.8.8)
+### Étape 148 : Suivre les vulnérabilités de Defender for Endpoint dans les vulnérabilités du parc (mesure A.8.8)
 
 Quand la lecture de Microsoft Defender for Endpoint est cochée (voir
-141), ses vulnérabilités suivent le même cycle que
+142), ses vulnérabilités suivent le même cycle que
 celles de SentinelOne et de la veille des logiciels. Rien n'est écrit chez Microsoft.
 
 1. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, bloc **Microsoft Entra ID et
@@ -4246,7 +4286,7 @@ celles de SentinelOne et de la veille des logiciels. Rien n'est écrit chez Micr
 6. Quand Defender ne signale plus une vulnérabilité, elle passe corrigée à la lecture complète
    suivante ; une lecture en échec garde la précédente.
 
-### Étape 148 : Protéger les résultats des formations : seuil de répondants et résultats nominatifs (A.6.3)
+### Étape 149 : Protéger les résultats des formations : seuil de répondants et résultats nominatifs (A.6.3)
 
 Les résultats d'une formation sont des données personnelles. Avec trois participants, un taux de
 réussite de 67 % laisse deviner qui a échoué ; et tous ceux qui lisent les formations n'ont pas
@@ -4256,7 +4296,7 @@ besoin de connaître la note de chacun.
    **Formations : confidentialité des résultats**.
 2. Réglez le **Nombre minimal de répondants** (5 par défaut) puis cliquez sur **Sauvegarder**. Sous ce
    nombre, les taux de réussite et les statistiques par question (étape
-   138) affichent le badge **Pas assez de répondants
+   139) affichent le badge **Pas assez de répondants
    pour afficher un taux**, à l'écran, dans le tableau de bord et dans les exports PDF et CSV.
 3. Ouvrez **Administration > Profils**, choisissez un profil, onglet **GRC Manager** : la ligne
    **Lire les résultats nominatifs (formations)** a une case dans la colonne **Lecture**. Décochez-la
@@ -4270,7 +4310,7 @@ Chaque personne formée voit toujours ses propres résultats dans **Mes formatio
 dans **Mon espace GRC**. À la mise à jour du plugin, les profils qui lisaient déjà les formations
 ont reçu ce droit : rien ne change tant que vous ne le retirez pas.
 
-### Étape 149 : Faire confirmer à chacun ses responsabilités (clause 5.3)
+### Étape 150 : Faire confirmer à chacun ses responsabilités (clause 5.3)
 
 La matrice des responsabilités attribue les rôles ; la clause 5.3 demande aussi qu'ils soient
 **communiqués**. Chaque personne affectée confirme donc elle-même avoir pris connaissance de ses
@@ -4295,7 +4335,7 @@ activités, et cette confirmation sert de preuve.
 5. Le PDF de la matrice (**Télécharger en PDF** ou **Archiver comme preuve**) reprend le taux et les
    personnes en attente : c'est la preuve de communication des responsabilités à montrer en audit.
 
-### Étape 150 : Faire approuver et revoir la matrice des responsabilités (clauses 5.3, 7.5 et 9.3)
+### Étape 151 : Faire approuver et revoir la matrice des responsabilités (clauses 5.3, 7.5 et 9.3)
 
 La matrice des responsabilités est un document du SMSI : la direction l'approuve, elle est revue au
 moins une fois par an et à chaque changement d'organisation, et ses révisions sont tracées.
@@ -4318,7 +4358,7 @@ moins une fois par an et à chaque changement d'organisation, et ses révisions 
    corrigez, puis refaites approuver. La revue de direction (dossier préparatoire) reprend l'état de
    la matrice ; **Télécharger en CSV** donne la matrice en tableur.
 
-### Étape 151 : Ouvrir un canal de signalement anonyme (A.6.8, directive (UE) 2019/1937)
+### Étape 152 : Ouvrir un canal de signalement anonyme (A.6.8, directive (UE) 2019/1937)
 
 Une personne qui constate une fuite de données, une fraude ou un harcèlement doit pouvoir le signaler
 sans craindre d'être reconnue. Le canal d'alerte anonyme est une page servie par GLPI, sans compte :
@@ -4352,7 +4392,7 @@ pas ouvert.
 Chaque consultation et chaque action est inscrite au journal d'audit, au nom du gestionnaire.
 Supprimez un signalement clos dès qu'il n'est plus utile de le garder.
 
-### Étape 152 : Relier OWASP Dependency-Track (lecture seule) pour l'analyse des composants des applications
+### Étape 153 : Relier OWASP Dependency-Track (lecture seule) pour l'analyse des composants des applications
 
 Dependency-Track, logiciel libre de l'OWASP, analyse en continu les nomenclatures logicielles
 (SBOM) de vos applications et trouve leurs composants vulnérables. Le plugin lit ses résultats,
@@ -4380,7 +4420,7 @@ sans jamais rien y modifier, pour les montrer à côté de vos applications.
    les constats critiques ou élevés ouverts, ceux qui ne sont pas encore analysés et les violations
    bloquantes des règles.
 
-### Étape 153 : Surveiller une mesure chaque jour avec un test automatique (clause 9.1, A.5.36)
+### Étape 154 : Surveiller une mesure chaque jour avec un test automatique (clause 9.1, A.5.36)
 
 Un test d'efficacité ponctuel prouve qu'une mesure fonctionnait le jour du test. Un test automatique
 la surveille tous les jours et garde la preuve de cette surveillance. Il ne crée pas de nouveau
@@ -4389,7 +4429,7 @@ enregistrée de GLPI, d'une donnée d'un connecteur ou de valeurs saisies.
 
 1. Préparez l'indicateur dans **Indicateurs de risque (KRI)** (rubrique des risques du menu GRC), par exemple « Portables
    non chiffrés » (source automatique) ou un KRI tiré d'une recherche enregistrée (étape
-   103), avec ses seuils orange et rouge.
+   104), avec ses seuils orange et rouge.
 2. Ouvrez la mesure (**GRC > Mesures de sécurité (SoA)**, par exemple A.8.24), onglet
    **Tests automatiques**.
 3. Dans **Ajouter un test automatique**, décrivez ce que le test vérifie (« Chaque portable est
@@ -4412,7 +4452,7 @@ Seules les personnes qui peuvent voir l'indicateur voient sa valeur ; les autres
 mesure voient seulement **Réussi** ou **En échec**. Pour garder l'historique d'un test dont vous
 n'avez plus besoin, désactivez-le (**Modifier le test**, case **Actif**) plutôt que de le supprimer.
 
-### Étape 154 : Présenter la revue de direction et le rapport au comité des risques en diaporama (clauses 9.1 et 9.3)
+### Étape 155 : Présenter la revue de direction et le rapport au comité des risques en diaporama (clauses 9.1 et 9.3)
 
 La direction présente souvent la revue de direction et le rapport au comité sous forme de
 diaporama. GRC produit ce diaporama au format PowerPoint (16:9), à côté du PDF, avec les mêmes
@@ -4443,7 +4483,7 @@ service extérieur.
    Le fichier s'ouvre dans PowerPoint, LibreOffice Impress ou Google Slides ; chaque téléchargement
    est tracé dans le journal des événements de GLPI.
 
-### Étape 155 : Recopier les réglages de GRC d'une instance à l'autre avec un fichier YAML (clause 7.5.3)
+### Étape 156 : Recopier les réglages de GRC d'une instance à l'autre avec un fichier YAML (clause 7.5.3)
 
 Les réglages du plugin peuvent être enregistrés dans un fichier lisible : vous gardez ainsi leurs
 versions (dans un dépôt Git par exemple), vous les faites relire avant un changement, ou vous les
@@ -4472,7 +4512,7 @@ désignent les objets de l'instance d'origine : vérifiez-les dans l'aperçu.
 Appliquer un fichier exige aussi les droits de modifier la configuration générale de GLPI et les
 registres sensibles, comme les cadres des réglages concernés.
 
-### Étape 156 : Relier Tenable Security Center (lecture seule) pour suivre les vulnérabilités du parc
+### Étape 157 : Relier Tenable Security Center (lecture seule) pour suivre les vulnérabilités du parc
 
 Tenable Security Center (anciennement Tenable.sc) rassemble les résultats de vos scanners Nessus.
 Le plugin lit ses vulnérabilités et ses hôtes, sans jamais rien y modifier, et les rattache aux
@@ -4506,7 +4546,7 @@ Seules des lectures partent vers Tenable Security Center. Sa documentation ne co
 requête GET pour les vulnérabilités : le plugin utilise sa requête d'analyse (`POST
 /rest/analysis`), qui ne modifie rien, et aucune autre requête POST.
 
-### Étape 157 : Donner à un profil l'accès à une seule rubrique : l'exemple des formations (clause 7.2)
+### Étape 158 : Donner à un profil l'accès à une seule rubrique : l'exemple des formations (clause 7.2)
 
 Une personne chargée des formations et de la sensibilisation n'a pas à voir les risques, les audits
 ni les mesures. Depuis cette version, la rubrique **Personnel et sensibilisation** a son propre
@@ -4538,7 +4578,7 @@ Rien ne change à la mise à jour : chaque profil existant reçoit, pour la nouv
 qu'il avait pour **Administration du plugin GRC (réglages)**, et garde donc exactement les mêmes accès.
 Les autres rubriques recevront leur propre ligne dans les prochaines versions.
 
-### Étape 158 : Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc, organisation du SMSI ou pilotage (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
+### Étape 159 : Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc, organisation du SMSI ou pilotage (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -4646,7 +4686,7 @@ La ligne **Administration du plugin GRC (réglages)** (anciennement « Gouvernan
 Le tableau de bord s'ouvre avec cette ligne ou avec n'importe quelle ligne de rubrique. Ne la
 donnez qu'aux administrateurs du plugin.
 
-### Étape 159 : Rapport PDF des vulnérabilités du parc pour la direction (mesure A.8.8)
+### Étape 160 : Rapport PDF des vulnérabilités du parc pour la direction (mesure A.8.8)
 
 La page des vulnérabilités du parc se résume en un PDF de quelques pages pour la direction, à
 verser comme preuve de la mesure A.8.8.
@@ -4673,7 +4713,7 @@ verser comme preuve de la mesure A.8.8.
    d'inventaire et date du dernier inventaire. L'adresse IP n'apparaît qu'avec le droit de lecture
    des ordinateurs. **Exporter en CSV** et **Exporter en PDF** reprennent les mêmes colonnes.
 
-### Étape 160 : Choisir les normes gérées par le plugin
+### Étape 161 : Choisir les normes gérées par le plugin
 
 Toutes les organisations n'ont pas besoin de toutes les normes : certaines ne pilotent que leur SMSI
 (ISO/IEC 27001), d'autres y ajoutent le RGPD ou la qualité (ISO 9001). Le plugin ne montre que les
@@ -4798,7 +4838,7 @@ Avec ISO 9001 seule, ces écrans parlent du système de management, sans libell�
 les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit. L'encadré « À quoi sert
 cette page ? » ne renvoie plus aux articles d'ISO/IEC 27001 quand votre profil n'a pas accès au SMSI.
 
-### Étape 161 : Tenir le registre des traitements au format du modèle de la CNIL (RGPD, article 30)
+### Étape 162 : Tenir le registre des traitements au format du modèle de la CNIL (RGPD, article 30)
 
 La CNIL propose un modèle de registre : le **modèle de registre simplifié**
 (`registre-traitement-simplifie.ods`, fichier du 18/02/2020), à télécharger depuis sa page
@@ -4836,7 +4876,7 @@ la fiche GRC, apparaît parmi les catégories de données comme dans le modèle 
 conservation de la fiche est reprise sur chaque catégorie ; le type de destinataire est laissé vide
 (les destinataires de la fiche sont repris dans la colonne « Précisions »).
 
-### Étape 162 : Importer un registre des traitements rempli dans le modèle de la CNIL
+### Étape 163 : Importer un registre des traitements rempli dans le modèle de la CNIL
 
 Vous tenez déjà votre registre dans le **modèle de registre simplifié** de la CNIL
 (`registre-traitement-simplifie.ods`, fichier du 18/02/2020, page
@@ -4884,7 +4924,7 @@ UE, catégories de personnes, mesures de sécurité et responsables conjoints, a
 et fournisseurs reliés, et le DPO, le représentant et la raison sociale de l'entité. Une catégorie
 sans équivalent dans GRC est rangée dans **Autres**, son nom restant dans le détail des données.
 
-### Étape 163 : Suivre l'étalonnage des équipements de mesure (ISO 9001)
+### Étape 164 : Suivre l'étalonnage des équipements de mesure (ISO 9001)
 
 Avec ISO 9001 active, le menu GRC a une rubrique **Qualité (ISO 9001)**. Sa première page,
 **Équipements de mesure**, suit les instruments dont les mesures doivent être fiables (exigence 7.1.5
@@ -4917,7 +4957,7 @@ l'équipement ; d'autres destinataires peuvent être ajoutés à la notification
 à étalonner**. Quand ISO 9001 n'est pas active, la rubrique, l'onglet et l'alerte disparaissent, sans
 perte de données.
 
-### Étape 164 : Maîtriser les produits et services non conformes (ISO 9001)
+### Étape 165 : Maîtriser les produits et services non conformes (ISO 9001)
 
 Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Éléments de sortie
 non conformes** (exigence 8.7 de la norme) : un produit livré ou un service rendu qui ne répond pas
@@ -4925,7 +4965,7 @@ aux exigences est enregistré, puis une personne habilitée décide de ce qu'on 
 soit ni utilisé ni livré par erreur.
 
 1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
-   163). Les personnes habilitées à décider ont ces deux droits dans
+   164). Les personnes habilitées à décider ont ces deux droits dans
    l'entité de l'élément.
 2. Cliquez sur **Enregistrer un élément non conforme**. Indiquez le **produit ou service** (par
    exemple « Livraison de 20 portables configurés »), au besoin le logiciel, l'application, le
@@ -4947,6 +4987,38 @@ non conforme**, prérempli, pour vérifier les mesures faites avec l'équipement
 exports CSV et PDF sont ceux de GLPI. La carte **Éléments de sortie non conformes ouverts** peut être
 ajoutée au tableau de bord. Rien ne change automatiquement : le statut est toujours choisi par
 l'utilisateur.
+
+### Étape 166 : Écrire la politique de sauvegarde par type d'actif et suivre les écarts (mesure A.8.13)
+
+Un profil de sauvegarde écrit ce qui est attendu pour un type d'actif : par exemple, des serveurs
+critiques sauvegardés toutes les 24 heures, avec un test de restauration tous les 6 mois. La page
+de couverture des sauvegardes (voir étape 49) montre ensuite
+les actifs qui ne respectent pas leur profil. Il faut le droit de la rubrique Sécurité du parc et la
+lecture des ordinateurs ; le droit de modifier la rubrique pour enregistrer les profils.
+
+1. Ouvrez Configuration > Plugins > GRC Manager, onglet **Parc**, cadre **Profils de sauvegarde
+   attendus par type d'actif**. Sur la page de couverture des sauvegardes, le bouton **Définir les
+   profils** y mène aussi.
+2. Dans **Ajouter un profil**, donnez un nom (par exemple « Serveurs critiques ») et choisissez les
+   **actifs visés** : serveurs, postes de travail, matériels réseau ou tous les actifs concernés.
+   Vous pouvez préciser un **type d'ordinateur** de GLPI (par exemple « Hyperviseur ») et cocher
+   **Actifs critiques seulement**.
+3. Partie **Vérifié par GLPI** : l'intervalle maximal entre deux sauvegardes réussies (en heures) et
+   la fréquence attendue des tests de restauration (en mois, 0 si aucun test n'est attendu).
+4. Partie **Déclaré** : rétention, nombre de copies, copie hors site, hors ligne ou immuable,
+   chiffrement. GLPI ne peut pas les vérifier : ils apparaissent comme déclarés dans la preuve.
+5. Enregistrez. Pour modifier un profil, changez ses champs ; pour le retirer, cochez **Supprimer ce
+   profil**, puis enregistrez.
+6. Sur la page **Couverture des sauvegardes**, le cadre **Profils de sauvegarde attendus** compte les
+   actifs conformes, en écart et sans profil, puis liste les actifs en écart : sauvegarde moins
+   fréquente que le profil, aucune sauvegarde réussie, test de restauration jamais fait, trop ancien
+   ou en échec. Sous l'état de chaque actif, un badge vert « Conforme à son profil » ou ses écarts.
+   Chaque actif suit le profil le plus précis qui le vise : type d'ordinateur, puis famille, puis
+   actifs critiques seulement.
+7. Les écarts ne changent ni l'état principal de l'actif, ni le taux de couverture, ni l'indicateur
+   de risque « Actifs critiques sans sauvegarde récente (%) », qui dépendent toujours du RPO. Sur la
+   fiche de la mesure A.8.13, le cadre **Profils de sauvegarde attendus** montre les profils et le
+   nombre d'actifs en écart.
 
 ## 🇬🇧 English
 
@@ -5850,7 +5922,29 @@ when the crisis is itself an attack.
      breach" for a data leak situation, visible from the entity of the scenario, with their time
      limit and their last verification. They are also in the PDF.
 
-### Step 33: Schedule and measure recovery tests (control A.5.30)
+### Step 33: Group business processes by category
+
+To present business continuity by broad families (core, support, management processes...), put
+each business process in a **business process category**. It is optional: a process without a
+category works as before. The profile needs the **Business continuity** right (create, to add a
+category).
+
+1. Open **Setup > Plugins > GRC Manager**, **Risks and incidents** tab, **Business process
+   categories** frame. Type for instance "Support (fictitious)" in **New category**, a comment if
+   needed, then click **Add**. The table shows each category with its number of processes; change its
+   name or comment then click **Save**, or click **Delete** (its processes then have no category).
+2. Open a fictitious business process, choose the category in **Business process category**, then
+   save.
+3. In the business process list, the **Business process category** column lets you sort and filter
+   by category (search: "Business process category" is "Support (fictitious)").
+4. The **Business continuity plan (PDF)** orders the processes by category, with a heading row per
+   category in the summary, then those without a category; the CSV export has a category column.
+5. On **Backup coverage**, the **Coverage by business process category** frame gives, for each
+   category, the number of assets concerned, the rate of recent backups and the number of assets
+   per status. An asset counts in the category of each process that uses it (**Dependencies** tab
+   of the process).
+
+### Step 34: Schedule and measure recovery tests (control A.5.30)
 
 The auditor asks for evidence that ICT recovery is tested regularly and that the measured times
 meet the objectives. The profile needs the **Business continuity** right.
@@ -5878,8 +5972,13 @@ meet the objectives. The profile needs the **Business continuity** right.
 7. On an item (server, application...), the **Business processes** tab lists the recovery tests
    that covered it. The list of types is set in **Setup > GRC Manager**, **Types of recovery
    exercise** box.
+8. Attach the **evidence** of a test: a screenshot or the restore log of the backup tool, with the
+   **Evidence (optional)** field when recording it, or later with the **Attach** button of the
+   **Evidence** column. The file becomes a GLPI document, readable only by those who can see the
+   process; it also appears in the **Business processes** tab of the item tested, and the evidence
+   of control A.5.30 counts the recent tests that have one. Removing the test removes its evidence.
 
-### Step 34: Frame secure development and releases (controls A.8.25 to A.8.31)
+### Step 35: Frame secure development and releases (controls A.8.25 to A.8.31)
 
 The plugin relies on the **appliances** of GLPI (Assets > Appliances) and on the **changes**
 (Assistance > Changes): it creates no other object. You need the **Asset security** right; to
@@ -5922,7 +6021,7 @@ Super-Admin at installation).
    evidence helps lift the audit findings on the development life cycle, secure coding, security
    testing and separation of environments.
 
-### Step 35: Use phishing simulations as evidence of awareness (clause 7.3, control A.6.3)
+### Step 36: Use phishing simulations as evidence of awareness (clause 7.3, control A.6.3)
 
 1. Before the first simulation, inform the staff that phishing simulations take place (purpose:
    awareness, not sanction), and record this processing in the GDPR register: the results per
@@ -5968,7 +6067,7 @@ Super-Admin at installation).
     "phishingretention" then deletes the expired results per person and keeps the rates; the
     **Results** tab shows the planned date. Write the same period in your GDPR register.
 
-### Step 36: Prepare the audit with the audit plan of the certification body
+### Step 37: Prepare the audit with the audit plan of the certification body
 
 The certification body does not audit every process each year: it samples them over its three-year
 cycle and announces them in its audit plan. The screen **Audits and evidence > Audit plan of the
@@ -5991,7 +6090,7 @@ the process (the field suggests it), or when its clause or control is one of the
 process. Ticking requires the right to update the audit concerned. The audit list shows the
 **Audit type** column right after the title.
 
-### Step 37: Answer the findings of the certification body on time
+### Step 38: Answer the findings of the certification body on time
 
 After the audit, the certification body sets two deadlines in its report: sending the **action
 plan** (for each nonconformity: correction, root cause and corrective action), then sending the
@@ -6015,7 +6114,7 @@ opportunity for improvement. A deadline is shown as close 7 days before it. **Ce
 readiness** counts the action plans and evidence still to send, and those overdue. Nothing is
 changed automatically: status, owner and due date stay as you enter them.
 
-### Step 38: See what blocks each control of the SoA
+### Step 39: See what blocks each control of the SoA
 
 Before an audit, you need to know why a control is not compliant yet. The plugin gathers in a
 single list what its other screens already report, without computing anything again.
@@ -6034,7 +6133,7 @@ control (for example A.8.16), or when it was opened by an ineffective test of th
 policy blocks control A.5.1. Only what you are allowed to read is shown, and nothing is changed
 automatically.
 
-### Step 39: Hand the evidence pack to the auditor (clauses 7.5.3 and 9.2)
+### Step 40: Hand the evidence pack to the auditor (clauses 7.5.3 and 9.2)
 
 Before the visit, the auditor often asks for all the evidence of the audited perimeter. The
 **Compliance > Evidence pack** page prepares it as one ZIP archive.
@@ -6053,7 +6152,7 @@ included. The size limit is set on the page (200 MB by default). The archive is 
 restricted document: you, and anyone who can read every piece it contains, can download it.
 Nothing is changed in the registers.
 
-### Step 40: Check the disk encryption of the fleet (controls A.8.24 and A.8.1)
+### Step 41: Check the disk encryption of the fleet (controls A.8.24 and A.8.1)
 
 For each volume of a computer, the GLPI inventory agent reports the encryption state, the tool
 (BitLocker, FileVault, LUKS, VeraCrypt...) and the algorithm. The plugin reads this data; it changes
@@ -6083,7 +6182,7 @@ native right to read computers.
    recorded as an effectiveness test. The dashboard offers the card "Computers that must be
    encrypted and are (%)" and risk indicators the source "Laptops with an unencrypted disk (%)".
 
-### Step 41: Follow the security patch delay (controls A.8.8 and A.8.19)
+### Step 42: Follow the security patch delay (controls A.8.8 and A.8.19)
 
 The GLPI inventory agent reports the operating system of each computer, its version and, depending
 on the platform, the installed updates (Windows KB articles) or the installed packages with their
@@ -6108,7 +6207,7 @@ plugin right and the native right to read computers.
    the date of the computation. The dashboard offers the card "Computers with security patches on
    time (%)" and risk indicators the source "Critical servers with overdue patches".
 
-### Step 42: Measure the multi-factor authentication coverage (controls A.8.5 and A.5.17)
+### Step 43: Measure the multi-factor authentication coverage (controls A.8.5 and A.5.17)
 
 The auditor asks which accounts, and above all which administrators and remote access accounts,
 are protected by multi-factor authentication (MFA). The plugin reads GLPI two-factor authentication
@@ -6162,7 +6261,7 @@ secret. You need the plugin right and the native right to read users.
    "Administrators protected by MFA (%)", risk indicators the source "Administrators without MFA",
    and the Account hygiene page recalls their number.
 
-### Step 43: Check that important assets send their logs (controls A.8.15, A.8.16 and A.8.17)
+### Step 44: Check that important assets send their logs (controls A.8.15, A.8.16 and A.8.17)
 
 The plugin compares the list of hosts known to your log platforms with the computers and network
 devices of GLPI. It only reads: it runs nothing on the platforms and changes nothing in GLPI. You
@@ -6192,7 +6291,7 @@ need the plugin right and the native right to read computers.
    assets without logging, the platforms whose retention is not enough and the date of the
    computation. Risk indicators offer the source "Critical assets without logging (%)".
 
-### Step 44: Measure configuration compliance with OpenSCAP (control A.8.9)
+### Step 45: Measure configuration compliance with OpenSCAP (control A.8.9)
 
 OpenSCAP checks a machine against a hardening guide (CIS, ANSSI, DISA STIG... profiles of the SCAP
 Security Guide project) and writes an XCCDF or ARF results file. The plugin reads this file: it
@@ -6231,7 +6330,7 @@ inventory: risky configuration**: share of services without a critical or high g
 show the auditor), share without any gap, exceptions expired or ending within 30 days, and a link to
 the "Risky configuration" sub-page of the plugin.
 
-### Step 45: Follow the Active Directory security audit (controls A.5.15 to A.5.18, A.8.2 and A.8.5)
+### Step 46: Follow the Active Directory security audit (controls A.5.15 to A.5.18, A.8.2 and A.8.5)
 
 The Active Directory is the first target of attacks: privileged accounts, delegations, inactive
 accounts. The plugin keeps the results of the audits your team runs with PingCastle; it runs no
@@ -6265,7 +6364,7 @@ reports describe the weaknesses of the domain.
    offers the card "Active Directory security score" and risk indicators the source of the same
    name.
 
-### Step 46: Add Purple Knight, Maester and ScubaGear to the security audit (controls A.5.15 to A.5.18, A.5.23, A.8.2 and A.8.5)
+### Step 47: Add Purple Knight, Maester and ScubaGear to the security audit (controls A.5.15 to A.5.18, A.5.23, A.8.2 and A.8.5)
 
 The **Active Directory security audit** page also reads the files of three other free tools. The
 type of file is recognised automatically; the plugin runs no tool and never queries the directory
@@ -6294,7 +6393,7 @@ or the Microsoft 365 tenant.
    by account comes from that page (Microsoft Graph or CSV import). The Active Directory security
    score of the dashboard and of the risk indicators only counts PingCastle and Purple Knight.
 
-### Step 47: Check the access rights of the Windows file shares (controls A.5.15, A.5.18 and A.8.3)
+### Step 48: Check the access rights of the Windows file shares (controls A.5.15, A.5.18 and A.8.3)
 
 The auditor asks for evidence that access to shared folders is limited to what is needed and
 reviewed. The plugin never connects to a file server and never changes a right: an administrator
@@ -6335,7 +6434,7 @@ and the right on the sensitive registers (with modification to import).
    shares, those with a gap, the rights that let everyone modify, those of deleted or disabled
    accounts and the shares reviewed in the last twelve months.
 
-### Step 48: Prove that important assets are backed up (controls A.8.13 and A.5.30)
+### Step 49: Prove that important assets are backed up (controls A.8.13 and A.5.30)
 
 The plugin compares the machines known by your backup tools with the computers and network devices
 of GLPI. It only reads: it never starts a backup or a restore and changes nothing in the tool nor in
@@ -6382,11 +6481,20 @@ GLPI. You need the plugin right and the native right to read computers.
    comes from, and the last restore test taken from the recovery exercises: record the test on the
    process ("Recovery strategy" tab), naming the asset tested. Backed up machines that GLPI does not
    know are listed apart.
-6. On controls A.8.13 and A.5.30, the "Backup coverage" box shows the rate of recent backups, the
+6. Under the backup tool of an asset, the **Run history** link lists every backup run imported for
+   it, most recent first: date, result (coloured badge), duration and size when the file gives them
+   (columns such as `start time`, `end time`, `duration`, `size` or `transferred`), tool and job.
+   Each import (file, watched folder or reading of Veeam) adds its runs and keeps the previous ones;
+   importing the same file again adds nothing. The state of the asset and the risk indicator still
+   come from the last known backup. The history is kept 365 days by default: change **Keep the run
+   history (days)** in the same settings frame as in step 2; older runs are deleted after each import
+   and by the automatic action `backupcoverageimport`. **Delete the import** removes the latest
+   results of a tool, not the history. The history follows the same rights as the page.
+7. On controls A.8.13 and A.5.30, the "Backup coverage" box shows the rate of recent backups, the
    critical assets without a recent backup, the failures and the critical assets without a recent
    restore test. Risk indicators offer the source "Critical assets without a recent backup (%)".
 
-### Step 49: Rate the maturity of each control and set the targets (clauses 6.2, 9.3 and 10.1)
+### Step 50: Rate the maturity of each control and set the targets (clauses 6.2, 9.3 and 10.1)
 
 The overall maturity score sums up the ISMS in one figure. To build and justify the roadmap, each
 control is also rated: "we are at level 2 and aim for level 4 next year". These levels are
@@ -6412,7 +6520,7 @@ optional: they change neither the implementation status of the controls nor the 
 6. The labels of the scale are renamed in the plugin configuration, box **Maturity scale by
    control** (an empty field keeps the default label, translated).
 
-### Step 50: Read the NMS monitoring (controls A.8.16, A.8.6 and A.5.30)
+### Step 51: Read the NMS monitoring (controls A.8.16, A.8.6 and A.5.30)
 
 The auditor asks how servers and services are monitored, whether they are as available as planned
 and whether their capacity is followed up. The **Monitoring (NMS)** module reads your network
@@ -6478,7 +6586,7 @@ tool. It needs the plugin right and the native read right on computers.
    indicators offer three sources: service availability of the month, open high-severity problems,
    critical assets not monitored.
 
-### Step 51: Inventory and check the server management controllers (controls A.8.2, A.8.9 and A.8.22)
+### Step 52: Inventory and check the server management controllers (controls A.8.2, A.8.9 and A.8.22)
 
 Remote management controllers (HPE iLO, Dell iDRAC, Lenovo XClarity Controller, Supermicro IPMI)
 give full control of a server, even switched off. The plugin reads them **in read only** through
@@ -6520,7 +6628,7 @@ plugin to declare, read and import.
     A.8.9 and A.8.22, the "Server management controllers" frame gives the figures of the evidence,
     and the key risk indicators offer the source "Server management controllers with a serious gap".
 
-### Step 52: Check the access rights of SharePoint, OneDrive and Teams (controls A.5.15, A.5.18 and A.8.3)
+### Step 53: Check the access rights of SharePoint, OneDrive and Teams (controls A.5.15, A.5.18 and A.8.3)
 
 Documents are no longer only on file servers: the auditor also looks at the sharing links and the
 guests of Microsoft 365. The plugin reads the rights through Microsoft Graph, read only, and never
@@ -6529,7 +6637,7 @@ registers (with modification to read or import).
 
 1. Set up the Microsoft Graph application once in Setup > Plugins > GRC Manager, tab
    **Connectors**, box **Microsoft Entra ID and Microsoft Graph** (tenant, application ID, secret)
-   (see step 42). Also grant it, with
+   (see step 43). Also grant it, with
    admin consent, the `Sites.Read.All`, `Files.Read.All`, `User.Read.All` and `GroupMember.Read.All`
    application permissions.
 2. Open Access review > **File share access rights**, box **Read SharePoint, OneDrive and Teams
@@ -6550,7 +6658,7 @@ registers (with modification to read or import).
 5. Classify each site, designate its owner and start the review as for a Windows share. The
    decisions are then applied in Microsoft 365; the next read shows the removed rights.
 
-### Step 53: Follow the attack paths to Domain Admins (controls A.5.15, A.5.18 and A.8.2)
+### Step 54: Follow the attack paths to Domain Admins (controls A.5.15, A.5.18 and A.8.2)
 
 An attack path is a chain of rights, group memberships or open sessions that lets an ordinary
 account take control of the **Domain Admins** group. BloodHound CE and Adalanche draw these paths;
@@ -6577,9 +6685,9 @@ querying the directory.
 6. Only the number of accounts and the most exposed accounts (name, type, steps) are kept. Files
    that are too large, too deep or malformed are refused.
 
-### Step 54: Follow the firmware of the management controllers and review their accounts (controls A.8.8 and A.8.2)
+### Step 55: Follow the firmware of the management controllers and review their accounts (controls A.8.8 and A.8.2)
 
-Once the controllers are read (51), their
+Once the controllers are read (52), their
 firmware and the BIOS of the server are followed like the other firmwares of the fleet, and their
 local accounts enter the access review.
 
@@ -6606,7 +6714,7 @@ local accounts enter the access review.
    before the controllers were read, the button **Add the accounts of the controllers** of the tab
    copies them once.
 
-### Step 55: See the security of an asset at a glance (Security 360° view)
+### Step 56: See the security of an asset at a glance (Security 360° view)
 
 When an auditor picks a server at random, the **Security 360°** tab of the computer (or network
 device) brings together what the plugin knows about this asset.
@@ -6623,7 +6731,7 @@ device) brings together what the plugin knows about this asset.
 
 Nothing is changed from this tab: it is an entry point, fixes are made in the modules.
 
-### Step 56: Have a supplier answer by file
+### Step 57: Have a supplier answer by file
 
 When the supplier has no access to GLPI, send the questionnaire of an evaluation as a file (see
 8).
@@ -6642,7 +6750,7 @@ When the supplier has no access to GLPI, send the questionnaire of an evaluation
 5. Review the **Questionnaire** tab, then mark the evaluation as completed. The **Historical** tab
    keeps a record of each export and import.
 
-### Step 57: Showing the gap backlog to the auditor (clause 10)
+### Step 58: Showing the gap backlog to the auditor (clause 10)
 
 To show that non-conformities are handled on time, the **Gap backlog** tab of the **Audits**
 section gathers non-conformities, other findings and the actions decided in management reviews.
@@ -6663,7 +6771,7 @@ section gathers non-conformities, other findings and the actions decided in mana
 
 Nothing is changed from this page: statuses and due dates are changed on each record.
 
-### Step 58: Link the policies to the controls of the SoA
+### Step 59: Link the policies to the controls of the SoA
 
 The auditor checks that each applicable control of the Statement of Applicability is dealt with by
 at least one approved text (clause 5.2 and control A.5.1). Link the texts of the policy library to
@@ -6684,12 +6792,12 @@ the controls they deal with:
 The consistency checks also count these controls (rule of control A.5.1), as soon as at least one
 text is linked. Nothing is changed automatically: write, approve or review the missing text.
 
-### Step 59: Keep the software bill of materials (SBOM) and the VEX statements of your products (controls A.5.21, A.8.8 and A.8.28)
+### Step 60: Keep the software bill of materials (SBOM) and the VEX statements of your products (controls A.5.21, A.8.8 and A.8.28)
 
 If you build or develop software (an application, a product with digital elements in the sense of
 the Cyber Resilience Act), your customers and the CRA expect its software bill of materials and your
 statements about its vulnerabilities. The product is a GLPI application, as in the register of secure
-development (34).
+development (35).
 
 1. Have your build produce the bill of materials in CycloneDX or SPDX 2 format, as JSON (for example
    with Syft, Trivy, cdxgen or the CycloneDX plugin for Maven or npm).
@@ -6714,10 +6822,10 @@ development (34).
    for the latest bill of materials of each product, the vulnerabilities without a statement and
    those that still affect the product.
 
-### Step 60: Have a supplier answer by secure link
+### Step 61: Have a supplier answer by secure link
 
 If your suppliers can reach your GLPI, they can answer the questionnaire online, without a GLPI
-account (otherwise, see 56).
+account (otherwise, see 57).
 
 1. An administrator of the plugin enables **Supplier answer by secure link** in the plugin
    settings. The feature is disabled by default.
@@ -6732,7 +6840,7 @@ account (otherwise, see 56).
 5. A link can be revoked at any time (**Revoke** button). The security audit log keeps the
    creation, each opening, each sending and each revocation.
 
-### Step 61: Receive risk and incident reports from suppliers
+### Step 62: Receive risk and incident reports from suppliers
 
 A supplier or a partner often sees before you a risk that affects you: a vulnerability in its
 product, an outage, a data leak on its side. It can report it to you through a personal link,
@@ -6759,7 +6867,7 @@ without a GLPI account, if your suppliers can reach your GLPI.
 6. A link can be revoked at any time (button **Revoke** of the tab). The security audit log keeps
    the creation, each opening, each report received, each revocation and each decision.
 
-### Step 62: Renew evidence on a recurring rhythm
+### Step 63: Renew evidence on a recurring rhythm
 
 Some evidence is not valid until a fixed date but must be produced again and again: a weekly log
 review, a monthly backup report, a quarterly access review (clause 7.5, control A.5.36). The auditor
@@ -6779,7 +6887,7 @@ checks that the latest one is not older than the expected rhythm.
 
 Nothing is changed automatically: add the latest evidence, then update its collection date.
 
-### Step 63: Scope the Statement of Applicability with a few questions (6.1.3 c and d)
+### Step 64: Scope the Statement of Applicability with a few questions (6.1.3 c and d)
 
 The auditor asks why each Annex A control is included or excluded. The **SoA scoping** tab of the
 **Compliance** section helps you answer without starting from a blank page.
@@ -6802,7 +6910,7 @@ The auditor asks why each Annex A control is included or excluded. The **SoA sco
 
 Nothing changes in the SoA without your explicit decision.
 
-### Step 64: Start from a policy template
+### Step 65: Start from a policy template
 
 An organisation that starts its ISMS often has no written policy. The plugin offers twelve
 templates written by the project (information security policy, access control, backup, incidents,
@@ -6816,16 +6924,16 @@ suppliers, teleworking, cryptography...), under the CC0 1.0 licence:
    months. A value left empty becomes a reminder in square brackets, to be completed.
 3. Tick the templates you need, then click **Create the ticked policies as drafts**. Each template
    becomes a new draft policy, linked section by section to the controls of the Statement of
-   Applicability ("Covered controls" tab, see 58).
+   Applicability ("Covered controls" tab, see 59).
 4. Adapt the text to your actual practice, then have the policy approved like the others.
 
 Nothing is approved automatically and no existing policy is replaced: importing the same template
 twice creates two separate drafts. The card of a template already imported lists the policies
 created.
 
-### Step 65: Complete the Security 360° view with the other modules
+### Step 66: Complete the Security 360° view with the other modules
 
-The Security 360° view (see step 55) grows as the plugin modules are used: each
+The Security 360° view (see step 56) grows as the plugin modules are used: each
 source only appears once its data has been imported.
 
 1. **Classification**: classify the asset (**C/I/A classification** tab). An unclassified asset is shown
@@ -6839,9 +6947,9 @@ source only appears once its data has been imported.
 
 The overall score takes every evaluated source into account; nothing is changed from the tab.
 
-### Step 66: Follow the health of the servers and the log of their controller (controls A.7.13 and A.8.16)
+### Step 67: Follow the health of the servers and the log of their controller (controls A.7.13 and A.8.16)
 
-Once the controllers are read (51), each Redfish
+Once the controllers are read (52), each Redfish
 reading also takes the detailed health of the server and the latest events of the controller log.
 Nothing is sent to the server: only read requests (GET) to the configured address.
 
@@ -6855,9 +6963,9 @@ Nothing is sent to the server: only read requests (GET) to the configured addres
 4. For a daily reading, enable the automatic action `bmcread` (link **Set the automatic action** on
    the controllers page). It is disabled after installation; a failed reading keeps the previous one.
 
-### Step 67: Spot old TLS protocols on the server controllers (controls A.8.9 and A.8.24)
+### Step 68: Spot old TLS protocols on the server controllers (controls A.8.9 and A.8.24)
 
-Each Redfish reading of a controller (51) also looks
+Each Redfish reading of a controller (52) also looks
 for the TLS versions accepted by its HTTPS interface. Nothing is changed: only read requests (GET) to
 the configured address.
 
@@ -6871,7 +6979,7 @@ the configured address.
    import.
 4. Fix it on the controller itself (TLS 1.2 and later only), then read it again: the gap goes away.
 
-### Step 68: Carry the access review suggestions over to the decisions
+### Step 69: Carry the access review suggestions over to the decisions
 
 The access review suggestions (see step 13) can be carried
 over to the decisions in one click, then checked one by one before being saved.
@@ -6893,7 +7001,7 @@ signed, or a security policy not acknowledged. Deadlines and weights are those o
 compliance** page; a component with a zero weight does not count. Such a gap never suggests removing
 the account: the reviewer judges.
 
-### Step 69: Check the security of e-mail and domains (controls A.5.14 and A.8.21)
+### Step 70: Check the security of e-mail and domains (controls A.5.14 and A.8.21)
 
 A poorly protected domain lets anyone send e-mails that seem to come from the organisation
 (spoofing, phishing). The **Mail and domain security** tab of the **Technical security** section
@@ -6921,7 +7029,7 @@ records (this is the case inside Docker): enter the IP address of another DNS se
 organisation or of the provider in the **DNS server used for DNSSEC** frame (**Set up the connection** button: **Connectors** tab of
 the configuration), **Test the connection**, then check again.
 
-### Step 70: Follow the availability of the exposed services and their certificates with Uptime Kuma (controls A.8.16, A.5.30 and A.8.24)
+### Step 71: Follow the availability of the exposed services and their certificates with Uptime Kuma (controls A.8.16, A.5.30 and A.8.24)
 
 Uptime Kuma regularly checks that your websites and services answer, and reads the expiry date of their
 TLS certificates. The plugin reads it **in read only**: nothing is changed in Uptime Kuma and no
@@ -6950,7 +7058,7 @@ certificate is renewed.
 7. For regular readings (the availability is then more precise), tick **Read automatically every
    hour**: the automatic action `uptimekuma` is disabled after the installation.
 
-### Step 71: Read the virtualization in Proxmox VE and vCenter (controls A.5.9 and A.8.14)
+### Step 72: Read the virtualization in Proxmox VE and vCenter (controls A.5.9 and A.8.14)
 
 The plugin reads **in read only** the hosts, clusters and virtual machines (VMs) of Proxmox VE and
 vCenter, to compare them with the GLPI inventory, report the old snapshots and check the high
@@ -6986,7 +7094,7 @@ inventory of the GLPI agent is not replaced.
    is disabled after the installation. Three risk indicators are offered: VMs missing from GLPI, VMs
    with an old snapshot, critical VMs without high availability.
 
-### Step 72: Follow MonServiceSécurisé, ETSI EN 319 401 or the Secure Controls Framework
+### Step 73: Follow MonServiceSécurisé, ETSI EN 319 401 or the Secure Controls Framework
 
 Three additional frameworks are offered, disabled by default, and linked to Annex A:
 
@@ -7010,7 +7118,7 @@ footer of each card gives the source and the licence (Apache 2.0 for MonServiceS
 standard of which only the numbers are used for ETSI, CC BY-ND 4.0 for the SCF, whose domain names
 stay in English).
 
-### Step 73: Follow the code security of the applications with GitHub and GitLab (controls A.8.28 and A.8.29)
+### Step 74: Follow the code security of the applications with GitHub and GitLab (controls A.8.28 and A.8.29)
 
 GitHub and GitLab analyse the code of your applications: vulnerable third-party libraries, passwords
 or keys written in the code, weaknesses of the code itself. The plugin reads these alerts **in read
@@ -7045,7 +7153,7 @@ secret is never requested.
    configuration: the automatic action
    `codesecurity` is disabled after installation.
 
-### Step 74: Follow the security issues of Forgejo or Gitea repositories (controls A.8.28 and A.8.29)
+### Step 75: Follow the security issues of Forgejo or Gitea repositories (controls A.8.28 and A.8.29)
 
 Forgejo and Gitea, free forges often self-hosted, have no vulnerable dependency, exposed secret or
 code analysis alerts in their API. The plugin therefore reads what really exists there: the **open
@@ -7066,7 +7174,7 @@ issues bearing a security label**, **read only** (nothing is changed, no issue i
    other families stay **Not enabled**: this is true, these analyses do not exist in Forgejo or
    Gitea, and it is a gap to cover with another tool for control A.8.29.
 
-### Step 75: Adjust the level of vulnerabilities to environment and exposure
+### Step 76: Adjust the level of vulnerabilities to environment and exposure
 
 A flaw on a web server published on the Internet is more urgent than the same flaw on an isolated
 test machine. The plugin can take this into account in the remediation deadlines
@@ -7088,7 +7196,7 @@ test machine. The plugin can take this into account in the remediation deadlines
 Actively exploited vulnerabilities (KEV) never move and a deadline already computed is never pushed
 back. No ticket, status or priority is changed.
 
-### Step 76: Prepare the audit of the next cycle from a past audit
+### Step 77: Prepare the audit of the next cycle from a past audit
 
 Every year, the internal audit (or the surveillance audit by the certification body) reuses most of
 the preparation of the previous one. Instead of typing everything again:
@@ -7110,7 +7218,7 @@ profile in the entity) is not copied: a message tells you how many people to rep
 cycle** tab of each audit shows the audit it comes from, which shows the auditor the continuity of
 the audit programme (clause 9.2).
 
-### Step 77: Let staff report risks, then triage them
+### Step 78: Let staff report risks, then triage them
 
 Staff often notice risks before the IT team does: a door that no longer locks, a password shown on
 a screen, a supplier in trouble. The plugin lets them report these without opening the risk
@@ -7136,7 +7244,7 @@ The decision is final. The author receives a notification, and the **Reported ri
 risk shows the auditor the reports that created it or were linked to it. The queue only requires
 reading the risk register; triaging requires the right to create and update risks.
 
-### Step 78: Receive a summary of what is waiting for you
+### Step 79: Receive a summary of what is waiting for you
 
 Instead of separate notifications for each review, action or piece of evidence, everyone can
 receive a single email that repeats the **My GRC space** page (clause 7.4, communication):
@@ -7156,7 +7264,7 @@ automatic action (Setup > Automatic actions) and GLPI email notifications; the *
 Your GRC summary** notification can be edited like the others. Until then, the box tells each
 person that summaries are not sent yet.
 
-### Step 79: Let a substitute decide during an absence
+### Step 80: Let a substitute decide during an absence
 
 When the SoA approver or the reviewer of an access review is on leave, their decisions can be
 taken by their substitute, without changing the owner or granting any right (clause 5.3, roles
@@ -7182,7 +7290,7 @@ disappear from their space. The **Delegated decisions** page (link from the conf
 lists each decision taken by a substitute, with the declared absence period: evidence to show in
 an audit.
 
-### Step 80: Say which applications and online services are allowed (control A.5.23)
+### Step 81: Say which applications and online services are allowed (control A.5.23)
 
 The supplier risk register assesses a vendor as a whole; control A.5.23 also asks you to know which
 online services are used, what for and with which data. The plugin records this decision on the
@@ -7212,7 +7320,7 @@ Every user, even without any right on the plugin, finds the list in **My setting
 applications** tab: what they may use, what for, with which data, and the applications not to use.
 The sheet of control A.5.23 shows these figures as evidence.
 
-### Step 81: Follow the planned trajectory of a treated risk
+### Step 82: Follow the planned trajectory of a treated risk
 
 An auditor often asks whether the risk treatment plan is progressing as planned (clauses 6.1.3 and
 8.3). The **Projected trajectory** tab of each risk answers at a glance:
@@ -7235,7 +7343,7 @@ register** card at the bottom: the total score of the risks being treated, plann
 then the list of risks with the state of their plan, delays first. Everything is read-only: nothing
 is changed automatically.
 
-### Step 82: Choose your frameworks by family (NIS2 and its national implementations, ANSSI block)
+### Step 83: Choose your frameworks by family (NIS2 and its national implementations, ANSSI block)
 
 In the plugin configuration, **Frameworks** tab, the frameworks are grouped into six collapsible
 families: ISO standards, European regulations, national guides, sector frameworks, control catalogs
@@ -7253,7 +7361,7 @@ and custom frameworks. Each family shows how many of its frameworks are active (
 Each framework keeps its own data and its own score. The assessment by framework and the form of an
 Annex A control use the same families, the Italian implementation being shown under NIS2.
 
-### Step 83: Follow the getting-started checklist of the configuration
+### Step 84: Follow the getting-started checklist of the configuration
 
 Right after installation, open **Setup > Plugins > GRC Manager**: the **General** tab starts with
 the **getting-started checklist**. It sums up the settings to make before using the plugin, with a
@@ -7274,7 +7382,7 @@ Each step is read from what is already set up: the checklist changes nothing. Th
 setting** button leads to the relevant tab. Once everything is done, the checklist folds into one
 line. The configuration page only holds settings: registers and dashboards are in the menu.
 
-### Step 84: Review a risk, check the effectiveness of its treatment and sign its acceptance
+### Step 85: Review a risk, check the effectiveness of its treatment and sign its acceptance
 
 An auditor asks for evidence that risk treatment is effective and that residual risk is accepted by
 an authorised person (clauses 6.1.3, 8.3 and 9.1). On a risk form:
@@ -7298,7 +7406,7 @@ To hand out these roles, go to **Setup > Plugins > GRC Manager**, **Risks** tab,
 needs (internal audit is read only, no profile reaches the assets), then assigned from the user
 record.
 
-### Step 85: Get a suggested residual risk from the controls and the treatment plan (clauses 6.1.3 and 8.3)
+### Step 86: Get a suggested residual risk from the controls and the treatment plan (clauses 6.1.3 and 8.3)
 
 Residual risk is often rated once, then forgotten while controls progress or fail their tests. The
 plugin suggests a residual rating from the actual state of the controls linked to the risk and of
@@ -7325,7 +7433,7 @@ its treatment plan. It is only a suggestion: nothing changes without the risk ow
    display of the suggestion and **maximum reduction of the probability** (2 levels by default),
    reached when every control is fully effective and every action is completed.
 
-### Step 86: Import a custom framework from a spreadsheet
+### Step 87: Import a custom framework from a spreadsheet
 
 A framework the plugin does not offer (group security requirements, a sector or contractual
 framework, a customer security assurance plan) is defined in the configuration: it is a setting.
@@ -7344,7 +7452,7 @@ The assessment is then done in **GRC & Compliance > Regulations > Assessment by 
 the framework is enabled in its family. The former "Custom frameworks" page of the menu now leads
 to this frame of the configuration.
 
-### Step 87: Find security incidents and crisis management in Assistance
+### Step 88: Find security incidents and crisis management in Assistance
 
 Everything used to handle an incident or a crisis is in the **Assistance** menu, next to tickets,
 problems and changes:
@@ -7364,7 +7472,7 @@ problems and changes:
 
 The menu is kept in the session: the new organization appears at the next login.
 
-### Step 88: Find asset security in the Assets menu
+### Step 89: Find asset security in the Assets menu
 
 The technical security screens are in **Assets > Asset security**, next to computers and network
 devices.
@@ -7391,7 +7499,7 @@ devices.
 
 The new menu appears at your next login.
 
-### Step 89: Write, approve and test the continuity and recovery plans
+### Step 90: Write, approve and test the continuity and recovery plans
 
 The continuity and recovery plans answer controls A.5.29 and A.5.30 of ISO 27001:
 **Assistance > Crisis and continuity > Continuity and recovery plans**.
@@ -7415,7 +7523,7 @@ The home page of the section and the sheet of controls A.5.29 and A.5.30 show th
 approved, the reviews overdue, the plans not tested within a year and the critical processes
 without plan.
 
-### Step 90: Find supplier security in Management
+### Step 91: Find supplier security in Management
 
 The assessment of suppliers and service providers is in the **Management** menu, where the
 suppliers and the contracts already are:
@@ -7435,7 +7543,7 @@ suppliers and the contracts already are:
 
 The menu is kept in the session: the new layout appears at the next login.
 
-### Step 91: Link a supplier to a risk of the register
+### Step 92: Link a supplier to a risk of the register
 
 A risk of the general register may concern a supplier without calling for an assessment by
 questionnaire (for example "Extended outage of the hosting provider" or "Departure of the only
@@ -7449,10 +7557,10 @@ contractor who maintains the payroll application"):
    their level and a link to each one.
 
 To assess the supplier itself (questionnaire, score, reassessment), use the supplier risk register
-instead (90). A supplier deleted permanently is no
+instead (91). A supplier deleted permanently is no
 longer linked to any risk.
 
-### Step 92: Where has it gone? Finding a screen after the new navigation
+### Step 93: Where has it gone? Finding a screen after the new navigation
 
 The navigation of the plugin was reorganised so that each screen is where you would naturally look
 for it: the settings in the configuration page of the plugin, the daily work in the matching GLPI
@@ -7520,7 +7628,7 @@ A former link to a block of the configuration (`config.php#…`) opens the right
 that now hosts the action. A former settings form sent from a daily work page is still accepted for
 one version: it saves, then takes you to the configuration tab with a message.
 
-### Step 93: Review the proposed end of support links
+### Step 94: Review the proposed end of support links
 
 Software, systems and firmwares whose name is not recognised are not followed by endoflife.date.
 Instead of looking up each product by hand, GRC proposes one.
@@ -7540,7 +7648,7 @@ Instead of looking up each product by hand, GRC proposes one.
 Nothing is applied without your approval, and a similar name is never proposed: only an exact match
 counts (version and details in brackets aside).
 
-### Step 94: Import the reports of a vulnerability scanner
+### Step 95: Import the reports of a vulnerability scanner
 
 The vulnerabilities of the fleet first come from the inventoried software. A network scanner finds
 others: exposed services, obsolete protocols, sensitive files. The plugin reads the reports of the
@@ -7576,7 +7684,7 @@ carries the **Also seen by** badge. Neither is counted twice in the **Security 3
 computer. Open findings also appear on the form of control A.8.8; the KRI "Open critical or high
 scanner findings" tracks their number over time.
 
-### Step 95: Map the information system by layer, from the switch to the business process
+### Step 96: Map the information system by layer, from the switch to the business process
 
 The map links what GLPI and GRC already know, without drawing anything by hand:
 
@@ -7617,7 +7725,7 @@ To go further:
   applications of that environment, for instance to see the impact of a failure on production
   alone.
 
-### Step 96: Appoint the CISO and the DPO (ISMS roles)
+### Step 97: Appoint the CISO and the DPO (ISMS roles)
 
 Control A.5.2 asks for the information security roles to be defined and allocated. The plugin
 knows two key roles, the **CISO** and the **DPO**; for each one, it keeps a GLPI group and a
@@ -7649,7 +7757,7 @@ ISO 14001, ISO 45001 or TAPA. The button that adds the default functions (compet
 follows the same rule. A role that is no longer offered keeps its group and address: it comes back
 unchanged if its standard is activated again.
 
-### Step 97: Monitor data breaches of work email addresses without a subscription
+### Step 98: Monitor data breaches of work email addresses without a subscription
 
 Data breach monitoring checks every day whether your users' work email addresses appear in known
 data breaches (control A.5.7, threat intelligence). It works with **XposedOrNot**, a free service,
@@ -7675,7 +7783,7 @@ or with **Have I Been Pwned**, whose API key is paid.
 Checked addresses are sent to a third party (the chosen provider): record it in your register of
 processing activities.
 
-### Step 98: Follow the findings of penetration tests and application scans
+### Step 99: Follow the findings of penetration tests and application scans
 
 A penetration test or a web application scan finds flaws that the network scanner does not see:
 injection, missing security headers, exposed files, services open for no reason. The plugin reads
@@ -7714,7 +7822,7 @@ security test finding only after a dated retest**. The form of control A.8.29 sh
 findings by severity, those past their deadline, the fixed findings and the number of retests in
 the last twelve months.
 
-### Step 99: Follow the privileged accounts of the password vault
+### Step 100: Follow the privileged accounts of the password vault
 
 Shared accounts and equipment passwords must be kept in a password vault, shared on a need-to-know
 basis and changed regularly (controls A.5.17 and A.8.2). The page **GRC > Access and accounts >
@@ -7741,7 +7849,7 @@ solution) with the GLPI accounts. Only **metadata** is read: never a password.
 6. The same gaps appear in the **Privileged accounts** tab of each access review campaign, and as
    evidence on controls A.5.17 and A.8.2.
 
-### Step 100: Follow your NIS2 compliance
+### Step 101: Follow your NIS2 compliance
 
 The page **GRC & Compliance > Dashboard > NIS2 compliance path** applies to Directive (EU)
 2022/2555 the principle of the ISO 27001 certification readiness: a list of criteria, each with the
@@ -7767,7 +7875,7 @@ framework is enabled in **Setup > Plugins > GRC Manager**, **Frameworks** tab.
 
 The page is computed again each time it is opened and changes nothing.
 
-### Step 101: Score a supplier on a compliance scale
+### Step 102: Score a supplier on a compliance scale
 
 A question of a supplier questionnaire template can expect more than "Yes" or "No": the
 **compliance scale** offers **Compliant**, **Partially compliant**, **Non-compliant** and **Not
@@ -7783,7 +7891,7 @@ applicable**.
    0.5 and **Non-compliant** as 0, multiplied by the weight; **Not applicable** is left out of the
    score.
 
-### Step 102: Turn Wazuh alerts into incidents and follow critical vulnerabilities (controls A.8.8, A.5.24 to A.5.26)
+### Step 103: Turn Wazuh alerts into incidents and follow critical vulnerabilities (controls A.8.8, A.5.24 to A.5.26)
 
 When the GLPI Wazuh plugin is installed and active, GRC reads its alerts and vulnerabilities, without
 ever changing anything in it. Without that plugin, none of the following appears.
@@ -7809,7 +7917,7 @@ ever changing anything in it. Without that plugin, none of the following appears
 6. The same indicator is available as a dashboard card ("Computers with untreated critical
    vulnerabilities (Wazuh)") and as a key risk indicator (KRI) source, to set an alert threshold.
 
-### Step 103: Feed a KRI from a saved search and prepare the quarterly committee report (clauses 9.1 and 9.3)
+### Step 104: Feed a KRI from a saved search and prepare the quarterly committee report (clauses 9.1 and 9.3)
 
 A key risk indicator (KRI) can count the results of a GLPI saved search: for example the security
 tickets open for more than 30 days, or the computers without an antivirus.
@@ -7844,7 +7952,7 @@ tickets open for more than 30 days, or the computers without an antivirus.
    of the report. To do so, display the active entity with its sub-entities (GLPI entity selector):
    otherwise the report reminds you.
 
-### Step 104: Base a risk treatment plan on a project, a policy or a procedure (clauses 6.1.3 and 8.3)
+### Step 105: Base a risk treatment plan on a project, a policy or a procedure (clauses 6.1.3 and 8.3)
 
 Treating a risk is often a project (migrating authentication, encrypting laptops), a policy or an
 operating procedure. Instead of copying their progress into a free action, link them to the plan:
@@ -7867,7 +7975,7 @@ the status of the action then follows the linked item.
 To change the linked item, delete the row and add a new one. A project or a text that is purged
 leaves a free action, with its description and its last status.
 
-### Step 105: Track the SentinelOne vulnerabilities in the fleet vulnerabilities (control A.8.8)
+### Step 106: Track the SentinelOne vulnerabilities in the fleet vulnerabilities (control A.8.8)
 
 When the SentinelOne connector is configured (Setup > Plugins > GRC Manager, **Connectors** tab),
 its application vulnerabilities follow the same cycle as those of the software watch. Without the
@@ -7893,7 +8001,7 @@ connector, nothing below appears.
    list; the summary counts the fixes of the last 90 days. If it comes back, the line is reopened
    with its original first detection date.
 
-### Step 106: Follow the awareness training and phishing of Mantra (clause 7.3, control A.6.3)
+### Step 107: Follow the awareness training and phishing of Mantra (clause 7.3, control A.6.3)
 
 If your staff follow their awareness lessons and receive their phishing simulations in Mantra
 (LibraCyber), GLPI can bring their results in, in read only.
@@ -7916,7 +8024,7 @@ If your staff follow their awareness lessons and receive their phishing simulati
 7. The dashboard cards (training completion and pass rates, phishing trend, Mantra drop-offs) and
    the evidence of control A.6.3 count these data.
 
-### Step 107: Filing risks in a taxonomy and setting the appetite by category (clause 6.1.2)
+### Step 108: Filing risks in a taxonomy and setting the appetite by category (clause 6.1.2)
 
 Risk acceptance criteria are not the same everywhere: management accepts more risk on an
 innovation project than on regulatory compliance. The risk taxonomy organises the register as a
@@ -7941,7 +8049,7 @@ tree, so the appetite can be set at the right level.
    to filter the risks beyond tolerance; the dashboard cards "above appetite" and "above tolerance"
    follow the same rules.
 
-### Step 108: Base risk assessment on loss history (requirement 6.1.2)
+### Step 109: Base risk assessment on loss history (requirement 6.1.2)
 
 The loss event register keeps the facts: losses, near misses and gains, linked to the risks of the
 register and to the GLPI tickets, problems, changes and security incidents. The last three years
@@ -7970,7 +8078,7 @@ suggest the likelihood and the impact of each risk.
    period). The column of the same name in the risk register can be sorted and filtered (for
    example ">10000"), and the **Annual loss expectancy by risk category** dashboard card totals it.
 
-### Step 109: Review the accesses to Portainer and Kubernetes in a campaign
+### Step 110: Review the accesses to Portainer and Kubernetes in a campaign
 
 Container platforms have their own accounts and roles, outside the GLPI profiles. With the Docker
 Inventory plugin (0.20.0 or later), they join the access review.
@@ -7989,7 +8097,7 @@ Inventory plugin (0.20.0 or later), they join the access review.
 5. On the record of the controls A.5.18 and A.8.2, the **Review of the container platform accounts**
    frame sums up the last campaign (accounts reviewed, to review, to remove) as evidence.
 
-### Step 110: Follow NIS2 in Portugal (Decree-Law 125/2025)
+### Step 111: Follow NIS2 in Portugal (Decree-Law 125/2025)
 
 For an entity subject to the Portuguese Regime Jurídico da Cibersegurança (Decree-Law 125/2025 and
 CNCS Regulation 756/2026), the plugin keeps a register of the 34 requirements of the law, with their
@@ -8013,7 +8121,7 @@ catalogue was proposed by the contributor spyki77.
 Only the text published in the Diário da República is authentic; the links to the official texts
 are on each record and on the card of the Reference frameworks page.
 
-### Step 111: Look at the external posture of a supplier
+### Step 112: Look at the external posture of a supplier
 
 Before entrusting data or a service to a supplier, you can see in one click what anyone can see of
 it from the Internet, without asking it anything and without any intrusive test:
@@ -8035,7 +8143,7 @@ it from the Internet, without asking it anything and without any intrusive test:
    A.5.22, the evidence frame sums up how many suppliers were checked and which ones have a gap to
    fix.
 
-### Step 112: Keep the register of AI systems (Regulation (EU) 2024/1689, ISO/IEC 42001)
+### Step 113: Keep the register of AI systems (Regulation (EU) 2024/1689, ISO/IEC 42001)
 
 The register lists the AI tools your teams use or that you provide, with what the European AI Act
 expects depending on your role and on the risk category of each system.
@@ -8054,7 +8162,7 @@ expects depending on your role and on the risk category of each system.
    on the sheet. The **AI systems by risk category** and **AI systems not approved** cards are added
    to the dashboard.
 
-### Step 113: Track sub-processors and assess transfers outside the EEA (GDPR)
+### Step 114: Track sub-processors and assess transfers outside the EEA (GDPR)
 
 Personal data often leave the Union through the sub-processors of your suppliers. You need the
 "Personal data protection" right of the profile.
@@ -8081,7 +8189,7 @@ Personal data often leave the Union through the sub-processors of your suppliers
    frame gives the list checked on the date shown, with a link to the official page of the European
    Commission: always confirm there before concluding.
 
-### Step 114: One ticket per CVE, and check an announced CVE (control A.8.8)
+### Step 115: One ticket per CVE, and check an announced CVE (control A.8.8)
 
 By default, the automatic fleet vulnerability tickets group the CVEs of one software. A team that
 handles each vulnerability on its own can choose one ticket per CVE, and check on demand whether
@@ -8111,10 +8219,10 @@ an announced CVE affects the fleet.
    affected versions yet" or "CVE missing from the data": check again later or look at the vendor
    advisory. "0 CVE" does not mean "safe".
 
-### Step 115: Import Lynis results and drop them in a watched folder (control A.8.9)
+### Step 116: Import Lynis results and drop them in a watched folder (control A.8.9)
 
 Lynis (CISOfy, free software) audits the configuration of a Linux or Unix machine. The configuration
-compliance page reads its results like those of OpenSCAP (44):
+compliance page reads its results like those of OpenSCAP (45):
 it runs no scan and changes nothing on the machines.
 
 1. On the machine, run `lynis audit system --quiet`. Lynis writes the report
@@ -8139,7 +8247,7 @@ it runs no scan and changes nothing on the machines.
 CIS-CAT: the ARF reports of CIS-CAT Pro follow the standard SCAP format read by the page, but no
 real CIS-CAT file was checked; the CSV and JSON exports of CIS-CAT are not read.
 
-### Step 116: Availability measured by the monitoring and critical assets not monitored (A.8.16, A.5.30)
+### Step 117: Availability measured by the monitoring and critical assets not monitored (A.8.16, A.5.30)
 
 To show the auditor the real availability of your servers, GRC Manager reads the measure of your
 monitoring tool instead of deducing it from serious problems only.
@@ -8163,7 +8271,7 @@ monitoring tool instead of deducing it from serious problems only.
 6. The risk indicator "Open high-severity problems (NMS)" now only counts the problems of the
    matched assets of the perimeter: a host unknown to GLPI no longer distorts it.
 
-### Step 117: Put a financial figure on the risks (requirements 6.1.2 and 6.1.3)
+### Step 118: Put a financial figure on the risks (requirements 6.1.2 and 6.1.3)
 
 The probability x impact matrix does not say how much a risk can cost. The optional financial
 estimate turns a risk into an estimated annual loss, before and after treatment, and compares the
@@ -8181,7 +8289,7 @@ risk.
    frequency); an empty box keeps the value before treatment. Save.
 4. The top box gives the **estimated annual loss** before and after treatment and the **loss
    avoided**. The **References** box shows, separately, the annual loss expectancy from the loss
-   events actually recorded (step 108) and the financial impact rated in
+   events actually recorded (step 109) and the financial impact rated in
    the business impact analysis of the threatened processes: if the actual losses exceed the
    estimate after treatment, review the estimate.
 5. Under **Return on investment of the treatment actions**, give the cost of each action over its
@@ -8196,7 +8304,7 @@ risk.
    and after treatment) and the last page of the risk register PDF total the open risks by
    category.
 
-### Step 118: Answering the security questionnaires of your customers
+### Step 119: Answering the security questionnaires of your customers
 
 Your customers send you security questionnaires that look alike. The library keeps one validated
 answer per subject, linked to your controls, policies and evidence, and suggests it for each
@@ -8221,7 +8329,7 @@ question of a new questionnaire.
 7. Click **Export the completed questionnaire (CSV)** and send the file to your customer. The sheet
    of the supplier or of the entity keeps the history of its questionnaires.
 
-### Step 119: See your external attack surface without scanning anything
+### Step 120: See your external attack surface without scanning anything
 
 What the organisation publishes on the Internet is not always in the inventory: a forgotten test
 site, an old application, a service opened by a contractor. TLS certificates are written in public
@@ -8253,7 +8361,7 @@ your servers.
 6. On the record of controls A.5.9, A.8.20 and A.8.22, the evidence frame sums up the published names
    and those still unknown to the inventory.
 
-### Step 120: Follow the security of your cloud accounts with Prowler or ScoutSuite
+### Step 121: Follow the security of your cloud accounts with Prowler or ScoutSuite
 
 Prowler and ScoutSuite are two free tools that read the configuration of your AWS, Azure or Google
 Cloud accounts and report what departs from good practice (CIS, ISO/IEC 27001). GRC Manager never
@@ -8277,7 +8385,7 @@ connects to your accounts: you run the tool yourself and import its report.
 6. Once fixed, run the tool again and import the new report: the findings that are gone are
    marked **Fixed**. Controls A.5.23 and A.8.9 show these results as evidence.
 
-### Step 121: Fewer false positives: Debian and Ubuntu fixes, CVE records (control A.8.8)
+### Step 122: Fewer false positives: Debian and Ubuntu fixes, CVE records (control A.8.8)
 
 NVD describes vulnerabilities by the original version number of the software. Two public sources
 refine its results: the fixes of the Debian and Ubuntu distributions, and the CVE records published
@@ -8301,7 +8409,7 @@ by the organization that assigned the CVE (CNA). NVD enrichment must be enabled,
    version written as free text ("2.6.9 and earlier") is never interpreted: the CVE is then not
    reported on that basis.
 
-### Step 122: Describe the business data your processes use
+### Step 123: Describe the business data your processes use
 
 A business process needs applications and servers, but above all **data**: the customer file,
 payroll, manufacturing drawings. GRC Manager describes them separately, so that you find them in
@@ -8336,9 +8444,9 @@ the BIA, in the IT system map and in the risk analysis without mixing them up wi
    with their C/I/A classification and whether they hold personal data; data the reader cannot
    open is only counted.
 
-### Step 123: Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
+### Step 124: Read Graylog, Elastic / OpenSearch and Splunk without a CSV file
 
-Follow-up of 43: instead of exporting the list of hosts of each
+Follow-up of 44: instead of exporting the list of hosts of each
 log platform, GLPI can read it itself, read-only and only when you click.
 
 1. In Setup > Plugins > GRC Manager, **Connectors** tab, block **Read the log platforms directly**,
@@ -8360,7 +8468,7 @@ log platform, GLPI can read it itself, read-only and only when you click.
    readiness flags the critical assets that do not send their logs and the platforms whose retention
    is shorter than the policy.
 
-### Step 124: Status of the installed versions: up to date, to update, action required (control A.8.8)
+### Step 125: Status of the installed versions: up to date, to update, action required (control A.8.8)
 
 Each installed version of a watched software is compared with a reference version, with the reason
 for its status on each line. You need the plugin's "Sensitive registers" right.
@@ -8385,7 +8493,7 @@ for its status on each line. You need the plugin's "Sensitive registers" right.
    - "unknown" when there is no reference, or when the version number cannot be compared (for
      instance a Debian package `1:2.3-1~deb12u1`).
 
-### Step 125: Ansible inventory of the computers to update (control A.8.8)
+### Step 126: Ansible inventory of the computers to update (control A.8.8)
 
 To move on to the fix, the fleet vulnerabilities page gives the list of the computers to update as
 an Ansible inventory. You need the right to read computers.
@@ -8403,7 +8511,7 @@ an Ansible inventory. You need the right to read computers.
 5. Example: `ansible-playbook -i inventaire-ansible-mises-a-jour.ini -l grc_update_google_chrome_12
    update.yml`.
 
-### Step 126: Accredit an information system (RGS, PSSIE)
+### Step 127: Accredit an information system (RGS, PSSIE)
 
 Security accreditation is the decision, taken by a manager (the accreditation authority), to put a
 system into service knowing its residual risks. The dossier reuses what you have already entered:
@@ -8426,7 +8534,7 @@ EBIOS RM study, risks, controls and waivers.
    awaiting a decision, expiring soon and expired; a renewal ticket is opened before the expiry date
    (delay set in Setup > Plugins > GRC Manager, **Controls, audits and evidence** tab).
 
-### Step 127: Share a trust center page with your customers (clause 4.2, A.5.14)
+### Step 128: Share a trust center page with your customers (clause 4.2, A.5.14)
 
 Your customers often ask the same questions: are you certified, which controls do you apply, can we
 read your policy? The trust center answers them on a page served by GLPI, with only what you choose
@@ -8452,7 +8560,7 @@ to show. It stays disabled until an administrator opens it.
 A policy that is no longer approved, an answer retired from the library or an expired certificate
 disappears from the page by itself: there is nothing to remove by hand.
 
-### Step 128: Follow the NIS2 Implementing Regulation (EU) 2024/2690
+### Step 129: Follow the NIS2 Implementing Regulation (EU) 2024/2690
 
 A hosting provider, a managed service provider, a cloud, data centre, DNS or trust service provider
 is subject, in addition to the NIS2 directive, to Implementing Regulation (EU) 2024/2690: it details
@@ -8477,12 +8585,12 @@ To hide the framework, untick it in the same place: its card, badges, rate and i
 disappear. The mapping to Annex A is indicative and made by the project: review it with your
 auditor. Only the version published in the Official Journal is authentic.
 
-### Step 129: Simulate the annual losses (Monte Carlo method, clauses 6.1.2 and 6.1.3)
+### Step 130: Simulate the annual losses (Monte Carlo method, clauses 6.1.2 and 6.1.3)
 
 The annual loss expectancy is an average: it does not tell what a bad year would cost. The simulation
 draws thousands of possible years from the financial estimate of the risks (step
-117) or, failing that, from their real losses of the last three
-years (step 108).
+118) or, failing that, from their real losses of the last three
+years (step 109).
 
 1. Optional: in Setup > Plugins > GRC Manager, **Risks** tab, **Monte Carlo simulation of the losses**
    box, set the number of **simulated years** (10,000 by default) and the **seed of the random
@@ -8501,7 +8609,7 @@ years (step 108).
    history), its frequency, and its losses before and after treatment. A risk without values after
    treatment keeps its loss: fill in the **After treatment** column of its financial estimate.
 
-### Step 130: Describe the VPN and their cryptography in the network flow matrix
+### Step 131: Describe the VPN and their cryptography in the network flow matrix
 
 Follow-up of 17: the network flow matrix also describes the
 VPN (site-to-site tunnels, tunnels to a partner, remote access of mobile users) and compares their
@@ -8527,7 +8635,7 @@ algorithms with a cryptography policy.
 6. The form of controls A.8.24 and A.8.21 (GRC > Security controls (SoA)) shows the **VPN cryptography**
    frame, evidence to show the auditor.
 
-### Step 131: Give a randomly drawn quiz and repeat a training every year (clauses 7.2, 7.3, A.6.3)
+### Step 132: Give a randomly drawn quiz and repeat a training every year (clauses 7.2, 7.3, A.6.3)
 
 Security awareness must be followed and renewed. A question bank gives each participant their own
 quiz, and a programme by cycles creates the obligation again every year while keeping the record of
@@ -8556,7 +8664,7 @@ the previous years.
 The **history of the cycles** shows for each year the progress, the pass rate and the reminders
 sent: it is the evidence the auditor expects.
 
-### Step 132: Share the SoA with another GRC tool (OSCAL export, clause 7.5)
+### Step 133: Share the SoA with another GRC tool (OSCAL export, clause 7.5)
 
 OSCAL is the open exchange format published by NIST: other GRC, audit or certification tools can
 read it. The plugin exports its control catalogue, your Statement of Applicability and the results of
@@ -8576,9 +8684,9 @@ your effectiveness tests in OSCAL.
 The files cover the SoA of the active entity. For another tool to link the three SoA files, keep them
 together in the same folder without renaming them. Each export is recorded in the audit log.
 
-### Step 133: Application protocols, encryption and sites of the flows
+### Step 134: Application protocols, encryption and sites of the flows
 
-Follow-up of 130: each flow states its application protocol, whether
+Follow-up of 131: each flow states its application protocol, whether
 it is encrypted and between which sites it travels.
 
 1. Open Assets > Asset security > **Network flow matrix**, then a flow. The **Application protocol
@@ -8599,7 +8707,7 @@ it is encrypted and between which sites it travels.
    pfSense backup also creates a flow for each enabled OpenVPN server, with its algorithms (the
    minimum TLS version remains to be filled in on the flow).
 
-### Step 134: Link AI threats (MITRE ATLAS) to your risks
+### Step 135: Link AI threats (MITRE ATLAS) to your risks
 
 MITRE ATLAS lists the tactics and techniques used against artificial intelligence systems (prompt
 injection, training data poisoning, model theft...) and the mitigations that counter them. The
@@ -8622,7 +8730,7 @@ and date at the bottom of the page). The correspondence with Annex A is indicati
 project: review it against your context. Unticking the catalog hides it everywhere without deleting
 the links.
 
-### Step 135: Have the rating changes of the risks validated (requirements 6.1.2 and 8.2)
+### Step 136: Have the rating changes of the risks validated (requirements 6.1.2 and 8.2)
 
 A rating changed without control distorts the register and the appetite. The optional validation of
 the rating sends every change to the probability or the impact of an existing risk (initial or
@@ -8651,7 +8759,7 @@ residual) to one or more validators before it is applied, and keeps the full his
    also records the requests and the decisions. Disabling the validation cancels the requests still
    pending.
 
-### Step 136: Have a rating validated while a validator is absent
+### Step 137: Have a rating validated while a validator is absent
 
 When the only validator of a step is on leave, rating changes are not blocked: his substitute
 decides on his behalf, with the same mechanism as the other delegable decisions.
@@ -8674,7 +8782,7 @@ absent person, and the same person never decides two steps, in his own name or b
 decision of the substitute also appears in the **Delegated decisions** page and in the audit log of
 the plugin.
 
-### Step 137: Importing an OSCAL catalog as a custom framework
+### Step 138: Importing an OSCAL catalog as a custom framework
 
 A framework published in the OSCAL format (NIST catalog, version 1.2.3, in JSON, XML or YAML) is imported directly,
 without going through a spreadsheet: group, customer or sector requirements, or a catalog exported by
@@ -8696,14 +8804,14 @@ another instance of the plugin.
 For a new version of the catalog, click **New version** next to the framework: requirements are
 matched by code and updated without duplicates, and those that disappeared are marked as removed with
 their status kept. To keep only part of the controls (OSCAL profile, baseline), see
-140.
+141.
 
-### Step 138: Ask questions with several right answers and read the statistics per question (A.6.3)
+### Step 139: Ask questions with several right answers and read the statistics per question (A.6.3)
 
 An auditor expects evidence that awareness is **effective**, not only attended. The statistics per
 question show what is understood and what must be explained again.
 
-1. In the question bank of your training (step 131), add
+1. In the question bank of your training (step 132), add
    a question with several right answers, for example "Which signs should alert you in an email?".
    In **Numbers of the right answers**, type the numbers separated by commas, for example `1, 3`.
    The question gets the **Several right answers** badge.
@@ -8721,7 +8829,7 @@ question show what is understood and what must be explained again.
 Only totals are shown: no name and no individual answer. The results of each person stay on the
 participants tab of each session.
 
-### Step 139: Adapting a policy to the enabled frameworks and connectors
+### Step 140: Adapting a policy to the enabled frameworks and connectors
 
 A single policy text can hold paragraphs that only apply in some cases: the NIS2 notification
 deadlines when the NIS2 framework is enabled, the automatic reading of backup results when the Veeam
@@ -8752,11 +8860,11 @@ badge reminds you). Choose in **Preview for the entity** the entity whose text y
 the PDF submitted for approval, each paragraph reserved to an entity is framed and named, and the
 footer of the document gives the number of blocks hidden by their condition.
 
-### Step 140: Apply an OSCAL profile (baseline) to an imported framework
+### Step 141: Apply an OSCAL profile (baseline) to an imported framework
 
 An OSCAL profile says which controls of a catalog are kept and how their parameters are set: for
 example the LOW, MODERATE and HIGH baselines that NIST publishes for the SP 800-53 catalog. It applies
-to a framework already imported from its catalog (137).
+to a framework already imported from its catalog (138).
 
 1. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Apply an OSCAL profile** block.
 2. Choose the framework and the profile file (`.json`, `.xml` or `.yaml`), then click **Analyse the
@@ -8780,7 +8888,7 @@ requirement has its **Selected by the profile** or **Excluded by the profile** b
 set. Write the justification of the exclusions in the **Comment** column, as in a Statement of
 Applicability: the auditor finds there why each control was left out.
 
-### Step 141: Read the workstation compliance in Intune and Defender for Endpoint (controls A.8.1, A.8.7, A.8.8)
+### Step 142: Read the workstation compliance in Intune and Defender for Endpoint (controls A.8.1, A.8.7, A.8.8)
 
 The plugin reads, **in read only**, the devices managed by Microsoft Intune (compliance with your
 policies, encryption, last synchronisation) and the machines of Microsoft Defender for Endpoint
@@ -8788,7 +8896,7 @@ policies, encryption, last synchronisation) and the machines of Microsoft Defend
 ever started or changed in Intune or Defender.
 
 1. Use the Microsoft Entra ID application already declared for the MFA coverage (see
-   88 for where the screens are) or create one in the Entra
+   89 for where the screens are) or create one in the Entra
    admin center (**App registrations**).
 2. In **API permissions**, add the Microsoft Graph application permission
    **DeviceManagementManagedDevices.Read.All** for Intune; for Defender, **APIs my organization uses >
@@ -8810,7 +8918,7 @@ ever started or changed in Intune or Defender.
 7. For regular readings, tick **Read them automatically every day**: the `endpointcompliance`
    automatic action is disabled after installation.
 
-### Step 142: Connect Sophos Central (read only) for alerts and fleet coverage
+### Step 143: Connect Sophos Central (read only) for alerts and fleet coverage
 
 If your computers are protected by Sophos Central, the plugin can read, without ever changing
 anything at Sophos, the protected computers and the detection alerts, like the SentinelOne connector.
@@ -8835,7 +8943,7 @@ anything at Sophos, the protected computers and the detection alerts, like the S
    of computers seen by Sophos in the last 7 days, the computers in bad health and those without
    tamper protection. The **Security 360°** tab of the computer shows its protection status.
 
-### Step 143: Inform the users during an outage (service status)
+### Step 144: Inform the users during an outage (service status)
 
 During an outage, dozens of users open the same ticket. The service status ("weather of the
 services") shows them what does not work and since when, directly on the home page of the
@@ -8861,9 +8969,9 @@ simplified interface.
    GLPI problem, the service turns green, its message is emptied and its subscribers receive the
    usual e-mail. The history marks this change with an **Automatic** badge.
 
-### Step 144: Tell the subscribed users when a service changes state
+### Step 145: Tell the subscribed users when a service changes state
 
-Once the service status is in place (143), the users can ask to be
+Once the service status is in place (144), the users can ask to be
 told by e-mail about outages and about the return to normal.
 
 1. In **Setup > Plugins > GRC Manager**, **Risks and incidents** tab, **Service status** block,
@@ -8879,7 +8987,7 @@ told by e-mail about outages and about the return to normal.
 4. To adapt the text of the e-mail, edit the **GRC Manager - Change of state of a service**
    template in **Setup > Notification templates**.
 
-### Step 145: Connect a read-only AI assistant (MCP)
+### Step 146: Connect a read-only AI assistant (MCP)
 
 An AI assistant of your choice can query GRC Manager to answer questions such as "which high risks
 have no treatment decision?", "which open audit findings are past their due date?", "which critical
@@ -8923,7 +9031,7 @@ When you stop using an assistant, click **Revoke** next to its token; an adminis
 revoke every token. Each call (who, which tool or resource, when, how many results) and each refusal is written
 in **Administration > Logs**.
 
-### Step 146: Connect ESET PROTECT (read only) for detections and fleet coverage
+### Step 147: Connect ESET PROTECT (read only) for detections and fleet coverage
 
 If your computers are protected by ESET PROTECT, the plugin can read through ESET Connect, without
 ever changing anything at ESET, the managed computers and the detections, like the SentinelOne and
@@ -8950,10 +9058,10 @@ Sophos Central connectors.
    computers enrolled and synchronized in the last 7 days, the computers flagged by ESET and the
    devices known but not managed. The **Security 360°** tab of the computer shows its status.
 
-### Step 147: Track the Defender for Endpoint vulnerabilities in the fleet vulnerabilities (control A.8.8)
+### Step 148: Track the Defender for Endpoint vulnerabilities in the fleet vulnerabilities (control A.8.8)
 
 When the Microsoft Defender for Endpoint reading is ticked (see
-141), its vulnerabilities follow the same cycle as
+142), its vulnerabilities follow the same cycle as
 the SentinelOne ones and the software watch. Nothing is written to Microsoft.
 
 1. In Setup > Plugins > GRC Manager, **Connectors** tab, **Microsoft Entra ID and Microsoft Graph**
@@ -8976,7 +9084,7 @@ the SentinelOne ones and the software watch. Nothing is written to Microsoft.
 6. When Defender no longer reports a vulnerability, it is marked as fixed at the next complete
    reading; a failed reading keeps the previous one.
 
-### Step 148: Protect the training results: respondent threshold and results by person (A.6.3)
+### Step 149: Protect the training results: respondent threshold and results by person (A.6.3)
 
 Training results are personal data. With three participants, a pass rate of 67 % tells who
 failed; and not everyone who reads the trainings needs to know the score of each person.
@@ -8985,7 +9093,7 @@ failed; and not everyone who reads the trainings needs to know the score of each
    confidentiality of the results**.
 2. Set the **Minimum number of respondents** (5 by default) and click **Save**. Below this number,
    the pass rates and the statistics per question (step
-   138) show the badge **Not enough respondents to
+   139) show the badge **Not enough respondents to
    show a rate**, on screen, in the dashboard and in the PDF and CSV exports.
 3. Open **Administration > Profiles**, choose a profile, tab **GRC Manager**: the row **Read the
    results by person (trainings)** has a box in the column **Read**. Untick it for the profiles that
@@ -8998,7 +9106,7 @@ Every trained person still sees their own results in **My trainings** (preferenc
 GRC space**. When the plugin is updated, the profiles that already read the trainings receive this
 right: nothing changes until you remove it.
 
-### Step 149: Have everyone acknowledge their responsibilities (clause 5.3)
+### Step 150: Have everyone acknowledge their responsibilities (clause 5.3)
 
 The responsibility matrix assigns the roles; clause 5.3 also asks for them to be **communicated**.
 Each person assigned therefore confirms personally that they have taken note of their activities,
@@ -9023,7 +9131,7 @@ and this confirmation is the evidence.
    people waiting: this is the evidence that responsibilities have been communicated, to show in an
    audit.
 
-### Step 150: Have the responsibility matrix approved and reviewed (clauses 5.3, 7.5 and 9.3)
+### Step 151: Have the responsibility matrix approved and reviewed (clauses 5.3, 7.5 and 9.3)
 
 The responsibility matrix is an ISMS document: management approves it, it is reviewed at least once
 a year and after each change to the organisation, and its revisions are recorded.
@@ -9044,7 +9152,7 @@ a year and after each change to the organisation, and its revisions are recorded
    again. The management review (preparatory file) includes the state of the matrix; **Download as
    CSV** gives the matrix as a spreadsheet.
 
-### Step 151: Open an anonymous alert channel (A.6.8, Directive (EU) 2019/1937)
+### Step 152: Open an anonymous alert channel (A.6.8, Directive (EU) 2019/1937)
 
 A person who notices a data leak, fraud or harassment must be able to report it without fearing to be
 recognised. The anonymous alert channel is a page served by GLPI, without an account: it keeps
@@ -9076,7 +9184,7 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
 Each consultation and each action is written in the audit log, in the name of the handler. Delete a
 closed report as soon as it no longer needs to be kept.
 
-### Step 152: Connect OWASP Dependency-Track (read only) for the analysis of application components
+### Step 153: Connect OWASP Dependency-Track (read only) for the analysis of application components
 
 Dependency-Track, free software from OWASP, continuously analyses the software bills of materials
 (SBOM) of your applications and finds their vulnerable components. The plugin reads its results,
@@ -9102,7 +9210,7 @@ without ever changing anything there, to show them next to your applications.
    analysis (Dependency-Track)** frame sums up the applications analysed, the open critical or high
    findings, those not analysed yet and the blocking policy violations.
 
-### Step 153: Monitor a control every day with an automated test (clause 9.1, A.5.36)
+### Step 154: Monitor a control every day with an automated test (clause 9.1, A.5.36)
 
 A one-off effectiveness test proves that a control worked on the day of the test. An automated test
 monitors it every day and keeps the evidence of this monitoring. It adds no new calculation: it
@@ -9111,7 +9219,7 @@ connector or values entered by hand.
 
 1. Prepare the indicator in **Risk indicators (KRI)** (risk section of the GRC menu), for example
    "Unencrypted laptops" (automatic source) or a KRI based on a saved search (step
-   103), with its orange and red thresholds.
+   104), with its orange and red thresholds.
 2. Open the control (**GRC > Security controls (SoA)**, for example A.8.24), **Automated tests**
    tab.
 3. In **Add an automated test**, describe what the test checks ("Every laptop is encrypted"),
@@ -9133,7 +9241,7 @@ Only the people who can see the indicator see its value; the other readers of th
 **Passed** or **Failed**. To keep the history of a test you no longer need, deactivate it (**Change
 the test**, **Active** box) rather than deleting it.
 
-### Step 154: Present the management review and the risk committee report as slides (clauses 9.1 and 9.3)
+### Step 155: Present the management review and the risk committee report as slides (clauses 9.1 and 9.3)
 
 Top management often presents the management review and the committee report as slides. GRC
 builds these slides as a PowerPoint file (16:9), next to the PDF, with the same figures and the
@@ -9162,7 +9270,7 @@ same rights. The file is built on the GLPI server: nothing is sent to an outside
    PowerPoint, LibreOffice Impress or Google Slides; each download is recorded in the GLPI event
    log.
 
-### Step 155: Copying the GRC settings from one instance to another with a YAML file (clause 7.5.3)
+### Step 156: Copying the GRC settings from one instance to another with a YAML file (clause 7.5.3)
 
 The plugin settings can be saved in a readable file: you keep their versions (in a Git repository
 for example), have them reviewed before a change, or copy them from a test instance to production.
@@ -9189,7 +9297,7 @@ processes refer to the objects of the source instance: check them in the preview
 Applying a file also requires the rights to update the general configuration of GLPI and the
 sensitive registers, like the boxes of the settings concerned.
 
-### Step 156: Connect Tenable Security Center (read only) to follow the vulnerabilities of the fleet
+### Step 157: Connect Tenable Security Center (read only) to follow the vulnerabilities of the fleet
 
 Tenable Security Center (formerly Tenable.sc) gathers the results of your Nessus scanners. The
 plugin reads its vulnerabilities and its hosts, without ever changing anything there, and links them
@@ -9223,7 +9331,7 @@ Only readings are sent to Tenable Security Center. Its documentation has no GET 
 vulnerabilities: the plugin uses its analysis query (`POST /rest/analysis`), which changes nothing,
 and no other POST request.
 
-### Step 157: Giving a profile access to one section only: the training example (clause 7.2)
+### Step 158: Giving a profile access to one section only: the training example (clause 7.2)
 
 A person in charge of training and awareness does not need to see the risks, the audits or the
 controls. From this version on, the **People and awareness** section has its own right: a profile
@@ -9254,7 +9362,7 @@ Nothing changes on upgrade: each existing profile receives, for the new line, th
 **GRC plugin administration (settings)**, and so keeps exactly the same access. The other sections will get
 their own line in the next versions.
 
-### Step 158: Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets, the ISMS organisation or the steering only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
+### Step 159: Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets, the ISMS organisation or the steering only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -9355,7 +9463,7 @@ covers only:
 The dashboard opens with this line or with any section line. Give it to the plugin administrators
 only.
 
-### Step 159: Fleet vulnerabilities PDF report for management (control A.8.8)
+### Step 160: Fleet vulnerabilities PDF report for management (control A.8.8)
 
 The fleet vulnerabilities page can be summed up in a PDF of a few pages for management, to file
 as evidence for control A.8.8.
@@ -9381,7 +9489,7 @@ as evidence for control A.8.8.
    inventory agent and date of the last inventory. The IP address only appears with the right to
    read computers. **Export to CSV** and **Export to PDF** use the same columns.
 
-### Step 160: Choose the standards handled by the plugin
+### Step 161: Choose the standards handled by the plugin
 
 Not every organisation needs every standard: some only run their ISMS (ISO/IEC 27001), others add
 the GDPR or quality (ISO 9001). The plugin only shows the standards you activate.
@@ -9501,7 +9609,7 @@ With ISO 9001 alone, these screens speak of the management system, with no ISMS-
 and Annex A controls are no longer offered on an audit form. The "What is this page for?" box no
 longer refers to ISO/IEC 27001 clauses when your profile cannot access the ISMS.
 
-### Step 161: Keep the record of processing activities in the CNIL template format (GDPR, article 30)
+### Step 162: Keep the record of processing activities in the CNIL template format (GDPR, article 30)
 
 The French data protection authority (CNIL) provides a record template: the **simplified record
 template** (`registre-traitement-simplifie.ods`, file of 18/02/2020), to download from its page
@@ -9538,7 +9646,7 @@ record, appears among the categories of data as in the template; the retention p
 is repeated on each category; the type of recipient is left empty (the recipients of the record go
 to the "Further details" column).
 
-### Step 162: Import a record of processing activities filled in the CNIL template
+### Step 163: Import a record of processing activities filled in the CNIL template
 
 Do you already keep your record in the **simplified record template** of the French data
 protection authority (CNIL) (`registre-traitement-simplifie.ods`, file of 18/02/2020, page
@@ -9587,7 +9695,7 @@ software and suppliers, and the DPO, the representative and the company name of 
 category without an equivalent in GRC is filed under **Other**, its name staying in the data
 details.
 
-### Step 163: Follow the calibration of measuring equipment (ISO 9001)
+### Step 164: Follow the calibration of measuring equipment (ISO 9001)
 
 With ISO 9001 active, the GRC menu has a **Quality (ISO 9001)** section. Its first page, **Measuring
 equipment**, follows the instruments whose measurements must be reliable (requirement 7.1.5 of the
@@ -9618,7 +9726,7 @@ who have the **Quality** section and access to ISO 9001 in the entity of the equ
 recipients can be added to the **Measuring equipment to calibrate** notification. When ISO 9001 is
 not active, the section, the tab and the alert disappear, with no data lost.
 
-### Step 164: Control nonconforming products and services (ISO 9001)
+### Step 165: Control nonconforming products and services (ISO 9001)
 
 With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Nonconforming
 outputs** page (clause 8.7 of the standard): a product delivered or a service provided that does not
@@ -9626,7 +9734,7 @@ meet the requirements is recorded, then an authorised person decides what to do 
 is neither used nor delivered by mistake.
 
 1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
-   163). The people authorised to decide have both rights in the
+   164). The people authorised to decide have both rights in the
    entity of the output.
 2. Click **Record a nonconforming output**. Give the **product or service** (for example "Delivery of
    20 configured laptops"), if needed the software, application, asset or contract of GLPI concerned,
@@ -9647,3 +9755,31 @@ output**, prefilled, to check the measurements made with the equipment since its
 calibration. The list shows a counter per status; its filters (status, decision) and its CSV and PDF
 exports are those of GLPI. The **Open nonconforming outputs** card can be added to the dashboard.
 Nothing changes automatically: the status is always chosen by the user.
+
+### Step 166: Write down the backup policy by type of asset and follow the gaps (control A.8.13)
+
+A backup profile states what is expected for a type of asset: for example, critical servers backed
+up every 24 hours, with a restore test every 6 months. The backup coverage page
+(see step 49) then shows the assets that do not meet
+their profile. You need the right of the Asset security section and the right to read computers;
+the right to change the section to save the profiles.
+
+1. Open Setup > Plugins > GRC Manager, **Assets** tab, **Expected backup profiles by type of asset**
+   frame. On the backup coverage page, the **Define the profiles** button leads there too.
+2. In **Add a profile**, give a name (for example "Critical servers") and choose the **assets
+   targeted**: servers, workstations, network devices or all assets concerned. You can narrow it to
+   a GLPI **computer type** (for example "Hypervisor") and tick **Critical assets only**.
+3. **Checked by GLPI** part: the maximum interval between two successful backups (in hours) and the
+   expected frequency of restore tests (in months, 0 when no test is expected).
+4. **Declared** part: retention, number of copies, offsite, offline or immutable copy, encryption.
+   GLPI cannot check them: they appear as declared in the evidence.
+5. Save. To change a profile, edit its fields; to remove it, tick **Delete this profile**, then save.
+6. On the **Backup coverage** page, the **Expected backup profiles** frame counts the assets that
+   meet their profile, that do not and that have none, then lists the assets with gaps: backups less
+   frequent than the profile, no successful backup, restore never tested, too old or failed. Under
+   the state of each asset, a green "Meets its profile" badge or its gaps. Each asset follows the
+   most precise profile that targets it: computer type, then family, then critical assets only.
+7. The gaps change neither the main state of the asset, nor the coverage rate, nor the key risk
+   indicator "Critical assets without a recent backup (%)", which still depend on the RPO. On the
+   form of control A.8.13, the **Expected backup profiles** frame shows the profiles and the number
+   of assets with gaps.

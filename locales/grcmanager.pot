@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 02:44+0000\n"
+"POT-Creation-Date: 2026-12-20 12:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -98,7 +98,7 @@ msgid "The file is very long: only its first checks were read."
 msgstr ""
 
 #: front/adsecurityaudit.php:117 front/adsecurityaudit.php:201
-#: front/backupcoverage.php:96 front/cloudsecurity.php:111
+#: front/backupcoverage.php:106 front/cloudsecurity.php:111
 #: front/logcoverage.php:92 front/mfacoverage.php:68
 #: front/privilegedvault.php:71 front/scannerimport.php:130
 #: front/shareaccess.php:121
@@ -349,13 +349,20 @@ msgid ""
 "%1$d machine(s) imported: %2$d matched with a GLPI asset, %3$d not matched."
 msgstr ""
 
-#: front/backupcoverage.php:78
+#: front/backupcoverage.php:63
+#, php-format
+msgid "%d new backup run added to the history."
+msgid_plural "%d new backup runs added to the history."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/backupcoverage.php:88
 #, php-format
 msgid ""
 "%1$d file(s) read: %2$d backed up machine(s) imported, %3$d file(s) rejected."
 msgstr ""
 
-#: front/backupcoverage.php:118
+#: front/backupcoverage.php:128
 #, php-format
 msgid ""
 "%1$d machine(s) read from Veeam: %2$d matched with a GLPI asset, %3$d not "
@@ -364,6 +371,10 @@ msgstr ""
 
 #: front/businessimpact.form.php:32
 msgid "Business impact analysis saved."
+msgstr ""
+
+#: front/businessprocessrecovery.form.php:70
+msgid "Choose the file to attach."
 msgstr ""
 
 #: front/businessprocessrisk.form.php:73
@@ -2468,6 +2479,7 @@ msgstr ""
 #: src/ControlBlocker.php:270 src/ParkRemediation.php:347
 #: src/PhysicalSecurity.php:362 src/PhysicalSecurityCheck.php:270
 #: src/RiskProfiles.php:150 src/Services/Dashboard/DashboardCardService.php:630
+#: templates/pdf/business_continuity_report.html.twig
 #: templates/physical_security_page.html.twig
 #: templates/physical_security_zones_tab.html.twig
 #: templates/tabs/calibration_item.html.twig
@@ -3055,6 +3067,7 @@ msgstr ""
 #: src/SupplierSecurityTab.php:191 src/Traits/RiskAssessmentTrait.php:123
 #: src/Traits/RiskAssessmentTrait.php:139
 #: src/Traits/RiskAssessmentTrait.php:323
+#: templates/_backup_profiles_card.html.twig
 #: templates/_virtualization_item_tab.html.twig
 #: templates/backup_coverage.html.twig templates/continuity_plan_form.html.twig
 #: templates/crisis_scenario_register.html.twig
@@ -3573,7 +3586,7 @@ msgstr ""
 msgid "Rule disabled"
 msgstr ""
 
-#: src/AccessReview.php:467 src/BackupCoverage.php:1028
+#: src/AccessReview.php:467 src/BackupCoverage.php:1367
 #: templates/control_auto_test_tab.html.twig
 #, php-format
 msgid "%d day"
@@ -4021,6 +4034,7 @@ msgstr[1] ""
 #: templates/accreditation_contents.html.twig
 #: templates/accreditation_form.html.twig
 #: templates/business_process_programme.html.twig
+#: templates/config/blocks/_business_process_categories.html.twig
 #: templates/crisis_room.html.twig
 #: templates/pdf/accreditation_dossier.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -4329,8 +4343,8 @@ msgid "Implementation status"
 msgstr ""
 
 #: src/AcnRequirement.php:756 src/AcnRequirement.php:834 src/AiSystem.php:581
-#: src/BusinessData.php:228 src/BusinessProcess.php:575
-#: src/BusinessProcess.php:647 src/CertificationResponse.php:248
+#: src/BusinessData.php:228 src/BusinessProcess.php:599
+#: src/BusinessProcess.php:674 src/CertificationResponse.php:248
 #: src/ComplianceEvent.php:231 src/ContinuityPlan.php:1226
 #: src/Dl125Requirement.php:567 src/Dl125Requirement.php:632
 #: src/EbiosStudy.php:649 src/GapStockReport.php:509
@@ -4533,7 +4547,7 @@ msgid "You do not have the right to import a report."
 msgstr ""
 
 #: src/AdAttackPath.php:91 src/AdSecurityAudit.php:262
-#: src/BackupCoverage.php:267 src/LogCoverage.php:216 src/MfaCoverage.php:207
+#: src/BackupCoverage.php:271 src/LogCoverage.php:216 src/MfaCoverage.php:207
 #: src/PrivilegedVault.php:212 src/ProductSbom.php:254 src/ShareAccess.php:293
 msgid "The file could not be read."
 msgstr ""
@@ -5737,7 +5751,7 @@ msgid "Evidence renewal from a watched source"
 msgstr ""
 
 #: src/AuditLog.php:251 templates/audit_log.html.twig
-#: templates/audit_programme.html.twig
+#: templates/audit_programme.html.twig templates/backup_history.html.twig
 #: templates/document_accesses_tab.html.twig templates/pdf/action_log.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
 #: templates/pdf/management_review_dossier.html.twig
@@ -5775,7 +5789,8 @@ msgid "Action"
 msgstr ""
 
 #: src/AuditLog.php:252 src/PolicyAcknowledgement.php:129
-#: templates/audit_log.html.twig
+#: templates/_backup_profiles_card.html.twig
+#: templates/_backup_profiles_list.html.twig templates/audit_log.html.twig
 #: templates/config/blocks/_oscal_profile_import.html.twig
 #: templates/configuration_compliance.html.twig
 #: templates/configuration_compliance_report.html.twig
@@ -5806,6 +5821,7 @@ msgstr ""
 #: templates/_policy_conditions_preview.html.twig
 #: templates/audit_checklist_tab.html.twig templates/audit_coverage.html.twig
 #: templates/audit_log.html.twig templates/backup_coverage.html.twig
+#: templates/backup_history.html.twig
 #: templates/configuration_compliance_report.html.twig
 #: templates/control_auto_test_tab.html.twig
 #: templates/control_test_sample.html.twig templates/control_test_tab.html.twig
@@ -5998,66 +6014,66 @@ msgstr ""
 msgid "Give an end date between today and %d days from now."
 msgstr ""
 
-#: src/BackupCoverage.php:84 src/Feature/BackupCoverageFeature.php:75
+#: src/BackupCoverage.php:88 src/Feature/BackupCoverageFeature.php:75
 msgid "Backup coverage"
 msgstr ""
 
-#: src/BackupCoverage.php:144
+#: src/BackupCoverage.php:148
 msgid "Other backup tool"
 msgstr ""
 
-#: src/BackupCoverage.php:155
+#: src/BackupCoverage.php:159
 msgid "No backup"
 msgstr ""
 
-#: src/BackupCoverage.php:159
+#: src/BackupCoverage.php:163
 msgid ""
 "No backup tool knows a successful backup of this asset (name or IP address)."
 msgstr ""
 
-#: src/BackupCoverage.php:164
+#: src/BackupCoverage.php:168
 msgid "Backup too old"
 msgstr ""
 
-#: src/BackupCoverage.php:167
+#: src/BackupCoverage.php:171
 msgid "The last successful backup is older than the maximum age allowed (RPO)."
 msgstr ""
 
-#: src/BackupCoverage.php:170
+#: src/BackupCoverage.php:174
 msgid "Last backup failed"
 msgstr ""
 
-#: src/BackupCoverage.php:174
+#: src/BackupCoverage.php:178
 msgid ""
 "The last attempt failed; the previous successful backup is still within the "
 "maximum age."
 msgstr ""
 
-#: src/BackupCoverage.php:179
+#: src/BackupCoverage.php:183
 msgid "Recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:182
+#: src/BackupCoverage.php:186
 msgid "The last successful backup is within the maximum age allowed."
 msgstr ""
 
-#: src/BackupCoverage.php:194
+#: src/BackupCoverage.php:198
 msgid "Success"
 msgstr ""
 
-#: src/BackupCoverage.php:197 src/DependencyTrack.php:927
+#: src/BackupCoverage.php:201 src/DependencyTrack.php:927
 #: src/ServerHealth.php:106 src/ZabbixMonitoring.php:139
 #: templates/server_management.html.twig
 msgid "Warning"
 msgstr ""
 
-#: src/BackupCoverage.php:199 src/ConfigurationCompliance.php:183
+#: src/BackupCoverage.php:203 src/ConfigurationCompliance.php:183
 #: src/ControlAutoTest.php:169 src/SecurityIncidentAction.php:80
 #: src/Training.php:125 templates/cloud_security.html.twig
 msgid "Failed"
 msgstr ""
 
-#: src/BackupCoverage.php:201 src/ConfigurationCompliance.php:173
+#: src/BackupCoverage.php:205 src/ConfigurationCompliance.php:173
 #: src/DiskEncryption.php:143 src/MailDomainSecurity.php:661
 #: src/PatchCompliance.php:155 src/ServerHealth.php:112
 #: src/ServerManagement.php:1075 src/SupplierPosture.php:697
@@ -6066,121 +6082,168 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: src/BackupCoverage.php:213
+#: src/BackupCoverage.php:217
 msgid "Restore tested"
 msgstr ""
 
-#: src/BackupCoverage.php:217
+#: src/BackupCoverage.php:221 src/BackupProfiles.php:115
 msgid "Restore test failed"
 msgstr ""
 
-#: src/BackupCoverage.php:220
+#: src/BackupCoverage.php:224
 msgid "Restore test too old"
 msgstr ""
 
-#: src/BackupCoverage.php:223
+#: src/BackupCoverage.php:227 src/BackupProfiles.php:107
 msgid "Restore never tested"
 msgstr ""
 
-#: src/BackupCoverage.php:235
+#: src/BackupCoverage.php:239
 msgid "RPO of the asset"
 msgstr ""
 
-#: src/BackupCoverage.php:236
+#: src/BackupCoverage.php:240
 msgid "RPO of a business process"
 msgstr ""
 
-#: src/BackupCoverage.php:237
+#: src/BackupCoverage.php:241
 msgid "Default maximum age"
 msgstr ""
 
-#: src/BackupCoverage.php:247
+#: src/BackupCoverage.php:251
 msgid "Critical assets and servers"
 msgstr ""
 
-#: src/BackupCoverage.php:248 src/LogCoverage.php:178
+#: src/BackupCoverage.php:252 src/LogCoverage.php:178
 #: src/ZabbixMonitoring.php:182
+#: templates/config/blocks/_backup_profiles.html.twig
 msgid "Critical assets only"
 msgstr ""
 
-#: src/BackupCoverage.php:249 src/LogCoverage.php:179
+#: src/BackupCoverage.php:253 src/LogCoverage.php:179
 #: src/ZabbixMonitoring.php:183
 msgid "All computers and network devices"
 msgstr ""
 
-#: src/BackupCoverage.php:257
+#: src/BackupCoverage.php:261
 msgid ""
 "The file has no column for the machine name or IP address (for example host, "
 "hostname, vm, device, client or backup-id)."
 msgstr ""
 
-#: src/BackupCoverage.php:262
+#: src/BackupCoverage.php:266
 msgid ""
 "The file has no column for the date of the backup (for example last_success, "
 "last backup, backup-time, end time or date)."
 msgstr ""
 
-#: src/BackupCoverage.php:266 src/CloudSecurity.php:244 src/LogCoverage.php:215
+#: src/BackupCoverage.php:270 src/CloudSecurity.php:244 src/LogCoverage.php:215
 #: src/LogCoverage.php:848 src/ScannerImport.php:186
 msgid "You do not have the right to import."
 msgstr ""
 
-#: src/BackupCoverage.php:278
+#: src/BackupCoverage.php:282
 msgid ""
 "Veeam is not configured: enter the address of the server, the account and "
 "its password."
 msgstr ""
 
-#: src/BackupCoverage.php:282
+#: src/BackupCoverage.php:286
 msgid ""
 "Veeam refused the account: check the user name (DOMAIN\\user) and the "
 "password."
 msgstr ""
 
-#: src/BackupCoverage.php:286
+#: src/BackupCoverage.php:290
 msgid ""
 "Access refused by Veeam: give the account at least the Veeam Backup Viewer "
 "role."
 msgstr ""
 
-#: src/BackupCoverage.php:289
+#: src/BackupCoverage.php:293
 msgid "Veeam asks to slow down: try again in a few minutes."
 msgstr ""
 
-#: src/BackupCoverage.php:291
+#: src/BackupCoverage.php:295
 msgid ""
 "The Veeam server has an internal address: an administrator must allow "
 "internal addresses in the configuration page of the plugin."
 msgstr ""
 
-#: src/BackupCoverage.php:296
+#: src/BackupCoverage.php:300
 msgid ""
 "The Veeam server could not be reached: check the address, the port (9419 by "
 "default), the network access and that its certificate is trusted by the GLPI "
 "server."
 msgstr ""
 
-#: src/BackupCoverage.php:301
+#: src/BackupCoverage.php:305
 msgid ""
 "Veeam returned too many restore points to be read at once: nothing was "
 "replaced. Import a CSV export instead."
 msgstr ""
 
-#: src/BackupCoverage.php:306
+#: src/BackupCoverage.php:310
 msgid ""
 "Veeam returned an error: check the REST API revision chosen for your version."
 msgstr ""
 
-#: src/BackupCoverage.php:309
+#: src/BackupCoverage.php:313
 msgid "Veeam returned an unexpected answer."
 msgstr ""
 
-#: src/BackupCoverage.php:869
+#: src/BackupCoverage.php:822
+#, php-format
+msgid "%d s"
+msgstr ""
+
+#: src/BackupCoverage.php:823 src/BusinessProcessRecovery.php:106
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#: src/BackupCoverage.php:825 src/BusinessProcessRecovery.php:109
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr ""
+
+#: src/BackupCoverage.php:830
+#, php-format
+msgid "%1$d d %2$d h"
+msgstr ""
+
+#: src/BackupCoverage.php:847
+#, php-format
+msgid "%s B"
+msgstr ""
+
+#: src/BackupCoverage.php:847 templates/evidence_pack.html.twig
+#: templates/pdf/evidence_pack_index.html.twig
+#, php-format
+msgid "%s MB"
+msgstr ""
+
+#: src/BackupCoverage.php:847
+#, php-format
+msgid "%s kB"
+msgstr ""
+
+#: src/BackupCoverage.php:848
+#, php-format
+msgid "%s GB"
+msgstr ""
+
+#: src/BackupCoverage.php:848
+#, php-format
+msgid "%s TB"
+msgstr ""
+
+#: src/BackupCoverage.php:1103
 msgid ""
 "Backup coverage: imports the backup exports dropped in the watched folder"
 msgstr ""
 
-#: src/BackupCoverage.php:1029 templates/_official_contact_rows.html.twig
+#: src/BackupCoverage.php:1368 templates/_official_contact_rows.html.twig
 #: templates/pdf/_official_contacts_table.html.twig
 #, php-format
 msgid "%d hour"
@@ -6188,7 +6251,7 @@ msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BackupCoverage.php:1159
+#: src/BackupCoverage.php:1535 src/BackupProfiles.php:303
 #: templates/_approved_application_evidence.html.twig
 #: templates/_data_transfer_evidence.html.twig
 #: templates/_mfa_coverage_evidence.html.twig
@@ -6200,21 +6263,22 @@ msgstr[1] ""
 msgid "Computed on %s"
 msgstr ""
 
-#: src/BackupCoverage.php:1167
+#: src/BackupCoverage.php:1543
 #, php-format
 msgid "%1$s: watched folder, file %2$s imported on %3$s"
 msgstr ""
 
-#: src/BackupCoverage.php:1177
+#: src/BackupCoverage.php:1553
 #: src/Feature/Security360MoreSourcesFeature.php:113
 msgid "Backups"
 msgstr ""
 
-#: src/BackupCoverage.php:1181 src/BackupCoverage.php:1240
+#: src/BackupCoverage.php:1557 src/BackupCoverage.php:1616
 #: src/ConfigurationCompliance.php:870 src/ExternalAttackSurface.php:1208
 #: src/MailDomainSecurity.php:810 templates/_ad_attack_path_evidence.html.twig
 #: templates/_ad_attack_paths.html.twig
 #: templates/_approved_application_evidence.html.twig
+#: templates/_backup_profiles_evidence.html.twig
 #: templates/_cloud_security_evidence.html.twig
 #: templates/_code_security_evidence.html.twig
 #: templates/_container_access_review_evidence.html.twig
@@ -6238,40 +6302,118 @@ msgstr ""
 msgid "View the details"
 msgstr ""
 
-#: src/BackupCoverage.php:1186
+#: src/BackupCoverage.php:1562
 msgid "No backup tool read yet"
 msgstr ""
 
-#: src/BackupCoverage.php:1188 src/ConfigurationCompliance.php:876
+#: src/BackupCoverage.php:1564 src/ConfigurationCompliance.php:876
 msgid "Import results"
 msgstr ""
 
-#: src/BackupCoverage.php:1199
+#: src/BackupCoverage.php:1575
 msgid "Backup coverage: not measured"
 msgstr ""
 
-#: src/BackupCoverage.php:1200
+#: src/BackupCoverage.php:1576
 #, php-format
 msgid "Recent backups: %d%%"
 msgstr ""
 
-#: src/BackupCoverage.php:1209
+#: src/BackupCoverage.php:1585
 #, php-format
 msgid "%d critical asset(s) without a recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:1218
+#: src/BackupCoverage.php:1594
 #, php-format
 msgid "%1$d asset(s) whose last backup failed, %2$d job(s) failed"
 msgstr ""
 
-#: src/BackupCoverage.php:1227
+#: src/BackupCoverage.php:1603
 msgid "Restore tests"
 msgstr ""
 
-#: src/BackupCoverage.php:1234
+#: src/BackupCoverage.php:1610
 #, php-format
 msgid "%d critical asset(s) without a recent restore test"
+msgstr ""
+
+#: src/BackupCoverage.php:1630
+#, php-format
+msgid "%1$d of %2$d recent restore test(s) with attached evidence"
+msgstr ""
+
+#: src/BackupProfiles.php:85
+msgid "Servers"
+msgstr ""
+
+#: src/BackupProfiles.php:86
+msgid "Workstations (computers that are not servers)"
+msgstr ""
+
+#: src/BackupProfiles.php:87
+msgid "Network devices"
+msgstr ""
+
+#: src/BackupProfiles.php:88
+msgid "All assets concerned"
+msgstr ""
+
+#: src/BackupProfiles.php:99
+msgid "No successful backup"
+msgstr ""
+
+#: src/BackupProfiles.php:103
+msgid "Backups less frequent than the profile"
+msgstr ""
+
+#: src/BackupProfiles.php:111
+msgid "Restore test older than the profile"
+msgstr ""
+
+#: src/BackupProfiles.php:156
+#, php-format
+msgid "type %s"
+msgstr ""
+
+#: src/BackupProfiles.php:161
+msgid "critical only"
+msgstr ""
+
+#: src/BackupProfiles.php:164
+#, php-format
+msgid "Successful backup at least every %s"
+msgstr ""
+
+#: src/BackupProfiles.php:170
+#, php-format
+msgid "Restore test every %d month"
+msgid_plural "Restore test every %d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/BackupProfiles.php:181
+#, php-format
+msgid "Retention %d day"
+msgid_plural "Retention %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/BackupProfiles.php:187
+#, php-format
+msgid "%d copy"
+msgid_plural "%d copies"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/BackupProfiles.php:192
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Offsite, offline or immutable copy"
+msgstr ""
+
+#: src/BackupProfiles.php:195
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Encrypted backups"
 msgstr ""
 
 #: src/BreachExposure.php:63 src/Services/Policy/PolicyConditions.php:104
@@ -6497,98 +6639,98 @@ msgstr ""
 msgid "The business process name is required."
 msgstr ""
 
-#: src/BusinessProcess.php:207
+#: src/BusinessProcess.php:213
 msgid "Reminds business impact analyses to review and recovery tests due"
 msgstr ""
 
-#: src/BusinessProcess.php:223
+#: src/BusinessProcess.php:229
 #, php-format
 msgid "%d BIA reminder(s), %d recovery test reminder(s)."
 msgstr ""
 
-#: src/BusinessProcess.php:377
+#: src/BusinessProcess.php:383
 msgid "No impact assessed yet: fill in the business impact analysis."
 msgstr ""
 
-#: src/BusinessProcess.php:378
+#: src/BusinessProcess.php:384
 msgid "Maximum tolerable period of disruption (MTPD) not set."
 msgstr ""
 
-#: src/BusinessProcess.php:379
+#: src/BusinessProcess.php:385
 msgid "Recovery time objective (RTO) not set."
 msgstr ""
 
-#: src/BusinessProcess.php:381
+#: src/BusinessProcess.php:387
 msgid "The RTO is longer than the maximum tolerable period of disruption."
 msgstr ""
 
-#: src/BusinessProcess.php:385
+#: src/BusinessProcess.php:391
 msgid ""
 "The maximum tolerable period of disruption is longer than the duration from "
 "which the impact becomes serious."
 msgstr ""
 
-#: src/BusinessProcess.php:390
+#: src/BusinessProcess.php:396
 msgid "The RPO is longer than the maximum tolerable period of disruption."
 msgstr ""
 
-#: src/BusinessProcess.php:394
+#: src/BusinessProcess.php:400
 msgid ""
 "An impact decreases when the disruption lasts longer: check the analysis."
 msgstr ""
 
-#: src/BusinessProcess.php:397
+#: src/BusinessProcess.php:403
 msgid "Recovers more slowly than the process requires (RTO)"
 msgstr ""
 
-#: src/BusinessProcess.php:398
+#: src/BusinessProcess.php:404
 msgid "May lose more data than the process accepts (RPO)"
 msgstr ""
 
-#: src/BusinessProcess.php:399
+#: src/BusinessProcess.php:405
 msgid "No RTO set on this item (C/I/A classification tab)"
 msgstr ""
 
-#: src/BusinessProcess.php:400
+#: src/BusinessProcess.php:406
 msgid "No RTO set on this process"
 msgstr ""
 
-#: src/BusinessProcess.php:403
+#: src/BusinessProcess.php:409
 msgid "The recovery time measured at the last test exceeds the RTO."
 msgstr ""
 
-#: src/BusinessProcess.php:408
+#: src/BusinessProcess.php:414
 msgid "The data loss measured at the last test exceeds the RPO."
 msgstr ""
 
-#: src/BusinessProcess.php:412
+#: src/BusinessProcess.php:418
 msgid ""
 "No recovery strategy described (degraded mode, backup solution or procedure)."
 msgstr ""
 
-#: src/BusinessProcess.php:416
+#: src/BusinessProcess.php:422
 msgid ""
 "Recovery never tested: record the time measured during a test or a crisis "
 "exercise."
 msgstr ""
 
-#: src/BusinessProcess.php:540
+#: src/BusinessProcess.php:562
 #, php-format
 msgid "Business continuity plan: %s"
 msgstr ""
 
-#: src/BusinessProcess.php:541
+#: src/BusinessProcess.php:563
 msgid "Business continuity plan"
 msgstr ""
 
-#: src/BusinessProcess.php:543 src/Cartography.php:394
+#: src/BusinessProcess.php:565 src/Cartography.php:394
 #: src/ContinuityPlan.php:1169 templates/pdf/action_log.html.twig
 #: templates/pdf/remediation_plan.html.twig
 #, php-format
 msgid "Generated on %1$s by %2$s"
 msgstr ""
 
-#: src/BusinessProcess.php:576 src/BusinessProcess.php:655
+#: src/BusinessProcess.php:600 src/BusinessProcess.php:682
 #: src/NotificationTargetBusinessProcess.php:165
 #: templates/business_process_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -6596,7 +6738,7 @@ msgstr ""
 msgid "Business criticality"
 msgstr ""
 
-#: src/BusinessProcess.php:577 src/BusinessProcess.php:659
+#: src/BusinessProcess.php:602 src/BusinessProcess.php:686
 #: templates/business_process_form.html.twig
 #: templates/continuity_plan_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -6608,27 +6750,27 @@ msgstr ""
 msgid "MTPD"
 msgstr ""
 
-#: src/BusinessProcess.php:580 src/BusinessProcess.php:672
+#: src/BusinessProcess.php:605 src/BusinessProcess.php:699
 #: src/NotificationTargetBusinessProcess.php:168
 #: templates/business_process_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 msgid "Last business impact analysis"
 msgstr ""
 
-#: src/BusinessProcess.php:583
+#: src/BusinessProcess.php:609
 #, php-format
 msgid "Worst impact after %s"
 msgstr ""
 
-#: src/BusinessProcess.php:585 src/ImpactAnalysis.php:271
+#: src/BusinessProcess.php:611 src/ImpactAnalysis.php:271
 msgid "Depends on"
 msgstr ""
 
-#: src/BusinessProcess.php:586
+#: src/BusinessProcess.php:612
 msgid "Items not meeting the objectives"
 msgstr ""
 
-#: src/BusinessProcess.php:587 templates/control_blockers.html.twig
+#: src/BusinessProcess.php:613 templates/control_blockers.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/policy_coverage.html.twig
 #: templates/tabs/business_data_items.html.twig
@@ -6638,29 +6780,37 @@ msgstr ""
 msgid "Consistency checks"
 msgstr ""
 
-#: src/BusinessProcess.php:588 src/NotificationTargetBusinessProcess.php:170
+#: src/BusinessProcess.php:614 src/NotificationTargetBusinessProcess.php:170
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery time measured at the last test"
 msgstr ""
 
-#: src/BusinessProcess.php:685
+#: src/BusinessProcess.php:712
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Degraded mode"
 msgstr ""
 
-#: src/BusinessProcess.php:689
+#: src/BusinessProcess.php:716
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Backup solution"
 msgstr ""
 
-#: src/BusinessProcess.php:693
+#: src/BusinessProcess.php:720
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery procedure"
 msgstr ""
+
+#: src/BusinessProcessCategory.php:51 templates/backup_coverage.html.twig
+#: templates/business_process_form.html.twig
+#: templates/config/blocks/_business_process_categories.html.twig
+msgid "Business process category"
+msgid_plural "Business process categories"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/BusinessProcessItem.php:50
 msgid "Dependencies"
@@ -6693,51 +6843,41 @@ msgstr ""
 msgid "This process is already linked."
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:74
+#: src/BusinessProcessRecovery.php:84
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery test"
 msgid_plural "Recovery tests"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BusinessProcessRecovery.php:96
-#, php-format
-msgid "%d min"
-msgstr ""
-
-#: src/BusinessProcessRecovery.php:99
-#, php-format
-msgid "%1$d h %2$02d min"
-msgstr ""
-
-#: src/BusinessProcessRecovery.php:112
+#: src/BusinessProcessRecovery.php:122
 msgid "Tabletop exercise"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:113
+#: src/BusinessProcessRecovery.php:123
 msgid "Functional exercise"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:114
+#: src/BusinessProcessRecovery.php:124
 msgid "Technical restore test"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:115
+#: src/BusinessProcessRecovery.php:125
 msgid "Full-scale exercise"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:316
+#: src/BusinessProcessRecovery.php:326
 #, php-format
 msgid "Crisis team: %s"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:658
+#: src/BusinessProcessRecovery.php:672
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery strategy"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:704 src/CalibrationPlan.php:780
+#: src/BusinessProcessRecovery.php:723 src/CalibrationPlan.php:780
 #: src/DataSubjectRequest.php:115 src/WhistleblowReport.php:163
 #: templates/_crisis_review.html.twig templates/acn_register.html.twig
 #: templates/audit_programme.html.twig templates/crisis_room.html.twig
@@ -6758,7 +6898,7 @@ msgstr ""
 msgid "Overdue"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:707 src/CalibrationPlan.php:781
+#: src/BusinessProcessRecovery.php:726 src/CalibrationPlan.php:781
 #: src/ControlTest.php:200 src/NotificationTargetBusinessProcess.php:133
 #: src/NotificationTargetControl.php:127 src/WhistleblowReport.php:159
 #: templates/itil_regulatory_section.html.twig templates/my_space.html.twig
@@ -6766,7 +6906,7 @@ msgstr ""
 msgid "Due soon"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:710 src/ManagementReview.php:94
+#: src/BusinessProcessRecovery.php:729 src/ManagementReview.php:94
 #: src/ManagementReview.php:473 src/ManagementReviewAction.php:61
 #: src/RiskTreatmentAction.php:243 src/RiskTreatmentAction.php:350
 #: templates/audit_programme.html.twig templates/control_list_header.html.twig
@@ -6774,24 +6914,33 @@ msgstr ""
 msgid "Planned"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:713
+#: src/BusinessProcessRecovery.php:732
 msgid "Not scheduled"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:727 src/ContinuityPlanTesting.php:65
+#: src/BusinessProcessRecovery.php:746 src/ContinuityPlanTesting.php:65
 msgid "Objectives met"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:730 src/ContinuityPlanTesting.php:71
+#: src/BusinessProcessRecovery.php:749 src/ContinuityPlanTesting.php:71
 msgid "Objectives missed"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:733
+#: src/BusinessProcessRecovery.php:752
 msgid "Not tested"
 msgstr ""
 
-#: src/BusinessProcessRecovery.php:750
+#: src/BusinessProcessRecovery.php:769
 msgid "Enter the measured recovery time, in minutes."
+msgstr ""
+
+#: src/BusinessProcessRecovery.php:893
+msgid "You are not allowed to add evidence to this recovery test."
+msgstr ""
+
+#: src/BusinessProcessRecovery.php:911
+#, php-format
+msgid "Evidence of the recovery test of %1$s: %2$s"
 msgstr ""
 
 #: src/BusinessProcessRisk.php:222
@@ -8017,6 +8166,8 @@ msgstr ""
 #: templates/pdf/physical_security_report.html.twig
 #: templates/physical_security_checklist_tab.html.twig
 #: templates/questionnaire_answer_form.html.twig
+#: templates/tabs/business_process_recovery.html.twig
+#: templates/tabs/item_business_processes.html.twig
 #: templates/tabs/supplier_evaluation_answers.html.twig
 msgid "Evidence"
 msgstr ""
@@ -8547,7 +8698,11 @@ msgstr ""
 msgid "Audit programme settings saved."
 msgstr ""
 
-#: src/Config/Block/BackupSettingsBlock.php:96
+#: src/Config/Block/BackupProfilesBlock.php:112
+msgid "Backup profiles saved."
+msgstr ""
+
+#: src/Config/Block/BackupSettingsBlock.php:101
 msgid "Backup settings saved."
 msgstr ""
 
@@ -8609,6 +8764,25 @@ msgstr ""
 
 #: src/Config/Block/BitwardenConnectorBlock.php:155
 msgid "Self-hosted Bitwarden server"
+msgstr ""
+
+#: src/Config/Block/BusinessProcessCategoryBlock.php:138
+msgid "The category name is required."
+msgstr ""
+
+#: src/Config/Block/BusinessProcessCategoryBlock.php:163
+#, php-format
+msgid "Business process category \"%s\" added."
+msgstr ""
+
+#: src/Config/Block/BusinessProcessCategoryBlock.php:199
+#, php-format
+msgid "Business process category \"%s\" saved."
+msgstr ""
+
+#: src/Config/Block/BusinessProcessCategoryBlock.php:221
+#, php-format
+msgid "Business process category \"%s\" deleted."
 msgstr ""
 
 #: src/Config/Block/CertificationReadinessBlock.php:76
@@ -14348,6 +14522,7 @@ msgid "End of support of software, systems and firmwares (endoflife.date)"
 msgstr ""
 
 #: src/EndOfLife.php:644 src/HardwareWarranty.php:436
+#: templates/_backup_profiles_card.html.twig
 #: templates/backup_coverage.html.twig templates/log_coverage.html.twig
 #: templates/park_hardware_warranty.html.twig templates/uptime_kuma.html.twig
 #: templates/zabbix_item_tab.html.twig templates/zabbix_monitoring.html.twig
@@ -15127,6 +15302,11 @@ msgstr ""
 
 #: src/Feature/BackupCoverageFeature.php:62
 msgid "Critical assets without a recent backup (%)"
+msgstr ""
+
+#: src/Feature/BackupProfilesFeature.php:32
+#: templates/_backup_profiles_card.html.twig
+msgid "Expected backup profiles"
 msgstr ""
 
 #: src/Feature/BusinessDataFeature.php:54
@@ -16399,12 +16579,12 @@ msgstr ""
 msgid "%1$s: last success on %2$s."
 msgstr ""
 
-#: src/Feature/Security360MoreSourcesFeature.php:521
+#: src/Feature/Security360MoreSourcesFeature.php:522
 #, php-format
 msgid "%1$s: last event on %2$s."
 msgstr ""
 
-#: src/Feature/Security360MoreSourcesFeature.php:527
+#: src/Feature/Security360MoreSourcesFeature.php:528
 #, php-format
 msgid "Platforms: %s"
 msgstr ""
@@ -18405,6 +18585,7 @@ msgstr ""
 
 #: src/MaturityCampaign.php:327
 #: src/NotificationTargetPersonnelCompliance.php:98
+#: templates/_backup_profiles_card.html.twig
 #: templates/consistency_check.html.twig
 #: templates/framework_assessment.html.twig templates/mfa_coverage.html.twig
 #: templates/pdf/competence_report.html.twig
@@ -28813,6 +28994,7 @@ msgid "Regulatory notification deadlines at risk"
 msgstr ""
 
 #: src/Services/Dashboard/SecurityIncidentCardProvider.php:467
+#: templates/_backup_profiles_list.html.twig
 msgid "Declared"
 msgstr ""
 
@@ -32165,6 +32347,104 @@ msgstr ""
 msgid "The certification body is a GLPI supplier (Management > Suppliers)."
 msgstr ""
 
+#: templates/_backup_profile_badge.html.twig
+msgid "Meets its profile"
+msgstr ""
+
+#: templates/_backup_profile_badge.html.twig
+#, php-format
+msgid "Profile: %s"
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+#: templates/backup_coverage.html.twig templates/log_coverage.html.twig
+#: templates/zabbix_monitoring.html.twig
+#, php-format
+msgid "%1$d assets: the first %2$d are shown, gaps first."
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+#: templates/_backup_profiles_evidence.html.twig
+#, php-format
+msgid "%d asset does not meet its profile"
+msgid_plural "%d assets do not meet their profile"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_backup_profiles_card.html.twig
+#: templates/_backup_profiles_evidence.html.twig
+#, php-format
+msgid "%d asset meets its profile"
+msgid_plural "%d assets meet their profile"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_backup_profiles_card.html.twig
+#: templates/_backup_profiles_evidence.html.twig
+#, php-format
+msgid "%d asset without a profile"
+msgid_plural "%d assets without a profile"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_backup_profiles_card.html.twig
+msgid "Assets that do not meet their profile"
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+msgid "Change the profiles"
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+#: templates/_backup_profiles_evidence.html.twig
+msgid "Define the profiles"
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+msgid ""
+"Gaps to a profile do not change the state of the asset, the coverage rate "
+"nor the key risk indicator, which still depend on the RPO. Retention, copies "
+"and encryption are declared: GLPI cannot check them."
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+#, php-format
+msgid "Last success %1$s ago, expected every %2$s"
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+msgid ""
+"No backup profile yet. A profile writes down your backup policy for a type "
+"of asset (for example: critical servers backed up every 24 hours, restore "
+"test every 6 months); the assets that do not meet it are then listed here."
+msgstr ""
+
+#: templates/_backup_profiles_card.html.twig
+msgid ""
+"No profile targets these assets: add a profile for their type, or one for "
+"all assets."
+msgstr ""
+
+#: templates/_backup_profiles_evidence.html.twig
+msgid ""
+"No backup profile defined: the backup policy by type of asset is not written "
+"down in GLPI."
+msgstr ""
+
+#: templates/_backup_profiles_list.html.twig
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Assets targeted"
+msgstr ""
+
+#: templates/_backup_profiles_list.html.twig
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Checked by GLPI"
+msgstr ""
+
+#: templates/_backup_profiles_list.html.twig
+msgid "Declared: GLPI cannot check it"
+msgstr ""
+
 #: templates/_cartography_map.html.twig
 #, php-format
 msgid "%d application flow"
@@ -32888,6 +33168,7 @@ msgstr ""
 #: templates/certification_sampling_tab.html.twig
 #: templates/config/_virtualization_connection_form.html.twig
 #: templates/config/blocks/_attack_surface.html.twig
+#: templates/config/blocks/_backup_profiles.html.twig
 #: templates/config/blocks/_backup_settings.html.twig
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_dora_register.html.twig
@@ -34664,6 +34945,7 @@ msgid "Summary by email"
 msgstr ""
 
 #: templates/_personal_digest_preference.html.twig
+#: templates/config/blocks/_backup_profiles.html.twig
 #: templates/config/blocks/_disk_encryption.html.twig
 #: templates/config/blocks/_license_watch.html.twig
 #: templates/config/blocks/_log_coverage.html.twig
@@ -39534,12 +39816,6 @@ msgid ""
 msgstr ""
 
 #: templates/backup_coverage.html.twig templates/log_coverage.html.twig
-#: templates/zabbix_monitoring.html.twig
-#, php-format
-msgid "%1$d assets: the first %2$d are shown, gaps first."
-msgstr ""
-
-#: templates/backup_coverage.html.twig templates/log_coverage.html.twig
 #, php-format
 msgid "%d asset concerned"
 msgid_plural "%d assets concerned"
@@ -39572,6 +39848,20 @@ msgid ""
 msgstr ""
 
 #: templates/backup_coverage.html.twig
+msgid ""
+"An asset counts in the category of each business process that uses it "
+"(Dependencies tab of the process)."
+msgstr ""
+
+#: templates/backup_coverage.html.twig
+#: templates/config/blocks/_backup_settings.html.twig
+#: templates/config/blocks/_log_coverage.html.twig
+#: templates/config/blocks/_zabbix_connector.html.twig
+#: templates/waiver_form.html.twig
+msgid "Assets concerned"
+msgstr ""
+
+#: templates/backup_coverage.html.twig
 msgid "Assets concerned with a recent backup"
 msgstr ""
 
@@ -39591,7 +39881,7 @@ msgstr ""
 msgid "Backup jobs"
 msgstr ""
 
-#: templates/backup_coverage.html.twig
+#: templates/backup_coverage.html.twig templates/backup_history.html.twig
 #: templates/config/blocks/_backup_watch.html.twig
 msgid "Backup tool"
 msgstr ""
@@ -39600,7 +39890,8 @@ msgstr ""
 msgid "Backup tools"
 msgstr ""
 
-#: templates/backup_coverage.html.twig templates/mfa_coverage.html.twig
+#: templates/backup_coverage.html.twig templates/backup_history.html.twig
+#: templates/mfa_coverage.html.twig
 msgid "Change the settings"
 msgstr ""
 
@@ -39635,6 +39926,10 @@ msgid "Configured"
 msgstr ""
 
 #: templates/backup_coverage.html.twig
+msgid "Coverage by business process category"
+msgstr ""
+
+#: templates/backup_coverage.html.twig
 msgid "Critical assets without a recent backup"
 msgstr ""
 
@@ -39663,12 +39958,20 @@ msgid ""
 "addresses, jobs, dates and results are kept, never the content of a backup."
 msgstr ""
 
+#: templates/backup_coverage.html.twig templates/backup_history.html.twig
+#: templates/config/blocks/_backup_settings.html.twig
+#, php-format
+msgid "History kept %d day"
+msgid_plural "History kept %d days"
+msgstr[0] ""
+msgstr[1] ""
+
 #: templates/backup_coverage.html.twig
 #: templates/configuration_compliance.html.twig
 msgid "Import the folder now"
 msgstr ""
 
-#: templates/backup_coverage.html.twig
+#: templates/backup_coverage.html.twig templates/backup_history.html.twig
 msgid "Job"
 msgstr ""
 
@@ -39728,6 +40031,10 @@ msgid ""
 "tool to measure the coverage."
 msgstr ""
 
+#: templates/backup_coverage.html.twig
+msgid "No category or no business process"
+msgstr ""
+
 #: templates/backup_coverage.html.twig templates/code_security.html.twig
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_code_hosting_connector.html.twig
@@ -39767,7 +40074,8 @@ msgstr ""
 msgid "Read Veeam Backup & Replication directly"
 msgstr ""
 
-#: templates/backup_coverage.html.twig templates/log_coverage.html.twig
+#: templates/backup_coverage.html.twig templates/backup_history.html.twig
+#: templates/log_coverage.html.twig
 msgid "Read directly"
 msgstr ""
 
@@ -39804,6 +40112,17 @@ msgid ""
 "tested, to prove that its backup can be restored."
 msgstr ""
 
+#: templates/backup_coverage.html.twig
+msgid "Run history"
+msgstr ""
+
+#: templates/backup_coverage.html.twig
+msgid ""
+"Run history: each import also keeps one line per run (start time, duration "
+"and size when the file has them, for example start time, duration, size or "
+"transferred). Importing the same file again adds nothing."
+msgstr ""
+
 #: templates/backup_coverage.html.twig templates/code_security.html.twig
 #: templates/endpoint_compliance.html.twig
 #: templates/mail_domain_security.html.twig templates/mfa_coverage.html.twig
@@ -39836,7 +40155,7 @@ msgid ""
 "configuration."
 msgstr ""
 
-#: templates/backup_coverage.html.twig
+#: templates/backup_coverage.html.twig templates/backup_history.html.twig
 #: templates/configuration_compliance.html.twig
 msgid "Watched folder"
 msgstr ""
@@ -39855,6 +40174,53 @@ msgstr ""
 #: templates/backup_coverage.html.twig
 #: templates/config/blocks/_backup_settings.html.twig
 msgid "Which assets must be backed up, and how often?"
+msgstr ""
+
+#: templates/backup_history.html.twig
+msgid "Back to the backup coverage"
+msgstr ""
+
+#: templates/backup_history.html.twig
+msgid "Backup history"
+msgstr ""
+
+#: templates/backup_history.html.twig templates/crisis_exercises.html.twig
+#: templates/crisis_room.html.twig
+#: templates/pdf/crisis_exercise_report.html.twig
+#: templates/zabbix_item_tab.html.twig templates/zabbix_monitoring.html.twig
+msgid "Duration"
+msgstr ""
+
+#: templates/backup_history.html.twig
+msgid ""
+"Each import (CSV file, watched folder or reading of Veeam) adds its runs "
+"here; importing the same file again adds nothing. The state of the asset "
+"still comes from its last known backup."
+msgstr ""
+
+#: templates/backup_history.html.twig
+msgid ""
+"No backup run known for this asset yet: import an export of your backup "
+"tool, or read Veeam."
+msgstr ""
+
+#: templates/backup_history.html.twig
+#, php-format
+msgid "Only the %d most recent runs are shown."
+msgstr ""
+
+#: templates/backup_history.html.twig
+#: templates/tabs/incident_evidence.html.twig
+msgid "Size"
+msgstr ""
+
+#: templates/backup_history.html.twig
+#, php-format
+msgid "Started on %s"
+msgstr ""
+
+#: templates/backup_history.html.twig
+msgid "This asset was not found or you are not allowed to see it."
 msgstr ""
 
 #: templates/breach_exposure_form.html.twig
@@ -39936,6 +40302,13 @@ msgstr ""
 msgid ""
 "Maximum tolerable period of disruption: beyond it, the impact is no longer "
 "acceptable."
+msgstr ""
+
+#: templates/business_process_form.html.twig
+msgid ""
+"Optional. Groups the processes in the business continuity plan and the "
+"backup coverage. The list is set in Setup > Plugins > GRC Manager, \"Risks "
+"and incidents\" tab."
 msgstr ""
 
 #: templates/business_process_form.html.twig
@@ -41979,21 +42352,72 @@ msgid ""
 "right."
 msgstr ""
 
-#: templates/config/blocks/_backup_settings.html.twig
-#: templates/config/blocks/_log_coverage.html.twig
-#: templates/config/blocks/_zabbix_connector.html.twig
-#: templates/waiver_form.html.twig
-msgid "Assets concerned"
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid ""
+"A profile writes down your backup policy (control A.8.13) for a type of "
+"asset: for example, critical servers backed up every 24 hours with a restore "
+"test every 6 months. The backup coverage page then shows the assets that do "
+"not meet their profile. Frequency and restore tests are checked; retention, "
+"copies and encryption are only declared. Each asset follows the most precise "
+"profile that targets it (computer type, then family, then critical assets "
+"only). The main state of the assets and the key risk indicator do not "
+"change: they still depend on the RPO."
 msgstr ""
 
-#: templates/config/blocks/_backup_settings.html.twig
-msgid "Default maximum age (hours)"
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "A successful backup at least every (hours)"
 msgstr ""
 
-#: templates/config/blocks/_backup_settings.html.twig
-msgid "Restore test expected every (months)"
+#: templates/config/blocks/_backup_profiles.html.twig
+#: templates/policy_acknowledgement_tab.html.twig
+msgid "Add a profile"
 msgstr ""
 
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Any type"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Computer type (optional)"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Declared (GLPI cannot check them)"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Delete this profile"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Expected backup profiles by type of asset"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Fill in the name to create the profile; leave it empty to add nothing."
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "For example: Critical servers"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "No backup profile defined yet."
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Number of copies (0 = not stated)"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Profile name"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Restore test every (months, 0 = not expected)"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
 #: templates/config/blocks/_backup_settings.html.twig
 #: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/config/blocks/_log_api_connector.html.twig
@@ -42006,6 +42430,29 @@ msgstr ""
 #: templates/config/blocks/_zabbix_connector.html.twig
 #, php-format
 msgid "Results in the menu: %s"
+msgstr ""
+
+#: templates/config/blocks/_backup_profiles.html.twig
+msgid "Retention (days, 0 = not stated)"
+msgstr ""
+
+#: templates/config/blocks/_backup_settings.html.twig
+msgid "Default maximum age (hours)"
+msgstr ""
+
+#: templates/config/blocks/_backup_settings.html.twig
+msgid ""
+"Each import keeps one line per backup run, shown in the history of the "
+"asset. Older runs are deleted after each import and by the automatic action "
+"of the watched folder."
+msgstr ""
+
+#: templates/config/blocks/_backup_settings.html.twig
+msgid "Keep the run history (days)"
+msgstr ""
+
+#: templates/config/blocks/_backup_settings.html.twig
+msgid "Restore test expected every (months)"
 msgstr ""
 
 #: templates/config/blocks/_backup_watch.html.twig
@@ -42259,6 +42706,25 @@ msgstr ""
 
 #: templates/config/blocks/_breach_monitoring.html.twig
 msgid "XposedOrNot domain API key (optional)"
+msgstr ""
+
+#: templates/config/blocks/_business_process_categories.html.twig
+msgid "Delete this category? Its business processes will have no category."
+msgstr ""
+
+#: templates/config/blocks/_business_process_categories.html.twig
+msgid "New category"
+msgstr ""
+
+#: templates/config/blocks/_business_process_categories.html.twig
+msgid "No category yet."
+msgstr ""
+
+#: templates/config/blocks/_business_process_categories.html.twig
+msgid ""
+"Optional categories (for example core, support or management processes) to "
+"group the business processes in their list, in the business continuity plan "
+"and in the backup coverage. Choose the category on each process."
 msgstr ""
 
 #: templates/config/blocks/_calendar_token.html.twig
@@ -48897,12 +49363,6 @@ msgstr ""
 msgid "Average reaction time"
 msgstr ""
 
-#: templates/crisis_exercises.html.twig templates/crisis_room.html.twig
-#: templates/pdf/crisis_exercise_report.html.twig
-#: templates/zabbix_item_tab.html.twig templates/zabbix_monitoring.html.twig
-msgid "Duration"
-msgstr ""
-
 #: templates/crisis_exercises.html.twig
 msgid "Evaluated when the exercise is finished; they appear in the report."
 msgstr ""
@@ -51280,12 +51740,6 @@ msgid "%d over the size limit"
 msgstr ""
 
 #: templates/evidence_pack.html.twig
-#: templates/pdf/evidence_pack_index.html.twig
-#, php-format
-msgid "%s MB"
-msgstr ""
-
-#: templates/evidence_pack.html.twig
 msgid "Archived evidence packs"
 msgstr ""
 
@@ -51485,6 +51939,7 @@ msgid ""
 msgstr ""
 
 #: templates/framework_assessment.html.twig
+#: templates/tabs/business_process_recovery.html.twig
 msgid "No evidence"
 msgstr ""
 
@@ -55262,6 +55717,10 @@ msgid "No business process you can see."
 msgstr ""
 
 #: templates/pdf/business_continuity_report.html.twig
+msgid "No category"
+msgstr ""
+
+#: templates/pdf/business_continuity_report.html.twig
 msgid "No dependency you can see."
 msgstr ""
 
@@ -57312,10 +57771,6 @@ msgstr ""
 #: templates/policy_acknowledgement_tab.html.twig
 #: templates/tabs/crisis_message_recipients.html.twig
 msgid "Add a group"
-msgstr ""
-
-#: templates/policy_acknowledgement_tab.html.twig
-msgid "Add a profile"
 msgstr ""
 
 #: templates/policy_acknowledgement_tab.html.twig
@@ -63256,6 +63711,14 @@ msgid "Above the objectives of the item tested"
 msgstr ""
 
 #: templates/tabs/business_process_recovery.html.twig
+msgid "Attach"
+msgstr ""
+
+#: templates/tabs/business_process_recovery.html.twig
+msgid "Attach evidence"
+msgstr ""
+
+#: templates/tabs/business_process_recovery.html.twig
 msgid "Backup site, standby system, alternative supplier…"
 msgstr ""
 
@@ -63271,6 +63734,10 @@ msgstr ""
 #: templates/tabs/business_process_recovery.html.twig
 #, php-format
 msgid "Every %d months (frequency set on this process)."
+msgstr ""
+
+#: templates/tabs/business_process_recovery.html.twig
+msgid "Evidence (optional)"
 msgstr ""
 
 #: templates/tabs/business_process_recovery.html.twig
@@ -63301,7 +63768,23 @@ msgid "None (test outside an exercise)"
 msgstr ""
 
 #: templates/tabs/business_process_recovery.html.twig
+msgid "Remove this evidence"
+msgstr ""
+
+#: templates/tabs/business_process_recovery.html.twig
+msgid ""
+"Remove this evidence? The document is deleted unless it is attached "
+"elsewhere."
+msgstr ""
+
+#: templates/tabs/business_process_recovery.html.twig
 msgid "Remove this recovery test?"
+msgstr ""
+
+#: templates/tabs/business_process_recovery.html.twig
+msgid ""
+"Screenshot or restore log, kept in the GLPI documents and readable only by "
+"those who can see this process."
 msgstr ""
 
 #: templates/tabs/business_process_recovery.html.twig
@@ -64292,10 +64775,6 @@ msgstr ""
 
 #: templates/tabs/incident_evidence.html.twig
 msgid "Removed from the incident"
-msgstr ""
-
-#: templates/tabs/incident_evidence.html.twig
-msgid "Size"
 msgstr ""
 
 #: templates/tabs/incident_evidence.html.twig
