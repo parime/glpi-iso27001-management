@@ -30,6 +30,8 @@ use Session;
  */
 final class StartChecklistBlock extends ConfigBlock
 {
+    public const ANCHOR = 'grc-start-checklist';
+
     public static function tab(): string
     {
         return 'general';
@@ -47,7 +49,7 @@ final class StartChecklistBlock extends ConfigBlock
 
     public static function anchors(): array
     {
-        return ['grc-start-checklist'];
+        return [self::ANCHOR];
     }
 
     /** Réservée à qui peut modifier la configuration du plugin : c'est sa liste de mise en route. */
@@ -58,6 +60,10 @@ final class StartChecklistBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['start_checklist' => StartChecklist::build()];
+        // Issue #1568 : la première étape reprend les cases du réglage « Normes actives ».
+        $standards = ActiveStandardsBlock::data()['active_standards'];
+        $standards['from_checklist'] = ActiveStandardsBlock::FROM_CHECKLIST;
+
+        return ['start_checklist' => StartChecklist::build(), 'active_standards' => $standards];
     }
 }
