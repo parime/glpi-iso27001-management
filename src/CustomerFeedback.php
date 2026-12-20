@@ -21,13 +21,12 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use Document_Item;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\CustomerFeedbackBase;
 use GlpiPlugin\Grcmanager\Install\CustomerFeedbackTables;
 use GlpiPlugin\Grcmanager\Services\Quality\CustomerFeedbackRules as Rules;
-use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use Html;
 use Log;
 use Session;
@@ -55,6 +54,7 @@ use TicketSatisfaction;
 class CustomerFeedback extends CustomerFeedbackBase
 {
     use Iso9001ScopedTrait;
+    use QualityRegisterTrait;
 
     public const RIGHTNAME = SectionRights::QUALITY;
 
@@ -136,24 +136,19 @@ class CustomerFeedback extends CustomerFeedbackBase
     // Saisie
     // ------------------------------------------------------------------
 
-    public function prepareInputForAdd($input)
+    /** Saisi par et origine ne changent pas après la création. */
+    protected static function fixedFields(): array
     {
-        $input = $this->checkInput(is_array($input) ? $input : [], true);
-        if ($input === false) {
-            return false;
-        }
-        $input['users_id'] = (int) Session::getLoginUserID();
-
-        return $input;
+        return ['users_id', 'origin'];
     }
 
-    public function prepareInputForUpdate($input)
+    protected static function selectChoices(): array
     {
-        $input = is_array($input) ? $input : [];
-        // Saisi par et origine ne changent pas après la création.
-        unset($input['users_id'], $input['origin']);
-
-        return $this->checkInput($input, false);
+        return [
+            'status'        => self::statusLabels(),
+            'feedback_type' => self::typeLabels(),
+            'origin'        => self::originLabels(),
+        ];
     }
 
     /**
@@ -186,18 +181,10 @@ class CustomerFeedback extends CustomerFeedbackBase
             return self::refuse($error);
         }
 
-        $ticketId = (int) ($input['tickets_id'] ?? 0);
-        if (
-            $ticketId > 0 && $ticketId !== (int) ($this->fields['tickets_id'] ?? 0)
-            && FormPreset::readableId(Ticket::class, $ticketId) === 0
-        ) {
+        if ($this->linksUnreadable($input, 'tickets_id', Ticket::class)) {
             return self::refuse(__('Choose a ticket you can view.', 'grcmanager'));
         }
-        $ncId = (int) ($input['nonconformities_id'] ?? 0);
-        if (
-            $ncId > 0 && $ncId !== (int) ($this->fields['nonconformities_id'] ?? 0)
-            && FormPreset::readableId(Nonconformity::class, $ncId) === 0
-        ) {
+        if ($this->linksUnreadable($input, 'nonconformities_id', Nonconformity::class)) {
             return self::refuse(__('Choose a nonconformity you can view.', 'grcmanager'));
         }
 
@@ -284,26 +271,9 @@ class CustomerFeedback extends CustomerFeedbackBase
         return sprintf(__('To set this status, give %s.', 'grcmanager'), implode(', ', $labels));
     }
 
-    private static function refuse(string $message): false
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
-    }
-
     // ------------------------------------------------------------------
     // Non-conformité liée
     // ------------------------------------------------------------------
-
-    /** La session peut-elle créer la non-conformité de ce retour (une seule fois) ? */
-    public function canCreateNonconformity(): bool
-    {
-        return !$this->isNewItem()
-            && (int) ($this->fields['nonconformities_id'] ?? 0) === 0
-            && (bool) $this->can((int) $this->getID(), UPDATE)
-            && (bool) Nonconformity::canCreate()
-            && StandardRights::has(StandardRules::ISO9001);
-    }
 
     /**
      * Crée la non-conformité du retour, rattachée à ISO 9001, une seule fois, et l'y lie.
@@ -327,24 +297,11 @@ class CustomerFeedback extends CustomerFeedbackBase
         if (trim((string) $this->fields['description']) !== '') {
             $lines[] = trim((string) $this->fields['description']);
         }
-        $ncId = (int) (new Nonconformity())->add([
-            'title'                 => mb_substr(sprintf(
-                __('Customer feedback: %s', 'grcmanager'),
-                (string) $this->fields['name']
-            ), 0, 255),
-            'description'           => implode("\n", $lines),
-            'entities_id'           => (int) $this->fields['entities_id'],
-            'requirement_reference' => self::CLAUSE,
-            'severity'              => 'minor',
-            'users_id'              => (int) $this->fields['users_id_owner'],
-        ]);
-        if ($ncId <= 0) {
-            return 0;
-        }
-        ItemStandard::set(Nonconformity::class, $ncId, [StandardRules::ISO9001]);
-        $this->update(['id' => (int) $this->getID(), 'nonconformities_id' => $ncId]);
-
-        return $ncId;
+        return $this->addLinkedNonconformity(
+            sprintf(__('Customer feedback: %s', 'grcmanager'), (string) $this->fields['name']),
+            $lines,
+            (int) $this->fields['users_id_owner']
+        );
     }
 
     /** @return array{name: string, url: string}|null */
@@ -670,32 +627,6 @@ class CustomerFeedback extends CustomerFeedbackBase
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
-    }
-
-    public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
-    {
-        $choices = match ($field) {
-            'status'        => self::statusLabels(),
-            'feedback_type' => self::typeLabels(),
-            'origin'        => self::originLabels(),
-            default         => null,
-        };
-        if ($choices === null) {
-            return parent::getSpecificValueToSelect($field, $name, $values, $options);
-        }
-        $value = is_array($values) ? ($values[$field] ?? '') : $values;
-
-        return Dropdown::showFromArray($name, $choices, ['display' => false, 'value' => $value] + $options);
-    }
-
-    /** @param array{color: string, icon: string} $style */
-    private static function badge(string $label, array $style): string
-    {
-        return TemplateRenderer::getInstance()->render('@grcmanager/_badge.html.twig', [
-            'label' => $label,
-            'class' => sprintf('bg-%1$s-subtle text-%1$s-emphasis', $style['color']),
-            'icon'  => $style['icon'],
-        ]);
     }
 
     /**

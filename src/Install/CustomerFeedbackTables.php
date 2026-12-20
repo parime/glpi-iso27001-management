@@ -36,6 +36,41 @@ final class CustomerFeedbackTables implements FeatureTables
 {
     public const TABLE = 'glpi_plugin_grcmanager_customerfeedbacks';
 
+    /**
+     * Colonnes de la table : nom => définition SQL (`%u` remplacé par l'attribut de signe des clés).
+     * Décrites en tableau pour garder la requête de création courte et lisible.
+     */
+    private const COLUMNS = [
+        'id'                 => 'int %u NOT NULL AUTO_INCREMENT',
+        'entities_id'        => 'int %u NOT NULL DEFAULT 0',
+        'is_recursive'       => 'tinyint NOT NULL DEFAULT 0',
+        'name'               => "varchar(255) NOT NULL DEFAULT '' COMMENT 'Objet du retour'",
+        'feedback_type'      => "varchar(16) NOT NULL DEFAULT 'complaint' COMMENT 'Type du retour'",
+        'origin'             => "varchar(16) NOT NULL DEFAULT 'manual' COMMENT 'manual ou tickets'",
+        'customer'           => "varchar(255) NOT NULL DEFAULT '' COMMENT 'Client ou segment'",
+        'feedback_date'      => 'date DEFAULT NULL',
+        'period_start'       => "date DEFAULT NULL COMMENT 'Debut de la periode (enquete)'",
+        'surveys_sent'       => 'int %u NOT NULL DEFAULT 0',
+        'respondents'        => 'int %u NOT NULL DEFAULT 0',
+        'score'              => "decimal(4,2) DEFAULT NULL COMMENT 'Note moyenne sur 5'",
+        'tickets_id'         => "int %u NOT NULL DEFAULT 0 COMMENT 'Ticket de GLPI'",
+        'description'        => 'text',
+        'analysis'           => "text COMMENT 'Analyse et actions decidees'",
+        'users_id_owner'     => "int %u NOT NULL DEFAULT 0 COMMENT 'Responsable du suivi'",
+        'response_date'      => "date DEFAULT NULL COMMENT 'Reponse au client'",
+        'status'             => "varchar(16) NOT NULL DEFAULT 'new' COMMENT 'new, analysed, closed'",
+        'nonconformities_id' => "int %u NOT NULL DEFAULT 0 COMMENT 'Non-conformite liee'",
+        'users_id'           => "int %u NOT NULL DEFAULT 0 COMMENT 'Saisi par'",
+        'date_creation'      => 'timestamp NULL DEFAULT NULL',
+        'date_mod'           => 'timestamp NULL DEFAULT NULL',
+    ];
+
+    /** Colonnes indexées (une clé simple chacune). */
+    private const KEYS = [
+        'entities_id', 'is_recursive', 'feedback_type', 'origin', 'feedback_date', 'tickets_id',
+        'users_id_owner', 'status', 'nonconformities_id', 'users_id', 'date_creation', 'date_mod',
+    ];
+
     public static function install(string $keySign, string $charset, string $collation): void
     {
         global $DB;
@@ -43,43 +78,16 @@ final class CustomerFeedbackTables implements FeatureTables
         if ($DB->tableExists(self::TABLE)) {
             return;
         }
-        $DB->doQuery("CREATE TABLE `" . self::TABLE . "` (
-            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-            `entities_id` int {$keySign} NOT NULL DEFAULT 0,
-            `is_recursive` tinyint NOT NULL DEFAULT 0,
-            `name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Objet du retour',
-            `feedback_type` varchar(16) NOT NULL DEFAULT 'complaint' COMMENT 'survey complaint compliment suggestion',
-            `origin` varchar(16) NOT NULL DEFAULT 'manual' COMMENT 'manual, tickets (enquetes des tickets de GLPI)',
-            `customer` varchar(255) NOT NULL DEFAULT '' COMMENT 'Client ou segment de clients',
-            `feedback_date` date DEFAULT NULL,
-            `period_start` date DEFAULT NULL COMMENT 'Debut de la periode couverte (enquete)',
-            `surveys_sent` int {$keySign} NOT NULL DEFAULT 0,
-            `respondents` int {$keySign} NOT NULL DEFAULT 0,
-            `score` decimal(4,2) DEFAULT NULL COMMENT 'Note moyenne sur 5',
-            `tickets_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ticket de GLPI (facultatif)',
-            `description` text,
-            `analysis` text COMMENT 'Analyse et actions decidees',
-            `users_id_owner` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Responsable du traitement',
-            `response_date` date DEFAULT NULL COMMENT 'Reponse au client',
-            `status` varchar(16) NOT NULL DEFAULT 'new' COMMENT 'new, analysed, closed',
-            `nonconformities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Non-conformite liee',
-            `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Saisi par',
-            `date_creation` timestamp NULL DEFAULT NULL,
-            `date_mod` timestamp NULL DEFAULT NULL,
-            PRIMARY KEY (`id`),
-            KEY `entities_id` (`entities_id`),
-            KEY `is_recursive` (`is_recursive`),
-            KEY `feedback_type` (`feedback_type`),
-            KEY `origin` (`origin`),
-            KEY `feedback_date` (`feedback_date`),
-            KEY `tickets_id` (`tickets_id`),
-            KEY `users_id_owner` (`users_id_owner`),
-            KEY `status` (`status`),
-            KEY `nonconformities_id` (`nonconformities_id`),
-            KEY `users_id` (`users_id`),
-            KEY `date_creation` (`date_creation`),
-            KEY `date_mod` (`date_mod`)
-        ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        $lines = [];
+        foreach (self::COLUMNS as $column => $definition) {
+            $lines[] = '`' . $column . '` ' . str_replace('%u', $keySign, $definition);
+        }
+        $lines[] = 'PRIMARY KEY (`id`)';
+        foreach (self::KEYS as $key) {
+            $lines[] = 'KEY `' . $key . '` (`' . $key . '`)';
+        }
+        $DB->doQuery('CREATE TABLE `' . self::TABLE . "` (\n    " . implode(",\n    ", $lines)
+            . "\n) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
     }
 
     public static function migrate(Migration $migration): void
