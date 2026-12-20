@@ -19,6 +19,7 @@
    applications des entités de la personne. Lecture seule : rien n'est modifié chez GitHub ni GitLab ; les jetons
    ne sont jamais réaffichés et la valeur d'un secret exposé n'est jamais lue. #}
 {% import '@grcmanager/_code_security_macros.html.twig' as cs %}
+{% import '@grcmanager/_iac_scan_macros.html.twig' as iacm %}
 {% macro stat_card(id, icon, color, value, title, help) %}
    <div class="col-sm-6 col-lg"><div class="card card-sm h-100"><div class="card-body">
       <div class="d-flex align-items-center">
@@ -46,6 +47,7 @@
          <i class="ti ti-info-circle fs-2"></i>
          <div>
             {{ __('Nothing has been read yet. 1. Enter the code repository of each application in its "Secure development" tab. 2. Enter a read-only token in the plugin configuration, Connectors tab. 3. Click "Read now".', 'grcmanager') }}
+            {{ __('You can also import the report of an infrastructure as code analysis below.', 'grcmanager') }}
             <a href="{{ register_url }}">{{ __('Register of applications', 'grcmanager') }}</a>
             · <a href="{{ connector_url }}">{{ __('Set up the connection', 'grcmanager') }}</a>
          </div>
@@ -126,9 +128,12 @@
       {% if alerts is empty %}
          <div class="card-body text-muted">{{ __('No open alert in your entities.', 'grcmanager') }}</div>
       {% else %}
-         {{ cs.alerts_table(alerts, categories, severities, true) }}
+         {{ cs.alerts_table(alerts, alert_categories, severities, true) }}
       {% endif %}
    </div>
+
+   {# Issue #1447 : analyses d'infrastructure as code importées. #}
+   {{ iacm.card(iac, true) }}
 
    {# Délais de la politique de correction. #}
    <div class="card mb-3" id="grc-cs-policy">

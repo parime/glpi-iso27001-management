@@ -16,6 +16,8 @@
  */
 
 use GlpiPlugin\Grcmanager\CodeSecurity;
+use GlpiPlugin\Grcmanager\IacScan;
+use GlpiPlugin\Grcmanager\Services\CodeSecurity\IacScanParser;
 
 // Issue #858 : sécurité du code lue dans GitHub et GitLab (A.8.28, A.8.29). Droit du plugin et lecture
 // native des applications ; applications des entités de la session seulement. Rien n'est jamais
@@ -47,6 +49,73 @@ if (isset($_POST['read_codesecurity'])) {
         )), false, $result['failed'] > 0 || $result['repositories'] === 0 ? WARNING : INFO);
     }
     $back('grc-cs-repositories');
+}
+
+// Issue #1447 : import d'un rapport d'analyse d'infrastructure as code (Checkov, KICS, Trivy, SARIF) pour une
+// application lisible ; droit de modifier. Le fichier reçu est lu depuis le fichier temporaire de PHP,
+// jamais conservé ni exécuté.
+$iacBack = static function (int $appliancesId): void {
+    if (($_POST['iac_return'] ?? '') === 'tab' && $appliancesId > 0) {
+        Html::redirect(Appliance::getFormURLWithID($appliancesId));
+    }
+    Html::redirect(CodeSecurity::getSearchURL() . '#grc-cs-iac');
+};
+
+if (isset($_POST['import_iac'])) {
+    Session::checkRight(CodeSecurity::RIGHTNAME, UPDATE);
+    $appliancesId = (int) ($_POST['appliances_id'] ?? 0);
+    $file = $_FILES['iac_file'] ?? null;
+    if (!is_array($file) || ($file['error'] ?? 1) !== UPLOAD_ERR_OK || !is_uploaded_file((string) $file['tmp_name'])) {
+        $tooLarge = is_array($file) && in_array($file['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
+        Session::addMessageAfterRedirect(htmlescape($tooLarge
+            ? __('The file is too large.', 'grcmanager')
+            : __('The file could not be received.', 'grcmanager')), false, ERROR);
+        $iacBack($appliancesId);
+    }
+    if (!IacScanParser::acceptedName((string) $file['name'])) {
+        Session::addMessageAfterRedirect(htmlescape(IacScan::errorMessage(IacScanParser::ERROR_FORMAT)), false, ERROR);
+        $iacBack($appliancesId);
+    }
+    if ((int) $file['size'] > IacScan::maxUploadBytes()) {
+        Session::addMessageAfterRedirect(htmlescape(__('The file is too large.', 'grcmanager')), false, ERROR);
+        $iacBack($appliancesId);
+    }
+    $result = IacScan::importFile($appliancesId, (string) $file['tmp_name'], (string) $file['name']);
+    if ($result['error'] === 'rights' || $result['error'] === 'application') {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    if ($result['error'] !== '') {
+        Session::addMessageAfterRedirect(
+            htmlescape(IacScan::errorMessage($result['error'])),
+            false,
+            $result['error'] === 'duplicate' ? WARNING : ERROR
+        );
+        $iacBack($appliancesId);
+    }
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('Report imported: %1$d finding(s), %2$d appeared, %3$d still present, %4$d corrected.', 'grcmanager'),
+        $result['findings'],
+        $result['new'] + $result['reopened'],
+        $result['still'],
+        $result['fixed']
+    )));
+    if ($result['truncated']) {
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            __('The report holds more than %d findings: only the first ones were kept.', 'grcmanager'),
+            IacScanParser::MAX_FINDINGS
+        )), false, WARNING);
+    }
+    $iacBack($appliancesId);
+}
+
+if (isset($_POST['delete_iac'])) {
+    Session::checkRight(CodeSecurity::RIGHTNAME, UPDATE);
+    $appliancesId = (int) ($_POST['appliances_id'] ?? 0);
+    if (!IacScan::deleteResults($appliancesId, (string) ($_POST['tool'] ?? ''))) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    Session::addMessageAfterRedirect(htmlescape(__('Infrastructure as code results deleted.', 'grcmanager')));
+    $iacBack($appliancesId);
 }
 
 if (isset($_POST['clear_codesecurity'])) {
