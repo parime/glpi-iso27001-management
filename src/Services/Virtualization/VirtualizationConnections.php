@@ -188,9 +188,11 @@ final class VirtualizationConnections
         $stored = is_array($row) ? (string) ($row['secret'] ?? '') : '';
         $secret = $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored);
 
+        $url = self::baseUrl($connection);
+
         return $connection['source'] === Rules::SOURCE_VCENTER
-            ? new VCenterClient(self::baseUrl($connection), $connection['identity'], $secret, $connection['verify_tls'])
-            : new ProxmoxClient(self::baseUrl($connection), $connection['identity'], $secret, $connection['verify_tls']);
+            ? new VCenterClient($url, $connection['identity'], $secret, $connection['verify_tls'])
+            : new ProxmoxClient($url, $connection['identity'], $secret, $connection['verify_tls']);
     }
 
     /**
@@ -208,7 +210,9 @@ final class VirtualizationConnections
     {
         global $DB;
 
-        $refused = static fn (string $error): array => ['saved' => false, 'id' => $id, 'error' => $error, 'changes' => []];
+        $refused = static fn (string $error): array => [
+            'saved' => false, 'id' => $id, 'error' => $error, 'changes' => [],
+        ];
         $current = $id > 0 ? self::get($id) : null;
         if ($id > 0 && $current === null) {
             return $refused(self::ERROR_NOT_FOUND);
@@ -398,8 +402,9 @@ final class VirtualizationConnections
                 continue;
             }
             $host = (string) (parse_url($url, PHP_URL_HOST) ?? '');
+            $last = $lastReads[$source] ?? null;
             $DB->insert(VirtualizationTables::CONNECTIONS, [
-                'name'              => mb_substr(self::productName($source) . ($host !== '' ? ' ' . $host : ''), 0, 255),
+                'name'              => mb_substr(trim(self::productName($source) . ' ' . $host), 0, 255),
                 'source'            => $source,
                 'url'               => mb_substr($url, 0, 255),
                 'identity'          => mb_substr($identity, 0, 255),
@@ -408,7 +413,7 @@ final class VirtualizationConnections
                 'verify_tls'        => (string) ($values[$verifyKey] ?? '1') !== '0' ? 1 : 0,
                 'use_common_entity' => 1,
                 'entities_id'       => 0,
-                'last_read'         => is_array($lastReads[$source] ?? null) ? (string) json_encode($lastReads[$source]) : '',
+                'last_read'         => is_array($last) ? (string) json_encode($last) : '',
                 'date_creation'     => $now,
                 'date_mod'          => $now,
             ]);
