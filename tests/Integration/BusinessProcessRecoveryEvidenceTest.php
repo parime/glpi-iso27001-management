@@ -194,7 +194,8 @@ final class BusinessProcessRecoveryEvidenceTest extends GrcmanagerIntegrationTes
         $this->assertStringNotContainsString('name="remove_evidence"', $html);
 
         // Sans droit de créer un document dans GLPI : pas d'envoi.
-        $_SESSION['glpiactiveprofile'][Installer::CONTINUITY_RIGHT] = $this->session['glpiactiveprofile'][Installer::CONTINUITY_RIGHT];
+        $right = Installer::CONTINUITY_RIGHT;
+        $_SESSION['glpiactiveprofile'][$right] = $this->session['glpiactiveprofile'][$right];
         $_SESSION['glpiactiveprofile']['document'] = READ;
         $_SESSION['glpiactiveprofile']['followup'] = 0;
         $this->assertFalse($recovery->canAttachEvidence());
