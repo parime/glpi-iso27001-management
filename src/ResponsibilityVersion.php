@@ -649,7 +649,7 @@ class ResponsibilityVersion extends CommonDBTM
 
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/responsibility_version.html.twig', [
             'report_title'       => sprintf(
-                SystemWording::pick(
+                IsmsWording::pick(
                     __('ISMS responsibility matrix - version %d', 'grcmanager'),
                     __('Responsibility matrix of the management system - version %d', 'grcmanager')
                 ),

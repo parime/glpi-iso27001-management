@@ -80,11 +80,11 @@ class NotificationTargetResponsibilityAcknowledgement extends NotificationTarget
 
         $tag = 'responsibilityack';
         // Issue #1567 : « système de management » quand ISO 27001 n'est pas active.
-        $this->data["##{$tag}.subject##"] = SystemWording::pick(
+        $this->data["##{$tag}.subject##"] = IsmsWording::pick(
             __('Please acknowledge your ISMS responsibilities', 'grcmanager'),
             __('Please acknowledge your management system responsibilities', 'grcmanager')
         );
-        $this->data["##{$tag}.text##"] = SystemWording::pick(
+        $this->data["##{$tag}.text##"] = IsmsWording::pick(
             __(
                 'Activities of the information security management system have been assigned to you, directly or '
                     . 'through one of your groups. Read the list of your activities and roles in My GRC space, then '

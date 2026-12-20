@@ -18,7 +18,7 @@
 {# Issue #774 : compétences d'une personne (ses préférences, ou sa fiche utilisateur pour le
    responsable) : fonctions tenues, compétences exigées et acquises, écarts, déclarations. #}
 {# Issue #1567 : textes du SMSI si ISO 27001 est active, du système de management sinon. #}
-{% set isms = call('GlpiPlugin\\Grcmanager\\SystemWording::isms') %}
+{% set isms = call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') %}
 <div class="grc-competence-sheet">
    <div class="alert alert-info mb-3">
       <i class="ti ti-info-circle me-1"></i>

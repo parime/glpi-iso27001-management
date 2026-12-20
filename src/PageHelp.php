@@ -177,7 +177,7 @@ class PageHelp
                 ),
             ],
             'myspace' => [
-                'purpose'  => SystemWording::pick(
+                'purpose'  => IsmsWording::pick(
                     __(
                         'Everything waiting for you in the security management system, on one page and sorted by due '
                             . 'date.',
@@ -651,7 +651,7 @@ class PageHelp
             ],
             'responsibilityactivity' => [
                 // Issue #1567 : texte du SMSI si ISO 27001 est active, neutre sinon.
-                'purpose'   => SystemWording::pick(
+                'purpose'   => IsmsWording::pick(
                     __(
                         'Who performs, approves, is consulted on or is informed of each activity of the ISMS, with '
                             . 'the GLPI users and groups. Conflicts of duties and missing approvers are reported here.',
@@ -669,14 +669,14 @@ class PageHelp
                         . 'fix the alerts, then archive the matrix as evidence before the audit.',
                     'grcmanager'
                 ),
-                'reference' => SystemWording::pick(
+                'reference' => IsmsWording::pick(
                     __('ISO/IEC 27001, clause 5.3 and control A.5.3', 'grcmanager'),
                     __('Clause 5.3 of the ISO management system standards', 'grcmanager')
                 ),
             ],
             // Issue #774 : compétences requises par fonction, acquises et écarts.
             'ismsfunction' => [
-                'purpose'   => SystemWording::pick(
+                'purpose'   => IsmsWording::pick(
                     __(
                         'The competences each ISMS function needs (CISO, DPO, administrator...), who holds each '
                             . 'function, what each person has acquired through passed trainings or declared evidence, '
@@ -696,7 +696,7 @@ class PageHelp
                         . 'the proposed actions, then archive the file as evidence before the audit.',
                     'grcmanager'
                 ),
-                'reference' => SystemWording::pick(
+                'reference' => IsmsWording::pick(
                     __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
                     __('Clause 7.2 of the ISO management system standards', 'grcmanager')
                 ),

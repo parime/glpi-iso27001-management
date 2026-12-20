@@ -103,11 +103,11 @@ class IsmsRequirement extends IsmsRequirementBase
             '4.1'   => __('Organization and its context', 'grcmanager'),
             '4.2'   => __('Interested parties', 'grcmanager'),
             // Issue #1567 : titres neutres quand ISO 27001 n'est pas active (matrice des responsabilités).
-            '4.3'   => SystemWording::pick(
+            '4.3'   => IsmsWording::pick(
                 __('ISMS scope', 'grcmanager'),
                 __('Scope of the management system', 'grcmanager')
             ),
-            '4.4'   => SystemWording::pick(
+            '4.4'   => IsmsWording::pick(
                 __('Information security management system', 'grcmanager'),
                 __('Management system', 'grcmanager')
             ),

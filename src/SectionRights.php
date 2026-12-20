@@ -203,7 +203,7 @@ final class SectionRights
                 'grcmanager'
             ),
             // Issue #1567 : nom neutre quand ISO 27001 n'est pas active, comme la rubrique (#1531).
-            self::ORGANISATION => SystemWording::pick(
+            self::ORGANISATION => IsmsWording::pick(
                 __(
                     'ISMS organisation (context, clause requirements, responsibilities, delegations, official '
                         . 'contacts, obligations, trust center)',

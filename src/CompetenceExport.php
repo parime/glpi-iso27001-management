@@ -98,7 +98,7 @@ class CompetenceExport extends CompetenceExportBase
         $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
         $documentsId = (int) (new Document())->add([
             'name'          => sprintf(
-                SystemWording::pick(
+                IsmsWording::pick(
                     __('ISMS competences - %s', 'grcmanager'),
                     __('Management system competences - %s', 'grcmanager')
                 ),

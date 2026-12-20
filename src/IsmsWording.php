@@ -28,9 +28,9 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  * chapitres de la préparation à la certification (#1566).
  *
  * Les deux textes sont écrits en entier à l'appel (__() de chaque côté) pour rester extraits dans le
- * .pot. Dans un gabarit Twig : {% set isms = call('GlpiPlugin\\Grcmanager\\SystemWording::isms') %}.
+ * .pot. Dans un gabarit Twig : {% set isms = call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') %}.
  */
-final class SystemWording
+final class IsmsWording
 {
     /** Les textes communs parlent-ils du SMSI (ISO 27001 active) ? */
     public static function isms(): bool

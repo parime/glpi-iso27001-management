@@ -72,7 +72,7 @@ class Competence extends CompetenceBase
             'secure_development'    => __('Secure development', 'grcmanager'),
             'data_protection'       => __('Personal data protection (GDPR)', 'grcmanager'),
             'business_continuity'   => __('Business continuity and backups', 'grcmanager'),
-            'internal_audit'        => SystemWording::pick(
+            'internal_audit'        => IsmsWording::pick(
                 __('ISMS internal audit', 'grcmanager'),
                 __('Internal audit of the management system', 'grcmanager')
             ),
