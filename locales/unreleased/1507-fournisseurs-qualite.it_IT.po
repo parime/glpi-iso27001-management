@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "1 - Insufficient"
+msgstr "1 - Insufficiente"
+
+msgid "2 - To improve"
+msgstr "2 - Da migliorare"
+
+msgid "3 - Good"
+msgstr "3 - Buono"
+
+msgid "4 - Very good"
+msgstr "4 - Ottimo"
+
+msgid "All evaluated suppliers"
+msgstr "Tutti i fornitori valutati"
+
+msgid "Approved with conditions"
+msgstr "Approvato con condizioni"
+
+msgid "Choose the decision on the supplier."
+msgstr "Scegliere la decisione sul fornitore."
+
+msgid "Complaints and nonconformities handled quickly, with lasting corrections."
+msgstr "Reclami e non conformità gestiti rapidamente, con correzioni durature."
+
+msgid "Conditions or reason"
+msgstr "Condizioni o motivo"
+
+msgid "Conformity of the products and services delivered"
+msgstr "Conformità dei prodotti e servizi forniti"
+
+msgid "Control of external providers (ISO 9001, clause 8.4): evaluate this supplier on quality criteria before choosing it, then re-evaluate it regularly. The decision and its conditions are kept as evidence."
+msgstr "Controllo dei fornitori esterni (ISO 9001, punto 8.4): valutare questo fornitore su criteri di qualità prima di sceglierlo, poi rivalutarlo regolarmente. La decisione e le sue condizioni sono conservate come evidenza."
+
+msgid "Deadlines and quantities kept."
+msgstr "Tempi e quantità rispettati."
+
+msgid "Deliveries that meet the order and the specifications, without rework."
+msgstr "Forniture conformi all'ordine e alle specifiche, senza rilavorazioni."
+
+msgid "Delivery on time"
+msgstr "Rispetto dei tempi"
+
+msgid "Empty: one year after the evaluation."
+msgstr "Vuoto: un anno dopo la valutazione."
+
+msgid "Evaluate a supplier from its Quality tab before choosing it, then re-evaluate it before the date shown. Give the conditions or the reason when it is not fully approved. The security evaluation of suppliers stays in their Security tab. Nothing is changed automatically."
+msgstr "Valutare un fornitore dalla sua scheda Qualità prima di sceglierlo, poi rivalutarlo prima della data indicata. Indicare le condizioni o il motivo se non è pienamente approvato. La valutazione di sicurezza dei fornitori resta nella loro scheda Sicurezza. Nulla viene modificato automaticamente."
+
+msgid "Evaluate this supplier on quality"
+msgstr "Valutare questo fornitore sulla qualità"
+
+msgid "Evaluated suppliers"
+msgstr "Fornitori valutati"
+
+msgid "Give the conditions or the reason of the decision."
+msgstr "Indicare le condizioni o il motivo della decisione."
+
+msgid "Give the date of the evaluation (today or earlier)."
+msgstr "Indicare la data della valutazione (oggi o prima)."
+
+msgid "Handling of complaints and nonconformities"
+msgstr "Gestione dei reclami e delle non conformità"
+
+msgid "ISO 9001 certificate or equivalent, own controls before delivery."
+msgstr "Certificato ISO 9001 o equivalente, controlli propri prima della consegna."
+
+msgid "ISO 9001, clause 8.4 (suppliers and outsourced services)"
+msgstr "ISO 9001, punto 8.4 (fornitori e servizi esternalizzati)"
+
+msgid "Last decision"
+msgstr "Ultima decisione"
+
+msgid "Never evaluated on quality"
+msgstr "Mai valutato sulla qualità"
+
+msgid "Next re-evaluation"
+msgstr "Prossima rivalutazione"
+
+msgid "No supplier evaluated on quality yet."
+msgstr "Nessun fornitore ancora valutato sulla qualità."
+
+msgid "No supplier with this status."
+msgstr "Nessun fornitore con questo stato."
+
+msgid "Periodic re-evaluation"
+msgstr "Rivalutazione periodica"
+
+msgid "Quality"
+msgstr "Qualità"
+
+msgid "Quality criteria"
+msgstr "Criteri di qualità"
+
+msgid "Quality evaluation recorded."
+msgstr "Valutazione della qualità registrata."
+
+msgid "Quality evaluations"
+msgstr "Valutazioni della qualità"
+
+msgid "Quality management of the supplier (certification, controls)"
+msgstr "Gestione della qualità del fornitore (certificazione, controlli)"
+
+msgid "Quick answers, one contact person, information given in time."
+msgstr "Risposte rapide, un referente identificato, informazioni tempestive."
+
+msgid "Rate at least one quality criterion."
+msgstr "Valutare almeno un criterio di qualità."
+
+msgid "Re-evaluation after an event"
+msgstr "Rivalutazione dopo un evento"
+
+msgid "Re-evaluation due soon"
+msgstr "Rivalutazione in scadenza"
+
+msgid "Re-evaluation overdue"
+msgstr "Rivalutazione scaduta"
+
+msgid "Record a first evaluation below."
+msgstr "Registrare una prima valutazione qui sotto."
+
+msgid "Record the evaluation"
+msgstr "Registrare la valutazione"
+
+msgid "Remove this evaluation"
+msgstr "Rimuovere questa valutazione"
+
+msgid "Remove this evaluation? It is deleted for good."
+msgstr "Rimuovere questa valutazione? Viene eliminata definitivamente."
+
+msgid "Required unless the supplier is approved: the conditions to meet, or why it is not approved."
+msgstr "Obbligatorio salvo se il fornitore è approvato: le condizioni da rispettare o perché non è approvato."
+
+msgid "Responsiveness and communication"
+msgstr "Reattività e comunicazione"
+
+msgid "Selection of a new supplier"
+msgstr "Selezione di un nuovo fornitore"
+
+msgid "Shows how the external providers are controlled on quality: each supplier evaluated on quality criteria, the decision taken (approved, approved with conditions, not approved) and the date of its next re-evaluation."
+msgstr "Mostra come i fornitori esterni sono tenuti sotto controllo sulla qualità: ogni fornitore valutato su criteri di qualità, la decisione presa (approvato, approvato con condizioni, non approvato) e la data della prossima rivalutazione."
+
+msgid "Supplier quality evaluations"
+msgstr "Valutazioni della qualità dei fornitori"
+
+msgid "Suppliers evaluated on quality criteria: last decision and re-evaluations due."
+msgstr "Fornitori valutati su criteri di qualità: ultima decisione e rivalutazioni dovute."
+
+msgid "The next re-evaluation must come after the evaluation."
+msgstr "La prossima rivalutazione deve seguire la valutazione."
+
+msgid "The score is the average of the rated criteria, out of 100. As a guide: from %1$d approved, from %2$d approved with conditions, below not approved. You take the decision."
+msgstr "Il punteggio è la media dei criteri valutati, su 100. A titolo indicativo: da %1$d approvato, da %2$d approvato con condizioni, al di sotto non approvato. La decisione spetta a voi."
+
+msgid "The security evaluation of this supplier (questionnaires, supplier risks) stays in its Security tab."
+msgstr "La valutazione di sicurezza di questo fornitore (questionari, rischi fornitori) resta nella sua scheda Sicurezza."
+
+msgid "This supplier has not been evaluated on quality yet."
+msgstr "Questo fornitore non è ancora stato valutato sulla qualità."
+
+msgid "To evaluate one, open a supplier, then its Quality tab."
+msgstr "Per valutarne uno, aprire un fornitore, poi la sua scheda Qualità."

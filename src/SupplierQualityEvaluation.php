@@ -61,7 +61,8 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Supplier quality evaluation', 'Supplier quality evaluations', $nb, 'grcmanager');
+        // Nom invariable en anglais : un seul msgid, sans forme plurielle.
+        return __('Supplier quality evaluations', 'grcmanager');
     }
 
     public static function getIcon()

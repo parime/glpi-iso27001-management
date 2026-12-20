@@ -152,7 +152,7 @@
                         </div>
                      {% endfor %}
                   </div>
-                  <div class="form-hint mt-1">{{ __('The score is the average of the rated criteria. As a guide: from %1$d %% approved, from %2$d %% approved with conditions, below not approved. You take the decision.', 'grcmanager')|format(approved_from, conditional_from) }}</div>
+                  <div class="form-hint mt-1">{{ __('The score is the average of the rated criteria, out of 100. As a guide: from %1$d approved, from %2$d approved with conditions, below not approved. You take the decision.', 'grcmanager')|format(approved_from, conditional_from) }}</div>
                </fieldset>
 
                <div class="row g-2 mt-2">
