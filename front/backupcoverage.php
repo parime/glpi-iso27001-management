@@ -57,6 +57,16 @@ if (isset($_POST['import_backup_hosts'])) {
                 $result['matched'],
                 $result['unmatched']
             )), false, $result['imported'] > 0 ? INFO : WARNING);
+            // Issue #1637 : exécutions ajoutées à l'historique (aucune quand le même fichier est rejoué).
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                _n(
+                    '%d new backup run added to the history.',
+                    '%d new backup runs added to the history.',
+                    $result['runs'],
+                    'grcmanager'
+                ),
+                $result['runs']
+            )));
         }
     }
     Html::redirect(BackupCoverage::getSearchURL() . '#grc-backup-import');

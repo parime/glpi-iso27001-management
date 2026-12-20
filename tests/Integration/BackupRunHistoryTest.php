@@ -207,6 +207,8 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
         $data = BackupCoverage::historyData(\Computer::class, (int) $this->server->getID());
         $this->assertNotNull($data);
         $this->assertSame(['success' => 2, 'warning' => 0, 'failed' => 1, 'unknown' => 0], $data['counts']);
+        $this->assertSame('', BackupCoverage::formatSize(null));
+        $this->assertNotSame('', $data['runs'][0]['size_label'], 'Taille donnée par le fichier.');
         $html = TemplateRenderer::getInstance()->render('@grcmanager/backup_history.html.twig', $data);
         $this->assertStringContainsString('id="grc-backup-history-list"', $html);
         $this->assertSame(1, substr_count($html, 'data-result="failed"'));

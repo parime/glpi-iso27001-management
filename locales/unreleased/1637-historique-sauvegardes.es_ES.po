@@ -49,3 +49,20 @@ msgstr "Conservar el historial de ejecuciones (días)"
 
 msgid "Each import keeps one line per backup run, shown in the history of the asset. Older runs are deleted after each import and by the automatic action of the watched folder."
 msgstr "Cada importación guarda una línea por ejecución de copia, mostrada en el historial del activo. Las ejecuciones más antiguas se borran tras cada importación y mediante la acción automática de la carpeta vigilada."
+
+msgid "%s B"
+msgstr "%s B"
+
+msgid "%s kB"
+msgstr "%s kB"
+
+msgid "%s GB"
+msgstr "%s GB"
+
+msgid "%s TB"
+msgstr "%s TB"
+
+msgid "%d new backup run added to the history."
+msgid_plural "%d new backup runs added to the history."
+msgstr[0] "%d nueva ejecución de copia añadida al historial."
+msgstr[1] "%d nuevas ejecuciones de copia añadidas al historial."

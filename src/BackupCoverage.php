@@ -41,7 +41,6 @@ use GlpiPlugin\Grcmanager\Services\Reconciliation\HostReconciliation;
 use Html;
 use NetworkEquipment;
 use Session;
-use Toolbox;
 
 /**
  * Issue #838 : couverture des sauvegardes, pour les mesures A.8.13 (sauvegarde des informations)
@@ -814,6 +813,29 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
+     * Taille lisible en unités décimales (comme la plupart des outils de sauvegarde : 2,4 GB et non
+     * 2,24 GiB), vide si inconnue.
+     */
+    public static function formatSize(?int $bytes): string
+    {
+        if ($bytes === null) {
+            return '';
+        }
+        $formats = [
+            __('%s B', 'grcmanager'), __('%s kB', 'grcmanager'), __('%s MB', 'grcmanager'),
+            __('%s GB', 'grcmanager'), __('%s TB', 'grcmanager'),
+        ];
+        $value = (float) $bytes;
+        $unit = 0;
+        while ($value >= 1000 && $unit < count($formats) - 1) {
+            $value /= 1000;
+            $unit++;
+        }
+
+        return sprintf($formats[$unit], Html::formatNumber($value, false, $unit === 0 ? 0 : 1));
+    }
+
+    /**
      * Issue #1637 : page de l'historique d'un actif. Null si l'actif est introuvable ou hors des droits.
      *
      * @return array<string, mixed>|null
@@ -838,7 +860,7 @@ class BackupCoverage extends CommonGLPI
             $run['date_label'] = (string) Html::convDateTime($run['date']);
             $run['started_label'] = $run['started_at'] !== null ? (string) Html::convDateTime($run['started_at']) : '';
             $run['duration_label'] = self::formatDuration($run['duration_seconds']);
-            $run['size_label'] = $run['size_bytes'] !== null ? (string) Toolbox::getSize($run['size_bytes']) : '';
+            $run['size_label'] = self::formatSize($run['size_bytes']);
             $run['source_label'] = $labels[$run['source']];
         }
         unset($run);

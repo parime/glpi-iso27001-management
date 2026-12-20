@@ -49,3 +49,20 @@ msgstr "Ausführungsverlauf aufbewahren (Tage)"
 
 msgid "Each import keeps one line per backup run, shown in the history of the asset. Older runs are deleted after each import and by the automatic action of the watched folder."
 msgstr "Jeder Import behält eine Zeile pro Sicherungsausführung, die im Verlauf des Assets angezeigt wird. Ältere Ausführungen werden nach jedem Import und durch die automatische Aktion des überwachten Ordners gelöscht."
+
+msgid "%s B"
+msgstr "%s B"
+
+msgid "%s kB"
+msgstr "%s kB"
+
+msgid "%s GB"
+msgstr "%s GB"
+
+msgid "%s TB"
+msgstr "%s TB"
+
+msgid "%d new backup run added to the history."
+msgid_plural "%d new backup runs added to the history."
+msgstr[0] "%d neue Sicherungsausführung zum Verlauf hinzugefügt."
+msgstr[1] "%d neue Sicherungsausführungen zum Verlauf hinzugefügt."
