@@ -79,7 +79,7 @@
           {% endif %}
         </h5>
         {% if conn.last_error %}<p class="small text-danger"><i class="ti ti-alert-triangle me-1"></i>{{ conn.last_error }}</p>{% endif %}
-        {% include '@grcmanager/config/blocks/_virtualization_connection_form.html.twig' with {conn: conn} %}
+        {% include '@grcmanager/config/_virtualization_connection_form.html.twig' with {conn: conn} %}
       </div>
     {% endfor %}
 
@@ -92,11 +92,11 @@
         {% set blank = {id: 0, name: '', url_parts: {host: '', port: '', http: false}, identity: '', has_secret: false, verify_tls: true, use_common_entity: true, entities_id: v.entity, configured: false} %}
         <div class="collapse {{ v.connections is empty ? 'show' }} border rounded p-3 mb-3" id="grc-virt-add-proxmox">
           <h5><i class="ti ti-box-multiple me-1"></i>{{ __('New Proxmox VE connection', 'grcmanager') }}</h5>
-          {% include '@grcmanager/config/blocks/_virtualization_connection_form.html.twig' with {conn: blank|merge({source: 'proxmox'})} %}
+          {% include '@grcmanager/config/_virtualization_connection_form.html.twig' with {conn: blank|merge({source: 'proxmox'})} %}
         </div>
         <div class="collapse border rounded p-3 mb-3" id="grc-virt-add-vcenter">
           <h5><i class="ti ti-cloud-computing me-1"></i>{{ __('New vCenter connection', 'grcmanager') }}</h5>
-          {% include '@grcmanager/config/blocks/_virtualization_connection_form.html.twig' with {conn: blank|merge({source: 'vcenter'})} %}
+          {% include '@grcmanager/config/_virtualization_connection_form.html.twig' with {conn: blank|merge({source: 'vcenter'})} %}
         </div>
       {% else %}
         <p class="small text-muted">{{ __('Maximum of %d connections reached: delete one to add another.', 'grcmanager')|format(v.max) }}</p>
