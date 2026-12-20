@@ -137,7 +137,7 @@ This method only gives the latest known snapshot. The history of the runs is rea
 runs known for the asset (computer or network device), most recent first, at most `$limit`
 (between 1 and 200), within the session's entities. Each import (CSV file, watched folder, reading
 of Veeam) adds its runs; importing the same export again adds nothing. Runs older than the retention
-set in the plugin configuration (Assets tab, 365 days by default) are deleted.
+set in the plugin configuration (Fleet tab, 365 days by default) are deleted.
 
 It returns `null` when the session cannot see the backup coverage (same rights as
 `assetBackupStatus()`), when the user cannot see this asset, or for another type of object; an empty
