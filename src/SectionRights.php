@@ -202,10 +202,18 @@ final class SectionRights
                     . 'attack surface, physical security, secure development, release decisions)',
                 'grcmanager'
             ),
-            self::ORGANISATION => __(
-                'ISMS organisation (context, clause requirements, responsibilities, delegations, official contacts, '
-                    . 'obligations, trust center)',
-                'grcmanager'
+            // Issue #1567 : nom neutre quand ISO 27001 n'est pas active, comme la rubrique (#1531).
+            self::ORGANISATION => SystemWording::pick(
+                __(
+                    'ISMS organisation (context, clause requirements, responsibilities, delegations, official '
+                        . 'contacts, obligations, trust center)',
+                    'grcmanager'
+                ),
+                __(
+                    'Management system organisation (context, clause requirements, responsibilities, delegations, '
+                        . 'official contacts, obligations, trust center)',
+                    'grcmanager'
+                )
             ),
             self::PILOTAGE => __(
                 'Steering (maturity, compliance calendar, consistency checks, certification and NIS2 readiness)',

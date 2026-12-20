@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Management system activity"
+msgid_plural "Management system activities"
+msgstr[0] "Attività del sistema di gestione"
+msgstr[1] "Attività del sistema di gestione"
+
+msgid "Management system function"
+msgid_plural "Management system functions"
+msgstr[0] "Funzione del sistema di gestione"
+msgstr[1] "Funzioni del sistema di gestione"
+
+msgid "Internal audit of the management system"
+msgstr "Audit interno del sistema di gestione"
+
+msgid "Definition of the management system scope"
+msgstr "Definizione del campo di applicazione del sistema di gestione"
+
+msgid "Management of documents and records of the management system"
+msgstr "Gestione dei documenti e delle registrazioni del sistema di gestione"
+
+msgid "Crisis communication and external communication of the management system"
+msgstr "Comunicazione di crisi e comunicazione esterna del sistema di gestione"
+
+msgid "Responsibility matrix of the management system"
+msgstr "Matrice delle responsabilità del sistema di gestione"
+
+#, php-format
+msgid "Responsibility matrix of the management system - %s"
+msgstr "Matrice delle responsabilità del sistema di gestione - %s"
+
+#, php-format
+msgid "Responsibility matrix of the management system - version %d"
+msgstr "Matrice delle responsabilità del sistema di gestione - versione %d"
+
+msgid "Please acknowledge your management system responsibilities"
+msgstr "Prenda visione delle sue responsabilità nel sistema di gestione"
+
+msgid "Activities of the management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
+msgstr "Le sono state assegnate attività del sistema di gestione, direttamente o tramite uno dei suoi gruppi. Legga l'elenco delle sue attività e dei suoi ruoli in Il mio spazio GRC, quindi confermi di averne preso visione."
+
+#, php-format
+msgid "Management system competences - %s"
+msgstr "Competenze del sistema di gestione - %s"
+
+msgid "Competences of the management system functions (clause 7.2)"
+msgstr "Competenze delle funzioni del sistema di gestione (punto 7.2)"
+
+msgid "Management system organisation (context, clause requirements, responsibilities, delegations, official contacts, obligations, trust center)"
+msgstr "Organizzazione del sistema di gestione (contesto, requisiti dei punti, responsabilità, deleghe, contatti ufficiali, obblighi, trust center)"
+
+msgid "Who performs, approves, is consulted on or is informed of each activity of the management system, with the GLPI users and groups. Conflicts of duties and missing approvers are reported here."
+msgstr "Chi esegue, approva, è consultato o è informato per ogni attività del sistema di gestione, con gli utenti e i gruppi GLPI. Qui sono segnalati i conflitti di funzioni e gli approvatori mancanti."
+
+msgid "Clause 5.3 of the ISO management system standards"
+msgstr "Punto 5.3 delle norme ISO sui sistemi di gestione"
+
+msgid "Clause 7.2 of the ISO management system standards"
+msgstr "Punto 7.2 delle norme ISO sui sistemi di gestione"
+
+msgid "The competences each function of the management system needs (management system manager, internal auditor...), who holds each function, what each person has acquired through passed trainings or declared evidence, and the gaps."
+msgstr "Le competenze necessarie a ogni funzione del sistema di gestione (responsabile del sistema di gestione, auditor interno...), chi ricopre ogni funzione, ciò che ogni persona ha acquisito tramite formazioni superate o prove dichiarate, e gli scostamenti."
+
+msgid "The competences expected by your management system functions, and those you have acquired through the trainings you passed or the evidence you declared. Ask your management system manager to record a new certificate or diploma."
+msgstr "Le competenze attese dalle sue funzioni nel sistema di gestione e quelle acquisite tramite le formazioni superate o le prove dichiarate. Chieda al responsabile del sistema di gestione di registrare un nuovo certificato o diploma."
+
+msgid "The competences expected by the management system functions of this person, and those acquired through passed trainings or declared evidence."
+msgstr "Le competenze attese dalle funzioni di questa persona nel sistema di gestione e quelle acquisite tramite formazioni superate o prove dichiarate."
+
+msgid "You hold no management system function yet."
+msgstr "Non ricopre ancora alcuna funzione nel sistema di gestione."
+
+msgid "This person holds no management system function in your entities."
+msgstr "Questa persona non ricopre alcuna funzione del sistema di gestione nelle sue entità."
+
+msgid "Management system functions"
+msgstr "Funzioni del sistema di gestione"
+
+msgid "Attaches a dated PDF of the job descriptions and gaps to requirement 7.2 of the management system."
+msgstr "Allega un PDF datato delle schede di ruolo e degli scostamenti al requisito 7.2 del sistema di gestione."
+
+msgid "My responsibilities in the management system"
+msgstr "Le mie responsabilità nel sistema di gestione"
+
+msgid "Choose it in the management system roles"
+msgstr "Sceglierlo nei ruoli del sistema di gestione"
+
+msgid "Management system roles"
+msgstr "Ruoli del sistema di gestione"
+
+msgid "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."
+msgstr "Per ogni ruolo, scegliete il gruppo GLPI delle persone che lo ricoprono (titolari e sostituti) e un indirizzo e-mail generico che non cambia quando cambia la persona. Il gruppo riceve le notifiche; l'indirizzo generico è mostrato sui registri e può essere scelto come destinatario di notifica. I ruoli sono mostrati nella matrice delle responsabilità (organizzazione del sistema di gestione)."

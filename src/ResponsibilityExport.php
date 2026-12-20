@@ -82,7 +82,10 @@ class ResponsibilityExport extends ResponsibilityExportBase
         $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
         $documentsId = (int) (new Document())->add([
             'name'          => sprintf(
-                __('ISMS responsibility matrix - %s', 'grcmanager'),
+                SystemWording::pick(
+                    __('ISMS responsibility matrix - %s', 'grcmanager'),
+                    __('Responsibility matrix of the management system - %s', 'grcmanager')
+                ),
                 Html::convDate(date('Y-m-d'))
             ),
             // Noms des personnes d'une seule entité : pas de récursivité.

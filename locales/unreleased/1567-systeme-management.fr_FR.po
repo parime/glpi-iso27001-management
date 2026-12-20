@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Management system activity"
+msgid_plural "Management system activities"
+msgstr[0] "Activité du système de management"
+msgstr[1] "Activités du système de management"
+
+msgid "Management system function"
+msgid_plural "Management system functions"
+msgstr[0] "Fonction du système de management"
+msgstr[1] "Fonctions du système de management"
+
+msgid "Internal audit of the management system"
+msgstr "Audit interne du système de management"
+
+msgid "Definition of the management system scope"
+msgstr "Définition du périmètre du système de management"
+
+msgid "Management of documents and records of the management system"
+msgstr "Gestion des documents et enregistrements du système de management"
+
+msgid "Crisis communication and external communication of the management system"
+msgstr "Communication de crise et communication externe du système de management"
+
+msgid "Responsibility matrix of the management system"
+msgstr "Matrice des responsabilités du système de management"
+
+#, php-format
+msgid "Responsibility matrix of the management system - %s"
+msgstr "Matrice des responsabilités du système de management - %s"
+
+#, php-format
+msgid "Responsibility matrix of the management system - version %d"
+msgstr "Matrice des responsabilités du système de management - version %d"
+
+msgid "Please acknowledge your management system responsibilities"
+msgstr "Merci de prendre connaissance de vos responsabilités dans le système de management"
+
+msgid "Activities of the management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
+msgstr "Des activités du système de management vous ont été confiées, directement ou par l'un de vos groupes. Lisez la liste de vos activités et de vos rôles dans Mon espace GRC, puis confirmez en avoir pris connaissance."
+
+#, php-format
+msgid "Management system competences - %s"
+msgstr "Compétences du système de management - %s"
+
+msgid "Competences of the management system functions (clause 7.2)"
+msgstr "Compétences des fonctions du système de management (article 7.2)"
+
+msgid "Management system organisation (context, clause requirements, responsibilities, delegations, official contacts, obligations, trust center)"
+msgstr "Organisation du système de management (contexte, exigences des articles, responsabilités, délégations, contacts officiels, obligations, centre de confiance)"
+
+msgid "Who performs, approves, is consulted on or is informed of each activity of the management system, with the GLPI users and groups. Conflicts of duties and missing approvers are reported here."
+msgstr "Qui réalise, approuve, est consulté ou est informé pour chaque activité du système de management, avec les utilisateurs et groupes GLPI. Les conflits de fonctions et les approbateurs manquants sont signalés ici."
+
+msgid "Clause 5.3 of the ISO management system standards"
+msgstr "Article 5.3 des normes ISO de systèmes de management"
+
+msgid "Clause 7.2 of the ISO management system standards"
+msgstr "Article 7.2 des normes ISO de systèmes de management"
+
+msgid "The competences each function of the management system needs (management system manager, internal auditor...), who holds each function, what each person has acquired through passed trainings or declared evidence, and the gaps."
+msgstr "Les compétences nécessaires à chaque fonction du système de management (responsable du système de management, auditeur interne...), qui exerce chaque fonction, ce que chaque personne a acquis par les formations réussies ou les preuves déclarées, et les écarts."
+
+msgid "The competences expected by your management system functions, and those you have acquired through the trainings you passed or the evidence you declared. Ask your management system manager to record a new certificate or diploma."
+msgstr "Les compétences attendues pour vos fonctions dans le système de management, et celles que vous avez acquises par les formations réussies ou les preuves déclarées. Demandez au responsable du système de management d'enregistrer un nouveau certificat ou diplôme."
+
+msgid "The competences expected by the management system functions of this person, and those acquired through passed trainings or declared evidence."
+msgstr "Les compétences attendues pour les fonctions de cette personne dans le système de management, et celles acquises par les formations réussies ou les preuves déclarées."
+
+msgid "You hold no management system function yet."
+msgstr "Vous n'exercez encore aucune fonction dans le système de management."
+
+msgid "This person holds no management system function in your entities."
+msgstr "Cette personne n'exerce aucune fonction du système de management dans vos entités."
+
+msgid "Management system functions"
+msgstr "Fonctions du système de management"
+
+msgid "Attaches a dated PDF of the job descriptions and gaps to requirement 7.2 of the management system."
+msgstr "Joint un PDF daté des fiches de poste et des écarts à l'exigence 7.2 du système de management."
+
+msgid "My responsibilities in the management system"
+msgstr "Mes responsabilités dans le système de management"
+
+msgid "Choose it in the management system roles"
+msgstr "Le choisir dans les rôles du système de management"
+
+msgid "Management system roles"
+msgstr "Rôles du système de management"
+
+msgid "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."
+msgstr "Pour chaque rôle, choisissez le groupe GLPI des personnes qui le tiennent (titulaires et suppléants) et une adresse e-mail générique qui ne change pas quand la personne change. Le groupe reçoit les notifications ; l'adresse générique est affichée sur les registres et peut être choisie comme destinataire de notification. Les rôles sont affichés sur la matrice des responsabilités (Organisation du système de management)."

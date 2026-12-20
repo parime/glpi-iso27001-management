@@ -57,7 +57,11 @@ class IsmsFunction extends IsmsFunctionBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS function', 'ISMS functions', $nb, 'grcmanager');
+        // Issue #1567 : « fonction du système de management » quand ISO 27001 n'est pas active.
+        return SystemWording::pick(
+            _n('ISMS function', 'ISMS functions', $nb, 'grcmanager'),
+            _n('Management system function', 'Management system functions', $nb, 'grcmanager')
+        );
     }
 
     public static function getIcon()

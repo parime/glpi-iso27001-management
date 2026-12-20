@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Management system activity"
+msgid_plural "Management system activities"
+msgstr[0] "Management system activity"
+msgstr[1] "Management system activities"
+
+msgid "Management system function"
+msgid_plural "Management system functions"
+msgstr[0] "Management system function"
+msgstr[1] "Management system functions"
+
+msgid "Internal audit of the management system"
+msgstr "Internal audit of the management system"
+
+msgid "Definition of the management system scope"
+msgstr "Definition of the management system scope"
+
+msgid "Management of documents and records of the management system"
+msgstr "Management of documents and records of the management system"
+
+msgid "Crisis communication and external communication of the management system"
+msgstr "Crisis communication and external communication of the management system"
+
+msgid "Responsibility matrix of the management system"
+msgstr "Responsibility matrix of the management system"
+
+#, php-format
+msgid "Responsibility matrix of the management system - %s"
+msgstr "Responsibility matrix of the management system - %s"
+
+#, php-format
+msgid "Responsibility matrix of the management system - version %d"
+msgstr "Responsibility matrix of the management system - version %d"
+
+msgid "Please acknowledge your management system responsibilities"
+msgstr "Please acknowledge your management system responsibilities"
+
+msgid "Activities of the management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
+msgstr "Activities of the management system have been assigned to you, directly or through one of your groups. Read the list of your activities and roles in My GRC space, then confirm that you have taken note of them."
+
+#, php-format
+msgid "Management system competences - %s"
+msgstr "Management system competences - %s"
+
+msgid "Competences of the management system functions (clause 7.2)"
+msgstr "Competences of the management system functions (clause 7.2)"
+
+msgid "Management system organisation (context, clause requirements, responsibilities, delegations, official contacts, obligations, trust center)"
+msgstr "Management system organisation (context, clause requirements, responsibilities, delegations, official contacts, obligations, trust center)"
+
+msgid "Who performs, approves, is consulted on or is informed of each activity of the management system, with the GLPI users and groups. Conflicts of duties and missing approvers are reported here."
+msgstr "Who performs, approves, is consulted on or is informed of each activity of the management system, with the GLPI users and groups. Conflicts of duties and missing approvers are reported here."
+
+msgid "Clause 5.3 of the ISO management system standards"
+msgstr "Clause 5.3 of the ISO management system standards"
+
+msgid "Clause 7.2 of the ISO management system standards"
+msgstr "Clause 7.2 of the ISO management system standards"
+
+msgid "The competences each function of the management system needs (management system manager, internal auditor...), who holds each function, what each person has acquired through passed trainings or declared evidence, and the gaps."
+msgstr "The competences each function of the management system needs (management system manager, internal auditor...), who holds each function, what each person has acquired through passed trainings or declared evidence, and the gaps."
+
+msgid "The competences expected by your management system functions, and those you have acquired through the trainings you passed or the evidence you declared. Ask your management system manager to record a new certificate or diploma."
+msgstr "The competences expected by your management system functions, and those you have acquired through the trainings you passed or the evidence you declared. Ask your management system manager to record a new certificate or diploma."
+
+msgid "The competences expected by the management system functions of this person, and those acquired through passed trainings or declared evidence."
+msgstr "The competences expected by the management system functions of this person, and those acquired through passed trainings or declared evidence."
+
+msgid "You hold no management system function yet."
+msgstr "You hold no management system function yet."
+
+msgid "This person holds no management system function in your entities."
+msgstr "This person holds no management system function in your entities."
+
+msgid "Management system functions"
+msgstr "Management system functions"
+
+msgid "Attaches a dated PDF of the job descriptions and gaps to requirement 7.2 of the management system."
+msgstr "Attaches a dated PDF of the job descriptions and gaps to requirement 7.2 of the management system."
+
+msgid "My responsibilities in the management system"
+msgstr "My responsibilities in the management system"
+
+msgid "Choose it in the management system roles"
+msgstr "Choose it in the management system roles"
+
+msgid "Management system roles"
+msgstr "Management system roles"
+
+msgid "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."
+msgstr "For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation)."

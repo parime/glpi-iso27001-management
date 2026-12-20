@@ -79,12 +79,24 @@ class NotificationTargetResponsibilityAcknowledgement extends NotificationTarget
         global $CFG_GLPI;
 
         $tag = 'responsibilityack';
-        $this->data["##{$tag}.subject##"] = __('Please acknowledge your ISMS responsibilities', 'grcmanager');
-        $this->data["##{$tag}.text##"] = __(
-            'Activities of the information security management system have been assigned to you, directly or '
-                . 'through one of your groups. Read the list of your activities and roles in My GRC space, then '
-                . 'confirm that you have taken note of them.',
-            'grcmanager'
+        // Issue #1567 : « système de management » quand ISO 27001 n'est pas active.
+        $this->data["##{$tag}.subject##"] = SystemWording::pick(
+            __('Please acknowledge your ISMS responsibilities', 'grcmanager'),
+            __('Please acknowledge your management system responsibilities', 'grcmanager')
+        );
+        $this->data["##{$tag}.text##"] = SystemWording::pick(
+            __(
+                'Activities of the information security management system have been assigned to you, directly or '
+                    . 'through one of your groups. Read the list of your activities and roles in My GRC space, then '
+                    . 'confirm that you have taken note of them.',
+                'grcmanager'
+            ),
+            __(
+                'Activities of the management system have been assigned to you, directly or through one of your '
+                    . 'groups. Read the list of your activities and roles in My GRC space, then confirm that you have '
+                    . 'taken note of them.',
+                'grcmanager'
+            )
         );
         $this->data["##{$tag}.action##"] = __('Read and acknowledge my responsibilities', 'grcmanager');
         $this->data["##{$tag}.url##"] = PersonalDigestRules::absoluteUrl(

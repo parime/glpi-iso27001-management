@@ -65,7 +65,11 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS activity', 'ISMS activities', $nb, 'grcmanager');
+        // Issue #1567 : « activité du système de management » quand ISO 27001 n'est pas active.
+        return SystemWording::pick(
+            _n('ISMS activity', 'ISMS activities', $nb, 'grcmanager'),
+            _n('Management system activity', 'Management system activities', $nb, 'grcmanager')
+        );
     }
 
     public static function getIcon()
@@ -151,13 +155,22 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'supplier_security'        => __('Security of suppliers', 'grcmanager'),
             'awareness_training'       => __('Security awareness and training', 'grcmanager'),
             'business_continuity'      => __('Business continuity and recovery plans', 'grcmanager'),
-            'internal_audit'           => __('Internal audit of the ISMS', 'grcmanager'),
+            'internal_audit'           => SystemWording::pick(
+                __('Internal audit of the ISMS', 'grcmanager'),
+                __('Internal audit of the management system', 'grcmanager')
+            ),
             'management_review'        => __('Management review', 'grcmanager'),
             // Issue #1413 : matrice SMSI type complétée.
-            'isms_scope'                 => __('Definition of the ISMS scope', 'grcmanager'),
+            'isms_scope'                 => SystemWording::pick(
+                __('Definition of the ISMS scope', 'grcmanager'),
+                __('Definition of the management system scope', 'grcmanager')
+            ),
             'statement_of_applicability' => __('Maintenance of the Statement of Applicability', 'grcmanager'),
             'audit_programme'            => __('Planning of the internal audit programme', 'grcmanager'),
-            'document_control'           => __('Management of ISMS documents and records', 'grcmanager'),
+            'document_control'           => SystemWording::pick(
+                __('Management of ISMS documents and records', 'grcmanager'),
+                __('Management of documents and records of the management system', 'grcmanager')
+            ),
             'corrective_actions'         => __('Nonconformities and corrective actions', 'grcmanager'),
             'regulatory_watch'           => __(
                 'Monitoring of legal, regulatory and standard requirements',
@@ -166,9 +179,9 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'joiners_leavers'            => __('Arrivals, moves and departures of staff', 'grcmanager'),
             'information_classification' => __('Classification and labelling of information', 'grcmanager'),
             'breach_notification'        => __('Notification of personal data breaches', 'grcmanager'),
-            'isms_communication'         => __(
-                'Crisis communication and external communication of the ISMS',
-                'grcmanager'
+            'isms_communication'         => SystemWording::pick(
+                __('Crisis communication and external communication of the ISMS', 'grcmanager'),
+                __('Crisis communication and external communication of the management system', 'grcmanager')
             ),
             'security_testing'           => __('Penetration tests and security assessments', 'grcmanager'),
             'physical_incidents'         => __('Handling of physical security incidents', 'grcmanager'),
@@ -1042,7 +1055,10 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
         $matrix = self::matrix();
 
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/responsibility_matrix.html.twig', [
-            'report_title'       => __('ISMS responsibility matrix', 'grcmanager'),
+            'report_title'       => SystemWording::pick(
+                __('ISMS responsibility matrix', 'grcmanager'),
+                __('Responsibility matrix of the management system', 'grcmanager')
+            ),
             'generated_at_label' => sprintf(
                 __('Generated on %s', 'grcmanager'),
                 Html::convDateTime(date('Y-m-d H:i:s'))

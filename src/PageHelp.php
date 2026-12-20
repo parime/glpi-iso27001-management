@@ -643,24 +643,45 @@ class PageHelp
                 'reference' => __('ISO/IEC 27001, controls A.5.5 and A.5.6', 'grcmanager'),
             ],
             'responsibilityactivity' => [
-                'purpose'   => __(
-                    'Who performs, approves, is consulted on or is informed of each activity of the ISMS, with the '
-                        . 'GLPI users and groups. Conflicts of duties and missing approvers are reported here.',
-                    'grcmanager'
+                // Issue #1567 : texte du SMSI si ISO 27001 est active, neutre sinon.
+                'purpose'   => SystemWording::pick(
+                    __(
+                        'Who performs, approves, is consulted on or is informed of each activity of the ISMS, with '
+                            . 'the GLPI users and groups. Conflicts of duties and missing approvers are reported here.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'Who performs, approves, is consulted on or is informed of each activity of the management '
+                            . 'system, with the GLPI users and groups. Conflicts of duties and missing approvers are '
+                            . 'reported here.',
+                        'grcmanager'
+                    )
                 ),
                 'expected'  => __(
                     'For each activity, add who performs it and a single approver, mark the sensitive activities, '
                         . 'fix the alerts, then archive the matrix as evidence before the audit.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, clause 5.3 and control A.5.3', 'grcmanager'),
+                'reference' => SystemWording::pick(
+                    __('ISO/IEC 27001, clause 5.3 and control A.5.3', 'grcmanager'),
+                    __('Clause 5.3 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             // Issue #774 : compétences requises par fonction, acquises et écarts.
             'ismsfunction' => [
-                'purpose'   => __(
-                    'The competences each ISMS function needs (CISO, DPO, administrator...), who holds each function, '
-                        . 'what each person has acquired through passed trainings or declared evidence, and the gaps.',
-                    'grcmanager'
+                'purpose'   => SystemWording::pick(
+                    __(
+                        'The competences each ISMS function needs (CISO, DPO, administrator...), who holds each '
+                            . 'function, what each person has acquired through passed trainings or declared evidence, '
+                            . 'and the gaps.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'The competences each function of the management system needs (management system manager, '
+                            . 'internal auditor...), who holds each function, what each person has acquired through '
+                            . 'passed trainings or declared evidence, and the gaps.',
+                        'grcmanager'
+                    )
                 ),
                 'expected'  => __(
                     'Add the functions and their required competences with the expected level, say who holds them, '
@@ -668,7 +689,10 @@ class PageHelp
                         . 'the proposed actions, then archive the file as evidence before the audit.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
+                'reference' => SystemWording::pick(
+                    __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
+                    __('Clause 7.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'competence' => [
                 'purpose'   => __(
