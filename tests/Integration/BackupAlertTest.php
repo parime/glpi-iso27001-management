@@ -128,7 +128,8 @@ final class BackupAlertTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $alerts = [];
-        foreach ($DB->request(['FROM' => BackupAlertTables::ALERTS, 'WHERE' => ['entities_id' => $this->entity]]) as $row) {
+        $where = ['entities_id' => $this->entity];
+        foreach ($DB->request(['FROM' => BackupAlertTables::ALERTS, 'WHERE' => $where, 'ORDER' => ['id']]) as $row) {
             $alert = new BackupAlert();
             $alert->getFromDB((int) $row['id']);
             $alerts[] = $alert;
