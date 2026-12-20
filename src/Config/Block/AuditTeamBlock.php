@@ -20,14 +20,20 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use Dropdown;
+use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
+use GlpiPlugin\Grcmanager\Config\MovedSettings;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use Group;
+use Session;
 
 /**
  * Issue #140 : groupe RSSI des audits internes. Issue #1054 : le groupe se choisit dans le bloc
  * « Rôles du SMSI » (onglet Personnes et politiques) ; ce bloc rappelle le groupe et y mène.
+ * Issue #1671 : quand le rôle RSSI n'y est pas proposé (ISO 27001 inactive), le groupe se choisit
+ * ici même, sur la même clé de configuration.
  */
 final class AuditTeamBlock extends ConfigBlock
 {
@@ -46,9 +52,11 @@ final class AuditTeamBlock extends ConfigBlock
         return '@grcmanager/config/blocks/_audit_team.html.twig';
     }
 
+    public const ANCHOR = 'grc-audit-config';
+
     public static function anchors(): array
     {
-        return ['grc-audit-config'];
+        return [self::ANCHOR];
     }
 
     public static function data(): array
@@ -59,6 +67,23 @@ final class AuditTeamBlock extends ConfigBlock
             'ciso_groups_id'  => $groupsId,
             'ciso_group_name' => $groupsId > 0 ? (string) Dropdown::getDropdownName(Group::getTable(), $groupsId) : '',
             'isms_roles_url'  => ConfigTabs::anchorUrl(IsmsRolesBlock::ANCHOR),
+            'group_in_isms_roles' => AuditTeam::groupChosenInIsmsRoles(),
         ];
+    }
+
+    public static function handle(): bool
+    {
+        if (!isset($_POST['update_audit_access_group'])) {
+            return false;
+        }
+        Session::checkRight(Installer::RIGHT_NAME, UPDATE);
+
+        if (AuditTeam::saveGroupFromAuditBlock($_POST[AuditTeam::CISO_GROUP_KEY] ?? 0)) {
+            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => [AuditTeam::CISO_GROUP_KEY => true]]);
+        }
+        Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
+        MovedSettings::redirect(self::ANCHOR);
+
+        return true;
     }
 }
