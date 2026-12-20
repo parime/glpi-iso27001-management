@@ -81,9 +81,7 @@ final class BusinessProcessCategoryBlock extends ConfigBlock
         if (!isset($_POST['add_business_process_category'])) {
             return false;
         }
-        if (!BusinessProcessCategory::canCreate()) {
-            Html::displayRightError();
-        }
+        Session::checkRight(BusinessProcessCategory::RIGHTNAME, CREATE);
         $name = trim((string) ($_POST['category_name'] ?? ''));
         if ($name === '') {
             Session::addMessageAfterRedirect(
