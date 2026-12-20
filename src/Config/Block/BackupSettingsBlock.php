@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
+use GlpiPlugin\Grcmanager\Services\Backup\BackupRunRules;
 use Session;
 
 /**
@@ -70,6 +71,8 @@ final class BackupSettingsBlock extends ConfigBlock
                 'settings'      => $settings,
                 'max_age_label' => BackupCoverage::formatHours($settings['max_age_hours']),
                 'scopes'        => BackupCoverage::scopeLabels(),
+                'history_min'   => BackupRunRules::MIN_HISTORY_DAYS,
+                'history_max'   => BackupRunRules::MAX_HISTORY_DAYS,
                 'page_path'     => AssetSecurity::menuPath(BackupCoverage::getTypeName(2)),
             ],
         ];
@@ -87,6 +90,8 @@ final class BackupSettingsBlock extends ConfigBlock
             'scope'          => (string) ($_POST['backup_scope'] ?? ''),
             'max_age_hours'  => $_POST['backup_max_age_hours'] ?? '',
             'restore_months' => $_POST['backup_restore_months'] ?? '',
+            // Issue #1637 : absent d'un ancien envoi, la conservation garde sa valeur.
+            'history_days'   => $_POST['backup_history_days'] ?? $before['history_days'],
         ]);
         if ($after !== $before) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', [

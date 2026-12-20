@@ -137,7 +137,9 @@ final class BackupCoverageRules
     /**
      * Réglages relus d'une valeur stockée ou soumise : bornes et valeurs par défaut.
      *
-     * @return array{scope: string, max_age_hours: int, restore_months: int}
+     * Issue #1637 : durée de conservation de l'historique des exécutions (history_days).
+     *
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int}
      */
     public static function normalizeSettings(mixed $raw): array
     {
@@ -154,6 +156,7 @@ final class BackupCoverageRules
             'restore_months' => is_numeric($months)
                 ? max(1, min(self::MAX_RESTORE_MONTHS, (int) $months))
                 : self::DEFAULT_RESTORE_MONTHS,
+            'history_days'   => BackupRunRules::normalizeHistoryDays($raw['history_days'] ?? null),
         ];
     }
 
