@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier's VEX statements."
+msgstr "Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier's VEX statements."
+
+msgid "%d not linked to a software of the inventory"
+msgstr "%d not linked to a software of the inventory"
+
+msgid "%d supplier(s) that sent an SBOM"
+msgstr "%d supplier(s) that sent an SBOM"
+
+msgid "A new SBOM of the same product and version replaces the previous one."
+msgstr "A new SBOM of the same product and version replaces the previous one."
+
+msgid "All products of this supplier"
+msgstr "All products of this supplier"
+
+msgid "Ambiguous: several software"
+msgstr "Ambiguous: several software"
+
+msgid "Choose a software of the inventory that you can see."
+msgstr "Choose a software of the inventory that you can see."
+
+msgid "CycloneDX (JSON or XML) or SPDX (JSON) file"
+msgstr "CycloneDX (JSON or XML) or SPDX (JSON) file"
+
+msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+msgstr "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+
+msgid "ISO/IEC 27001, controls A.5.19 to A.5.22 (supplier relationships) and A.8.8"
+msgstr "ISO/IEC 27001, controls A.5.19 to A.5.22 (supplier relationships) and A.8.8"
+
+msgid "Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, check that it is linked to the right software, then import its VEX document (CycloneDX, OpenVEX or CSAF). Importing the same product and version again replaces the previous file. Nothing is sent outside GLPI."
+msgstr "Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, check that it is linked to the right software, then import its VEX document (CycloneDX, OpenVEX or CSAF). Importing the same product and version again replaces the previous file. Nothing is sent outside GLPI."
+
+msgid "Keeps the software bills of materials (SBOM) and the VEX documents this supplier sends for its products, matches each product with a software of your inventory, and shows which vulnerabilities of its components the supplier says affect you or not."
+msgstr "Keeps the software bills of materials (SBOM) and the VEX documents this supplier sends for its products, matches each product with a software of your inventory, and shows which vulnerabilities of its components the supplier says affect you or not."
+
+msgid "Last SBOM received on %s."
+msgstr "Last SBOM received on %s."
+
+msgid "Link to this software"
+msgstr "Link to this software"
+
+msgid "Matched by hand"
+msgstr "Matched by hand"
+
+msgid "Matched with the inventory"
+msgstr "Matched with the inventory"
+
+msgid "No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX)."
+msgstr "No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX)."
+
+msgid "No VEX statement from this supplier."
+msgstr "No VEX statement from this supplier."
+
+msgid "Not found in the inventory"
+msgstr "Not found in the inventory"
+
+msgid "Open the SBOM and VEX tab"
+msgstr "Open the SBOM and VEX tab"
+
+msgid "Read from the file"
+msgstr "Read from the file"
+
+msgid "Read from the file, or all versions"
+msgstr "Read from the file, or all versions"
+
+msgid "SBOM missing"
+msgstr "SBOM missing"
+
+msgid "Software bills of materials (SBOM)"
+msgstr "Software bills of materials (SBOM)"
+
+msgid "Software of the inventory saved."
+msgstr "Software of the inventory saved."
+
+msgid "Software of the inventory"
+msgstr "Software of the inventory"
+
+msgid "The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or CSAF VEX)."
+msgstr "The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or CSAF VEX)."
+
+msgid "The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software bill of materials."
+msgstr "The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software bill of materials."
+
+msgid "The file is not valid JSON or XML, is nested too deeply, or declares XML entities."
+msgstr "The file is not valid JSON or XML, is nested too deeply, or declares XML entities."
+
+msgid "The previous SBOM of this version was replaced."
+msgstr "The previous SBOM of this version was replaced."
+
+msgid "This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable."
+msgstr "This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable."
+
+msgid "Version %1$s: %2$d installation(s)"
+msgstr "Version %1$s: %2$d installation(s)"
+
+msgid "Version %s not in the inventory"
+msgstr "Version %s not in the inventory"
+
+msgid "by CPE identifier"
+msgstr "by CPE identifier"
+
+msgid "by name"
+msgstr "by name"
+
+msgid "by package URL (purl)"
+msgstr "by package URL (purl)"
