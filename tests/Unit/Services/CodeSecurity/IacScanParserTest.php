@@ -86,7 +86,9 @@ final class IacScanParserTest extends TestCase
         $this->assertSame('high', $first['severity']);
         $this->assertSame(29, $first['line']);
         $this->assertSame('my_elb_application2', $first['resource']);
-        $this->assertSame("'aws_elb_application_lb' Protocol is missing", $first['message']);
+        // Valeur relue dans le rapport lui-même (« actual_value » du premier constat).
+        $raw = json_decode((string) file_get_contents(self::FIXTURES . 'kics.json'), true);
+        $this->assertSame($raw['queries'][0]['files'][0]['actual_value'], $first['message']);
         // similarity_id donne l'identité : deux constats distincts de la même règle.
         $this->assertNotSame($first['key'], $parsed['findings'][1]['key']);
     }
