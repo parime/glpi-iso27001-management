@@ -355,8 +355,8 @@ class BackupCoverage extends CommonGLPI
      * @param array<string, array<string, mixed>> $assets
      * @param list<int>|null $entities
      * @return array{asset_rpo: array<string, int>, process_rpo: array<string, list<int>>,
-     *     tests: array<string, array{date: string, failed: bool, process_id: int, process: string}>,
-     *     process_categories: array<string, list<int>>}
+     *     tests: array<string, array{id: int, date: string, failed: bool, process_id: int, process: string}>,
+     *     process_categories: array<string, list<int>>, process_ids: array<string, list<int>>}
      */
     private static function objectives(array $assets, ?array $entities): array
     {
@@ -413,9 +413,12 @@ class BackupCoverage extends CommonGLPI
         }
         $processRpo = [];
         $processCategories = [];
+        $processIds = [];
         foreach ($processes as $id => $process) {
             foreach ($links[$id] as $key) {
                 $processRpo[$key][] = $process['rpo'];
+                // Issue #1645 : processus visibles qui utilisent l'actif (rapport de preuve par processus).
+                $processIds[$key][] = $id;
                 // Issue #1644 : catégories des processus qui utilisent l'actif (regroupement de la page).
                 $processCategories[$key][] = $process['category'];
             }
@@ -427,7 +430,7 @@ class BackupCoverage extends CommonGLPI
             foreach (
                 $DB->request([
                     'SELECT' => [
-                        'plugin_grcmanager_businessprocesses_id', 'test_date', 'measured_minutes',
+                        'id', 'plugin_grcmanager_businessprocesses_id', 'test_date', 'measured_minutes',
                         'measured_rpo_minutes', 'itemtype', 'items_id',
                     ],
                     'FROM'   => BusinessProcessRecovery::getTable(),
@@ -442,6 +445,8 @@ class BackupCoverage extends CommonGLPI
                 $process = $processes[$processId];
                 $rpo = RecoveryExerciseRules::sanitizeRpoMinutes($row['measured_rpo_minutes']);
                 $test = [
+                    // Issue #1645 : identifiant du test (preuve jointe, rapport de preuve).
+                    'id'         => (int) $row['id'],
                     'date'       => (string) $row['test_date'],
                     'failed'     => RecoveryStrategyRules::exceedsRto($process['rto'], (int) $row['measured_minutes'])
                         || RecoveryExerciseRules::exceedsRpo($process['rpo'], $rpo),
@@ -472,6 +477,7 @@ class BackupCoverage extends CommonGLPI
             'process_rpo'        => $processRpo,
             'tests'              => $tests,
             'process_categories' => $processCategories,
+            'process_ids'        => $processIds,
         ];
     }
 
@@ -574,7 +580,9 @@ class BackupCoverage extends CommonGLPI
                 'restore_failed' => (bool) ($test['failed'] ?? false),
                 'restore_process_id' => $test['process_id'] ?? 0,
                 'restore_process'    => $test['process'] ?? '',
+                'restore_test_id'    => $test['id'] ?? 0,
                 'process_categories' => $objectives['process_categories'][$key] ?? [],
+                'process_ids'        => $objectives['process_ids'][$key] ?? [],
             ];
         }
 
@@ -974,6 +982,24 @@ class BackupCoverage extends CommonGLPI
         $summary = Rules::summary($critical);
 
         return round($summary['uncovered'] * 100 / $summary['total'], 1);
+    }
+
+    /**
+     * Issue #1637 : actifs concernés avec leur état sur un périmètre d'entités, sans session (tâche
+     * automatique de l'alerte des sauvegardes en retard). Null quand aucun outil de sauvegarde n'a
+     * encore été importé dans ce périmètre : rien à comparer.
+     *
+     * @param list<int> $perimeter
+     * @return list<array<string, mixed>>|null
+     */
+    public static function rowsForPerimeter(array $perimeter): ?array
+    {
+        if ($perimeter === []) {
+            return null;
+        }
+        $data = self::compute($perimeter);
+
+        return $data['sources'] === [] ? null : $data['assets'];
     }
 
     // ------------------------------------------------------------------ Import et connecteur.
@@ -1467,6 +1493,8 @@ class BackupCoverage extends CommonGLPI
             'can_watch'       => \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::canView(),
             // Issue #1646 : profils de sauvegarde attendus et écarts.
             'profiles'        => BackupProfiles::pageData($listed),
+            // Issue #1645 : rapport de preuve par groupe de processus (PDF interne et externe).
+            'evidence_report' => BackupEvidenceReport::formData(),
         ];
     }
 

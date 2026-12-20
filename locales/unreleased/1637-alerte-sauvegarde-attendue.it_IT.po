@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d late backup(s) reported."
+msgstr "%d backup in ritardo segnalato/i."
+
+msgid "%s (critical asset)"
+msgstr "%s (asset critico)"
+
+msgid "- %1$s: last successful backup on %2$s, expected at least every %3$s (profile %4$s)"
+msgstr "- %1$s: ultimo backup riuscito il %2$s, previsto almeno ogni %3$s (profilo %4$s)"
+
+msgid "- %1$s: no successful backup known, expected at least every %2$s (profile %3$s)"
+msgstr "- %1$s: nessun backup riuscito noto, previsto almeno ogni %2$s (profilo %3$s)"
+
+msgid "Alert disabled"
+msgstr "Avviso disattivato"
+
+msgid "Alert enabled"
+msgstr "Avviso attivato"
+
+msgid "Alert when an expected backup has not arrived"
+msgstr "Avviso quando un backup previsto non arriva"
+
+msgid "Assets whose expected backup has not arrived"
+msgstr "Asset il cui backup previsto non è arrivato"
+
+msgid "Automatic action \"backupalert\", every hour."
+msgstr "Azione automatica \"backupalert\", ogni ora."
+
+msgid "Backup coverage: warns when an expected backup has not arrived (backup profiles)"
+msgstr "Copertura dei backup: avvisa quando un backup previsto non arriva (profili di backup)"
+
+msgid "Check the backup jobs of these assets, or adjust their backup profile in the plugin configuration. Each late backup is reported once; it is reported again only if it is resolved and then comes back. Nothing is changed automatically."
+msgstr "Controllate i job di backup di questi asset, oppure modificate il loro profilo di backup nella configurazione del plugin. Ogni backup in ritardo viene segnalato una volta; viene segnalato di nuovo solo se si risolve e poi si ripresenta. Nulla viene modificato automaticamente."
+
+msgid "Choose the recipients"
+msgstr "Scegliere i destinatari"
+
+msgid "Every hour, GLPI compares the last successful backup of each asset with its backup profile (\"a successful backup at least every ... hours\"). When the backup is late, or when no successful backup is known, a notification is sent with the list of the assets concerned, one per entity. A late backup is reported only once; it is reported again only if it is resolved (a backup on time) and then comes back. Assets without a profile are not watched. Nothing is changed automatically."
+msgstr "Ogni ora, GLPI confronta l'ultimo backup riuscito di ogni asset con il suo profilo di backup (\"un backup riuscito almeno ogni ... ore\"). Quando il backup è in ritardo, o non è noto alcun backup riuscito, viene inviata una notifica con l'elenco degli asset interessati, una per entità. Un ritardo viene segnalato una sola volta; viene segnalato di nuovo solo se si risolve (backup puntuale) e poi si ripresenta. Gli asset senza profilo non sono sorvegliati. Nulla viene modificato automaticamente."
+
+msgid "Expected backup missing"
+msgstr "Backup previsto mancante"
+
+msgid "Last alert: %1$s, %2$d asset(s) reported"
+msgstr "Ultimo avviso: %1$s, %2$d asset segnalato/i"
+
+msgid "Missing backup alert settings saved."
+msgstr "Impostazioni dell'avviso di backup mancante salvate."
+
+msgid "No alert sent yet."
+msgstr "Nessun avviso ancora inviato."
+
+msgid "No backup profile is defined yet: the alert has nothing to compare. Create a profile in the frame above first."
+msgstr "Nessun profilo di backup ancora definito: l'avviso non ha nulla da confrontare. Create prima un profilo nel riquadro sopra."
+
+msgid "Notifications are disabled in GLPI (Setup > Notifications): the alert is recorded but no email leaves."
+msgstr "Le notifiche sono disattivate in GLPI (Configurazione > Notifiche): l'avviso viene registrato ma nessuna e-mail parte."
+
+msgid "Number of assets with a late backup"
+msgstr "Numero di asset con backup in ritardo"
+
+msgid "Number of newly reported assets"
+msgstr "Numero di asset segnalati per la prima volta"
+
+msgid "Other assets not listed here: %d"
+msgstr "Altri asset non elencati qui: %d"
+
+msgid "Recipients: by default the CISO group of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the asset security section and the computers of the entity."
+msgstr "Destinatari: per impostazione predefinita il gruppo CISO di GRC Manager; aggiungete profili, gruppi o utenti nella notifica di GLPI. Ogni destinatario deve poter leggere la sezione sicurezza degli asset e i computer dell'entità."
+
+msgid "View the backup coverage"
+msgstr "Vedere la copertura dei backup"
+
+msgid "Warn when an expected backup has not arrived"
+msgstr "Avvisare quando un backup previsto non arriva"
+
+msgid "Missing backup alert"
+msgid_plural "Missing backup alerts"
+msgstr[0] "Avviso di backup mancante"
+msgstr[1] "Avvisi di backup mancante"

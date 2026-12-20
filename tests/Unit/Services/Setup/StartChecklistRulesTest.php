@@ -31,9 +31,10 @@ final class StartChecklistRulesTest extends TestCase
 
         $this->assertSame(0, $summary['percent']);
         $this->assertSame(0, $summary['done']);
-        $this->assertSame(6, $summary['total']);
+        $this->assertSame(8, $summary['total']);
         $this->assertFalse($summary['complete']);
         $this->assertSame(StartChecklistRules::STEPS, array_column($summary['steps'], 'key'));
+        $this->assertSame('standards', $summary['steps'][0]['key'], 'Issue #1568: the standards come first.');
     }
 
     public function testThePercentageIsRoundedDownAndOnlyReaches100WhenEverythingIsDone(): void
@@ -41,14 +42,14 @@ final class StartChecklistRulesTest extends TestCase
         $done = array_fill_keys(StartChecklistRules::STEPS, true);
         $done['soa_scope'] = false;
         $summary = StartChecklistRules::summarize($done);
-        $this->assertSame(83, $summary['percent']);
+        $this->assertSame(87, $summary['percent']);
         $this->assertFalse($summary['complete']);
 
         $done['soa_scope'] = true;
         $summary = StartChecklistRules::summarize($done + ['unknown' => true]);
         $this->assertSame(100, $summary['percent']);
         $this->assertTrue($summary['complete']);
-        $this->assertCount(6, $summary['steps'], 'An unknown key adds no step.');
+        $this->assertCount(8, $summary['steps'], 'An unknown key adds no step.');
     }
 
     /** Issue #1531 : sans ISO 27001, l'étape du cadrage de la SoA n'est pas proposée. */
@@ -59,8 +60,34 @@ final class StartChecklistRulesTest extends TestCase
         $summary = StartChecklistRules::summarize($done, ['soa_scope']);
         $this->assertSame(100, $summary['percent']);
         $this->assertTrue($summary['complete']);
-        $this->assertSame(5, $summary['total']);
+        $this->assertSame(7, $summary['total']);
         $this->assertNotContains('soa_scope', array_column($summary['steps'], 'key'));
+    }
+
+    /** Issue #1568 : les étapes suivent les normes choisies. */
+    public function testTheStepsFollowTheChosenStandards(): void
+    {
+        $with = array_column(
+            StartChecklistRules::summarize([], StartChecklistRules::skippedSteps(true))['steps'],
+            'key'
+        );
+        $this->assertSame(
+            ['standards', 'frameworks', 'risk_matrix', 'profiles', 'ciso_group', 'connector', 'soa_scope'],
+            $with
+        );
+
+        $without = array_column(
+            StartChecklistRules::summarize([], StartChecklistRules::skippedSteps(false))['steps'],
+            'key'
+        );
+        $this->assertSame(['standards', 'frameworks', 'risk_matrix', 'profiles', 'roles'], $without);
+    }
+
+    public function testTheRolesAreAssignedWhenEveryOfferedRoleHasAGroup(): void
+    {
+        $this->assertFalse(StartChecklistRules::areRolesAssigned([]));
+        $this->assertFalse(StartChecklistRules::areRolesAssigned(['dpo' => 3, 'system_manager' => 0]));
+        $this->assertTrue(StartChecklistRules::areRolesAssigned(['dpo' => 3, 'system_manager' => 5]));
     }
 
     public function testTheMatrixIsValidatedOnceSavedOrChangedFromTheDefaultGrid(): void
