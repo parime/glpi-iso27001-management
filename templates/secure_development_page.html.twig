@@ -23,15 +23,6 @@
          <a class="btn btn-sm btn-outline-secondary" href="{{ sbom_url }}" id="grc-sd-sbom-link"><i class="ti ti-packages me-1" aria-hidden="true"></i>{{ sbom_label }}</a>
       </div>
    {% endif %}
-   {# Issue #1446 : licences des composants des SBOM face aux règles de l'organisation. #}
-   {% if sbom_licenses is defined and sbom_licenses is not null and sbom_licenses.products > 0 %}
-      <div class="card mb-3" id="grc-sd-sbom-licenses">
-         <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-license me-1" aria-hidden="true"></i>{{ __('Licences of SBOM components', 'grcmanager') }}</h4></div>
-         <div class="card-body">
-            {% include '@grcmanager/_sbom_license_evidence.html.twig' with {evidence: sbom_licenses} only %}
-         </div>
-      </div>
-   {% endif %}
    <div class="row row-cards mb-3">
       <div class="col-sm-6 col-lg-3">
          <div class="card card-sm"><div class="card-body">
@@ -73,6 +64,16 @@
          </div></div>
       </div>
    </div>
+
+   {# Issue #1446 : licences des composants des SBOM face aux règles de l'organisation. #}
+   {% if sbom_licenses is defined and sbom_licenses is not null and sbom_licenses.products > 0 %}
+      <div class="card mb-3" id="grc-sd-sbom-licenses">
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-license me-1" aria-hidden="true"></i>{{ __('Licences of SBOM components', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            {% include '@grcmanager/_sbom_license_evidence.html.twig' with {evidence: sbom_licenses} only %}
+         </div>
+      </div>
+   {% endif %}
 
    <div class="card mb-3">
       <div class="card-header">
