@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -675,7 +676,7 @@ Html::header($pageTitle, $_SERVER['PHP_SELF'], 'config', 'plugin');
 \Glpi\Application\View\TemplateRenderer::getInstance()->display(
     '@grcmanager/config_form.html.twig',
     $page + [
-        'csrf_token'         => Session::getNewCSRFToken(),
+        'csrf_token'         => Csrf::token(),
         'can_edit_config'    => (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE),
         'can_edit_sensitive' => (bool) Session::haveRight(Installer::SENSITIVE_RIGHT, UPDATE),
     ]
