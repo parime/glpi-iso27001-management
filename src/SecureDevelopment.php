@@ -306,6 +306,8 @@ class SecureDevelopment extends CommonGLPI
             // Issue #1114 : nomenclatures (SBOM) importées, atteignables depuis cette page.
             'sbom_url'          => ProductSbom::canView() ? ProductSbom::getPageURL() : '',
             'sbom_label'        => ProductSbom::getTypeName(Session::getPluralNumber()),
+            // Issue #1446 : licences des composants de la dernière nomenclature de chaque produit.
+            'sbom_licenses'     => SbomLicense::summary(),
             'period_days'       => self::RELEASE_PERIOD_DAYS,
         ]);
     }

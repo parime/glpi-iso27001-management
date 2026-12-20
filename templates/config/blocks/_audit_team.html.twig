@@ -14,6 +14,8 @@
  #}
 {# Issue #140 : groupe RSSI, qui lit les documents de tous les audits internes. Issue #1054 : choisi
    dans le bloc « Rôles du SMSI » (onglet Personnes et politiques), rappelé ici. #}
+{# Issue #1567 : textes du SMSI si ISO 27001 est active, du système de management sinon. #}
+{% set isms = call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') %}
 <div class="card mb-3" id="grc-audit-config">
   <div class="card-body">
     <h4>{{ __('Internal audits', 'grcmanager') }}</h4>
@@ -27,7 +29,7 @@
       {% else %}
         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('No group', 'grcmanager') }}</span>
       {% endif %}
-      <a href="{{ isms_roles_url }}" class="ms-2"><i class="ti ti-arrow-right me-1"></i>{{ __('Choose it in the ISMS roles', 'grcmanager') }}</a>
+      <a href="{{ isms_roles_url }}" class="ms-2"><i class="ti ti-arrow-right me-1"></i>{{ isms ? __('Choose it in the ISMS roles', 'grcmanager') : __('Choose it in the management system roles', 'grcmanager') }}</a>
     </p>
   </div>
 </div>

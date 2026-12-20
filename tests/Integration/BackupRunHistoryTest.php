@@ -36,6 +36,13 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
 
     private string $suffix;
 
+    /**
+     * Instant de référence, figé une fois par test (freezeClock() : l'heure de la session GLPI,
+     * celle que lit le code par Session::getCurrentTime()). Rejouer un même export doit produire
+     * exactement les mêmes dates, même si une seconde s'écoule entre deux imports (#1668).
+     */
+    private int $now;
+
     private \Computer $server;
 
     private \Computer $hidden;
@@ -54,6 +61,7 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
             'glpiactiveprofile'         => $_SESSION['glpiactiveprofile'],
         ];
         $this->suffix = (string) random_int(1000, 9999);
+        $this->now = $this->freezeClock();
         $this->entity = $this->createTestEntity(0, 'PhpUnitDemo Historique ' . $this->suffix);
         $hidden = $this->createTestEntity(0, 'PhpUnitDemo Historique cachee ' . $this->suffix);
         $_SESSION['glpiactiveentities'] = [$this->entity];
@@ -84,9 +92,9 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
         return 'phpunitdemo-1637-' . $name . '-' . $this->suffix;
     }
 
-    private static function at(int $hoursAgo): string
+    private function at(int $hoursAgo): string
     {
-        return date('Y-m-d H:i:s', time() - $hoursAgo * 3600);
+        return date('Y-m-d H:i:s', $this->now - $hoursAgo * 3600);
     }
 
     /**
@@ -95,7 +103,7 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
     private function journal(): string
     {
         $line = fn (string $host, int $hoursAgo, string $result, string $size): string
-            => 'Nuit;' . $host . ';' . self::at($hoursAgo + 1) . ';' . self::at($hoursAgo) . ';' . $result . ';'
+            => 'Nuit;' . $host . ';' . $this->at($hoursAgo + 1) . ';' . $this->at($hoursAgo) . ';' . $result . ';'
                 . $size . "\n";
 
         return "Job;Host;Start time;End time;Result;Transferred\n"
@@ -156,20 +164,21 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
             'data' => $data, 'pagination' => ['total' => count($data), 'count' => count($data), 'skip' => 0],
         ])];
         $name = $this->host('srv');
+        $now = $this->now;
         $client = new VeeamClient(
             'https://veeam.exemple.test:9419',
             'EXEMPLE\\lecteur',
             'mot-de-passe-fictif-1637',
             VeeamClient::DEFAULT_API_VERSION,
-            static function (string $method, string $url) use ($page, $name): array {
+            static function (string $method, string $url) use ($page, $name, $now): array {
                 if ($method === 'POST') {
                     return ['status' => 200, 'body' => '{"access_token":"jeton-fictif"}', 'retry_after' => 0];
                 }
 
                 return str_contains($url, VeeamClient::RESTORE_POINTS_PATH)
                     ? $page([
-                        ['name' => $name, 'creationTime' => gmdate('Y-m-d\TH:i:s\Z', time() - 3600)],
-                        ['name' => $name, 'creationTime' => gmdate('Y-m-d\TH:i:s\Z', time() - 90000)],
+                        ['name' => $name, 'creationTime' => gmdate('Y-m-d\TH:i:s\Z', $now - 3600)],
+                        ['name' => $name, 'creationTime' => gmdate('Y-m-d\TH:i:s\Z', $now - 90000)],
                     ])
                     : $page([]);
             }
@@ -182,8 +191,8 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
 
     public function testRetentionDropsAndPurgesOldRuns(): void
     {
-        $old = "host;end time;result\n" . $this->host('srv') . ';' . self::at(24 * 100) . ";Success\n"
-            . $this->host('srv') . ';' . self::at(24 * 10) . ";Success\n";
+        $old = "host;end time;result\n" . $this->host('srv') . ';' . $this->at(24 * 100) . ";Success\n"
+            . $this->host('srv') . ';' . $this->at(24 * 10) . ";Success\n";
         BackupCoverage::setSettings(['history_days' => 30]);
         $this->assertSame(1, BackupCoverage::import('commvault', $old)['runs'], 'Exécution de 100 jours ignorée.');
 

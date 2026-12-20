@@ -29,6 +29,14 @@ les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **G
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
 
+Les écrans de l'organisation suivent la même règle : le bloc **Rôles du SMSI** de l'onglet
+**Personnes et politiques** devient **Rôles du système de management**, la matrice des
+responsabilités (page, PDF, archive et e-mail de prise de connaissance) parle des **activités du
+système de management**, la page des compétences des **fonctions du système de management**, et
+**Mon espace GRC** affiche **Mes responsabilités dans le système de management**. L'aide de ces
+pages cite les articles 5.3 et 7.2 des normes ISO de systèmes de management au lieu d'ISO/IEC
+27001. Avec ISO/IEC 27001 active, ces écrans parlent toujours du SMSI.
+
 Le tableau de bord suit les normes actives. ISO 9001, ISO 14001, ISO 45001, TAPA et le RGPD ont
 chacun trois cartes (non-conformités ouvertes, audits internes par statut, objectifs par statut)
 qui ne comptent que les objets rattachés à la norme ; elles sont placées sur la vue d'ensemble, une
