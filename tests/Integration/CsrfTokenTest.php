@@ -122,9 +122,14 @@ final class CsrfTokenTest extends GrcmanagerIntegrationTestCase
         ])));
 
         foreach ([[AssetClassification::class, $computer], [AuditTeam::class, $audit]] as [$tab, $item]) {
+            // Seules comptent les dépréciations du jeton (« Csrf protection is now handled without
+            // tokens. » sous GLPI 12) : la première compilation des gabarits du cœur en émet d'autres
+            // (Twig), sans rapport avec le plugin.
             $deprecations = [];
             set_error_handler(static function (int $errno, string $errstr) use (&$deprecations): bool {
-                $deprecations[] = $errstr;
+                if (stripos($errstr, 'csrf') !== false) {
+                    $deprecations[] = $errstr;
+                }
 
                 return true;
             }, E_USER_DEPRECATED | E_DEPRECATED);
