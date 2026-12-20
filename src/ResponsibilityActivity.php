@@ -151,13 +151,13 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'supplier_security'        => __('Security of suppliers', 'grcmanager'),
             'awareness_training'       => __('Security awareness and training', 'grcmanager'),
             'business_continuity'      => __('Business continuity and recovery plans', 'grcmanager'),
-            'internal_audit'           => IsmsWording::text('activity_internal_audit'),
+            'internal_audit'           => IsmsWording::activityInternalAudit(),
             'management_review'        => __('Management review', 'grcmanager'),
             // Issue #1413 : matrice SMSI type complétée.
-            'isms_scope'                 => IsmsWording::text('activity_scope'),
+            'isms_scope'                 => IsmsWording::activityScope(),
             'statement_of_applicability' => __('Maintenance of the Statement of Applicability', 'grcmanager'),
             'audit_programme'            => __('Planning of the internal audit programme', 'grcmanager'),
-            'document_control'           => IsmsWording::text('activity_documents'),
+            'document_control'           => IsmsWording::activityDocuments(),
             'corrective_actions'         => __('Nonconformities and corrective actions', 'grcmanager'),
             'regulatory_watch'           => __(
                 'Monitoring of legal, regulatory and standard requirements',
@@ -166,7 +166,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'joiners_leavers'            => __('Arrivals, moves and departures of staff', 'grcmanager'),
             'information_classification' => __('Classification and labelling of information', 'grcmanager'),
             'breach_notification'        => __('Notification of personal data breaches', 'grcmanager'),
-            'isms_communication'         => IsmsWording::text('activity_communication'),
+            'isms_communication'         => IsmsWording::activityCommunication(),
             'security_testing'           => __('Penetration tests and security assessments', 'grcmanager'),
             'physical_incidents'         => __('Handling of physical security incidents', 'grcmanager'),
         ];
@@ -1039,7 +1039,7 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
         $matrix = self::matrix();
 
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/responsibility_matrix.html.twig', [
-            'report_title'       => IsmsWording::text('matrix_title'),
+            'report_title'       => IsmsWording::matrixTitle(),
             'generated_at_label' => sprintf(
                 __('Generated on %s', 'grcmanager'),
                 Html::convDateTime(date('Y-m-d H:i:s'))
