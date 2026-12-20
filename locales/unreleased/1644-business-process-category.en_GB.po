@@ -3,17 +3,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "All categories"
-msgstr "All categories"
-
 msgid "An asset counts in the category of each business process that uses it (Dependencies tab of the process)."
 msgstr "An asset counts in the category of each business process that uses it (Dependencies tab of the process)."
 
 msgid "Business process category \"%s\" added."
 msgstr "Business process category \"%s\" added."
-
-msgid "Click a category to rename or delete it. Its processes then have no category."
-msgstr "Click a category to rename or delete it. Its processes then have no category."
 
 msgid "Coverage by business process category"
 msgstr "Coverage by business process category"
@@ -43,3 +37,12 @@ msgid "Business process category"
 msgid_plural "Business process categories"
 msgstr[0] "Business process category"
 msgstr[1] "Business process categories"
+
+msgid "Business process category \"%s\" saved."
+msgstr "Business process category \"%s\" saved."
+
+msgid "Business process category \"%s\" deleted."
+msgstr "Business process category \"%s\" deleted."
+
+msgid "Delete this category? Its business processes will have no category."
+msgstr "Delete this category? Its business processes will have no category."

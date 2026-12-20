@@ -8,8 +8,8 @@ d'activité** du profil (création pour ajouter une catégorie).
 1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Risques et incidents**, cadre
    **Catégories de processus**. Saisissez par exemple « Support (fictif) » dans **Nouvelle
    catégorie**, un commentaire si besoin, puis cliquez sur **Ajouter**. Le tableau montre chaque
-   catégorie avec son nombre de processus ; cliquez sur une catégorie pour la renommer ou la
-   supprimer (ses processus n'ont alors plus de catégorie).
+   catégorie avec son nombre de processus ; modifiez son nom ou son commentaire puis cliquez sur
+   **Sauvegarder**, ou cliquez sur **Supprimer** (ses processus n'ont alors plus de catégorie).
 2. Ouvrez un processus métier fictif, choisissez la catégorie dans **Catégorie de processus**, puis
    enregistrez.
 3. Dans la liste des processus métier, la colonne **Catégorie de processus** permet de trier et de

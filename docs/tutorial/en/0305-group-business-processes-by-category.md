@@ -7,8 +7,8 @@ category).
 
 1. Open **Setup > Plugins > GRC Manager**, **Risks and incidents** tab, **Business process
    categories** frame. Type for instance "Support (fictitious)" in **New category**, a comment if
-   needed, then click **Add**. The table shows each category with its number of processes; click a
-   category to rename or delete it (its processes then have no category).
+   needed, then click **Add**. The table shows each category with its number of processes; change its
+   name or comment then click **Save**, or click **Delete** (its processes then have no category).
 2. Open a fictitious business process, choose the category in **Business process category**, then
    save.
 3. In the business process list, the **Business process category** column lets you sort and filter

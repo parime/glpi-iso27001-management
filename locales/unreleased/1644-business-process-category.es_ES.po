@@ -3,17 +3,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "All categories"
-msgstr "Todas las categorías"
-
 msgid "An asset counts in the category of each business process that uses it (Dependencies tab of the process)."
 msgstr "Un activo cuenta en la categoría de cada proceso de negocio que lo utiliza (pestaña Dependencias del proceso)."
 
 msgid "Business process category \"%s\" added."
 msgstr "Categoría de proceso de negocio «%s» añadida."
-
-msgid "Click a category to rename or delete it. Its processes then have no category."
-msgstr "Haga clic en una categoría para cambiarle el nombre o eliminarla. Sus procesos quedan entonces sin categoría."
 
 msgid "Coverage by business process category"
 msgstr "Cobertura por categoría de proceso de negocio"
@@ -43,3 +37,12 @@ msgid "Business process category"
 msgid_plural "Business process categories"
 msgstr[0] "Categoría de proceso de negocio"
 msgstr[1] "Categorías de proceso de negocio"
+
+msgid "Business process category \"%s\" saved."
+msgstr "Categoría de proceso de negocio «%s» guardada."
+
+msgid "Business process category \"%s\" deleted."
+msgstr "Categoría de proceso de negocio «%s» eliminada."
+
+msgid "Delete this category? Its business processes will have no category."
+msgstr "¿Eliminar esta categoría? Sus procesos de negocio quedarán sin categoría."

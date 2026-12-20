@@ -13,6 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1644 : catégories des processus métier (liste déroulante GLPI), voir BusinessProcessCategoryBlock. #}
+{% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 <div class="card mb-3" id="grc-business-process-categories">
   <div class="card-body">
     <h4><i class="ti ti-category-2 me-1"></i>{{ _n('Business process category', 'Business process categories', 2, 'grcmanager') }}</h4>
@@ -29,23 +30,44 @@
               <th scope="col">{{ __('Name') }}</th>
               <th scope="col">{{ __('Comments') }}</th>
               <th scope="col" class="text-end">{{ _n('Business process', 'Business processes', 2, 'grcmanager') }}</th>
+              {% if process_categories.can_update or process_categories.can_purge %}<th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
             </tr>
           </thead>
           <tbody>
             {% for category in process_categories.rows %}
+              {% set form_id = 'grc-process-category-' ~ category.id %}
               <tr>
-                <td><a href="{{ category.url }}"><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-category-2 me-1"></i>{{ category.name }}</span></a></td>
-                <td class="text-muted small">{{ category.comment }}</td>
+                {% if process_categories.can_update %}
+                  <td><input type="text" class="form-control form-control-sm" form="{{ form_id }}" name="category_name" value="{{ category.name }}" maxlength="255" required aria-label="{{ __('Name') }}"></td>
+                  <td><input type="text" class="form-control form-control-sm" form="{{ form_id }}" name="category_comment" value="{{ category.comment }}" aria-label="{{ __('Comments') }}"></td>
+                {% else %}
+                  <td><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-category-2 me-1"></i>{{ category.name }}</span></td>
+                  <td class="text-muted small">{{ category.comment }}</td>
+                {% endif %}
                 <td class="text-end">{{ category.processes }}</td>
+                {% if process_categories.can_update or process_categories.can_purge %}
+                  <td class="text-nowrap">
+                    <form method="post" action="{{ action }}" id="{{ form_id }}" class="d-inline">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                      <input type="hidden" name="category_id" value="{{ category.id }}">
+                      {% if process_categories.can_update %}
+                        <button type="submit" name="update_business_process_category" class="btn btn-sm btn-outline-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+                      {% endif %}
+                      {% if process_categories.can_purge %}
+                        <button type="submit" name="purge_business_process_category" class="btn btn-sm btn-outline-danger" formnovalidate
+                                onclick="return confirm('{{ __('Delete this category? Its business processes will have no category.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash me-1"></i>{{ __('Delete') }}</button>
+                      {% endif %}
+                    </form>
+                  </td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
-      <p class="small text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Click a category to rename or delete it. Its processes then have no category.', 'grcmanager') }}</p>
     {% endif %}
     {% if process_categories.can_create %}
-      <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
+      <form method="post" action="{{ action }}" class="row g-2 align-items-end">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <div class="col-md-4">
           <label class="form-label" for="grc-process-category-name">{{ __('New category', 'grcmanager') }}</label>
@@ -60,6 +82,5 @@
         </div>
       </form>
     {% endif %}
-    <a href="{{ process_categories.list_url }}" class="btn btn-sm btn-outline-secondary mt-2"><i class="ti ti-list me-1"></i>{{ __('All categories', 'grcmanager') }}</a>
   </div>
 </div>

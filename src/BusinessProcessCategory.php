@@ -28,10 +28,11 @@ use Session;
  * les processus sur la BIA, le plan de continuité et la couverture des sauvegardes.
  *
  * Liste déroulante GLPI (intitulé) commune à toutes les entités, gérée depuis la page de
- * configuration du plugin (onglet Risques, BusinessProcessCategoryBlock) ; sa fiche et sa liste sont
- * les pages génériques des intitulés de GLPI. Même droit que les processus (rubrique continuité) :
- * lecture pour la voir, création, modification et suppression pour la gérer. Une catégorie supprimée
- * est retirée des processus qui l'avaient.
+ * configuration du plugin (onglet Risques et incidents, BusinessProcessCategoryBlock) ; sa fiche et
+ * sa liste sont aussi les pages génériques des intitulés de GLPI (bouton « + » du formulaire).
+ * Même droit que les processus (rubrique continuité) : lecture pour la voir, création,
+ * modification et suppression pour la gérer. Une catégorie supprimée est retirée des processus
+ * qui l'avaient.
  */
 class BusinessProcessCategory extends BusinessProcessCategoryBase
 {
@@ -115,7 +116,7 @@ class BusinessProcessCategory extends BusinessProcessCategoryBase
     /**
      * Lignes du réglage : chaque catégorie avec le nombre de processus visibles qui l'ont.
      *
-     * @return list<array{id: int, name: string, comment: string, processes: int, url: string}>
+     * @return list<array{id: int, name: string, comment: string, processes: int}>
      */
     public static function configRows(): array
     {
@@ -142,7 +143,6 @@ class BusinessProcessCategory extends BusinessProcessCategoryBase
                 'name'      => (string) $row['name'],
                 'comment'   => (string) ($row['comment'] ?? ''),
                 'processes' => $counts[$id] ?? 0,
-                'url'       => self::getFormURLWithID($id),
             ];
         }
 
