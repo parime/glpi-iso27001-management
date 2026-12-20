@@ -96,9 +96,9 @@ final class SbomLicense
     public static function statusLabels(): array
     {
         return [
-            Rules::ALLOWED   => __('Allowed', 'grcmanager'),
-            Rules::REVIEW    => __('To review', 'grcmanager'),
-            Rules::FORBIDDEN => __('Forbidden', 'grcmanager'),
+            Rules::ALLOWED   => _x('licence status', 'Allowed', 'grcmanager'),
+            Rules::REVIEW    => _x('licence status', 'To review', 'grcmanager'),
+            Rules::FORBIDDEN => _x('licence status', 'Forbidden', 'grcmanager'),
             Rules::NONE      => __('No licence declared', 'grcmanager'),
             Rules::WAIVED    => __('Covered by a waiver', 'grcmanager'),
         ];
