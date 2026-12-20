@@ -175,7 +175,8 @@ final class HostReconciliation
      * @param array{levels: array<string, array{confidentiality: string, integrity: string, availability: string}>,
      *     exposed: array<string, true>} $criticality
      * @return array<string, array{key: string, itemtype: string, id: int, name: string, url: string, kind: string,
-     *     type: string, entity: string, entities_id: int, is_server: bool, critical: bool, exposed: bool}>
+     *     type: string, type_id: int, entity: string, entities_id: int, is_server: bool, critical: bool,
+     *     exposed: bool}>
      */
     public static function describe(array $assets, array $criticality, bool $withLabels = true): array
     {
@@ -228,6 +229,8 @@ final class HostReconciliation
                 'url'         => $withLabels ? $itemtype::getFormURLWithID((int) $asset['id']) : '',
                 'kind'        => (string) $asset['kind'],
                 'type'        => $isNetwork ? NetworkEquipment::getTypeName(1) : $typeName,
+                // Issue #1646 : type d'ordinateur de GLPI (profils de sauvegarde attendus).
+                'type_id'     => $isNetwork ? 0 : (int) $asset['type_id'],
                 'entity'      => $entityNames[$entityId],
                 'entities_id' => $entityId,
                 'is_server'   => !$isNetwork
@@ -250,8 +253,8 @@ final class HostReconciliation
      *
      * @param list<int>|null $entities périmètre (tâche automatique, KRI) ; null = session
      * @return array{assets: array<string, array{key: string, itemtype: string, id: int, name: string, url: string,
-     *     kind: string, type: string, entity: string, entities_id: int, is_server: bool, critical: bool,
-     *     exposed: bool}>, serials: array<string, string>, names: array<string, string>, ips: array<string, string>}
+     *     kind: string, type: string, type_id: int, entity: string, entities_id: int, is_server: bool,
+     *     critical: bool, exposed: bool}>, serials: array<string, string>, names: array<string, string>, ips: array<string, string>}
      */
     public static function inventory(?array $entities, bool $withLabels = true): array
     {

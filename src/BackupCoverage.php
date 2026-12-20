@@ -550,6 +550,7 @@ class BackupCoverage extends CommonGLPI
                     $settings['restore_months']
                 ),
                 'restore_date'   => $test['date'] ?? '',
+                'restore_failed' => (bool) ($test['failed'] ?? false),
                 'restore_process_id' => $test['process_id'] ?? 0,
                 'restore_process'    => $test['process'] ?? '',
             ];
@@ -583,6 +584,16 @@ class BackupCoverage extends CommonGLPI
         $memo = self::$memo ??= self::compute(null);
 
         return $memo;
+    }
+
+    /**
+     * Issue #1646 : actifs concernés avec leur état (entités de la session), vide sans les droits.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function concernedRows(): array
+    {
+        return self::data()['assets'];
     }
 
     /**
@@ -1042,6 +1053,8 @@ class BackupCoverage extends CommonGLPI
             static fn (array $a, array $b): int => [$rank($a), !$a['critical'], $a['name']]
                 <=> [$rank($b), !$b['critical'], $b['name']]
         );
+        // Issue #1646 : profil attendu et écarts de chaque actif, sans changer son état.
+        $listed = BackupProfiles::annotate($listed);
         $shown = array_slice($listed, 0, self::MAX_ROWS);
         $canProcess = (bool) BusinessProcess::canView();
         foreach ($shown as &$row) {
@@ -1119,6 +1132,8 @@ class BackupCoverage extends CommonGLPI
                 \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::ANCHOR
             ),
             'can_watch'       => \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::canView(),
+            // Issue #1646 : profils de sauvegarde attendus et écarts.
+            'profiles'        => BackupProfiles::pageData($listed),
         ];
     }
 
