@@ -26,12 +26,19 @@
   h3 { font-size: 11px; margin: 12px 0 4px 0; page-break-after: avoid; }
   table.grcmanager-pdf-table td.grc-num, table.grcmanager-pdf-table th.grc-num { text-align: right; }
   table.grcmanager-pdf-table tr { page-break-inside: avoid; }
+  /* Dompdf ignore page-break-inside sur un div : une ligne de tableau, elle, n'est pas coupée. Le
+     titre d'un processus ou d'une catégorie reste ainsi sur la même page que ses chiffres. */
+  table.grc-wrap { width: 100%; border-collapse: collapse; }
+  table.grc-wrap tr { page-break-inside: avoid; }
+  table.grc-wrap td.grc-wrap-cell { padding: 0; border: 0; }
 </style>
 
 {% macro rate(summary) %}{{ summary.backups.rate is null ? '-' : summary.backups.rate ~ ' %' }}{% endmacro %}
 
-{% macro figures(summary) %}
-  <table class="grcmanager-pdf-table" id="grc-backup-report-figures">
+{% macro figures(summary, title) %}
+  <table class="grc-wrap"><tr><td class="grc-wrap-cell">
+  {% if title is not empty %}<h2>{{ title }}</h2>{% endif %}
+  <table class="grcmanager-pdf-table grc-backup-report-figures">
     <tbody>
       <tr>
         <td>{{ __('Assets concerned', 'grcmanager') }}</td><td class="grc-num">{{ summary.backups.total }}</td>
@@ -58,9 +65,14 @@
           <td>{{ __('Business processes with a recovery test', 'grcmanager') }}</td><td class="grc-num">{{ summary.processes.tested }} / {{ summary.processes.total }}</td>
           <td>{{ __('Last recovery tests with attached evidence', 'grcmanager') }}</td><td class="grc-num">{{ summary.processes.evidence }} / {{ summary.processes.tested }}</td>
         </tr>
+        <tr>
+          <td>{{ __('Last recovery tests above the RTO or the RPO', 'grcmanager') }}</td><td class="grc-num {{ summary.processes.exceeded > 0 ? 'grc-bad' : '' }}">{{ summary.processes.exceeded }} / {{ summary.processes.tested }}</td>
+          <td></td><td></td>
+        </tr>
       {% endif %}
     </tbody>
   </table>
+  </td></tr></table>
 {% endmacro %}
 
 {% macro assets_table(assets) %}
@@ -110,8 +122,7 @@
   </p>
 {% endif %}
 
-<h2>{{ __('Summary', 'grcmanager') }}</h2>
-{{ _self.figures(summary) }}
+{{ _self.figures(summary, __('Summary', 'grcmanager')) }}
 
 {% if groups is empty %}
   <p class="grc-muted">{{ __('No business process you can see.', 'grcmanager') }}</p>
@@ -144,9 +155,9 @@
   </table>
 
   {% for group in groups %}
-    <h2>{{ __('%1$s: %2$s', 'grcmanager')|format(_n('Business process category', 'Business process categories', 1, 'grcmanager'), group.id > 0 ? group.name : __('No category', 'grcmanager')) }}</h2>
-    {{ _self.figures(group.summary) }}
+    {{ _self.figures(group.summary, __('%1$s: %2$s', 'grcmanager')|format(_n('Business process category', 'Business process categories', 1, 'grcmanager'), group.id > 0 ? group.name : __('No category', 'grcmanager'))) }}
     {% for process in group.processes %}
+      <table class="grc-wrap"><tr><td class="grc-wrap-cell">
       <h3>{{ process.name }}</h3>
       <table class="grcmanager-pdf-table grc-backup-report-process">
         <thead>
@@ -171,7 +182,7 @@
               {% if process.test is null %}
                 <span class="grc-warn">{{ __('Never tested', 'grcmanager') }}</span>
               {% else %}
-                {{ process.test.date }} : {{ process.test.duration }}
+                {{ process.test.date }} · {{ process.test.duration }}
                 {% if process.test.rto_exceeds or process.test.rpo_exceeds %}
                   <br><span class="grc-bad">{{ process.test.rto_exceeds ? __('Above the RTO', 'grcmanager') : __('Data loss above the RPO', 'grcmanager') }}</span>
                 {% else %}
@@ -185,6 +196,7 @@
           </tr>
         </tbody>
       </table>
+      </td></tr></table>
       {% if internal %}
         {% if process.assets is empty %}
           <p class="grc-muted">{{ __('No asset concerned is linked to this business process (Dependencies tab of the process).', 'grcmanager') }}</p>
@@ -197,9 +209,8 @@
 {% endif %}
 
 {% if without_process is not null %}
-  <h2>{{ __('Assets concerned used by no business process', 'grcmanager') }}</h2>
+  {{ _self.figures(without_process.summary, __('Assets concerned used by no business process', 'grcmanager')) }}
   <p class="grc-muted">{{ __('These assets must be backed up but no business process lists them: link them in the Dependencies tab of a process.', 'grcmanager') }}</p>
-  {{ _self.figures(without_process.summary) }}
   {% if internal %}
     {{ _self.assets_table(without_process.assets) }}
   {% endif %}

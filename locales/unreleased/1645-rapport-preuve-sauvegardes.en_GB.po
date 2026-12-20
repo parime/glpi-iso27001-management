@@ -74,6 +74,9 @@ msgstr "Internal: with asset names, backup jobs and gaps"
 msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
 msgstr "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
 
+msgid "Last recovery tests above the RTO or the RPO"
+msgstr "Last recovery tests above the RTO or the RPO"
+
 msgid "Last recovery tests with attached evidence"
 msgstr "Last recovery tests with attached evidence"
 

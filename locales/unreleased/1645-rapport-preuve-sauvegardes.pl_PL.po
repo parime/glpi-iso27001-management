@@ -74,6 +74,9 @@ msgstr "Wewnętrzna: z nazwami zasobów, zadaniami kopii i odchyleniami"
 msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
 msgstr "Zawiera nazwy zasobów, zadań i narzędzi kopii zapasowych. Nie przekazuj go poza organizację: dla audytora lub klienta wygeneruj wersję zewnętrzną."
 
+msgid "Last recovery tests above the RTO or the RPO"
+msgstr "Ostatnie testy odtwarzania powyżej RTO lub RPO"
+
 msgid "Last recovery tests with attached evidence"
 msgstr "Ostatnie testy odtwarzania z dołączonym dowodem"
 

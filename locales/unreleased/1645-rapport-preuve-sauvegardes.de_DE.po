@@ -74,6 +74,9 @@ msgstr "Intern: mit Asset-Namen, Sicherungsjobs und Abweichungen"
 msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
 msgstr "Es nennt die Assets, Sicherungsjobs und Werkzeuge. Geben Sie es nicht außerhalb der Organisation weiter: Erstellen Sie für einen Auditor oder Kunden die externe Fassung."
 
+msgid "Last recovery tests above the RTO or the RPO"
+msgstr "Letzte Wiederanlauftests über RTO oder RPO"
+
 msgid "Last recovery tests with attached evidence"
 msgstr "Letzte Wiederanlauftests mit angehängtem Nachweis"
 

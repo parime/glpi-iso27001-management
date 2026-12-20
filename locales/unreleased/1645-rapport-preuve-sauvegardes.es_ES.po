@@ -74,6 +74,9 @@ msgstr "Interna: con nombres de activos, trabajos de copia y desviaciones"
 msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
 msgstr "Nombra los activos, los trabajos y las herramientas de copia de seguridad. No lo envíe fuera de la organización: genere la versión externa para un auditor o un cliente."
 
+msgid "Last recovery tests above the RTO or the RPO"
+msgstr "Últimas pruebas de recuperación por encima del RTO o del RPO"
+
 msgid "Last recovery tests with attached evidence"
 msgstr "Últimas pruebas de recuperación con evidencia adjunta"
 
