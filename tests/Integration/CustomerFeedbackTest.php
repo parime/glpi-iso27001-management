@@ -419,6 +419,8 @@ final class CustomerFeedbackTest extends GrcmanagerIntegrationTestCase
         $html = (string) ob_get_clean();
         $this->assertStringContainsString('analysis', $html);
         $this->assertStringContainsString('name="origin" value="manual"', $html);
+        // Aucune note par défaut : une note vide n'est pas un 0.
+        $this->assertMatchesRegularExpression('/name="score"[^>]*value=""/', $html);
     }
 
     public function testInstallIsReplayable(): void

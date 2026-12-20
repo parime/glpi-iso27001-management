@@ -78,6 +78,12 @@ class CustomerFeedback extends CustomerFeedbackBase
         return _n('Customer feedback', 'Customer feedback', $nb, 'grcmanager');
     }
 
+    /** Onglet de la rubrique et menu : le nom de la page, pas celui d'un retour. */
+    public static function getMenuName()
+    {
+        return __('Customer satisfaction', 'grcmanager');
+    }
+
     public static function getIcon()
     {
         return 'ti ti-mood-happy';
@@ -376,7 +382,9 @@ class CustomerFeedback extends CustomerFeedbackBase
         $fromTickets = false;
         if ($this->isNewItem()) {
             // Liens et origine repris de l'adresse seulement s'ils sont vérifiés (ci-dessous).
-            FormPreset::forget($this, ['nonconformities_id', 'tickets_id', 'origin', 'score']);
+            FormPreset::forget($this, ['nonconformities_id', 'tickets_id', 'origin']);
+            // Aucune note par défaut (une note 0 n'est pas une absence de note).
+            $this->fields['score'] = null;
             $this->fields['feedback_date'] = CalibrationPlan::today();
             $this->fields['status'] = Rules::STATUS_NEW;
             $this->fields['origin'] = Rules::ORIGIN_MANUAL;
@@ -400,7 +408,6 @@ class CustomerFeedback extends CustomerFeedbackBase
             'origin_label'    => self::originLabels()[Rules::origin($this->fields['origin'] ?? '')],
             'from_tickets'    => $fromTickets,
             'score'           => $score === null || $score === '' ? '' : (string) $score,
-            'max_score'       => Rules::MAX_SCORE,
             'ticket'          => self::linkedTicket((int) ($this->fields['tickets_id'] ?? 0)),
             'can_tickets'     => (bool) Ticket::canView(),
             'nonconformities' => NonconformingOutput::nonconformityChoices($ncId),
@@ -624,7 +631,8 @@ class CustomerFeedback extends CustomerFeedbackBase
         ];
         $tab[] = [
             'id' => 15, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id_owner',
-            'name' => __('Handled by', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
+            'name' => __('Person in charge of the follow-up', 'grcmanager'), 'datatype' => 'dropdown',
+            'right' => 'all',
             'massiveaction' => false,
         ];
         foreach (EntityPerimeter::searchOptions($table) as $option) {

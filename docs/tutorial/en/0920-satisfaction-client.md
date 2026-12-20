@@ -13,7 +13,7 @@ products and services, so that it is analysed and the actions decided are follow
 3. For a survey, fill in the **Survey results** part: start of the period covered, number of
    **questionnaires sent**, of **respondents** and the **average score out of 5** (divide a score out
    of 10 by 2).
-4. Analyse the feedback: **handled by**, **analysis and actions decided**, then set the status to
+4. Analyse the feedback: **person in charge of the follow-up**, **analysis and actions decided**, then set the status to
    **Analysed, actions in progress**. A complaint is closed once the **date of the answer to the
    customer** is given. If the cause must be corrected, click **Create the nonconformity**: it is
    attached to ISO 9001, with clause 9.1.2, and its corrective action is followed in the

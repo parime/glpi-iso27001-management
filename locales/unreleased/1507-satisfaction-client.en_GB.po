@@ -135,6 +135,9 @@ msgstr "Optional: the GLPI ticket in which the customer expressed this feedback.
 msgid "Period of the indicators"
 msgstr "Period of the indicators"
 
+msgid "Person in charge of the follow-up"
+msgstr "Person in charge of the follow-up"
+
 msgid "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
 msgstr "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
 

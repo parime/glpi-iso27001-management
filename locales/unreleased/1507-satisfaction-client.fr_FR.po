@@ -103,7 +103,7 @@ msgid "For a satisfaction survey. Leave empty for another type of feedback."
 msgstr "Pour une enquête de satisfaction. Laissez vide pour un autre type de retour."
 
 msgid "Give a subject to the feedback."
-msgstr "Donnez un objet au retour."
+msgstr "Donnez un sujet au retour."
 
 #, php-format
 msgid "GLPI ticket satisfaction surveys, last %d months"
@@ -134,6 +134,9 @@ msgstr "Facultatif : le ticket GLPI dans lequel le client a exprimé ce retour."
 
 msgid "Period of the indicators"
 msgstr "Période des indicateurs"
+
+msgid "Person in charge of the follow-up"
+msgstr "Responsable du suivi"
 
 msgid "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
 msgstr "Prérempli avec les résultats des enquêtes de satisfaction des tickets GLPI de la période. Vérifiez-les, puis ajoutez l'enquête pour les garder comme preuve."

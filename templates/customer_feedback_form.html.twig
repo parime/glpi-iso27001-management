@@ -79,17 +79,15 @@
    {{ fields.numberField('respondents', item.fields['respondents'], __('Respondents', 'grcmanager'), {
       'min': 0,
    }) }}
-   {{ fields.numberField('score', score, __('Average score out of 5', 'grcmanager'), {
-      'min': 0,
-      'max': max_score,
-      'step': 0.01,
+   {# Champ texte : le champ numérique de GLPI remplace une note vide par 0, qui n'est pas une absence de note. #}
+   {{ fields.textField('score', score, __('Average score out of 5', 'grcmanager'), {
       'add_field_html': hints.hint(__('Bring the score back to 5: on a scale of 10, divide by 2. GLPI does the same for ticket surveys.', 'grcmanager')),
    }) }}
 
    <div class="col-12 mt-3 mb-2">
       <h4 class="mb-0"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Analysis and follow-up', 'grcmanager') }}</h4>
    </div>
-   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Handled by', 'grcmanager'), {
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Person in charge of the follow-up', 'grcmanager'), {
       'right': 'all',
    }) }}
    {{ fields.textareaField('analysis', item.fields['analysis'], __('Analysis and actions decided', 'grcmanager'), {

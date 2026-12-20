@@ -6,14 +6,14 @@ produits et services, on l'analyse et on suit les actions décidées.
 
 1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
    {{step:0890-equipements-de-mesure}}).
-2. Cliquez sur **Enregistrer un retour client**. Donnez un **objet** (par exemple « Enquête annuelle
+2. Cliquez sur **Enregistrer un retour client**. Donnez un **sujet** (par exemple « Enquête annuelle
    de satisfaction » ou « Réclamation pour une livraison en retard »), le **type de retour**
    (enquête de satisfaction, réclamation, compliment, suggestion), le **client ou segment**, la
    **date du retour** et, au besoin, le ticket de GLPI dans lequel le client s'est exprimé.
 3. Pour une enquête, renseignez la partie **Résultats de l'enquête** : début de la période couverte,
    nombre de **questionnaires envoyés**, de **répondants** et la **note moyenne sur 5** (une note sur
    10 se divise par 2).
-4. Analysez le retour : **responsable**, **analyse et actions décidées**, puis passez le statut à
+4. Analysez le retour : **responsable du suivi**, **analyse et actions décidées**, puis passez le statut à
    **Analysé, actions en cours**. Une réclamation se clôt une fois la **date de réponse au client**
    renseignée. Si la cause doit être corrigée, cliquez sur **Créer la non-conformité** : elle est
    rattachée à ISO 9001, avec l'exigence 9.1.2, et son action corrective se suit dans le registre des
