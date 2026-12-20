@@ -110,7 +110,7 @@
       <a class="btn btn-outline-primary" id="grc-gap-export-pdf" href="{{ url }}?{{ export_query }}{{ export_query ? '&' : '' }}export=pdf"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export PDF', 'grcmanager') }}</a>
       {% if can_archive %}
          <form method="post" action="{{ url }}" class="d-inline">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             {% for key in ['from', 'to', 'kind', 'severity', 'origin', 'users_id', 'entities_id', 'standard'] %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endfor %}
             <button type="submit" name="archive_gap_stock" value="1" class="btn btn-outline-success"><i class="ti ti-archive me-1"></i>{{ __('Archive as evidence (%s)', 'grcmanager')|format(clauses) }}</button>
          </form>

@@ -20,7 +20,7 @@
 
 {% if can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_playbooks_id" value="{{ item.getID() }}">
   <div class="row g-2 align-items-end">
     <div class="col-md-2">
@@ -62,7 +62,7 @@
       <div class="list-group-item">
         {% if can_edit %}
           <form method="post" action="{{ form_url }}" class="row g-2 align-items-center">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ step.id }}">
             <div class="col-auto"><input type="number" name="rank" value="{{ step.rank }}" class="form-control form-control-sm" style="width: 5rem" aria-label="{{ __('Order', 'grcmanager') }}"></div>
             <div class="col-auto">

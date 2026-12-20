@@ -27,7 +27,7 @@
       <div class="ms-auto d-flex gap-2">
          {% if completed and can_reopen %}
             <form method="post" action="{{ action }}" class="d-inline">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ evaluation_id }}">
                <button type="submit" name="reopen" value="1" class="btn btn-sm btn-outline-secondary" id="grc-evaluation-reopen"><i class="ti ti-lock-open me-1"></i>{{ __('Reopen the evaluation', 'grcmanager') }}</button>
             </form>
@@ -43,7 +43,7 @@
          <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-2"></i>{{ __('This evaluation has no question: its template had none when it was created.', 'grcmanager') }}</div>
       {% else %}
       <form method="post" action="{{ action }}" enctype="multipart/form-data" id="grc-evaluation-answers-form">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="plugin_grcmanager_supplierevaluations_id" value="{{ evaluation_id }}">
          {% for section, rows in sections %}
             <h4 class="mt-3 mb-2"><i class="ti ti-folder me-1"></i>{{ section ?: __('General', 'grcmanager') }}</h4>

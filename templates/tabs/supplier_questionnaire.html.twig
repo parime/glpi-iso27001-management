@@ -83,7 +83,7 @@
             <div class="alert alert-warning mt-3 mb-0" id="grc-no-template"><i class="ti ti-alert-triangle me-2"></i>{{ __('No active questionnaire template is available in the entity of this supplier risk.', 'grcmanager') }}</div>
          {% else %}
             <form method="post" action="{{ action }}" class="row g-2 align-items-end mt-3" id="grc-new-evaluation">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_supplierrisks_id" value="{{ risk.fields.id }}">
                <div class="col-md-5">
                   <label class="form-label" for="grc-evaluation-template">{{ __('Questionnaire template', 'grcmanager') }}</label>

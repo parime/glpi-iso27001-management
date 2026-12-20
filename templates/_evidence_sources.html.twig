@@ -100,7 +100,7 @@
                <td class="text-nowrap">
                   {% if can_edit %}
                      <form method="post" action="{{ es.action }}" id="{{ form_id }}" class="d-flex flex-wrap gap-1">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="itemtype" value="{{ itemtype }}">
                         <input type="hidden" name="items_id" value="{{ items_id }}">
                         <input type="hidden" name="documents_id" value="{{ src.documents_id }}">

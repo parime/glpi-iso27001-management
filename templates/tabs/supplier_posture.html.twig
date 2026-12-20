@@ -35,7 +35,7 @@
 
     {% if p.can_manage %}
       <form method="post" action="{{ p.action }}" class="row g-2 align-items-end mb-3">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <input type="hidden" name="suppliers_id" value="{{ p.suppliers_id }}">
         <div class="col-md-5">
           <label class="form-label" for="grc-posture-domain-{{ p.suppliers_id }}">{{ __('Domain of the supplier', 'grcmanager') }}</label>

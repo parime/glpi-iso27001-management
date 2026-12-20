@@ -105,7 +105,7 @@
                         {# Issue #1398 : abonnés du service et abonnement de la personne connectée. #}
                         {% if subscriptions %}
                            <form method="post" action="{{ subscribe_url }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="processes_id" value="{{ s.id }}">
                               {% if s.subscribed %}
                                  <button type="submit" name="unsubscribe" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Unsubscribe', 'grcmanager') }}"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</button>
@@ -134,7 +134,7 @@
                            <span>{{ __('The linked problem is solved. Set the service back to operational? The banner of the users will disappear.', 'grcmanager') }}</span>
                            {% if can_manage %}
                               <form method="post" action="{{ page_url }}" class="ms-auto">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="processes_id" value="{{ s.id }}">
                                  <button type="submit" name="back_to_operational" value="1" class="btn btn-sm btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Set back to operational', 'grcmanager') }}</button>
                               </form>
@@ -150,7 +150,7 @@
                            <span class="text-muted small">{{ __('Nothing is changed until you confirm.', 'grcmanager') }}</span>
                            {% if can_manage %}
                               <form method="post" action="{{ page_url }}" class="ms-auto">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="processes_id" value="{{ s.id }}">
                                  <input type="hidden" name="status" value="{{ s.suggested }}">
                                  <input type="hidden" name="message" value="{{ s.message }}">
@@ -165,7 +165,7 @@
                   {% if can_manage %}
                      <tr class="collapse" id="grc-service-edit-{{ s.id }}"><td colspan="7">
                         <form method="post" action="{{ page_url }}" class="row g-2 align-items-end">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="processes_id" value="{{ s.id }}">
                            <fieldset class="col-12">
                               <legend class="form-label">{{ __('State', 'grcmanager') }}</legend>

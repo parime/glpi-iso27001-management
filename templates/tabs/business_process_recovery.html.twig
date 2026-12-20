@@ -72,7 +72,7 @@
 <h3>{{ __('Recovery strategy', 'grcmanager') }}</h3>
 {% if can_edit %}
   <form method="post" action="{{ process_url }}" class="mb-4">
-    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
     <input type="hidden" name="id" value="{{ item.getID() }}">
     {% for field, label in fields_labels %}
       <div class="mb-2">
@@ -120,7 +120,7 @@
     </div>
     {% if can_edit %}
       <form method="post" action="{{ process_url }}" class="col-md-4 d-flex align-items-end gap-2">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <input type="hidden" name="id" value="{{ item.getID() }}">
         <div class="flex-grow-1">
           <label class="form-label" for="grc-recovery-frequency">{{ __('Test frequency (months)', 'grcmanager') }}</label>
@@ -139,7 +139,7 @@
 
 {% if can_edit %}
   <form method="post" action="{{ form_url }}" class="card card-body mb-3"{% if can_attach %} enctype="multipart/form-data"{% endif %}>
-    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
     <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ item.getID() }}">
     <div class="row g-2 align-items-end">
       <div class="col-md-2">
@@ -245,7 +245,7 @@
                   <a href="{{ doc.url }}"><i class="ti ti-file-certificate me-1"></i>{{ doc.name }}</a>
                   {% if can_edit %}
                     <form method="post" action="{{ form_url }}" class="d-inline">
-                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                       <input type="hidden" name="id" value="{{ test.id }}">
                       <input type="hidden" name="documents_id" value="{{ doc.id }}">
                       <button type="submit" name="remove_evidence" value="1" class="btn btn-sm btn-ghost-danger p-1"
@@ -265,7 +265,7 @@
                     <i class="ti ti-paperclip me-1"></i>{{ __('Attach', 'grcmanager') }}
                   </summary>
                   <form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="d-flex gap-1 mt-1">
-                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                     <input type="hidden" name="id" value="{{ test.id }}">
                     <label class="visually-hidden" for="grc-recovery-evidence-{{ test.id }}">{{ __('Attach evidence', 'grcmanager') }}</label>
                     <input type="file" id="grc-recovery-evidence-{{ test.id }}" name="evidence_file" class="form-control form-control-sm" required>
@@ -279,7 +279,7 @@
             {% if can_edit %}
               <td>
                 <form method="post" action="{{ form_url }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ test.id }}">
                   <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger"
                           title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"

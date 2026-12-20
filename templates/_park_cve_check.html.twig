@@ -23,7 +23,7 @@
    </div>
    <div class="card-body">
       <form method="post" action="{{ action }}#grc-cve-check" class="d-flex flex-wrap align-items-end gap-2">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <div class="flex-grow-1" style="min-width: 16rem">
             <label class="form-label" for="grc-check-cves">{{ __('CVE identifiers', 'grcmanager') }}</label>
             <input type="text" class="form-control" id="grc-check-cves" name="check_cves" maxlength="500" value="{{ cve_check_input }}" placeholder="CVE-2026-0001, CVE-2026-0002">
@@ -89,7 +89,7 @@
                                     <a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ product.tickets_id }}" title="{{ __('Open the ticket', 'grcmanager') }}">#{{ product.tickets_id }}</a>
                                  {% elseif can_ticket %}
                                     <form method="post" action="{{ action }}" class="d-inline">
-                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                        <input type="hidden" name="canonical_id" value="{{ product.canonical_id }}">
                                        <input type="hidden" name="cve_id" value="{{ result.cve_id }}">
                                        <button type="submit" name="create_cve_ticket" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-ticket me-1"></i>{{ __('Create the ticket for this CVE', 'grcmanager') }}</button>

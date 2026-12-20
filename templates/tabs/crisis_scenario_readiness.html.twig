@@ -32,7 +32,7 @@
       <h2 class="card-title"><i class="ti ti-alarm me-2"></i>{{ __('Crisis exercises and review', 'grcmanager') }}</h2>
       {% if can_launch %}
          <form method="post" action="{{ exercises_url }}" class="ms-auto">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <button type="submit" name="launch" value="{{ exercise_key }}" class="btn btn-sm btn-primary" title="{{ __('Opens the crisis room with a fictitious incident of this exercise.', 'grcmanager') }}"><i class="ti ti-player-play me-1"></i>{{ __('Launch this exercise', 'grcmanager') }}</button>
          </form>
       {% endif %}

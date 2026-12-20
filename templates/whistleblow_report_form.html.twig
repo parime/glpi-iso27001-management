@@ -92,7 +92,7 @@
             <div class="col-lg-6">
                <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-ack-form">
                   <div class="card-body">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-mail-check text-info me-1"></i>{{ __('Acknowledge receipt', 'grcmanager') }}</h4>
                      <label class="form-label" for="grc-wb-ack-message">{{ __('Message to the author (optional)', 'grcmanager') }}</label>
@@ -105,7 +105,7 @@
          <div class="col-lg-6">
             <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-reply-form">
                <div class="card-body">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ r.id }}">
                   <h4><i class="ti ti-send text-primary me-1"></i>{{ __('Answer the author', 'grcmanager') }}</h4>
                   <label class="form-label" for="grc-wb-reply-message">{{ __('Message', 'grcmanager') }}</label>
@@ -121,7 +121,7 @@
          <div class="col-lg-6">
             <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-close-form">
                <div class="card-body">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ r.id }}">
                   <h4><i class="ti ti-circle-check text-success me-1"></i>{{ __('Close the report', 'grcmanager') }}</h4>
                   <label class="form-label" for="grc-wb-outcome">{{ __('Outcome', 'grcmanager') }}</label>
@@ -139,7 +139,7 @@
             <div class="col-lg-6">
                <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-incident-form">
                   <div class="card-body">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-shield-exclamation text-danger me-1"></i>{{ __('Create a security incident', 'grcmanager') }}</h4>
                      <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied.', 'grcmanager') }}</p>
@@ -156,7 +156,7 @@
             <div class="col-lg-6">
                <form method="post" action="{{ action }}" class="card h-100" id="grc-wb-risk-form">
                   <div class="card-body">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-alert-triangle text-orange me-1"></i>{{ __('Create a risk', 'grcmanager') }}</h4>
                      <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact).', 'grcmanager') }}</p>
@@ -181,7 +181,7 @@
    {% endif %}
    {% if can_purge %}
       <form method="post" action="{{ action }}" class="mt-3" id="grc-wb-purge-form">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="id" value="{{ r.id }}">
          <p class="text-muted small"><i class="ti ti-trash me-1"></i>{{ __('Keep a closed report only as long as necessary, then delete it with its messages.', 'grcmanager') }}</p>
          <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}</button>

@@ -60,13 +60,13 @@
                <a class="btn btn-sm btn-outline-secondary" href="{{ report.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(report.tickets_id) }}</a>
             {% elseif can_ticket and report.computers_id > 0 and failures is not empty %}
                <form method="post" action="{{ action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="report" value="{{ report.id }}">
                   <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-ticket me-1"></i>{{ __('Propose a ticket', 'grcmanager') }}</button>
                </form>
             {% endif %}
             <form method="post" action="{{ action }}" onsubmit="return confirm('{{ __('Delete this scan result?', 'grcmanager')|e('js') }}');">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="report" value="{{ report.id }}">
                <button type="submit" name="delete_report" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete this scan result', 'grcmanager') }}</button>
             </form>

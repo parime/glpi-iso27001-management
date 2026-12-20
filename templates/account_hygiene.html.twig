@@ -48,7 +48,7 @@
       </div>
 
       <form method="post" action="{{ action }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="days" value="{{ days }}">
          <div class="table-responsive">
             <table class="table table-hover align-middle">

@@ -20,7 +20,7 @@
 
 {% if can_manage %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
   <div class="row g-2 align-items-end">
     <div class="col-md-5">
@@ -63,7 +63,7 @@
         <span class="text-muted small">{{ __('added by %1$s on %2$s', 'grcmanager')|format(m.added_by, m.date_creation|formatted_datetime) }}</span>
         {% if can_manage %}
           <form method="post" action="{{ form_url }}" class="ms-auto d-flex gap-1">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ m.id }}">
             <select name="role" class="form-select form-select-sm" aria-label="{{ __('Role', 'grcmanager') }}" onchange="this.form.querySelector('[name=update]').click()">
               {% for key, label in roles %}<option value="{{ key }}" {{ key == m.role ? 'selected' : '' }}>{{ label }}</option>{% endfor %}

@@ -111,7 +111,7 @@
                         {# Lot 3 : planifier un audit pré-rempli pour ce processus et cette année. #}
                         {% if new_audit_url and cell.can_plan %}
                            <form method="post" action="{{ action }}" class="mt-1 grc-programme-plan">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="process_id" value="{{ row.id }}">
                               <input type="hidden" name="year" value="{{ year }}">
                               <button type="submit" name="plan_audit" value="1" class="btn btn-sm btn-ghost-primary py-0 px-1"

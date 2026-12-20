@@ -48,7 +48,7 @@
                <div class="alert alert-info" id="grc-sampling-never"><i class="ti ti-info-circle me-1"></i>{{ __('%d process(es) not sampled by the certification body over the cycle: the body usually covers every process within the three years.', 'grcmanager')|format(p.never) }}</div>
             {% endif %}
             <form method="post" action="{{ action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="start" value="{{ p.start }}">
                {% for c in p.columns %}{% if c.can_edit %}<input type="hidden" name="audit_ids[]" value="{{ c.id }}">{% endif %}{% endfor %}
                <div class="table-responsive">

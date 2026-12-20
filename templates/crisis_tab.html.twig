@@ -42,7 +42,7 @@
       <p>{{ __('For a major incident, the crisis team follows the response plan step by step (each with a target time), tracks the recovery of affected items against their RTO, and keeps the chronological crisis log.', 'grcmanager') }}</p>
       {% if can_activate %}
          <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2" data-grc-confirm="{{ __('Activate the crisis team now? The timer starts and one task is created per plan step.', 'grcmanager') }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="incident" value="{{ incident_id }}">
             <div>
                <label class="form-label" for="grc-crisis-scenario">{{ __('Response plan', 'grcmanager') }}</label>

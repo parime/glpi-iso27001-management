@@ -64,7 +64,7 @@
          <div class="card-header"><h2 class="card-title"><i class="ti ti-tags me-2"></i>{{ __('Classification and owner', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <form method="post" action="{{ action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="share" value="{{ share.id }}">
                <div class="row g-2">
                   {% for axis, label in {'confidentiality': __('Confidentiality', 'grcmanager'), 'integrity': __('Integrity', 'grcmanager'), 'availability': __('Availability', 'grcmanager')} %}
@@ -111,7 +111,7 @@
             <p class="small mb-2">{{ _n('%d right still to review.', '%d rights still to review.', share.pending, 'grcmanager')|format(share.pending) }}</p>
          {% endif %}
          <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="share" value="{{ share.id }}">
             {% if can_manage and not share.review_open and share.is_present %}
                <button type="submit" class="btn btn-primary" name="start_review" value="1"{% if share.users_id_owner == 0 %} disabled title="{{ __('Designate the owner of the share first: they review its rights.', 'grcmanager') }}"{% endif %}><i class="ti ti-player-play me-1"></i>{{ __('Start a review', 'grcmanager') }}</button>
@@ -176,7 +176,7 @@
                         {% endif %}
                         {% if can_decide %}
                            <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1 mt-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="share" value="{{ share.id }}">
                               <input type="hidden" name="ace" value="{{ ace.id }}">
                               <select class="form-select form-select-sm w-auto" name="decision" aria-label="{{ __('Decision', 'grcmanager') }}">
