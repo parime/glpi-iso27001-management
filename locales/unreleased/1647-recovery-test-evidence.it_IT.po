@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "You are not allowed to add evidence to this recovery test."
+msgstr "Non è consentito allegare una prova a questo test di ripristino."
+
+msgid "Evidence of the recovery test of %1$s: %2$s"
+msgstr "Prova del test di ripristino del %1$s: %2$s"
+
+msgid "Choose the file to attach."
+msgstr "Scegliere il file da allegare."
+
+msgid "Evidence (optional)"
+msgstr "Prova (facoltativa)"
+
+msgid "Screenshot or restore log, kept in the GLPI documents and readable only by those who can see this process."
+msgstr "Schermata o registro di ripristino, conservato nei documenti di GLPI e leggibile solo da chi vede questo processo."
+
+msgid "Remove this evidence"
+msgstr "Rimuovi questa prova"
+
+msgid "Remove this evidence? The document is deleted unless it is attached elsewhere."
+msgstr "Rimuovere questa prova? Il documento viene eliminato, salvo che sia allegato altrove."
+
+msgid "Attach evidence"
+msgstr "Allega una prova"
+
+msgid "Attach"
+msgstr "Allega"
+
+msgid "%1$d of %2$d recent restore test(s) with attached evidence"
+msgstr "%1$d su %2$d test di ripristino recenti con una prova allegata"
