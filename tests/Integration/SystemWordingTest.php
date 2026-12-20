@@ -82,7 +82,10 @@ final class SystemWordingTest extends GrcmanagerIntegrationTestCase
             __('Clause 7.2 of the ISO management system standards', 'grcmanager'),
             $help['ismsfunction']['reference'] ?? null
         );
-        $this->assertStringNotContainsString('27001', __('Clause 7.2 of the ISO management system standards', 'grcmanager'));
+        $this->assertStringNotContainsString(
+            '27001',
+            __('Clause 7.2 of the ISO management system standards', 'grcmanager')
+        );
 
         $this->assertStringStartsWith(
             __('Management system organisation', 'grcmanager'),
@@ -100,7 +103,10 @@ final class SystemWordingTest extends GrcmanagerIntegrationTestCase
 
         $this->assertTrue(SystemWording::isms());
         $this->assertSame(_n('ISMS function', 'ISMS functions', 2, 'grcmanager'), IsmsFunction::getTypeName(2));
-        $this->assertSame(_n('ISMS activity', 'ISMS activities', 1, 'grcmanager'), ResponsibilityActivity::getTypeName(1));
+        $this->assertSame(
+            _n('ISMS activity', 'ISMS activities', 1, 'grcmanager'),
+            ResponsibilityActivity::getTypeName(1)
+        );
         $this->assertSame(
             __('ISO/IEC 27001, clause 5.3 and control A.5.3', 'grcmanager'),
             PageHelp::texts()['responsibilityactivity']['reference'] ?? null
