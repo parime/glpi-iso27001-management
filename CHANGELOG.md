@@ -7,6 +7,209 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.112.0] - 2026-12-19
+
+### Added
+
+- **Couverture des sauvegardes : import planifié depuis un dossier surveillé** (issue #1452). Un
+  dossier sous le dossier des fichiers de GLPI (onglet Connecteurs de la configuration ; droit de
+  modifier la rubrique Sécurité du parc et la configuration de GLPI) reçoit les exports CSV d'un outil de sauvegarde ;
+  l'action automatique `backupcoverageimport`, désactivée par défaut, les importe toutes les heures
+  comme l'import manuel, puis range chaque fichier dans `imported` ou `rejected`. L'entité et l'outil
+  des lignes importées sont fixés par l'administrateur, jamais par le fichier, et l'import ne dépend
+  pas de l'entité de la session. La provenance est gardée et affichée sur la page et dans la preuve
+  des mesures A.8.13 et A.5.30 : origine « dossier surveillé », nom du fichier et date. Bouton
+  « Importer le dossier maintenant » sur la page (droit de modifier la rubrique Sécurité du parc). Rien n'est écrit dans
+  le plugin par un autre outil : le plugin lit le dossier.
+- **Colonne facultative `computers_id`** dans les exports de sauvegarde (issue #1452) : l'identifiant
+  de l'ordinateur dans GLPI passe avant le nom et l'adresse IP. Il est vérifié à l'import et ignoré
+  si l'ordinateur n'existe pas, est à la corbeille, est un gabarit ou n'est pas dans l'entité de
+  l'import ou ses sous-entités. Un fichier qui n'a que cette colonne (sans nom ni adresse) est
+  accepté.
+
+- **Filtre « Norme » choisi par l'utilisateur** (issue #1505, lot 2). Les audits, non-conformités,
+  objectifs, revues de direction, politiques, enjeux et parties intéressées et obligations légales
+  ont un critère de recherche **Normes** (« est », « n'est pas », « contient »), affichable en
+  colonne et repris par les exports CSV, PDF et ODS ; la valeur « Sans rattachement » retrouve les
+  objets sans norme. Le tableau de bord a un filtre **Norme** : les cartes de ces objets ne
+  comptent plus que les objets de la norme choisie et ceux sans rattachement, qui relèvent de toute
+  norme. L'action massive **Rattacher à une norme** ajoute ou retire une norme sur plusieurs objets,
+  avec les contrôles de l'onglet « Normes » (droit de modifier l'objet, norme active et accessible,
+  dernière norme jamais retirée). Le filtre ne fait que restreindre : seules les normes actives
+  auxquelles le profil a accès sont proposées.
+
+- **Parties intéressées et obligations légales rattachables à plusieurs normes** (issue #1505,
+  lot 1). Les enjeux et parties intéressées du contexte de l'organisation et les obligations
+  légales, réglementaires et contractuelles ont, comme les audits ou les politiques, un onglet
+  « Normes ». Une fiche rattachée n'est lue que par un profil qui a accès à l'une de ses normes, sur
+  la fiche, dans la liste et chez les autres lecteurs : calendrier de conformité, Mon espace,
+  cartes du tableau de bord, contrôle de cohérence, contacts officiels et communication de crise,
+  couverture des journaux, exports et rappels par courriel. Une fiche sans rattachement reste
+  visible de tout profil qui a au moins une norme : la mise à jour ne change aucun accès. Le droit
+  de la rubrique de l'organisation reste exigé. La fiche d'une obligation affiche désormais ses
+  onglets.
+
+- **Revue de direction et rapports par norme** (issue #1505, lot 3). Une revue de direction
+  rattachée à des normes ne reprend dans son dossier préparatoire (onglet, PDF archivé, diaporama),
+  dans les actions des revues précédentes et dans la liste des objectifs examinés que les objets de
+  ces normes et ceux sans rattachement ; sans ISO/IEC 27001 parmi elles, les sections propres au
+  SMSI (indicateurs de risque, incidents de sécurité, risques, SoA, maturité et cohérence) sont
+  absentes. Une revue sans rattachement garde le dossier habituel. Le stock d'écarts (écran, CSV,
+  PDF, archive), la préparation à la certification (écran et PDF) et le rapport PDF du programme
+  d'audit se font pour une norme choisie parmi les normes actives et accessibles ; une norme non
+  accessible est refusée, et sans choix les rapports sont inchangés.
+
+- **Éléments de sortie non conformes** (issue #1507, lot 5, ISO 9001 exigence 8.7). Nouvelle page de
+  la rubrique **Qualité (ISO 9001)**, qui reçoit une page d'accueil maintenant qu'elle a deux écrans.
+  Chaque produit ou service non conforme est enregistré avec sa date de détection, qui l'a détecté, la
+  quantité ou le lot, une description et, au besoin, le logiciel, l'application, le matériel ou le
+  contrat de GLPI concerné. Une personne habilitée (droit **Qualité, ISO 9001** et accès à la norme
+  dans l'entité) est désignée et prévenue par la notification **Décision attendue sur un élément de
+  sortie non conforme** ; elle enregistre la décision (reprise ou correction, dérogation ou acceptation
+  par le client, rebut, retour ou rappel, autre), sa date et sa justification. Le statut (ouvert,
+  décidé, clos) est choisi par l'utilisateur : un élément ne peut pas être clos sans décision
+  complète, une dérogation doit être justifiée, une dérogation ou un rappel suppose le client informé.
+  Le bouton **Créer la non-conformité** crée une non-conformité rattachée à ISO 9001 (exigence 8.7),
+  une seule fois, ou une non-conformité existante peut être liée ; sa fiche montre alors l'onglet des
+  éléments liés aux personnes qui ont la rubrique et l'accès à ISO 9001. Un étalonnage non conforme
+  propose **Ouvrir un élément non conforme** pour vérifier les mesures déjà faites. La liste a des
+  compteurs par statut, les filtres et l'export CSV ou PDF du moteur de recherche, et la carte
+  **Éléments de sortie non conformes ouverts** du tableau de bord. Sans le droit de la rubrique,
+  l'accès à ISO 9001 ou la norme active, rien n'apparaît.
+
+- **Équipements de surveillance et de mesure** (issue #1507, lot 4, ISO 9001 exigence 7.1.5). Nouvelle
+  rubrique **Qualité (ISO 9001)** du menu GRC, avec son propre droit **Qualité, ISO 9001** dans
+  l'onglet **GRC Manager** des profils (donné au seul Super-Admin à l'installation et à la mise à
+  jour). Un onglet **Étalonnage** sur les périphériques, matériels réseau, ordinateurs et équipements
+  passifs suit le plan d'étalonnage du matériel (périodicité, délai d'alerte, responsable, échéance) et
+  l'historique des étalonnages et vérifications (date, échéance, résultat conforme, ajusté ou non
+  conforme, organisme ou personne, référence et document du certificat). La page **Équipements de
+  mesure** liste ceux des entités de la session par statut (non conforme, en retard, bientôt dû, à
+  jour). Un
+  résultat non conforme propose une non-conformité rattachée à ISO 9001. La tâche automatique
+  **calibrationdue** et la notification **Équipement de mesure à étalonner** préviennent avant
+  l'échéance et en cas de retard, seulement les personnes qui ont la rubrique et l'accès à ISO 9001
+  dans l'entité de l'équipement. Il faut à la fois le droit de la rubrique, l'accès à ISO 9001 et la
+  norme active : sinon rien n'apparaît (menu, onglet, alerte). Le nouveau menu apparaît à la
+  connexion suivante.
+
+- **Normes actives : cartes du tableau de bord par norme** (issue #1563, suite de #1531). ISO 9001,
+  ISO 14001, ISO 45001, TAPA et le RGPD ont chacun trois cartes : non-conformités ouvertes, audits
+  internes par statut et objectifs par statut, qui ne comptent que les objets rattachés à la norme
+  (onglet « Normes »). Seules les cartes des normes actives sont proposées et placées sur la vue
+  d'ensemble, une rangée par norme ; les cartes de la Déclaration d'applicabilité ne sont placées
+  que si ISO 27001 est active. Les cartes communes (risques, non-conformités, actions, audits)
+  restent quelles que soient les normes. Activer une norme ajoute ses cartes à une place libre ; la
+  désactiver ne retire rien d'un tableau de bord déjà personnalisé (ses cartes sont seulement
+  masquées).
+
+- **Vulnérabilités du parc : exclure une CVE (faux positif) avec une justification** (issue #1621,
+  mesure A.8.8). Sur la page des vulnérabilités du parc, « Exclure (faux positif) » sous une CVE
+  ouvre un court formulaire : motif à choisir (version non touchée, autre système d'exploitation,
+  correctif rétroporté, composant absent, CVE d'un autre produit ou rejetée, risque accepté),
+  justification écrite obligatoire et date de réexamen facultative. L'exclusion vaut pour ce
+  logiciel du catalogue, cette CVE et une entité : l'entité active de la personne (au choix parmi
+  ses entités actives dans le formulaire libre), avec ses sous-entités si elle le coche et que son
+  profil le permet ; elle ne retire la CVE que des machines de ce périmètre. Le filtre « Exclues »
+  ne montre que les exclusions des entités visibles, et seule une personne qui a accès à l'entité
+  d'une exclusion peut l'annuler. La CVE ne compte plus dans les indicateurs, les rapports, le
+  classement des machines, l'onglet « Vulnérabilités » des actifs ni les tickets automatiques ; la
+  synchronisation NVD garde l'exclusion. Le filtre « Exclues » montre l'historique (entité,
+  motif, justification, auteur, date, réexamen, état), permet d'exclure une CVE qui n'est pas dans les
+  premières lignes et d'annuler une exclusion : la CVE compte de nouveau, la ligne reste dans
+  l'historique. À la date de réexamen, l'exclusion cesse d'agir et la CVE revient. Création et
+  annulation demandent le droit de modifier les vulnérabilités du parc et sont inscrites au
+  journal d'audit. Une vraie vulnérabilité acceptée pour un temps reste du ressort des dérogations.
+
+### Changed
+
+- **Libellés neutres pour une installation sans SMSI** (issue #1505, lot 3) : objectifs et mesures
+  d'objectifs, objectifs examinés en revue de direction, dossier préparatoire et diaporama de la
+  revue, contexte de l'organisation (« Retenu par le système de management »), aide des audits et
+  des objectifs, étapes de la préparation sans ISO/IEC 27001 et rapport du stock d'écarts ne parlent
+  plus du SMSI ; l'encadré « À quoi sert cette page ? » ne renvoie aux articles d'ISO/IEC 27001
+  qu'avec l'accès au SMSI. Les mesures de l'Annexe A ne sont proposées sur la fiche d'un audit qu'avec l'accès
+  au SMSI, et l'archivage du stock d'écarts (joint aux exigences 10.1 et 10.2 du SMSI) qu'avec leur
+  lecture.
+
+- **Équipements de mesure** (issue #1507) : retirer le suivi d'un équipement demande confirmation, et
+  un matériel supprimé définitivement emporte son plan d'étalonnage et son historique.
+
+- **Normes actives : Annexe A sans ISO 27001** (issue #1564, suite de #1531). Quand ISO 27001
+  n'est pas une norme active, le référentiel ISO/IEC 27001 Annexe A n'est plus proposé à
+  l'activation dans l'onglet Référentiels de la configuration : sa case est grisée, marquée
+  « Norme inactive », avec un lien vers le réglage « Normes actives ». Son état enregistré est
+  gardé, même si le formulaire est modifié à la main : les mesures déjà créées et leurs données
+  sont conservées. NIS2, DORA et les référentiels personnalisés restent disponibles.
+
+- **Normes actives : RSSI et DPO selon les normes** (issue #1565, suite de #1531). Le bloc « Rôles
+  du SMSI » et les fonctions proposées par défaut (page des compétences) ne proposent le RSSI
+  qu'avec ISO 27001 et le DPO qu'avec le RGPD. Avec ISO 9001, ISO 14001, ISO 45001 ou TAPA, un
+  rôle et une fonction « Responsable du système de management » sont proposés (groupe GLPI et
+  adresse générique, compétences exigées). Un rôle qui n'est plus proposé garde son groupe et son
+  adresse ; les fonctions déjà créées ne sont pas touchées.
+
+- **Normes actives : préparation à la certification par norme** (issue #1566, suite de #1531).
+  Sans ISO 27001, la page ne demande plus la Déclaration d'applicabilité ni les exercices de
+  continuité, et les chapitres ne sont plus présentés comme ceux d'ISO 27001 : restent les étapes
+  de la structure harmonisée (périmètre, contexte, politique, rôles, risques, objectifs,
+  compétences, sensibilisation, audit interne, revue de direction, non-conformités). Quand
+  plusieurs normes certifiables sont actives (ISO 27001, 9001, 14001, 45001, TAPA), un indicateur
+  par norme s'affiche sous le score, calculé sur ses seules étapes.
+
+- **CI : contrôles de sécurité communs v1.15.2** (parime/glpi-plugin-security#71). La règle Semgrep
+  sur la liste d'adresses autorisées de GLPI ne signale plus `Toolbox::callCurl()` appelé avec
+  `check_url_safeness` à `true`, déjà contrôlé par GLPI lui-même.
+
+### Fixed
+
+- **Veeam : révision 1.3-rev3 de l'API** (issue #1087). La révision de Veeam 13.2 (13.2.0.193,
+  d'après la documentation officielle de l'API REST) peut être choisie dans la configuration du
+  connecteur, et l'aide l'indique. Une révision déjà enregistrée ne change pas.
+
+- **Indicateur « tests d'efficacité en retard » sur une sous-entité sans SoA propre** (issue #1607,
+  suite de #1604). Une sous-entité qui ne tient pas sa propre déclaration d'applicabilité suit celle
+  de sa mère la plus proche, comme l'évaluation héritée : l'indicateur posé sur elle compte
+  désormais les tests en retard des mesures de cette SoA héritée, au lieu de relever un 0 rassurant.
+  Seules les mesures récursives de la SoA héritée, donc visibles depuis la sous-entité, sont
+  comptées. Si aucune mesure applicable n'est visible, l'indicateur ne relève rien (pas de donnée)
+  plutôt que 0.
+
+- **Vulnérabilités du parc : les CVE rejetées par NVD n'apparaissent plus** (issue #1619). Une CVE
+  au statut « Rejected » dans NVD (par exemple un identifiant retiré, « DO NOT USE THIS CANDIDATE
+  NUMBER ») n'est pas une vulnérabilité. La recherche par version installée demande désormais à NVD
+  de les écarter (paramètre `noRejected` de l'API CVE 2.0), et une entrée rejetée reçue malgré tout
+  n'est pas enregistrée. Celles déjà en base sont purgées à la mise à jour et à chaque passage de la
+  tâche planifiée : cache, CVE du parc, CVE écartées, signaux KEV et EPSS, correctifs de
+  distribution. Aucun ticket GLPI n'est supprimé : le ticket ouvert pour la CVE ou son logiciel
+  reçoit au passage suivant le suivi habituel « plus détectée », et le technicien le clôt. Une CVE
+  rejetée citée par un incident de sécurité y reste rattachée, sans données NVD.
+
+- **Vulnérabilités du parc : le système d'exploitation visé par une CVE est pris en compte**
+  (issue #1620). NVD décrit parfois un même logiciel avec des plages de versions différentes selon
+  le système (champ `target_sw` des critères CPE) : par exemple une CVE de FortiClient qui touche la
+  version installée sous Linux seulement. Un poste Windows recevait aussi ces CVE. Le système de
+  chaque machine, lu dans l'inventaire GLPI, est désormais comparé aux systèmes visés par les
+  critères qui couvrent la version installée : la CVE n'est plus rattachée à un poste dont le
+  système n'est pas visé (onglet « Vulnérabilités » de l'actif, nombre de machines, classement des
+  machines, machines liées aux tickets automatiques). Si aucune machine de la version n'est sur un
+  système visé, la CVE passe dans le bloc des vulnérabilités écartées, avec la raison (« Ne
+  concerne que Linux, pas le système de ces machines »). Par prudence, une machine dont le système
+  est inconnu ou non classable garde la CVE, comme une CVE dont les critères ne précisent pas de
+  système. Les données existantes restent valables et sont recalculées au passage suivant de la
+  tâche planifiée.
+
+- **Incidents de sécurité : un profil coché mais refusé sait pourquoi** (issue #1625). Quand le
+  groupe sécurité est réglé dans le plugin (« Groupe sécurité (facultatif) »), un utilisateur hors de
+  ce groupe ne voit pas le module, quels que soient les droits de son profil. La liste s'ouvrait vide
+  et le menu disparaissait sans explication, ce qui faisait chercher une case manquante dans le
+  profil : la liste et la fiche d'un incident le refusent désormais avec un message qui nomme le
+  groupe (et, pour qui peut modifier la configuration du plugin, un lien vers le réglage). L'onglet
+  GRC Manager des profils signale ce groupe et explique la ligne « Incidents de sécurité » : « Voir
+  (auteur) » ouvre les incidents dont la personne est demandeur, observateur, assignée ou membre de
+  l'équipe d'intervention, « Voir tout » tous ceux de ses entités ; comme pour les changements de
+  GLPI, cette ligne n'a pas de case « Lire ». Aucun droit n'est modifié.
+
 ## [2.111.0] - 2026-12-15
 
 ### Added

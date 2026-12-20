@@ -529,13 +529,13 @@ de Filiale Nord. Pour qu'une filiale tienne sa propre Déclaration d'Applicabili
 1. Ouvrez Conformité > **Contexte de l'organisation**. L'encadré « À quoi sert cette page ? » rappelle
    ce qui est attendu.
 2. Cliquez sur **Répondre à la question** dans l'encadré du changement climatique : dites s'il est
-   pertinent (« Retenu par le SMSI ») ou non (« Non retenu ») et écrivez pourquoi. Tant que ce n'est
-   pas fait, l'exigence 4.1 ne peut pas passer à « Conforme ».
+   pertinent (« Retenu par le système de management ») ou non (« Non retenu ») et écrivez pourquoi.
+   Tant que ce n'est pas fait, l'exigence 4.1 ne peut pas passer à « Conforme ».
 3. **Ajouter un enjeu** : par exemple « Nouvelle loi cyber », externe, catégorie réglementaire, avec
-   son effet sur le SMSI et les risques liés.
+   son effet sur le système de management et les risques liés.
 4. **Ajouter une partie intéressée** : par exemple « Clients grands comptes », type client, qui
-   attendent une notification d'incident sous 24 h. Choisissez « Retenu par le SMSI », écrivez
-   l'exigence retenue, puis liez l'obligation contractuelle et la mesure A.5.24. Une partie peut être
+   attendent une notification d'incident sous 24 h. Choisissez « Retenu par le système de management »,
+   écrivez l'exigence retenue, puis liez l'obligation contractuelle et la mesure A.5.24. Une partie peut être
    un fournisseur ou un groupe déjà enregistré dans GLPI.
 5. Donnez un propriétaire et une date de revue : il reçoit un rappel 30 jours avant. La première
    fiche fait passer l'exigence 4.1 (enjeu) ou 4.2 (partie) de « Non commencé » à « En cours ».
@@ -718,6 +718,14 @@ natifs de lecture des logiciels et des licences.
    pluriannuel**.
 8. Les réglages demandent le droit de modifier le plugin ; la page reste lisible avec le droit de
    lecture.
+
+Les étapes suivent les normes actives (onglet **Général**, encadré **Normes actives**). Sans
+ISO/IEC 27001, la Déclaration d'applicabilité et les exercices de continuité ne sont plus demandés :
+la page garde les étapes de la structure harmonisée (périmètre, contexte, politique, rôles, risques,
+objectifs, compétences, sensibilisation, audit interne, revue de direction, non-conformités), utiles
+pour ISO 9001, 14001, 45001 ou TAPA. Quand plusieurs normes certifiables sont actives, un indicateur
+par norme s'affiche sous le score, calculé sur ses seules étapes. Le RGPD n'a pas d'indicateur : il
+ne mène à aucune certification.
 
 ### Étape 27 : Tenir le registre des procédures d'exploitation (mesure A.5.37)
 
@@ -1510,6 +1518,19 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    `client`, `backup-id`…), `ip`, travail, dernière réussite (`last success`, `last backup`,
    `backup-time`), date d'exécution et résultat. Un journal avec une ligne par exécution convient :
    la plus récente de chaque machine compte. Un nouvel import du même outil remplace le précédent.
+
+   Pour un import sans clic, réglez un **dossier surveillé** (onglet **Connecteurs** de la
+   configuration, cadre **Couverture des sauvegardes : dossier surveillé** ; droit de modifier la
+   rubrique Sécurité du parc et la configuration de GLPI) : un dossier sous le dossier des fichiers de GLPI (par exemple
+   `_plugins/grcmanager/backups`), l'**entité** des résultats et l'**outil de sauvegarde**, fixés ici
+   et jamais par le fichier. Un export planifié de votre outil y dépose un fichier `.csv` ou `.txt`
+   (mêmes colonnes que l'import manuel) ; l'action automatique `backupcoverageimport`, désactivée
+   par défaut, l'importe toutes les heures, puis le range dans `imported` ou `rejected`. Chaque
+   fichier remplace les résultats précédents de cet outil dans cette entité. Une colonne facultative
+   `computers_id` (identifiant de l'ordinateur dans GLPI) passe avant le nom et l'adresse IP ; elle
+   est ignorée si l'ordinateur n'existe pas, est à la corbeille ou hors de l'entité réglée. La page
+   indique la provenance (dossier surveillé, nom du fichier, date) et le bouton **Importer le dossier
+   maintenant** lance un passage tout de suite.
 5. La liste **Actifs qui doivent être sauvegardés** commence par ceux qui n'ont aucune sauvegarde,
    puis ceux dont la sauvegarde est trop ancienne, puis ceux dont la dernière tentative a échoué.
    Elle donne l'ancienneté admise et son origine, et le dernier test de restauration repris des
@@ -2822,6 +2843,12 @@ registre des violations affichent le groupe DPO, ses membres et l'adresse géné
 notification **Nouvelles expositions à des fuites de données** (**Configuration >
 Notifications**), ajoutez si besoin les destinataires **Groupe DPO (GRC Manager)**, **Adresse
 générique du DPO (GRC Manager)** ou **Adresse générique du RSSI (GRC Manager)**.
+
+Les rôles proposés suivent les normes actives (onglet **Général**, encadré **Normes actives**) : le
+RSSI avec ISO/IEC 27001, le DPO avec le RGPD, et le **Responsable du système de management** avec
+ISO 9001, ISO 14001, ISO 45001 ou TAPA. Le bouton qui ajoute les fonctions par défaut (page des
+compétences) suit la même règle. Un rôle qui n'est plus proposé garde son groupe et son adresse :
+il revient tel quel si sa norme est réactivée.
 
 ### Étape 97 : Surveiller les fuites de données des adresses professionnelles sans abonnement
 
@@ -4673,6 +4700,18 @@ les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **G
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
 
+Le tableau de bord suit les normes actives. ISO 9001, ISO 14001, ISO 45001, TAPA et le RGPD ont
+chacun trois cartes (non-conformités ouvertes, audits internes par statut, objectifs par statut)
+qui ne comptent que les objets rattachés à la norme ; elles sont placées sur la vue d'ensemble, une
+rangée par norme active. Les cartes de la Déclaration d'applicabilité ne sont placées que si
+ISO/IEC 27001 est active. Les cartes communes (risques, non-conformités, actions, audits) restent
+toujours. Activer une norme ajoute ses cartes à une place libre ; la désactiver ne retire rien de
+votre tableau de bord : ses cartes sont seulement masquées.
+Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
+d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
+**Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
+NIS2, DORA et les référentiels personnalisés restent disponibles.
+
 ## Donner l'accès à une norme
 
 Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
@@ -4687,23 +4726,73 @@ autre norme n'est donnée, sauf au Super-Admin. Cochez l'accès ISO 9001 pour vo
 qualité, par exemple.
 
 Les audits, non-conformités, objectifs, revues de direction et politiques sont communs à plusieurs
-normes. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
+normes, comme les enjeux et parties intéressées du contexte de l'organisation et les obligations
+légales, réglementaires et contractuelles. Un objet rattaché à une norme n'est visible que des profils qui y ont accès ; un objet sans
 rattachement est visible de tout profil qui a accès à au moins une norme.
 
 Pour rattacher un de ces objets, ouvrez son onglet **Normes**, cochez les normes concernées parmi
 celles auxquelles vous avez accès, puis cliquez sur **Enregistrer**. Les normes que vous ne voyez pas
 restent rattachées. Un objet rattaché garde toujours au moins une norme.
 
+Pour en rattacher plusieurs d'un coup, cochez-les dans leur liste, puis **Actions** > **Rattacher à
+une norme** : choisissez la norme et **Ajouter cette norme** ou **Retirer cette norme**. Seuls les
+objets que vous pouvez modifier changent ; un objet qui perdrait sa dernière norme reste inchangé.
+
+Pour filtrer par norme :
+
+- dans une liste, ajoutez le critère **Normes** (**est**, **n'est pas**, **contient**) ; il
+  s'affiche aussi en colonne et suit les exports CSV, PDF et ODS. **Normes est ISO 9001** ne
+  retient que les objets rattachés à ISO 9001 ; la valeur **Sans rattachement** retrouve ceux qui
+  n'ont aucune norme ;
+- sur le tableau de bord, ajoutez le filtre **Norme** : les cartes des audits, non-conformités et
+  actions, objectifs, revues de direction, politiques et obligations ne comptent plus que les objets
+  de cette norme et ceux sans rattachement, qui relèvent de toute norme.
+
+Seules les normes actives auxquelles votre profil a accès sont proposées : le filtre ne montre
+jamais plus que ce que vous voyez déjà.
+
 La même règle vaut partout où ces objets apparaissent : cartes du tableau de bord, **Mon espace** et
 son récapitulatif par courriel, rapport PDF du programme d'audit, dossier de revue de direction,
 assistant (MCP). Les rappels envoyés par courriel (action corrective en retard, revue de politique
 due, preuve d'audit déposée) ne partent qu'aux personnes qui ont accès à l'une des normes de
-l'objet ; pour un objet sans rattachement, rien ne change.
+l'objet ; pour un objet sans rattachement, rien ne change. Les parties intéressées et les
+obligations la suivent aussi dans le calendrier de conformité, les contacts officiels et la
+communication de crise, la couverture des journaux et leurs rappels de revue.
 
 Les indicateurs calculés suivent la même règle : score de maturité, préparation NIS2 et ISO 27001,
 contrôle de cohérence et stock des écarts ne comptent que les objets de vos normes, plus ceux qui
 n'en ont aucune. Un responsable qualité seul n'y voit donc pas compter un audit ou une
 non-conformité rattachés uniquement au SMSI.
+
+## Revue de direction et rapports par norme
+
+Une revue de direction rattachée à une ou plusieurs normes (onglet **Normes** de la revue) prépare
+son dossier pour ces normes seulement. L'onglet **Dossier préparatoire** affiche les normes de la
+revue ; le PDF archivé, le diaporama PowerPoint, les actions des revues précédentes et la liste
+**Objectifs examinés** du formulaire ne reprennent que les objets de ces normes, plus ceux sans
+rattachement, toujours dans la limite de vos droits et des entités de la revue. Sans ISO/IEC 27001
+parmi les normes de la revue, les sections propres au SMSI (indicateurs de risque et incidents de
+sécurité, risques, Déclaration d'applicabilité, maturité et cohérence) n'y figurent pas. Une revue
+sans rattachement garde le dossier habituel.
+
+Trois rapports se font aussi pour une norme choisie :
+
+- **Stock des écarts** : choisissez la **Norme** dans les filtres, puis **Appliquer** ; l'écran, les
+  exports CSV et PDF et l'archive comme preuve ne comptent plus que les écarts de cette norme et
+  ceux sans rattachement ;
+- **Préparation à la certification** : choisissez la **Norme** en haut de la page ; les étapes, le
+  score et le PDF sont ceux de cette norme (sans la SoA ni l'exercice de crise, propres au SMSI,
+  pour ISO 9001 par exemple) ;
+- **Audits** : le bouton **Export PDF** de la liste propose **Toutes mes normes** ou une norme ; le
+  rapport du programme d'audit ne reprend alors que ses audits et constats.
+
+Le choix n'apparaît qu'à partir de deux normes accessibles ; sans choix, les rapports sont
+inchangés. Une norme inactive ou à laquelle votre profil n'a pas accès est refusée.
+
+Avec ISO 9001 seule, ces écrans parlent du système de management, sans libellé propre au SMSI :
+**Objectifs**, **Objectifs examinés**, **Retenu par le système de management** dans le contexte, et
+les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit. L'encadré « À quoi sert
+cette page ? » ne renvoie plus aux articles d'ISO/IEC 27001 quand votre profil n'a pas accès au SMSI.
 
 ### Étape 161 : Tenir le registre des traitements au format du modèle de la CNIL (RGPD, article 30)
 
@@ -4790,6 +4879,70 @@ catégories de données (sensibles comprises), durées de conservation, destinat
 UE, catégories de personnes, mesures de sécurité et responsables conjoints, ainsi que les logiciels
 et fournisseurs reliés, et le DPO, le représentant et la raison sociale de l'entité. Une catégorie
 sans équivalent dans GRC est rangée dans **Autres**, son nom restant dans le détail des données.
+
+### Étape 163 : Suivre l'étalonnage des équipements de mesure (ISO 9001)
+
+Avec ISO 9001 active, le menu GRC a une rubrique **Qualité (ISO 9001)**. Sa première page,
+**Équipements de mesure**, suit les instruments dont les mesures doivent être fiables (exigence 7.1.5
+de la norme) : balances, thermomètres, analyseurs, bancs de test...
+
+1. Donnez le droit à votre responsable qualité : **Administration > Profils**, onglet **GRC Manager**,
+   ligne **Qualité, ISO 9001** (lecture, création, modification, suppression), et la case **Accès**
+   de la ligne **Norme : ISO 9001**. À l'installation, seul le Super-Admin a ce droit. La ligne n'est
+   proposée que si ISO 9001 est active.
+2. Ouvrez la fiche d'un périphérique, d'un matériel réseau, d'un ordinateur ou d'un équipement passif,
+   onglet **Étalonnage**. Le parc n'est pas recopié : un matériel devient un équipement de mesure quand
+   il a un plan d'étalonnage. Indiquez la **périodicité** (en mois), le **délai d'alerte** avant
+   l'échéance, le **responsable** et, si besoin, une première échéance, puis cliquez sur **Suivre comme
+   équipement de mesure**.
+3. Ajoutez le certificat dans l'onglet **Documents** du matériel, puis, dans l'onglet **Étalonnage**,
+   enregistrez l'étalonnage ou la vérification : date, résultat (**Conforme**, **Ajusté, puis
+   conforme**, **Non conforme**), organisme ou personne, référence et document du certificat.
+   L'échéance suivante est la date plus la périodicité, sauf si vous en saisissez une autre.
+4. Un résultat **Non conforme** propose le bouton **Créer une non-conformité** : la non-conformité est
+   rattachée à ISO 9001, avec l'exigence 7.1.5, pour vérifier les mesures faites depuis le dernier
+   étalonnage conforme.
+
+La page **Qualité (ISO 9001) > Équipements de mesure** liste les équipements de vos entités : ceux
+dont le dernier étalonnage est **Non conforme : ne pas utiliser** d'abord, puis en retard, bientôt
+dus, à jour et sans échéance ; une carte par statut filtre la liste. La
+tâche automatique **calibrationdue** prévient chaque jour le responsable d'un équipement qui entre
+dans le délai d'alerte ou passe en retard, puis une fois par mois tant qu'il le reste. Le courriel
+ne part qu'aux personnes qui ont la rubrique **Qualité** et l'accès à ISO 9001 dans l'entité de
+l'équipement ; d'autres destinataires peuvent être ajoutés à la notification **Équipement de mesure
+à étalonner**. Quand ISO 9001 n'est pas active, la rubrique, l'onglet et l'alerte disparaissent, sans
+perte de données.
+
+### Étape 164 : Maîtriser les produits et services non conformes (ISO 9001)
+
+Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Éléments de sortie
+non conformes** (exigence 8.7 de la norme) : un produit livré ou un service rendu qui ne répond pas
+aux exigences est enregistré, puis une personne habilitée décide de ce qu'on en fait, pour qu'il ne
+soit ni utilisé ni livré par erreur.
+
+1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
+   163). Les personnes habilitées à décider ont ces deux droits dans
+   l'entité de l'élément.
+2. Cliquez sur **Enregistrer un élément non conforme**. Indiquez le **produit ou service** (par
+   exemple « Livraison de 20 portables configurés »), au besoin le logiciel, l'application, le
+   matériel ou le contrat de GLPI concerné, la **date de détection**, qui l'a détecté, la **quantité
+   ou le lot** et une description. Choisissez la **personne habilitée à décider** : elle reçoit la
+   notification **Décision attendue sur un élément de sortie non conforme**.
+3. La personne habilitée enregistre la **décision** (reprise ou correction, dérogation ou acceptation
+   par le client, rebut, retour ou rappel, autre), sa date, sa **justification** et si le **client
+   est informé**, puis passe le statut à **Décidé**. Une dérogation ou une autre décision doit être
+   justifiée ; une dérogation ou un rappel suppose le client informé.
+4. Une fois l'élément traité, passez-le à **Clos**. Un élément ne peut pas être clos sans décision.
+5. Si la cause doit être analysée, cliquez sur **Créer la non-conformité** : elle est rattachée à
+   ISO 9001, avec l'exigence 8.7, et son action corrective se suit dans le registre des
+   non-conformités. Vous pouvez aussi lier une non-conformité existante.
+
+Dans l'onglet **Étalonnage** d'un matériel, un étalonnage **Non conforme** propose **Ouvrir un élément
+non conforme**, prérempli, pour vérifier les mesures faites avec l'équipement depuis son dernier
+étalonnage conforme. La liste montre un compteur par statut ; ses filtres (statut, décision) et ses
+exports CSV et PDF sont ceux de GLPI. La carte **Éléments de sortie non conformes ouverts** peut être
+ajoutée au tableau de bord. Rien ne change automatiquement : le statut est toujours choisi par
+l'utilisateur.
 
 ## 🇬🇧 English
 
@@ -5273,14 +5426,14 @@ To give a subsidiary its own Statement of Applicability:
 1. Open Compliance > **Context of the organization**. The "What is this page for?" box explains what
    is expected.
 2. Click **Answer the question** in the climate change box: say whether it is relevant ("Retained by
-   the ISMS") or not ("Not retained") and write why. Until then, requirement 4.1 cannot be marked
-   compliant.
+   the management system") or not ("Not retained") and write why. Until then, requirement 4.1 cannot
+   be marked compliant.
 3. **Add an issue**: for instance "New cyber security law", external, regulatory category, with its
-   effect on the ISMS and the related risks.
+   effect on the management system and the related risks.
 4. **Add an interested party**: for instance "Key account customers", customer type, who expect an
-   incident notification within 24 hours. Choose "Retained by the ISMS", write the retained
-   requirement, then link the contractual obligation and control A.5.24. A party can be a supplier or
-   a group already recorded in GLPI.
+   incident notification within 24 hours. Choose "Retained by the management system", write the
+   retained requirement, then link the contractual obligation and control A.5.24. A party can be a
+   supplier or a group already recorded in GLPI.
 5. Set an owner and a review date: the owner gets a reminder 30 days before. The first item moves
    requirement 4.1 (issue) or 4.2 (party) from "Not started" to "In progress".
 6. The management review form summarises the context: number of issues and parties, items changed
@@ -5453,6 +5606,14 @@ rights to read software and licenses.
    assessment, SoA, internal audit, management review) are highlighted. Spreading the internal audits
    over the cycle stays in the **multi-year audit programme**.
 8. The settings require the right to modify the plugin; the page stays readable with the read right.
+
+The steps follow the active standards (**General** tab, **Active standards** box). Without
+ISO/IEC 27001, the Statement of Applicability and the continuity exercises are no longer asked for:
+the page keeps the steps of the harmonised structure (scope, context, policy, roles, risks,
+objectives, competence, awareness, internal audit, management review, nonconformities), useful for
+ISO 9001, 14001, 45001 or TAPA. When several certifiable standards are active, one indicator per
+standard is shown under the score, computed on its own steps. GDPR has no indicator: it leads to no
+certification.
 
 ### Step 27: Keep the register of operating procedures (control A.5.37)
 
@@ -6200,6 +6361,18 @@ GLPI. You need the plugin right and the native right to read computers.
    `ip`, job, last success (`last success`, `last backup`, `backup-time`), date of the run and
    result. A log with one line per run is accepted: the most recent run of each machine counts. A new
    import of the same tool replaces the previous one.
+
+   To import without a click, set a **watched folder** (**Connectors** tab of the configuration,
+   **Backup coverage: watched folder** frame; update right of the Asset security section and of the GLPI configuration):
+   a folder under the GLPI files folder (for example `_plugins/grcmanager/backups`), the **entity** of
+   the results and the **backup tool**, set here and never by the file. A scheduled export of your
+   tool drops a `.csv` or `.txt` file there (same columns as the manual import); the automatic action
+   `backupcoverageimport`, disabled by default, imports it every hour, then moves it into `imported`
+   or `rejected`. Each file replaces the previous results of that tool in that entity. An optional
+   `computers_id` column (GLPI computer ID) takes precedence over the name and the IP address; it is
+   ignored when the computer does not exist, is in the trash or is outside the chosen entity. The page
+   shows where the results come from (watched folder, file name, date) and the button **Import the
+   folder now** runs a pass at once.
 5. The list **Assets that must be backed up** starts with those without any backup, then those whose
    backup is too old, then those whose last attempt failed. It gives the maximum age and where it
    comes from, and the last restore test taken from the recovery exercises: record the test on the
@@ -7461,6 +7634,12 @@ and the register of data breaches show the DPO group, its members and the generi
 the **New data breach exposures** notification (**Setup > Notifications**), add the **DPO group
 (GRC Manager)**, **DPO generic address (GRC Manager)** or **CISO generic address (GRC Manager)**
 recipients if needed.
+
+The roles offered follow the active standards (**General** tab, **Active standards** box): the
+CISO with ISO/IEC 27001, the DPO with GDPR, and the **Management system manager** with ISO 9001,
+ISO 14001, ISO 45001 or TAPA. The button that adds the default functions (competences page)
+follows the same rule. A role that is no longer offered keeps its group and address: it comes back
+unchanged if its standard is activated again.
 
 ### Step 97: Monitor data breaches of work email addresses without a subscription
 
@@ -9223,6 +9402,17 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available.
 
+The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
+three cards (open nonconformities, internal audits by status, objectives by status) that only count
+the items linked to the standard; they are placed on the overview, one row per active standard. The
+Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
+nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
+deactivating it removes nothing from your dashboard: its cards are only hidden.
+In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
+its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
+It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
+frameworks stay available.
+
 ## Granting access to a standard
 
 In **Administration > Profiles**, **GRC Manager** tab, each active standard has a line
@@ -9237,22 +9427,71 @@ standard is granted, except to the Super-Admin. Tick the ISO 9001 access for you
 for example.
 
 Audits, nonconformities, objectives, management reviews and policies are shared by several
-standards. An item linked to a standard is only visible to the profiles that can access it; an item
+standards, as are the issues and interested parties of the context of the organisation and the
+legal, regulatory and contractual obligations. An item linked to a standard is only visible to the profiles that can access it; an item
 without any link is visible to every profile that can access at least one standard.
 
 To link one of these items, open its **Standards** tab, tick the standards concerned among those you
 can access, then click **Save**. The standards you cannot see stay linked. A linked item always keeps
 at least one standard.
 
+To link several at once, tick them in their list, then **Actions** > **Link to a standard**: choose
+the standard and **Add this standard** or **Remove this standard**. Only the items you can update
+change; an item that would lose its last standard is left unchanged.
+
+To filter by standard:
+
+- in a list, add the **Standards** criterion (**is**, **is not**, **contains**); it is also shown as
+  a column and follows the CSV, PDF and ODS exports. **Standards is ISO 9001** only keeps the items
+  linked to ISO 9001; the **No standard linked** value finds those without any standard;
+- on the dashboard, add the **Standard** filter: the cards of audits, nonconformities and actions,
+  objectives, management reviews, policies and obligations then only count the items of that
+  standard and those without any link, which belong to every standard.
+
+Only the active standards your profile can access are offered: the filter never shows more than
+what you already see.
+
 The same rule applies wherever these items appear: dashboard cards, **My space** and its email
 digest, the PDF audit programme report, the management review file and the assistant (MCP). Email
 reminders (overdue corrective action, policy review due, audit evidence submitted) only go to people
 who can access one of the standards of the item; for an item without any link, nothing changes.
+Interested parties and obligations also follow it in the compliance calendar, the official contacts
+and crisis communication, the log coverage and their review reminders.
 
 Computed indicators follow the same rule: the maturity score, NIS2 and ISO 27001 readiness, the
 consistency check and the gap stock only count the items of your standards, plus those without any
 standard. A quality manager alone therefore does not see an audit or a nonconformity linked only to
 the ISMS counted there.
+
+## Management review and reports per standard
+
+A management review linked to one or more standards (**Standards** tab of the review) prepares its
+file for those standards only. The **Preparatory file** tab shows the standards of the review; the
+archived PDF, the PowerPoint slides, the actions of previous reviews and the **Objectives
+discussed** list of the form only include the items of those standards, plus those without any
+link, always within your rights and the entities of the review. Without ISO/IEC 27001 among the
+standards of the review, the ISMS sections (risk indicators and security incidents, risks,
+Statement of Applicability, maturity and consistency) are left out. A review without any link
+keeps the usual file.
+
+Three reports can also be produced for a chosen standard:
+
+- **Gap backlog**: choose the **Standard** in the filters, then **Apply**; the screen, the CSV and
+  PDF exports and the archive as evidence only count the gaps of that standard and those without
+  any link;
+- **Certification readiness**: choose the **Standard** at the top of the page; the steps, the score
+  and the PDF are those of that standard (without the SoA and the crisis exercise, specific to the
+  ISMS, for ISO 9001 for instance);
+- **Audits**: the **Export PDF** button of the list offers **All my standards** or one standard; the
+  audit programme report then only includes its audits and findings.
+
+The choice only appears with at least two accessible standards; without a choice, the reports are
+unchanged. A standard that is inactive or that your profile cannot access is refused.
+
+With ISO 9001 alone, these screens speak of the management system, with no ISMS-specific label:
+**Objectives**, **Objectives discussed**, **Retained by the management system** in the context,
+and Annex A controls are no longer offered on an audit form. The "What is this page for?" box no
+longer refers to ISO/IEC 27001 clauses when your profile cannot access the ISMS.
 
 ### Step 161: Keep the record of processing activities in the CNIL template format (GDPR, article 30)
 
@@ -9339,3 +9578,64 @@ the EU, categories of data subjects, security measures and joint controllers, as
 software and suppliers, and the DPO, the representative and the company name of the entity. A
 category without an equivalent in GRC is filed under **Other**, its name staying in the data
 details.
+
+### Step 163: Follow the calibration of measuring equipment (ISO 9001)
+
+With ISO 9001 active, the GRC menu has a **Quality (ISO 9001)** section. Its first page, **Measuring
+equipment**, follows the instruments whose measurements must be reliable (requirement 7.1.5 of the
+standard): scales, thermometers, analysers, test benches...
+
+1. Give the right to your quality manager: **Administration > Profiles**, **GRC Manager** tab,
+   **Quality, ISO 9001** row (read, create, update, delete), and the **Access** box of the
+   **Standard: ISO 9001** row. At installation, only the Super-Admin has this right. The row is only
+   offered when ISO 9001 is active.
+2. Open the form of a peripheral, network device, computer or passive equipment, **Calibration** tab.
+   The inventory is not copied: an asset becomes measuring equipment when it has a calibration plan.
+   Give the **periodicity** (in months), the **alert delay** before the due date, the **responsible
+   person** and, if needed, a first due date, then click **Follow as measuring equipment**.
+3. Add the certificate in the **Documents** tab of the asset, then, in the **Calibration** tab, record
+   the calibration or verification: date, result (**Conforming**, **Adjusted, then conforming**, **Not
+   conforming**), laboratory or person, certificate reference and document. The next due date is the
+   date plus the periodicity, unless you enter another one.
+4. A **Not conforming** result offers the **Create a nonconformity** button: the nonconformity is
+   linked to ISO 9001, with requirement 7.1.5, to check the measurements made since the last
+   conforming calibration.
+
+The **Quality (ISO 9001) > Measuring equipment** page lists the equipment of your entities: the
+equipment whose last calibration is **Not conforming: do not use** first, then overdue, due soon, up
+to date and without a due date; one card per status filters the list. The
+**calibrationdue** automatic task warns daily the person responsible for equipment that enters the
+alert delay or becomes overdue, then once a month while it stays so. The email only goes to people
+who have the **Quality** section and access to ISO 9001 in the entity of the equipment; other
+recipients can be added to the **Measuring equipment to calibrate** notification. When ISO 9001 is
+not active, the section, the tab and the alert disappear, with no data lost.
+
+### Step 164: Control nonconforming products and services (ISO 9001)
+
+With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Nonconforming
+outputs** page (clause 8.7 of the standard): a product delivered or a service provided that does not
+meet the requirements is recorded, then an authorised person decides what to do with it, so that it
+is neither used nor delivered by mistake.
+
+1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
+   163). The people authorised to decide have both rights in the
+   entity of the output.
+2. Click **Record a nonconforming output**. Give the **product or service** (for example "Delivery of
+   20 configured laptops"), if needed the software, application, asset or contract of GLPI concerned,
+   the **detection date**, who detected it, the **quantity or batch** and a description. Choose the
+   **person authorised to decide**: they receive the **Decision expected on a nonconforming output**
+   notification.
+3. The authorised person records the **decision** (rework or correction, concession or acceptance by
+   the customer, scrap, return or recall, other), its date, its **justification** and whether the
+   **customer was informed**, then sets the status to **Decided**. A concession or another decision
+   must be justified; a concession or a recall requires the customer to be informed.
+4. Once the output is treated, set it to **Closed**. An output cannot be closed without a decision.
+5. If the cause must be analysed, click **Create the nonconformity**: it is attached to ISO 9001,
+   with clause 8.7, and its corrective action is followed in the nonconformity register. You can also
+   link an existing nonconformity.
+
+On the **Calibration** tab of an asset, a calibration **Not conforming** offers **Open a nonconforming
+output**, prefilled, to check the measurements made with the equipment since its last conforming
+calibration. The list shows a counter per status; its filters (status, decision) and its CSV and PDF
+exports are those of GLPI. The **Open nonconforming outputs** card can be added to the dashboard.
+Nothing changes automatically: the status is always chosen by the user.
