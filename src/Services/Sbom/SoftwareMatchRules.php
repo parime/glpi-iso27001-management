@@ -75,7 +75,10 @@ final class SoftwareMatchRules
             return null;
         }
         $path = substr($purl, 4, strcspn($purl, '@?#') - 4);
-        $segments = array_values(array_filter(explode('/', trim($path, '/')), static fn (string $s): bool => $s !== ''));
+        $segments = array_values(array_filter(
+            explode('/', trim($path, '/')),
+            static fn (string $s): bool => $s !== ''
+        ));
         if (count($segments) < 2) {
             return null;
         }

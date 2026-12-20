@@ -143,7 +143,10 @@ final class ProductSbom extends CommonGLPI
                 return false;
             }
             PageHelp::show('suppliersbom');
-            TemplateRenderer::getInstance()->display('@grcmanager/product_sbom_tab.html.twig', self::supplierTabData($item));
+            TemplateRenderer::getInstance()->display(
+                '@grcmanager/product_sbom_tab.html.twig',
+                self::supplierTabData($item)
+            );
 
             return true;
         }
@@ -770,7 +773,10 @@ final class ProductSbom extends CommonGLPI
             return $error;
         }
         $key = self::ownerField($owner) === self::OWNER_SUPPLIER
-            ? [self::OWNER_SUPPLIER => $appliancesId, 'product_key' => SbomParser::text($input['product_key'] ?? '', 255)]
+            ? [
+                self::OWNER_SUPPLIER => $appliancesId,
+                'product_key'        => SbomParser::text($input['product_key'] ?? '', 255),
+            ]
             : [self::OWNER_APPLIANCE => $appliancesId];
         self::upsertStatement($key, [
             'product_version'  => SbomParser::text($input['product_version'] ?? '', 100),
@@ -905,7 +911,12 @@ final class ProductSbom extends CommonGLPI
      * @return array{error: string, id: int, components: int, vulnerabilities: int, statements: int,
      *     match: string, replaced: bool}
      */
-    public static function importSupplierSbom(int $suppliersId, string $version, string $content, string $fileName): array
+    public static function importSupplierSbom(
+        int $suppliersId,
+        string $version,
+        string $content,
+        string $fileName
+    ): array
     {
         global $DB;
 
@@ -975,7 +986,12 @@ final class ProductSbom extends CommonGLPI
      *
      * @return array{error: string, statements: int}
      */
-    public static function importSupplierVex(int $suppliersId, string $productKey, string $version, string $content): array
+    public static function importSupplierVex(
+        int $suppliersId,
+        string $productKey,
+        string $version,
+        string $content
+    ): array
     {
         $parsed = SbomParser::parseVex($content);
         if ($parsed['error'] !== '') {
@@ -1193,7 +1209,8 @@ final class ProductSbom extends CommonGLPI
             }
             // Logiciels proposés pour un rapprochement ambigu (seulement ceux que la personne voit).
             $sbom['candidates'] = [];
-            if ($canEdit && $canSeeSoftware && (string) $sbom['match_status'] === SoftwareMatchRules::STATUS_AMBIGUOUS) {
+            $ambiguous = (string) $sbom['match_status'] === SoftwareMatchRules::STATUS_AMBIGUOUS;
+            if ($canEdit && $canSeeSoftware && $ambiguous) {
                 $match = self::matchSoftware([
                     'name' => (string) $sbom['product_name'], 'version' => (string) $sbom['product_version'],
                     'purl' => (string) $sbom['product_purl'], 'cpe' => (string) $sbom['product_cpe'],
@@ -1201,7 +1218,9 @@ final class ProductSbom extends CommonGLPI
                 ]);
                 foreach ($match['candidates'] as $candidate) {
                     $row = $DB->request([
-                        'SELECT' => ['id', 'name', 'entities_id'], 'FROM' => 'glpi_softwares', 'WHERE' => ['id' => $candidate],
+                        'SELECT' => ['id', 'name', 'entities_id'],
+                        'FROM'   => 'glpi_softwares',
+                        'WHERE'  => ['id' => $candidate],
                     ])->current();
                     if ($row !== null) {
                         $sbom['candidates'][(int) $row['id']] = sprintf(
@@ -1294,7 +1313,9 @@ final class ProductSbom extends CommonGLPI
         return [
             'count'             => count($sboms),
             'products'          => count($latest),
-            'last'              => $sboms !== [] ? (string) Html::convDateTime((string) $sboms[0]['date_creation']) : '',
+            'last'              => $sboms !== []
+                ? (string) Html::convDateTime((string) $sboms[0]['date_creation'])
+                : '',
             'unmatched'         => $unmatched,
             'affected'          => $indicators[VexRules::STATUS_AFFECTED],
             'without_statement' => $indicators['without_statement'],

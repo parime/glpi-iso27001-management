@@ -220,7 +220,9 @@ final class SbomParser
         $result['name'] = self::text($root['name'] ?? '', 255);
         $product = self::cycloneDxComponent($root);
         if ($product !== null) {
-            $supplier = is_array($metadata['supplier'] ?? null) ? self::text($metadata['supplier']['name'] ?? '', 255) : '';
+            $supplier = is_array($metadata['supplier'] ?? null)
+                ? self::text($metadata['supplier']['name'] ?? '', 255)
+                : '';
             $result['product'] = [
                 'name'     => $product['name'],
                 'version'  => $product['version'],
@@ -486,7 +488,9 @@ final class SbomParser
         $version = '';
         foreach (is_array($statement['products'] ?? null) ? $statement['products'] : [] as $product) {
             // Issue #1443 : version du produit visé, lue dans son purl (« @id » ou identifiers.purl).
-            $identifiers = is_array($product) && is_array($product['identifiers'] ?? null) ? $product['identifiers'] : [];
+            $identifiers = is_array($product) && is_array($product['identifiers'] ?? null)
+                ? $product['identifiers']
+                : [];
             $purl = self::text($identifiers['purl'] ?? (is_array($product) ? ($product['@id'] ?? '') : $product), 512);
             $version = $version !== '' ? $version : self::purlVersion($purl);
             $subs = is_array($product) && is_array($product['subcomponents'] ?? null) ? $product['subcomponents'] : [];
@@ -603,7 +607,13 @@ final class SbomParser
      *
      * @param array<string, array{component: string, key: string, version: string}> $products
      */
-    private static function csafBranches(mixed $branches, string $version, array &$products, int &$seen, int $depth): bool
+    private static function csafBranches(
+        mixed $branches,
+        string $version,
+        array &$products,
+        int &$seen,
+        int $depth
+    ): bool
     {
         if (!is_array($branches) || $depth > 30) {
             return true;
@@ -643,7 +653,9 @@ final class SbomParser
         if ($id === '') {
             return;
         }
-        $helper = is_array($full['product_identification_helper'] ?? null) ? $full['product_identification_helper'] : [];
+        $helper = is_array($full['product_identification_helper'] ?? null)
+            ? $full['product_identification_helper']
+            : [];
         $purl = self::text($helper['purl'] ?? '', 512);
         $cpe = self::text($helper['cpe'] ?? '', 512);
         $name = self::text($full['name'] ?? '', 255);
@@ -696,7 +708,9 @@ final class SbomParser
         }
         $scores = [];
         foreach (is_array($vulnerability['scores'] ?? null) ? $vulnerability['scores'] : [] as $score) {
-            $cvss = is_array($score) && is_array($score['cvss_v3'] ?? null) ? ($score['cvss_v3']['baseScore'] ?? null) : null;
+            $cvss = is_array($score) && is_array($score['cvss_v3'] ?? null)
+                ? ($score['cvss_v3']['baseScore'] ?? null)
+                : null;
             if (!is_int($cvss) && !is_float($cvss)) {
                 continue;
             }

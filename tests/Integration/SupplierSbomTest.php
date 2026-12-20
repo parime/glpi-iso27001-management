@@ -41,7 +41,11 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
         $content = (string) file_get_contents(__DIR__ . '/../fixtures/supplier-sbom/' . $name);
 
         // Produit propre au test : un autre logiciel du même nom ne peut pas fausser le rapprochement.
-        return str_replace(['acme-erp@', 'Acme ERP<'], ['acme-erp-' . $suffix . '@', 'Acme ERP ' . $suffix . '<'], $content);
+        return str_replace(
+            ['acme-erp@', 'Acme ERP<'],
+            ['acme-erp-' . $suffix . '@', 'Acme ERP ' . $suffix . '<'],
+            $content
+        );
     }
 
     private static function supplier(string $name): int
@@ -100,8 +104,13 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', $again['error']);
         $this->assertTrue($again['replaced']);
         $this->assertCount(1, ProductSbom::sboms($supplier, ProductSbom::OWNER_SUPPLIER), 'No duplicate');
-        $this->assertCount(1, ProductSbom::statements($supplier, ProductSbom::OWNER_SUPPLIER), 'No duplicate statement');
-        $this->assertSame(0, countElementsInTable(SbomTables::COMPONENTS, ['plugin_grcmanager_sboms_id' => (int) $sbom['id']]));
+        $statements = ProductSbom::statements($supplier, ProductSbom::OWNER_SUPPLIER);
+        $this->assertCount(1, $statements, 'No duplicate statement');
+        $this->assertSame(
+            0,
+            countElementsInTable(SbomTables::COMPONENTS, ['plugin_grcmanager_sboms_id' => (int) $sbom['id']]),
+            'The components of the replaced SBOM are deleted'
+        );
 
         $data = ProductSbom::supplierTabData(self::load($supplier));
         $this->assertTrue($data['supplier_mode']);
@@ -122,7 +131,11 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
         // CSAF VEX : déclaration sur un composant (CPE) et sur le produit entier, version 4.2.
         $csaf = ProductSbom::importSupplierVex($supplier, '', '', self::fixture('acme-erp-4.2.csaf-vex.json', $suffix));
         $this->assertSame(['error' => '', 'statements' => 2], $csaf);
-        $statements = array_column(ProductSbom::statements($supplier, ProductSbom::OWNER_SUPPLIER), null, 'vulnerability_id');
+        $statements = array_column(
+            ProductSbom::statements($supplier, ProductSbom::OWNER_SUPPLIER),
+            null,
+            'vulnerability_id'
+        );
         $this->assertSame('cpe:2.3:a:openssl:openssl:3.0.1:*:*:*:*:*:*:*', $statements['CVE-2022-0778']['component']);
         $this->assertSame('4.2', $statements['CVE-2022-0778']['product_version']);
         $this->assertSame('', $statements['CVE-2021-45046']['component']);

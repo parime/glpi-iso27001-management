@@ -130,7 +130,9 @@ final class SbomTables implements FeatureTables
         if ($DB->tableExists(self::SBOMS)) {
             $fields = [
                 'suppliers_id'        => ['fkey', ['after' => 'appliances_id']],
-                'product_key'         => ["varchar(255) NOT NULL DEFAULT ''", ['after' => 'product_version', 'comment' => 'purl sans version ou nom normalise']],
+                'product_key'         => ["varchar(255) NOT NULL DEFAULT ''", [
+                    'after' => 'product_version', 'comment' => 'purl sans version ou nom normalise',
+                ]],
                 'product_name'        => ["varchar(255) NOT NULL DEFAULT ''", ['after' => 'product_key']],
                 'product_purl'        => ["varchar(512) NOT NULL DEFAULT ''", ['after' => 'product_name']],
                 'product_cpe'         => ["varchar(512) NOT NULL DEFAULT ''", ['after' => 'product_purl']],

@@ -105,7 +105,9 @@ if ($suppliersId > 0 && (isset($_POST['import_sbom']) || isset($_POST['import_ve
                     $result['vulnerabilities'],
                     $result['statements']
                 ) . ' ' . (ProductSbom::matchLabels()[$result['match']] ?? '')
-                    . ($result['replaced'] ? ' ' . __('The previous SBOM of this version was replaced.', 'grcmanager') : '')));
+                    . ($result['replaced']
+                        ? ' ' . __('The previous SBOM of this version was replaced.', 'grcmanager')
+                        : '')));
             }
         }
     } elseif (isset($_POST['import_vex'])) {

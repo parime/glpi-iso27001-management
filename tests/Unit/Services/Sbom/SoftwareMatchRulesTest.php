@@ -102,7 +102,10 @@ final class SoftwareMatchRulesTest extends TestCase
     public function testHelpers(): void
     {
         $this->assertSame('acmeerp', Rules::normalize(' Acme-ERP '));
-        $this->assertSame(['namespace' => 'org.apache', 'name' => 'log4j-core'], Rules::purlParts('pkg:maven/org.apache/log4j-core@2.1'));
+        $this->assertSame(
+            ['namespace' => 'org.apache', 'name' => 'log4j-core'],
+            Rules::purlParts('pkg:maven/org.apache/log4j-core@2.1')
+        );
         $this->assertSame(['namespace' => '@scope', 'name' => 'a'], Rules::purlParts('pkg:npm/%40scope/a@1'));
         $this->assertNull(Rules::purlParts('pkg:npm'));
         $this->assertSame('pkg:generic/x/erp', Rules::productKey('ERP', 'pkg:generic/x/erp@4.2'));

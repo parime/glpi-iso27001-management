@@ -104,7 +104,11 @@ final class SupplierSbomParserTest extends TestCase
         $this->assertSame('4.2', $result['product']['version']);
         $this->assertSame('pkg:generic/example-supplier/acme-erp@4.2', $result['product']['purl']);
         $this->assertSame('Example Supplier', $result['product']['supplier']);
-        $this->assertSame(['log4j-core'], array_column($result['components'], 'name'), 'The product is not a component');
+        $this->assertSame(
+            ['log4j-core'],
+            array_column($result['components'], 'name'),
+            'The product is not a component'
+        );
     }
 
     public function testReadsCsafVex(): void
@@ -154,7 +158,11 @@ final class SupplierSbomParserTest extends TestCase
             'document'        => ['category' => 'csaf_vex', 'csaf_version' => '2.0'],
             'product_tree'    => [
                 'full_product_names' => [
-                    ['name' => 'Lib A', 'product_id' => 'P1', 'product_identification_helper' => ['purl' => 'pkg:npm/a@1.0']],
+                    [
+                        'name'                          => 'Lib A',
+                        'product_id'                    => 'P1',
+                        'product_identification_helper' => ['purl' => 'pkg:npm/a@1.0'],
+                    ],
                 ],
                 'product_groups'     => [['group_id' => 'G1', 'product_ids' => ['P1']]],
             ],
