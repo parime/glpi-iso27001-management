@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Component"
+msgstr "Composant"
+
+msgid "Remove all licence rules? Every licence will then follow the status of licences without a rule."
+msgstr "Retirer toutes les règles de licence ? Chaque licence suivra alors le statut des licences sans règle."
