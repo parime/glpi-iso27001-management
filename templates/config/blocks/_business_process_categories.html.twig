@@ -1,0 +1,86 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1644 : catégories des processus métier (liste déroulante GLPI), voir BusinessProcessCategoryBlock. #}
+{% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
+<div class="card mb-3" id="grc-business-process-categories">
+  <div class="card-body">
+    <h4><i class="ti ti-category-2 me-1"></i>{{ _n('Business process category', 'Business process categories', 2, 'grcmanager') }}</h4>
+    <p class="text-muted">
+      {{ __('Optional categories (for example core, support or management processes) to group the business processes in their list, in the business continuity plan and in the backup coverage. Choose the category on each process.', 'grcmanager') }}
+    </p>
+    {% if process_categories.rows is empty %}
+      <p class="text-muted fst-italic">{{ __('No category yet.', 'grcmanager') }}</p>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-2">
+          <thead>
+            <tr>
+              <th scope="col">{{ __('Name') }}</th>
+              <th scope="col">{{ __('Comments') }}</th>
+              <th scope="col" class="text-end">{{ _n('Business process', 'Business processes', 2, 'grcmanager') }}</th>
+              {% if process_categories.can_update or process_categories.can_purge %}<th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in process_categories.rows %}
+              {% set form_id = 'grc-process-category-' ~ category.id %}
+              <tr>
+                {% if process_categories.can_update %}
+                  <td><input type="text" class="form-control form-control-sm" form="{{ form_id }}" name="category_name" value="{{ category.name }}" maxlength="255" required aria-label="{{ __('Name') }}"></td>
+                  <td><input type="text" class="form-control form-control-sm" form="{{ form_id }}" name="category_comment" value="{{ category.comment }}" aria-label="{{ __('Comments') }}"></td>
+                {% else %}
+                  <td><span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-category-2 me-1"></i>{{ category.name }}</span></td>
+                  <td class="text-muted small">{{ category.comment }}</td>
+                {% endif %}
+                <td class="text-end">{{ category.processes }}</td>
+                {% if process_categories.can_update or process_categories.can_purge %}
+                  <td class="text-nowrap">
+                    <form method="post" action="{{ action }}" id="{{ form_id }}" class="d-inline">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                      <input type="hidden" name="category_id" value="{{ category.id }}">
+                      {% if process_categories.can_update %}
+                        <button type="submit" name="update_business_process_category" class="btn btn-sm btn-outline-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+                      {% endif %}
+                      {% if process_categories.can_purge %}
+                        <button type="submit" name="purge_business_process_category" class="btn btn-sm btn-outline-danger" formnovalidate
+                                onclick="return confirm('{{ __('Delete this category? Its business processes will have no category.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash me-1"></i>{{ __('Delete') }}</button>
+                      {% endif %}
+                    </form>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if process_categories.can_create %}
+      <form method="post" action="{{ action }}" class="row g-2 align-items-end">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-process-category-name">{{ __('New category', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-process-category-name" name="category_name" maxlength="255" required>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="grc-process-category-comment">{{ __('Comments') }}</label>
+          <input type="text" class="form-control" id="grc-process-category-comment" name="category_comment">
+        </div>
+        <div class="col-md-3">
+          <button type="submit" name="add_business_process_category" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add') }}</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>

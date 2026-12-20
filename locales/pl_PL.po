@@ -11038,10 +11038,6 @@ msgid "%d min"
 msgstr "%d min"
 
 #, php-format
-msgid "%1$d h %2$02d min"
-msgstr "%1$d godz. %2$02d min"
-
-#, php-format
 msgid "Crisis team: %s"
 msgstr "Sztab kryzysowy: %s"
 
@@ -59384,3 +59380,387 @@ msgstr ""
 
 msgid "vCenter of the head office"
 msgstr "vCenter centrali"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "%1$d d %2$d h"
+msgstr "%1$d d. %2$d godz."
+
+msgid "Back to the backup coverage"
+msgstr "Powrót do pokrycia kopiami zapasowymi"
+
+msgid "This asset was not found or you are not allowed to see it."
+msgstr "Nie znaleziono tego zasobu lub nie masz uprawnień, aby go zobaczyć."
+
+msgid "Backup history"
+msgstr "Historia kopii zapasowych"
+
+msgid ""
+"Each import (CSV file, watched folder or reading of Veeam) adds its runs "
+"here; importing the same file again adds nothing. The state of the asset "
+"still comes from its last known backup."
+msgstr ""
+"Każdy import (plik CSV, monitorowany folder lub odczyt z Veeam) dodaje tutaj "
+"swoje wykonania; ponowny import tego samego pliku niczego nie dodaje. Stan "
+"zasobu nadal wynika z ostatniej znanej kopii zapasowej."
+
+msgid "History kept %d day"
+msgid_plural "History kept %d days"
+msgstr[0] "Historia przechowywana %d dzień"
+msgstr[1] "Historia przechowywana %d dni"
+msgstr[2] "Historia przechowywana %d dni"
+
+msgid ""
+"No backup run known for this asset yet: import an export of your backup "
+"tool, or read Veeam."
+msgstr ""
+"Nie znamy jeszcze żadnego wykonania kopii dla tego zasobu: zaimportuj "
+"eksport z narzędzia do kopii zapasowych lub odczytaj Veeam."
+
+msgid "Only the %d most recent runs are shown."
+msgstr "Wyświetlane jest tylko %d najnowszych wykonań."
+
+msgid "Started on %s"
+msgstr "Rozpoczęto %s"
+
+msgid "Run history"
+msgstr "Historia wykonań"
+
+msgid ""
+"Run history: each import also keeps one line per run (start time, duration "
+"and size when the file has them, for example start time, duration, size or "
+"transferred). Importing the same file again adds nothing."
+msgstr ""
+"Historia wykonań: każdy import zachowuje też jeden wiersz na wykonanie "
+"(początek, czas trwania i rozmiar, jeśli plik je zawiera, na przykład start "
+"time, duration, size lub transferred). Ponowny import tego samego pliku "
+"niczego nie dodaje."
+
+msgid "Keep the run history (days)"
+msgstr "Przechowuj historię wykonań (dni)"
+
+msgid ""
+"Each import keeps one line per backup run, shown in the history of the "
+"asset. Older runs are deleted after each import and by the automatic action "
+"of the watched folder."
+msgstr ""
+"Każdy import zachowuje jeden wiersz na wykonanie kopii zapasowej, widoczny w "
+"historii zasobu. Starsze wykonania są usuwane po każdym imporcie oraz przez "
+"akcję automatyczną monitorowanego folderu."
+
+msgid "%s B"
+msgstr "%s B"
+
+msgid "%s kB"
+msgstr "%s kB"
+
+msgid "%s GB"
+msgstr "%s GB"
+
+msgid "%s TB"
+msgstr "%s TB"
+
+msgid "%d new backup run added to the history."
+msgid_plural "%d new backup runs added to the history."
+msgstr[0] "Dodano %d nowe wykonanie kopii do historii."
+msgstr[1] "Dodano %d nowe wykonania kopii do historii."
+msgstr[2] "Dodano %d nowych wykonań kopii do historii."
+
+msgid ""
+"An asset counts in the category of each business process that uses it "
+"(Dependencies tab of the process)."
+msgstr ""
+"Zasób liczy się w kategorii każdego procesu biznesowego, który z niego "
+"korzysta (karta Zależności procesu)."
+
+msgid "Business process category \"%s\" added."
+msgstr "Dodano kategorię procesu biznesowego „%s”."
+
+msgid "Coverage by business process category"
+msgstr "Pokrycie według kategorii procesu biznesowego"
+
+msgid "New category"
+msgstr "Nowa kategoria"
+
+msgid "No category or no business process"
+msgstr "Bez kategorii lub bez procesu biznesowego"
+
+msgid "No category yet."
+msgstr "Brak kategorii."
+
+msgid "No category"
+msgstr "Bez kategorii"
+
+msgid ""
+"Optional categories (for example core, support or management processes) to "
+"group the business processes in their list, in the business continuity plan "
+"and in the backup coverage. Choose the category on each process."
+msgstr ""
+"Opcjonalne kategorie (na przykład procesy podstawowe, pomocnicze lub "
+"zarządcze) do grupowania procesów biznesowych na ich liście, w planie "
+"ciągłości działania i w pokryciu kopii zapasowych. Wybierz kategorię w "
+"każdym procesie."
+
+msgid ""
+"Optional. Groups the processes in the business continuity plan and the "
+"backup coverage. The list is set in Setup > Plugins > GRC Manager, \"Risks "
+"and incidents\" tab."
+msgstr ""
+"Opcjonalne. Grupuje procesy w planie ciągłości działania i w pokryciu kopii "
+"zapasowych. Listę ustawia się w Konfiguracja > Wtyczki > GRC Manager, karta "
+"„Ryzyka i incydenty”."
+
+msgid "The category name is required."
+msgstr "Nazwa kategorii jest wymagana."
+
+msgid "Business process category"
+msgid_plural "Business process categories"
+msgstr[0] "Kategoria procesu biznesowego"
+msgstr[1] "Kategorie procesów biznesowych"
+msgstr[2] "Kategorii procesów biznesowych"
+
+msgid "Business process category \"%s\" saved."
+msgstr "Zapisano kategorię procesu biznesowego „%s”."
+
+msgid "Business process category \"%s\" deleted."
+msgstr "Usunięto kategorię procesu biznesowego „%s”."
+
+msgid "Delete this category? Its business processes will have no category."
+msgstr "Usunąć tę kategorię? Jej procesy biznesowe nie będą miały kategorii."
+
+msgid ""
+"A profile writes down your backup policy (control A.8.13) for a type of "
+"asset: for example, critical servers backed up every 24 hours with a restore "
+"test every 6 months. The backup coverage page then shows the assets that do "
+"not meet their profile. Frequency and restore tests are checked; retention, "
+"copies and encryption are only declared. Each asset follows the most precise "
+"profile that targets it (computer type, then family, then critical assets "
+"only). The main state of the assets and the key risk indicator do not "
+"change: they still depend on the RPO."
+msgstr ""
+"Profil zapisuje politykę kopii zapasowych (zabezpieczenie A.8.13) dla typu "
+"zasobu: na przykład serwery krytyczne kopiowane co 24 godziny z testem "
+"odtwarzania co 6 miesięcy. Strona pokrycia kopiami zapasowymi pokazuje "
+"następnie zasoby, które nie spełniają swojego profilu. Częstotliwość i testy "
+"odtwarzania są sprawdzane; retencja, liczba kopii i szyfrowanie są tylko "
+"deklarowane. Każdy zasób podlega najdokładniejszemu profilowi, który go "
+"obejmuje (typ komputera, potem rodzina, potem tylko zasoby krytyczne). "
+"Główny stan zasobów i wskaźnik ryzyka się nie zmieniają: nadal zależą od RPO."
+
+msgid "A successful backup at least every (hours)"
+msgstr "Udana kopia co najmniej co (godziny)"
+
+msgid "All assets concerned"
+msgstr "Wszystkie objęte zasoby"
+
+msgid "Any type"
+msgstr "Dowolny typ"
+
+msgid "Assets targeted"
+msgstr "Objęte zasoby"
+
+msgid "Assets that do not meet their profile"
+msgstr "Zasoby niespełniające swojego profilu"
+
+msgid "Backup profiles saved."
+msgstr "Profile kopii zapasowych zapisane."
+
+msgid "Backups less frequent than the profile"
+msgstr "Kopie rzadsze niż w profilu"
+
+msgid "Change the profiles"
+msgstr "Zmień profile"
+
+msgid "Checked by GLPI"
+msgstr "Sprawdzane przez GLPI"
+
+msgid "Computer type (optional)"
+msgstr "Typ komputera (opcjonalnie)"
+
+msgid "Declared (GLPI cannot check them)"
+msgstr "Deklarowane (GLPI nie może tego sprawdzić)"
+
+msgid "Declared: GLPI cannot check it"
+msgstr "Deklarowane: GLPI nie może tego sprawdzić"
+
+msgid "Define the profiles"
+msgstr "Zdefiniuj profile"
+
+msgid "Delete this profile"
+msgstr "Usuń ten profil"
+
+msgid "Encrypted backups"
+msgstr "Szyfrowane kopie"
+
+msgid "Expected backup profiles by type of asset"
+msgstr "Oczekiwane profile kopii według typu zasobu"
+
+msgid "Expected backup profiles"
+msgstr "Oczekiwane profile kopii zapasowych"
+
+msgid "Fill in the name to create the profile; leave it empty to add nothing."
+msgstr "Wpisz nazwę, aby utworzyć profil; pozostaw puste, aby nic nie dodawać."
+
+msgid "For example: Critical servers"
+msgstr "Na przykład: Serwery krytyczne"
+
+msgid ""
+"Gaps to a profile do not change the state of the asset, the coverage rate "
+"nor the key risk indicator, which still depend on the RPO. Retention, copies "
+"and encryption are declared: GLPI cannot check them."
+msgstr ""
+"Odstępstwa od profilu nie zmieniają stanu zasobu, wskaźnika pokrycia ani "
+"wskaźnika ryzyka, które nadal zależą od RPO. Retencja, kopie i szyfrowanie "
+"są deklarowane: GLPI nie może ich sprawdzić."
+
+msgid "Last success %1$s ago, expected every %2$s"
+msgstr "Ostatni sukces %1$s temu, oczekiwany co %2$s"
+
+msgid "Meets its profile"
+msgstr "Zgodny z profilem"
+
+msgid "Network devices"
+msgstr "Urządzenia sieciowe"
+
+msgid "No backup profile defined yet."
+msgstr "Nie zdefiniowano jeszcze żadnego profilu kopii."
+
+msgid ""
+"No backup profile defined: the backup policy by type of asset is not written "
+"down in GLPI."
+msgstr ""
+"Brak zdefiniowanego profilu kopii: polityka kopii według typu zasobu nie "
+"jest zapisana w GLPI."
+
+msgid ""
+"No backup profile yet. A profile writes down your backup policy for a type "
+"of asset (for example: critical servers backed up every 24 hours, restore "
+"test every 6 months); the assets that do not meet it are then listed here."
+msgstr ""
+"Brak profili kopii. Profil zapisuje politykę kopii dla typu zasobu (na "
+"przykład: serwery krytyczne kopiowane co 24 godziny, test odtwarzania co 6 "
+"miesięcy); zasoby, które go nie spełniają, są wtedy wymienione tutaj."
+
+msgid ""
+"No profile targets these assets: add a profile for their type, or one for "
+"all assets."
+msgstr ""
+"Żaden profil nie obejmuje tych zasobów: dodaj profil dla ich typu lub jeden "
+"dla wszystkich zasobów."
+
+msgid "No successful backup"
+msgstr "Brak udanej kopii"
+
+msgid "Number of copies (0 = not stated)"
+msgstr "Liczba kopii (0 = nie podano)"
+
+msgid "Offsite, offline or immutable copy"
+msgstr "Kopia poza siedzibą, offline lub niezmienna"
+
+msgid "Profile name"
+msgstr "Nazwa profilu"
+
+msgid "Profile: %s"
+msgstr "Profil: %s"
+
+msgid "Restore test every (months, 0 = not expected)"
+msgstr "Test odtwarzania co (miesiące, 0 = nieoczekiwany)"
+
+msgid "Restore test older than the profile"
+msgstr "Test odtwarzania starszy niż w profilu"
+
+msgid "Retention (days, 0 = not stated)"
+msgstr "Retencja (dni, 0 = nie podano)"
+
+msgid "Servers"
+msgstr "Serwery"
+
+msgid "Successful backup at least every %s"
+msgstr "Udana kopia co najmniej co %s"
+
+msgid "Workstations (computers that are not servers)"
+msgstr "Stacje robocze (komputery niebędące serwerami)"
+
+msgid "critical only"
+msgstr "tylko krytyczne"
+
+msgid "type %s"
+msgstr "typ %s"
+
+msgid "%d asset does not meet its profile"
+msgid_plural "%d assets do not meet their profile"
+msgstr[0] "%d zasób nie spełnia swojego profilu"
+msgstr[1] "%d zasoby nie spełniają swojego profilu"
+msgstr[2] "%d zasobów nie spełnia swojego profilu"
+
+msgid "%d asset meets its profile"
+msgid_plural "%d assets meet their profile"
+msgstr[0] "%d zasób spełnia swój profil"
+msgstr[1] "%d zasoby spełniają swój profil"
+msgstr[2] "%d zasobów spełnia swój profil"
+
+msgid "%d asset without a profile"
+msgid_plural "%d assets without a profile"
+msgstr[0] "%d zasób bez profilu"
+msgstr[1] "%d zasoby bez profilu"
+msgstr[2] "%d zasobów bez profilu"
+
+msgid "%d copy"
+msgid_plural "%d copies"
+msgstr[0] "%d kopia"
+msgstr[1] "%d kopie"
+msgstr[2] "%d kopii"
+
+msgid "Restore test every %d month"
+msgid_plural "Restore test every %d months"
+msgstr[0] "Test odtwarzania co %d miesiąc"
+msgstr[1] "Test odtwarzania co %d miesiące"
+msgstr[2] "Test odtwarzania co %d miesięcy"
+
+msgid "Retention %d day"
+msgid_plural "Retention %d days"
+msgstr[0] "Retencja %d dzień"
+msgstr[1] "Retencja %d dni"
+msgstr[2] "Retencja %d dni"
+
+msgid "You are not allowed to add evidence to this recovery test."
+msgstr "Nie masz uprawnień do dołączenia dowodu do tego testu odtwarzania."
+
+msgid "Evidence of the recovery test of %1$s: %2$s"
+msgstr "Dowód testu odtwarzania z %1$s: %2$s"
+
+msgid "Choose the file to attach."
+msgstr "Wybierz plik do dołączenia."
+
+msgid "Evidence (optional)"
+msgstr "Dowód (opcjonalnie)"
+
+msgid ""
+"Screenshot or restore log, kept in the GLPI documents and readable only by "
+"those who can see this process."
+msgstr ""
+"Zrzut ekranu lub dziennik odtwarzania, przechowywany w dokumentach GLPI i "
+"widoczny tylko dla osób, które widzą ten proces."
+
+msgid "Remove this evidence"
+msgstr "Usuń ten dowód"
+
+msgid ""
+"Remove this evidence? The document is deleted unless it is attached "
+"elsewhere."
+msgstr ""
+"Usunąć ten dowód? Dokument zostanie usunięty, chyba że jest dołączony gdzie "
+"indziej."
+
+msgid "Attach evidence"
+msgstr "Dołącz dowód"
+
+msgid "Attach"
+msgstr "Dołącz"
+
+msgid "%1$d of %2$d recent restore test(s) with attached evidence"
+msgstr "%1$d z %2$d niedawnych testów odtwarzania z dołączonym dowodem"
+
+msgid "%1$d h %2$02d min"
+msgstr "%1$d godz. %2$02d min"

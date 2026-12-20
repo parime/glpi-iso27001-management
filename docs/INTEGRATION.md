@@ -44,6 +44,7 @@ Espace de noms : `GlpiPlugin\Grcmanager\`. Toutes ces classes héritent de `Comm
 | `Control` | Mesures de sécurité (SoA) | `plugin_grcmanager_control` |
 | `ControlTest` | Tests d'efficacité d'une mesure | `plugin_grcmanager_control` (suit la mesure) |
 | `BusinessProcess` | Processus métier, BIA, objectifs de reprise | `plugin_grcmanager_continuity` |
+| `BusinessProcessCategory` | Catégories de processus métier (intitulé GLPI, commun à toutes les entités) | `plugin_grcmanager_continuity` |
 | `ComplianceObligation` | Obligations de conformité | `plugin_grcmanager_organisation` |
 | `Objective` | Objectifs de sécurité (ISO 27001 6.2) | `plugin_grcmanager_improvement` |
 
@@ -67,7 +68,8 @@ Lus dans `$item->fields` après le contrôle de droit sur l'objet.
 | `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level` |
 | `Control` | `id`, `code` |
 | `ControlTest` | `id`, `plugin_grcmanager_controls_id`, `test_date`, `result` |
-| `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
+| `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `plugin_grcmanager_businessprocesscategories_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
+| `BusinessProcessCategory` | `id`, `name`, `comment` |
 | `ComplianceObligation` | `id`, `entities_id`, `title` |
 | `Objective` | `id`, `entities_id`, `title` |
 
@@ -100,10 +102,12 @@ Après `$process->can($id, READ)` sur un `BusinessProcess` :
 
 Les trois valeurs sont des entiers en **heures**. `0` signifie « non défini ».
 
-**Type ou catégorie de processus** : il n'en existe pas aujourd'hui. Pour regrouper des processus,
-deux champs stables sont disponibles : `businesscriticities_id` (criticité métier, intitulé natif
-de GLPI `BusinessCriticity`) et `groups_id` (service responsable, `Group` de GLPI). Si une catégorie
-de processus est ajoutée, elle sera annoncée dans le CHANGELOG et ajoutée à cette page.
+**Catégorie de processus** (depuis l'issue #1644) : `plugin_grcmanager_businessprocesscategories_id` est l'identifiant de la
+`BusinessProcessCategory` du processus, `0` quand le processus n'a pas de catégorie. Lisez le nom
+de la catégorie après `BusinessProcessCategory::canView()`, avec `$category->getFromDB($id)` ; les
+catégories sont communes à toutes les entités. On peut aussi regrouper les processus par
+`businesscriticities_id` (criticité métier, intitulé natif de GLPI `BusinessCriticity`) et
+`groups_id` (service responsable, `Group` de GLPI).
 
 ## Couverture des sauvegardes d'un actif
 
@@ -165,7 +169,7 @@ Tout ce qui n'est pas sur cette page, notamment :
 
 - les noms de tables et les tables de liaison (par exemple les liens mesures-risques : utilisez
   `Control::getLinkedRisks()`) ;
-- les autres colonnes et les autres énumérations (statuts, traitements, catégories) ;
+- les autres colonnes et les autres énumérations (statuts, traitements, catégories de risque) ;
 - les lignes de `BackupCoverage::assetRow()`, `BackupCoverage::pageData()` et
   `BusinessProcessRecovery::forItem()`, faites pour l'affichage (libellés traduits, clés qui
   suivent l'écran) ;

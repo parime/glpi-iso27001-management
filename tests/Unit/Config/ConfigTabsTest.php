@@ -112,6 +112,8 @@ final class ConfigTabsTest extends TestCase
                 'ContinuityPlan',
                 // Issue #862 : état des services, après les plans de continuité.
                 'ServiceStatus',
+                // Issue #1644 : catégories de processus métier, après les plans de continuité.
+                'BusinessProcessCategory',
                 // Issue #1182 : profils prêts à attribuer.
                 'RiskProfiles',
             ],

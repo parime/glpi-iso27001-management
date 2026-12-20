@@ -55,6 +55,10 @@
       </thead>
       <tbody>
         {% for sheet in sheets %}
+          {# Issue #1644 : une ligne d'en-tête par catégorie de processus (les fiches arrivent triées par catégorie). #}
+          {% if show_process_categories and (loop.first or sheet.category != sheets[loop.index0 - 1].category) %}
+            <tr><th colspan="9">{{ __('%1$s: %2$s', 'grcmanager')|format(process_category_label, sheet.category is not empty ? sheet.category : __('No category', 'grcmanager')) }}</th></tr>
+          {% endif %}
           <tr>
             <td>{{ sheet.name }}</td>
             <td>{{ sheet.entity }}</td>
@@ -81,6 +85,9 @@
       <tr><th>{{ __('Owner', 'grcmanager') }}</th><td>{{ sheet.owner }}</td></tr>
       <tr><th>{{ __('Group') }}</th><td>{{ sheet.group }}</td></tr>
       <tr><th>{{ __('Business criticality', 'grcmanager') }}</th><td>{{ sheet.criticity }}</td></tr>
+      {% if show_process_categories %}
+        <tr><th>{{ process_category_label }}</th><td>{{ sheet.category }}</td></tr>
+      {% endif %}
       <tr><th>{{ __('MTPD', 'grcmanager') }}</th><td>{{ sheet.mtpd }}</td></tr>
       <tr><th>RTO</th><td>{{ sheet.rto }}</td></tr>
       <tr><th>RPO</th><td>{{ sheet.rpo }}</td></tr>
