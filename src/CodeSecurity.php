@@ -952,4 +952,38 @@ class CodeSecurity extends CommonGLPI
             'url'     => self::getSearchURL(),
         ];
     }
+
+    /**
+     * Issue #1447 : preuve des mesures A.8.9 (gestion de la configuration), A.8.27 (architecture et
+     * ingénierie sécurisées) et A.8.32 (gestion des changements) d'après les analyses d'infrastructure
+     * as code importées : applications analysées, constats ouverts, en retard et corrigés sur 90 jours.
+     * Null si la mesure n'est pas concernée, sans les droits ou sans import.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function iacEvidence(string $code): ?array
+    {
+        if (!in_array($code, ['A.8.9', 'A.8.27', 'A.8.32'], true) || !self::canView()) {
+            return null;
+        }
+        $ids = array_keys(self::visibleApplications(null));
+        $coverage = IacScan::coverage($ids);
+        if ($coverage['applications'] === 0) {
+            return null;
+        }
+        $alerts = array_values(array_filter(
+            self::data()['alerts'],
+            static fn (array $alert): bool => $alert['category'] === IacScan::CATEGORY
+        ));
+        $today = (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'));
+
+        return [
+            'code'         => $code,
+            'applications' => $coverage['applications'],
+            'summary'      => Rules::summarize($alerts),
+            'fixed_90'     => IacScan::fixedSince($ids, date('Y-m-d H:i:s', (int) strtotime($today . ' -90 days'))),
+            'date'         => $coverage['last'] !== '' ? (string) Html::convDateTime($coverage['last']) : '',
+            'url'          => self::getSearchURL() . '#grc-cs-iac',
+        ];
+    }
 }
