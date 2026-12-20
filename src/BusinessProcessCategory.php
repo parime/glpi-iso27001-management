@@ -55,6 +55,17 @@ class BusinessProcessCategory extends BusinessProcessCategoryBase
         return 'ti ti-category-2';
     }
 
+    /**
+     * Fil d'Ariane de la fiche et de la liste génériques : Configuration > Plugins, comme le réglage
+     * des catégories (page du plugin), au lieu de Configuration > Intitulés.
+     *
+     * @return array<int, string>
+     */
+    public static function getSectorizedDetails(): array
+    {
+        return ['config', 'plugin'];
+    }
+
     public static function canView(): bool
     {
         return (bool) Session::haveRight(self::RIGHTNAME, READ);
