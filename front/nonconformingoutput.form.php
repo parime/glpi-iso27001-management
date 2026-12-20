@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\NonconformingOutput;
 
 // Issue #1507 (lot 5) : fiche d'un élément de sortie non conforme (ISO 9001, 8.7). Norme ISO 9001 active et
@@ -24,38 +23,7 @@ use GlpiPlugin\Grcmanager\NonconformingOutput;
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(NonconformingOutput::class);
 Session::checkRight(NonconformingOutput::RIGHTNAME, READ);
 
-$item = new NonconformingOutput();
-
-if (isset($_POST['add'])) {
-    $item->check(-1, CREATE, $_POST);
-    $newID = $item->add($_POST);
-    if ($newID && $_SESSION['glpibackcreated']) {
-        Html::redirect($item->getLinkURL());
-    }
-    Html::back();
-} elseif (isset($_POST['purge'])) {
-    $item->check((int) ($_POST['id'] ?? 0), PURGE);
-    $item->delete($_POST, true);
-    Html::redirect(NonconformingOutput::getSearchURL());
-} elseif (isset($_POST['update'])) {
-    $item->check((int) ($_POST['id'] ?? 0), UPDATE);
-    $item->update($_POST);
-    Html::back();
-} elseif (isset($_POST['create_nonconformity'])) {
-    $item->check((int) ($_POST['id'] ?? 0), UPDATE);
-    $ncId = $item->createNonconformity();
-    if ($ncId > 0) {
-        Session::addMessageAfterRedirect(htmlescape(__('Nonconformity created.', 'grcmanager')));
-        Html::redirect(\GlpiPlugin\Grcmanager\Nonconformity::getFormURLWithID($ncId));
-    }
-    Html::back();
-} else {
-    Menu::header(NonconformingOutput::class, NonconformingOutput::getTypeName(1));
-
-    $item->display([
-        'id'               => (int) ($_GET['id'] ?? 0),
-        'from_calibration' => (int) ($_GET['from_calibration'] ?? 0),
-    ]);
-
-    Html::footer();
-}
+NonconformingOutput::handleFormRequest($_POST, [
+    'id'               => (int) ($_GET['id'] ?? 0),
+    'from_calibration' => (int) ($_GET['from_calibration'] ?? 0),
+]);
