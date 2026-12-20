@@ -797,6 +797,8 @@ function plugin_grcmanager_purge_security_incident_links(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
     // Issue #620 : la violation reste au registre, sans lien vers l'incident supprimé.
     \GlpiPlugin\Grcmanager\DataBreach::forgetIncident($item);
+    // Issue #1507 (lot 6) : le retour client reste au registre, sans lien vers le ticket supprimé.
+    \GlpiPlugin\Grcmanager\CustomerFeedback::forgetTicket($item);
 
     $field = $item instanceof Ticket ? 'tickets_id' : 'plugin_grcmanager_securityincidents_id';
     if ($DB->tableExists(\GlpiPlugin\Grcmanager\SecurityIncidentTicket::TABLE)) {
