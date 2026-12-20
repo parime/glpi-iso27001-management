@@ -1240,6 +1240,24 @@ class BackupCoverage extends CommonGLPI
             'link'   => __('View the details', 'grcmanager'),
         ];
 
+        // Issue #1647 : tests de reprise de la période réglée qui ont une preuve jointe (capture,
+        // journal de restauration), parmi les processus lisibles.
+        $months = (int) self::getSettings()['restore_months'];
+        $documented = BusinessProcessRecovery::evidenceCounts(
+            date('Y-m-d', (int) strtotime(sprintf('-%d months', max(1, $months))))
+        );
+        if ($documented['total'] > 0) {
+            $restores['badges'][] = [
+                'color' => $documented['documented'] === $documented['total'] ? 'success' : 'warning',
+                'icon'  => 'ti ti-file-certificate',
+                'text'  => sprintf(
+                    __('%1$d of %2$d recent restore test(s) with attached evidence', 'grcmanager'),
+                    $documented['documented'],
+                    $documented['total']
+                ),
+            ];
+        }
+
         return [$backups, $restores];
     }
 }

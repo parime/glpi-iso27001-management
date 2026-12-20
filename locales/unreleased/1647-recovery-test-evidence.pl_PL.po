@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "You are not allowed to add evidence to this recovery test."
+msgstr "Nie masz uprawnień do dołączenia dowodu do tego testu odtwarzania."
+
+msgid "Evidence of the recovery test of %1$s: %2$s"
+msgstr "Dowód testu odtwarzania z %1$s: %2$s"
+
+msgid "Choose the file to attach."
+msgstr "Wybierz plik do dołączenia."
+
+msgid "Evidence (optional)"
+msgstr "Dowód (opcjonalnie)"
+
+msgid "Screenshot or restore log, kept in the GLPI documents and readable only by those who can see this process."
+msgstr "Zrzut ekranu lub dziennik odtwarzania, przechowywany w dokumentach GLPI i widoczny tylko dla osób, które widzą ten proces."
+
+msgid "Remove this evidence"
+msgstr "Usuń ten dowód"
+
+msgid "Remove this evidence? The document is deleted unless it is attached elsewhere."
+msgstr "Usunąć ten dowód? Dokument zostanie usunięty, chyba że jest dołączony gdzie indziej."
+
+msgid "Attach evidence"
+msgstr "Dołącz dowód"
+
+msgid "Attach"
+msgstr "Dołącz"
+
+msgid "%1$d of %2$d recent restore test(s) with attached evidence"
+msgstr "%1$d z %2$d niedawnych testów odtwarzania z dołączonym dowodem"

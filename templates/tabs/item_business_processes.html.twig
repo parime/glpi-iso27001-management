@@ -57,6 +57,7 @@
           <th scope="col">{{ __('Measured time', 'grcmanager') }}</th>
           <th scope="col">{{ __('Measured data loss', 'grcmanager') }}</th>
           <th scope="col">{{ __('Result', 'grcmanager') }}</th>
+          <th scope="col">{{ __('Evidence', 'grcmanager') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -72,6 +73,14 @@
             <td>{{ test.duration }} <span class="small text-muted">(RTO {{ test.rto ?: '-' }})</span></td>
             <td>{% if test.rpo_minutes is null %}<span class="text-muted">-</span>{% else %}{{ test.rpo_duration }}{% endif %} <span class="small text-muted">(RPO {{ test.rpo ?: '-' }})</span></td>
             <td><span class="badge {{ result_labels[test.result][0] }}"><i class="ti {{ result_labels[test.result][1] }} me-1"></i>{{ result_labels[test.result][2] }}</span></td>
+            {# Issue #1647 : preuves jointes au test (téléchargement contrôlé par le test). #}
+            <td class="grcmanager-recovery-evidence">
+              {% for doc in test.evidence %}
+                <div><a href="{{ doc.url }}"><i class="ti ti-file-certificate me-1"></i>{{ doc.name }}</a></div>
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endfor %}
+            </td>
           </tr>
         {% endfor %}
       </tbody>

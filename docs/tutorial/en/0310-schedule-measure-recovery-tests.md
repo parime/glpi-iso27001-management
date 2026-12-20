@@ -26,3 +26,8 @@ meet the objectives. The profile needs the **Business continuity** right.
 7. On an item (server, application...), the **Business processes** tab lists the recovery tests
    that covered it. The list of types is set in **Setup > GRC Manager**, **Types of recovery
    exercise** box.
+8. Attach the **evidence** of a test: a screenshot or the restore log of the backup tool, with the
+   **Evidence (optional)** field when recording it, or later with the **Attach** button of the
+   **Evidence** column. The file becomes a GLPI document, readable only by those who can see the
+   process; it also appears in the **Business processes** tab of the item tested, and the evidence
+   of control A.5.30 counts the recent tests that have one. Removing the test removes its evidence.

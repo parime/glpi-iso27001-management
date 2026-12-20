@@ -20,12 +20,15 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonGLPI;
 use Config;
+use Document;
+use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\BusinessProcessRecoveryBase;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Continuity\RecoveryExerciseRules;
 use GlpiPlugin\Grcmanager\Services\Continuity\RecoveryStrategyRules;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
+use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use Html;
 use Log;
@@ -51,6 +54,13 @@ use Session;
  * facultativement, l'élément concerné parmi les dépendances du processus. Le programme de tests
  * (fréquence par processus, couverture pluriannuelle) et l'historique sur l'élément s'en servent.
  * Un élément que la personne ne peut pas lire n'est jamais nommé.
+ *
+ * Issue #1647 : preuve jointe à un test (capture, journal de restauration). C'est un document de la
+ * GED de GLPI (Document, lié au test par Document_Item), au registre des documents restreints : seul
+ * qui lit le processus du test le lit (canViewItem() ci-dessous), même avec le droit Documents de
+ * GLPI. Le joindre ou le retirer exige de pouvoir modifier le processus et de créer un document. La
+ * preuve est supprimée avec le test. Aucun autre plugin n'écrit ici : un outil tiers peut produire
+ * le fichier, l'utilisateur le joint lui-même.
  */
 class BusinessProcessRecovery extends BusinessProcessRecoveryBase
 {
@@ -403,6 +413,8 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
                 'asset_url'       => $item?->getLinkURL() ?? '',
                 'by'              => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'comment'         => (string) $row['comment'],
+                // Issue #1647 : preuves jointes au test.
+                'evidence'        => self::evidenceFor((int) $row['id']),
             ] + self::evaluate($row, $rto, $rpo);
         }
 
@@ -642,6 +654,8 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
                 'type'     => self::typeLabel((string) $row['exercise_type']),
                 'exercise' => $exercise !== null ? self::exerciseLabel($exercise) : '',
                 'direct'   => (string) $row['itemtype'] === $itemtype && (int) $row['items_id'] === $itemsId,
+                // Issue #1647 : preuves jointes au test, lisibles avec le processus.
+                'evidence' => self::evidenceFor((int) $row['id']),
             ] + self::evaluate($row, $rto, $rpo);
         }
 
@@ -684,6 +698,9 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
             'result_labels' => self::resultLabels(),
             'max_frequency' => RecoveryExerciseRules::MAX_FREQUENCY_MONTHS,
             'can_edit'  => $item->canUpdateItem(),
+            // Issue #1647 : preuve jointe à un test (mêmes droits que l'onglet Documents).
+            'can_attach' => $item->canUpdateItem() && (bool) Document::canCreate(),
+            'max_upload' => Document::getMaxUploadSize(),
             'process_url' => BusinessProcess::getFormURL(),
             'form_url'  => self::getFormURL(),
             'today'     => date('Y-m-d'),
@@ -796,14 +813,281 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         return false;
     }
 
+    /**
+     * Issue #1647 : processus du test, ou null s'il n'existe plus.
+     */
+    public function getProcess(): ?BusinessProcess
+    {
+        $process = new BusinessProcess();
+
+        return !$this->isNewItem()
+            && $process->getFromDB((int) $this->fields['plugin_grcmanager_businessprocesses_id'])
+            ? $process : null;
+    }
+
+    /**
+     * Issue #1647 : un test se lit avec son processus (droit de la continuité et entité). C'est aussi
+     * ce qui ouvre ou ferme sa preuve (RestrictedDocument, Document::canViewFile()).
+     */
+    public function canViewItem(): bool
+    {
+        $process = $this->getProcess();
+
+        return $process !== null && (bool) BusinessProcess::canView() && $process->canViewItem();
+    }
+
+    public function canPurgeItem(): bool
+    {
+        $process = $this->getProcess();
+
+        return $process !== null && (bool) BusinessProcess::canUpdate() && $process->canUpdateItem();
+    }
+
     public function post_addItem()
     {
         $this->history(Log::HISTORY_ADD_SUBITEM);
     }
 
+    public function pre_purgeItem()
+    {
+        // Issue #1647 : la preuve disparaît avec le test (le document seul, s'il n'est lié à rien
+        // d'autre ; sinon seulement son lien vers le test).
+        foreach (self::evidenceLinks((int) $this->getID()) as $link) {
+            self::removeEvidenceLink($link);
+        }
+
+        return true;
+    }
+
     public function post_purgeItem()
     {
         $this->history(Log::HISTORY_DELETE_SUBITEM);
+    }
+
+    // ------------------------------------------------------------------
+    // Issue #1647 : preuve jointe à un test
+    // ------------------------------------------------------------------
+
+    /**
+     * Joindre une preuve à ce test est-il permis ? Modifier le processus et créer un document.
+     */
+    public function canAttachEvidence(): bool
+    {
+        return $this->canPurgeItem() && (bool) Document::canCreate();
+    }
+
+    /**
+     * Joint un fichier reçu comme preuve du test : contrôles communs des preuves (nom, taille et types
+     * de GLPI, type réel du contenu, ControlTest::createEvidenceDocument()), document créé dans
+     * l'entité du processus, lié au test et réservé à ses lecteurs.
+     *
+     * @param string $path       fichier reçu (déjà vérifié par is_uploaded_file() côté formulaire)
+     * @param string $clientName nom annoncé par le navigateur
+     * @return int document créé, 0 en cas de refus (message en session)
+     */
+    public function attachEvidence(string $path, string $clientName): int
+    {
+        $process = $this->getProcess();
+        if ($process === null || !$this->canAttachEvidence()) {
+            Session::addMessageAfterRedirect(
+                htmlescape(__('You are not allowed to add evidence to this recovery test.', 'grcmanager')),
+                false,
+                ERROR
+            );
+
+            return 0;
+        }
+        $documentsId = ControlTest::createEvidenceDocument($path, $clientName, [
+            'itemtype'    => self::class,
+            'items_id'    => (int) $this->getID(),
+            'entities_id' => (int) $process->fields['entities_id'],
+        ]);
+        if ($documentsId > 0) {
+            RestrictedDocument::register($documentsId, $this);
+            Log::history(
+                (int) $process->getID(),
+                BusinessProcess::class,
+                [0, '', sprintf(
+                    __('Evidence of the recovery test of %1$s: %2$s', 'grcmanager'),
+                    Html::convDate((string) $this->fields['test_date']),
+                    EvidenceUploadRules::safeName($clientName) ?? ''
+                )],
+                Document::class,
+                Log::HISTORY_ADD_SUBITEM
+            );
+        }
+
+        return $documentsId;
+    }
+
+    /**
+     * Fichier reçu par le formulaire (champ « evidence_file »), joint au test. Faux si aucun fichier
+     * n'a été choisi ; un refus (droits, taille, type) laisse un message en session.
+     */
+    public function attachUploadedEvidence(mixed $file): bool
+    {
+        global $CFG_GLPI;
+
+        if (!is_array($file) || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            return false;
+        }
+        $error = EvidenceUploadRules::uploadError(
+            is_int($file['error'] ?? null) ? $file['error'] : UPLOAD_ERR_NO_FILE,
+            is_int($file['size'] ?? null) ? $file['size'] : 0,
+            (int) $CFG_GLPI['document_max_size'] * 1024 * 1024
+        );
+        $error ??= is_string($file['tmp_name'] ?? null) && is_uploaded_file($file['tmp_name'])
+            ? null : EvidenceUploadRules::ERROR_FAILED;
+        if ($error !== null) {
+            Session::addMessageAfterRedirect(htmlescape(ControlTest::uploadErrorMessage($error)), false, ERROR);
+
+            return true;
+        }
+        $this->attachEvidence((string) $file['tmp_name'], (string) ($file['name'] ?? ''));
+
+        return true;
+    }
+
+    /**
+     * Retire une preuve du test (le document lui-même s'il n'est lié à rien d'autre).
+     */
+    public function removeEvidence(int $documentsId): bool
+    {
+        if (!$this->canPurgeItem()) {
+            return false;
+        }
+        foreach (self::evidenceLinks((int) $this->getID()) as $link) {
+            if ((int) $link['documents_id'] === $documentsId) {
+                self::removeEvidenceLink($link);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return list<array<string, mixed>> liens Document_Item du test
+     */
+    private static function evidenceLinks(int $testsId): array
+    {
+        if ($testsId <= 0) {
+            return [];
+        }
+
+        return array_values((new Document_Item())->find(
+            ['itemtype' => self::class, 'items_id' => $testsId],
+            ['id ASC']
+        ));
+    }
+
+    /**
+     * @param array<string, mixed> $link
+     */
+    private static function removeEvidenceLink(array $link): void
+    {
+        $documentsId = (int) $link['documents_id'];
+        $others = countElementsInTable(Document_Item::getTable(), [
+            'documents_id' => $documentsId,
+            'NOT'          => ['id' => (int) $link['id']],
+        ]);
+        if ($others === 0) {
+            // Le document n'est lié qu'à ce test : supprimé (fichier compris), ce qui retire le lien
+            // et l'entrée du registre des documents restreints (crochet du plugin).
+            (new Document())->delete(['id' => $documentsId], true);
+
+            return;
+        }
+        (new Document_Item())->delete(['id' => (int) $link['id']], true);
+    }
+
+    /**
+     * Preuves d'un test, pour l'affichage : appelé seulement pour un test dont le processus est
+     * lisible. Le lien de téléchargement passe par le test (Document::canViewFile()).
+     *
+     * @return list<array{id: int, name: string, url: string}>
+     */
+    public static function evidenceFor(int $testsId): array
+    {
+        global $CFG_GLPI;
+
+        $documents = [];
+        $document = new Document();
+        foreach (self::evidenceLinks($testsId) as $link) {
+            if (!$document->getFromDB((int) $link['documents_id'])) {
+                continue;
+            }
+            $documents[] = [
+                'id'   => (int) $document->getID(),
+                'name' => (string) ($document->fields['filename'] ?: $document->fields['name']),
+                'url'  => $CFG_GLPI['root_doc'] . '/front/document.send.php?' . http_build_query([
+                    'docid'    => (int) $document->getID(),
+                    'itemtype' => self::class,
+                    'items_id' => $testsId,
+                ]),
+            ];
+        }
+
+        return $documents;
+    }
+
+    /**
+     * Tests de reprise des processus lisibles depuis une date, et ceux qui ont une preuve jointe
+     * (preuve de la mesure A.5.30 sur la couverture des sauvegardes).
+     *
+     * @return array{total: int, documented: int}
+     */
+    public static function evidenceCounts(string $since): array
+    {
+        global $DB;
+
+        $counts = ['total' => 0, 'documented' => 0];
+        if (!BusinessProcess::canView()) {
+            return $counts;
+        }
+        $processIds = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => BusinessProcess::getTable(),
+                'WHERE'  => getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true),
+            ]) as $row
+        ) {
+            $processIds[] = (int) $row['id'];
+        }
+        if ($processIds === []) {
+            return $counts;
+        }
+        $testIds = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => self::getTable(),
+                'WHERE'  => [
+                    'plugin_grcmanager_businessprocesses_id' => $processIds,
+                    'test_date'                              => ['>=', $since],
+                ],
+            ]) as $row
+        ) {
+            $testIds[] = (int) $row['id'];
+        }
+        $counts['total'] = count($testIds);
+        if ($testIds !== []) {
+            $documented = [];
+            foreach (
+                $DB->request([
+                    'SELECT' => ['items_id'],
+                    'FROM'   => Document_Item::getTable(),
+                    'WHERE'  => ['itemtype' => self::class, 'items_id' => $testIds],
+                ]) as $row
+            ) {
+                $documented[(int) $row['items_id']] = true;
+            }
+            $counts['documented'] = count($documented);
+        }
+
+        return $counts;
     }
 
     private function history(int $action): void

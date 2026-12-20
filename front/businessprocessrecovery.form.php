@@ -41,7 +41,7 @@ if (isset($_POST['add'])) {
     if ($asset !== '' && !array_key_exists($asset, $assets)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
-    $recovery->add([
+    $testsId = (int) $recovery->add([
         'plugin_grcmanager_businessprocesses_id'                   => (int) $process->getID(),
         \GlpiPlugin\Grcmanager\BusinessProcessRecovery::EXERCISE_FIELD => $exerciseId,
         'test_date'                                                => (string) ($_POST['test_date'] ?? ''),
@@ -52,6 +52,35 @@ if (isset($_POST['add'])) {
         'asset'                                                    => $asset,
         'comment'                                                  => (string) ($_POST['comment'] ?? ''),
     ]);
+    // Issue #1647 : preuve envoyée avec le test (facultative).
+    if ($testsId > 0 && $recovery->getFromDB($testsId)) {
+        $recovery->attachUploadedEvidence($_FILES['evidence_file'] ?? null);
+    }
+} elseif (isset($_POST['attach_evidence'])) {
+    // Issue #1647 : preuve jointe ensuite à un test enregistré.
+    if (!$recovery->getFromDB((int) ($_POST['id'] ?? 0))) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
+    $process->check((int) $recovery->fields['plugin_grcmanager_businessprocesses_id'], UPDATE);
+    if (!$recovery->canAttachEvidence()) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    if (!$recovery->attachUploadedEvidence($_FILES['evidence_file'] ?? null)) {
+        Session::addMessageAfterRedirect(
+            htmlescape(__('Choose the file to attach.', 'grcmanager')),
+            false,
+            ERROR
+        );
+    }
+} elseif (isset($_POST['remove_evidence'])) {
+    if (!$recovery->getFromDB((int) ($_POST['id'] ?? 0))) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
+    $process->check((int) $recovery->fields['plugin_grcmanager_businessprocesses_id'], UPDATE);
+    // Seule une preuve de ce test se retire ici ; un autre document est introuvable.
+    if (!$recovery->removeEvidence((int) ($_POST['documents_id'] ?? 0))) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
 } elseif (isset($_POST['purge'])) {
     if (!$recovery->getFromDB((int) ($_POST['id'] ?? 0))) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
@@ -61,3 +90,4 @@ if (isset($_POST['add'])) {
 }
 
 Html::back();
+
