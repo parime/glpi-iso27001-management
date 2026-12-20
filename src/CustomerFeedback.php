@@ -379,6 +379,8 @@ class CustomerFeedback extends CustomerFeedbackBase
             FormPreset::forget($this, ['nonconformities_id', 'tickets_id', 'origin', 'score']);
             $this->fields['feedback_date'] = CalibrationPlan::today();
             $this->fields['status'] = Rules::STATUS_NEW;
+            $this->fields['origin'] = Rules::ORIGIN_MANUAL;
+            $this->fields['feedback_type'] = Rules::type($this->fields['feedback_type'] ?? '');
             if (array_key_exists('from_tickets', $options)) {
                 $preset = self::presetFromTickets(Rules::months($options['from_tickets']));
                 $fromTickets = $preset !== [];
@@ -491,9 +493,7 @@ class CustomerFeedback extends CustomerFeedbackBase
     {
         global $DB;
 
-        $row = $DB->request(
-            ['COUNT' => TicketSatisfaction::getTable() . '.id AS total'] + self::ticketSurveyCriteria($start, $extra)
-        )->current();
+        $row = $DB->request(['COUNT' => 'total'] + self::ticketSurveyCriteria($start, $extra))->current();
 
         return (int) ($row['total'] ?? 0);
     }
@@ -740,7 +740,7 @@ class CustomerFeedback extends CustomerFeedbackBase
         global $DB;
 
         $row = $DB->request([
-            'COUNT' => 'id AS total',
+            'COUNT' => 'total',
             'FROM'  => self::getTable(),
             'WHERE' => array_merge($where, EntityPerimeter::criteria(self::getTable())),
         ])->current();
