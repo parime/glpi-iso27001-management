@@ -17,6 +17,7 @@
   <i class="ti ti-dashboard-off fs-2"></i>
   <div>
     {{ __('The GRC dashboard is not available for your profile.', 'grcmanager') }}
-    {{ __('An administrator can share it with this profile from Home, in the menu of the "GRC Manager - ISMS overview" dashboard, then "Share or embed this dashboard".', 'grcmanager') }}
+    {# Issue #1567 : nom réel du tableau de bord (vue d'ensemble du SMSI ou du système de management). #}
+    {{ __('An administrator can share it with this profile from Home, in the menu of the "%s" dashboard, then "Share or embed this dashboard".', 'grcmanager')|format(dashboard_name) }}
   </div>
 </div>

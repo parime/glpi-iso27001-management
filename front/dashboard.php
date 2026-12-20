@@ -81,7 +81,9 @@ if ($view === 'perimeters') {
     (new Grid($key, 26, $rows))->showDefault();
 } else {
     // Tableau de bord supprimé ou non partagé avec ce profil.
-    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_unavailable.html.twig');
+    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_unavailable.html.twig', [
+        'dashboard_name' => \GlpiPlugin\Grcmanager\Services\Dashboard\DefaultDashboardService::nameOf($key),
+    ]);
 }
 
 Html::footer();

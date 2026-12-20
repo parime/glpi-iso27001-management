@@ -36,9 +36,9 @@
       <tr>
         <th style="width: 18%;">{{ __('Name') }}</th>
         <th style="width: 13%;">{{ __('Category', 'grcmanager') }}</th>
-        <th>{{ __('Effect on the ISMS', 'grcmanager') }}</th>
+        <th>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::contextEffect') }}</th>
         <th style="width: 15%;">{{ __('Decision', 'grcmanager') }}</th>
-        <th style="width: 18%;">{{ __('Links with the ISMS', 'grcmanager') }}</th>
+        <th style="width: 18%;">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::contextLinks') }}</th>
         <th style="width: 14%;">{{ __('Review', 'grcmanager') }}</th>
       </tr>
     </thead>
@@ -66,9 +66,9 @@
       <tr>
         <th style="width: 14%;">{{ __('Name') }}</th>
         <th style="width: 18%;">{{ __('Needs and expectations', 'grcmanager') }}</th>
-        <th style="width: 18%;">{{ __('Requirements retained by the ISMS', 'grcmanager') }}</th>
+        <th style="width: 18%;">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::contextRequirements') }}</th>
         <th style="width: 12%;">{{ __('Decision', 'grcmanager') }}</th>
-        <th style="width: 22%;">{{ __('Links with the ISMS', 'grcmanager') }}</th>
+        <th style="width: 22%;">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::contextLinks') }}</th>
         <th style="width: 14%;">{{ __('Review', 'grcmanager') }}</th>
       </tr>
     </thead>
