@@ -12,14 +12,24 @@
  */
 
 use GlpiPlugin\Grcmanager\Install\VirtualizationTables;
-use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
+use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
 
-if (!VirtualizationConfig::isConfigured('proxmox')) {
-    \Config::setConfigurationValues(VirtualizationConfig::CONTEXT, [
-        VirtualizationConfig::PROXMOX_URL_KEY      => 'https://pve-securite.example.test:8006',
-        VirtualizationConfig::PROXMOX_TOKEN_ID_KEY => 'audit@pve!securite',
-        VirtualizationConfig::PROXMOX_SECRET_KEY   => 'secret-fictif-securite',
-    ]);
+// Issue #1635 : connexions multiples ; celle du jeu de données est retrouvée par son nom.
+$virtConnection = 0;
+foreach (VirtualizationConnections::all() as $connection) {
+    if ($connection['name'] === 'Proxmox securite') {
+        $virtConnection = $connection['id'];
+    }
+}
+if ($virtConnection === 0) {
+    $virtConnection = VirtualizationConnections::save(0, [
+        'name'       => 'Proxmox securite',
+        'source'     => 'proxmox',
+        'url'        => 'https://pve-securite.example.test:8006',
+        'identity'   => 'audit@pve!securite',
+        'secret'     => 'secret-fictif-securite',
+        'verify_tls' => true,
+    ])['id'];
 }
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $vmKey = 'qemu/' . ('A' === $suffix ? '9300001' : '9300002');
@@ -27,11 +37,13 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         $now = date('Y-m-d H:i:s');
         $DB->insert(VirtualizationTables::HOSTS, [
             'entities_id' => $entity, 'is_recursive' => 0, 'source' => 'proxmox',
+            VirtualizationTables::CONNECTION_FK => $virtConnection,
             'host_key' => 'node/pve-securite-' . strtolower($suffix), 'name' => 'pve-securite-' . strtolower($suffix),
             'cluster' => '', 'state' => 'online', 'date_import' => $now,
         ]);
         $DB->insert(VirtualizationTables::VMS, [
             'entities_id' => $entity, 'is_recursive' => 0, 'source' => 'proxmox', 'vm_key' => $vmKey,
+            VirtualizationTables::CONNECTION_FK => $virtConnection,
             'name' => 'VM virt securite ' . $suffix, 'guest_type' => 'qemu',
             'host' => 'pve-securite-' . strtolower($suffix), 'cluster' => '', 'power_state' => 'running',
             'guest_os' => 'Linux', 'guest_hostname' => '', 'guest_ips' => '', 'bios_uuid' => '',

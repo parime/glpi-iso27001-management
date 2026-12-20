@@ -262,6 +262,7 @@
          {% for src in sources %}
             <p class="small mb-2">
                <span class="fw-bold me-1">{{ src.name }}</span>
+               {% if src.product != src.name %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ src.product }}</span>{% endif %}
                {% if src.configured %}
                   <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
                {% else %}

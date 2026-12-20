@@ -75,14 +75,13 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #862 : état des services, sous-page de « Crise et continuité » une fois activé.
         \GlpiPlugin\Grcmanager\ServiceStatus::saveSettings(['enabled' => '1']);
         // Issue #840 : virtualisation, sous-page de « Sécurité du parc » une fois un hyperviseur configuré.
-        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig::saveConnection(
-            'proxmox',
-            'https://pve.example.test:8006',
-            'audit@pve!grc',
-            'secret-fictif',
-            false,
-            true
-        );
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections::save(0, [
+            'source'     => 'proxmox',
+            'url'        => 'https://pve.example.test:8006',
+            'identity'   => 'audit@pve!grc',
+            'secret'     => 'secret-fictif',
+            'verify_tls' => true,
+        ]);
         // Issue #839 : conformité des postes, sous-page de « Sécurité du parc » une fois une lecture cochée.
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::save(
             'exemple.onmicrosoft.com',

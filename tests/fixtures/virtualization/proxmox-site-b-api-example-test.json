@@ -1,0 +1,18 @@
+{
+    "_source": "Issue #1635 : second serveur Proxmox VE autonome (hors cluster), réponses fictives bâties sur le schéma officiel de l'API Proxmox VE (https://pve.proxmox.com/pve-docs/api-viewer/ : GET /version, /cluster/status, /cluster/resources, /nodes/{node}/qemu/{vmid}/config et /snapshot) ; enveloppe « data » : https://pve.proxmox.com/wiki/Proxmox_VE_API. Un nœud seul : /cluster/status ne renvoie que l'entrée de type « node ». La VM 100 existe aussi sur le premier serveur, sous un autre nom.",
+    "/version": {"data": {"release": "9.0", "repoid": "1b2c3d4e", "version": "9.0.3"}},
+    "/cluster/status": {"data": [
+        {"id": "node/pve-b1", "type": "node", "name": "pve-b1", "ip": "192.0.2.21", "local": 1, "nodeid": 0, "online": 1}
+    ]},
+    "/cluster/resources?type=node": {"data": [
+        {"id": "node/pve-b1", "type": "node", "node": "pve-b1", "status": "online", "maxcpu": 8, "uptime": 3600}
+    ]},
+    "/cluster/resources?type=vm": {"data": [
+        {"id": "qemu/100", "type": "qemu", "vmid": 100, "name": "compta-app", "node": "pve-b1", "status": "running", "template": 0}
+    ]},
+    "/nodes/pve-b1/qemu/100/config": {"data": {"name": "compta-app", "ostype": "l26", "digest": "0000000000000000000000000000000000000011"}},
+    "/nodes/pve-b1/qemu/100/snapshot": {"data": [
+        {"name": "avant-cloture", "description": "Instantané fictif", "snaptime": 1577836800, "vmstate": 0},
+        {"name": "current", "description": "You are here!", "parent": "avant-cloture"}
+    ]}
+}

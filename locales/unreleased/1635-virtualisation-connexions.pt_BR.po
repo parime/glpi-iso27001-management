@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%d connection(s)"
+msgstr "%d conexão(ões)"
+
+msgid "Add a Proxmox VE server"
+msgstr "Adicionar um servidor Proxmox VE"
+
+msgid "Add a vCenter server"
+msgstr "Adicionar um servidor vCenter"
+
+msgid "Add one connection per server: several Proxmox VE servers that are not in the same cluster, or several vCenter servers that are not linked."
+msgstr "Adicione uma conexão por servidor: vários servidores Proxmox VE que não estão no mesmo cluster, ou vários vCenter não vinculados."
+
+msgid "Add the connection"
+msgstr "Adicionar a conexão"
+
+#, php-format
+msgid "Connection %1$s deleted, with its readings (%2$d host(s), %3$d VM(s))."
+msgstr "Conexão %1$s excluída, com as suas leituras (%2$d host(s), %3$d VM(s))."
+
+msgid "Delete the connection"
+msgstr "Excluir a conexão"
+
+#, php-format
+msgid "Delete the connection %s and the hosts and VMs read from it? Nothing is changed in the server."
+msgstr "Excluir a conexão %s e os hosts e VMs lidos por ela? Nada é alterado no servidor."
+
+msgid "Entity of the readings of this server"
+msgstr "Entidade das leituras deste servidor"
+
+msgid "Free name shown next to the hosts and VMs read from this server."
+msgstr "Nome livre exibido ao lado dos hosts e VMs lidos deste servidor."
+
+msgid "How to create a read-only access"
+msgstr "Como criar um acesso somente leitura"
+
+msgid "It is used by every connection that has no entity of its own."
+msgstr "É usada por todas as conexões que não têm entidade própria."
+
+#, php-format
+msgid "Maximum of %d connections reached: delete one to add another."
+msgstr "Máximo de %d conexões atingido: exclua uma para adicionar outra."
+
+msgid "Name of the connection"
+msgstr "Nome da conexão"
+
+msgid "New Proxmox VE connection"
+msgstr "Nova conexão Proxmox VE"
+
+msgid "New vCenter connection"
+msgstr "Nova conexão vCenter"
+
+msgid "No server connected yet: add a Proxmox VE or vCenter server below."
+msgstr "Nenhum servidor conectado ainda: adicione um servidor Proxmox VE ou vCenter abaixo."
+
+msgid "Proxmox VE of site A"
+msgstr "Proxmox VE do site A"
+
+msgid "Store the readings of this server in another entity"
+msgstr "Guardar as leituras deste servidor em outra entidade"
+
+#, php-format
+msgid "Unchecked: the common entity of the readings is used (%s, \"Readings\" section below)."
+msgstr "Desmarcado: é usada a entidade comum das leituras (%s, seção “Leituras” abaixo)."
+
+msgid "Used only if the readings of this server go to another entity."
+msgstr "Usada somente se as leituras deste servidor forem para outra entidade."
+
+msgid "vCenter of the head office"
+msgstr "vCenter da matriz"
