@@ -113,7 +113,7 @@ class CustomerFeedback extends CustomerFeedbackBase
     {
         return [
             Rules::ORIGIN_MANUAL  => __('Entered manually', 'grcmanager'),
-            Rules::ORIGIN_TICKETS => __('GLPI ticket satisfaction surveys', 'grcmanager'),
+            Rules::ORIGIN_TICKETS => __('Satisfaction surveys of GLPI tickets', 'grcmanager'),
         ];
     }
 
