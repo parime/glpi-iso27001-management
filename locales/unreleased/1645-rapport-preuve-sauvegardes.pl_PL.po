@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$s ago, %2$s allowed"
+msgstr "%1$s temu, dopuszczalne %2$s"
+
+msgid "All categories"
+msgstr "Wszystkie kategorie"
+
+msgid "Assets compliant with their backup profile"
+msgstr "Zasoby zgodne ze swoim profilem kopii zapasowych"
+
+msgid "Assets concerned used by no business process"
+msgstr "Objęte zasoby nieużywane przez żaden proces biznesowy"
+
+msgid "Assets whose restore was never tested"
+msgstr "Zasoby, których odtwarzania nigdy nie testowano"
+
+msgid "Assets with a profile gap"
+msgstr "Zasoby z odchyleniem od profilu"
+
+msgid "Assets with a recent restore test"
+msgstr "Zasoby z niedawnym testem odtwarzania"
+
+msgid "Assets without a backup profile"
+msgstr "Zasoby bez profilu kopii zapasowych"
+
+msgid "Assets without a recent backup"
+msgstr "Zasoby bez niedawnej kopii zapasowej"
+
+msgid "Backup evidence by business process (external version)"
+msgstr "Dowód kopii zapasowych według procesów biznesowych (wersja zewnętrzna)"
+
+msgid "Backup evidence by business process (internal version)"
+msgstr "Dowód kopii zapasowych według procesów biznesowych (wersja wewnętrzna)"
+
+msgid "Backup evidence report (PDF)"
+msgstr "Raport dowodowy kopii zapasowych (PDF)"
+
+msgid "Business processes with a recovery test"
+msgstr "Procesy biznesowe z testem odtwarzania"
+
+msgid "Critical assets"
+msgstr "Zasoby krytyczne"
+
+msgid "Data loss above the RPO"
+msgstr "Utrata danych powyżej RPO"
+
+msgid "Evidence attached"
+msgstr "Dowód dołączony"
+
+msgid "Evidence for measures %s: assets used by each business process, state of their backups against the maximum age allowed (RPO), compliance with the expected backup profile, and last recovery test against the RTO and RPO."
+msgstr "Dowód dla zabezpieczeń %s: zasoby używane przez każdy proces biznesowy, stan ich kopii zapasowych względem dopuszczalnego wieku (RPO), zgodność z oczekiwanym profilem kopii oraz ostatni test odtwarzania względem RTO i RPO."
+
+msgid "Expected backup profile"
+msgstr "Oczekiwany profil kopii zapasowych"
+
+msgid "External (auditor, customer): figures only, without asset names or addresses"
+msgstr "Zewnętrzna (audytor, klient): tylko liczby, bez nazw zasobów i adresów"
+
+msgid "External version"
+msgstr "Wersja zewnętrzna"
+
+msgid "For an audit or a customer: assets used by each business process, state of their backups, compliance with the expected profile and last recovery test, grouped by business process category."
+msgstr "Na audyt lub dla klienta: zasoby używane przez każdy proces biznesowy, stan ich kopii zapasowych, zgodność z oczekiwanym profilem i ostatni test odtwarzania, pogrupowane według kategorii procesów biznesowych."
+
+msgid "Internal document"
+msgstr "Dokument wewnętrzny"
+
+msgid "Internal: with asset names, backup jobs and gaps"
+msgstr "Wewnętrzna: z nazwami zasobów, zadaniami kopii i odchyleniami"
+
+msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
+msgstr "Zawiera nazwy zasobów, zadań i narzędzi kopii zapasowych. Nie przekazuj go poza organizację: dla audytora lub klienta wygeneruj wersję zewnętrzną."
+
+msgid "Last recovery tests with attached evidence"
+msgstr "Ostatnie testy odtwarzania z dołączonym dowodem"
+
+msgid "Leave empty for all the business processes of the category. Ctrl + click to select several."
+msgstr "Pozostaw puste dla wszystkich procesów biznesowych kategorii. Ctrl + kliknięcie, aby wybrać kilka."
+
+msgid "No asset concerned is linked to this business process (Dependencies tab of the process)."
+msgstr "Żaden objęty zasób nie jest powiązany z tym procesem biznesowym (karta Zależności procesu)."
+
+msgid "Profile gaps"
+msgstr "Odchylenia od profilu"
+
+msgid "Recent backups"
+msgstr "Niedawne kopie zapasowe"
+
+msgid "Selected business processes only."
+msgstr "Tylko wybrane procesy biznesowe."
+
+msgid "Summary figures per business process. Asset names, host names, IP addresses, backup jobs and tools, evidence file names and the name of the person who generated the report are left out on purpose; the internal version holds the detail."
+msgstr "Liczby zbiorcze dla każdego procesu biznesowego. Nazwy zasobów, nazwy hostów, adresy IP, zadania i narzędzia kopii, nazwy plików dowodów oraz nazwisko osoby, która wygenerowała raport, celowo pominięto; szczegóły zawiera wersja wewnętrzna."
+
+msgid "Tested processes"
+msgstr "Przetestowane procesy"
+
+msgid "These assets must be backed up but no business process lists them: link them in the Dependencies tab of a process."
+msgstr "Te zasoby muszą mieć kopie zapasowe, ale żaden proces biznesowy ich nie wymienia: powiąż je na karcie Zależności procesu."
+
+msgid "Within the objectives"
+msgstr "W granicach celów"
+
+msgid "Without a recent backup"
+msgstr "Bez niedawnej kopii zapasowej"
+
+msgid "critical"
+msgstr "krytyczny"

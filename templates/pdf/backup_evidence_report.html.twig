@@ -92,13 +92,13 @@
 
 {% if internal %}
   <div class="grc-notice grc-notice-internal" id="grc-backup-report-internal">
-    <strong>{{ __('Internal document', 'grcmanager') }}</strong> :
-    {{ __('it names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer.', 'grcmanager') }}
+    <strong>{{ __('Internal document', 'grcmanager') }}</strong><br>
+    {{ __('It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer.', 'grcmanager') }}
   </div>
 {% else %}
   <div class="grc-notice" id="grc-backup-report-external">
-    <strong>{{ __('External version', 'grcmanager') }}</strong> :
-    {{ __('summary figures per business process. Asset names, host names, IP addresses, backup jobs and tools, evidence file names and the name of the person who generated the report are left out on purpose; the internal version holds the detail.', 'grcmanager') }}
+    <strong>{{ __('External version', 'grcmanager') }}</strong><br>
+    {{ __('Summary figures per business process. Asset names, host names, IP addresses, backup jobs and tools, evidence file names and the name of the person who generated the report are left out on purpose; the internal version holds the detail.', 'grcmanager') }}
   </div>
 {% endif %}
 

@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$s ago, %2$s allowed"
+msgstr "%1$s fa, %2$s ammesso"
+
+msgid "All categories"
+msgstr "Tutte le categorie"
+
+msgid "Assets compliant with their backup profile"
+msgstr "Asset conformi al loro profilo di backup"
+
+msgid "Assets concerned used by no business process"
+msgstr "Asset interessati non usati da alcun processo aziendale"
+
+msgid "Assets whose restore was never tested"
+msgstr "Asset il cui ripristino non è mai stato testato"
+
+msgid "Assets with a profile gap"
+msgstr "Asset con scostamento dal profilo"
+
+msgid "Assets with a recent restore test"
+msgstr "Asset con un test di ripristino recente"
+
+msgid "Assets without a backup profile"
+msgstr "Asset senza profilo di backup"
+
+msgid "Assets without a recent backup"
+msgstr "Asset senza backup recente"
+
+msgid "Backup evidence by business process (external version)"
+msgstr "Evidenza dei backup per processo aziendale (versione esterna)"
+
+msgid "Backup evidence by business process (internal version)"
+msgstr "Evidenza dei backup per processo aziendale (versione interna)"
+
+msgid "Backup evidence report (PDF)"
+msgstr "Rapporto di evidenza dei backup (PDF)"
+
+msgid "Business processes with a recovery test"
+msgstr "Processi aziendali con un test di ripresa"
+
+msgid "Critical assets"
+msgstr "Asset critici"
+
+msgid "Data loss above the RPO"
+msgstr "Perdita di dati oltre l'RPO"
+
+msgid "Evidence attached"
+msgstr "Evidenza allegata"
+
+msgid "Evidence for measures %s: assets used by each business process, state of their backups against the maximum age allowed (RPO), compliance with the expected backup profile, and last recovery test against the RTO and RPO."
+msgstr "Evidenza delle misure %s: asset usati da ogni processo aziendale, stato dei loro backup rispetto all'età massima ammessa (RPO), conformità al profilo di backup atteso e ultimo test di ripresa rispetto a RTO e RPO."
+
+msgid "Expected backup profile"
+msgstr "Profilo di backup atteso"
+
+msgid "External (auditor, customer): figures only, without asset names or addresses"
+msgstr "Esterna (auditor, cliente): solo cifre, senza nomi di asset né indirizzi"
+
+msgid "External version"
+msgstr "Versione esterna"
+
+msgid "For an audit or a customer: assets used by each business process, state of their backups, compliance with the expected profile and last recovery test, grouped by business process category."
+msgstr "Per un audit o un cliente: asset usati da ogni processo aziendale, stato dei loro backup, conformità al profilo atteso e ultimo test di ripresa, raggruppati per categoria di processo aziendale."
+
+msgid "Internal document"
+msgstr "Documento interno"
+
+msgid "Internal: with asset names, backup jobs and gaps"
+msgstr "Interna: con nomi degli asset, job di backup e scostamenti"
+
+msgid "It names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer."
+msgstr "Nomina gli asset, i job e gli strumenti di backup. Non diffonderlo fuori dall'organizzazione: generate la versione esterna per un auditor o un cliente."
+
+msgid "Last recovery tests with attached evidence"
+msgstr "Ultimi test di ripresa con evidenza allegata"
+
+msgid "Leave empty for all the business processes of the category. Ctrl + click to select several."
+msgstr "Lasciare vuoto per tutti i processi aziendali della categoria. Ctrl + clic per sceglierne più di uno."
+
+msgid "No asset concerned is linked to this business process (Dependencies tab of the process)."
+msgstr "Nessun asset interessato è collegato a questo processo aziendale (scheda Dipendenze del processo)."
+
+msgid "Profile gaps"
+msgstr "Scostamenti dal profilo"
+
+msgid "Recent backups"
+msgstr "Backup recenti"
+
+msgid "Selected business processes only."
+msgstr "Solo i processi aziendali selezionati."
+
+msgid "Summary figures per business process. Asset names, host names, IP addresses, backup jobs and tools, evidence file names and the name of the person who generated the report are left out on purpose; the internal version holds the detail."
+msgstr "Cifre di sintesi per processo aziendale. Nomi degli asset, nomi host, indirizzi IP, job e strumenti di backup, nomi dei file di evidenza e il nome di chi ha generato il rapporto sono omessi di proposito; la versione interna contiene il dettaglio."
+
+msgid "Tested processes"
+msgstr "Processi testati"
+
+msgid "These assets must be backed up but no business process lists them: link them in the Dependencies tab of a process."
+msgstr "Questi asset devono essere salvati ma nessun processo aziendale li elenca: collegateli nella scheda Dipendenze di un processo."
+
+msgid "Within the objectives"
+msgstr "Entro gli obiettivi"
+
+msgid "Without a recent backup"
+msgstr "Senza backup recente"
+
+msgid "critical"
+msgstr "critico"
