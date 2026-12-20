@@ -27,6 +27,9 @@ use Migration;
  * plugin (supprimé avec lui à la désinstallation). L'installation ou la mise à jour enregistre les
  * normes d'avant le réglage (le SMSI, et le RGPD si son registre sert déjà) : rien ne change à
  * l'écran ; un choix déjà fait n'est jamais modifié.
+ *
+ * Issue #1568 : une installation neuve laisse le choix « à confirmer » (première étape de la liste de
+ * démarrage) ; une mise à jour le tient pour confirmé.
  */
 final class ActiveStandardsTables implements FeatureTables
 {
@@ -37,6 +40,15 @@ final class ActiveStandardsTables implements FeatureTables
     public static function migrate(Migration $migration): void
     {
         ActiveStandards::storeDefaultsIfMissing();
+        ActiveStandards::storeConfirmationIfMissing(self::isUpdate());
+    }
+
+    /** Mise à jour d'une installation existante (le plugin était déjà installé dans GLPI). */
+    private static function isUpdate(): bool
+    {
+        $plugin = new \Plugin();
+
+        return $plugin->getFromDBbyDir('grcmanager') && (int) $plugin->fields['state'] !== \Plugin::NOTINSTALLED;
     }
 
     public static function uninstall(Migration $migration): void

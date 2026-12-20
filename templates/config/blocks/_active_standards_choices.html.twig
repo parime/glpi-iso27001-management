@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1568 : cases des normes actives, partagées par l'encadré « Normes actives » et la première
+   étape de la liste de démarrage. Paramètres : active_standards (rows, field), prefix (id des cases). #}
+{% set prefix = prefix|default('grc-standard') %}
+<div class="row g-2">
+  {% for row in active_standards.rows %}
+    <div class="col-md-6">
+      <label class="form-selectgroup-item flex-fill w-100" for="{{ prefix }}-{{ row.key }}">
+        <input type="checkbox" class="form-selectgroup-input" id="{{ prefix }}-{{ row.key }}"
+               name="{{ active_standards.field }}[]" value="{{ row.key }}" {{ row.active ? 'checked' : '' }}>
+        <span class="form-selectgroup-label d-flex align-items-start p-3 text-start">
+          <i class="ti {{ row.icon }} fs-2 me-2" aria-hidden="true"></i>
+          <span>
+            <strong class="d-block">{{ row.label }}</strong>
+            <span class="text-muted small">{{ row.description }}</span>
+          </span>
+          {% if row.active %}
+            <span class="badge bg-success-subtle text-success-emphasis ms-auto"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _x('feminine', 'Active', 'grcmanager') }}</span>
+          {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-auto"><i class="ti ti-circle-off me-1" aria-hidden="true"></i>{{ _x('feminine', 'Not active', 'grcmanager') }}</span>
+          {% endif %}
+        </span>
+      </label>
+    </div>
+  {% endfor %}
+</div>

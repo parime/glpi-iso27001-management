@@ -22,28 +22,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <fieldset {{ can_edit_config ? '' : 'disabled' }}>
         <legend class="form-label">{{ __('Standards handled by the plugin (at least one)', 'grcmanager') }}</legend>
-        <div class="row g-2">
-          {% for row in active_standards.rows %}
-            <div class="col-md-6">
-              <label class="form-selectgroup-item flex-fill w-100" for="grc-standard-{{ row.key }}">
-                <input type="checkbox" class="form-selectgroup-input" id="grc-standard-{{ row.key }}"
-                       name="{{ active_standards.field }}[]" value="{{ row.key }}" {{ row.active ? 'checked' : '' }}>
-                <span class="form-selectgroup-label d-flex align-items-start p-3 text-start">
-                  <i class="ti {{ row.icon }} fs-2 me-2" aria-hidden="true"></i>
-                  <span>
-                    <strong class="d-block">{{ row.label }}</strong>
-                    <span class="text-muted small">{{ row.description }}</span>
-                  </span>
-                  {% if row.active %}
-                    <span class="badge bg-success-subtle text-success-emphasis ms-auto"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _x('feminine', 'Active', 'grcmanager') }}</span>
-                  {% else %}
-                    <span class="badge bg-secondary-subtle text-secondary-emphasis ms-auto"><i class="ti ti-circle-off me-1" aria-hidden="true"></i>{{ _x('feminine', 'Not active', 'grcmanager') }}</span>
-                  {% endif %}
-                </span>
-              </label>
-            </div>
-          {% endfor %}
-        </div>
+        {{ include('@grcmanager/config/blocks/_active_standards_choices.html.twig', {prefix: 'grc-standard'}) }}
       </fieldset>
       {% if can_edit_config %}
         <div class="mt-3">

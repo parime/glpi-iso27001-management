@@ -39,6 +39,11 @@ final class ActiveStandards
 {
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const CONFIG_KEY = 'active_standards';
+    /**
+     * Issue #1568 : '1' quand l'administrateur a confirmé son choix (assistant de démarrage ou
+     * encadré « Normes actives »), '0' sur une installation neuve tant qu'il ne l'a pas fait.
+     */
+    public const CONFIRMED_KEY = 'active_standards_confirmed';
 
     /** Tables du RGPD : une ligne dans l'une d'elles, et le registre est « utilisé ». */
     private const GDPR_TABLES = [
@@ -79,14 +84,21 @@ final class ActiveStandards
     /**
      * Enregistre les normes cochées. Refusé (false, rien de changé) si aucune norme connue n'est
      * cochée : au moins une norme reste active.
+     *
+     * Issue #1568 : un enregistrement fait par l'administrateur ($confirm) marque le choix comme
+     * confirmé (première étape de la liste de démarrage) ; pas celui des valeurs par défaut.
      */
-    public static function save(mixed $submitted): bool
+    public static function save(mixed $submitted, bool $confirm = true): bool
     {
         $active = StandardRules::normalize(is_array($submitted) ? $submitted : []);
         if ($active === []) {
             return false;
         }
-        Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIG_KEY => StandardRules::encode($active)]);
+        $values = [self::CONFIG_KEY => StandardRules::encode($active)];
+        if ($confirm) {
+            $values[self::CONFIRMED_KEY] = '1';
+        }
+        Config::setConfigurationValues(self::CONFIG_CONTEXT, $values);
         self::reset();
         // Menu gardé en session : recalculé à la page suivante pour qui vient de changer le réglage.
         unset($_SESSION['glpimenu']);
@@ -163,7 +175,29 @@ final class ActiveStandards
             return;
         }
         self::reset();
-        self::save(self::all());
+        self::save(self::all(), false);
+    }
+
+    /**
+     * Issue #1568 : repère de confirmation posé une seule fois. Une mise à jour (le plugin était
+     * déjà installé) compte comme confirmée : ses normes sont celles qu'elle utilisait déjà. Une
+     * installation neuve attend le choix de l'administrateur dans l'assistant de démarrage.
+     */
+    public static function storeConfirmationIfMissing(bool $isUpdate): void
+    {
+        $values = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIRMED_KEY]);
+        if (($values[self::CONFIRMED_KEY] ?? '') !== '') {
+            return;
+        }
+        Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIRMED_KEY => $isUpdate ? '1' : '0']);
+    }
+
+    /** Issue #1568 : l'administrateur a-t-il confirmé les normes à gérer ? */
+    public static function isConfirmed(): bool
+    {
+        $values = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::CONFIRMED_KEY]);
+
+        return (string) ($values[self::CONFIRMED_KEY] ?? '') === '1';
     }
 
     /** Le registre RGPD (traitements, demandes, violations, AIPD) contient-il au moins une fiche ? */

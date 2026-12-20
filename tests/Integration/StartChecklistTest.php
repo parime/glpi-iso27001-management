@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Config;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\Config\Block\PluginVersionBlock;
 use GlpiPlugin\Grcmanager\Config\Block\StartChecklistBlock;
@@ -34,6 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Lifecycle\EndOfLifeStore;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\SoaScoping;
 use Glpi\Application\View\TemplateRenderer;
 
@@ -128,7 +130,10 @@ final class StartChecklistTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         AuditTeam::setCisoGroupId(0);
+        // Issue #1568 : normes à confirmer, ISO 27001 active (étapes historiques).
+        ActiveStandards::save([StandardRules::ISO27001], false);
         Config::setConfigurationValues('plugin:grcmanager', [
+            ActiveStandards::CONFIRMED_KEY    => '0',
             ZabbixConfig::LAST_READ_KEY       => '',
             UptimeKumaConfig::LAST_READ_KEY   => '',
             CodeSecurityConfig::LAST_READ_KEY => '',
