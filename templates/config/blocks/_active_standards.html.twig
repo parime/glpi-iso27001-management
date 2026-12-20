@@ -22,7 +22,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <fieldset {{ can_edit_config ? '' : 'disabled' }}>
         <legend class="form-label">{{ __('Standards handled by the plugin (at least one)', 'grcmanager') }}</legend>
-        {{ include('@grcmanager/config/blocks/_active_standards_choices.html.twig', {prefix: 'grc-standard'}) }}
+        {{ include('@grcmanager/config/_active_standards_choices.html.twig', {prefix: 'grc-standard'}) }}
       </fieldset>
       {% if can_edit_config %}
         <div class="mt-3">

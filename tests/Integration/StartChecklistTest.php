@@ -44,6 +44,14 @@ use Glpi\Application\View\TemplateRenderer;
  */
 final class StartChecklistTest extends GrcmanagerIntegrationTestCase
 {
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        // Issue #1568 : resetSteps() enregistre les normes ; le cache ne doit pas survivre à
+        // l'annulation de la transaction (les tests suivants retrouvent les normes de l'instance).
+        ActiveStandards::reset();
+    }
+
     public function testTheChecklistIsTheFirstBlockOfTheGeneralTabAndOnlyForConfigEditors(): void
     {
         $this->assertSame('general', ConfigTabs::tabOfAnchor('grc-start-checklist'));

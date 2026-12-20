@@ -57,7 +57,7 @@
                 <input type="hidden" name="{{ active_standards.from_checklist }}" value="1">
                 <fieldset>
                   <legend class="visually-hidden">{{ __('Standards handled by the plugin (at least one)', 'grcmanager') }}</legend>
-                  {{ include('@grcmanager/config/blocks/_active_standards_choices.html.twig', {prefix: 'grc-start-standard'}) }}
+                  {{ include('@grcmanager/config/_active_standards_choices.html.twig', {prefix: 'grc-start-standard'}) }}
                 </fieldset>
                 <button type="submit" name="{{ active_standards.submit }}" value="1" class="btn btn-primary mt-2"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Confirm the standards', 'grcmanager') }}</button>
               </form>
