@@ -77,6 +77,7 @@ Read from `$item->fields` after the right check on the object.
 | `Control::getLinkedRisks(int $controlId)` | `[risk id => title]`, limited to the session's entities | `(new Control())->can($controlId, READ)` and `Risk::canView()` |
 | `ControlTest::getForControl(int $controlId)` | test rows, most recent first | `(new Control())->can($controlId, READ)` |
 | `BackupCoverage::assetBackupStatus(CommonDBTM $item)` | backup coverage status of the asset, or `null` | none: the method applies the rights itself |
+| `BackupCoverage::assetBackupRuns(CommonDBTM $item, int $limit = 200)` | backup runs of the asset, most recent first, or `null` | none: the method applies the rights itself |
 
 ## Stable enumeration values
 
@@ -127,8 +128,33 @@ Otherwise the array always has these keys:
 | `restore` | string | last restore test: `recent`, `old`, `failed`, `never` |
 | `restore_date` | string or `null` | date of the last restore test (`Y-m-d`) |
 
-This method only gives the latest known snapshot: GRC Manager does not keep the history of every
-backup run.
+This method only gives the latest known snapshot. The history of the runs is read with
+`BackupCoverage::assetBackupRuns()` (below); it never changes this status.
+
+## Backup run history of an asset
+
+`BackupCoverage::assetBackupRuns(CommonDBTM $item, int $limit = 200): ?array` returns the backup
+runs known for the asset (computer or network device), most recent first, at most `$limit`
+(between 1 and 200), within the session's entities. Each import (CSV file, watched folder, reading
+of Veeam) adds its runs; importing the same export again adds nothing. Runs older than the retention
+set in the plugin configuration (Fleet tab, 365 days by default) are deleted.
+
+It returns `null` when the session cannot see the backup coverage (same rights as
+`assetBackupStatus()`), when the user cannot see this asset, or for another type of object; an empty
+list when no run is known. Each run always has these keys:
+
+| Key | Type | Values |
+|---|---|---|
+| `date` | string | date and time of the run (end, or the only known date), `Y-m-d H:i:s` |
+| `started_at` | string or `null` | start of the run when the tool gives it |
+| `duration_seconds` | integer or `null` | duration, in seconds (given by the tool, or end minus start) |
+| `result` | string | `success`, `warning`, `failed`, `unknown` |
+| `size_bytes` | integer or `null` | size of the backup or of the data transferred, in bytes, when the tool gives it |
+| `source` | string | backup tool: `veeam`, `acronis`, `commvault`, `synology`, `proxmox`, `other` |
+| `origin` | string | how the run was read: `csv` (manual import), `folder` (watched folder), `api` (Veeam connector) |
+| `job` | string | backup job, empty when unknown |
+
+A Veeam run comes from a restore point: its result is `success`, without duration or size.
 
 ## What stays internal
 

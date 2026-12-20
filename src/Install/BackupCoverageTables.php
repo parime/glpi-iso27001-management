@@ -38,6 +38,11 @@ use Migration;
  * l'import, prioritaire sur le nom et l'adresse). Tâche automatique « backupcoverageimport »,
  * désactivée par défaut.
  *
+ * Issue #1637 : RUNS, historique des exécutions (une ligne par exécution importée : date, début,
+ * durée, résultat, taille, outil, travail, machine et actif reconnu à l'import). Il complète la
+ * photographie sans la remplacer ; identifiant d'exécution unique (run_key) pour ne pas doubler une
+ * exécution quand le même export est rejoué ; purgé au-delà de la durée de conservation réglée.
+ *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation ; découvertes par
  * FeatureTablesRegistry (aucune ligne dans Installer.php).
  */
@@ -46,6 +51,8 @@ final class BackupCoverageTables implements FeatureTables
     public const HOSTS = 'glpi_plugin_grcmanager_backuphosts';
 
     public const JOBS = 'glpi_plugin_grcmanager_backupjobs';
+
+    public const RUNS = 'glpi_plugin_grcmanager_backupruns';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -93,6 +100,36 @@ final class BackupCoverageTables implements FeatureTables
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
 
+        if (!$DB->tableExists(self::RUNS)) {
+            $DB->doQuery("CREATE TABLE `" . self::RUNS . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `entities_id` int {$keySign} NOT NULL DEFAULT 0,
+                `source` varchar(32) NOT NULL DEFAULT 'other' COMMENT 'Outil de sauvegarde',
+                `origin` varchar(16) NOT NULL DEFAULT 'csv' COMMENT 'csv, folder ou api',
+                `host` varchar(255) NOT NULL DEFAULT '' COMMENT 'Machine sauvegardee',
+                `ip` varchar(64) NOT NULL DEFAULT '',
+                `computers_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ordinateur donne par le fichier, verifie',
+                `itemtype` varchar(100) NOT NULL DEFAULT '' COMMENT 'Actif reconnu a l import',
+                `items_id` int {$keySign} NOT NULL DEFAULT 0,
+                `job` varchar(255) NOT NULL DEFAULT '' COMMENT 'Travail de sauvegarde',
+                `run_date` timestamp NULL DEFAULT NULL COMMENT 'Fin, ou seule date connue',
+                `started_at` timestamp NULL DEFAULT NULL,
+                `duration_seconds` int unsigned NULL DEFAULT NULL,
+                `result` varchar(16) NOT NULL DEFAULT 'unknown',
+                `size_bytes` bigint unsigned NULL DEFAULT NULL,
+                `run_key` char(64) NOT NULL DEFAULT '' COMMENT 'Identifiant de l execution (dedoublonnage)',
+                `file_name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Fichier du dossier surveille',
+                `date_import` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `run_key` (`run_key`),
+                KEY `entities_id` (`entities_id`),
+                KEY `item` (`itemtype`, `items_id`),
+                KEY `host` (`host`),
+                KEY `computers_id` (`computers_id`),
+                KEY `run_date` (`run_date`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        }
+
         CronTask::Register(
             BackupCoverage::class,
             BackupCoverage::CRON_NAME,
@@ -124,6 +161,7 @@ final class BackupCoverageTables implements FeatureTables
     {
         $migration->dropTable(self::HOSTS);
         $migration->dropTable(self::JOBS);
+        $migration->dropTable(self::RUNS);
     }
 
     public static function pluginClasses(): array

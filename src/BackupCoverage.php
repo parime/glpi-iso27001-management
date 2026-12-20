@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\BackupWatchSettings;
 use GlpiPlugin\Grcmanager\Install\BackupCoverageTables;
 use GlpiPlugin\Grcmanager\Services\Backup\BackupCoverageRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Backup\BackupRunRules;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamClient;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
@@ -56,6 +57,9 @@ use Session;
  * - Issue #1452 : import planifié des exports déposés dans un dossier surveillé (entité et outil
  *   fixés par l'administrateur, provenance conservée : origine et nom du fichier), colonne
  *   facultative computers_id prioritaire sur le nom et l'adresse IP.
+ * - Issue #1637 : historique des exécutions (une ligne par exécution importée, dédoublonnée,
+ *   conservée selon le réglage), affiché par actif et lisible par assetBackupRuns() ; il ne change ni
+ *   l'état des actifs ni l'indicateur de risque, calculés sur la dernière photographie.
  *
  * Droits : droit du plugin et lecture native des ordinateurs, dans les entités de la session ;
  * modification du plugin pour l'import, le connecteur et les réglages. Aucune sauvegarde n'est
@@ -313,7 +317,7 @@ class BackupCoverage extends CommonGLPI
     // ------------------------------------------------------------------ Réglages.
 
     /**
-     * @return array{scope: string, max_age_hours: int, restore_months: int}
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int}
      */
     public static function getSettings(): array
     {
@@ -323,14 +327,21 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
+     * Les réglages absents de $settings gardent leur valeur enregistrée.
+     *
      * @param array<mixed> $settings
-     * @return array{scope: string, max_age_hours: int, restore_months: int} réglages enregistrés
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int} réglages enregistrés
      */
     public static function setSettings(array $settings): array
     {
-        $settings = Rules::normalizeSettings($settings);
+        $before = self::getSettings();
+        $settings = Rules::normalizeSettings($settings + $before);
         Config::setConfigurationValues(AuditTeam::CONFIG_CONTEXT, [self::SETTINGS_KEY => json_encode($settings)]);
         self::reset();
+        if ($settings['history_days'] < $before['history_days']) {
+            // Conservation raccourcie : la purge suit sans attendre le prochain import.
+            self::purgeRuns();
+        }
 
         return $settings;
     }
@@ -696,6 +707,202 @@ class BackupCoverage extends CommonGLPI
         ];
     }
 
+    /** Types d'actifs qui ont un historique de sauvegarde. */
+    public const HISTORY_ITEMTYPES = [Computer::class, NetworkEquipment::class];
+
+    /**
+     * Issue #1637 : historique des exécutions de sauvegarde d'un actif, en lecture seule, pour un
+     * plugin tiers (surface d'intégration documentée dans docs/INTEGRATION.md). Forme stable : toute
+     * modification des clés ou des valeurs est annoncée dans le CHANGELOG.
+     *
+     * Exécutions de la plus récente à la plus ancienne, au plus $limit (borné à 1..MAX_SHOWN), dans
+     * les entités de la session. Null quand la session ne peut pas voir la couverture des sauvegardes
+     * ou l'actif lui-même ; liste vide quand aucune exécution n'est connue.
+     *
+     * @return list<array{date: string, started_at: ?string, duration_seconds: ?int, result: string,
+     *     size_bytes: ?int, source: string, origin: string, job: string}>|null
+     */
+    public static function assetBackupRuns(CommonDBTM $item, int $limit = BackupRunRules::MAX_SHOWN): ?array
+    {
+        if (
+            !self::canView() || $item->isNewItem() || !$item::canView() || !$item->canViewItem()
+            || !in_array($item::class, self::HISTORY_ITEMTYPES, true)
+        ) {
+            return null;
+        }
+        $runs = [];
+        foreach (self::runRows($item, max(1, min(BackupRunRules::MAX_SHOWN, $limit))) as $row) {
+            $runs[] = [
+                'date'             => (string) $row['run_date'],
+                'started_at'       => $row['started_at'] !== null ? (string) $row['started_at'] : null,
+                'duration_seconds' => $row['duration_seconds'] !== null ? (int) $row['duration_seconds'] : null,
+                'result'           => self::result($row['result']),
+                'size_bytes'       => $row['size_bytes'] !== null ? (int) $row['size_bytes'] : null,
+                'source'           => Rules::normalizeSource($row['source']),
+                'origin'           => (string) $row['origin'],
+                'job'              => (string) $row['job'],
+            ];
+        }
+
+        return $runs;
+    }
+
+    /**
+     * Lignes de l'historique d'un actif (droits vérifiés par l'appelant) : exécutions rattachées à
+     * l'actif à l'import, ou non rattachées dont l'ordinateur, le nom ou le nom complet (nom suivi d'un
+     * domaine) désigne l'actif ; entités de la session.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function runRows(CommonDBTM $item, int $limit): array
+    {
+        global $DB;
+
+        $id = (int) $item->getID();
+        $loose = [];
+        if ($item instanceof Computer) {
+            $loose[] = ['computers_id' => $id];
+        }
+        $name = trim((string) ($item->fields['name'] ?? ''));
+        if ($name !== '') {
+            $loose[] = ['host' => $name];
+            $loose[] = ['host' => ['LIKE', str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $name) . '.%']];
+        }
+        $match = [['itemtype' => $item::class, 'items_id' => $id]];
+        if ($loose !== []) {
+            $match[] = ['items_id' => 0, 'OR' => $loose];
+        }
+        $rows = [];
+        foreach (
+            $DB->request([
+                'FROM'  => BackupCoverageTables::RUNS,
+                'WHERE' => [getEntitiesRestrictCriteria(BackupCoverageTables::RUNS), ['OR' => $match]],
+                'ORDER' => ['run_date DESC', 'id DESC'],
+                'LIMIT' => $limit,
+            ]) as $row
+        ) {
+            $rows[] = $row;
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Durée lisible d'une exécution.
+     */
+    public static function formatDuration(?int $seconds): string
+    {
+        if ($seconds === null) {
+            return '';
+        }
+
+        return match (true) {
+            $seconds < 60    => sprintf(__('%d s', 'grcmanager'), $seconds),
+            $seconds < 3600  => sprintf(__('%d min', 'grcmanager'), intdiv($seconds, 60)),
+            $seconds < 86400 => sprintf(
+                __('%1$d h %2$02d min', 'grcmanager'),
+                intdiv($seconds, 3600),
+                intdiv($seconds % 3600, 60)
+            ),
+            default          => sprintf(
+                __('%1$d d %2$d h', 'grcmanager'),
+                intdiv($seconds, 86400),
+                intdiv($seconds % 86400, 3600)
+            ),
+        };
+    }
+
+    /**
+     * Taille lisible en unités décimales (comme la plupart des outils de sauvegarde : 2,4 GB et non
+     * 2,24 GiB), vide si inconnue.
+     */
+    public static function formatSize(?int $bytes): string
+    {
+        if ($bytes === null) {
+            return '';
+        }
+        $formats = [
+            __('%s B', 'grcmanager'), __('%s kB', 'grcmanager'), __('%s MB', 'grcmanager'),
+            __('%s GB', 'grcmanager'), __('%s TB', 'grcmanager'),
+        ];
+        $value = (float) $bytes;
+        $unit = 0;
+        while ($value >= 1000 && $unit < count($formats) - 1) {
+            $value /= 1000;
+            $unit++;
+        }
+
+        return sprintf($formats[$unit], Html::formatNumber($value, false, $unit === 0 ? 0 : 1));
+    }
+
+    /**
+     * Issue #1637 : page de l'historique d'un actif. Null si l'actif est introuvable ou hors des droits.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function historyData(string $itemtype, int $id): ?array
+    {
+        if (!in_array($itemtype, self::HISTORY_ITEMTYPES, true)) {
+            return null;
+        }
+        $item = new $itemtype();
+        if (!$item->getFromDB($id)) {
+            return null;
+        }
+        $runs = self::assetBackupRuns($item);
+        if ($runs === null) {
+            return null;
+        }
+        $labels = self::sourceLabels();
+        $counts = array_fill_keys(array_keys(self::resultInfos()), 0);
+        foreach ($runs as &$run) {
+            $counts[$run['result']]++;
+            $run['date_label'] = (string) Html::convDateTime($run['date']);
+            $run['started_label'] = $run['started_at'] !== null ? (string) Html::convDateTime($run['started_at']) : '';
+            $run['duration_label'] = self::formatDuration($run['duration_seconds']);
+            $run['size_label'] = self::formatSize($run['size_bytes']);
+            $run['source_label'] = $labels[$run['source']];
+        }
+        unset($run);
+        $row = self::assetRow($item);
+        $settings = self::getSettings();
+
+        return [
+            'asset'         => [
+                'name' => (string) $item->getName(),
+                'url'  => (string) $item::getFormURLWithID($id),
+                'kind' => $item instanceof NetworkEquipment ? 'network' : 'computer',
+            ],
+            'status'        => $row['status'] ?? null,
+            'infos'         => self::statusInfos(),
+            'result_infos'  => self::resultInfos(),
+            'runs'          => $runs,
+            'counts'        => $counts,
+            'max_shown'     => BackupRunRules::MAX_SHOWN,
+            'history_days'  => $settings['history_days'],
+            'back_url'      => self::getSearchURL() . '#grc-backup-list',
+            'settings_url'  => \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl(
+                \GlpiPlugin\Grcmanager\Config\Block\BackupSettingsBlock::ANCHOR
+            ),
+        ];
+    }
+
+    public static function historyUrl(string $itemtype, int $id): string
+    {
+        return self::getSearchURL() . '?' . http_build_query(['history' => $itemtype, 'id' => $id]);
+    }
+
+    /**
+     * Affiche l'historique d'un actif, ou un message quand il est introuvable ou hors des droits.
+     */
+    public static function showHistory(string $itemtype, int $id): void
+    {
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/backup_history.html.twig',
+            self::historyData($itemtype, $id) ?? ['denied' => true, 'back_url' => self::getSearchURL()]
+        );
+    }
+
     /**
      * Synthèse : actifs concernés, actifs critiques, tests de restauration.
      *
@@ -753,21 +960,25 @@ class BackupCoverage extends CommonGLPI
      * Importe un export CSV d'un outil de sauvegarde : remplace les lignes de cet outil dans
      * l'entité active. Rien n'est lancé dans l'outil ni modifié dans GLPI.
      *
-     * @return array{imported: int, matched: int, unmatched: int, errors: list<string>, truncated: bool}
+     * @return array{imported: int, matched: int, unmatched: int, runs: int, errors: list<string>, truncated: bool}
      */
     public static function import(string $source, string $raw): array
     {
         if (!self::canManage()) {
-            return ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'errors' => ['rights'], 'truncated' => false];
+            return [
+                'imported' => 0, 'matched' => 0, 'unmatched' => 0, 'runs' => 0, 'errors' => ['rights'],
+                'truncated' => false,
+            ];
         }
         $parsed = Rules::parseCsv($raw, date_default_timezone_get());
         if ($parsed['errors'] !== []) {
             return [
-                'imported' => 0, 'matched' => 0, 'unmatched' => 0, 'errors' => $parsed['errors'], 'truncated' => false,
+                'imported' => 0, 'matched' => 0, 'unmatched' => 0, 'runs' => 0, 'errors' => $parsed['errors'],
+                'truncated' => false,
             ];
         }
 
-        return self::store(Rules::normalizeSource($source), $parsed['rows'], [], 'csv')
+        return self::store(Rules::normalizeSource($source), $parsed['rows'], [], 'csv', null, '', $parsed['runs'])
             + ['errors' => [], 'truncated' => $parsed['truncated']];
     }
 
@@ -775,11 +986,11 @@ class BackupCoverage extends CommonGLPI
      * Lit Veeam Backup & Replication (sur clic) et range le résultat comme un import de Veeam de
      * l'entité active. Une lecture refusée ou incomplète ne remplace rien.
      *
-     * @return array{imported: int, matched: int, unmatched: int, jobs: int, error: string}
+     * @return array{imported: int, matched: int, unmatched: int, runs: int, jobs: int, error: string}
      */
     public static function importFromVeeam(?VeeamClient $client = null): array
     {
-        $empty = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'jobs' => 0];
+        $empty = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'runs' => 0, 'jobs' => 0];
         if (!self::canManage()) {
             return ['error' => 'rights'] + $empty;
         }
@@ -789,7 +1000,7 @@ class BackupCoverage extends CommonGLPI
             return ['error' => $fetch['error'] !== '' ? $fetch['error'] : VeeamClient::ERROR_TOO_LARGE] + $empty;
         }
 
-        return self::store('veeam', $fetch['hosts'], $fetch['jobs'], 'api')
+        return self::store('veeam', $fetch['hosts'], $fetch['jobs'], 'api', null, '', $fetch['runs'])
             + ['jobs' => count($fetch['jobs']), 'error' => ''];
     }
 
@@ -835,7 +1046,8 @@ class BackupCoverage extends CommonGLPI
             if ($rejected) {
                 $run['rejected']++;
             } else {
-                $run['hosts'] += self::store($source, $parsed['rows'], [], 'folder', $entity, $name)['imported'];
+                $run['hosts'] += self::store($source, $parsed['rows'], [], 'folder', $entity, $name, $parsed['runs'])
+                    ['imported'];
             }
             $target = $dir . DIRECTORY_SEPARATOR
                 . ($rejected ? ConfigScanFolder::REJECTED : ConfigScanFolder::IMPORTED);
@@ -874,8 +1086,10 @@ class BackupCoverage extends CommonGLPI
 
     public static function cronBackupcoverageimport(CronTask $task): int
     {
+        // Issue #1637 : purge de l'historique au-delà de la conservation, même sans dossier surveillé.
+        $purged = self::purgeRuns();
         if (!BackupWatchSettings::isEnabled()) {
-            return 0;
+            return $purged > 0 ? 1 : 0;
         }
         $run = self::importFolder();
         if ($run['error'] !== '') {
@@ -896,7 +1110,9 @@ class BackupCoverage extends CommonGLPI
      * @param list<array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
      *     last_result: string, computers_id: int}> $rows
      * @param list<array{name: string, type: string, last_run: ?string, last_result: string, objects: int}> $jobs
-     * @return array{imported: int, matched: int, unmatched: int}
+     * @param list<array{host: string, ip: string, computers_id: int, job: string, run_date: string,
+     *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}> $runs
+     * @return array{imported: int, matched: int, unmatched: int, runs: int}
      */
     private static function store(
         string $source,
@@ -904,17 +1120,18 @@ class BackupCoverage extends CommonGLPI
         array $jobs,
         string $origin,
         ?int $entity = null,
-        string $fileName = ''
+        string $fileName = '',
+        array $runs = []
     ): array {
         global $DB;
 
-        $result = ['imported' => 0, 'matched' => 0, 'unmatched' => 0];
+        $result = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'runs' => 0];
         $folder = $entity !== null;
         $entity ??= (int) Session::getActiveEntity();
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $scope = array_map('intval', array_values(getSonsOf('glpi_entities', $entity)));
         $inventory = LogCoverage::inventory($folder ? $scope : null);
-        $computers = self::validComputers($rows, $scope);
+        $computers = self::validComputers(array_merge($rows, $runs), $scope);
         $DB->delete(BackupCoverageTables::HOSTS, ['source' => $source, 'entities_id' => $entity]);
         foreach ($rows as $row) {
             $computerId = isset($computers[$row['computers_id']]) ? $row['computers_id'] : 0;
@@ -953,15 +1170,115 @@ class BackupCoverage extends CommonGLPI
                 ]);
             }
         }
+        $result['runs'] = self::storeRuns($source, $origin, $entity, $fileName, $runs, $computers, $inventory, $now);
         AuditLog::record('import', self::class, 0, 0, 'success', [
             'source'   => $source,
             'origin'   => $origin,
             'imported' => $result['imported'],
             'matched'  => $result['matched'],
+            'runs'     => $result['runs'],
         ] + ($fileName !== '' ? ['file' => $fileName, 'entities_id' => $entity] : []));
+        self::purgeRuns();
         self::reset();
 
         return $result;
+    }
+
+    /**
+     * Issue #1637 : ajoute à l'historique les exécutions d'un import qui n'y sont pas déjà (même
+     * entité, outil, machine, travail et date), avec l'actif reconnu à l'import. Les exécutions plus
+     * anciennes que la conservation ne sont pas gardées. Renvoie le nombre d'exécutions ajoutées.
+     *
+     * @param list<array{host: string, ip: string, computers_id: int, job: string, run_date: string,
+     *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}> $runs
+     * @param array<int, true> $computers ordinateurs vérifiés
+     * @param array{names: array<string, string>, ips: array<string, string>} $inventory
+     */
+    private static function storeRuns(
+        string $source,
+        string $origin,
+        int $entity,
+        string $fileName,
+        array $runs,
+        array $computers,
+        array $inventory,
+        string $now
+    ): int {
+        global $DB;
+
+        $cutoff = BackupRunRules::cutoff($now, self::getSettings()['history_days']);
+        $pending = [];
+        foreach ($runs as $run) {
+            if (strcmp($run['run_date'], $cutoff) < 0) {
+                continue;
+            }
+            if (!isset($computers[$run['computers_id']])) {
+                $run['computers_id'] = 0;
+            }
+            $pending[BackupRunRules::key($entity, $source, $run)] = $run;
+        }
+        if ($pending === []) {
+            return 0;
+        }
+        foreach (array_chunk(array_keys($pending), 500) as $keys) {
+            $known = $DB->request([
+                'SELECT' => ['run_key'],
+                'FROM'   => BackupCoverageTables::RUNS,
+                'WHERE'  => ['run_key' => $keys],
+            ]);
+            foreach ($known as $row) {
+                unset($pending[(string) $row['run_key']]);
+            }
+        }
+        $added = 0;
+        foreach ($pending as $key => $run) {
+            $asset = $run['computers_id'] > 0
+                ? Computer::class . ':' . $run['computers_id']
+                : LogCoverageRules::match($run['host'], $run['ip'], $inventory['names'], $inventory['ips']);
+            [$itemtype, $itemsId] = $asset !== null && str_contains($asset, ':')
+                ? explode(':', $asset, 2)
+                : ['', '0'];
+            $DB->insert(BackupCoverageTables::RUNS, [
+                'entities_id'      => $entity,
+                'source'           => $source,
+                'origin'           => $origin,
+                'host'             => $run['host'],
+                'ip'               => $run['ip'],
+                'computers_id'     => $run['computers_id'],
+                'itemtype'         => $itemtype,
+                'items_id'         => (int) $itemsId,
+                'job'              => $run['job'],
+                'run_date'         => $run['run_date'],
+                'started_at'       => $run['started_at'],
+                'duration_seconds' => $run['duration_seconds'],
+                'result'           => self::result($run['result']),
+                'size_bytes'       => $run['size_bytes'],
+                'run_key'          => $key,
+                'file_name'        => mb_substr($fileName, 0, 255),
+                'date_import'      => $now,
+            ]);
+            $added++;
+        }
+
+        return $added;
+    }
+
+    /**
+     * Issue #1637 : efface les exécutions plus anciennes que la conservation réglée (toutes entités :
+     * le réglage est commun). Appelée après chaque import, par l'action automatique et quand la
+     * conservation est raccourcie. Renvoie le nombre de lignes effacées.
+     */
+    public static function purgeRuns(): int
+    {
+        global $DB;
+
+        $cutoff = BackupRunRules::cutoff(
+            Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+            self::getSettings()['history_days']
+        );
+        $DB->delete(BackupCoverageTables::RUNS, ['run_date' => ['<', $cutoff]]);
+
+        return max(0, (int) $DB->affectedRows());
     }
 
     /**
@@ -1059,6 +1376,9 @@ class BackupCoverage extends CommonGLPI
             if (!$canProcess) {
                 $row['restore_process'] = '';
             }
+            $row['history_url'] = in_array($row['itemtype'], self::HISTORY_ITEMTYPES, true)
+                ? self::historyUrl((string) $row['itemtype'], (int) $row['id'])
+                : '';
         }
         unset($row);
         $sources = $data['sources'];
