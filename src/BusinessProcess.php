@@ -159,6 +159,12 @@ class BusinessProcess extends BusinessProcessBase
                 $input[$field] = BusinessImpactRules::sanitizeDuration($input[$field]);
             }
         }
+        // Issue #1644 : catégorie existante, sinon aucune.
+        if (array_key_exists(BusinessProcessCategory::PROCESS_FIELD, $input)) {
+            $category = max(0, (int) $input[BusinessProcessCategory::PROCESS_FIELD]);
+            $input[BusinessProcessCategory::PROCESS_FIELD] = isset(BusinessProcessCategory::names()[$category])
+                ? $category : 0;
+        }
         if (array_key_exists('bia_date', $input) && (string) $input['bia_date'] === '') {
             $input['bia_date'] = null;
         }
@@ -452,6 +458,19 @@ class BusinessProcess extends BusinessProcessBase
         $levels = BusinessImpact::getLevelLabels();
         $issueLabels = self::getIssueLabels();
         $showRisks = Risk::canView();
+        // Issue #1644 : processus regroupés par catégorie (ordre des catégories, puis sans catégorie).
+        $categories = BusinessProcessCategory::names();
+        $ordered = [];
+        foreach (
+            BusinessProcessCategory::group(
+                $processes,
+                static fn (self $process): array => [(int) ($process->fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0)],
+                $categories
+            ) as $group
+        ) {
+            array_push($ordered, ...$group['rows']);
+        }
+        $processes = $ordered;
         $label = static fn (array $codes): array => array_map(
             static fn (string $code): string => $issueLabels[$code] ?? $code,
             $codes
@@ -507,6 +526,7 @@ class BusinessProcess extends BusinessProcessBase
             $sheets[] = [
                 'strategy'     => $strategy,
                 'name'         => (string) $fields['name'],
+                'category'     => $categories[(int) ($fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0)] ?? '',
                 'entity'       => (string) Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id']),
                 'owner'        => (int) $fields['users_id'] > 0 ? getUserName((int) $fields['users_id']) : '',
                 'group'        => (int) $fields['groups_id'] > 0
@@ -557,6 +577,8 @@ class BusinessProcess extends BusinessProcessBase
             'show_summary'       => $only === null,
             'show_risks'         => $showRisks,
             'categories'         => BusinessImpact::getCategoryLabels(),
+            'process_category_label' => BusinessProcessCategory::getTypeName(1),
+            'show_process_categories' => $categories !== [],
         ]);
     }
 
@@ -574,11 +596,13 @@ class BusinessProcess extends BusinessProcessBase
             __('Entity'),
             __('Owner', 'grcmanager'),
             __('Business criticality', 'grcmanager'),
+            BusinessProcessCategory::getTypeName(1),
             __('MTPD', 'grcmanager'),
             'RTO',
             'RPO',
             __('Last business impact analysis', 'grcmanager'),
         ];
+        $categories = BusinessProcessCategory::names();
         foreach (BusinessImpactRules::HORIZONS as $horizon) {
             $header[] = sprintf(__('Worst impact after %s', 'grcmanager'), $durations[$horizon] ?? $horizon . ' h');
         }
@@ -602,6 +626,7 @@ class BusinessProcess extends BusinessProcessBase
                 (string) Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
                 (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 self::criticityName((int) $row['businesscriticities_id']),
+                $categories[(int) ($row[BusinessProcessCategory::PROCESS_FIELD] ?? 0)] ?? '',
                 $durations[(int) $row['mtpd_hours']] ?? '',
                 $durations[(int) $row['rto_hours']] ?? '',
                 $durations[(int) $row['rpo_hours']] ?? '',
@@ -691,6 +716,12 @@ class BusinessProcess extends BusinessProcessBase
         $tab[] = [
             'id' => 14, 'table' => self::getTable(), 'field' => 'recovery_procedure',
             'name' => __('Recovery procedure', 'grcmanager'), 'datatype' => 'text',
+        ];
+        // Issue #1644 : catégorie du processus (liste déroulante gérée dans la configuration du plugin).
+        $tab[] = [
+            'id' => 15, 'table' => BusinessProcessCategory::getTable(), 'field' => 'name',
+            'linkfield' => BusinessProcessCategory::PROCESS_FIELD,
+            'name' => BusinessProcessCategory::getTypeName(1), 'datatype' => 'dropdown',
         ];
         $tab[] = [
             'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => __('Entity'),
