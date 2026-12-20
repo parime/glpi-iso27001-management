@@ -1,0 +1,206 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1645 : rapport de preuve des sauvegardes par groupe de processus métier, voir
+   GlpiPlugin\\Grcmanager\\BackupEvidenceReport. En version externe, les données ne contiennent ni
+   actif, ni travail, ni outil, ni nom de fichier de preuve : le gabarit n'a rien à masquer. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+<style>
+  .grc-ok { color: #2f7d32; }
+  .grc-bad { color: #b42318; }
+  .grc-warn { color: #b54708; }
+  .grc-muted { color: #6c757d; }
+  .grc-notice { border: 1px solid #dee2e6; background-color: #f8fafc; padding: 6px 8px; margin-bottom: 10px; }
+  .grc-notice-internal { border-color: #f5c2c7; background-color: #fff5f5; }
+  h3 { font-size: 11px; margin: 12px 0 4px 0; page-break-after: avoid; }
+  table.grcmanager-pdf-table td.grc-num, table.grcmanager-pdf-table th.grc-num { text-align: right; }
+  table.grcmanager-pdf-table tr { page-break-inside: avoid; }
+</style>
+
+{% macro rate(summary) %}{{ summary.backups.rate is null ? '-' : summary.backups.rate ~ ' %' }}{% endmacro %}
+
+{% macro figures(summary) %}
+  <table class="grcmanager-pdf-table" id="grc-backup-report-figures">
+    <tbody>
+      <tr>
+        <td>{{ __('Assets concerned', 'grcmanager') }}</td><td class="grc-num">{{ summary.backups.total }}</td>
+        <td>{{ __('Critical assets', 'grcmanager') }}</td><td class="grc-num">{{ summary.critical }}</td>
+      </tr>
+      <tr>
+        <td>{{ __('Assets concerned with a recent backup', 'grcmanager') }}</td><td class="grc-num">{{ _self.rate(summary) }}</td>
+        <td>{{ __('Assets without a recent backup', 'grcmanager') }}</td><td class="grc-num {{ summary.backups.uncovered > 0 ? 'grc-bad' : '' }}">{{ summary.backups.uncovered }}</td>
+      </tr>
+      <tr>
+        <td>{{ __('Last backup failed', 'grcmanager') }}</td><td class="grc-num {{ summary.backups.failed > 0 ? 'grc-warn' : '' }}">{{ summary.backups.failed }}</td>
+        <td>{{ __('Assets compliant with their backup profile', 'grcmanager') }}</td><td class="grc-num">{{ summary.profiles.compliant }} / {{ summary.profiles.with_profile }}</td>
+      </tr>
+      <tr>
+        <td>{{ __('Assets with a profile gap', 'grcmanager') }}</td><td class="grc-num {{ summary.profiles.gaps > 0 ? 'grc-bad' : '' }}">{{ summary.profiles.gaps }}</td>
+        <td>{{ __('Assets without a backup profile', 'grcmanager') }}</td><td class="grc-num">{{ summary.profiles.without_profile }}</td>
+      </tr>
+      <tr>
+        <td>{{ __('Assets with a recent restore test', 'grcmanager') }}</td><td class="grc-num">{{ summary.restores.recent }}</td>
+        <td>{{ __('Assets whose restore was never tested', 'grcmanager') }}</td><td class="grc-num {{ summary.restores.never > 0 ? 'grc-warn' : '' }}">{{ summary.restores.never }}</td>
+      </tr>
+      {% if summary.processes.total > 0 %}
+        <tr>
+          <td>{{ __('Business processes with a recovery test', 'grcmanager') }}</td><td class="grc-num">{{ summary.processes.tested }} / {{ summary.processes.total }}</td>
+          <td>{{ __('Last recovery tests with attached evidence', 'grcmanager') }}</td><td class="grc-num">{{ summary.processes.evidence }} / {{ summary.processes.tested }}</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+{% endmacro %}
+
+{% macro assets_table(assets) %}
+  <table class="grcmanager-pdf-table grc-backup-report-assets">
+    <thead>
+      <tr>
+        <th>{{ __('Asset', 'grcmanager') }}</th>
+        <th>{{ __('Backup', 'grcmanager') }}</th>
+        <th>{{ __('Last successful backup', 'grcmanager') }}</th>
+        <th>{{ __('Job', 'grcmanager') }}</th>
+        <th>{{ __('Expected backup profile', 'grcmanager') }}</th>
+        <th>{{ __('Restore', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for asset in assets %}
+        <tr>
+          <td>{{ asset.name }}{% if asset.critical %} <strong class="grc-bad">({{ __('critical', 'grcmanager') }})</strong>{% endif %}{% if asset.type is not empty %}<br><span class="grc-muted">{{ asset.type }}</span>{% endif %}</td>
+          <td class="{{ asset.status in ['none', 'too_old'] ? 'grc-bad' : (asset.status == 'failed' ? 'grc-warn' : 'grc-ok') }}">{{ asset.status_label }}</td>
+          <td>{{ asset.last_success }}{% if asset.age is not empty %}<br><span class="grc-muted">{{ __('%1$s ago, %2$s allowed', 'grcmanager')|format(asset.age, asset.allowed) }}</span>{% endif %}</td>
+          <td>{{ asset.job }}{% if asset.sources is not empty %}<br><span class="grc-muted">{{ asset.sources }}</span>{% endif %}</td>
+          <td>{% if asset.profile is empty %}<span class="grc-muted">{{ __('No profile', 'grcmanager') }}</span>{% else %}{{ asset.profile }}{% if asset.gaps is empty %}<br><span class="grc-ok">{{ __('Compliant', 'grcmanager') }}</span>{% else %}{% for gap in asset.gaps %}<br><span class="grc-bad">{{ gap }}</span>{% endfor %}{% endif %}{% endif %}</td>
+          <td class="{{ asset.restore == 'recent' ? 'grc-ok' : (asset.restore == 'failed' ? 'grc-bad' : 'grc-warn') }}">{{ asset.restore_label }}{% if asset.restore_date is not empty %}<br>{{ asset.restore_date }}{% endif %}{% if asset.documented %}<br><span class="grc-ok">{{ __('Evidence attached', 'grcmanager') }}</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endmacro %}
+
+{% if internal %}
+  <div class="grc-notice grc-notice-internal" id="grc-backup-report-internal">
+    <strong>{{ __('Internal document', 'grcmanager') }}</strong> :
+    {{ __('it names the assets, backup jobs and tools. Do not send it outside the organisation: generate the external version for an auditor or a customer.', 'grcmanager') }}
+  </div>
+{% else %}
+  <div class="grc-notice" id="grc-backup-report-external">
+    <strong>{{ __('External version', 'grcmanager') }}</strong> :
+    {{ __('summary figures per business process. Asset names, host names, IP addresses, backup jobs and tools, evidence file names and the name of the person who generated the report are left out on purpose; the internal version holds the detail.', 'grcmanager') }}
+  </div>
+{% endif %}
+
+<p>{{ __('Evidence for measures %s: assets used by each business process, state of their backups against the maximum age allowed (RPO), compliance with the expected backup profile, and last recovery test against the RTO and RPO.', 'grcmanager')|format(controls|join(', ')) }}</p>
+{% if scope_label is not empty or process_filter %}
+  <p class="grc-muted">
+    {% if scope_label is not empty %}{{ __('%1$s: %2$s', 'grcmanager')|format(_n('Business process category', 'Business process categories', 1, 'grcmanager'), scope_label) }}{% endif %}
+    {% if process_filter %}{{ __('Selected business processes only.', 'grcmanager') }}{% endif %}
+  </p>
+{% endif %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+{{ _self.figures(summary) }}
+
+{% if groups is empty %}
+  <p class="grc-muted">{{ __('No business process you can see.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table" id="grc-backup-report-categories">
+    <thead>
+      <tr>
+        <th>{{ _n('Business process category', 'Business process categories', 1, 'grcmanager') }}</th>
+        <th class="grc-num">{{ _n('Business process', 'Business processes', 2, 'grcmanager') }}</th>
+        <th class="grc-num">{{ __('Assets concerned', 'grcmanager') }}</th>
+        <th class="grc-num">{{ __('Recent backups', 'grcmanager') }}</th>
+        <th class="grc-num">{{ __('Without a recent backup', 'grcmanager') }}</th>
+        <th class="grc-num">{{ __('Profile gaps', 'grcmanager') }}</th>
+        <th class="grc-num">{{ __('Tested processes', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for group in groups %}
+        <tr>
+          <td>{{ group.id > 0 ? group.name : __('No category', 'grcmanager') }}</td>
+          <td class="grc-num">{{ group.summary.processes.total }}</td>
+          <td class="grc-num">{{ group.summary.backups.total }}</td>
+          <td class="grc-num">{{ _self.rate(group.summary) }}</td>
+          <td class="grc-num">{{ group.summary.backups.uncovered }}</td>
+          <td class="grc-num">{{ group.summary.profiles.gaps }}</td>
+          <td class="grc-num">{{ group.summary.processes.tested }} / {{ group.summary.processes.total }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% for group in groups %}
+    <h2>{{ __('%1$s: %2$s', 'grcmanager')|format(_n('Business process category', 'Business process categories', 1, 'grcmanager'), group.id > 0 ? group.name : __('No category', 'grcmanager')) }}</h2>
+    {{ _self.figures(group.summary) }}
+    {% for process in group.processes %}
+      <h3>{{ process.name }}</h3>
+      <table class="grcmanager-pdf-table grc-backup-report-process">
+        <thead>
+          <tr>
+            <th>RPO</th>
+            <th>RTO</th>
+            <th class="grc-num">{{ __('Assets concerned', 'grcmanager') }}</th>
+            <th class="grc-num">{{ __('Recent backups', 'grcmanager') }}</th>
+            <th class="grc-num">{{ __('Profile gaps', 'grcmanager') }}</th>
+            <th>{{ __('Last recovery test', 'grcmanager') }}</th>
+            <th>{{ __('Evidence', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ process.rpo is empty ? '-' : process.rpo }}</td>
+            <td>{{ process.rto is empty ? '-' : process.rto }}</td>
+            <td class="grc-num">{{ process.summary.backups.total }}</td>
+            <td class="grc-num">{{ _self.rate(process.summary) }}</td>
+            <td class="grc-num">{{ process.summary.profiles.gaps }}</td>
+            <td>
+              {% if process.test is null %}
+                <span class="grc-warn">{{ __('Never tested', 'grcmanager') }}</span>
+              {% else %}
+                {{ process.test.date }} : {{ process.test.duration }}
+                {% if process.test.rto_exceeds or process.test.rpo_exceeds %}
+                  <br><span class="grc-bad">{{ process.test.rto_exceeds ? __('Above the RTO', 'grcmanager') : __('Data loss above the RPO', 'grcmanager') }}</span>
+                {% else %}
+                  <br><span class="grc-ok">{{ __('Within the objectives', 'grcmanager') }}</span>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td>
+              {% if process.test is null %}-{% elseif process.test.documented %}<span class="grc-ok">{{ __('Evidence attached', 'grcmanager') }}</span>{% for file in process.test.evidence %}<br><span class="grc-muted">{{ file }}</span>{% endfor %}{% else %}<span class="grc-warn">{{ __('No evidence attached', 'grcmanager') }}</span>{% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      {% if internal %}
+        {% if process.assets is empty %}
+          <p class="grc-muted">{{ __('No asset concerned is linked to this business process (Dependencies tab of the process).', 'grcmanager') }}</p>
+        {% else %}
+          {{ _self.assets_table(process.assets) }}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endif %}
+
+{% if without_process is not null %}
+  <h2>{{ __('Assets concerned used by no business process', 'grcmanager') }}</h2>
+  <p class="grc-muted">{{ __('These assets must be backed up but no business process lists them: link them in the Dependencies tab of a process.', 'grcmanager') }}</p>
+  {{ _self.figures(without_process.summary) }}
+  {% if internal %}
+    {{ _self.assets_table(without_process.assets) }}
+  {% endif %}
+{% endif %}
