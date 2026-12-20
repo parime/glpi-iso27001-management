@@ -51,10 +51,11 @@ Les noms de droits sont donnés pour information : ne les codez pas en dur. Dema
 
 - **Droit sur la rubrique** : `Risk::canView()` (méthode statique), vrai si le profil actif peut lire
   la rubrique.
-- **Droit sur un objet** : `$risk->can($id, READ)`, ou `$risk->getFromDB($id)` puis
-  `$risk->canViewItem()`. Ce contrôle tient compte des entités de la session.
-- **Tests d'efficacité** : `ControlTest::canViewItem()` est vrai seulement si la mesure du test est
-  lisible.
+- **Droit sur un objet** : `$risk->can($id, READ)`. Ce contrôle réunit le droit de la rubrique et
+  les entités de la session. `canViewItem()` seul ne vérifie que l'objet (entités), pas la rubrique :
+  ne l'utilisez qu'après `canView()`.
+- **Tests d'efficacité** : `$test->can($id, READ)` sur un `ControlTest` demande le droit des mesures
+  et que la mesure du test soit visible.
 
 ### Champs stables
 
@@ -110,7 +111,7 @@ de processus est ajoutée, elle sera annoncée dans le CHANGELOG et ajoutée à 
 
 - la session n'a pas le droit de lecture de la rubrique des actifs (`plugin_grcmanager_asset`) ou
   ne voit pas les ordinateurs ;
-- l'utilisateur ne voit pas cet actif (`canViewItem()`, entités de la session) ;
+- l'utilisateur ne voit pas cet actif (droit sur son type et entités de la session) ;
 - aucun outil de sauvegarde n'a encore été importé, ou l'actif est hors du périmètre réglé.
 
 Sinon, le tableau a toujours ces clés :

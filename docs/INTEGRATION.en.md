@@ -50,10 +50,11 @@ Right names are given for information only: do not hard-code them. Ask the class
 
 - **Section right**: `Risk::canView()` (static method), true when the active profile may read the
   section.
-- **Right on an object**: `$risk->can($id, READ)`, or `$risk->getFromDB($id)` then
-  `$risk->canViewItem()`. This check takes the session's entities into account.
-- **Effectiveness tests**: `ControlTest::canViewItem()` is true only when the test's control is
-  readable.
+- **Right on an object**: `$risk->can($id, READ)`. This check combines the section right and the
+  session's entities. `canViewItem()` alone only checks the object (entities), not the section: use it
+  only after `canView()`.
+- **Effectiveness tests**: `$test->can($id, READ)` on a `ControlTest` requires the controls right
+  and that the test's control is visible.
 
 ### Stable fields
 
@@ -109,7 +110,7 @@ it will be announced in the CHANGELOG and added to this page.
 
 - the session lacks the read right on the asset section (`plugin_grcmanager_asset`) or cannot see
   computers;
-- the user cannot see this asset (`canViewItem()`, session entities);
+- the user cannot see this asset (right on its type and session entities);
 - no backup tool has been imported yet, or the asset is outside the configured scope.
 
 Otherwise the array always has these keys:

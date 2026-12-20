@@ -278,15 +278,14 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
 
         $this->assertTrue(Risk::canView());
         $this->assertTrue((new Risk())->can($riskId, READ));
-        $test = new ControlTest();
-        $this->assertTrue($test->getFromDB($testId) && $test->canViewItem());
+        $this->assertTrue((new ControlTest())->can($testId, READ));
 
         $_SESSION['glpiactiveprofile'][SectionRights::RISK] = 0;
         $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = 0;
         $this->assertFalse(Risk::canView());
         $this->assertFalse((new Risk())->can($riskId, READ));
         $this->assertFalse(Control::canView());
-        $this->assertFalse($test->canViewItem(), 'Un test suit les droits de sa mesure.');
+        $this->assertFalse((new ControlTest())->can($testId, READ), 'Un test suit les droits des mesures.');
     }
 
     public function testAssetBackupStatusAppliesTheRightsItself(): void

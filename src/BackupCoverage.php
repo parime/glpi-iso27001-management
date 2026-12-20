@@ -672,7 +672,7 @@ class BackupCoverage extends CommonGLPI
      */
     public static function assetBackupStatus(CommonDBTM $item): ?array
     {
-        if ($item->isNewItem() || !$item->canViewItem()) {
+        if ($item->isNewItem() || !$item::canView() || !$item->canViewItem()) {
             return null;
         }
         $row = self::assetRow($item);
