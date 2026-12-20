@@ -62,7 +62,7 @@ final class QualitySection extends AbstractSection
     {
         return __(
             'Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products '
-                . 'and services and the decisions taken on them.',
+                . 'and services and the decisions taken on them, customer satisfaction.',
             'grcmanager'
         );
     }

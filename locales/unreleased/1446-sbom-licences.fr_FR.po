@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Waiver attached to the component."
+msgstr "Dérogation rattachée au composant."
+
+msgid "Waiver detached from the component."
+msgstr "Dérogation détachée du composant."
+
+msgid "Not an identifier of the SPDX licence list (or a LicenseRef- reference): %s"
+msgstr "Identifiant absent de la liste des licences SPDX (ni référence LicenseRef-) : %s"
+
+msgid "Licence rules saved."
+msgstr "Règles de licence enregistrées."
+
+msgid "Licences of SBOM components"
+msgstr "Licences des composants des SBOM"
+
+msgctxt "licence status"
+msgid "Allowed"
+msgstr "Autorisée"
+
+msgctxt "licence status"
+msgid "To review"
+msgstr "À examiner"
+
+msgctxt "licence status"
+msgid "Forbidden"
+msgstr "Interdite"
+
+msgid "No licence declared"
+msgstr "Licence non déclarée"
+
+msgid "Covered by a waiver"
+msgstr "Couverte par une dérogation"
+
+msgid "Weak copyleft (LGPL, MPL, EPL...)"
+msgstr "Copyleft faible (LGPL, MPL, EPL...)"
+
+msgid "Strong copyleft (GPL...)"
+msgstr "Copyleft fort (GPL...)"
+
+msgid "Network copyleft (AGPL, EUPL, OSL, SSPL...)"
+msgstr "Copyleft réseau (AGPL, EUPL, OSL, SSPL...)"
+
+msgid "Maximal copyleft (RPL, Parity, CAL)"
+msgstr "Copyleft maximal (RPL, Parity, CAL)"
+
+msgid "Waiver %d"
+msgstr "Dérogation %d"
+
+msgid "Choose a component."
+msgstr "Choisissez un composant."
+
+msgid "Choose a waiver that you can see and that has not expired."
+msgstr "Choisissez une dérogation que vous pouvez voir et qui n'est pas échue."
+
+msgid "%d forbidden licence(s)"
+msgstr "%d licence(s) interdite(s)"
+
+msgid "%d licence(s) to review"
+msgstr "%d licence(s) à examiner"
+
+msgid "%d component(s) without a licence"
+msgstr "%d composant(s) sans licence"
+
+msgid "%d allowed"
+msgstr "%d autorisée(s)"
+
+msgid "No licence rule yet: every licence is \"%s\"."
+msgstr "Aucune règle de licence pour l'instant : toutes les licences sont « %s »."
+
+msgid "Licence rules"
+msgstr "Règles de licence"
+
+msgid "Computed on %1$s, SPDX licence list %2$s"
+msgstr "Calculé le %1$s, liste des licences SPDX %2$s"
+
+msgid "Licences of the components"
+msgstr "Licences des composants"
+
+msgid "Every component has a licence allowed by your rules."
+msgstr "Chaque composant a une licence autorisée par vos règles."
+
+msgid "Licence rule"
+msgstr "Règle de licence"
+
+msgid "not in the SPDX list"
+msgstr "absente de la liste SPDX"
+
+msgid "deprecated identifier"
+msgstr "identifiant obsolète"
+
+msgid "Not a valid SPDX expression: %s"
+msgstr "Expression SPDX non valide : %s"
+
+msgid "Without the waiver: %s"
+msgstr "Sans la dérogation : %s"
+
+msgid "Waiver not visible"
+msgstr "Dérogation non visible"
+
+msgid "version %s only"
+msgstr "version %s seulement"
+
+msgid "all versions"
+msgstr "toutes les versions"
+
+msgid "Detach the waiver"
+msgstr "Détacher la dérogation"
+
+msgid "Attach the waiver"
+msgstr "Rattacher la dérogation"
+
+msgid "Create a waiver first"
+msgstr "Créez d'abord une dérogation"
+
+msgid "Say which open source licences your products may contain. Each component of an imported SBOM is then shown as allowed, to review or forbidden in the \"SBOM and VEX\" tab of the application, and the result is shown on control A.5.32. Everything is computed inside GLPI, from the licence list shipped with the plugin."
+msgstr "Indiquez les licences libres que vos produits peuvent contenir. Chaque composant d'un SBOM importé apparaît alors comme autorisé, à examiner ou interdit dans l'onglet « SBOM et VEX » de l'application, et le résultat figure sur la mesure A.5.32. Tout est calculé dans GLPI, à partir de la liste des licences fournie avec le plugin."
+
+msgid "SPDX licence list, version %s"
+msgstr "Liste des licences SPDX, version %s"
+
+msgid "SPDX 2.3 specification, annex D (licence expressions)"
+msgstr "Spécification SPDX 2.3, annexe D (expressions de licence)"
+
+msgid "Copyleft families: Blue Oak Council list"
+msgstr "Familles de copyleft : liste du Blue Oak Council"
+
+msgid "\"A AND B\": both licences apply, the strictest rule wins. \"A OR B\": you may choose, the most favourable rule wins. An expression that cannot be read is always to review."
+msgstr "« A AND B » : les deux licences s'appliquent, la règle la plus stricte l'emporte. « A OR B » : vous pouvez choisir, la règle la plus favorable l'emporte. Une expression illisible est toujours à examiner."
+
+msgid "Licences without a rule"
+msgstr "Licences sans règle"
+
+msgid "Recommended: to review. A component without any licence is shown apart."
+msgstr "Recommandé : à examiner. Un composant sans aucune licence est signalé à part."
+
+msgid "Add licences"
+msgstr "Ajouter des licences"
+
+msgid "SPDX identifiers separated by commas. Also accepted: \"licence WITH exception\" (for example GPL-2.0-only WITH Classpath-exception-2.0) and your own LicenseRef- references."
+msgstr "Identifiants SPDX séparés par des virgules. Sont aussi acceptés : « licence WITH exception » (par exemple GPL-2.0-only WITH Classpath-exception-2.0) et vos propres références LicenseRef-."
+
+msgid "Apply a copyleft family"
+msgstr "Appliquer une famille de copyleft"
+
+msgid "Adds one rule for each licence of the family; you can then change or remove each of them."
+msgstr "Ajoute une règle pour chaque licence de la famille ; vous pouvez ensuite modifier ou retirer chacune d'elles."
+
+msgid "Rules (%d)"
+msgstr "Règles (%d)"
+
+msgid "No rule yet: every licence follows the status of licences without a rule."
+msgstr "Aucune règle pour l'instant : chaque licence suit le statut des licences sans règle."
+
+msgid "Remove the rule %s"
+msgstr "Retirer la règle %s"
+
+msgid "Remove all rules"
+msgstr "Retirer toutes les règles"
+
+msgid "Licences compliant with your rules"
+msgstr "Licences conformes à vos règles"

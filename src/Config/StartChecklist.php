@@ -23,6 +23,7 @@ use Config;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\IsmsRoles;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules;
@@ -60,10 +61,10 @@ final class StartChecklist
      */
     public static function build(): array
     {
-        // Issue #1531 : sans ISO 27001, pas de Déclaration d'applicabilité à cadrer.
+        // Issues #1531 et #1568 : étapes adaptées aux normes actives (pas de SoA sans ISO 27001...).
         $summary = StartChecklistRules::summarize(
             self::state(),
-            ActiveStandards::isActive(StandardRules::ISO27001) ? [] : ['soa_scope']
+            StartChecklistRules::skippedSteps(ActiveStandards::isActive(StandardRules::ISO27001))
         );
         $texts = self::texts();
         $steps = [];
@@ -83,16 +84,33 @@ final class StartChecklist
     public static function state(): array
     {
         return [
+            'standards'   => ActiveStandards::isConfirmed(),
             'frameworks'  => self::frameworksChosen(),
             'risk_matrix' => self::riskMatrixValidated(),
             'profiles'    => self::profileRightsGiven(),
             'ciso_group'  => AuditTeam::getCisoGroupId() > 0,
+            'roles'       => StartChecklistRules::areRolesAssigned(self::roleGroups()),
             'connector'   => self::connectorTested(),
             'soa_scope'   => StartChecklistRules::isSoaScoped(
                 SoaScoping::answers(SoaScoping::entity()),
                 array_keys(SoaScopingRules::QUESTIONS)
             ),
         ];
+    }
+
+    /**
+     * Groupe de chaque rôle proposé selon les normes actives (issue #1565).
+     *
+     * @return array<string, int>
+     */
+    private static function roleGroups(): array
+    {
+        $groups = [];
+        foreach (array_keys(IsmsRoles::getRoles()) as $role) {
+            $groups[$role] = IsmsRoles::groupId($role);
+        }
+
+        return $groups;
     }
 
     /** Le choix des référentiels a été enregistré au moins une fois. */
@@ -171,6 +189,15 @@ final class StartChecklist
         $open = __('Open the setting', 'grcmanager');
 
         return [
+            // Issue #1568 : le choix se fait dans la liste même (cases du réglage « Normes actives ») ;
+            // une fois confirmé, le bouton mène à l'encadré pour le modifier.
+            'standards' => [
+                'label' => __('Choose the standards to manage', 'grcmanager'),
+                'icon'  => 'ti-certificate',
+                'url'   => ConfigTabs::anchorUrl(Block\ActiveStandardsBlock::ANCHOR),
+                'link'  => $open,
+                'menu'  => '',
+            ],
             'frameworks' => [
                 'label' => __('Choose the frameworks', 'grcmanager'),
                 'icon'  => 'ti-books',
@@ -194,6 +221,13 @@ final class StartChecklist
             ],
             'ciso_group' => [
                 'label' => __('Choose the CISO group', 'grcmanager'),
+                'icon'  => 'ti-users-group',
+                'url'   => ConfigTabs::anchorUrl(Block\IsmsRolesBlock::ANCHOR),
+                'link'  => $open,
+                'menu'  => '',
+            ],
+            'roles' => [
+                'label' => __('Choose the group of each role', 'grcmanager'),
                 'icon'  => 'ti-users-group',
                 'url'   => ConfigTabs::anchorUrl(Block\IsmsRolesBlock::ANCHOR),
                 'link'  => $open,

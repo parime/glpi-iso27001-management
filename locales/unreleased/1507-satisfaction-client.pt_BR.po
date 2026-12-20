@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, php-format
+msgid "%d%% response rate"
+msgstr "%d%% de taxa de resposta"
+
+msgid "A closed feedback is reopened as analysed, not as to analyse."
+msgstr "Um retorno encerrado é reaberto como «analisado», não como «a analisar»."
+
+msgid "Analysed, actions in progress"
+msgstr "Analisado, ações em andamento"
+
+msgid "Analysis and actions decided"
+msgstr "Análise e ações decididas"
+
+msgid "Analysis and follow-up"
+msgstr "Análise e acompanhamento"
+
+msgid "Average score"
+msgstr "Nota média"
+
+msgid "Average score of the surveys recorded"
+msgstr "Nota média das pesquisas registradas"
+
+msgid "Average score out of 5"
+msgstr "Nota média sobre 5"
+
+msgid "Bring the score back to 5: on a scale of 10, divide by 2. GLPI does the same for ticket surveys."
+msgstr "Converta a nota para 5: em uma escala de 10, divida por 2. O GLPI faz o mesmo nas pesquisas dos chamados."
+
+msgid "Choose a ticket you can view."
+msgstr "Escolha um chamado que você possa consultar."
+
+msgid "Complaint"
+msgstr "Reclamação"
+
+msgid "Complaints not closed, all dates"
+msgstr "Reclamações não encerradas, todas as datas"
+
+msgid "Compliment"
+msgstr "Elogio"
+
+msgid "Creates a nonconformity attached to ISO 9001 (clause 9.1.2) to follow the corrective action. Save your changes first."
+msgstr "Cria uma não conformidade vinculada à ISO 9001 (cláusula 9.1.2) para acompanhar a ação corretiva. Salve primeiro suas alterações."
+
+msgid "Customer feedback"
+msgid_plural "Customer feedback"
+msgstr[0] "Retorno de cliente"
+msgstr[1] "Retornos de clientes"
+
+msgid "Customer feedback to analyse"
+msgstr "Retornos de clientes a analisar"
+
+#, php-format
+msgid "Customer feedback: %s"
+msgstr "Retorno de cliente: %s"
+
+msgid "Customer or segment"
+msgstr "Cliente ou segmento"
+
+msgid "Customer satisfaction"
+msgstr "Satisfação do cliente"
+
+#, php-format
+msgid "Customer: %s"
+msgstr "Cliente: %s"
+
+msgid "Date of the answer to the customer"
+msgstr "Data da resposta ao cliente"
+
+msgid "Date of the feedback"
+msgstr "Data do retorno"
+
+msgid "Day the feedback was received, or last day of the period covered by a survey."
+msgstr "Dia em que o retorno foi recebido, ou último dia do período coberto por uma pesquisa."
+
+msgid "Dissatisfied (2 or less out of 5)"
+msgstr "Insatisfeitos (2 ou menos sobre 5)"
+
+#, php-format
+msgid "Dissatisfied answers (2 or less out of 5): %d"
+msgstr "Respostas insatisfeitas (2 ou menos sobre 5): %d"
+
+msgid "E.g. a customer name, all the users of a department, the service desk requesters."
+msgstr "Ex.: um nome de cliente, todos os usuários de um departamento, os solicitantes da central de serviços."
+
+msgid "E.g. annual satisfaction survey, complaint about a late delivery, thanks for the quick repair."
+msgstr "Ex.: pesquisa anual de satisfação, reclamação por uma entrega atrasada, agradecimento pelo reparo rápido."
+
+msgid "Entered manually"
+msgstr "Inserido manualmente"
+
+msgid "Feedback received"
+msgstr "Retorno recebido"
+
+msgid "Feedback to analyse, all dates"
+msgstr "Retornos a analisar, todas as datas"
+
+msgid "For a satisfaction survey. Leave empty for another type of feedback."
+msgstr "Para uma pesquisa de satisfação. Deixe em branco para outro tipo de retorno."
+
+msgid "Give a subject to the feedback."
+msgstr "Informe um assunto para o retorno."
+
+#, php-format
+msgid "GLPI ticket satisfaction surveys, last %d months"
+msgstr "Pesquisas de satisfação dos chamados do GLPI, últimos %d meses"
+
+msgid "ISO 9001, clause 9.1.2 (customer satisfaction)"
+msgstr "ISO 9001, cláusula 9.1.2 (satisfação do cliente)"
+
+#, php-format
+msgid "Last %d months"
+msgstr "Últimos %d meses"
+
+msgid "No satisfaction survey was sent for tickets over this period. Surveys are enabled per entity (Administration > Entities > Assistance > Configuring the satisfaction survey)."
+msgstr "Nenhuma pesquisa de satisfação foi enviada para chamados neste período. As pesquisas são ativadas por entidade (Administração > Entidades > Assistência > Configuração da pesquisa de satisfação)."
+
+msgid "No score"
+msgstr "Sem nota"
+
+#, php-format
+msgid "Open the ticket: %s"
+msgstr "Abrir o chamado: %s"
+
+msgid "Opens a prefilled survey: nothing is saved until you add it."
+msgstr "Abre uma pesquisa pré-preenchida: nada é salvo até que você a adicione."
+
+msgid "Optional: the GLPI ticket in which the customer expressed this feedback."
+msgstr "Opcional: o chamado do GLPI no qual o cliente expressou este retorno."
+
+msgid "Period of the indicators"
+msgstr "Período dos indicadores"
+
+msgid "Person in charge of the follow-up"
+msgstr "Responsável pelo acompanhamento"
+
+msgid "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
+msgstr "Pré-preenchido com os resultados das pesquisas de satisfação dos chamados do GLPI do período. Verifique-os e depois adicione a pesquisa para guardá-los como evidência."
+
+msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction."
+msgstr "Gestão da qualidade (ISO 9001): equipamentos de medição e sua calibração, produtos e serviços não conformes e as decisões tomadas sobre eles, satisfação do cliente."
+
+msgid "Questionnaires sent"
+msgstr "Questionários enviados"
+
+msgid "Read from GLPI for the tickets of your entities whose survey started in the period; scores are brought back to 5 by GLPI."
+msgstr "Lido do GLPI para os chamados das suas entidades cuja pesquisa começou no período; as notas são convertidas para 5 pelo GLPI."
+
+#, php-format
+msgid "Received on %s."
+msgstr "Recebido em %s."
+
+msgid "Record a customer feedback"
+msgstr "Registrar um retorno de cliente"
+
+msgid "Record each survey with its period, the number of questionnaires sent, of respondents and the average score out of 5, and each complaint, compliment or suggestion received. Analyse it and record the actions decided, then close it; a complaint is closed once the customer has received an answer. Create or link a nonconformity when a corrective action is needed. To keep the results of GLPI ticket surveys as evidence, use Record these results. Nothing is changed automatically."
+msgstr "Registre cada pesquisa com seu período, o número de questionários enviados, de respondentes e a nota média sobre 5, e cada reclamação, elogio ou sugestão recebido. Analise-o, anote as ações decididas e depois encerre-o; uma reclamação é encerrada quando o cliente recebeu uma resposta. Crie ou vincule uma não conformidade quando for necessária uma ação corretiva. Para guardar os resultados das pesquisas dos chamados do GLPI como evidência, use Registrar estes resultados. Nada muda automaticamente."
+
+msgid "Record these results"
+msgstr "Registrar estes resultados"
+
+msgid "Related ticket"
+msgstr "Chamado relacionado"
+
+msgid "Required to close a complaint."
+msgstr "Obrigatório para encerrar uma reclamação."
+
+msgid "Respondents"
+msgstr "Respondentes"
+
+msgid "Satisfaction survey"
+msgstr "Pesquisa de satisfação"
+
+msgid "Satisfaction surveys of GLPI tickets"
+msgstr "Pesquisas de satisfação dos chamados do GLPI"
+
+msgid "Satisfaction surveys, complaints and compliments, with indicators, including the satisfaction surveys of GLPI tickets."
+msgstr "Pesquisas de satisfação, reclamações e elogios, com indicadores, incluindo as pesquisas de satisfação dos chamados do GLPI."
+
+msgid "Satisfied (4 or more out of 5)"
+msgstr "Satisfeitos (4 ou mais sobre 5)"
+
+#, php-format
+msgid "Satisfied answers (4 or more out of 5): %d"
+msgstr "Respostas satisfeitas (4 ou mais sobre 5): %d"
+
+msgid "Service desk requesters"
+msgstr "Solicitantes da central de serviços"
+
+msgid "Shows how customers perceive the products and services delivered: satisfaction surveys, complaints, compliments and suggestions, their analysis and the actions decided, with indicators over a period. The satisfaction surveys of GLPI tickets are read directly, without entering them again."
+msgstr "Mostra como os clientes percebem os produtos e serviços fornecidos: pesquisas de satisfação, reclamações, elogios e sugestões, sua análise e as ações decididas, com indicadores sobre um período. As pesquisas de satisfação dos chamados do GLPI são lidas diretamente, sem redigitação."
+
+msgid "Start of the period covered"
+msgstr "Início do período coberto"
+
+msgid "Survey results"
+msgstr "Resultados da pesquisa"
+
+msgid "Surveys sent"
+msgstr "Pesquisas enviadas"
+
+msgid "the analysis and the actions decided"
+msgstr "a análise e as ações decididas"
+
+msgid "The answer cannot precede the feedback."
+msgstr "A resposta não pode ser anterior ao retorno."
+
+#, php-format
+msgid "The average score must be between 0 and %d."
+msgstr "A nota média deve estar entre 0 e %d."
+
+msgid "The date of the answer cannot be in the future."
+msgstr "A data da resposta não pode estar no futuro."
+
+msgid "the date of the answer to the customer"
+msgstr "a data da resposta ao cliente"
+
+msgid "The date of the feedback cannot be in the future."
+msgstr "A data do retorno não pode estar no futuro."
+
+msgid "The period covered cannot start after the date of the feedback."
+msgstr "O período coberto não pode começar depois da data do retorno."
+
+msgid "There cannot be more respondents than questionnaires sent."
+msgstr "Não pode haver mais respondentes do que questionários enviados."
+
+msgid "These figures require the Statistics right of GLPI (Administration > Profiles > Assistance)."
+msgstr "Estes números exigem o direito Estatísticas do GLPI (Administração > Perfis > Assistência)."
+
+msgid "To analyse"
+msgstr "A analisar"
+
+msgid "To analyse: just received. Analysed: the analysis is recorded and the actions are in progress. Closed: treated. The status never changes by itself."
+msgstr "A analisar: acabou de chegar. Analisado: a análise está registrada e as ações estão em andamento. Encerrado: tratado. O status nunca muda sozinho."
+
+msgid "Type of feedback"
+msgstr "Tipo de retorno"
+
+msgid "Weighted by the number of respondents of each survey."
+msgstr "Ponderada pelo número de respondentes de cada pesquisa."
+
+msgid "What the customer said, in their words when possible."
+msgstr "O que o cliente disse, com as palavras dele se possível."
+
+msgid "What the feedback teaches, the causes found, the actions decided and who carries them out."
+msgstr "O que o retorno ensina, as causas encontradas, as ações decididas e quem as conduz."

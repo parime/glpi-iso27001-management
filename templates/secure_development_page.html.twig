@@ -65,6 +65,16 @@
       </div>
    </div>
 
+   {# Issue #1446 : licences des composants des SBOM face aux règles de l'organisation. #}
+   {% if sbom_licenses is defined and sbom_licenses is not null and sbom_licenses.products > 0 %}
+      <div class="card mb-3" id="grc-sd-sbom-licenses">
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-license me-1" aria-hidden="true"></i>{{ __('Licences of SBOM components', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            {% include '@grcmanager/_sbom_license_evidence.html.twig' with {evidence: sbom_licenses} only %}
+         </div>
+      </div>
+   {% endif %}
+
    <div class="card mb-3">
       <div class="card-header">
          <h2 class="card-title h3"><i class="ti ti-apps me-1"></i>{{ __('Register of applications developed or maintained in-house', 'grcmanager') }}</h2>
