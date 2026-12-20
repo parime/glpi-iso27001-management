@@ -123,7 +123,7 @@ final class VexRules
      * récente (ordre des déclarations, la dernière gagne).
      *
      * @param list<array<string, mixed>> $statements déclarations de l'application, plus anciennes d'abord
-     * @param array<string, string> $component bom_ref, purl et name
+     * @param array<string, string> $component bom_ref, purl, name et cpe (facultative)
      * @return array<string, mixed>|null
      */
     public static function statementFor(
@@ -137,6 +137,8 @@ final class VexRules
             (string) ($component['purl'] ?? ''),
             (string) ($component['name'] ?? ''),
             self::purlWithoutVersion((string) ($component['purl'] ?? '')),
+            // Issue #1443 : composant désigné par sa CPE (VEX CSAF d'un fournisseur).
+            (string) ($component['cpe'] ?? ''),
         ], static fn (string $key): bool => $key !== '');
         $best = null;
         $bestScore = -1;
