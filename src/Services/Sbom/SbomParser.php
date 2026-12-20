@@ -112,7 +112,8 @@ final class SbomParser
      * par l'outil d'analyse) et leur analyse VEX éventuelle sont lues aussi.
      *
      * @return array{error: string, format: string, spec_version: string, name: string,
-     *     components: list<array<string, string>>, vulnerabilities: list<array<string, mixed>>}
+     *     product: array<string, string>, components: list<array<string, string>>,
+     *     vulnerabilities: list<array<string, mixed>>}
      */
     public static function parseSbom(string $content): array
     {
@@ -136,7 +137,8 @@ final class SbomParser
      * Seules les vulnérabilités qui portent un statut sont gardées.
      *
      * @return array{error: string, format: string, spec_version: string, name: string,
-     *     components: list<array<string, string>>, vulnerabilities: list<array<string, mixed>>}
+     *     product: array<string, string>, components: list<array<string, string>>,
+     *     vulnerabilities: list<array<string, mixed>>}
      */
     public static function parseVex(string $content): array
     {
@@ -208,7 +210,8 @@ final class SbomParser
     /**
      * @param array<mixed> $data
      * @return array{error: string, format: string, spec_version: string, name: string,
-     *     components: list<array<string, string>>, vulnerabilities: list<array<string, mixed>>}
+     *     product: array<string, string>, components: list<array<string, string>>,
+     *     vulnerabilities: list<array<string, mixed>>}
      */
     private static function cycloneDx(array $data): array
     {
@@ -355,7 +358,8 @@ final class SbomParser
     /**
      * @param array<mixed> $data
      * @return array{error: string, format: string, spec_version: string, name: string,
-     *     components: list<array<string, string>>, vulnerabilities: list<array<string, mixed>>}
+     *     product: array<string, string>, components: list<array<string, string>>,
+     *     vulnerabilities: list<array<string, mixed>>}
      */
     private static function spdx(array $data): array
     {
@@ -448,7 +452,8 @@ final class SbomParser
     /**
      * @param array<mixed> $data
      * @return array{error: string, format: string, spec_version: string, name: string,
-     *     components: list<array<string, string>>, vulnerabilities: list<array<string, mixed>>}
+     *     product: array<string, string>, components: list<array<string, string>>,
+     *     vulnerabilities: list<array<string, mixed>>}
      */
     private static function openVex(array $data): array
     {
