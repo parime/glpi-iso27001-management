@@ -95,7 +95,7 @@
                <table class="table table-sm table-hover align-middle">
                   <thead>
                      <tr>
-                        <th scope="col">{{ __('Business process category', 'grcmanager') }}</th>
+                        <th scope="col">{{ _n('Business process category', 'Business process categories', 1, 'grcmanager') }}</th>
                         <th scope="col" class="text-end">{{ __('Assets concerned', 'grcmanager') }}</th>
                         <th scope="col" class="text-end">{{ __('Recent backup', 'grcmanager') }}</th>
                         {% for code, info in infos %}

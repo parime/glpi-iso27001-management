@@ -43,6 +43,7 @@ Namespace: `GlpiPlugin\Grcmanager\`. All these classes extend `CommonDBTM`.
 | `Control` | Security controls (SoA) | `plugin_grcmanager_control` |
 | `ControlTest` | Effectiveness tests of a control | `plugin_grcmanager_control` (follows the control) |
 | `BusinessProcess` | Business processes, BIA, recovery objectives | `plugin_grcmanager_continuity` |
+| `BusinessProcessCategory` | Business process categories (GLPI dropdown, common to all entities) | `plugin_grcmanager_continuity` |
 | `ComplianceObligation` | Compliance obligations | `plugin_grcmanager_organisation` |
 | `Objective` | Information security objectives (ISO 27001 6.2) | `plugin_grcmanager_improvement` |
 
@@ -66,7 +67,8 @@ Read from `$item->fields` after the right check on the object.
 | `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level` |
 | `Control` | `id`, `code` |
 | `ControlTest` | `id`, `plugin_grcmanager_controls_id`, `test_date`, `result` |
-| `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
+| `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `plugin_grcmanager_businessprocesscategories_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
+| `BusinessProcessCategory` | `id`, `name`, `comment` |
 | `ComplianceObligation` | `id`, `entities_id`, `title` |
 | `Objective` | `id`, `entities_id`, `title` |
 
@@ -98,10 +100,12 @@ After `$process->can($id, READ)` on a `BusinessProcess`:
 
 All three are integers in **hours**. `0` means "not set".
 
-**Process type or category**: none exists today. To group processes, two stable fields are
-available: `businesscriticities_id` (business criticality, GLPI's native `BusinessCriticity`
-dropdown) and `groups_id` (responsible department, GLPI `Group`). If a process category is added,
-it will be announced in the CHANGELOG and added to this page.
+**Process category** (since issue #1644): `plugin_grcmanager_businessprocesscategories_id` is the identifier of the
+process's `BusinessProcessCategory`, `0` when the process has no category. Read the category name
+with `BusinessProcessCategory::canView()` then `$category->getFromDB($id)`; the categories are
+common to all entities. Processes can also be grouped by `businesscriticities_id` (business
+criticality, GLPI's native `BusinessCriticity` dropdown) and `groups_id` (responsible department,
+GLPI `Group`).
 
 ## Backup coverage of an asset
 
@@ -135,7 +139,7 @@ backup run.
 Everything not on this page, in particular:
 
 - table names and link tables (for example control-risk links: use `Control::getLinkedRisks()`);
-- the other columns and the other enumerations (statuses, treatments, categories);
+- the other columns and the other enumerations (statuses, treatments, risk categories);
 - the rows of `BackupCoverage::assetRow()`, `BackupCoverage::pageData()` and
   `BusinessProcessRecovery::forItem()`, built for display (translated labels, keys that follow the
   screen);

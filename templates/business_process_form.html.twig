@@ -35,7 +35,7 @@
       'add_field_html': hints.hint(__('Same list as the business criticality of assets (financial information).', 'grcmanager')),
    }) }}
    {# Issue #1644 : catégorie facultative, pour regrouper les processus (liste réglée dans la configuration du plugin). #}
-   {{ fields.dropdownField('GlpiPlugin\\Grcmanager\\BusinessProcessCategory', 'plugin_grcmanager_businessprocesscategories_id', item.fields['plugin_grcmanager_businessprocesscategories_id'] ?? 0, __('Business process category', 'grcmanager'), {
+   {{ fields.dropdownField('GlpiPlugin\\Grcmanager\\BusinessProcessCategory', 'plugin_grcmanager_businessprocesscategories_id', item.fields['plugin_grcmanager_businessprocesscategories_id'] ?? 0, _n('Business process category', 'Business process categories', 1, 'grcmanager'), {
       'add_field_html': hints.hint(__('Optional. Groups the processes in the business continuity plan and the backup coverage. The list is set in Setup > Plugins > GRC Manager, "Risks and incidents" tab.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('mtpd_hours', item.fields['mtpd_hours'], durations, __('MTPD', 'grcmanager'), {
