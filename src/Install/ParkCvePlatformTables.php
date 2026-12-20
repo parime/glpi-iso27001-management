@@ -38,10 +38,10 @@ final class ParkCvePlatformTables implements FeatureTables
     {
         global $DB;
 
-        // Les migrations des FeatureTables passent par ordre alphabétique : celle-ci avant
-        // ParkCveSourcesTables, qui ajoute la colonne `origin` placée devant `platforms`. Sur une
-        // base antérieure aux deux, `origin` doit exister d'abord (sinon « Unknown column origin ») ;
-        // l'appel est sans effet quand la colonne existe déjà.
+        // Les migrations des FeatureTables passent par ordre alphabÃ©tique : celle-ci avant
+        // ParkCveSourcesTables, qui ajoute la colonne `origin` placÃ©e devant `platforms`. Sur une
+        // base antÃ©rieure aux deux, `origin` doit exister d'abord (sinon Â« Unknown column origin Â») ;
+        // l'appel est sans effet quand la colonne existe dÃ©jÃ .
         ParkCveSourcesTables::migrate($migration);
 
         if (

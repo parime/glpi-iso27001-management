@@ -203,6 +203,6 @@ parameters:
         # which extend GLPI core classes (CommonDBTM, CommonITILObject...).
         - src/Compat/GlpiVersion.php
         - src/Compat/Http.php
-        # Issue #1668 : jeton CSRF par Session de GLPI (analysé par phpstan.glpi.neon).
+        # Issue #1668 : jeton CSRF par Session de GLPI (analysÃ© par phpstan.glpi.neon).
         - src/Compat/Csrf.php
         - src/Compat/Base

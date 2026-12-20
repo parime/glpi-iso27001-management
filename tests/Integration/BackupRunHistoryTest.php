@@ -37,9 +37,9 @@ final class BackupRunHistoryTest extends GrcmanagerIntegrationTestCase
     private string $suffix;
 
     /**
-     * Instant de référence, fixé une fois par test : l'heure de la session GLPI, comme le code
-     * (Session::getCurrentTime()). Rejouer un même export doit produire exactement les mêmes dates,
-     * même si une seconde s'écoule entre deux imports (#1668).
+     * Instant de rÃ©fÃ©rence, fixÃ© une fois par test : l'heure de la session GLPI, comme le code
+     * (Session::getCurrentTime()). Rejouer un mÃªme export doit produire exactement les mÃªmes dates,
+     * mÃªme si une seconde s'Ã©coule entre deux imports (#1668).
      */
     private int $now;
 
