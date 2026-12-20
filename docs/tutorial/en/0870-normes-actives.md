@@ -41,6 +41,17 @@ the items linked to the standard; they are placed on the overview, one row per a
 Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
 nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
 deactivating it removes nothing from your dashboard: its cards are only hidden.
+
+Without ISO/IEC 27001, the steering screens also speak of the management system: the dashboard is
+called **GRC Manager - Overview** and its cards **Management system consistency gaps** and
+**Management system objectives by status**; the page and PDF report of the **Management system
+consistency checks**; on the **Maturity score** page, the components **Applicable controls
+implemented** and **Management system requirements (clauses 4 to 10) met** and the chart **Control
+implementation by theme**; the management review preparatory file (PDF) and the context report
+(columns **Effect on the management system**, **Requirements retained by the management system**,
+**Links with the management system**). The effectiveness test reminders and the escalation of
+automated tests warn the **group with access to all audits** instead of the **CISO group**. The
+dashboard takes its new name when you save the active standards, unless you renamed it yourself.
 In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
 its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
 It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom

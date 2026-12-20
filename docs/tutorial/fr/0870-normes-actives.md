@@ -44,6 +44,18 @@ rangée par norme active. Les cartes de la Déclaration d'applicabilité ne sont
 ISO/IEC 27001 est active. Les cartes communes (risques, non-conformités, actions, audits) restent
 toujours. Activer une norme ajoute ses cartes à une place libre ; la désactiver ne retire rien de
 votre tableau de bord : ses cartes sont seulement masquées.
+
+Sans ISO/IEC 27001, les écrans de pilotage parlent aussi du système de management : le tableau de
+bord s'appelle **GRC Manager - Vue d'ensemble** et ses cartes **Écarts de cohérence du système de
+management** et **Objectifs du système de management par statut** ; la page et le rapport PDF des
+**Contrôles de cohérence du système de management** ; sur la page **Score de maturité**, les
+composantes **Mesures applicables mises en œuvre** et **Exigences du système de management
+(articles 4 à 10) conformes** et le graphique **Mise en œuvre des mesures par thème** ; le dossier
+de revue de direction (PDF) et le rapport du contexte (colonnes **Effet sur le système de
+management**, **Exigences retenues par le système de management**, **Liens avec le système de
+management**). Les rappels des tests d'efficacité et l'escalade des tests automatisés préviennent
+le **groupe d'accès à tous les audits** au lieu du **groupe RSSI**. Le tableau de bord prend son
+nouveau nom quand vous enregistrez les normes actives, sauf si vous l'avez renommé vous-même.
 Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
 d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
 **Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
