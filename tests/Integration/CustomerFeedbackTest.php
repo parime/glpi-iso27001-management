@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\CustomerFeedback;
 use GlpiPlugin\Grcmanager\Feature\CustomerFeedbackFeature;
 use GlpiPlugin\Grcmanager\Install\CustomerFeedbackTables;
 use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Quality\CustomerFeedbackRules as Rules;
@@ -51,6 +52,8 @@ final class CustomerFeedbackTest extends GrcmanagerIntegrationTestCase
         parent::setUp();
         $this->session = $_SESSION;
         ActiveStandards::reset();
+        // Pages des rubriques en cache : calculées ici avec ISO 9001 active, vidées à la fin.
+        Sections::reset();
         $this->assertTrue(ActiveStandards::save([StandardRules::ISO27001, StandardRules::ISO9001]));
         $this->grant([]);
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
@@ -62,6 +65,7 @@ final class CustomerFeedbackTest extends GrcmanagerIntegrationTestCase
         parent::tearDown();
         ActiveStandards::reset();
         ItemStandard::reset();
+        Sections::reset();
     }
 
     /** @param array<string, int> $override */
