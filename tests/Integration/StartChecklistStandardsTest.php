@@ -35,19 +35,18 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  */
 final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
 {
-    /** @var array<string, mixed> */
-    private array $post = [];
+    use SettingsBlockSession;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->post = $_POST;
+        $this->openBlockSession();
         ActiveStandards::reset();
     }
 
     protected function tearDown(): void
     {
-        $_POST = $this->post;
+        $this->closeBlockSession();
         parent::tearDown();
         ActiveStandards::reset();
     }
