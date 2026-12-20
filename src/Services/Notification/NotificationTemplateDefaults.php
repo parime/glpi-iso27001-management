@@ -556,8 +556,8 @@ final class NotificationTemplateDefaults
             ],
             // Issue #1637 : sauvegarde attendue (profil de sauvegarde, #1646) non arrivée.
             'backup_overdue' => [
-                BackupAlert::class, BackupAlert::EVENT, 'Expected backup missing',
-                $sentByTask . 'the last successful backup of an asset is older than its backup profile allows.',
+                // Nom repris du code (événement de NotificationTargetBackupAlert).
+                BackupAlert::class, BackupAlert::EVENT, 'Expected backup missing', '',
                 [NotificationTargetBackupAlert::TARGET_CISO_GROUP],
                 'Sauvegarde attendue non arrivée', '',
             ],
