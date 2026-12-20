@@ -43,6 +43,8 @@ use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
  * @phpstan-type HostRow array{host: string, ip: string, job: string, last_success: ?string,
  *     last_attempt: ?string, last_result: string, computers_id: int}
  * @phpstan-type JobRow array{name: string, type: string, last_run: ?string, last_result: string, objects: int}
+ * @phpstan-type RunRow array{host: string, ip: string, computers_id: int, job: string, run_date: string,
+ *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}
  */
 final class VeeamClient
 {
@@ -172,11 +174,12 @@ final class VeeamClient
     /**
      * Lit les points de restauration récents et l'état des travaux.
      *
-     * @return array{hosts: list<HostRow>, jobs: list<JobRow>, points: int, complete: bool, error: string}
+     * @return array{hosts: list<HostRow>, jobs: list<JobRow>, runs: list<RunRow>, points: int, complete: bool,
+     *     error: string}
      */
     public function fetch(string $now, int $maxPages = self::MAX_PAGES): array
     {
-        $out = ['hosts' => [], 'jobs' => [], 'points' => 0, 'complete' => false, 'error' => ''];
+        $out = ['hosts' => [], 'jobs' => [], 'runs' => [], 'points' => 0, 'complete' => false, 'error' => ''];
         if ($this->baseUrl === '' || trim($this->username) === '' || $this->password === '') {
             return ['error' => self::ERROR_CONFIG] + $out;
         }
@@ -201,6 +204,7 @@ final class VeeamClient
         return [
             'hosts'    => self::hostRows($points['items']),
             'jobs'     => self::jobRows($jobs['items']),
+            'runs'     => self::runRows($points['items']),
             'points'   => count($points['items']),
             'complete' => true,
             'error'    => '',
@@ -357,6 +361,42 @@ final class VeeamClient
         }
 
         return array_values($hosts);
+    }
+
+    /**
+     * Issue #1637 : une exécution réussie par point de restauration (nom de la machine et date de
+     * création, seuls champs lus, comme hostRows()). Le point de restauration documenté (« Get All
+     * Restore Points », https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/Restore-Points)
+     * ne donne ni durée ni taille : elles restent vides.
+     *
+     * @param list<array<string, mixed>> $items
+     * @return list<RunRow>
+     */
+    public static function runRows(array $items): array
+    {
+        $runs = [];
+        foreach ($items as $item) {
+            $name = is_string($item['name'] ?? null) ? mb_substr(trim($item['name']), 0, 255) : '';
+            $created = is_string($item['creationTime'] ?? null)
+                ? EdrCsvImport::parseDate($item['creationTime'])
+                : null;
+            if ($name === '' || $created === null) {
+                continue;
+            }
+            $runs[] = [
+                'host'             => $name,
+                'ip'               => '',
+                'computers_id'     => 0,
+                'job'              => '',
+                'run_date'         => $created,
+                'started_at'       => null,
+                'duration_seconds' => null,
+                'result'           => BackupCoverageRules::RESULT_SUCCESS,
+                'size_bytes'       => null,
+            ];
+        }
+
+        return $runs;
     }
 
     /**

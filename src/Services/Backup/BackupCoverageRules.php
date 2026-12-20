@@ -137,7 +137,9 @@ final class BackupCoverageRules
     /**
      * Réglages relus d'une valeur stockée ou soumise : bornes et valeurs par défaut.
      *
-     * @return array{scope: string, max_age_hours: int, restore_months: int}
+     * Issue #1637 : durée de conservation de l'historique des exécutions (history_days).
+     *
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int}
      */
     public static function normalizeSettings(mixed $raw): array
     {
@@ -154,6 +156,7 @@ final class BackupCoverageRules
             'restore_months' => is_numeric($months)
                 ? max(1, min(self::MAX_RESTORE_MONTHS, (int) $months))
                 : self::DEFAULT_RESTORE_MONTHS,
+            'history_days'   => BackupRunRules::normalizeHistoryDays($raw['history_days'] ?? null),
         ];
     }
 
@@ -351,15 +354,20 @@ final class BackupCoverageRules
      * exécution réussie (ou de résultat inconnu) compte comme réussite. Issue #1452 : une colonne
      * « computers_id » facultative identifie l'ordinateur GLPI (entier positif, sinon 0) ; une ligne
      * qui n'a que cet identifiant est gardée, et les lignes du même ordinateur sont fusionnées.
+     * Issue #1637 : chaque ligne donne aussi ses exécutions datées (« runs », non fusionnées), avec
+     * début, durée et taille quand l'export les fournit (BackupRunRules).
      *
      * @return array{rows: list<array{host: string, ip: string, job: string, last_success: ?string,
-     *     last_attempt: ?string, last_result: string, computers_id: int}>, errors: list<string>, truncated: bool}
+     *     last_attempt: ?string, last_result: string, computers_id: int}>, errors: list<string>, truncated: bool,
+     *     runs: list<array{host: string, ip: string, computers_id: int, job: string, run_date: string,
+     *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}>}
      */
     public static function parseCsv(string $raw, string $timezone = 'UTC'): array
     {
         $parsed = EdrCsvImport::parse($raw);
         $mapping = [];
-        foreach (self::FIELDS as $field => $aliases) {
+        // Colonnes de l'historique (#1637) après les autres : « début » ne prend pas la date d'exécution.
+        foreach (self::FIELDS + BackupRunRules::FIELDS as $field => $aliases) {
             foreach ($aliases as $alias) {
                 foreach ($parsed['headers'] as $index => $header) {
                     if (!in_array($index, $mapping, true) && self::normalizeHeader($header) === $alias) {
@@ -370,14 +378,15 @@ final class BackupCoverageRules
             }
         }
         if (!isset($mapping['host']) && !isset($mapping['ip']) && !isset($mapping['computers_id'])) {
-            return ['rows' => [], 'errors' => ['missing_host'], 'truncated' => false];
+            return ['rows' => [], 'errors' => ['missing_host'], 'truncated' => false, 'runs' => []];
         }
         if (!isset($mapping['last_success']) && !isset($mapping['date'])) {
-            return ['rows' => [], 'errors' => ['missing_date'], 'truncated' => false];
+            return ['rows' => [], 'errors' => ['missing_date'], 'truncated' => false, 'runs' => []];
         }
         $get = static fn (array $row, string $field): string
             => isset($mapping[$field]) ? trim((string) ($row[$mapping[$field]] ?? '')) : '';
         $hosts = [];
+        $runs = [];
         foreach ($parsed['rows'] as $row) {
             $host = mb_substr($get($row, 'host'), 0, 255);
             $ip = mb_substr($get($row, 'ip'), 0, 64);
@@ -401,10 +410,24 @@ final class BackupCoverageRules
                 $attempt = $result === self::RESULT_FAILED ? null : $lastSuccess;
             }
             $key = $computerId > 0 ? '#' . $computerId : mb_strtolower($host) . '|' . $ip;
+            $job = mb_substr($get($row, 'job'), 0, 255);
+            $started = $get($row, 'started');
+            array_push($runs, ...BackupRunRules::fromRow(
+                $host,
+                $ip,
+                $computerId,
+                $job,
+                $attempt,
+                $lastSuccess,
+                $result,
+                $started !== '' ? EdrCsvImport::parseDate($started, $timezone) : null,
+                BackupRunRules::parseDuration($get($row, 'duration')),
+                BackupRunRules::parseSize($get($row, 'size'))
+            ));
             $hosts[$key] = self::merge($hosts[$key] ?? null, [
                 'host'         => $host,
                 'ip'           => $ip,
-                'job'          => mb_substr($get($row, 'job'), 0, 255),
+                'job'          => $job,
                 'last_success' => $lastSuccess,
                 'last_attempt' => $attempt,
                 'last_result'  => $result,
@@ -412,7 +435,7 @@ final class BackupCoverageRules
             ]);
         }
 
-        return ['rows' => array_values($hosts), 'errors' => [], 'truncated' => $parsed['truncated']];
+        return ['rows' => array_values($hosts), 'errors' => [], 'truncated' => $parsed['truncated'], 'runs' => $runs];
     }
 
     /**

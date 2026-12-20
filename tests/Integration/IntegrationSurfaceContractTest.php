@@ -82,11 +82,17 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         [Control::class, 'getLinkedRisks', 'int', 'array'],
         [ControlTest::class, 'getForControl', 'int', 'array'],
         [BackupCoverage::class, 'assetBackupStatus', CommonDBTM::class, 'array'],
+        [BackupCoverage::class, 'assetBackupRuns', CommonDBTM::class, 'array'],
     ];
 
     private const BACKUP_KEYS = [
         'status', 'rpo_met', 'last_success', 'last_attempt', 'last_result', 'allowed_hours', 'limit_origin',
         'restore', 'restore_date',
+    ];
+
+    /** Issue #1637 : clés d'une exécution de l'historique des sauvegardes. */
+    private const RUN_KEYS = [
+        'date', 'started_at', 'duration_seconds', 'result', 'size_bytes', 'source', 'origin', 'job',
     ];
 
     /** @var array<string, mixed> */
@@ -335,5 +341,46 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
         BackupCoverage::reset();
         $this->assertNull(BackupCoverage::assetBackupStatus($visible), 'Sans le droit de la rubrique des actifs.');
+    }
+
+    public function testAssetBackupRunsAppliesTheRightsItself(): void
+    {
+        $entity = $this->createTestEntity(0, 'PhpUnitDemo Contrat historique ' . random_int(1000, 9999));
+        $_SESSION['glpiactiveentities'] = [$entity];
+        $_SESSION['glpiactiveentities_string'] = (string) $entity;
+        $_SESSION['glpiactive_entity'] = $entity;
+        $name = 'phpunit-1637-srv-' . random_int(1000, 9999);
+        $visible = new \Computer();
+        $visible->getFromDB((int) $visible->add(['name' => $name, 'entities_id' => $entity]));
+        $this->assertSame([], BackupCoverage::assetBackupRuns($visible), 'Aucune exécution connue.');
+
+        $start = date('Y-m-d H:i:s', time() - 5 * 3600);
+        $end = date('Y-m-d H:i:s', time() - 4 * 3600);
+        $result = BackupCoverage::import('other', "host;start time;end time;status;size\n"
+            . $name . ';' . $start . ';' . $end . ";Success;1024\n");
+        $this->assertSame([], $result['errors']);
+
+        $runs = BackupCoverage::assetBackupRuns($visible);
+        $this->assertNotNull($runs);
+        $this->assertCount(1, $runs);
+        $this->assertSame(self::RUN_KEYS, array_keys($runs[0]));
+        $this->assertSame($end, $runs[0]['date']);
+        $this->assertSame($start, $runs[0]['started_at']);
+        $this->assertSame(3600, $runs[0]['duration_seconds']);
+        $this->assertSame(Rules::RESULT_SUCCESS, $runs[0]['result']);
+        $this->assertSame(1024, $runs[0]['size_bytes']);
+        $this->assertSame('other', $runs[0]['source']);
+        $this->assertSame('csv', $runs[0]['origin']);
+        $this->assertNull(BackupCoverage::assetBackupRuns(new \Computer()), 'Objet vide.');
+
+        foreach (self::PAGES as $path) {
+            foreach (self::RUN_KEYS as $key) {
+                $this->assertStringContainsString('| `' . $key . '` |', self::page($path), $key . self::hint($path));
+            }
+        }
+
+        $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
+        BackupCoverage::reset();
+        $this->assertNull(BackupCoverage::assetBackupRuns($visible), 'Sans le droit de la rubrique des actifs.');
     }
 }

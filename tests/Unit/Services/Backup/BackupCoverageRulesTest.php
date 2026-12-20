@@ -39,12 +39,20 @@ final class BackupCoverageRulesTest extends TestCase
     public function testSettingsAreBoundedWithDefaults(): void
     {
         self::assertSame(
-            ['scope' => Rules::SCOPE_CRITICAL_SERVERS, 'max_age_hours' => 48, 'restore_months' => 12],
+            [
+                'scope' => Rules::SCOPE_CRITICAL_SERVERS, 'max_age_hours' => 48, 'restore_months' => 12,
+                'history_days' => 365,
+            ],
             Rules::normalizeSettings(null)
         );
         self::assertSame(
-            ['scope' => Rules::SCOPE_ALL, 'max_age_hours' => Rules::MAX_AGE_HOURS, 'restore_months' => 1],
-            Rules::normalizeSettings(['scope' => 'all', 'max_age_hours' => 999999, 'restore_months' => -4])
+            [
+                'scope' => Rules::SCOPE_ALL, 'max_age_hours' => Rules::MAX_AGE_HOURS, 'restore_months' => 1,
+                'history_days' => 30,
+            ],
+            Rules::normalizeSettings([
+                'scope' => 'all', 'max_age_hours' => 999999, 'restore_months' => -4, 'history_days' => '2',
+            ])
         );
         self::assertSame(Rules::SCOPE_CRITICAL_SERVERS, Rules::normalizeSettings(['scope' => '<b>'])['scope']);
     }

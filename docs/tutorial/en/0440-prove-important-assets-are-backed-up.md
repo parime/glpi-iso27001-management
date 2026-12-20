@@ -45,6 +45,15 @@ GLPI. You need the plugin right and the native right to read computers.
    comes from, and the last restore test taken from the recovery exercises: record the test on the
    process ("Recovery strategy" tab), naming the asset tested. Backed up machines that GLPI does not
    know are listed apart.
-6. On controls A.8.13 and A.5.30, the "Backup coverage" box shows the rate of recent backups, the
+6. Under the backup tool of an asset, the **Run history** link lists every backup run imported for
+   it, most recent first: date, result (coloured badge), duration and size when the file gives them
+   (columns such as `start time`, `end time`, `duration`, `size` or `transferred`), tool and job.
+   Each import (file, watched folder or reading of Veeam) adds its runs and keeps the previous ones;
+   importing the same file again adds nothing. The state of the asset and the risk indicator still
+   come from the last known backup. The history is kept 365 days by default: change **Keep the run
+   history (days)** in the same settings frame as in step 2; older runs are deleted after each import
+   and by the automatic action `backupcoverageimport`. **Delete the import** removes the latest
+   results of a tool, not the history. The history follows the same rights as the page.
+7. On controls A.8.13 and A.5.30, the "Backup coverage" box shows the rate of recent backups, the
    critical assets without a recent backup, the failures and the critical assets without a recent
    restore test. Risk indicators offer the source "Critical assets without a recent backup (%)".

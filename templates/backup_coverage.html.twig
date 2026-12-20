@@ -89,7 +89,7 @@
          <h2 class="card-title h3"><i class="ti ti-adjustments me-2"></i>{{ __('Which assets must be backed up, and how often?', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
-         <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ scopes[settings.scope] }} · {{ __('Maximum age without RPO: %s', 'grcmanager')|format(max_age_label) }} · {{ _n('Restore test expected every %d month', 'Restore test expected every %d months', settings.restore_months, 'grcmanager')|format(settings.restore_months) }}</p>
+         <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ scopes[settings.scope] }} · {{ __('Maximum age without RPO: %s', 'grcmanager')|format(max_age_label) }} · {{ _n('Restore test expected every %d month', 'Restore test expected every %d months', settings.restore_months, 'grcmanager')|format(settings.restore_months) }} · {{ _n('History kept %d day', 'History kept %d days', settings.history_days, 'grcmanager')|format(settings.history_days) }}</p>
          <p class="text-muted small">{{ __('The maximum age of the last successful backup is the smallest RPO among the asset (C/I/A classification tab) and the business processes that use it. Without any RPO, the default maximum age applies. An asset is critical when one axis of its classification is high, or when a network flow publishes it on the Internet.', 'grcmanager') }}</p>
          <a class="btn btn-outline-secondary" href="{{ settings_url }}"><i class="ti ti-settings me-1"></i>{{ __('Change the settings', 'grcmanager') }}</a>
       </div>
@@ -138,6 +138,7 @@
             <li>{{ __('Commvault: report of the clients with their last successful backup (Client, Last successful backup).', 'grcmanager') }}</li>
             <li>{{ __('Proxmox Backup Server: list of the snapshots of a datastore (backup-id, backup-time), for example "proxmox-backup-client snapshot list --output-format json" converted to CSV.', 'grcmanager') }}</li>
             <li>{{ __('Recognized columns: host (or hostname, vm, device, client, backup-id), ip, job, last success (or last backup, backup-time), date of the run (or end time) and result (or status). A file with one line per run is accepted: the most recent run of each machine counts.', 'grcmanager') }}</li>
+            <li>{{ __('Run history: each import also keeps one line per run (start time, duration and size when the file has them, for example start time, duration, size or transferred). Importing the same file again adds nothing.', 'grcmanager') }}</li>
          </ul>
          {% if sources is not empty %}
             <div class="table-responsive">
@@ -277,7 +278,9 @@
                         {% if row.age_label is not empty %}<div class="text-muted">{{ __('%s ago', 'grcmanager')|format(row.age_label) }}</div>{% endif %}
                      </td>
                      <td class="small">{{ row.allowed_label }}<div class="text-muted">{{ limit_labels[row.limit_origin] }}</div></td>
-                     <td class="small">{{ row.sources|join(', ') }}{% if row.job is not empty %}<div class="text-muted">{{ row.job }}</div>{% endif %}</td>
+                     <td class="small">{{ row.sources|join(', ') }}{% if row.job is not empty %}<div class="text-muted">{{ row.job }}</div>{% endif %}
+                        {% if row.history_url is not empty %}<div><a href="{{ row.history_url }}" class="grc-backup-history-link"><i class="ti ti-history me-1"></i>{{ __('Run history', 'grcmanager') }}</a></div>{% endif %}
+                     </td>
                      <td class="small">
                         <span class="badge bg-{{ rest.color }}-subtle text-{{ rest.color }}-emphasis"><i class="{{ rest.icon }} me-1"></i>{{ rest.label }}</span>
                         {% if row.restore_label is not empty %}
