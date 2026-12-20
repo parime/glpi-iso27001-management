@@ -29,15 +29,6 @@ msgstr "Archivo CycloneDX (JSON o XML) o SPDX (JSON)"
 msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
 msgstr "Archivo CycloneDX VEX (JSON o XML), OpenVEX o CSAF VEX"
 
-msgid "ISO/IEC 27001, controls A.5.19 to A.5.22 (supplier relationships) and A.8.8"
-msgstr "ISO/IEC 27001, controles A.5.19 a A.5.22 (relaciones con proveedores) y A.8.8"
-
-msgid "Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, check that it is linked to the right software, then import its VEX document (CycloneDX, OpenVEX or CSAF). Importing the same product and version again replaces the previous file. Nothing is sent outside GLPI."
-msgstr "Importe el archivo CycloneDX (JSON o XML) o SPDX recibido del proveedor, compruebe que está vinculado al software correcto y luego importe su documento VEX (CycloneDX, OpenVEX o CSAF). Volver a importar el mismo producto y versión sustituye el archivo anterior. No se envía nada fuera de GLPI."
-
-msgid "Keeps the software bills of materials (SBOM) and the VEX documents this supplier sends for its products, matches each product with a software of your inventory, and shows which vulnerabilities of its components the supplier says affect you or not."
-msgstr "Conserva las listas de materiales de software (SBOM) y los documentos VEX que este proveedor envía para sus productos, relaciona cada producto con un software de su inventario y muestra qué vulnerabilidades de sus componentes le afectan o no según el proveedor."
-
 msgid "Last SBOM received on %s."
 msgstr "Último SBOM recibido el %s."
 

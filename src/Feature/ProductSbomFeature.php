@@ -23,7 +23,7 @@ use GlpiPlugin\Grcmanager\ProductSbom;
 
 /**
  * Issue #869 : aide de l'onglet « SBOM et VEX » des applications et preuves des mesures A.5.21,
- * A.8.8 et A.8.28. Issue #1443 : aide du même onglet sur la fiche d'un fournisseur.
+ * A.8.8 et A.8.28.
  */
 final class ProductSbomFeature implements ControlEvidenceProvider, PageHelpProvider
 {
@@ -47,26 +47,6 @@ final class ProductSbomFeature implements ControlEvidenceProvider, PageHelpProvi
                 ),
                 'reference' => __(
                     'ISO/IEC 27001, controls A.5.21, A.8.8 and A.8.28; Cyber Resilience Act, Annex I part II',
-                    'grcmanager'
-                ),
-            ],
-            // Issue #1443 : même onglet sur la fiche d'un fournisseur.
-            'suppliersbom' => [
-                'purpose'   => __(
-                    'Keeps the software bills of materials (SBOM) and the VEX documents this supplier sends '
-                        . 'for its products, matches each product with a software of your inventory, and shows '
-                        . 'which vulnerabilities of its components the supplier says affect you or not.',
-                    'grcmanager'
-                ),
-                'expected'  => __(
-                    'Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, check that it '
-                        . 'is linked to the right software, then import its VEX document (CycloneDX, OpenVEX or '
-                        . 'CSAF). Importing the same product and version again replaces the previous file. '
-                        . 'Nothing is sent outside GLPI.',
-                    'grcmanager'
-                ),
-                'reference' => __(
-                    'ISO/IEC 27001, controls A.5.19 to A.5.22 (supplier relationships) and A.8.8',
                     'grcmanager'
                 ),
             ],

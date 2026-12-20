@@ -142,7 +142,6 @@ final class ProductSbom extends CommonGLPI
             if ($item->isNewItem() || !self::canViewSupplier() || !$item->canViewItem()) {
                 return false;
             }
-            PageHelp::show('suppliersbom');
             TemplateRenderer::getInstance()->display(
                 '@grcmanager/product_sbom_tab.html.twig',
                 self::supplierTabData($item)
