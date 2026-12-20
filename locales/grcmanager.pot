@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 22:16+0000\n"
+"POT-Creation-Date: 2026-12-20 02:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2462,12 +2462,25 @@ msgstr ""
 msgid "The business process could not be saved."
 msgstr ""
 
-#: front/virtualization.php:51
+#: front/virtualization.php:45 src/AuditChecklist.php:695
+#: src/Config/Block/CodeHostingConnectorBlock.php:167
+#: src/Config/Block/VirtualizationConnectorBlock.php:257
+#: src/ControlBlocker.php:270 src/ParkRemediation.php:347
+#: src/PhysicalSecurity.php:362 src/PhysicalSecurityCheck.php:270
+#: src/RiskProfiles.php:150 src/Services/Dashboard/DashboardCardService.php:630
+#: templates/physical_security_page.html.twig
+#: templates/physical_security_zones_tab.html.twig
+#: templates/tabs/calibration_item.html.twig
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: front/virtualization.php:55
 #, php-format
 msgid "%1$s read: %2$d host(s), %3$d VM(s)."
 msgstr ""
 
-#: front/virtualization.php:63
+#: front/virtualization.php:67
 msgid "Virtualization readings deleted."
 msgstr ""
 
@@ -3560,7 +3573,7 @@ msgstr ""
 msgid "Rule disabled"
 msgstr ""
 
-#: src/AccessReview.php:467 src/BackupCoverage.php:990
+#: src/AccessReview.php:467 src/BackupCoverage.php:1028
 #: templates/control_auto_test_tab.html.twig
 #, php-format
 msgid "%d day"
@@ -3645,10 +3658,12 @@ msgid "Server controller accounts"
 msgstr ""
 
 #: src/AccessReviewBmcAccount.php:209 src/AccessReviewContainerAccount.php:183
-#: src/CodeSecurity.php:218 src/ServerManagement.php:340
-#: src/UptimeKumaMonitoring.php:212 src/Virtualization.php:202
-#: src/ZabbixMonitoring.php:255 src/ZabbixMonitoring.php:295
-#: src/ZabbixMonitoring.php:329 src/ZabbixMonitoring.php:362
+#: src/CodeSecurity.php:218
+#: src/Config/Block/VirtualizationConnectorBlock.php:193
+#: src/ServerManagement.php:340 src/UptimeKumaMonitoring.php:212
+#: src/Virtualization.php:206 src/ZabbixMonitoring.php:255
+#: src/ZabbixMonitoring.php:295 src/ZabbixMonitoring.php:329
+#: src/ZabbixMonitoring.php:362
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -5471,18 +5486,6 @@ msgstr ""
 msgid "Auditor comment"
 msgstr ""
 
-#: src/AuditChecklist.php:695
-#: src/Config/Block/CodeHostingConnectorBlock.php:167
-#: src/ControlBlocker.php:270 src/ParkRemediation.php:347
-#: src/PhysicalSecurity.php:362 src/PhysicalSecurityCheck.php:270
-#: src/RiskProfiles.php:150 src/Services/Dashboard/DashboardCardService.php:630
-#: templates/physical_security_page.html.twig
-#: templates/physical_security_zones_tab.html.twig
-#: templates/tabs/calibration_item.html.twig
-#, php-format
-msgid "%1$s: %2$s"
-msgstr ""
-
 #: src/AuditChecklistTemplate.php:71
 #, php-format
 msgid "%1$s (%2$d line)"
@@ -6172,12 +6175,12 @@ msgstr ""
 msgid "Veeam returned an unexpected answer."
 msgstr ""
 
-#: src/BackupCoverage.php:831
+#: src/BackupCoverage.php:869
 msgid ""
 "Backup coverage: imports the backup exports dropped in the watched folder"
 msgstr ""
 
-#: src/BackupCoverage.php:991 templates/_official_contact_rows.html.twig
+#: src/BackupCoverage.php:1029 templates/_official_contact_rows.html.twig
 #: templates/pdf/_official_contacts_table.html.twig
 #, php-format
 msgid "%d hour"
@@ -6185,7 +6188,7 @@ msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BackupCoverage.php:1121
+#: src/BackupCoverage.php:1159
 #: templates/_approved_application_evidence.html.twig
 #: templates/_data_transfer_evidence.html.twig
 #: templates/_mfa_coverage_evidence.html.twig
@@ -6197,17 +6200,17 @@ msgstr[1] ""
 msgid "Computed on %s"
 msgstr ""
 
-#: src/BackupCoverage.php:1129
+#: src/BackupCoverage.php:1167
 #, php-format
 msgid "%1$s: watched folder, file %2$s imported on %3$s"
 msgstr ""
 
-#: src/BackupCoverage.php:1139
+#: src/BackupCoverage.php:1177
 #: src/Feature/Security360MoreSourcesFeature.php:113
 msgid "Backups"
 msgstr ""
 
-#: src/BackupCoverage.php:1143 src/BackupCoverage.php:1202
+#: src/BackupCoverage.php:1181 src/BackupCoverage.php:1240
 #: src/ConfigurationCompliance.php:870 src/ExternalAttackSurface.php:1208
 #: src/MailDomainSecurity.php:810 templates/_ad_attack_path_evidence.html.twig
 #: templates/_ad_attack_paths.html.twig
@@ -6235,38 +6238,38 @@ msgstr ""
 msgid "View the details"
 msgstr ""
 
-#: src/BackupCoverage.php:1148
+#: src/BackupCoverage.php:1186
 msgid "No backup tool read yet"
 msgstr ""
 
-#: src/BackupCoverage.php:1150 src/ConfigurationCompliance.php:876
+#: src/BackupCoverage.php:1188 src/ConfigurationCompliance.php:876
 msgid "Import results"
 msgstr ""
 
-#: src/BackupCoverage.php:1161
+#: src/BackupCoverage.php:1199
 msgid "Backup coverage: not measured"
 msgstr ""
 
-#: src/BackupCoverage.php:1162
+#: src/BackupCoverage.php:1200
 #, php-format
 msgid "Recent backups: %d%%"
 msgstr ""
 
-#: src/BackupCoverage.php:1171
+#: src/BackupCoverage.php:1209
 #, php-format
 msgid "%d critical asset(s) without a recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:1180
+#: src/BackupCoverage.php:1218
 #, php-format
 msgid "%1$d asset(s) whose last backup failed, %2$d job(s) failed"
 msgstr ""
 
-#: src/BackupCoverage.php:1189
+#: src/BackupCoverage.php:1227
 msgid "Restore tests"
 msgstr ""
 
-#: src/BackupCoverage.php:1196
+#: src/BackupCoverage.php:1234
 #, php-format
 msgid "%d critical asset(s) without a recent restore test"
 msgstr ""
@@ -8517,7 +8520,7 @@ msgstr ""
 #: src/Config/Block/TrainingResultsPrivacyBlock.php:83
 #: src/Config/Block/TrustCenterBlock.php:79
 #: src/Config/Block/UptimeKumaConnectorBlock.php:174
-#: src/Config/Block/VirtualizationConnectorBlock.php:179
+#: src/Config/Block/VirtualizationConnectorBlock.php:244
 #: src/Config/Block/VirtualizationSnapshotBlock.php:94
 #: src/Config/Block/WhistleblowingBlock.php:82
 #: src/Config/Block/ZabbixConnectorBlock.php:195
@@ -8562,6 +8565,7 @@ msgid ""
 msgstr ""
 
 #: src/Config/Block/BackupWatchBlock.php:138
+#: src/Config/Block/VirtualizationConnectorBlock.php:160
 msgid "Not saved: choose an entity you have access to."
 msgstr ""
 
@@ -8613,7 +8617,7 @@ msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:139
 #: src/Config/Block/UptimeKumaConnectorBlock.php:146
-#: src/Config/Block/VirtualizationConnectorBlock.php:151
+#: src/Config/Block/VirtualizationConnectorBlock.php:189
 #: src/Config/Block/ZabbixConnectorBlock.php:170
 msgid ""
 "Not saved: the address must start with https:// (or http:// when internal "
@@ -8625,7 +8629,7 @@ msgid "Code security settings saved."
 msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:174
-#: src/Config/Block/VirtualizationConnectorBlock.php:198
+#: src/Config/Block/VirtualizationConnectorBlock.php:265
 #: src/Config/Block/ZabbixConnectorBlock.php:213
 #, php-format
 msgid "Connection to %s succeeded."
@@ -8928,7 +8932,7 @@ msgid ""
 msgstr ""
 
 #: src/Config/Block/LogApiConnectorBlock.php:167
-#: src/Config/Block/VirtualizationConnectorBlock.php:163
+#: src/Config/Block/VirtualizationConnectorBlock.php:208
 #, php-format
 msgid "%s settings saved."
 msgstr ""
@@ -9239,10 +9243,21 @@ msgstr ""
 msgid "Connection to Veeam succeeded."
 msgstr ""
 
-#: src/Config/Block/VirtualizationConnectorBlock.php:146
+#: src/Config/Block/VirtualizationConnectorBlock.php:180
 msgid ""
 "Not saved: the address must start with https:// (or http:// when internal "
 "addresses are allowed), and the token ID must look like user@realm!name."
+msgstr ""
+
+#: src/Config/Block/VirtualizationConnectorBlock.php:185
+#: templates/config/blocks/_virtualization_connector.html.twig
+#, php-format
+msgid "Maximum of %d connections reached: delete one to add another."
+msgstr ""
+
+#: src/Config/Block/VirtualizationConnectorBlock.php:226
+#, php-format
+msgid "Connection %1$s deleted, with its readings (%2$d host(s), %3$d VM(s))."
 msgstr ""
 
 #: src/Config/Block/ZabbixConnectorBlock.php:181
@@ -16734,7 +16749,7 @@ msgstr ""
 msgid "Virtualization (Proxmox VE, vCenter)"
 msgstr ""
 
-#: src/Feature/VirtualizationFeature.php:138 src/Virtualization.php:73
+#: src/Feature/VirtualizationFeature.php:138 src/Virtualization.php:77
 #: templates/_virtualization_item_tab.html.twig
 msgid "Virtualization"
 msgstr ""
@@ -31315,85 +31330,85 @@ msgid ""
 "Uptime Kuma: reads monitors, availability and TLS certificates (read only)"
 msgstr ""
 
-#: src/Virtualization.php:136 templates/_impact_graph.html.twig
+#: src/Virtualization.php:140 templates/_impact_graph.html.twig
 #: templates/_virtualization_item_tab.html.twig
 #: templates/virtualization.html.twig
 msgid "High availability"
 msgstr ""
 
-#: src/Virtualization.php:141 templates/virtualization.html.twig
+#: src/Virtualization.php:145 templates/virtualization.html.twig
 msgid "No high availability"
 msgstr ""
 
-#: src/Virtualization.php:146
+#: src/Virtualization.php:150
 msgid "High availability unknown"
 msgstr ""
 
-#: src/Virtualization.php:160
+#: src/Virtualization.php:164
 msgid "Running"
 msgstr ""
 
-#: src/Virtualization.php:163
+#: src/Virtualization.php:167
 msgid "Stopped"
 msgstr ""
 
-#: src/Virtualization.php:166
+#: src/Virtualization.php:170
 msgid "Suspended"
 msgstr ""
 
-#: src/Virtualization.php:180
+#: src/Virtualization.php:184
 msgid "Enter the address of vCenter, a read-only user and its password first."
 msgstr ""
 
-#: src/Virtualization.php:181
+#: src/Virtualization.php:185
 msgid "Enter the address of Proxmox VE, the API token ID and its secret first."
 msgstr ""
 
-#: src/Virtualization.php:183
+#: src/Virtualization.php:187
 msgid "vCenter refused the user name or the password."
 msgstr ""
 
-#: src/Virtualization.php:184
+#: src/Virtualization.php:188
 msgid ""
 "Proxmox VE refused the API token: check its ID, its secret and its expiry "
 "date."
 msgstr ""
 
-#: src/Virtualization.php:186
+#: src/Virtualization.php:190
 msgid ""
 "vCenter refused access: give the user the \"Read-only\" role on the "
 "inventory."
 msgstr ""
 
-#: src/Virtualization.php:187
+#: src/Virtualization.php:191
 msgid "Proxmox VE refused access: give the token the PVEAuditor role on \"/\"."
 msgstr ""
 
-#: src/Virtualization.php:189
+#: src/Virtualization.php:193
 #, php-format
 msgid ""
 "%s has an internal address, refused by default: allow internal addresses in "
 "the plugin configuration (Outgoing connections)."
 msgstr ""
 
-#: src/Virtualization.php:194
+#: src/Virtualization.php:198
 #, php-format
 msgid ""
 "%s could not be reached: check the address, the network access, the GLPI "
 "proxy or the certificate of the server."
 msgstr ""
 
-#: src/Virtualization.php:199
+#: src/Virtualization.php:203
 #, php-format
 msgid "Refused: the connector only reads from %s."
 msgstr ""
 
-#: src/Virtualization.php:203
+#: src/Virtualization.php:207
 #, php-format
 msgid "%s returned an unexpected answer."
 msgstr ""
 
-#: src/Virtualization.php:827
+#: src/Virtualization.php:853
 msgid ""
 "Virtualization: reads the hosts and VMs of Proxmox VE and vCenter (read only)"
 msgstr ""
@@ -32871,6 +32886,7 @@ msgstr ""
 #: templates/audit_programme_tab.html.twig
 #: templates/certification_sampling.html.twig
 #: templates/certification_sampling_tab.html.twig
+#: templates/config/_virtualization_connection_form.html.twig
 #: templates/config/blocks/_attack_surface.html.twig
 #: templates/config/blocks/_backup_settings.html.twig
 #: templates/config/blocks/_bitwarden_connector.html.twig
@@ -41626,6 +41642,162 @@ msgstr ""
 msgid "These settings are in %s."
 msgstr ""
 
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "API token ID"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Add the connection"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Address of Proxmox VE"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Address of vCenter"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
+msgid ""
+"Check the certificate of the server (uncheck only for a self-signed "
+"certificate on a trusted network)"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Delete the connection"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#, php-format
+msgid ""
+"Delete the connection %s and the hosts and VMs read from it? Nothing is "
+"changed in the server."
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_eset_protect.html.twig
+#: templates/config/blocks/_veeam_connector.html.twig
+msgid "Delete the saved password"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sophos_central.html.twig
+msgid "Delete the saved secret"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Entity of the readings of this server"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Free name shown next to the hosts and VMs read from this server."
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Name of the connection"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_eset_protect.html.twig
+#: templates/config/blocks/_veeam_connector.html.twig
+msgid "Password saved"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_eset_protect.html.twig
+#: templates/config/blocks/_veeam_connector.html.twig
+#: templates/server_management.html.twig
+msgid "Password saved (leave empty to keep it)"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Proxmox VE of site A"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Read-only user"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sophos_central.html.twig
+msgid "Secret saved"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_sophos_central.html.twig
+msgid "Secret saved (leave empty to keep it)"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Store the readings of this server in another entity"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_breach_monitoring.html.twig
+#: templates/config/blocks/_code_hosting_connector.html.twig
+#: templates/config/blocks/_dependency_track.html.twig
+#: templates/config/blocks/_entra_graph_connector.html.twig
+#: templates/config/blocks/_eset_protect.html.twig
+#: templates/config/blocks/_google_mfa_connector.html.twig
+#: templates/config/blocks/_log_api_connector.html.twig
+#: templates/config/blocks/_mail_dns_connector.html.twig
+#: templates/config/blocks/_mantra_connector.html.twig
+#: templates/config/blocks/_okta_mfa_connector.html.twig
+#: templates/config/blocks/_sentinelone.html.twig
+#: templates/config/blocks/_sophos_central.html.twig
+#: templates/config/blocks/_tenable_sc.html.twig
+#: templates/config/blocks/_uptime_kuma_connector.html.twig
+#: templates/config/blocks/_veeam_connector.html.twig
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid "Test the connection"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid ""
+"The password is encrypted with the GLPI key, never displayed again nor "
+"logged. Each reading opens a session, reads, then closes the session."
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid ""
+"The secret is encrypted with the GLPI key, never displayed again nor logged. "
+"Only this server is called, and only to read."
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Token secret"
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+#, php-format
+msgid ""
+"Unchecked: the common entity of the readings is used (%s, \"Readings\" "
+"section below)."
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "Used only if the readings of this server go to another entity."
+msgstr ""
+
+#: templates/config/_virtualization_connection_form.html.twig
+msgid "vCenter of the head office"
+msgstr ""
+
 #: templates/config/blocks/_accreditation.html.twig
 msgid ""
 "A renewal ticket is opened for the dossier owner from this many days before "
@@ -41958,15 +42130,6 @@ msgid "Connection to Bitwarden (read only)"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
-#: templates/config/blocks/_entra_graph_connector.html.twig
-#: templates/config/blocks/_log_api_connector.html.twig
-#: templates/config/blocks/_mantra_connector.html.twig
-#: templates/config/blocks/_sophos_central.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Delete the saved secret"
-msgstr ""
-
-#: templates/config/blocks/_bitwarden_connector.html.twig
 msgid ""
 "GLPI reads the members of your Bitwarden organization from the privileged "
 "accounts page, on request: email address, role, status, two-step login and "
@@ -41996,48 +42159,9 @@ msgid "Outgoing connections"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
-#: templates/config/blocks/_entra_graph_connector.html.twig
-#: templates/config/blocks/_log_api_connector.html.twig
-#: templates/config/blocks/_mantra_connector.html.twig
-#: templates/config/blocks/_sophos_central.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Secret saved"
-msgstr ""
-
-#: templates/config/blocks/_bitwarden_connector.html.twig
-#: templates/config/blocks/_entra_graph_connector.html.twig
-#: templates/config/blocks/_log_api_connector.html.twig
-#: templates/config/blocks/_mantra_connector.html.twig
-#: templates/config/blocks/_sophos_central.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Secret saved (leave empty to keep it)"
-msgstr ""
-
-#: templates/config/blocks/_bitwarden_connector.html.twig
 #: templates/patch_compliance.html.twig templates/server_management.html.twig
 #: templates/share_access.html.twig templates/zabbix_monitoring.html.twig
 msgid "Server"
-msgstr ""
-
-#: templates/config/blocks/_bitwarden_connector.html.twig
-#: templates/config/blocks/_breach_monitoring.html.twig
-#: templates/config/blocks/_code_hosting_connector.html.twig
-#: templates/config/blocks/_dependency_track.html.twig
-#: templates/config/blocks/_entra_graph_connector.html.twig
-#: templates/config/blocks/_eset_protect.html.twig
-#: templates/config/blocks/_google_mfa_connector.html.twig
-#: templates/config/blocks/_log_api_connector.html.twig
-#: templates/config/blocks/_mail_dns_connector.html.twig
-#: templates/config/blocks/_mantra_connector.html.twig
-#: templates/config/blocks/_okta_mfa_connector.html.twig
-#: templates/config/blocks/_sentinelone.html.twig
-#: templates/config/blocks/_sophos_central.html.twig
-#: templates/config/blocks/_tenable_sc.html.twig
-#: templates/config/blocks/_uptime_kuma_connector.html.twig
-#: templates/config/blocks/_veeam_connector.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-#: templates/config/blocks/_zabbix_connector.html.twig
-msgid "Test the connection"
 msgstr ""
 
 #: templates/config/blocks/_bitwarden_connector.html.twig
@@ -43212,12 +43336,6 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_eset_protect.html.twig
-#: templates/config/blocks/_veeam_connector.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Delete the saved password"
-msgstr ""
-
-#: templates/config/blocks/_eset_protect.html.twig
 msgid "ESET PROTECT connector"
 msgstr ""
 
@@ -43272,19 +43390,6 @@ msgstr ""
 
 #: templates/config/blocks/_eset_protect.html.twig
 msgid "Not available for this ESET account"
-msgstr ""
-
-#: templates/config/blocks/_eset_protect.html.twig
-#: templates/config/blocks/_veeam_connector.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Password saved"
-msgstr ""
-
-#: templates/config/blocks/_eset_protect.html.twig
-#: templates/config/blocks/_veeam_connector.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-#: templates/server_management.html.twig
-msgid "Password saved (leave empty to keep it)"
 msgstr ""
 
 #: templates/config/blocks/_eset_protect.html.twig
@@ -45855,13 +45960,6 @@ msgid "Check the account of the keys"
 msgstr ""
 
 #: templates/config/blocks/_tenable_sc.html.twig
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid ""
-"Check the certificate of the server (uncheck only for a self-signed "
-"certificate on a trusted network)"
-msgstr ""
-
-#: templates/config/blocks/_tenable_sc.html.twig
 msgid ""
 "Create a user for GLPI whose role can only view the data (no scan, no "
 "change), with access to the repositories to read."
@@ -46203,21 +46301,34 @@ msgid "deprecated by Veeam"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
+#: templates/virtualization.html.twig
+#, php-format
+msgid "%1$d host(s), %2$d VM(s)."
+msgstr ""
+
+#: templates/config/blocks/_virtualization_connector.html.twig
+#, php-format
+msgid "%d connection(s)"
+msgstr ""
+
+#: templates/config/blocks/_virtualization_connector.html.twig
 msgid ""
 "A hypervisor on an internal address (private network) is refused by default: "
 "an administrator can allow internal addresses in the plugin configuration."
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
-msgid "API token ID"
+msgid "Add a Proxmox VE server"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Address of Proxmox VE"
+msgid "Add a vCenter server"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Address of vCenter"
+msgid ""
+"Add one connection per server: several Proxmox VE servers that are not in "
+"the same cluster, or several vCenter servers that are not linked."
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -46244,11 +46355,27 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Read automatically every day (automatic action \"virtualization\")"
+msgid "How to create a read-only access"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Read-only user"
+msgid "It is used by every connection that has no entity of its own."
+msgstr ""
+
+#: templates/config/blocks/_virtualization_connector.html.twig
+msgid "New Proxmox VE connection"
+msgstr ""
+
+#: templates/config/blocks/_virtualization_connector.html.twig
+msgid "New vCenter connection"
+msgstr ""
+
+#: templates/config/blocks/_virtualization_connector.html.twig
+msgid "No server connected yet: add a Proxmox VE or vCenter server below."
+msgstr ""
+
+#: templates/config/blocks/_virtualization_connector.html.twig
+msgid "Read automatically every day (automatic action \"virtualization\")"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -46266,24 +46393,8 @@ msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
 msgid ""
-"The password is encrypted with the GLPI key, never displayed again nor "
-"logged. Each reading opens a session, reads, then closes the session."
-msgstr ""
-
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid ""
 "The readings are visible in this entity and its sub-entities; VMs not "
 "matched with a computer are only listed in this entity."
-msgstr ""
-
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid ""
-"The secret is encrypted with the GLPI key, never displayed again nor logged. "
-"Only this server is called, and only to read."
-msgstr ""
-
-#: templates/config/blocks/_virtualization_connector.html.twig
-msgid "Token secret"
 msgstr ""
 
 #: templates/config/blocks/_virtualization_connector.html.twig
@@ -66107,11 +66218,6 @@ msgstr ""
 #: templates/virtualization.html.twig
 #, php-format
 msgid "%1$d VMs: the first %2$d are shown, gaps first."
-msgstr ""
-
-#: templates/virtualization.html.twig
-#, php-format
-msgid "%1$d host(s), %2$d VM(s)."
 msgstr ""
 
 #: templates/virtualization.html.twig

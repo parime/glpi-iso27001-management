@@ -7,6 +7,36 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.113.0] - 2026-12-20
+
+### Added
+
+- **Surface d'intégration pour les plugins tiers** (issue #1634). Nouvelle page
+  [docs/INTEGRATION.md](docs/INTEGRATION.md) (en anglais : docs/INTEGRATION.en.md) : ce qu'un autre
+  plugin GLPI peut lire dans GRC Manager, en lecture seule et dans la session de l'utilisateur
+  (classes `Risk`, `SupplierRisk`, `Control`, `ControlTest`, `BusinessProcess`,
+  `ComplianceObligation`, `Objective`, leurs droits, leurs champs stables, dont le RTO, le RPO et la
+  DMIA des processus, et les valeurs des niveaux de risque et des résultats de test). Toute
+  modification de cette surface sera annoncée dans le CHANGELOG. Un test de contrat vérifie dans la
+  CI que la page et le code restent d'accord.
+- **Couverture des sauvegardes d'un actif en lecture** : nouvelle méthode
+  `BackupCoverage::assetBackupStatus()`, qui renvoie l'état de sauvegarde d'un actif (dernière
+  réussite, dernier résultat, RPO respecté ou non, dernier test de restauration) en appliquant les
+  droits de la session, ou rien si l'utilisateur ne voit pas l'actif.
+
+- **Virtualisation : plusieurs connexions Proxmox VE et vCenter** (issue #1635, suite de #840). Le
+  cadre « Virtualisation : Proxmox VE et vCenter (lecture seule) » de l'onglet Connecteurs de la
+  configuration accepte une connexion par serveur (serveurs Proxmox VE autonomes de sites différents,
+  vCenter non liés), chacune avec un nom libre, son adresse, son identifiant de jeton ou son
+  utilisateur vCenter, son secret chiffré par la clé de GLPI et jamais réaffiché (laissé vide, il est
+  gardé), sa vérification du certificat, une entité de rangement facultative (sinon l'entité commune
+  des lectures), son bouton « Tester la connexion » et le bilan de sa dernière lecture. Les hôtes et VM
+  lus portent leur connexion : une VM de même nom ou de même identifiant sur deux serveurs ne remplace
+  plus l'autre ; le rapprochement avec le parc, les instantanés anciens et la haute disponibilité
+  couvrent toutes les connexions. La suppression d'une connexion, confirmée, efface ses lectures. Tout
+  ajout, changement ou suppression est tracé dans le journal d'audit, sans le secret. Mise à jour : les
+  réglages uniques existants deviennent la première connexion, avec leurs lectures, sans rien perdre.
+
 ## [2.112.0] - 2026-12-19
 
 ### Added
