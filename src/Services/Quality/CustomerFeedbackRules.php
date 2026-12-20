@@ -103,8 +103,10 @@ final class CustomerFeedbackRules
     /**
      * Note sur 5 (deux décimales), null si absente ; une virgule est acceptée. $valid passe à false
      * pour une valeur donnée mais hors de 0 à 5 ou illisible.
+     *
+     * @param-out bool $valid
      */
-    public static function score(mixed $value, bool &$valid = true): ?float
+    public static function score(mixed $value, ?bool &$valid = null): ?float
     {
         $valid = true;
         if ($value === null || (is_string($value) && trim($value) === '')) {
