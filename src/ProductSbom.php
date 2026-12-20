@@ -1339,6 +1339,20 @@ final class ProductSbom extends CommonGLPI
                 $indicators[$key] += $value;
             }
         }
+        // Issue #1443 : fournisseurs visibles dont au moins un SBOM a été reçu (A.5.21).
+        $suppliers = 0;
+        if ((bool) Supplier::canView()) {
+            $suppliers = count($DB->request([
+                'SELECT'     => [SbomTables::SBOMS . '.suppliers_id'],
+                'DISTINCT'   => true,
+                'FROM'       => SbomTables::SBOMS,
+                'INNER JOIN' => [
+                    'glpi_suppliers' => ['FKEY' => ['glpi_suppliers' => 'id', SbomTables::SBOMS => 'suppliers_id']],
+                ],
+                'WHERE'      => ['glpi_suppliers.is_deleted' => 0]
+                    + getEntitiesRestrictCriteria('glpi_suppliers', '', '', true),
+            ]));
+        }
         $register = array_column(SecureDevelopment::applications(), 'appliances_id');
         $withSbom = array_intersect(array_map('intval', $register), array_keys($latest));
 
@@ -1348,6 +1362,7 @@ final class ProductSbom extends CommonGLPI
             'register'    => count($register),
             'register_without' => count($register) - count($withSbom),
             'indicators'  => $indicators,
+            'suppliers'   => $suppliers,
             'date'        => (string) Html::convDateTime(self::now()),
             'url'         => SecureDevelopment::getPageURL(),
         ];
