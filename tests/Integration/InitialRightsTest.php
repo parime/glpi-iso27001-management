@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Install\InitialRights;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\StandardRightsTables;
 use GlpiPlugin\Grcmanager\StandardRights;
+use ProfileRight;
 
 /**
  * Issue #1717 : à leur création, les droits du plugin vont au profil d'id 4 (même renommé) et au
@@ -56,6 +57,11 @@ final class InitialRightsTest extends GrcmanagerIntegrationTestCase
     {
         $_SESSION['glpiactiveprofile'] = $this->savedProfile;
         parent::tearDown();
+        // Ces tests suppriment puis recréent des droits dans une transaction annulée : le cache des
+        // droits possibles de GLPI, calculé pendant le test, est vidé pour que les tests suivants le
+        // relisent dans la base restaurée (sinon la matrice des profils tente de recréer un droit
+        // présent : « Duplicate entry » dans SecureDevelopmentTest en CI).
+        ProfileRight::cleanAllPossibleRights();
     }
 
     /** @return array<int, int> profiles_id => rights */

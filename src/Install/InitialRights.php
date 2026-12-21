@@ -56,12 +56,19 @@ final class InitialRights
         return $profiles;
     }
 
-    /** Accorde $value pour $right aux profils de profiles(), session comprise. */
+    /**
+     * Accorde $value pour $right aux profils de profiles(), session comprise. Appelé juste après
+     * ProfileRight::addProfileRights() : la ligne existe, elle est mise à jour directement.
+     * ProfileRight::updateProfileRights() recalculerait le cache des droits possibles de GLPI au
+     * milieu de l'installation (droits pas encore tous créés) et le laisserait incomplet.
+     */
     public static function grant(string $right, int $value): void
     {
+        global $DB;
+
         $activeProfile = (int) ($_SESSION['glpiactiveprofile']['id'] ?? 0);
         foreach (self::profiles() as $id) {
-            ProfileRight::updateProfileRights($id, [$right => $value]);
+            $DB->update('glpi_profilerights', ['rights' => $value], ['profiles_id' => $id, 'name' => $right]);
             if ($id === $activeProfile) {
                 $_SESSION['glpiactiveprofile'][$right] = $value;
             }
