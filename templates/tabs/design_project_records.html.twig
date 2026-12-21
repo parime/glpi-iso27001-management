@@ -30,7 +30,7 @@
             <thead>
                <tr>
                   <th>{{ __('Date') }}</th>
-                  <th>{{ __('Kind', 'grcmanager') }}</th>
+                  <th>{{ __('Type', 'grcmanager') }}</th>
                   <th>{{ __('What was done or changed', 'grcmanager') }}</th>
                   <th>{{ __('Result', 'grcmanager') }}</th>
                   <th>{{ __('Actions decided', 'grcmanager') }}</th>
@@ -41,7 +41,7 @@
             <tbody>
                {% for record in records %}
                   <tr>
-                     <td>{{ record.date }}</td>
+                     <td>{{ record.date ? record.date|formatted_date : '-' }}</td>
                      <td>
                         <span class="badge bg-{{ record.kind_style.color }}-subtle text-{{ record.kind_style.color }}-emphasis"><i class="ti {{ record.kind_style.icon }} me-1" aria-hidden="true"></i>{{ record.kind_label }}</span>
                         {% if record.clause %}<span class="text-muted small ms-1">{{ record.clause }}</span>{% endif %}
@@ -82,7 +82,7 @@
                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ project.getID() }}">
                <div class="col-md-4">
-                  <label class="form-label" for="grc-design-kind">{{ __('Kind', 'grcmanager') }}</label>
+                  <label class="form-label" for="grc-design-kind">{{ __('Type', 'grcmanager') }}</label>
                   <select class="form-select" id="grc-design-kind" name="kind" required>
                      {% for value, label in kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
                   </select>
