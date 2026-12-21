@@ -26,6 +26,13 @@ produits ({{step:0470-sbom-and-vex-of-your-products}}).
    déclaration VEX** de la carte changent en conséquence.
 5. Quand le fournisseur envoie une version corrigée de la même nomenclature, réimportez-la :
    elle **remplace** la précédente (même produit, même version), sans doublon. Un logiciel choisi
-   à la main reste choisi.
+   à la main reste choisi. Les déclarations d'un document VEX importé à part, ou saisies dans
+   l'onglet, sont **conservées** : l'analyse intégrée au SBOM ne les écrase pas. Entre deux
+   documents VEX, c'est le plus récent selon la date écrite dans le document qui l'emporte, même
+   s'il est importé avant l'autre.
 6. L'onglet **Sécurité** du fournisseur affiche un badge **SBOM absent** tant qu'aucun fichier n'a
    été reçu, et la fiche de la mesure A.5.21 compte les fournisseurs qui ont envoyé un SBOM.
+7. Les **règles de licence** réglées pour vos propres produits
+   ({{step:0470-sbom-and-vex-of-your-products}}) s'appliquent aussi aux nomenclatures des
+   fournisseurs : chaque carte affiche les licences interdites ou à examiner, et une dérogation peut
+   couvrir un composant. La fiche de la mesure A.5.32 compte ces produits avec les vôtres.

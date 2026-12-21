@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Feature;
 use GlpiPlugin\Grcmanager\ProductSbom;
 
 /**
- * Issue #869 : aide de l'onglet « SBOM et VEX » des applications et preuves des mesures A.5.21,
+ * Issue #869 : aide de l'onglet « SBOM et VEX » des applications (et des fournisseurs, #1679) et preuves des mesures A.5.21,
  * A.8.8 et A.8.28.
  */
 final class ProductSbomFeature implements ControlEvidenceProvider, PageHelpProvider
@@ -49,6 +49,23 @@ final class ProductSbomFeature implements ControlEvidenceProvider, PageHelpProvi
                     'ISO/IEC 27001, controls A.5.21, A.8.8 and A.8.28; Cyber Resilience Act, Annex I part II',
                     'grcmanager'
                 ),
+            ],
+            // Issue #1679 : onglet « SBOM et VEX » de la fiche fournisseur (ProductSbom, pas de page front/).
+            'suppliersbom' => [
+                'purpose'   => __(
+                    'Keeps the software bills of materials (SBOM) and the VEX documents this supplier sends '
+                        . 'you for its products, links each product to the software of your inventory, and shows '
+                        . 'which known vulnerabilities affect the versions you run.',
+                    'grcmanager'
+                ),
+                'expected'  => __(
+                    'Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, check the link '
+                        . 'with your inventory (choose the software yourself when it is ambiguous), then import '
+                        . 'its VEX documents (CycloneDX, OpenVEX or CSAF). A separate VEX document is kept when '
+                        . 'the SBOM is imported again; between two documents, the most recent one wins.',
+                    'grcmanager'
+                ),
+                'reference' => __('ISO/IEC 27001, controls A.5.19, A.5.21 and A.8.8', 'grcmanager'),
             ],
         ];
     }

@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Keeps the software bills of materials (SBOM) and the VEX documents this supplier sends you for its products, links each product to the software of your inventory, and shows which known vulnerabilities affect the versions you run."
+msgstr "Guarda as listas de materiais de software (SBOM) e os documentos VEX que este fornecedor envia para os produtos dele, vincula cada produto a um software do seu inventário e mostra quais vulnerabilidades conhecidas afetam as versões que você usa."
+
+msgid "Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, check the link with your inventory (choose the software yourself when it is ambiguous), then import its VEX documents (CycloneDX, OpenVEX or CSAF). A separate VEX document is kept when the SBOM is imported again; between two documents, the most recent one wins."
+msgstr "Importe o arquivo CycloneDX (JSON ou XML) ou SPDX recebido do fornecedor, verifique a vinculação com o seu inventário (escolha você mesmo o software quando for ambíguo) e depois importe os documentos VEX dele (CycloneDX, OpenVEX ou CSAF). Um documento VEX importado à parte é mantido quando o SBOM é importado novamente; entre dois documentos, prevalece o mais recente."
+
+msgid "ISO/IEC 27001, controls A.5.19, A.5.21 and A.8.8"
+msgstr "ISO/IEC 27001, controles A.5.19, A.5.21 e A.8.8"

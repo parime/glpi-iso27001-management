@@ -26,6 +26,13 @@ GRC keeps them on the supplier's record, in the same tab as for your own product
    of the card change accordingly.
 5. When the supplier sends a corrected version of the same bill of materials, import it again: it
    **replaces** the previous one (same product, same version), without duplicates. A software chosen
-   by hand stays chosen.
+   by hand stays chosen. The statements of a VEX document imported separately, or typed in the tab,
+   are **kept**: the analysis inside the SBOM does not overwrite them. Between two VEX documents,
+   the most recent one according to the date written in the document wins, even if it was imported
+   first.
 6. The supplier's **Security** tab shows an **SBOM missing** badge until a file has been received,
    and the A.5.21 control record counts the suppliers that sent an SBOM.
+7. The **licence rules** set for your own products ({{step:0470-sbom-and-vex-of-your-products}})
+   also apply to the bills of materials of suppliers: each card shows the forbidden licences and
+   those to review, and a waiver can cover a component. The A.5.32 control record counts these
+   products with yours.

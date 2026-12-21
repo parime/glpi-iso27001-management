@@ -221,14 +221,18 @@ if (isset($_POST['delete_statement'])) {
 
 // Issue #1446 : dérogation (#170) rattachée au constat de licence d'un composant, ou détachée. La
 // dérogation doit être lisible par la personne (droit des dérogations et entité), vérifié par
-// SbomLicense::linkWaiver().
+// SbomLicense::linkWaiver(). Issue #1679 : aussi pour un composant d'une nomenclature de fournisseur.
 if (isset($_POST['link_license_waiver'])) {
-    $checkAppliance($appliancesId);
+    $owner = $suppliersId > 0
+        ? [ProductSbom::OWNER_SUPPLIER, $suppliersId]
+        : [ProductSbom::OWNER_APPLIANCE, $appliancesId];
+    $checkOwner($owner);
     $error = SbomLicense::linkWaiver(
-        $appliancesId,
+        $owner[1],
         is_string($_POST['component'] ?? null) ? $_POST['component'] : '',
         is_string($_POST['component_version'] ?? null) ? $_POST['component_version'] : '',
-        (int) ($_POST['plugin_grcmanager_waivers_id'] ?? 0)
+        (int) ($_POST['plugin_grcmanager_waivers_id'] ?? 0),
+        $owner[0]
     );
     if ($error !== '') {
         Session::addMessageAfterRedirect(htmlescape(SbomLicense::errorMessage($error)), false, ERROR);
@@ -240,7 +244,7 @@ if (isset($_POST['link_license_waiver'])) {
 
 if (isset($_POST['unlink_license_waiver'])) {
     $linksId = (int) ($_POST['license_waivers_id'] ?? 0);
-    $checkAppliance(SbomLicense::applianceOfLink($linksId));
+    $checkOwner(SbomLicense::ownerOfLink($linksId));
     SbomLicense::unlinkWaiver($linksId);
     Session::addMessageAfterRedirect(htmlescape(__('Waiver detached from the component.', 'grcmanager')));
     Html::back();
