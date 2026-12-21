@@ -95,7 +95,10 @@ final class ProductSbomTest extends GrcmanagerIntegrationTestCase
                 'products' => [['@id' => 'pkg:generic/portal', 'subcomponents' => [['@id' => 'lib-1']]]],
             ]],
         ]);
-        $this->assertSame(['error' => '', 'statements' => 1, 'kept' => 0], ProductSbom::importVex($appliance, '2.4.0', $vex));
+        $this->assertSame(
+            ['error' => '', 'statements' => 1, 'kept' => 0],
+            ProductSbom::importVex($appliance, '2.4.0', $vex)
+        );
         // Déclaration saisie : la vulnérabilité du fichier est corrigée.
         $this->assertSame('', ProductSbom::declare($appliance, [
             'vulnerability_id' => 'cve-2099-0001', 'status' => 'fixed', 'product_version' => '2.4.0',
