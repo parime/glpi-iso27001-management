@@ -20,7 +20,7 @@
 {% macro rate_color(rate) %}{{ rate is null ? 'secondary' : (rate >= 95 ? 'success' : (rate >= 80 ? 'warning' : 'danger')) }}{% endmacro %}
 {% macro platform_form(action, decl, platform_labels, obligations, choose_platform) %}
    <form method="post" action="{{ action }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <div class="row g-2 align-items-end">
          {% if choose_platform %}
             <div class="col-md-3">
@@ -169,7 +169,7 @@
                         <div>
                            {% if can_manage %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="platform" value="{{ src.platform }}">
                                  <button type="submit" class="btn btn-sm btn-primary" name="fetch_log_api" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now from %s', 'grcmanager')|format(src.label) }}</button>
                               </form>
@@ -227,7 +227,7 @@
                            <td class="text-end">
                               {% if p.date_import_label is not empty %}
                                  <form method="post" action="{{ action }}" class="d-inline">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="platform" value="{{ p.platform }}">
                                     <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_log_hosts" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
                                  </form>
@@ -244,7 +244,7 @@
          {% endif %}
          {% if can_manage %}
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-4">
                   <label class="form-label" for="grc-log-platform">{{ __('Log platform', 'grcmanager') }}</label>
                   <select class="form-select" id="grc-log-platform" name="platform">

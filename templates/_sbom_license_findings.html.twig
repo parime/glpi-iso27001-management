@@ -61,7 +61,7 @@
                            <span class="small text-muted">{{ issue.waiver.component_version ? __('version %s only', 'grcmanager')|format(issue.waiver.component_version) : __('all versions', 'grcmanager') }}</span>
                            {% if can_edit %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="license_waivers_id" value="{{ issue.waiver.id }}">
                                  <button type="submit" name="unlink_license_waiver" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Detach the waiver', 'grcmanager') }}" aria-label="{{ __('Detach the waiver', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                               </form>
@@ -71,7 +71,7 @@
                      {% if can_edit and (issue.waiver is null or not issue.waiver.active) %}
                         {% if license.waivers is not empty %}
                            <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1 mt-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                               <input type="hidden" name="component" value="{{ issue.name }}">
                               <select name="plugin_grcmanager_waivers_id" class="form-select form-select-sm w-auto" aria-label="{{ _n('Waiver', 'Waivers', 1, 'grcmanager') }}">

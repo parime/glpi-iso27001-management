@@ -54,7 +54,7 @@
                   <div class="mb-1"><span class="badge bg-red-lt"><i class="ti ti-x me-1"></i>{{ __('Not passed', 'grcmanager') }} {{ quiz.label }}</span></div>
                 {% endif %}
                 <form method="post" action="{{ quiz_action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="participations_id" value="{{ quiz.participation_id }}">
                   <button type="submit" name="start" value="1" class="btn btn-sm btn-primary">
                     <i class="ti ti-player-play me-1"></i>{{ quiz.state == 'failed' ? __('Take the quiz again', 'grcmanager') : __('Start the quiz', 'grcmanager') }}
@@ -81,7 +81,7 @@
       </div>
       <div class="card-body">
         <form method="post" action="{{ quiz_action }}">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
           <input type="hidden" name="attempts_id" value="{{ quiz.attempt_id }}">
           {% for q in quiz.questions %}
             {# Issue #1073 : la règle des questions à plusieurs réponses est reliée au groupe de cases à

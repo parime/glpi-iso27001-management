@@ -25,7 +25,7 @@
   </div>
 {% elseif can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="element" value="operational">
   <input type="hidden" name="{{ fk }}" value="{{ item.getID() }}">
   <div class="row g-2 align-items-end">
@@ -120,7 +120,7 @@
               <td style="min-width: 13rem">
                 {% if can_edit %}
                   <form method="post" action="{{ form_url }}" class="d-flex gap-1 align-items-center">
-                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                     <input type="hidden" name="element" value="operational">
                     <input type="hidden" name="id" value="{{ scenario.id }}">
                     <select name="likelihood" class="form-select form-select-sm" aria-label="{{ __('Likelihood', 'grcmanager') }}">
@@ -136,7 +136,7 @@
               {% if can_edit %}
                 <td>
                   <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Remove this operational scenario?', 'grcmanager')|e('js') }}');">
-                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                     <input type="hidden" name="element" value="operational">
                     <input type="hidden" name="id" value="{{ scenario.id }}">
                     <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>

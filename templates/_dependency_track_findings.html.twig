@@ -69,7 +69,7 @@
                      <a href="{{ f.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket', 'grcmanager') }}</a>
                   {% elseif f.is_open %}
                      <form method="post" action="{{ action }}">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="finding_id" value="{{ f.id }}">
                         <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'grcmanager') }}</button>
                      </form>

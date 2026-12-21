@@ -43,7 +43,7 @@
          <div class="alert alert-info mb-0" id="grc-maturity-empty"><i class="ti ti-info-circle me-1"></i>{{ __('No applicable control in the Statement of Applicability of this entity when the campaign was created. Declare the applicable controls in the SoA, then create a new campaign.', 'grcmanager') }} <a href="{{ soa_url }}">{{ __('Open the Statement of Applicability', 'grcmanager') }}</a></div>
       {% else %}
       <form method="post" action="{{ action }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="plugin_grcmanager_maturitycampaigns_id" value="{{ campaign_id }}">
          <div class="table-responsive">
          <table class="table table-sm table-vcenter card-table" id="grc-maturity-lines">

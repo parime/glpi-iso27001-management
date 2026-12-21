@@ -104,7 +104,7 @@
                         <div class="d-flex flex-wrap gap-2 align-items-start">
                         {% if row.can_review %}
                            <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 align-items-center grc-evreq-review">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                               <input type="hidden" name="id" value="{{ row.id }}">
                               <button type="submit" name="accept" value="1" class="btn btn-sm btn-success"><i class="ti ti-check me-1"></i>{{ __('Accept', 'grcmanager') }}</button>
@@ -115,7 +115,7 @@
                         <details class="grc-evreq-edit">
                            <summary class="btn btn-sm btn-ghost-secondary"><i class="ti ti-pencil me-1"></i>{{ __('Edit', 'grcmanager') }}</summary>
                            <form method="post" action="{{ action }}" class="row g-2 mt-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                               <input type="hidden" name="id" value="{{ row.id }}">
                               {{ fields.textField('reference', row.reference, __('Reference', 'grcmanager'), v|merge({'field_class': 'col-md-3'})) }}
@@ -142,7 +142,7 @@
          {% if can_update and rows is not empty and audit_status in ['planned', 'in_progress'] %}
          <div class="card-footer">
             <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                <button type="submit" name="remind" value="1" class="btn btn-sm btn-outline-primary" id="grc-evreq-remind"><i class="ti ti-bell-ringing me-1"></i>{{ __('Remind everyone who still has evidence to provide', 'grcmanager') }}</button>
                <span class="form-hint">{{ __('An email to each person, nothing else changes.', 'grcmanager') }}</span>
@@ -159,7 +159,7 @@
          <div class="card-header"><h2 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Request evidence', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <form method="post" action="{{ action }}" class="row g-2" id="grc-evreq-add">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                {{ fields.textField('reference', '', __('Reference', 'grcmanager'), v|merge({'field_class': 'col-md-4', 'add_field_html': '<div class="form-hint">' ~ __('Number or title in the auditor\'s list', 'grcmanager')|e ~ '</div>'})) }}
                {{ fields.dropdownArrayField('plugin_grcmanager_controls_id', 0, linked_controls is not empty ? linked_controls : all_controls, __('Control', 'grcmanager'), v|merge({'field_class': 'col-md-8', 'display_emptychoice': true, 'rand': 'grcevreqctl'})) }}
@@ -185,7 +185,7 @@
             <pre class="small bg-light p-2 mb-3" tabindex="0">Reference;Control;Description;Due date;Assignee
 REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/2026;jdupont</pre>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2" id="grc-evreq-import">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                <div class="col-12">
                   <label class="form-label" for="grc-evreq-csv">{{ __('CSV file', 'grcmanager') }}</label>
@@ -247,7 +247,7 @@ REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/
                         <td class="text-end">
                            {% if access.state == 'active' %}
                            <form method="post" action="{{ action }}" class="m-0">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                               <input type="hidden" name="accesses_id" value="{{ access.id }}">
                               <button type="submit" name="revoke_access" value="1" class="btn btn-sm btn-ghost-danger"><i class="ti ti-ban me-1"></i>{{ __('Revoke', 'grcmanager') }}</button>
@@ -263,7 +263,7 @@ REQ-01;A.5.15;{{ __('Access review of the last quarter', 'grcmanager') }};30/11/
             </table>
             {% if can_update %}
             <form method="post" action="{{ action }}" class="row g-2 align-items-end" id="grc-auditor-grant">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                {{ fields.dropdownField('User', 'users_id', 0, __('Auditor account', 'grcmanager'), v|merge({'field_class': 'col-md-5', 'right': 'all', 'rand': 'grcauditoruser', 'comments': false, 'aria_label': __('Auditor account', 'grcmanager'), 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
                {{ fields.dateField('date_end', access_default_end, __('Access until', 'grcmanager'), v|merge({'field_class': 'col-md-3', 'add_field_html': '<div class="form-hint">' ~ __('At most %d days', 'grcmanager')|format(access_max_days)|e ~ '</div>'})) }}

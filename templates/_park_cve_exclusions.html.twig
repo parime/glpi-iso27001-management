@@ -67,7 +67,7 @@
                   <td class="text-nowrap">
                      {% if can_update and exclusion.can_cancel and exclusion.status != 'cancelled' %}
                         <form method="post" action="{{ action }}" class="d-inline">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="exclusion_id" value="{{ exclusion.id }}">
                            <button type="submit" name="cancel_exclusion" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('The CVE counts again in the fleet vulnerabilities.', 'grcmanager') }}"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Cancel the exclusion', 'grcmanager') }}</button>
                         </form>

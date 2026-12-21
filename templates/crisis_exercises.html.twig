@@ -34,7 +34,7 @@
                {% if can_launch %}
                   <div class="card-footer">
                      <form method="post" action="{{ action }}" data-grc-confirm="{{ __('Start the exercise now? A fictitious "EXERCISE" incident will be created and the timer will start.', 'grcmanager') }}">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <label class="form-label" for="grc-objectives-{{ s.key }}"><i class="ti ti-target-arrow me-1"></i>{{ __('Objectives of the exercise (one per line)', 'grcmanager') }}</label>
                         <textarea id="grc-objectives-{{ s.key }}" name="objectives" class="form-control mb-1" rows="3" placeholder="{{ __('For example: convene the crisis team within 45 minutes', 'grcmanager') }}"></textarea>
                         <div class="form-hint mb-2">{{ __('Evaluated when the exercise is finished; they appear in the report.', 'grcmanager') }}</div>

@@ -181,7 +181,7 @@
                      {% if can_manage %}
                         <td class="text-end">
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="source" value="{{ import.source }}">
                               <input type="hidden" name="kind" value="{{ import.kind }}">
                               <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_vault" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
@@ -195,7 +195,7 @@
          {% endif %}
          {% if can_manage %}
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-3">
                   <label class="form-label" for="grc-vault-source">{{ __('Source', 'grcmanager') }}</label>
                   <select class="form-select" id="grc-vault-source" name="source">
@@ -241,7 +241,7 @@
          <div class="d-flex flex-wrap gap-2">
             {% if can_manage and bitwarden.configured %}
                <form method="post" action="{{ action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <button type="submit" class="btn btn-primary" name="fetch_bitwarden" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now from Bitwarden', 'grcmanager') }}</button>
                </form>
             {% endif %}

@@ -39,7 +39,7 @@
   <div class="card mb-3">
     <div class="card-body">
       <form method="post" action="{{ page_url }}" enctype="multipart/form-data">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <label class="fw-bold mb-1" for="grc-settings-file-input">{{ __('Send the file', 'grcmanager') }}</label>
         <p class="small text-muted mb-2">{{ __('Nothing is changed when the file is sent: the differences are shown first, line by line, and only the lines you tick are applied.', 'grcmanager') }}</p>
         <div class="input-group" style="max-width: 36rem">
@@ -62,7 +62,7 @@
   </div>
 
   <form method="post" action="{{ page_url }}">
-    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
 
     <div class="card mb-3">
       <div class="card-header"><h3 class="card-title"><i class="ti ti-arrows-diff me-1"></i>{{ __('Changes proposed', 'grcmanager') }}</h3></div>

@@ -32,7 +32,7 @@
   <span class="badge bg-dark-lt fs-5"><i class="ti ti-fingerprint-scan me-1"></i>{{ rows|length }} {{ __('evidence(s)', 'grcmanager') }}</span>
   {% if can_edit and rows|filter(r => r.status == 'present')|length > 0 %}
     <form method="post" action="{{ form_url }}" class="ms-auto">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
       <button type="submit" name="verify" class="btn btn-outline-success"><i class="ti ti-shield-check me-1"></i>{{ __('Check now', 'grcmanager') }}</button>
     </form>

@@ -31,7 +31,7 @@
       {% if source %}<span class="badge bg-secondary-lt me-1"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ source }}</span>{% endif %}
       {% if can_edit %}
          <form method="post" action="{{ file_url }}" enctype="multipart/form-data" class="mt-3" id="grc-customer-questionnaire-upload">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ questionnaire_id }}">
             <label class="form-label" for="grc-customer-questionnaire-csv">{{ total > 0 ? __('Import a new version of the file', 'grcmanager') : __('Import the file of the customer', 'grcmanager') }}</label>
             <div class="d-flex flex-wrap gap-2">

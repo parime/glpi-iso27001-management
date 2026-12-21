@@ -71,7 +71,7 @@
             {% elseif can_triage %}
                <div class="row g-3 border-top pt-3">
                   <form method="post" action="{{ action }}" class="col-lg-3">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-truck text-success me-1"></i>{{ __('Create a supplier risk', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('Adds a risk on this supplier with this title and description, to be completed (owner, likelihood, impact).', 'grcmanager') }}</p>
@@ -80,7 +80,7 @@
                      <button type="submit" name="decide" value="risk_created" class="btn btn-success"><i class="ti ti-truck me-1"></i>{{ __('Create the risk', 'grcmanager') }}</button>
                   </form>
                   <form method="post" action="{{ action }}" class="col-lg-3">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-flame text-orange me-1"></i>{{ __('Create a security incident', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('Opens a security incident linked to this supplier, with this title and description, to be qualified.', 'grcmanager') }}</p>
@@ -93,7 +93,7 @@
                      {% endif %}
                   </form>
                   <form method="post" action="{{ action }}" class="col-lg-3">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-git-merge text-info me-1"></i>{{ __('Link to an existing supplier risk', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('The risk is already known: the report is kept as a trace, the risk is not changed.', 'grcmanager') }}</p>
@@ -111,7 +111,7 @@
                      {% endif %}
                   </form>
                   <form method="post" action="{{ action }}" class="col-lg-3">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-circle-x text-danger me-1"></i>{{ __('Reject', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('Out of scope, duplicate or unfounded. The reason is kept for the audit; the supplier is not informed.', 'grcmanager') }}</p>

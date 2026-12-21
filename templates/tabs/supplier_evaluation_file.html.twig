@@ -33,7 +33,7 @@
             <h4><span class="badge bg-blue-subtle text-blue-emphasis me-1">2</span>{{ __('Import the returned file', 'grcmanager') }}</h4>
             {% if can_import %}
                <form method="post" action="{{ action }}" enctype="multipart/form-data" id="grc-evaluation-import-form">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ evaluation_id }}">
                   <label class="form-label" for="grc-answer-file">{{ __('Questionnaire filled in by the supplier (CSV)', 'grcmanager') }}</label>
                   <input type="file" id="grc-answer-file" name="answer_file" class="form-control" accept=".csv,.txt,text/csv" required>

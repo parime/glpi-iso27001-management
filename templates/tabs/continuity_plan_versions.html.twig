@@ -39,7 +39,7 @@
       <div class="card-body">
          <p>{{ __('Version %s awaits your decision. Read the plan (Plan tab or PDF) before answering.', 'grcmanager')|format(pending.version) }}</p>
          <form method="post" action="{{ action }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ plan_id }}">
             <label class="form-label" for="grc-continuity-answer-comment">{{ __('Comment (required to reject)', 'grcmanager') }}</label>
             <textarea class="form-control mb-2" name="comment" id="grc-continuity-answer-comment" rows="2"></textarea>
@@ -81,7 +81,7 @@
             {% if can_submit %}
                <p class="text-muted">{{ __('Freezes version %s (content and SHA-256 fingerprint, kept in the history and printable) and sends it to the approvers. The content can no longer be changed until their decision.', 'grcmanager')|format(version) }}</p>
                <form method="post" action="{{ action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ plan_id }}">
                   <label class="form-label" for="grc-continuity-submit-comment">{{ __('Message to the approvers (optional)', 'grcmanager') }}</label>
                   <textarea class="form-control mb-2" name="comment" id="grc-continuity-submit-comment" rows="2"></textarea>
@@ -90,14 +90,14 @@
             {% elseif can_withdraw %}
                <p>{{ __('Version %s is awaiting approval. To change its content, withdraw the request: the approvers will no longer be able to answer.', 'grcmanager')|format(pending.version) }}</p>
                <form method="post" action="{{ action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ plan_id }}">
                   <button type="submit" name="withdraw_approval" value="1" class="btn btn-outline-danger"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Withdraw the request', 'grcmanager') }}</button>
                </form>
             {% elseif can_new_version %}
                <p>{{ __('An approved plan can no longer be changed. Prepare a new version: it goes back to draft, and the approved version stays in force and in the history until the new one is approved.', 'grcmanager') }}</p>
                <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 align-items-end">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ plan_id }}">
                   <div>
                      <label class="form-label" for="grc-continuity-new-version">{{ __('New version number', 'grcmanager') }}</label>
