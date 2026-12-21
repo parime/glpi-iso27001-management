@@ -185,8 +185,8 @@ msgstr "Ainda não há tabela de correspondência: importe uma nas configuraçõ
 msgid "Shows the correspondence tables imported between two frameworks, without going through ISO 27001 Annex A, and finds which requirements of the other frameworks match a requirement, in both directions."
 msgstr "Mostra as tabelas de correspondência importadas entre dois frameworks, sem passar pelo Anexo A da ISO 27001, e encontra quais requisitos dos outros frameworks correspondem a um requisito, nos dois sentidos."
 
-msgid "To look up the correspondences of a requirement and read the pairs of a table, open the page of the Regulations section:"
-msgstr "Para consultar as correspondências de um requisito e ler os pares de uma tabela, abra a página da seção Regulamentações:"
+msgid "To look up the correspondences of a requirement and read the pairs of a table, open Regulations > Correspondences between frameworks in the GRC menu."
+msgstr "Para consultar as correspondências de um requisito e ler os pares de uma tabela, abra Regulamentações > Correspondências entre frameworks no menu GRC."
 
 msgid "Which requirements of the other frameworks match a requirement, through the correspondence tables you imported."
 msgstr "Quais requisitos dos outros frameworks correspondem a um requisito, segundo as tabelas de correspondência que você importou."

@@ -25,8 +25,7 @@ frameworks directly.
    relationship, duplicate pair) and the pairs read. When the plugin does not know the list of
    requirements of a framework (a management-system standard for example), a warning says that the
    codes are kept as written. Click **Confirm the import**.
-6. Look-ups are done in the plugin menu, **Regulations > Correspondences between frameworks** (the
-   settings frame also links to it). In **Correspondences of a requirement**, choose a framework,
+6. Look-ups are done in the plugin menu, **Regulations > Correspondences between frameworks**. In **Correspondences of a requirement**, choose a framework,
    type a requirement code and click **Search**: every table that contains this requirement is
    shown, in both directions, with the relationship seen from the requirement you searched. The
    code may be typed in lower case.

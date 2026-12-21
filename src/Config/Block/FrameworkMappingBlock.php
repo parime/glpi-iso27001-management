@@ -85,7 +85,6 @@ final class FrameworkMappingBlock extends ConfigBlock
             'analysis'      => is_array($pending) && is_array($pending['view'] ?? null) ? $pending['view'] : null,
             'tables'        => FrameworkMapping::tableRows(),
             'relationships' => FrameworkMapping::relationshipLabels(),
-            'page_url'      => FrameworkMapping::getPageURL(),
             'can_create'    => (bool) Session::haveRight(FrameworkMapping::RIGHTNAME, CREATE),
             'can_purge'     => (bool) Session::haveRight(FrameworkMapping::RIGHTNAME, PURGE),
             'max_rows'      => FrameworkMappingCsv::MAX_ROWS,
@@ -219,7 +218,7 @@ final class FrameworkMappingBlock extends ConfigBlock
             __('Correspondence table imported: %d pairs of requirements.', 'grcmanager'),
             count($pending['rows'])
         )));
-        Html::redirect(FrameworkMapping::getPageURL(['view' => $id]));
+        Html::redirect(self::url());
     }
 
     private static function delete(): void

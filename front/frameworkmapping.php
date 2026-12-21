@@ -20,7 +20,6 @@ use GlpiPlugin\Grcmanager\Config\Block\FrameworkMappingBlock;
 use GlpiPlugin\Grcmanager\FrameworkMapping;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 
 /**
  * Issue #1448 : consultation des tables de correspondance entre référentiels (rubrique
@@ -33,7 +32,8 @@ Session::checkRight(FrameworkMapping::RIGHTNAME, READ);
 $title = __('Correspondences between frameworks', 'grcmanager');
 Menu::header(FrameworkMapping::MENU_KEY, $title, FrameworkMapping::getPageURL());
 Menu::showSection(FrameworkMapping::MENU_KEY);
-PageHelp::show(FrameworkMapping::MENU_KEY);
+// Encadré « À quoi sert cette page ? ».
+\GlpiPlugin\Grcmanager\PageHelp::show('frameworkmapping');
 
 $frameworks = FrameworkMapping::availableFrameworks();
 $lookup = FrameworkMapping::lookup((string) ($_GET['framework'] ?? ''), (string) ($_GET['code'] ?? ''));
@@ -41,7 +41,7 @@ if (!isset($frameworks[$lookup['framework']])) {
     $lookup['framework'] = '';
 }
 
-TemplateRenderer::getInstance()->display('@grcmanager/framework_mapping.html.twig', ['fm' => [
+TemplateRenderer::getInstance()->display('@grcmanager/framework_mapping_page.html.twig', ['fm' => [
     'frameworks'    => $frameworks,
     'tables'        => FrameworkMapping::tableRows(),
     'opened'        => FrameworkMapping::opened((int) ($_GET['view'] ?? 0)),
