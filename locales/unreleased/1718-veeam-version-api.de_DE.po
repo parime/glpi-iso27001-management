@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "Diagnosis: HTTP %1$d, REST API revision sent %2$s, revisions accepted by the server %3$s, answer of the server: %4$s"
+msgstr "Diagnose: HTTP %1$d, gesendete REST-API-Revision %2$s, vom Server akzeptierte Revisionen %3$s, Antwort des Servers: %4$s"
+
+#, php-format
+msgid "Veeam refused the REST API revision %1$s. Revisions accepted by this server: %2$s. Choose one of them in the Veeam connector settings."
+msgstr "Veeam hat die REST-API-Revision %1$s abgelehnt. Von diesem Server akzeptierte Revisionen: %2$s. Wählen Sie eine davon in den Einstellungen des Veeam-Connectors."
+
+#, php-format
+msgid "Connection to Veeam succeeded with the REST API revision %1$s announced by the server, which refused the revision %2$s chosen in the settings. Choose %1$s and save to use it directly."
+msgstr "Verbindung zu Veeam mit der vom Server angekündigten REST-API-Revision %1$s erfolgreich; der Server hat die in den Einstellungen gewählte Revision %2$s abgelehnt. Wählen Sie %1$s und speichern Sie, um sie direkt zu verwenden."

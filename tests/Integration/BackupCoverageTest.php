@@ -254,6 +254,39 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, countElementsInTable(BackupCoverageTables::JOBS, ['entities_id' => $this->entity]));
     }
 
+    /**
+     * Issue #1718 : le message d'erreur donne la révision demandée et celles que le serveur accepte,
+     * puis le code HTTP et l'extrait de la réponse (assertions sur les valeurs, pas sur le libellé).
+     */
+    public function testVeeamRevisionErrorNamesRequestedAndAcceptedRevisions(): void
+    {
+        $refusing = new VeeamClient(
+            'https://veeam.exemple.test:9419',
+            'EXEMPLE\\lecteur',
+            'mot-de-passe-fictif',
+            '1.3-rev3',
+            static fn (): array => [
+                'status'      => 400,
+                'body'        => '{"error":"reponse-de-test"}',
+                'retry_after' => 0,
+                'headers'     => ['api-supported-versions' => '9.0-rev0', 'api-deprecated-versions' => '1.2-rev1'],
+            ]
+        );
+        $result = BackupCoverage::importFromVeeam($refusing);
+        $this->assertSame(VeeamClient::ERROR_API_VERSION, $result['error']);
+
+        $message = BackupCoverage::veeamErrorMessage($result['error'], $result['diagnostic'] ?? []);
+        foreach (['1.3-rev3', '9.0-rev0', '1.2-rev1', '400', 'reponse-de-test'] as $expected) {
+            $this->assertStringContainsString($expected, $message);
+        }
+        $this->assertStringNotContainsString('mot-de-passe-fictif', $message);
+        $this->assertNotSame(
+            BackupCoverage::veeamErrorMessage(VeeamClient::ERROR_API_VERSION),
+            $message,
+            'Sans diagnostic, le message reste celui de base.'
+        );
+    }
+
     public function testScopeSettings(): void
     {
         BackupCoverage::import('synology', $this->csv());
