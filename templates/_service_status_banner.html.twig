@@ -28,7 +28,7 @@
                {# Issue #1398 : être prévenu par e-mail du retour à la normale (services que la personne voit). #}
                {% if s.can_subscribe %}
                   <form method="post" action="{{ subscribe_url }}" class="ms-auto">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="processes_id" value="{{ s.id }}">
                      {% if s.subscribed %}
                         <button type="submit" name="unsubscribe" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Unsubscribe', 'grcmanager') }}"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</button>

@@ -39,7 +39,7 @@
       <div class="card-body">
          {% if can_edit %}
             <form method="post" action="{{ action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="changes_id" value="{{ changes_id }}">
                {% for key, label in checklist %}
                   <label class="form-check">
@@ -79,7 +79,7 @@
             {% if validation.decision_comment %}<p><strong>{{ __('Reason or comment', 'grcmanager') }} :</strong> {{ validation.decision_comment|nl2br }}</p>{% endif %}
             {% if can_decide %}
                <form method="post" action="{{ action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="changes_id" value="{{ changes_id }}">
                   <button type="submit" name="reopen" value="1" class="btn btn-outline-secondary"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Reopen the decision', 'grcmanager') }}</button>
                </form>
@@ -89,7 +89,7 @@
                <p class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('The checklist is not complete: the release can only be rejected.', 'grcmanager') }}</p>
             {% endif %}
             <form method="post" action="{{ action }}" class="row g-2">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="changes_id" value="{{ changes_id }}">
                <div class="col-md-4">
                   <label class="form-label" for="grc-release-role">{{ __('I decide as', 'grcmanager') }}</label>

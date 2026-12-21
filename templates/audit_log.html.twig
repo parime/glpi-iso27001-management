@@ -74,7 +74,7 @@
 <div class="d-flex flex-wrap gap-2 mb-2 align-items-center">
   <span class="text-muted">{{ __('%d entries', 'grcmanager')|format(total) }}{% if total > entries|length %} ({{ __('the %d most recent shown', 'grcmanager')|format(entries|length) }}){% endif %}</span>
   <form method="post" action="{{ verify_url }}" class="ms-auto">
-    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
     <button type="submit" name="verify" class="btn btn-outline-success"><i class="ti ti-shield-check me-1"></i>{{ __('Check integrity', 'grcmanager') }}</button>
   </form>
   <a href="{{ csv_url }}" class="btn btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export (CSV)', 'grcmanager') }}</a>

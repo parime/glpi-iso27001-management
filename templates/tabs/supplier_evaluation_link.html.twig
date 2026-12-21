@@ -72,7 +72,7 @@
             {% if config_url %}<a href="{{ config_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}</p>
       {% elseif can_manage %}
          <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3" id="grc-link-create-form">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ evaluation_id }}">
             <div class="col-auto">
                <label class="form-label" for="grc-link-days">{{ __('Valid for (days)', 'grcmanager') }}</label>
@@ -110,7 +110,7 @@
                      <td class="text-end">
                         {% if can_manage and link.status == 'active' %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="id" value="{{ evaluation_id }}">
                               <input type="hidden" name="link_id" value="{{ link.id }}">
                               <button type="submit" name="revoke_link" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-link-off me-1"></i>{{ __('Revoke', 'grcmanager') }}</button>

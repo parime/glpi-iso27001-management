@@ -35,7 +35,7 @@
          </div>
          {% if can_submit %}
          <form method="post" action="{{ action }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="mb-3">
                <label class="form-label required" for="grc-reportedrisk-name">{{ __('What did you notice? (short title)', 'grcmanager') }}</label>
                <input type="text" class="form-control" id="grc-reportedrisk-name" name="name" maxlength="{{ name_max }}" required

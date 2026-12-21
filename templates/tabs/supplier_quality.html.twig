@@ -16,7 +16,7 @@
    qualité, décision (approuvé, sous conditions, non approuvé) et prochaine réévaluation. Proposé
    seulement avec ISO 9001 active. Voir GlpiPlugin\Grcmanager\SupplierQualityEvaluation::tabData(). #}
 {% macro hidden(suppliers_id) %}
-   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
    <input type="hidden" name="suppliers_id" value="{{ suppliers_id }}">
 {% endmacro %}
 

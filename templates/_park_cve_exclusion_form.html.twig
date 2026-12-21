@@ -19,7 +19,7 @@
  #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 <form method="post" action="{{ action }}" class="border rounded p-2 mt-1 bg-body" style="min-width: 18rem; max-width: 26rem;">
-   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
    {% if canonical_id is defined and canonical_id %}
       <input type="hidden" name="canonical_id" value="{{ canonical_id }}">
       <input type="hidden" name="cve_id" value="{{ cve_id }}">

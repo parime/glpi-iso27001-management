@@ -173,7 +173,7 @@
                      {% if can_manage %}
                         <td class="text-nowrap">
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               {% if row.is_redfish %}
                                  <button type="submit" class="btn btn-sm btn-primary mb-1" name="read_bmc" value="{{ row.id }}"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
                                  <a class="btn btn-sm btn-outline-secondary mb-1" href="{{ action }}?edit={{ row.id }}#grc-bmc-form"><i class="ti ti-pencil me-1"></i>{{ __('Edit') }}</a>
@@ -279,7 +279,7 @@
             <h2 class="card-title h3"><i class="ti ti-{{ edit ? 'pencil' : 'plus' }} me-2"></i>{{ edit ? __('Edit the controller %s', 'grcmanager')|format(edit.name) : __('Declare a controller read by Redfish', 'grcmanager') }}</h2>
          </div>
          <form method="post" action="{{ action }}" autocomplete="off">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="bmc_id" value="{{ edit ? edit.id : 0 }}">
             <div class="card-body">
                <div class="small text-muted mb-3">{{ __('The controller is saved in the entity %s. Create on the controller a local account with the read-only role (ReadOnly): the plugin only reads.', 'grcmanager')|format(entity_name) }}</div>
@@ -328,7 +328,7 @@
             <h2 class="card-title h3"><i class="ti ti-file-import me-2"></i>{{ __('Import controllers without Redfish (CSV)', 'grcmanager') }}</h2>
          </div>
          <form method="post" action="{{ action }}" enctype="multipart/form-data">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="card-body">
                <div class="small text-muted mb-2">{{ __('For controllers with IPMI only, or an export of a manufacturer tool. One line per controller; a controller already imported with the same name is updated. Columns (header line, separator ; or ,):', 'grcmanager') }}</div>
                <div class="small mb-2"><code>name;address;vendor;model;firmware;bios;serial;ipmi_lan;telnet;snmp_v1v2;weak_tls;secure_boot;accounts</code></div>

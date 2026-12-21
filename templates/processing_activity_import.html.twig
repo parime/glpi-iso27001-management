@@ -38,7 +38,7 @@
   <div class="card mb-3">
     <div class="card-body">
       <form method="post" action="{{ page_url }}" enctype="multipart/form-data">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <p class="text-muted">{{ __('Send the CNIL record template you filled in (file "registre-traitement-simplifie.ods"), or a file exported with "Export in the CNIL format (ODS)". Nothing is changed when the file is sent: each processing activity is shown first, and only the lines you tick are applied. A field left empty in the file never empties a record.', 'grcmanager') }}</p>
         <div class="row g-3 align-items-end" style="max-width: 48rem">
           <div class="col-md-6">
@@ -64,7 +64,7 @@
         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No other register plugin was found (DPO Register or GDPR Records of Processing Activities), or you cannot read it.', 'grcmanager') }}</p>
       {% else %}
         <form method="post" action="{{ page_url }}">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
           <p class="text-muted">{{ __('The processing activities of the chosen entity are read in the tables of the other plugin, which are never modified. They are shown first, as for a file.', 'grcmanager') }}</p>
           <div class="row g-3 align-items-end" style="max-width: 48rem">
             <div class="col-md-6">
@@ -95,7 +95,7 @@
     {% endfor %}
   </div>
   <form method="post" action="{{ page_url }}">
-    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
     <div class="card mb-3">
       <div class="table-responsive">
         <table class="table table-sm table-vcenter card-table" id="grc-cnil-register-lines">

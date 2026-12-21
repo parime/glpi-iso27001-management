@@ -37,7 +37,7 @@
     </div>
   {% else %}
     <form method="post" action="{{ action }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <div class="card-body pb-0">
         <p class="text-muted small mb-2">{{ __('Alerts of the last %d days on the computers you can see, read from the Wazuh plugin. Repeated alerts (same rule on the same computer) are grouped. Tick the groups that deserve a security incident: each one becomes an incident with its computer, rule level, agent, dates and MITRE ATT&CK techniques; new repetitions are added to the incident while it stays open. Nothing is changed in Wazuh.', 'grcmanager')|format(wazuh.days) }}</p>
         {% if wazuh.total > wazuh.rows|length %}<p class="small">{{ __('%1$d groups: the %2$d highest levels are shown.', 'grcmanager')|format(wazuh.total, wazuh.rows|length) }}</p>{% endif %}

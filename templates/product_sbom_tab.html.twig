@@ -53,7 +53,7 @@
                <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-file-upload me-1"></i>{{ __('Import an SBOM', 'grcmanager') }}</h4></div>
                <div class="card-body">
                   <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                      <div class="col-sm-4">
                         <label class="form-label" for="grc-sbom-version">{{ __('Product version', 'grcmanager') }}</label>
@@ -83,7 +83,7 @@
                <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-file-certificate me-1"></i>{{ __('Import a VEX document', 'grcmanager') }}</h4></div>
                <div class="card-body">
                   <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                      {% if supplier_mode %}
                         <div class="col-sm-6">
@@ -152,7 +152,7 @@
             <span class="small text-muted ms-auto">{{ sbom.file_name }} - {{ sbom.date }}{% if sbom.user_name %} - {{ sbom.user_name }}{% endif %}</span>
             {% if can_edit %}
                <form method="post" action="{{ action }}" class="d-inline">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="sboms_id" value="{{ sbom.id }}">
                   <button type="submit" name="delete_sbom" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this SBOM', 'grcmanager') }}" aria-label="{{ __('Delete this SBOM', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                </form>
@@ -175,7 +175,7 @@
                {% if sbom.product_purl or sbom.product_cpe %}<span class="small text-muted text-break">{{ sbom.product_purl ?: sbom.product_cpe }}</span>{% endif %}
                {% if can_link and match != 'matched' %}
                   <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-1 ms-auto">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="sboms_id" value="{{ sbom.id }}">
                      {% if sbom.candidates is not empty %}
                         <select name="softwares_id" class="form-select form-select-sm w-auto" aria-label="{{ __('Software of the inventory', 'grcmanager') }}">
@@ -223,7 +223,7 @@
                               {% if can_edit %}
                                  <td>
                                     <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1">
-                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                        <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                                        <input type="hidden" name="vulnerability_id" value="{{ f.vulnerability_id }}">
                                        <input type="hidden" name="component" value="{{ f.component_key }}">
@@ -287,7 +287,7 @@
       <div class="card-body">
          {% if can_edit %}
             <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                {% if supplier_mode %}
                   <div class="col-md-12 col-lg-3">
@@ -358,7 +358,7 @@
                         {% if can_edit %}
                            <td>
                               <form method="post" action="{{ action }}">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="statements_id" value="{{ s.id }}">
                                  <button type="submit" name="delete_statement" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete') }}" aria-label="{{ __('Delete') }}"><i class="ti ti-trash"></i></button>
                               </form>

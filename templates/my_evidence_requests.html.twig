@@ -73,7 +73,7 @@
                      {% else %}
                         <span class="badge bg-secondary-lt"><i class="ti ti-pencil me-1"></i>{{ __('Not submitted yet', 'grcmanager') }}</span>
                         <form method="post" action="{{ action }}" class="m-0">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="requests_id" value="{{ row.id }}">
                            <input type="hidden" name="pieces_id" value="{{ piece.id }}">
                            <button type="submit" name="remove_piece" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i><span class="visually-hidden">{{ __('Remove', 'grcmanager') }} {{ piece.name }}</span></button>
@@ -87,7 +87,7 @@
             <div class="row g-3">
                <div class="col-12 col-lg-6">
                   <form method="post" action="{{ action }}" enctype="multipart/form-data" class="grc-evreq-upload">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="requests_id" value="{{ row.id }}">
                      <label class="form-label" for="grc-evreq-file-{{ row.id }}"><i class="ti ti-upload me-1"></i>{{ __('Add a file', 'grcmanager') }}</label>
                      <div class="d-flex gap-2">
@@ -100,7 +100,7 @@
                {% if row.selectable is not empty %}
                <div class="col-12 col-lg-6">
                   <form method="post" action="{{ action }}" class="grc-evreq-existing">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="requests_id" value="{{ row.id }}">
                      <label class="form-label" for="grc-evreq-doc-{{ row.id }}"><i class="ti ti-link me-1"></i>{{ __('Or use an existing evidence of the control', 'grcmanager') }}</label>
                      <div class="d-flex gap-2">
@@ -118,7 +118,7 @@
          </div>
          <div class="card-footer">
             <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2 grc-evreq-submit">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="requests_id" value="{{ row.id }}">
                <input type="text" class="form-control flex-grow-1" style="max-width: 32rem" name="submission_comment" maxlength="1000" placeholder="{{ __('Comment for the audit (optional)', 'grcmanager') }}" aria-label="{{ __('Comment', 'grcmanager') }}">
                <button type="submit" name="submit_request" value="1" class="btn btn-primary"{% if row.pieces is empty %} disabled title="{{ __('Add at least one document before submitting.', 'grcmanager') }}"{% endif %}><i class="ti ti-send me-1"></i>{{ __('Submit to the audit', 'grcmanager') }}</button>

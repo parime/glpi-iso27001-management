@@ -47,7 +47,7 @@
                      <td>{{ s.message }}</td>
                      <td>
                         <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="processes_id" value="{{ s.id }}">
                            {% if s.subscribed %}
                               <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-bell-check me-1" aria-hidden="true"></i>{{ __('Subscribed', 'grcmanager') }}</span>

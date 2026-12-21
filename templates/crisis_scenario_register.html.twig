@@ -49,7 +49,7 @@
    <a href="{{ export_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Print the scenarios (PDF)', 'grcmanager') }}</a>
    {% if can_create and coverage.summary.missing_defaults is not empty %}
       <form method="post" action="{{ register_url }}" class="d-inline">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <button type="submit" name="add_defaults" value="1" class="btn btn-outline-primary btn-sm" title="{{ __('Adds to the active entity the scenarios of the catalogue that are not there yet. Nothing existing is changed.', 'grcmanager') }}"><i class="ti ti-books me-1"></i>{{ __('Add the default scenarios', 'grcmanager') }}</button>
       </form>
    {% endif %}

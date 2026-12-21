@@ -72,7 +72,7 @@
                {% for format in formats %}<span class="badge bg-{{ format.application ? 'primary' : 'secondary' }}-subtle text-{{ format.application ? 'primary' : 'secondary' }}-emphasis me-1"><i class="ti {{ format.application ? 'ti-shield-search' : 'ti-radar-2' }} me-1"></i>{{ format.label }} ({{ format.extensions|join(', ') }})</span>{% endfor %}
             </p>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="file" name="scanner_file" accept="{{ accept }}" class="form-control w-auto" required aria-label="{{ __('Report file', 'grcmanager') }}">
                <button type="submit" name="import_scanner" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button>
                <span class="small text-muted">{{ __('%d MB at most. The file itself is not kept: only the findings.', 'grcmanager')|format(max_mb) }}</span>
@@ -90,7 +90,7 @@
             <div class="card-body">
                <p class="small mb-2">{{ __('For a finding of a penetration test report delivered as a document, or of a code review. It follows the same deadlines and can be closed by a retest.', 'grcmanager') }}</p>
                <form method="post" action="{{ action }}" class="row g-2">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <div class="col-md-6">
                      <label class="form-label required" for="grc-manual-name">{{ __('Title of the finding', 'grcmanager') }}</label>
                      <input type="text" class="form-control" id="grc-manual-name" name="name" maxlength="255" required>
@@ -217,7 +217,7 @@
                            <a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.tickets_id) }}</a>
                         {% elseif can_ticket and (row.computer_url or row.is_application) and not row.is_resolved %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="finding" value="{{ row.id }}">
                               <button type="submit" name="scanner_ticket" value="1" class="btn btn-sm btn-outline-secondary text-wrap" title="{{ row.computer_url ? __('Creates a ticket linked to the computer, with the finding and its solution. Nothing is created without this click.', 'grcmanager') : __('Creates a ticket with the finding and its solution. Nothing is created without this click.', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Propose a ticket', 'grcmanager') }}</button>
                            </form>
@@ -227,7 +227,7 @@
                            <details class="mt-1">
                               <summary class="btn btn-sm btn-outline-primary text-wrap"><i class="ti ti-calendar-check me-1"></i>{{ __('Record a retest', 'grcmanager') }}</summary>
                               <form method="post" action="{{ action }}" class="mt-2 d-flex flex-column gap-1" style="min-width: 14rem;">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="finding" value="{{ row.id }}">
                                  <label class="small" for="grc-retest-date-{{ row.id }}">{{ __('Retest date', 'grcmanager') }}</label>
                                  <input type="date" class="form-control form-control-sm" id="grc-retest-date-{{ row.id }}" name="retest_date" value="{{ pentest.today }}" min="{{ row.first_seen|slice(0, 10) }}" max="{{ pentest.today }}" required>
@@ -243,7 +243,7 @@
                         {% endif %}
                         {% if can_manage and row.scanner == 'manual' %}
                            <form method="post" action="{{ action }}" class="d-inline" data-grc-confirm="{{ __('Delete this finding entered by hand?', 'grcmanager') }}">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="finding" value="{{ row.id }}">
                               <button type="submit" name="delete_manual_finding" value="1" class="btn btn-sm btn-ghost-danger mt-1" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                            </form>
@@ -288,7 +288,7 @@
                      {% if can_manage %}
                         <td>
                            <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="host" value="{{ host.host }}">
                               {{ fields.dropdownField('Computer', 'computers_id', 0, '', {'no_label': true, 'rand': loop.index, 'aria_label': __('Computer', 'grcmanager')}) }}
                               <button type="submit" name="link_scanner_host" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1"></i>{{ __('Match', 'grcmanager') }}</button>
@@ -350,7 +350,7 @@
                      {% if can_manage %}
                         <td>
                            <form method="post" action="{{ action }}" class="d-inline" data-grc-confirm="{{ __('Delete this import and the findings it was the last to see?', 'grcmanager') }}">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="import" value="{{ import.id }}">
                               <button type="submit" name="delete_scanner_import" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                            </form>
