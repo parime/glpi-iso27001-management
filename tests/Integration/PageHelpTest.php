@@ -26,14 +26,32 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
 {
     use ForcesEnglishLanguage;
 
+    /**
+     * Aides d'un onglet sans page front/ propre : clé vers la classe qui l'affiche (issue #1679).
+     */
+    private const TAB_HELPS = [
+        'suppliersbom' => 'src/ProductSbom.php',
+    ];
+
     public function testEveryHelpTextIsShownByItsPage(): void
     {
-        $front = dirname(__DIR__, 2) . '/front/';
+        $root = dirname(__DIR__, 2) . '/';
         foreach (\GlpiPlugin\Grcmanager\PageHelp::texts() as $page => $text) {
-            $this->assertFileExists($front . $page . '.php');
+            if (isset(self::TAB_HELPS[$page])) {
+                $this->assertStringContainsString(
+                    "PageHelp::show('" . $page . "')",
+                    (string) file_get_contents($root . self::TAB_HELPS[$page]),
+                    $page
+                );
+                $this->assertNotSame('', $text['purpose']);
+                $this->assertNotSame('', $text['expected']);
+
+                continue;
+            }
+            $this->assertFileExists($root . 'front/' . $page . '.php');
             $this->assertStringContainsString(
                 "GlpiPlugin\\Grcmanager\\PageHelp::show('" . $page . "')",
-                (string) file_get_contents($front . $page . '.php'),
+                (string) file_get_contents($root . 'front/' . $page . '.php'),
                 $page
             );
             $this->assertNotSame('', $text['purpose']);

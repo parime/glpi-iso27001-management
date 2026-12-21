@@ -89,15 +89,15 @@ final class SbomParser
     private const VULNERABILITY_ID = '/^[A-Za-z][A-Za-z0-9]{1,15}-[A-Za-z0-9][A-Za-z0-9._:-]{2,46}$/';
 
     /**
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
     public static function emptyResult(): array
     {
         return [
-            'error' => '', 'format' => '', 'spec_version' => '', 'name' => '', 'product' => self::emptyProduct(),
-            'components' => [], 'vulnerabilities' => [],
+            'error' => '', 'format' => '', 'spec_version' => '', 'name' => '', 'date' => '',
+            'product' => self::emptyProduct(), 'components' => [], 'vulnerabilities' => [],
         ];
     }
 
@@ -112,10 +112,39 @@ final class SbomParser
     }
 
     /**
+     * Issue #1679 : date du document (date-time RFC 3339 dans les quatre formats), ramenée à l'heure
+     * UTC au format de la base ; vide si absente ou illisible. Sources :
+     * - CycloneDX metadata.timestamp (https://cyclonedx.org/docs/1.6/json/#metadata_timestamp) ;
+     * - SPDX 2.3 creationInfo.created
+     *   (https://spdx.github.io/spdx-spec/v2.3/document-creation-information/#69-created-field) ;
+     * - OpenVEX last_updated, sinon timestamp
+     *   (https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md, section « Document ») ;
+     * - CSAF 2.0 document.tracking.current_release_date (section 3.2.1.12.2).
+     */
+    public static function documentDate(mixed $value): string
+    {
+        if (!is_string($value) || strlen($value) > 64) {
+            return '';
+        }
+        $value = trim($value);
+        $pattern = '/^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/';
+        if (preg_match($pattern, $value) !== 1) {
+            return '';
+        }
+        try {
+            $date = new \DateTimeImmutable(str_replace(['t', 'z'], ['T', 'Z'], $value));
+        } catch (\Exception) {
+            return '';
+        }
+
+        return $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+    }
+
+    /**
      * Nomenclature CycloneDX ou SPDX. Les vulnérabilités d'un fichier CycloneDX (souvent ajoutées
      * par l'outil d'analyse) et leur analyse VEX éventuelle sont lues aussi.
      *
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
@@ -140,7 +169,7 @@ final class SbomParser
      * Document VEX : CycloneDX (vulnérabilités avec leur analyse) ou OpenVEX (déclarations).
      * Seules les vulnérabilités qui portent un statut sont gardées.
      *
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
@@ -213,7 +242,7 @@ final class SbomParser
 
     /**
      * @param array<mixed> $data
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
@@ -225,6 +254,7 @@ final class SbomParser
         $metadata = is_array($data['metadata'] ?? null) ? $data['metadata'] : [];
         $root = is_array($metadata['component'] ?? null) ? $metadata['component'] : [];
         $result['name'] = self::text($root['name'] ?? '', 255);
+        $result['date'] = self::documentDate($metadata['timestamp'] ?? null);
         $product = self::cycloneDxComponent($root);
         if ($product !== null) {
             $supplier = is_array($metadata['supplier'] ?? null)
@@ -361,7 +391,7 @@ final class SbomParser
 
     /**
      * @param array<mixed> $data
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
@@ -371,6 +401,8 @@ final class SbomParser
         $result['format'] = self::FORMAT_SPDX;
         $result['spec_version'] = self::text(substr((string) $data['spdxVersion'], 5), 32);
         $result['name'] = self::text($data['name'] ?? '', 255);
+        $creation = is_array($data['creationInfo'] ?? null) ? $data['creationInfo'] : [];
+        $result['date'] = self::documentDate($creation['created'] ?? null);
 
         // Le paquet décrit par le document est le produit lui-même, pas l'un de ses composants.
         $described = is_array($data['documentDescribes'] ?? null) ? $data['documentDescribes'] : [];
@@ -455,7 +487,7 @@ final class SbomParser
 
     /**
      * @param array<mixed> $data
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
@@ -465,6 +497,8 @@ final class SbomParser
         $result['format'] = self::FORMAT_OPENVEX;
         $result['spec_version'] = self::text($data['version'] ?? '', 32);
         $result['name'] = self::text($data['@id'] ?? '', 255);
+        // Date de la dernière révision du document si elle est donnée, sinon celle de sa création.
+        $result['date'] = self::documentDate($data['last_updated'] ?? $data['timestamp'] ?? null);
         $statements = is_array($data['statements'] ?? null) ? $data['statements'] : [];
         if (count($statements) > self::MAX_VULNERABILITIES) {
             return ['error' => self::ERROR_TOO_MANY] + self::emptyResult();
@@ -538,7 +572,7 @@ final class SbomParser
      * explication : menace de catégorie impact (threats) ; score : cvss_v3.baseScore.
      *
      * @param array<mixed> $data
-     * @return array{error: string, format: string, spec_version: string, name: string,
+     * @return array{error: string, format: string, spec_version: string, name: string, date: string,
      *     product: array<string, string>, components: list<array<string, string>>,
      *     vulnerabilities: list<array<string, mixed>>}
      */
@@ -551,6 +585,7 @@ final class SbomParser
         $tracking = is_array($document['tracking'] ?? null) ? $document['tracking'] : [];
         $title = self::text($document['title'] ?? '', 255);
         $result['name'] = $title !== '' ? $title : self::text($tracking['id'] ?? '', 255);
+        $result['date'] = self::documentDate($tracking['current_release_date'] ?? null);
 
         $tree = is_array($data['product_tree'] ?? null) ? $data['product_tree'] : [];
         $products = [];
@@ -821,6 +856,10 @@ final class SbomParser
             $data['metadata'] = [];
             if ($component !== null) {
                 $data['metadata']['component'] = self::xmlComponent($component);
+            }
+            $timestamp = self::xmlText($metadata, 'timestamp');
+            if ($timestamp !== '') {
+                $data['metadata']['timestamp'] = $timestamp;
             }
             $supplier = self::xmlChild($metadata, 'supplier');
             if ($supplier !== null) {
