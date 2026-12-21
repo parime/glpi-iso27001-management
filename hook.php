@@ -974,14 +974,17 @@ function plugin_grcmanager_forget_processing_activity_item(CommonDBTM $item): vo
 }
 
 /**
- * Issue #1507 : Hooks::ITEM_PURGE sur les matériels et les éléments liables à un élément de sortie non
- * conforme (setup.php) : le plan d'étalonnage et son historique disparaissent avec le matériel ; l'élément
- * non conforme reste au registre, sans lien.
+ * Issue #1507 : Hooks::ITEM_PURGE sur les matériels, les fournisseurs et les éléments liables à un
+ * élément de sortie non conforme (setup.php) : le plan d'étalonnage et son historique disparaissent
+ * avec le matériel, les évaluations qualité avec le fournisseur ; l'élément non conforme reste au
+ * registre, sans lien.
  */
 function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
+    // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
+    \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
 }
 
 /**
