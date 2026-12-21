@@ -106,13 +106,7 @@ final class StartChecklist
     private static function roleGroups(): array
     {
         $groups = [];
-        // Issue #1567, lot 4 : le groupe RSSI, proposé sans ISO 27001 sous un nom neutre, reste facultatif
-        // dans la liste de démarrage (étape « Choisir le groupe RSSI » sautée sans la norme).
-        $iso27001 = ActiveStandards::isActive(StandardRules::ISO27001);
         foreach (array_keys(IsmsRoles::getRoles()) as $role) {
-            if ($role === IsmsRoles::ROLE_CISO && !$iso27001) {
-                continue;
-            }
             $groups[$role] = IsmsRoles::groupId($role);
         }
 

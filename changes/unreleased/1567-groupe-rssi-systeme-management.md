@@ -2,8 +2,8 @@
 
 - **Normes actives : le groupe RSSI sans ISO/IEC 27001** (issue #1567, quatrième lot). Quand
   ISO/IEC 27001 n'est pas une norme active, le groupe RSSI (lecture de tous les audits, alertes)
-  reste réglable : il est proposé dans le bloc **Rôles du système de management** sous le nom
-  **Groupe d'accès à tous les audits** (facultatif dans la liste de démarrage). Ce nom remplace
+  s'appelle **Groupe d'accès à tous les audits** et se choisit dans le bloc **Audits internes** de
+  l'onglet **Mesures, audits et preuves** (issue #1671), où renvoient les aides. Ce nom remplace
   « groupe RSSI » dans les destinataires des notifications de GLPI (groupe et adresse générique),
   les aides de l'alerte de sauvegarde attendue, de la surveillance des fuites de données, du rapport
   des vulnérabilités du parc, des alertes d'indicateurs de risque, des tests de reprise d'un

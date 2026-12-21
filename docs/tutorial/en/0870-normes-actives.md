@@ -67,8 +67,8 @@ frameworks stay available.
 
 Without ISO/IEC 27001, the CISO group keeps its role: it reads all audits and receives the alerts
 (expected backups, data breaches, fleet vulnerabilities, risk indicators, process recovery tests).
-It is then called **Group with access to all audits** and is chosen in the **Management system
-roles** block of the **People and policies** tab, next to the management system manager. The help
+It is then called **Group with access to all audits** and is chosen in the **Internal audits** block
+of the **Controls, audits and evidence** tab of the configuration. The help
 of these alerts, the copies of training quizzes and the recipients of GLPI notifications use this
 name. The start checklist does not require it.
 

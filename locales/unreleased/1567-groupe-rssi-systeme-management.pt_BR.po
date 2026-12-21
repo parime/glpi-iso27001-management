@@ -20,8 +20,8 @@ msgstr "Todos os dias, os endereços de e-mail profissionais dos usuários ativo
 msgid "Recipients: the group with access to all audits, and anyone added to the notification who can read the vulnerabilities of the whole fleet."
 msgstr "Destinatários: o grupo com acesso a todas as auditorias e qualquer pessoa adicionada à notificação que possa ler as vulnerabilidades de todo o parque."
 
-msgid "No group with access to all audits is set (management system roles, People and policies tab): add recipients to the notification, or the report will reach nobody."
-msgstr "Nenhum grupo com acesso a todas as auditorias está definido (papéis do sistema de gestão, aba Pessoas e políticas): adicione destinatários à notificação, ou o relatório não chegará a ninguém."
+msgid "No group with access to all audits is set (Internal audits block, Controls, audits and evidence tab): add recipients to the notification, or the report will reach nobody."
+msgstr "Nenhum grupo com acesso a todas as auditorias está definido (bloco Auditorias internas, aba Controles, auditorias e evidências): adicione destinatários à notificação, ou o relatório não chegará a ninguém."
 
 msgid "The owner of the indicator and the group with access to all audits are notified once when an indicator reaches the alert level, then when it is back to green. Only recipients who can read the indicator and the data it measures receive it."
 msgstr "O responsável pelo indicador e o grupo com acesso a todas as auditorias são avisados uma vez quando um indicador atinge o nível de alerta, depois quando volta ao verde. Somente os destinatários que podem ler o indicador e os dados que ele mede o recebem."

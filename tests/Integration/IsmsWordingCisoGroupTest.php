@@ -63,7 +63,6 @@ final class IsmsWordingCisoGroupTest extends GrcmanagerIntegrationTestCase
         foreach (get_class_methods(CisoGroupWording::class) as $method) {
             $texts[$method] = (string) CisoGroupWording::$method();
         }
-        $texts['role'] = IsmsRoles::getRoles()[IsmsRoles::ROLE_CISO] ?? '';
         $texts['profile'] = RiskProfiles::definitions()['internal_audit']['purpose'];
         $event = BreachExposure::NEW_EXPOSURES_EVENT;
         $target = new NotificationTargetBreachExposure(0, $event, new BreachExposure());
@@ -87,20 +86,20 @@ final class IsmsWordingCisoGroupTest extends GrcmanagerIntegrationTestCase
         }
     }
 
-    public function testTheCisoGroupIsSetInTheRolesWithoutIso27001(): void
+    public function testWithoutIso27001TheGroupIsChosenInTheAuditBlockOnly(): void
     {
+        // Issue #1671 : sans ISO 27001, le groupe se choisit dans le bloc Audits internes, pas dans les
+        // rôles ; le formulaire des rôles n'y touche pas.
         $this->assertTrue(ActiveStandards::save(self::NEUTRAL));
+        $this->assertArrayNotHasKey(IsmsRoles::ROLE_CISO, IsmsRoles::getRoles());
+        $this->assertFalse(AuditTeam::groupChosenInIsmsRoles());
         $group = (int) (new Group())->add(['name' => 'PHPUnit 1567 ' . bin2hex(random_bytes(3)), 'entities_id' => 0]);
         $this->assertGreaterThan(0, $group);
+        AuditTeam::setCisoGroupId($group);
 
-        // Le groupe d'accès à tous les audits se règle dans les rôles, comme le groupe RSSI.
-        $result = IsmsRoles::save(['ciso_groups_id' => $group, 'system_manager_groups_id' => $group]);
+        $result = IsmsRoles::save(['ciso_groups_id' => 0, 'system_manager_groups_id' => $group]);
         $this->assertSame([], $result['invalid']);
         $this->assertSame($group, AuditTeam::getCisoGroupId());
-
-        // Il reste facultatif dans la liste de démarrage : seul le responsable compte sans ISO 27001.
-        IsmsRoles::save(['ciso_groups_id' => 0]);
-        $this->assertSame(0, AuditTeam::getCisoGroupId());
         $this->assertTrue(StartChecklist::state()['roles']);
     }
 }

@@ -66,9 +66,8 @@ final class IsmsRoles
      * RGPD, responsable du système de management avec ISO 9001, 14001, 45001 ou TAPA. Un rôle non
      * proposé garde son groupe et son adresse.
      *
-     * Issue #1567, lot 4 : le groupe RSSI est toujours proposé. Il lit tous les audits et reçoit les
-     * alertes (sauvegardes, indicateurs, tests de mesures...) ; sans ISO 27001, il s'appelle « groupe
-     * d'accès à tous les audits », et c'est ici qu'on le choisit.
+     * Issue #1567, lot 4 : sans ISO 27001, le groupe RSSI (« groupe d'accès à tous les audits ») ne
+     * figure pas ici : il se choisit dans le bloc Audits internes (issue #1671, AuditTeamBlock).
      *
      * @return array<string, string> rôle => libellé
      */
@@ -82,7 +81,7 @@ final class IsmsRoles
                 self::ROLE_DPO     => __('Data protection officer (DPO)', 'grcmanager'),
                 self::ROLE_MANAGER => __('Management system manager', 'grcmanager'),
             ],
-            static fn (string $role): bool => $role === self::ROLE_CISO || DefaultCompetences::offered($role, $active),
+            static fn (string $role): bool => DefaultCompetences::offered($role, $active),
             ARRAY_FILTER_USE_KEY
         );
     }

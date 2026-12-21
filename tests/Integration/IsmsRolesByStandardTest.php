@@ -82,12 +82,11 @@ final class IsmsRolesByStandardTest extends GrcmanagerIntegrationTestCase
         $this->assertNotContains('system_manager', $added);
     }
 
-    public function testIso9001AloneOffersTheManagementSystemManagerAndTheAuditGroup(): void
+    public function testIso9001AloneOffersTheManagementSystemManagerOnly(): void
     {
         $this->activate([StandardRules::ISO9001]);
 
-        // Issue #1567, lot 4 : le groupe RSSI reste réglable, sous un nom neutre.
-        $this->assertSame([IsmsRoles::ROLE_CISO, IsmsRoles::ROLE_MANAGER], array_keys(IsmsRoles::getRoles()));
+        $this->assertSame([IsmsRoles::ROLE_MANAGER], array_keys(IsmsRoles::getRoles()));
         $added = $this->addedDefaults();
         $this->assertContains('system_manager', $added);
         $this->assertNotContains('ciso', $added);

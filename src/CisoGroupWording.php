@@ -124,8 +124,8 @@ final class CisoGroupWording
                 'grcmanager'
             ),
             __(
-                'No group with access to all audits is set (management system roles, People and policies tab): add '
-                    . 'recipients to the notification, or the report will reach nobody.',
+                'No group with access to all audits is set (Internal audits block, Controls, audits and evidence '
+                    . 'tab): add recipients to the notification, or the report will reach nobody.',
                 'grcmanager'
             )
         );

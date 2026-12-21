@@ -20,8 +20,8 @@ msgstr "Every day, the work email addresses of active users are sent to the chos
 msgid "Recipients: the group with access to all audits, and anyone added to the notification who can read the vulnerabilities of the whole fleet."
 msgstr "Recipients: the group with access to all audits, and anyone added to the notification who can read the vulnerabilities of the whole fleet."
 
-msgid "No group with access to all audits is set (management system roles, People and policies tab): add recipients to the notification, or the report will reach nobody."
-msgstr "No group with access to all audits is set (management system roles, People and policies tab): add recipients to the notification, or the report will reach nobody."
+msgid "No group with access to all audits is set (Internal audits block, Controls, audits and evidence tab): add recipients to the notification, or the report will reach nobody."
+msgstr "No group with access to all audits is set (Internal audits block, Controls, audits and evidence tab): add recipients to the notification, or the report will reach nobody."
 
 msgid "The owner of the indicator and the group with access to all audits are notified once when an indicator reaches the alert level, then when it is back to green. Only recipients who can read the indicator and the data it measures receive it."
 msgstr "The owner of the indicator and the group with access to all audits are notified once when an indicator reaches the alert level, then when it is back to green. Only recipients who can read the indicator and the data it measures receive it."
