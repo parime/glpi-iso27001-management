@@ -38,8 +38,8 @@ msgstr "Após a instalação, apenas o perfil Super-Admin pode usar o plugin. Ab
 msgid "Also remind the group with access to all audits"
 msgstr "Avisar também o grupo com acesso a todas as auditorias"
 
-msgid "No group with access to all audits is set (management system roles, People and policies tab, or Configuration GLPI Auto): only the test plan owner is reminded."
-msgstr "Nenhum grupo com acesso a todas as auditorias está definido (papéis do sistema de gestão, aba Pessoas e políticas, ou Configuration GLPI Auto): apenas o responsável pelo plano de teste é avisado."
+msgid "No group with access to all audits is set (Internal audits block, Controls, audits and evidence tab, or Configuration GLPI Auto): only the test plan owner is reminded."
+msgstr "Nenhum grupo com acesso a todas as auditorias está definido (bloco Auditorias internas, aba Controles, auditorias e evidências, ou Configuration GLPI Auto): apenas o responsável pelo plano de teste é avisado."
 
 msgid "Automated tests are added on each control (\"Automated tests\" tab). When a test fails, the owner of its test plan is warned at once; if it is still failing after the number of days below, the group with access to all audits is warned too. 0 never warns this group."
 msgstr "Os testes automatizados são adicionados em cada controle (aba “Testes automatizados”). Quando um teste falha, o responsável pelo seu plano de teste é avisado na hora; se continuar falhando após o número de dias abaixo, o grupo com acesso a todas as auditorias também é avisado. 0 nunca avisa este grupo."

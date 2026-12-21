@@ -57,7 +57,7 @@ class NotificationTargetControl extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::TARGET_TESTER, __('Test plan owner', 'grcmanager'));
-        $this->addTarget(self::TARGET_CISO_GROUP, __('CISO group (GRC Manager)', 'grcmanager'));
+        $this->addTarget(self::TARGET_CISO_GROUP, \GlpiPlugin\Grcmanager\CisoGroupWording::notificationTarget());
     }
 
     #[Override]

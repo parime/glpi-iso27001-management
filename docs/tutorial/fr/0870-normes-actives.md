@@ -70,6 +70,12 @@ d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien
 **Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
 NIS2, DORA et les référentiels personnalisés restent disponibles.
 
+Sans ISO/IEC 27001, le groupe RSSI garde son rôle : il lit tous les audits et reçoit les alertes
+(sauvegardes attendues, fuites de données, vulnérabilités du parc, indicateurs de risque, tests de
+reprise des processus). Il s'appelle alors **Groupe d'accès à tous les audits** et se choisit dans le
+bloc **Audits internes** de l'onglet **Mesures, audits et preuves** de la configuration. Les aides de ces alertes, les copies des quiz de formation et
+les destinataires des notifications de GLPI portent ce nom. La liste de démarrage ne l'exige pas.
+
 ## Donner l'accès à une norme
 
 Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
