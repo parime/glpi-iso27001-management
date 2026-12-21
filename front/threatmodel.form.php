@@ -47,6 +47,18 @@ if (isset($_POST['add_threat'])) {
         ? null
         : __('This threat does not belong to the application.', 'grcmanager');
     $done = __('Threat deleted.', 'grcmanager');
+} elseif (isset($_POST['create_risk'])) {
+    // Issue #1701 : risque du registre prérempli depuis la menace, puis ouverture de sa fiche pour
+    // compléter la cotation. Le droit de créer un risque dans l'entité est vérifié par createRisk().
+    $result = ThreatModel::createRisk($appliancesId, $threatId);
+    if (is_int($result)) {
+        Session::addMessageAfterRedirect(htmlescape(
+            __('Risk created from the threat: complete its assessment.', 'grcmanager')
+        ));
+        Html::redirect(\GlpiPlugin\Grcmanager\Risk::getFormURLWithID($result));
+    }
+    $error = $result;
+    $done = '';
 } elseif (isset($_POST['record_review'])) {
     Session::checkRight(ThreatModel::RIGHTNAME, UPDATE);
     $error = ThreatModel::recordReview($appliancesId, (string) ($_POST['review_comment'] ?? ''))

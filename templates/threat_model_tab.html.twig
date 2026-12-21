@@ -88,7 +88,11 @@
       {% endfor %}
    </div>
 
-   <h3 class="h4"><i class="ti ti-list-details me-1"></i>{{ __('Threats', 'grcmanager') }}</h3>
+   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h3 class="h4 mb-0"><i class="ti ti-list-details me-1"></i>{{ __('Threats', 'grcmanager') }}</h3>
+      {# Issue #1701 : rapport PDF de l'analyse, preuve pour A.8.25 à A.8.27. #}
+      <a class="btn btn-sm btn-outline-secondary" href="{{ pdf_url }}" id="grc-threat-model-pdf"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export the analysis as PDF', 'grcmanager') }}</a>
+   </div>
    {% if threats is empty %}
       <p class="text-muted">{{ __('No threat recorded yet. Start with the entry points (pages, APIs, files received) and the data that matters most.', 'grcmanager') }}</p>
    {% else %}
@@ -116,6 +120,14 @@
                      <td>
                         {% if threat.risk_url %}<a href="{{ threat.risk_url }}">{{ threat.risk_name }}</a>
                         {% elseif threat.risk_hidden %}<span class="text-muted">{{ __('Risk not visible to you', 'grcmanager') }}</span>
+                        {% elseif can_add_risk %}
+                           {# Issue #1701 : risque prérempli depuis la menace, puis fiche du risque à compléter. #}
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                              <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                              <input type="hidden" name="threats_id" value="{{ threat.id }}">
+                              <button type="submit" name="create_risk" value="1" class="btn btn-sm btn-outline-primary" title="{{ __('Create a risk of the register from this threat, then complete its assessment', 'grcmanager') }}"><i class="ti ti-alert-octagon me-1"></i>{{ __('Create a risk', 'grcmanager') }}</button>
+                           </form>
                         {% else %}-{% endif %}
                      </td>
                      {% if can_update or can_purge %}

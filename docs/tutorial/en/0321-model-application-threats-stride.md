@@ -13,7 +13,10 @@ You need the **Asset security** right and read access to appliances.
    (for example "login page"), describe the threat, the **measure chosen** and the **status**. A
    measure in place must be described.
 3. If the threat needs to be followed in the risk register, choose the matching **risk of the
-   register**. A risk you cannot read is not offered.
+   register**. A risk you cannot read is not offered. If it does not exist yet, click **Create a
+   risk** in the **Risk of the register** column of the threat (risk creation right): the risk is
+   created with the name of the application, the category, the component, the threat and the
+   measure chosen, linked to the threat, and its form opens so that you complete the assessment.
 4. The summary at the top of the tab counts the threats per category: a greyed category has no
    threat studied yet. **Edit** and **Delete** act on one line.
 5. When the analysis is reviewed (at least every 12 months and after each major change), write a
@@ -23,3 +26,6 @@ You need the **Asset security** right and read access to appliances.
 6. On the form of controls A.8.25 to A.8.27 of the SoA, the **Threat analysis of the applications
    (STRIDE)** box counts the applications of the register that have an analysis, those reviewed in
    the last 12 months and the threats still open.
+7. To hand the analysis to the auditor, click **Export the analysis as PDF** above the list of
+   threats. The report shows the summary, the threats by STRIDE category with their measure, status
+   and risk, and the dated reviews.
