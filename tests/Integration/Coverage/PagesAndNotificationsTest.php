@@ -81,7 +81,7 @@ final class PagesAndNotificationsTest extends GrcmanagerIntegrationTestCase
         $item = new $itemtype();
         try {
             $id = $item->add(['name' => 'PhpUnitCov', 'entities_id' => 0]);
-        } catch (\Glpi\Exception\Database\StatementException | \TypeError) {
+        } catch (\RuntimeException | \TypeError) {
             return null;
         }
 

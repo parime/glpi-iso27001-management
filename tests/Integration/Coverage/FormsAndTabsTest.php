@@ -97,12 +97,13 @@ final class FormsAndTabsTest extends GrcmanagerIntegrationTestCase
             $hosts[] = $item;
         }
         // Objets du plugin qui se créent avec un nom seul ; les autres (liens, lignes d'un registre...)
-        // refusent l'ajout ou exigent une colonne sans valeur par défaut : ils sont laissés de côté.
+        // refusent l'ajout ou exigent une colonne sans valeur par défaut (erreur SQL : RuntimeException
+        // sous GLPI 11, StatementException qui en hérite sous GLPI 12) : ils sont laissés de côté.
         foreach (self::pluginItemtypes() as $class) {
             $item = new $class();
             try {
                 $id = $item->add(['name' => 'PhpUnitCov', 'entities_id' => 0, 'comment' => 'PhpUnitCov']);
-            } catch (\Glpi\Exception\Database\StatementException | \TypeError) {
+            } catch (\RuntimeException | \TypeError) {
                 continue;
             }
             if ($id && $item->getFromDB((int) $id) && $item->can((int) $id, READ)) {
