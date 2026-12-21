@@ -383,19 +383,8 @@ class PageHelp
                 ),
                 'reference' => __('ISO 27001, Annex A 5.19 to 5.22', 'grcmanager'),
             ],
-            'control' => [
-                'purpose'   => __(
-                    'The Statement of Applicability (SoA): the 93 Annex A controls, each declared applicable or '
-                        . 'not, with its justification and implementation status.',
-                    'grcmanager'
-                ),
-                'expected'  => __(
-                    'For each control, state whether it applies, why, and how far its implementation has '
-                        . 'progressed. Then have the SoA approved.',
-                    'grcmanager'
-                ),
-                'reference' => __('ISO 27001, 6.1.3 d)', 'grcmanager'),
-            ],
+            // Issue #1693 : sans ISO 27001, ni SoA ni approbation de la SoA.
+            'control' => ControlWording::help(),
             // Issue #611 : approbation des politiques de sécurité par la direction.
             'policyapproval' => [
                 'purpose'   => __(

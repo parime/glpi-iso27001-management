@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Security controls"
+msgstr "Medidas de segurança"
+
+msgid "The security controls: which controls apply, what blocks them and whether they work."
+msgstr "As medidas de segurança: quais medidas se aplicam, o que as bloqueia e se funcionam."
+
+msgid "Security controls (93 controls): applicability, justification and implementation status of each control."
+msgstr "Medidas de segurança (93 controles): aplicabilidade, justificativa e estágio de implementação de cada controle."
+
+msgid "The security controls: the 93 controls of the catalogue, each declared applicable or not, with its justification and implementation status."
+msgstr "As medidas de segurança: os 93 controles do catálogo, cada um declarado aplicável ou não, com sua justificativa e seu estágio de implementação."
+
+msgid "For each control, state whether it applies, why, and how far its implementation has progressed."
+msgstr "Para cada controle, indique se ele se aplica, por quê e em que estágio está a implementação."
+
+msgid "Clause 6.1 of the ISO management system standards"
+msgstr "Cláusula 6.1 das normas ISO de sistemas de gestão"
