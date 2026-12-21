@@ -1,6 +1,6 @@
 ### Follow the firmware of the management controllers and review their accounts (controls A.8.8 and A.8.2)
 
-Once the controllers are read ({{step:0440-review-server-management-controllers}}), their
+Once the controllers are read ({{step:0444-review-server-management-controllers}}), their
 firmware and the BIOS of the server are followed like the other firmwares of the fleet, and their
 local accounts enter the access review.
 

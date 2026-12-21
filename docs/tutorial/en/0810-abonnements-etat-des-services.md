@@ -1,6 +1,6 @@
 ### Tell the subscribed users when a service changes state
 
-Once the service status is in place ({{step:0800-etat-des-services}}), the users can ask to be
+Once the service status is in place ({{step:0801-etat-des-services}}), the users can ask to be
 told by e-mail about outages and about the return to normal.
 
 1. In **Setup > Plugins > GRC Manager**, **Risks and incidents** tab, **Service status** block,

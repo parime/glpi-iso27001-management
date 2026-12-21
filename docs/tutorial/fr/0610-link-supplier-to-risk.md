@@ -13,5 +13,5 @@ maintient l'application de paie ») :
    fournisseurs, avec leur niveau et un lien vers chacun.
 
 Pour évaluer le fournisseur lui-même (questionnaire, score, réévaluation), utilisez plutôt le
-registre des risques fournisseurs ({{step:0600-supplier-security-in-management}}). Un fournisseur
+registre des risques fournisseurs ({{step:0601-supplier-security-in-management}}). Un fournisseur
 supprimé définitivement n'est plus lié à aucun risque.

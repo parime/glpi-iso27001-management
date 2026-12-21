@@ -1,6 +1,6 @@
 ### Follow the health of the servers and the log of their controller (controls A.7.13 and A.8.16)
 
-Once the controllers are read ({{step:0440-review-server-management-controllers}}), each Redfish
+Once the controllers are read ({{step:0444-review-server-management-controllers}}), each Redfish
 reading also takes the detailed health of the server and the latest events of the controller log.
 Nothing is sent to the server: only read requests (GET) to the configured address.
 

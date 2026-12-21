@@ -2,7 +2,7 @@
 
 Un profil de sauvegarde écrit ce qui est attendu pour un type d'actif : par exemple, des serveurs
 critiques sauvegardés toutes les 24 heures, avec un test de restauration tous les 6 mois. La page
-de couverture des sauvegardes (voir étape {{step:0440-prove-important-assets-are-backed-up}}) montre ensuite
+de couverture des sauvegardes (voir étape {{step:0441-prove-important-assets-are-backed-up}}) montre ensuite
 les actifs qui ne respectent pas leur profil. Il faut le droit de la rubrique Sécurité du parc et la
 lecture des ordinateurs ; le droit de modifier la rubrique pour enregistrer les profils.
 
