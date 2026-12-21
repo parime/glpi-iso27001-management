@@ -20,9 +20,9 @@
 <p class="text-muted">
   {{ __('Only team members can read the documents of the audit and its findings, even with the GLPI Documents right. Auditees can read them but cannot add anything.', 'grcmanager') }}
   {% if ciso_group %}
-    {{ __('The CISO group (%s) can access them too.', 'grcmanager')|format(ciso_group) }}
+    {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditGroupAccess')|format(ciso_group) }}
   {% else %}
-    {{ __('No CISO group is set in the plugin configuration.', 'grcmanager') }}
+    {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditGroupMissing') }}
   {% endif %}
 </p>
 {# Issue #773 : indépendance et compétence des auditeurs (ISO 19011). #}
@@ -71,7 +71,7 @@
           <td class="text-end">
             {% if not row.from_form %}
               <form method="post" action="{{ action }}" class="d-inline">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit.getID() }}">
                 <input type="hidden" name="members_id" value="{{ row.id }}">
                 <button type="submit" name="remove" class="btn btn-sm btn-ghost-danger">
@@ -89,7 +89,7 @@
 </table>
 {% if can_edit %}
   <form method="post" action="{{ action }}" class="row g-2 align-items-end">
-    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
     <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit.getID() }}">
     {{ fields.dropdownField('User', 'users_id', 0, __('Member', 'grcmanager'), {'right': 'all', 'field_class': 'col-md-5', 'entity': audit.fields['entities_id'], 'entity_sons': audit.fields['is_recursive'] ? true : false}) }}
     {{ fields.dropdownArrayField('role', 'auditor', roles, __('Role', 'grcmanager'), {'field_class': 'col-md-4'}) }}

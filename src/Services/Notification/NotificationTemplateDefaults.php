@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Notification;
 
 use GlpiPlugin\Grcmanager\AccessReview;
+use GlpiPlugin\Grcmanager\BackupAlert;
 use GlpiPlugin\Grcmanager\BreachExposure;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\BusinessProcessReminder;
@@ -35,6 +36,7 @@ use GlpiPlugin\Grcmanager\IncidentAccessWatch;
 use GlpiPlugin\Grcmanager\KriAlert;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\NotificationTargetAccessReview;
+use GlpiPlugin\Grcmanager\NotificationTargetBackupAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetBreachExposure;
 use GlpiPlugin\Grcmanager\NotificationTargetBusinessProcess;
 use GlpiPlugin\Grcmanager\NotificationTargetCompetenceGapAlert;
@@ -552,10 +554,19 @@ final class NotificationTemplateDefaults
                 $owner,
                 'Étape de la certification à risque', '',
             ],
+            // Issue #1637 : sauvegarde attendue (profil de sauvegarde, #1646) non arrivée.
+            'backup_overdue' => [
+                // Nom repris du code (événement de NotificationTargetBackupAlert).
+                BackupAlert::class, BackupAlert::EVENT, 'Expected backup missing', '',
+                [NotificationTargetBackupAlert::TARGET_CISO_GROUP],
+                'Sauvegarde attendue non arrivée', '',
+            ],
             // Issue #774, lot 3 : écarts de compétence sans formation planifiée (article 7.2).
+            // Issue #1567 : commentaire sans le SMSI, commun à toutes les normes ; c'est la description de
+            // la tâche planifiée (CompetenceGapAlert::cronInfo()), déjà extraite et traduite.
             'competence_gaps_unplanned' => [
                 CompetenceGapAlert::class, CompetenceGapAlert::EVENT, 'Competence gaps without planned training',
-                $sentByTask . 'a person who holds an ISMS function has a competence gap with no planned training.',
+                'Warns the owner of the competence gaps that have no planned training',
                 [Notification::ITEM_USER, NotificationTargetCompetenceGapAlert::TARGET_CISO_GROUP],
                 'Écarts de compétence sans formation planifiée', '',
             ],
@@ -700,6 +711,16 @@ final class NotificationTemplateDefaults
                     . $t('Plan a session of the proposed training from the Competences page, or declare the proof '
                         . 'the person already has. Nothing is changed automatically.') . "\n\n"
                     . $line('View the competences', '##competencegaps.url##'));
+
+            case 'backup_overdue':
+                // Textes repris du code (balises et conseil de NotificationTargetBackupAlert).
+                $title = $head('##backupalert.action##', '##backupalert.entity##');
+
+                return self::plain($title, $title . "\n\n"
+                    . "##backupalert.assets##\n\n"
+                    . $line('Number of assets with a late backup', '##backupalert.total##') . "\n\n"
+                    . "##backupalert.advice##\n\n"
+                    . $line('View the backup coverage', '##backupalert.url##'));
 
             case 'context_review':
                 $title = $head('##contextitem.action##', '##contextitem.name##');

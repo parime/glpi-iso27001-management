@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1446 : licences des composants des SBOM (dernière nomenclature de chaque produit), sur la
+   mesure A.5.32 (reçoit « evidence ») et sur la page du registre du développement sécurisé. #}
+{% set ev = evidence %}
+<div class="grc-sbom-license-evidence">
+   <span class="badge {{ ev.products > 0 ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }} me-1"><i class="ti ti-packages me-1"></i>{{ __('%d product(s) with an SBOM', 'grcmanager')|format(ev.products) }}</span>
+   <span class="badge {{ ev.counts.forbidden > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-ban me-1"></i>{{ __('%d forbidden licence(s)', 'grcmanager')|format(ev.counts.forbidden) }}</span>
+   <span class="badge {{ ev.counts.review > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d licence(s) to review', 'grcmanager')|format(ev.counts.review) }}</span>
+   {% if ev.counts.none > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-help-circle me-1"></i>{{ __('%d component(s) without a licence', 'grcmanager')|format(ev.counts.none) }}</span>{% endif %}
+   {% if ev.counts.waived > 0 %}<span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-file-alert me-1"></i>{{ __('%d covered by a waiver', 'grcmanager')|format(ev.counts.waived) }}</span>{% endif %}
+   <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-circle-check me-1"></i>{{ __('%d allowed', 'grcmanager')|format(ev.counts.allowed) }}</span>
+   {% if ev.rules == 0 %}
+      <div class="small text-warning-emphasis mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('No licence rule yet: every licence is "%s".', 'grcmanager')|format(ev.statuses[ev.default]) }}
+         {% if ev.settings_url %}<a href="{{ ev.settings_url }}">{{ __('Licence rules', 'grcmanager') }}</a>{% endif %}
+      </div>
+   {% endif %}
+   {% if ev.to_handle is not empty %}
+      <ul class="small mb-1 mt-1">
+         {% for p in ev.to_handle %}
+            <li><a href="{{ p.url }}">{{ p.name }}</a> {{ p.version }} :
+               {% if p.forbidden > 0 %}<span class="text-danger-emphasis">{{ __('%d forbidden licence(s)', 'grcmanager')|format(p.forbidden) }}</span>{% endif %}
+               {% if p.review > 0 %}<span class="text-warning-emphasis">{{ __('%d licence(s) to review', 'grcmanager')|format(p.review) }}</span>{% endif %}
+            </li>
+         {% endfor %}
+      </ul>
+   {% endif %}
+   <span class="small text-muted me-2">{{ __('Computed on %1$s, SPDX licence list %2$s', 'grcmanager')|format(ev.date, ev.spdx_version) }}</span>
+   <a href="{{ ev.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>

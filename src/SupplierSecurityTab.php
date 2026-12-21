@@ -83,10 +83,27 @@ class SupplierSecurityTab extends CommonGLPI
                         ? SubProcessor::supplierTabData($item->getID()) : null,
                     // Issue #857 : comptes cloud liés au fournisseur et leurs constats ouverts.
                     'cloud'         => CloudSecurity::supplierTabData($item->getID()),
+                    // Issue #1443 : SBOM reçus du fournisseur, ou badge « SBOM absent » (A.5.21).
+                    'sbom'          => self::sbomSummary($item),
                 ]
         );
 
         return true;
+    }
+
+    /**
+     * Issue #1443 : encadré des SBOM reçus, avec le lien vers l'onglet « SBOM et VEX » (null sans
+     * le droit de cet onglet).
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function sbomSummary(Supplier $supplier): ?array
+    {
+        $summary = ProductSbom::supplierSummary($supplier->getID());
+
+        return $summary === null ? null : $summary + [
+            'url' => TabLink::forItem(Supplier::class, $supplier->getID(), ProductSbom::class),
+        ];
     }
 
     /**

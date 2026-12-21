@@ -83,7 +83,7 @@
             {% if can_generate %}
                <form method="post" action="{{ action }}">
                   <input type="hidden" name="entities_id" value="{{ entity_id }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <button type="submit" name="generate" value="1" class="btn btn-primary"><i class="ti ti-file-zip me-1"></i>{{ __('Generate the evidence pack', 'grcmanager') }}</button>
                   <small class="form-hint d-block mt-1">{{ __('Only the documents you can read are included. The archive is kept as a restricted document: you, and whoever can read every piece it contains, can download it. Generate a new one at any time.', 'grcmanager') }}</small>
                </form>

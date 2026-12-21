@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.114.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.115.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -286,9 +286,15 @@ function plugin_init_grcmanager(): void
     // mise en production » des changements liés à une application.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApplicationSecurity::class, ['addtabon' => [Appliance::class]]);
     // Issue #869 : onglet « SBOM et VEX » des applications (nomenclatures et déclarations VEX).
-    Plugin::registerClass(\GlpiPlugin\Grcmanager\ProductSbom::class, ['addtabon' => [Appliance::class]]);
+    // Issue #1443 : même onglet sur la fiche du fournisseur (SBOM et VEX reçus).
+    Plugin::registerClass(
+        \GlpiPlugin\Grcmanager\ProductSbom::class,
+        ['addtabon' => [Appliance::class, Supplier::class]]
+    );
     // Issue #858 : onglet « Sécurité du code » des applications (alertes GitHub et GitLab, lecture seule).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CodeSecurity::class, ['addtabon' => [Appliance::class]]);
+    // Issue #1688 : onglet « Analyse des menaces » des applications (grille STRIDE).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ThreatModel::class, ['addtabon' => [Appliance::class]]);
     // Issue #622 : onglet « Usage autorisé » des applications, et « Applications autorisées » des préférences.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApprovedApplication::class, [
         'addtabon' => [Appliance::class, Preference::class],
@@ -376,6 +382,10 @@ function plugin_init_grcmanager(): void
     // Issue #1507 (lot 5) : onglet « Éléments de sortie non conformes » des non-conformités liées.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\NonconformingOutput::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Nonconformity::class],
+    ]);
+    // Issue #1690 : onglet « Conception et développement » des projets GLPI (ISO 9001, 8.3).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DesignProject::class, [
+        'addtabon' => ['Project'],
     ]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.
@@ -472,6 +482,11 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+    // Issue #1507 (lot 7) : onglet « Qualité » des fournisseurs (évaluation sur les critères qualité,
+    // ISO 9001 8.4), à côté de l'onglet « Sécurité » ; proposé seulement avec ISO 9001 active.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierQualityEvaluation::class, [
+        'addtabon' => [Supplier::class],
+    ]);
     // Issue #1529 (lot C) : onglet « Normes » des objets communs à plusieurs normes.
     Plugin::registerClass(
         \GlpiPlugin\Grcmanager\ItemStandardTab::class,
@@ -664,7 +679,9 @@ function plugin_init_grcmanager(): void
     foreach (
         array_merge(
             \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
-            \GlpiPlugin\Grcmanager\NonconformingOutput::ITEMTYPES
+            \GlpiPlugin\Grcmanager\NonconformingOutput::ITEMTYPES,
+            // Issue #1507 (lot 7) : un fournisseur supprimé définitivement emporte ses évaluations qualité.
+            [Supplier::class]
         ) as $qualityItemtype
     ) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$qualityItemtype] ??= 'plugin_grcmanager_forget_quality_item';

@@ -1,0 +1,123 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1448 : couples d'une table de correspondance (aperçu d'import et détail d'une table). #}
+{# Issue #1448 : page de consultation des tables de correspondance (rubrique « Réglementations ») :
+   correspondances d'une exigence dans les deux sens, tables importées et couples d'une table. #}
+<div class="grcmanager-controls">
+  <div class="card mb-3">
+    <div class="card-header">
+      <h3 class="card-title mb-0"><i class="ti ti-search me-1"></i>{{ __('Correspondences of a requirement', 'grcmanager') }}</h3>
+      {% if fm.settings_url %}
+        <div class="card-actions"><a href="{{ fm.settings_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-file-import me-1"></i>{{ __('Import a correspondence table', 'grcmanager') }}</a></div>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <form method="get" action="{{ fm.page_url }}" class="row g-2 align-items-end mb-2">
+        <div class="col-md-5">
+          <label class="form-label" for="grc-fm-lookup-framework">{{ __('Framework', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-fm-lookup-framework" name="framework">
+            {% for key, label in fm.frameworks %}<option value="{{ key }}" {{ key == fm.lookup.framework ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-fm-lookup-code">{{ __('Requirement code', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-fm-lookup-code" name="code" maxlength="50" value="{{ fm.lookup.code }}" placeholder="21.2.a">
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary"><i class="ti ti-search me-1"></i>{{ __('Search', 'grcmanager') }}</button>
+        </div>
+      </form>
+      {% if fm.lookup.searched %}
+        {% if fm.lookup.results is empty %}
+          <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('No correspondence for %1$s in %2$s.', 'grcmanager')|format(fm.lookup.code, fm.lookup.label) }}</div>
+        {% else %}
+          <div class="table-responsive">
+            <table class="table table-sm table-vcenter">
+              <thead><tr><th>{{ __('Relationship of %s', 'grcmanager')|format(fm.lookup.code) }}</th><th>{{ __('Framework', 'grcmanager') }}</th><th>{{ __('Requirement', 'grcmanager') }}</th><th>{{ __('Correspondence table', 'grcmanager') }}</th></tr></thead>
+              <tbody>
+                {% for result in fm.lookup.results %}
+                  {% set rel = fm.relationships[result.relationship] ?? fm.relationships['related'] %}
+                  <tr>
+                    <td><span class="badge {{ rel.class }} text-nowrap"><i class="{{ rel.icon }} me-1"></i>{{ rel.label }}</span></td>
+                    <td>{{ result.framework_label }}</td>
+                    <td><code>{{ result.code }}</code>{% if result.title %} <span class="text-secondary">{{ result.title }}</span>{% endif %}</td>
+                    <td><a href="{{ fm.page_url }}?view={{ result.mapping_id }}">{{ result.mapping_name }}</a></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if fm.opened %}
+    {% set opened = fm.opened %}
+    <div class="card mb-3 border-azure" id="grc-framework-mapping-table">
+      <div class="card-header">
+        <h3 class="card-title mb-0"><i class="ti ti-list-details me-1"></i>{{ opened.name }}</h3>
+        <div class="card-actions"><a href="{{ fm.page_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a></div>
+      </div>
+      <div class="card-body">
+        <div class="mb-2"><span class="badge bg-azure-subtle text-azure-emphasis">{{ opened.source }}</span> <i class="ti ti-arrows-exchange mx-1"></i> <span class="badge bg-purple-subtle text-purple-emphasis">{{ opened.target }}</span></div>
+        <div class="text-secondary small mb-2">
+          {% if opened.source_url %}<a href="{{ opened.source_url }}" target="_blank" rel="noopener noreferrer" class="me-3"><i class="ti ti-external-link me-1"></i>{{ opened.source_reference }}</a>{% elseif opened.source_reference %}<span class="me-3"><i class="ti ti-book me-1"></i>{{ opened.source_reference }}</span>{% endif %}
+          {% if opened.licence %}<span><i class="ti ti-license me-1"></i>{{ opened.licence }}</span>{% else %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Licence not given', 'grcmanager') }}</span>{% endif %}
+        </div>
+        {% if opened.comment %}<div class="text-secondary mb-2">{{ opened.comment|nl2br }}</div>{% endif %}
+        {{ include('@grcmanager/framework_mapping_rows.html.twig', {'rows': opened.rows, 'source': opened.source, 'target': opened.target, 'fm': fm}) }}
+        {% if opened.count > opened.rows|length %}
+          <div class="text-secondary small">{{ __('Only the first %d pairs are shown.', 'grcmanager')|format(fm.preview_rows) }}</div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card mb-3">
+    <div class="card-header">
+      <h3 class="card-title mb-0"><i class="ti ti-table me-1"></i>{{ __('Imported correspondence tables', 'grcmanager') }}</h3>
+    </div>
+    {% if fm.tables is empty %}
+      <div class="card-body text-secondary"><i class="ti ti-info-circle me-1"></i>{{ fm.settings_url ? __('No correspondence table yet: import one in the settings.', 'grcmanager') : __('No correspondence table yet.', 'grcmanager') }}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr>
+            <th>{{ __('Name') }}</th><th>{{ __('Frameworks', 'grcmanager') }}</th><th>{{ __('Pairs', 'grcmanager') }}</th>
+            <th>{{ __('Source and licence', 'grcmanager') }}</th><th>{{ __('Last import', 'grcmanager') }}</th>
+          </tr></thead>
+          <tbody>
+            {% for table in fm.tables %}
+              <tr>
+                <td><a href="{{ table.view_url }}" class="fw-bold">{{ table.name }}</a></td>
+                <td><span class="badge bg-azure-subtle text-azure-emphasis">{{ table.source }}</span> <i class="ti ti-arrows-exchange mx-1"></i> <span class="badge bg-purple-subtle text-purple-emphasis">{{ table.target }}</span></td>
+                <td>
+                  <div>{{ table.count }}</div>
+                  {% for key, count in table.by_relationship %}<span class="badge {{ fm.relationships[key].class }} me-1" title="{{ fm.relationships[key].label }}"><i class="{{ fm.relationships[key].icon }} me-1"></i>{{ count }}</span>{% endfor %}
+                </td>
+                <td class="small">
+                  {% if table.source_url %}<a href="{{ table.source_url }}" target="_blank" rel="noopener noreferrer" class="d-inline-block py-1"><i class="ti ti-external-link me-1"></i>{{ table.source_reference }}</a>{% elseif table.source_reference %}<i class="ti ti-book me-1"></i>{{ table.source_reference }}{% else %}<span class="text-secondary">{{ __('Source not given', 'grcmanager') }}</span>{% endif %}
+                  <div>{% if table.licence %}<i class="ti ti-license me-1"></i>{{ table.licence }}{% else %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Licence not given', 'grcmanager') }}</span>{% endif %}</div>
+                </td>
+                <td class="text-secondary">{{ table.imported }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>

@@ -25,7 +25,26 @@ Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approva
 of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and
 the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
-Risks, controls, audits, nonconformities and documents stay available.
+Risks, controls, audits, nonconformities and documents stay available. The controls section is then
+called **Security controls**: the header of the list no longer cites the Statement of Applicability
+and the **Management approval** button is no longer shown. **My GRC space** and the e-mail digest
+no longer offer to approve a pending version of the SoA.
+
+The organisation screens follow the same rule: the **ISMS roles** block of the **People and
+policies** tab becomes **Management system roles**, the responsibility matrix (page, PDF, archive
+and acknowledgement e-mail) speaks of **management system activities**, the competences page of
+**management system functions**, and **My GRC space** shows **My responsibilities in the
+management system**. The help of these pages cites clauses 5.3 and 7.2 of the ISO management
+system standards instead of ISO/IEC 27001. With ISO/IEC 27001 active, these screens still speak of
+the ISMS.
+
+The audit screens too: the audit checklist offers the **management system requirements (clauses 4
+to 10)**, the coverage page and the audit programme speak of the requirements and processes of the
+management system, like the certification sampling and the coverage rules. The group that reads the
+documents of all audits (**Internal audits** block of the **Controls, audits and evidence** tab of the configuration, **Team** and **Audit
+checklist** tabs of an audit) is called **Group with access to all audits** instead of **CISO
+group**. The help of the audit, programme and sampling pages cites clauses 9.2 and 9.2.2 of the ISO
+management system standards and ISO/IEC 17021-1 instead of ISO/IEC 27001 and 27006-1.
 
 The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
 three cards (open nonconformities, internal audits by status, objectives by status) that only count
@@ -33,10 +52,38 @@ the items linked to the standard; they are placed on the overview, one row per a
 Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
 nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
 deactivating it removes nothing from your dashboard: its cards are only hidden.
+
+Without ISO/IEC 27001, the steering screens also speak of the management system: the dashboard is
+called **GRC Manager - Overview** and its cards **Management system consistency gaps** and
+**Management system objectives by status**; the page and PDF report of the **Management system
+consistency checks**; on the **Maturity score** page, the components **Applicable controls
+implemented** and **Management system requirements (clauses 4 to 10) met** and the chart **Control
+implementation by theme**; the management review preparatory file (PDF) and the context report
+(columns **Effect on the management system**, **Requirements retained by the management system**,
+**Links with the management system**). The effectiveness test reminders and the escalation of
+automated tests warn the **group with access to all audits** instead of the **CISO group**. The
+dashboard takes its new name when you save the active standards, unless you renamed it yourself.
 In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
 its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
 It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom
 frameworks stay available.
+
+Without ISO/IEC 27001, the CISO group keeps its role: it reads all audits and receives the alerts
+(expected backups, data breaches, fleet vulnerabilities, risk indicators, process recovery tests).
+It is then called **Group with access to all audits** and is chosen in the **Internal audits** block
+of the **Controls, audits and evidence** tab of the configuration. The help
+of these alerts, the copies of training quizzes and the recipients of GLPI notifications use this
+name. The start checklist does not require it.
+
+The other ISO/IEC 27001 screens follow the same rule: without the standard, the **evidence pack**
+for the auditor, the **OSCAL export** of the Statement of Applicability and the **HDS** framework
+(whose certification relies on ISO/IEC 27001: its box is greyed out like the Annex A one) are no
+longer offered, and their old addresses are refused. Clauses 4 to 10, common to the management
+system standards, stay offered as **Management system requirements (clauses 4 to 10)**. The
+help of the common pages (context, compliance obligations, policies, objectives, competences,
+trainings, management review, nonconformities) cites the clauses of the ISO management system
+standards instead of ISO/IEC 27001; the dashboard, the maturity score, the consistency checks, the
+certification readiness and the scanner and cloud imports speak of the **management system**.
 
 ## Granting access to a standard
 

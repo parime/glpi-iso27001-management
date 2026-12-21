@@ -44,6 +44,6 @@
       'add_field_html': hints.hint(__('An asset is covered if it has at least one document of this category in its Documents tab.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('plugin_grcmanager_controls_id', item.fields['plugin_grcmanager_controls_id'], controls, _x('measure', 'Annex A control', 'grcmanager')) }}
-   {{ fields.dropdownArrayField('plugin_grcmanager_ismsrequirements_id', item.fields['plugin_grcmanager_ismsrequirements_id'], requirements, __('ISMS requirement', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('plugin_grcmanager_ismsrequirements_id', item.fields['plugin_grcmanager_ismsrequirements_id'], requirements, call('GlpiPlugin\\Grcmanager\\IsmsWording::auditRequirement')) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 {% endblock %}

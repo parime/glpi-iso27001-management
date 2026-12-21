@@ -22,7 +22,7 @@
          formulaire : le bouton vit ici, dans son propre formulaire (jeton CSRF). #}
       {% if can_create %}
          <form method="post" action="{{ action }}" class="mb-3">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ incidents_id }}">
             <button type="submit" name="create_ticket" value="1" class="btn btn-primary" id="grcmanager-create-ticket-{{ incidents_id }}">
                <i class="ti ti-ticket me-1"></i>{{ __('Create a linked ticket', 'grcmanager') }}

@@ -1,6 +1,6 @@
 ### Spot old TLS protocols on the server controllers (controls A.8.9 and A.8.24)
 
-Each Redfish reading of a controller ({{step:0440-review-server-management-controllers}}) also looks
+Each Redfish reading of a controller ({{step:0444-review-server-management-controllers}}) also looks
 for the TLS versions accepted by its HTTPS interface. Nothing is changed: only read requests (GET) to
 the configured address.
 

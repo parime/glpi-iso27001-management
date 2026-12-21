@@ -23,7 +23,7 @@
 
 {% if not allowed %}
    <div class="alert alert-warning" id="grc-checklist-denied">
-      <i class="ti ti-lock me-1"></i>{{ __('The audit checklist is reserved to the audit team and the CISO group, like the documents of the audit. Ask the audit owner to add you to the "Team" tab.', 'grcmanager') }}
+      <i class="ti ti-lock me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::checklistReserved') }}
    </div>
 {% else %}
 <div class="row g-3" id="grc-checklist">
@@ -45,7 +45,7 @@
          </div>
          <div class="card-body">
             <p class="text-muted small mb-2">
-               <i class="ti ti-info-circle me-1"></i>{{ __('One line per audited requirement: write the question you asked, who you interviewed, the evidence you examined (text, and documents of the "Documents" tab), then the result. For a non-conformity, an observation or an opportunity for improvement, "Create the finding" opens a pre-filled non-conformity that you review and save yourself. Like the documents of the audit, only the audit team and the CISO group see this checklist.', 'grcmanager') }}
+               <i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::checklistHelp') }}
             </p>
             {% if is_closed %}
                <div class="alert alert-secondary" id="grc-checklist-closed"><i class="ti ti-lock me-1"></i>{{ __('This audit is completed or cancelled: its checklist is read only. Set the audit back to "In progress" to change it.', 'grcmanager') }}</div>
@@ -113,7 +113,7 @@
                         <details class="grc-checklist-edit"{% if row.result == 'not_audited' and loop.first and summary.audited == 0 %} open{% endif %}>
                            <summary class="btn btn-sm btn-ghost-secondary"><i class="ti ti-pencil me-1"></i>{{ __('Fill in', 'grcmanager') }}</summary>
                            <form method="post" action="{{ action }}" class="row g-2 mt-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                               <input type="hidden" name="id" value="{{ row.id }}">
                               {% if row.type == 'free' %}
@@ -160,11 +160,11 @@
                <div class="alert alert-info mb-3"><i class="ti ti-info-circle me-1"></i>{{ __('Every proposed requirement is already in the checklist.', 'grcmanager') }}</div>
             {% else %}
             <form method="post" action="{{ action }}" class="row g-2" id="grc-checklist-add">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                {{ fields.dropdownArrayField('refs', null, catalog_options, __('Requirements and controls', 'grcmanager'), v|merge({'field_class': 'col-12', 'multiple': true, 'values': scope_keys, 'rand': 'grcckrefs'})) }}
                <div class="col-12 form-hint">
-                  {{ __('ISMS requirements (clauses 4 to 10), applicable Annex A controls of the statement of applicability, and requirements of the enabled custom frameworks. Requirements already in the checklist are not offered again.', 'grcmanager') }}
+                  {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditCatalogHelp') }}
                   {% if scope_keys is not empty %}{{ __('The controls of the audit scope (audit form) are preselected.', 'grcmanager') }}{% endif %}
                </div>
                <div class="col-12">
@@ -174,7 +174,7 @@
             {% endif %}
             <hr class="my-3">
             <form method="post" action="{{ action }}" class="row g-2" id="grc-checklist-add-free">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                <div class="col-12 fw-bold"><i class="ti ti-pencil-plus me-1"></i>{{ __('Free item', 'grcmanager') }}</div>
                {{ fields.textField('code', '', __('Number', 'grcmanager'), v|merge({'field_class': 'col-md-3'})) }}
@@ -196,7 +196,7 @@
             <p class="text-muted small">{{ __('A template keeps the requirements and the questions of a checklist, never the answers. Reuse it from one audit to the next, for example "Annual access control audit".', 'grcmanager') }}</p>
             {% if templates is not empty %}
             <form method="post" action="{{ action }}" class="row g-2 mb-3" id="grc-checklist-apply">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                {{ fields.dropdownArrayField('templates_id', 0, templates, __('Template', 'grcmanager'), v|merge({'field_class': 'col-12', 'rand': 'grccktpl'})) }}
                <div class="col-12 d-flex flex-wrap gap-2">
@@ -211,7 +211,7 @@
             {% endif %}
             {% if rows is not empty %}
             <form method="post" action="{{ action }}" class="row g-2" id="grc-checklist-save-template">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                {{ fields.textField('template_name', '', __('Save this checklist as a template', 'grcmanager'), v|merge({'field_class': 'col-12', 'add_field_html': '<div class="form-hint">' ~ __('Name of the template', 'grcmanager')|e ~ '</div>'})) }}
                <div class="col-12">

@@ -80,8 +80,8 @@ class Maturity extends CommonGLPI
     public static function getComponentLabels(): array
     {
         return [
-            'soa'      => __('Annex A controls implemented (SoA)', 'grcmanager'),
-            'isms'     => __('ISMS requirements (clauses 4 to 10) met', 'grcmanager'),
+            'soa'      => \GlpiPlugin\Grcmanager\IsmsWording::maturityControls(),
+            'isms'     => \GlpiPlugin\Grcmanager\IsmsWording::maturityRequirements(),
             'evidence' => __('Evidence still valid', 'grcmanager'),
             'audit'    => __('Internal audit completed in the last 12 months', 'grcmanager'),
             'training' => __('Training completed', 'grcmanager'),
@@ -310,9 +310,10 @@ class Maturity extends CommonGLPI
     }
 
     /**
+     * @param string $name
      * @return array<string, string>
      */
-    public static function cronInfo(string $name): array
+    public static function cronInfo($name): array
     {
         return $name === 'maturitysnapshot'
             ? ['description' => __('Maturity score: records the score of the month', 'grcmanager')]

@@ -51,7 +51,7 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(Notification::ITEM_USER, __('Owner of the certification readiness', 'grcmanager'));
-        $this->addTarget(self::TARGET_CISO_GROUP, __('CISO group (GRC Manager)', 'grcmanager'));
+        $this->addTarget(self::TARGET_CISO_GROUP, \GlpiPlugin\Grcmanager\CisoGroupWording::notificationTarget());
     }
 
     #[Override]

@@ -28,6 +28,27 @@ d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus 
 les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **Gouvernance, risques
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
+La rubrique des mesures s'appelle alors **Mesures de sécurité** : l'en-tête de la liste ne cite plus
+la Déclaration d'applicabilité et le bouton **Approbation par la direction** n'est plus affiché.
+**Mon espace GRC** et le récapitulatif par e-mail ne proposent plus d'approuver une version de la
+SoA en attente.
+
+Les écrans de l'organisation suivent la même règle : le bloc **Rôles du SMSI** de l'onglet
+**Personnes et politiques** devient **Rôles du système de management**, la matrice des
+responsabilités (page, PDF, archive et e-mail de prise de connaissance) parle des **activités du
+système de management**, la page des compétences des **fonctions du système de management**, et
+**Mon espace GRC** affiche **Mes responsabilités dans le système de management**. L'aide de ces
+pages cite les articles 5.3 et 7.2 des normes ISO de systèmes de management au lieu d'ISO/IEC
+27001. Avec ISO/IEC 27001 active, ces écrans parlent toujours du SMSI.
+
+Les écrans des audits aussi : la grille d'audit propose les **exigences du système de management
+(articles 4 à 10)**, la page de couverture et le programme d'audit parlent des exigences et des
+processus du système de management, comme l'échantillonnage de certification et les règles de
+couverture. Le groupe qui lit les documents de tous les audits (bloc **Audits internes** de
+l'onglet **Mesures, audits et preuves** de la configuration, onglets **Équipe** et **Grille d'audit** d'un audit) s'appelle **Groupe d'accès
+à tous les audits** au lieu de **Groupe RSSI**. L'aide des pages des audits, du programme et de
+l'échantillonnage cite les articles 9.2 et 9.2.2 des normes ISO de systèmes de management et
+ISO/IEC 17021-1 au lieu d'ISO/IEC 27001 et 27006-1.
 
 Le tableau de bord suit les normes actives. ISO 9001, ISO 14001, ISO 45001, TAPA et le RGPD ont
 chacun trois cartes (non-conformités ouvertes, audits internes par statut, objectifs par statut)
@@ -36,10 +57,39 @@ rangée par norme active. Les cartes de la Déclaration d'applicabilité ne sont
 ISO/IEC 27001 est active. Les cartes communes (risques, non-conformités, actions, audits) restent
 toujours. Activer une norme ajoute ses cartes à une place libre ; la désactiver ne retire rien de
 votre tableau de bord : ses cartes sont seulement masquées.
+
+Sans ISO/IEC 27001, les écrans de pilotage parlent aussi du système de management : le tableau de
+bord s'appelle **GRC Manager - Vue d'ensemble** et ses cartes **Écarts de cohérence du système de
+management** et **Objectifs du système de management par statut** ; la page et le rapport PDF des
+**Contrôles de cohérence du système de management** ; sur la page **Score de maturité**, les
+composantes **Mesures applicables mises en œuvre** et **Exigences du système de management
+(articles 4 à 10) conformes** et le graphique **Mise en œuvre des mesures par thème** ; le dossier
+de revue de direction (PDF) et le rapport du contexte (colonnes **Effet sur le système de
+management**, **Exigences retenues par le système de management**, **Liens avec le système de
+management**). Les rappels des tests d'efficacité et l'escalade des tests automatisés préviennent
+le **groupe d'accès à tous les audits** au lieu du **groupe RSSI**. Le tableau de bord prend son
+nouveau nom quand vous enregistrez les normes actives, sauf si vous l'avez renommé vous-même.
 Dans ce cas, l'onglet **Référentiels** de la configuration ne propose plus l'Annexe A
 d'ISO/IEC 27001 : sa case est grisée, marquée **Norme inactive**, avec un lien vers l'encadré
 **Normes actives**. Elle garde son état, et les mesures déjà créées restent avec leurs données.
 NIS2, DORA et les référentiels personnalisés restent disponibles.
+
+Sans ISO/IEC 27001, le groupe RSSI garde son rôle : il lit tous les audits et reçoit les alertes
+(sauvegardes attendues, fuites de données, vulnérabilités du parc, indicateurs de risque, tests de
+reprise des processus). Il s'appelle alors **Groupe d'accès à tous les audits** et se choisit dans le
+bloc **Audits internes** de l'onglet **Mesures, audits et preuves** de la configuration. Les aides de ces alertes, les copies des quiz de formation et
+les destinataires des notifications de GLPI portent ce nom. La liste de démarrage ne l'exige pas.
+
+Les autres écrans propres à ISO/IEC 27001 suivent la même règle : sans la norme, le **pack de
+preuves** pour l'auditeur, l'**export OSCAL** de la Déclaration d'applicabilité et le référentiel
+**HDS** (dont la certification s'appuie sur ISO/IEC 27001 : sa case est grisée comme celle de
+l'Annexe A) ne sont plus proposés, et leurs anciennes adresses sont refusées. Les articles 4 à 10,
+communs aux normes de systèmes de management, restent proposés sous le nom **Exigences du système
+de management (articles 4 à 10)**. L'aide des pages communes (contexte, obligations de conformité, politiques, objectifs,
+compétences, formations, revue de direction, non-conformités) cite les articles des normes ISO de
+systèmes de management au lieu d'ISO/IEC 27001 ; le tableau de bord, le score de maturité, les
+contrôles de cohérence, la préparation à la certification et les imports de scanners et du cloud
+parlent du **système de management**.
 
 ## Donner l'accès à une norme
 

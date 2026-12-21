@@ -60,7 +60,7 @@
 
    {% if can_edit %}
       <form method="post" action="{{ action }}" class="row g-3">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="itemtype" value="{{ itemtype }}">
          <input type="hidden" name="items_id" value="{{ items_id }}">
          {% for axis, label in {'confidentiality': __('Confidentiality', 'grcmanager'), 'integrity': __('Integrity', 'grcmanager'), 'availability': __('Availability', 'grcmanager')} %}

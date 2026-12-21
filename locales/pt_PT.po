@@ -5186,9 +5186,6 @@ msgstr ""
 msgid "Calculation details"
 msgstr "Detalhes do cálculo"
 
-msgid "Component"
-msgstr "Componente"
-
 msgid "Weight"
 msgstr "Peso"
 
@@ -59660,3 +59657,2786 @@ msgstr "%1$d de %2$d teste(s) de restauração recente(s) com evidência anexada
 
 msgid "%1$d h %2$02d min"
 msgstr "%1$d h %2$02d min"
+
+msgid ""
+"Import here the SBOM and VEX documents this supplier sends you for its "
+"products. Each SBOM is matched with a software of your inventory, and the "
+"vulnerabilities of its components are shown with the supplier's VEX "
+"statements."
+msgstr ""
+"Importe aqui os SBOM e documentos VEX que este fornecedor envia para os seus "
+"produtos. Cada SBOM é associado a um software do seu inventário, e as "
+"vulnerabilidades dos seus componentes são mostradas com as declarações VEX "
+"do fornecedor."
+
+msgid "%d not linked to a software of the inventory"
+msgstr "%d sem ligação a um software do inventário"
+
+msgid "%d supplier(s) that sent an SBOM"
+msgstr "%d fornecedor(es) que enviaram um SBOM"
+
+msgid "A new SBOM of the same product and version replaces the previous one."
+msgstr "Um novo SBOM do mesmo produto e versão substitui o anterior."
+
+msgid "All products of this supplier"
+msgstr "Todos os produtos deste fornecedor"
+
+msgid "Ambiguous: several software"
+msgstr "Ambíguo: vários softwares"
+
+msgid "Choose a software of the inventory that you can see."
+msgstr "Escolha um software do inventário que possa ver."
+
+msgid "CycloneDX (JSON or XML) or SPDX (JSON) file"
+msgstr "Arquivo CycloneDX (JSON ou XML) ou SPDX (JSON)"
+
+msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+msgstr "Arquivo CycloneDX VEX (JSON ou XML), OpenVEX ou CSAF VEX"
+
+msgid "Last SBOM received on %s."
+msgstr "Último SBOM recebido em %s."
+
+msgid "Link to this software"
+msgstr "Associar a este software"
+
+msgid "Matched by hand"
+msgstr "Associado manualmente"
+
+msgid "Matched with the inventory"
+msgstr "Associado ao inventário"
+
+msgid ""
+"No SBOM received from this supplier yet. Ask it for one for each product you "
+"use (CycloneDX or SPDX)."
+msgstr ""
+"Ainda não foi recebido nenhum SBOM deste fornecedor. Peça-lhe um para cada "
+"produto que utiliza (CycloneDX ou SPDX)."
+
+msgid "No VEX statement from this supplier."
+msgstr "Nenhuma declaração VEX deste fornecedor."
+
+msgid "Not found in the inventory"
+msgstr "Não encontrado no inventário"
+
+msgid "Open the SBOM and VEX tab"
+msgstr "Abrir o aba SBOM e VEX"
+
+msgid "Read from the file"
+msgstr "Lida do arquivo"
+
+msgid "Read from the file, or all versions"
+msgstr "Lida do arquivo, ou todas as versões"
+
+msgid "SBOM missing"
+msgstr "SBOM em falta"
+
+msgid "Software bills of materials (SBOM)"
+msgstr "Listas de materiais de software (SBOM)"
+
+msgid "Software of the inventory saved."
+msgstr "Software do inventário salvo."
+
+msgid "Software of the inventory"
+msgstr "Software do inventário"
+
+msgid ""
+"The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or "
+"CSAF VEX)."
+msgstr ""
+"O arquivo não contém nenhuma declaração VEX (CycloneDX com uma análise, "
+"OpenVEX ou CSAF VEX)."
+
+msgid ""
+"The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software "
+"bill of materials."
+msgstr ""
+"O arquivo não é uma lista de materiais de software CycloneDX (JSON ou XML) "
+"nem SPDX 2 (JSON)."
+
+msgid ""
+"The file is not valid JSON or XML, is nested too deeply, or declares XML "
+"entities."
+msgstr ""
+"O arquivo não é um JSON ou XML válido, está demasiado aninhado ou declara "
+"entidades XML."
+
+msgid "The previous SBOM of this version was replaced."
+msgstr "O SBOM anterior desta versão foi substituído."
+
+msgid ""
+"This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) "
+"for each product you use lets you see which of its components are vulnerable."
+msgstr ""
+"Este fornecedor ainda não enviou nenhum SBOM. Pedir um (CycloneDX ou SPDX) "
+"para cada produto que utiliza permite ver quais dos seus componentes são "
+"vulneráveis."
+
+msgid "Version %1$s: %2$d installation(s)"
+msgstr "Versão %1$s: %2$d instalação(ões)"
+
+msgid "Version %s not in the inventory"
+msgstr "Versão %s ausente do inventário"
+
+msgid "by CPE identifier"
+msgstr "por identificador CPE"
+
+msgid "by name"
+msgstr "por nome"
+
+msgid "by package URL (purl)"
+msgstr "por URL do pacote (purl)"
+
+msgid "Waiver attached to the component."
+msgstr "Exceção vinculada ao componente."
+
+msgid "Waiver detached from the component."
+msgstr "Exceção desvinculada do componente."
+
+msgid ""
+"Not an identifier of the SPDX licence list (or a LicenseRef- reference): %s"
+msgstr ""
+"Não é um identificador da lista de licenças SPDX (nem uma referência "
+"LicenseRef-): %s"
+
+msgid "Licence rules saved."
+msgstr "Regras de licença salvas."
+
+msgid "Licences of SBOM components"
+msgstr "Licenças dos componentes das SBOM"
+
+msgctxt "licence status"
+msgid "Allowed"
+msgstr "Permitida"
+
+msgctxt "licence status"
+msgid "To review"
+msgstr "A analisar"
+
+msgctxt "licence status"
+msgid "Forbidden"
+msgstr "Proibida"
+
+msgid "No licence declared"
+msgstr "Licença não declarada"
+
+msgid "Covered by a waiver"
+msgstr "Coberta por uma exceção"
+
+msgid "Weak copyleft (LGPL, MPL, EPL...)"
+msgstr "Copyleft fraco (LGPL, MPL, EPL...)"
+
+msgid "Strong copyleft (GPL...)"
+msgstr "Copyleft forte (GPL...)"
+
+msgid "Network copyleft (AGPL, EUPL, OSL, SSPL...)"
+msgstr "Copyleft de rede (AGPL, EUPL, OSL, SSPL...)"
+
+msgid "Maximal copyleft (RPL, Parity, CAL)"
+msgstr "Copyleft máximo (RPL, Parity, CAL)"
+
+msgid "Waiver %d"
+msgstr "Exceção %d"
+
+msgid "Choose a component."
+msgstr "Escolha um componente."
+
+msgid "Choose a waiver that you can see and that has not expired."
+msgstr "Escolha uma exceção que você possa ver e que não tenha expirado."
+
+msgid "%d forbidden licence(s)"
+msgstr "%d licença(s) proibida(s)"
+
+msgid "%d licence(s) to review"
+msgstr "%d licença(s) a analisar"
+
+msgid "%d component(s) without a licence"
+msgstr "%d componente(s) sem licença"
+
+msgid "%d allowed"
+msgstr "%d permitida(s)"
+
+msgid "No licence rule yet: every licence is \"%s\"."
+msgstr "Ainda não há regras de licença: todas as licenças estão como \"%s\"."
+
+msgid "Licence rules"
+msgstr "Regras de licença"
+
+msgid "Computed on %1$s, SPDX licence list %2$s"
+msgstr "Calculado em %1$s, lista de licenças SPDX %2$s"
+
+msgid "Licences of the components"
+msgstr "Licenças dos componentes"
+
+msgid "Every component has a licence allowed by your rules."
+msgstr "Cada componente tem uma licença permitida pelas suas regras."
+
+msgid "Licence rule"
+msgstr "Regra de licença"
+
+msgid "not in the SPDX list"
+msgstr "fora da lista SPDX"
+
+msgid "deprecated identifier"
+msgstr "identificador obsoleto"
+
+msgid "Not a valid SPDX expression: %s"
+msgstr "Expressão SPDX inválida: %s"
+
+msgid "Without the waiver: %s"
+msgstr "Sem a exceção: %s"
+
+msgid "Waiver not visible"
+msgstr "Exceção não visível"
+
+msgid "version %s only"
+msgstr "somente a versão %s"
+
+msgid "all versions"
+msgstr "todas as versões"
+
+msgid "Detach the waiver"
+msgstr "Desvincular a exceção"
+
+msgid "Attach the waiver"
+msgstr "Vincular a exceção"
+
+msgid "Create a waiver first"
+msgstr "Crie primeiro uma exceção"
+
+msgid ""
+"Say which open source licences your products may contain. Each component of "
+"an imported SBOM is then shown as allowed, to review or forbidden in the "
+"\"SBOM and VEX\" tab of the application, and the result is shown on control "
+"A.5.32. Everything is computed inside GLPI, from the licence list shipped "
+"with the plugin."
+msgstr ""
+"Indique quais licenças de código aberto seus produtos podem conter. Cada "
+"componente de uma SBOM importada aparece então como permitido, a analisar ou "
+"proibido na aba \"SBOM e VEX\" da aplicação, e o resultado é exibido no "
+"controle A.5.32. Tudo é calculado no GLPI, a partir da lista de licenças "
+"fornecida com o plugin."
+
+msgid "SPDX licence list, version %s"
+msgstr "Lista de licenças SPDX, versão %s"
+
+msgid "SPDX 2.3 specification, annex D (licence expressions)"
+msgstr "Especificação SPDX 2.3, anexo D (expressões de licença)"
+
+msgid "Copyleft families: Blue Oak Council list"
+msgstr "Famílias de copyleft: lista do Blue Oak Council"
+
+msgid ""
+"\"A AND B\": both licences apply, the strictest rule wins. \"A OR B\": you "
+"may choose, the most favourable rule wins. An expression that cannot be read "
+"is always to review."
+msgstr ""
+"\"A AND B\": as duas licenças se aplicam, prevalece a regra mais rígida. \"A "
+"OR B\": você pode escolher, prevalece a regra mais favorável. Uma expressão "
+"ilegível fica sempre a analisar."
+
+msgid "Licences without a rule"
+msgstr "Licenças sem regra"
+
+msgid "Recommended: to review. A component without any licence is shown apart."
+msgstr ""
+"Recomendado: a analisar. Um componente sem nenhuma licença é mostrado à "
+"parte."
+
+msgid "Add licences"
+msgstr "Adicionar licenças"
+
+msgid ""
+"SPDX identifiers separated by commas. Also accepted: \"licence WITH "
+"exception\" (for example GPL-2.0-only WITH Classpath-exception-2.0) and your "
+"own LicenseRef- references."
+msgstr ""
+"Identificadores SPDX separados por vírgulas. Também são aceitos: \"licença "
+"WITH exceção\" (por exemplo GPL-2.0-only WITH Classpath-exception-2.0) e "
+"suas próprias referências LicenseRef-."
+
+msgid "Apply a copyleft family"
+msgstr "Aplicar uma família de copyleft"
+
+msgid ""
+"Adds one rule for each licence of the family; you can then change or remove "
+"each of them."
+msgstr ""
+"Adiciona uma regra para cada licença da família; depois você pode alterar ou "
+"remover cada uma."
+
+msgid "Rules (%d)"
+msgstr "Regras (%d)"
+
+msgid ""
+"No rule yet: every licence follows the status of licences without a rule."
+msgstr ""
+"Ainda não há regras: cada licença segue o status das licenças sem regra."
+
+msgid "Remove the rule %s"
+msgstr "Remover a regra %s"
+
+msgid "Remove all rules"
+msgstr "Remover todas as regras"
+
+msgid "Licences compliant with your rules"
+msgstr "Licenças conformes às suas regras"
+
+msgid ""
+"%d MB at most. Import the full report of the repository each time: a finding "
+"missing from the report is considered corrected."
+msgstr ""
+"No máximo %d MB. Importe sempre o relatório completo do repositório: um "
+"achado ausente do relatório é considerado corrigido."
+
+msgid "Absent from the previous report of this tool"
+msgstr "Ausente do relatório anterior desta ferramenta"
+
+msgid "Already present in a previous report of this tool"
+msgstr "Já presente em um relatório anterior desta ferramenta"
+
+msgid "Analysis date"
+msgstr "Data da análise"
+
+msgid "Appeared on"
+msgstr "Surgiu em"
+
+msgid "Applications analysed: %d"
+msgstr "Aplicações analisadas: %d"
+
+msgid "Choose an application you can see."
+msgstr "Escolha uma aplicação que você pode ver."
+
+msgid "Choose the analysed application"
+msgstr "Escolha a aplicação analisada"
+
+msgid "Corrected"
+msgstr "Corrigidos"
+
+msgid "Corrected in the last 90 days: %d"
+msgstr "Corrigidos nos últimos 90 dias: %d"
+
+msgid "Corrected on"
+msgstr "Corrigido em"
+
+msgid ""
+"Delete all the imported reports and findings of this tool for this "
+"application?"
+msgstr ""
+"Excluir todos os relatórios importados e os achados desta ferramenta para "
+"esta aplicação?"
+
+msgid "Delete the results of this tool for this application"
+msgstr "Excluir os resultados desta ferramenta para esta aplicação"
+
+msgid "Findings past their deadline: %d"
+msgstr "Achados fora do prazo: %d"
+
+msgid "Import the report"
+msgstr "Importar o relatório"
+
+msgid ""
+"Import the report of an analysis of your infrastructure files (Terraform, "
+"CloudFormation, Kubernetes, Dockerfile...) for an application. Each new "
+"report of the same tool is compared with the previous one: a finding "
+"appears, stays present or is marked corrected when it is no longer in the "
+"report. GLPI runs no analysis and keeps no part of your code: only the rule, "
+"the file, the line and the resource concerned."
+msgstr ""
+"Importe o relatório de uma análise dos seus arquivos de infraestrutura "
+"(Terraform, CloudFormation, Kubernetes, Dockerfile...) para uma aplicação. "
+"Cada novo relatório da mesma ferramenta é comparado com o anterior: um "
+"achado aparece, continua presente ou é marcado como corrigido quando não "
+"está mais no relatório. O GLPI não executa nenhuma análise e não guarda "
+"nenhuma parte do seu código: apenas a regra, o arquivo, a linha e o recurso "
+"em causa."
+
+msgid "Infrastructure as code"
+msgstr "Infraestrutura como código"
+
+msgid "Infrastructure as code analyses"
+msgstr "Análises de infraestrutura como código"
+
+msgid "Infrastructure as code analyses (Checkov, KICS, Trivy)"
+msgstr "Análises de infraestrutura como código (Checkov, KICS, Trivy)"
+
+msgid "Infrastructure as code results deleted."
+msgstr "Resultados de infraestrutura como código excluídos."
+
+msgid "Last report imported on %s"
+msgstr "Último relatório importado em %s"
+
+msgid ""
+"No application in your entities: an analysis report is always imported for "
+"an application."
+msgstr ""
+"Nenhuma aplicação nas suas entidades: um relatório de análise é sempre "
+"importado para uma aplicação."
+
+msgid "No infrastructure as code report imported yet."
+msgstr "Nenhum relatório de infraestrutura como código importado ainda."
+
+msgid "Only the first findings were kept"
+msgstr "Apenas os primeiros achados foram mantidos"
+
+msgid "Open findings: %1$d, including %2$d critical or high"
+msgstr "Achados abertos: %1$d, dos quais %2$d críticos ou altos"
+
+msgid "Open infrastructure as code findings: %d"
+msgstr "Achados abertos de infraestrutura como código: %d"
+
+msgid "Open the documentation of the rule"
+msgstr "Abrir a documentação da regra"
+
+msgid "Recently corrected findings"
+msgstr "Achados corrigidos recentemente"
+
+msgid "Report file (.json or .sarif)"
+msgstr "Arquivo do relatório (.json ou .sarif)"
+
+msgid ""
+"Report imported: %1$d finding(s), %2$d appeared, %3$d still present, %4$d "
+"corrected."
+msgstr ""
+"Relatório importado: %1$d achado(s), %2$d surgido(s), %3$d ainda "
+"presente(s), %4$d corrigido(s)."
+
+msgid "The report holds more than %d findings: only the first ones were kept."
+msgstr ""
+"O relatório contém mais de %d achados: apenas os primeiros foram mantidos."
+
+msgid ""
+"You can also import the report of an infrastructure as code analysis below."
+msgstr ""
+"Você também pode importar abaixo o relatório de uma análise de "
+"infraestrutura como código."
+
+msgid ""
+"Misconfiguration found in an infrastructure as code file (Terraform, "
+"CloudFormation, Kubernetes...) by an imported analysis report"
+msgstr ""
+"Erro de configuração encontrado em um arquivo de infraestrutura como código "
+"(Terraform, CloudFormation, Kubernetes...) por um relatório de análise "
+"importado"
+
+msgid ""
+"Format not recognised: send a SARIF 2.1.0 report (Checkov: -o sarif; KICS: --"
+"report-formats sarif; Trivy: --format sarif), the JSON report of KICS or the "
+"JSON report of Trivy (--format json)."
+msgstr ""
+"Formato não reconhecido: envie um relatório SARIF 2.1.0 (Checkov: -o sarif; "
+"KICS: --report-formats sarif; Trivy: --format sarif), o relatório JSON do "
+"KICS ou o relatório JSON do Trivy (--format json)."
+
+msgid ""
+"This report has already been imported for this application: nothing changed."
+msgstr "Este relatório já foi importado para esta aplicação: nada mudou."
+
+msgid ""
+"This report is older than the last one imported for this application and "
+"this tool: it was not imported, so that corrected findings are not reopened."
+msgstr ""
+"Este relatório é mais antigo que o último importado para esta aplicação e "
+"esta ferramenta: não foi importado, para não reabrir achados corrigidos."
+
+msgid "Analysis of the correspondence table \"%s\""
+msgstr "Análise da tabela de correspondência \"%s\""
+
+msgid ""
+"At least two frameworks must be enabled (or active standards) to link them."
+msgstr ""
+"Pelo menos dois frameworks (ou normas ativas) devem estar ativados para "
+"vinculá-los."
+
+msgid "Choose the source framework and the target framework."
+msgstr "Escolha o framework de origem e o framework de destino."
+
+msgid "Correspondence table"
+msgstr "Tabela de correspondência"
+
+msgid "Correspondence table deleted."
+msgstr "Tabela de correspondência excluída."
+
+msgid "Correspondence table imported: %d pairs of requirements."
+msgstr "Tabela de correspondência importada: %d pares de requisitos."
+
+msgid "Correspondences between frameworks"
+msgstr "Correspondências entre frameworks"
+
+msgid "Correspondences of a requirement"
+msgstr "Correspondências de um requisito"
+
+msgid "Covered by the other one"
+msgstr "Coberta pela outra"
+
+msgid "Covers the other one"
+msgstr "Cobre a outra"
+
+msgid "Delete this correspondence table?"
+msgstr "Excluir esta tabela de correspondência?"
+
+msgid ""
+"ENISA, technical implementation guidance of Implementing Regulation (EU) "
+"2024/2690, with its mapping table"
+msgstr ""
+"ENISA, guia técnico de implementação do Regulamento de Execução (UE) "
+"2024/2690, com sua tabela de correspondência"
+
+msgid "Equivalent"
+msgstr "Equivalente"
+
+msgid ""
+"Examples of published tables (to download from their publisher, not included "
+"in the plugin):"
+msgstr ""
+"Exemplos de tabelas publicadas (para baixar do editor, não incluídas no "
+"plugin):"
+
+msgid "For example: CC BY 4.0, internal document"
+msgstr "Por exemplo: CC BY 4.0, documento interno"
+
+msgid "For example: NIS2 to group requirements"
+msgstr "Por exemplo: NIS2 para os requisitos do grupo"
+
+msgid "Give the correspondence table a name."
+msgstr "Dê um nome à tabela de correspondência."
+
+msgid "Header line without the \"source_code\" and \"target_code\" columns."
+msgstr "Linha de cabeçalho sem as colunas \"source_code\" e \"target_code\"."
+
+msgid "Import a correspondence table"
+msgstr "Importar uma tabela de correspondência"
+
+msgid "Imported correspondence tables"
+msgstr "Tabelas de correspondência importadas"
+
+msgid "Licence not given"
+msgstr "Licença não indicada"
+
+msgid "Licence of the table"
+msgstr "Licença da tabela"
+
+msgid ""
+"Link the requirements of two frameworks directly, without going through ISO "
+"27001 Annex A: for example ISO 9001 and NIS2, or a custom framework and a "
+"built-in one. Import a correspondence table (one pair of requirements per "
+"line), then look up which requirements of the other frameworks match a given "
+"requirement, in both directions."
+msgstr ""
+"Vincule diretamente os requisitos de dois frameworks, sem passar pelo Anexo "
+"A da ISO 27001: por exemplo ISO 9001 e NIS2, ou um framework personalizado e "
+"um integrado. Importe uma tabela de correspondência (um par de requisitos "
+"por linha) e depois consulte quais requisitos dos outros frameworks "
+"correspondem a um requisito dado, nos dois sentidos."
+
+msgid "More than %s pairs: the following lines were not read."
+msgstr "Mais de %s pares: as linhas seguintes não foram lidas."
+
+msgid "NIST OLIR programme (Online Informative References) and its catalogue"
+msgstr "Programa OLIR do NIST (Online Informative References) e seu catálogo"
+
+msgid "Name of the table"
+msgstr "Nome da tabela"
+
+msgid "No correspondence for %1$s in %2$s."
+msgstr "Nenhuma correspondência para %1$s em %2$s."
+
+msgid "No correspondence table yet."
+msgstr "Ainda não há tabela de correspondência."
+
+msgid "No correspondence table yet: import one above."
+msgstr "Ainda não há tabela de correspondência: importe uma acima."
+
+msgid ""
+"Nothing is saved before you confirm: the analysis first shows the rejected "
+"lines and the pairs read."
+msgstr ""
+"Nada é salvo antes da sua confirmação: a análise mostra primeiro as linhas "
+"rejeitadas e os pares lidos."
+
+msgid "Only the first %d pairs are shown."
+msgstr "Apenas os %d primeiros pares são mostrados."
+
+msgid "Pair already given on line %s."
+msgstr "Par já indicado na linha %s."
+
+msgid "Pairs"
+msgstr "Pares"
+
+msgid "Partial overlap"
+msgstr "Sobreposição parcial"
+
+msgid ""
+"Published correspondence tables have their own licence: give the source and "
+"the licence of the table when you import it, and check that the licence "
+"allows you to use it."
+msgstr ""
+"As tabelas de correspondência publicadas têm licença própria: informe a "
+"fonte e a licença da tabela ao importá-la e verifique se a licença permite "
+"usá-la."
+
+msgid "Publisher, document or address"
+msgstr "Editor, documento ou endereço"
+
+msgid "Related (nature not given)"
+msgstr "Relacionada (natureza não indicada)"
+
+msgid "Relationship"
+msgstr "Relação"
+
+msgid "Relationship of %s"
+msgstr "Relação de %s"
+
+msgid "Requirement code"
+msgstr "Código do requisito"
+
+msgid "Requirement unknown in the source framework: %s"
+msgstr "Requisito desconhecido no framework de origem: %s"
+
+msgid "Requirement unknown in the target framework: %s"
+msgstr "Requisito desconhecido no framework de destino: %s"
+
+msgid ""
+"Semicolon or comma separator, UTF-8 encoding (a file saved by Excel is also "
+"accepted). %d pairs at most. French column names are accepted too."
+msgstr ""
+"Separador ponto e vírgula ou vírgula, codificação UTF-8 (um arquivo salvo "
+"pelo Excel também é aceito). No máximo %d pares. Nomes de coluna em francês "
+"também são aceitos."
+
+msgid "Source and licence"
+msgstr "Fonte e licença"
+
+msgid "Source framework"
+msgstr "Framework de origem"
+
+msgid "Source not given"
+msgstr "Fonte não indicada"
+
+msgid "Source of the table"
+msgstr "Fonte da tabela"
+
+msgid "Source requirement code missing."
+msgstr "Código do requisito de origem ausente."
+
+msgid "Target framework"
+msgstr "Framework de destino"
+
+msgid "Target requirement code missing."
+msgstr "Código do requisito de destino ausente."
+
+msgid ""
+"The plugin does not know the list of requirements of \"%s\": its codes are "
+"kept as written, without being checked."
+msgstr ""
+"O plugin não conhece a lista de requisitos de \"%s\": seus códigos são "
+"mantidos como escritos, sem verificação."
+
+msgid "The source and target frameworks must be different."
+msgstr "Os frameworks de origem e de destino devem ser diferentes."
+
+msgid ""
+"Unknown relationship: %s (expected: equivalent, subset, superset, partial or "
+"related)."
+msgstr ""
+"Relação desconhecida: %s (esperado: equivalent, subset, superset, partial ou "
+"related)."
+
+msgid ""
+"code of the requirement in the source framework, required (for example "
+"21.2.a for NIS2)"
+msgstr ""
+"código do requisito no framework de origem, obrigatório (por exemplo 21.2.a "
+"para NIS2)"
+
+msgid ""
+"code of the requirement in the target framework, required; one pair per line"
+msgstr ""
+"código do requisito no framework de destino, obrigatório; um par por linha"
+
+msgid ""
+"equivalent, subset (the source requirement is covered by the target one), "
+"superset (it covers the target one), partial, or empty if the table does not "
+"say"
+msgstr ""
+"equivalent, subset (o requisito de origem é coberto pelo de destino), "
+"superset (cobre o de destino), partial, ou vazio se a tabela não indicar"
+
+msgid "optional explanation of the pair"
+msgstr "explicação opcional do par"
+
+msgid ""
+"Choose a framework, type the code of a requirement and click Search. "
+"Correspondence tables are imported in the settings of the plugin (Frameworks "
+"tab), with their source and their licence."
+msgstr ""
+"Escolha um framework, digite o código de um requisito e clique em Pesquisar. "
+"As tabelas de correspondência são importadas nas configurações do plugin "
+"(aba Referenciais), com sua fonte e sua licença."
+
+msgid ""
+"NIST IR 8278 Rev.1 (set theory relationship mapping), NIST OLIR programme"
+msgstr ""
+"NIST IR 8278 Rev.1 (relações da teoria dos conjuntos), programa OLIR do NIST"
+
+msgid "No correspondence table yet: import one in the settings."
+msgstr "Ainda não há tabela de correspondência: importe uma nas configurações."
+
+msgid ""
+"Shows the correspondence tables imported between two frameworks, without "
+"going through ISO 27001 Annex A, and finds which requirements of the other "
+"frameworks match a requirement, in both directions."
+msgstr ""
+"Mostra as tabelas de correspondência importadas entre dois frameworks, sem "
+"passar pelo Anexo A da ISO 27001, e encontra quais requisitos dos outros "
+"frameworks correspondem a um requisito, nos dois sentidos."
+
+msgid ""
+"To look up the correspondences of a requirement and read the pairs of a "
+"table, open Regulations > Correspondences between frameworks in the GRC menu."
+msgstr ""
+"Para consultar as correspondências de um requisito e ler os pares de uma "
+"tabela, abra Regulamentações > Correspondências entre frameworks no menu GRC."
+
+msgid ""
+"Which requirements of the other frameworks match a requirement, through the "
+"correspondence tables you imported."
+msgstr ""
+"Quais requisitos dos outros frameworks correspondem a um requisito, segundo "
+"as tabelas de correspondência que você importou."
+
+msgid "1 - Insufficient"
+msgstr "1 - Insuficiente"
+
+msgid "2 - To improve"
+msgstr "2 - A melhorar"
+
+msgid "3 - Good"
+msgstr "3 - Bom"
+
+msgid "4 - Very good"
+msgstr "4 - Muito bom"
+
+msgid "All evaluated suppliers"
+msgstr "Todos os fornecedores avaliados"
+
+msgid "Choose the decision on the supplier."
+msgstr "Escolha a decisão sobre o fornecedor."
+
+msgid ""
+"Complaints and nonconformities handled quickly, with lasting corrections."
+msgstr ""
+"Reclamações e não conformidades tratadas rapidamente, com correções "
+"duradouras."
+
+msgid "Conditions or reason"
+msgstr "Condições ou motivo"
+
+msgid "Conformity of the products and services delivered"
+msgstr "Conformidade dos produtos e serviços entregues"
+
+msgid ""
+"Control of external providers (ISO 9001, clause 8.4): evaluate this supplier "
+"on quality criteria before choosing it, then re-evaluate it regularly. The "
+"decision and its conditions are kept as evidence."
+msgstr ""
+"Controle dos fornecedores externos (ISO 9001, cláusula 8.4): avalie este "
+"fornecedor por critérios de qualidade antes de escolhê-lo e reavalie-o "
+"regularmente. A decisão e suas condições são guardadas como evidência."
+
+msgid "Deadlines and quantities kept."
+msgstr "Prazos e quantidades respeitados."
+
+msgid "Deliveries that meet the order and the specifications, without rework."
+msgstr "Entregas conformes ao pedido e às especificações, sem retrabalho."
+
+msgid "Delivery on time"
+msgstr "Cumprimento dos prazos"
+
+msgid "Empty: one year after the evaluation."
+msgstr "Vazio: um ano após a avaliação."
+
+msgid ""
+"Evaluate a supplier from its Quality tab before choosing it, then re-"
+"evaluate it before the date shown. Give the conditions or the reason when it "
+"is not fully approved. The security evaluation of suppliers stays in their "
+"Security tab. Nothing is changed automatically."
+msgstr ""
+"Avalie um fornecedor pela aba Qualidade antes de escolhê-lo e reavalie-o "
+"antes da data indicada. Informe as condições ou o motivo se ele não estiver "
+"plenamente aprovado. A avaliação de segurança dos fornecedores permanece na "
+"aba Segurança. Nada é alterado automaticamente."
+
+msgid "Evaluate this supplier on quality"
+msgstr "Avaliar este fornecedor quanto à qualidade"
+
+msgid "Evaluated suppliers"
+msgstr "Fornecedores avaliados"
+
+msgid "Give the conditions or the reason of the decision."
+msgstr "Informe as condições ou o motivo da decisão."
+
+msgid "Give the date of the evaluation (today or earlier)."
+msgstr "Informe a data da avaliação (hoje ou antes)."
+
+msgid "Handling of complaints and nonconformities"
+msgstr "Tratamento de reclamações e não conformidades"
+
+msgid "ISO 9001 certificate or equivalent, own controls before delivery."
+msgstr ""
+"Certificado ISO 9001 ou equivalente, controles próprios antes da entrega."
+
+msgid "ISO 9001, clause 8.4 (suppliers and outsourced services)"
+msgstr "ISO 9001, cláusula 8.4 (fornecedores e serviços terceirizados)"
+
+msgid "Last decision"
+msgstr "Última decisão"
+
+msgid "Never evaluated on quality"
+msgstr "Nunca avaliado quanto à qualidade"
+
+msgid "Next re-evaluation"
+msgstr "Próxima reavaliação"
+
+msgid "No supplier evaluated on quality yet."
+msgstr "Nenhum fornecedor avaliado quanto à qualidade ainda."
+
+msgid "No supplier with this status."
+msgstr "Nenhum fornecedor com este status."
+
+msgid "Periodic re-evaluation"
+msgstr "Reavaliação periódica"
+
+msgid "Quality"
+msgstr "Qualidade"
+
+msgid "Quality criteria"
+msgstr "Critérios de qualidade"
+
+msgid "Quality evaluation recorded."
+msgstr "Avaliação de qualidade registrada."
+
+msgid "Quality evaluations"
+msgstr "Avaliações de qualidade"
+
+msgid "Quality management of the supplier (certification, controls)"
+msgstr "Gestão da qualidade do fornecedor (certificação, controles)"
+
+msgid "Quick answers, one contact person, information given in time."
+msgstr "Respostas rápidas, um interlocutor identificado, informações no prazo."
+
+msgid "Rate at least one quality criterion."
+msgstr "Avalie pelo menos um critério de qualidade."
+
+msgid "Re-evaluation after an event"
+msgstr "Reavaliação após um evento"
+
+msgid "Re-evaluation due soon"
+msgstr "Reavaliação em breve"
+
+msgid "Re-evaluation overdue"
+msgstr "Reavaliação atrasada"
+
+msgid "Record a first evaluation below."
+msgstr "Registre uma primeira avaliação abaixo."
+
+msgid "Record the evaluation"
+msgstr "Registrar a avaliação"
+
+msgid "Remove this evaluation"
+msgstr "Remover esta avaliação"
+
+msgid "Remove this evaluation? It is deleted for good."
+msgstr "Remover esta avaliação? Ela será excluída definitivamente."
+
+msgid ""
+"Required unless the supplier is approved: the conditions to meet, or why it "
+"is not approved."
+msgstr ""
+"Obrigatório, exceto se o fornecedor estiver aprovado: as condições a cumprir "
+"ou por que não está aprovado."
+
+msgid "Responsiveness and communication"
+msgstr "Capacidade de resposta e comunicação"
+
+msgid "Selection of a new supplier"
+msgstr "Seleção de um novo fornecedor"
+
+msgid ""
+"Shows how the external providers are controlled on quality: each supplier "
+"evaluated on quality criteria, the decision taken (approved, approved with "
+"conditions, not approved) and the date of its next re-evaluation."
+msgstr ""
+"Mostra como os fornecedores externos são controlados quanto à qualidade: "
+"cada fornecedor avaliado por critérios de qualidade, a decisão tomada "
+"(aprovado, aprovado com condições, não aprovado) e a data da próxima "
+"reavaliação."
+
+msgid "Supplier approved"
+msgstr "Fornecedor aprovado"
+
+msgid "Supplier approved with conditions"
+msgstr "Fornecedor aprovado com condições"
+
+msgid "Supplier not approved"
+msgstr "Fornecedor não aprovado"
+
+msgid "Supplier quality evaluations"
+msgstr "Avaliações de qualidade dos fornecedores"
+
+msgid ""
+"Suppliers evaluated on quality criteria: last decision and re-evaluations "
+"due."
+msgstr ""
+"Fornecedores avaliados por critérios de qualidade: última decisão e "
+"reavaliações pendentes."
+
+msgid "The next re-evaluation must come after the evaluation."
+msgstr "A próxima reavaliação deve ser posterior à avaliação."
+
+msgid ""
+"The score is the average of the rated criteria, out of 100. As a guide: from "
+"%1$d approved, from %2$d approved with conditions, below not approved. You "
+"take the decision."
+msgstr ""
+"A pontuação é a média dos critérios avaliados, sobre 100. Como referência: a "
+"partir de %1$d aprovado, a partir de %2$d aprovado com condições, abaixo não "
+"aprovado. Você decide."
+
+msgid ""
+"The security evaluation of this supplier (questionnaires, supplier risks) "
+"stays in its Security tab."
+msgstr ""
+"A avaliação de segurança deste fornecedor (questionários, riscos de "
+"fornecedores) permanece na aba Segurança."
+
+msgid "This supplier has not been evaluated on quality yet."
+msgstr "Este fornecedor ainda não foi avaliado quanto à qualidade."
+
+msgid "To evaluate one, open a supplier, then its Quality tab."
+msgstr "Para avaliar um, abra um fornecedor e depois a aba Qualidade."
+
+#, php-format
+msgid "%d%% response rate"
+msgstr "%d%% de taxa de resposta"
+
+msgid "A closed feedback is reopened as analysed, not as to analyse."
+msgstr ""
+"Um retorno encerrado é reaberto como «analisado», não como «a analisar»."
+
+msgid "Analysed, actions in progress"
+msgstr "Analisado, ações em andamento"
+
+msgid "Analysis and actions decided"
+msgstr "Análise e ações decididas"
+
+msgid "Analysis and follow-up"
+msgstr "Análise e acompanhamento"
+
+msgid "Average score"
+msgstr "Nota média"
+
+msgid "Average score of the surveys recorded"
+msgstr "Nota média das pesquisas registradas"
+
+msgid "Average score out of 5"
+msgstr "Nota média sobre 5"
+
+msgid ""
+"Bring the score back to 5: on a scale of 10, divide by 2. GLPI does the same "
+"for ticket surveys."
+msgstr ""
+"Converta a nota para 5: em uma escala de 10, divida por 2. O GLPI faz o "
+"mesmo nas pesquisas dos chamados."
+
+msgid "Choose a ticket you can view."
+msgstr "Escolha um chamado que você possa consultar."
+
+msgid "Complaint"
+msgstr "Reclamação"
+
+msgid "Complaints not closed, all dates"
+msgstr "Reclamações não encerradas, todas as datas"
+
+msgid "Compliment"
+msgstr "Elogio"
+
+msgid ""
+"Creates a nonconformity attached to ISO 9001 (clause 9.1.2) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Cria uma não conformidade vinculada à ISO 9001 (cláusula 9.1.2) para "
+"acompanhar a ação corretiva. Salve primeiro suas alterações."
+
+msgid "Customer feedback"
+msgid_plural "Customer feedback"
+msgstr[0] "Retorno de cliente"
+msgstr[1] "Retornos de clientes"
+
+msgid "Customer feedback to analyse"
+msgstr "Retornos de clientes a analisar"
+
+#, php-format
+msgid "Customer feedback: %s"
+msgstr "Retorno de cliente: %s"
+
+msgid "Customer or segment"
+msgstr "Cliente ou segmento"
+
+msgid "Customer satisfaction"
+msgstr "Satisfação do cliente"
+
+#, php-format
+msgid "Customer: %s"
+msgstr "Cliente: %s"
+
+msgid "Date of the answer to the customer"
+msgstr "Data da resposta ao cliente"
+
+msgid "Date of the feedback"
+msgstr "Data do retorno"
+
+msgid ""
+"Day the feedback was received, or last day of the period covered by a survey."
+msgstr ""
+"Dia em que o retorno foi recebido, ou último dia do período coberto por uma "
+"pesquisa."
+
+msgid "Dissatisfied (2 or less out of 5)"
+msgstr "Insatisfeitos (2 ou menos sobre 5)"
+
+#, php-format
+msgid "Dissatisfied answers (2 or less out of 5): %d"
+msgstr "Respostas insatisfeitas (2 ou menos sobre 5): %d"
+
+msgid ""
+"E.g. a customer name, all the users of a department, the service desk "
+"requesters."
+msgstr ""
+"Ex.: um nome de cliente, todos os usuários de um departamento, os "
+"solicitantes da central de serviços."
+
+msgid ""
+"E.g. annual satisfaction survey, complaint about a late delivery, thanks for "
+"the quick repair."
+msgstr ""
+"Ex.: pesquisa anual de satisfação, reclamação por uma entrega atrasada, "
+"agradecimento pelo reparo rápido."
+
+msgid "Entered manually"
+msgstr "Inserido manualmente"
+
+msgid "Feedback received"
+msgstr "Retorno recebido"
+
+msgid "Feedback to analyse, all dates"
+msgstr "Retornos a analisar, todas as datas"
+
+msgid "For a satisfaction survey. Leave empty for another type of feedback."
+msgstr ""
+"Para uma pesquisa de satisfação. Deixe em branco para outro tipo de retorno."
+
+msgid "Give a subject to the feedback."
+msgstr "Informe um assunto para o retorno."
+
+#, php-format
+msgid "GLPI ticket satisfaction surveys, last %d months"
+msgstr "Pesquisas de satisfação dos chamados do GLPI, últimos %d meses"
+
+msgid "ISO 9001, clause 9.1.2 (customer satisfaction)"
+msgstr "ISO 9001, cláusula 9.1.2 (satisfação do cliente)"
+
+#, php-format
+msgid "Last %d months"
+msgstr "Últimos %d meses"
+
+msgid ""
+"No satisfaction survey was sent for tickets over this period. Surveys are "
+"enabled per entity (Administration > Entities > Assistance > Configuring the "
+"satisfaction survey)."
+msgstr ""
+"Nenhuma pesquisa de satisfação foi enviada para chamados neste período. As "
+"pesquisas são ativadas por entidade (Administração > Entidades > Assistência "
+"> Configuração da pesquisa de satisfação)."
+
+msgid "No score"
+msgstr "Sem nota"
+
+#, php-format
+msgid "Open the ticket: %s"
+msgstr "Abrir o chamado: %s"
+
+msgid "Opens a prefilled survey: nothing is saved until you add it."
+msgstr ""
+"Abre uma pesquisa pré-preenchida: nada é salvo até que você a adicione."
+
+msgid ""
+"Optional: the GLPI ticket in which the customer expressed this feedback."
+msgstr "Opcional: o chamado do GLPI no qual o cliente expressou este retorno."
+
+msgid "Period of the indicators"
+msgstr "Período dos indicadores"
+
+msgid "Person in charge of the follow-up"
+msgstr "Responsável pelo acompanhamento"
+
+msgid ""
+"Prefilled with the results of the satisfaction surveys of GLPI tickets for "
+"the period. Check them, then add the survey to keep them as evidence."
+msgstr ""
+"Pré-preenchido com os resultados das pesquisas de satisfação dos chamados do "
+"GLPI do período. Verifique-os e depois adicione a pesquisa para guardá-los "
+"como evidência."
+
+msgid "Questionnaires sent"
+msgstr "Questionários enviados"
+
+msgid ""
+"Read from GLPI for the tickets of your entities whose survey started in the "
+"period; scores are brought back to 5 by GLPI."
+msgstr ""
+"Lido do GLPI para os chamados das suas entidades cuja pesquisa começou no "
+"período; as notas são convertidas para 5 pelo GLPI."
+
+#, php-format
+msgid "Received on %s."
+msgstr "Recebido em %s."
+
+msgid "Record a customer feedback"
+msgstr "Registrar um retorno de cliente"
+
+msgid ""
+"Record each survey with its period, the number of questionnaires sent, of "
+"respondents and the average score out of 5, and each complaint, compliment "
+"or suggestion received. Analyse it and record the actions decided, then "
+"close it; a complaint is closed once the customer has received an answer. "
+"Create or link a nonconformity when a corrective action is needed. To keep "
+"the results of GLPI ticket surveys as evidence, use Record these results. "
+"Nothing is changed automatically."
+msgstr ""
+"Registre cada pesquisa com seu período, o número de questionários enviados, "
+"de respondentes e a nota média sobre 5, e cada reclamação, elogio ou "
+"sugestão recebido. Analise-o, anote as ações decididas e depois encerre-o; "
+"uma reclamação é encerrada quando o cliente recebeu uma resposta. Crie ou "
+"vincule uma não conformidade quando for necessária uma ação corretiva. Para "
+"guardar os resultados das pesquisas dos chamados do GLPI como evidência, use "
+"Registrar estes resultados. Nada muda automaticamente."
+
+msgid "Record these results"
+msgstr "Registrar estes resultados"
+
+msgid "Related ticket"
+msgstr "Chamado relacionado"
+
+msgid "Required to close a complaint."
+msgstr "Obrigatório para encerrar uma reclamação."
+
+msgid "Respondents"
+msgstr "Respondentes"
+
+msgid "Satisfaction survey"
+msgstr "Pesquisa de satisfação"
+
+msgid "Satisfaction surveys of GLPI tickets"
+msgstr "Pesquisas de satisfação dos chamados do GLPI"
+
+msgid ""
+"Satisfaction surveys, complaints and compliments, with indicators, including "
+"the satisfaction surveys of GLPI tickets."
+msgstr ""
+"Pesquisas de satisfação, reclamações e elogios, com indicadores, incluindo "
+"as pesquisas de satisfação dos chamados do GLPI."
+
+msgid "Satisfied (4 or more out of 5)"
+msgstr "Satisfeitos (4 ou mais sobre 5)"
+
+#, php-format
+msgid "Satisfied answers (4 or more out of 5): %d"
+msgstr "Respostas satisfeitas (4 ou mais sobre 5): %d"
+
+msgid "Service desk requesters"
+msgstr "Solicitantes da central de serviços"
+
+msgid ""
+"Shows how customers perceive the products and services delivered: "
+"satisfaction surveys, complaints, compliments and suggestions, their "
+"analysis and the actions decided, with indicators over a period. The "
+"satisfaction surveys of GLPI tickets are read directly, without entering "
+"them again."
+msgstr ""
+"Mostra como os clientes percebem os produtos e serviços fornecidos: "
+"pesquisas de satisfação, reclamações, elogios e sugestões, sua análise e as "
+"ações decididas, com indicadores sobre um período. As pesquisas de "
+"satisfação dos chamados do GLPI são lidas diretamente, sem redigitação."
+
+msgid "Start of the period covered"
+msgstr "Início do período coberto"
+
+msgid "Survey results"
+msgstr "Resultados da pesquisa"
+
+msgid "Surveys sent"
+msgstr "Pesquisas enviadas"
+
+msgid "the analysis and the actions decided"
+msgstr "a análise e as ações decididas"
+
+msgid "The answer cannot precede the feedback."
+msgstr "A resposta não pode ser anterior ao retorno."
+
+#, php-format
+msgid "The average score must be between 0 and %d."
+msgstr "A nota média deve estar entre 0 e %d."
+
+msgid "The date of the answer cannot be in the future."
+msgstr "A data da resposta não pode estar no futuro."
+
+msgid "the date of the answer to the customer"
+msgstr "a data da resposta ao cliente"
+
+msgid "The date of the feedback cannot be in the future."
+msgstr "A data do retorno não pode estar no futuro."
+
+msgid "The period covered cannot start after the date of the feedback."
+msgstr "O período coberto não pode começar depois da data do retorno."
+
+msgid "There cannot be more respondents than questionnaires sent."
+msgstr "Não pode haver mais respondentes do que questionários enviados."
+
+msgid ""
+"These figures require the Statistics right of GLPI (Administration > "
+"Profiles > Assistance)."
+msgstr ""
+"Estes números exigem o direito Estatísticas do GLPI (Administração > Perfis "
+"> Assistência)."
+
+msgid "To analyse"
+msgstr "A analisar"
+
+msgid ""
+"To analyse: just received. Analysed: the analysis is recorded and the "
+"actions are in progress. Closed: treated. The status never changes by itself."
+msgstr ""
+"A analisar: acabou de chegar. Analisado: a análise está registrada e as "
+"ações estão em andamento. Encerrado: tratado. O status nunca muda sozinho."
+
+msgid "Type of feedback"
+msgstr "Tipo de retorno"
+
+msgid "Weighted by the number of respondents of each survey."
+msgstr "Ponderada pelo número de respondentes de cada pesquisa."
+
+msgid "What the customer said, in their words when possible."
+msgstr "O que o cliente disse, com as palavras dele se possível."
+
+msgid ""
+"What the feedback teaches, the causes found, the actions decided and who "
+"carries them out."
+msgstr ""
+"O que o retorno ensina, as causas encontradas, as ações decididas e quem as "
+"conduz."
+
+msgid "Management system requirement"
+msgstr "Requisito do sistema de gestão"
+
+msgid "Management system requirements (clauses 4 to 10)"
+msgstr "Requisitos do sistema de gestão (cláusulas 4 a 10)"
+
+msgid ""
+"Management system requirements (clauses 4 to 10), applicable controls, and "
+"requirements of the enabled custom frameworks. Requirements already in the "
+"checklist are not offered again."
+msgstr ""
+"Requisitos do sistema de gestão (cláusulas 4 a 10), controles aplicáveis e "
+"requisitos dos frameworks personalizados ativados. Os requisitos já "
+"presentes na lista de verificação não são propostos novamente."
+
+msgid ""
+"The audit programme must cover the whole management system over the "
+"certification cycle. For each management system requirement and each "
+"applicable control, this page shows the last internal audit that gave it a "
+"result in its audit checklist, and lists first those never audited over the "
+"period. Cancelled audits and lines left \"Not audited\" do not count; the "
+"date is the actual date of the audit, otherwise its planned date."
+msgstr ""
+"O programa de auditoria deve cobrir todo o sistema de gestão ao longo do "
+"ciclo de certificação. Para cada requisito do sistema de gestão e cada "
+"controle aplicável, esta página mostra a última auditoria interna que lhe "
+"deu um resultado em sua lista de verificação, e lista primeiro os nunca "
+"auditados no período. Auditorias canceladas e linhas deixadas como \"Não "
+"auditado\" não contam; a data é a data real da auditoria, senão sua data "
+"prevista."
+
+msgid "No management system requirement nor applicable control to show."
+msgstr "Nenhum requisito do sistema de gestão nem controle aplicável a exibir."
+
+msgid ""
+"Management system requirements not covered by any audit checklist of the "
+"cycle:"
+msgstr ""
+"Requisitos do sistema de gestão não cobertos por nenhuma lista de "
+"verificação de auditoria do ciclo:"
+
+msgid ""
+"No management system process yet. The processes of the programme are the "
+"management system activities of the responsibility matrix."
+msgstr ""
+"Ainda nenhum processo do sistema de gestão. Os processos do programa são as "
+"atividades do sistema de gestão da matriz de responsabilidades."
+
+msgid ""
+"The processes are the management system activities of the responsibility "
+"matrix. The processes chosen here fill the multi-year audit programme and "
+"are used to check the independence of the auditors."
+msgstr ""
+"Os processos são as atividades do sistema de gestão da matriz de "
+"responsabilidades. Os processos escolhidos aqui alimentam o programa de "
+"auditoria plurianual e servem para verificar a independência dos auditores."
+
+msgid ""
+"No management system activity in the entity of the audit: create them in the "
+"responsibility matrix first."
+msgstr ""
+"Nenhuma atividade do sistema de gestão na entidade da auditoria: crie-as "
+"primeiro na matriz de responsabilidades."
+
+msgid ""
+"The results of the audit must be reported to management (clause 9.2.2 of the "
+"ISO management system standards). The delivery date and the recipient appear "
+"in the management review dossier (9.3.2)."
+msgstr ""
+"Os resultados da auditoria devem ser comunicados à direção (cláusula 9.2.2 "
+"das normas ISO de sistemas de gestão). A data de entrega e o destinatário "
+"constam do dossiê da análise crítica pela direção (9.3.2)."
+
+msgid ""
+"No management system process yet. The processes of the audit plan are those "
+"of the internal audit programme: the management system activities of the "
+"responsibility matrix (for example context and scope, planning, customer "
+"relations and contracts, operations, human resources, suppliers, legal "
+"compliance, evaluation and improvement)."
+msgstr ""
+"Ainda nenhum processo do sistema de gestão. Os processos do plano de "
+"auditoria são os do programa de auditoria interna: as atividades do sistema "
+"de gestão da matriz de responsabilidades (por exemplo contexto e escopo, "
+"planejamento, relações com clientes e contratos, operações, recursos "
+"humanos, fornecedores, conformidade legal, avaliação e melhoria)."
+
+msgid ""
+"Copy here the processes that the audit plan of the certification body "
+"announces for this audit. They are the processes of the internal audit "
+"programme (management system activities of the responsibility matrix)."
+msgstr ""
+"Copie aqui os processos que o plano de auditoria do organismo de "
+"certificação anuncia para esta auditoria. São os processos do programa de "
+"auditoria interna (atividades do sistema de gestão da matriz de "
+"responsabilidades)."
+
+msgid "Group with access to all audits"
+msgstr "Grupo com acesso a todas as auditorias"
+
+msgid "The group with access to all audits (%s) can access them too."
+msgstr ""
+"O grupo com acesso a todas as auditorias (%s) também tem acesso a eles."
+
+msgid "No group with access to all audits is set in the plugin configuration."
+msgstr ""
+"Nenhum grupo com acesso a todas as auditorias está definido na configuração "
+"do plugin."
+
+msgid ""
+"The audit checklist is reserved to the audit team and the group with access "
+"to all audits, like the documents of the audit. Ask the audit owner to add "
+"you to the \"Team\" tab."
+msgstr ""
+"A lista de verificação da auditoria é reservada à equipe da auditoria e ao "
+"grupo com acesso a todas as auditorias, como os documentos da auditoria. "
+"Peça ao responsável pela auditoria para adicioná-lo na aba \"Equipe\"."
+
+msgid ""
+"One line per audited requirement: write the question you asked, who you "
+"interviewed, the evidence you examined (text, and documents of the "
+"\"Documents\" tab), then the result. For a non-conformity, an observation or "
+"an opportunity for improvement, \"Create the finding\" opens a pre-filled "
+"non-conformity that you review and save yourself. Like the documents of the "
+"audit, only the audit team and the group with access to all audits see this "
+"checklist."
+msgstr ""
+"Uma linha por requisito auditado: anote a pergunta feita, a pessoa "
+"entrevistada, as evidências examinadas (texto e documentos da aba "
+"\"Documentos\") e depois o resultado. Para uma não conformidade, uma "
+"observação ou uma oportunidade de melhoria, \"Criar a constatação\" abre uma "
+"não conformidade pré-preenchida que você revisa e salva. Como os documentos "
+"da auditoria, somente a equipe da auditoria e o grupo com acesso a todas as "
+"auditorias veem esta lista."
+
+msgid ""
+"Every download of a document of the audit or its findings, by a team member "
+"or the group with access to all audits."
+msgstr ""
+"Cada download de um documento da auditoria ou de suas constatações, por um "
+"membro da equipe ou do grupo com acesso a todas as auditorias."
+
+msgid "Clause 9.2 of the ISO management system standards"
+msgstr "Cláusula 9.2 das normas ISO de sistemas de gestão"
+
+msgid ""
+"The internal audit programme over the certification cycle: which management "
+"system process is audited which year, and which one is not covered yet."
+msgstr ""
+"O programa de auditoria interna ao longo do ciclo de certificação: qual "
+"processo do sistema de gestão é auditado em qual ano, e qual ainda não está "
+"coberto."
+
+msgid "Clause 9.2.2 of the ISO management system standards; ISO 19011, 5"
+msgstr "Cláusula 9.2.2 das normas ISO de sistemas de gestão; ISO 19011, 5"
+
+msgid ""
+"The certification body samples the processes of your management system over "
+"its three-year cycle: it does not audit them all every year. This page "
+"copies its sampling programme (processes in rows, years in columns) and, for "
+"the audit of the year, lists the sampled processes with their previous "
+"findings and the screens to prepare."
+msgstr ""
+"O organismo de certificação amostra os processos do seu sistema de gestão ao "
+"longo do seu ciclo de três anos: não audita todos a cada ano. Esta página "
+"reproduz seu programa de amostragem (processos em linhas, anos em colunas) "
+"e, para a auditoria do ano, lista os processos amostrados com suas "
+"constatações anteriores e as telas a preparar."
+
+msgid ""
+"Record each certification audit of the cycle with its planned date. Then "
+"tick, in the column of each audit, the processes announced by the audit plan "
+"of the body, and save. Before the audit, go through each sampled process: "
+"lift its previous findings and check the controls and registers it relies "
+"on. The processes are those of the internal audit programme (management "
+"system activities of the responsibility matrix)."
+msgstr ""
+"Registre cada auditoria de certificação do ciclo com sua data prevista. "
+"Depois marque, na coluna de cada auditoria, os processos anunciados pelo "
+"plano de auditoria do organismo e salve. Antes da auditoria, percorra cada "
+"processo amostrado: trate suas constatações anteriores e verifique os "
+"controles e registros em que ele se apoia. Os processos são os do programa "
+"de auditoria interna (atividades do sistema de gestão da matriz de "
+"responsabilidades)."
+
+msgid ""
+"ISO/IEC 17021-1 (certification audit programme), clause 9.2 of the ISO "
+"management system standards"
+msgstr ""
+"ISO/IEC 17021-1 (programa de auditoria de certificação), cláusula 9.2 das "
+"normas ISO de sistemas de gestão"
+
+msgid "Group with access to all audits (GRC Manager)"
+msgstr "Grupo com acesso a todas as auditorias (GRC Manager)"
+
+msgid "Generic address of the group with access to all audits (GRC Manager)"
+msgstr ""
+"Endereço genérico do grupo com acesso a todas as auditorias (GRC Manager)"
+
+msgid ""
+"Recipients: by default the group with access to all audits of GRC Manager; "
+"add profiles, groups or users in the GLPI notification. Each recipient must "
+"be able to read the asset security section and the computers of the entity."
+msgstr ""
+"Destinatários: por padrão o grupo com acesso a todas as auditorias do GRC "
+"Manager; adicione perfis, grupos ou usuários na notificação do GLPI. Cada "
+"destinatário deve poder ler a seção de segurança dos ativos e os "
+"computadores da entidade."
+
+msgid ""
+"Every day, the work email addresses of active users are sent to the chosen "
+"provider to find known data breaches; each exposure is recorded in a "
+"sensitive register and the group with access to all audits is notified. "
+"Personal addresses are never sent. A verified domain needs a single request; "
+"otherwise addresses are checked one by one, within the rate limit of the "
+"provider."
+msgstr ""
+"Todos os dias, os endereços de e-mail profissionais dos usuários ativos são "
+"enviados ao provedor escolhido para encontrar vazamentos de dados "
+"conhecidos; cada exposição é registrada em um registro sensível e o grupo "
+"com acesso a todas as auditorias é avisado. Endereços pessoais nunca são "
+"enviados. Um domínio verificado precisa de uma única solicitação; caso "
+"contrário, os endereços são verificados um a um, dentro do limite de taxa do "
+"provedor."
+
+msgid ""
+"Recipients: the group with access to all audits, and anyone added to the "
+"notification who can read the vulnerabilities of the whole fleet."
+msgstr ""
+"Destinatários: o grupo com acesso a todas as auditorias e qualquer pessoa "
+"adicionada à notificação que possa ler as vulnerabilidades de todo o parque."
+
+msgid ""
+"No group with access to all audits is set (Internal audits block, Controls, "
+"audits and evidence tab): add recipients to the notification, or the report "
+"will reach nobody."
+msgstr ""
+"Nenhum grupo com acesso a todas as auditorias está definido (bloco "
+"Auditorias internas, aba Controles, auditorias e evidências): adicione "
+"destinatários à notificação, ou o relatório não chegará a ninguém."
+
+msgid ""
+"The owner of the indicator and the group with access to all audits are "
+"notified once when an indicator reaches the alert level, then when it is "
+"back to green. Only recipients who can read the indicator and the data it "
+"measures receive it."
+msgstr ""
+"O responsável pelo indicador e o grupo com acesso a todas as auditorias são "
+"avisados uma vez quando um indicador atinge o nível de alerta, depois quando "
+"volta ao verde. Somente os destinatários que podem ler o indicador e os "
+"dados que ele mede o recebem."
+
+msgid ""
+"A process that is not tested in time is reported to its owner and to the "
+"group with access to all audits by an automatic action; nothing is changed "
+"automatically."
+msgstr ""
+"Um processo que não é testado a tempo é informado ao seu responsável e ao "
+"grupo com acesso a todas as auditorias por uma ação automática; nada é "
+"alterado automaticamente."
+
+msgid ""
+"Each copy can only be read by its participant, the session's trainer and the "
+"group with access to all audits."
+msgstr ""
+"Cada cópia só pode ser lida por seu participante, pelo instrutor da sessão e "
+"pelo grupo com acesso a todas as auditorias."
+
+msgid ""
+"No function yet. Add the default functions, then say who holds each one."
+msgstr ""
+"Nenhuma função ainda. Adicione as funções padrão e depois indique quem ocupa "
+"cada uma."
+
+msgid ""
+"Reads the risk register, its reviews and the management system to audit "
+"them. Read only, without any access to the assets."
+msgstr ""
+"Lê o registro de riscos, suas revisões e o sistema de gestão para auditá-"
+"los. Somente leitura, sem nenhum acesso aos ativos."
+
+msgid "GRC Manager - Overview"
+msgstr "GRC Manager - Visão geral"
+
+msgid "Management system consistency gaps"
+msgstr "Desvios de coerência do sistema de gestão"
+
+msgid "Management system consistency gaps to fix before the audit"
+msgstr ""
+"Desvios de coerência do sistema de gestão a corrigir antes da auditoria"
+
+msgid "Management system objectives by status"
+msgstr "Objetivos do sistema de gestão por status"
+
+msgid "Management system consistency checks"
+msgstr "Verificações de coerência do sistema de gestão"
+
+msgid "Management system consistency checks: audit readiness"
+msgstr ""
+"Verificações de coerência do sistema de gestão: preparação para a auditoria"
+
+msgid "Applicable controls implemented"
+msgstr "Controles aplicáveis implementados"
+
+msgid "Management system requirements (clauses 4 to 10) met"
+msgstr "Requisitos do sistema de gestão (cláusulas 4 a 10) atendidos"
+
+msgid "Control implementation by theme"
+msgstr "Implementação dos controles por tema"
+
+msgid "No applicable control."
+msgstr "Nenhum controle aplicável."
+
+msgid ""
+"After installation, only the Super-Admin profile can use the plugin. Open a "
+"profile, then its GRC Manager tab, to give the rights to the people who work "
+"on the management system."
+msgstr ""
+"Após a instalação, apenas o perfil Super-Admin pode usar o plugin. Abra um "
+"perfil e depois sua aba GRC Manager para dar os direitos às pessoas que "
+"trabalham no sistema de gestão."
+
+msgid "Also remind the group with access to all audits"
+msgstr "Avisar também o grupo com acesso a todas as auditorias"
+
+msgid ""
+"No group with access to all audits is set (Internal audits block, Controls, "
+"audits and evidence tab, or Configuration GLPI Auto): only the test plan "
+"owner is reminded."
+msgstr ""
+"Nenhum grupo com acesso a todas as auditorias está definido (bloco "
+"Auditorias internas, aba Controles, auditorias e evidências, ou "
+"Configuration GLPI Auto): apenas o responsável pelo plano de teste é avisado."
+
+msgid ""
+"Automated tests are added on each control (\"Automated tests\" tab). When a "
+"test fails, the owner of its test plan is warned at once; if it is still "
+"failing after the number of days below, the group with access to all audits "
+"is warned too. 0 never warns this group."
+msgstr ""
+"Os testes automatizados são adicionados em cada controle (aba “Testes "
+"automatizados”). Quando um teste falha, o responsável pelo seu plano de "
+"teste é avisado na hora; se continuar falhando após o número de dias abaixo, "
+"o grupo com acesso a todas as auditorias também é avisado. 0 nunca avisa "
+"este grupo."
+
+msgid "Escalate to the group with access to all audits after (days of failure)"
+msgstr ""
+"Escalar para o grupo com acesso a todas as auditorias após (dias de falha)"
+
+msgid ""
+"When a test fails, the owner of the test plan is warned; if it still fails "
+"after %d days, the group with access to all audits is warned too."
+msgstr ""
+"Quando um teste falha, o responsável pelo plano de teste é avisado; se "
+"continuar falhando após %d dias, o grupo com acesso a todas as auditorias "
+"também é avisado."
+
+msgid "Escalated to the group with access to all audits"
+msgstr "Escalado para o grupo com acesso a todas as auditorias"
+
+msgid ""
+"An administrator can share it with this profile from Home, in the menu of "
+"the \"%s\" dashboard, then \"Share or embed this dashboard\"."
+msgstr ""
+"Um administrador pode compartilhá-lo com este perfil a partir da Página "
+"inicial, no menu do painel “%s”, e depois “Compartilhar ou incorporar este "
+"painel”."
+
+msgid ""
+"Brings the results of the cloud configuration scanners Prowler and "
+"ScoutSuite into the management system: findings by cloud account and by "
+"service, with their severity and their CIS and ISO/IEC 27001 references, "
+"followed from one report to the next (new, still present, fixed)."
+msgstr ""
+"Traz para o sistema de gestão os resultados dos analisadores de configuração "
+"de nuvem Prowler e ScoutSuite: constatações por conta de nuvem e por "
+"serviço, com sua gravidade e suas referências CIS e ISO/IEC 27001, "
+"acompanhadas de um relatório para o outro (nova, ainda presente, corrigida)."
+
+msgid ""
+"Brings the results of your network vulnerability scanner (Greenbone / "
+"OpenVAS, Tenable Nessus, Qualys VM or Rapid7 InsightVM) and of your "
+"penetration tests and application scans (ZAP, Nuclei, Nmap, Burp Suite, "
+"generic CSV file or entry by hand) into the management system: each finding "
+"is matched to a GLPI computer, kept from one scan to the next and closed "
+"when a later scan of the same host no longer reports it or when a dated "
+"retest shows it fixed."
+msgstr ""
+"Traz para o sistema de gestão os resultados do seu scanner de "
+"vulnerabilidades de rede (Greenbone / OpenVAS, Tenable Nessus, Qualys VM ou "
+"Rapid7 InsightVM) e dos seus testes de intrusão e análises de aplicações "
+"(ZAP, Nuclei, Nmap, Burp Suite, arquivo CSV genérico ou inserção manual): "
+"cada achado é vinculado a um computador do GLPI, acompanhado de uma análise "
+"para outra e encerrado quando uma análise posterior do mesmo host não o "
+"relata mais ou quando um reteste datado o mostra corrigido."
+
+msgid ""
+"The management system dashboard: risks, controls, incidents, deadlines and "
+"reviews at a glance."
+msgstr ""
+"O painel do sistema de gestão: riscos, controles, incidentes, prazos e "
+"revisões em um relance."
+
+msgid ""
+"The cyber maturity score (0 to 100): an overview of the progress of your "
+"management system, computed from your data."
+msgstr ""
+"A pontuação de maturidade cibernética (0 a 100): uma visão geral do "
+"progresso do seu sistema de gestão, calculada a partir dos seus dados."
+
+msgid ""
+"Before an audit, this page gathers the inconsistencies of your management "
+"system: risks without an owner, controls without evidence, expired evidence, "
+"policies not reviewed, nonconformities closed without action, and more."
+msgstr ""
+"Antes de uma auditoria, esta página reúne as incoerências do seu sistema de "
+"gestão: riscos sem proprietário, controles sem evidência, evidências "
+"vencidas, políticas não revisadas, não conformidades encerradas sem ação, e "
+"outras."
+
+msgid ""
+"This page guides you, step by step, from setting up your management system "
+"to the certification audit: for each step, it shows what is expected, where "
+"you stand according to the data already entered, and the screen to open to "
+"complete it."
+msgstr ""
+"Esta página guia você, etapa por etapa, da implantação do seu sistema de "
+"gestão até a auditoria de certificação: para cada etapa, mostra o que é "
+"esperado, em que ponto você está segundo os dados já registrados e a tela a "
+"abrir para completá-la."
+
+msgid "Clause 4.2 of the ISO management system standards"
+msgstr "Cláusula 4.2 das normas ISO de sistemas de gestão"
+
+msgid "Clauses 4.1 and 4.2 of the ISO management system standards"
+msgstr "Cláusulas 4.1 e 4.2 das normas ISO de sistemas de gestão"
+
+msgid "Clause 5.2 of the ISO management system standards"
+msgstr "Cláusula 5.2 das normas ISO de sistemas de gestão"
+
+msgid "Clauses 6.2 and 9.1 of the ISO management system standards"
+msgstr "Cláusulas 6.2 e 9.1 das normas ISO de sistemas de gestão"
+
+msgid "Clauses 7.2 and 7.3 of the ISO management system standards"
+msgstr "Cláusulas 7.2 e 7.3 das normas ISO de sistemas de gestão"
+
+msgid "Clause 9.3 of the ISO management system standards"
+msgstr "Cláusula 9.3 das normas ISO de sistemas de gestão"
+
+msgid "Clause 10.2 of the ISO management system standards"
+msgstr "Cláusula 10.2 das normas ISO de sistemas de gestão"
+
+msgid "Clauses 4 to 10 of the ISO management system standards"
+msgstr "Cláusulas 4 a 10 das normas ISO de sistemas de gestão"
+
+msgid "Objectives and planning to achieve them"
+msgstr "Objetivos e planejamento para alcançá-los"
+
+msgid ""
+"Management system requirements - clauses 4 to 10 of the ISO management "
+"system standards (references and short titles only)."
+msgstr ""
+"Requisitos do sistema de gestão - cláusulas 4 a 10 das normas ISO de "
+"sistemas de gestão (apenas referências e títulos curtos)."
+
+msgid ""
+"Management system completeness: %1$d %% (%2$d / %3$d requirements compliant)"
+msgstr ""
+"Completude do sistema de gestão: %1$d %% (%2$d / %3$d requisitos conformes)"
+
+msgid "Management system requirement (clauses 4 to 10)"
+msgid_plural "Management system requirements (clauses 4 to 10)"
+msgstr[0] "Requisito do sistema de gestão (cláusulas 4 a 10)"
+msgstr[1] "Requisitos do sistema de gestão (cláusulas 4 a 10)"
+
+msgid "Management system activity"
+msgid_plural "Management system activities"
+msgstr[0] "Atividade do sistema de gestão"
+msgstr[1] "Atividades do sistema de gestão"
+
+msgid "Management system function"
+msgid_plural "Management system functions"
+msgstr[0] "Função do sistema de gestão"
+msgstr[1] "Funções do sistema de gestão"
+
+msgid "Internal audit of the management system"
+msgstr "Auditoria interna do sistema de gestão"
+
+msgid "Definition of the management system scope"
+msgstr "Definição do escopo do sistema de gestão"
+
+msgid "Management of documents and records of the management system"
+msgstr "Gestão dos documentos e registros do sistema de gestão"
+
+msgid ""
+"Crisis communication and external communication of the management system"
+msgstr "Comunicação de crise e comunicação externa do sistema de gestão"
+
+msgid "Responsibility matrix of the management system"
+msgstr "Matriz de responsabilidades do sistema de gestão"
+
+#, php-format
+msgid "Responsibility matrix of the management system - %s"
+msgstr "Matriz de responsabilidades do sistema de gestão - %s"
+
+#, php-format
+msgid "Responsibility matrix of the management system - version %d"
+msgstr "Matriz de responsabilidades do sistema de gestão - versão %d"
+
+msgid "Please acknowledge your management system responsibilities"
+msgstr "Confirme as suas responsabilidades no sistema de gestão"
+
+msgid ""
+"Activities of the management system have been assigned to you, directly or "
+"through one of your groups. Read the list of your activities and roles in My "
+"GRC space, then confirm that you have taken note of them."
+msgstr ""
+"Atividades do sistema de gestão foram atribuídas a você, diretamente ou por "
+"meio de um de seus grupos. Leia a lista das suas atividades e funções em Meu "
+"espaço GRC e confirme que tomou conhecimento delas."
+
+#, php-format
+msgid "Management system competences - %s"
+msgstr "Competências do sistema de gestão - %s"
+
+msgid "Competences of the management system functions (clause 7.2)"
+msgstr "Competências das funções do sistema de gestão (cláusula 7.2)"
+
+msgid ""
+"Management system organisation (context, clause requirements, "
+"responsibilities, delegations, official contacts, obligations, trust center)"
+msgstr ""
+"Organização do sistema de gestão (contexto, requisitos das cláusulas, "
+"responsabilidades, delegações, contatos oficiais, obrigações, central de "
+"confiança)"
+
+msgid ""
+"Who performs, approves, is consulted on or is informed of each activity of "
+"the management system, with the GLPI users and groups. Conflicts of duties "
+"and missing approvers are reported here."
+msgstr ""
+"Quem executa, aprova, é consultado ou é informado de cada atividade do "
+"sistema de gestão, com os usuários e grupos do GLPI. Os conflitos de funções "
+"e os aprovadores em falta são assinalados aqui."
+
+msgid "Clause 5.3 of the ISO management system standards"
+msgstr "Cláusula 5.3 das normas ISO de sistemas de gestão"
+
+msgid "Clause 7.2 of the ISO management system standards"
+msgstr "Cláusula 7.2 das normas ISO de sistemas de gestão"
+
+msgid ""
+"The competences each function of the management system needs (management "
+"system manager, internal auditor...), who holds each function, what each "
+"person has acquired through passed trainings or declared evidence, and the "
+"gaps."
+msgstr ""
+"As competências de que cada função do sistema de gestão precisa (responsável "
+"pelo sistema de gestão, auditor interno...), quem exerce cada função, o que "
+"cada pessoa adquiriu através de formações aprovadas ou provas declaradas, e "
+"as lacunas."
+
+msgid ""
+"The competences expected by your management system functions, and those you "
+"have acquired through the trainings you passed or the evidence you declared. "
+"Ask your management system manager to record a new certificate or diploma."
+msgstr ""
+"As competências esperadas pelas suas funções no sistema de gestão e as que "
+"adquiriu através das formações aprovadas ou das provas declaradas. Peça ao "
+"responsável pelo sistema de gestão para registrar um novo certificado ou "
+"diploma."
+
+msgid ""
+"The competences expected by the management system functions of this person, "
+"and those acquired through passed trainings or declared evidence."
+msgstr ""
+"As competências esperadas pelas funções desta pessoa no sistema de gestão e "
+"as adquiridas através de formações aprovadas ou provas declaradas."
+
+msgid "You hold no management system function yet."
+msgstr "Você ainda não exerce nenhuma função no sistema de gestão."
+
+msgid "This person holds no management system function in your entities."
+msgstr ""
+"Esta pessoa não exerce nenhuma função do sistema de gestão nas suas "
+"entidades."
+
+msgid "Management system functions"
+msgstr "Funções do sistema de gestão"
+
+msgid ""
+"Attaches a dated PDF of the job descriptions and gaps to requirement 7.2 of "
+"the management system."
+msgstr ""
+"Anexa um PDF datado das descrições de cargo e das lacunas ao requisito 7.2 "
+"do sistema de gestão."
+
+msgid "My responsibilities in the management system"
+msgstr "Minhas responsabilidades no sistema de gestão"
+
+msgid "Choose it in the management system roles"
+msgstr "Escolhê-lo nos papéis do sistema de gestão"
+
+msgid "Management system roles"
+msgstr "Papéis do sistema de gestão"
+
+msgid ""
+"For each role, choose the GLPI group of the people who hold it (holders and "
+"substitutes) and a generic e-mail address that does not change when the "
+"person changes. The group receives the notifications; the generic address is "
+"shown on the registers and can be chosen as a notification recipient. The "
+"roles are shown on the responsibility matrix (Management system "
+"organisation)."
+msgstr ""
+"Para cada papel, escolha o grupo GLPI das pessoas que o exercem (titulares e "
+"substitutos) e um endereço de e-mail genérico que não muda quando a pessoa "
+"muda. O grupo recebe as notificações; o endereço genérico é exibido nos "
+"registros e pode ser escolhido como destinatário de notificação. Os papéis "
+"são exibidos na matriz de responsabilidades (organização do sistema de "
+"gestão)."
+
+msgid ""
+"Everything waiting for you in the management system, on one page and sorted "
+"by due date."
+msgstr ""
+"Tudo o que espera por você no sistema de gestão, em uma única página e "
+"ordenado por prazo."
+
+msgid "Scope of the management system"
+msgstr "Escopo do sistema de gestão"
+
+msgid "Management system"
+msgstr "Sistema de gestão"
+
+msgid "Choose the standards to manage"
+msgstr "Escolher as normas a gerenciar"
+
+msgid "Choose the group of each role"
+msgstr "Escolher o grupo de cada papel"
+
+msgid "Confirm the standards"
+msgstr "Confirmar as normas"
+
+msgid ""
+"Tick the management systems you manage with the plugin: the next steps, the "
+"menus and the dashboard follow this choice. You can change it later in the "
+"\"Active standards\" box."
+msgstr ""
+"Marque os sistemas de gestão que você gerencia com o plugin: as próximas "
+"etapas, os menus e o painel seguem essa escolha. Você poderá alterá-la "
+"depois no quadro “Normas ativas”."
+
+msgid ""
+"Give a group to each role offered by your standards: its members receive the "
+"notifications of the role."
+msgstr ""
+"Atribua um grupo a cada papel oferecido pelas suas normas: seus membros "
+"recebem as notificações do papel."
+
+msgid ""
+"The main settings to make before using the plugin. Each step is checked from "
+"what is already set up; apart from the first one, the choice of the "
+"standards, nothing is changed from here."
+msgstr ""
+"As principais configurações a fazer antes de usar o plugin. Cada etapa é "
+"verificada a partir do que já está configurado; exceto a primeira, a escolha "
+"das normas, nada é alterado aqui."
+
+msgid "%d late backup(s) reported."
+msgstr "%d backup(s) atrasado(s) informado(s)."
+
+msgid "%s (critical asset)"
+msgstr "%s (ativo crítico)"
+
+msgid ""
+"- %1$s: last successful backup on %2$s, expected at least every %3$s "
+"(profile %4$s)"
+msgstr ""
+"- %1$s: último backup bem-sucedido em %2$s, esperado pelo menos a cada %3$s "
+"(perfil %4$s)"
+
+msgid ""
+"- %1$s: no successful backup known, expected at least every %2$s (profile "
+"%3$s)"
+msgstr ""
+"- %1$s: nenhum backup bem-sucedido conhecido, esperado pelo menos a cada "
+"%2$s (perfil %3$s)"
+
+msgid "Alert disabled"
+msgstr "Alerta desativado"
+
+msgid "Alert enabled"
+msgstr "Alerta ativado"
+
+msgid "Alert when an expected backup has not arrived"
+msgstr "Alerta quando um backup esperado não chega"
+
+msgid "Assets whose expected backup has not arrived"
+msgstr "Ativos cujo backup esperado não chegou"
+
+msgid "Automatic action \"backupalert\", every hour."
+msgstr "Ação automática \"backupalert\", a cada hora."
+
+msgid ""
+"Backup coverage: warns when an expected backup has not arrived (backup "
+"profiles)"
+msgstr ""
+"Cobertura de backups: avisa quando um backup esperado não chega (perfis de "
+"backup)"
+
+msgid ""
+"Check the backup jobs of these assets, or adjust their backup profile in the "
+"plugin configuration. Each late backup is reported once; it is reported "
+"again only if it is resolved and then comes back. Nothing is changed "
+"automatically."
+msgstr ""
+"Verifique as tarefas de backup desses ativos ou ajuste o perfil de backup "
+"deles na configuração do plugin. Cada backup atrasado é informado uma vez; "
+"ele é informado novamente apenas se for resolvido e depois voltar. Nada é "
+"alterado automaticamente."
+
+msgid "Choose the recipients"
+msgstr "Escolher os destinatários"
+
+msgid ""
+"Every hour, GLPI compares the last successful backup of each asset with its "
+"backup profile (\"a successful backup at least every ... hours\"). When the "
+"backup is late, or when no successful backup is known, a notification is "
+"sent with the list of the assets concerned, one per entity. A late backup is "
+"reported only once; it is reported again only if it is resolved (a backup on "
+"time) and then comes back. Assets without a profile are not watched. Nothing "
+"is changed automatically."
+msgstr ""
+"A cada hora, o GLPI compara o último backup bem-sucedido de cada ativo com o "
+"seu perfil de backup (\"um backup bem-sucedido pelo menos a cada ... "
+"horas\"). Quando o backup está atrasado, ou nenhum backup bem-sucedido é "
+"conhecido, uma notificação é enviada com a lista dos ativos afetados, uma "
+"por entidade. Um atraso é informado apenas uma vez; ele é informado "
+"novamente apenas se for resolvido (backup no prazo) e depois voltar. Ativos "
+"sem perfil não são monitorados. Nada é alterado automaticamente."
+
+msgid "Expected backup missing"
+msgstr "Backup esperado ausente"
+
+msgid "Last alert: %1$s, %2$d asset(s) reported"
+msgstr "Último alerta: %1$s, %2$d ativo(s) informado(s)"
+
+msgid "Missing backup alert settings saved."
+msgstr "Configurações do alerta de backup ausente salvas."
+
+msgid "No alert sent yet."
+msgstr "Nenhum alerta enviado ainda."
+
+msgid ""
+"No backup profile is defined yet: the alert has nothing to compare. Create a "
+"profile in the frame above first."
+msgstr ""
+"Nenhum perfil de backup definido ainda: o alerta não tem nada para comparar. "
+"Crie primeiro um perfil no quadro acima."
+
+msgid ""
+"Notifications are disabled in GLPI (Setup > Notifications): the alert is "
+"recorded but no email leaves."
+msgstr ""
+"As notificações estão desativadas no GLPI (Configuração > Notificações): o "
+"alerta é registrado, mas nenhum e-mail é enviado."
+
+msgid "Number of assets with a late backup"
+msgstr "Número de ativos com backup atrasado"
+
+msgid "Number of newly reported assets"
+msgstr "Número de ativos informados pela primeira vez"
+
+msgid "Other assets not listed here: %d"
+msgstr "Outros ativos não listados aqui: %d"
+
+msgid ""
+"Recipients: by default the CISO group of GRC Manager; add profiles, groups "
+"or users in the GLPI notification. Each recipient must be able to read the "
+"asset security section and the computers of the entity."
+msgstr ""
+"Destinatários: por padrão o grupo CISO do GRC Manager; adicione perfis, "
+"grupos ou usuários na notificação do GLPI. Cada destinatário deve poder ler "
+"a seção de segurança dos ativos e os computadores da entidade."
+
+msgid "View the backup coverage"
+msgstr "Ver a cobertura de backups"
+
+msgid "Warn when an expected backup has not arrived"
+msgstr "Avisar quando um backup esperado não chega"
+
+msgid "Missing backup alert"
+msgid_plural "Missing backup alerts"
+msgstr[0] "Alerta de backup ausente"
+msgstr[1] "Alertas de backup ausente"
+
+msgid "%1$s ago, %2$s allowed"
+msgstr "há %1$s, %2$s admitido"
+
+msgid "All categories"
+msgstr "Todas as categorias"
+
+msgid "Assets compliant with their backup profile"
+msgstr "Ativos conformes ao seu perfil de backup"
+
+msgid "Assets concerned used by no business process"
+msgstr "Ativos abrangidos não usados por nenhum processo de negócio"
+
+msgid "Assets whose restore was never tested"
+msgstr "Ativos cuja restauração nunca foi testada"
+
+msgid "Assets with a profile gap"
+msgstr "Ativos com desvio em relação ao perfil"
+
+msgid "Assets with a recent restore test"
+msgstr "Ativos com um teste de restauração recente"
+
+msgid "Assets without a backup profile"
+msgstr "Ativos sem perfil de backup"
+
+msgid "Assets without a recent backup"
+msgstr "Ativos sem backup recente"
+
+msgid "Backup evidence by business process (external version)"
+msgstr "Evidência de backups por processo de negócio (versão externa)"
+
+msgid "Backup evidence by business process (internal version)"
+msgstr "Evidência de backups por processo de negócio (versão interna)"
+
+msgid "Backup evidence report (PDF)"
+msgstr "Relatório de evidência de backups (PDF)"
+
+msgid "Business processes with a recovery test"
+msgstr "Processos de negócio com um teste de recuperação"
+
+msgid "Critical assets"
+msgstr "Ativos críticos"
+
+msgid "Data loss above the RPO"
+msgstr "Perda de dados acima do RPO"
+
+msgid "Evidence attached"
+msgstr "Evidência anexada"
+
+msgid ""
+"Evidence for measures %s: assets used by each business process, state of "
+"their backups against the maximum age allowed (RPO), compliance with the "
+"expected backup profile, and last recovery test against the RTO and RPO."
+msgstr ""
+"Evidência das medidas %s: ativos usados por cada processo de negócio, estado "
+"dos seus backups face à idade máxima admitida (RPO), conformidade com o "
+"perfil de backup esperado e último teste de recuperação face ao RTO e ao RPO."
+
+msgid "Expected backup profile"
+msgstr "Perfil de backup esperado"
+
+msgid ""
+"External (auditor, customer): figures only, without asset names or addresses"
+msgstr ""
+"Externa (auditor, cliente): apenas números, sem nomes de ativos nem endereços"
+
+msgid "External version"
+msgstr "Versão externa"
+
+msgid ""
+"For an audit or a customer: assets used by each business process, state of "
+"their backups, compliance with the expected profile and last recovery test, "
+"grouped by business process category."
+msgstr ""
+"Para uma auditoria ou um cliente: ativos usados por cada processo de "
+"negócio, estado dos seus backups, conformidade com o perfil esperado e "
+"último teste de recuperação, agrupados por categoria de processo de negócio."
+
+msgid "Internal document"
+msgstr "Documento interno"
+
+msgid "Internal: with asset names, backup jobs and gaps"
+msgstr "Interna: com nomes de ativos, tarefas de backup e desvios"
+
+msgid ""
+"It names the assets, backup jobs and tools. Do not send it outside the "
+"organisation: generate the external version for an auditor or a customer."
+msgstr ""
+"Nomeia os ativos, as tarefas e as ferramentas de backup. Não o divulgue fora "
+"da organização: gere a versão externa para um auditor ou um cliente."
+
+msgid "Last recovery tests above the RTO or the RPO"
+msgstr "Últimos testes de recuperação acima do RTO ou do RPO"
+
+msgid "Last recovery tests with attached evidence"
+msgstr "Últimos testes de recuperação com evidência anexada"
+
+msgid ""
+"Leave empty for all the business processes of the category. Ctrl + click to "
+"select several."
+msgstr ""
+"Deixe vazio para todos os processos de negócio da categoria. Ctrl + clique "
+"para escolher vários."
+
+msgid ""
+"No asset concerned is linked to this business process (Dependencies tab of "
+"the process)."
+msgstr ""
+"Nenhum ativo abrangido está ligado a este processo de negócio (separador "
+"Dependências do processo)."
+
+msgid "Profile gaps"
+msgstr "Desvios do perfil"
+
+msgid "Recent backups"
+msgstr "Backups recentes"
+
+msgid "Selected business processes only."
+msgstr "Apenas os processos de negócio selecionados."
+
+msgid ""
+"Summary figures per business process. Asset names, host names, IP addresses, "
+"backup jobs and tools, evidence file names and the name of the person who "
+"generated the report are left out on purpose; the internal version holds the "
+"detail."
+msgstr ""
+"Números de síntese por processo de negócio. Os nomes de ativos, nomes de "
+"host, endereços IP, tarefas e ferramentas de backup, nomes dos ficheiros de "
+"evidência e o nome de quem gerou o relatório são omitidos de propósito; a "
+"versão interna contém o detalhe."
+
+msgid "Tested processes"
+msgstr "Processos testados"
+
+msgid ""
+"These assets must be backed up but no business process lists them: link them "
+"in the Dependencies tab of a process."
+msgstr ""
+"Estes ativos devem ter backup, mas nenhum processo de negócio os inclui: "
+"ligue-os no separador Dependências de um processo."
+
+msgid "Within the objectives"
+msgstr "Dentro dos objetivos"
+
+msgid "Without a recent backup"
+msgstr "Sem backup recente"
+
+msgid "critical"
+msgstr "crítico"
+
+msgid ""
+"Remove all licence rules? Every licence will then follow the status of "
+"licences without a rule."
+msgstr ""
+"Remover todas as regras de licença? Cada licença seguirá então o status das "
+"licenças sem regra."
+
+msgid ""
+"Keeps the software bills of materials (SBOM) and the VEX documents this "
+"supplier sends you for its products, links each product to the software of "
+"your inventory, and shows which known vulnerabilities affect the versions "
+"you run."
+msgstr ""
+"Guarda as listas de materiais de software (SBOM) e os documentos VEX que "
+"este fornecedor envia para os produtos dele, vincula cada produto a um "
+"software do seu inventário e mostra quais vulnerabilidades conhecidas afetam "
+"as versões que você usa."
+
+msgid ""
+"Import the CycloneDX (JSON or XML) or SPDX file received from the supplier, "
+"check the link with your inventory (choose the software yourself when it is "
+"ambiguous), then import its VEX documents (CycloneDX, OpenVEX or CSAF). A "
+"separate VEX document is kept when the SBOM is imported again; between two "
+"documents, the most recent one wins."
+msgstr ""
+"Importe o arquivo CycloneDX (JSON ou XML) ou SPDX recebido do fornecedor, "
+"verifique a vinculação com o seu inventário (escolha você mesmo o software "
+"quando for ambíguo) e depois importe os documentos VEX dele (CycloneDX, "
+"OpenVEX ou CSAF). Um documento VEX importado à parte é mantido quando o SBOM "
+"é importado novamente; entre dois documentos, prevalece o mais recente."
+
+msgid "ISO/IEC 27001, controls A.5.19, A.5.21 and A.8.8"
+msgstr "ISO/IEC 27001, controles A.5.19, A.5.21 e A.8.8"
+
+msgid ""
+"%d statement(s) already recorded were kept: a separate or more recent VEX "
+"document prevails."
+msgstr ""
+"%d declaração(ões) já registrada(s) mantida(s): prevalece um documento VEX "
+"recebido à parte ou mais recente."
+
+msgid "Threat analysis"
+msgstr "Análise de ameaças"
+
+msgid "Spoofing"
+msgstr "Falsificação de identidade"
+
+msgid "Tampering"
+msgstr "Adulteração"
+
+msgid "Repudiation"
+msgstr "Repúdio"
+
+msgid "Information disclosure"
+msgstr "Divulgação de informações"
+
+msgid "Denial of service"
+msgstr "Negação de serviço"
+
+msgid "Elevation of privilege"
+msgstr "Elevação de privilégios"
+
+msgid "To be treated"
+msgstr "A tratar"
+
+msgid "Measure planned"
+msgstr "Medida prevista"
+
+msgid "Measure in place"
+msgstr "Medida implantada"
+
+msgid "Give the component or data flow concerned by the threat."
+msgstr "Informe o componente ou o fluxo de dados afetado pela ameaça."
+
+msgid "Choose the STRIDE category of the threat."
+msgstr "Escolha a categoria STRIDE da ameaça."
+
+msgid "Describe the threat."
+msgstr "Descreva a ameaça."
+
+msgid "Describe the measure in place for this threat."
+msgstr "Descreva a medida implantada para esta ameaça."
+
+msgid "This threat does not belong to the application."
+msgstr "Esta ameaça não pertence à aplicação."
+
+msgid "Threat analysis of the applications (STRIDE)"
+msgstr "Análise de ameaças das aplicações (STRIDE)"
+
+msgid "Threat added."
+msgstr "Ameaça adicionada."
+
+msgid "Threat saved."
+msgstr "Ameaça salva."
+
+msgid "Threat deleted."
+msgstr "Ameaça excluída."
+
+msgid "The review could not be recorded."
+msgstr "Não foi possível registrar a revisão."
+
+msgid "Review of the threat analysis recorded."
+msgstr "Revisão da análise de ameaças registrada."
+
+msgid "STRIDE category"
+msgstr "Categoria STRIDE"
+
+msgid "Choose a category"
+msgstr "Escolha uma categoria"
+
+msgid "Component or data flow"
+msgstr "Componente ou fluxo de dados"
+
+msgid "For example: login page, API to the payroll service"
+msgstr "Por exemplo: página de login, API para o serviço de folha de pagamento"
+
+msgid "Measure chosen"
+msgstr "Medida escolhida"
+
+msgid ""
+"List the threats to this application with the STRIDE grid: for each "
+"component or data flow, what could go wrong, the measure chosen and, if "
+"needed, the risk of the register that follows it. Review the analysis at "
+"least every %d months and after each major change: it is evidence for "
+"controls A.8.25 to A.8.27."
+msgstr ""
+"Liste as ameaças desta aplicação com a grade STRIDE: para cada componente ou "
+"fluxo de dados, o que pode dar errado, a medida escolhida e, se necessário, "
+"o risco do registro que a acompanha. Revise a análise pelo menos a cada %d "
+"meses e após cada mudança importante: é uma evidência para os controles "
+"A.8.25 a A.8.27."
+
+msgid "STRIDE categories (Microsoft documentation)"
+msgstr "Categorias STRIDE (documentação da Microsoft)"
+
+msgid ""
+"This application has no secure development sheet yet: fill it in so that it "
+"appears in the register and its threat analysis counts as evidence."
+msgstr ""
+"Esta aplicação ainda não tem ficha de desenvolvimento seguro: preencha-a "
+"para que apareça no registro e sua análise de ameaças conte como evidência."
+
+msgid "Open the secure development sheet"
+msgstr "Abrir a ficha de desenvolvimento seguro"
+
+msgid "Next review before %s"
+msgstr "Próxima revisão antes de %s"
+
+msgid "Open threats: %1$d out of %2$d"
+msgstr "Ameaças abertas: %1$d de %2$d"
+
+msgid "No threat studied in this category"
+msgstr "Nenhuma ameaça estudada nesta categoria"
+
+msgid ""
+"No threat recorded yet. Start with the entry points (pages, APIs, files "
+"received) and the data that matters most."
+msgstr ""
+"Nenhuma ameaça registrada ainda. Comece pelos pontos de entrada (páginas, "
+"APIs, arquivos recebidos) e pelos dados mais importantes."
+
+msgid "Risk not visible to you"
+msgstr "Risco não visível para você"
+
+msgid "Delete this threat from the analysis?"
+msgstr "Excluir esta ameaça da análise?"
+
+msgid "Add a threat"
+msgstr "Adicionar uma ameaça"
+
+msgid "Reviews of the analysis"
+msgstr "Revisões da análise"
+
+msgid "Review comment (changes since the last review, decisions)"
+msgstr "Comentário da revisão (mudanças desde a última revisão, decisões)"
+
+msgid "Record a review today"
+msgstr "Registrar uma revisão hoje"
+
+msgid "Reviewed by"
+msgstr "Revisado por"
+
+msgid "Open threats"
+msgstr "Ameaças abertas"
+
+msgid "Applications with a threat analysis: %1$d out of %2$d"
+msgstr "Aplicações com análise de ameaças: %1$d de %2$d"
+
+msgid "Analyses reviewed in the last %1$d months: %2$d"
+msgstr "Análises revisadas nos últimos %1$d meses: %2$d"
+
+msgid "Open threats: %d"
+msgstr "Ameaças abertas: %d"
+
+#, php-format
+msgid "%1$s of %2$s: %3$s"
+msgstr "%1$s de %2$s: %3$s"
+
+#, php-format
+msgid "%d%% done"
+msgstr "%d%% feito"
+
+#, php-format
+msgid "%d%% of the steps done"
+msgstr "%d%% das etapas feitas"
+
+msgid "A conforming validation"
+msgstr "Uma validação conforme"
+
+msgid "Actions needed"
+msgstr "Ações necessárias"
+
+msgid "Add a record"
+msgstr "Adicionar um registro"
+
+msgid "At least one design review"
+msgstr "Pelo menos uma análise crítica do projeto"
+
+msgid "At least one verification"
+msgstr "Pelo menos uma verificação"
+
+msgid "Choose a project you can view."
+msgstr "Escolha um projeto que você pode ver."
+
+msgid "Choose the kind of record."
+msgstr "Escolha o tipo de registro."
+
+msgid "Completed, design validated"
+msgstr "Concluído, projeto validado"
+
+msgid ""
+"Creates a nonconformity attached to ISO 9001 (clause 8.3) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Cria uma não conformidade vinculada à ISO 9001 (cláusula 8.3) para "
+"acompanhar a ação corretiva. Salve suas alterações primeiro."
+
+msgid "Decided or authorised by"
+msgstr "Decidido ou autorizado por"
+
+msgid "Delete this record?"
+msgstr "Excluir este registro?"
+
+msgid "Describe the actions decided when the result is not conforming."
+msgstr "Descreva as ações decididas quando o resultado não é conforme."
+
+msgid "Describe what was done or the reason for the change."
+msgstr "Descreva o que foi feito ou o motivo da alteração."
+
+#, php-format
+msgid "Design and development: %s"
+msgstr "Projeto e desenvolvimento: %s"
+
+msgid "Design change"
+msgstr "Alteração do projeto"
+
+msgid ""
+"Design files of new products and services: planning, inputs, reviews, "
+"verifications, validations, outputs and changes."
+msgstr ""
+"Dossiês de projeto de novos produtos e serviços: planejamento, entradas, "
+"análises críticas, verificações, validações, saídas e alterações."
+
+msgid "Design in progress"
+msgstr "Projeto em andamento"
+
+msgid "Design inputs"
+msgstr "Entradas do projeto"
+
+msgid "Design manager"
+msgstr "Responsável pelo projeto"
+
+msgid "Design outputs"
+msgstr "Saídas do projeto"
+
+msgid "Design review"
+msgstr "Análise crítica do projeto"
+
+msgid "Designs in progress"
+msgstr "Projetos em andamento"
+
+msgid ""
+"E.g. new customer portal, managed backup offer, version 2 of the badge "
+"reader."
+msgstr ""
+"Ex.: novo portal do cliente, oferta de backup gerenciado, versão 2 do leitor "
+"de crachás."
+
+msgid ""
+"For a review, verification or validation: what was checked and against which "
+"inputs. For a change: what changes and why."
+msgstr ""
+"Para uma análise crítica, verificação ou validação: o que foi verificado e "
+"em relação a quais entradas. Para uma alteração: o que muda e por quê."
+
+msgid ""
+"Functional and performance requirements, legal and regulatory requirements, "
+"standards the organisation committed to, lessons from previous designs, "
+"possible consequences of failure."
+msgstr ""
+"Requisitos funcionais e de desempenho, requisitos legais e regulamentares, "
+"normas que a organização se comprometeu a aplicar, lições de projetos "
+"anteriores, possíveis consequências de falha."
+
+msgid "Give the date."
+msgstr "Informe a data."
+
+msgid "ISO 9001, clause 8.3 (design and development of products and services)"
+msgstr ""
+"ISO 9001, cláusula 8.3 (projeto e desenvolvimento de produtos e serviços)"
+
+msgid ""
+"Internal teams, suppliers, customers or users involved, and how they work "
+"together."
+msgstr ""
+"Equipes internas, fornecedores, clientes ou usuários envolvidos, e como "
+"trabalham juntos."
+
+msgid ""
+"Keeps one design file per new product or service, so that the design follows "
+"a planned and controlled path: planning, inputs, reviews, verifications and "
+"validations, outputs and changes, each with its date, its result and its "
+"evidence."
+msgstr ""
+"Mantém um dossiê de projeto por novo produto ou serviço, para que o projeto "
+"siga um caminho planejado e controlado: planejamento, entradas, análises "
+"críticas, verificações e validações, saídas e alterações, cada um com sua "
+"data, seu resultado e suas evidências."
+
+msgid ""
+"Link an existing nonconformity when a review, verification or validation "
+"found a problem to correct."
+msgstr ""
+"Vincule uma não conformidade existente quando uma análise crítica, "
+"verificação ou validação encontrou um problema a corrigir."
+
+msgid "Name the person who authorised the change."
+msgstr "Informe a pessoa que autorizou a alteração."
+
+msgid "Name the product or service designed."
+msgstr "Informe o produto ou serviço projetado."
+
+msgid "No design file linked to this project."
+msgstr "Nenhum dossiê de projeto vinculado a este projeto."
+
+msgid "Not used for a design change."
+msgstr "Não se aplica a uma alteração do projeto."
+
+msgid "Nothing recorded yet."
+msgstr "Nada registrado ainda."
+
+msgid "Open a design file"
+msgstr "Abrir um dossiê de projeto"
+
+msgid "Open a design file for this project"
+msgstr "Abrir um dossiê de projeto para este projeto"
+
+msgid ""
+"Open a file for each product or service designed, optionally linked to the "
+"GLPI project that carries the schedule and the tasks. Describe the planning, "
+"the inputs and the outputs, record each review, verification, validation and "
+"change in the dedicated tab, and attach the minutes and test reports as "
+"documents. Create or link a nonconformity when a check finds a problem. The "
+"file can be completed once every step is done. Nothing is changed "
+"automatically."
+msgstr ""
+"Abra um dossiê para cada produto ou serviço projetado, opcionalmente "
+"vinculado ao projeto GLPI que contém o cronograma e as tarefas. Descreva o "
+"planejamento, as entradas e as saídas, registre cada análise crítica, "
+"verificação, validação e alteração na aba dedicada, e anexe as atas e "
+"relatórios de ensaio como documentos. Crie ou vincule uma não conformidade "
+"quando uma verificação encontrar um problema. O dossiê pode ser concluído "
+"quando todas as etapas forem feitas. Nada é alterado automaticamente."
+
+#, php-format
+msgid "Open the GLPI project: %s"
+msgstr "Abrir o projeto GLPI: %s"
+
+msgid ""
+"Optional: the GLPI project that carries the schedule, the tasks and the team."
+msgstr ""
+"Opcional: o projeto GLPI que contém o cronograma, as tarefas e a equipe."
+
+#, php-format
+msgid "Participants: %s"
+msgstr "Participantes: %s"
+
+msgid "People and teams involved"
+msgstr "Pessoas e equipes envolvidas"
+
+msgid "Planned stages and controls"
+msgstr "Etapas e controles previstos"
+
+msgid "Planning of the design"
+msgstr "Planejamento do projeto"
+
+msgid "Product or service designed"
+msgstr "Produto ou serviço projetado"
+
+#, php-format
+msgid "Product or service designed: %s"
+msgstr "Produto ou serviço projetado: %s"
+
+msgid ""
+"Quality management (ISO 9001): measuring equipment and its calibration, "
+"nonconforming products and services and the decisions taken on them, "
+"customer satisfaction, design and development of products and services."
+msgstr ""
+"Gestão da qualidade (ISO 9001): equipamentos de medição e sua calibração, "
+"produtos e serviços não conformes e as decisões tomadas sobre eles, "
+"satisfação do cliente, projeto e desenvolvimento de produtos e serviços."
+
+msgid "Record added to the design file."
+msgstr "Registro adicionado ao dossiê de projeto."
+
+msgid ""
+"Record each design review, verification and validation with its date, what "
+"was checked and the result, and each change to the design with its reason "
+"and who authorised it. Attach the minutes and test reports in the Documents "
+"tab."
+msgstr ""
+"Registre cada análise crítica, verificação e validação do projeto com sua "
+"data, o que foi verificado e o resultado, e cada alteração do projeto com "
+"seu motivo e quem a autorizou. Anexe as atas e relatórios de ensaio na aba "
+"Documentos."
+
+msgid "Required for a design change: the person who authorised it."
+msgstr "Obrigatório para uma alteração do projeto: a pessoa que a autorizou."
+
+msgid "Required when the result is not conforming or actions are needed."
+msgstr ""
+"Obrigatório quando o resultado não é conforme ou são necessárias ações."
+
+msgid "Reviews, verifications, validations and changes"
+msgstr "Análises críticas, verificações, validações e alterações"
+
+msgid ""
+"Reviews, verifications, validations and design changes are recorded in the "
+"next tab; evidence (minutes, test reports, plans) is attached in the "
+"Documents tab. The design can be set to completed once every step is done."
+msgstr ""
+"As análises críticas, verificações, validações e alterações do projeto são "
+"registradas na próxima aba; as evidências (atas, relatórios de ensaio, "
+"plantas) são anexadas na aba Documentos. O projeto pode passar a concluído "
+"quando todas as etapas forem feitas."
+
+msgid ""
+"Stages of the design, when the reviews, verifications and validations take "
+"place, who is responsible, the resources needed."
+msgstr ""
+"Etapas do projeto, quando ocorrem as análises críticas, verificações e "
+"validações, responsáveis, recursos necessários."
+
+msgid "Steps of the design (ISO 9001, clause 8.3)"
+msgstr "Etapas do projeto (ISO 9001, cláusula 8.3)"
+
+msgid "The date cannot be in the future."
+msgstr "A data não pode estar no futuro."
+
+#, php-format
+msgid "The design cannot be completed yet. Missing: %s."
+msgstr "O projeto ainda não pode ser concluído. Falta: %s."
+
+msgid ""
+"The status never changes by itself. Completed requires every step of the "
+"design to be done."
+msgstr ""
+"O status nunca muda sozinho. Concluído exige que todas as etapas do projeto "
+"estejam feitas."
+
+msgid "The target date cannot precede the start date."
+msgstr "A data prevista não pode ser anterior à data de início."
+
+msgid ""
+"What the design produced (specifications, plans, procedures, acceptance "
+"criteria) and how it meets the inputs."
+msgstr ""
+"O que o projeto produziu (especificações, plantas, procedimentos, critérios "
+"de aceitação) e como atende às entradas."
+
+msgid "What was done or changed"
+msgstr "O que foi feito ou alterado"
+
+msgid "Design and development project"
+msgid_plural "Design and development projects"
+msgstr[0] "Dossiê de projeto e desenvolvimento"
+msgstr[1] "Dossiês de projeto e desenvolvimento"
+
+msgid "Security controls"
+msgstr "Medidas de segurança"
+
+msgid ""
+"The security controls: which controls apply, what blocks them and whether "
+"they work."
+msgstr ""
+"As medidas de segurança: quais medidas se aplicam, o que as bloqueia e se "
+"funcionam."
+
+msgid ""
+"Security controls (93 controls): applicability, justification and "
+"implementation status of each control."
+msgstr ""
+"Medidas de segurança (93 controles): aplicabilidade, justificativa e estágio "
+"de implementação de cada controle."
+
+msgid ""
+"The security controls: the 93 controls of the catalogue, each declared "
+"applicable or not, with its justification and implementation status."
+msgstr ""
+"As medidas de segurança: os 93 controles do catálogo, cada um declarado "
+"aplicável ou não, com sua justificativa e seu estágio de implementação."
+
+msgid ""
+"For each control, state whether it applies, why, and how far its "
+"implementation has progressed."
+msgstr ""
+"Para cada controle, indique se ele se aplica, por quê e em que estágio está "
+"a implementação."
+
+msgid "Clause 6.1 of the ISO management system standards"
+msgstr "Cláusula 6.1 das normas ISO de sistemas de gestão"
+
+msgid "Own controls"
+msgstr "Medidas próprias"
+
+msgid "Security controls of the entity \"%s\"."
+msgstr "Medidas de segurança da entidade \"%s\"."
+
+msgid "Inherited controls"
+msgstr "Medidas herdadas"
+
+msgid ""
+"The entity \"%1$s\" follows the security controls of the entity \"%2$s\"."
+msgstr ""
+"A entidade \"%1$s\" segue as medidas de segurança da entidade \"%2$s\"."
+
+msgid ""
+"Create separate security controls for this entity? Its 93 controls start "
+"from the current applicability and justifications, and every control has to "
+"be implemented again in this entity."
+msgstr ""
+"Criar medidas de segurança próprias para esta entidade? Seus 93 controles "
+"partem da aplicabilidade e das justificativas atuais, e cada controle "
+"precisará ser implementado novamente nesta entidade."
+
+msgid "Create the security controls of this entity"
+msgstr "Criar as medidas de segurança desta entidade"
+
+msgid ""
+"The risk register, fleet vulnerabilities and network flow matrix describe "
+"the organisation's weak points. They have their own right (GRC Manager tab "
+"of profiles): give it only to the management system manager and risk owners."
+msgstr ""
+"O registro de riscos, as vulnerabilidades do parque e a matriz de fluxos de "
+"rede descrevem os pontos fracos da organização. Eles têm um direito próprio "
+"(aba GRC Manager dos perfis): conceda-o apenas ao responsável pelo sistema "
+"de gestão e aos proprietários de riscos."
+
+msgid "Component"
+msgstr "Componente"

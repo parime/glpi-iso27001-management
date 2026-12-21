@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\MaturityCampaignTables;
 use GlpiPlugin\Grcmanager\Services\Risk\ResidualSuggestionRules as Rules;
@@ -578,7 +579,7 @@ class RiskResidualSuggestion extends CommonGLPI
         TemplateRenderer::getInstance()->display('@grcmanager/_risk_residual_suggestion_tab.html.twig', [
             'rs'         => self::present($item),
             'action'     => self::getActionURL(),
-            'csrf_token' => Session::getNewCSRFToken(),
+            'csrf_token' => Csrf::token(),
         ]);
 
         return true;

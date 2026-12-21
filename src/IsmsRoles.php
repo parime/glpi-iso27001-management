@@ -66,6 +66,9 @@ final class IsmsRoles
      * RGPD, responsable du système de management avec ISO 9001, 14001, 45001 ou TAPA. Un rôle non
      * proposé garde son groupe et son adresse.
      *
+     * Issue #1567, lot 4 : sans ISO 27001, le groupe RSSI (« groupe d'accès à tous les audits ») ne
+     * figure pas ici : il se choisit dans le bloc Audits internes (issue #1671, AuditTeamBlock).
+     *
      * @return array<string, string> rôle => libellé
      */
     public static function getRoles(): array
@@ -74,7 +77,7 @@ final class IsmsRoles
 
         return array_filter(
             [
-                self::ROLE_CISO    => __('Chief information security officer (CISO)', 'grcmanager'),
+                self::ROLE_CISO    => CisoGroupWording::roleLabel(),
                 self::ROLE_DPO     => __('Data protection officer (DPO)', 'grcmanager'),
                 self::ROLE_MANAGER => __('Management system manager', 'grcmanager'),
             ],
@@ -128,7 +131,11 @@ final class IsmsRoles
         // Issue #1565 : seuls les rôles proposés sont enregistrés ; les autres gardent leur réglage.
         foreach (array_keys($roles) as $role) {
             $field = $role . '_groups_id';
-            $group = max(0, (int) ($post[$field] ?? 0));
+            // Issue #1567, lot 4 : un champ absent du formulaire ne change rien (rôle ajouté au bloc).
+            if (!array_key_exists($field, $post)) {
+                continue;
+            }
+            $group = max(0, (int) $post[$field]);
             if ($group === self::groupId($role)) {
                 continue;
             }
@@ -141,7 +148,10 @@ final class IsmsRoles
         }
         foreach (array_keys($roles) as $role) {
             $key = self::emailKey($role);
-            $email = IsmsRoleRules::normalizeEmail($post[$key] ?? '');
+            if (!array_key_exists($key, $post)) {
+                continue;
+            }
+            $email = IsmsRoleRules::normalizeEmail($post[$key]);
             if ($email === null) {
                 $invalid[] = $roles[$role];
                 continue;

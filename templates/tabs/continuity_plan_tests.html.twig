@@ -65,14 +65,14 @@
                            {% if can_update and not test.has_action %}
                               {% if test.gaps and can_nc %}
                                  <form method="post" action="{{ action }}" class="d-inline">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="id" value="{{ plan_id }}">
                                     <input type="hidden" name="tests_id" value="{{ test.id }}">
                                     <button type="submit" name="create_nonconformity" value="1" class="btn btn-sm btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create a nonconformity', 'grcmanager') }}</button>
                                  </form>
                               {% endif %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="id" value="{{ plan_id }}">
                                  <input type="hidden" name="tests_id" value="{{ test.id }}">
                                  <button type="submit" name="delete_test" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this test', 'grcmanager') }}" aria-label="{{ __('Remove this test', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
@@ -93,7 +93,7 @@
       <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Record a test of the plan', 'grcmanager') }}</h3></div>
       <div class="card-body">
          <form method="post" action="{{ action }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ plan_id }}">
             <div class="row g-2">
                <div class="col-md-3">

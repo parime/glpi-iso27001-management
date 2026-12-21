@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Dashboard;
 
 use Config;
 use GlpiPlugin\Grcmanager\ActiveStandards;
+use GlpiPlugin\Grcmanager\IsmsWording;
 use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Item;
 
@@ -93,7 +94,8 @@ final class DefaultDashboardService
 
     public static function seed(): void
     {
-        self::upsert(self::KEY, __('GRC Manager - ISMS overview', 'grcmanager'), self::getItems());
+        self::upsert(self::KEY, IsmsWording::dashboardName(), self::getItems());
+        self::renameDefault(self::KEY, IsmsWording::dashboardNames(), IsmsWording::dashboardName());
         self::upsert(self::DIRECTION_KEY, __('GRC Manager - Management', 'grcmanager'), self::getDirectionItems());
         self::upsert(
             self::INCIDENTS_KEY,
@@ -114,6 +116,38 @@ final class DefaultDashboardService
     /**
      * @param list<array<string, mixed>> $items
      */
+    /**
+     * Issue #1567 : nom du tableau de bord $key, ou le nom par défaut de la vue d'ensemble s'il
+     * n'existe plus (message « tableau de bord indisponible »).
+     */
+    public static function nameOf(string $key): string
+    {
+        $dashboard = new Dashboard();
+
+        return $dashboard->getFromDB($key) ? (string) $dashboard->fields['name'] : IsmsWording::dashboardName();
+    }
+
+    /**
+     * Issue #1567 : le tableau de bord qui porte encore l'un des noms par défaut ($defaults) prend
+     * $name (SMSI avec ISO 27001 active, système de management sinon). Un nom choisi par
+     * l'utilisateur n'est pas touché.
+     *
+     * @param list<string> $defaults
+     */
+    private static function renameDefault(string $key, array $defaults, string $name): void
+    {
+        global $DB;
+
+        $dashboard = new Dashboard();
+        if (!$dashboard->getFromDB($key)) {
+            return;
+        }
+        $current = (string) $dashboard->fields['name'];
+        if ($current !== $name && in_array($current, $defaults, true)) {
+            $DB->update(Dashboard::getTable(), ['name' => $name], ['key' => $key]);
+        }
+    }
+
     private static function upsert(string $key, string $name, array $items): void
     {
         global $DB;

@@ -5,7 +5,7 @@ Chaque étape du tutoriel est un fichier par langue, du même nom dans fr/ et en
     docs/tutorial/fr/0420-suivre-quelque-chose.md
     docs/tutorial/en/0420-suivre-quelque-chose.md
 Le fragment commence par « ### <titre de l'étape> », sans numéro : les étapes sont numérotées ici,
-dans l'ordre alphabétique des noms de fichier (d'où le préfixe à quatre chiffres). Pour citer une
+dans l'ordre des noms de fichier (d'où le préfixe à quatre chiffres, unique par chapitre). Pour citer une
 autre étape : {{step:<nom du fichier sans .md>}}, remplacé par son numéro. _intro.md est le texte
 d'introduction de la langue. Les chemins des images sont relatifs à docs/ (comme dans TUTORIAL.md).
 
@@ -57,6 +57,15 @@ def load():
                 errors.append('%s/%s : nom attendu NNNN-mots-en-minuscules.md' % (lang, f))
         if '_intro.md' not in files:
             errors.append('%s/_intro.md manquant' % lang)
+        # Un numéro par chapitre : deux préfixes identiques laissent l'ordre au hasard des noms.
+        seen = {}
+        for f in names[lang]:
+            if NAME.match(f):
+                if f[:4] in seen:
+                    errors.append('%s/%s : numéro %s déjà pris par %s (un numéro par chapitre)'
+                                  % (lang, f, f[:4], seen[f[:4]]))
+                else:
+                    seen[f[:4]] = f
     ref = names[LANGS[0][0]]
     for lang, _, _ in LANGS[1:]:
         for f in sorted(set(ref) ^ set(names[lang])):

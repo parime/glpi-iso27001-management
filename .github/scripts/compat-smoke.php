@@ -33,6 +33,18 @@ spl_autoload_register(function ($c) use ($index) {
     }
 });
 
+// Issue #1700 : chaque classe du plugin se charge sur ce coeur. Une surcharge incompatible avec la
+// methode de GLPI (parametre type alors que le parent ne le type pas, comme cronInfo(string $name)
+// face a CommonITILObject::cronInfo($name) des premieres 11.0.x) est une erreur fatale de compilation
+// qui arrete ce script, donc le job.
+$loaded = 0;
+foreach (array_keys($index) as $c) {
+    if (class_exists($c) || interface_exists($c) || trait_exists($c) || enum_exists($c)) {
+        $loaded++;
+    }
+}
+printf("%d classes du plugin chargees sur GLPI %s\n", $loaded, GLPI_VERSION);
+
 $props = [
     'rightname' => 'RIGHTNAME', 'itemtype_1' => 'ITEMTYPE_1', 'items_id_1' => 'ITEMS_ID_1', 'itemtype_2' => 'ITEMTYPE_2',
     'items_id_2' => 'ITEMS_ID_2', 'checkItem_2_Rights' => 'CHECK_ITEM_2_RIGHTS', 'itemtype' => 'ITEMTYPE', 'items_id' => 'ITEMS_ID',

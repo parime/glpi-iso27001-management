@@ -44,7 +44,7 @@
 
       {% for m in messages %}
          <form method="post" action="{{ form_url }}" class="card card-body mb-3 grc-crisis-message" data-template="{{ m.id }}" {{ loop.first ? '' : 'hidden' }}>
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="itemtype" value="{{ itemtype }}">
             <input type="hidden" name="items_id" value="{{ items_id }}">
             <input type="hidden" name="plugin_grcmanager_crisismessagetemplates_id" value="{{ m.id }}">

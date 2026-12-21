@@ -195,7 +195,7 @@
                               <div><a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.ticket_id) }}</a></div>
                            {% elseif can_ticket %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="rule_id" value="{{ row.id }}">
                                  <button type="submit" class="btn btn-sm btn-outline-secondary" name="ad_audit_ticket" value="1"><i class="ti ti-ticket me-1"></i>{{ __('Open a ticket', 'grcmanager') }}</button>
                               </form>
@@ -255,7 +255,7 @@
                      <td class="text-end">
                         {% if can_manage %}
                            <form method="post" action="{{ action }}" class="d-inline grc-ad-clear">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="audit_id" value="{{ h.id }}">
                               <button type="submit" class="btn btn-sm btn-ghost-danger" name="clear_ad_audit" value="1" title="{{ __('Delete the import and its archived report', 'grcmanager') }}" aria-label="{{ __('Delete the import and its archived report', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                            </form>
@@ -309,7 +309,7 @@
          {% endif %}
          {% if can_manage %}
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-5">
                   <label class="form-label" for="grc-ad-file">{{ __('Report file: XML, CSV or JSON (%d MB at most)', 'grcmanager')|format(max_mb) }}</label>
                   <input type="file" class="form-control" id="grc-ad-file" name="ad_audit_file" accept=".xml,.csv,.json,application/xml,text/xml,text/csv,application/json" required>

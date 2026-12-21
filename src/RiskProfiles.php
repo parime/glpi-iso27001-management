@@ -114,11 +114,7 @@ final class RiskProfiles
             ],
             'internal_audit' => [
                 'name'    => __('GRC - Internal audit', 'grcmanager'),
-                'purpose' => __(
-                    'Reads the risk register, its reviews and the ISMS to audit them. Read only, without any '
-                        . 'access to the assets.',
-                    'grcmanager'
-                ),
+                'purpose' => CisoGroupWording::internalAuditProfile(),
             ],
         ];
     }

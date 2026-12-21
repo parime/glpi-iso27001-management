@@ -50,6 +50,15 @@ final class VexRules
 
     public const SOURCE_MANUAL = 'manual';
 
+    /** Issue #1679 : analyse intégrée à une nomenclature (CycloneDX avec vulnerabilities[].analysis). */
+    public const ORIGIN_SBOM = 'sbom';
+
+    /** Document VEX importé à part (CycloneDX VEX, OpenVEX, CSAF VEX). */
+    public const ORIGIN_VEX = 'vex';
+
+    /** Déclaration saisie dans l'onglet. */
+    public const ORIGIN_MANUAL = 'manual';
+
     private const CYCLONEDX_STATES = [
         'resolved'               => self::STATUS_FIXED,
         'resolved_with_pedigree' => self::STATUS_FIXED,
@@ -123,7 +132,7 @@ final class VexRules
      * récente (ordre des déclarations, la dernière gagne).
      *
      * @param list<array<string, mixed>> $statements déclarations de l'application, plus anciennes d'abord
-     * @param array<string, string> $component bom_ref, purl et name
+     * @param array<string, string> $component bom_ref, purl, name et cpe (facultative)
      * @return array<string, mixed>|null
      */
     public static function statementFor(
@@ -137,6 +146,8 @@ final class VexRules
             (string) ($component['purl'] ?? ''),
             (string) ($component['name'] ?? ''),
             self::purlWithoutVersion((string) ($component['purl'] ?? '')),
+            // Issue #1443 : composant désigné par sa CPE (VEX CSAF d'un fournisseur).
+            (string) ($component['cpe'] ?? ''),
         ], static fn (string $key): bool => $key !== '');
         $best = null;
         $bestScore = -1;
@@ -223,5 +234,34 @@ final class VexRules
         }
 
         return $counts;
+    }
+
+    /**
+     * Issue #1679 : une déclaration en remplace-t-elle une autre de même clé (propriétaire, version,
+     * vulnérabilité, composant) ?
+     * - une saisie dans l'onglet remplace toujours (choix explicite de la personne) ;
+     * - un document VEX ou une saisie l'emporte sur l'analyse intégrée à une nomenclature : réimporter
+     *   le SBOM n'efface plus la déclaration VEX reçue à part ;
+     * - à niveau égal, la plus récente par date du document gagne, pas l'ordre d'import ; sans date
+     *   d'un côté ou de l'autre, la dernière importée gagne.
+     */
+    public static function replaces(
+        string $existingOrigin,
+        string $existingDate,
+        string $incomingOrigin,
+        string $incomingDate
+    ): bool {
+        if ($incomingOrigin === self::ORIGIN_MANUAL) {
+            return true;
+        }
+        $rank = static fn (string $origin): int => $origin === self::ORIGIN_SBOM ? 0 : 1;
+        if ($rank($incomingOrigin) !== $rank($existingOrigin)) {
+            return $rank($incomingOrigin) > $rank($existingOrigin);
+        }
+        if ($existingDate === '' || $incomingDate === '') {
+            return true;
+        }
+
+        return $incomingDate >= $existingDate;
     }
 }

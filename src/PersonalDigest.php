@@ -236,7 +236,8 @@ class PersonalDigest extends CommonDBTM
         return $ids;
     }
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return $name === self::CRON_NAME
             ? ['description' => __('Summary by email of what is waiting for each person', 'grcmanager')]

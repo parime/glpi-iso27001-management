@@ -124,14 +124,14 @@
           {% endif %}
         </li>
         {% if digest.next_date %}<li><i class="ti ti-calendar-time me-1"></i>{{ __('Next report', 'grcmanager') }} : {{ digest.next_date }}</li>{% endif %}
-        <li><i class="ti ti-users me-1"></i>{{ __('Recipients: the CISO group, and anyone added to the notification who can read the vulnerabilities of the whole fleet.', 'grcmanager') }}
+        <li><i class="ti ti-users me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::fleetRecipients') }}
           {% if digest.notification_url %}<a href="{{ digest.notification_url }}">{{ __('Change the recipients or the text', 'grcmanager') }}</a>{% endif %}
         </li>
       </ul>
       {% for problem, active in {
         (__('The vulnerability watch (NVD enrichment) is disabled: no report is sent.', 'grcmanager')): not digest.watch_enabled,
         (__('Email notifications are disabled in GLPI (Setup > Notifications): the report cannot reach anyone.', 'grcmanager')): not digest.mail_enabled,
-        (__('No CISO group is set (Audit team section above): add recipients to the notification, or the report will reach nobody.', 'grcmanager')): not digest.has_ciso_group,
+        (call('GlpiPlugin\\Grcmanager\\CisoGroupWording::fleetNoGroup')): not digest.has_ciso_group,
         (__('The notification "GRC Manager - Fleet vulnerability report" is inactive.', 'grcmanager')): digest.notification_url and not digest.is_active,
       } %}
         {% if active %}<div class="alert alert-warning py-2 mb-2"><i class="ti ti-alert-triangle me-1"></i>{{ problem }}</div>{% endif %}

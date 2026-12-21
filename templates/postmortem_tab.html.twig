@@ -44,7 +44,7 @@
          </ul>
          {% if can_make %}
             <form method="post" action="{{ action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ incident.id }}">
                <button type="submit" name="generate" value="1" class="btn btn-primary"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Generate the PDF report', 'grcmanager') }}</button>
             </form>

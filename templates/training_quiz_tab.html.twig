@@ -16,7 +16,7 @@
    (public/css/grcmanager-a11y.css), la page ou l'onglet pouvant être affiché seul. #}
 <div class="grcmanager-people" hidden></div>
 {# Issue #139 : copies de quiz des participants, lisibles par le participant, le formateur et le groupe RSSI. #}
-<p class="text-muted grcmanager-governance">{{ __('Each copy can only be read by its participant, the session\'s trainer and the CISO group.', 'grcmanager') }}</p>
+<p class="text-muted grcmanager-governance">{{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::quizCopies') }}</p>
 {% if rows is empty %}
   <div class="alert alert-info">{{ __('No participant in this session.', 'grcmanager') }}</div>
 {% else %}
@@ -49,7 +49,7 @@
           {% if can_edit %}
             <td>
               <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex gap-2 align-items-center">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="participations_id" value="{{ row.id }}">
                 <input type="file" name="quiz" class="form-control form-control-sm" aria-label="{{ __('Quiz copy', 'grcmanager') }} - {{ row.name }}">
                 <button type="submit" name="upload" class="btn btn-sm btn-primary" title="{{ __('Import', 'grcmanager') }}" aria-label="{{ __('Import', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-upload" aria-hidden="true"></i></button>

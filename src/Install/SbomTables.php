@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use GlpiPlugin\Grcmanager\Services\Sbom\SbomParser;
+use GlpiPlugin\Grcmanager\Services\Sbom\VexRules;
 use Migration;
 
 /**
@@ -30,6 +32,9 @@ use Migration;
  * - sbomcomponents : composants lus dans le fichier (nom, version, purl, CPE, licences) ;
  * - sbomvulnerabilities : vulnérabilités citées par le fichier lui-même (CycloneDX) ;
  * - vexstatements : déclarations VEX (saisies ou importées), par application, version et vulnérabilité.
+ *
+ * Issue #1443 : une nomenclature ou une déclaration appartient soit à une application
+ * (appliances_id), soit à un fournisseur GLPI (suppliers_id) ; voir migrate().
  */
 final class SbomTables implements FeatureTables
 {
@@ -111,8 +116,84 @@ final class SbomTables implements FeatureTables
         }
     }
 
+    /**
+     * Issue #1443 : nomenclatures et VEX reçus d'un fournisseur GLPI (et non d'une application
+     * développée), rapprochées d'un logiciel du parc. Rejouable : chaque colonne n'est ajoutée que
+     * si elle manque.
+     *
+     * - sboms : fournisseur, produit décrit (nom, purl, CPE, clé d'identité pour la réimportation),
+     *   logiciel et version du parc retenus, état et méthode du rapprochement ;
+     * - vexstatements : fournisseur et produit visé (clé d'identité, vide : tous ses produits).
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::SBOMS)) {
+            $fields = [
+                'suppliers_id'        => ['fkey', ['after' => 'appliances_id']],
+                'product_key'         => ["varchar(255) NOT NULL DEFAULT ''", [
+                    'after' => 'product_version', 'comment' => 'purl sans version ou nom normalise',
+                ]],
+                'product_name'        => ["varchar(255) NOT NULL DEFAULT ''", ['after' => 'product_key']],
+                'product_purl'        => ["varchar(512) NOT NULL DEFAULT ''", ['after' => 'product_name']],
+                'product_cpe'         => ["varchar(512) NOT NULL DEFAULT ''", ['after' => 'product_purl']],
+                'softwares_id'        => ['fkey', ['after' => 'product_cpe']],
+                'softwareversions_id' => ['fkey', ['after' => 'softwares_id']],
+                'match_status'        => ["varchar(16) NOT NULL DEFAULT ''", [
+                    'after' => 'softwareversions_id', 'comment' => 'matched, ambiguous, not_found ou manual',
+                ]],
+                'match_method'        => ["varchar(16) NOT NULL DEFAULT ''", [
+                    'after' => 'match_status', 'comment' => 'cpe, purl ou name',
+                ]],
+            ];
+            foreach ($fields as $name => [$type, $options]) {
+                if (!$DB->fieldExists(self::SBOMS, $name)) {
+                    $migration->addField(self::SBOMS, $name, $type, $options);
+                }
+            }
+            foreach (['suppliers_id', 'softwares_id'] as $key) {
+                $migration->addKey(self::SBOMS, $key);
+            }
+            $migration->migrationOneTable(self::SBOMS);
+        }
+
+        if ($DB->tableExists(self::VEX)) {
+            if (!$DB->fieldExists(self::VEX, 'suppliers_id')) {
+                $migration->addField(self::VEX, 'suppliers_id', 'fkey', ['after' => 'appliances_id']);
+            }
+            if (!$DB->fieldExists(self::VEX, 'product_key')) {
+                $migration->addField(self::VEX, 'product_key', "varchar(255) NOT NULL DEFAULT ''", [
+                    'after' => 'product_version', 'comment' => 'Fournisseur : produit vise, vide pour tous',
+                ]);
+            }
+            // Issue #1679 : origine de la déclaration et date du document, pour qu'un réimport de
+            // nomenclature n'écrase plus un VEX reçu à part.
+            if (!$DB->fieldExists(self::VEX, 'origin')) {
+                $migration->addField(self::VEX, 'origin', "varchar(8) NOT NULL DEFAULT ''", [
+                    'after' => 'source', 'comment' => 'sbom, vex ou manual',
+                ]);
+            }
+            if (!$DB->fieldExists(self::VEX, 'document_date')) {
+                $migration->addField(self::VEX, 'document_date', 'timestamp', [
+                    'after' => 'origin', 'null' => true, 'comment' => 'Date du document, UTC',
+                ]);
+            }
+            $migration->addKey(self::VEX, 'suppliers_id');
+            $migration->migrationOneTable(self::VEX);
+            // Déclarations déjà enregistrées : origine déduite du format (OpenVEX et CSAF ne viennent que
+            // d'un import VEX ; CycloneDX est compté comme analyse de nomenclature). Rejouable : seules
+            // les lignes sans origine sont touchées.
+            foreach (
+                [
+                    VexRules::ORIGIN_MANUAL => [VexRules::SOURCE_MANUAL],
+                    VexRules::ORIGIN_VEX    => [SbomParser::FORMAT_OPENVEX, SbomParser::FORMAT_CSAF],
+                ] as $origin => $sources
+            ) {
+                $DB->update(self::VEX, ['origin' => $origin], ['origin' => '', 'source' => $sources]);
+            }
+            $DB->update(self::VEX, ['origin' => VexRules::ORIGIN_SBOM], ['origin' => '']);
+        }
     }
 
     public static function uninstall(Migration $migration): void

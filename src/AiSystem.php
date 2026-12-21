@@ -831,8 +831,11 @@ class AiSystem extends AiSystemBase
 
     // ------------------------------------------------------------------ Revue périodique.
 
-    /** @return array<string, string> */
-    public static function cronInfo(string $name): array
+    /**
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
     {
         return [
             'description' => __('Opens a review ticket for each AI system whose review is due', 'grcmanager'),

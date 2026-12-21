@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1448 : couples d'une table de correspondance (aperçu d'import et détail d'une table). #}
+<div class="table-responsive">
+  <table class="table table-sm table-vcenter">
+    <thead><tr><th>{{ source }}</th><th>{{ __('Relationship', 'grcmanager') }}</th><th>{{ target }}</th><th>{{ __('Comment') }}</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+        {% set rel = fm.relationships[row.relationship] ?? fm.relationships['related'] %}
+        <tr>
+          <td><code>{{ row.source_code }}</code>{% if row.source_title %}<div class="small text-secondary">{{ row.source_title }}</div>{% endif %}</td>
+          <td><span class="badge {{ rel.class }} text-nowrap"><i class="{{ rel.icon }} me-1"></i>{{ rel.label }}</span></td>
+          <td><code>{{ row.target_code }}</code>{% if row.target_title %}<div class="small text-secondary">{{ row.target_title }}</div>{% endif %}</td>
+          <td class="small text-secondary">{{ row.comment }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

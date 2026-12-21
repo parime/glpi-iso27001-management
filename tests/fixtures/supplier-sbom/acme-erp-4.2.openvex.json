@@ -1,0 +1,26 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.com/vex/acme-erp-2026-0001",
+  "author": "Example Supplier PSIRT",
+  "timestamp": "2026-01-20T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-44228"
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/example-supplier/acme-erp@4.2",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Patched build shipped with Acme ERP 4.2."
+    }
+  ]
+}

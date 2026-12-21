@@ -46,7 +46,7 @@
 
       {% if can_manage %}
          <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3" id="grc-supplier-report-create">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="suppliers_id" value="{{ suppliers_id }}">
             <div class="col-auto">
                <label class="form-label" for="grc-supplier-report-days">{{ __('Valid for (days)', 'grcmanager') }}</label>
@@ -83,7 +83,7 @@
                      <td class="text-end">
                         {% if can_manage and link.status == 'active' %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="link_id" value="{{ link.id }}">
                               <button type="submit" name="revoke_link" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-link-off me-1"></i>{{ __('Revoke', 'grcmanager') }}</button>
                            </form>

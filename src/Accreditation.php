@@ -1389,8 +1389,11 @@ class Accreditation extends AccreditationBase
 
     // ------------------------------------------------------------------ Rappel avant l'échéance.
 
-    /** @return array<string, string> */
-    public static function cronInfo(string $name): array
+    /**
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
     {
         return [
             'description' => __('Opens a renewal ticket before a security accreditation expires', 'grcmanager'),

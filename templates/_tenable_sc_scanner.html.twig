@@ -46,7 +46,7 @@
       <div class="d-flex flex-wrap gap-2">
          {% if card.can_manage %}
             <form method="post" action="{{ card.action }}" class="d-inline">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <button type="submit" name="read_now" value="1" class="btn btn-outline-primary"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
             </form>
          {% endif %}

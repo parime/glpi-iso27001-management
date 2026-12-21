@@ -39,7 +39,7 @@
          </form>
 
          {% if p.rows is empty %}
-            <div class="alert alert-info mb-0" id="grc-sampling-no-process"><i class="ti ti-info-circle me-1"></i>{{ __('No ISMS process yet. The processes of the audit plan are those of the internal audit programme: the ISMS activities of the responsibility matrix (for example context and scope, ISMS planning, customer relations and contracts, asset management, access control, physical security, operations, continuity, incidents, human resources, suppliers, information protection, legal compliance, evaluation and improvement).', 'grcmanager') }}
+            <div class="alert alert-info mb-0" id="grc-sampling-no-process"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::samplingNoProcess') }}
                {% if raci_url %}<a href="{{ raci_url }}">{{ __('Responsibility matrix', 'grcmanager') }}</a>{% endif %}</div>
          {% else %}
             {% if p.columns is empty %}
@@ -48,7 +48,7 @@
                <div class="alert alert-info" id="grc-sampling-never"><i class="ti ti-info-circle me-1"></i>{{ __('%d process(es) not sampled by the certification body over the cycle: the body usually covers every process within the three years.', 'grcmanager')|format(p.never) }}</div>
             {% endif %}
             <form method="post" action="{{ action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="start" value="{{ p.start }}">
                {% for c in p.columns %}{% if c.can_edit %}<input type="hidden" name="audit_ids[]" value="{{ c.id }}">{% endif %}{% endfor %}
                <div class="table-responsive">

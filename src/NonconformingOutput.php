@@ -34,6 +34,8 @@ use GlpiPlugin\Grcmanager\Services\Quality\CalibrationRules;
 use GlpiPlugin\Grcmanager\Services\Quality\NonconformingOutputRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
+use GlpiPlugin\Grcmanager\Traits\QualityStatusListTrait;
 use Html;
 use Log;
 use NetworkEquipment;
@@ -60,6 +62,8 @@ use Software;
 class NonconformingOutput extends NonconformingOutputBase
 {
     use Iso9001ScopedTrait;
+    use QualityRegisterTrait;
+    use QualityStatusListTrait;
 
     public const RIGHTNAME = SectionRights::QUALITY;
 
@@ -107,6 +111,16 @@ class NonconformingOutput extends NonconformingOutputBase
         ];
     }
 
+    protected static function statusOf(mixed $value): string
+    {
+        return Rules::status($value);
+    }
+
+    protected static function statusStyleOf(string $status): array
+    {
+        return Rules::statusStyle($status);
+    }
+
     /** @return array<string, string> */
     public static function decisionLabels(): array
     {
@@ -148,24 +162,15 @@ class NonconformingOutput extends NonconformingOutputBase
     // Saisie
     // ------------------------------------------------------------------
 
-    public function prepareInputForAdd($input)
+    /** Saisi par et étalonnage d'origine ne changent pas après la création. */
+    protected static function fixedFields(): array
     {
-        $input = $this->checkInput(is_array($input) ? $input : [], true);
-        if ($input === false) {
-            return false;
-        }
-        $input['users_id'] = (int) Session::getLoginUserID();
-
-        return $input;
+        return ['users_id', 'calibrationrecords_id'];
     }
 
-    public function prepareInputForUpdate($input)
+    protected static function selectChoices(): array
     {
-        $input = is_array($input) ? $input : [];
-        // Saisi par et étalonnage d'origine ne changent pas après la création.
-        unset($input['users_id'], $input['calibrationrecords_id']);
-
-        return $this->checkInput($input, false);
+        return ['status' => self::statusLabels(), 'decision' => self::decisionLabels()];
     }
 
     /**
@@ -207,11 +212,7 @@ class NonconformingOutput extends NonconformingOutputBase
                 'grcmanager'
             ));
         }
-        $ncId = (int) ($input['nonconformities_id'] ?? 0);
-        if (
-            $ncId > 0 && $ncId !== (int) ($this->fields['nonconformities_id'] ?? 0)
-            && FormPreset::readableId(Nonconformity::class, $ncId) === 0
-        ) {
+        if ($this->linksUnreadable($input, 'nonconformities_id', Nonconformity::class)) {
             return self::refuse(__('Choose a nonconformity you can view.', 'grcmanager'));
         }
 
@@ -317,13 +318,6 @@ class NonconformingOutput extends NonconformingOutputBase
         return $input;
     }
 
-    private static function refuse(string $message): false
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
-    }
-
     /**
      * Personne habilitée : droit de la rubrique « Qualité » et accès à ISO 9001 sur un même profil dans
      * l'entité de l'élément (mêmes conditions que la notification).
@@ -369,16 +363,6 @@ class NonconformingOutput extends NonconformingOutputBase
     // Non-conformité liée
     // ------------------------------------------------------------------
 
-    /** La session peut-elle créer la non-conformité de cet élément (une seule fois) ? */
-    public function canCreateNonconformity(): bool
-    {
-        return !$this->isNewItem()
-            && (int) ($this->fields['nonconformities_id'] ?? 0) === 0
-            && (bool) $this->can((int) $this->getID(), UPDATE)
-            && (bool) Nonconformity::canCreate()
-            && StandardRights::has(StandardRules::ISO9001);
-    }
-
     /**
      * Crée la non-conformité de l'élément, rattachée à ISO 9001, une seule fois, et l'y lie.
      *
@@ -400,25 +384,11 @@ class NonconformingOutput extends NonconformingOutputBase
         if (trim((string) $this->fields['description']) !== '') {
             $lines[] = trim((string) $this->fields['description']);
         }
-        $ncId = (int) (new Nonconformity())->add([
-            'title'                 => mb_substr(
-                sprintf(__('Nonconforming output: %s', 'grcmanager'), (string) $this->fields['name']),
-                0,
-                255
-            ),
-            'description'           => implode("\n", $lines),
-            'entities_id'           => (int) $this->fields['entities_id'],
-            'requirement_reference' => self::CLAUSE,
-            'severity'              => 'minor',
-            'users_id'              => (int) $this->fields['users_id_decision'],
-        ]);
-        if ($ncId <= 0) {
-            return 0;
-        }
-        ItemStandard::set(Nonconformity::class, $ncId, [StandardRules::ISO9001]);
-        $this->update(['id' => (int) $this->getID(), 'nonconformities_id' => $ncId]);
-
-        return $ncId;
+        return $this->addLinkedNonconformity(
+            sprintf(__('Nonconforming output: %s', 'grcmanager'), (string) $this->fields['name']),
+            $lines,
+            (int) $this->fields['users_id_decision']
+        );
     }
 
     /**
@@ -702,19 +672,7 @@ class NonconformingOutput extends NonconformingOutputBase
     public function rawSearchOptions()
     {
         $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Product or service', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number',
-            'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_STATUS, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
-            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
+        $tab = self::statusSearchOptions();
         $tab[] = [
             'id' => self::SEARCH_DECISION, 'table' => $table, 'field' => 'decision',
             'name' => __('Decision', 'grcmanager'), 'datatype' => 'specific',
@@ -770,9 +728,7 @@ class NonconformingOutput extends NonconformingOutputBase
     {
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
         if ($field === 'status') {
-            $status = Rules::status($value);
-
-            return self::badge(self::statusLabels()[$status], Rules::statusStyle($status));
+            return self::statusBadge($value);
         }
         if ($field === 'decision') {
             $decision = Rules::decision($value);
@@ -783,31 +739,6 @@ class NonconformingOutput extends NonconformingOutputBase
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
-    }
-
-    public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
-    {
-        $choices = match ($field) {
-            'status'   => self::statusLabels(),
-            'decision' => self::decisionLabels(),
-            default    => null,
-        };
-        if ($choices === null) {
-            return parent::getSpecificValueToSelect($field, $name, $values, $options);
-        }
-        $value = is_array($values) ? ($values[$field] ?? '') : $values;
-
-        return Dropdown::showFromArray($name, $choices, ['display' => false, 'value' => $value] + $options);
-    }
-
-    /** @param array{color: string, icon: string} $style */
-    private static function badge(string $label, array $style): string
-    {
-        return TemplateRenderer::getInstance()->render('@grcmanager/_badge.html.twig', [
-            'label' => $label,
-            'class' => sprintf('bg-%1$s-subtle text-%1$s-emphasis', $style['color']),
-            'icon'  => $style['icon'],
-        ]);
     }
 
     /**
@@ -836,63 +767,12 @@ class NonconformingOutput extends NonconformingOutputBase
         ];
     }
 
-    /**
-     * Nombre d'éléments par statut, des entités de la session ; rien sans le droit de la page.
-     *
-     * @return array<string, int>
-     */
-    public static function counts(): array
-    {
-        global $DB;
 
-        $counts = array_fill_keys(Rules::STATUSES, 0);
-        if (!self::canView()) {
-            return $counts;
-        }
-        foreach (
-            $DB->request([
-                'SELECT'  => ['status', 'COUNT' => 'id AS total'],
-                'FROM'    => self::getTable(),
-                'WHERE'   => EntityPerimeter::criteria(self::getTable()),
-                'GROUPBY' => ['status'],
-            ]) as $row
-        ) {
-            $counts[Rules::status($row['status'])] += (int) $row['total'];
-        }
-
-        return $counts;
-    }
-
-    /** Adresse de la liste filtrée sur un statut ($operator 'equals' ou 'notequals'), ou de toute la liste. */
-    public static function listUrl(string $status = '', string $operator = 'equals'): string
-    {
-        if ($status === '') {
-            return self::getSearchURL();
-        }
-
-        return self::getSearchURL() . '?' . http_build_query([
-            'criteria' => [['field' => self::SEARCH_STATUS, 'searchtype' => $operator, 'value' => $status]],
-            'reset'    => 'reset',
-        ]);
-    }
 
     /** Encadré de la liste : un compteur par statut, chacun menant à la liste filtrée. */
     public static function showOverview(): void
     {
-        $counts = self::counts();
-        $cards = [];
-        foreach (Rules::STATUSES as $status) {
-            $cards[] = [
-                'label' => self::statusLabels()[$status],
-                'count' => $counts[$status],
-                'style' => Rules::statusStyle($status),
-                'url'   => self::listUrl($status),
-            ];
-        }
-        TemplateRenderer::getInstance()->display('@grcmanager/nonconforming_output_overview.html.twig', [
-            'cards'   => $cards,
-            'add_url' => self::canCreate() ? self::getFormURL() : '',
-        ]);
+        self::displayStatusOverview('@grcmanager/nonconforming_output_overview.html.twig');
     }
 
     /**

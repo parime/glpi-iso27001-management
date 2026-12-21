@@ -26,13 +26,13 @@
       </div>
    </div>
    <div class="card-body">
-      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Copy here the processes that the audit plan of the certification body announces for this audit. They are the processes of the internal audit programme (ISMS activities of the responsibility matrix).', 'grcmanager') }}</p>
+      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::samplingProcessesHelp') }}</p>
       {% if choices is empty %}
-         <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No ISMS activity in the entity of the audit: create them in the responsibility matrix first.', 'grcmanager') }}
+         <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditNoActivity') }}
             {% if raci_url %}<a href="{{ raci_url }}">{{ __('Responsibility matrix', 'grcmanager') }}</a>{% endif %}</div>
       {% elseif can_edit %}
          <form method="post" action="{{ action }}" id="grc-sampling-audit-form">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit.getID() }}">
             {{ fields.dropdownArrayField('processes', null, choices, __('Sampled processes', 'grcmanager'), {
                'multiple': true,

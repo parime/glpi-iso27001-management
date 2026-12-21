@@ -77,7 +77,7 @@
                </div>
             </div>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="file" name="cloud_file" accept=".json,.js" class="form-control w-auto" required aria-label="{{ __('Report file', 'grcmanager') }}">
                <button type="submit" name="import_cloud" value="1" class="btn btn-primary"><i class="ti ti-upload me-1" aria-hidden="true"></i>{{ __('Import', 'grcmanager') }}</button>
                <span class="small text-muted">{{ __('JSON or JS file, %d MB at most. The file itself is not kept: only the failed checks.', 'grcmanager')|format(max_mb) }}</span>
@@ -118,7 +118,7 @@
                            <a href="{{ account.supplier_url }}"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ account.supplier_name }}</a>
                         {% elseif can_manage %}
                            <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="account" value="{{ account.id }}">
                               {{ fields.dropdownField('Supplier', 'suppliers_id', account.suggestion, '', {'no_label': true, 'rand': account.id, 'aria_label': __('Supplier', 'grcmanager'), 'entity': account.entities_id, 'entity_sons': true}) }}
                               <button type="submit" name="link_cloud_supplier" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Link', 'grcmanager') }}</button>
@@ -293,7 +293,7 @@
                      {% if can_manage %}
                         <td>
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="import" value="{{ import.id }}">
                               <button type="submit" name="delete_cloud_import" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Deletes this import and the findings it was the last to see.', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                            </form>

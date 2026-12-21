@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Dropdown;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskRatingRequestBase;
 use GlpiPlugin\Grcmanager\Install\RiskRatingApprovalTables as Tables;
@@ -929,7 +930,7 @@ class RiskRatingRequest extends RiskRatingRequestBase
             'can_withdraw' => $pending !== null && ($pending['is_author'] || $item->can($item->getID(), UPDATE)),
             'risk_id'      => $item->getID(),
             'action'       => self::getActionURL(),
-            'csrf_token'   => Session::getNewCSRFToken(),
+            'csrf_token'   => Csrf::token(),
         ]);
 
         return true;

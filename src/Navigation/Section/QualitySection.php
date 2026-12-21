@@ -35,6 +35,8 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  *
  * Lot 5 : avec les éléments de sortie non conformes (NonconformingOutputFeature), la rubrique a
  * plusieurs écrans : page d'accueil (hub()) avec sa description.
+ *
+ * Issue #1690 : conception et développement (DesignProjectFeature).
  */
 final class QualitySection extends AbstractSection
 {
@@ -62,7 +64,8 @@ final class QualitySection extends AbstractSection
     {
         return __(
             'Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products '
-                . 'and services and the decisions taken on them.',
+                . 'and services and the decisions taken on them, customer satisfaction, design and development '
+                . 'of products and services.',
             'grcmanager'
         );
     }

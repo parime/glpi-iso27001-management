@@ -49,7 +49,7 @@
    {% if can_update %}
       {% import 'components/form/fields_macros.html.twig' as fields %}
       <form method="post" action="{{ action }}" class="mb-3">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="approvals" value="{{ approvals }}">
          {{ fields.dropdownField('State', 'excluded_states', excluded_states, __('Computer statuses excluded from the checks', 'grcmanager'), {
             'multiple': true,
@@ -98,7 +98,7 @@
                   <a href="{{ c.ticket_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-ticket me-1"></i>{{ __('Remediation ticket in progress (#%d)', 'grcmanager')|format(c.ticket_id) }}</a>
                {% elseif can_ticket %}
                   <form method="post" action="{{ action }}" class="d-inline">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="approvals" value="{{ approvals }}">
                      <button type="submit" name="create_ticket" value="{{ c.key }}" class="btn btn-primary btn-sm"><i class="ti ti-ticket me-1"></i>{{ __('Create the remediation ticket', 'grcmanager') }}</button>
                   </form>

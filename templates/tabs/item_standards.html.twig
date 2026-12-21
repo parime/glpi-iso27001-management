@@ -23,7 +23,7 @@
       <p><span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-world me-1" aria-hidden="true"></i>{{ __('Not linked to any standard: visible to every profile that can access a standard', 'grcmanager') }}</span></p>
     {% endif %}
     <form method="post" action="{{ action }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="itemtype" value="{{ itemtype }}">
       <input type="hidden" name="items_id" value="{{ items_id }}">
       <fieldset {{ can_edit ? '' : 'disabled' }}>

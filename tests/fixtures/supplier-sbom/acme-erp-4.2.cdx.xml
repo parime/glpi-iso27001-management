@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.6" serialNumber="urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79" version="1">
+    <metadata>
+        <timestamp>2026-01-15T10:00:00Z</timestamp>
+        <component type="application" bom-ref="acme-erp">
+            <supplier>
+                <name>Example Supplier</name>
+            </supplier>
+            <name>Acme ERP</name>
+            <version>4.2</version>
+            <purl>pkg:generic/example-supplier/acme-erp@4.2</purl>
+        </component>
+    </metadata>
+    <components>
+        <component type="library" bom-ref="pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1">
+            <group>org.apache.logging.log4j</group>
+            <name>log4j-core</name>
+            <version>2.14.1</version>
+            <licenses>
+                <license>
+                    <id>Apache-2.0</id>
+                </license>
+            </licenses>
+            <cpe>cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*</cpe>
+            <purl>pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1</purl>
+        </component>
+        <component type="library" bom-ref="openssl">
+            <name>openssl</name>
+            <version>3.0.1</version>
+            <licenses>
+                <expression>Apache-2.0</expression>
+            </licenses>
+            <cpe>cpe:2.3:a:openssl:openssl:3.0.1:*:*:*:*:*:*:*</cpe>
+            <components>
+                <component type="library" bom-ref="zlib">
+                    <name>zlib</name>
+                    <version>1.2.11</version>
+                    <purl>pkg:generic/zlib@1.2.11</purl>
+                </component>
+            </components>
+        </component>
+    </components>
+    <vulnerabilities>
+        <vulnerability bom-ref="v1">
+            <id>CVE-2021-44228</id>
+            <ratings>
+                <rating>
+                    <score>10.0</score>
+                    <severity>critical</severity>
+                    <method>CVSSv31</method>
+                </rating>
+            </ratings>
+            <analysis>
+                <state>not_affected</state>
+                <justification>code_not_reachable</justification>
+                <detail>JNDI lookups are disabled in Acme ERP.</detail>
+            </analysis>
+            <affects>
+                <target>
+                    <ref>pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1</ref>
+                </target>
+            </affects>
+        </vulnerability>
+    </vulnerabilities>
+</bom>
