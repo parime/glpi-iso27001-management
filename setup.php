@@ -293,6 +293,8 @@ function plugin_init_grcmanager(): void
     );
     // Issue #858 : onglet « Sécurité du code » des applications (alertes GitHub et GitLab, lecture seule).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CodeSecurity::class, ['addtabon' => [Appliance::class]]);
+    // Issue #1688 : onglet « Analyse des menaces » des applications (grille STRIDE).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ThreatModel::class, ['addtabon' => [Appliance::class]]);
     // Issue #622 : onglet « Usage autorisé » des applications, et « Applications autorisées » des préférences.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApprovedApplication::class, [
         'addtabon' => [Appliance::class, Preference::class],
