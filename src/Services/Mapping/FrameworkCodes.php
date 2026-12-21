@@ -99,7 +99,7 @@ final class FrameworkCodes
 
     /**
      * Issue #1448 (lot 3) : identifiant OSCAL de chaque exigence d'un référentiel personnalisé
-     * importé d'un catalogue OSCAL (« ac-2.1 » pour la mesure de code « AC-2(1) »), pour lire une
+     * importé d'un catalogue OSCAL (« ac-2.1 » pour la mesure de code « AC-02(01) » du NIST SP 800-53), pour lire une
      * table de correspondance OSCAL, qui cite les mesures par leur identifiant. Vide pour les autres
      * référentiels : leurs codes sont cherchés tels qu'écrits, sans tenir compte de la casse.
      *
