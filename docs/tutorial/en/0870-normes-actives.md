@@ -25,7 +25,9 @@ Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approva
 of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and
 the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
-Risks, controls, audits, nonconformities and documents stay available.
+Risks, controls, audits, nonconformities and documents stay available. The controls section is then
+called **Security controls**: the header of the list no longer cites the Statement of Applicability
+and the **Management approval** button is no longer shown.
 
 The organisation screens follow the same rule: the **ISMS roles** block of the **People and
 policies** tab becomes **Management system roles**, the responsibility matrix (page, PDF, archive
