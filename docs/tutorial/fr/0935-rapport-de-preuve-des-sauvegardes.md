@@ -1,7 +1,7 @@
 ### Remettre un rapport de preuve des sauvegardes par groupe de processus (mesures A.8.13 et A.5.30)
 
 Pour un audit ou un client, la page de couverture des sauvegardes (voir étape
-{{step:0440-prove-important-assets-are-backed-up}}) produit un rapport PDF regroupé par catégorie de
+{{step:0441-prove-important-assets-are-backed-up}}) produit un rapport PDF regroupé par catégorie de
 processus métier (voir étape {{step:0305-group-business-processes-by-category}}). Il faut le droit de
 la rubrique Sécurité du parc, la lecture des ordinateurs et la lecture des processus métier
 (rubrique Continuité). Le rapport ne contient que les processus et les actifs des entités que vous

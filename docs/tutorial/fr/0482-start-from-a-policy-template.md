@@ -12,7 +12,7 @@ sauvegarde, incidents, fournisseurs, télétravail, cryptographie...), sous lice
    revue en mois. Une valeur laissée vide devient un repère entre crochets à compléter.
 3. Cochez les modèles utiles, puis cliquez sur **Créer les politiques cochées en brouillon**.
    Chaque modèle devient une nouvelle politique en brouillon, reliée section par section aux
-   mesures de la SoA (onglet **Mesures couvertes**, voir {{step:0470-link-policies-to-controls}}).
+   mesures de la SoA (onglet **Mesures couvertes**, voir {{step:0471-link-policies-to-controls}}).
 4. Adaptez le texte à vos pratiques réelles, puis faites approuver la politique comme les autres.
 
 Rien n'est approuvé automatiquement et aucune politique existante n'est remplacée : importer deux

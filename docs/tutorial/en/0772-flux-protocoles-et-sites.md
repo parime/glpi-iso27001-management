@@ -1,6 +1,6 @@
 ### Application protocols, encryption and sites of the flows
 
-Follow-up of {{step:0760-vpn-matrice-des-flux}}: each flow states its application protocol, whether
+Follow-up of {{step:0764-vpn-matrice-des-flux}}: each flow states its application protocol, whether
 it is encrypted and between which sites it travels.
 
 1. Open Assets > Asset security > **Network flow matrix**, then a flow. The **Application protocol

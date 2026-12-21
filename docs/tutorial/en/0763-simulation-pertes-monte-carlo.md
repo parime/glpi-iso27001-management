@@ -2,7 +2,7 @@
 
 The annual loss expectancy is an average: it does not tell what a bad year would cost. The simulation
 draws thousands of possible years from the financial estimate of the risks (step
-{{step:0730-estimation-financiere-risques}}) or, failing that, from their real losses of the last three
+{{step:0732-estimation-financiere-risques}}) or, failing that, from their real losses of the last three
 years (step {{step:0700-evenements-de-perte}}).
 
 1. Optional: in Setup > Plugins > GRC Manager, **Risks** tab, **Monte Carlo simulation of the losses**
