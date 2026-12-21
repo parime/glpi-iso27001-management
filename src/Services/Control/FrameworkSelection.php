@@ -70,6 +70,12 @@ final class FrameworkSelection
      * de risques et rattachable aux risques ; pas de score.
      */
     public const MITRE_ATLAS = 'mitre_atlas';
+    /**
+     * Issue #1689 : ISO/IEC 27017 (sécurité des services cloud) et ISO/IEC 27018 (données personnelles
+     * dans le cloud public), en complément d'ISO 27001.
+     */
+    public const ISO27017 = 'iso27017';
+    public const ISO27018 = 'iso27018';
 
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
@@ -78,7 +84,7 @@ final class FrameworkSelection
     public const OPTIONAL = [
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
-        self::NIS2_2690, self::MITRE_ATLAS,
+        self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018,
     ];
 
     /**
@@ -109,6 +115,8 @@ final class FrameworkSelection
         self::DL125_PT     => 'NIS2 Portugal – DL 125/2025',
         self::NIS2_2690    => 'NIS2 – règlement d’exécution (UE) 2024/2690',
         self::MITRE_ATLAS  => 'MITRE ATLAS',
+        self::ISO27017     => 'ISO/IEC 27017:2026',
+        self::ISO27018     => 'ISO/IEC 27018:2025',
     ];
 
     /**

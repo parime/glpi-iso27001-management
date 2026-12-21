@@ -49,6 +49,9 @@ final class FrameworkConfig
     private const STANDARD_OF = [
         FrameworkSelection::ISO27001 => StandardRules::ISO27001,
         FrameworkSelection::HDS      => StandardRules::ISO27001,
+        // Issue #1689 : ISO 27017 et 27018 complètent la déclaration d'applicabilité ISO 27001.
+        FrameworkSelection::ISO27017 => StandardRules::ISO27001,
+        FrameworkSelection::ISO27018 => StandardRules::ISO27001,
     ];
 
     /** @var list<string>|null lu une fois par requête, oublié à l'enregistrement */
@@ -280,6 +283,18 @@ final class FrameworkConfig
                 'MITRE ATLAS threats against AI systems: tactics, techniques and mitigations published by MITRE, '
                     . 'browsable in the catalog of typical risks and linkable to risks, with indicative Annex A '
                     . 'controls. Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1689 : compléments cloud d'ISO 27001.
+            FrameworkSelection::ISO27017     => __(
+                'Cloud services: the cloud-specific ISO/IEC 27017 controls, their references on the controls and '
+                    . 'their state deduced from Annex A. Requires ISO 27001. Disabled by default.',
+                'grcmanager'
+            ),
+            FrameworkSelection::ISO27018     => __(
+                'Personal data in the public cloud: the ISO/IEC 27018 privacy principles for processors, their '
+                    . 'references on the controls and their state deduced from Annex A. Requires ISO 27001. '
+                    . 'Disabled by default.',
                 'grcmanager'
             ),
             FrameworkSelection::SCF          => __(

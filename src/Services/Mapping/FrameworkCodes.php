@@ -31,6 +31,8 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
@@ -75,6 +77,8 @@ final class FrameworkCodes
         FrameworkSelection::ETSI_319401  => [Etsi319401CatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::SCF          => [ScfCatalogDefaults::class, 'DOMAINS'],
         FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::ISO27017     => [Iso27017CatalogDefaults::class, 'OBJECTIVES'],
+        FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

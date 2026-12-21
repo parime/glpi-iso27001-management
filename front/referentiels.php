@@ -26,6 +26,8 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -431,6 +433,21 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         true
     ) : [],
     'iso27701_source' => Iso27701CatalogDefaults::SOURCE_URL,
+    // Issue #1689 : compléments cloud d'ISO 27001.
+    'iso27017'        => $isEnabled(FrameworkSelection::ISO27017) ? $isoGroups(
+        Iso27017CatalogDefaults::GROUPS,
+        Iso27017CatalogDefaults::OBJECTIVES,
+        'group',
+        true
+    ) : [],
+    'iso27017_source' => Iso27017CatalogDefaults::SOURCE_URL,
+    'iso27018'        => $isEnabled(FrameworkSelection::ISO27018) ? $isoGroups(
+        Iso27018CatalogDefaults::GROUPS,
+        Iso27018CatalogDefaults::OBJECTIVES,
+        'group',
+        true
+    ) : [],
+    'iso27018_source' => Iso27018CatalogDefaults::SOURCE_URL,
     'iso22301'        => $isEnabled(FrameworkSelection::ISO22301) ? $isoGroups(
         Iso22301CatalogDefaults::CLAUSES,
         Iso22301CatalogDefaults::REQUIREMENTS,

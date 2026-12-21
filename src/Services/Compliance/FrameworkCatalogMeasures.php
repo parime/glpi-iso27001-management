@@ -32,6 +32,8 @@ use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2CatalogDefaults;
@@ -78,6 +80,17 @@ final class FrameworkCatalogMeasures
             ),
             FrameworkSelection::ISO27701     => self::fromEntries(
                 Iso27701CatalogDefaults::OBJECTIVES,
+                static fn (string $code): string => $code,
+                $language
+            ),
+            // Issue #1689 : mesures CLD d'ISO 27017 et principes d'ISO 27018.
+            FrameworkSelection::ISO27017     => self::fromEntries(
+                Iso27017CatalogDefaults::OBJECTIVES,
+                static fn (string $code): string => $code,
+                $language
+            ),
+            FrameworkSelection::ISO27018     => self::fromEntries(
+                Iso27018CatalogDefaults::OBJECTIVES,
                 static fn (string $code): string => $code,
                 $language
             ),
