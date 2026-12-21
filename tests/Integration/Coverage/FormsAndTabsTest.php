@@ -18,6 +18,7 @@
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration\Coverage;
+
 use CommonDBTM;
 use CommonGLPI;
 use GlpiPlugin\Grcmanager\Tests\Integration\GrcmanagerIntegrationTestCase;

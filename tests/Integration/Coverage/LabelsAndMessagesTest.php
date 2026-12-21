@@ -64,7 +64,10 @@ final class LabelsAndMessagesTest extends GrcmanagerIntegrationTestCase
         $checked = 0;
         foreach (PluginClasses::all() as $class) {
             foreach (self::staticMethods($class) as $method) {
-                if ($method->getNumberOfRequiredParameters() !== 0 || preg_match(self::LIST_METHOD, $method->name) !== 1) {
+                if (
+                    $method->getNumberOfRequiredParameters() !== 0
+                    || preg_match(self::LIST_METHOD, $method->name) !== 1
+                ) {
                     continue;
                 }
                 $result = self::call($method);
@@ -87,7 +90,10 @@ final class LabelsAndMessagesTest extends GrcmanagerIntegrationTestCase
         $answered = 0;
         foreach (PluginClasses::all() as $class) {
             foreach (self::staticMethods($class) as $method) {
-                if ($method->getNumberOfRequiredParameters() !== 1 || preg_match(self::CODE_METHOD, $method->name) !== 1) {
+                if (
+                    $method->getNumberOfRequiredParameters() !== 1
+                    || preg_match(self::CODE_METHOD, $method->name) !== 1
+                ) {
                     continue;
                 }
                 $type = $method->getParameters()[0]->getType();

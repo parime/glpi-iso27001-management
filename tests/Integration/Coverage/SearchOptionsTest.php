@@ -50,7 +50,12 @@ final class SearchOptionsTest extends GrcmanagerIntegrationTestCase
                 $field = (string) $option['field'];
                 $values = [''];
                 if ($ownSelect) {
-                    $html = $class::getSpecificValueToSelect($field, 'phpunit_field', [$field => ''], ['display' => false]);
+                    $html = $class::getSpecificValueToSelect(
+                        $field,
+                        'phpunit_field',
+                        [$field => ''],
+                        ['display' => false]
+                    );
                     $this->assertIsString($html, $class . ' ' . $field);
                     preg_match_all('/<option[^>]*value="([^"]*)"/', $html, $matches);
                     $values = array_merge($values, array_slice($matches[1], 0, 25));
