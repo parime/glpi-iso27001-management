@@ -81,6 +81,23 @@ $readUpload = static function (string $field): ?string {
     return (string) file_get_contents($file['tmp_name']);
 };
 
+/**
+ * Issue #1679 : déclarations déjà enregistrées gardées (VEX reçu à part, ou document plus récent).
+ *
+ * @param array<string, mixed> $result
+ */
+$keptMessage = static function (array $result): string {
+    $kept = (int) ($result['kept'] ?? 0);
+
+    return $kept > 0 ? ' ' . sprintf(
+        __(
+            '%d statement(s) already recorded were kept: a separate or more recent VEX document prevails.',
+            'grcmanager'
+        ),
+        $kept
+    ) : '';
+};
+
 $appliancesId = (int) ($_POST['appliances_id'] ?? 0);
 $suppliersId = (int) ($_POST['suppliers_id'] ?? 0);
 $version = is_string($_POST['product_version'] ?? null) ? $_POST['product_version'] : '';
@@ -105,7 +122,7 @@ if ($suppliersId > 0 && (isset($_POST['import_sbom']) || isset($_POST['import_ve
                     $result['components'],
                     $result['vulnerabilities'],
                     $result['statements']
-                ) . ' ' . (ProductSbom::matchLabels()[$result['match']] ?? '')
+                ) . $keptMessage($result) . ' ' . (ProductSbom::matchLabels()[$result['match']] ?? '')
                     . ($result['replaced']
                         ? ' ' . __('The previous SBOM of this version was replaced.', 'grcmanager')
                         : '')));
@@ -121,7 +138,7 @@ if ($suppliersId > 0 && (isset($_POST['import_sbom']) || isset($_POST['import_ve
                 Session::addMessageAfterRedirect(htmlescape(sprintf(
                     __('VEX document imported: %d statement(s).', 'grcmanager'),
                     $result['statements']
-                )));
+                ) . $keptMessage($result)));
             }
         }
     } else {
@@ -169,7 +186,7 @@ if (isset($_POST['import_sbom'])) {
                 $result['components'],
                 $result['vulnerabilities'],
                 $result['statements']
-            )));
+            ) . $keptMessage($result)));
         }
     }
     Html::back();
@@ -186,7 +203,7 @@ if (isset($_POST['import_vex'])) {
             Session::addMessageAfterRedirect(htmlescape(sprintf(
                 __('VEX document imported: %d statement(s).', 'grcmanager'),
                 $result['statements']
-            )));
+            ) . $keptMessage($result)));
         }
     }
     Html::back();

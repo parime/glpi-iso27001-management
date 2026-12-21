@@ -204,9 +204,13 @@ final class SupplierSbomParserTest extends TestCase
     /** Issue #1679 : date du document lue dans les quatre formats, ramenée en UTC. */
     public function testReadsTheDocumentDate(): void
     {
-        $this->assertSame('2026-01-15 10:00:00', SbomParser::parseSbom(self::fixture('acme-erp-4.2.cdx.xml'))['date']);
-        $this->assertSame('2026-01-15 10:00:00', SbomParser::parseSbom(self::fixture('acme-erp-4.2.spdx.json'))['date']);
-        $this->assertSame('2026-01-20 10:00:00', SbomParser::parseVex(self::fixture('acme-erp-4.2.openvex.json'))['date']);
+        $jan15 = '2026-01-15 10:00:00';
+        $this->assertSame($jan15, SbomParser::parseSbom(self::fixture('acme-erp-4.2.cdx.xml'))['date']);
+        $this->assertSame($jan15, SbomParser::parseSbom(self::fixture('acme-erp-4.2.spdx.json'))['date']);
+        $this->assertSame(
+            '2026-01-20 10:00:00',
+            SbomParser::parseVex(self::fixture('acme-erp-4.2.openvex.json'))['date']
+        );
         $this->assertSame(
             '2026-01-20 10:00:00',
             SbomParser::parseVex(self::fixture('acme-erp-4.2.csaf-vex.json'))['date'],
@@ -247,7 +251,7 @@ final class SupplierSbomParserTest extends TestCase
         $this->assertTrue(VexRules::replaces($vex, $feb, $vex, ''), 'Without a date: the last import wins');
         $this->assertTrue(VexRules::replaces($vex, '', $vex, $jan));
         $this->assertFalse(VexRules::replaces($manual, $feb, $vex, $jan));
-        $this->assertTrue(VexRules::replaces($manual, $jan, $vex, $feb), 'A newer VEX replaces a typed statement');
+        $this->assertTrue(VexRules::replaces($manual, $jan, $vex, $feb), 'A newer VEX replaces a typed one');
         $this->assertTrue(VexRules::replaces($sbom, $feb, $sbom, ''));
         $this->assertFalse(VexRules::replaces($sbom, $feb, $sbom, $jan));
     }

@@ -10,3 +10,6 @@ msgstr "Importe el archivo CycloneDX (JSON o XML) o SPDX recibido del proveedor,
 
 msgid "ISO/IEC 27001, controls A.5.19, A.5.21 and A.8.8"
 msgstr "ISO/IEC 27001, controles A.5.19, A.5.21 y A.8.8"
+
+msgid "%d statement(s) already recorded were kept: a separate or more recent VEX document prevails."
+msgstr "%d declaración(es) ya registrada(s) conservada(s): prevalece un documento VEX recibido por separado o más reciente."

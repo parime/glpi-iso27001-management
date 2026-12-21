@@ -22,8 +22,8 @@ namespace GlpiPlugin\Grcmanager\Feature;
 use GlpiPlugin\Grcmanager\ProductSbom;
 
 /**
- * Issue #869 : aide de l'onglet « SBOM et VEX » des applications (et des fournisseurs, #1679) et preuves des mesures A.5.21,
- * A.8.8 et A.8.28.
+ * Issue #869 : aide de l'onglet « SBOM et VEX » des applications (des fournisseurs depuis #1679)
+ * et preuves des mesures A.5.21, A.8.8 et A.8.28.
  */
 final class ProductSbomFeature implements ControlEvidenceProvider, PageHelpProvider
 {

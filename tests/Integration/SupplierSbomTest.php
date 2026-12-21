@@ -126,14 +126,14 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
         // OpenVEX du fournisseur : la vulnérabilité est corrigée dans la version 4.2 (version du purl).
         $openVex = self::fixture('acme-erp-4.2.openvex.json', $suffix);
         $vex = ProductSbom::importSupplierVex($supplier, (string) $sbom['product_key'], '', $openVex);
-        $this->assertSame(['error' => '', 'statements' => 1], $vex);
+        $this->assertSame(['error' => '', 'statements' => 1, 'kept' => 0], $vex);
         $data = ProductSbom::supplierTabData(self::load($supplier));
         $this->assertSame(VexRules::STATUS_FIXED, $data['sboms'][0]['findings'][0]['status']);
         $this->assertSame(1, $data['sboms'][0]['indicators'][VexRules::STATUS_FIXED]);
 
         // CSAF VEX : déclaration sur un composant (CPE) et sur le produit entier, version 4.2.
         $csaf = ProductSbom::importSupplierVex($supplier, '', '', self::fixture('acme-erp-4.2.csaf-vex.json', $suffix));
-        $this->assertSame(['error' => '', 'statements' => 2], $csaf);
+        $this->assertSame(['error' => '', 'statements' => 2, 'kept' => 0], $csaf);
         $statements = array_column(
             ProductSbom::statements($supplier, ProductSbom::OWNER_SUPPLIER),
             null,
@@ -251,6 +251,7 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
         $again = ProductSbom::importSupplierSbom($supplier, '', $xml, 'acme.cdx.xml');
         $this->assertSame('', $again['error']);
         $this->assertSame(0, $again['statements'], 'The analysis inside the SBOM does not replace the VEX');
+        $this->assertSame(1, $again['kept']);
         $this->assertSame(VexRules::STATUS_FIXED, $statement()['status']);
         $data = ProductSbom::supplierTabData(self::load($supplier));
         $this->assertSame(VexRules::STATUS_FIXED, $data['sboms'][0]['findings'][0]['status']);
@@ -261,7 +262,10 @@ final class SupplierSbomTest extends GrcmanagerIntegrationTestCase
             ['2026-01-10T08:00:00Z', '"affected"'],
             $openVex
         );
-        $this->assertSame(0, ProductSbom::importSupplierVex($supplier, $key, '', $older)['statements']);
+        $this->assertSame(
+            ['error' => '', 'statements' => 0, 'kept' => 1],
+            ProductSbom::importSupplierVex($supplier, $key, '', $older)
+        );
         $this->assertSame(VexRules::STATUS_FIXED, $statement()['status']);
         $newer = str_replace(
             ['2026-01-20T10:00:00Z', '"fixed"'],
