@@ -52,7 +52,17 @@ class IsmsRequirement extends IsmsRequirementBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('ISMS requirement (clauses 4 to 10)', 'ISMS requirements (clauses 4 to 10)', $nb, 'grcmanager');
+        // Issue #1567 : articles 4 à 10 communs aux normes de systèmes de management (structure
+        // harmonisée) ; nommés sans le SMSI quand ISO 27001 n'est pas active.
+        return IsmsWording::pick(
+            _n('ISMS requirement (clauses 4 to 10)', 'ISMS requirements (clauses 4 to 10)', $nb, 'grcmanager'),
+            _n(
+                'Management system requirement (clauses 4 to 10)',
+                'Management system requirements (clauses 4 to 10)',
+                $nb,
+                'grcmanager'
+            )
+        );
     }
 
     public static function getIcon()
@@ -119,7 +129,10 @@ class IsmsRequirement extends IsmsRequirementBase
             '6.1.1' => __('Risks and opportunities: general', 'grcmanager'),
             '6.1.2' => __('Risk assessment', 'grcmanager'),
             '6.1.3' => __('Risk treatment', 'grcmanager'),
-            '6.2'   => __('Information security objectives', 'grcmanager'),
+            '6.2'   => IsmsWording::pick(
+                __('Information security objectives', 'grcmanager'),
+                __('Objectives and planning to achieve them', 'grcmanager')
+            ),
             '6.3'   => __('Planning of changes', 'grcmanager'),
             '7'     => __('Support', 'grcmanager'),
             '7.1'   => __('Resources', 'grcmanager'),

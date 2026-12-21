@@ -44,8 +44,12 @@ final class FrameworkConfig
     /**
      * Issue #1564 : référentiels propres à une norme (clé de StandardRules). Norme inactive : le
      * référentiel n'est plus proposé à l'activation dans l'onglet Référentiels et garde son état.
+     * Issue #1567 : HDS, dont la certification s'appuie sur ISO 27001, suit la même règle.
      */
-    private const STANDARD_OF = [FrameworkSelection::ISO27001 => StandardRules::ISO27001];
+    private const STANDARD_OF = [
+        FrameworkSelection::ISO27001 => StandardRules::ISO27001,
+        FrameworkSelection::HDS      => StandardRules::ISO27001,
+    ];
 
     /** @var list<string>|null lu une fois par requête, oublié à l'enregistrement */
     private static ?array $disabled = null;

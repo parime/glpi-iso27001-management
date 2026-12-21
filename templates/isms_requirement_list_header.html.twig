@@ -15,10 +15,16 @@
 {# Issue #113 : en-tête et barre de complétude du SMSI, articles 4 à 10 (issue #199 : passé de PHP à Twig) #}
 <div class="card mb-2 grcmanager-governance"><div class="card-body">
    <div class="d-flex align-items-center justify-content-between mb-2">
-      <div><i class="ti ti-info-circle me-2"></i>{{ __('Management system requirements - ISO/IEC 27001:2022 clauses 4 to 10 (references and short titles only).', 'grcmanager') }}</div>
+      {# Issue #1567 : sans ISO 27001 active, les articles 4 à 10 communs aux normes de systèmes de management. #}
+      {% set isms = call('GlpiPlugin\\Grcmanager\\IsmsWording::isms') %}
+      <div><i class="ti ti-info-circle me-2"></i>{{ isms
+         ? __('Management system requirements - ISO/IEC 27001:2022 clauses 4 to 10 (references and short titles only).', 'grcmanager')
+         : __('Management system requirements - clauses 4 to 10 of the ISO management system standards (references and short titles only).', 'grcmanager') }}</div>
       <a href="{{ report_url }}" class="btn btn-outline-secondary btn-sm" target="_blank"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export PDF', 'grcmanager') }}</a>
    </div>
-   <div class="mb-1"><strong>{{ __('ISMS completeness: %1$d %% (%2$d / %3$d requirements compliant)', 'grcmanager')|format(completion.percent, completion.compliant, completion.total) }}</strong></div>
+   <div class="mb-1"><strong>{{ (isms
+      ? __('ISMS completeness: %1$d %% (%2$d / %3$d requirements compliant)', 'grcmanager')
+      : __('Management system completeness: %1$d %% (%2$d / %3$d requirements compliant)', 'grcmanager'))|format(completion.percent, completion.compliant, completion.total) }}</strong></div>
    <div class="progress progress-separated mb-2" style="height: 12px">
       {% for bar in bars %}<div class="progress-bar {{ bar.color }}" role="progressbar" style="width: {{ bar.width }}%" aria-label="{{ bar.label }}"></div>{% endfor %}
    </div>
