@@ -71,6 +71,8 @@ final class OscalDocumentReader
     private const XSD = [
         OscalBuilder::MODEL_CATALOG => 'oscal_catalog_schema.xsd',
         OscalBuilder::MODEL_PROFILE => 'oscal_profile_schema.xsd',
+        // Issue #1448 : table de correspondance (Control Mapping Model).
+        OscalBuilder::MODEL_MAPPING => 'oscal_mapping_schema.xsd',
     ];
 
     /**
@@ -97,6 +99,12 @@ final class OscalDocumentReader
         'include-controls'  => 'include-controls',
         'insert-controls'   => 'insert-controls',
         'link'              => 'links',
+        // Issue #1448 : modèle de correspondance (oscal_mapping-common_metaschema.xml).
+        'map'               => 'maps',
+        'mapping'           => 'mappings',
+        'qualifier'         => 'qualifiers',
+        'source'            => 'sources',
+        'target'            => 'targets',
         'location'          => 'locations',
         'location-uuid'     => 'location-uuids',
         'matching'          => 'matching',
@@ -288,7 +296,7 @@ final class OscalDocumentReader
     /** Clé racine d'un document JSON OSCAL : le modèle (« catalog », « profile »…). */
     private static function rootModel(\stdClass $document): string
     {
-        foreach ([OscalBuilder::MODEL_CATALOG, OscalBuilder::MODEL_PROFILE] as $model) {
+        foreach ([OscalBuilder::MODEL_CATALOG, OscalBuilder::MODEL_PROFILE, OscalBuilder::MODEL_MAPPING] as $model) {
             if (($document->{$model} ?? null) instanceof \stdClass) {
                 return $model;
             }

@@ -35,6 +35,7 @@ final class OscalSchemaValidator
         OscalBuilder::MODEL_PROFILE            => 'oscal_profile_schema.json',
         OscalBuilder::MODEL_SSP                => 'oscal_ssp_schema.json',
         OscalBuilder::MODEL_ASSESSMENT_RESULTS => 'oscal_assessment-results_schema.json',
+        OscalBuilder::MODEL_MAPPING            => 'oscal_mapping_schema.json',
     ];
 
     /** Nombre d'erreurs rapportées au plus (le validateur s'arrête au-delà). */

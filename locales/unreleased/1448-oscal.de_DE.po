@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A table published in the OSCAL Control Mapping format (JSON, XML or YAML file, \"mapping-collection\" object) is also accepted. It is checked against the official NIST schema; its relationships equal-to and equivalent-to, subset-of, superset-of and intersects-with are kept. Controls imported from an OSCAL catalog are recognised by their OSCAL identifier. The addresses of the catalogs named in the file are never opened: choose the two frameworks above."
+msgstr "Eine im Format OSCAL Control Mapping veröffentlichte Tabelle (JSON-, XML- oder YAML-Datei, Objekt „mapping-collection“) wird ebenfalls akzeptiert. Sie wird anhand des offiziellen NIST-Schemas geprüft; ihre Beziehungen equal-to und equivalent-to, subset-of, superset-of und intersects-with werden übernommen. Aus einem OSCAL-Katalog importierte Maßnahmen werden an ihrer OSCAL-Kennung erkannt. Die in der Datei genannten Katalogadressen werden nie geöffnet: Wählen Sie oben die beiden Rahmenwerke."
+
+msgid "Choose a CSV or OSCAL file of 2 MB at most."
+msgstr "Wählen Sie eine CSV- oder OSCAL-Datei von höchstens 2 MB."
+
+msgid "Not compliant with the OSCAL %1$s mapping schema: %2$s"
+msgstr "Nicht konform mit dem OSCAL-%1$s-Zuordnungsschema: %2$s"
+
+msgid "OSCAL Control Mapping model (NIST reference)"
+msgstr "OSCAL-Modell Control Mapping (NIST-Referenz)"
+
+msgid "OSCAL correspondence table"
+msgstr "OSCAL-Zuordnungstabelle"
+
+msgid "OSCAL entry"
+msgstr "OSCAL-Eintrag"
+
+msgid "Only whole controls can be linked, not parts of their text: %s"
+msgstr "Nur ganze Maßnahmen können verknüpft werden, keine Teile ihres Textes: %s"
+
+msgid "The file is not an OSCAL correspondence table: the \"mapping-collection\" object is missing."
+msgstr "Die Datei ist keine OSCAL-Zuordnungstabelle: Das Objekt „mapping-collection“ fehlt."
+
+msgid "The table states that these requirements are not related (no-relationship): not imported."
+msgstr "Die Tabelle gibt an, dass diese Anforderungen nicht zusammenhängen (no-relationship): nicht importiert."
+
+msgid "Unknown OSCAL relationship: %s (expected: equal-to, equivalent-to, subset-of, superset-of or intersects-with)."
+msgstr "Unbekannte OSCAL-Beziehung: %s (erwartet: equal-to, equivalent-to, subset-of, superset-of oder intersects-with)."
