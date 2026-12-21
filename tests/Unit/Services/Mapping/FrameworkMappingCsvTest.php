@@ -48,7 +48,12 @@ final class FrameworkMappingCsvTest extends TestCase
                 ['GRP-03', '21.2.a', MappingRelationship::RELATED, ''],
             ],
             array_map(
-                static fn (array $row): array => [$row['source_code'], $row['target_code'], $row['relationship'], $row['comment']],
+                static fn (array $row): array => [
+                    $row['source_code'],
+                    $row['target_code'],
+                    $row['relationship'],
+                    $row['comment'],
+                ],
                 $parsed['rows']
             )
         );
@@ -61,7 +66,10 @@ final class FrameworkMappingCsvTest extends TestCase
 
         $parsed = FrameworkMappingCsv::parse($csv, self::SOURCE, self::TARGET);
 
-        $this->assertSame([MappingRelationship::TARGET_IN_SOURCE, MappingRelationship::PARTIAL], array_column($parsed['rows'], 'relationship'));
+        $this->assertSame(
+            [MappingRelationship::TARGET_IN_SOURCE, MappingRelationship::PARTIAL],
+            array_column($parsed['rows'], 'relationship')
+        );
     }
 
     public function testInvalidLinesAreRejectedWithTheirLineAndReason(): void
@@ -89,7 +97,10 @@ final class FrameworkMappingCsvTest extends TestCase
                 [8, FrameworkMappingCsv::ERROR_DUPLICATE, '2'],
                 [9, FrameworkMappingCsv::ERROR_CODE_TOO_LONG, ''],
             ],
-            array_map(static fn (array $error): array => [$error['line'], $error['reason'], $error['detail']], $parsed['errors'])
+            array_map(
+                static fn (array $error): array => [$error['line'], $error['reason'], $error['detail']],
+                $parsed['errors']
+            )
         );
     }
 
@@ -100,16 +111,22 @@ final class FrameworkMappingCsvTest extends TestCase
         $parsed = FrameworkMappingCsv::parse($csv, null, ['21.2.a', '21.2.b']);
 
         $this->assertSame([], $parsed['errors']);
-        $this->assertSame(['8.5.1', '7.1.5'], array_column($parsed['rows'], 'source_code'), 'Non vérifiés, espaces retirés.');
+        $codes = array_column($parsed['rows'], 'source_code');
+        $this->assertSame(['8.5.1', '7.1.5'], $codes, 'Non vérifiés, espaces retirés.');
     }
 
     public function testFileWithoutTheTwoCodeColumnsOrEmptyIsRejected(): void
     {
         $this->assertSame(
             FrameworkMappingCsv::ERROR_MISSING_COLUMNS,
-            FrameworkMappingCsv::parse("code;title\nGRP-01;Politique\n", self::SOURCE, self::TARGET)['errors'][0]['reason']
+            FrameworkMappingCsv::parse(
+                "code;title\nGRP-01;Politique\n",
+                self::SOURCE,
+                self::TARGET
+            )['errors'][0]['reason']
         );
-        $this->assertSame(FrameworkMappingCsv::ERROR_EMPTY, FrameworkMappingCsv::parse("\n\n", null, null)['errors'][0]['reason']);
+        $empty = FrameworkMappingCsv::parse("\n\n", null, null);
+        $this->assertSame(FrameworkMappingCsv::ERROR_EMPTY, $empty['errors'][0]['reason']);
     }
 
     public function testReadingStopsAfterTheMaximumNumberOfPairs(): void

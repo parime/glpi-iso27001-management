@@ -48,7 +48,8 @@ final class FrameworkCodesTest extends TestCase
         $this->assertContains('A.5.1', FrameworkCodes::codes(FrameworkSelection::ISO27001) ?? []);
         $this->assertContains('21.2.a', FrameworkCodes::codes(FrameworkSelection::NIS2) ?? []);
         $this->assertContains('GV.OC-01', FrameworkCodes::codes(FrameworkSelection::NIST_CSF) ?? []);
-        $this->assertContains('RECENSEMENT.1', FrameworkCodes::codes(FrameworkSelection::MSS) ?? [], 'Mesures, pas thèmes.');
+        $mss = FrameworkCodes::codes(FrameworkSelection::MSS) ?? [];
+        $this->assertContains('RECENSEMENT.1', $mss, 'Mesures, pas thèmes.');
     }
 
     public function testCatalogTitlesAreGivenWhenTheCatalogHasThem(): void
@@ -64,13 +65,17 @@ final class FrameworkCodesTest extends TestCase
         CustomFrameworkCatalog::set([[
             'id' => 7, 'name' => 'Exigences du groupe fictif', 'version' => '2026',
             'requirements' => [
-                ['code' => 'GRP-01', 'theme' => 'Gouvernance', 'title' => 'Politique approuvée', 'annex_a' => ['A.5.1']],
+                [
+                    'code' => 'GRP-01', 'theme' => 'Gouvernance',
+                    'title' => 'Politique approuvée', 'annex_a' => ['A.5.1'],
+                ],
                 ['code' => 'GRP-02', 'theme' => 'Accès', 'title' => 'Double authentification', 'annex_a' => []],
             ],
         ]]);
 
         $this->assertSame(['GRP-01', 'GRP-02'], FrameworkCodes::codes(CustomFrameworkCatalog::key(7)));
-        $this->assertSame('Double authentification', FrameworkCodes::titles(CustomFrameworkCatalog::key(7))['GRP-02'] ?? '');
+        $titles = FrameworkCodes::titles(CustomFrameworkCatalog::key(7)) ?? [];
+        $this->assertSame('Double authentification', $titles['GRP-02'] ?? '');
         $this->assertNull(FrameworkCodes::codes(CustomFrameworkCatalog::key(8)), 'Référentiel personnalisé inconnu.');
     }
 

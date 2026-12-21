@@ -103,7 +103,9 @@ final class FrameworkMappingBlock extends ConfigBlock
                 'licence'          => (string) $row['licence'],
                 'count'            => (int) $row['count'],
                 'by_relationship'  => array_filter((array) $row['by_relationship']),
-                'imported'         => $row['date_import'] !== null ? Html::convDateTime((string) $row['date_import']) : '',
+                'imported'         => $row['date_import'] !== null
+                    ? Html::convDateTime((string) $row['date_import'])
+                    : '',
                 'view_url'         => self::url(['fm_view' => (int) $row['id']]),
             ];
         }
@@ -206,7 +208,11 @@ final class FrameworkMappingBlock extends ConfigBlock
                 'licence'          => $meta['licence'],
                 'valid'            => count($parsed['rows']),
                 'errors'           => $errors,
-                'rows'             => self::describe(array_slice($parsed['rows'], 0, self::PREVIEW_ROWS), $source, $target),
+                'rows'             => self::describe(
+                    array_slice($parsed['rows'], 0, self::PREVIEW_ROWS),
+                    $source,
+                    $target
+                ),
             ],
         ];
         Html::redirect(self::url());
@@ -219,7 +225,11 @@ final class FrameworkMappingBlock extends ConfigBlock
         $token = (string) ($_POST['import_token'] ?? '');
         $pending = $_SESSION[self::SESSION_KEY] ?? null;
         unset($_SESSION[self::SESSION_KEY]);
-        if (!is_array($pending) || !hash_equals((string) ($pending['token'] ?? ''), $token) || $pending['rows'] === []) {
+        if (
+            !is_array($pending)
+            || !hash_equals((string) ($pending['token'] ?? ''), $token)
+            || $pending['rows'] === []
+        ) {
             Session::addMessageAfterRedirect(
                 htmlescape(__('This analysis has expired: choose the file again.', 'grcmanager')),
                 false,
@@ -370,7 +380,10 @@ final class FrameworkMappingBlock extends ConfigBlock
                 $detail
             ),
             FrameworkMappingCsv::ERROR_UNKNOWN_RELATIONSHIP => sprintf(
-                __('Unknown relationship: %s (expected: equivalent, subset, superset, partial or related).', 'grcmanager'),
+                __(
+                    'Unknown relationship: %s (expected: equivalent, subset, superset, partial or related).',
+                    'grcmanager'
+                ),
                 $detail
             ),
             FrameworkMappingCsv::ERROR_DUPLICATE            => sprintf(

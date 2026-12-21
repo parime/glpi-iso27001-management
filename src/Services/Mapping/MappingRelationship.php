@@ -79,6 +79,17 @@ final class MappingRelationship
     }
 
     /**
+     * Relation enregistrée telle quelle si elle est connue, sinon « liée » (valeur sûre pour une
+     * ligne venue d'ailleurs que de l'analyse du CSV).
+     */
+    public static function known(mixed $relationship): string
+    {
+        return is_string($relationship) && in_array($relationship, self::ALL, true)
+            ? $relationship
+            : self::RELATED;
+    }
+
+    /**
      * Même lien lu dans l'autre sens (de la cible vers la source) : l'inclusion s'inverse, les
      * autres relations sont symétriques.
      */

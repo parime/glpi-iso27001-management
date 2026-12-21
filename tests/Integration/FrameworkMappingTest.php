@@ -68,14 +68,24 @@ final class FrameworkMappingTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('https://example.test/table-fictive', $table['source_reference']);
         $this->assertSame('Document interne fictif', $table['licence']);
         $this->assertSame(
-            [['21.2.a', 'GV.RM-01', MappingRelationship::SOURCE_IN_TARGET], ['21.2.b', 'DE.AE-02', MappingRelationship::PARTIAL],
-                ['21.2.c', 'RC.RP-01', MappingRelationship::RELATED]],
+            [
+                ['21.2.a', 'GV.RM-01', MappingRelationship::SOURCE_IN_TARGET],
+                ['21.2.b', 'DE.AE-02', MappingRelationship::PARTIAL],
+                ['21.2.c', 'RC.RP-01', MappingRelationship::RELATED],
+            ],
             array_map(
-                static fn (array $entry): array => [$entry['source_code'], $entry['target_code'], $entry['relationship']],
+                static fn (array $entry): array => [
+                    $entry['source_code'],
+                    $entry['target_code'],
+                    $entry['relationship'],
+                ],
                 FrameworkMapping::getEntries($id)
             )
         );
-        $listed = array_values(array_filter(FrameworkMapping::getList(), static fn (array $row): bool => (int) $row['id'] === $id));
+        $listed = array_values(array_filter(
+            FrameworkMapping::getList(),
+            static fn (array $row): bool => (int) $row['id'] === $id
+        ));
         $this->assertCount(1, $listed);
         $this->assertSame(3, $listed[0]['count']);
         $this->assertSame(1, $listed[0]['by_relationship'][MappingRelationship::PARTIAL]);
@@ -86,7 +96,8 @@ final class FrameworkMappingTest extends GrcmanagerIntegrationTestCase
         $id = $this->importNis2ToCsf();
 
         $fromNis2 = FrameworkMapping::correspondences(FrameworkSelection::NIS2, '21.2.a');
-        $this->assertSame([[$id, FrameworkSelection::NIST_CSF, 'GV.RM-01', MappingRelationship::SOURCE_IN_TARGET]], array_map(
+        $expected = [[$id, FrameworkSelection::NIST_CSF, 'GV.RM-01', MappingRelationship::SOURCE_IN_TARGET]];
+        $this->assertSame($expected, array_map(
             static fn (array $m): array => [$m['mapping_id'], $m['framework'], $m['code'], $m['relationship']],
             $fromNis2
         ));
@@ -103,7 +114,10 @@ final class FrameworkMappingTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, FrameworkMapping::create([
             'name' => 'PHPUnit boucle', 'source_framework' => FrameworkSelection::NIS2,
             'target_framework' => FrameworkSelection::NIS2, 'source_reference' => '', 'licence' => '', 'comment' => '',
-        ], [['source_code' => '21.2.a', 'target_code' => '21.2.b', 'relationship' => MappingRelationship::RELATED, 'comment' => '']]));
+        ], [[
+            'source_code' => '21.2.a', 'target_code' => '21.2.b',
+            'relationship' => MappingRelationship::RELATED, 'comment' => '',
+        ]]));
     }
 
     public function testDeletingATableRemovesItsPairs(): void
@@ -119,13 +133,22 @@ final class FrameworkMappingTest extends GrcmanagerIntegrationTestCase
 
     public function testStandardsAreLabelledAndEveryRejectionHasAMessage(): void
     {
-        $this->assertNotSame('standard_iso9001', FrameworkMapping::frameworkLabel(FrameworkCodes::standardKey('iso9001')));
+        $standard = FrameworkCodes::standardKey('iso9001');
+        $this->assertNotSame('standard_iso9001', FrameworkMapping::frameworkLabel($standard));
         $this->assertSame('inconnu', FrameworkMapping::frameworkLabel('inconnu'));
         foreach (
-            [FrameworkMappingCsv::ERROR_EMPTY, FrameworkMappingCsv::ERROR_MISSING_COLUMNS, FrameworkMappingCsv::ERROR_MISSING_SOURCE,
-                FrameworkMappingCsv::ERROR_MISSING_TARGET, FrameworkMappingCsv::ERROR_CODE_TOO_LONG, FrameworkMappingCsv::ERROR_UNKNOWN_SOURCE,
-                FrameworkMappingCsv::ERROR_UNKNOWN_TARGET, FrameworkMappingCsv::ERROR_UNKNOWN_RELATIONSHIP, FrameworkMappingCsv::ERROR_DUPLICATE,
-                FrameworkMappingCsv::ERROR_TOO_MANY_ROWS] as $reason
+            [
+                FrameworkMappingCsv::ERROR_EMPTY,
+                FrameworkMappingCsv::ERROR_MISSING_COLUMNS,
+                FrameworkMappingCsv::ERROR_MISSING_SOURCE,
+                FrameworkMappingCsv::ERROR_MISSING_TARGET,
+                FrameworkMappingCsv::ERROR_CODE_TOO_LONG,
+                FrameworkMappingCsv::ERROR_UNKNOWN_SOURCE,
+                FrameworkMappingCsv::ERROR_UNKNOWN_TARGET,
+                FrameworkMappingCsv::ERROR_UNKNOWN_RELATIONSHIP,
+                FrameworkMappingCsv::ERROR_DUPLICATE,
+                FrameworkMappingCsv::ERROR_TOO_MANY_ROWS,
+            ] as $reason
         ) {
             $this->assertNotSame($reason, FrameworkMappingBlock::errorLabel($reason, 'X'), $reason);
         }

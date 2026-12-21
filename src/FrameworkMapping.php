@@ -123,8 +123,7 @@ final class FrameworkMapping
                 'plugin_grcmanager_frameworkmappings_id' => $id,
                 'source_code'                            => $row['source_code'],
                 'target_code'                            => $row['target_code'],
-                'relationship'                           => in_array($row['relationship'], MappingRelationship::ALL, true)
-                    ? $row['relationship'] : MappingRelationship::RELATED,
+                'relationship'                           => MappingRelationship::known($row['relationship']),
                 'comment'                                => $row['comment'],
             ]);
         }
@@ -180,7 +179,8 @@ final class FrameworkMapping
                 'FROM'   => FrameworkMappingTables::ENTRIES_TABLE,
             ]) as $row
         ) {
-            $entries[(int) $row['plugin_grcmanager_frameworkmappings_id']][] = ['relationship' => (string) $row['relationship']];
+            $mappingId             = (int) $row['plugin_grcmanager_frameworkmappings_id'];
+            $entries[$mappingId][] = ['relationship' => (string) $row['relationship']];
         }
         $list = [];
         foreach ($DB->request(['FROM' => FrameworkMappingTables::TABLE, 'ORDER' => ['name', 'id']]) as $row) {

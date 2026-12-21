@@ -48,7 +48,12 @@ final class MappingLookup
             }
             foreach ($table['entries'] as $entry) {
                 if ($asSource && mb_strtolower($entry['source_code']) === $needle) {
-                    $found[] = self::match($table, $table['target_framework'], $entry['target_code'], $entry['relationship']);
+                    $found[] = self::match(
+                        $table,
+                        $table['target_framework'],
+                        $entry['target_code'],
+                        $entry['relationship']
+                    );
                 }
                 // Table d'un référentiel vers lui-même : les deux sens sont lus.
                 if ($asTarget && mb_strtolower($entry['target_code']) === $needle) {

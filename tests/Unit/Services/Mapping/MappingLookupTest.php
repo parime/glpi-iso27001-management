@@ -36,8 +36,8 @@ final class MappingLookupTest extends TestCase
             [
                 'id' => 1, 'name' => 'NIS2 vers groupe', 'source_framework' => 'nis2', 'target_framework' => 'custom_7',
                 'entries' => [
-                    ['source_code' => '21.2.a', 'target_code' => 'GRP-01', 'relationship' => MappingRelationship::SOURCE_IN_TARGET],
-                    ['source_code' => '21.2.b', 'target_code' => 'GRP-02', 'relationship' => MappingRelationship::EQUIVALENT],
+                    self::entry('21.2.a', 'GRP-01', MappingRelationship::SOURCE_IN_TARGET),
+                    self::entry('21.2.b', 'GRP-02', MappingRelationship::EQUIVALENT),
                 ],
             ],
             [
@@ -49,7 +49,7 @@ final class MappingLookupTest extends TestCase
             ],
             [
                 'id' => 3, 'name' => 'Sans rapport', 'source_framework' => 'dora', 'target_framework' => 'pci_dss',
-                'entries' => [['source_code' => 'GRP-01', 'target_code' => '1', 'relationship' => MappingRelationship::RELATED]],
+                'entries' => [self::entry('GRP-01', '1', MappingRelationship::RELATED)],
             ],
         ];
     }
@@ -63,7 +63,10 @@ final class MappingLookupTest extends TestCase
                 [1, 'nis2', '21.2.a', MappingRelationship::TARGET_IN_SOURCE],
                 [2, 'standard_iso9001', '7.5', MappingRelationship::PARTIAL],
             ],
-            array_map(static fn (array $m): array => [$m['mapping_id'], $m['framework'], $m['code'], $m['relationship']], $found),
+            array_map(
+                static fn (array $m): array => [$m['mapping_id'], $m['framework'], $m['code'], $m['relationship']],
+                $found
+            ),
             'GRP-01 couvre 21.2.a (inverse de « incluse »), casse ignorée, table d\'autres référentiels écartée.'
         );
     }
@@ -82,12 +85,18 @@ final class MappingLookupTest extends TestCase
 
     public function testInverseRelationshipsAndFullCoverage(): void
     {
-        $this->assertSame(MappingRelationship::TARGET_IN_SOURCE, MappingRelationship::inverse(MappingRelationship::SOURCE_IN_TARGET));
-        $this->assertSame(MappingRelationship::SOURCE_IN_TARGET, MappingRelationship::inverse(MappingRelationship::TARGET_IN_SOURCE));
-        foreach ([MappingRelationship::EQUIVALENT, MappingRelationship::PARTIAL, MappingRelationship::RELATED] as $symmetric) {
+        $subset   = MappingRelationship::SOURCE_IN_TARGET;
+        $superset = MappingRelationship::TARGET_IN_SOURCE;
+        $this->assertSame($superset, MappingRelationship::inverse($subset));
+        $this->assertSame($subset, MappingRelationship::inverse($superset));
+        $symmetrics = [MappingRelationship::EQUIVALENT, MappingRelationship::PARTIAL, MappingRelationship::RELATED];
+        foreach ($symmetrics as $symmetric) {
             $this->assertSame($symmetric, MappingRelationship::inverse($symmetric));
         }
         $this->assertTrue(MappingRelationship::coversFully(MappingRelationship::EQUIVALENT));
+        $this->assertSame($subset, MappingRelationship::known($subset));
+        $this->assertSame(MappingRelationship::RELATED, MappingRelationship::known('inconnue'));
+        $this->assertSame(MappingRelationship::RELATED, MappingRelationship::known(null));
         $this->assertTrue(MappingRelationship::coversFully(MappingRelationship::SOURCE_IN_TARGET));
         $this->assertFalse(MappingRelationship::coversFully(MappingRelationship::PARTIAL));
         $this->assertFalse(MappingRelationship::coversFully(MappingRelationship::TARGET_IN_SOURCE));
@@ -118,5 +127,13 @@ final class MappingLookupTest extends TestCase
         $this->assertSame(2, $counts[MappingRelationship::EQUIVALENT]);
         $this->assertSame(1, $counts[MappingRelationship::PARTIAL]);
         $this->assertSame(0, $counts[MappingRelationship::RELATED]);
+    }
+
+    /**
+     * @return array{source_code: string, target_code: string, relationship: string}
+     */
+    private static function entry(string $source, string $target, string $relationship): array
+    {
+        return ['source_code' => $source, 'target_code' => $target, 'relationship' => $relationship];
     }
 }
