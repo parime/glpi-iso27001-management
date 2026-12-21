@@ -141,9 +141,6 @@ msgstr "Responsabile del seguito"
 msgid "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
 msgstr "Precompilato con i risultati delle indagini di soddisfazione dei ticket GLPI del periodo. Verificateli, poi aggiungete l'indagine per conservarli come evidenza."
 
-msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction."
-msgstr "Gestione della qualità (ISO 9001): apparecchiature di misura e loro taratura, prodotti e servizi non conformi e decisioni prese in merito, soddisfazione del cliente."
-
 msgid "Questionnaires sent"
 msgstr "Questionari inviati"
 
