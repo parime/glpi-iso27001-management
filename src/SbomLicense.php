@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Sbom\SpdxLicenseList;
 use GlpiPlugin\Grcmanager\Services\Waiver\WaiverRules;
 use Html;
 use Session;
+use Supplier;
 
 /**
  * Issue #1446 : licences des composants des SBOM (#869) face aux règles de l'organisation.
@@ -163,12 +164,12 @@ final class SbomLicense
     // ------------------------------------------------------------------ Dérogations.
 
     /**
-     * Dérogations rattachées aux composants d'une application, avec leur état (seulement celles que
-     * la personne peut lire ; les autres comptent sans être nommées).
+     * Dérogations rattachées aux composants d'une application (ou d'un fournisseur, issue #1679), avec
+     * leur état (seulement celles que la personne peut lire ; les autres comptent sans être nommées).
      *
      * @return list<array<string, mixed>>
      */
-    public static function waiverLinks(int $appliancesId): array
+    public static function waiverLinks(int $ownerId, string $ownerField = ProductSbom::OWNER_APPLIANCE): array
     {
         global $DB;
 
@@ -176,7 +177,7 @@ final class SbomLicense
         foreach (
             $DB->request([
                 'FROM'  => SbomLicenseTables::WAIVERS,
-                'WHERE' => ['appliances_id' => $appliancesId],
+                'WHERE' => [self::ownerField($ownerField) => $ownerId],
                 'ORDER' => ['component', 'component_version'],
             ]) as $row
         ) {
@@ -265,13 +266,19 @@ final class SbomLicense
     }
 
     /**
-     * Rattache une dérogation lisible par la personne à un composant de l'application (une seule
-     * par composant et version : la nouvelle remplace l'ancienne).
+     * Rattache une dérogation lisible par la personne à un composant de l'application, ou d'une
+     * nomenclature du fournisseur (issue #1679) : une seule par composant et version, la nouvelle
+     * remplace l'ancienne.
      *
      * @return string code d'erreur, vide si enregistré
      */
-    public static function linkWaiver(int $appliancesId, string $component, string $version, int $waiversId): string
-    {
+    public static function linkWaiver(
+        int $ownerId,
+        string $component,
+        string $version,
+        int $waiversId,
+        string $ownerField = ProductSbom::OWNER_APPLIANCE
+    ): string {
         global $DB;
 
         $component = SbomParser::text($component, 255);
@@ -286,7 +293,13 @@ final class SbomLicense
         ) {
             return 'waiver';
         }
-        $key = ['appliances_id' => $appliancesId, 'component' => $component, 'component_version' => $version];
+        $field = self::ownerField($ownerField);
+        $key = [
+            ProductSbom::OWNER_APPLIANCE => $field === ProductSbom::OWNER_APPLIANCE ? $ownerId : 0,
+            ProductSbom::OWNER_SUPPLIER  => $field === ProductSbom::OWNER_SUPPLIER ? $ownerId : 0,
+            'component'                  => $component,
+            'component_version'          => $version,
+        ];
         $values = [
             'plugin_grcmanager_waivers_id' => $waiversId,
             'users_id'                     => (int) Session::getLoginUserID(),
@@ -314,6 +327,21 @@ final class SbomLicense
         ])->current();
 
         return $row !== null ? (int) $row['appliances_id'] : 0;
+    }
+
+    /**
+     * Propriétaire d'un rattachement : [champ, identifiant] (issue #1679), [appliances_id, 0] si inconnu.
+     *
+     * @return array{0: string, 1: int}
+     */
+    public static function ownerOfLink(int $linksId): array
+    {
+        return ProductSbom::ownerOf(SbomLicenseTables::WAIVERS, $linksId);
+    }
+
+    private static function ownerField(string $field): string
+    {
+        return $field === ProductSbom::OWNER_SUPPLIER ? ProductSbom::OWNER_SUPPLIER : ProductSbom::OWNER_APPLIANCE;
     }
 
     public static function unlinkWaiver(int $linksId): void
@@ -439,20 +467,36 @@ final class SbomLicense
         $policy = self::getPolicy();
         $counts = Rules::counts([]);
         $products = [];
+        $entries = [];
         foreach ($latest as $appliancesId => $sbom) {
-            $result = self::forSbom(
-                ProductSbom::components((int) $sbom['id']),
-                self::waiverLinks($appliancesId),
-                $policy
-            );
+            $entries[] = [
+                'sbom'  => $sbom,
+                'links' => self::waiverLinks($appliancesId),
+                'name'  => (string) $sbom['appliance_name'],
+                'url'   => Appliance::getFormURLWithID($appliancesId),
+            ];
+        }
+        // Issue #1679 : dernière nomenclature de chaque produit des fournisseurs visibles.
+        foreach (self::latestSupplierSboms() as $sbom) {
+            $suppliersId = (int) $sbom[ProductSbom::OWNER_SUPPLIER];
+            $entries[] = [
+                'sbom'  => $sbom,
+                'links' => self::waiverLinks($suppliersId, ProductSbom::OWNER_SUPPLIER),
+                'name'  => sprintf('%1$s (%2$s)', (string) $sbom['product_name'], (string) $sbom['supplier_name']),
+                'url'   => Supplier::getFormURLWithID($suppliersId),
+            ];
+        }
+        foreach ($entries as $entry) {
+            $sbom = $entry['sbom'];
+            $result = self::forSbom(ProductSbom::components((int) $sbom['id']), $entry['links'], $policy);
             foreach ($result['counts'] as $key => $value) {
                 $counts[$key] += $value;
             }
             if ($result['counts'][Rules::FORBIDDEN] + $result['counts'][Rules::REVIEW] > 0) {
                 $products[] = [
-                    'name'      => (string) $sbom['appliance_name'],
+                    'name'      => $entry['name'],
                     'version'   => (string) $sbom['product_version'],
-                    'url'       => Appliance::getFormURLWithID($appliancesId),
+                    'url'       => $entry['url'],
                     'forbidden' => $result['counts'][Rules::FORBIDDEN],
                     'review'    => $result['counts'][Rules::REVIEW],
                 ];
@@ -462,7 +506,7 @@ final class SbomLicense
             <=> [-$b['forbidden'], -$b['review'], $b['name']]);
 
         return [
-            'products'           => count($latest),
+            'products'           => count($entries),
             'with_forbidden'     => count(array_filter($products, static fn (array $p): bool => $p['forbidden'] > 0)),
             'counts'             => $counts,
             'to_handle'          => array_slice($products, 0, 10),
@@ -474,6 +518,38 @@ final class SbomLicense
             ),
             'url'                => ProductSbom::getPageURL(),
         ] + self::labels();
+    }
+
+    /**
+     * Dernière nomenclature de chaque produit (clé d'identité) des fournisseurs visibles, vide sans
+     * le droit de l'onglet fournisseur.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function latestSupplierSboms(): array
+    {
+        global $DB;
+
+        if (!ProductSbom::canViewSupplier()) {
+            return [];
+        }
+        $latest = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => [SbomTables::SBOMS . '.*', 'glpi_suppliers.name AS supplier_name'],
+                'FROM'       => SbomTables::SBOMS,
+                'INNER JOIN' => [
+                    'glpi_suppliers' => ['FKEY' => ['glpi_suppliers' => 'id', SbomTables::SBOMS => 'suppliers_id']],
+                ],
+                'WHERE'      => ['glpi_suppliers.is_deleted' => 0]
+                    + getEntitiesRestrictCriteria('glpi_suppliers', '', '', true),
+                'ORDER'      => [SbomTables::SBOMS . '.date_creation DESC', SbomTables::SBOMS . '.id DESC'],
+            ]) as $row
+        ) {
+            $latest[(int) $row['suppliers_id'] . "\0" . (string) $row['product_key']] ??= $row;
+        }
+
+        return array_values($latest);
     }
 
     /**

@@ -307,8 +307,8 @@ final class IsmsWording
                 'grcmanager'
             ),
             __(
-                'No group with access to all audits is set (management system roles, People and policies tab, or '
-                    . 'Configuration GLPI Auto): only the test plan owner is reminded.',
+                'No group with access to all audits is set (Internal audits block, Controls, audits and evidence '
+                    . 'tab, or Configuration GLPI Auto): only the test plan owner is reminded.',
                 'grcmanager'
             )
         );

@@ -200,4 +200,59 @@ final class SupplierSbomParserTest extends TestCase
         $this->assertSame('', SbomParser::purlVersion('pkg:npm/a'));
         $this->assertSame('', SbomParser::purlVersion('cpe:2.3:a:x:y:1'));
     }
+
+    /** Issue #1679 : date du document lue dans les quatre formats, ramenée en UTC. */
+    public function testReadsTheDocumentDate(): void
+    {
+        $jan15 = '2026-01-15 10:00:00';
+        $this->assertSame($jan15, SbomParser::parseSbom(self::fixture('acme-erp-4.2.cdx.xml'))['date']);
+        $this->assertSame($jan15, SbomParser::parseSbom(self::fixture('acme-erp-4.2.spdx.json'))['date']);
+        $this->assertSame(
+            '2026-01-20 10:00:00',
+            SbomParser::parseVex(self::fixture('acme-erp-4.2.openvex.json'))['date']
+        );
+        $this->assertSame(
+            '2026-01-20 10:00:00',
+            SbomParser::parseVex(self::fixture('acme-erp-4.2.csaf-vex.json'))['date'],
+            'CSAF current_release_date'
+        );
+
+        $this->assertSame('2026-01-31 23:00:00', SbomParser::documentDate('2026-02-01T00:00:00+01:00'));
+        $this->assertSame('2026-02-01 00:00:00', SbomParser::documentDate('2026-02-01t00:00:00.123z'));
+        $this->assertSame('', SbomParser::documentDate('2026-02-01'), 'A date-time is required');
+        $this->assertSame('', SbomParser::documentDate('yesterday'));
+        $this->assertSame('', SbomParser::documentDate(1767225600));
+        $this->assertSame('', SbomParser::documentDate(null));
+        $openVex = json_decode(self::fixture('acme-erp-4.2.openvex.json'), true);
+        $openVex['last_updated'] = '2026-03-01T12:00:00Z';
+        $this->assertSame(
+            '2026-03-01 12:00:00',
+            SbomParser::parseVex((string) json_encode($openVex))['date'],
+            'OpenVEX: last_updated before timestamp'
+        );
+    }
+
+    /** Issue #1679 : un VEX reçu à part l'emporte sur l'analyse d'un SBOM, puis la date du document. */
+    public function testVexPrecedence(): void
+    {
+        $sbom = VexRules::ORIGIN_SBOM;
+        $vex = VexRules::ORIGIN_VEX;
+        $manual = VexRules::ORIGIN_MANUAL;
+        $jan = '2026-01-15 10:00:00';
+        $feb = '2026-02-01 00:00:00';
+
+        $this->assertFalse(VexRules::replaces($vex, $jan, $sbom, $feb), 'SBOM analysis never replaces a VEX');
+        $this->assertFalse(VexRules::replaces($manual, $jan, $sbom, $feb));
+        $this->assertTrue(VexRules::replaces($sbom, $feb, $vex, $jan), 'A VEX replaces an SBOM analysis');
+        $this->assertTrue(VexRules::replaces($vex, $feb, $manual, $jan), 'Typed in the tab: always');
+        $this->assertTrue(VexRules::replaces($vex, $jan, $vex, $feb));
+        $this->assertFalse(VexRules::replaces($vex, $feb, $vex, $jan), 'An older document is kept aside');
+        $this->assertTrue(VexRules::replaces($vex, $feb, $vex, $feb), 'Same date: the last import wins');
+        $this->assertTrue(VexRules::replaces($vex, $feb, $vex, ''), 'Without a date: the last import wins');
+        $this->assertTrue(VexRules::replaces($vex, '', $vex, $jan));
+        $this->assertFalse(VexRules::replaces($manual, $feb, $vex, $jan));
+        $this->assertTrue(VexRules::replaces($manual, $jan, $vex, $feb), 'A newer VEX replaces a typed one');
+        $this->assertTrue(VexRules::replaces($sbom, $feb, $sbom, ''));
+        $this->assertFalse(VexRules::replaces($sbom, $feb, $sbom, $jan));
+    }
 }
