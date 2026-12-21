@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\IsmsRequirementBase;
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 use Session;
@@ -60,16 +61,27 @@ class IsmsRequirement extends IsmsRequirementBase
         return 'ti ti-list-check';
     }
 
-    // Issue #403 : exigences propres à ISO 27001, masquées (menu, recherche, fiches) et non
-    // modifiables quand ce référentiel est désactivé. Les lignes restent en base.
+    /**
+     * Issue #403 : exigences propres à ISO 27001, masquées (menu, recherche, fiches) et non
+     * modifiables quand ce référentiel est désactivé. Issue #1567 : aussi quand ISO 27001 n'est pas
+     * une norme active (ISO 9001 seule), le référentiel gardant alors son état enregistré. Les
+     * titres et le catalogue suivent ISO/IEC 27001 (6.1.3, objectifs de sécurité...) : ils ne sont
+     * pas proposés comme exigences d'une autre norme. Les lignes restent en base.
+     */
+    public static function isOffered(): bool
+    {
+        return FrameworkConfig::isEnabled(FrameworkSelection::ISO27001)
+            && ActiveStandards::isActive(StandardRules::ISO27001);
+    }
+
     public static function canView(): bool
     {
-        return FrameworkConfig::isEnabled(FrameworkSelection::ISO27001) && parent::canView();
+        return self::isOffered() && parent::canView();
     }
 
     public static function canUpdate(): bool
     {
-        return FrameworkConfig::isEnabled(FrameworkSelection::ISO27001) && parent::canUpdate();
+        return self::isOffered() && parent::canUpdate();
     }
 
     // Catalogue fixe de 30 sous-articles : ni création ni suppression depuis l'interface, comme

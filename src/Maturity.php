@@ -21,8 +21,6 @@ use CommonGLPI;
 use CronTask;
 use Glpi\DBAL\QuerySubQuery;
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
-use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
-use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
 use GlpiPlugin\Grcmanager\Services\Maturity\MaturityScore;
 use PluginGrcmanagerSecurityIncident;
@@ -222,7 +220,7 @@ class Maturity extends CommonGLPI
             'components' => [
                 'soa'      => $soaReadable ? MaturityScore::implementationRate($soa) : null,
                 // Issue #403 : sans ISO 27001, composante écartée (son poids est réparti sur les autres).
-                'isms'     => FrameworkConfig::isEnabled(FrameworkSelection::ISO27001)
+                'isms'     => IsmsRequirement::isOffered()
                     ? MaturityScore::implementationRate($isms)
                     : null,
                 'evidence' => $evidenceReadable ? MaturityScore::rate($evidenceValid, $evidenceTotal) : null,
