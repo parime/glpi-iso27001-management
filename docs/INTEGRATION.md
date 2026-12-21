@@ -65,7 +65,7 @@ Lus dans `$item->fields` après le contrôle de droit sur l'objet.
 | Classe | Champs |
 |---|---|
 | `Risk` | `id`, `entities_id`, `title`, `users_id`, `risk_level`, `residual_level` |
-| `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level` |
+| `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level`, `users_id` |
 | `Control` | `id`, `code` |
 | `ControlTest` | `id`, `plugin_grcmanager_controls_id`, `test_date`, `result` |
 | `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `plugin_grcmanager_businessprocesscategories_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
