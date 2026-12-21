@@ -1,0 +1,205 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1688 : onglet « Analyse des menaces » d'une application (grille STRIDE), en rubrique « Parc et
+   sécurité technique ». Reçoit ThreatModel::tabData(). #}
+<div class="grcmanager-parc" hidden></div>
+{% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+{% macro threat_fields(prefix, threat, categories, statuses, risks) %}
+   <div class="row g-2">
+      <div class="col-md-4">
+         <label class="form-label" for="{{ prefix }}-category">{{ __('STRIDE category', 'grcmanager') }}</label>
+         <select class="form-select" id="{{ prefix }}-category" name="category" required>
+            <option value="">{{ __('Choose a category', 'grcmanager') }}</option>
+            {% for key, label in categories %}
+               <option value="{{ key }}" {{ threat.category == key ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
+      <div class="col-md-8">
+         <label class="form-label" for="{{ prefix }}-component">{{ __('Component or data flow', 'grcmanager') }}</label>
+         <input type="text" class="form-control" id="{{ prefix }}-component" name="component" maxlength="255" required value="{{ threat.component }}" placeholder="{{ __('For example: login page, API to the payroll service', 'grcmanager') }}">
+      </div>
+      <div class="col-md-6">
+         <label class="form-label" for="{{ prefix }}-description">{{ __('Threat', 'grcmanager') }}</label>
+         <textarea class="form-control" id="{{ prefix }}-description" name="description" rows="3" required>{{ threat.description }}</textarea>
+      </div>
+      <div class="col-md-6">
+         <label class="form-label" for="{{ prefix }}-mitigation">{{ __('Measure chosen', 'grcmanager') }}</label>
+         <textarea class="form-control" id="{{ prefix }}-mitigation" name="mitigation" rows="3">{{ threat.mitigation }}</textarea>
+      </div>
+      <div class="col-md-4">
+         <label class="form-label" for="{{ prefix }}-status">{{ __('Status') }}</label>
+         <select class="form-select" id="{{ prefix }}-status" name="status">
+            {% for key, label in statuses %}
+               <option value="{{ key }}" {{ (threat.status ?: 'open') == key ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
+      {% if risks is not empty %}
+         <div class="col-md-8">
+            <label class="form-label" for="{{ prefix }}-risk">{{ __('Risk of the register', 'grcmanager') }}</label>
+            <select class="form-select" id="{{ prefix }}-risk" name="plugin_grcmanager_risks_id">
+               {% for id, title in risks %}
+                  <option value="{{ id }}" {{ threat.risk_id == id ? 'selected' }}>{{ title }}</option>
+               {% endfor %}
+            </select>
+         </div>
+      {% endif %}
+   </div>
+{% endmacro %}
+{% import _self as tm %}
+{% set status_colors = {'open': 'danger', 'planned': 'warning', 'mitigated': 'success', 'accepted': 'secondary'} %}
+<div class="container-fluid" id="grc-threat-model">
+   <p class="text-muted">
+      <i class="ti ti-info-circle me-1"></i>{{ __('List the threats to this application with the STRIDE grid: for each component or data flow, what could go wrong, the measure chosen and, if needed, the risk of the register that follows it. Review the analysis at least every %d months and after each major change: it is evidence for controls A.8.25 to A.8.27.', 'grcmanager')|format(review_months) }}
+      <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('STRIDE categories (Microsoft documentation)', 'grcmanager') }}</a>
+   </p>
+   {% if not has_sheet %}
+      <div class="alert alert-info">
+         <i class="ti ti-info-circle me-1"></i>{{ __('This application has no secure development sheet yet: fill it in so that it appears in the register and its threat analysis counts as evidence.', 'grcmanager') }}
+         <a href="{{ sheet_url }}">{{ __('Open the secure development sheet', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+
+   <div class="mb-3" id="grc-threat-model-summary">
+      {% if review_state == 'never' %}
+         <span class="badge bg-warning-subtle text-warning-emphasis me-1"><i class="ti ti-calendar-x me-1"></i>{{ __('Never reviewed', 'grcmanager') }}</span>
+      {% elseif review_state == 'due' %}
+         <span class="badge bg-danger-subtle text-danger-emphasis me-1"><i class="ti ti-calendar-exclamation me-1"></i>{{ __('Review overdue since %s', 'grcmanager')|format(next_review) }}</span>
+      {% else %}
+         <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-calendar-check me-1"></i>{{ __('Next review before %s', 'grcmanager')|format(next_review) }}</span>
+      {% endif %}
+      <span class="badge {{ summary.open > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Open threats: %1$d out of %2$d', 'grcmanager')|format(summary.open, summary.total) }}</span>
+      {% for key, label in categories %}
+         {% set n = summary.by_category[key] %}
+         <span class="badge {{ n > 0 ? 'bg-secondary-subtle text-secondary-emphasis' : 'bg-light text-muted border' }} me-1" title="{{ n > 0 ? '' : __('No threat studied in this category', 'grcmanager') }}">{{ label }} : {{ n }}</span>
+      {% endfor %}
+   </div>
+
+   <h3 class="h4"><i class="ti ti-list-details me-1"></i>{{ __('Threats', 'grcmanager') }}</h3>
+   {% if threats is empty %}
+      <p class="text-muted">{{ __('No threat recorded yet. Start with the entry points (pages, APIs, files received) and the data that matters most.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-sm table-hover align-middle">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('STRIDE category', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Component or data flow', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Threat', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Measure chosen', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Status') }}</th>
+                  <th scope="col">{{ __('Risk of the register', 'grcmanager') }}</th>
+                  {% if can_update or can_purge %}<th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
+               </tr>
+            </thead>
+            <tbody>
+               {% for threat in threats %}
+                  <tr>
+                     <td>{{ categories[threat.category] ?? threat.category }}</td>
+                     <td>{{ threat.component }}</td>
+                     <td class="text-wrap">{{ threat.description|nl2br }}</td>
+                     <td class="text-wrap">{{ threat.mitigation ? threat.mitigation|nl2br : '-' }}</td>
+                     <td><span class="badge bg-{{ status_colors[threat.status] ?? 'secondary' }}-subtle text-{{ status_colors[threat.status] ?? 'secondary' }}-emphasis">{{ statuses[threat.status] ?? threat.status }}</span></td>
+                     <td>
+                        {% if threat.risk_url %}<a href="{{ threat.risk_url }}">{{ threat.risk_name }}</a>
+                        {% elseif threat.risk_hidden %}<span class="text-muted">{{ __('Risk not visible to you', 'grcmanager') }}</span>
+                        {% else %}-{% endif %}
+                     </td>
+                     {% if can_update or can_purge %}
+                        <td class="text-nowrap">
+                           {% if can_update %}
+                              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#grc-threat-edit-{{ threat.id }}" aria-expanded="false" aria-controls="grc-threat-edit-{{ threat.id }}"><i class="ti ti-pencil me-1"></i>{{ __('Edit') }}</button>
+                           {% endif %}
+                           {% if can_purge %}
+                              <form method="post" action="{{ action }}" class="d-inline" data-grc-confirm="{{ __('Delete this threat from the analysis?', 'grcmanager') }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                                 <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                                 <input type="hidden" name="threats_id" value="{{ threat.id }}">
+                                 <button type="submit" name="delete_threat" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete') }}</button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     {% endif %}
+                  </tr>
+                  {% if can_update %}
+                     <tr class="collapse" id="grc-threat-edit-{{ threat.id }}">
+                        <td colspan="7">
+                           <form method="post" action="{{ action }}" class="p-2 border rounded bg-light">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                              <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                              <input type="hidden" name="threats_id" value="{{ threat.id }}">
+                              {{ tm.threat_fields('grc-threat-' ~ threat.id, threat, categories, statuses, risks) }}
+                              <button type="submit" name="update_threat" value="1" class="btn btn-primary btn-sm mt-2"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+                           </form>
+                        </td>
+                     </tr>
+                  {% endif %}
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if can_purge %}{% include '@grcmanager/_confirm_forms.html.twig' %}{% endif %}
+   {% endif %}
+
+   {% if can_create %}
+      <details class="mb-4" {{ threats is empty ? 'open' }}>
+         <summary class="btn btn-outline-primary btn-sm"><i class="ti ti-plus me-1"></i>{{ __('Add a threat', 'grcmanager') }}</summary>
+         <form method="post" action="{{ action }}" class="p-2 mt-2 border rounded">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+            <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+            {{ tm.threat_fields('grc-threat-new', {'category': '', 'component': '', 'description': '', 'mitigation': '', 'status': 'open', 'risk_id': 0}, categories, statuses, risks) }}
+            <button type="submit" name="add_threat" value="1" class="btn btn-primary btn-sm mt-2"><i class="ti ti-plus me-1"></i>{{ __('Add') }}</button>
+         </form>
+      </details>
+   {% endif %}
+
+   <h3 class="h4"><i class="ti ti-calendar-check me-1"></i>{{ __('Reviews of the analysis', 'grcmanager') }}</h3>
+   {% if can_update %}
+      <form method="post" action="{{ action }}" class="mb-3">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+         <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+         <label class="form-label" for="grc-threat-review-comment">{{ __('Review comment (changes since the last review, decisions)', 'grcmanager') }}</label>
+         <textarea class="form-control mb-2" id="grc-threat-review-comment" name="review_comment" rows="2"></textarea>
+         <button type="submit" name="record_review" value="1" class="btn btn-outline-primary btn-sm"><i class="ti ti-calendar-check me-1"></i>{{ __('Record a review today', 'grcmanager') }}</button>
+      </form>
+   {% endif %}
+   {% if reviews is empty %}
+      <p class="text-muted">{{ __('No review recorded yet.', 'grcmanager') }}</p>
+   {% else %}
+      <table class="table table-sm">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('Date') }}</th>
+               <th scope="col">{{ __('Reviewed by', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Threats', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Open threats', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Comment') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for review in reviews %}
+               <tr>
+                  <td>{{ review.date }}</td>
+                  <td>{{ review.user ?: '-' }}</td>
+                  <td>{{ review.threats }}</td>
+                  <td>{{ review.open }}</td>
+                  <td class="text-wrap">{{ review.comment ? review.comment|nl2br : '-' }}</td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   {% endif %}
+</div>

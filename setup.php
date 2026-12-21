@@ -293,6 +293,8 @@ function plugin_init_grcmanager(): void
     );
     // Issue #858 : onglet « Sécurité du code » des applications (alertes GitHub et GitLab, lecture seule).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CodeSecurity::class, ['addtabon' => [Appliance::class]]);
+    // Issue #1688 : onglet « Analyse des menaces » des applications (grille STRIDE).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ThreatModel::class, ['addtabon' => [Appliance::class]]);
     // Issue #622 : onglet « Usage autorisé » des applications, et « Applications autorisées » des préférences.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApprovedApplication::class, [
         'addtabon' => [Appliance::class, Preference::class],
@@ -380,6 +382,10 @@ function plugin_init_grcmanager(): void
     // Issue #1507 (lot 5) : onglet « Éléments de sortie non conformes » des non-conformités liées.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\NonconformingOutput::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Nonconformity::class],
+    ]);
+    // Issue #1690 : onglet « Conception et développement » des projets GLPI (ISO 9001, 8.3).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DesignProject::class, [
+        'addtabon' => ['Project'],
     ]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.

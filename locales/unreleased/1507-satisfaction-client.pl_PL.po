@@ -142,9 +142,6 @@ msgstr "Osoba odpowiedzialna za działania następcze"
 msgid "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
 msgstr "Wstępnie wypełniono wynikami ankiet zadowolenia ze zgłoszeń GLPI z danego okresu. Sprawdź je, a następnie dodaj ankietę, aby zachować je jako dowód."
 
-msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction."
-msgstr "Zarządzanie jakością (ISO 9001): wyposażenie pomiarowe i jego wzorcowanie, niezgodne wyroby i usługi oraz decyzje podjęte w ich sprawie, zadowolenie klientów."
-
 msgid "Questionnaires sent"
 msgstr "Wysłane kwestionariusze"
 
