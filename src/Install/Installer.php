@@ -23,14 +23,12 @@ use CronTask;
 use DBConnection;
 use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
-use GlpiPlugin\Grcmanager\CrisisExerciseReview;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\NotificationTargetComplianceEvent;
 use GlpiPlugin\Grcmanager\NotificationTargetEvidence;
 use GlpiPlugin\Grcmanager\NotificationTargetTraining;
 use GlpiPlugin\Grcmanager\NotificationTargetWaiver;
-use GlpiPlugin\Grcmanager\ReleaseValidation;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
 use GlpiPlugin\Grcmanager\Services\Clause\IsmsClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\ControlAttributeCatalog;
@@ -3983,99 +3981,9 @@ final class Installer
             ]
         );
 
-        // ProfileRight::addProfileRights() is NOT idempotent, it does a raw INSERT with no
-        // existence check, so it throws a duplicate-key error on any second call, guarded here
-        // the same way the sibling plugin glpi-vulnerability-manager guards its own equivalent
-        // call (see its Installer.php).
-        if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::RIGHT_NAME]])->count() === 0) {
-            ProfileRight::addProfileRights([self::RIGHT_NAME]);
-        }
-        // Registres sensibles : à sa création, le droit reprend pour chaque profil la valeur du droit
-        // général (READ à PURGE) ; rien ne change pour personne tant que l'administrateur ne le
-        // restreint pas dans l'onglet GRC Manager des profils.
-        $sensitiveRows = $DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::SENSITIVE_RIGHT]]);
-        if ($sensitiveRows->count() === 0) {
-            ProfileRight::addProfileRights([self::SENSITIVE_RIGHT]);
-            foreach ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::RIGHT_NAME]]) as $row) {
-                $DB->update(
-                    'glpi_profilerights',
-                    ['rights' => (int) $row['rights'] & ALLSTANDARDRIGHT],
-                    ['profiles_id' => (int) $row['profiles_id'], 'name' => self::SENSITIVE_RIGHT]
-                );
-            }
-        }
-
-        // Issue #377 : droit de la continuité d'activité. À sa création, il reprend pour chaque profil
-        // la valeur du droit des registres sensibles : personne n'obtient un accès qu'il n'avait pas.
-        $continuityRows = $DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::CONTINUITY_RIGHT]]);
-        if ($continuityRows->count() === 0) {
-            ProfileRight::addProfileRights([self::CONTINUITY_RIGHT]);
-            $sensitiveRights = $DB->request([
-                'FROM'  => 'glpi_profilerights',
-                'WHERE' => ['name' => self::SENSITIVE_RIGHT],
-            ]);
-            foreach ($sensitiveRights as $row) {
-                $DB->update(
-                    'glpi_profilerights',
-                    ['rights' => (int) $row['rights'] & ALLSTANDARDRIGHT],
-                    ['profiles_id' => (int) $row['profiles_id'], 'name' => self::CONTINUITY_RIGHT]
-                );
-            }
-        }
-
-        // addProfileRights() above inserts every profile at rights=0 (GLPI core's own default),
-        // an admin is expected to grant it explicitly per profile via Administration > Profils,
-        // except Super-Admin which always gets full rights so the plugin is usable right after
-        // install without a second manual step, same lesson learned live on the sibling plugins
-        // of this same author (glpi-vulnerability-manager, assetsign-glpi, Configuration-glpi-auto).
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]) as $profileRow) {
-            // Issue #140 : notes de travail (onglet Notes de l'audit), en plus des droits standards.
-            ProfileRight::updateProfileRights(
-                (int) $profileRow['id'],
-                [
-                    // Issue #777 : décision de mise en production (DSI ou RSSI), droit dédié.
-                    self::RIGHT_NAME      => ALLSTANDARDRIGHT | READNOTE | UPDATENOTE | ReleaseValidation::DECIDE,
-                    self::SENSITIVE_RIGHT => ALLSTANDARDRIGHT,
-                    // Issue #732 : validation des bilans d'exercice de crise, droit dédié.
-                    self::CONTINUITY_RIGHT => ALLSTANDARDRIGHT | CrisisExerciseReview::VALIDATE,
-                ]
-            );
-        }
-
-        // Issue #375 : registre des traitements (RGPD). À sa création, aucun profil ne l'a, sauf le
-        // Super-Admin : l'administrateur le donne au DPO dans l'onglet GRC Manager des profils. Une
-        // mise à jour ne touche jamais aux droits déjà réglés.
-        if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::GDPR_RIGHT]])->count() === 0) {
-            ProfileRight::addProfileRights([self::GDPR_RIGHT]);
-            foreach ($DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]) as $profileRow) {
-                ProfileRight::updateProfileRights((int) $profileRow['id'], [self::GDPR_RIGHT => ALLSTANDARDRIGHT]);
-            }
-        }
-
-        // Absorption de glpi-security-incidents (ROADMAP.md "Version 2.0") : contrairement au reste
-        // de ce plugin (un seul droit plat ci-dessus), l'objet ITIL fusionné garde ses propres
-        // droits dédiés - un vrai objet ITIL a besoin d'une vraie granularité de visibilité (un
-        // technicien voit ses incidents assignés sans forcément tout voir) que RIGHT_NAME seul ne
-        // permet pas. `rule_grcmanager_securityincident` est requis par convention core (voir
-        // RulePluginGrcmanagerSecurityIncidentCollection) même si aucune règle n'est encore
-        // administrée par défaut.
-        foreach ([self::SECURITY_INCIDENT_RIGHT, self::SECURITY_INCIDENT_RULE_RIGHT] as $right) {
-            if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => $right]])->count() === 0) {
-                ProfileRight::addProfileRights([$right]);
-            }
-        }
-
-        // ALLSTANDARDRIGHT seul (READ/UPDATE/CREATE/DELETE/PURGE = 31) ne suffit pas pour un objet
-        // ITIL : PluginGrcmanagerSecurityIncident::getRights() ajoute READALL (bit distinct de
-        // READ/READMY qu'il remplace) en plus du jeu standard - même écart déjà rencontré sur le
-        // plugin absorbé avant fusion (Super-Admin recevait un vrai 403 sur un incident dont il
-        // n'était pas acteur).
-        foreach ($DB->request(['FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']]) as $profileRow) {
-            ProfileRight::updateProfileRights((int) $profileRow['id'], [
-                self::SECURITY_INCIDENT_RIGHT => ALLSTANDARDRIGHT | PluginGrcmanagerSecurityIncident::READALL,
-                self::SECURITY_INCIDENT_RULE_RIGHT => ALLSTANDARDRIGHT,
-            ]);
-        }
+        // Droits du plugin : créés une seule fois, accordés à leur création au profil d'id 4 et au
+        // profil de la personne qui installe ; une mise à jour ne réécrit rien (issue #1717).
+        InitialRights::installMainRights();
 
         $this->seedDisplayPreferences();
         // Issue #772, lot 2 : colonne « Type d'audit » dans la liste des audits des instances

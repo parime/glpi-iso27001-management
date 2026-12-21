@@ -57,18 +57,13 @@ final class StandardRightsTables implements FeatureTables
             return;
         }
         $granted = $right === StandardRights::ISO27001 ? self::profilesWithAccess() : [];
-        $superAdmins = $DB->request([
-            'SELECT' => ['id'],
-            'FROM'   => 'glpi_profiles',
-            'WHERE'  => ['name' => 'Super-Admin'],
-        ]);
-        foreach ($superAdmins as $row) {
-            $granted[] = (int) $row['id'];
-        }
         ProfileRight::addProfileRights([$right]);
         foreach (array_unique($granted) as $profile) {
             $DB->update('glpi_profilerights', ['rights' => READ], ['profiles_id' => $profile, 'name' => $right]);
         }
+        // Issue #1717 : profil d'id 4 et profil de la personne qui installe (avant : profil nommé
+        // « Super-Admin », introuvable s'il avait été renommé).
+        InitialRights::grant($right, READ);
     }
 
     /**
