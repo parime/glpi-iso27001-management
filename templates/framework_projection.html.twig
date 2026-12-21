@@ -60,7 +60,7 @@
         <div class="text-secondary small mb-2">{{ __('Met: a requirement of the source that fully covers it (equivalent, or broader) is implemented. Partially met: a linked requirement is implemented or in progress without covering it fully. Nothing is changed in either assessment by this preview.', 'grcmanager') }}</div>
 
         <form method="post" action="{{ fm.page_url }}" {% if result.can_copy %}data-grc-confirm="{{ __('Copy the deduced levels into the requirements not yet assessed?', 'grcmanager') }}"{% endif %}>
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
           <input type="hidden" name="projection_source" value="{{ pj.from }}">
           <input type="hidden" name="projection_target" value="{{ pj.to }}">
           <div class="table-responsive">
