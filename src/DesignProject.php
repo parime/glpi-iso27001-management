@@ -133,7 +133,10 @@ class DesignProject extends DesignProjectBase
         return [
             Rules::RECORD_MISSING_DATE       => __('Give the date.', 'grcmanager'),
             Rules::RECORD_DATE_FUTURE        => __('The date cannot be in the future.', 'grcmanager'),
-            Rules::RECORD_MISSING_SUMMARY    => __('Describe what was done or the reason for the change.', 'grcmanager'),
+            Rules::RECORD_MISSING_SUMMARY    => __(
+                'Describe what was done or the reason for the change.',
+                'grcmanager'
+            ),
             Rules::RECORD_MISSING_ACTIONS    => __(
                 'Describe the actions decided when the result is not conforming.',
                 'grcmanager'

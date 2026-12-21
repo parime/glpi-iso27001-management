@@ -192,12 +192,16 @@ final class DesignProjectTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThan(0, $this->record($design, Rules::KIND_VALIDATION, [
             'result' => Rules::RESULT_NOT_CONFORM, 'actions' => 'Corriger le prototype',
         ]));
-        $this->assertFalse($design->update(['id' => $id, 'status' => Rules::STATUS_COMPLETED]), 'Validation non conforme.');
+        $completed = ['id' => $id, 'status' => Rules::STATUS_COMPLETED];
+        $this->assertFalse($design->update($completed), 'Validation non conforme.');
         $validation = $this->record($design, Rules::KIND_VALIDATION);
         $this->assertGreaterThan(0, $validation);
         $records = DesignProject::records($id);
         $this->assertCount(5, $records);
-        $change = array_values(array_filter($records, static fn (array $row): bool => $row['kind'] === Rules::KIND_CHANGE));
+        $change = array_values(array_filter(
+            $records,
+            static fn (array $row): bool => $row['kind'] === Rules::KIND_CHANGE
+        ));
         $this->assertSame('', $change[0]['result'], 'Une modification n\'a pas de résultat.');
         $this->assertTrue($design->update(['id' => $id, 'status' => Rules::STATUS_COMPLETED]));
         $this->assertSame(100, DesignProject::describe($design->fields)['progress']);
@@ -222,7 +226,8 @@ final class DesignProjectTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($design->delete(['id' => $id], true));
         $this->assertSame([], DesignProject::records($id));
         global $DB;
-        $this->assertSame(0, count($DB->request(['FROM' => DesignProjectTables::RECORDS, 'WHERE' => [DesignProject::FK => $id]])));
+        $left = $DB->request(['FROM' => DesignProjectTables::RECORDS, 'WHERE' => [DesignProject::FK => $id]]);
+        $this->assertSame(0, count($left));
     }
 
     public function testTheGlpiProjectIsCheckedShownAndForgottenOnPurge(): void

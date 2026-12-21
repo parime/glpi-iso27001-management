@@ -67,7 +67,10 @@ final class DesignProjectFeature implements MenuPagesProvider, PageHelpProvider,
                         . 'automatically.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 9001, clause 8.3 (design and development of products and services)', 'grcmanager'),
+                'reference' => __(
+                    'ISO 9001, clause 8.3 (design and development of products and services)',
+                    'grcmanager'
+                ),
             ],
         ];
     }

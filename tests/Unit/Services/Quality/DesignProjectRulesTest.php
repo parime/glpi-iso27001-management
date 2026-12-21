@@ -105,7 +105,10 @@ final class DesignProjectRulesTest extends TestCase
         );
         $this->assertSame(
             [Rules::RECORD_DATE_FUTURE],
-            Rules::recordErrors(['kind' => Rules::KIND_REVIEW, 'record_date' => '2026-03-11', 'summary' => 'Revue'], self::TODAY)
+            Rules::recordErrors(
+                ['kind' => Rules::KIND_REVIEW, 'record_date' => '2026-03-11', 'summary' => 'Revue'],
+                self::TODAY
+            )
         );
         $review = ['kind' => Rules::KIND_REVIEW, 'record_date' => self::TODAY, 'summary' => 'Revue de maquette'];
         $this->assertSame([], Rules::recordErrors($review, self::TODAY));
@@ -116,7 +119,10 @@ final class DesignProjectRulesTest extends TestCase
         );
         $this->assertSame(
             [],
-            Rules::recordErrors($review + ['result' => Rules::RESULT_ACTIONS, 'actions' => 'Revoir le contraste'], self::TODAY)
+            Rules::recordErrors(
+                $review + ['result' => Rules::RESULT_ACTIONS, 'actions' => 'Revoir le contraste'],
+                self::TODAY
+            )
         );
 
         $change = ['kind' => Rules::KIND_CHANGE, 'record_date' => '2026-03-02', 'summary' => 'Nouveau logo'];
