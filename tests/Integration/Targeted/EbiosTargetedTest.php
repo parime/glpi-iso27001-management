@@ -141,9 +141,9 @@ final class EbiosTargetedTest extends GrcmanagerIntegrationTestCase
         ];
 
         $this->assertRefused(
-            static fn () => (new EbiosStrategicScenario())->add($fk + $links + [
+            static fn () => (new EbiosStrategicScenario())->add([
                 'name' => 'PHPUnit 1692 scenario croise', EbiosRiskSource::getForeignKeyField() => $foreignSource,
-            ]),
+            ] + $fk + $links),
             'Strategic scenario on a risk source of another study'
         );
         $strategic = new EbiosStrategicScenario();

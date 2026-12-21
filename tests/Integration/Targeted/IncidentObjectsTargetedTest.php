@@ -127,19 +127,27 @@ final class IncidentObjectsTargetedTest extends GrcmanagerIntegrationTestCase
         $incidentId = (int) $incident->getID();
 
         $this->assertFalse(
-            (new SecurityIncidentTechnique())->add([self::FK => $incidentId, 'technique' => 'T1566.001', 'tactic' => 'TA0040']),
+            (new SecurityIncidentTechnique())->add([
+                self::FK => $incidentId, 'technique' => 'T1566.001', 'tactic' => 'TA0040',
+            ]),
             'Tactic that is not one of the technique'
         );
         $before = $this->errorCount();
         $this->assertSame(0, SecurityIncidentTechnique::addFromInput($incidentId, 'T9999.999'));
         $this->assertGreaterThan($before, $this->errorCount(), 'Unknown technique reported');
 
-        $this->assertSame(1, SecurityIncidentTechnique::addFromInput($incidentId, 'T1566.001|TA0001', 'PHPUnit 1692 piece jointe'));
+        $this->assertSame(
+            1,
+            SecurityIncidentTechnique::addFromInput($incidentId, 'T1566.001|TA0001', 'PHPUnit 1692 piece jointe')
+        );
         $row = new SecurityIncidentTechnique();
         $this->assertTrue($row->getFromDBByCrit([self::FK => $incidentId]));
         $this->assertSame('TA0001', $row->fields['tactic']);
 
-        $this->assertStringContainsString('PHPUnit 1692 piece jointe', $this->tab(SecurityIncidentTechnique::class, $incident));
+        $this->assertStringContainsString(
+            'PHPUnit 1692 piece jointe',
+            $this->tab(SecurityIncidentTechnique::class, $incident)
+        );
     }
 
     public function testTeamMemberIsUniqueWithANormalisedRole(): void
@@ -166,7 +174,9 @@ final class IncidentObjectsTargetedTest extends GrcmanagerIntegrationTestCase
         // Incident hors des entités de la session : composition refusée avec un message.
         $hidden = $this->hiddenIncident('PHPUnit 1692 incident equipe cache');
         $this->assertRefused(
-            static fn () => (new SecurityIncidentTeam())->add([self::FK => (int) $hidden->getID(), 'users_id' => $userId]),
+            static fn () => (new SecurityIncidentTeam())->add([
+                self::FK => (int) $hidden->getID(), 'users_id' => $userId,
+            ]),
             'Team of an incident outside the session entities'
         );
 

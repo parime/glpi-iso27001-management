@@ -124,7 +124,10 @@ final class BusinessProcessLinksTargetedTest extends GrcmanagerIntegrationTestCa
     {
         $downstream = $this->process('PHPUnit 1692 processus aval');
         $upstream = $this->process('PHPUnit 1692 processus amont');
-        $input = [self::FK => (int) $downstream->getID(), BusinessProcessLink::UPSTREAM_FIELD => (int) $upstream->getID()];
+        $input = [
+            self::FK => (int) $downstream->getID(),
+            BusinessProcessLink::UPSTREAM_FIELD => (int) $upstream->getID(),
+        ];
 
         $this->assertRefused(
             static fn () => (new BusinessProcessLink())->add([self::FK => (int) $downstream->getID()]),
@@ -142,13 +145,18 @@ final class BusinessProcessLinksTargetedTest extends GrcmanagerIntegrationTestCa
             'Link creating a loop'
         );
 
-        $this->assertStringContainsString('PHPUnit 1692 processus amont', $this->tab(BusinessProcessLink::class, $downstream));
+        $this->assertStringContainsString(
+            'PHPUnit 1692 processus amont',
+            $this->tab(BusinessProcessLink::class, $downstream)
+        );
     }
 
     public function testRecoveryTestNeedsAMeasuredTimeAndAnItemOfTheProcess(): void
     {
         $process = $this->process('PHPUnit 1692 processus reprise');
-        $applianceId = $this->create(new Appliance(), ['name' => 'PHPUnit 1692 application reprise', 'entities_id' => 0]);
+        $applianceId = $this->create(new Appliance(), [
+            'name' => 'PHPUnit 1692 application reprise', 'entities_id' => 0,
+        ]);
         $strangerId = $this->create(new Appliance(), ['name' => 'PHPUnit 1692 application tierce', 'entities_id' => 0]);
         $this->create(new BusinessProcessItem(), [
             self::FK => (int) $process->getID(), 'itemtype' => Appliance::class, 'items_id' => $applianceId,
@@ -173,7 +181,10 @@ final class BusinessProcessLinksTargetedTest extends GrcmanagerIntegrationTestCa
         $this->assertSame(Appliance::class, $recovery->fields['itemtype']);
         $this->assertSame($applianceId, (int) $recovery->fields['items_id']);
         $this->assertSame('2026-03-10', $recovery->fields['test_date']);
-        $this->assertFalse($recovery->update(['id' => $id, 'measured_minutes' => 5]), 'A measured test is not rewritten');
+        $this->assertFalse(
+            $recovery->update(['id' => $id, 'measured_minutes' => 5]),
+            'A measured test is not rewritten'
+        );
 
         $this->assertStringContainsString(
             'PHPUnit 1692 test de reprise',
