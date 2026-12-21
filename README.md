@@ -304,6 +304,11 @@ nombre d'éléments qui attendent l'utilisateur.
 Les incidents de sécurité sont dans **Assistance**, à côté des tickets. Les droits du plugin se
 donnent à n'importe quel profil depuis l'onglet **GRC Manager** d'Administration > Profils.
 
+Le menu suit les **normes actives** (onglet **Général** de la configuration du plugin). Sans
+ISO/IEC 27001 (ISO 9001 seule, par exemple), les écrans propres au SMSI ne sont plus proposés
+(Déclaration d'applicabilité, exigences des articles 4 à 10, pack de preuves, export OSCAL, HDS) et
+les écrans communs parlent du « système de management » au lieu du SMSI.
+
 ## Registres sensibles
 
 Le registre des risques, les vulnérabilités du parc, la matrice des flux et les fuites de données
