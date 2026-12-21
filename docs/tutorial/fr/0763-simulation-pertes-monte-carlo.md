@@ -2,7 +2,7 @@
 
 La perte annuelle attendue est une moyenne : elle ne dit pas ce que coûterait une mauvaise année. La
 simulation tire au sort des milliers d'années possibles à partir de l'estimation financière des
-risques (étape {{step:0730-estimation-financiere-risques}}) ou, à défaut, de leurs pertes réelles des
+risques (étape {{step:0732-estimation-financiere-risques}}) ou, à défaut, de leurs pertes réelles des
 trois dernières années (étape {{step:0700-evenements-de-perte}}).
 
 1. Facultatif : dans Configuration > Plugins > GRC Manager, onglet **Risques**, cadre **Simulation de

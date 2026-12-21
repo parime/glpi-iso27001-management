@@ -2,7 +2,7 @@
 
 A backup profile states what is expected for a type of asset: for example, critical servers backed
 up every 24 hours, with a restore test every 6 months. The backup coverage page
-(see step {{step:0440-prove-important-assets-are-backed-up}}) then shows the assets that do not meet
+(see step {{step:0441-prove-important-assets-are-backed-up}}) then shows the assets that do not meet
 their profile. You need the right of the Asset security section and the right to read computers;
 the right to change the section to save the profiles.
 

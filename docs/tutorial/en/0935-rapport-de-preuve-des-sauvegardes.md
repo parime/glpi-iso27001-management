@@ -1,7 +1,7 @@
 ### Hand over a backup evidence report per group of business processes (controls A.8.13 and A.5.30)
 
 For an audit or a customer, the backup coverage page (see step
-{{step:0440-prove-important-assets-are-backed-up}}) produces a PDF report grouped by business process
+{{step:0441-prove-important-assets-are-backed-up}}) produces a PDF report grouped by business process
 category (see step {{step:0305-group-business-processes-by-category}}). You need the right of the
 Asset security section, read access to computers and read access to business processes (Continuity
 section). The report only holds the processes and assets of the entities you can see; it is produced

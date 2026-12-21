@@ -1,6 +1,6 @@
 ### Suivre la santé des serveurs et le journal de leur contrôleur (mesures A.7.13 et A.8.16)
 
-Une fois les contrôleurs lus ({{step:0440-review-server-management-controllers}}), chaque lecture
+Une fois les contrôleurs lus ({{step:0444-review-server-management-controllers}}), chaque lecture
 Redfish reprend aussi la santé détaillée du serveur et les derniers événements du journal du
 contrôleur. Rien n'est envoyé au serveur : uniquement des requêtes de lecture (GET) vers l'adresse
 configurée.

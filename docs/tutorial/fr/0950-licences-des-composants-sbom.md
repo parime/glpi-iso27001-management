@@ -1,6 +1,6 @@
 ### Vérifier les licences des composants de vos produits (mesure A.5.32)
 
-Un SBOM indique la licence de chaque composant (voir étape {{step:0470-sbom-and-vex-of-your-products}}).
+Un SBOM indique la licence de chaque composant (voir étape {{step:0472-sbom-and-vex-of-your-products}}).
 GRC compare ces licences aux règles de votre organisation : une licence est autorisée, à examiner ou
 interdite. Il faut le droit de modifier la configuration du plugin pour écrire les règles, et le
 droit de modifier la rubrique Sécurité du parc pour rattacher une dérogation.

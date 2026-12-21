@@ -1,7 +1,7 @@
 ### Suivre les vulnérabilités de Defender for Endpoint dans les vulnérabilités du parc (mesure A.8.8)
 
 Quand la lecture de Microsoft Defender for Endpoint est cochée (voir
-{{step:0790-workstation-compliance-intune-defender}}), ses vulnérabilités suivent le même cycle que
+{{step:0793-workstation-compliance-intune-defender}}), ses vulnérabilités suivent le même cycle que
 celles de SentinelOne et de la veille des logiciels. Rien n'est écrit chez Microsoft.
 
 1. Dans Configuration > Plugins > GRC Manager, onglet **Connecteurs**, bloc **Microsoft Entra ID et

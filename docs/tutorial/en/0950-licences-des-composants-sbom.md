@@ -1,6 +1,6 @@
 ### Check the licences of the components of your products (control A.5.32)
 
-An SBOM gives the licence of each component (see step {{step:0470-sbom-and-vex-of-your-products}}).
+An SBOM gives the licence of each component (see step {{step:0472-sbom-and-vex-of-your-products}}).
 GRC compares these licences with the rules of your organisation: a licence is allowed, to review or
 forbidden. You need the right to change the plugin configuration to write the rules, and the right
 to change the Asset security section to attach a waiver.

@@ -1,7 +1,7 @@
 ### Have a supplier answer by secure link
 
 If your suppliers can reach your GLPI, they can answer the questionnaire online, without a GLPI
-account (otherwise, see {{step:0460-supplier-answer-by-file}}).
+account (otherwise, see {{step:0461-supplier-answer-by-file}}).
 
 1. An administrator of the plugin enables **Supplier answer by secure link** in the plugin
    settings. The feature is disabled by default.
