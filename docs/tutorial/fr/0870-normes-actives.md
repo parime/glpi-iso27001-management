@@ -37,6 +37,15 @@ système de management**, la page des compétences des **fonctions du système d
 pages cite les articles 5.3 et 7.2 des normes ISO de systèmes de management au lieu d'ISO/IEC
 27001. Avec ISO/IEC 27001 active, ces écrans parlent toujours du SMSI.
 
+Les écrans des audits aussi : la grille d'audit propose les **exigences du système de management
+(articles 4 à 10)**, la page de couverture et le programme d'audit parlent des exigences et des
+processus du système de management, comme l'échantillonnage de certification et les règles de
+couverture. Le groupe qui lit les documents de tous les audits (bloc **Audits internes** de
+l'onglet **Mesures, audits et preuves** de la configuration, onglets **Équipe** et **Grille d'audit** d'un audit) s'appelle **Groupe d'accès
+à tous les audits** au lieu de **Groupe RSSI**. L'aide des pages des audits, du programme et de
+l'échantillonnage cite les articles 9.2 et 9.2.2 des normes ISO de systèmes de management et
+ISO/IEC 17021-1 au lieu d'ISO/IEC 27001 et 27006-1.
+
 Le tableau de bord suit les normes actives. ISO 9001, ISO 14001, ISO 45001, TAPA et le RGPD ont
 chacun trois cartes (non-conformités ouvertes, audits internes par statut, objectifs par statut)
 qui ne comptent que les objets rattachés à la norme ; elles sont placées sur la vue d'ensemble, une

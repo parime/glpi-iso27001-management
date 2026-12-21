@@ -13,7 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #140 : historique des téléchargements des documents de l'audit et de ses constats. #}
-<p class="text-muted">{{ __('Every download of a document of the audit or its findings, by a team member or the CISO group.', 'grcmanager') }}</p>
+<p class="text-muted">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::documentAccessesHelp') }}</p>
 {% if accesses is empty %}
   <div class="alert alert-info">{{ __('No document of this audit has been downloaded yet.', 'grcmanager') }}</div>
 {% else %}

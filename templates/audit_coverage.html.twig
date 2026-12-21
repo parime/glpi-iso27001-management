@@ -24,7 +24,7 @@
       </div>
       <div class="card-body">
          <p class="text-muted small">
-            <i class="ti ti-info-circle me-1"></i>{{ __('The audit programme must cover the whole ISMS over the certification cycle. For each ISMS requirement and each applicable control, this page shows the last internal audit that gave it a result in its audit checklist, and lists first those never audited over the period. Cancelled audits and lines left "Not audited" do not count; the date is the actual date of the audit, otherwise its planned date.', 'grcmanager') }}
+            <i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditCoverageHelp') }}
          </p>
          <form method="get" class="d-flex flex-wrap align-items-center gap-2 mb-3" id="grc-coverage-period">
             <label class="form-label mb-0" for="grc-coverage-years">{{ __('Period', 'grcmanager') }}</label>
@@ -64,7 +64,7 @@
          {% endif %}
 
          {% if coverage.rows is empty %}
-            <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No ISMS requirement nor applicable control to show.', 'grcmanager') }}</div>
+            <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditCoverageEmpty') }}</div>
          {% else %}
          <div class="table-responsive">
          <table class="table table-sm table-vcenter table-hover" id="grc-coverage-list">

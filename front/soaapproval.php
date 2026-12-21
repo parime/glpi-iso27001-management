@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 
 // Issue #1531 : page propre à ISO 27001, refusée avec un message clair tant que la norme n'est pas active.
@@ -181,7 +182,7 @@ $canRequest = (bool) \GlpiPlugin\Grcmanager\SoaVersion::canUpdate();
     'history'        => $history,
     'can_request'    => $canRequest,
     'approver_dropdown' => $canRequest ? \GlpiPlugin\Grcmanager\SoaVersion::approverDropdown() : '',
-    'csrf_token'     => Session::getNewCSRFToken(),
+    'csrf_token'     => Csrf::token(),
     'soa_url'        => \GlpiPlugin\Grcmanager\Control::getSearchURL(),
 ]);
 

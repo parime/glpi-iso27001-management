@@ -20,6 +20,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use Dropdown;
 use Entity;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Services\Control\ControlCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 use GlpiPlugin\Grcmanager\Services\Maturity\MaturityScore;
@@ -435,7 +436,7 @@ final class EntityPerimeter
             'inherited'  => $soa !== $active,
             'can_create' => $canCreate,
             'form_url'   => Control::getFormURL(),
-            'csrf_token' => $canCreate ? Session::getNewCSRFToken() : '',
+            'csrf_token' => $canCreate ? Csrf::token() : '',
         ];
     }
 

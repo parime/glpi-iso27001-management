@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d MB at most. Import the full report of the repository each time: a finding missing from the report is considered corrected."
+msgstr "Maksymalnie %d MB. Za każdym razem importuj pełny raport repozytorium: ustalenie nieobecne w raporcie uznaje się za poprawione."
+
+msgid "Absent from the previous report of this tool"
+msgstr "Nieobecne w poprzednim raporcie tego narzędzia"
+
+msgid "Already present in a previous report of this tool"
+msgstr "Obecne już w poprzednim raporcie tego narzędzia"
+
+msgid "Analysis date"
+msgstr "Data analizy"
+
+msgid "Appeared on"
+msgstr "Pojawiło się"
+
+msgid "Applications analysed: %d"
+msgstr "Przeanalizowane aplikacje: %d"
+
+msgid "Choose an application you can see."
+msgstr "Wybierz aplikację, którą możesz zobaczyć."
+
+msgid "Choose the analysed application"
+msgstr "Wybierz analizowaną aplikację"
+
+msgid "Corrected"
+msgstr "Poprawione"
+
+msgid "Corrected in the last 90 days: %d"
+msgstr "Poprawione w ciągu ostatnich 90 dni: %d"
+
+msgid "Corrected on"
+msgstr "Poprawiono"
+
+msgid "Delete all the imported reports and findings of this tool for this application?"
+msgstr "Usunąć wszystkie zaimportowane raporty i ustalenia tego narzędzia dla tej aplikacji?"
+
+msgid "Delete the results of this tool for this application"
+msgstr "Usuń wyniki tego narzędzia dla tej aplikacji"
+
+msgid "Findings past their deadline: %d"
+msgstr "Ustalenia po terminie: %d"
+
+msgid "Import the report"
+msgstr "Importuj raport"
+
+msgid "Import the report of an analysis of your infrastructure files (Terraform, CloudFormation, Kubernetes, Dockerfile...) for an application. Each new report of the same tool is compared with the previous one: a finding appears, stays present or is marked corrected when it is no longer in the report. GLPI runs no analysis and keeps no part of your code: only the rule, the file, the line and the resource concerned."
+msgstr "Zaimportuj raport z analizy plików infrastruktury (Terraform, CloudFormation, Kubernetes, Dockerfile...) dla aplikacji. Każdy nowy raport tego samego narzędzia jest porównywany z poprzednim: ustalenie się pojawia, pozostaje albo zostaje oznaczone jako poprawione, gdy nie ma go już w raporcie. GLPI nie uruchamia żadnej analizy i nie przechowuje żadnej części kodu: tylko regułę, plik, wiersz i dotyczący zasób."
+
+msgid "Infrastructure as code"
+msgstr "Infrastruktura jako kod"
+
+msgid "Infrastructure as code analyses"
+msgstr "Analizy infrastruktury jako kodu"
+
+msgid "Infrastructure as code analyses (Checkov, KICS, Trivy)"
+msgstr "Analizy infrastruktury jako kodu (Checkov, KICS, Trivy)"
+
+msgid "Infrastructure as code results deleted."
+msgstr "Usunięto wyniki infrastruktury jako kodu."
+
+msgid "Last report imported on %s"
+msgstr "Ostatni raport zaimportowano %s"
+
+msgid "No application in your entities: an analysis report is always imported for an application."
+msgstr "Brak aplikacji w Twoich jednostkach: raport z analizy jest zawsze importowany dla aplikacji."
+
+msgid "No infrastructure as code report imported yet."
+msgstr "Nie zaimportowano jeszcze żadnego raportu infrastruktury jako kodu."
+
+msgid "Only the first findings were kept"
+msgstr "Zachowano tylko pierwsze ustalenia"
+
+msgid "Open findings: %1$d, including %2$d critical or high"
+msgstr "Otwarte ustalenia: %1$d, w tym %2$d krytycznych lub wysokich"
+
+msgid "Open infrastructure as code findings: %d"
+msgstr "Otwarte ustalenia infrastruktury jako kodu: %d"
+
+msgid "Open the documentation of the rule"
+msgstr "Otwórz dokumentację reguły"
+
+msgid "Recently corrected findings"
+msgstr "Ostatnio poprawione ustalenia"
+
+msgid "Report file (.json or .sarif)"
+msgstr "Plik raportu (.json lub .sarif)"
+
+msgid "Report imported: %1$d finding(s), %2$d appeared, %3$d still present, %4$d corrected."
+msgstr "Zaimportowano raport: ustalenia: %1$d, nowe: %2$d, nadal obecne: %3$d, poprawione: %4$d."
+
+msgid "The report holds more than %d findings: only the first ones were kept."
+msgstr "Raport zawiera więcej niż %d ustaleń: zachowano tylko pierwsze."
+
+msgid "You can also import the report of an infrastructure as code analysis below."
+msgstr "Poniżej możesz też zaimportować raport z analizy infrastruktury jako kodu."
+
+msgid "Misconfiguration found in an infrastructure as code file (Terraform, CloudFormation, Kubernetes...) by an imported analysis report"
+msgstr "Błąd konfiguracji wykryty w pliku infrastruktury jako kodu (Terraform, CloudFormation, Kubernetes...) przez zaimportowany raport z analizy"
+
+msgid "Format not recognised: send a SARIF 2.1.0 report (Checkov: -o sarif; KICS: --report-formats sarif; Trivy: --format sarif), the JSON report of KICS or the JSON report of Trivy (--format json)."
+msgstr "Nierozpoznany format: wyślij raport SARIF 2.1.0 (Checkov: -o sarif; KICS: --report-formats sarif; Trivy: --format sarif), raport JSON z KICS lub raport JSON z Trivy (--format json)."
+
+msgid "This report has already been imported for this application: nothing changed."
+msgstr "Ten raport został już zaimportowany dla tej aplikacji: nic się nie zmieniło."
+
+msgid "This report is older than the last one imported for this application and this tool: it was not imported, so that corrected findings are not reopened."
+msgstr "Ten raport jest starszy niż ostatni zaimportowany dla tej aplikacji i tego narzędzia: nie został zaimportowany, aby nie otwierać ponownie poprawionych ustaleń."
