@@ -22,14 +22,14 @@
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-      <label class="form-label" for="grc-controltest-ciso">{{ __('Also remind the CISO group', 'grcmanager') }}</label>
+      <label class="form-label" for="grc-controltest-ciso">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::testReminderGroup') }}</label>
       <select class="form-select" id="grc-controltest-ciso" name="controltest_reminder_ciso" {{ can_edit_config ? '' : 'disabled' }}>
         {% for key, label in controltest_ciso_modes %}
           <option value="{{ key }}" {{ key == controltest_ciso_mode ? 'selected' }}>{{ label }}</option>
         {% endfor %}
       </select>
       {% if ciso_groups_id <= 0 %}
-        <div class="form-hint">{{ __('No CISO group is set (ISMS roles, People and policies tab, or Configuration GLPI Auto): only the test plan owner is reminded.', 'grcmanager') }}</div>
+        <div class="form-hint">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::testReminderNoGroup') }}</div>
       {% endif %}
       <div class="form-hint">
         {{ controltest_cga_branding ? __('E-mail colour taken from the notification branding of Configuration GLPI Auto:', 'grcmanager') : __('E-mail colour:', 'grcmanager') }}

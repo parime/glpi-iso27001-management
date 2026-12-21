@@ -21,7 +21,7 @@
       <p class="mb-1">{{ __('An automated test checks this control every day with a risk indicator (KRI): a GLPI saved search, data from a connector or a value entered by hand. Each day, the result (passed or failed) is kept below as evidence that the control is monitored.', 'grcmanager') }}</p>
       <p class="mb-1">
         {% if escalation_days > 0 %}
-          {{ __('When a test fails, the owner of the test plan is warned; if it still fails after %d days, the CISO group is warned too.', 'grcmanager')|format(escalation_days) }}
+          {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::autoTestTabHelp')|format(escalation_days) }}
         {% else %}
           {{ __('When a test fails, the owner of the test plan is warned.', 'grcmanager') }}
         {% endif %}
@@ -46,7 +46,7 @@
           <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1" aria-hidden="true"></i>{{ __('Paused', 'grcmanager') }}</span>
         {% endif %}
         {% if test.escalated %}
-          <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Escalated to the CISO group', 'grcmanager') }}</span>
+          <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::autoTestEscalated') }}</span>
         {% endif %}
       </div>
       <div class="card-body">

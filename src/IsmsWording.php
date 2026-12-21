@@ -142,6 +142,232 @@ final class IsmsWording
         );
     }
 
+    // ------------------------------------------------------------------ Lot 3 : pilotage.
+
+    /**
+     * Noms par défaut du tableau de bord de GRC Manager : celui du SMSI, puis le nom neutre.
+     *
+     * @return array{0: string, 1: string}
+     */
+    public static function dashboardNames(): array
+    {
+        return [
+            __('GRC Manager - ISMS overview', 'grcmanager'),
+            __('GRC Manager - Overview', 'grcmanager'),
+        ];
+    }
+
+    /** Nom par défaut du tableau de bord de GRC Manager. */
+    public static function dashboardName(): string
+    {
+        return self::pick(...self::dashboardNames());
+    }
+
+    /** Carte des écarts de cohérence (nom proposé dans la liste des cartes). */
+    public static function consistencyGapsCard(): string
+    {
+        return self::pick(
+            __('ISMS consistency gaps', 'grcmanager'),
+            __('Management system consistency gaps', 'grcmanager')
+        );
+    }
+
+    /** Libellé du nombre d'écarts de cohérence (carte et dossier de revue de direction). */
+    public static function consistencyGapsLabel(): string
+    {
+        return self::pick(
+            __('ISMS consistency gaps to fix before the audit', 'grcmanager'),
+            __('Management system consistency gaps to fix before the audit', 'grcmanager')
+        );
+    }
+
+    /** Carte des objectifs par statut. */
+    public static function objectivesByStatus(): string
+    {
+        return self::pick(
+            __('ISMS objectives by status', 'grcmanager'),
+            __('Management system objectives by status', 'grcmanager')
+        );
+    }
+
+    /** Nom de la page des contrôles de cohérence. */
+    public static function consistencyChecks(): string
+    {
+        return self::pick(
+            __('ISMS consistency checks', 'grcmanager'),
+            __('Management system consistency checks', 'grcmanager')
+        );
+    }
+
+    /** Titre du rapport PDF des contrôles de cohérence. */
+    public static function consistencyReportTitle(): string
+    {
+        return self::pick(
+            __('ISMS consistency checks: audit readiness', 'grcmanager'),
+            __('Management system consistency checks: audit readiness', 'grcmanager')
+        );
+    }
+
+    /** Composante « mesures mises en œuvre » du score de maturité. */
+    public static function maturityControls(): string
+    {
+        return self::pick(
+            __('Annex A controls implemented (SoA)', 'grcmanager'),
+            __('Applicable controls implemented', 'grcmanager')
+        );
+    }
+
+    /** Composante « exigences des articles 4 à 10 » du score de maturité. */
+    public static function maturityRequirements(): string
+    {
+        return self::pick(
+            __('ISMS requirements (clauses 4 to 10) met', 'grcmanager'),
+            __('Management system requirements (clauses 4 to 10) met', 'grcmanager')
+        );
+    }
+
+    /** Titre du graphique de la mise en œuvre par thème (page de la maturité). */
+    public static function maturityThemes(): string
+    {
+        return self::pick(
+            __('Annex A implementation by theme', 'grcmanager'),
+            __('Control implementation by theme', 'grcmanager')
+        );
+    }
+
+    /** Graphique par thème vide (page de la maturité). */
+    public static function maturityNoTheme(): string
+    {
+        return self::pick(
+            __('No control declared applicable in the SoA.', 'grcmanager'),
+            __('No applicable control.', 'grcmanager')
+        );
+    }
+
+    /** Colonne « effet » des enjeux du rapport du contexte. */
+    public static function contextEffect(): string
+    {
+        return self::pick(
+            __('Effect on the ISMS', 'grcmanager'),
+            __('Effect on the management system', 'grcmanager')
+        );
+    }
+
+    /** Colonne « liens » du rapport du contexte. */
+    public static function contextLinks(): string
+    {
+        return self::pick(
+            __('Links with the ISMS', 'grcmanager'),
+            __('Links with the management system', 'grcmanager')
+        );
+    }
+
+    /** Colonne « exigences retenues » des parties intéressées du rapport du contexte. */
+    public static function contextRequirements(): string
+    {
+        return self::pick(
+            __('Requirements retained by the ISMS', 'grcmanager'),
+            __('Requirements retained by the management system', 'grcmanager')
+        );
+    }
+
+    /** Étape « droits d'un profil » de la liste de démarrage. */
+    public static function startProfilesHelp(): string
+    {
+        return self::pick(
+            __(
+                'After installation, only the Super-Admin profile can use the plugin. Open a profile, then its '
+                    . 'GRC Manager tab, to give the rights to the people who work on the ISMS.',
+                'grcmanager'
+            ),
+            __(
+                'After installation, only the Super-Admin profile can use the plugin. Open a profile, then its '
+                    . 'GRC Manager tab, to give the rights to the people who work on the management system.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Réglage « prévenir aussi le groupe RSSI » des rappels des tests d'efficacité. */
+    public static function testReminderGroup(): string
+    {
+        return self::pick(
+            __('Also remind the CISO group', 'grcmanager'),
+            __('Also remind the group with access to all audits', 'grcmanager')
+        );
+    }
+
+    /** Aucun groupe RSSI : seul le responsable du plan de test est prévenu. */
+    public static function testReminderNoGroup(): string
+    {
+        return self::pick(
+            __(
+                'No CISO group is set (ISMS roles, People and policies tab, or Configuration GLPI Auto): only the '
+                    . 'test plan owner is reminded.',
+                'grcmanager'
+            ),
+            __(
+                'No group with access to all audits is set (management system roles, People and policies tab, or '
+                    . 'Configuration GLPI Auto): only the test plan owner is reminded.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Aide du bloc des tests automatisés (configuration). */
+    public static function autoTestHelp(): string
+    {
+        return self::pick(
+            __(
+                'Automated tests are added on each control ("Automated tests" tab). When a test fails, the owner '
+                    . 'of its test plan is warned at once; if it is still failing after the number of days below, '
+                    . 'the CISO group is warned too. 0 never warns the CISO group.',
+                'grcmanager'
+            ),
+            __(
+                'Automated tests are added on each control ("Automated tests" tab). When a test fails, the owner '
+                    . 'of its test plan is warned at once; if it is still failing after the number of days below, '
+                    . 'the group with access to all audits is warned too. 0 never warns this group.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Délai d'escalade des tests automatisés (configuration). */
+    public static function autoTestEscalation(): string
+    {
+        return self::pick(
+            __('Escalate to the CISO group after (days of failure)', 'grcmanager'),
+            __('Escalate to the group with access to all audits after (days of failure)', 'grcmanager')
+        );
+    }
+
+    /** Aide de l'onglet des tests automatisés d'une mesure (%d : jours). */
+    public static function autoTestTabHelp(): string
+    {
+        return self::pick(
+            __(
+                'When a test fails, the owner of the test plan is warned; if it still fails after %d days, the CISO '
+                    . 'group is warned too.',
+                'grcmanager'
+            ),
+            __(
+                'When a test fails, the owner of the test plan is warned; if it still fails after %d days, the group '
+                    . 'with access to all audits is warned too.',
+                'grcmanager'
+            )
+        );
+    }
+
+    /** Pastille d'un test automatisé escaladé. */
+    public static function autoTestEscalated(): string
+    {
+        return self::pick(
+            __('Escalated to the CISO group', 'grcmanager'),
+            __('Escalated to the group with access to all audits', 'grcmanager')
+        );
+    }
+
     // Issue #1567, lot 2 : audits (programme, couverture, grille, échantillonnage, groupe des audits).
 
     /** Type de ligne de la grille d'audit et critère des règles de couverture. */
