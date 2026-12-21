@@ -27,7 +27,8 @@ the labels specific to the ISMS become neutral: the common right is called **Gov
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
 Risks, controls, audits, nonconformities and documents stay available. The controls section is then
 called **Security controls**: the header of the list no longer cites the Statement of Applicability
-and the **Management approval** button is no longer shown.
+and the **Management approval** button is no longer shown. **My GRC space** and the e-mail digest
+no longer offer to approve a pending version of the SoA.
 
 The organisation screens follow the same rule: the **ISMS roles** block of the **People and
 policies** tab becomes **Management system roles**, the responsibility matrix (page, PDF, archive
