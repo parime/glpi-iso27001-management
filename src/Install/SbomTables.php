@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use GlpiPlugin\Grcmanager\Services\Sbom\SbomParser;
+use GlpiPlugin\Grcmanager\Services\Sbom\VexRules;
 use Migration;
 
 /**
@@ -165,8 +167,32 @@ final class SbomTables implements FeatureTables
                     'after' => 'product_version', 'comment' => 'Fournisseur : produit vise, vide pour tous',
                 ]);
             }
+            // Issue #1679 : origine de la déclaration et date du document, pour qu'un réimport de
+            // nomenclature n'écrase plus un VEX reçu à part.
+            if (!$DB->fieldExists(self::VEX, 'origin')) {
+                $migration->addField(self::VEX, 'origin', "varchar(8) NOT NULL DEFAULT ''", [
+                    'after' => 'source', 'comment' => 'sbom, vex ou manual',
+                ]);
+            }
+            if (!$DB->fieldExists(self::VEX, 'document_date')) {
+                $migration->addField(self::VEX, 'document_date', 'timestamp', [
+                    'after' => 'origin', 'null' => true, 'comment' => 'Date du document, UTC',
+                ]);
+            }
             $migration->addKey(self::VEX, 'suppliers_id');
             $migration->migrationOneTable(self::VEX);
+            // Déclarations déjà enregistrées : origine déduite du format (OpenVEX et CSAF ne viennent que
+            // d'un import VEX ; CycloneDX est compté comme analyse de nomenclature). Rejouable : seules
+            // les lignes sans origine sont touchées.
+            foreach (
+                [
+                    VexRules::ORIGIN_MANUAL => [VexRules::SOURCE_MANUAL],
+                    VexRules::ORIGIN_VEX    => [SbomParser::FORMAT_OPENVEX, SbomParser::FORMAT_CSAF],
+                ] as $origin => $sources
+            ) {
+                $DB->update(self::VEX, ['origin' => $origin], ['origin' => '', 'source' => $sources]);
+            }
+            $DB->update(self::VEX, ['origin' => VexRules::ORIGIN_SBOM], ['origin' => '']);
         }
     }
 

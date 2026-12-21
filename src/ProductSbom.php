@@ -142,6 +142,7 @@ final class ProductSbom extends CommonGLPI
             if ($item->isNewItem() || !self::canViewSupplier() || !$item->canViewItem()) {
                 return false;
             }
+            PageHelp::show('suppliersbom');
             TemplateRenderer::getInstance()->display(
                 '@grcmanager/product_sbom_tab.html.twig',
                 self::supplierTabData($item)
@@ -613,13 +614,16 @@ final class ProductSbom extends CommonGLPI
      * Importe une nomenclature pour une version de l'application ; les déclarations VEX qu'elle
      * contient (CycloneDX avec analyse) sont enregistrées aussi.
      *
-     * @return array{error: string, id: int, components: int, vulnerabilities: int, statements: int}
+     * @return array{error: string, id: int, components: int, vulnerabilities: int, statements: int,
+     *     kept: int}
      */
     public static function importSbom(int $appliancesId, string $version, string $content, string $fileName): array
     {
         global $DB;
 
-        $result = ['error' => '', 'id' => 0, 'components' => 0, 'vulnerabilities' => 0, 'statements' => 0];
+        $result = [
+            'error' => '', 'id' => 0, 'components' => 0, 'vulnerabilities' => 0, 'statements' => 0, 'kept' => 0,
+        ];
         $version = SbomParser::text($version, 100);
         if ($version === '') {
             return ['error' => 'version'] + $result;
@@ -630,16 +634,18 @@ final class ProductSbom extends CommonGLPI
         }
         $sbomsId = self::storeSbom(['appliances_id' => $appliancesId], $version, $parsed, $fileName);
         $stored = self::storeContent($sbomsId, $parsed);
-        $statements = self::saveStatements(
+        [$statements, $kept] = self::saveStatements(
             ['appliances_id' => $appliancesId],
             $version,
             $parsed['vulnerabilities'],
-            $parsed['format']
+            $parsed['format'],
+            VexRules::ORIGIN_SBOM,
+            $parsed['date']
         );
 
         return [
             'error' => '', 'id' => $sbomsId, 'components' => count($parsed['components']),
-            'vulnerabilities' => $stored, 'statements' => $statements,
+            'vulnerabilities' => $stored, 'statements' => $statements, 'kept' => $kept,
         ];
     }
 
@@ -708,37 +714,45 @@ final class ProductSbom extends CommonGLPI
      * Importe un document VEX (CycloneDX ou OpenVEX) pour une version de l'application (vide :
      * toutes les versions).
      *
-     * @return array{error: string, statements: int}
+     * @return array{error: string, statements: int, kept: int}
      */
     public static function importVex(int $appliancesId, string $version, string $content): array
     {
         $parsed = SbomParser::parseVex($content);
         if ($parsed['error'] !== '') {
-            return ['error' => $parsed['error'], 'statements' => 0];
+            return ['error' => $parsed['error'], 'statements' => 0, 'kept' => 0];
         }
 
-        return [
-            'error'      => '',
-            'statements' => self::saveStatements(
-                ['appliances_id' => $appliancesId],
-                SbomParser::text($version, 100),
-                $parsed['vulnerabilities'],
-                $parsed['format']
-            ),
-        ];
+        [$statements, $kept] = self::saveStatements(
+            ['appliances_id' => $appliancesId],
+            SbomParser::text($version, 100),
+            $parsed['vulnerabilities'],
+            $parsed['format'],
+            VexRules::ORIGIN_VEX,
+            $parsed['date']
+        );
+
+        return ['error' => '', 'statements' => $statements, 'kept' => $kept];
     }
 
     /**
+     * Déclarations d'un document importé ; origin (VexRules::ORIGIN_*) et date du document décident
+     * si chacune remplace celle déjà enregistrée (issue #1679).
+     *
      * @param array<string, int|string> $owner appliances_id, ou suppliers_id et product_key
      * @param list<array<string, mixed>> $vulnerabilities
+     * @return array{0: int, 1: int} déclarations enregistrées, et déclarations en place gardées
      */
     private static function saveStatements(
         array $owner,
         string $version,
         array $vulnerabilities,
-        string $source
-    ): int {
+        string $source,
+        string $origin,
+        string $documentDate
+    ): array {
         $count = 0;
+        $kept = 0;
         $supplier = (int) ($owner[self::OWNER_SUPPLIER] ?? 0) > 0;
         foreach ($vulnerabilities as $vulnerability) {
             if ((string) $vulnerability['status'] === '') {
@@ -748,7 +762,7 @@ final class ProductSbom extends CommonGLPI
             $statementVersion = $version === '' && $supplier ? (string) ($vulnerability['version'] ?? '') : $version;
             $components = $vulnerability['components'] === [] ? [''] : $vulnerability['components'];
             foreach ($components as $component) {
-                self::upsertStatement($owner, [
+                $saved = self::upsertStatement($owner, [
                     'product_version'  => $statementVersion,
                     'vulnerability_id' => (string) $vulnerability['id'],
                     'component'        => (string) $component,
@@ -756,12 +770,15 @@ final class ProductSbom extends CommonGLPI
                     'justification'    => (string) $vulnerability['justification'],
                     'detail'           => (string) $vulnerability['detail'],
                     'source'           => $source,
+                    'origin'           => $origin,
+                    'document_date'    => $documentDate,
                 ]);
-                $count++;
+                $count += $saved ? 1 : 0;
+                $kept += $saved ? 0 : 1;
             }
         }
 
-        return $count;
+        return [$count, $kept];
     }
 
     /**
@@ -795,19 +812,23 @@ final class ProductSbom extends CommonGLPI
             'justification'    => $justification,
             'detail'           => $detail,
             'source'           => VexRules::SOURCE_MANUAL,
+            'origin'           => VexRules::ORIGIN_MANUAL,
+            'document_date'    => self::now(),
         ]);
 
         return '';
     }
 
     /**
-     * Une seule déclaration par application, version, vulnérabilité et composant : la nouvelle
-     * remplace l'ancienne.
+     * Une seule déclaration par application, version, vulnérabilité et composant. Issue #1679 : la
+     * nouvelle ne remplace l'ancienne que si VexRules::replaces() le permet (un VEX importé à part
+     * l'emporte sur l'analyse d'une nomenclature, puis la date du document décide).
      *
      * @param array<string, int|string> $owner appliances_id, ou suppliers_id et product_key
      * @param array<string, string> $fields
+     * @return bool enregistrée (false : la déclaration en place est gardée)
      */
-    private static function upsertStatement(array $owner, array $fields): void
+    private static function upsertStatement(array $owner, array $fields): bool
     {
         global $DB;
 
@@ -815,15 +836,31 @@ final class ProductSbom extends CommonGLPI
             $fields,
             array_flip(['product_version', 'vulnerability_id', 'component'])
         );
-        $values = $fields + ['users_id' => (int) Session::getLoginUserID(), 'date_mod' => self::now()];
+        $documentDate = $fields['document_date'] ?? '';
+        $values = ['document_date' => $documentDate !== '' ? $documentDate : null] + $fields + [
+            'users_id' => (int) Session::getLoginUserID(), 'date_mod' => self::now(),
+        ];
         $existing = $DB->request([
-            'SELECT' => 'id', 'FROM' => SbomTables::VEX, 'WHERE' => $key, 'LIMIT' => 1,
+            'SELECT' => ['id', 'origin', 'document_date'], 'FROM' => SbomTables::VEX, 'WHERE' => $key, 'LIMIT' => 1,
         ])->current();
-        if ($existing !== null) {
-            $DB->update(SbomTables::VEX, $values, ['id' => (int) $existing['id']]);
-        } else {
+        if ($existing === null) {
             $DB->insert(SbomTables::VEX, $key + $values);
+
+            return true;
         }
+        if (
+            !VexRules::replaces(
+                (string) $existing['origin'],
+                (string) ($existing['document_date'] ?? ''),
+                $fields['origin'] ?? '',
+                $documentDate
+            )
+        ) {
+            return false;
+        }
+        $DB->update(SbomTables::VEX, $values, ['id' => (int) $existing['id']]);
+
+        return true;
     }
 
     /** Application d'une nomenclature (0 si inconnue). */
@@ -918,7 +955,7 @@ final class ProductSbom extends CommonGLPI
      * rapprochement ne trouve rien de sûr.
      *
      * @return array{error: string, id: int, components: int, vulnerabilities: int, statements: int,
-     *     match: string, replaced: bool}
+     *     kept: int, match: string, replaced: bool}
      */
     public static function importSupplierSbom(
         int $suppliersId,
@@ -930,7 +967,7 @@ final class ProductSbom extends CommonGLPI
 
         $result = [
             'error' => '', 'id' => 0, 'components' => 0, 'vulnerabilities' => 0, 'statements' => 0,
-            'match' => '', 'replaced' => false,
+            'kept' => 0, 'match' => '', 'replaced' => false,
         ];
         $parsed = SbomParser::parseSbom($content);
         if ($parsed['error'] !== '') {
@@ -975,16 +1012,19 @@ final class ProductSbom extends CommonGLPI
             'match_method'        => $match['method'],
         ], $version, $parsed, $fileName);
         $stored = self::storeContent($sbomsId, $parsed);
-        $statements = self::saveStatements(
+        [$statements, $kept] = self::saveStatements(
             [self::OWNER_SUPPLIER => $suppliersId, 'product_key' => $key],
             $version,
             $parsed['vulnerabilities'],
-            $parsed['format']
+            $parsed['format'],
+            VexRules::ORIGIN_SBOM,
+            $parsed['date']
         );
 
         return [
             'error' => '', 'id' => $sbomsId, 'components' => count($parsed['components']),
-            'vulnerabilities' => $stored, 'statements' => $statements, 'match' => $match['status'],
+            'vulnerabilities' => $stored, 'statements' => $statements, 'kept' => $kept,
+            'match' => $match['status'],
         ] + $result;
     }
 
@@ -992,7 +1032,7 @@ final class ProductSbom extends CommonGLPI
      * Document VEX d'un fournisseur (CycloneDX VEX, OpenVEX ou CSAF VEX), pour l'un de ses produits
      * (clé d'identité, vide : tous) ; sans version saisie, celle que le document donne au produit.
      *
-     * @return array{error: string, statements: int}
+     * @return array{error: string, statements: int, kept: int}
      */
     public static function importSupplierVex(
         int $suppliersId,
@@ -1002,18 +1042,19 @@ final class ProductSbom extends CommonGLPI
     ): array {
         $parsed = SbomParser::parseVex($content);
         if ($parsed['error'] !== '') {
-            return ['error' => $parsed['error'], 'statements' => 0];
+            return ['error' => $parsed['error'], 'statements' => 0, 'kept' => 0];
         }
 
-        return [
-            'error'      => '',
-            'statements' => self::saveStatements(
-                [self::OWNER_SUPPLIER => $suppliersId, 'product_key' => SbomParser::text($productKey, 255)],
-                SbomParser::text($version, 100),
-                $parsed['vulnerabilities'],
-                $parsed['format']
-            ),
-        ];
+        [$statements, $kept] = self::saveStatements(
+            [self::OWNER_SUPPLIER => $suppliersId, 'product_key' => SbomParser::text($productKey, 255)],
+            SbomParser::text($version, 100),
+            $parsed['vulnerabilities'],
+            $parsed['format'],
+            VexRules::ORIGIN_VEX,
+            $parsed['date']
+        );
+
+        return ['error' => '', 'statements' => $statements, 'kept' => $kept];
     }
 
     /**
@@ -1158,7 +1199,7 @@ final class ProductSbom extends CommonGLPI
     /**
      * @return array{0: string, 1: int}
      */
-    private static function ownerOf(string $table, int $id): array
+    public static function ownerOf(string $table, int $id): array
     {
         global $DB;
 
@@ -1186,6 +1227,9 @@ final class ProductSbom extends CommonGLPI
         $statements = self::statements($suppliersId, self::OWNER_SUPPLIER);
         $canEdit = self::canEditSupplier();
         $canSeeSoftware = (bool) Software::canView();
+        // Issue #1679 : mêmes règles de licence (#1446) que pour les nomenclatures d'une application.
+        $licensePolicy = SbomLicense::getPolicy();
+        $waiverLinks = SbomLicense::waiverLinks($suppliersId, self::OWNER_SUPPLIER);
         // Produits du fournisseur (clé d'identité vers nom), pour le VEX et la liste des déclarations.
         $products = [];
         $sboms = [];
@@ -1195,6 +1239,7 @@ final class ProductSbom extends CommonGLPI
                 $findings = self::findings($sbom, $components, $statements);
                 $sbom['findings'] = $findings;
                 $sbom['indicators'] = VexRules::indicators($findings);
+                $sbom['license'] = SbomLicense::forSbom($components, $waiverLinks, $licensePolicy);
                 $sbom['listed_components'] = array_slice($components, 0, self::LISTED_COMPONENTS);
             }
             $sbom['date'] = Html::convDateTime((string) $sbom['date_creation']);
@@ -1275,6 +1320,11 @@ final class ProductSbom extends CommonGLPI
             'listed'          => self::LISTED_COMPONENTS,
             'register_url'    => '',
             'dtrack'          => null,
+            'license'         => SbomLicense::labels() + [
+                'links'    => $waiverLinks,
+                'waivers'  => $canEdit ? SbomLicense::availableWaivers() : [],
+                'new_url'  => Waiver::canCreate() ? Waiver::getFormURL() : '',
+            ],
         ];
     }
 
