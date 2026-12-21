@@ -169,6 +169,17 @@ final class FrameworkMappingCsv
     }
 
     /**
+     * Code saisi ramené à sa forme officielle (« gv.rm-01 » donne « GV.RM-01 ») ; inconnu ou
+     * référentiel sans liste connue : le code tel qu'écrit.
+     *
+     * @param list<string>|null $codes
+     */
+    public static function canonicalCode(string $code, ?array $codes): string
+    {
+        return self::canonical($code, self::index($codes)) ?? $code;
+    }
+
+    /**
      * Code officiel ; référentiel sans liste connue : le code tel qu'écrit. « 5.1 » et « a.5.1 »
      * sont reconnus pour « A.5.1 » quand la liste ne connaît que la seconde forme (Annexe A).
      *

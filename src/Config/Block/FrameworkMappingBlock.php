@@ -307,6 +307,7 @@ final class FrameworkMappingBlock extends ConfigBlock
         if ($framework === '' || $code === '') {
             return ['framework' => $framework, 'code' => $code, 'searched' => false, 'results' => []];
         }
+        $code    = FrameworkMappingCsv::canonicalCode($code, FrameworkCodes::codes($framework));
         $results = [];
         foreach (FrameworkMapping::correspondences($framework, $code) as $match) {
             $titles = FrameworkCodes::titles($match['framework']) ?? [];

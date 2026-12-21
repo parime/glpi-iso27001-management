@@ -141,4 +141,12 @@ final class FrameworkMappingCsvTest extends TestCase
         $this->assertCount(FrameworkMappingCsv::MAX_ROWS, $parsed['rows']);
         $this->assertSame([FrameworkMappingCsv::ERROR_TOO_MANY_ROWS], array_column($parsed['errors'], 'reason'));
     }
+
+    public function testCanonicalCodeRestoresTheOfficialSpelling(): void
+    {
+        $this->assertSame('GV.RM-01', FrameworkMappingCsv::canonicalCode('gv.rm-01', ['GV.RM-01']));
+        $this->assertSame('A.5.1', FrameworkMappingCsv::canonicalCode('5.1', ['A.5.1']));
+        $this->assertSame('XX-9', FrameworkMappingCsv::canonicalCode('XX-9', ['GV.RM-01']));
+        $this->assertSame('libre', FrameworkMappingCsv::canonicalCode('libre', null));
+    }
 }
