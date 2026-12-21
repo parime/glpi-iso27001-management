@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Threat analysis"
+msgstr "Threat analysis"
+
+msgid "Spoofing"
+msgstr "Spoofing"
+
+msgid "Tampering"
+msgstr "Tampering"
+
+msgid "Repudiation"
+msgstr "Repudiation"
+
+msgid "Information disclosure"
+msgstr "Information disclosure"
+
+msgid "Denial of service"
+msgstr "Denial of service"
+
+msgid "Elevation of privilege"
+msgstr "Elevation of privilege"
+
+msgid "To be treated"
+msgstr "To be treated"
+
+msgid "Measure planned"
+msgstr "Measure planned"
+
+msgid "Measure in place"
+msgstr "Measure in place"
+
+msgid "Give the component or data flow concerned by the threat."
+msgstr "Give the component or data flow concerned by the threat."
+
+msgid "Choose the STRIDE category of the threat."
+msgstr "Choose the STRIDE category of the threat."
+
+msgid "Describe the threat."
+msgstr "Describe the threat."
+
+msgid "Describe the measure in place for this threat."
+msgstr "Describe the measure in place for this threat."
+
+msgid "This threat does not belong to the application."
+msgstr "This threat does not belong to the application."
+
+msgid "Threat analysis of the applications (STRIDE)"
+msgstr "Threat analysis of the applications (STRIDE)"
+
+msgid "Threat added."
+msgstr "Threat added."
+
+msgid "Threat saved."
+msgstr "Threat saved."
+
+msgid "Threat deleted."
+msgstr "Threat deleted."
+
+msgid "The review could not be recorded."
+msgstr "The review could not be recorded."
+
+msgid "Review of the threat analysis recorded."
+msgstr "Review of the threat analysis recorded."
+
+msgid "STRIDE category"
+msgstr "STRIDE category"
+
+msgid "Choose a category"
+msgstr "Choose a category"
+
+msgid "Component or data flow"
+msgstr "Component or data flow"
+
+msgid "For example: login page, API to the payroll service"
+msgstr "For example: login page, API to the payroll service"
+
+msgid "Measure chosen"
+msgstr "Measure chosen"
+
+msgid "List the threats to this application with the STRIDE grid: for each component or data flow, what could go wrong, the measure chosen and, if needed, the risk of the register that follows it. Review the analysis at least every %d months and after each major change: it is evidence for controls A.8.25 to A.8.27."
+msgstr "List the threats to this application with the STRIDE grid: for each component or data flow, what could go wrong, the measure chosen and, if needed, the risk of the register that follows it. Review the analysis at least every %d months and after each major change: it is evidence for controls A.8.25 to A.8.27."
+
+msgid "STRIDE categories (Microsoft documentation)"
+msgstr "STRIDE categories (Microsoft documentation)"
+
+msgid "This application has no secure development sheet yet: fill it in so that it appears in the register and its threat analysis counts as evidence."
+msgstr "This application has no secure development sheet yet: fill it in so that it appears in the register and its threat analysis counts as evidence."
+
+msgid "Open the secure development sheet"
+msgstr "Open the secure development sheet"
+
+msgid "Next review before %s"
+msgstr "Next review before %s"
+
+msgid "Open threats: %1$d out of %2$d"
+msgstr "Open threats: %1$d out of %2$d"
+
+msgid "No threat studied in this category"
+msgstr "No threat studied in this category"
+
+msgid "No threat recorded yet. Start with the entry points (pages, APIs, files received) and the data that matters most."
+msgstr "No threat recorded yet. Start with the entry points (pages, APIs, files received) and the data that matters most."
+
+msgid "Risk not visible to you"
+msgstr "Risk not visible to you"
+
+msgid "Delete this threat from the analysis?"
+msgstr "Delete this threat from the analysis?"
+
+msgid "Add a threat"
+msgstr "Add a threat"
+
+msgid "Reviews of the analysis"
+msgstr "Reviews of the analysis"
+
+msgid "Review comment (changes since the last review, decisions)"
+msgstr "Review comment (changes since the last review, decisions)"
+
+msgid "Record a review today"
+msgstr "Record a review today"
+
+msgid "Reviewed by"
+msgstr "Reviewed by"
+
+msgid "Open threats"
+msgstr "Open threats"
+
+msgid "Applications with a threat analysis: %1$d out of %2$d"
+msgstr "Applications with a threat analysis: %1$d out of %2$d"
+
+msgid "Analyses reviewed in the last %1$d months: %2$d"
+msgstr "Analyses reviewed in the last %1$d months: %2$d"
+
+msgid "Open threats: %d"
+msgstr "Open threats: %d"

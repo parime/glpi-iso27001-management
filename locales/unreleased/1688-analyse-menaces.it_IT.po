@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Threat analysis"
+msgstr "Analisi delle minacce"
+
+msgid "Spoofing"
+msgstr "Falsificazione dell'identità"
+
+msgid "Tampering"
+msgstr "Manomissione"
+
+msgid "Repudiation"
+msgstr "Ripudio"
+
+msgid "Information disclosure"
+msgstr "Divulgazione di informazioni"
+
+msgid "Denial of service"
+msgstr "Negazione del servizio"
+
+msgid "Elevation of privilege"
+msgstr "Elevazione dei privilegi"
+
+msgid "To be treated"
+msgstr "Da trattare"
+
+msgid "Measure planned"
+msgstr "Misura prevista"
+
+msgid "Measure in place"
+msgstr "Misura attuata"
+
+msgid "Give the component or data flow concerned by the threat."
+msgstr "Indicare il componente o il flusso di dati interessato dalla minaccia."
+
+msgid "Choose the STRIDE category of the threat."
+msgstr "Scegliere la categoria STRIDE della minaccia."
+
+msgid "Describe the threat."
+msgstr "Descrivere la minaccia."
+
+msgid "Describe the measure in place for this threat."
+msgstr "Descrivere la misura attuata per questa minaccia."
+
+msgid "This threat does not belong to the application."
+msgstr "Questa minaccia non appartiene all'applicazione."
+
+msgid "Threat analysis of the applications (STRIDE)"
+msgstr "Analisi delle minacce delle applicazioni (STRIDE)"
+
+msgid "Threat added."
+msgstr "Minaccia aggiunta."
+
+msgid "Threat saved."
+msgstr "Minaccia salvata."
+
+msgid "Threat deleted."
+msgstr "Minaccia eliminata."
+
+msgid "The review could not be recorded."
+msgstr "Non è stato possibile registrare il riesame."
+
+msgid "Review of the threat analysis recorded."
+msgstr "Riesame dell'analisi delle minacce registrato."
+
+msgid "STRIDE category"
+msgstr "Categoria STRIDE"
+
+msgid "Choose a category"
+msgstr "Scegliere una categoria"
+
+msgid "Component or data flow"
+msgstr "Componente o flusso di dati"
+
+msgid "For example: login page, API to the payroll service"
+msgstr "Ad esempio: pagina di accesso, API verso il servizio paghe"
+
+msgid "Measure chosen"
+msgstr "Misura scelta"
+
+msgid "List the threats to this application with the STRIDE grid: for each component or data flow, what could go wrong, the measure chosen and, if needed, the risk of the register that follows it. Review the analysis at least every %d months and after each major change: it is evidence for controls A.8.25 to A.8.27."
+msgstr "Elencare le minacce di questa applicazione con la griglia STRIDE: per ogni componente o flusso di dati, cosa potrebbe andare storto, la misura scelta e, se necessario, il rischio del registro che la segue. Riesaminare l'analisi almeno ogni %d mesi e dopo ogni modifica importante: è un'evidenza per i controlli da A.8.25 a A.8.27."
+
+msgid "STRIDE categories (Microsoft documentation)"
+msgstr "Categorie STRIDE (documentazione Microsoft)"
+
+msgid "This application has no secure development sheet yet: fill it in so that it appears in the register and its threat analysis counts as evidence."
+msgstr "Questa applicazione non ha ancora una scheda di sviluppo sicuro: compilarla perché compaia nel registro e la sua analisi delle minacce valga come evidenza."
+
+msgid "Open the secure development sheet"
+msgstr "Aprire la scheda di sviluppo sicuro"
+
+msgid "Next review before %s"
+msgstr "Prossimo riesame entro il %s"
+
+msgid "Open threats: %1$d out of %2$d"
+msgstr "Minacce aperte: %1$d su %2$d"
+
+msgid "No threat studied in this category"
+msgstr "Nessuna minaccia studiata in questa categoria"
+
+msgid "No threat recorded yet. Start with the entry points (pages, APIs, files received) and the data that matters most."
+msgstr "Nessuna minaccia registrata per ora. Iniziare dai punti di ingresso (pagine, API, file ricevuti) e dai dati più importanti."
+
+msgid "Risk not visible to you"
+msgstr "Rischio non visibile per lei"
+
+msgid "Delete this threat from the analysis?"
+msgstr "Eliminare questa minaccia dall'analisi?"
+
+msgid "Add a threat"
+msgstr "Aggiungere una minaccia"
+
+msgid "Reviews of the analysis"
+msgstr "Riesami dell'analisi"
+
+msgid "Review comment (changes since the last review, decisions)"
+msgstr "Commento del riesame (modifiche dall'ultimo riesame, decisioni)"
+
+msgid "Record a review today"
+msgstr "Registrare un riesame oggi"
+
+msgid "Reviewed by"
+msgstr "Riesaminato da"
+
+msgid "Open threats"
+msgstr "Minacce aperte"
+
+msgid "Applications with a threat analysis: %1$d out of %2$d"
+msgstr "Applicazioni con un'analisi delle minacce: %1$d su %2$d"
+
+msgid "Analyses reviewed in the last %1$d months: %2$d"
+msgstr "Analisi riesaminate negli ultimi %1$d mesi: %2$d"
+
+msgid "Open threats: %d"
+msgstr "Minacce aperte: %d"

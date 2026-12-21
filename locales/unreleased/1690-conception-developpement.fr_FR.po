@@ -1,0 +1,209 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, php-format
+msgid "%1$s of %2$s: %3$s"
+msgstr "%1$s du %2$s : %3$s"
+
+#, php-format
+msgid "%d%% done"
+msgstr "%d %% fait"
+
+#, php-format
+msgid "%d%% of the steps done"
+msgstr "%d %% des étapes faites"
+
+msgid "A conforming validation"
+msgstr "Une validation conforme"
+
+msgid "Actions needed"
+msgstr "Actions nécessaires"
+
+msgid "Add a record"
+msgstr "Ajouter un enregistrement"
+
+msgid "At least one design review"
+msgstr "Au moins une revue de conception"
+
+msgid "At least one verification"
+msgstr "Au moins une vérification"
+
+msgid "Choose a project you can view."
+msgstr "Choisissez un projet que vous pouvez voir."
+
+msgid "Choose the kind of record."
+msgstr "Choisissez le type d'enregistrement."
+
+msgid "Completed, design validated"
+msgstr "Terminé, conception validée"
+
+msgid "Creates a nonconformity attached to ISO 9001 (clause 8.3) to follow the corrective action. Save your changes first."
+msgstr "Crée une non-conformité rattachée à ISO 9001 (clause 8.3) pour suivre l'action corrective. Enregistrez d'abord vos modifications."
+
+msgid "Decided or authorised by"
+msgstr "Décidé ou autorisé par"
+
+msgid "Delete this record?"
+msgstr "Supprimer cet enregistrement ?"
+
+msgid "Describe the actions decided when the result is not conforming."
+msgstr "Décrivez les actions décidées quand le résultat n'est pas conforme."
+
+msgid "Describe what was done or the reason for the change."
+msgstr "Décrivez ce qui a été fait ou la raison de la modification."
+
+#, php-format
+msgid "Design and development: %s"
+msgstr "Conception et développement : %s"
+
+msgid "Design change"
+msgstr "Modification de la conception"
+
+msgid "Design files of new products and services: planning, inputs, reviews, verifications, validations, outputs and changes."
+msgstr "Dossiers de conception des nouveaux produits et services : planification, éléments d'entrée, revues, vérifications, validations, éléments de sortie et modifications."
+
+msgid "Design in progress"
+msgstr "Conception en cours"
+
+msgid "Design inputs"
+msgstr "Éléments d'entrée de la conception"
+
+msgid "Design manager"
+msgstr "Responsable de la conception"
+
+msgid "Design outputs"
+msgstr "Éléments de sortie de la conception"
+
+msgid "Design review"
+msgstr "Revue de conception"
+
+msgid "Designs in progress"
+msgstr "Conceptions en cours"
+
+msgid "E.g. new customer portal, managed backup offer, version 2 of the badge reader."
+msgstr "Ex. : nouveau portail client, offre de sauvegarde gérée, version 2 du lecteur de badges."
+
+msgid "For a review, verification or validation: what was checked and against which inputs. For a change: what changes and why."
+msgstr "Pour une revue, une vérification ou une validation : ce qui a été contrôlé et par rapport à quels éléments d'entrée. Pour une modification : ce qui change et pourquoi."
+
+msgid "Functional and performance requirements, legal and regulatory requirements, standards the organisation committed to, lessons from previous designs, possible consequences of failure."
+msgstr "Exigences fonctionnelles et de performance, exigences légales et réglementaires, normes que l'organisme s'est engagé à appliquer, enseignements des conceptions précédentes, conséquences possibles d'une défaillance."
+
+msgid "Give the date."
+msgstr "Indiquez la date."
+
+msgid "ISO 9001, clause 8.3 (design and development of products and services)"
+msgstr "ISO 9001, clause 8.3 (conception et développement de produits et services)"
+
+msgid "Internal teams, suppliers, customers or users involved, and how they work together."
+msgstr "Équipes internes, fournisseurs, clients ou utilisateurs impliqués, et la façon dont ils travaillent ensemble."
+
+msgid "Keeps one design file per new product or service, so that the design follows a planned and controlled path: planning, inputs, reviews, verifications and validations, outputs and changes, each with its date, its result and its evidence."
+msgstr "Tient un dossier de conception par nouveau produit ou service, pour que la conception suive un parcours planifié et maîtrisé : planification, éléments d'entrée, revues, vérifications et validations, éléments de sortie et modifications, chacun avec sa date, son résultat et ses preuves."
+
+msgid "Link an existing nonconformity when a review, verification or validation found a problem to correct."
+msgstr "Liez une non-conformité existante quand une revue, une vérification ou une validation a trouvé un problème à corriger."
+
+msgid "Name the person who authorised the change."
+msgstr "Indiquez la personne qui a autorisé la modification."
+
+msgid "Name the product or service designed."
+msgstr "Indiquez le produit ou service conçu."
+
+msgid "No design file linked to this project."
+msgstr "Aucun dossier de conception lié à ce projet."
+
+msgid "Not used for a design change."
+msgstr "Sans objet pour une modification de la conception."
+
+msgid "Nothing recorded yet."
+msgstr "Rien d'enregistré pour l'instant."
+
+msgid "Open a design file"
+msgstr "Ouvrir un dossier de conception"
+
+msgid "Open a design file for this project"
+msgstr "Ouvrir un dossier de conception pour ce projet"
+
+msgid "Open a file for each product or service designed, optionally linked to the GLPI project that carries the schedule and the tasks. Describe the planning, the inputs and the outputs, record each review, verification, validation and change in the dedicated tab, and attach the minutes and test reports as documents. Create or link a nonconformity when a check finds a problem. The file can be completed once every step is done. Nothing is changed automatically."
+msgstr "Ouvrez un dossier par produit ou service conçu, éventuellement lié au projet GLPI qui porte le planning et les tâches. Décrivez la planification, les éléments d'entrée et de sortie, enregistrez chaque revue, vérification, validation et modification dans l'onglet dédié, et joignez les comptes rendus et rapports d'essais en documents. Créez ou liez une non-conformité quand un contrôle trouve un problème. Le dossier peut être terminé une fois toutes les étapes faites. Rien n'est modifié automatiquement."
+
+#, php-format
+msgid "Open the GLPI project: %s"
+msgstr "Ouvrir le projet GLPI : %s"
+
+msgid "Optional: the GLPI project that carries the schedule, the tasks and the team."
+msgstr "Facultatif : le projet GLPI qui porte le planning, les tâches et l'équipe."
+
+#, php-format
+msgid "Participants: %s"
+msgstr "Participants : %s"
+
+msgid "People and teams involved"
+msgstr "Personnes et équipes impliquées"
+
+msgid "Planned stages and controls"
+msgstr "Étapes et contrôles prévus"
+
+msgid "Planning of the design"
+msgstr "Planification de la conception"
+
+msgid "Product or service designed"
+msgstr "Produit ou service conçu"
+
+#, php-format
+msgid "Product or service designed: %s"
+msgstr "Produit ou service conçu : %s"
+
+msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction, design and development of products and services."
+msgstr "Management de la qualité (ISO 9001) : équipements de mesure et leur étalonnage, produits et services non conformes et décisions prises à leur sujet, satisfaction des clients, conception et développement de produits et services."
+
+msgid "Record added to the design file."
+msgstr "Enregistrement ajouté au dossier de conception."
+
+msgid "Record each design review, verification and validation with its date, what was checked and the result, and each change to the design with its reason and who authorised it. Attach the minutes and test reports in the Documents tab."
+msgstr "Enregistrez chaque revue, vérification et validation de la conception avec sa date, ce qui a été contrôlé et le résultat, et chaque modification de la conception avec sa raison et qui l'a autorisée. Joignez les comptes rendus et rapports d'essais dans l'onglet Documents."
+
+msgid "Required for a design change: the person who authorised it."
+msgstr "Obligatoire pour une modification de la conception : la personne qui l'a autorisée."
+
+msgid "Required when the result is not conforming or actions are needed."
+msgstr "Obligatoire quand le résultat n'est pas conforme ou que des actions sont nécessaires."
+
+msgid "Reviews, verifications, validations and changes"
+msgstr "Revues, vérifications, validations et modifications"
+
+msgid "Reviews, verifications, validations and design changes are recorded in the next tab; evidence (minutes, test reports, plans) is attached in the Documents tab. The design can be set to completed once every step is done."
+msgstr "Les revues, vérifications, validations et modifications de la conception s'enregistrent dans l'onglet suivant ; les preuves (comptes rendus, rapports d'essais, plans) se joignent dans l'onglet Documents. La conception peut passer à terminée une fois toutes les étapes faites."
+
+msgid "Stages of the design, when the reviews, verifications and validations take place, who is responsible, the resources needed."
+msgstr "Étapes de la conception, moment des revues, vérifications et validations, responsabilités, ressources nécessaires."
+
+msgid "Steps of the design (ISO 9001, clause 8.3)"
+msgstr "Étapes de la conception (ISO 9001, clause 8.3)"
+
+msgid "The date cannot be in the future."
+msgstr "La date ne peut pas être dans le futur."
+
+#, php-format
+msgid "The design cannot be completed yet. Missing: %s."
+msgstr "La conception ne peut pas encore être terminée. Manque : %s."
+
+msgid "The status never changes by itself. Completed requires every step of the design to be done."
+msgstr "Le statut ne change jamais tout seul. Terminé exige que toutes les étapes de la conception soient faites."
+
+msgid "The target date cannot precede the start date."
+msgstr "L'échéance ne peut pas précéder la date de début."
+
+msgid "What the design produced (specifications, plans, procedures, acceptance criteria) and how it meets the inputs."
+msgstr "Ce que la conception a produit (spécifications, plans, procédures, critères d'acceptation) et comment cela satisfait les éléments d'entrée."
+
+msgid "What was done or changed"
+msgstr "Ce qui a été fait ou modifié"
+
+msgid "Design and development project"
+msgid_plural "Design and development projects"
+msgstr[0] "Dossier de conception et développement"
+msgstr[1] "Dossiers de conception et développement"

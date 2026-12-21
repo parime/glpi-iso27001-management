@@ -945,6 +945,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\DoraRegister::forgetItem($item);
     // Issue #777 : et la fiche « développement sécurisé » d'une application.
     \GlpiPlugin\Grcmanager\ApplicationSecurity::forgetItem($item);
+    // Issue #1688 : et son analyse des menaces.
+    \GlpiPlugin\Grcmanager\ThreatModel::forgetItem($item);
     // Issue #622 : et sa fiche « usage autorisé ».
     \GlpiPlugin\Grcmanager\ApprovedApplication::forgetItem($item);
     // Issue #1095 : et ses liens vers les risques généraux (fournisseurs, actifs).
@@ -1090,6 +1092,8 @@ function plugin_grcmanager_addWhere($link, $nott, $itemtype, $ID, $val, $searcht
 function plugin_grcmanager_forget_treatment_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\RiskTreatmentItem::forgetItem($item);
+    // Issue #1690 : un projet supprimé n'est plus lié aux dossiers de conception (ISO 9001, 8.3).
+    \GlpiPlugin\Grcmanager\DesignProject::forgetProject($item);
 }
 
 function plugin_grcmanager_install(): bool

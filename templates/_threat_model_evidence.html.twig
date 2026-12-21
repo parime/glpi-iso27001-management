@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1688 : cadre de preuve de l'analyse des menaces (STRIDE) des applications du registre du développement
+   sécurisé (mesures A.8.25 à A.8.27), dans les entités de la personne. Reçoit « evidence »
+   (ThreatModel::controlEvidence()), affiché par control_form.html.twig. #}
+<div id="grc-threat-model-evidence">
+   <span class="badge {{ evidence.analysed == evidence.applications ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis' }} me-1"><i class="ti ti-spy me-1"></i>{{ __('Applications with a threat analysis: %1$d out of %2$d', 'grcmanager')|format(evidence.analysed, evidence.applications) }}</span>
+   <span class="badge {{ evidence.reviewed == evidence.analysed ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis' }} me-1"><i class="ti ti-calendar-check me-1"></i>{{ __('Analyses reviewed in the last %1$d months: %2$d', 'grcmanager')|format(evidence.review_months, evidence.reviewed) }}</span>
+   <span class="badge {{ evidence.open_threats > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Open threats: %d', 'grcmanager')|format(evidence.open_threats) }}</span>
+   <a href="{{ evidence.url }}">{{ __('Open the register', 'grcmanager') }}</a>
+</div>

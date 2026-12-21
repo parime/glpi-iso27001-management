@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Threat analysis"
+msgstr "Bedrohungsanalyse"
+
+msgid "Spoofing"
+msgstr "Spoofing (Identitätsvortäuschung)"
+
+msgid "Tampering"
+msgstr "Manipulation"
+
+msgid "Repudiation"
+msgstr "Abstreitbarkeit"
+
+msgid "Information disclosure"
+msgstr "Offenlegung von Informationen"
+
+msgid "Denial of service"
+msgstr "Dienstverweigerung"
+
+msgid "Elevation of privilege"
+msgstr "Rechteausweitung"
+
+msgid "To be treated"
+msgstr "Zu behandeln"
+
+msgid "Measure planned"
+msgstr "Maßnahme geplant"
+
+msgid "Measure in place"
+msgstr "Maßnahme umgesetzt"
+
+msgid "Give the component or data flow concerned by the threat."
+msgstr "Geben Sie die Komponente oder den Datenfluss an, den die Bedrohung betrifft."
+
+msgid "Choose the STRIDE category of the threat."
+msgstr "Wählen Sie die STRIDE-Kategorie der Bedrohung."
+
+msgid "Describe the threat."
+msgstr "Beschreiben Sie die Bedrohung."
+
+msgid "Describe the measure in place for this threat."
+msgstr "Beschreiben Sie die für diese Bedrohung umgesetzte Maßnahme."
+
+msgid "This threat does not belong to the application."
+msgstr "Diese Bedrohung gehört nicht zu der Anwendung."
+
+msgid "Threat analysis of the applications (STRIDE)"
+msgstr "Bedrohungsanalyse der Anwendungen (STRIDE)"
+
+msgid "Threat added."
+msgstr "Bedrohung hinzugefügt."
+
+msgid "Threat saved."
+msgstr "Bedrohung gespeichert."
+
+msgid "Threat deleted."
+msgstr "Bedrohung gelöscht."
+
+msgid "The review could not be recorded."
+msgstr "Die Überprüfung konnte nicht gespeichert werden."
+
+msgid "Review of the threat analysis recorded."
+msgstr "Überprüfung der Bedrohungsanalyse gespeichert."
+
+msgid "STRIDE category"
+msgstr "STRIDE-Kategorie"
+
+msgid "Choose a category"
+msgstr "Kategorie wählen"
+
+msgid "Component or data flow"
+msgstr "Komponente oder Datenfluss"
+
+msgid "For example: login page, API to the payroll service"
+msgstr "Zum Beispiel: Anmeldeseite, API zum Lohnabrechnungsdienst"
+
+msgid "Measure chosen"
+msgstr "Gewählte Maßnahme"
+
+msgid "List the threats to this application with the STRIDE grid: for each component or data flow, what could go wrong, the measure chosen and, if needed, the risk of the register that follows it. Review the analysis at least every %d months and after each major change: it is evidence for controls A.8.25 to A.8.27."
+msgstr "Erfassen Sie die Bedrohungen dieser Anwendung nach dem STRIDE-Raster: für jede Komponente oder jeden Datenfluss, was schiefgehen kann, die gewählte Maßnahme und bei Bedarf das Risiko des Registers, das sie verfolgt. Überprüfen Sie die Analyse mindestens alle %d Monate und nach jeder größeren Änderung: Sie ist ein Nachweis für die Maßnahmen A.8.25 bis A.8.27."
+
+msgid "STRIDE categories (Microsoft documentation)"
+msgstr "STRIDE-Kategorien (Microsoft-Dokumentation)"
+
+msgid "This application has no secure development sheet yet: fill it in so that it appears in the register and its threat analysis counts as evidence."
+msgstr "Diese Anwendung hat noch kein Blatt zur sicheren Entwicklung: Füllen Sie es aus, damit sie im Register erscheint und ihre Bedrohungsanalyse als Nachweis zählt."
+
+msgid "Open the secure development sheet"
+msgstr "Blatt zur sicheren Entwicklung öffnen"
+
+msgid "Next review before %s"
+msgstr "Nächste Überprüfung vor dem %s"
+
+msgid "Open threats: %1$d out of %2$d"
+msgstr "Offene Bedrohungen: %1$d von %2$d"
+
+msgid "No threat studied in this category"
+msgstr "Keine Bedrohung in dieser Kategorie untersucht"
+
+msgid "No threat recorded yet. Start with the entry points (pages, APIs, files received) and the data that matters most."
+msgstr "Noch keine Bedrohung erfasst. Beginnen Sie mit den Eingangspunkten (Seiten, APIs, empfangene Dateien) und den wichtigsten Daten."
+
+msgid "Risk not visible to you"
+msgstr "Risiko für Sie nicht sichtbar"
+
+msgid "Delete this threat from the analysis?"
+msgstr "Diese Bedrohung aus der Analyse löschen?"
+
+msgid "Add a threat"
+msgstr "Bedrohung hinzufügen"
+
+msgid "Reviews of the analysis"
+msgstr "Überprüfungen der Analyse"
+
+msgid "Review comment (changes since the last review, decisions)"
+msgstr "Kommentar zur Überprüfung (Änderungen seit der letzten Überprüfung, Entscheidungen)"
+
+msgid "Record a review today"
+msgstr "Heute eine Überprüfung erfassen"
+
+msgid "Reviewed by"
+msgstr "Überprüft von"
+
+msgid "Open threats"
+msgstr "Offene Bedrohungen"
+
+msgid "Applications with a threat analysis: %1$d out of %2$d"
+msgstr "Anwendungen mit Bedrohungsanalyse: %1$d von %2$d"
+
+msgid "Analyses reviewed in the last %1$d months: %2$d"
+msgstr "In den letzten %1$d Monaten überprüfte Analysen: %2$d"
+
+msgid "Open threats: %d"
+msgstr "Offene Bedrohungen: %d"
