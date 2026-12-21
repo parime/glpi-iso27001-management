@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
@@ -52,8 +51,11 @@ final class IsoCloudFrameworksTest extends GrcmanagerIntegrationTestCase
 
     private function controlForm(string $code): string
     {
+        // Une mesure par entité peut exister : la première suffit.
+        $rows = (new Control())->find(['code' => $code], ['id'], 1);
+        $this->assertNotSame([], $rows, $code);
         $control = new Control();
-        $this->assertTrue($control->getFromDBByCrit(['code' => $code]));
+        $this->assertTrue($control->getFromDB((int) array_key_first($rows)));
         ob_start();
         $control->showForm($control->getID());
 

@@ -445,7 +445,7 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         Iso27018CatalogDefaults::GROUPS,
         Iso27018CatalogDefaults::OBJECTIVES,
         'group',
-        true
+        false
     ) : [],
     'iso27018_source' => Iso27018CatalogDefaults::SOURCE_URL,
     'iso22301'        => $isEnabled(FrameworkSelection::ISO22301) ? $isoGroups(
