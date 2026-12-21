@@ -92,7 +92,8 @@ final class InitialRightsTest extends GrcmanagerIntegrationTestCase
             $this->assertGreaterThan(0, $rights[InitialRights::SUPER_ADMIN_PROFILE], $right);
             $this->assertSame($rights[InitialRights::SUPER_ADMIN_PROFILE], $rights[self::ADMIN_PROFILE], $right);
             $this->assertSame(0, $rights[self::OBSERVER_PROFILE], $right . ' : les autres profils restent sans droit.');
-            $this->assertSame($rights[self::ADMIN_PROFILE], $_SESSION['glpiactiveprofile'][$right], $right . ' : session à jour.');
+            $session = $_SESSION['glpiactiveprofile'][$right];
+            $this->assertSame($rights[self::ADMIN_PROFILE], $session, $right . ' : session à jour.');
         }
     }
 
@@ -115,7 +116,11 @@ final class InitialRightsTest extends GrcmanagerIntegrationTestCase
         global $DB;
         self::forget(self::MAIN_RIGHTS);
         unset($_SESSION['glpiactiveprofile']['id']);
-        $DB->update('glpi_profiles', ['name' => 'Administration generale 1717'], ['id' => InitialRights::SUPER_ADMIN_PROFILE]);
+        $DB->update(
+            'glpi_profiles',
+            ['name' => 'Administration generale 1717'],
+            ['id' => InitialRights::SUPER_ADMIN_PROFILE]
+        );
 
         InitialRights::installMainRights();
 
@@ -125,8 +130,11 @@ final class InitialRightsTest extends GrcmanagerIntegrationTestCase
     public function testAnUpdateKeepsTheRightsAlreadySetEvenARestrictedSuperAdmin(): void
     {
         global $DB;
-        $DB->update('glpi_profilerights', ['rights' => READ], ['name' => self::MAIN_RIGHTS, 'profiles_id' => InitialRights::SUPER_ADMIN_PROFILE]);
-        $DB->update('glpi_profilerights', ['rights' => 0], ['name' => self::MAIN_RIGHTS, 'profiles_id' => self::ADMIN_PROFILE]);
+        $restricted = [InitialRights::SUPER_ADMIN_PROFILE => READ, self::ADMIN_PROFILE => 0];
+        foreach ($restricted as $profile => $value) {
+            $where = ['name' => self::MAIN_RIGHTS, 'profiles_id' => $profile];
+            $DB->update('glpi_profilerights', ['rights' => $value], $where);
+        }
         $before = array_map(self::rightsOf(...), self::MAIN_RIGHTS);
         $_SESSION['glpiactiveprofile']['id'] = self::ADMIN_PROFILE;
 
