@@ -294,4 +294,160 @@ final class VeeamClientTest extends TestCase
         self::assertSame('POST', $this->calls[0]['method']);
         self::assertSame('1.3-rev1', $this->calls[0]['headers']['x-api-version'] ?? null);
     }
+    /**
+     * Issue #1718 : faux serveur VBR 13.1 (build 13.1.2.57 de l'issue). Révisions d'après la table
+     * « REST API Revisions » de la documentation officielle
+     * (https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev2/tag/SectionOverview) : 1.3-rev0 à
+     * 1.3-rev2 « Supported », 1.1-rev0 à 1.2-rev1 « Deprecated » ; 1.3-rev3 n'arrive qu'avec 13.2.0.193.
+     * Les en-têtes api-supported-versions et api-deprecated-versions reprennent ceux de la réponse
+     * relevée dans l'issue. Le code et le corps d'une réponse à une révision refusée ne sont pas
+     * documentés : le faux serveur répond $refusalStatus avec un corps JSON neutre, et le client ne
+     * s'appuie que sur les révisions annoncées.
+     *
+     * @param array<string, list<array{status: int, body: string}>> $pages réponses des lectures (GET)
+     */
+    private function veeam131(
+        string $apiVersion,
+        int $refusalStatus = 400,
+        array $pages = [],
+        int $tokenStatus = 200,
+        string $supported = '1.3-rev0, 1.3-rev1, 1.3-rev2'
+    ): VeeamClient {
+        $announced = [
+            'api-supported-versions'  => $supported,
+            'api-deprecated-versions' => '1.1-rev0, 1.1-rev1, 1.1-rev2, 1.2-rev0, 1.2-rev1',
+        ];
+        $accepted = array_merge(
+            VeeamClient::versionList($announced['api-supported-versions']),
+            VeeamClient::versionList($announced['api-deprecated-versions'])
+        );
+
+        return new VeeamClient(
+            self::BASE,
+            self::USER,
+            self::PASSWORD,
+            $apiVersion,
+            function (string $method, string $url, array $headers, ?string $body) use (
+                &$pages,
+                $announced,
+                $accepted,
+                $refusalStatus,
+                $tokenStatus
+            ): array {
+                $this->calls[] = ['method' => $method, 'url' => $url, 'headers' => $headers, 'body' => $body];
+                if (!in_array($headers['x-api-version'] ?? '', $accepted, true)) {
+                    return [
+                        'status' => $refusalStatus, 'body' => '{"error":"refus de test, mot de passe '
+                            . self::PASSWORD . '"}', 'retry_after' => 0, 'headers' => $announced,
+                    ];
+                }
+                if ($method === 'POST') {
+                    return [
+                        'status'      => $tokenStatus,
+                        'body'        => $tokenStatus === 200 ? '{"access_token":"' . self::TOKEN . '"}' : '{}',
+                        'retry_after' => 0,
+                        'headers'     => $announced,
+                    ];
+                }
+                $path = (string) parse_url($url, PHP_URL_PATH);
+                $page = isset($pages[$path]) ? array_shift($pages[$path]) : null;
+
+                return ($page ?? ['status' => 500, 'body' => '']) + ['retry_after' => 0, 'headers' => $announced];
+            }
+        );
+    }
+
+    /** @return list<string> */
+    private function sentVersions(): array
+    {
+        return array_map(
+            static fn (array $call): string => (string) ($call['headers']['x-api-version'] ?? ''),
+            $this->calls
+        );
+    }
+
+    /**
+     * Issue #1718 : 1.3-rev3 (VBR 13.2) refusée par un serveur 13.1 ; le client refait la demande de
+     * jeton une seule fois avec la plus récente révision annoncée (1.3-rev2), puis l'utilise pour
+     * chaque lecture. Le code de refus n'étant pas documenté, plusieurs codes sont essayés.
+     */
+    public function testRefusedRevisionIsReplacedByTheNewestAnnouncedOne(): void
+    {
+        foreach ([400, 404, 500] as $status) {
+            $this->calls = [];
+            $client = $this->veeam131('1.3-rev3', $status);
+
+            self::assertSame('', $client->test(), 'code de refus ' . $status);
+            self::assertSame('1.3-rev2', $client->usedApiVersion());
+            self::assertSame(['1.3-rev3', '1.3-rev2'], $this->sentVersions());
+        }
+
+        $this->calls = [];
+        $result = $this->veeam131('1.3-rev3', 400, [
+            VeeamClient::RESTORE_POINTS_PATH => [
+                self::page([['name' => 'srv-paie', 'creationTime' => '2026-06-15T01:00:00Z']]),
+            ],
+            VeeamClient::JOB_STATES_PATH     => [self::page([])],
+        ])->fetch(self::NOW);
+
+        self::assertSame('', $result['error']);
+        self::assertSame(1, $result['points']);
+        self::assertSame(['1.3-rev3', '1.3-rev2', '1.3-rev2', '1.3-rev2'], $this->sentVersions());
+    }
+
+    /**
+     * Issue #1718 : aucune révision annoncée n'est connue du connecteur : erreur « révision », avec
+     * dans le diagnostic le code HTTP, la révision envoyée, celles du serveur et un extrait de la
+     * réponse dont le mot de passe est retiré.
+     */
+    public function testUnknownAnnouncedRevisionsGiveARevisionErrorWithDiagnosis(): void
+    {
+        $client = $this->veeam131('1.3-rev3', 400, [], 200, '9.0-rev0, 9.0-rev1');
+
+        self::assertSame(VeeamClient::ERROR_API_VERSION, $client->test());
+        self::assertCount(1, $this->calls);
+        $diagnostic = $client->diagnostic();
+        self::assertSame(400, $diagnostic['status']);
+        self::assertSame('1.3-rev3', $diagnostic['configured']);
+        self::assertSame('1.3-rev3', $diagnostic['sent']);
+        self::assertSame(['9.0-rev0', '9.0-rev1'], $diagnostic['supported']);
+        self::assertContains('1.2-rev1', $diagnostic['deprecated']);
+        self::assertStringContainsString('"error"', $diagnostic['answer']);
+        self::assertStringNotContainsString(self::PASSWORD, $diagnostic['answer']);
+    }
+
+    /**
+     * Issue #1718 : une révision annoncée par le serveur (acceptée ou dépréciée) n'est jamais changée ;
+     * l'échec garde son code habituel, sans second essai.
+     */
+    public function testAnnouncedRevisionIsKeptOnOtherErrors(): void
+    {
+        $client = $this->veeam131('1.3-rev2', 400, [], 500);
+        self::assertSame(VeeamClient::ERROR_STATUS, $client->test());
+        self::assertSame(['1.3-rev2'], $this->sentVersions());
+        self::assertSame(500, $client->diagnostic()['status']);
+        self::assertSame(['1.3-rev0', '1.3-rev1', '1.3-rev2'], $client->diagnostic()['supported']);
+
+        $this->calls = [];
+        $client = $this->veeam131('1.2-rev1', 400, [], 401);
+        self::assertSame(VeeamClient::ERROR_UNAUTHORIZED, $client->test());
+        self::assertSame(['1.2-rev1'], $this->sentVersions());
+        self::assertSame('1.2-rev1', $client->usedApiVersion());
+    }
+
+    /** Issue #1718 : sans en-têtes de révisions, rien n'est deviné (pas de second essai). */
+    public function testNoAnnouncedRevisionsMeansNoRetry(): void
+    {
+        $client = $this->client([], 500, '', '1.3-rev3');
+
+        self::assertSame(VeeamClient::ERROR_STATUS, $client->test());
+        self::assertCount(1, $this->calls);
+        self::assertSame([], $client->diagnostic()['supported']);
+    }
+
+    public function testRevisionHeaderIsParsedStrictly(): void
+    {
+        self::assertSame(['1.3-rev0', '1.3-rev2'], VeeamClient::versionList(' 1.3-rev0,1.3-rev2 , 1.3-rev0, x, 1.3'));
+        self::assertSame([], VeeamClient::versionList(''));
+    }
 }

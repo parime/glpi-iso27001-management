@@ -150,7 +150,7 @@ if (isset($_POST['fetch_veeam'])) {
     $result = BackupCoverage::importFromVeeam();
     if ($result['error'] !== '') {
         Session::addMessageAfterRedirect(
-            htmlescape(BackupCoverage::veeamErrorMessage($result['error'])),
+            htmlescape(BackupCoverage::veeamErrorMessage($result['error'], $result['diagnostic'] ?? [])),
             false,
             ERROR
         );
