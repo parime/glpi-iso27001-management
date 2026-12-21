@@ -45,10 +45,14 @@ TemplateRenderer::getInstance()->display('@grcmanager/control_list_header.html.t
     'report_url'      => $front . 'control.report.php',
     'csv_url'         => $front . 'control.csv.php',
     'approval_url'    => $front . 'soaapproval.php',
+    // Issue #1693 : sans ISO 27001, en-tête neutre et ni bouton ni rappel d'approbation de la SoA.
+    'intro'            => \GlpiPlugin\Grcmanager\ControlWording::listHeader(),
+    'approval_offered' => \GlpiPlugin\Grcmanager\ControlWording::soaApprovalOffered(),
     'pending_version' => $myPendingVersions !== [] ? (int) $myPendingVersions[0]['version'] : 0,
     'changed_since'   => $changedSince ? (int) $lastApprovedVersion['version'] : 0,
     // Issue #536 : SoA de quelle entité, et création de la SoA propre à l'entité active.
     'perimeter'       => \GlpiPlugin\Grcmanager\EntityPerimeter::soaBanner(),
+    'perimeter_texts' => \GlpiPlugin\Grcmanager\ControlWording::perimeterTexts(),
     // Issue #610 : synthèse de la SoA par attribut des mesures (type, propriété, concept...).
     'attribute_summary' => \GlpiPlugin\Grcmanager\Control::attributeSummary(),
     // Issue #609 : synthèse par thème (applicables, exclues, mises en œuvre, en cours, prévues).

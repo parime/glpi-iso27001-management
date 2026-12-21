@@ -1,0 +1,167 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Grcmanager\Services\Mapping;
+
+use GlpiPlugin\Grcmanager\Services\Control\AiActCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\AnssiHygieneCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
+use GlpiPlugin\Grcmanager\Services\Control\CisControlsCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\ControlCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
+use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Nis2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+
+/**
+ * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
+ * correspondance et afficher leur intitulé. Référentiels intégrés : leur catalogue embarqué ;
+ * référentiels personnalisés : leurs exigences non retirées (CustomFrameworkCatalog). Les normes de
+ * système de management (ISO 9001, ISO 14001...) et les registres propres (ReCyF, ACN, DL 125/2025,
+ * MITRE ATLAS) n'ont pas de liste ici : leurs codes sont acceptés tels qu'écrits, signalés « non
+ * vérifiés ».
+ */
+final class FrameworkCodes
+{
+    /** Préfixe des normes de système de management (clés de StandardRules) parmi les référentiels. */
+    public const STANDARD_PREFIX = 'standard_';
+
+    /**
+     * Catalogue embarqué de chaque référentiel intégré : classe et constante des exigences.
+     */
+    private const CATALOGS = [
+        FrameworkSelection::ISO27001     => [ControlCatalogDefaults::class, 'CONTROLS'],
+        FrameworkSelection::NIS2         => [Nis2CatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::ANSSI        => [AnssiHygieneCatalogDefaults::class, 'MEASURES'],
+        FrameworkSelection::NIST_CSF     => [NistCsfCatalogDefaults::class, 'SUBCATEGORIES'],
+        FrameworkSelection::CIS_CONTROLS => [CisControlsCatalogDefaults::class, 'SAFEGUARDS'],
+        FrameworkSelection::ISO27090     => [Iso27090CatalogDefaults::class, 'TOPICS'],
+        FrameworkSelection::DORA         => [DoraCatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::ISO27701     => [Iso27701CatalogDefaults::class, 'OBJECTIVES'],
+        FrameworkSelection::ISO22301     => [Iso22301CatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::ISO42001     => [Iso42001CatalogDefaults::class, 'OBJECTIVES'],
+        FrameworkSelection::PCI_DSS      => [PciDssCatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::SOC2         => [Soc2CatalogDefaults::class, 'CRITERIA'],
+        FrameworkSelection::AI_ACT       => [AiActCatalogDefaults::class, 'ARTICLES'],
+        FrameworkSelection::HDS          => [HdsCatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::ETSI_319401  => [Etsi319401CatalogDefaults::class, 'REQUIREMENTS'],
+        FrameworkSelection::SCF          => [ScfCatalogDefaults::class, 'DOMAINS'],
+        FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],
+    ];
+
+    /** Clé d'une norme de système de management parmi les référentiels. */
+    public static function standardKey(string $standard): string
+    {
+        return self::STANDARD_PREFIX . $standard;
+    }
+
+    /**
+     * Codes des exigences du référentiel, dans l'ordre du catalogue ; null si le plugin n'en connaît
+     * pas la liste (codes non vérifiés).
+     *
+     * @return list<string>|null
+     */
+    public static function codes(string $key): ?array
+    {
+        $titles = self::titles($key);
+
+        return $titles === null ? null : array_map('strval', array_keys($titles));
+    }
+
+    /**
+     * Intitulé de chaque exigence, dans la langue de la session quand le catalogue la porte
+     * (sinon anglais, puis français) ; '' quand le catalogue n'a que le code.
+     *
+     * @return array<string, string>|null code => intitulé ; null si la liste n'est pas connue
+     */
+    public static function titles(string $key): ?array
+    {
+        if (CustomFrameworkCatalog::isCustomKey($key)) {
+            $framework = CustomFrameworkCatalog::all()[$key] ?? null;
+            if ($framework === null) {
+                return null;
+            }
+            $titles = [];
+            foreach ($framework['requirements'] as $code => $requirement) {
+                $titles[(string) $code] = $requirement['title'];
+            }
+
+            return $titles;
+        }
+        if ($key === FrameworkSelection::MSS) {
+            return self::mssMeasures();
+        }
+        if (!isset(self::CATALOGS[$key])) {
+            return null;
+        }
+        [$class, $constant] = self::CATALOGS[$key];
+        $titles = [];
+        foreach ((array) constant($class . '::' . $constant) as $code => $entry) {
+            $titles[(string) $code] = is_array($entry) ? self::title($entry) : '';
+        }
+
+        return $titles;
+    }
+
+    /**
+     * Mesures de MonServiceSécurisé : les codes sont les mesures de chaque thème, l'intitulé celui
+     * du thème.
+     *
+     * @return array<string, string>
+     */
+    private static function mssMeasures(): array
+    {
+        $titles = [];
+        foreach (MonServiceSecuriseCatalogDefaults::THEMES as $theme) {
+            $label = self::title($theme);
+            foreach ($theme['measures'] as $measure) {
+                $titles[(string) $measure] = $label;
+            }
+        }
+
+        return $titles;
+    }
+
+    /**
+     * @param array<string, mixed> $entry
+     */
+    private static function title(array $entry): string
+    {
+        foreach (['title_', ''] as $prefix) {
+            $value = CatalogLanguage::pick($entry, $prefix);
+            if ($value !== '') {
+                return $value;
+            }
+        }
+
+        return is_string($entry['text'] ?? null) ? $entry['text'] : '';
+    }
+}
