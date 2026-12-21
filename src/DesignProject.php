@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Install\DesignProjectTables;
 use GlpiPlugin\Grcmanager\Services\Quality\DesignProjectRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
+use GlpiPlugin\Grcmanager\Traits\QualityStatusListTrait;
 use Html;
 use Log;
 use Project;
@@ -52,6 +53,7 @@ class DesignProject extends DesignProjectBase
 {
     use Iso9001ScopedTrait;
     use QualityRegisterTrait;
+    use QualityStatusListTrait;
 
     public const RIGHTNAME = SectionRights::QUALITY;
 
@@ -91,6 +93,16 @@ class DesignProject extends DesignProjectBase
             Rules::STATUS_COMPLETED   => __('Completed, design validated', 'grcmanager'),
             Rules::STATUS_CANCELLED   => __('Cancelled', 'grcmanager'),
         ];
+    }
+
+    protected static function statusOf(mixed $value): string
+    {
+        return Rules::status($value);
+    }
+
+    protected static function statusStyleOf(string $status): array
+    {
+        return Rules::statusStyle($status);
     }
 
     /** @return array<string, string> */
@@ -585,19 +597,7 @@ class DesignProject extends DesignProjectBase
     public function rawSearchOptions()
     {
         $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Product or service', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number',
-            'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_STATUS, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
-            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
+        $tab = self::statusSearchOptions();
         $tab[] = [
             'id' => 4, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id_manager',
             'name' => __('Design manager', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
@@ -639,9 +639,7 @@ class DesignProject extends DesignProjectBase
     {
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
         if ($field === 'status') {
-            $status = Rules::status($value);
-
-            return self::badge(self::statusLabels()[$status], Rules::statusStyle($status));
+            return self::statusBadge($value);
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -668,63 +666,12 @@ class DesignProject extends DesignProjectBase
         ];
     }
 
-    /**
-     * Nombre de dossiers par statut, des entités de la session ; rien sans le droit de la page.
-     *
-     * @return array<string, int>
-     */
-    public static function counts(): array
-    {
-        global $DB;
 
-        $counts = array_fill_keys(Rules::STATUSES, 0);
-        if (!self::canView()) {
-            return $counts;
-        }
-        foreach (
-            $DB->request([
-                'SELECT'  => ['status', 'COUNT' => 'id AS total'],
-                'FROM'    => self::getTable(),
-                'WHERE'   => EntityPerimeter::criteria(self::getTable()),
-                'GROUPBY' => ['status'],
-            ]) as $row
-        ) {
-            $counts[Rules::status($row['status'])] += (int) $row['total'];
-        }
-
-        return $counts;
-    }
-
-    /** Adresse de la liste filtrée sur un statut, ou de toute la liste. */
-    public static function listUrl(string $status = ''): string
-    {
-        if ($status === '') {
-            return self::getSearchURL();
-        }
-
-        return self::getSearchURL() . '?' . http_build_query([
-            'criteria' => [['field' => self::SEARCH_STATUS, 'searchtype' => 'equals', 'value' => $status]],
-            'reset'    => 'reset',
-        ]);
-    }
 
     /** Encadré de la liste : un compteur par statut, chacun menant à la liste filtrée. */
     public static function showOverview(): void
     {
-        $counts = self::counts();
-        $cards = [];
-        foreach (Rules::STATUSES as $status) {
-            $cards[] = [
-                'label' => self::statusLabels()[$status],
-                'count' => $counts[$status],
-                'style' => Rules::statusStyle($status),
-                'url'   => self::listUrl($status),
-            ];
-        }
-        TemplateRenderer::getInstance()->display('@grcmanager/design_project_overview.html.twig', [
-            'cards'   => $cards,
-            'add_url' => self::canCreate() ? self::getFormURL() : '',
-        ]);
+        self::displayStatusOverview('@grcmanager/design_project_overview.html.twig');
     }
 
     /**
