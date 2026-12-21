@@ -1120,9 +1120,10 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
+     * @param string $name
      * @return array<string, string>
      */
-    public static function cronInfo(string $name): array
+    public static function cronInfo($name): array
     {
         return $name === self::CRON_NAME
             ? ['description' => __(

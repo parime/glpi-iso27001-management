@@ -314,7 +314,8 @@ class RiskCommitteeReport extends CommonGLPI
         return $labels;
     }
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return ['description' => __('Keep the quarterly snapshot of risks and KRI up to date', 'grcmanager')];
     }

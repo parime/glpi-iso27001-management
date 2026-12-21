@@ -557,7 +557,8 @@ class OfficialContact extends CommonGLPI
     // Relance des contacts non vérifiés depuis 12 mois
     // ------------------------------------------------------------------
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return [
             'description' => __('Reminds the owner of each official contact not verified for 12 months', 'grcmanager'),
