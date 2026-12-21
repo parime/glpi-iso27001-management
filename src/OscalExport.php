@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\SoaSelectionRules;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
 
 /**
@@ -46,9 +47,13 @@ final class OscalExport
 {
     public const RIGHTNAME = Control::RIGHTNAME;
 
+    /**
+     * Issue #1567 : export bâti sur la SoA (mesures de l'Annexe A), proposé seulement quand ISO 27001
+     * est active et accessible à la personne.
+     */
     public static function canExport(): bool
     {
-        return (bool) Session::haveRight(self::RIGHTNAME, READ);
+        return StandardRights::has(StandardRules::ISO27001) && (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
     public static function url(string $model): string
