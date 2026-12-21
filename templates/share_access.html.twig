@@ -177,7 +177,7 @@
                         <td><i class="{{ src.icon }} me-1"></i>{{ server.server }} <span class="badge bg-{{ src.color }}-subtle text-{{ src.color }}-emphasis">{{ src.label }}</span></td>
                         <td class="text-end">
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="server" value="{{ server.server }}">
                               <input type="hidden" name="source" value="{{ server.source }}">
                               <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_shares" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
@@ -189,7 +189,7 @@
                </table>
             {% endif %}
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-8">
                   <label class="form-label" for="grc-share-file">{{ __('CSV file', 'grcmanager') }}</label>
                   <input type="file" class="form-control" id="grc-share-file" name="share_file" accept=".csv,.txt,text/csv" required>
@@ -222,7 +222,7 @@
                   {% for source in graph.sources %}
                      {% set src = sources[source] %}
                      <form method="post" action="{{ action }}" class="d-inline">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="source" value="{{ source }}">
                         <button type="submit" class="btn btn-sm btn-outline-primary" name="fetch_m365_graph" value="1"><i class="{{ src.icon }} me-1"></i>{{ __('Read %s now', 'grcmanager')|format(src.label) }}</button>
                      </form>
@@ -236,7 +236,7 @@
          <div class="mb-3"><a class="btn btn-sm btn-outline-secondary" href="{{ m365_example_url }}"><i class="ti ti-file-type-csv me-1"></i>{{ __('Download an example file', 'grcmanager') }}</a></div>
          {% if can_manage %}
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-8">
                   <label class="form-label" for="grc-share-m365-file">{{ __('CSV file', 'grcmanager') }}</label>
                   <input type="file" class="form-control" id="grc-share-m365-file" name="share_file" accept=".csv,.txt,text/csv" required>

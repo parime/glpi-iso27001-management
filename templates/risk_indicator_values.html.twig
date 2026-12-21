@@ -73,7 +73,7 @@
          {% elseif can_ticket %}
             <form method="post" action="{{ path('/plugins/grcmanager/front/riskindicator.form.php') }}">
                <input type="hidden" name="id" value="{{ kri_id }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-danger">{{ __('Create a ticket', 'grcmanager') }}</button>
             </form>
          {% endif %}
@@ -83,14 +83,14 @@
       {% if automatic %}
          <form method="post" action="{{ path('/plugins/grcmanager/front/riskindicator.form.php') }}" class="mb-3">
             <input type="hidden" name="id" value="{{ kri_id }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <button type="submit" name="measure" value="1" class="btn btn-outline-primary"><i class="ti ti-refresh me-1"></i>{{ __('Measure now', 'grcmanager') }}</button>
             <span class="form-hint ms-2">{{ __('Also measured every day by the scheduled task.', 'grcmanager') }}</span>
          </form>
       {% endif %}
       <form method="post" action="{{ action }}" class="mb-3">
          <input type="hidden" name="plugin_grcmanager_riskindicators_id" value="{{ kri_id }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <div class="row g-2 align-items-end">
             <div class="col-md-3">
                <label class="form-label" for="grc-kri-date">{{ __('Measurement date', 'grcmanager') }}</label>
@@ -124,7 +124,7 @@
                      <form method="post" action="{{ action }}" data-grc-confirm="{{ __('Confirm deletion?', 'grcmanager') }}">
                         <input type="hidden" name="id" value="{{ v.id }}">
                         <input type="hidden" name="plugin_grcmanager_riskindicators_id" value="{{ kri_id }}">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger" aria-label="{{ __('Delete') }}"><i class="ti ti-trash"></i></button>
                      </form>
                   </td>

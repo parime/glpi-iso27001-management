@@ -48,7 +48,7 @@
    {% endset %}
    <div class="mb-2">{{ pager }}</div>
    <form method="post" action="{{ action }}" id="grc-customer-answers-form">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ questionnaire.id }}">
       <input type="hidden" name="page" value="{{ page }}">
       {% for row in items %}

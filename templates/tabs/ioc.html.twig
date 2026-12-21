@@ -41,7 +41,7 @@
 
 {% if can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
   <div class="row g-2 align-items-end">
     <div class="col-md-7">
@@ -96,7 +96,7 @@
         <td>
           {% if can_edit %}
             <form method="post" action="{{ form_url }}" class="d-flex gap-1">
-              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
               <input type="hidden" name="id" value="{{ ioc.id }}">
               <input type="hidden" name="update" value="1">
               <input type="hidden" name="comment" value="{{ ioc.comment }}">
@@ -135,7 +135,7 @@
         {% if can_edit %}
           <td>
             <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Remove this indicator?', 'grcmanager')|e('js') }}');">
-              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
               <input type="hidden" name="id" value="{{ ioc.id }}">
               <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
             </form>

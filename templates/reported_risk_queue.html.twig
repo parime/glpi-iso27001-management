@@ -64,7 +64,7 @@
             {% elseif can_triage %}
                <div class="row g-3 border-top pt-3">
                   <form method="post" action="{{ action }}" class="col-lg-4">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-circle-check text-success me-1"></i>{{ __('Add to the risk register', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('Creates a new risk with this title and description, to be completed (owner, likelihood, impact).', 'grcmanager') }}</p>
@@ -77,7 +77,7 @@
                      <button type="submit" name="decide" value="accepted" class="btn btn-success"><i class="ti ti-circle-check me-1"></i>{{ __('Accept', 'grcmanager') }}</button>
                   </form>
                   <form method="post" action="{{ action }}" class="col-lg-4">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-git-merge text-info me-1"></i>{{ __('Link to an existing risk', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('The risk is already in the register: the report is kept as a trace on it, the risk is not changed.', 'grcmanager') }}</p>
@@ -95,7 +95,7 @@
                      {% endif %}
                   </form>
                   <form method="post" action="{{ action }}" class="col-lg-4">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="id" value="{{ row.id }}">
                      <h3 class="h4"><i class="ti ti-circle-x text-danger me-1"></i>{{ __('Reject', 'grcmanager') }}</h3>
                      <p class="text-muted small">{{ __('Not a risk for the organisation, or out of scope. The author reads your reason.', 'grcmanager') }}</p>

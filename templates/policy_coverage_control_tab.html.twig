@@ -57,7 +57,7 @@
                         {% if can_edit %}
                            <td class="text-end">
                               <form method="post" action="{{ form_url }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="links_id" value="{{ text.link_id }}">
                                  <button type="submit" name="remove_link" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the link', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                               </form>
@@ -72,7 +72,7 @@
 
       {% if can_edit and choices is not empty %}
          <form method="post" action="{{ form_url }}" class="border rounded p-3" id="grc-control-coverage-add">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="controls_id[]" value="{{ control_id }}">
             <h4 class="mb-2"><i class="ti ti-link-plus me-1"></i>{{ __('Link texts', 'grcmanager') }}</h4>
             <div class="row">

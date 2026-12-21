@@ -32,7 +32,7 @@
    <div class="card mb-3">
       <div class="card-header"><h2 class="card-title"><i class="ti ti-message-question me-1"></i>{{ __('1. Describe your context', 'grcmanager') }}</h2></div>
       <form method="post" action="{{ action }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <div class="card-body">
             <div class="row g-3">
                {% for key, q in questions %}
@@ -62,7 +62,7 @@
       <div class="card mb-3 border-warning" id="grc-scoping-preview">
          <div class="card-header"><h2 class="card-title"><i class="ti ti-eye me-1"></i>{{ __('Preview: what accepting these proposals will change', 'grcmanager') }}</h2></div>
          <form method="post" action="{{ action }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="table-responsive">
                <table class="table table-vcenter card-table mb-0">
                   <thead><tr><th>{{ __('Control', 'grcmanager') }}</th><th>{{ __('Applicability', 'grcmanager') }}</th><th>{{ __('Justification', 'grcmanager') }}</th></tr></thead>
@@ -94,7 +94,7 @@
    <div class="card mb-3">
       <div class="card-header"><h2 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('2. Review the proposals, control by control', 'grcmanager') }}</h2></div>
       <form method="post" action="{{ action }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          {% if can_decide %}
             <div class="card-body d-flex flex-wrap gap-2 border-bottom">
                <button type="submit" name="preview_pending" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-eye me-1"></i>{{ __('Preview all proposals to review', 'grcmanager') }}</button>

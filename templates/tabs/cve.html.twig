@@ -19,7 +19,7 @@
    GlpiPlugin\\Grcmanager\\SecurityIncidentCve::displayTabContentForItem(). #}
 {% if can_edit %}
 <form method="post" action="{{ path('/plugins/grcmanager/front/securityincidentcve.form.php') }}" class="mb-3 d-flex gap-2 align-items-end">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
   <div class="flex-fill">
     <label class="form-label">{{ __('CVE identifier(s)', 'grcmanager') }}</label>
@@ -88,7 +88,7 @@
             <div class="d-flex gap-1">
               {% if nvd_enrichment_enabled %}
                 <form method="post" action="{{ path('/plugins/grcmanager/front/securityincidentcve.form.php') }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ cve.id }}">
                   <button type="submit" name="refresh_nvd" class="btn btn-sm btn-ghost-secondary" title="{{ __('Refresh from the NVD', 'grcmanager') }}">
                     <i class="ti ti-refresh"></i>
@@ -96,7 +96,7 @@
                 </form>
               {% endif %}
               <form method="post" action="{{ path('/plugins/grcmanager/front/securityincidentcve.form.php') }}">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="id" value="{{ cve.id }}">
                 <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" onclick="return confirm('{{ __('Are you sure?')|e('js') }}');">
                   <i class="ti ti-trash"></i>

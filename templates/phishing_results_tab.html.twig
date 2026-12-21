@@ -113,7 +113,7 @@
       <div class="card-header"><h2 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the results', 'grcmanager') }}</h2></div>
       <div class="card-body">
          <form method="post" action="{{ import_url }}" enctype="multipart/form-data">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ campaign.id }}">
             <p class="text-secondary">{{ __('CSV export of the results from the simulation tool, one line per person: email address or login, then email received, opened, link clicked, data entered and reported (yes / no columns, or the status column of a GoPhish export). You check the columns at the next step. A new import replaces the results of the campaign.', 'grcmanager') }}</p>
             <div class="mb-3">
@@ -129,7 +129,7 @@
          {% if summary.imported and not summary.anonymized %}
             <hr>
             <form method="post" action="{{ anonymize_url }}" onsubmit="return window.confirm(this.dataset.confirm);" data-confirm="{{ __('Delete the results per person? The rates of the campaign are kept.', 'grcmanager') }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ campaign.id }}">
                <p class="text-secondary small mb-2">{{ __('Once the follow-up is done (remedial training, statistics), delete the results per person: only the rates of the campaign remain.', 'grcmanager') }}</p>
                <button type="submit" name="anonymize" class="btn btn-outline-danger btn-sm"><i class="ti ti-user-off me-1"></i>{{ __('Delete the results per person', 'grcmanager') }}</button>

@@ -20,7 +20,7 @@
    {% if can_edit %}
       <form method="post" action="{{ action }}" class="mb-3">
          <input type="hidden" name="plugin_grcmanager_objectives_id" value="{{ objective_id }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <div class="row g-2 align-items-end">
             <div class="col-md-3">
                <label class="form-label" for="grc-measure-date">{{ __('Measurement date', 'grcmanager') }}</label>
@@ -54,7 +54,7 @@
                      <form method="post" action="{{ action }}" data-grc-confirm="{{ __('Confirm deletion?', 'grcmanager') }}">
                         <input type="hidden" name="id" value="{{ m.id }}">
                         <input type="hidden" name="plugin_grcmanager_objectives_id" value="{{ objective_id }}">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger" aria-label="{{ __('Delete') }}"><i class="ti ti-trash"></i></button>
                      </form>
                   </td>

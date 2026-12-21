@@ -55,7 +55,7 @@
          {% endif %}
          <p><a href="{{ version.pdf_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Read the frozen version (PDF)', 'grcmanager') }}</a></p>
          <form method="post" action="{{ self_url }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="answer" value="1">
             <input type="hidden" name="versions_id" value="{{ version.id }}">
             <label class="form-label" for="grcmanager-resp-answer-{{ version.id }}">{{ __('Comment (required to reject)', 'grcmanager') }}</label>
@@ -83,7 +83,7 @@
          {% else %}
             <p class="text-secondary">{{ __('Freezes the current matrix (activities and who performs, approves, is consulted or informed) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change to the matrix will require a new version. Do it at least once a year, even without change: this is the review of the matrix.', 'grcmanager') }}</p>
             <form method="post" action="{{ self_url }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="mb-2">
                   <label class="form-label" for="grcmanager-resp-reason">{{ __('Reason for the revision', 'grcmanager') }} <span class="text-danger">*</span></label>
                   <input type="text" class="form-control" name="reason" id="grcmanager-resp-reason" maxlength="255" required placeholder="{{ __('Example: annual review, arrival of a new IT manager', 'grcmanager') }}">

@@ -32,7 +32,7 @@
       <span class="text-muted flex-grow-1">{{ __('No account of a server management controller in this campaign: no controller with accounts read in its entities when it was launched.', 'grcmanager') }}</span>
       {% if can_snapshot %}
          <form method="post" action="{{ action }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="campaign_id" value="{{ campaign_id }}">
             <button type="submit" name="snapshot" value="1" class="btn btn-outline-primary"><i class="ti ti-download me-1"></i>{{ __('Add the accounts of the controllers', 'grcmanager') }}</button>
          </form>
@@ -76,7 +76,7 @@
                   <td>
                      {% if line.pending and can_decide %}
                         <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1 align-items-start">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="line_id" value="{{ line.id }}">
                            <input type="text" name="comment" class="form-control form-control-sm" maxlength="2000" placeholder="{{ __('Comment', 'grcmanager') }}" aria-label="{{ __('Comment', 'grcmanager') }}">
                            <button type="submit" name="decide" value="keep" class="btn btn-sm btn-outline-success"><i class="ti ti-user-check me-1"></i>{{ decisions.keep }}</button>

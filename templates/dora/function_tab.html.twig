@@ -33,7 +33,7 @@
    </div>
 
    <form method="post" action="{{ action }}" id="grc-dora-function-form">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ process_id }}">
       <fieldset {{ can_edit ? '' : 'disabled' }}>
       <div class="card mb-3">

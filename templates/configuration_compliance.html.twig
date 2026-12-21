@@ -82,7 +82,7 @@
                </div>
             </div>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="file" name="scan_file" accept=".xml,.dat,.log" class="form-control w-auto" required aria-label="{{ __('Results file', 'grcmanager') }}">
                <button type="submit" name="upload" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button>
                <span class="small text-muted">{{ __('%d MB at most. The file itself is not kept: only the counts and the failed rules.', 'grcmanager')|format(max_mb) }}</span>
@@ -94,7 +94,7 @@
             </div>
             {% if watch_folder %}
                <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2 mt-2" id="grc-config-watch-run">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <span class="small text-muted"><i class="ti ti-folder-search me-1"></i>{{ __('Watched folder', 'grcmanager') }} <code>{{ watch_folder }}</code></span>
                   <button type="submit" name="run_configscan_watch" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-folder-down me-1"></i>{{ __('Import the folder now', 'grcmanager') }}</button>
                   {% if can_settings %}<a class="small" href="{{ settings_url }}">{{ __('Settings') }}</a>{% endif %}
@@ -146,7 +146,7 @@
                            <a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.tickets_id) }}</a>
                         {% elseif can_ticket and (row.fail_count + row.error_count) > 0 %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="report" value="{{ row.id }}">
                               <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Creates a remediation ticket linked to the computer, with the failed rules. Nothing is created without this click.', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Propose a ticket', 'grcmanager') }}</button>
                            </form>
@@ -189,7 +189,7 @@
                      {% if can_manage %}
                         <td>
                            <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="report" value="{{ row.id }}">
                               {{ fields.dropdownField('Computer', 'computers_id', 0, '', {'no_label': true, 'rand': row.id, 'aria_label': __('Computer', 'grcmanager')}) }}
                               <button type="submit" name="link_computer" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1"></i>{{ __('Match', 'grcmanager') }}</button>

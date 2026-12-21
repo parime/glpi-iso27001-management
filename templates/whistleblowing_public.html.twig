@@ -58,7 +58,7 @@
                <div class="card-body">
                   <h2 class="h3"><i class="ti ti-message-report me-1"></i>{{ __('Make a report', 'grcmanager') }}</h2>
                   <form method="post" id="grc-wb-report-form" autocomplete="off">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="action" value="report">
                      <div class="mb-3">
                         <label class="form-label" for="grc-wb-category">{{ __('What is it about?', 'grcmanager') }}</label>
@@ -93,7 +93,7 @@
                      <div class="alert alert-danger" id="grc-wb-follow-error"><i class="ti ti-key-off me-1"></i>{{ __('This code is not valid. Check that you copied it in full.', 'grcmanager') }}</div>
                   {% endif %}
                   <form method="post" id="grc-wb-follow-form" autocomplete="off">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="action" value="follow">
                      <label class="form-label" for="grc-wb-code">{{ __('Follow-up code', 'grcmanager') }}</label>
                      <input type="password" class="form-control mb-2" id="grc-wb-code" name="code" maxlength="80" required autocomplete="off" spellcheck="false">
@@ -154,7 +154,7 @@
       {% endfor %}
       {% if not closed %}
          <form method="post" class="mt-3" id="grc-wb-message-form" autocomplete="off">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="action" value="message">
             <input type="hidden" name="code" value="{{ code }}">
             <label class="form-label" for="grc-wb-message">{{ __('Add information or answer a question', 'grcmanager') }}</label>
