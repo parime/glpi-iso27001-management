@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Management system requirement"
+msgstr "Requisito del sistema de gestión"
+
+msgid "Management system requirements (clauses 4 to 10)"
+msgstr "Requisitos del sistema de gestión (cláusulas 4 a 10)"
+
+msgid "Management system requirements (clauses 4 to 10), applicable controls, and requirements of the enabled custom frameworks. Requirements already in the checklist are not offered again."
+msgstr "Requisitos del sistema de gestión (cláusulas 4 a 10), controles aplicables y requisitos de los marcos personalizados activados. Los requisitos que ya están en la lista de verificación no se vuelven a proponer."
+
+msgid "The audit programme must cover the whole management system over the certification cycle. For each management system requirement and each applicable control, this page shows the last internal audit that gave it a result in its audit checklist, and lists first those never audited over the period. Cancelled audits and lines left \"Not audited\" do not count; the date is the actual date of the audit, otherwise its planned date."
+msgstr "El programa de auditoría debe cubrir todo el sistema de gestión durante el ciclo de certificación. Para cada requisito del sistema de gestión y cada control aplicable, esta página muestra la última auditoría interna que le dio un resultado en su lista de verificación, y lista primero los nunca auditados en el período. Las auditorías canceladas y las líneas que quedaron \"No auditado\" no cuentan; la fecha es la fecha real de la auditoría, si no su fecha prevista."
+
+msgid "No management system requirement nor applicable control to show."
+msgstr "Ningún requisito del sistema de gestión ni control aplicable que mostrar."
+
+msgid "Management system requirements not covered by any audit checklist of the cycle:"
+msgstr "Requisitos del sistema de gestión no cubiertos por ninguna lista de verificación del ciclo:"
+
+msgid "No management system process yet. The processes of the programme are the management system activities of the responsibility matrix."
+msgstr "Todavía no hay ningún proceso del sistema de gestión. Los procesos del programa son las actividades del sistema de gestión de la matriz de responsabilidades."
+
+msgid "The processes are the management system activities of the responsibility matrix. The processes chosen here fill the multi-year audit programme and are used to check the independence of the auditors."
+msgstr "Los procesos son las actividades del sistema de gestión de la matriz de responsabilidades. Los procesos elegidos aquí alimentan el programa de auditoría plurianual y sirven para comprobar la independencia de los auditores."
+
+msgid "No management system activity in the entity of the audit: create them in the responsibility matrix first."
+msgstr "Ninguna actividad del sistema de gestión en la entidad de la auditoría: créelas primero en la matriz de responsabilidades."
+
+msgid "The results of the audit must be reported to management (clause 9.2.2 of the ISO management system standards). The delivery date and the recipient appear in the management review dossier (9.3.2)."
+msgstr "Los resultados de la auditoría deben comunicarse a la dirección (cláusula 9.2.2 de las normas ISO de sistemas de gestión). La fecha de entrega y el destinatario figuran en el dossier de revisión por la dirección (9.3.2)."
+
+msgid "No management system process yet. The processes of the audit plan are those of the internal audit programme: the management system activities of the responsibility matrix (for example context and scope, planning, customer relations and contracts, operations, human resources, suppliers, legal compliance, evaluation and improvement)."
+msgstr "Todavía no hay ningún proceso del sistema de gestión. Los procesos del plan de auditoría son los del programa de auditoría interna: las actividades del sistema de gestión de la matriz de responsabilidades (por ejemplo contexto y alcance, planificación, relaciones con clientes y contratos, operaciones, recursos humanos, proveedores, cumplimiento legal, evaluación y mejora)."
+
+msgid "Copy here the processes that the audit plan of the certification body announces for this audit. They are the processes of the internal audit programme (management system activities of the responsibility matrix)."
+msgstr "Copie aquí los procesos que el plan de auditoría del organismo de certificación anuncia para esta auditoría. Son los procesos del programa de auditoría interna (actividades del sistema de gestión de la matriz de responsabilidades)."
+
+msgid "Group with access to all audits"
+msgstr "Grupo con acceso a todas las auditorías"
+
+msgid "The group with access to all audits (%s) can access them too."
+msgstr "El grupo con acceso a todas las auditorías (%s) también accede a ellos."
+
+msgid "No group with access to all audits is set in the plugin configuration."
+msgstr "No se ha definido ningún grupo con acceso a todas las auditorías en la configuración del plugin."
+
+msgid "The audit checklist is reserved to the audit team and the group with access to all audits, like the documents of the audit. Ask the audit owner to add you to the \"Team\" tab."
+msgstr "La lista de verificación de la auditoría está reservada al equipo de la auditoría y al grupo con acceso a todas las auditorías, como los documentos de la auditoría. Pida al responsable de la auditoría que le añada en la pestaña \"Equipo\"."
+
+msgid "One line per audited requirement: write the question you asked, who you interviewed, the evidence you examined (text, and documents of the \"Documents\" tab), then the result. For a non-conformity, an observation or an opportunity for improvement, \"Create the finding\" opens a pre-filled non-conformity that you review and save yourself. Like the documents of the audit, only the audit team and the group with access to all audits see this checklist."
+msgstr "Una línea por requisito auditado: anote la pregunta formulada, la persona entrevistada, las evidencias examinadas (texto y documentos de la pestaña \"Documentos\") y luego el resultado. Para una no conformidad, una observación o una oportunidad de mejora, \"Crear el hallazgo\" abre una no conformidad prerrellenada que usted revisa y guarda. Como los documentos de la auditoría, solo el equipo de la auditoría y el grupo con acceso a todas las auditorías ven esta lista."
+
+msgid "Every download of a document of the audit or its findings, by a team member or the group with access to all audits."
+msgstr "Cada descarga de un documento de la auditoría o de sus hallazgos, por un miembro del equipo o del grupo con acceso a todas las auditorías."
+
+msgid "Clause 9.2 of the ISO management system standards"
+msgstr "Cláusula 9.2 de las normas ISO de sistemas de gestión"
+
+msgid "The internal audit programme over the certification cycle: which management system process is audited which year, and which one is not covered yet."
+msgstr "El programa de auditoría interna durante el ciclo de certificación: qué proceso del sistema de gestión se audita qué año, y cuál aún no está cubierto."
+
+msgid "Clause 9.2.2 of the ISO management system standards; ISO 19011, 5"
+msgstr "Cláusula 9.2.2 de las normas ISO de sistemas de gestión; ISO 19011, 5"
+
+msgid "The certification body samples the processes of your management system over its three-year cycle: it does not audit them all every year. This page copies its sampling programme (processes in rows, years in columns) and, for the audit of the year, lists the sampled processes with their previous findings and the screens to prepare."
+msgstr "El organismo de certificación muestrea los procesos de su sistema de gestión durante su ciclo de tres años: no los audita todos cada año. Esta página recoge su programa de muestreo (procesos en filas, años en columnas) y, para la auditoría del año, lista los procesos muestreados con sus hallazgos anteriores y las pantallas que preparar."
+
+msgid "Record each certification audit of the cycle with its planned date. Then tick, in the column of each audit, the processes announced by the audit plan of the body, and save. Before the audit, go through each sampled process: lift its previous findings and check the controls and registers it relies on. The processes are those of the internal audit programme (management system activities of the responsibility matrix)."
+msgstr "Registre cada auditoría de certificación del ciclo con su fecha prevista. Marque luego, en la columna de cada auditoría, los procesos anunciados por el plan de auditoría del organismo y guarde. Antes de la auditoría, revise cada proceso muestreado: cierre sus hallazgos anteriores y compruebe los controles y registros en los que se apoya. Los procesos son los del programa de auditoría interna (actividades del sistema de gestión de la matriz de responsabilidades)."
+
+msgid "ISO/IEC 17021-1 (certification audit programme), clause 9.2 of the ISO management system standards"
+msgstr "ISO/IEC 17021-1 (programa de auditoría de certificación), cláusula 9.2 de las normas ISO de sistemas de gestión"

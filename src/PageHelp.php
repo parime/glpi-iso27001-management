@@ -138,25 +138,10 @@ class PageHelp
             ],
             // Issue #772, lot 2 : plan d'audit de l'organisme de certification.
             'certificationsampling' => [
-                'purpose'  => __(
-                    'The certification body samples the processes of your security management system over its '
-                        . 'three-year cycle: it does not audit them all every year. This page copies its sampling '
-                        . 'programme (processes in rows, years in columns) and, for the audit of the year, lists '
-                        . 'the sampled processes with their previous findings and the screens to prepare.',
-                    'grcmanager'
-                ),
-                'expected' => __(
-                    'Record each certification audit of the cycle with its planned date. Then tick, in the column '
-                        . 'of each audit, the processes announced by the audit plan of the body, and save. Before '
-                        . 'the audit, go through each sampled process: lift its previous findings and check the '
-                        . 'controls and registers it relies on. The processes are those of the internal audit '
-                        . 'programme (ISMS activities of the responsibility matrix).',
-                    'grcmanager'
-                ),
-                'reference' => __(
-                    'ISO/IEC 27006-1 (certification audit programme), ISO/IEC 27001 clause 9.2',
-                    'grcmanager'
-                ),
+                // Issue #1567 : système de management neutre quand ISO 27001 n'est pas active.
+                'purpose'   => IsmsWording::helpSamplingPurpose(),
+                'expected'  => IsmsWording::helpSamplingExpected(),
+                'reference' => IsmsWording::helpSamplingReference(),
             ],
             // Issue #619 : préparation à la certification ISO 27001.
             'certificationreadiness' => [
@@ -751,22 +736,18 @@ class PageHelp
                         . 'plan.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 9.2', 'grcmanager'),
+                'reference' => IsmsWording::helpAuditReference(),
             ],
             // Issue #773 : programme d'audit interne pluriannuel.
             'auditprogramme' => [
-                'purpose'   => __(
-                    'The internal audit programme over the certification cycle: which ISMS process is audited which '
-                        . 'year, and which one is not covered yet.',
-                    'grcmanager'
-                ),
+                'purpose'   => IsmsWording::helpProgrammePurpose(),
                 'expected'  => __(
                     'Make sure every process is audited at least once over the cycle: plan an audit for each '
                         . 'process in red or orange, and choose its processes in the "Programme and independence" '
                         . 'tab of the audit.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 9.2.2; ISO 19011, 5', 'grcmanager'),
+                'reference' => IsmsWording::helpProgrammeReference(),
             ],
             'nonconformity' => [
                 'purpose'   => __(
