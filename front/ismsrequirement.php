@@ -24,6 +24,8 @@ Session::checkRight(\GlpiPlugin\Grcmanager\IsmsRequirement::$rightname, READ);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::checkEnabled(
     \GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection::ISO27001
 );
+// Issue #1567 : refusé aussi quand ISO 27001 n'est pas une norme active, avec un message qui la nomme.
+\GlpiPlugin\Grcmanager\ActiveStandards::checkFor(\GlpiPlugin\Grcmanager\IsmsRequirement::class);
 
 \GlpiPlugin\Grcmanager\Menu::header(
     \GlpiPlugin\Grcmanager\IsmsRequirement::class,

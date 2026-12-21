@@ -74,14 +74,23 @@ class IsmsRequirement extends IsmsRequirementBase
             && ActiveStandards::isActive(StandardRules::ISO27001);
     }
 
+    /**
+     * Issue #1567 : norme portée par l'écran (ActiveStandards::checkFor() sur ses pages, accès à la
+     * norme dans le profil).
+     */
+    public static function activeStandard(): string
+    {
+        return StandardRules::ISO27001;
+    }
+
     public static function canView(): bool
     {
-        return self::isOffered() && parent::canView();
+        return self::isOffered() && StandardRights::has(StandardRules::ISO27001) && parent::canView();
     }
 
     public static function canUpdate(): bool
     {
-        return self::isOffered() && parent::canUpdate();
+        return self::isOffered() && StandardRights::has(StandardRules::ISO27001) && parent::canUpdate();
     }
 
     // Catalogue fixe de 30 sous-articles : ni création ni suppression depuis l'interface, comme
