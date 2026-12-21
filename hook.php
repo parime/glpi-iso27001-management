@@ -923,6 +923,8 @@ function plugin_grcmanager_restricted_documents_where(array $params): array
 function plugin_grcmanager_forget_restricted_document(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\RestrictedDocument::forget($item);
+    // Issue #1691 : un document confié reste au registre des biens confiés, sans lien.
+    \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }
 
 /**
@@ -987,6 +989,8 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
     // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
     \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
+    // Issue #1691 : un bien confié reste au registre, sans lien vers l'élément ou le fournisseur.
+    \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }
 
 /**
