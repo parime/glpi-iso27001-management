@@ -101,7 +101,7 @@ final class OscalMappingImport
 
             return $result;
         }
-        $collection = $read['document']?->{OscalBuilder::MODEL_MAPPING} ?? null;
+        $collection = $read['document']->{OscalBuilder::MODEL_MAPPING} ?? null;
         if ($read['schema'] !== [] || !$collection instanceof \stdClass) {
             $result['errors'][] = FrameworkMappingCsv::error(
                 0,
