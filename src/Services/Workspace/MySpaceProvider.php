@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
+use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
@@ -627,6 +628,11 @@ final class MySpaceProvider
     {
         global $CFG_GLPI;
 
+        // Issue #1693 : sans ISO 27001, la page d'approbation est refusée ; Mon espace, l'accueil
+        // des rubriques et le récapitulatif par e-mail ne proposent plus d'y aller.
+        if (!ControlWording::soaApprovalOffered()) {
+            return [];
+        }
         $list = [];
         foreach (SoaVersion::pendingForUser($usersId) as $row) {
             $list[] = self::candidate(
@@ -732,7 +738,9 @@ final class MySpaceProvider
                 $onBehalf($line)
             );
         }
-        foreach (SoaVersion::pendingOnBehalf($usersId) as $row) {
+        // Issue #1693 : rien à approuver pour un absent quand la page d'approbation est refusée.
+        $soaPending = ControlWording::soaApprovalOffered() ? SoaVersion::pendingOnBehalf($usersId) : [];
+        foreach ($soaPending as $row) {
             $list[] = self::candidate(
                 'soa_approval',
                 (int) $row['id'],
