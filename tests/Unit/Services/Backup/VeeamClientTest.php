@@ -327,7 +327,12 @@ final class VeeamClientTest extends TestCase
             self::USER,
             self::PASSWORD,
             $apiVersion,
-            function (string $method, string $url, array $headers, ?string $body) use (
+            function (
+                string $method,
+                string $url,
+                array $headers,
+                ?string $body
+            ) use (
                 &$pages,
                 $announced,
                 $accepted,
