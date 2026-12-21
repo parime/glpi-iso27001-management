@@ -20,6 +20,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use Document;
 use Document_Item;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\PolicyVersionBase;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
@@ -1155,7 +1156,7 @@ class PolicyVersion extends PolicyVersionBase
             'action'           => self::getPageURL(),
             'export_url'       => self::getPageURL() . '?export=' . $policyId,
             'answer_url'       => self::getPageURL(),
-            'csrf_token'       => Session::getNewCSRFToken(),
+            'csrf_token'       => Csrf::token(),
             'quorum_choices'   => PolicyApprovalConfig::quorumChoices(true),
             'policy_quorum'    => $policyQuorum,
             'user_dropdown'    => $canUpdate ? User::dropdown([

@@ -29,3 +29,9 @@ RSSI avec ISO/IEC 27001, le DPO avec le RGPD, et le **Responsable du système de
 ISO 9001, ISO 14001, ISO 45001 ou TAPA. Le bouton qui ajoute les fonctions par défaut (page des
 compétences) suit la même règle. Un rôle qui n'est plus proposé garde son groupe et son adresse :
 il revient tel quel si sa norme est réactivée.
+
+Sans ISO/IEC 27001 active (par exemple ISO 9001 seule), le rôle RSSI n'est pas proposé : le groupe
+qui lit les documents de tous les audits internes se choisit alors directement dans l'onglet
+**Contrôles, audits et preuves**, encadré **Audits internes** (liste **Groupe**, puis
+**Sauvegarder**). C'est le même réglage : il est repris tel quel par le rôle RSSI si ISO/IEC 27001
+est activée.

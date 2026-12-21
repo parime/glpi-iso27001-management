@@ -68,6 +68,32 @@ class AuditTeam extends CommonGLPI
         Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::CISO_GROUP_KEY => max(0, $groupsId)]);
     }
 
+    /**
+     * Issue #1671 : le groupe se choisit dans le bloc « Rôles du système de management » quand le
+     * rôle RSSI y est proposé (ISO 27001 active) ; sinon directement dans le bloc Audits internes.
+     */
+    public static function groupChosenInIsmsRoles(): bool
+    {
+        return array_key_exists(IsmsRoles::ROLE_CISO, IsmsRoles::getRoles());
+    }
+
+    /**
+     * Issue #1671 : enregistrement du groupe depuis le bloc Audits internes, seulement quand le rôle
+     * RSSI n'est pas proposé (un seul endroit de choix à la fois). Même clé de configuration.
+     *
+     * @return bool le groupe a changé
+     */
+    public static function saveGroupFromAuditBlock(mixed $groupsId): bool
+    {
+        $groupsId = max(0, (int) $groupsId);
+        if (self::groupChosenInIsmsRoles() || $groupsId === self::getCisoGroupId()) {
+            return false;
+        }
+        self::setCisoGroupId($groupsId);
+
+        return true;
+    }
+
     public static function isCiso(int $usersId): bool
     {
         $groupsId = self::getCisoGroupId();

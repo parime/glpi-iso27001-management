@@ -1,0 +1,86 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1507 (lot 7) : fournisseurs évalués sur les critères qualité (ISO 9001, 8.4), page de la rubrique
+   « Qualité (ISO 9001) » : dernière décision de chaque fournisseur et réévaluations dues, dans les
+   entités de la personne. Voir front/supplierqualityevaluation.php et
+   GlpiPlugin\Grcmanager\SupplierQualityEvaluation::supplierList(). #}
+<div id="grc-supplier-quality-list">
+   {# Une carte par statut : elle filtre la liste. #}
+   <div class="row row-cards mb-3">
+      {% for key, count in counts %}
+         {% set style = styles[key] %}
+         <div class="col-sm-6 col-lg">
+            <a class="card card-sm card-link text-reset{% if status == key %} border-primary{% endif %}" href="{{ url }}?status={{ key|url_encode }}"{% if status == key %} aria-current="page"{% endif %}>
+               <div class="card-body d-flex align-items-center">
+                  <span class="badge bg-{{ style.color }}-subtle text-{{ style.color }}-emphasis me-2 fs-3"><i class="ti {{ style.icon }}" aria-hidden="true"></i></span>
+                  <div>
+                     <div class="fw-bold fs-3" id="grc-supplier-quality-count-{{ key }}">{{ count }}</div>
+                     <div class="small">{{ labels[key] }}</div>
+                  </div>
+               </div>
+            </a>
+         </div>
+      {% endfor %}
+   </div>
+
+   <div class="card">
+      <div class="card-header d-flex align-items-center">
+         <h3 class="card-title mb-0"><i class="ti ti-truck-delivery me-2" aria-hidden="true"></i>{{ status == '' ? __('All evaluated suppliers', 'grcmanager') : labels[status] }}</h3>
+         {% if status != '' %}
+            <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ url }}"><i class="ti ti-filter-off me-1" aria-hidden="true"></i>{{ __('Show all', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <p class="text-muted mb-1">{{ status == '' ? __('No supplier evaluated on quality yet.', 'grcmanager') : __('No supplier with this status.', 'grcmanager') }}</p>
+            {% if status == '' %}
+               <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('To evaluate one, open a supplier, then its Quality tab.', 'grcmanager') }} <a href="{{ suppliers_url }}">{{ __('Suppliers') }}</a></p>
+            {% endif %}
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table mb-0" id="grc-supplier-quality-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Supplier') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Status') }}</th>
+                     <th>{{ __('Last decision', 'grcmanager') }}</th>
+                     <th>{{ __('Score', 'grcmanager') }}</th>
+                     <th>{{ __('Last evaluation', 'grcmanager') }}</th>
+                     <th>{{ __('Next re-evaluation', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td><a href="{{ row.supplier_url }}">{{ row.supplier }}</a></td>
+                        <td>{{ row.entity }}</td>
+                        <td><span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span></td>
+                        <td>
+                           <span class="badge bg-{{ row.decision_style.color }}-subtle text-{{ row.decision_style.color }}-emphasis"><i class="ti {{ row.decision_style.icon }} me-1" aria-hidden="true"></i>{{ row.decision_label }}</span>
+                           {% if row.justification %}<div class="text-muted small">{{ row.justification|u.truncate(120, '...') }}</div>{% endif %}
+                        </td>
+                        <td>{{ row.score is null ? '-' : row.score ~ ' %' }}</td>
+                        <td>{{ row.date ? row.date|formatted_date : '-' }}<div class="text-muted small">{{ row.kind_label }}{% if row.by %}, {{ row.by }}{% endif %}</div></td>
+                        <td>{{ row.next_review ? row.next_review|formatted_date : '-' }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use CommonGLPI;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\EndOfLifeStore;
 use GlpiPlugin\Grcmanager\Services\Lifecycle\HardwareModelEolStore;
@@ -181,7 +182,7 @@ class HardwareModelEol extends CommonGLPI
             'action'       => self::getSearchURL(),
             'bulk_url'     => self::getSearchURL(),
             'can_edit'     => self::canEdit(),
-            'csrf_token'   => Session::getNewCSRFToken(),
+            'csrf_token'   => Csrf::token(),
         ];
     }
 
