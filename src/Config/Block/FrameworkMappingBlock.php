@@ -33,8 +33,9 @@ use Session;
  * Issue #1448 : tables de correspondance entre deux référentiels quelconques, sans passer par
  * l'Annexe A. Import d'un fichier CSV (référentiels source et cible, source publiée et licence de la
  * table), analyse avec les lignes rejetées et un aperçu, puis import confirmé ; rien n'est
- * enregistré avant la confirmation. Liste des tables, couples d'une table, recherche des
- * correspondances d'une exigence dans les deux sens, suppression. Droits de la rubrique
+ * enregistré avant la confirmation. Liste des tables et suppression ; la recherche des
+ * correspondances d'une exigence et le détail d'une table sont dans la rubrique « Réglementations »
+ * (front/frameworkmapping.php), la configuration ne garde que les réglages. Droits de la rubrique
  * « Réglementations » : lecture pour voir, création pour importer, suppression définitive pour
  * supprimer.
  */
@@ -43,9 +44,6 @@ final class FrameworkMappingBlock extends ConfigBlock
     public const ANCHOR = 'grc-framework-mapping';
 
     private const SESSION_KEY = 'grcmanager_framework_mapping_import';
-
-    /** Lignes montrées dans l'aperçu et dans le détail d'une table. */
-    private const PREVIEW_ROWS = 200;
 
     public static function tab(): string
     {
@@ -72,56 +70,26 @@ final class FrameworkMappingBlock extends ConfigBlock
         return (bool) Session::haveRight(FrameworkMapping::RIGHTNAME, READ);
     }
 
-    /**
-     * Adresse du bloc, avec ses paramètres (table ouverte, recherche).
-     *
-     * @param array<string, string|int> $params
-     */
-    public static function url(array $params = []): string
+    /** Adresse du bloc dans la page de configuration. */
+    public static function url(): string
     {
-        $query = $params === [] ? '' : '&' . http_build_query($params);
-
-        return ConfigTabs::url(FrameworksTab::key()) . $query . '#' . self::ANCHOR;
+        return ConfigTabs::url(FrameworksTab::key()) . '#' . self::ANCHOR;
     }
 
     public static function data(): array
     {
-        $available = FrameworkMapping::availableFrameworks();
         $pending = $_SESSION[self::SESSION_KEY] ?? null;
-        $analysis = is_array($pending) && is_array($pending['view'] ?? null) ? $pending['view'] : null;
-        $relationships = FrameworkMapping::relationshipLabels();
-
-        $tables = [];
-        foreach (FrameworkMapping::getList() as $row) {
-            $tables[] = [
-                'id'               => (int) $row['id'],
-                'name'             => (string) $row['name'],
-                'source'           => FrameworkMapping::frameworkLabel((string) $row['source_framework']),
-                'target'           => FrameworkMapping::frameworkLabel((string) $row['target_framework']),
-                'source_reference' => (string) $row['source_reference'],
-                'source_url'       => self::safeUrl((string) $row['source_reference']),
-                'licence'          => (string) $row['licence'],
-                'count'            => (int) $row['count'],
-                'by_relationship'  => array_filter((array) $row['by_relationship']),
-                'imported'         => $row['date_import'] !== null
-                    ? Html::convDateTime((string) $row['date_import'])
-                    : '',
-                'view_url'         => self::url(['fm_view' => (int) $row['id']]),
-            ];
-        }
 
         return ['framework_mapping' => [
-            'frameworks'    => $available,
-            'analysis'      => $analysis,
-            'tables'        => $tables,
-            'opened'        => self::opened(),
-            'lookup'        => self::lookup($available),
-            'relationships' => $relationships,
-            'block_url'     => self::url(),
+            'frameworks'    => FrameworkMapping::availableFrameworks(),
+            'analysis'      => is_array($pending) && is_array($pending['view'] ?? null) ? $pending['view'] : null,
+            'tables'        => FrameworkMapping::tableRows(),
+            'relationships' => FrameworkMapping::relationshipLabels(),
+            'page_url'      => FrameworkMapping::getPageURL(),
             'can_create'    => (bool) Session::haveRight(FrameworkMapping::RIGHTNAME, CREATE),
             'can_purge'     => (bool) Session::haveRight(FrameworkMapping::RIGHTNAME, PURGE),
             'max_rows'      => FrameworkMappingCsv::MAX_ROWS,
-            'preview_rows'  => self::PREVIEW_ROWS,
+            'preview_rows'  => FrameworkMapping::PREVIEW_ROWS,
         ]];
     }
 
@@ -208,8 +176,8 @@ final class FrameworkMappingBlock extends ConfigBlock
                 'licence'          => $meta['licence'],
                 'valid'            => count($parsed['rows']),
                 'errors'           => $errors,
-                'rows'             => self::describe(
-                    array_slice($parsed['rows'], 0, self::PREVIEW_ROWS),
+                'rows'             => FrameworkMapping::describe(
+                    array_slice($parsed['rows'], 0, FrameworkMapping::PREVIEW_ROWS),
                     $source,
                     $target
                 ),
@@ -251,7 +219,7 @@ final class FrameworkMappingBlock extends ConfigBlock
             __('Correspondence table imported: %d pairs of requirements.', 'grcmanager'),
             count($pending['rows'])
         )));
-        Html::redirect(self::url(['fm_view' => $id]));
+        Html::redirect(FrameworkMapping::getPageURL(['view' => $id]));
     }
 
     private static function delete(): void
@@ -263,98 +231,6 @@ final class FrameworkMappingBlock extends ConfigBlock
             Session::addMessageAfterRedirect(htmlescape(__('Correspondence table deleted.', 'grcmanager')));
         }
         Html::redirect(self::url());
-    }
-
-    /**
-     * Table ouverte (?fm_view=) : ses informations et ses premiers couples.
-     *
-     * @return array<string, mixed>|null
-     */
-    private static function opened(): ?array
-    {
-        $id = (int) ($_GET['fm_view'] ?? 0);
-        $table = FrameworkMapping::get($id);
-        if ($table === null) {
-            return null;
-        }
-        $entries = FrameworkMapping::getEntries($id);
-
-        return [
-            'id'      => $id,
-            'name'    => (string) $table['name'],
-            'source'  => FrameworkMapping::frameworkLabel((string) $table['source_framework']),
-            'target'  => FrameworkMapping::frameworkLabel((string) $table['target_framework']),
-            'comment' => (string) ($table['comment'] ?? ''),
-            'count'   => count($entries),
-            'rows'    => self::describe(
-                array_slice($entries, 0, self::PREVIEW_ROWS),
-                (string) $table['source_framework'],
-                (string) $table['target_framework']
-            ),
-        ];
-    }
-
-    /**
-     * Recherche des correspondances d'une exigence (?fm_framework=&fm_code=).
-     *
-     * @param array<string, string> $available
-     * @return array<string, mixed>
-     */
-    private static function lookup(array $available): array
-    {
-        $framework = (string) ($_GET['fm_framework'] ?? '');
-        $code = mb_substr(trim((string) ($_GET['fm_code'] ?? '')), 0, FrameworkMappingCsv::MAX_CODE_LENGTH);
-        if ($framework === '' || $code === '') {
-            return ['framework' => $framework, 'code' => $code, 'searched' => false, 'results' => []];
-        }
-        $code    = FrameworkMappingCsv::canonicalCode($code, FrameworkCodes::codes($framework));
-        $results = [];
-        foreach (FrameworkMapping::correspondences($framework, $code) as $match) {
-            $titles = FrameworkCodes::titles($match['framework']) ?? [];
-            $results[] = $match + [
-                'framework_label' => FrameworkMapping::frameworkLabel($match['framework']),
-                'title'           => $titles[$match['code']] ?? '',
-            ];
-        }
-
-        return [
-            'framework' => isset($available[$framework]) ? $framework : '',
-            'code'      => $code,
-            'searched'  => true,
-            'label'     => FrameworkMapping::frameworkLabel($framework),
-            'results'   => $results,
-        ];
-    }
-
-    /**
-     * Couples avec l'intitulé de chaque exigence quand le catalogue le connaît.
-     *
-     * @param list<array{source_code: string, target_code: string, relationship: string, comment: string}> $rows
-     * @return list<array<string, string>>
-     */
-    private static function describe(array $rows, string $source, string $target): array
-    {
-        $sourceTitles = FrameworkCodes::titles($source) ?? [];
-        $targetTitles = FrameworkCodes::titles($target) ?? [];
-        $described = [];
-        foreach ($rows as $row) {
-            $described[] = [
-                'source_code'  => $row['source_code'],
-                'source_title' => $sourceTitles[$row['source_code']] ?? '',
-                'target_code'  => $row['target_code'],
-                'target_title' => $targetTitles[$row['target_code']] ?? '',
-                'relationship' => $row['relationship'],
-                'comment'      => $row['comment'],
-            ];
-        }
-
-        return $described;
-    }
-
-    /** Adresse affichée comme lien seulement si elle est en http(s). */
-    private static function safeUrl(string $reference): string
-    {
-        return preg_match('#^https?://[^\s"<>]+$#i', $reference) === 1 ? $reference : '';
     }
 
     /** Raison d'un rejet de ligne, dans la langue de l'utilisateur. */

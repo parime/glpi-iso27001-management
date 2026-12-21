@@ -25,9 +25,11 @@ relie directement les exigences des deux référentiels.
    en double) et les paires lues. Quand le plugin ne connaît pas la liste des exigences d'un
    référentiel (une norme de système de management par exemple), un avertissement indique que les
    codes sont gardés tels quels. Cliquez sur **Confirmer l'import**.
-6. Dans **Correspondances d'une exigence**, choisissez un référentiel, saisissez un code
-   d'exigence et cliquez sur **Rechercher** : toutes les tables qui contiennent cette exigence
-   s'affichent, dans les deux sens, avec la relation vue depuis l'exigence cherchée.
+6. La consultation se fait dans le menu du plugin, **Réglementations > Correspondances entre
+   référentiels** (le lien est aussi dans le cadre de la configuration). Dans **Correspondances
+   d'une exigence**, choisissez un référentiel, saisissez un code d'exigence et cliquez sur
+   **Rechercher** : toutes les tables qui contiennent cette exigence s'affichent, dans les deux
+   sens, avec la relation vue depuis l'exigence cherchée. Le code peut être saisi en minuscules.
 7. La liste **Tables de correspondance importées** donne le nombre de paires, la source et la
-   licence de chaque table ; cliquez sur son nom pour l'ouvrir, ou supprimez-la. L'import et la
-   suppression sont inscrits au journal d'audit.
+   licence de chaque table ; cliquez sur son nom pour lire ses paires. La suppression se fait dans
+   la configuration ; l'import et la suppression sont inscrits au journal d'audit.

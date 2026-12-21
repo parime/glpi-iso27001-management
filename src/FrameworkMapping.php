@@ -22,20 +22,43 @@ namespace GlpiPlugin\Grcmanager;
 use GlpiPlugin\Grcmanager\Install\FrameworkMappingTables;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkCodes;
+use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkMappingCsv;
 use GlpiPlugin\Grcmanager\Services\Mapping\MappingLookup;
 use GlpiPlugin\Grcmanager\Services\Mapping\MappingRelationship;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+use Html;
 
 /**
  * Issue #1448 : tables de correspondance entre deux référentiels quelconques (par exemple ISO 9001
  * et NIS2, ou un référentiel personnalisé et un autre), importées depuis un fichier CSV avec la
  * source publiée et la licence de la table. Les correspondances se lisent dans les deux sens
- * (MappingLookup), sans passer par l'Annexe A. Registre global, géré dans la configuration du
- * plugin avec les droits de la rubrique « Réglementations » (comme les référentiels personnalisés).
+ * (MappingLookup), sans passer par l'Annexe A. Import et suppression dans la configuration du
+ * plugin (onglet Référentiels), consultation dans la rubrique « Réglementations »
+ * (front/frameworkmapping.php) ; droits de cette rubrique, comme les référentiels personnalisés.
  */
 final class FrameworkMapping
 {
     public const RIGHTNAME = SectionRights::REGULATION;
+
+    /** Clé de menu de la page de consultation (rubrique « Réglementations »). */
+    public const MENU_KEY = 'frameworkmapping';
+
+    /** Couples montrés dans l'aperçu d'un import et dans le détail d'une table. */
+    public const PREVIEW_ROWS = 200;
+
+    /**
+     * Page de consultation : recherche des correspondances d'une exigence et détail des tables
+     * (l'import et la suppression restent dans la configuration).
+     *
+     * @param array<string, string|int> $params
+     */
+    public static function getPageURL(array $params = [], bool $full = true): string
+    {
+        global $CFG_GLPI;
+
+        return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/frameworkmapping.php'
+            . ($params === [] ? '' : '?' . http_build_query($params));
+    }
 
     private static function tablesReady(): bool
     {
@@ -301,5 +324,126 @@ final class FrameworkMapping
     public static function hasKnownCodes(string $key): bool
     {
         return FrameworkCodes::codes($key) !== null;
+    }
+
+    /**
+     * Tables pour l'affichage : référentiels, nombre de couples par relation, source et licence.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function tableRows(): array
+    {
+        $tables = [];
+        foreach (self::getList() as $row) {
+            $tables[] = [
+                'id'               => (int) $row['id'],
+                'name'             => (string) $row['name'],
+                'source'           => self::frameworkLabel((string) $row['source_framework']),
+                'target'           => self::frameworkLabel((string) $row['target_framework']),
+                'source_reference' => (string) $row['source_reference'],
+                'source_url'       => self::safeUrl((string) $row['source_reference']),
+                'licence'          => (string) $row['licence'],
+                'count'            => (int) $row['count'],
+                'by_relationship'  => array_filter((array) $row['by_relationship']),
+                'imported'         => $row['date_import'] !== null
+                    ? Html::convDateTime((string) $row['date_import'])
+                    : '',
+                'view_url'         => self::getPageURL(['view' => (int) $row['id']]),
+            ];
+        }
+
+        return $tables;
+    }
+
+    /**
+     * Table ouverte : ses informations et ses premiers couples ; null si elle n'existe pas.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function opened(int $id): ?array
+    {
+        $table = self::get($id);
+        if ($table === null) {
+            return null;
+        }
+        $entries = self::getEntries($id);
+
+        return [
+            'id'               => $id,
+            'name'             => (string) $table['name'],
+            'source'           => self::frameworkLabel((string) $table['source_framework']),
+            'target'           => self::frameworkLabel((string) $table['target_framework']),
+            'source_reference' => (string) $table['source_reference'],
+            'source_url'       => self::safeUrl((string) $table['source_reference']),
+            'licence'          => (string) $table['licence'],
+            'comment'          => (string) ($table['comment'] ?? ''),
+            'count'            => count($entries),
+            'rows'             => self::describe(
+                array_slice($entries, 0, self::PREVIEW_ROWS),
+                (string) $table['source_framework'],
+                (string) $table['target_framework']
+            ),
+        ];
+    }
+
+    /**
+     * Correspondances d'une exigence pour l'affichage, code ramené à sa forme officielle.
+     *
+     * @return array<string, mixed>
+     */
+    public static function lookup(string $framework, string $code): array
+    {
+        $code = mb_substr(trim($code), 0, FrameworkMappingCsv::MAX_CODE_LENGTH);
+        if ($framework === '' || $code === '') {
+            return ['framework' => $framework, 'code' => $code, 'searched' => false, 'results' => []];
+        }
+        $code    = FrameworkMappingCsv::canonicalCode($code, FrameworkCodes::codes($framework));
+        $results = [];
+        foreach (self::correspondences($framework, $code) as $match) {
+            $titles    = FrameworkCodes::titles($match['framework']) ?? [];
+            $results[] = $match + [
+                'framework_label' => self::frameworkLabel($match['framework']),
+                'title'           => $titles[$match['code']] ?? '',
+            ];
+        }
+
+        return [
+            'framework' => $framework,
+            'code'      => $code,
+            'searched'  => true,
+            'label'     => self::frameworkLabel($framework),
+            'results'   => $results,
+        ];
+    }
+
+    /**
+     * Couples avec l'intitulé de chaque exigence quand le catalogue le connaît.
+     *
+     * @param list<array{source_code: string, target_code: string, relationship: string, comment: string}> $rows
+     * @return list<array<string, string>>
+     */
+    public static function describe(array $rows, string $source, string $target): array
+    {
+        $sourceTitles = FrameworkCodes::titles($source) ?? [];
+        $targetTitles = FrameworkCodes::titles($target) ?? [];
+        $described    = [];
+        foreach ($rows as $row) {
+            $described[] = [
+                'source_code'  => $row['source_code'],
+                'source_title' => $sourceTitles[$row['source_code']] ?? '',
+                'target_code'  => $row['target_code'],
+                'target_title' => $targetTitles[$row['target_code']] ?? '',
+                'relationship' => $row['relationship'],
+                'comment'      => $row['comment'],
+            ];
+        }
+
+        return $described;
+    }
+
+    /** Adresse affichée comme lien seulement si elle est en http(s). */
+    public static function safeUrl(string $reference): string
+    {
+        return preg_match('#^https?://[^\s"<>]+$#i', $reference) === 1 ? $reference : '';
     }
 }

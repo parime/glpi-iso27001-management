@@ -25,9 +25,11 @@ frameworks directly.
    relationship, duplicate pair) and the pairs read. When the plugin does not know the list of
    requirements of a framework (a management-system standard for example), a warning says that the
    codes are kept as written. Click **Confirm the import**.
-6. In **Correspondences of a requirement**, choose a framework, type a requirement code and click
-   **Search**: every table that contains this requirement is shown, in both directions, with the
-   relationship seen from the requirement you searched.
+6. Look-ups are done in the plugin menu, **Regulations > Correspondences between frameworks** (the
+   settings frame also links to it). In **Correspondences of a requirement**, choose a framework,
+   type a requirement code and click **Search**: every table that contains this requirement is
+   shown, in both directions, with the relationship seen from the requirement you searched. The
+   code may be typed in lower case.
 7. The **Imported correspondence tables** list gives the number of pairs, the source and the
-   licence of each table; click its name to open it, or delete it. Import and deletion are written
-   to the audit log.
+   licence of each table; click its name to read its pairs. Tables are deleted in the settings;
+   import and deletion are written to the audit log.

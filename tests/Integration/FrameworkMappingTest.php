@@ -109,6 +109,29 @@ final class FrameworkMappingTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([], FrameworkMapping::correspondences(FrameworkSelection::DORA, '21.2.a'));
     }
 
+    public function testPageDataGivesTheOfficialCodeTheOpenedTableAndSafeLinks(): void
+    {
+        $id = $this->importNis2ToCsf();
+
+        $lookup = FrameworkMapping::lookup(FrameworkSelection::NIST_CSF, ' gv.rm-01 ');
+        $this->assertTrue($lookup['searched']);
+        $this->assertSame('GV.RM-01', $lookup['code']);
+        $this->assertSame([$id], array_column($lookup['results'], 'mapping_id'));
+        $this->assertNotSame('', $lookup['results'][0]['title'], 'Intitulé NIS2 connu du catalogue.');
+        $this->assertFalse(FrameworkMapping::lookup(FrameworkSelection::NIS2, '')['searched']);
+
+        $opened = FrameworkMapping::opened($id);
+        $this->assertNotNull($opened);
+        $this->assertSame(3, $opened['count']);
+        $this->assertSame('https://example.test/table-fictive', $opened['source_url']);
+        $this->assertSame(['21.2.a', '21.2.b', '21.2.c'], array_column($opened['rows'], 'source_code'));
+        $this->assertNull(FrameworkMapping::opened(0));
+
+        $this->assertSame('', FrameworkMapping::safeUrl('javascript:alert(1)'));
+        $url = FrameworkMapping::getPageURL(['view' => $id]);
+        $this->assertStringEndsWith('/front/frameworkmapping.php?view=' . $id, $url);
+    }
+
     public function testSameFrameworkOnBothSidesIsRefused(): void
     {
         $this->assertSame(0, FrameworkMapping::create([
@@ -135,7 +158,7 @@ final class FrameworkMappingTest extends GrcmanagerIntegrationTestCase
     {
         $standard = FrameworkCodes::standardKey('iso9001');
         $this->assertNotSame('standard_iso9001', FrameworkMapping::frameworkLabel($standard));
-        $this->assertSame('inconnu', FrameworkMapping::frameworkLabel('inconnu'));
+        $this->assertSame('cle_absente_1448', FrameworkMapping::frameworkLabel('cle_absente_1448'));
         foreach (
             [
                 FrameworkMappingCsv::ERROR_EMPTY,

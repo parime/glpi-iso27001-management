@@ -11,5 +11,6 @@
   NIST IR 8278 Rev.1 (équivalente, couverte par l'autre, couvre l'autre, recouvrement partiel,
   liée). La source et la licence de chaque table sont enregistrées, puisque les tables publiées
   (programme OLIR du NIST, table de l'ENISA pour le règlement d'exécution 2024/2690) ont leur
-  propre licence ; aucune table n'est livrée avec le plugin. Une recherche par code d'exigence
-  montre les correspondances dans les deux sens. Import et suppression sont journalisés.
+  propre licence ; aucune table n'est livrée avec le plugin. La nouvelle page **Réglementations >
+  Correspondances entre référentiels** cherche les correspondances d'une exigence dans les deux sens
+  et montre les paires de chaque table. Import et suppression sont journalisés.

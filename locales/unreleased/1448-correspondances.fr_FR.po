@@ -172,3 +172,21 @@ msgstr "equivalent, subset (l'exigence source est couverte par la cible), supers
 
 msgid "optional explanation of the pair"
 msgstr "explication facultative de la paire"
+
+msgid "Choose a framework, type the code of a requirement and click Search. Correspondence tables are imported in the settings of the plugin (Frameworks tab), with their source and their licence."
+msgstr "Choisissez un référentiel, saisissez le code d'une exigence et cliquez sur Rechercher. Les tables de correspondance s'importent dans la configuration du plugin (onglet Référentiels), avec leur source et leur licence."
+
+msgid "NIST IR 8278 Rev.1 (set theory relationship mapping), NIST OLIR programme"
+msgstr "NIST IR 8278 Rev.1 (relations ensemblistes entre exigences), programme OLIR du NIST"
+
+msgid "No correspondence table yet: import one in the settings."
+msgstr "Aucune table de correspondance pour l'instant : importez-en une dans la configuration."
+
+msgid "Shows the correspondence tables imported between two frameworks, without going through ISO 27001 Annex A, and finds which requirements of the other frameworks match a requirement, in both directions."
+msgstr "Montre les tables de correspondance importées entre deux référentiels, sans passer par l'Annexe A de l'ISO 27001, et trouve quelles exigences des autres référentiels correspondent à une exigence, dans les deux sens."
+
+msgid "To look up the correspondences of a requirement and read the pairs of a table, open the page of the Regulations section:"
+msgstr "Pour chercher les correspondances d'une exigence et lire les paires d'une table, ouvrez la page de la rubrique Réglementations :"
+
+msgid "Which requirements of the other frameworks match a requirement, through the correspondence tables you imported."
+msgstr "Quelles exigences des autres référentiels correspondent à une exigence, d'après les tables de correspondance que vous avez importées."
