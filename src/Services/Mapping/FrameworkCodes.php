@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Mapping;
 
+use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\Services\Control\AiActCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AnssiHygieneCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
@@ -94,6 +95,30 @@ final class FrameworkCodes
         $titles = self::titles($key);
 
         return $titles === null ? null : array_map('strval', array_keys($titles));
+    }
+
+    /**
+     * Issue #1448 (lot 3) : identifiant OSCAL de chaque exigence d'un référentiel personnalisé
+     * importé d'un catalogue OSCAL (« ac-2.1 » pour la mesure de code « AC-2(1) »), pour lire une
+     * table de correspondance OSCAL, qui cite les mesures par leur identifiant. Vide pour les autres
+     * référentiels : leurs codes sont cherchés tels qu'écrits, sans tenir compte de la casse.
+     *
+     * @return array<string, string> identifiant OSCAL en minuscules => code de l'exigence
+     */
+    public static function oscalIds(string $key): array
+    {
+        $id = CustomFrameworkCatalog::idFromKey($key);
+        if ($id === null) {
+            return [];
+        }
+        $aliases = [];
+        foreach (CustomFramework::profileRequirements($id) as $requirement) {
+            if ($requirement['oscal_id'] !== '') {
+                $aliases[mb_strtolower($requirement['oscal_id'])] = $requirement['code'];
+            }
+        }
+
+        return $aliases;
     }
 
     /**

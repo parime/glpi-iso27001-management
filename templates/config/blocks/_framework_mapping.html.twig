@@ -13,7 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1448 : tables de correspondance entre deux référentiels quelconques, sans passer par
-   l'Annexe A (FrameworkMappingBlock). Réglage : import CSV analysé puis confirmé, liste des tables
+   l'Annexe A (FrameworkMappingBlock). Réglage : import CSV ou OSCAL (lot 3) analysé puis confirmé, liste des tables
    et suppression. La recherche et le détail d'une table sont dans la rubrique « Réglementations »
    (framework_mapping.html.twig). #}
 {% set fm = framework_mapping %}
@@ -64,7 +64,7 @@
               <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h4>
               <div class="text-secondary mb-2">{{ __('These lines will not be imported. Correct them in your file and analyse it again, or import the valid lines now.', 'grcmanager') }}</div>
               <table class="table table-sm mb-0">
-                <thead><tr><th>{{ __('Line', 'grcmanager') }}</th><th>{{ __('Code') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
+                <thead><tr><th>{{ analysis.oscal ? __('OSCAL entry', 'grcmanager') : __('Line', 'grcmanager') }}</th><th>{{ __('Code') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
                 <tbody>
                   {% for error in analysis.errors %}
                     <tr><td>{{ error.line ?: '' }}</td><td>{% if error.code %}<code>{{ error.code }}</code>{% endif %}</td><td>{{ error.message }}</td></tr>
@@ -108,6 +108,11 @@
           </ul>
           {{ __('Semicolon or comma separator, UTF-8 encoding (a file saved by Excel is also accepted). %d pairs at most. French column names are accepted too.', 'grcmanager')|format(fm.max_rows) }}
           <div class="mt-1"><code>source_code;target_code;relationship;comment</code></div>
+          <div class="mt-2">
+            <strong><i class="ti ti-file-code me-1"></i>{{ __('OSCAL correspondence table', 'grcmanager') }}</strong>
+            <div>{{ __('A table published in the OSCAL Control Mapping format (JSON, XML or YAML file, "mapping-collection" object) is also accepted. It is checked against the official NIST schema; its relationships equal-to and equivalent-to, subset-of, superset-of and intersects-with are kept. Controls imported from an OSCAL catalog are recognised by their OSCAL identifier. The addresses of the catalogs named in the file are never opened: choose the two frameworks above.', 'grcmanager') }}</div>
+            <a href="https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/mapping/json-outline/" target="_blank" rel="noopener noreferrer" class="d-inline-block py-1"><i class="ti ti-external-link me-1"></i>{{ __('OSCAL Control Mapping model (NIST reference)', 'grcmanager') }}</a>
+          </div>
         </div>
         <form method="post" enctype="multipart/form-data" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -139,8 +144,8 @@
               <input type="text" class="form-control" id="grc-fm-licence" name="licence" maxlength="255" placeholder="{{ __('For example: CC BY 4.0, internal document', 'grcmanager') }}">
             </div>
             <div class="col-md-4">
-              <label class="form-label required" for="grc-fm-file">{{ __('CSV file', 'grcmanager') }}</label>
-              <input type="file" class="form-control" id="grc-fm-file" name="mapping_file" accept=".csv,text/csv,.txt" required>
+              <label class="form-label required" for="grc-fm-file">{{ __('CSV or OSCAL file', 'grcmanager') }}</label>
+              <input type="file" class="form-control" id="grc-fm-file" name="mapping_file" accept=".csv,text/csv,.txt,.json,.xml,.yaml,.yml" required>
             </div>
             <div class="col-12">
               <label class="form-label" for="grc-fm-comment">{{ __('Comment') }}</label>

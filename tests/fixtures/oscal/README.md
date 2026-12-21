@@ -46,3 +46,13 @@ b9ff2393d3dc060f0332f849334c4897c9a09fd8735abb3af442f5fc4df0880d  NIST_SP-800-53
 6b1b14cf08073b1f783fa3f706a177a24620141fe70afb255ca8e0b9efd8c8cd  basic_select_with_id_profile.xml
 97f553119515b8ea46bfee36d99b1729b666c98305545d75410d21eda0513197  basic_select_with_id_profile.yaml
 ```
+
+Issue #1448 (lot 3) : `fictitious_mapping.json`, `.xml` et `.yaml` sont des tables de correspondance
+fictives au format OSCAL Control Mapping (racine `mapping-collection`), écrites d'après la
+documentation officielle https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/mapping/json-outline/
+et le Metaschema
+https://github.com/usnistgov/OSCAL/blob/v1.2.3/src/metaschema/oscal_mapping-common_metaschema.xml
+(le NIST ne publie pas d'exemple de ce modèle dans usnistgov/oscal-content). Identifiants et
+adresses inventés (domaine `.example`) ; elles sont valides contre `oscal_mapping_schema.json` et
+`oscal_mapping_schema.xsd`. Le JSON couvre toutes les relations, une partie de texte (`statement`)
+et une exigence inconnue ; le XML et le YAML reprennent ses deux premières entrées.

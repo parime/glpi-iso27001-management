@@ -56,6 +56,8 @@ final class OscalBuilder
     public const MODEL_PROFILE = 'profile';
     public const MODEL_SSP = 'system-security-plan';
     public const MODEL_ASSESSMENT_RESULTS = 'assessment-results';
+    /** Issue #1448 : table de correspondance (Control Mapping Model), lue à l'import seulement. */
+    public const MODEL_MAPPING = 'mapping-collection';
 
     public const MODELS = [
         self::MODEL_CATALOG, self::MODEL_PROFILE, self::MODEL_SSP, self::MODEL_ASSESSMENT_RESULTS,
